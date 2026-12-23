@@ -99,8 +99,8 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "\\(\\mathrm{d}F_j/\\mathrm{d}V = \\nu_j\\,r\\) in the PFR.  The concentration is a molar flow divided by "
       + "a volumetric flow, \\(C_j = F_j/Q\\).  For a liquid feed the engine takes \\(Q\\) at the feed state "
       + "and holds it through the reactor, \\(Q = F\\,\\bar M/\\rho_L\\), with \\(\\rho_L\\) from the property "
-      + "kernel's liquid density (a feed with a small vapour fraction keeps the liquid basis and is announced; "
-      + "the textbook liquid-phase reactor also holds \\(Q\\) constant).  A vapour feed is priced from the "
+      + "kernel's liquid density (a feed with a small vapor fraction keeps the liquid basis and is announced; "
+      + "the textbook liquid-phase reactor also holds \\(Q\\) constant).  A vapor feed is priced from the "
       + "{@equation-of-state|equation of state}; the CSTR holds the feed value, and the PFR re-evaluates \\(Q\\) at the local molar "
       + "flow (PFR.cpp, localVolumetricFlow), which differs from the constant-flow reading of the textbook for a gas that changes its "
       + "number of moles.  The two cases of this chapter are liquid.  When the case declares a catalyst loading "
@@ -182,7 +182,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
     body: "When \\(1/(-r_A)\\) falls and then rises, neither single reactor is the smallest arrangement.  A "
       + "tank carried to the minimum of \\(1/(-r_A)\\), where its rectangle is shallowest, followed by a tube "
       + "that takes the conversion from there to \\(X_f\\), has the least total volume: each reactor works where its "
-      + "geometry is favourable.  Differentiating the total volume with respect to the switching conversion "
+      + "geometry is favorable.  Differentiating the total volume with respect to the switching conversion "
       + "\\(X^*\\) gives the condition: the tank's rectangle grows by \\(1/(-r_A) + X^*\\,\\mathrm{d}[1/(-r_A)]/\\mathrm{d}X\\) "
       + "per unit of \\(X^*\\) and the tube's area falls by \\(1/(-r_A)\\), so the optimum is where the "
       + "curve is flat, \\(\\mathrm{d}[1/(-r_A)]/\\mathrm{d}X = 0\\), which is the minimum of the ordinate and "
@@ -219,7 +219,7 @@ export const LEVENSPIEL_LIMITS: readonly LessonLimit[] = [
       + "satisfies that, because the energy balance ties the temperature to the conversion in the same way; a "
       + "cooled reactor or an imposed temperature profile along a tube does not.  The temperature control stops "
       + "at 351 K, near the normal boiling point of ethanol: above the {@bubble-point|bubble point} of the feed the reactors "
-      + "switch to vapour concentrations and the conversion changes by phase change as well as by kinetics.",
+      + "switch to vapor concentrations and the conversion changes by phase change as well as by kinetics.",
   },
   {
     id: "constant-volumetric-flow",
@@ -227,7 +227,7 @@ export const LEVENSPIEL_LIMITS: readonly LessonLimit[] = [
     body: "Both units compute the concentrations of a liquid feed from the volumetric flow at the feed state, "
       + "held constant through the reactor.  A gas-phase reaction that changes the number of moles, or a "
       + "pressure drop along a tube, changes the concentration for reasons that the conversion axis does not "
-      + "carry; the PFR re-evaluates the flow along a vapour feed and the CSTR holds the feed value, so the "
+      + "carry; the PFR re-evaluates the flow along a vapor feed and the CSTR holds the feed value, so the "
       + "two constructions are comparable in the simple way drawn here only for a liquid.",
   },
   {
@@ -321,7 +321,7 @@ export const LEVENSPIEL_QUIZ: readonly QuizQuestion[] = [
       "Two CSTRs of equal size",
     ],
     correct: 1,
-    feedback: "Each reactor works where its geometry is favourable; for a curve rising from X = 0 the "
+    feedback: "Each reactor works where its geometry is favorable; for a curve rising from X = 0 the "
       + "minimum is at X = 0 and the tank vanishes (Tank and tube in series).",
   },
 ];

@@ -382,7 +382,7 @@ export function trayDay(
 /** The three handling times the student declares (hours) and the specification. */
 export const DAY_KNOBS = {
   load: { id: "loadH", label: "loading the tray, h", min: 0.1, max: 4, step: 0.1, def: 0.5,
-    why: "an assumption of the reader: filling and levelling the trays, trolleys in" },
+    why: "an assumption of the reader: filling and leveling the trays, trolleys in" },
   unload: { id: "unloadH", label: "unloading, h", min: 0.1, max: 4, step: 0.1, def: 0.5,
     why: "an assumption of the reader: trolleys out, product off the trays" },
   clean: { id: "cleanH", label: "cleaning, h", min: 0, max: 8, step: 0.25, def: 1,
@@ -578,7 +578,7 @@ export function HotProductCard({ n }: { n: number }): JSX.Element {
       </Box>
       <Text size="sm" mt={4} data-hot-read="">{read}</Text>
       <Text size="sm" mt={4} data-hot-ledger="">
-        {closure === undefined ? "" : `The heat the air gave the tray, minus what left with the vapour, equals what the solid stored, to ${g4(Math.abs(closure))} of the heat in (the engine's own ledger).`}
+        {closure === undefined ? "" : `The heat the air gave the tray, minus what left with the vapor, equals what the solid stored, to ${g4(Math.abs(closure))} of the heat in (the engine's own ledger).`}
       </Text>
       <Alert color="gray" variant="light" mt={8} p="xs" data-hot-limits="">
         <Text size="xs">

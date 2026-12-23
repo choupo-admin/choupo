@@ -304,7 +304,7 @@ export function LearntBowls(): JSX.Element {
   const cols = [130, 365, 600];
   const rowsY = [{ y: 108, name: "DFP", dash: "6 4", color: ORANGE, M: mats(dfp) }, { y: 306, name: "BFGS", dash: undefined, color: BLUE, M: mats(bfgs) }];
   return (
-    <Svg id="learnt-bowls" label="The true bowl dotted, and the bowl learnt by DFP (dashed) and BFGS (solid) after zero, one and two steps. After one step both are close to the true bowl; after two steps both are exact." w={W} h={H}>
+    <Svg id="learnt-bowls" label="The true bowl dotted, and the bowl learned by DFP (dashed) and BFGS (solid) after zero, one and two steps. After one step both are close to the true bowl; after two steps both are exact." w={W} h={H}>
       {cols.map((c, j) => <T key={j} x={c} y={16} anchor="middle" size={12} weight={700}>after {j} step{j === 1 ? "" : "s"}</T>)}
       {rowsY.map((r) => {
         const c0 = cols[0]!;
@@ -321,7 +321,7 @@ export function LearntBowls(): JSX.Element {
         </g>
         );
       })}
-      <T x={20} y={436} size={11} color={DIM}>contours z'Bz = 1 of the learnt matrix; dotted, the true A = [[4, 1], [1, 3]]; ‖·‖ is the root of the sum of squared entries.</T>
+      <T x={20} y={436} size={11} color={DIM}>contours z'Bz = 1 of the learned matrix; dotted, the true A = [[4, 1], [1, 3]]; ‖·‖ is the root of the sum of squared entries.</T>
     </Svg>
   );
 }
@@ -336,7 +336,7 @@ export function PathsOnContours({ fn, runs, w = 640, h = 420, caption }: { fn: F
   const ticksX = [-1, 0, 1].filter((t) => t > fn.box[0] && t < fn.box[1]);
   const ticksY = [0, 1].filter((t) => t > fn.box[2] && t < fn.box[3]);
   return (
-    <Svg id="paths-on-contours" label={`Paths of DFP and BFGS on ${fn.label}, from (${fn.start[0]}, ${fn.start[1]}); contours of the function in grey.`} w={w} h={caption ? h + 16 : h}>
+    <Svg id="paths-on-contours" label={`Paths of DFP and BFGS on ${fn.label}, from (${fn.start[0]}, ${fn.start[1]}); contours of the function in gray.`} w={w} h={caption ? h + 16 : h}>
       <rect x={40} y={12} width={w - 60} height={h - 56} fill="none" stroke={GRID} />
       {lines.map((segs, i) => (
         <g key={i} stroke={GRID} strokeWidth={1}>
@@ -386,7 +386,7 @@ export function ConstraintsDecide(): JSX.Element {
   const through = Math.hypot((corner[0] - free[0]) / 1.3, (corner[1] - free[1]) / 0.8);   // the contour of the corner
   const bowl = (r: number): string => polyline(Array.from({ length: 73 }, (_, i) => { const t = (2 * Math.PI * i) / 72; return [F.px(free[0] + r * 1.3 * Math.cos(t)), F.py(free[1] + r * 0.8 * Math.sin(t))] as [number, number]; }));
   return (
-    <Svg id="constraints-decide" label="A sketch: a bowl whose free minimum lies outside the allowed region. A bound and a limit cross at the optimum, which they alone fix, whatever curvature the method has learnt." w={W} h={H}>
+    <Svg id="constraints-decide" label="A sketch: a bowl whose free minimum lies outside the allowed region. A bound and a limit cross at the optimum, which they alone fix, whatever curvature the method has learned." w={W} h={H}>
       <rect x={40} y={14} width={330} height={200} fill="none" stroke={GRID} />
       <clipPath id="constraints-decide-box"><rect x={40} y={14} width={330} height={200} /></clipPath>
       <polygon points={polyline([[F.px(BOUND), F.py(0)], [F.px(BOUND), F.py(corner[1])], [F.px(10), F.py(limitAt(10))], [F.px(10), F.py(0)]])} fill={FOG} opacity={0.35} />
@@ -405,7 +405,7 @@ export function ConstraintsDecide(): JSX.Element {
       <T x={F.px(8.6)} y={F.py(limitAt(8.6)) - 8} size={11} anchor="middle" color={RED}>limit</T>
       <T x={40} y={232} size={11}>Two active constraints fix both variables: the corner is the answer.</T>
       <T x={40} y={248} size={11} color={DIM}>Sketch of the idea; it is not the contour plot of any shipped case.</T>
-      <T x={400} y={50} size={12} weight={700}>What the learnt curvature does here</T>
+      <T x={400} y={50} size={12} weight={700}>What the learned curvature does here</T>
       <T x={400} y={72} size={11}>It changes the PATH: the step the quadratic</T>
       <T x={400} y={88} size={11}>problem proposes before the corner is found.</T>
       <T x={400} y={112} size={11}>It does not change the ANSWER: the corner is</T>
@@ -424,7 +424,7 @@ export function IterationLoop(): JSX.Element {
   const W = 700, H = 310;
   const boxes: { x: number; y: number; w: number; text: string[]; tags: number[] }[] = [
     { x: 20, y: 20, w: 190, text: ["measure the slopes", "(finite differences)"], tags: [5] },
-    { x: 255, y: 20, w: 190, text: ["solve the quadratic problem", "with the learnt curvature B"], tags: [3, 9, 10] },
+    { x: 255, y: 20, w: 190, text: ["solve the quadratic problem", "with the learned curvature B"], tags: [3, 9, 10] },
     { x: 490, y: 20, w: 190, text: ["choose the step length", "(merit function, halving)"], tags: [4] },
     { x: 490, y: 130, w: 190, text: ["measure s and y", "(y from the Lagrangian)"], tags: [6] },
     { x: 255, y: 130, w: 190, text: ["damp, or skip, then", "update B (DFP or BFGS)"], tags: [1, 2, 7] },

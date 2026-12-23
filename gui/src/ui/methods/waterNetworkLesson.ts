@@ -36,7 +36,7 @@ export const WATER_OPENING = "A plant uses water in several operations. Each ope
   + "contaminant, and tolerates only a limited concentration going in and coming out. Fresh water is "
   + "costly, so the outlet of one operation can feed another that accepts a dirtier inlet. This chapter "
   + "asks how little fresh water three such operations need. First the minimum is worked out on this "
-  + "page from the data of the case. Then Choupo optimises a network and the two are compared.";
+  + "page from the data of the case. Then Choupo optimizes a network and the two are compared.";
 
 export const WATER_STEPS: readonly LessonStep[] = [
   {
@@ -87,7 +87,7 @@ export const WATER_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "A network that reaches the target",
-    body: `Choupo optimises the two fresh water flows of the network of ${CASE} by sequential quadratic `
+    body: `Choupo optimizes the two fresh water flows of the network of ${CASE} by sequential quadratic `
       + "programming. The constraints are the outlet limits and the inlet limit of operation B. It converges "
       + `and reports that the {@kkt-conditions|optimality (KKT) conditions} hold. The fresh water found is ${g6(engineFresh())} kmol/h, ${g4(Math.abs(engineVersusTarget()) * 100)} % `
       + `${engineVersusTarget() < 0 ? "below" : "above"} the target. The difference arises because Choupo's mole fraction counts the load in the stream. `
@@ -118,7 +118,7 @@ export const WATER_LIMITS: readonly LessonLimit[] = [
     body: "Three operations, one contaminant, loads independent of concentration and clean fresh water. The "
       + "data are made up for teaching; no published example is used." },
   { id: "local-answer", title: "A local answer",
-    body: "From the starting point used, the optimiser reaches the target. Its certificate is local, and no "
+    body: "From the starting point used, the optimizer reaches the target. Its certificate is local, and no "
       + "lower bound for the whole network problem is computed." },
 ];
 
@@ -154,7 +154,7 @@ export const WATER_QUIZ: readonly QuizQuestion[] = [
   {
     id: "q-water-named",
     q: "Why is the contaminant load of each operation a named stream of the case?",
-    options: ["So that the mass the operation adds is a stream with a closed balance", "So that the optimiser can choose it", "To lower the fresh water", "To fix the temperature"],
+    options: ["So that the mass the operation adds is a stream with a closed balance", "So that the optimizer can choose it", "To lower the fresh water", "To fix the temperature"],
     correct: 0,
     feedback: "The contaminant adds mass to the water, so it enters as a stream of its own and the balance of the "
       + "network closes.",

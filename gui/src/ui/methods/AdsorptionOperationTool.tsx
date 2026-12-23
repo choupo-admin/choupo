@@ -109,7 +109,7 @@ export const ISOTHERM_KINDS = [
   { id: "freundlich", name: "Freundlich", form: "q = K_F c^(1/n)", use: "a middle range of concentration, no saturation; dilute liquids on carbon", source: "Freundlich 1907", engine: "fitted on the page of the Isotherm chapter" },
   { id: "bet", name: "BET", form: "q = q_m C x / ((1 - x)(1 - x + C x)), x = p / p_sat", use: "several layers on a surface, near saturation; the surface area from nitrogen at 77 K", source: "Brunauer, Emmett and Teller 1938", engine: "not read by the engine" },
   { id: "sips", name: "Sips (Langmuir-Freundlich)", form: "q = q_max (K c)^(1/n) / (1 + (K c)^(1/n))", use: "a surface that is not uniform and still saturates; zeolites and carbons over a wide range", source: "Sips 1948", engine: "not read by the engine" },
-  { id: "toth", name: "Toth", form: "q = q_max c / (b + c^t)^(1/t)", use: "the same cases as Sips, with the right behaviour at low concentration", source: "Ruthven 1984 (the primary paper not verified)", engine: "not read by the engine" },
+  { id: "toth", name: "Toth", form: "q = q_max c / (b + c^t)^(1/t)", use: "the same cases as Sips, with the right behavior at low concentration", source: "Ruthven 1984 (the primary paper not verified)", engine: "not read by the engine" },
   { id: "dubinin", name: "Dubinin-Radushkevich and Astakhov", form: "q = q_0 exp(-(A/E)^n), A = R T ln(p_sat / p)", use: "filling of micropores by volume; activated carbons and some zeolites; n = 2 is Dubinin-Radushkevich", source: "Ruthven 1984 (the primary papers not verified)", engine: "not read by the engine" },
 ] as const;
 
@@ -363,7 +363,7 @@ export const GAS_LIQUID = [
 
 export const REGENERATION = [
   { id: "tsa", name: "Temperature swing (TSA)", how: "heat the bed; the loading in equilibrium falls and a hot purge carries the solute away", where: "dilute solute, strongly held; long cycle", engine: "cases batch21_tsa_hot_purge, batch23_tsa_cycles, batch24_tsa_until_css" },
-  { id: "psa", name: "Pressure swing (PSA)", how: "adsorb at high pressure and desorb at low; a short cycle, with a purge and a pressurisation", where: "bulk separation of a gas, weakly held; Skarstrom's cycle", engine: "cases batch19_feed_switch_purge, batch24_blowdown_inert" },
+  { id: "psa", name: "Pressure swing (PSA)", how: "adsorb at high pressure and desorb at low; a short cycle, with a purge and a pressurization", where: "bulk separation of a gas, weakly held; Skarstrom's cycle", engine: "cases batch19_feed_switch_purge, batch24_blowdown_inert" },
   { id: "elution", name: "Elution, displacement", how: "pass a fluid in which the solute is more soluble, or a species held more strongly", where: "liquids and chromatography; where heat would harm the product", engine: "the chapter Chromatography" },
 ] as const;
 

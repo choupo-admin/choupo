@@ -130,7 +130,7 @@ export function ratioRows(): RatioRow[] {
     mk("kinematic", "kinematic viscosity (the page's mu over rho)", "m2/s", nuWater(), nuGas(), true, "the two rows above"),
     mk("conductivity", "thermal conductivity", "W/(m K)", kW(), kG(), false, "water20 thermal_conductivity_liquid, n2gas20 thermal_conductivity"),
     mk("heat-capacity", "heat capacity per kilogram", "J/(kg K)", cpW(), cpG(), false, "refWater20 cp, refN2_20 cp"),
-    mk("diffusivity", "diffusivity (ethanol in water; water vapour in nitrogen)", "m2/s", dLiquid(), dGas(), true, "dliq D_L_inf_ethanol_in_water, dgas diffusivity"),
+    mk("diffusivity", "diffusivity (ethanol in water; water vapor in nitrogen)", "m2/s", dLiquid(), dGas(), true, "dliq D_L_inf_ethanol_in_water, dgas diffusivity"),
   ];
 }
 
@@ -358,9 +358,9 @@ export function recallItems(): RecallItem[] {
     mk("viscosity-ratio", "viscosity of water over viscosity of a gas", "-", ratios.viscosity!.ratio, "step 2"),
     mk("schmidt-water", "Schmidt number of a solute in water", "-", g.scWater, "step 3"),
     mk("molar-volume", "molar volume of an ideal gas at room temperature", "L/mol", v.at293 * 1000, "step 5"),
-    mk("head-of-water", "pressure under ten metres of water", "kPa", pressureUnderHead() / 1000, "step 5"),
+    mk("head-of-water", "pressure under ten meters of water", "kPa", pressureUnderHead() / 1000, "step 5"),
     mk("kettle-ratio", "latent heat of water over the sensible heat to the boil", "-", q.ratio, "step 6"),
-    mk("trouton-nonbonded", "entropy of vaporisation of a liquid without hydrogen bonds", "J/(mol K)", tr[0]!.entropy, "step 7"),
+    mk("trouton-nonbonded", "entropy of vaporization of a liquid without hydrogen bonds", "J/(mol K)", tr[0]!.entropy, "step 7"),
     mk("rate-room", "factor in rate for ten kelvin near room temperature", "-", ar.room.ratio, "step 8"),
     mk("film-ratio", "film coefficient of water over that of a gas in the same tube", "-", k("hx", "h_inner", CASE_HX) / k("hx", "h_inner", CASE_GAS_COOLER), "step 9"),
   ];

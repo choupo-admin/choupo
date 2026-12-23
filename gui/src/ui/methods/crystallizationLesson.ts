@@ -384,7 +384,7 @@ export const CRYST_STEPS: readonly LessonStep[] = [
 export const CRYST_LIMITS: readonly LessonLimit[] = [
   { id: "illustrative-kinetics", title: "Illustrative kinetics",
     body: "The rate constants of the sugar and salt cases are chosen to give reasonable sizes; they are independent of any "
-      + "measured crystallizer.  The trends with the residence time follow from the orders; the sizes in micrometres belong to these constants." },
+      + "measured crystallizer.  The trends with the residence time follow from the orders; the sizes in micrometers belong to these constants." },
   { id: "sucrose-curve", title: "Solubility of sucrose",
     body: "The curve is a polynomial of the component's record, of the order of the published values (about 2.0 kg/kg at 20 °C), "
       + "and serves teaching.  A design starts from measured solubilities of the actual liquor." },

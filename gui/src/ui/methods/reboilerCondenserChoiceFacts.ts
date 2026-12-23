@@ -139,7 +139,7 @@ export const SHARED_CONDENSER = ["Q_kW", "T_process_in", "T_process_out", "LMTD"
 export const DP_TERMS = ["dP_static_twoPhase", "dP_acceleration", "dP_friction_boiling", "dP_friction_sensible", "dP_friction_inletLine", "dP_friction_returnLine"] as const;
 /** The words a reader sees for the six terms. */
 export const DP_WORDS: Readonly<Record<(typeof DP_TERMS)[number], string>> = {
-  dP_static_twoPhase: "weight of the boiling column", dP_acceleration: "acceleration of the vapour", dP_friction_boiling: "friction in the boiling zone",
+  dP_static_twoPhase: "weight of the boiling column", dP_acceleration: "acceleration of the vapor", dP_friction_boiling: "friction in the boiling zone",
   dP_friction_sensible: "friction in the heating zone", dP_friction_inletLine: "friction in the inlet line", dP_friction_returnLine: "friction in the return line",
 };
 /** PAGE: the six terms the loop has to supply, their sum, and the liquid leg that must equal it. */
@@ -161,7 +161,7 @@ export function stepRows(n: number): Row[] {
       eng("reboiler duty (column, the published one)", gk("K", "Q_reboiler_kW"), "kW", K),
       eng("reboiler duty on the column's own envelope", gk("K", "Q_reboiler_ownEnvelope_kW"), "kW", K),
       pg("own envelope over the published duty", ratio(gk("K", "Q_reboiler_ownEnvelope_kW"), gk("K", "Q_reboiler_kW")), "-", K),
-      eng("overhead vapour: dew point (top stage)", gk("K", "T_top"), "K", K),
+      eng("overhead vapor: dew point (top stage)", gk("K", "T_top"), "K", K),
       eng("distillate: bubble point", gs("K", "distillate", "T"), "K", K),
       eng("bottoms pool", gk("K", "T_bottom"), "K", K),
       eng("same duty, thermosiphon case", gk("T", "Q_reboiler_kW"), "kW", Th),
@@ -190,10 +190,10 @@ export function stepRows(n: number): Row[] {
       eng("critical heat flux of the bundle", gv("K", "reboiler", "q_CHF"), "W/m2", K),
       eng("flux over critical flux", gv("K", "reboiler", "fluxOverCHF"), "-", K),
       eng("bundle shell", gv("K", "reboiler", "shellID"), "m", K),
-      eng("kettle shell (sized for the vapour to leave)", gv("K", "reboiler", "kettleShellID"), "m", K),
+      eng("kettle shell (sized for the vapor to leave)", gv("K", "reboiler", "kettleShellID"), "m", K),
       pg("kettle shell over bundle shell", ratio(gv("K", "reboiler", "kettleShellID"), gv("K", "reboiler", "shellID")), "-", K),
-      eng("vapour speed at the pool surface", gv("K", "reboiler", "u_vapour_surface"), "m/s", K),
-      eng("vapour loading over its allowable", gv("K", "reboiler", "vapourLoadingOverAllowable"), "-", K),
+      eng("vapor speed at the pool surface", gv("K", "reboiler", "u_vapour_surface"), "m/s", K),
+      eng("vapor loading over its allowable", gv("K", "reboiler", "vapourLoadingOverAllowable"), "-", K),
       eng("area, Mostinski with Palen's factors", gv("K", "reboiler", "A"), "m2", K),
       eng("area, Rohsenow (declared C_sf)", gv("R", "reboiler", "A"), "m2", "column17"),
       eng("area, Cooper (recorded run CO3: its two companions changed)", rv("CO3", "K", "reboiler", "A"), "m2", "recorded run CO3"),
@@ -213,7 +213,7 @@ export function stepRows(n: number): Row[] {
         eng("circulation rate", gv("T", "reboiler", "circulationRate"), "kg/s", Th),
         eng("flow boiled", gv("T", "reboiler", "mdot_tube"), "kg/s", Th),
         pg("circulation over boiled", ratio(gv("T", "reboiler", "circulationRate"), gv("T", "reboiler", "mdot_tube")), "-", Th),
-        eng("exit vapour fraction (a RESULT)", gv("T", "reboiler", "exitVapourFraction"), "-", Th),
+        eng("exit vapor fraction (a RESULT)", gv("T", "reboiler", "exitVapourFraction"), "-", Th),
         eng("pressure of the liquid at the tube bottom above the pool", gv("T", "reboiler", "dP_sat"), "Pa", Th),
         eng("slope of the saturation line, dT/dP", gv("T", "reboiler", "dTdP_sat"), "K/Pa", Th),
         eng("temperature at which boiling starts", gv("T", "reboiler", "T_boilingZone"), "K", Th),
@@ -229,7 +229,7 @@ export function stepRows(n: number): Row[] {
         eng("flux over critical flux", gv("T", "reboiler", "fluxOverCHF"), "-", Th),
         eng("return line diameter, shipped", gv("T", "reboiler", "returnLineID"), "m", Th),
         eng("return line 0.2027 m (recorded run V5): circulation", rv("V5", "T", "reboiler", "circulationRate"), "kg/s", "recorded run V5"),
-        eng("return line 0.2027 m (V5): exit vapour fraction", rv("V5", "T", "reboiler", "exitVapourFraction"), "-", "recorded run V5"),
+        eng("return line 0.2027 m (V5): exit vapor fraction", rv("V5", "T", "reboiler", "exitVapourFraction"), "-", "recorded run V5"),
         eng("return line 0.2027 m (V5): area", rv("V5", "T", "reboiler", "A"), "m2", "recorded run V5"),
       ];
     }
@@ -263,7 +263,7 @@ export function stepRows(n: number): Row[] {
       eng("thermosiphon area at 0.3 bar", rv("V4", "T", "reboiler", "A"), "m2", "recorded run V4"),
       eng("thermosiphon: flux over critical flux at 0.3 bar", rv("V4", "T", "reboiler", "fluxOverCHF"), "-", "recorded run V4"),
       eng("thermosiphon: mass flux over the mist bound at 0.3 bar", rv("V4", "T", "reboiler", "massFluxOverMist"), "-", "recorded run V4"),
-      eng("thermosiphon: exit vapour fraction at 0.3 bar", rv("V4", "T", "reboiler", "exitVapourFraction"), "-", "recorded run V4"),
+      eng("thermosiphon: exit vapor fraction at 0.3 bar", rv("V4", "T", "reboiler", "exitVapourFraction"), "-", "recorded run V4"),
       eng("thermosiphon: circulation at 0.3 bar", rv("V4", "T", "reboiler", "circulationRate"), "kg/s", "recorded run V4"),
       eng("thermosiphon: slope dT/dP at 0.3 bar", rv("V4", "T", "reboiler", "dTdP_sat"), "K/Pa", "recorded run V4"),
       eng("thermosiphon: slope dT/dP at 1 atm", gv("T", "reboiler", "dTdP_sat"), "K/Pa", Th),
@@ -276,7 +276,7 @@ export function stepRows(n: number): Row[] {
       return [
         eng("base: duty", gk("K", "Q_condenser_kW"), "kW", C), eng("base: overhead in (dew point)", gv("K", "condenser", "T_process_in"), "K", C),
         eng("base: overhead out (bubble point)", gv("K", "condenser", "T_process_out"), "K", C), eng("base: log-mean difference", gv("K", "condenser", "LMTD"), "K", C),
-        eng("base: film of the condensing vapour, horizontal tubes, shell side", gv("K", "condenser", "h_shell"), "W/(m2 K)", C),
+        eng("base: film of the condensing vapor, horizontal tubes, shell side", gv("K", "condenser", "h_shell"), "W/(m2 K)", C),
         eng("base: film of the cooling water, in the tubes", gv("K", "condenser", "h_tube"), "W/(m2 K)", C),
         eng("base: film Reynolds number", gv("K", "condenser", "Re_film"), "-", C),
         eng("base: U", gv("K", "condenser", "U"), "W/(m2 K)", C), eng("base: area", gv("K", "condenser", "A"), "m2", C), eng("base: tubes", gv("K", "condenser", "nTubes"), "-", C),
@@ -286,10 +286,10 @@ export function stepRows(n: number): Row[] {
         eng("partial condenser: log-mean difference", c("C1", "LMTD"), "K", "recorded run C1"), eng("partial condenser: area", c("C1", "A"), "m2", "recorded run C1"),
         eng("partial condenser: tubes", c("C1", "nTubes"), "-", "recorded run C1"), eng("partial condenser: cooling water", c("C1", "mdot_utility"), "kg/s", "recorded run C1"),
         eng("partial condenser: reboiler duty of the column", colRun("C1", "K", "Q_reboiler_kW"), "kW", "recorded run C1"),
-        eng("vapour on the shell, vertical tubes (C2): film", c("C2", "h_shell"), "W/(m2 K)", "recorded run C2"),
+        eng("vapor on the shell, vertical tubes (C2): film", c("C2", "h_shell"), "W/(m2 K)", "recorded run C2"),
         eng("C2: U", c("C2", "U"), "W/(m2 K)", "recorded run C2"), eng("C2: area", c("C2", "A"), "m2", "recorded run C2"), eng("C2: tubes", c("C2", "nTubes"), "-", "recorded run C2"),
         eng("C2: film Reynolds number", c("C2", "Re_film"), "-", "recorded run C2"),
-        eng("vapour in vertical tubes, water on the shell (C3): film of the vapour", c("C3", "h_tube"), "W/(m2 K)", "recorded run C3"),
+        eng("vapor in vertical tubes, water on the shell (C3): film of the vapor", c("C3", "h_tube"), "W/(m2 K)", "recorded run C3"),
         eng("C3: film of the cooling water", c("C3", "h_shell"), "W/(m2 K)", "recorded run C3"), eng("C3: U", c("C3", "U"), "W/(m2 K)", "recorded run C3"),
         eng("C3: area", c("C3", "A"), "m2", "recorded run C3"), eng("C3: tubes", c("C3", "nTubes"), "-", "recorded run C3"), eng("C3: film Reynolds number", c("C3", "Re_film"), "-", "recorded run C3"),
         pg("area, vertical shell side over base", ratio(c("C2", "A"), gv("K", "condenser", "A")), "-", "C2 / column32"),
@@ -388,7 +388,7 @@ export function reboilerDecisionRows(): DecisionRow[] {
     { criterion: "large temperature difference (medium-pressure steam)", left: `${A("V1", "K")}; flux over critical flux ${f(rv("V1", "K", "reboiler", "fluxOverCHF"))}`, right: A("V1", "T"), source: "recorded run V1", resolves: () => run("V1", "K") !== null && run("V1", "T") !== null },
     { criterion: "design temperature difference (low-pressure steam)", left: `${f(gv("K", "reboiler", "A"))} m2`, right: `${f(gv("T", "reboiler", "A"))} m2`, source: "stored results of column32 and column32b", resolves: ok(gv("K", "reboiler", "A"), gv("T", "reboiler", "A")) },
     { criterion: "small temperature difference (column at the higher pressures)", left: `${A("V2", "K")}; ${A("V3", "K")}`, right: `${A("V2", "T")}; ${A("V3", "T")}`, source: "recorded runs V2 and V3 (weeping trays beside them in step 6)", resolves: () => run("V2", "T") !== null && run("V3", "T") !== null },
-    { criterion: "vaporised fraction", left: "all the boil-up, from a pool", right: `${f(gv("T", "reboiler", "exitVapourFraction"))} of the circulation, a result of the loop`, source: "stored results of column32b (exitVapourFraction)", resolves: ok(gv("T", "reboiler", "exitVapourFraction")) },
+    { criterion: "vaporized fraction", left: "all the boil-up, from a pool", right: `${f(gv("T", "reboiler", "exitVapourFraction"))} of the circulation, a result of the loop`, source: "stored results of column32b (exitVapourFraction)", resolves: ok(gv("T", "reboiler", "exitVapourFraction")) },
     { criterion: "vacuum (the column at the lowest pressure of the chapter)", left: `${A("V4", "K")}; shell over bundle ${f(ratio(rv("V4", "K", "reboiler", "kettleShellID"), rv("V4", "K", "reboiler", "shellID")))}`, right: `${A("V4", "T")}; flux over critical flux ${f(rv("V4", "T", "reboiler", "fluxOverCHF"))}, mass flux over mist bound ${f(rv("V4", "T", "reboiler", "massFluxOverMist"))}`, source: "recorded run V4", resolves: () => run("V4", "T") !== null },
     { criterion: "what the loop needs from its lines", left: "nothing", right: `a return line the loop can carry: ${A("V5", "T")} with the narrower one; ${stopped("V6", "T")}`, source: "recorded runs V5 and V6", resolves: () => run("V6", "T") !== null },
     { criterion: "clean against dirty overall coefficient (declared fouling)", left: `${f(gv("K", "reboiler", "U_clean"))} to ${f(gv("K", "reboiler", "U"))} W/(m2 K)`, right: `${f(gv("T", "reboiler", "U_clean"))} to ${f(gv("T", "reboiler", "U"))} W/(m2 K)`, source: "stored results (the resistances are inputs of the case)", resolves: ok(gv("K", "reboiler", "U_clean"), gv("T", "reboiler", "U_clean")) },
@@ -401,7 +401,7 @@ export function condenserDecisionRows(): DecisionRow[] {
   const cv = (n: string, k: string): number | null => rv(n, "K", "condenser", k);
   return [
     { criterion: "total or partial condenser", left: `duty ${f(gk("K", "Q_condenser_kW"))} kW; area ${f(gv("K", "condenser", "A"))} m2 (total)`, right: `duty ${f(colRun("C1", "K", "Q_condenser_kW"))} kW; area ${f(cv("C1", "A"))} m2 (partial)`, source: "stored results and recorded run C1", resolves: () => cv("C1", "A") !== null },
-    { criterion: "vapour on the outside of horizontal tubes, of vertical tubes, inside vertical tubes", left: `${f(gv("K", "condenser", "h_shell"))}, ${f(cv("C2", "h_shell"))} and ${f(cv("C3", "h_tube"))} W/(m2 K)`, right: `${f(gv("K", "condenser", "A"))}, ${f(cv("C2", "A"))} and ${f(cv("C3", "A"))} m2`, source: "stored results and recorded runs C2 and C3", resolves: () => cv("C3", "A") !== null },
+    { criterion: "vapor on the outside of horizontal tubes, of vertical tubes, inside vertical tubes", left: `${f(gv("K", "condenser", "h_shell"))}, ${f(cv("C2", "h_shell"))} and ${f(cv("C3", "h_tube"))} W/(m2 K)`, right: `${f(gv("K", "condenser", "A"))}, ${f(cv("C2", "A"))} and ${f(cv("C3", "A"))} m2`, source: "stored results and recorded runs C2 and C3", resolves: () => cv("C3", "A") !== null },
     { criterion: "condensation inside horizontal tubes", left: stopSentenceOf("C4"), right: "", source: "recorded run C4", resolves: () => run("C4", "K") !== null },
     { criterion: "a colder coolant", left: `area ${f(cv("C5", "A"))} m2`, right: `coolant flow ${f(cv("C5", "mdot_utility"))} kg/s`, source: "recorded run C5 (no bill: the allocator's level and the design's utility are two values)", resolves: () => cv("C5", "A") !== null },
   ];

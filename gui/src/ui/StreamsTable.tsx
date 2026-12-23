@@ -236,7 +236,7 @@ export function StreamsTable() {
             <SortTh s={sorter} k="T" right>T ({temperatureLabel(prefs.temperature)})</SortTh>
             <SortTh s={sorter} k="P" right>P ({prefs.pressure})</SortTh>
             <SortTh s={sorter} k="vf" right
-              title="vapour fraction (mole basis, 0 = liquid, 1 = vapour) — click to sort">
+              title="vapor fraction (mole basis, 0 = liquid, 1 = vapor) — click to sort">
               vf
             </SortTh>
             {hasSolids && (

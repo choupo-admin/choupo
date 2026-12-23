@@ -79,7 +79,7 @@ export function GlassBedReadings({ run, busy }: { run: GlassBedRun; busy: boolea
       <Table withTableBorder={false} verticalSpacing={2} fz="sm"><Table.Tbody>
         {row("Breakthrough time (5 % of the feed)", fmtSeconds(r.tBreakthrough_s))}
         {row("Stoichiometric time", fmtSeconds(r.tStoichiometric_s))}
-        {row("Pressure drop, first cell centre to outlet", fmtPa(r.pressureDrop_Pa))}
+        {row("Pressure drop, first cell center to outlet", fmtPa(r.pressureDrop_Pa))}
         {row("Pressure at the inlet cell", `${f(r.pInletCell_Pa / 1000, 3)} kPa`)}
         {row("Pressure at the outlet", `${f(r.pOut_Pa / 1000, 3)} kPa`)}
       </Table.Tbody></Table>
@@ -378,7 +378,7 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
             <TimeBar clock={clock} end={end} reducedMotion={!!reduced} />
             <Group gap="xs" data-testid="sound-bar">
               <Button size="compact-xs" variant={sound.on ? "filled" : "default"} onClick={sound.toggle} aria-pressed={sound.on}
-                title="Synthesised sound: the loudness follows the case, the timbre is illustrative">{sound.on ? "Sound on" : "Sound off"}</Button>
+                title="Synthesized sound: the loudness follows the case, the timbre is illustrative">{sound.on ? "Sound on" : "Sound off"}</Button>
               <Text size="xs" c="dimmed">Gas hiss at u / u_max; one blip at the engine's breakthrough time (illustrative timbre).</Text>
             </Group>
           </>
@@ -400,7 +400,7 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
           {packingById(which).label}: breakthrough at {model.run ? fmtSeconds(model.run.readout.tBreakthrough_s) : "—"},
-          pressure drop {model.run ? fmtPa(model.run.readout.pressureDrop_Pa) : "—"} from the first cell centre to the outlet.
+          pressure drop {model.run ? fmtPa(model.run.readout.pressureDrop_Pa) : "—"} from the first cell center to the outlet.
         </Text>
         <OriginMark of={["engine"]} run={liveRun(busy, `open:${which}`)} />
       </Group>

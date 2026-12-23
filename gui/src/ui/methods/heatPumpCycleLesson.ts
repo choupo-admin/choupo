@@ -58,11 +58,11 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Why the fluid boils cold and condenses hot",
     defines: [
-      { id: "vapour-compression-cycle", name: "Vapour-compression cycle",
-        terms: ["vapour-compression cycle", "vapour compression cycle", "refrigeration cycle"] },
+      { id: "vapour-compression-cycle", name: "Vapor-compression cycle",
+        terms: ["vapor-compression cycle", "vapor compression cycle", "refrigeration cycle"] },
     ],
-    body: "The vapour-compression cycle rests on one fact about every pure fluid.  A liquid boils at the temperature where its {@vapour-pressure|vapour pressure} equals the pressure above it, and "
-      + "a vapour condenses at the same temperature when the pressure is the same.  The {@saturation|saturation} line of the "
+    body: "The vapor-compression cycle rests on one fact about every pure fluid.  A liquid boils at the temperature where its {@vapour-pressure|vapor pressure} equals the pressure above it, and "
+      + "a vapor condenses at the same temperature when the pressure is the same.  The {@saturation|saturation} line of the "
       + "working fluid therefore ties a temperature to every pressure: low pressure, low boiling temperature; high pressure, "
       + "high condensing temperature.  A machine that holds the fluid at a low pressure in one exchanger and at a high pressure "
       + "in the other makes the fluid boil colder than the place it takes heat from and condense hotter than the place it "
@@ -83,26 +83,26 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
         terms: ["throttling", "expansion valve"] },
     ],
     body: "Four devices close the loop.  The evaporator takes heat from the cold place and boils the fluid at the low "
-      + "pressure.  The compressor raises the vapour to the high pressure and, because the work it absorbs ends in the fluid, "
+      + "pressure.  The compressor raises the vapor to the high pressure and, because the work it absorbs ends in the fluid, "
       + "leaves it hotter than the condensing temperature.  The condenser gives the heat to the hot place, first cooling the hot "
-      + "vapour to its condensing temperature and then condensing it.  The expansion valve lets the liquid down to the low "
+      + "vapor to its condensing temperature and then condensing it.  The expansion valve lets the liquid down to the low "
       + "pressure: it exchanges neither work nor heat with its surroundings, so the enthalpy of the fluid is the same "
       + "before and after, and this expansion is called throttling.  The temperature falls on the way because part of the liquid "
-      + "flashes into vapour and takes its latent heat from the rest.  The fraction that flashes is the {@vapour-quality|vapour "
+      + "flashes into vapor and takes its latent heat from the rest.  The fraction that flashes is the {@vapour-quality|vapor "
       + "quality} of the stream leaving the valve, and the {@lever-rule|lever rule} on enthalpy between the saturated liquid "
-      + "and the saturated vapour of the low pressure gives it a second time: the table sets the engine's vapour fraction beside "
+      + "and the saturated vapor of the low pressure gives it a second time: the table sets the engine's vapor fraction beside "
       + "that route.  The evaporator and the condenser keep their pressure; the compressor and the valve change it.",
     formula: String.raw`h_\mathrm{valve,in} = h_\mathrm{valve,out}, \qquad x = \frac{h - h_\mathrm{L}}{h_\mathrm{V} - h_\mathrm{L}}`,
     where: [
       { sym: "h_\\mathrm{valve,in}", means: "Specific enthalpy of the liquid entering the valve (state 1).", unit: "kJ/kg" },
-      { sym: "h_\\mathrm{valve,out}", means: "Specific enthalpy of the wet vapour leaving the valve (state 2).", unit: "kJ/kg" },
-      { sym: "x", means: "Vapour fraction of the stream leaving the valve, by the lever rule.", unit: "-" },
+      { sym: "h_\\mathrm{valve,out}", means: "Specific enthalpy of the wet vapor leaving the valve (state 2).", unit: "kJ/kg" },
+      { sym: "x", means: "Vapor fraction of the stream leaving the valve, by the lever rule.", unit: "-" },
       { sym: "h", means: "Specific enthalpy of the stream leaving the valve.", unit: "kJ/kg" },
       { sym: "h_\\mathrm{L}", means: "Specific enthalpy of the saturated liquid at the low pressure.", unit: "kJ/kg" },
-      { sym: "h_\\mathrm{V}", means: "Specific enthalpy of the saturated vapour at the low pressure.", unit: "kJ/kg" },
+      { sym: "h_\\mathrm{V}", means: "Specific enthalpy of the saturated vapor at the low pressure.", unit: "kJ/kg" },
     ],
     note: "The specific enthalpy of a state is the page's division of the engine's enthalpy flow by its mass flow; the "
-      + "vapour fraction of the valve is the engine's own, and the lever rule is the page's second route to it.",
+      + "vapor fraction of the valve is the engine's own, and the lever rule is the page's second route to it.",
   },
   {
     n: 3,
@@ -161,7 +161,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "price of the move: the larger it is, the lower the bound and the lower the coefficient of any real machine, and a "
       + "small lift gives a large coefficient.  The run's coefficient is a fraction of its own bound; what is lost is "
       + "the compressor's irreversibility, which the isentropic efficiency states, the valve's throttling and the cooling "
-      + "of the hot vapour to the condensing temperature.  The table gives the bound of cooling and of heating between the "
+      + "of the hot vapor to the condensing temperature.  The table gives the bound of cooling and of heating between the "
       + "two saturation temperatures the engine printed, the fraction the run reaches and a check that the run stays below.",
     formula: String.raw`\mathrm{COP}_\mathrm{c,rev} = \frac{T_\mathrm{e}}{T_\mathrm{c} - T_\mathrm{e}}, \qquad \mathrm{COP}_\mathrm{h,rev} = \frac{T_\mathrm{c}}{T_\mathrm{c} - T_\mathrm{e}}, \qquad \Delta T_\mathrm{lift} = T_\mathrm{c} - T_\mathrm{e}`,
     where: [
@@ -182,7 +182,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "the engine's entropy ledger, each divided by the mass flow.  The evaporator is a horizontal line at the low "
       + "temperature, and the heat picked up per kilogram is the area under it, the temperature times the entropy gained.  "
       + "The compressor moves the state to the right and up: the work it absorbs raises the temperature, and its "
-      + "irreversibility adds entropy beyond the isentropic line.  The condenser first cools the hot vapour down to the "
+      + "irreversibility adds entropy beyond the isentropic line.  The condenser first cools the hot vapor down to the "
       + "condensing temperature and then condenses it along a horizontal line.  The valve moves the state right at constant "
       + "enthalpy and drops the temperature: the entropy made there is the loss the valve costs.  With {@superheat|superheat} "
       + "the evaporator line continues beyond the dome, and with {@subcooling|subcooling} the liquid leaves the condenser below "
@@ -207,11 +207,11 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       { sym: "w", means: "Compressor work per kilogram of fluid.", unit: "kJ/kg" },
       { sym: "q_\\mathrm{c}", means: "Heat delivered per kilogram of fluid in the condenser.", unit: "kJ/kg" },
       { sym: "h_1", means: "Specific enthalpy of the liquid leaving the condenser (state 1).", unit: "kJ/kg" },
-      { sym: "h_2", means: "Specific enthalpy of the wet vapour leaving the valve (state 2).", unit: "kJ/kg" },
-      { sym: "h_3", means: "Specific enthalpy of the vapour leaving the evaporator (state 3).", unit: "kJ/kg" },
-      { sym: "h_4", means: "Specific enthalpy of the vapour leaving the compressor (state 4).", unit: "kJ/kg" },
+      { sym: "h_2", means: "Specific enthalpy of the wet vapor leaving the valve (state 2).", unit: "kJ/kg" },
+      { sym: "h_3", means: "Specific enthalpy of the vapor leaving the evaporator (state 3).", unit: "kJ/kg" },
+      { sym: "h_4", means: "Specific enthalpy of the vapor leaving the compressor (state 4).", unit: "kJ/kg" },
     ],
-    note: "The valve keeps the enthalpy, so the heat per kilogram picked up equals the difference between the enthalpy of the vapour and of the liquid before the valve.",
+    note: "The valve keeps the enthalpy, so the heat per kilogram picked up equals the difference between the enthalpy of the vapor and of the liquid before the valve.",
   },
   {
     n: 8,
@@ -245,7 +245,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "temperature of the knobs, which sits at the boiling point of ammonia at atmospheric pressure to the knob's step, and at "
       + "the cooling-water return, gives that fraction as a result.  The table sets the declared fraction beside the run's.  "
       + "The run leaves out the approach in the exchangers, the pressure drops and the motor, and it ends hot: a single stage "
-      + "delivers the vapour at a temperature that real machines avoid by compressing in two stages with cooling between, "
+      + "delivers the vapor at a temperature that real machines avoid by compressing in two stages with cooling between, "
       + "and the table gives the temperature the run reached.  The record is quoted for comparison; the page changes nothing "
       + "in it.",
     formula: String.raw`\varphi = \frac{\mathrm{COP}_\mathrm{c}}{\mathrm{COP}_\mathrm{c,rev}}, \qquad \mathrm{COP}_\mathrm{c,rev} = \frac{T_\mathrm{e}}{T_\mathrm{c} - T_\mathrm{e}}`,
@@ -261,20 +261,20 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "The working fluid",
-    body: "A working fluid for a vapour-compression machine is judged on a few properties that the same engine runs make "
+    body: "A working fluid for a vapor-compression machine is judged on a few properties that the same engine runs make "
       + "visible.  At the cold end its saturation pressure should be near or above atmospheric, so that air cannot leak "
       + "into the circuit; at the hot end its pressure should stay far below the critical pressure, so that the machine "
       + "stays light and the latent heat stays large; the latent heat should be large, so that little fluid circulates; and its "
-      + "vapour at the compressor inlet should be dense, so that the compressor is small.  The last is measured by the heat "
-      + "picked up per cubic metre of suction vapour, the volumetric cooling capacity.  The table gives, for each of the "
-      + "chapter's measured runs, the evaporating temperature, the saturation pressure, the vapour density, the capacity per cubic "
-      + "metre of suction vapour and the temperature at the compressor outlet.  The live runs of this chapter use ammonia, whose record is the reference equation of the catalogue; the group "
+      + "vapor at the compressor inlet should be dense, so that the compressor is small.  The last is measured by the heat "
+      + "picked up per cubic meter of suction vapor, the volumetric cooling capacity.  The table gives, for each of the "
+      + "chapter's measured runs, the evaporating temperature, the saturation pressure, the vapor density, the capacity per cubic "
+      + "meter of suction vapor and the temperature at the compressor outlet.  The live runs of this chapter use ammonia, whose record is the reference equation of the catalogue; the group "
       + "of steps after the next one runs other fluids through the same four devices.",
     formula: String.raw`q_\mathrm{vol} = \rho_\mathrm{V}\,(h_\mathrm{V} - h_\mathrm{L})`,
     where: [
-      { sym: "q_\\mathrm{vol}", means: "Volumetric cooling capacity: heat picked up per cubic metre of suction vapour.", unit: "kJ/m3" },
-      { sym: "\\rho_\\mathrm{V}", means: "Density of the saturated vapour at the evaporating temperature.", unit: "kg/m3" },
-      { sym: "h_\\mathrm{V}", means: "Specific enthalpy of the saturated vapour at the evaporating temperature.", unit: "kJ/kg" },
+      { sym: "q_\\mathrm{vol}", means: "Volumetric cooling capacity: heat picked up per cubic meter of suction vapor.", unit: "kJ/m3" },
+      { sym: "\\rho_\\mathrm{V}", means: "Density of the saturated vapor at the evaporating temperature.", unit: "kg/m3" },
+      { sym: "h_\\mathrm{V}", means: "Specific enthalpy of the saturated vapor at the evaporating temperature.", unit: "kJ/kg" },
       { sym: "h_\\mathrm{L}", means: "Specific enthalpy of the saturated liquid at the condensing temperature, the state before the valve.", unit: "kJ/kg" },
     ],
     note: "The latent heat of the fluid is the difference of the two saturated enthalpies at one temperature; the capacity here uses the heat picked up by the cycle, which starts from the liquid at the condensing temperature.",
@@ -286,7 +286,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       { id: "refrigerant", name: "Refrigerant", terms: ["refrigerant", "working fluid of a heat pump"] },
       { id: "natural-refrigerant", name: "Natural refrigerant", terms: ["natural refrigerant", "natural alternative"] },
     ],
-    body: "A {@vapour-compression-cycle|vapour-compression} machine runs on a refrigerant, and choosing one asks three "
+    body: "A {@vapour-compression-cycle|vapor-compression} machine runs on a refrigerant, and choosing one asks three "
       + "questions: does the fluid move heat well on the declared cycle, may it be sold and used where the machine stands, and "
       + "is it safe in the place where it can leak.  The law answers the second through the molecule's effect on the climate, "
       + "and the safety standards answer the third through flammability and toxicity.  The group of steps that follows reads "
@@ -320,35 +320,35 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
   },
   {
     n: 13,
-    title: "Size: heat per cubic metre of suction vapour",
+    title: "Size: heat per cubic meter of suction vapor",
     defines: [
       { id: "volumetric-heating-capacity", name: "Volumetric heating capacity",
         terms: ["volumetric heating capacity"] },
     ],
-    body: "A compressor swallows a volume of vapour, and its size follows that volume.  The volumetric heating "
-      + "capacity is the heat delivered per cubic metre of vapour drawn at the compressor inlet: heat per kilogram times the "
-      + "density of the suction vapour.  A fluid of light molecules carries much heat per kilogram and little mass per cubic "
-      + "metre, so the two partly cancel; counted per kilomole, the fluids are far closer to each other than counted per kilogram.  "
+    body: "A compressor swallows a volume of vapor, and its size follows that volume.  The volumetric heating "
+      + "capacity is the heat delivered per cubic meter of vapor drawn at the compressor inlet: heat per kilogram times the "
+      + "density of the suction vapor.  A fluid of light molecules carries much heat per kilogram and little mass per cubic "
+      + "meter, so the two partly cancel; counted per kilomole, the fluids are far closer to each other than counted per kilogram.  "
       + "The last column gives the suction volume flow that one megawatt of heat asks, which is what the size and cost of the "
       + "compressor follow.",
     formula: String.raw`q_\mathrm{v} = q_\mathrm{h}\,\rho_\mathrm{V}, \qquad \dot V = \frac{\dot Q_\mathrm{h}}{q_\mathrm{v}}`,
     where: [
       { sym: "q_\\mathrm{v}", means: "Volumetric heating capacity.", unit: "kJ/m3" },
       { sym: "q_\\mathrm{h}", means: "Heat delivered per kilogram of fluid.", unit: "kJ/kg" },
-      { sym: "\\rho_\\mathrm{V}", means: "Density of the saturated vapour at the compressor inlet.", unit: "kg/m3" },
-      { sym: "\\dot V", means: "Volume flow of vapour at the compressor inlet.", unit: "m3/s" },
+      { sym: "\\rho_\\mathrm{V}", means: "Density of the saturated vapor at the compressor inlet.", unit: "kg/m3" },
+      { sym: "\\dot V", means: "Volume flow of vapor at the compressor inlet.", unit: "m3/s" },
       { sym: "\\dot Q_\\mathrm{h}", means: "Heat delivered per unit time.", unit: "kW" },
     ],
-    note: "The suction vapour is saturated in these runs; a superheated suction changes its density and the capacity with it.",
+    note: "The suction vapor is saturated in these runs; a superheated suction changes its density and the capacity with it.",
   },
   {
     n: 14,
     title: "The valve's toll",
-    body: "The valve drops the pressure and part of the liquid flashes.  The vapour made there has not evaporated in the cold "
+    body: "The valve drops the pressure and part of the liquid flashes.  The vapor made there has not evaporated in the cold "
       + "place, so it carries no heat, and the {@entropy|entropy} made by the throttle is work lost.  The nearer the rejection "
       + "temperature stands to the {@critical-point|critical temperature} of the fluid, the smaller the latent heat of the liquid before "
       + "the valve and the larger the flash.  The table gives the critical temperature of each record, the ratio of the rejection "
-      + "temperature to it, the vapour fraction after the valve and the {@exergy|exergy} the valve destroys, as a share of the shaft work; "
+      + "temperature to it, the vapor fraction after the valve and the {@exergy|exergy} the valve destroys, as a share of the shaft work; "
       + "the chart sets the last against the ratio.",
     formula: String.raw`\delta_\mathrm{v} = \frac{\dot E_\mathrm{d,valve}}{W}, \qquad \theta = \frac{T_\mathrm{h}}{T_\mathrm{crit}}`,
     where: [
@@ -364,13 +364,13 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
   {
     n: 15,
     title: "Hot discharges and wet isentropes",
-    body: "The shape of the saturated vapour line decides where the compressor ends.  A fluid whose isentrope from the "
-      + "saturated vapour climbs steeply above the condensing temperature leaves very hot: the oil and the materials limit it, "
+    body: "The shape of the saturated vapor line decides where the compressor ends.  A fluid whose isentrope from the "
+      + "saturated vapor climbs steeply above the condensing temperature leaves very hot: the oil and the materials limit it, "
       + "and the condenser must first cool the gas.  A fluid whose isentrope stays near the saturation line, or enters the "
       + "two-phase region, would compress wet, and such machines run with a {@superheat|superheat} at the suction.  The table sets "
       + "the isentropic outlet beside the real outlet and marks the rows whose isentropic end lies below the condensing "
       + "temperature.",
-    note: "A marked row is a reading to keep with care: the isentropic end is inside the dome and the run prices it on the vapour branch.",
+    note: "A marked row is a reading to keep with care: the isentropic end is inside the dome and the run prices it on the vapor branch.",
   },
   {
     n: 16,
@@ -424,7 +424,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     body: "Annex IV lists, by type of equipment and by rated capacity, the date from which a product with a fluorinated gas above a "
       + "threshold of potential may not be placed on the market, and Article 11 makes the prohibition the law.  Heat pumps and "
       + "air conditioners sit in points 8 and 9 (self-contained and split), chillers in point 7.  Most rows end with an exception "
-      + "for the case where safety requirements at the site of operation call for a fluorinated gas; the equipment is then labelled "
+      + "for the case where safety requirements at the site of operation call for a fluorinated gas; the equipment is then labeled "
       + "for that use, and the putting into operation after the date needs the operator's evidence of the safety requirement or of "
       + "the earlier placing on the market.  The finder takes the type of equipment, the rated capacity and a date of placing on the "
       + "market and lists the rows that name the equipment, each with its date, its state on the date of the reading, its locator, "
@@ -465,7 +465,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "Publications Office listed on the date of the reading, and the one that changed a row of Annex IV is read in full and "
       + "applied.  Three provisions of the regulation itself keep the table open: the Commission's report on the effects of the "
       + "regulation, which evaluates whether alternatives exist for the prohibitions not yet applicable, the delegated power to "
-      + "amend the potentials of the annexes, and the Commission's power to authorise an exemption for a limited time on a Member "
+      + "amend the potentials of the annexes, and the Commission's power to authorize an exemption for a limited time on a Member "
       + "State's request.  The product standard has had editions of its own.  A student who needs a date for a real machine checks "
       + "the consolidated text on the day.",
     note: "The reading is dated; an act published after that date is not in these tables.",
@@ -473,7 +473,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
   {
     n: 22,
     title: "A real heat pump: the butane splitter",
-    body: "Compressing the vapour that a column already has is the heat pump of distillation: the working fluid is the process "
+    body: "Compressing the vapor that a column already has is the heat pump of distillation: the working fluid is the process "
       + "fluid itself, the lift is the small temperature difference between the top and the bottom of the column plus an "
       + "approach, and the coefficient of performance is high because the lift is small.  The butane splitter "
       + "case runs this loop; its compressor work and the duty of its reboiler coil are two rows of its case.  The table "
@@ -499,7 +499,7 @@ export const HEATPUMP_LIMITS: readonly { id: string; title: string; body: string
     id: "one-compressor-efficiency",
     title: "One adiabatic compressor",
     body: "The compressor is adiabatic with one isentropic efficiency.  A motor loss, a machine map, a second stage with "
-      + "cooling between, an economiser, defrost and part load lie outside the case.",
+      + "cooling between, an economizer, defrost and part load lie outside the case.",
   },
   {
     id: "one-fluid",
@@ -528,8 +528,8 @@ export const HEATPUMP_LIMITS: readonly { id: string; title: string; body: string
     id: "plain-lines",
     title: "Dashed lines are the page's segments",
     body: "The paths of the compressor and of the valve on the diagrams are straight segments between two states the engine "
-      + "printed; the condenser's cooling of the hot vapour is a segment between the compressor outlet and the saturated "
-      + "vapour of the condensing temperature.  The engine computes the states and not the path between them.",
+      + "printed; the condenser's cooling of the hot vapor is a segment between the compressor outlet and the saturated "
+      + "vapor of the condensing temperature.  The engine computes the states and not the path between them.",
   },
 ];
 
@@ -575,7 +575,7 @@ export const HEATPUMP_PREDICT = {
 const HEATPUMP_BASE_QUIZ: readonly QuizQuestion[] = [
   {
     id: "hp-cop-difference",
-    q: "A vapour-compression machine moves heat between the same two temperatures.  How does its coefficient of performance of heating compare with that of cooling?",
+    q: "A vapor-compression machine moves heat between the same two temperatures.  How does its coefficient of performance of heating compare with that of cooling?",
     options: ["It is larger by exactly one", "It is smaller by exactly one", "They are equal", "It is larger by the Carnot factor"],
     correct: 0,
     feedback: "The heat delivered at the hot end is the work plus the heat picked up at the cold end.  Divide the first law by the "
@@ -649,7 +649,7 @@ export const HEATPUMP_LAW_PROBLEMS: readonly HeatPumpLawProblem[] = (() => {
     solution: () => [
       `Rows that name the machine (split, air-to-water, up to and including 12 kW) and whose date has passed on ${dateWords(when)}: ${rows.map((r) => `point ${r.locator.replace("Annex IV, point ", "")} (from ${dateWords(r.date!)})`).join(", ")}.`,
       `R-32 has a potential of ${R32.gwp100Printed}; the limit of point ${P9B.locator.replace("Annex IV, point ", "")} is ${P9B.limit!.gwp} or more, so without a safety requirement at the site the machine is not allowed on the market.`,
-      "With a safety requirement at the site the exception applies; the machine is then labelled for that use (Article 12(15)), and its putting into operation after the date needs the operator's evidence (Article 13(19)).",
+      "With a safety requirement at the site the exception applies; the machine is then labeled for that use (Article 12(15)), and its putting into operation after the date needs the operator's evidence (Article 13(19)).",
       `Reading date: ${dateWords(LAW_READ_ON)}; check the consolidated text before relying on a date.`,
     ],
     error: "Reading the exception as a general permission: it applies only where a safety requirement at the site of operation, named on the label, calls for the fluid.",
@@ -670,7 +670,7 @@ export const HEATPUMP_FLUID_QUIZ: readonly QuizQuestion[] = (() => {
     {
       id: "hp-fluid-size", q: "Three fluids deliver the same heat between the same two temperatures.  Which needs the largest swept volume of compressor?",
       options: three.map(names), correct: three.indexOf(largest),
-      feedback: "The swept volume follows the heat delivered per cubic metre of suction vapour: the smallest value of that column needs the largest compressor.  "
+      feedback: "The swept volume follows the heat delivered per cubic meter of suction vapor: the smallest value of that column needs the largest compressor.  "
         + `The suction volume for one megawatt is ${three.map((r) => `${g3f(suctionPerMW(r))} m3/s for ${r.name}`).join(", ")}.`,
       steps: [13],
     },
@@ -698,7 +698,7 @@ export const HEATPUMP_FLUID_PROBLEMS: readonly HeatPumpLawProblem[] = [
         `The smallest is ${best(rows, suctionPerMW, false).name}; the mass of fluid circulated is another quantity, ${rows.map((r) => `${g3f(100 / heatPerKg(r))} kg/s of ${r.name}`).join(", ")}.`,
       ];
     },
-    error: "Judging the compressor by the heat per kilogram: a compressor swallows volume, and the capacity per cubic metre is the number to read.",
+    error: "Judging the compressor by the heat per kilogram: a compressor swallows volume, and the capacity per cubic meter is the number to read.",
   },
   {
     n: 7, title: "Reading the order of the coefficients",

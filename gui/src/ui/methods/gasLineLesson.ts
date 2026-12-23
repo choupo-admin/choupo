@@ -105,7 +105,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
       + "relation below, implicit in the outlet pressure \\(P_2\\).  The term \\(f L/D\\) is the "
       + "friction of the wall; the term \\(2\\ln(P_1/P_2)\\) is the kinetic energy the gas gains.  "
       + "As the engine evaluates it (Pipe::solveGasLine, src/unitOperations/hydraulics/Pipe.cpp): "
-      + "\\(c\\) is the inlet pressure divided by the vapour density that the case's property "
+      + "\\(c\\) is the inlet pressure divided by the vapor density that the case's property "
       + "package returns at the inlet, so the {@compressibility-factor|compressibility factor} \\(Z\\) is that of the package's "
       + "{@equation-of-state|equation of state} at the inlet and is held there; the loss coefficients of the fittings "
       + "\\(\\sum K\\) are added to \\(f L/D\\) inside the bracket; the equation is solved for "
@@ -278,7 +278,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Validity of the engine's gas line",
-    body: "The pipe unit takes the isothermal gas line whenever its inlet is all vapour.  It checks "
+    body: "The pipe unit takes the isothermal gas line whenever its inlet is all vapor.  It checks "
       + "its own assumptions before and after the solution and reports each failure by name; the "
       + "table lists what the model leaves out and what the unit does about it, with the fragment "
       + "of the source that does it.",
@@ -354,7 +354,7 @@ export const GAS_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "The mass flux is the same at every section of a pipe of constant area, and the "
       + "friction factor too, because Re = G D / mu is constant; the density falls with the "
-      + "pressure, so the velocity u = G / rho rises and the friction per metre with it.",
+      + "pressure, so the velocity u = G / rho rises and the friction per meter with it.",
   },
   {
     id: "what-the-log-is", steps: [1, 3],

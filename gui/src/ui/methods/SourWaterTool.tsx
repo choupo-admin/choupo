@@ -266,7 +266,7 @@ export function SourWaterTool(): JSX.Element {
   const exampleK = (
     <Example n={3} title="Effective distribution ratios of the apparent components on each stage">
       <OriginMark of="engine" run={live} set={["reflux ratio"]} note="the apparent mole fractions x_i and y_i of the tower's profile" />
-      <OriginMark of="page" arithmetic="K_i = y_i/x_i, with the apparent liquid and vapour mole fractions of the profile" />
+      <OriginMark of="page" arithmetic="K_i = y_i/x_i, with the apparent liquid and vapor mole fractions of the profile" />
       {prof ? (
         <Table.ScrollContainer minWidth={420}>
           <Table withTableBorder withColumnBorders fz="xs" data-example-keff="">
@@ -288,9 +288,9 @@ export function SourWaterTool(): JSX.Element {
         </Table.ScrollContainer>
       ) : WAIT}
       <Text size="sm">
-        Each ratio is the apparent vapour mole fraction over the apparent liquid mole fraction of the stage,
+        Each ratio is the apparent vapor mole fraction over the apparent liquid mole fraction of the stage,
         so that it contains the effect of the speciation of the liquid.  The ratio of H2S is zero on every
-        stage that holds sulfide (the top stage is free of it), the vapour carrying no hydrogen sulfide under the volatile list of the case.
+        stage that holds sulfide (the top stage is free of it), the vapor carrying no hydrogen sulfide under the volatile list of the case.
       </Text>
     </Example>
   );

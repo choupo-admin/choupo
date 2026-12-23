@@ -593,7 +593,7 @@ export const MOVES: { readonly [P in SyngasPart]: readonly SyngasMove[] } = {
       quotes: [q(0, "H2_CO", 2.48), q(0, "M", 1.5)] },
     { ...RWGS, id: "rwgs-cool", label: "at 800 K",
       edits: [{ file: FS, unit: "reformer", from: "operation   { T 1100 K; }", to: "operation   { T 800 K; }" }],
-      expect: "At 800 K the shift's constant is 4.19, it favours CO2 more, and only 0.5278 "
+      expect: "At 800 K the shift's constant is 4.19, it favors CO2 more, and only 0.5278 "
         + "kmol/h of CO is made: H2/CO 4.68, module still 2.000.",
       quotes: [q(0, "Kp_wgs", 4.19), q(0, "CO_kmol_h", 0.5278), q(0, "H2_CO", 4.68), q(0, "M", 2)] },
   ],

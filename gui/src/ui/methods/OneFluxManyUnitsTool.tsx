@@ -527,7 +527,7 @@ function ReactionPanel(): JSX.Element {
           )}
           <Text size="xs" c="dimmed">
             With the ratio near 100 %, B is in excess at the interface and the pseudo-first-order formula is adequate;
-            well below it, E approaches E_i, the limit set by the diffusion of B towards A.
+            well below it, E approaches E_i, the limit set by the diffusion of B toward A.
           </Text>
         </>
       )}

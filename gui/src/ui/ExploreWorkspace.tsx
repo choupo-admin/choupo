@@ -731,7 +731,7 @@ export function ExploreWorkspace() {
           //  A case-local record of the same name stays as the case wrote it.
           ...(`constant/components/${c}.dat` in localComponentFiles ? {} : {
             [`constant/components/${c}.dat`]:
-              `name ${c};\noverlayOf ${c};\nvariationReason "Explorer P-T diagram: vapour pressure from Ambrose-Walton corresponding states";\nvaporPressure { model AmbroseWalton; }\n`,
+              `name ${c};\noverlayOf ${c};\nvariationReason "Explorer P-T diagram: vapor pressure from Ambrose-Walton corresponding states";\nvaporPressure { model AmbroseWalton; }\n`,
           }),
         },
       };
@@ -1312,7 +1312,7 @@ export function ExploreWorkspace() {
     return split > 0
       ? `${activity} predicts a liquid-liquid split over ${split} of ${total} compositions — `
         + `the FLAT segment is the heteroazeotrope (the three-phase L-L-V line: constant boiling T `
-        + `and a fixed vapour, the same across the gap). Open “Binary LLE (g_mix + tangent)” to read `
+        + `and a fixed vapor, the same across the gap). Open “Binary LLE (g_mix + tangent)” to read `
         + `the two coexisting liquid compositions.`
       : null;
   })();
@@ -1360,9 +1360,9 @@ export function ExploreWorkspace() {
   // a plain-words subtitle of what is being computed (T6)
   const axisLabel = axisVar === "T" ? "T" : "P";
   const subtitle = plotType === "gibbsmap"
-    ? `Equilibrium map — iso-lines of ${gmMetricShown ?? "product"} mole fraction over T × log-P by Gibbs-energy minimisation (the ATOMS fed, redistributed to minimum G at each cell). Labelled industrial window + a user-declared kinetic band; unconverged cells marked, never interpolated. Click any cell for its full composition + the gibbsReactor dict.${gmDeltaT !== 0 ? ` ΔT approach = ${gmDeltaT} K: reaction equilibrium at T+ΔT, physical state at T (empirical; ghost ΔT=0 contours underneath).` : ""}`
+    ? `Equilibrium map — iso-lines of ${gmMetricShown ?? "product"} mole fraction over T × log-P by Gibbs-energy minimization (the ATOMS fed, redistributed to minimum G at each cell). Labeled industrial window + a user-declared kinetic band; unconverged cells marked, never interpolated. Click any cell for its full composition + the gibbsReactor dict.${gmDeltaT !== 0 ? ` ΔT approach = ${gmDeltaT} K: reaction equilibrium at T+ΔT, physical state at T (empirical; ghost ΔT=0 contours underneath).` : ""}`
     : plotType === "phase"
-    ? `Pure-compound P–T phase diagram — liquid–vapour saturation curve to the critical point (AmbroseWalton corresponding states; marks Tc, Pc, normal b.p.). Solid region omitted — needs triple-point / ΔHfus data.`
+    ? `Pure-compound P–T phase diagram — liquid–vapor saturation curve to the critical point (AmbroseWalton corresponding states; marks Tc, Pc, normal b.p.). Solid region omitted — needs triple-point / ΔHfus data.`
     : plotType === "scaling"
     ? `Membrane-scaling audit — SI = log₁₀(IAP/K) per mineral vs water recovery; concentrate totals = feed/(1−r) (pure water removal), ${
         scalingPHMode === "solve"
@@ -1428,7 +1428,7 @@ export function ExploreWorkspace() {
       + `${familyById(bjFamily).note}.`
     : plotType === "steam"
     ? steamMode === "saturation"
-      ? `Saturated-steam table — IAPWS-IF97 (R7-97(2012)), the industrial water formulation; regions 1/2 evaluated ON the region-4 saturation line up to 350 °C, region 3's liquid and vapour branches above it (valid 0.01 °C to the critical point, 373.946 °C). Mass-basis SI columns; pick the property family above.`
+      ? `Saturated-steam table — IAPWS-IF97 (R7-97(2012)), the industrial water formulation; regions 1/2 evaluated ON the region-4 saturation line up to 350 °C, region 3's liquid and vapor branches above it (valid 0.01 °C to the critical point, 373.946 °C). Mass-basis SI columns; pick the property family above.`
       : `Steam isobar at ${paToDisplay(steamP, Pu)} ${pressureLabel(Pu)} — IAPWS-IF97 (R7-97(2012)), the industrial water formulation; h, s, v, cp vs T (mass-basis SI). A subcritical isobar jumps at the Tsat crossing — the engine announces it.`
     : plotType === "binaryLle"
     // WHAT THE PICTURE CLAIMS, and what is simply not in it.  This branch was
@@ -1447,11 +1447,11 @@ export function ExploreWorkspace() {
     // physics in TypeScript), and it would disagree with the chord it appears
     // to check.  Closing the gap is an engine slice — see
     // docs/design/edutools-curriculum-survey.md.
-    ? `Binary liquid-liquid at ${kToDisplay(fixedT, Tu).toFixed(1)} ${temperatureLabel(Tu)}, ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)} — the molar Gibbs energy of mixing g_mix(x) of ${selected[0] ?? "A"}/${selected[1] ?? "B"}; activity from UNIFAC (group contribution, no fitted pairs). The two markers are the compositions the engine's LL flash (Gibbs minimisation) returned, each with its phase fraction β; the dashed line is the chord through them — the common tangent that equal chemical potentials in both liquids require, drawn from the flash result rather than fitted to the curve. A feed between them splits, and its Gibbs energy is read ON the chord: where the chord runs below the curve, two liquids beat one. The spinodal (d²g/dx² = 0) and the metastable band between it and the binodal are NOT DRAWN: the engine publishes the curve and the two coexisting compositions, and no curvature — so there is nothing here to draw them from. No markers ⇒ the LL flash found no split at this T and P.`
+    ? `Binary liquid-liquid at ${kToDisplay(fixedT, Tu).toFixed(1)} ${temperatureLabel(Tu)}, ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)} — the molar Gibbs energy of mixing g_mix(x) of ${selected[0] ?? "A"}/${selected[1] ?? "B"}; activity from UNIFAC (group contribution, no fitted pairs). The two markers are the compositions the engine's LL flash (Gibbs minimization) returned, each with its phase fraction β; the dashed line is the chord through them — the common tangent that equal chemical potentials in both liquids require, drawn from the flash result rather than fitted to the curve. A feed between them splits, and its Gibbs energy is read ON the chord: where the chord runs below the curve, two liquids beat one. The spinodal (d²g/dx² = 0) and the metastable band between it and the binodal are NOT DRAWN: the engine publishes the curve and the two coexisting compositions, and no curvature — so there is nothing here to draw them from. No markers ⇒ the LL flash found no split at this T and P.`
     : plotType === "ternaryLle"
     ? `Ternary solubility (LLE) at ${kToDisplay(fixedT, Tu).toFixed(1)} ${temperatureLabel(Tu)}, ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)} — miscibility regions + tie-lines; activity from UNIFAC (group contribution, no fitted pairs)`
     : isTernary
-    ? `Ternary boiling-temperature SURFACE at P = ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)} — colour = T_bubble at each composition (a continuous surface, not contours or phase regions)`
+    ? `Ternary boiling-temperature SURFACE at P = ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)} — color = T_bubble at each composition (a continuous surface, not contours or phase regions)`
     : isVle
       ? plotType === "txy"
         ? `Binary VLE — liquid composition swept 0→1 at ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)}`
@@ -1459,7 +1459,7 @@ export function ExploreWorkspace() {
         //  liquid-liquid probe is a fixed-P construction, so the P-x-y
         //  assumes ONE liquid and says so (pxyNote below).
         : plotType === "pxy"
-        ? `Binary VLE at fixed T = ${kToDisplay(fixedT, Tu).toFixed(1)} ${temperatureLabel(Tu)} — the bubble PRESSURE of each liquid composition (upper curve) and the incipient vapour at it (lower curve); liquid above, vapour below. One liquid is assumed: no liquid-liquid probe at fixed T.`
+        ? `Binary VLE at fixed T = ${kToDisplay(fixedT, Tu).toFixed(1)} ${temperatureLabel(Tu)} — the bubble PRESSURE of each liquid composition (upper curve) and the incipient vapor at it (lower curve); liquid above, vapor below. One liquid is assumed: no liquid-liquid probe at fixed T.`
         //  WHAT THE PICTURE CLAIMS, and what is deliberately NOT on it.  This
         //  is the equilibrium SURFACE — the engine's y*(x) against the y = x
         //  reference, on equal axes so the diagonal is drawn at 45 degrees and
@@ -1467,7 +1467,7 @@ export function ExploreWorkspace() {
         //  operating line, no lever: a construction ON this curve answers a
         //  DESIGN question and belongs in EduTools (gui-credo §9).
         : plotType === "yx"
-        ? `Equilibrium curve y*(x) at ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)} — the vapour in equilibrium with each liquid composition, against the y = x reference; the vertical gap IS the enrichment, and a crossing is an azeotrope. Equal axis scale, so the diagonal is 45°.`
+        ? `Equilibrium curve y*(x) at ${paToDisplay(fixedP, Pu)} ${pressureLabel(Pu)} — the vapor in equilibrium with each liquid composition, against the y = x reference; the vertical gap IS the enrichment, and a crossing is an azeotrope. Equal axis scale, so the diagonal is 45°.`
         : `Activity coefficients γ(x) — composition swept 0→1`
       : isTransportProp(property)
         ? `${TRANSPORT_LABEL[property] ?? property} — transport correlation${tModel ? ` (${tModel})` : ""}, computed from (T, x) only — independent of the equation of state · ${selected.length >= 2 ? `mixture xᵢ = 1/${selected.length}` : "pure"} vs ${axisLabel}`
@@ -2052,7 +2052,7 @@ export function ExploreWorkspace() {
           )}
           {showEos && (
             <ToolMenu label="EoS" value={eos}
-              tip="vapour equation of state: idealGas ⇒ Z = 1; SRK/PR are cubic real-gas models">
+              tip="vapor equation of state: idealGas ⇒ Z = 1; SRK/PR are cubic real-gas models">
               <Select size="xs" label="EoS" value={eos}
                 data={EOS_MODELS.map((m) => {
                   const v = eosVerdict(m, selected, applyCtx);
@@ -2459,7 +2459,7 @@ export function ExploreWorkspace() {
                   Equilibrium finds the composition of minimum Gibbs energy given the
                   atoms fed; no reaction is written.  Fed atoms (mol): <b>{balStr || "—"}</b>.
                   Each map cell holds those totals fixed and solves for the composition
-                  that minimises G at that (T, P); click any cell for its full answer.
+                  that minimizes G at that (T, P); click any cell for its full answer.
                 </Text>
                 {unparsed.length > 0 && (
                   <Text size="xs" c="orange" mt={4}>
@@ -2495,12 +2495,12 @@ export function ExploreWorkspace() {
               hydrogen-bonding one of the same cohesive energy.  The engine READS it from a
               `hansen {"{"} dD; dP; dH; {"}"}` block on the component record and draws the Teas
               coordinates with a sum-rule check, but no record in the shipped catalogue carries the
-              block yet: the split is unavailable for want of licence-clean data, not of code, and
+              block yet: the split is unavailable for want of license-clean data, not of code, and
               none is invented.
             </Text>);
           if (skipped.length > 0) notes.push(
             <Text key="skip" size="xs" c="dimmed">
-              No vapour pressure in the record, so no curve was asked for: {skipped.join(", ")}
+              No vapor pressure in the record, so no curve was asked for: {skipped.join(", ")}
             </Text>);
           if (iEnds) notes.push(
             <Text key="i" size="xs" c="dimmed">

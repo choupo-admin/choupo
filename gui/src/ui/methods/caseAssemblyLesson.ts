@@ -64,7 +64,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     note: "The empty flash01_benzene_toluene.cho beside the folders is the GUI's handle on the "
       + "folder, and README.md describes the case; the engine opens neither.  Two optional "
       + "dictionaries appear only when a case uses them: system/postDict (sizing and costing after "
-      + "the solve) and system/outerDict (a sweep or an optimisation wrapped around it).  flash01 "
+      + "the solve) and system/outerDict (a sweep or an optimization wrapped around it).  flash01 "
       + "declares neither, and the run header says so.  The figure shows each file as written, the "
       + "function of the engine that reads it and the moment it is read.",
   },
@@ -146,7 +146,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "By Duhem's theorem, a closed system whose masses of every component are given is "
           + "fixed by two independent variables.  For a stream, the component flows play the part "
-          + "of the masses, and T and P are the two variables; the vapour fraction then follows "
+          + "of the masses, and T and P are the two variables; the vapor fraction then follows "
           + "from them." },
       { step: "flash01's feed carries two components.",
         eq: String.raw`N_c = 2 \;\Rightarrow\; n_\mathrm{spec} = 4` },

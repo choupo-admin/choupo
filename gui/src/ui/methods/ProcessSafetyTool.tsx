@@ -401,7 +401,7 @@ function useCoolingFailure(
     <Stack gap="xs" data-card="process-safety-figure">
       {computed && <OriginMark of={["engine", "page", "assumption"]} note="the trajectories and the bubble points are the engine's runs in this browser; the adiabatic estimate and the class comparison are this chapter's arithmetic on them; T_D24 and the scenario are assumed inputs" />}
       <Text size="xs" c="dimmed" mt={4}>
-        Inputs: the failure instant of each reactor, the behaviour of the
+        Inputs: the failure instant of each reactor, the behavior of the
         feed at the failure, the source of the technical limit and the
         assumed T_D24.  The engine re-runs each failure and each bubble
         point; the curves are the methodology&apos;s estimate drawn from the

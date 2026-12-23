@@ -71,7 +71,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "\\(n = n_0 + \\nu^{\\top}\\xi\\); the engine imposes this as the conservation laws that the declared "
       + "set leaves intact, and drives each declared reaction to its own {@equilibrium-constant|equilibrium constant} through the "
       + "{@residual|residual} \\(\\ln Q_j - \\ln K_j\\) (EquilibriumReactor.cpp).  Every \\(K_j\\) comes from the same "
-      + "formation data the Gibbs reactor minimises over (pureSolidPhase::reactionEquilibrium, which is "
+      + "formation data the Gibbs reactor minimizes over (pureSolidPhase::reactionEquilibrium, which is "
       + "Reaction::equilibrium itself for a reaction with no pure solid).  The engine evaluates \\(K_j\\) on "
       + "the ideal-gas rung and forms \\(Q_j\\) from mole fractions and the pressure ratio \\(P/P^\\circ\\); "
       + "with the declared {@fugacity|fugacity} model idealGas the textbook relation and the engine's coincide.  The "
@@ -105,8 +105,8 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
         + "species' formation data on the ideal-gas rung" },
     ],
     note: "The species list and the reaction list are statements about kinetics at two resolutions.  A "
-      + "species left off the Gibbs list cannot form however favourable its formation is.  A reaction left "
-      + "off the equilibrium reactor's list cannot run however favourable it is, even when every species it "
+      + "species left off the Gibbs list cannot form however favorable its formation is.  A reaction left "
+      + "off the equilibrium reactor's list cannot run however favorable it is, even when every species it "
       + "involves is present: the second statement can retain methane in the problem and close the pathway "
       + "that produces it.",
   },
@@ -152,7 +152,7 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
       { sym: "\\xi_\\mathrm{methanation}", means: "the extent of the methanation reaction, fixed at zero by "
         + "leaving the reaction off the list", unit: "mol/s" },
     ],
-    note: "The division of labour is fixed: experience decides which pathways exist and thermodynamics "
+    note: "The division of labor is fixed: experience decides which pathways exist and thermodynamics "
       + "decides where each of them stops.  Equilibrium arithmetic cannot show that a catalyst is "
       + "selective, and plant experience cannot show where a reaction's equilibrium lies.",
   },

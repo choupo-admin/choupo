@@ -43,7 +43,7 @@ export type { LessonStep, SymbolGloss };
 /** The chapter's opening paragraph: its summary. */
 export const MCCABE_OPENING = "The McCabe-Thiele method gives the number of equilibrium stages "
   + "of a column that separates a binary mixture, as a construction in the plane of the liquid "
-  + "mole fraction \\(x\\) and the vapour mole fraction \\(y\\) of the more volatile component.  "
+  + "mole fraction \\(x\\) and the vapor mole fraction \\(y\\) of the more volatile component.  "
   + "Three elements enter it: the equilibrium curve \\(y^*(x)\\) at the column pressure; two "
   + "straight operating lines, the material balances above and below the feed, straight because "
   + "the molar flows are taken as constant in each section (constant molar overflow); and the "
@@ -79,24 +79,24 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Equilibrium curve",
     body: "\\(x\\) is the mole fraction of the more volatile component in the liquid and "
-      + "\\(y\\) its mole fraction in the vapour.  The equilibrium curve \\(y^*(x)\\) at a fixed "
-      + "pressure \\(P\\) is the composition of the vapour in equilibrium with a liquid of "
+      + "\\(y\\) its mole fraction in the vapor.  The equilibrium curve \\(y^*(x)\\) at a fixed "
+      + "pressure \\(P\\) is the composition of the vapor in equilibrium with a liquid of "
       + "composition \\(x\\) at its {@bubble-point|bubble point}; the temperature varies along the curve, from "
       + "the boiling point of the less volatile component at \\(x = 0\\) to that of the more "
       + "volatile at \\(x = 1\\).  The curve is computed by the engine: one choupoProps run "
       + "sweeps \\(x\\) from 0 to 1 in the set number of points and solves a bubble point at "
       + "each (property y_eq, BubblePoint::compute called from "
-      + "src/propertyOps/PropertyEvaluator.cpp), with the activity model and the vapour "
+      + "src/propertyOps/PropertyEvaluator.cpp), with the activity model and the vapor "
       + "{@equation-of-state|equation of state} of the controls.  Across a liquid-liquid gap the engine returns the "
-      + "one vapour composition of the heteroazeotrope.  The construction reads the curve by "
+      + "one vapor composition of the heteroazeotrope.  The construction reads the curve by "
       + "linear interpolation between the engine's points (yStar and its inverse xForY in "
       + "gui/src/case/mccabeThiele.ts), so the number of points is the resolution of every "
       + "result below.",
     formula: String.raw`\alpha = \frac{y^*/(1-y^*)}{x/(1-x)} \qquad\qquad y^* = \frac{\alpha\,x}{1+(\alpha-1)\,x} \quad \text{(constant } \alpha \text{ only)}`,
     where: [
       { sym: "x", means: "mole fraction of the more volatile component in the liquid" },
-      { sym: "y", means: "mole fraction of the same component in the vapour" },
-      { sym: "y^*", means: "vapour mole fraction in equilibrium with a liquid of composition x "
+      { sym: "y", means: "mole fraction of the same component in the vapor" },
+      { sym: "y^*", means: "vapor mole fraction in equilibrium with a liquid of composition x "
         + "at its bubble point at the pressure of the diagram" },
       { sym: "\\alpha", means: "{@relative-volatility|relative volatility}, the ratio of the {@k-value|K-values} (y/x) of the "
         + "more volatile and the less volatile component" },
@@ -111,13 +111,13 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
     title: "Constant molar overflow",
     body: "A column receives a feed \\(F\\) and delivers a distillate \\(D\\) at the top and a "
       + "bottoms \\(B\\) at the bottom.  The condenser returns part of the overhead as the "
-      + "reflux \\(L\\); the reboiler returns part of the bottom liquid as vapour.  Constant "
-      + "molar overflow is the assumption that the molar flows of liquid and of vapour are the "
+      + "reflux \\(L\\); the reboiler returns part of the bottom liquid as vapor.  Constant "
+      + "molar overflow is the assumption that the molar flows of liquid and of vapor are the "
       + "same on every stage of a section: \\(L\\) and \\(V\\) above the feed, \\(\\bar L\\) and "
       + "\\(\\bar V\\) below it.  It follows from the energy balance of a stage when the two "
       + "components have equal molar latent heats, the sensible-heat changes and the heat of "
       + "mixing are negligible beside the {@latent-heat|latent heat}, and the column is adiabatic: each mole of "
-      + "vapour condensed on a stage then vaporises one mole of liquid.  With it the energy "
+      + "vapor condensed on a stage then vaporizes one mole of liquid.  With it the energy "
       + "balances leave the calculation and each section is described by one material balance, "
       + "a straight line in the \\(x\\)-\\(y\\) plane.",
     note: "The engine's column (unit distillationColumn, "
@@ -131,7 +131,7 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Rectifying and stripping operating lines",
     body: "An {@operating-line|operating line} relates the compositions of the two streams that pass each other "
-      + "between adjacent stages: the liquid leaving stage \\(n\\) and the vapour rising to it "
+      + "between adjacent stages: the liquid leaving stage \\(n\\) and the vapor rising to it "
       + "from stage \\(n+1\\), stages counted from the top.  The section above the feed is the "
       + "rectifying section and the section below it the stripping section; the feed changes "
       + "both internal flows, so each section has its own line.  The reflux ratio "
@@ -173,17 +173,17 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { sym: "x_B", means: "mole fraction of the more volatile component in the bottoms" },
       { sym: "B", means: "molar flow of bottoms", unit: "mol/s" },
       { sym: "L", means: "liquid molar flow in the rectifying section", unit: "mol/s" },
-      { sym: "V", means: "vapour molar flow in the rectifying section", unit: "mol/s" },
+      { sym: "V", means: "vapor molar flow in the rectifying section", unit: "mol/s" },
       { sym: "F", means: "molar flow of feed", unit: "mol/s" },
       { sym: "D", means: "molar flow of distillate", unit: "mol/s" },
       { sym: "x_n", means: "liquid leaving stage n of the rectifying section, stages counted "
         + "from the top" },
-      { sym: "y_{n+1}", means: "vapour rising to stage n from the stage below it; the "
+      { sym: "y_{n+1}", means: "vapor rising to stage n from the stage below it; the "
         + "operating line relates this pair of passing streams" },
       { sym: "x_m", means: "liquid leaving stage m of the stripping section" },
-      { sym: "y_{m+1}", means: "vapour rising to stage m from the stage below it" },
+      { sym: "y_{m+1}", means: "vapor rising to stage m from the stage below it" },
       { sym: "\\bar L,\\ \\bar V",
-        means: "liquid and vapour molar flows in the stripping section; the bar marks the "
+        means: "liquid and vapor molar flows in the stripping section; the bar marks the "
         + "section, and the feed makes both differ from L and V" },
     ],
     note: "Validity: constant molar overflow in each section; one feed, two products, no side "
@@ -194,14 +194,14 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
     n: 4,
     title: "q-line and feed condition",
     body: "The thermal condition of the feed is the number \\(q\\): the heat required to bring "
-      + "one mole of feed to {@saturation|saturated vapour}, divided by the molar heat of vaporisation.  A "
-      + "saturated liquid has \\(q = 1\\), a saturated vapour \\(q = 0\\), a partly vaporised "
+      + "one mole of feed to {@saturation|saturated vapor}, divided by the molar heat of vaporization.  A "
+      + "saturated liquid has \\(q = 1\\), a saturated vapor \\(q = 0\\), a partly vaporized "
       + "feed a value between the two equal to its liquid fraction, a {@subcooling|subcooled} liquid "
-      + "\\(q > 1\\) and a {@superheat|superheated} vapour \\(q < 0\\).  The feed adds \\(qF\\) to the liquid "
-      + "flow and \\((1-q)F\\) to the vapour flow; a subcooled feed also condenses vapour on "
+      + "\\(q > 1\\) and a {@superheat|superheated} vapor \\(q < 0\\).  The feed adds \\(qF\\) to the liquid "
+      + "flow and \\((1-q)F\\) to the vapor flow; a subcooled feed also condenses vapor on "
       + "the feed stage and a superheated one evaporates liquid there.  The two operating lines "
       + "intersect on the q-line, which passes through \\((z_F, z_F)\\) with slope "
-      + "\\(q/(q-1)\\): vertical for a saturated liquid, horizontal for a saturated vapour.  In "
+      + "\\(q/(q-1)\\): vertical for a saturated liquid, horizontal for a saturated vapor.  In "
       + "the diagram \\(q\\) is a set value and the vertical case is handled apart (qLine in "
       + "gui/src/case/mccabeThiele.ts).",
     derivation: [
@@ -216,7 +216,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { step: "The engine's column computes q of a single-phase feed from enthalpies "
           + "(cmoFeedQuality in src/unitOperations/distillation/DistillationColumn.cpp): "
           + "the feed's enthalpy at its own pressure, and the enthalpies of the feed "
-          + "composition as saturated liquid at its bubble point and as saturated vapour at "
+          + "composition as saturated liquid at its bubble point and as saturated vapor at "
           + "its {@dew-point|dew point}, both at the column pressure.  A two-phase feed keeps its liquid "
           + "fraction.",
         eq: String.raw`q = \frac{h_{V,\mathrm{sat}} - h_F}{h_{V,\mathrm{sat}} - h_{L,\mathrm{sat}}}`},
@@ -232,11 +232,11 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { sym: "h_{L,\\mathrm{sat}}", means: "molar enthalpy of the feed composition as "
         + "saturated liquid at its bubble point at the column pressure", unit: "J/mol" },
       { sym: "h_{V,\\mathrm{sat}}", means: "molar enthalpy of the feed composition as "
-        + "saturated vapour at its dew point at the column pressure", unit: "J/mol" },
+        + "saturated vapor at its dew point at the column pressure", unit: "J/mol" },
     ],
     note: "The textbook definition divides by one latent heat.  For a mixture the bubble and "
       + "the dew temperature differ, and the engine's denominator is the enthalpy difference "
-      + "between the saturated vapour at the dew point and the saturated liquid at the bubble "
+      + "between the saturated vapor at the dew point and the saturated liquid at the bubble "
       + "point; the two definitions coincide for a pure component.  The feed condition is a "
       + "design variable: it moves the intersection of the operating lines and with it the "
       + "minimum reflux and the stage count (Example 3).",
@@ -244,13 +244,13 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
   {
     n: 5,
     title: "Stepping off stages",
-    body: "An {@equilibrium-stage|equilibrium stage} is a flash: the vapour and the liquid that leave it are in "
+    body: "An {@equilibrium-stage|equilibrium stage} is a flash: the vapor and the liquid that leave it are in "
       + "equilibrium, so the pair \\((x_n, y_n)\\) is a point of the equilibrium curve.  The "
       + "streams that pass between stages, \\((x_n, y_{n+1})\\), are a point of the operating "
       + "line.  The construction alternates the two relations.  As the diagram evaluates it "
       + "(buildMccabe in gui/src/case/mccabeThiele.ts): the walk starts on the diagonal at "
       + "\\((x_D, x_D)\\); a horizontal move to the curve gives \\(x_n\\) as the liquid "
-      + "whose equilibrium vapour is \\(y_n\\); a vertical move to the operating line gives "
+      + "whose equilibrium vapor is \\(y_n\\); a vertical move to the operating line gives "
       + "\\(y_{n+1}\\); the rectifying line is used while \\(x_n\\) is above the abscissa of "
       + "the intersection of the two lines and the stripping line below it; the walk stops at the first "
       + "\\(x_n \\le x_B\\).  The number of horizontal moves is the number of equilibrium "
@@ -258,7 +258,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "fractional count, in which the last step counts for the fraction of its length that "
       + "reaches \\(x_B\\), and \\(N\\) is that count rounded up.",
     note: "Which steps are equipment: with a {@total-condenser|total condenser} the distillate and the reflux "
-      + "have the composition of the overhead vapour and the condenser is outside the count; "
+      + "have the composition of the overhead vapor and the condenser is outside the count; "
       + "the last step is the partial reboiler, so the trays number \\(N - 1\\).  With a "
       + "{@partial-condenser|partial condenser} the first step is the condenser and the trays number \\(N - 2\\); "
       + "the staircase is the same.  The engine's column counts in the same way: its nStages "
@@ -267,7 +267,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "infinite.",
     where: [
       { sym: "N", means: "number of equilibrium (ideal) stages, the partial reboiler included" },
-      { sym: "y_n", means: "vapour leaving stage n, in equilibrium with the liquid x_n" },
+      { sym: "y_n", means: "vapor leaving stage n, in equilibrium with the liquid x_n" },
     ],
   },
   {
@@ -313,7 +313,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
   {
     n: 8,
     title: "Minimum reflux and the pinch",
-    body: "As \\(R\\) is reduced the rectifying line rotates about \\((x_D, x_D)\\) towards the "
+    body: "As \\(R\\) is reduced the rectifying line rotates about \\((x_D, x_D)\\) toward the "
       + "equilibrium curve.  At the minimum reflux ratio \\(R_\\mathrm{min}\\) an operating "
       + "line touches the curve at a point called the {@composition-pinch|pinch}: the steps shorten without limit "
       + "as they approach it and the number of stages is infinite.  On a curve with no "
@@ -327,7 +327,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { sym: "R_\\mathrm{min}", means: "the smallest reflux ratio that makes the separation, "
         + "with an infinite number of stages" },
       { sym: "x_p", means: "liquid mole fraction at the pinch" },
-      { sym: "y_p", means: "vapour mole fraction at the pinch, on the equilibrium curve" },
+      { sym: "y_p", means: "vapor mole fraction at the pinch, on the equilibrium curve" },
     ],
     note: "As the diagram evaluates it (minimumReflux in gui/src/case/mccabeThiele.ts): the "
       + "intersection of the q-line with the curve is found by the change of sign of their "
@@ -343,7 +343,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
     title: "Reflux ratio as a multiple of the minimum",
     body: "Between the two limits the number of stages falls steeply as \\(R\\) leaves "
       + "\\(R_\\mathrm{min}\\) and approaches \\(N_\\mathrm{min}\\) slowly at large \\(R\\).  "
-      + "The vapour flow of the rectifying section is \\(V = (R+1)\\,D\\), so the condenser "
+      + "The vapor flow of the rectifying section is \\(V = (R+1)\\,D\\), so the condenser "
       + "duty, the reboiler duty and the column cross-section grow with \\(R + 1\\) while the "
       + "height falls with \\(N\\).  The reflux ratio is therefore specified as a multiple of "
       + "the minimum, and the range usually quoted for design is 1.1 to 1.5 times "
@@ -354,18 +354,18 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "gui/src/case/mccabeThiele.ts).",
     formula: String.raw`V = (R+1)\,D \qquad\qquad \frac{V}{V_\mathrm{min}} = \frac{R+1}{R_\mathrm{min}+1}`,
     where: [
-      { sym: "V_\\mathrm{min}", means: "vapour flow of the rectifying section at the minimum "
+      { sym: "V_\\mathrm{min}", means: "vapor flow of the rectifying section at the minimum "
         + "reflux ratio", unit: "mol/s" },
     ],
     note: "The range is a convention of design practice and the optimum itself is an economic "
-      + "calculation outside this construction.  Example 7 tabulates \\(N\\) and the vapour "
+      + "calculation outside this construction.  Example 7 tabulates \\(N\\) and the vapor "
       + "flow against the multiple on the engine's curve.",
   },
   {
     n: 10,
     title: "Murphree tray efficiency",
-    body: "A real tray delivers a vapour short of equilibrium with the liquid leaving it.  The "
-      + "Murphree vapour efficiency \\(E_{MV}\\) is the change of vapour composition across "
+    body: "A real tray delivers a vapor short of equilibrium with the liquid leaving it.  The "
+      + "Murphree vapor efficiency \\(E_{MV}\\) is the change of vapor composition across "
       + "the tray divided by the change an equilibrium stage would give.  In the construction "
       + "it replaces the equilibrium curve by a pseudo-equilibrium curve drawn between the "
       + "operating line and the curve, at the fraction \\(E_{MV}\\) of the vertical distance; "
@@ -375,7 +375,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "curve; \\(R_\\mathrm{min}\\) and \\(N_\\mathrm{min}\\) stay on the true curve.",
     formula: String.raw`E_{MV} = \frac{y_n - y_{n+1}}{y^*(x_n) - y_{n+1}} \qquad\qquad y_\mathrm{eff}(x) = y_\mathrm{op}(x) + E_{MV}\,\bigl[y^*(x) - y_\mathrm{op}(x)\bigr]`,
     where: [
-      { sym: "E_{MV}", means: "Murphree vapour efficiency of a tray, between 0 and 1; 1 is an "
+      { sym: "E_{MV}", means: "Murphree vapor efficiency of a tray, between 0 and 1; 1 is an "
         + "equilibrium stage" },
       { sym: "y_\\mathrm{eff}", means: "the pseudo-equilibrium curve the trays step to" },
       { sym: "y_\\mathrm{op}", means: "the operating line of the section at the same x" },
@@ -387,7 +387,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
   {
     n: 11,
     title: "Azeotrope on the x-y diagram",
-    body: "At an {@azeotrope|azeotrope} the equilibrium curve meets the diagonal: \\(y^* = x\\), a vapour of "
+    body: "At an {@azeotrope|azeotrope} the equilibrium curve meets the diagonal: \\(y^* = x\\), a vapor of "
       + "the composition of its liquid.  A step between the curve and an operating line has "
       + "zero length there, at any reflux ratio, so a column fed on one side of the azeotrope "
       + "delivers products on that side only.  This is a property of the equilibrium at the "
@@ -416,7 +416,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "column as a bubble point on every stage.  The models differ in the energy balance.  "
       + "Wang-Henke and simultaneous assume constant molar overflow, so their stage "
       + "compositions lie on the two operating lines of this chapter; fullMESH solves an "
-      + "energy balance on every stage, its liquid and vapour flows vary from stage to stage, "
+      + "energy balance on every stage, its liquid and vapor flows vary from stage to stage, "
       + "and its passing streams leave the straight line by the variation of \\(L/V\\).",
     note: "Example 9 runs the two models on one column and measures that departure.  The "
       + "difference grows with the difference between the molar latent heats of the two "
@@ -436,7 +436,7 @@ export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "cmo",
     title: "Constant molar overflow",
-    body: "Constant molar overflow: every mole of vapour that condenses "
+    body: "Constant molar overflow: every mole of vapor that condenses "
       + "boils a mole of liquid, so the molar flows are constant in each "
       + "section. It holds when the two components have similar molar latent "
       + "heats and the column is near-adiabatic. Elsewhere the balances still "
@@ -446,7 +446,7 @@ export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "ideal-stages",
     title: "Ideal stages and tray efficiency",
-    body: "Each step assumes the vapour leaving is in equilibrium with the "
+    body: "Each step assumes the vapor leaving is in equilibrium with the "
       + "liquid leaving. A real tray falls short of it, and the gap is the tray "
       + "efficiency, commonly 60-80 %, so the tray count is larger than the "
       + "step count.  The diagram carries it through the E_MV control: the "
@@ -499,14 +499,14 @@ export const MCCABE_QUIZ: readonly QuizQuestion[] = [
       + "line to the equilibrium curve represent?",
     options: [
       "The material balance between the streams passing to the next stage",
-      "The equilibrium relation on one ideal stage: the leaving vapour and "
+      "The equilibrium relation on one ideal stage: the leaving vapor and "
         + "liquid are in equilibrium",
       "One real tray, with its efficiency included",
       "The pressure drop across one tray",
     ],
     correct: 1,
     feedback: "The horizontal move is the equilibrium relation: on an ideal stage "
-      + "the vapour and the liquid that leave it are in equilibrium.  "
+      + "the vapor and the liquid that leave it are in equilibrium.  "
       + "The vertical move is the operating line, the material balance "
       + "between passing streams, linear under constant molar "
       + "overflow.  One stage is one horizontal and one "
@@ -540,9 +540,9 @@ export const MCCABE_QUIZ: readonly QuizQuestion[] = [
       "A line through the distillate point (x_D, x_D)",
     ],
     correct: 0,
-    feedback: "A saturated liquid requires one latent heat to vaporise, so "
+    feedback: "A saturated liquid requires one latent heat to vaporize, so "
       + "q = 1 and the slope q/(q − 1) is infinite: the q-line is vertical.  "
-      + "A saturated vapour (q = 0) gives a horizontal one, and every q-line "
+      + "A saturated vapor (q = 0) gives a horizontal one, and every q-line "
       + "passes through (z_F, z_F), so a change of the feed condition rotates "
       + "it about that point.  It is fixed by the feed alone, by "
       + "neither product.",
@@ -577,7 +577,7 @@ export const MCCABE_QUIZ: readonly QuizQuestion[] = [
       "The feed stage",
     ],
     correct: 1,
-    feedback: "There y* = x, a vapour of the same composition as its "
+    feedback: "There y* = x, a vapor of the same composition as its "
       + "liquid, and a step needs the curve and the diagonal apart.  "
       + "It is a property of the equilibrium, and "
       + "more reflux leaves it in place: the point belongs to the equilibrium "

@@ -771,7 +771,7 @@ export function ChromatographyTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="sm">
-        The centres are {fmt(t2 - t1, 2)} s apart and the standard deviations are {fmt(s1, 2)} s
+        The centers are {fmt(t2 - t1, 2)} s apart and the standard deviations are {fmt(s1, 2)} s
         and {fmt(s2, 2)} s. The fundamental form differs from the definition because it assigns
         the plate number and the width of the later peak to both peaks. The length for
         R_s = 1.5 is the estimate L (1.5/R_s)², which takes the plate height as independent of
@@ -806,7 +806,7 @@ export function ChromatographyTool(): JSX.Element {
       </Wide>
       <PanelNote>
         Equal amounts of the two solutes are injected, {sig(col.u * col.area * area, 3)} mol each. The
-        cut starts at {fmt(tCutDefault, 2)} s, where the two centres are the same number of standard
+        cut starts at {fmt(tCutDefault, 2)} s, where the two centers are the same number of standard
         deviations away, and returns there when a change of the controls moves the peaks away
         from the chosen time.
       </PanelNote>

@@ -254,9 +254,9 @@ export function RulesOfThumbTool(): JSX.Element
                 </Table.Tr></Table.Tbody>
             </Table>
             <Text size="sm">
-                A dimensionless quantity with the stated range {f(EX_QA, 1)} to {f(EX_QB, 1)} returns the centre{" "}
+                A dimensionless quantity with the stated range {f(EX_QA, 1)} to {f(EX_QB, 1)} returns the center{" "}
                 {f(qh, 1)}; the simulated value {f(EX_QS, 1)} lies inside the range, so the rule holds for the case,
-                and the deviation of the centre is {f(100 * dev, 1)} % of the simulated value.
+                and the deviation of the center is {f(100 * dev, 1)} % of the simulated value.
             </Text>
         </Example>
     );

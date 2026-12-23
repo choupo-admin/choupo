@@ -51,20 +51,20 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
 /** The chapter's opening paragraph: its summary. */
-export const EQ_RB_OPENING = "A column model either takes the vapour and the liquid leaving "
+export const EQ_RB_OPENING = "A column model either takes the vapor and the liquid leaving "
   + "a stage to be in equilibrium and corrects the stage by an efficiency, or computes the "
-  + "rate at which each component crosses the vapour-liquid interface from film "
+  + "rate at which each component crosses the vapor-liquid interface from film "
   + "mass-transfer coefficients and an interfacial area (a rate-based, or nonequilibrium, "
-  + "model). The Murphree vapour efficiency of a tray is "
+  + "model). The Murphree vapor efficiency of a tray is "
   + "\\(E_{\\mathrm{MV}} = (y_j - y_{j+1})/(y^{*}_j - y_{j+1})\\), the fraction of the way "
-  + "from the entering vapour to the vapour in equilibrium with the liquid leaving the tray. "
+  + "from the entering vapor to the vapor in equilibrium with the liquid leaving the tray. "
   + "The overall efficiency \\(E_{\\mathrm{O}}\\) is the number of equilibrium stages a "
   + "separation needs divided by the number of real trays that deliver it. For packing the "
   + "corresponding quantity is the height equivalent to a theoretical plate, "
   + "\\(\\mathrm{HETP} = H_{OG}\\,\\ln\\lambda/(\\lambda - 1)\\), with \\(H_{OG} = H_G + "
   + "\\lambda H_L\\) the height of an overall gas-phase transfer unit and "
   + "\\(\\lambda = mV/L\\) the stripping factor: the slope of the equilibrium line times the "
-  + "molar vapour flow over the molar liquid flow. One efficiency or one HETP describes a "
+  + "molar vapor flow over the molar liquid flow. One efficiency or one HETP describes a "
   + "binary section of nearly constant \\(\\lambda\\); it fails for a trace specification "
   + "when its value is uncertain, for mixtures whose components transfer at different "
   + "rates, and along a bed in which \\(\\lambda\\) crosses 1. The engine's tray columns "
@@ -76,17 +76,17 @@ export const EQ_RB_OPENING = "A column model either takes the vapour and the liq
 export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Murphree vapour efficiency",
-    body: "Definition. On tray j (trays numbered from the top) the vapour enters from tray "
+    title: "Murphree vapor efficiency",
+    body: "Definition. On tray j (trays numbered from the top) the vapor enters from tray "
       + "j+1 with mole fraction \\(y_{i,j+1}\\) of component i and leaves with \\(y_{i,j}\\); "
-      + "\\(y^{*}_{i,j} = K_{i,j}x_{i,j}\\) is the vapour in equilibrium with the liquid "
-      + "leaving the tray. The Murphree vapour efficiency is the ratio of the change achieved "
+      + "\\(y^{*}_{i,j} = K_{i,j}x_{i,j}\\) is the vapor in equilibrium with the liquid "
+      + "leaving the tray. The Murphree vapor efficiency is the ratio of the change achieved "
       + "to the change an {@equilibrium-stage|equilibrium stage} would give. It is defined per component and per "
       + "tray. In a binary the two components have the same value, because \\(y\\) and "
       + "\\(y^{*}\\) both sum to one; with three or more components the values differ and "
       + "may lie outside 0 to 1. Because \\(y^{*}\\) refers to the outlet liquid, a "
       + "cross-flow tray whose liquid is unmixed along its path can show "
-      + "\\(E_{\\mathrm{MV}} > 1\\): the vapour meets liquid richer than the liquid leaving. "
+      + "\\(E_{\\mathrm{MV}} > 1\\): the vapor meets liquid richer than the liquid leaving. "
       + "As the engine evaluates it (DistillationColumn.cpp). The key `murphreeEfficiency` "
       + "is one declared number applied to every component on every tray; the default is 1. "
       + "The reboiler and a {@partial-condenser|partial condenser} are equilibrium stages. With an efficiency "
@@ -94,24 +94,24 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "less stops the run with an error; a value above 1 is accepted and announced in the "
       + "run log. The Wang-Henke method (`model WangHenke;`, {@bubble-point|bubble-point}, constant molar "
       + "overflow) folds the relation into an effective {@k-value|K-value}, the second relation below, "
-      + "with the vapour from the tray below taken from the previous outer pass, so that "
+      + "with the vapor from the tray below taken from the previous outer pass, so that "
       + "the relation holds exactly at convergence and the tridiagonal material balances "
       + "are unchanged; a component with \\(x_{i,j} \\le 10^{-12}\\) keeps its K. The "
       + "simultaneous methods (`model simultaneous;`, `model fullMESH;`) eliminate the "
-      + "vapour by the first relation as a recursion from the reboiler upwards; the "
+      + "vapor by the first relation as a recursion from the reboiler upwards; the "
       + "summation \\(\\sum_i y_{i,j} = 1\\) still places the liquid at its bubble point, "
       + "and the {@jacobian|Jacobian} is then dense and taken by finite differences. Difference from "
       + "the textbook definition: the textbook efficiency is a result, one per component "
       + "and tray; the engine's is an input, one for the column.",
     formula: String.raw`\begin{aligned} y_{i,j} &= y_{i,j+1} + E_{\mathrm{MV}}\left(y^{*}_{i,j} - y_{i,j+1}\right), \qquad y^{*}_{i,j} = K_{i,j}\,x_{i,j} \\ K^{\mathrm{eff}}_{i,j} &= \max\!\left(0,\; E_{\mathrm{MV}}\,K_{i,j} + \left(1 - E_{\mathrm{MV}}\right)\frac{y_{i,j+1}}{x_{i,j}}\right) \end{aligned}`,
     where: [
-      { sym: "y_{i,j}", means: "mole fraction of component i in the vapour leaving tray j" },
-      { sym: "y_{i,j+1}", means: "mole fraction of i in the vapour entering tray j from the tray below" },
-      { sym: "E_{\\mathrm{MV}}", means: "Murphree vapour efficiency; in the engine one declared number for the column" },
-      { sym: "y^{*}_{i,j}", means: "mole fraction of i in the vapour in equilibrium with the liquid leaving tray j" },
+      { sym: "y_{i,j}", means: "mole fraction of component i in the vapor leaving tray j" },
+      { sym: "y_{i,j+1}", means: "mole fraction of i in the vapor entering tray j from the tray below" },
+      { sym: "E_{\\mathrm{MV}}", means: "Murphree vapor efficiency; in the engine one declared number for the column" },
+      { sym: "y^{*}_{i,j}", means: "mole fraction of i in the vapor in equilibrium with the liquid leaving tray j" },
       { sym: "K_{i,j}", means: "equilibrium ratio y/x of component i at the temperature, pressure and composition of tray j" },
       { sym: "x_{i,j}", means: "mole fraction of i in the liquid leaving tray j" },
-      { sym: "K^{\\mathrm{eff}}_{i,j}", means: "effective K-value of the Wang-Henke method, such that the vapour leaving tray j is the effective K times the liquid" },
+      { sym: "K^{\\mathrm{eff}}_{i,j}", means: "effective K-value of the Wang-Henke method, such that the vapor leaving tray j is the effective K times the liquid" },
     ],
     note: "Validity of a single value: a binary, or a mixture whose components transfer at "
       + "nearly equal rates; trays between weeping and flooding. The engine's column "
@@ -151,7 +151,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "N_{\\mathrm{real}}", means: "real trays that give the same separation" },
       { sym: "\\lambda", means: "{@stripping-factor|stripping factor}, the slope of the equilibrium line over the slope of the operating line" },
       { sym: "m", means: "slope dy*/dx of the equilibrium line" },
-      { sym: "V", means: "molar vapour flow", unit: "kmol/s" },
+      { sym: "V", means: "molar vapor flow", unit: "kmol/s" },
       { sym: "L", means: "molar liquid flow", unit: "kmol/s" },
       { sym: "N_t", means: "Fenske number of equilibrium stages between two compositions at total reflux" },
       { sym: "N_T", means: "number of trays of the total-reflux column (the reboiler excluded)" },
@@ -169,12 +169,12 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Point efficiency of a tray from the two film resistances",
-    body: "{@two-film-model|Two-film model} on a tray. The vapour passing through the liquid on a tray meets "
+    body: "{@two-film-model|Two-film model} on a tray. The vapor passing through the liquid on a tray meets "
       + "a gas-film and a liquid-film resistance in series. Each is written as a number of "
       + "{@transfer-unit|transfer units}, \\(N_G\\) and \\(N_L\\); the liquid-film term is weighted by the "
       + "{@stripping-factor|stripping factor}, the first relation below, and the point efficiency "
-      + "\\(E_{OG}\\), the Murphree efficiency of the vapour rising through one point of "
-      + "the tray, follows for vapour in plug flow through liquid of uniform composition "
+      + "\\(E_{OG}\\), the Murphree efficiency of the vapor rising through one point of "
+      + "the tray, follows for vapor in plug flow through liquid of uniform composition "
       + "in the vertical. Liquid flowing across the tray changes composition along its "
       + "path; the Murphree efficiency of the tray follows from the point efficiency and "
       + "the {@peclet-number|Peclet number} of the liquid, the third and fourth relations, and equals the "
@@ -199,7 +199,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "through the hydraulics.",
     formula: String.raw`\begin{aligned} \frac{1}{N_{OG}} &= \frac{1}{N_G} + \frac{\lambda}{N_L} \\ E_{OG} &= 1 - \exp\left(-N_{OG}\right) \\ \mathrm{Pe} &= \frac{Z^2}{D_E\,t_L}, \qquad \eta = \frac{\mathrm{Pe}}{2}\left[\left(1 + \frac{4\,\lambda\,E_{OG}}{\mathrm{Pe}}\right)^{1/2} - 1\right] \\ \frac{E_{\mathrm{MV}}}{E_{OG}} &= \frac{1 - \exp\left[-(\eta + \mathrm{Pe})\right]}{(\eta + \mathrm{Pe})\left[1 + (\eta + \mathrm{Pe})/\eta\right]} + \frac{\exp\eta - 1}{\eta\left[1 + \eta/(\eta + \mathrm{Pe})\right]} \\ E_a &= \frac{E_{\mathrm{MV}}}{1 + E_{\mathrm{MV}}\,\psi/(1 - \psi)} \\ F_s &= u_V\,\sqrt{\rho_V} \end{aligned}`,
     where: [
-      { sym: "N_{OG}", means: "overall gas-phase transfer units of the vapour's passage through the tray" },
+      { sym: "N_{OG}", means: "overall gas-phase transfer units of the vapor's passage through the tray" },
       { sym: "N_G", means: "gas-film transfer units on the tray" },
       { sym: "N_L", means: "liquid-film transfer units on the tray" },
       { sym: "E_{OG}", means: "point efficiency" },
@@ -210,9 +210,9 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "\\eta", means: "auxiliary group of the eddy-diffusion solution" },
       { sym: "E_a", means: "Murphree efficiency corrected for entrainment" },
       { sym: "\\psi", means: "fractional entrainment" },
-      { sym: "F_s", means: "F-factor, the vapour load of the tray", unit: "m/s kg0.5/m1.5" },
-      { sym: "u_V", means: "vapour velocity on the tower's cross-sectional area", unit: "m/s" },
-      { sym: "\\rho_V", means: "vapour density", unit: "kg/m3" },
+      { sym: "F_s", means: "F-factor, the vapor load of the tray", unit: "m/s kg0.5/m1.5" },
+      { sym: "u_V", means: "vapor velocity on the tower's cross-sectional area", unit: "m/s" },
+      { sym: "\\rho_V", means: "vapor density", unit: "kg/m3" },
     ],
     note: "Validity: a binary. With three or more components the film resistances are "
       + "coupled through a matrix of diffusivities, and the engine stops a run that asks "
@@ -274,9 +274,9 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Rate-based model of a packed segment",
-    body: "{@two-film-model|Two-film model} of a segment. The vapour and the liquid of a segment of packing "
+    body: "{@two-film-model|Two-film model} of a segment. The vapor and the liquid of a segment of packing "
       + "are separate control volumes that meet at an interface. Each component crosses a "
-      + "vapour film and a liquid film in series; the interface itself is at equilibrium; "
+      + "vapor film and a liquid film in series; the interface itself is at equilibrium; "
       + "the phases leaving the segment are in general away from equilibrium with each "
       + "other. The textbook form for dilute or equimolar transfer is "
       + "\\(N = k_y (y^I - y) = k_x (x - x^I)\\), from which, on a straight equilibrium "
@@ -285,14 +285,14 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "and RateBasedSegment.cpp; `model rateBased;`). The bed is binary, at total "
       + "reflux, cut into segments numbered from the top. Per segment the unknowns are "
       + "the two bulk compositions, the two interface compositions, the transfer rate of "
-      + "each component, the temperatures of the bulk vapour, the bulk liquid and the "
+      + "each component, the temperatures of the bulk vapor, the bulk liquid and the "
       + "interface, and the two flows: 5n + 5 for n components, 15 for a binary. The "
       + "equations are the {@component-balance|component balances} of each phase, the summations, the "
       + "interface equilibrium with the K-values of the property package, one film "
       + "relation per phase (the first two relations below, each with a convective term "
       + "proportional to the total transfer rate), the energy balances of the two bulk "
       + "phases and the continuity of energy at the interface. Both phases are in plug "
-      + "flow, discretised by the box scheme: the film {@driving-force|driving forces} use the averages of "
+      + "flow, discretized by the box scheme: the film {@driving-force|driving forces} use the averages of "
       + "a segment's inlet and outlet. The film conductances come from the packing "
       + "model's coefficients and effective area; the film heat-transfer coefficients "
       + "come from the same coefficients by the analogy of heat and mass transfer. The "
@@ -308,22 +308,22 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "textbook assumes it; the interface has its own temperature.",
     formula: String.raw`\begin{aligned} w_1 &= \beta_V\left(y^{I}_1 - \bar{y}_1\right) + \tfrac{1}{2}\left(y^{I}_1 + \bar{y}_1\right) w_t \\ w_1 &= \beta_L\left(\bar{x}_1 - x^{I}_1\right) + \tfrac{1}{2}\left(x^{I}_1 + \bar{x}_1\right) w_t \\ y^{I}_i &= K_i\!\left(T_I, P, x^{I}, y^{I}\right) x^{I}_i, \qquad e_V = e_L \\ \beta &= \frac{c\,k\,a_e\,A\,\Delta z}{V_{\mathrm{ref}}} \\ H_G &= \frac{\Delta z\,v}{\beta_V}, \qquad H_L = \frac{\Delta z\,l}{\beta_L}, \qquad H_{OG} = H_G + m\,\frac{v}{l}\,H_L \end{aligned}`,
     where: [
-      { sym: "w_1", means: "transfer rate of component 1 from liquid to vapour over the segment, divided by the reference boil-up" },
-      { sym: "\\beta_V", means: "dimensionless conductance of the vapour film of the segment" },
-      { sym: "y^{I}_1", means: "mole fraction of component 1 in the vapour at the interface" },
-      { sym: "\\bar{y}_1", means: "mean of the segment's inlet and outlet bulk vapour mole fractions" },
+      { sym: "w_1", means: "transfer rate of component 1 from liquid to vapor over the segment, divided by the reference boil-up" },
+      { sym: "\\beta_V", means: "dimensionless conductance of the vapor film of the segment" },
+      { sym: "y^{I}_1", means: "mole fraction of component 1 in the vapor at the interface" },
+      { sym: "\\bar{y}_1", means: "mean of the segment's inlet and outlet bulk vapor mole fractions" },
       { sym: "w_t", means: "total transfer rate, the sum over the components" },
       { sym: "\\beta_L", means: "dimensionless conductance of the liquid film of the segment" },
       { sym: "\\bar{x}_1", means: "mean of the segment's inlet and outlet bulk liquid mole fractions" },
       { sym: "x^{I}_1", means: "mole fraction of component 1 in the liquid at the interface" },
-      { sym: "y^{I}_i", means: "interface vapour mole fraction of component i" },
+      { sym: "y^{I}_i", means: "interface vapor mole fraction of component i" },
       { sym: "K_i", means: "equilibrium ratio of component i from the property package, at the interface state" },
       { sym: "T_I", means: "interface temperature", unit: "K" },
       { sym: "P", means: "pressure of the segment", unit: "Pa" },
       { sym: "x^{I}", means: "interface liquid composition" },
-      { sym: "y^{I}", means: "interface vapour composition" },
+      { sym: "y^{I}", means: "interface vapor composition" },
       { sym: "x^{I}_i", means: "interface liquid mole fraction of component i" },
-      { sym: "e_V", means: "energy arriving at the interface from the vapour side: conduction through the film plus the enthalpy carried by the transfer rates" },
+      { sym: "e_V", means: "energy arriving at the interface from the vapor side: conduction through the film plus the enthalpy carried by the transfer rates" },
       { sym: "e_L", means: "energy leaving the interface on the liquid side, the same two terms" },
       { sym: "\\beta", means: "film conductance of either phase" },
       { sym: "c", means: "molar density of the phase, in kmol/m³ as the engine prints it", unit: "kmol/m3" },
@@ -332,11 +332,11 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "cross-sectional area of the tower", unit: "m2" },
       { sym: "\\Delta z", means: "height of a segment", unit: "m" },
       { sym: "V_{\\mathrm{ref}}", means: "reference boil-up that scales the flows and rates", unit: "kmol/s" },
-      { sym: "v", means: "vapour flow of the segment divided by the reference boil-up" },
+      { sym: "v", means: "vapor flow of the segment divided by the reference boil-up" },
       { sym: "l", means: "liquid flow of the segment divided by the reference boil-up" },
     ],
     note: "Validity and guards: a binary at total reflux. Fewer than 10 segments stop the "
-      + "run, and so does a relative discretisation error of the HETP, estimated by "
+      + "run, and so does a relative discretization error of the HETP, estimated by "
       + "solving the bed on half the segments, above 0.01. With `limit transferUnits;` the model "
       + "reduces to the transfer-unit bed \\(dy/dz = (y^{*} - y)/H_{OG}\\), which is how it "
       + "is held to that model.",
@@ -352,7 +352,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "reflux, where \\(V = L\\), \\(\\lambda = m\\) crosses 1 inside any bed that spans the "
       + "composition \\(x = 1/(1 + \\sqrt{\\alpha})\\). Where \\(\\lambda\\) varies, the "
       + "relation of the HETP to \\(H_{OG}\\) can be applied only locally, the relation "
-      + "below, and \\(H_{OG}\\) and the local HETP move in opposite senses: towards the "
+      + "below, and \\(H_{OG}\\) and the local HETP move in opposite senses: toward the "
       + "bottom of a binary bed at total reflux \\(\\lambda\\) rises, the liquid-film term of \\(H_{OG}\\) grows, "
       + "and the factor \\(\\ln\\lambda/(\\lambda - 1)\\) falls. One HETP for the bed is then "
       + "an average over a bed whose two ends work differently, and a value measured in "
@@ -371,7 +371,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "H_{OG,k}", means: "height of an overall gas-phase transfer unit in segment k, published by the engine", unit: "m" },
       { sym: "\\lambda_k", means: "stripping factor of segment k" },
       { sym: "m_k", means: "local slope dy*/dx of the equilibrium curve in segment k, published by the engine" },
-      { sym: "V_k", means: "molar vapour flow in segment k, published by the engine", unit: "kmol/s" },
+      { sym: "V_k", means: "molar vapor flow in segment k, published by the engine", unit: "kmol/s" },
       { sym: "L_k", means: "molar liquid flow in segment k, published by the engine", unit: "kmol/s" },
     ],
     note: "Validity: the relation is exact for straight lines and is applied to segments "
@@ -412,11 +412,11 @@ export const REFERENCE_FINDINGS: readonly ReferenceFinding[] = [
   {
     source: "Taylor, Wilkinson and Kooijman (2010)",
     setting: "Two commercial H2S stripping columns with 20 real trays, 60 or more "
-      + "components, modelled before with 10 equilibrium stages and one stage "
+      + "components, modeled before with 10 equilibrium stages and one stage "
       + "efficiency of 50 % for every component.",
     found: "With equal efficiencies the equilibrium-stage model put 0.08 ppm of H2S in "
       + "the bottoms of one column where the plant measured 15 ppm; the rate-based "
-      + "model gave 5 ppm with the trays modelled as valve trays and the AIChE "
+      + "model gave 5 ppm with the trays modeled as valve trays and the AIChE "
       + "coefficients, and 12 ppm with sieve trays and the Chan and Fair coefficients.  The "
       + "component efficiencies it computed differed widely between components and "
       + "along the column: water's went from about 12 % near the top of the first "
@@ -468,7 +468,7 @@ export const REFERENCE_FINDINGS: readonly ReferenceFinding[] = [
   },
   {
     source: "Jakobsson, Aittamaa, Keskinen and Ilme (2002)",
-    setting: "An industrial dehexaniser of 3.7 m diameter with 40 valve trays, its "
+    setting: "An industrial dehexanizer of 3.7 m diameter with 40 valve trays, its "
       + "measurements reconciled and compared with an efficiency model.",
     found: "In multicomponent mixtures efficiencies have been measured to vary from "
       + "plate to plate and from component to component on the same plate.  Both an "
@@ -552,7 +552,7 @@ export const DECISION_ROWS: readonly DecisionRow[] = [
   },
   {
     situation: "Any column, before the choice between the two.",
-    use: "Check the vapour-liquid equilibrium model first.",
+    use: "Check the vapor-liquid equilibrium model first.",
     why: "A rate-based model inherits it: on the H2S stripper, changing the "
       + "thermodynamic model alone moved the prediction by orders of magnitude.",
     origin: "Taylor, Wilkinson and Kooijman (2010)",
@@ -666,7 +666,7 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
       + "assumes constant molar overflow.  The trace column's four numbers (30 stages, "
       + "feed on stage 20, reflux ratio 3, distillate 45 kmol/h) and the impurity targets "
       + "are the chapter's own choices; they describe no plant.  The bottom of that "
-      + "column lies slightly above the declared range of toluene's {@vapour-pressure|vapour-pressure} fit, "
+      + "column lies slightly above the declared range of toluene's {@vapour-pressure|vapor-pressure} fit, "
       + "which the engine announces in the run log.",
   },
   {
@@ -717,15 +717,15 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
 export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
   {
     id: "murphree", steps: [1],
-    q: "What does the Murphree vapour efficiency of a tray measure?",
+    q: "What does the Murphree vapor efficiency of a tray measure?",
     options: [
-      "The fraction of the feed that is vaporised",
-      "The change of the vapour composition across the tray divided by the change that would bring it to equilibrium with the liquid leaving the tray",
+      "The fraction of the feed that is vaporized",
+      "The change of the vapor composition across the tray divided by the change that would bring it to equilibrium with the liquid leaving the tray",
       "The ratio of the reflux to the distillate",
       "The ratio of equilibrium stages to real trays of the column",
     ],
     correct: 1,
-    hint: "The definition compares two differences of vapour mole fraction on one tray.",
+    hint: "The definition compares two differences of vapor mole fraction on one tray.",
     hintStep: 1,
     feedback: "E_MV = (y_j - y_j+1)/(y*_j - y_j+1), with y* in equilibrium with the "
       + "liquid leaving tray j.  The ratio of equilibrium stages to real trays is the "
@@ -737,7 +737,7 @@ export const EQ_RB_QUIZ: readonly QuizQuestion[] = [
     options: [
       "Each tray multiplies the remaining impurity by a factor, so the impurity depends exponentially on the number of effective stages, and a trace column has more of them",
       "The efficiency changes the feed composition",
-      "Trace components depart from vapour-liquid equilibrium",
+      "Trace components depart from vapor-liquid equilibrium",
       "The efficiency acts only on the top tray",
     ],
     correct: 0,

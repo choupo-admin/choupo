@@ -252,7 +252,7 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
           <Text size="sm" mt={4}>
             With no heat and no work the enthalpy carries the whole balance, and the entropy balance has only the generation
             left.  The cooling a student expects is the piston's, where the gas does work; the valve wastes that work as
-            entropy and cools only as far as the gas's own departure from ideal behaviour allows.
+            entropy and cools only as far as the gas's own departure from ideal behavior allows.
           </Text>
         </Box>
       )}

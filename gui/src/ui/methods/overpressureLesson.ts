@@ -85,7 +85,7 @@ export const OVERPRESSURE_SOURCES: readonly OverpressureSource[] = [
   { id: "fluids",
     cite: "C. Bell and contributors, fluids -- Fluid dynamics component of "
       + "the Chemical Engineering Design Library (ChEDL), module "
-      + "fluids.safety_valve (MIT licence)",
+      + "fluids.safety_valve (MIT license)",
     used: "read in full: the API 520 equations as implemented, the "
       + "standard's Examples 1, 2 and 5 that the implementation reproduces "
       + "(3699 mm2, 4248 mm2, 3066 mm2), "
@@ -160,12 +160,12 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "under its own relieving conditions -- its own relieving pressure "
       + "(the fire allowance of the section on pressure levels is not the blocked outlet's), its own "
       + "temperature, its own phase and its own flow regime (critical or "
-      + "subcritical vapour, liquid) -- which gives each cause a flow W_s "
+      + "subcritical vapor, liquid) -- which gives each cause a flow W_s "
       + "and the area A_s that flow needs.  The device is sized for the "
       + "cause that needs the largest area, and that is not always the cause "
       + "with the largest flow: a kilogram of liquid passes a square "
-      + "millimetre many times faster than a kilogram of vapour, so a "
-      + "vapour load several times smaller than a liquid one can need the "
+      + "millimeter many times faster than a kilogram of vapor, so a "
+      + "vapor load several times smaller than a liquid one can need the "
       + "larger valve.  API 520's own worked examples show the size of the "
       + "effect: the liquid of API 520's Example 5 is about fifteen times the mass "
       + "flow of the gas of API 520's Example 1, and needs the smaller area (two "
@@ -215,7 +215,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "recycle that opens to protect it, by the trips that stop it, and "
       + "by the topology of the loop -- what else feeds the blocked section, "
       + "and what the blocked section can still send elsewhere.  None of "
-      + "those is modelled here, so the rate of Example 2 is that one hypothesis evaluated, not the loop's relief load; a real one is worked at the "
+      + "those is modeled here, so the rate of Example 2 is that one hypothesis evaluated, not the loop's relief load; a real one is worked at the "
       + "relieving pressure from the machine's curve, the feed paths, the "
       + "recycle configuration and the boundary the device protects.  For "
       + "the same reason, the comparison Example 2 draws between the 150 bar "
@@ -235,7 +235,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "liquid wets it from inside, and the liquid boils.  Once the device "
       + "is open the pressure holds near the relieving pressure, so the "
       + "liquid boils at its boiling temperature there, and every joule the "
-      + "fire puts in leaves as vapour.  API STD 521 gives the heat absorbed "
+      + "fire puts in leaves as vapor.  API STD 521 gives the heat absorbed "
       + "as an empirical function of the wetted area: with prompt "
       + "fire-fighting and drainage that carries burning liquid away from "
       + "the vessel the coefficient is 21 000, without them 34 500, both in "
@@ -269,26 +269,26 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "temperature it finds at the relieving pressure.  That key is "
       + "Component::Hvap_latent (src/thermo/Component.cpp), the "
       + "record's HvapTb carried to T by the Watson correlation, to the real "
-      + "{@saturation|saturated} vapour -- exposed to choupoProps as the Hvap key (src/propertyOps/PropertyEvaluator.cpp).  "
-      + "The engine's reliefValve sizer reads the same correlation where the package's vapour is an ideal gas, and "
-      + "says so; where the vapour carries a departure (an {@equation-of-state|equation of state}, an association, a declared pure-fluid "
-      + "method) it takes ThermoPackage::latentHeat (src/thermo/ThermoPackage.H), the vapour's {@partial-molar-property|partial molar enthalpy} "
+      + "{@saturation|saturated} vapor -- exposed to choupoProps as the Hvap key (src/propertyOps/PropertyEvaluator.cpp).  "
+      + "The engine's reliefValve sizer reads the same correlation where the package's vapor is an ideal gas, and "
+      + "says so; where the vapor carries a departure (an {@equation-of-state|equation of state}, an association, a declared pure-fluid "
+      + "method) it takes ThermoPackage::latentHeat (src/thermo/ThermoPackage.H), the vapor's {@partial-molar-property|partial molar enthalpy} "
       + "less the pure liquid's, the difference the streams themselves carry.",
   },
   {
     n: 4,
     title: "Cooling or reflux failure",
     body: "A distillation column, or a reactor refluxed through a condenser, "
-      + "makes vapour all the time; the condenser turns it back into liquid. "
-      + "Lose the cooling water, the fan, or the reflux pump and the vapour "
+      + "makes vapor all the time; the condenser turns it back into liquid. "
+      + "Lose the cooling water, the fan, or the reflux pump and the vapor "
       + "keeps coming with nowhere to go but the relief device.  The "
-      + "relieving rate is the vapour the lost duty would have condensed, "
+      + "relieving rate is the vapor the lost duty would have condensed, "
       + "which is why the condenser duty every Choupo column case publishes "
       + "is a relief number as well as a utility number.  Two corrections a "
-      + "real study makes are named and not taken here: the vapour is at "
+      + "real study makes are named and not taken here: the vapor is at "
       + "the relieving pressure, not the operating one, so its latent heat "
       + "and composition shift; and a reboiler that loses its own heat "
-      + "medium at the same moment makes less vapour.",
+      + "medium at the same moment makes less vapor.",
     formula: String.raw`W = \frac{\dot Q_\mathrm{c}}{\lambda}`,
     where: [
       { sym: "\\dot Q_\\mathrm{c}", means: "the condenser duty that is lost",
@@ -438,7 +438,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   // ---- Part 3: sizing ----------------------------------------------------
   {
     n: 8,
-    title: "Gas or vapour valve: critical flow",
+    title: "Gas or vapor valve: critical flow",
     body: "A gas leaving a vessel through a nozzle speeds up as its pressure "
       + "falls, until at the narrowest section it reaches the speed of "
       + "sound.  From then on, lowering the downstream pressure further "
@@ -450,7 +450,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "constant 0.03948 is not data: it is the unit bookkeeping of kg/h, "
       + "kPa, mm2 and kg/kmol, as the last derivation step "
       + "shows.  The fluid properties come from the engine: "
-      + "Z from the SRK vapour root and k as Cp_ig/(Cp_ig - R), the "
+      + "Z from the SRK vapor root and k as Cp_ig/(Cp_ig - R), the "
       + "ideal-gas ratio the equation is derived with "
       + "(the ratio of specific heats in src/propertyOps/PropertyPoint.cpp).",
     formula: String.raw`A = \frac{W}{C\, K_\mathrm{d}\, P_1\, K_\mathrm{b}\, K_\mathrm{c}} \sqrt{\frac{T\, Z}{M}}, \qquad C = 0.03948 \sqrt{k \left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}`,
@@ -506,7 +506,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
-    title: "Gas or vapour valve: subcritical flow",
+    title: "Gas or vapor valve: subcritical flow",
     body: "If the pressure downstream is above the critical flow pressure "
       + "the flow does not choke, and it then depends on the pressure "
       + "difference as well.  A valve discharging into a header that is "
@@ -536,28 +536,28 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "Kw for back pressure on a balanced valve and Kv for a viscous "
       + "liquid (both 1 here, and named rather than computed).  The "
       + "equation is not universal.  It carries a hypothesis none of its "
-      + "symbols shows: the liquid does not vaporise anywhere in the valve.  "
+      + "symbols shows: the liquid does not vaporize anywhere in the valve.  "
       + "The lowest pressure in a liquid valve is not at its outlet but at "
       + "the vena contracta, the narrowest section of the jet, below the "
       + "outlet pressure (the letdown chapter, Pressure recovery and the vena contracta), so a liquid can reach "
-      + "its {@vapour-pressure|vapour pressure} there while the outlet is above it.  Four "
+      + "its {@vapour-pressure|vapor pressure} there while the outlet is above it.  Four "
       + "cases follow, the same four the letdown chapter draws for a control valve.  Single-phase liquid: the vena contracta stays above the "
-      + "vapour pressure, and the equation applies.  Cavitation with "
-      + "recovery: the vena contracta falls below the vapour pressure and "
-      + "the outlet stays above it; vapour forms in the jet and collapses as "
+      + "vapor pressure, and the equation applies.  Cavitation with "
+      + "recovery: the vena contracta falls below the vapor pressure and "
+      + "the outlet stays above it; vapor forms in the jet and collapses as "
       + "the pressure recovers.  It has stages: at its incipient onset the "
       + "first bubbles form and the flow still follows the equation; as it "
       + "develops the flow rises less than the equation says (the values of "
       + "the cavitation index at which a given valve begins to cavitate and "
       + "to choke are the maker's, as the letdown chapter's section Cavitation says).  "
-      + "Flashing: the outlet is at or below the vapour "
-      + "pressure; the vapour stays, and the valve passes a two-phase "
+      + "Flashing: the outlet is at or below the vapor "
+      + "pressure; the vapor stays, and the valve passes a two-phase "
       + "mixture.  Choked liquid flow, which either of the last two can "
       + "reach and which is not the same thing as either: once the "
-      + "vaporising vena contracta limits the flow, a lower outlet pressure "
-      + "no longer raises it, even with the outlet still above the vapour "
+      + "vaporizing vena contracta limits the flow, a lower outlet pressure "
+      + "no longer raises it, even with the outlet still above the vapor "
       + "pressure (the letdown chapter's ammonia throttle chokes at an outlet "
-      + "pressure well above the vapour pressure of its liquid).  An area "
+      + "pressure well above the vapor pressure of its liquid).  An area "
       + "sized on the whole difference p1 - p2 is then too small, because "
       + "the flow it was sized for never arrives.  A liquid drawn from a "
       + "drum is saturated at the drum's pressure, so relieved to a lower "
@@ -568,7 +568,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "P_\\mathrm{vc}", means: "the pressure at the vena contracta, "
         + "the narrowest section of the jet, below the outlet pressure",
         unit: "Pa" },
-      { sym: "P_v", means: "the vapour pressure of the liquid at its "
+      { sym: "P_v", means: "the vapor pressure of the liquid at its "
         + "relieving temperature (its bubble pressure, for a mixture)",
         unit: "Pa" },
       { sym: "Q_\\mathrm{L}", means: "the liquid flow to relieve",
@@ -587,14 +587,14 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "checking it.  The engine's reliefValve sizer applies the same "
       + "equation to a blocked liquid outlet "
       + "(reliefMath::liquidArea in src/postProcessing/sizing/ReliefValveSize.cpp) and tests "
-      + "neither pressure: its two-phase refusal reads the stream's vapour "
+      + "neither pressure: its two-phase refusal reads the stream's vapor "
       + "fraction in the vessel (the TWO-PHASE refusal in ReliefValveSize.cpp), not what the "
       + "liquid does in the valve.  In the green-ammonia basic design the "
       + "three liquid scenarios are drum liquids, saturated at their drums' "
       + "pressures, and the sizer relieves them to its default atmospheric "
       + "back pressure: the Separator's (140 bar) and LetdownHP's liquids "
       + "flash, and StorageFlash's, saturated at 1 atm itself, leaves at its "
-      + "own vapour pressure with the vena contracta below it.  Their "
+      + "own vapor pressure with the vena contracta below it.  Their "
       + "published areas -- the LetdownHP and StorageFlash valves' governing "
       + "ones among them -- rest on the hypothesis this section names.",
   },
@@ -632,7 +632,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "flammable, sized so that its flame is stable and the heat it "
       + "radiates at grade is tolerable for people (API STD 521 and 537 "
       + "carry the rules); or a scrubber, which absorbs what is toxic into a "
-      + "liquid that neutralises it; or a quench or catch tank that receives "
+      + "liquid that neutralizes it; or a quench or catch tank that receives "
       + "a two-phase runaway vent whole.  Each of these is a system with a "
       + "capacity, and each must be in service on the day.  The Bhopal account in the process-safety chapter is this paragraph's whole "
       + "argument: the relief valve on the methyl isocyanate tank opened, "
@@ -663,10 +663,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   {
     n: 13,
     title: "Two-phase venting of a runaway",
-    body: "When a reactor full of boiling liquid is vented, the vapour "
+    body: "When a reactor full of boiling liquid is vented, the vapor "
       + "forms throughout the liquid, not only at its surface.  The bubbles "
       + "take up room, the level swells, and if it reaches the vent the "
-      + "device passes a frothy mixture of liquid and vapour.  For a "
+      + "device passes a frothy mixture of liquid and vapor.  For a "
       + "runaway that is a common case, and it is what the Design "
       + "Institute for Emergency Relief Systems (DIERS, an AIChE "
       + "consortium) set out to quantify; its project manual (Fisher et "
@@ -679,9 +679,9 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "instant leaves through the vent; that power stays the same while "
       + "the vent runs; the reaction makes no non-condensable gas; the "
       + "liquid leaving carries no latent heat; and the latent heat and the "
-      + "vapour fraction are constants.  The vent then removes the reaction's power because the "
-      + "vapour leaving carries latent heat.  If only a mass fraction x of "
-      + "what leaves is vapour, the vent must pass 1/x times as much mass "
+      + "vapor fraction are constants.  The vent then removes the reaction's power because the "
+      + "vapor leaving carries latent heat.  If only a mass fraction x of "
+      + "what leaves is vapor, the vent must pass 1/x times as much mass "
       + "to remove the same power -- ten times as much at x = 0.1.  Every "
       + "one of those hypotheses can fail in a real vent.  A transient "
       + "balance carries the energy still accumulating in the mass, the "
@@ -693,11 +693,11 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "the vent the liquid flashes, so x is not a fixed number but "
       + "changes along the flow.  The line is therefore a restricted "
       + "energy estimate, not DIERS sizing, and it is no basis for "
-      + "classifying a system as vapour, gassy or hybrid: DIERS methods size a vent "
+      + "classifying a system as vapor, gassy or hybrid: DIERS methods size a vent "
       + "from the rates of temperature and pressure rise measured in "
       + "adiabatic calorimetry, from whether the mass froths, and from a "
-      + "two-phase flow model at the vent.  A two-phase mixture is denser than vapour and passes "
-      + "more mass through each square millimetre, so the area does not "
+      + "two-phase flow model at the vent.  A two-phase mixture is denser than vapor and passes "
+      + "more mass through each square millimeter, so the area does not "
       + "follow the factor 1/x: whether it grows, and by how much, is the "
       + "two-phase flow model's answer, not this line's.  How much more mass per unit area a flashing "
       + "two-phase flow passes is the question "
@@ -711,7 +711,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "\\dot Q_\\mathrm{r}", means: "the power the runaway releases at the "
         + "relieving temperature while the vent holds the pressure -- a "
         + "rate, set by the kinetics there", unit: "W" },
-      { sym: "x", means: "the mass fraction of vapour in what the vent "
+      { sym: "x", means: "the mass fraction of vapor in what the vent "
         + "passes, taken constant", unit: "-" },
     ],
     note: "The formula is a restricted estimate of latent-heat removal, "
@@ -726,7 +726,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     title: "Accumulation, energy and the vent",
     body: "The process-safety chapter computed the {@mtsr|MTSR} of a batch whose "
       + "cooling fails, and stopped at the boiling point: the engine's "
-      + "batch reactor has no vapour phase, and in Stoessel's classes 3 and "
+      + "batch reactor has no vapor phase, and in Stoessel's classes 3 and "
       + "4 the boiling can be the barrier, provided the condenser or vent "
       + "it relies on is designed for that duty.  This section states what that proviso costs.  The barrier is a vent, sized for the reaction's "
       + "power at the relieving temperature, very likely two-phase, "
@@ -811,7 +811,7 @@ export const OVERPRESSURE_LIMITS: readonly LessonLimit[] = [
   { id: "liquid-flash",
     title: "Liquid equation and flashing",
     body: "Neither this chapter's arithmetic nor the engine's reliefValve sizer tests "
-      + "whether a relieved liquid reaches its vapour pressure in the valve "
+      + "whether a relieved liquid reaches its vapor pressure in the valve "
       + "(the section on the liquid valve).  Example 4 declares the hypothesis on its one liquid "
       + "case; the sizer applies the single-phase equation to saturated "
       + "drum liquids that would flash, and its areas for them carry that "
@@ -841,7 +841,7 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
       "The first cause on the designer's list",
     ],
     correct: 1,
-    feedback: "A kilogram of liquid passes a square millimetre of valve many times faster than a kilogram of vapour, so a smaller vapour load can need the larger valve.  The device is sized for the largest area, not the largest flow (governing scenario).",
+    feedback: "A kilogram of liquid passes a square millimeter of valve many times faster than a kilogram of vapor, so a smaller vapor load can need the larger valve.  The device is sized for the largest area, not the largest flow (governing scenario).",
   },
   {
     id: "blocked-hypothesis", steps: [2],
@@ -853,7 +853,7 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
       "The flow measured at the compressor discharge during a trip",
     ],
     correct: 2,
-    feedback: "The example takes the converged feed whatever the pressure it pushes against, and says so.  What a real compressor delivers into a closed outlet is set by its own curve and protection, none of which is modelled there (blocked outlet).",
+    feedback: "The example takes the converged feed whatever the pressure it pushes against, and says so.  What a real compressor delivers into a closed outlet is set by its own curve and protection, none of which is modeled there (blocked outlet).",
   },
   {
     id: "choked", steps: [8, 9],
@@ -869,7 +869,7 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "two-phase-vent", steps: [13],
-    q: "A runaway vent passes a mixture in which only a fraction x of the mass leaving is vapour, and the vapour must carry away the reaction's power as latent heat.  How much mass must the vent pass, compared with all-vapour flow?",
+    q: "A runaway vent passes a mixture in which only a fraction x of the mass leaving is vapor, and the vapor must carry away the reaction's power as latent heat.  How much mass must the vent pass, compared with all-vapor flow?",
     options: [
       "The same mass, because the power is the same",
       "Only the fraction x of it",
@@ -877,6 +877,6 @@ export const OVERPRESSURE_QUIZ: readonly QuizQuestion[] = [
       "1/x times as much, ten times as much at x = 0.1",
     ],
     correct: 3,
-    feedback: "Only the vapour carries latent heat, so to remove the same power the vent must pass 1/x times the mass.  That is why a two-phase vent is sized by a different method from the single-phase equations (two-phase venting).",
+    feedback: "Only the vapor carries latent heat, so to remove the same power the vent must pass 1/x times the mass.  That is why a two-phase vent is sized by a different method from the single-phase equations (two-phase venting).",
   },
 ];

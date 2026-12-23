@@ -163,7 +163,7 @@ export function ChangeCard({ id, title, knob, value, onValue, base, changed, bus
 
 function YearCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.Element {
   const p = a?.eco.priceOrigins ?? [];
-  const bills: [string, string][] = [["raw materials", "C_RM"], ["operating labour", "C_OL"], ["utilities", "C_UT"]];
+  const bills: [string, string][] = [["raw materials", "C_RM"], ["operating labor", "C_OL"], ["utilities", "C_UT"]];
   return (
     <Frame id="year" title="Example 1. A year of operation (engine run)" busy={busy} rung="r0" arithmetic="the revenue less the raw-material bill">
       <Table withTableBorder withColumnBorders fz="xs" data-table="year">
@@ -250,7 +250,7 @@ function BalanceCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.E
             );
           })}
         </svg>
-        <Text size="xs" c="dimmed" data-chart-key="">left bar of each year: book value of the plant (blue), working capital (orange), cash (teal); right bar: liabilities (red), share capital (grey), retained earnings (violet)</Text>
+        <Text size="xs" c="dimmed" data-chart-key="">left bar of each year: book value of the plant (blue), working capital (orange), cash (teal); right bar: liabilities (red), share capital (gray), retained earnings (violet)</Text>
       </Box>
       <Table withTableBorder withColumnBorders fz="xs" mt={6} data-table="identities">
         <Table.Tbody>
@@ -326,7 +326,7 @@ function BreakEvenCard({ base, run, busy }: { base: Appraisal | null; run: Appra
 function WorkingCapitalCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.Element {
   const w = workingCapital(a);
   return (
-    <Frame id="workingCapital" title="Example 12. The working capital, itemised (engine run)" busy={busy} rung="r1" arithmetic="none: each line, its rule and the net are the engine's">
+    <Frame id="workingCapital" title="Example 12. The working capital, itemized (engine run)" busy={busy} rung="r1" arithmetic="none: each line, its rule and the net are the engine's">
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="workingCapital" style={{ minWidth: 480 }}>
           <Table.Thead><Table.Tr><Table.Th>line</Table.Th><Table.Th style={{ textAlign: "right" }}>EUR</Table.Th><Table.Th>the engine's rule</Table.Th></Table.Tr></Table.Thead>
@@ -346,7 +346,7 @@ function TornadoCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.E
   const W = 520, x = (v: number): number => 140 + (v - lo) / (hi - lo) * (W - 150);
   return (
     <Frame id="tornado" title="Example 14. The sensitivity bars (engine run)" busy={busy} rung={TORNADO_RUNG} arithmetic="the horizontal position of each end of a bar, from the engine's net present value at that end">
-      <Text size="sm" data-tornado-base="">The bars stand on the itemised plant (second rung): its net present value is {money(a?.eco.NPV)} EUR at the base values.</Text>
+      <Text size="sm" data-tornado-base="">The bars stand on the itemized plant (second rung): its net present value is {money(a?.eco.NPV)} EUR at the base values.</Text>
       <Text size="xs" data-caveat="">{t?.caveat ?? ""}</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="tornado" style={{ minWidth: 520 }}>
@@ -383,7 +383,7 @@ export const RECORDED_REFUSALS = {
 /** The words a reader sees for the engine's input keys of the sensitivity; an unknown key is shown as the engine writes it. */
 const INPUT_WORDS: Readonly<Record<string, string>> = {
   "price.powder": "price of the powder", "price.feed": "price of the feed", FCI: "fixed capital", streamFactor: "stream factor",
-  labourRate: "labour rate", discountRate: "discount rate", taxRate: "tax rate",
+  labourRate: "labor rate", discountRate: "discount rate", taxRate: "tax rate",
 };
 export const inputWord = (key: string): string => INPUT_WORDS[key] ?? key;
 const inputValue = (x: number): string => (Math.abs(x) >= 1000 ? money(x) : frac(x, 3));
@@ -450,14 +450,14 @@ const PROBLEMS: readonly { n: number; title: string; statement: string }[] = [
   { n: 1, title: "Year 2 from year 1", statement: "From the balance sheet of year 1 and the income statement and cash-flow statement of year 2 of the first rung, rebuild the cash, the net fixed assets and the retained earnings of year 2, and compare with the engine's balance sheet." },
   { n: 2, title: "The net present value from the table", statement: "From the printed cash flows and discount factors of the discounted-flow table, add the discounted flows and compare the sum with the engine's net present value." },
   { n: 3, title: "A tax rate for a longer payback", statement: "Find the tax rate at which the discounted payback of the first rung passes four years, and say what it does to the profit and to the capital." },
-  { n: 4, title: "The input to question first", statement: "From the sensitivity bars of the itemised plant (the second rung), find the single input whose worse end leaves the smallest net present value, and say whether any end changes the sign of the value." },
+  { n: 4, title: "The input to question first", statement: "From the sensitivity bars of the itemized plant (the second rung), find the single input whose worse end leaves the smallest net present value, and say whether any end changes the sign of the value." },
 ];
 
 function Problems({ A, R1 }: { A: Appraisal | null; R1: Appraisal | null }): JSX.Element {
   const sol = problemSolutions(A, R1);
   return (
     <Stack gap="sm" data-problems="">
-      <OriginMark of="page" arithmetic="each solution is the page's sum on the rows of the runs above" note="the problems are solved on the first rung's rows, and on the itemised plant (second rung) for the last" />
+      <OriginMark of="page" arithmetic="each solution is the page's sum on the rows of the runs above" note="the problems are solved on the first rung's rows, and on the itemized plant (second rung) for the last" />
       {PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>

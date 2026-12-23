@@ -115,7 +115,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Cost indices",
     body: "A cost is valid at the date of its source. It is brought to another date with a cost index \\(I\\), a number that tracks the price of a fixed basket of "
-      + "plant equipment and labour; the Chemical Engineering Plant Cost Index (CEPCI), published monthly by the journal Chemical Engineering, is the one the "
+      + "plant equipment and labor; the Chemical Engineering Plant Cost Index (CEPCI), published monthly by the journal Chemical Engineering, is the one the "
       + "Turton correlation is tied to. The update assumes that the item and the basket changed in price in proportion: it carries an error that grows with "
       + "the interval and that the index does not state. A cost in another currency is converted at an exchange rate \\(\\varphi\\) of its own date. The engine takes both "
       + "numbers from the costing block of the case (the case declares the CEPCI of the cost year, the CEPCI of the base year and the exchange rate; none is "
@@ -212,15 +212,15 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "working-capital", name: "Working capital", terms: ["working capital"] },
     ],
-    body: "The fixed capital builds the plant; the working capital keeps it running before the first sale is paid. Three rules are in use. Itemised: what the plant "
+    body: "The fixed capital builds the plant; the working capital keeps it running before the first sale is paid. Three rules are in use. Itemized: what the plant "
       + "holds and owes, in days: raw-material stock at the purchase price, product stock at the cost to make it, receivables at the sales price, a minimum cash, less the "
       + "payables to suppliers; a day of an annual figure is 1/365 of it. A fraction \\(\\alpha\\) of the annual sales. A fraction \\(\\beta\\) of the fixed capital. They "
       + "answer one question and give different numbers. A book may quote working capital as a share \\(x\\) of the total capital investment, a different base from the "
       + "fixed capital: a share \\(x\\) of the total is \\(x/(1-x)\\) of the fixed. The engine has two models: the fraction of the fixed capital (0.15 unless the case "
-      + "declares another) and an itemised build-up declared by a `workingCapital { ... }` block, which takes the product stock from the case's storage tanks.",
+      + "declares another) and an itemized build-up declared by a `workingCapital { ... }` block, which takes the product stock from the case's storage tanks.",
     formula: String.raw`W_{\mathrm{i}}=\frac{d_{\mathrm{r}}M+d_{\mathrm{p}}K+d_{\mathrm{s}}S+d_{\mathrm{k}}K-d_{\mathrm{y}}M}{365}\qquad W_{\mathrm{S}}=\alpha\,S\qquad W_{\mathrm{F}}=\beta\,F`,
     where: [
-      { sym: "W_{\\mathrm{i}}", means: "itemised working capital", unit: "million EUR" },
+      { sym: "W_{\\mathrm{i}}", means: "itemized working capital", unit: "million EUR" },
       { sym: "d_{\\mathrm{r}}", means: "days of raw-material purchases held in stock", unit: "day" },
       { sym: "M", means: "annual raw-material bill", unit: "million EUR per year" },
       { sym: "d_{\\mathrm{p}}", means: "days of product held in stock, valued at cost", unit: "day" },
@@ -235,12 +235,12 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       { sym: "\\beta", means: "that fraction of the fixed capital" },
       { sym: "F", means: "fixed capital", unit: "million EUR" },
     ],
-    note: "In the engine: src/postProcessing/EconomicsPass.cpp (buildWorkingCapital for the itemised model; the fraction model and its default 0.15 in the economics block).",
+    note: "In the engine: src/postProcessing/EconomicsPass.cpp (buildWorkingCapital for the itemized model; the fraction model and its default 0.15 in the economics block).",
   },
   {
     n: 8,
     title: "Interest during construction and the loan schedule",
-    body: "A share of the fixed capital may be borrowed; the equity is the rest. During construction the lender pays out in instalments at the end of each year; the "
+    body: "A share of the fixed capital may be borrowed; the equity is the rest. During construction the lender pays out in installments at the end of each year; the "
       + "interest on what has been drawn is not paid in cash but added to the balance (interest during construction, IDC), so the loan at start-up is larger than the "
       + "sum of the draws. In operation the interest on the opening balance is paid every year; the grace years repay nothing; then the principal is repaid over the term, "
       + "as equal total payments (annuity) or equal principal (linear). The draws follow the capital outlay of each construction year, which the case declares as "
@@ -253,7 +253,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       { sym: "r", means: "annual interest rate on the balance" },
       { sym: "Q_k", means: "amount drawn at the end of construction year k: the debt share of the capital outlay of that year", unit: "million EUR" },
       { sym: "A", means: "constant yearly payment of an annuity (interest plus principal)", unit: "million EUR per year" },
-      { sym: "P", means: "balance at start-up: draws plus capitalised interest", unit: "million EUR" },
+      { sym: "P", means: "balance at start-up: draws plus capitalized interest", unit: "million EUR" },
       { sym: "n", means: "repayment years, after the grace years" },
       { sym: "Y_t", means: "interest paid in operating year t", unit: "million EUR per year" },
       { sym: "B_{t-1}", means: "balance at the start of operating year t", unit: "million EUR" },
@@ -405,7 +405,7 @@ export const PLANT_COST_LIMITS: readonly LessonLimit[] = [
   {
     id: "working-capital-model",
     title: "Working capital of the live case",
-    body: "The live case declares the fraction model (0.15 of the fixed capital). The itemised model of the engine, which reads the case's storage tanks, runs in the "
-      + "cases that declare it; the itemised arithmetic of this chapter replaces the tanks by days and uses the annual flows of the live case with illustrative day counts.",
+    body: "The live case declares the fraction model (0.15 of the fixed capital). The itemized model of the engine, which reads the case's storage tanks, runs in the "
+      + "cases that declare it; the itemized arithmetic of this chapter replaces the tanks by days and uses the annual flows of the live case with illustrative day counts.",
   },
 ];

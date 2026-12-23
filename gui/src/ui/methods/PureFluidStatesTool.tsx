@@ -104,7 +104,7 @@ export function PhaseFigure({ d }: { d: PhaseDiagram | null }): JSX.Element {
   const line = (pts: readonly { T: number; P: number }[]): string => pts.map((p) => `${x(p.T).toFixed(1)},${y(p.P).toFixed(1)}`).join(" ");
   return (
     <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} width="100%" style={{ maxWidth: FIG.w, display: "block" }} role="img"
-      aria-label="The pressure-temperature diagram of water: the line of liquid and vapour from the triple point to the critical point, the line of sublimation below it and the line of fusion rising from the triple point">
+      aria-label="The pressure-temperature diagram of water: the line of liquid and vapor from the triple point to the critical point, the line of sublimation below it and the line of fusion rising from the triple point">
       <rect x={FIG.l} y={FIG.t} width={FIG.w - FIG.l - FIG.r} height={FIG.h - FIG.b - FIG.t} fill="none" stroke={ink} strokeWidth={0.6} />
       {[0, 2, 4, 6, 8].map((e) => (
         <g key={e}><line x1={FIG.l - 3} x2={FIG.l} y1={y(10 ** e)} y2={y(10 ** e)} stroke={ink} /><text x={FIG.l - 6} y={y(10 ** e) + 4} textAnchor="end" {...t}>1e{e}</text></g>
@@ -123,8 +123,8 @@ export function PhaseFigure({ d }: { d: PhaseDiagram | null }): JSX.Element {
           <circle cx={x(d.critical.T)} cy={y(d.critical.P)} r={4} fill="none" stroke={ink} strokeWidth={1.6} />
           <text x={x(d.triple.T) + 8} y={y(d.triple.P) + 14} {...t}>triple point: {g6(d.triple.T)} K, {g6(d.triple.P)} Pa</text>
           <text x={x(d.critical.T) - 8} y={y(d.critical.P) - 8} textAnchor="end" {...t}>critical point: {g6(d.critical.T)} K, {g6(d.critical.P)} Pa</text>
-          <text x={x(430)} y={y(3e4)} {...t}>liquid-vapour</text>
-          <text x={x(246)} y={y(15)} {...t}>solid-vapour</text>
+          <text x={x(430)} y={y(3e4)} {...t}>liquid-vapor</text>
+          <text x={x(246)} y={y(15)} {...t}>solid-vapor</text>
           <text x={x(278)} y={y(3e6)} {...t}>solid-liquid</text>
         </g>
       )}
@@ -136,7 +136,7 @@ export function PhaseFigure({ d }: { d: PhaseDiagram | null }): JSX.Element {
 
 function TableCard({ rows, busy }: { rows: readonly SatRow[]; busy: boolean }): JSX.Element {
   return (
-    <Frame id="saturation" title="Example 1. Vapour pressure and the saturated states of water (engine run)" run={PURE_DOME_CASE} busy={busy}
+    <Frame id="saturation" title="Example 1. Vapor pressure and the saturated states of water (engine run)" run={PURE_DOME_CASE} busy={busy}
       arithmetic="no arithmetic on the values: the page chooses the row of the run nearest each of six temperatures and prints that row's own temperature">
       {tableRows(rows).map(({ index, row }) => (
         <Row key={index} what={`row at T = ${g6(row.T)} K: P sat, v_f, v_g`}
@@ -169,11 +169,11 @@ function QualityCard({ lv, busy }: { lv: Lever | null; busy: boolean }): JSX.Ele
     <Frame id="quality" title="Example 3. The exhaust of an expansion: the quality three ways (engine runs)" run={PURE_FLASH_CASE} busy={busy}
       arithmetic="the quality from the entropy and from the enthalpy of the state with the saturated legs at its temperature, and the specific volume by the lever rule on the legs">
       <Row what="temperature of the state" value={g6(lv?.T)} unit="K" by="engine" />
-      <Row what="vapour fraction published by the flash" value={g6(lv?.xEngine)} unit="-" by="engine" />
+      <Row what="vapor fraction published by the flash" value={g6(lv?.xEngine)} unit="-" by="engine" />
       <Row what="saturated liquid entropy s_f" value={g6(lv ? lv.leg.s_f / 1000 : null)} unit="kJ/(kg K)" by="engine" />
-      <Row what="saturated vapour entropy s_g" value={g6(lv ? lv.leg.s_g / 1000 : null)} unit="kJ/(kg K)" by="engine" />
+      <Row what="saturated vapor entropy s_g" value={g6(lv ? lv.leg.s_g / 1000 : null)} unit="kJ/(kg K)" by="engine" />
       <Row what="saturated liquid enthalpy h_f" value={g6(lv ? lv.leg.h_f / 1000 : null)} unit="kJ/kg" by="engine" />
-      <Row what="saturated vapour enthalpy h_g" value={g6(lv ? lv.leg.h_g / 1000 : null)} unit="kJ/kg" by="engine" />
+      <Row what="saturated vapor enthalpy h_g" value={g6(lv ? lv.leg.h_g / 1000 : null)} unit="kJ/kg" by="engine" />
       <Row what="quality from the entropy" value={g6(lv?.xFromS)} unit="-" by="page" />
       <Row what="quality from the enthalpy" value={g6(lv?.xFromH)} unit="-" by="page" />
       <Row what="specific volume by the lever rule" value={g4(lv?.v)} unit="m3/kg" by="page" />
@@ -187,13 +187,13 @@ function LatentCard({ w, c, plate, busyW, busyD }: {
   return (
     <Stack gap="xs" data-card="latent">
       <Frame id="latent-450" title="Example 4. Latent heat at 450 K from the two states (engine run)" run={PURE_WATER_CASE} busy={busyW}
-        arithmetic="the enthalpy of the vapour less that of the liquid, and the temperature times the difference of the entropies">
+        arithmetic="the enthalpy of the vapor less that of the liquid, and the temperature times the difference of the entropies">
         <Row what="temperature of both states" value={g4(w?.liquid.T)} unit="K" by="engine" />
-        <Row what="enthalpy of vaporisation, h vapour less h liquid" value={g6(w?.dh)} unit="J/kg" by="page" />
-        <Row what="T times (s vapour less s liquid)" value={g6(w?.TdS)} unit="J/kg" by="page" />
+        <Row what="enthalpy of vaporization, h vapor less h liquid" value={g6(w?.dh)} unit="J/kg" by="page" />
+        <Row what="T times (s vapor less s liquid)" value={g6(w?.TdS)} unit="J/kg" by="page" />
       </Frame>
       <Frame id="clapeyron" title="Example 5. The slope of the saturation line on the dome (engine run)" run={PURE_DOME_CASE} busy={busyD}
-        arithmetic="the central difference of the saturation pressure over the two neighbouring rows, and the right side of the Clapeyron equation of the same row">
+        arithmetic="the central difference of the saturation pressure over the two neighboring rows, and the right side of the Clapeyron equation of the same row">
         <Row what="temperature of the row" value={g6(c?.T)} unit="K" by="engine" />
         <Row what="saturation pressure of the row" value={g6(c?.psat)} unit="Pa" by="engine" />
         <Row what="latent heat of the row" value={g6(c?.h_fg)} unit="J/kg" by="engine" />
@@ -206,7 +206,7 @@ function LatentCard({ w, c, plate, busyW, busyD }: {
         arithmetic="the saturated legs of the dome run's own plateau at its saturation temperature; the same run the steam-cycle chapter reads">
         <Row what="saturation temperature at 80 bar" value={g6(plate?.T)} unit="K" by="engine" />
         <Row what="saturated liquid enthalpy h_f" value={g6(plate ? plate.h_f / 1000 : null)} unit="kJ/kg" by="engine" />
-        <Row what="saturated vapour enthalpy h_g" value={g6(plate ? plate.h_g / 1000 : null)} unit="kJ/kg" by="engine" />
+        <Row what="saturated vapor enthalpy h_g" value={g6(plate ? plate.h_g / 1000 : null)} unit="kJ/kg" by="engine" />
         <Row what="latent heat" value={g6(plate ? plate.h_fg / 1000 : null)} unit="kJ/kg" by="engine" />
       </Frame>
     </Stack>
@@ -216,14 +216,14 @@ function LatentCard({ w, c, plate, busyW, busyD }: {
 function PairsCard({ f, busy }: { f: Record<string, FlashState> | null; busy: boolean }): JSX.Element {
   return (
     <Frame id="pairs" title="Example 7. Four states, four pairs of variables (engine run)" run={PURE_FLASH_CASE} busy={busy}
-      arithmetic="no arithmetic: the temperature, pressure and vapour fraction of each state are the flash's own">
+      arithmetic="no arithmetic: the temperature, pressure and vapor fraction of each state are the flash's own">
       {FLASH_OPS.flatMap((n) => {
         const s = f?.[n];
         const tag = `${n} (${FLASH_PAIRS[n].pair}): ${FLASH_PAIRS[n].given}`;
         return [
           <Row key={`${n}T`} what={`${tag}: temperature`} value={g6(s?.T)} unit="K" by="engine" />,
           <Row key={`${n}P`} what={`${n}: pressure`} value={g6(s?.P)} unit="Pa" by="engine" />,
-          <Row key={`${n}x`} what={`${n}: vapour fraction${s?.plateau ? " (on the plateau)" : ""}`} value={g6(s?.x)} unit="-" by="engine" />,
+          <Row key={`${n}x`} what={`${n}: vapor fraction${s?.plateau ? " (on the plateau)" : ""}`} value={g6(s?.x)} unit="-" by="engine" />,
         ];
       })}
     </Frame>
@@ -283,11 +283,11 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
     1: {
       lines: [
         `Lever rule on the volume: x = (v − v_f)/(v_g − v_f) = (${Q.quality.v} − ${Q.quality.v_f})/(${Q.quality.v_g} − ${Q.quality.v_f}) = ${f4(q.x)}.`,
-        `One kilogram holds ${f4(q.x)} kg of vapour and ${f4(1 - q.x)} kg of liquid.`,
+        `One kilogram holds ${f4(q.x)} kg of vapor and ${f4(1 - q.x)} kg of liquid.`,
         `Check: (1 − x) v_f + x v_g = ${f4(q.vf)} + ${f4(q.vg)} = ${f4(q.vf + q.vg)} m3/kg, the given volume.`,
       ],
-      error: `Taking the volume fraction of the vapour for the quality gives x v_g/v = ${f4(q.vg / Q.quality.v)} here; the quality is a mass fraction, `
-        + "and the vapour is much lighter than the liquid.",
+      error: `Taking the volume fraction of the vapor for the quality gives x v_g/v = ${f4(q.vg / Q.quality.v)} here; the quality is a mass fraction, `
+        + "and the vapor is much lighter than the liquid.",
     },
     2: {
       lines: [
@@ -295,12 +295,12 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `Clapeyron: dP/dT = h_fg/(T (v_g − v_f)) = ${Q.clapeyron.h_fg}/(${Q.clapeyron.T} × ${f3(c.dv)}) = ${f1(c.slope)} Pa/K.`,
         `The saturation pressure rises by about ${f1(c.slope)} Pa over one kelvin at that temperature.`,
       ],
-      error: "Using the volume of the vapour alone for the difference leaves out the liquid's volume; the error is the "
+      error: "Using the volume of the vapor alone for the difference leaves out the liquid's volume; the error is the "
         + "ratio of the two volumes, here a third of one percent, and larger near the critical point.",
     },
     3: {
       lines: [
-        `The vapour is at ${Q.offsets.Tsteam} K, above the saturation temperature ${Q.offsets.Tsat} K: it is superheated by ${f1(o.superheat)} K.`,
+        `The vapor is at ${Q.offsets.Tsteam} K, above the saturation temperature ${Q.offsets.Tsat} K: it is superheated by ${f1(o.superheat)} K.`,
         `The liquid is at ${Q.offsets.Tliquid} K, below ${Q.offsets.Tsat} K: it is subcooled by ${f1(o.subcooling)} K.`,
         "Both excesses are positive by definition; a negative value of either means the state is on the other side of the line.",
       ],
@@ -388,7 +388,7 @@ export function PureFluidStatesTool({ results }: { results?: PureRuns } = {}): J
       <Group gap={8} wrap="wrap">
         <Text size="xs" c="dimmed" data-figure-caption="">
           The pressure-temperature plane of water, from the engine's run of its phase diagram.  Full line: liquid and
-          vapour; dashed: solid and vapour; dotted: solid and liquid.  Filled circle: the point where the three meet;
+          vapor; dashed: solid and vapor; dotted: solid and liquid.  Filled circle: the point where the three meet;
           open circle: the end of the full line.
         </Text>
         <OriginMark of="engine" run={liveRun(PURE_PHASE_CASE, live && phaseRun.busy, `fig:${diagram?.critical.T ?? "-"}`)} />

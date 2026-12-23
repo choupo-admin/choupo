@@ -69,21 +69,21 @@ export const PSYCHRO_CITES: Readonly<Record<string, PsychroCite>> = {
 
 /** The chapter's first paragraph: its summary (the one number follows it on the page, live). */
 export const PSYCHRO_OPENING = "Psychrometry is the determination of the properties of a mixture of a "
-  + "gas and a condensable vapour.  At a fixed total pressure \\(P\\) the state of such a mixture is "
+  + "gas and a condensable vapor.  At a fixed total pressure \\(P\\) the state of such a mixture is "
   + "fixed by two independent properties.  The psychrometric chart plots the humidity ratio \\(Y\\), "
-  + "the mass of vapour per unit mass of dry gas, against the dry-bulb temperature \\(T\\) at one "
+  + "the mass of vapor per unit mass of dry gas, against the dry-bulb temperature \\(T\\) at one "
   + "total pressure; every other property is read at the point \\((T, Y)\\).  The governing relation is "
   + "Dalton's law for a mixture of ideal gases, \\(Y = (M_v/M_c)\\,p_v/(P - p_v)\\), with \\(p_v\\) the "
-  + "partial pressure of the vapour and \\(M_v\\), \\(M_c\\) the molar masses of vapour and carrier "
+  + "partial pressure of the vapor and \\(M_v\\), \\(M_c\\) the molar masses of vapor and carrier "
   + "gas.  The chart below is computed by the engine; the default is air and water at 101 325 Pa.";
 
 export const PSYCHRO_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The psychrometric chart",
-    body: "The chart is drawn for one carrier gas, one condensable vapour and one total pressure "
+    body: "The chart is drawn for one carrier gas, one condensable vapor and one total pressure "
       + "\\(P\\), all three set in the controls.  Abscissa: the dry-bulb temperature \\(T\\), the "
-      + "temperature of the gas itself, in °C.  Ordinate: the humidity ratio \\(Y\\), in kg of vapour "
+      + "temperature of the gas itself, in °C.  Ordinate: the humidity ratio \\(Y\\), in kg of vapor "
       + "per kg of dry carrier gas.  The engine draws four families of lines.  (1) The saturation "
       + "curve \\(Y_\\mathrm{sat}(T)\\), heavy solid line: the upper bound of the single-phase region.  "
       + "(2) Lines of constant relative humidity \\(\\varphi\\), thin solid lines, at the values set in "
@@ -93,7 +93,7 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "thermal conductivity of the pair can be estimated.  The marker is the state point set in "
       + "the controls by its dry-bulb temperature and relative humidity; the table beside the "
       + "chart lists what the engine reports for it.  Every curve ends where the {@partial-pressure|partial pressure} "
-      + "of the vapour would reach 0.65 P.",
+      + "of the vapor would reach 0.65 P.",
     note: "Every relation of this chapter is stated as the engine evaluates it, in "
       + "src/propertyOps/PsychrometricChart.cpp (PsychrometricChart::run); where the textbook "
       + "relation differs, both are given and named.",
@@ -101,10 +101,10 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Humidity ratio",
-    body: "The humidity ratio \\(Y\\) is the mass of vapour carried by unit mass of dry carrier gas.  "
+    body: "The humidity ratio \\(Y\\) is the mass of vapor carried by unit mass of dry carrier gas.  "
       + "The basis is the dry gas because the carrier is conserved through a heater, a cooler, a "
-      + "dryer or a humidifier: per kilogram of it, the vapour balance between two states is the "
-      + "difference of two values of \\(Y\\).  In a mixture of ideal gases the mole ratio of vapour to "
+      + "dryer or a humidifier: per kilogram of it, the vapor balance between two states is the "
+      + "difference of two values of \\(Y\\).  In a mixture of ideal gases the mole ratio of vapor to "
       + "carrier equals the ratio of their partial pressures (Dalton's law), which gives the first "
       + "relation below; the second is its inverse, used by the engine when a state is given by "
       + "\\(Y\\).  The molar masses are those of the two component records, so the chart of water in "
@@ -112,16 +112,16 @@ export const PSYCHRO_STEPS: readonly LessonStep[] = [
       + "enhancement factor, {@fugacity|fugacity} coefficient or {@poynting-factor|Poynting correction} is applied; the error is "
       + "small at ambient pressure and grows with \\(P\\).",
     formula: String.raw`\begin{aligned}
-Y &= \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapour / kg dry gas}]\\[4pt]
+Y &= \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapor / kg dry gas}]\\[4pt]
 p_v &= \frac{Y\, P}{M_v / M_c + Y}
 \end{aligned}`,
     where: [
-      { sym: "Y", means: "Humidity ratio: mass of condensable vapour per unit mass of dry carrier "
+      { sym: "Y", means: "Humidity ratio: mass of condensable vapor per unit mass of dry carrier "
         + "gas.  (The absorption chapters use the same letter for a {@mole-ratio|solute mole ratio}.)",
-        unit: "kg vapour / kg dry gas" },
+        unit: "kg vapor / kg dry gas" },
       { sym: "M_v", means: "Molar mass of the condensable, from its component record.", unit: "g/mol" },
       { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "g/mol" },
-      { sym: "p_v", means: "Partial pressure of the vapour in the mixture.", unit: "Pa" },
+      { sym: "p_v", means: "Partial pressure of the vapor in the mixture.", unit: "Pa" },
       { sym: "P", means: "Total pressure.  It enters the definition of Y and is on neither axis of "
         + "the chart.", unit: "Pa" },
     ],
@@ -129,18 +129,18 @@ p_v &= \frac{Y\, P}{M_v / M_c + Y}
   {
     n: 3,
     title: "Saturation and relative humidity",
-    body: "The partial pressure of the vapour cannot exceed the saturation pressure "
+    body: "The partial pressure of the vapor cannot exceed the saturation pressure "
       + "\\(P_\\mathrm{sat}(T)\\) of the condensable at the gas temperature.  The humidity ratio at "
       + "\\(p_v = P_\\mathrm{sat}(T)\\) is the saturation humidity \\(Y_\\mathrm{sat}(T)\\), the "
       + "saturation curve of the chart; a point above it is a saturated gas carrying liquid.  The "
-      + "relative humidity \\(\\varphi\\) is the ratio of the partial pressure of the vapour to the "
+      + "relative humidity \\(\\varphi\\) is the ratio of the partial pressure of the vapor to the "
       + "saturation pressure at the same temperature.  It is a ratio of pressures, not of humidity "
       + "ratios: \\(Y/Y_\\mathrm{sat} = \\varphi\\,(P - P_\\mathrm{sat})/(P - \\varphi P_\\mathrm{sat})\\), "
       + "which is smaller than \\(\\varphi\\).  The engine takes \\(P_\\mathrm{sat}(T)\\) from the "
-      + "{@vapour-pressure|vapour-pressure} model of the condensable's component record, the function a flash of that "
+      + "{@vapour-pressure|vapor-pressure} model of the condensable's component record, the function a flash of that "
       + "component uses, and draws each line of constant \\(\\varphi\\) as \\(Y(\\varphi, T)\\).  "
       + "Validity: the liquid is the pure condensable; a solution, or moisture bound in a solid, "
-      + "is in equilibrium with a lower vapour pressure (see Limits).",
+      + "is in equilibrium with a lower vapor pressure (see Limits).",
     formula: String.raw`\begin{aligned}
 \varphi &= \frac{p_v}{P_\mathrm{sat}(T)}\\[4pt]
 Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \varphi\, P_\mathrm{sat}(T)}\\[4pt]
@@ -149,16 +149,16 @@ Y_\mathrm{sat}(T) &= Y(1, T)
     where: [
       { sym: "\\varphi", means: "Relative humidity, a fraction; the controls and the engine's "
         + "report give it in per cent.", unit: "-" },
-      { sym: "P_\\mathrm{sat}", means: "Saturation (vapour) pressure of the pure condensable at T.  "
+      { sym: "P_\\mathrm{sat}", means: "Saturation (vapor) pressure of the pure condensable at T.  "
         + "A property of the condensable alone: it does not depend on the total pressure.",
         unit: "Pa" },
       { sym: "T", means: "Dry-bulb temperature: the temperature of the gas.",
         unit: "°C on the chart, K in the relations" },
       { sym: "Y_\\mathrm{sat}", means: "Saturation humidity: the humidity ratio of gas saturated at T "
-        + "and P.", unit: "kg vapour / kg dry gas" },
+        + "and P.", unit: "kg vapor / kg dry gas" },
     ],
     note: "Because \\(P_\\mathrm{sat}\\) rises steeply with temperature, heating at constant \\(Y\\) "
-      + "lowers \\(\\varphi\\) although no vapour is removed.  A mass balance is written in \\(Y\\), "
+      + "lowers \\(\\varphi\\) although no vapor is removed.  A mass balance is written in \\(Y\\), "
       + "never in \\(\\varphi\\).  As \\(P_\\mathrm{sat}\\) approaches \\(P\\) the saturation humidity "
       + "grows without bound, which is why the engine ends every curve at \\(p_v = 0.65\\,P\\).",
   },
@@ -177,7 +177,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "liquid and not a frost point.  A dew point below −60 °C is reported as −60 °C.",
     formula: String.raw`P_\mathrm{sat}(T_\mathrm{dp}) = p_v = \frac{Y\, P}{M_v / M_c + Y}`,
     where: [
-      { sym: "T_\\mathrm{dp}", means: "Dew point: the saturation temperature of the vapour at its "
+      { sym: "T_\\mathrm{dp}", means: "Dew point: the saturation temperature of the vapor at its "
         + "partial pressure in the gas.", unit: "°C" },
     ],
   },
@@ -189,14 +189,14 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "exchanged with the surroundings, the liquid being supplied at \\(T_\\mathrm{as}\\).  It is a "
       + "thermodynamic property of the state.  The energy balance, per kilogram of dry gas, "
       + "between the state \\((T, Y)\\) and the saturated outlet equates the sensible heat given "
-      + "up by the humid gas to the {@latent-heat|latent heat} of the vapour added: the first relation below.  As "
+      + "up by the humid gas to the {@latent-heat|latent heat} of the vapor added: the first relation below.  As "
       + "the engine evaluates it for the state point, \\(T_\\mathrm{as}\\) is the root of that "
       + "relation found by bisection between the dew point and the dry-bulb temperature, with the "
       + "latent heat \\(\\lambda\\) and both heat capacities evaluated at \\(T_\\mathrm{as}\\), and with "
       + "the humid heat \\(c_s\\) taken at the saturated end, \\(Y_\\mathrm{sat}(T_\\mathrm{as})\\).  The "
       + "textbook form, with the humid heat of the entering gas, at \\(Y\\), is the energy balance itself (the gas cooled at "
-      + "constant \\(Y\\) to \\(T_\\mathrm{as}\\), then the vapour added at \\(T_\\mathrm{as}\\)); the engine's "
-      + "\\(c_s\\) is larger by \\((Y_\\mathrm{sat}(T_\\mathrm{as}) - Y)\\,c_\\mathrm{p,vapour}\\), "
+      + "constant \\(Y\\) to \\(T_\\mathrm{as}\\), then the vapor added at \\(T_\\mathrm{as}\\)); the engine's "
+      + "\\(c_s\\) is larger by \\((Y_\\mathrm{sat}(T_\\mathrm{as}) - Y)\\,c_\\mathrm{p,vapor}\\), "
       + "so its \\(T_\\mathrm{as}\\) is biased high, by an amount that vanishes as the state approaches "
       + "saturation.  The dashed lines of the chart are the same balance drawn from each anchor "
       + "\\(T_\\mathrm{as}\\) toward higher \\(T\\), there with \\(c_s\\) re-evaluated once at the line's "
@@ -204,21 +204,21 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "lies close to that dashed line, not exactly on it.",
     formula: String.raw`\begin{aligned}
 \text{balance:}\quad & c_s (T - T_\mathrm{as}) = \left( Y_\mathrm{sat}(T_\mathrm{as}) - Y \right) \lambda(T_\mathrm{as})\\[4pt]
-\text{engine, state point:}\quad & c_s = c_\mathrm{p,carrier}(T_\mathrm{as}) + Y_\mathrm{sat}(T_\mathrm{as})\, c_\mathrm{p,vapour}(T_\mathrm{as})\\[4pt]
-\text{textbook:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapour}
+\text{engine, state point:}\quad & c_s = c_\mathrm{p,carrier}(T_\mathrm{as}) + Y_\mathrm{sat}(T_\mathrm{as})\, c_\mathrm{p,vapor}(T_\mathrm{as})\\[4pt]
+\text{textbook:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapor}
 \end{aligned}`,
     where: [
       { sym: "T_\\mathrm{as}", means: "Adiabatic-saturation temperature of the state; also the "
         + "anchor temperature that labels each dashed line.", unit: "°C" },
       { sym: "c_s", means: "Humid heat: the heat capacity of one kg of dry carrier gas and the "
-        + "vapour it carries.", unit: "J/(kg dry gas K)" },
+        + "vapor it carries.", unit: "J/(kg dry gas K)" },
       { sym: "c_\\mathrm{p,carrier}", means: "Ideal-gas heat capacity of the dry carrier, from its "
         + "component record, at the temperature named (a point value, not a mean).",
         unit: "J/(kg K)" },
-      { sym: "c_\\mathrm{p,vapour}", means: "Ideal-gas heat capacity of the vapour, from the "
+      { sym: "c_\\mathrm{p,vapor}", means: "Ideal-gas heat capacity of the vapor, from the "
         + "condensable's component record, at the temperature named.", unit: "J/(kg K)" },
-      { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
-        + "named: the enthalpy of its vapour less that of its liquid, both as the property "
+      { sym: "\\lambda", means: "Latent heat of vaporization of the condensable at the temperature "
+        + "named: the enthalpy of its vapor less that of its liquid, both as the property "
         + "package prices them in a stream.", unit: "J/kg" },
     ],
   },
@@ -232,7 +232,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
     body: "The wet-bulb temperature \\(T_\\mathrm{wb}\\) is the steady temperature of a small wetted "
       + "surface, the wick of a wet-bulb thermometer, in a stream of the gas.  It is fixed by a "
       + "balance of rates, not by an equilibrium: the heat transferred from the gas to the surface "
-      + "equals the latent heat of the vapour that diffuses away from it.  The ratio of the two "
+      + "equals the latent heat of the vapor that diffuses away from it.  The ratio of the two "
       + "transfer coefficients, \\(h_c/k_Y\\), is the psychrometric ratio; by the {@chilton-colburn-analogy|Chilton-Colburn} "
       + "analogy between heat and mass transfer it is \\(c_s\\,\\mathrm{Le}^{2/3}\\), with "
       + "\\(\\mathrm{Le}\\) the {@lewis-number|Lewis number}.  \\(T_\\mathrm{wb}\\) therefore equals \\(T_\\mathrm{as}\\) only "
@@ -242,7 +242,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "\\(\\mathrm{Le}^{2/3}\\), the humid heat again taken at the saturated end.  \\(\\mathrm{Le}\\) is "
       + "evaluated once, at the dry-bulb temperature and in the dry carrier: \\(\\alpha\\) from the "
       + "thermal conductivity, the ideal-gas density at \\(P\\) and the heat capacity of the carrier, "
-      + "\\(D_\\mathrm{AB}\\) for the vapour in the carrier at \\(P\\).  The dotted lines use "
+      + "\\(D_\\mathrm{AB}\\) for the vapor in the carrier at \\(P\\).  The dotted lines use "
       + "\\(\\mathrm{Le}\\) at each line's anchor temperature.  On this page the diffusivity is "
       + "Fuller's estimate and the thermal conductivity Eucken's.  Where either cannot be "
       + "formed for the pair the engine reports \\(T_\\mathrm{wb} = T_\\mathrm{as}\\), draws no dotted "
@@ -260,9 +260,9 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio {@driving-force|driving force}.",
         unit: "kg dry gas/(m2 s)" },
       { sym: "\\mathrm{Le}", means: "Lewis number: {@thermal-diffusivity|thermal diffusivity} of the gas over the "
-        + "diffusivity of the vapour in it.", unit: "-" },
+        + "diffusivity of the vapor in it.", unit: "-" },
       { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m2/s" },
-      { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m2/s" },
+      { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapor in the carrier gas.", unit: "m2/s" },
       { sym: "k", means: "Thermal conductivity of the dry carrier gas.", unit: "W/(m K)" },
       { sym: "\\rho", means: "Density of the dry carrier as an ideal gas at P and the temperature "
         + "of the evaluation.", unit: "kg/m3" },
@@ -276,8 +276,8 @@ Y_\mathrm{sat}(T) &= Y(1, T)
     n: 7,
     title: "Enthalpy of humid gas",
     body: "The enthalpy \\(h\\) of the humid gas is counted per kilogram of dry carrier gas: the "
-      + "sensible enthalpy of the carrier and, for the \\(Y\\) kilograms of vapour it carries, the "
-      + "latent heat of vaporisation at the datum and the sensible enthalpy of the vapour.  The "
+      + "sensible enthalpy of the carrier and, for the \\(Y\\) kilograms of vapor it carries, the "
+      + "latent heat of vaporization at the datum and the sensible enthalpy of the vapor.  The "
       + "engine's datum is the carrier gas and the liquid condensable, both at 0 °C.  It "
       + "evaluates the two ideal-gas heat capacities at the dry-bulb temperature of the state and "
       + "multiplies each by the temperature in °C; the textbook relation uses their mean values "
@@ -287,7 +287,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "enthalpy scale nor lines of constant \\(h\\).  Along an adiabatic-saturation line \\(h\\) is nearly constant, "
       + "not exactly: it rises by the sensible enthalpy of the liquid evaporated, counted from "
       + "the datum.",
-    formula: String.raw`h = c_\mathrm{p,carrier}(T)\, t + Y \left[ \lambda_0 + c_\mathrm{p,vapour}(T)\, t \right] \qquad [\text{J / kg dry gas; reported in kJ / kg dry gas}]`,
+    formula: String.raw`h = c_\mathrm{p,carrier}(T)\, t + Y \left[ \lambda_0 + c_\mathrm{p,vapor}(T)\, t \right] \qquad [\text{J / kg dry gas; reported in kJ / kg dry gas}]`,
     where: [
       { sym: "h", means: "Specific enthalpy of the humid gas, per kilogram of dry carrier gas.",
         unit: "J/kg dry gas" },
@@ -303,7 +303,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "between such states.  Four elementary paths cover heaters, cooling coils, evaporative "
       + "coolers, adiabatic dryers and mixing boxes; steam injection and sorption on a desiccant "
       + "follow other paths, each set by its own balances.  Sensible heating and cooling: no "
-      + "vapour is added or removed, \\(Y\\) is constant and the path is horizontal, to the right on "
+      + "vapor is added or removed, \\(Y\\) is constant and the path is horizontal, to the right on "
       + "heating and to the left on cooling; \\(\\varphi\\) falls on heating.  Cooling below the dew "
       + "point: the horizontal path meets the saturation curve at the dew point, further cooling "
       + "follows the saturation curve, and the condensate per kilogram of dry gas is the decrease "
@@ -312,7 +312,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "coil, whose outlet lies on the mixing line between that point and the inlet state.  "
       + "Adiabatic humidification: liquid evaporates into the gas with no external heat and the "
       + "state moves up an adiabatic-saturation line toward its anchor, which it cannot pass; the "
-      + "gas of an adiabatic dryer follows the same path.  Mixing of two streams: dry gas, vapour "
+      + "gas of an adiabatic dryer follows the same path.  Mixing of two streams: dry gas, vapor "
       + "and enthalpy are conserved, so \\(Y_m\\) and \\(h_m\\) are averages weighted by the dry-gas "
       + "flows.  On the chart the mixed state lies on the straight segment joining the two states "
       + "to the approximation that the two humid heats are equal; the exact temperature follows "
@@ -326,12 +326,12 @@ Y_\mathrm{sat}(T) &= Y(1, T)
 \end{aligned}`,
     where: [
       { sym: "Y_\\mathrm{in}", means: "Humidity ratio of the gas entering the coil.",
-        unit: "kg vapour / kg dry gas" },
+        unit: "kg vapor / kg dry gas" },
       { sym: "T_\\mathrm{surface}", means: "Temperature of the coil surface, which is not the "
-        + "temperature of the bulk gas: a coil condenses vapour from gas that is far from "
+        + "temperature of the bulk gas: a coil condenses vapor from gas that is far from "
         + "saturation in the bulk.", unit: "°C" },
-      { sym: "Y_m", means: "Humidity ratio of the mixed stream; exact, because dry gas and vapour "
-        + "are both conserved.", unit: "kg vapour / kg dry gas" },
+      { sym: "Y_m", means: "Humidity ratio of the mixed stream; exact, because dry gas and vapor "
+        + "are both conserved.", unit: "kg vapor / kg dry gas" },
       { sym: "h_m", means: "Specific enthalpy of the mixed stream, per kilogram of dry gas.",
         unit: "J/kg dry gas" },
       { sym: "G", means: "Mass flow of dry carrier gas in a stream.", unit: "kg dry gas/s" },
@@ -346,11 +346,11 @@ Y_\mathrm{sat}(T) &= Y(1, T)
     body: "The total pressure enters the definition of \\(Y\\) and appears on neither axis: a chart "
       + "is valid at the pressure it was drawn for and at no other.  \\(P_\\mathrm{sat}(T)\\) is a "
       + "property of the condensable and does not depend on \\(P\\).  At fixed \\(T\\) and "
-      + "\\(\\varphi\\) the partial pressure of the vapour is therefore unchanged, while that of the "
+      + "\\(\\varphi\\) the partial pressure of the vapor is therefore unchanged, while that of the "
       + "carrier, \\(P - p_v\\), falls with \\(P\\): \\(Y\\) rises as \\(P\\) falls.  A chart drawn for "
       + "101 325 Pa and read at a site of lower barometric pressure understates the humidity "
       + "ratio of every state at given \\(T\\) and \\(\\varphi\\); the error is larger in a vacuum "
-      + "dryer and of the opposite sign in a pressurised system.  The dew point at given \\(Y\\) "
+      + "dryer and of the opposite sign in a pressurized system.  The dew point at given \\(Y\\) "
       + "moves as well, since \\(p_v\\) at given \\(Y\\) is proportional to \\(P\\).  The total pressure "
       + "is a control of this chart: the engine recomputes every curve and the state point at the "
       + "value set.  The ideal-gas relation for \\(Y\\) loses accuracy as \\(P\\) rises (see Limits).",
@@ -358,10 +358,10 @@ Y_\mathrm{sat}(T) &= Y(1, T)
   },
   {
     n: 10,
-    title: "Other gas-vapour systems",
+    title: "Other gas-vapor systems",
     body: "Nothing in the relations above is particular to air and water.  The carrier may be any "
-      + "component whose record declares it non-condensable, and the vapour any component with a "
-      + "vapour-pressure model.  Three things change with the system.  The ratio \\(M_v/M_c\\) "
+      + "component whose record declares it non-condensable, and the vapor any component with a "
+      + "vapor-pressure model.  Three things change with the system.  The ratio \\(M_v/M_c\\) "
       + "scales every humidity ratio: with nitrogen as the carrier in place of air, \\(Y\\) is "
       + "higher by the ratio of the two molar masses, about 3.4 %.  The latent heat and the heat "
       + "capacities set the slope of the adiabatic-saturation lines.  The Lewis number sets the "
@@ -369,7 +369,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "printed air-water chart, with its single family, is not to be used for a pair whose "
       + "\\(\\mathrm{Le}\\) is far from one.  For the dashed and dotted families the engine needs the "
       + "ideal-gas heat capacity of both species and, for the condensable, the heat of "
-      + "vaporisation at the normal boiling point and the critical temperature; for the dotted "
+      + "vaporization at the normal boiling point and the critical temperature; for the dotted "
       + "family, the two transport estimates as well.  A family that cannot be computed is "
       + "omitted and an advisory names the reason.",
   },
@@ -387,14 +387,14 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "curve-cut",
     title: "Upper end of the curves",
-    body: "As P_sat approaches P the gas becomes pure vapour and Y grows without bound, so the "
+    body: "As P_sat approaches P the gas becomes pure vapor and Y grows without bound, so the "
       + "engine ends every curve, and declines a state point, where the partial pressure of the "
-      + "vapour would reach 0.65 P.",
+      + "vapor would reach 0.65 P.",
   },
   {
     id: "mixing-chord",
     title: "Mixing chord",
-    body: "Enthalpy, not temperature, mixes linearly, and the humid heat carries a Y·c_p,vapour "
+    body: "Enthalpy, not temperature, mixes linearly, and the humid heat carries a Y·c_p,vapor "
       + "term, so the mixed state lies slightly off the straight segment when the two streams "
       + "differ in both temperature and humidity.",
   },
@@ -408,7 +408,7 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "ideal-gas",
     title: "Ideal-gas mixture",
-    body: "The relation (M_v/M_c)·p_v/(P − p_v) takes carrier and vapour as ideal gases that mix "
+    body: "The relation (M_v/M_c)·p_v/(P − p_v) takes carrier and vapor as ideal gases that mix "
       + "without interaction.  At ambient conditions the error is small; at elevated pressure it "
       + "is not, and no fugacity coefficient and no Poynting correction is applied anywhere on "
       + "this chart.",
@@ -417,7 +417,7 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
     id: "pure-condensable",
     title: "Saturation curve of the pure condensable",
     body: "The saturation curve is P_sat(T) of the condensable on its own.  A liquid that is not "
-      + "pure (a brine, a sugar solution, moisture bound in a porous solid) has a lower vapour "
+      + "pure (a brine, a sugar solution, moisture bound in a porous solid) has a lower vapor "
       + "pressure and comes to equilibrium with gas below saturation.  No water activity and no "
       + "sorption isotherm enters this chart, so the saturation curve is the upper bound of what "
       + "a drying medium can reach, usually not the value it does reach.",
@@ -473,12 +473,12 @@ export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
     feedback: "At a fixed total pressure two properties fix the state.  Relative humidity, dew "
       + "point, wet-bulb temperature and enthalpy are properties of the point (T, Y), not "
       + "further coordinates.",
-    hint: "Count the properties that fix a state of a gas-vapour mixture at a given total pressure.",
+    hint: "Count the properties that fix a state of a gas-vapor mixture at a given total pressure.",
     hintStep: 1,
   },
   {
     id: "heating-phi", steps: [3, 8],
-    q: "Humid gas is heated with no vapour added or removed.  What happens to its humidity "
+    q: "Humid gas is heated with no vapor added or removed.  What happens to its humidity "
       + "ratio and to its relative humidity?",
     options: [
       "Both fall",
@@ -489,10 +489,10 @@ export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "Sensible heating is a horizontal path at constant Y.  Relative humidity is the "
-      + "ratio of the vapour's partial pressure, unchanged, to the saturation pressure at the "
+      + "ratio of the vapor's partial pressure, unchanged, to the saturation pressure at the "
       + "gas temperature, which rises steeply.",
     hint: "See the denominator in the definition of relative humidity, and which of the two "
-      + "variables a vapour balance is written in.",
+      + "variables a vapor balance is written in.",
     hintStep: 3,
   },
   {
@@ -524,7 +524,7 @@ export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
         + "of the dry gas is lower at the site",
     ],
     correct: 2,
-    feedback: "At fixed T and relative humidity the partial pressure of the vapour is the same "
+    feedback: "At fixed T and relative humidity the partial pressure of the vapor is the same "
       + "at both pressures, while that of the carrier, P − p_v, is lower at the site: Y is "
       + "higher there than the chart shows.",
     hint: "Find where the total pressure enters the relation for Y.",

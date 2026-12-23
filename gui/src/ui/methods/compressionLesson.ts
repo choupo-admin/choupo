@@ -131,7 +131,7 @@ export const COMPRESSION_STEPS: readonly LessonStep[] = [
       + "gas is constant from the suction state to the discharge pressure.  Its end temperature "
       + "\\(T_{2s}\\) is defined by the first relation below and its work by the second.  The flowsheet "
       + "unit evaluates both on the property package: the entropy \\(s_1\\) and enthalpy \\(h_1\\) of the "
-      + "suction are those of the vapour root at the overall composition, \\(T_{2s}\\) is found by a "
+      + "suction are those of the vapor root at the overall composition, \\(T_{2s}\\) is found by a "
       + "one-dimensional solve of \\(s(T, P_2) = s_1\\), and \\(w_s\\) is an enthalpy difference.  "
       + "The unit works per mole, in J/mol; divided by the molar mass the same quantity is the isentropic "
       + "head in J/kg.  The third relation defines the isentropic temperature exponent \\(a\\).  No heat-capacity ratio enters: the exponent of an ideal-gas isentrope with "
@@ -141,7 +141,7 @@ w_s = h(T_{2s}, P_2) - h_1,\qquad
 a = \frac{\ln(T_{2s}/T_1)}{\ln r},\qquad r = \frac{P_2}{P_1}`,
     where: [
       { sym: "s", means: "The molar entropy of the gas as the property package evaluates it "
-        + "(ideal-gas part plus the departure of the vapour model).", unit: "J/(mol K)" },
+        + "(ideal-gas part plus the departure of the vapor model).", unit: "J/(mol K)" },
       { sym: "T_{2s}", means: "The isentropic discharge temperature: the temperature at the discharge "
         + "pressure of a gas that kept the entropy of the suction state.  KPI T_out_isen of the unit.",
         unit: "K" },
@@ -179,7 +179,7 @@ H_\mathrm{a} = R_s T_1\,\frac{k}{k-1}\left(r^{(k-1)/k} - 1\right)` },
           + "and, for a real gas, of the compressibility.",
         eq: String.raw`H_\mathrm{a} = R_s T_1\,\frac{1}{a}\left(r^{a} - 1\right),\qquad k_\mathrm{eff} = \frac{1}{1-a}` },
     ],
-    note: "Validity of the engine's form: a vapour at the suction (a liquid or two-phase suction stops the run with the "
+    note: "Validity of the engine's form: a vapor at the suction (a liquid or two-phase suction stops the run with the "
       + "remedy named) and a property package whose entropy and enthalpy describe the gas over the path.",
   },
   {
@@ -217,7 +217,7 @@ W = \dot n\,(h_2 - h_1)`,
       + "capacity rises with temperature, so its discharge is cooler than the constant-heat-capacity "
       + "formula evaluated with the exponent of the isentropic path; Example 2 gives both.  The discharge "
       + "state is then resolved for its phase: a discharge that crosses its {@dew-point|dew point} is reported with "
-      + "its vapour fraction and announced.",
+      + "its vapor fraction and announced.",
   },
   {
     n: 4,
@@ -305,7 +305,7 @@ W_\mathrm{shaft} = W_\mathrm{gas}\,(1+f_\mathrm{m})`,
       + "temperature is a limit on the ratio of one section.  Brown gives 475 degF, about 519 K, as the "
       + "temperature a centrifugal estimate should not exceed when nothing else limits it, and calls the "
       + "value arbitrary (p.196-197): the limit is a design decision (seals, lubricant, materials, a gas "
-      + "that polymerises or cracks), and the case declares its own as `maxDischargeT`.  Inverting the "
+      + "that polymerizes or cracks), and the case declares its own as `maxDischargeT`.  Inverting the "
       + "relation gives the largest ratio of a section and, for equal ratios and equal suction "
       + "temperatures, the least number of sections.  The engine does not use the closed form: it tries "
       + "1, 2, ... up to 12 sections, each with its cooler pressure drops and its own exponent, and "
@@ -338,7 +338,7 @@ r_\mathrm{max}=\left(\frac{T_\mathrm{lim}}{T_1}\right)^{n/(n-1)},
       + "section's suction state and pressures (Brown 2005, Eq 2.76, p.38), as in the section on "
       + "isentropic work; it is not a "
       + "tabulated heat-capacity ratio and it differs from section to section.  Second, the "
-      + "compressibility is computed from the package's vapour density at the suction state and at the "
+      + "compressibility is computed from the package's vapor density at the suction state and at the "
       + "polytropic discharge state, and the head uses their arithmetic mean (Brown 2005, Eq 2.68).  "
       + "The head is linear in \\(Z\\): a gas with a mean compressibility of 1.0231, the first section of "
       + "the make-up compressor of Example 6, needs 2.3 % more head than the same relation with "
@@ -354,7 +354,7 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
       { sym: "P", means: "The absolute pressure of the state at which the compressibility is "
         + "evaluated.", unit: "Pa" },
       { sym: "M", means: "The molar mass of the gas mixture.", unit: "kg/kmol" },
-      { sym: "\\rho", means: "The mass density of the vapour from the property package at that "
+      { sym: "\\rho", means: "The mass density of the vapor from the property package at that "
         + "state.", unit: "kg/m3" },
       { sym: "R_\\mathrm{g}", means: "The gas constant, 8.314462618 J/(mol K); with the molar mass in kg/kmol the engine uses it as 8314.462618 J/(kmol K).",
         unit: "J/(mol K)" },
@@ -401,7 +401,7 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
       { step: "Each section starts at the same temperature, so its work is a common factor c times "
           + "the ratio to the power m, minus one.",
         eq: String.raw`W = c\sum_{i=1}^{N}\left(r_i^{\,m}-1\right),\qquad m=\frac{n-1}{n}` },
-      { step: "The ratios multiply to the overall ratio.  Minimise the sum with a {@lagrange-multiplier|Lagrange "
+      { step: "The ratios multiply to the overall ratio.  Minimize the sum with a {@lagrange-multiplier|Lagrange "
           + "multiplier} on the logarithm of that constraint.",
         eq: String.raw`J=\sum_i r_i^{\,m}-\lambda\left(\sum_i\ln r_i-\ln R\right)` },
       { step: "The derivative with respect to each ratio is zero.  Every section satisfies the "
@@ -428,7 +428,7 @@ c=\frac{\dot m\,Z\,R_s\,T_1\,(1+f_\mathrm{m})}{m\,\eta_p}`,
         + "efficiency.  It does not depend on how the ratio is divided.", unit: "W" },
       { sym: "\\lambda", means: "The Lagrange multiplier of the constraint that the ratios multiply "
         + "to R; it is eliminated and never needed as a number." },
-      { sym: "J", means: "The function minimised: the sum of the ratios to the power m, less the "
+      { sym: "J", means: "The function minimized: the sum of the ratios to the power m, less the "
         + "constraint weighted by the multiplier." },
       { sym: "W_N", means: "The total shaft power of N equal sections.", unit: "W" },
     ],
@@ -504,7 +504,7 @@ export const COMPRESSION_LIMITS: readonly { id: string; title: string; body: str
   },
   {
     id: "single-phase-vapour",
-    title: "The gas is a vapour in every section.",
+    title: "The gas is a vapor in every section.",
     body: "The staged design tests no condensation between sections.  A wet gas, a gas near its "
       + "critical point or a compression that crosses a phase boundary is outside what the design "
       + "claims; the flowsheet unit stops on a liquid or two-phase suction and reports a discharge that "

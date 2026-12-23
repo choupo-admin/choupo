@@ -35,8 +35,8 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
 /** The chapter's opening paragraph: its summary. */
-export const QP_OPENING = "A quadratic objective under linear constraints is a quadratic programme (QP). "
-  + "When the Hessian \\(B\\) is positive definite, the minimum is unique, and it is characterised by "
+export const QP_OPENING = "A quadratic objective under linear constraints is a quadratic program (QP). "
+  + "When the Hessian \\(B\\) is positive definite, the minimum is unique, and it is characterized by "
   + "the Karush-Kuhn-Tucker conditions. If the set of constraints that are tight at the minimum were "
   + "known, the minimum would follow from one linear system. The active-set method searches for that "
   + "set, the working set: it takes the step that the current set allows, stops at the first constraint "
@@ -49,12 +49,12 @@ export const QP_OPENING = "A quadratic objective under linear constraints is a q
 export const QP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Convex quadratic programme and its optimality conditions",
-    body: "The problem is the minimisation of a quadratic function of the vector \\(d\\) subject to linear "
+    title: "Convex quadratic program and its optimality conditions",
+    body: "The problem is the minimization of a quadratic function of the vector \\(d\\) subject to linear "
       + "equalities and inequalities. All constraints are written with the constant on the left, so that "
       + "an inequality is satisfied when its left-hand side is at most zero. With \\(B\\) symmetric and "
       + "positive definite the objective is strictly convex: the minimum is unique, and a {@local-optimum|local minimum} "
-      + "is the global one. The Lagrangian of the problem gives the {@kkt-conditions|Karush-Kuhn-Tucker (KKT) conditions} that characterise it, stated for the general problem in the chapter on optimising a flowsheet. "
+      + "is the global one. The Lagrangian of the problem gives the {@kkt-conditions|Karush-Kuhn-Tucker (KKT) conditions} that characterize it, stated for the general problem in the chapter on optimizing a flowsheet. "
       + "Because the problem is convex, the conditions are necessary and sufficient, and the active-set "
       + "method is a procedure for finding a point that satisfies them (Nocedal and Wright, Chapter 16, "
       + "section 16.1 for the problem and Chapter 12 for the conditions). A floating-point "
@@ -171,7 +171,7 @@ export const QP_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Multipliers and release of a constraint",
-    body: "A zero step means that the current point minimises the objective over the working set. The point "
+    body: "A zero step means that the current point minimizes the objective over the working set. The point "
       + "is the answer only if every inequality of the working set has a non-negative multiplier. The "
       + "multiplier of an inequality is its price: the derivative of the optimal objective with respect to "
       + "the constant of the row. A negative multiplier shows that the objective decreases when the point "
@@ -219,16 +219,16 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       + "and on the unique minimum of each sub-problem.",
     note: "In the engine: two nearly parallel active rows make the KKT matrix singular (loss of linear "
       + "independence of the constraint gradients, LICQ). The solver detects this before the solve by "
-      + "orthogonalising the working-set rows, drops the dependent inequality and forbids it from "
+      + "orthogonalizing the working-set rows, drops the dependent inequality and forbids it from "
       + "re-entering, which breaks the add and drop cycle; a forbidden row is still checked at the end, "
       + "and the QP is reported infeasible if it is violated. A cap on working-set changes stops a "
       + "cycle with an error. The engine also asserts, to 1e-9, the answer to the check problem of "
-      + "this chapter before every constrained optimisation, and stops with the words \"ActiveSetQP is "
+      + "this chapter before every constrained optimization, and stops with the words \"ActiveSetQP is "
       + "BROKEN -- nothing downstream is trustworthy\" if it differs.",
   },
   {
     n: 6,
-    title: "Reconciliation of a laboratory analysis as a quadratic programme",
+    title: "Reconciliation of a laboratory analysis as a quadratic program",
     body: "A laboratory water analysis lists calcium, chloride, alkalinity and total hardness, each from "
       + "its own instrument with its own uncertainty. The listed values do not balance on charge; in the "
       + "case of this chapter the cations exceed the anions by 1.57 %, a charge-balance error of 0.78 % "
@@ -272,12 +272,12 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       + "law's coefficient in that row, plus the multiplier of the row's non-negativity bound. The parts "
       + "add to the correction exactly: the decomposition is the stationarity condition itself, an "
       + "identity, not an attribution scheme. The multiplier of a law is its price in standard deviations. "
-      + "The law's coefficients are first scaled by \\(\\sigma\\) and normalised to unit length, and the "
-      + "multipliers the report publishes belong to these normalised rows, not to the raw \\(C\\).",
+      + "The law's coefficients are first scaled by \\(\\sigma\\) and normalized to unit length, and the "
+      + "multipliers the report publishes belong to these normalized rows, not to the raw \\(C\\).",
     derivation: [
       { step: "The scaled variable gives the identity as Hessian.",
         eq: String.raw`u_r = \frac{x_r - m_r}{\sigma_r}` },
-      { step: "Each law is written in the scaled variable and normalised to unit length: its coefficient "
+      { step: "Each law is written in the scaled variable and normalized to unit length: its coefficient "
           + "in row \\(r\\) is multiplied by \\(\\sigma_r\\) and the row is divided by the length of the result.",
         eq: String.raw`\tilde{C}_{kr} = \frac{C_{kr}\, \sigma_r}{\lVert C_{k\cdot}\, \sigma \rVert}` },
       { step: "Stationarity of the Lagrangian of the scaled problem, with the identity as Hessian and no linear term.",
@@ -291,9 +291,9 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       { sym: "u_r", means: "the correction to row r in units of its own standard uncertainty, the number the report publishes" },
       { sym: "\\sum_k", means: "a sum over the enforced laws" },
       { sym: "C_{kr}", means: "the coefficient of measured quantity r in law k, as the case declares it" },
-      { sym: "\\tilde{C}_{kr} \\,/\\, \\tilde{C}", means: "the same coefficient after multiplication by sigma and normalisation of the law to unit length, and the matrix of them" },
+      { sym: "\\tilde{C}_{kr} \\,/\\, \\tilde{C}", means: "the same coefficient after multiplication by sigma and normalization of the law to unit length, and the matrix of them" },
       { sym: "\\lVert C_{k\\cdot}\\, \\sigma \\rVert", means: "the length of law k's row after each coefficient is multiplied by its sigma" },
-      { sym: "\\lambda \\,/\\, \\lambda_k", means: "the multipliers of the normalised laws, and law k's" },
+      { sym: "\\lambda \\,/\\, \\lambda_k", means: "the multipliers of the normalized laws, and law k's" },
       { sym: "A_\\mathrm{in}", means: "the non-negativity rows, one per measurement" },
       { sym: "\\mu \\,/\\, \\mu_r", means: "the multiplier of a non-negativity bound, row r's; zero unless that measurement is pinned at zero" },
     ],
@@ -318,7 +318,7 @@ export const QP_LIMITS: readonly LessonLimit[] = [
     body: "The engine returns the solution and the final active set, and the sequence of working sets is "
       + "recomputed here by a transcription of its loop, with the running point, the two tolerances and "
       + "the recovery from dependent rows. The anchor is the answer to the check problem, which the engine "
-      + "asserts to 1e-9 before every constrained optimisation; the chapter prints the comparison with "
+      + "asserts to 1e-9 before every constrained optimization; the chapter prints the comparison with "
       + "the transcription's answer.",
   },
   {
@@ -357,7 +357,7 @@ export const QP_LIMITS: readonly LessonLimit[] = [
 export const QP_QUIZ: readonly QuizQuestion[] = [
   {
     id: "working-set", steps: [2],
-    q: "Why is an inequality constraint harder to treat than an equality constraint in a quadratic programme?",
+    q: "Why is an inequality constraint harder to treat than an equality constraint in a quadratic program?",
     options: [
       "Its coefficients are not linear",
       "Which inequalities are tight at the answer is unknown in advance",
@@ -441,15 +441,15 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
   {
     id: "normalised-row", steps: [7],
     q: "A law has the coefficients C = (1, -1) on two measurements with sigma = (2, 3). What is the "
-      + "coefficient of the first measurement in the normalised row?",
+      + "coefficient of the first measurement in the normalized row?",
     options: ["0.7071", "0.4000", "0.8321", "0.5547"],
     correct: 3,
-    feedback: "The row multiplied by sigma is (2, -3), of length sqrt(13) = 3.606, so the normalised row "
+    feedback: "The row multiplied by sigma is (2, -3), of length sqrt(13) = 3.606, so the normalized row "
       + "is (0.5547, -0.8321).",
   },
   {
     id: "decomposition-sum", steps: [7],
-    q: "Two laws with multipliers lambda = (1.2, -0.5) have the normalised coefficients (0.6, 0.8) in a "
+    q: "Two laws with multipliers lambda = (1.2, -0.5) have the normalized coefficients (0.6, 0.8) in a "
       + "row whose bound is slack. What is the correction of that row in standard deviations?",
     options: ["0.32", "-1.12", "-0.32", "1.12"],
     correct: 2,

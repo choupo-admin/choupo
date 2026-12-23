@@ -477,7 +477,7 @@ export function SinesPtaTool(): JSX.Element {
     <Example n={3} title="Merchant share at capacity and in year 2">
       <OriginMark of={["page", "reference", "assumption"]}
         arithmetic={<TexText text={String.raw`\(\varphi_\mathrm{m} = 1 - \min(Q_\mathrm{c},\, P)/P\)`} />}
-        note="the capacity, the contract's maximum and the customer's need are documented (LSB-2012, LSB-2014); the volume taken and the utilisation are assumptions" />
+        note="the capacity, the contract's maximum and the customer's need are documented (LSB-2012, LSB-2014); the volume taken and the utilization are assumptions" />
       <PanTable>
         <Table.Thead><Table.Tr>
           <Table.Th>case</Table.Th><Table.Th><TexText text={String.raw`\(P\) [kt/yr]`} /></Table.Th>
@@ -698,7 +698,7 @@ export function SinesPtaTool(): JSX.Element {
         figures are other regions&apos; and later than the decision, the
         break-even rests on assumed conversion and fixed costs, and a constant
         spread is compared with a series that varies: the table orders
-        magnitudes and states no judgement on the project.
+        magnitudes and states no judgment on the project.
       </Text>
     </Example>
   );
@@ -786,7 +786,7 @@ export function SinesPtaTool(): JSX.Element {
         IVL&apos;s &ldquo;industry spread&rdquo;: selling price less raw-material
         consumption.  Later information, all of it: none of these figures
         was available at the 2007-2008 decision, and none is the Sines
-        plant&apos;s realised spread.  They serve retrospective scenarios only.
+        plant&apos;s realized spread.  They serve retrospective scenarios only.
       </Text>
       <Box mt={6}>
         {SINES_MARKET_QUOTES.map((q) => <QuoteView key={q.original} q={q} />)}

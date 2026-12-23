@@ -287,8 +287,8 @@ export const LOOP_PLACEMENT_LIMITS: readonly LessonLimit[] = [
     id: "steady-state-only",
     title: "Steady-state character of the array",
     body: "The array uses only gains at settled values and carries no "
-      + "information on speed. A pairing the array favours can still be slow, "
-      + "and one it disfavours can work when one loop is much faster than "
+      + "information on speed. A pairing the array favors can still be slow, "
+      + "and one it disfavors can work when one loop is much faster than "
       + "the other (Seborg et al., remark 1, p. 334). The runs of this "
       + "chapter apply equal tuning effort to both loops and show nothing more.",
   },
@@ -304,7 +304,7 @@ export const LOOP_PLACEMENT_LIMITS: readonly LessonLimit[] = [
   {
     id: "toy-reactor",
     title: "Reactor model and tuning recipe",
-    body: "The reaction is a first-order isomerisation chosen for simplicity "
+    body: "The reaction is a first-order isomerization chosen for simplicity "
       + "and not fitted to data. The PI recipe is an assumption, identical "
       + "for every pairing so that the pairing is the only difference. "
       + "Other loop gains did not rescue the swapped wiring in the trials "
@@ -331,7 +331,7 @@ export const LOOP_PLACEMENT_LIMITS: readonly LessonLimit[] = [
     title: "Throughput as the middle step",
     body: "The first move has two sources and the last has a textbook "
       + "guideline. The middle move is a reading of how the sources combine "
-      + "and is labelled so.",
+      + "and is labeled so.",
   },
 ];
 

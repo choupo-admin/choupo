@@ -332,7 +332,7 @@ export function EvidenceLens({ pair, catalogue, caseRaw, localUnifac, componentF
   const lists = (
     <Stack gap="sm">
       <Text size="xs" c="dimmed">
-        A dataset is told by its marker shape, a candidate by its colour.{" "}
+        A dataset is told by its marker shape, a candidate by its color.{" "}
         {/* F1 here opens the THEORY of where a parameter comes from
             (exploreTheory: ch:fittable); this is the HOW-TO-READ section. */}
         <Anchor size="xs" onClick={() => openGuide(guideUrl("explorerGuide", EXPLORER_GUIDE_EVIDENCE))}>

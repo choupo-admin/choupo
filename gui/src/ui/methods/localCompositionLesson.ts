@@ -71,11 +71,11 @@ export const LC_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Local composition",
-    body: "In an ideal solution the neighbours of a molecule are a random sample of the mixture and a contact "
+    body: "In an ideal solution the neighbors of a molecule are a random sample of the mixture and a contact "
       + "between unlike molecules has the energy of a contact between like ones.  A regular solution keeps the "
       + "random sample and gives unlike contacts their own energy.  A local-composition model lets the energy "
       + "bias the sample: around a central molecule \\(i\\) the local mole fraction \\(x_{ji}\\) of species "
-      + "\\(j\\) differs from the bulk \\(x_j\\), and the ratio of the two species in that neighbourhood is the "
+      + "\\(j\\) differs from the bulk \\(x_j\\), and the ratio of the two species in that neighborhood is the "
       + "bulk ratio multiplied by a Boltzmann factor of the difference between the energy \\(g_{ji}\\) of a "
       + "\\(j\\)-\\(i\\) contact and the energy \\(g_{ii}\\) of an \\(i\\)-\\(i\\) contact.  Only differences of "
       + "energy enter; an absolute contact energy is never needed.  The three models differ in the quantity "
@@ -83,8 +83,8 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "them in the Flory-Huggins {@entropy|entropy} of mixing.  NRTL weights mole fractions, multiplies the energy "
       + "difference by a non-randomness parameter \\(\\alpha\\), and sums the energies of two kinds of cell.  "
       + "UNIQUAC weights area fractions and adds the result to a combinatorial term for molecular size and "
-      + "shape.  The relation assumes that one average neighbourhood represents each species and that the "
-      + "energy of a neighbourhood is a sum of pair contributions.",
+      + "shape.  The relation assumes that one average neighborhood represents each species and that the "
+      + "energy of a neighborhood is a sum of pair contributions.",
     formula: String.raw`\frac{x_{ji}}{x_{ii}} = \frac{x_j}{x_i}\,\exp\!\left(-\frac{g_{ji}-g_{ii}}{RT}\right)`,
     where: [
       { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
@@ -148,7 +148,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "\\(a_{ij} = 0\\) the two forms are the same.  The non-randomness parameter \\(\\alpha\\) is one number "
       + "per pair, \\(\\alpha_{ij} = \\alpha_{ji}\\); Renon and Prausnitz recommend values between 0.20 and "
       + "0.47 by class of mixture, and it is often fixed (0.3 in the catalogue's record of the example pair) while "
-      + "the two energies are fitted.  At \\(\\alpha = 0\\) the weights are 1, the neighbourhood is random, and a "
+      + "the two energies are fitted.  At \\(\\alpha = 0\\) the weights are 1, the neighborhood is random, and a "
       + "binary reduces to \\(\\ln\\gamma_1 = x_2^2\\,(\\tau_{12} + \\tau_{21})\\), the two-suffix Margules "
       + "equation.  With \\(\\alpha > 0\\) and large positive \\(\\tau\\) the Gibbs energy of mixing acquires "
       + "a concave region, so the equation represents partial miscibility.  Validity is that of the pair's "
@@ -285,9 +285,9 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "components form with the others keep their parameters, so their activity coefficients differ from 1.  "
       + "The Wilson substitution is \\(\\Lambda = 1\\) and is distinct from \\(A_{ij} = 0\\), which leaves "
       + "the volume ratio in \\(\\Lambda_{ij}\\) (Example 6).  The substitution is a statement about the case "
-      + "and is authorised there: it proceeds for the pairs the case lists in the approximations block of "
+      + "and is authorized there: it proceeds for the pairs the case lists in the approximations block of "
       + "its thermoPhysPropDict, each one announced in the log and recorded in the result; for a case that "
-      + "was read and authorises none, the engine stops with the pair named "
+      + "was read and authorizes none, the engine stops with the pair named "
       + "(thermo/ApproximationAuthorisation.H).",
   },
   {
@@ -299,7 +299,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "For a mixture of molecules of very different size UNIQUAC carries the size effect in its "
       + "combinatorial part, where Wilson carries it in the volume ratio and NRTL in the fitted energies.  Models fitted to the "
       + "same measurements agree where the measurements constrain them and separate where they extrapolate: "
-      + "in composition towards infinite dilution, in temperature outside the fitted span, and in any "
+      + "in composition toward infinite dilution, in temperature outside the fitted span, and in any "
       + "property other than the one fitted (a heat of mixing computed from parameters fitted to bubble "
       + "temperatures is an extrapolation).  For a pair with parameters in none of the three, the fitted "
       + "models give the neutral value of the preceding section; a group-contribution model (UNIFAC), a "
@@ -311,25 +311,25 @@ export const LC_STEPS: readonly LessonStep[] = [
 export const LC_QUIZ: readonly QuizQuestion[] = [
   {
     id: "two-assumptions", steps: [2],
-    q: "Which two assumptions about the neighbours of a molecule define an ideal solution?",
+    q: "Which two assumptions about the neighbors of a molecule define an ideal solution?",
     options: [
-      "Neighbours drawn at random from the bulk composition, and a like contact costing the same energy as an unlike one",
+      "Neighbors drawn at random from the bulk composition, and a like contact costing the same energy as an unlike one",
       "A fixed temperature and pressure",
       "Molecules of zero size and zero volume",
       "A single phase and a single component",
     ],
     correct: 0,
-    feedback: "A regular solution keeps the random neighbours and gives unlike contacts their own energy; a "
-      + "local-composition model lets the energy bias the neighbourhood as well (Local composition).",
+    feedback: "A regular solution keeps the random neighbors and gives unlike contacts their own energy; a "
+      + "local-composition model lets the energy bias the neighborhood as well (Local composition).",
   },
   {
     id: "boltzmann", steps: [2],
-    q: "What weights the neighbourhood of a molecule in a local-composition model?",
+    q: "What weights the neighborhood of a molecule in a local-composition model?",
     options: [
       "A Boltzmann factor of the difference between the energy of a j-i contact and that of an i-i contact",
       "The molar mass",
       "The critical temperature",
-      "The vapour pressure",
+      "The vapor pressure",
     ],
     correct: 0,
     feedback: "The ratio of the two species around a central molecule is the bulk ratio multiplied by the "
@@ -352,8 +352,8 @@ export const LC_QUIZ: readonly QuizQuestion[] = [
     id: "nrtl-alpha", steps: [4],
     q: "What is the role of the non-randomness parameter α in NRTL?",
     options: [
-      "It multiplies the dimensionless energy in the weight G = exp(−ατ); at α = 0 the neighbourhood is random",
-      "It is the ratio of the two vapour pressures",
+      "It multiplies the dimensionless energy in the weight G = exp(−ατ); at α = 0 the neighborhood is random",
+      "It is the ratio of the two vapor pressures",
       "It counts the molecules in a cell",
       "It is the coordination number of the lattice",
     ],
@@ -366,7 +366,7 @@ export const LC_QUIZ: readonly QuizQuestion[] = [
     q: "Into which two parts does UNIQUAC divide the logarithm of an activity coefficient?",
     options: [
       "A combinatorial part for molecular size and shape, and a residual part for the interaction energies",
-      "A liquid part and a vapour part",
+      "A liquid part and a vapor part",
       "A part per component and a part per phase",
       "A temperature part and a pressure part",
     ],
@@ -403,18 +403,18 @@ export const LC_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "vapour-phase",
-    title: "Vapour phase and pressure",
+    title: "Vapor phase and pressure",
     body: "An activity-coefficient model describes the liquid.  A phase-equilibrium calculation adds the "
-      + "vapour pressures of the pure components and a model of the vapour; the chapter's run declares an "
-      + "ideal-gas vapour, which its three scans leave unused.  At high pressure, or near the {@critical-point|critical "
+      + "vapor pressures of the pure components and a model of the vapor; the chapter's run declares an "
+      + "ideal-gas vapor, which its three scans leave unused.  At high pressure, or near the {@critical-point|critical "
       + "point} of a component, an equation of state for both phases is the appropriate formulation.",
   },
   {
     id: "other-mixtures",
-    title: "Electrolytes, associating vapours and polymers",
+    title: "Electrolytes, associating vapors and polymers",
     body: "The three equations are written for molecular species.  Dissolved salts need a long-range "
-      + "electrostatic term ({@pitzer-equations|Pitzer}, electrolyte NRTL); a carboxylic acid dimerises in the vapour, which is "
-      + "a correction to the vapour model; a polymer solution needs a free-volume term beyond the "
+      + "electrostatic term ({@pitzer-equations|Pitzer}, electrolyte NRTL); a carboxylic acid dimerizes in the vapor, which is "
+      + "a correction to the vapor model; a polymer solution needs a free-volume term beyond the "
       + "combinatorial part given here.",
   },
 ];

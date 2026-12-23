@@ -42,11 +42,11 @@ import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 export type { LessonStep, SymbolGloss };
 
 /** The opening paragraph: the chapter's summary. */
-export const MIXTURE_OPENING = "A liquid mixture in contact with its vapour, at a given temperature and pressure, "
+export const MIXTURE_OPENING = "A liquid mixture in contact with its vapor, at a given temperature and pressure, "
   + "is in equilibrium when each component has the same fugacity in the two phases.  Everything in this "
-  + "family follows from that one equality.  The vapour side is written with the fugacity coefficient of the "
+  + "family follows from that one equality.  The vapor side is written with the fugacity coefficient of the "
   + "mixture; the liquid side is written either with an activity coefficient referred to the pure liquid "
-  + "(gamma-phi) or with the same equation of state as the vapour (phi-phi).  At low pressure the first route "
+  + "(gamma-phi) or with the same equation of state as the vapor (phi-phi).  At low pressure the first route "
   + "reduces to modified Raoult's law, and to Raoult's law when the activity coefficients are one.  The "
   + "activity coefficient is the derivative of the excess Gibbs energy, which makes the coefficients of the "
   + "components dependent on each other through the Gibbs-Duhem equation.  Positive deviations from Raoult's "
@@ -58,30 +58,30 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The system and the criterion of equilibrium",
-    body: "The system is a liquid mixture of \\(N\\) components in contact with its vapour, at a temperature "
+    body: "The system is a liquid mixture of \\(N\\) components in contact with its vapor, at a temperature "
       + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the {@gibbs-energy|Gibbs energy} "
       + "of the whole is at its lowest, and there the {@chemical-potential|chemical potential} of every component is the same in "
       + "both phases, the {@equilibrium-criterion|criterion of equilibrium}.  The chemical potential is awkward to use, because it tends to minus infinity as a "
       + "component vanishes; Lewis (1901) replaced it by the {@fugacity|fugacity}, a pressure that carries the same "
       + "information and has the ideal-gas value \\(y_i P\\) in the limit of low pressure.  The condition is "
       + "then written as the equality of fugacities, one equation for each component, and it is the one "
-      + "starting point of every model of the family.  The unknowns are the composition of the vapour for "
+      + "starting point of every model of the family.  The unknowns are the composition of the vapor for "
       + "a given liquid and temperature (a bubble pressure), or the temperature for a given liquid and "
       + "pressure (a {@bubble-point|bubble temperature}); the rest of the chapter is the work of writing the two fugacities.",
     formula: String.raw`\mu_i^{\mathrm{L}} = \mu_i^{\mathrm{V}}, \qquad f_i^{\mathrm{L}}(T,P,x_1,\dots,x_N) = f_i^{\mathrm{V}}(T,P,y_1,\dots,y_N), \qquad i = 1,\dots,N`,
     where: [
       { sym: "\\mu_i^{\\mathrm{L}}", means: "Chemical potential of component i in the liquid.", unit: "J/mol" },
-      { sym: "\\mu_i^{\\mathrm{V}}", means: "Chemical potential of component i in the vapour.", unit: "J/mol" },
+      { sym: "\\mu_i^{\\mathrm{V}}", means: "Chemical potential of component i in the vapor.", unit: "J/mol" },
       { sym: "f_i^{\\mathrm{L}}", means: "Fugacity of component i in the liquid mixture.", unit: "Pa" },
-      { sym: "f_i^{\\mathrm{V}}", means: "Fugacity of component i in the vapour mixture.", unit: "Pa" },
+      { sym: "f_i^{\\mathrm{V}}", means: "Fugacity of component i in the vapor mixture.", unit: "Pa" },
       { sym: "T", means: "Temperature of the two phases.", unit: "K" },
       { sym: "P", means: "Pressure of the two phases.", unit: "Pa" },
       { sym: "x_i", means: "Mole fraction of component i in the liquid.", unit: "-" },
-      { sym: "y_i", means: "Mole fraction of component i in the vapour.", unit: "-" },
+      { sym: "y_i", means: "Mole fraction of component i in the vapor.", unit: "-" },
       { sym: "x_{1}", means: "Mole fraction of the first component in the liquid.", unit: "-" },
       { sym: "x_{N}", means: "Mole fraction of the last component in the liquid.", unit: "-" },
-      { sym: "y_{1}", means: "Mole fraction of the first component in the vapour.", unit: "-" },
-      { sym: "y_{N}", means: "Mole fraction of the last component in the vapour.", unit: "-" },
+      { sym: "y_{1}", means: "Mole fraction of the first component in the vapor.", unit: "-" },
+      { sym: "y_{N}", means: "Mole fraction of the last component in the vapor.", unit: "-" },
       { sym: "i", means: "Index of a component.", unit: "-" },
       { sym: "N", means: "Number of components.", unit: "-" },
     ],
@@ -96,27 +96,27 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       { id: "poynting-factor", name: "Poynting factor",
         terms: ["Poynting factor", "Poynting correction", "Poynting"] },
     ],
-    body: "In the vapour the fugacity is \\(y_i\\,\\varphi_i^{\\mathrm{V}}\\,P\\), with \\(\\varphi_i^{\\mathrm{V}}\\) "
-      + "the fugacity coefficient of the component in the vapour mixture, from an {@equation-of-state|equation of state}.  The liquid "
+    body: "In the vapor the fugacity is \\(y_i\\,\\varphi_i^{\\mathrm{V}}\\,P\\), with \\(\\varphi_i^{\\mathrm{V}}\\) "
+      + "the fugacity coefficient of the component in the vapor mixture, from an {@equation-of-state|equation of state}.  The liquid "
       + "admits two writings.  In the gamma-phi route the fugacity is referred to the pure liquid at the same "
       + "temperature: \\(f_i^{\\mathrm{L}} = x_i\\,\\gamma_i\\,f_i^{0}\\), where \\(\\gamma_i\\) is the activity "
       + "coefficient, a function of \\(T\\) and \\(\\mathbf{x}\\) that measures the departure from the ideal "
       + "solution, and \\(f_i^{0}\\) is the fugacity of the pure liquid.  That reference is the {@saturation|saturated "
-      + "liquid}, whose fugacity equals that of its saturated vapour, \\(P_i^{\\mathrm{sat}}\\varphi_i^{\\mathrm{sat}}\\), "
+      + "liquid}, whose fugacity equals that of its saturated vapor, \\(P_i^{\\mathrm{sat}}\\varphi_i^{\\mathrm{sat}}\\), "
       + "taken from the saturation pressure to the pressure of the system by the Poynting factor.  In the "
-      + "phi-phi route the liquid is described by the same equation of state as the vapour, "
+      + "phi-phi route the liquid is described by the same equation of state as the vapor, "
       + "\\(f_i^{\\mathrm{L}} = x_i\\,\\varphi_i^{\\mathrm{L}}\\,P\\), with the liquid root of the equation, and "
       + "no activity coefficient is introduced.  The engine writes both: gamma-phi is its default for "
-      + "activity models, with the saturated-vapour coefficient and the Poynting factor in the reference "
-      + "whenever the vapour is not an ideal gas, and phi-phi is the choice for a mixture that an equation of "
+      + "activity models, with the saturated-vapor coefficient and the Poynting factor in the reference "
+      + "whenever the vapor is not an ideal gas, and phi-phi is the choice for a mixture that an equation of "
       + "state describes in both phases, such as a hydrocarbon mixture near its {@critical-point|critical point}, or PC-SAFT.  "
       + "The equilibrium ratio \\(K_i = y_i/x_i\\) of each route follows by equating the two fugacities.",
     formula: String.raw`\text{gamma-phi:}\;\; K_i = \frac{\gamma_i\,P_i^{\mathrm{sat}}\,\varphi_i^{\mathrm{sat}}\,\exp\!\left[\dfrac{v_i^{\mathrm{L}}(P-P_i^{\mathrm{sat}})}{RT}\right]}{\varphi_i^{\mathrm{V}}\,P}, \qquad \text{phi-phi:}\;\; K_i = \frac{\varphi_i^{\mathrm{L}}}{\varphi_i^{\mathrm{V}}}`,
     where: [
       { sym: "\\gamma_i", means: "Activity coefficient of component i in the liquid, referred to the pure liquid.", unit: "-" },
-      { sym: "P_i^{\\mathrm{sat}}", means: "Saturation (vapour) pressure of pure component i at T.", unit: "Pa" },
-      { sym: "\\varphi_i^{\\mathrm{sat}}", means: "Fugacity coefficient of pure component i, saturated vapour at T.", unit: "-" },
-      { sym: "\\varphi_i^{\\mathrm{V}}", means: "Fugacity coefficient of component i in the vapour mixture.", unit: "-" },
+      { sym: "P_i^{\\mathrm{sat}}", means: "Saturation (vapor) pressure of pure component i at T.", unit: "Pa" },
+      { sym: "\\varphi_i^{\\mathrm{sat}}", means: "Fugacity coefficient of pure component i, saturated vapor at T.", unit: "-" },
+      { sym: "\\varphi_i^{\\mathrm{V}}", means: "Fugacity coefficient of component i in the vapor mixture.", unit: "-" },
       { sym: "\\varphi_i^{\\mathrm{L}}", means: "Fugacity coefficient of component i in the liquid mixture, liquid root of the equation of state.", unit: "-" },
       { sym: "v_i^{\\mathrm{L}}", means: "Molar volume of pure liquid i, taken constant between Psat and P.", unit: "m3/mol" },
       { sym: "R", means: "Gas constant.", unit: "J/(mol K)" },
@@ -134,22 +134,22 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       { id: "raoult-law", name: "Raoult's law",
         terms: ["Raoult's law", "Raoult law"] },
     ],
-    body: "At a pressure near atmospheric the vapour is close to an ideal gas, so \\(\\varphi_i^{\\mathrm{V}}\\) "
+    body: "At a pressure near atmospheric the vapor is close to an ideal gas, so \\(\\varphi_i^{\\mathrm{V}}\\) "
       + "and \\(\\varphi_i^{\\mathrm{sat}}\\) are one, and the liquid is nearly incompressible, so the Poynting "
       + "factor is one.  The gamma-phi equation then reduces to modified Raoult's law: the {@partial-pressure|partial pressure} of "
-      + "a component is its mole fraction in the liquid times its activity coefficient times its vapour "
-      + "pressure.  The bubble pressure of a liquid is the sum of the partial pressures, and the vapour "
+      + "a component is its mole fraction in the liquid times its activity coefficient times its vapor "
+      + "pressure.  The bubble pressure of a liquid is the sum of the partial pressures, and the vapor "
       + "composition is each term over that sum.  If in addition the activity coefficients are one, the "
       + "solution is ideal and the law is Raoult's: the partial pressure is \\(x_i P_i^{\\mathrm{sat}}\\), the "
-      + "bubble pressure of a binary is a straight line in \\(x_1\\) between the {@vapour-pressure|two vapour pressures}, and "
+      + "bubble pressure of a binary is a straight line in \\(x_1\\) between the {@vapour-pressure|two vapor pressures}, and "
       + "no azeotrope is possible.  Raoult's law is the reference against which the deviation of a real "
       + "mixture is measured; modified Raoult's law is what the first activity-coefficient models were "
       + "written to serve.  Neither describes a mixture at several bar, near the critical point of a component, "
-      + "or with an associating vapour such as acetic acid.",
+      + "or with an associating vapor such as acetic acid.",
     formula: String.raw`y_i\,P = x_i\,\gamma_i\,P_i^{\mathrm{sat}}, \qquad P = \sum_i x_i\,\gamma_i\,P_i^{\mathrm{sat}}, \qquad \gamma_i = 1: \;\; y_i\,P = x_i\,P_i^{\mathrm{sat}}`,
     note: "The two conditions of the reduction are separate: \\(\\varphi = 1\\) and Poynting \\(= 1\\) turn "
-      + "gamma-phi into modified Raoult's law; \\(\\gamma = 1\\) alone, with the real vapour, gives the "
-      + "ideal solution in a real gas.  In the example of this chapter the engine's vapour is declared an "
+      + "gamma-phi into modified Raoult's law; \\(\\gamma = 1\\) alone, with the real vapor, gives the "
+      + "ideal solution in a real gas.  In the example of this chapter the engine's vapor is declared an "
       + "ideal gas, so the first reduction holds by declaration and only the second is in question.",
   },
   {
@@ -169,7 +169,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "\\(\\ln\\gamma_2\\) against \\(x_1\\).  A model is one expression for \\(G^{\\mathrm{E}}\\); its "
       + "coefficients follow by differentiation and satisfy the equation by construction.  Measured "
       + "coefficients do so only within their uncertainty, and the equation is the standard test of "
-      + "the consistency of vapour-liquid data.  The engine's scan is checked below by evaluating the "
+      + "the consistency of vapor-liquid data.  The engine's scan is checked below by evaluating the "
       + "left-hand side with finite differences.",
     formula: String.raw`\frac{G^{\mathrm{E}}}{RT} = \sum_i x_i \ln\gamma_i, \qquad \sum_i x_i\, \mathrm{d}\ln\gamma_i = 0, \qquad \text{binary:}\;\; x_1 \frac{\mathrm{d}\ln\gamma_1}{\mathrm{d}x_1} + x_2 \frac{\mathrm{d}\ln\gamma_2}{\mathrm{d}x_1} = 0`,
     derivation: [
@@ -206,11 +206,11 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "\\(\\gamma_i > 1\\) and \\(G^{\\mathrm{E}} > 0\\): a positive deviation from Raoult's law.  Its "
       + "bubble pressure lies above the straight line, and its boiling temperature below that of the ideal "
       + "solution.  The opposite, \\(\\gamma_i < 1\\) with unlike molecules attracting more, is a negative "
-      + "deviation.  When a positive deviation is large against the difference between the two vapour "
-      + "pressures, the bubble pressure passes through a maximum and the vapour has the composition of the "
+      + "deviation.  When a positive deviation is large against the difference between the two vapor "
+      + "pressures, the bubble pressure passes through a maximum and the vapor has the composition of the "
       + "liquid there: an azeotrope.  At it \\(y_i = x_i\\), and modified Raoult's law gives \\(\\gamma_i P_i^{\\mathrm{sat}} = P\\) "
       + "for every component, so the ratio of the activity coefficients equals the inverse ratio of the "
-      + "vapour pressures.  The distillation of that mixture cannot pass the azeotrope.  A positive "
+      + "vapor pressures.  The distillation of that mixture cannot pass the azeotrope.  A positive "
       + "deviation larger still makes the liquid unstable.  The Gibbs energy of mixing of the ideal part is "
       + "always convex; \\(G^{\\mathrm{E}}\\) can bend it into a shape with two minima, and a liquid of a "
       + "composition between them lowers its Gibbs energy by separating into two liquids.  The condition "
@@ -230,7 +230,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     },
     note: "For the symmetric form \\(G^{\\mathrm{E}}/RT = A\\,x_1 x_2\\) the condition fails at \\(x_1 = 1/2\\) "
       + "when \\(A > 2\\); Problem 4 works that case.  An azeotrope also needs only a deviation of "
-      + "either sign large against the vapour-pressure ratio: positive deviations give a maximum pressure "
+      + "either sign large against the vapor-pressure ratio: positive deviations give a maximum pressure "
       + "(minimum boiling temperature), negative ones a minimum pressure.",
   },
   {
@@ -263,12 +263,12 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "Example: ethanol and water at 343.15 K",
     body: "The example is the pair ethanol and water at 343.15 K, a mixture with a positive deviation "
-      + "strong enough for an azeotrope, run by the engine twice with the same two vapour-pressure records: "
+      + "strong enough for an azeotrope, run by the engine twice with the same two vapor-pressure records: "
       + "once as an ideal solution and once with NRTL.  The first table gives the engine's activity "
       + "coefficients along the composition, its bubble pressure with the ideal solution beside it, and the "
       + "excess Gibbs energy computed from the coefficients.  The second checks the two equations of this "
       + "chapter on the engine's numbers: modified Raoult's law reproduces the engine's bubble pressure and "
-      + "vapour composition, and the Gibbs-Duhem equation holds in the engine's coefficients.  The third "
+      + "vapor composition, and the Gibbs-Duhem equation holds in the engine's coefficients.  The third "
       + "locates the azeotrope on the engine's rows and applies the condition of stability to them.",
   },
 ];
@@ -294,10 +294,10 @@ export const MIXTURE_OUTSIDE = [
 export const MIXTURE_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "ideal-gas-vapour",
-    title: "The example is run with the vapour declared an ideal gas",
+    title: "The example is run with the vapor declared an ideal gas",
     body: "The example's modified Raoult check holds to the rounding of the engine's output because the "
-      + "vapour of the run is declared an ideal gas, so \\(\\varphi\\) and Poynting are one by declaration.  The page "
-      + "does not claim that a real ethanol and water vapour at 343.15 K is ideal; the claim is that, "
+      + "vapor of the run is declared an ideal gas, so \\(\\varphi\\) and Poynting are one by declaration.  The page "
+      + "does not claim that a real ethanol and water vapor at 343.15 K is ideal; the claim is that, "
       + "with that declaration, the engine's bubble pressure is modified Raoult's.",
   },
   {
@@ -320,7 +320,7 @@ export const MIXTURE_LIMITS: readonly { id: string; title: string; body: string 
     id: "interpolated-azeotrope",
     title: "The azeotrope is read between two rows",
     body: "The azeotropic composition of the example is interpolated linearly between the two rows of "
-      + "the scan that bracket the crossing of the vapour and liquid compositions; it is a reading to the "
+      + "the scan that bracket the crossing of the vapor and liquid compositions; it is a reading to the "
       + "step of the scan, not a solution of the azeotrope condition.",
   },
   {
@@ -354,8 +354,8 @@ export const MIXTURE_PROBLEMS: readonly MixtureProblem[] = [
   {
     n: 1, title: "Bubble pressure and azeotrope of a Margules mixture",
     statement: `A binary has ln γ1 = A x2² and ln γ2 = A x1² with A = ${B.A} `
-      + `at the temperature of interest, where the pure vapour pressures are ${B.P1} kPa (component 1) and `
-      + `${B.P2} kPa (component 2).  The vapour is an ideal gas.  Calculate the bubble pressure and the vapour `
+      + `at the temperature of interest, where the pure vapor pressures are ${B.P1} kPa (component 1) and `
+      + `${B.P2} kPa (component 2).  The vapor is an ideal gas.  Calculate the bubble pressure and the vapor `
       + `composition of a liquid with x1 = ${B.x1}; decide whether the mixture has an azeotrope, and if it does `
       + "give its composition and pressure.",
   },
@@ -368,9 +368,9 @@ export const MIXTURE_PROBLEMS: readonly MixtureProblem[] = [
   },
   {
     n: 3, title: "When the corrections of gamma-phi matter",
-    statement: `A component of a liquid mixture at ${B.T} K has a vapour pressure of ${B.Psat} bar and a saturated-vapour `
+    statement: `A component of a liquid mixture at ${B.T} K has a vapor pressure of ${B.Psat} bar and a saturated-vapor `
       + `fugacity coefficient of ${B.phiSat}; its pure liquid has a molar volume of ${B.vL} cm^3/mol.  The system `
-      + `is at ${B.P} bar; the fugacity coefficient of the component in the vapour mixture is ${B.phiV} and its `
+      + `is at ${B.P} bar; the fugacity coefficient of the component in the vapor mixture is ${B.phiV} and its `
       + `activity coefficient in the liquid is ${B.gamma}.  Calculate the Poynting factor, the equilibrium ratio of the `
       + "gamma-phi route, and the equilibrium ratio that modified Raoult's law would give; say which correction moves "
       + "the result most.",

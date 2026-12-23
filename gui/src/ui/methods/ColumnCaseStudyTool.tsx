@@ -77,7 +77,7 @@ const stopSentence = (
   </Box>
 );
 const models = (
-  <Text size="xs" mt="xs" data-models="">Declared by the case: liquid {MODEL_ACTIVITY}, vapour {MODEL_VAPOUR}.</Text>
+  <Text size="xs" mt="xs" data-models="">Declared by the case: liquid {MODEL_ACTIVITY}, vapor {MODEL_VAPOUR}.</Text>
 );
 const costNote = (
   <Text size="xs" mt="xs" data-extrapolated="">

@@ -59,7 +59,7 @@ export const DEMAND_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Units of a series",
     body: "A series of sales is written in packs, in thousands of packs, in millions of packs or in defined daily doses. The defined daily dose (DDD) is, in the "
-      + "wording of the WHO Collaborating Centre for Drug Statistics Methodology, the assumed average maintenance dose per day for a drug used for its main "
+      + "wording of the WHO Collaborating Center for Drug Statistics Methodology, the assumed average maintenance dose per day for a drug used for its main "
       + "indication in adults; a pack holds a stated number of them. The arithmetic of the chapter is done in plain units, and the scale of the series enters once, "
       + "as a factor. A slip of one scale multiplies every later number by 1000 and gives a plant a thousand times too large or too small, with an economics that "
       + "stays internally consistent. Two checks follow. A series whose adjacent years differ by a factor of ten or more has the pattern of a thousands value "
@@ -112,7 +112,7 @@ export const DEMAND_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Var}", means: "variance of the quantity in the brackets" },
     ],
     derivation: [
-      { step: "Least squares minimises the sum of the squared residuals. Setting the derivatives with respect to \\(a\\) and \\(b\\) to zero gives the two normal equations.",
+      { step: "Least squares minimizes the sum of the squared residuals. Setting the derivatives with respect to \\(a\\) and \\(b\\) to zero gives the two normal equations.",
         eq: String.raw`\sum_k\,(y_k-a-b\,t_k)=0\qquad \sum_k\,t_k\,(y_k-a-b\,t_k)=0` },
       { step: "The first gives the line through the mean point, and substituting it in the second gives the slope.",
         eq: String.raw`a=\bar y-b\,\bar t\qquad b=\frac{S_{ty}}{S_{tt}}` },

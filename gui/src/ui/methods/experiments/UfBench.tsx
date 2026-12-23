@@ -444,8 +444,8 @@ function FiguresSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX
           { x: cgE, label: `c_g/e ${g3(cgE)} g/L`, color: PALETTE[5]! },
         ]} />
       <Text size="xs" c="dimmed">
-        Both lines mark the concentration at which F is largest, which is the concentration that minimises the washing alone.  The one that
-        minimises the whole process depends on how much washing is needed: see the section The concentration that minimises the total time.
+        Both lines mark the concentration at which F is largest, which is the concentration that minimizes the washing alone.  The one that
+        minimizes the whole process depends on how much washing is needed: see the section The concentration that minimizes the total time.
       </Text>
     </Stack>
   );
@@ -495,7 +495,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
       </Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="sm" data-uf-readings="">
-          <Table.Thead><Table.Tr><Table.Th>Reading</Table.Th><Table.Th>C*, g/L</Table.Th><Table.Th>What it minimises</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>Reading</Table.Th><Table.Th>C*, g/L</Table.Th><Table.Th>What it minimizes</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr><Table.Td>Exact parabola through F = C J at {tested.join(", ")} g/L (the protocol)</Table.Td>
               <Table.Td data-uf-cstar="parabola">{g3(parab)}{inRange(parab)}</Table.Td>
@@ -641,7 +641,7 @@ export function ufProblems(run: UfRun = RUN): Problem[] {
       lines: [
         `Parabola through the engine's F = ${plateau.map((p) => g4(p.C * p.J)).join(", ")} g/(m² h): C* = ${g3(para)} g/L.`,
         `Gel law: dF/dC = k[ln(c_g/C) - 1] = 0 at C* = c_g/e = ${g3(cgOverE(d.cg))} g/L, outside the tested ${Math.min(...plateau.map((p) => p.C))}-${Math.max(...plateau.map((p) => p.C))} g/L.`,
-        `Both minimise the washing alone.  For the whole process N = ln(${run.c_NaCl_gL}/0.02)/(1 - ${g3(meanRs / 100)}) = ${g3(N)} and C* = c_g exp(-N/(N-1)) = ${g3(optimumTotalTime(d.cg, N, 0))} g/L.`,
+        `Both minimize the washing alone.  For the whole process N = ln(${run.c_NaCl_gL}/0.02)/(1 - ${g3(meanRs / 100)}) = ${g3(N)} and C* = c_g exp(-N/(N-1)) = ${g3(optimumTotalTime(d.cg, N, 0))} g/L.`,
         "The parabola depends on the concentrations tested, the total-time optimum on the amount of washing: a single number is not the answer.",
       ],
       error: "Taking c_g/e as the optimum of the whole process: it is the limit for a very large N.  Or extrapolating the parabola beyond the three points." },

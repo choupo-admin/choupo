@@ -260,7 +260,7 @@ export function DeclaredPathwaysTool(): JSX.Element {
         </Stack>
         <Box style={{ minWidth: 0 }}>
           <OriginMark of="engine" run={live}
-            note="one Gibbs minimisation and two reaction-set solutions in one run of the witness" />
+            note="one Gibbs minimization and two reaction-set solutions in one run of the witness" />
           {run.busy && (
             <Group gap="sm" wrap="nowrap" align="center" mb={6}>
               <Loader size="xs" />

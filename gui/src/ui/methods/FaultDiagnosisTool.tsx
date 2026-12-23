@@ -121,7 +121,7 @@ function ExampleAbsolute(): JSX.Element {
     <Example n={2} title="Two sensors at different temperatures, compared as absolute humidity">
       <OriginMark of={["engine", "page", "assumption"]} arithmetic={arithmetic}
         run={{ mode: "recorded", case: SATURATION_WITNESS, commit: "recorded rows" }}
-        note="p_sat at each sensor's temperature is the engine's recorded row (steam tables); the vapour density from it, as an ideal gas, is the page's" />
+        note="p_sat at each sensor's temperature is the engine's recorded row (steam tables); the vapor density from it, as an ideal gas, is the page's" />
       <Text size="sm" data-example-arithmetic="">
         Sensor A reads {a.T} C and {a.rhPct} %, sensor B {b.T} C and {b.rhPct} %: {a.rhPct - b.rhPct} points apart. The
         absolute humidities are <b>{fx(ahA, 2)}</b> and <b>{fx(ahB, 2)} g/m3</b>, a difference of {fx(Math.abs(ahA - ahB), 2)} g/m3.

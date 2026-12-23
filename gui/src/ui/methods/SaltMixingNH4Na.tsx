@@ -185,7 +185,7 @@ export function NH4NaDiagnosisCard(): JSX.Element {
       <Text size="xs" c="dimmed" mb={6}>Catalogue K(T), every end-point of the laboratory:</Text>
       {binaryTable(BINARY_CATALOGUE)}
       <Text size="sm" mt={10} mb={6}>
-        (2) Fit with each K(T), then each crystallisation field alone. If the model is right the NaCl
+        (2) Fit with each K(T), then each crystallization field alone. If the model is right the NaCl
         field and the NH4Cl field give the same theta and psi.  With the catalogue's K(T) they do not:
         the grade is rejected.  With the case's own K(T), drawn from the binary rows, they agree.
       </Text>

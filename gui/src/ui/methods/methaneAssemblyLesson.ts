@@ -182,9 +182,9 @@ export const METHANE_STEPS: readonly LessonStep[] = [
     title: "Oxidation of formaldehyde to carbon monoxide and dioxide",
     body: "Formaldehyde is attacked by hydroxyl, hydrogen and oxygen and gives \\(\\mathrm{HCO}\\); "
       + "\\(\\mathrm{HCO}\\) decomposes or reacts with oxygen and gives carbon monoxide; the "
-      + "\\(\\mathrm{CH_2}\\) made by the methyl step is oxidised in the same stage.  A further "
+      + "\\(\\mathrm{CH_2}\\) made by the methyl step is oxidized in the same stage.  A further "
       + "stage turns \\(\\mathrm{CO}\\) into \\(\\mathrm{CO_2}\\), the step that releases about a third of the heat of combustion.  The final temperature of the vessel rises from "
-      + "stage to stage because the carbon is oxidised further, while the ignition delay "
+      + "stage to stage because the carbon is oxidized further, while the ignition delay "
       + "changes little: it is set by the branching at the beginning of the chain, and the later "
       + "reactions decide how much heat the vessel finally holds.  The adiabatic final "
       + "temperature follows from the energy balance of the closed vessel at constant volume.",
@@ -328,7 +328,7 @@ export const METHANE_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "no-pressure-wave",
-    title: "Idealisation of the shock tube",
+    title: "Idealization of the shock tube",
     body: "The vessel is closed, adiabatic and at constant volume from the first instant.  A real "
       + "shock tube has a finite test time, a pressure rise before ignition and {@boundary-layer|boundary layers}.  "
       + "The model's start is the reported temperature and pressure of the experiment, and the "
@@ -397,7 +397,7 @@ export const METHANE_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "start-and-end", steps: [5],
-    q: "The stages that oxidise the carbon to CO and CO2 change which column of the table of stages, and leave which nearly unchanged?",
+    q: "The stages that oxidize the carbon to CO and CO2 change which column of the table of stages, and leave which nearly unchanged?",
     options: [
       "They raise the final temperature (the heat comes from the end of the chain) and change the delay little (set by the beginning of the chain)",
       "They shorten the delay and leave the final temperature unchanged",

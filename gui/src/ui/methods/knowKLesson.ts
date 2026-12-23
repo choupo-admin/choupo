@@ -60,7 +60,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "behind it.  A second beam, tuned to an absorption or a fluorescence of the radical, reports a "
       + "signal proportional to its concentration.  The engine needs no instrument model: its batch reactor "
       + "(BatchReactor.cpp) is the cell, a closed vessel of declared volume at constant temperature "
-      + "(mode isothermal, energy gasConstantV) and ideal-gas behaviour, charged with H2 in N2 and, at "
+      + "(mode isothermal, energy gasConstantV) and ideal-gas behavior, charged with H2 in N2 and, at "
       + "\\(t = 0\\), a trace of OH.  All the reactions of the mechanism are integrated at once, not only "
       + "the one under study, and the amount of every species is written against time; the amount of OH "
       + "is the signal.  The mole fractions written into the case are converted to concentrations by "
@@ -188,12 +188,12 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "fall-off", name: "Fall-off of a rate constant", terms: ["fall-off", "Lindemann", "Troe"] },
     ],
-    body: "The decomposition H2O2 + M = 2 OH + M needs a third body M to energise the molecule, so its "
-      + "first-order constant depends on pressure.  In Lindemann's picture a collision with M energises "
-      + "the molecule at a rate proportional to \\([\\mathrm{M}]\\), and the energised molecule is either "
-      + "de-energised by a further collision or reacts.  At low pressure every energised molecule reacts "
+    body: "The decomposition H2O2 + M = 2 OH + M needs a third body M to energize the molecule, so its "
+      + "first-order constant depends on pressure.  In Lindemann's picture a collision with M energizes "
+      + "the molecule at a rate proportional to \\([\\mathrm{M}]\\), and the energized molecule is either "
+      + "de-energized by a further collision or reacts.  At low pressure every energized molecule reacts "
       + "and \\(k\\) is proportional to \\([\\mathrm{M}]\\), \\(k_0[\\mathrm{M}]\\); at high pressure "
-      + "energisation is fast, the reaction of the energised molecule limits and \\(k\\) tends to "
+      + "energization is fast, the reaction of the energized molecule limits and \\(k\\) tends to "
       + "\\(k_\\infty\\).  The engine writes the blend with the reduced pressure \\(P_r = k_0[\\mathrm{M}]"
       + "/k_\\infty\\) (Reaction.cpp, falloffRate).  Lindemann's blend is sharper than measured fall-off "
       + "curves, so the engine multiplies it by Troe's broadening factor \\(F\\) built from \\(F_\\mathrm{cent}\\) "
@@ -211,7 +211,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "The reduced pressure compares the low-pressure rate with the high-pressure limit; Lindemann's blend is a hyperbola in it:",
         eq: String.raw`P_r = \frac{k_0\,[\mathrm{M}]}{k_\infty}, \qquad k_\mathrm{L} = k_\infty\,\frac{P_r}{1 + P_r}` },
-      { step: "Troe's factor multiplies the blend; its centre is set by Fcent:",
+      { step: "Troe's factor multiplies the blend; its center is set by Fcent:",
         eq: String.raw`k = k_\mathrm{L}\,F, \qquad \log F = \frac{\log F_\mathrm{cent}}{1 + \left[\dfrac{\log P_r + c}{n - d\,(\log P_r + c)}\right]^2}` },
       { step: "with c, n and d as the engine codes them from Fcent:",
         eq: String.raw`c = -0.4 - 0.67\,\log F_\mathrm{cent}, \quad n = 0.75 - 1.27\,\log F_\mathrm{cent}, \quad d = 0.14` },
@@ -225,8 +225,8 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       { sym: "P_r", means: "reduced pressure: low-pressure rate over the high-pressure limit (dimensionless)" },
       { sym: "k_\\mathrm{L}", means: "Lindemann's blend, k with no broadening", unit: "1/s" },
       { sym: "F", means: "Troe's broadening factor, at most 1, smallest near P_r of order one (dimensionless)" },
-      { sym: "F_\\mathrm{cent}", means: "value of F at the centre of the fall-off, set by the record's Troe numbers and T (dimensionless)" },
-      { sym: "c", means: "shift of the curve's centre along log P_r (dimensionless)" },
+      { sym: "F_\\mathrm{cent}", means: "value of F at the center of the fall-off, set by the record's Troe numbers and T (dimensionless)" },
+      { sym: "c", means: "shift of the curve's center along log P_r (dimensionless)" },
       { sym: "n", means: "width of the curve (dimensionless)" },
       { sym: "d", means: "constant asymmetry term, 0.14 (dimensionless)" },
       { sym: "\\alpha", means: "first Troe number of the record, weight of the T* term (dimensionless)" },

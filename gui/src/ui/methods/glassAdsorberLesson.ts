@@ -23,7 +23,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
 export const GLASS_ADSORBER_OPENING = "A fixed bed of adsorbent in a glass tube is the laboratory form of the "
   + "breakthrough experiment: a gas of 15 % CO2 in nitrogen flows down through the bed, the adsorbent takes the CO2 up, "
-  + "and the analyser at the outlet stays near zero until the front reaches the end of the bed.  The packing is the "
+  + "and the analyzer at the outlet stays near zero until the front reaches the end of the bed.  The packing is the "
   + "choice: the size and shape of the particles and the material.  The picture below is the engine's run of the "
   + "bed in time, drawn at true scale in a 50 mm glass column with 0.50 m of packed bed.  The packing changes the "
   + "pressure drop and the width of the front; the material changes how long the bed lasts.";
@@ -37,17 +37,17 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "the glass is drawn, each at its true size; where there are too many to draw one by one, or the grains are "
       + "below the resolution of the picture (the powder), that layer is a surface of discs at the true pitch.  "
       + "Beside the column are the instruments of the experiment: the rotameter on the feed, the differential "
-      + "pressure across the bed, the pressures at the two ends, the CO2 analyser on the outlet and a chart "
-      + "recorder drawing the {@breakthrough-curve|breakthrough curve}.  This adsorbent does not change colour as it loads; what moves is "
+      + "pressure across the bed, the pressures at the two ends, the CO2 analyzer on the outlet and a chart "
+      + "recorder drawing the {@breakthrough-curve|breakthrough curve}.  This adsorbent does not change color as it loads; what moves is "
       + "the instruments.",
   },
   {
     n: 2,
     title: "The instruments and where each number comes from",
     body: "The differential pressure is the engine's {@ergun-equation|Ergun} pressure drop of the bed, read from its KPI "
-      + "(deltaP_first_to_out_Pa); it is measured from the centre of the first cell of the mesh to the outlet, "
+      + "(deltaP_first_to_out_Pa); it is measured from the center of the first cell of the mesh to the outlet, "
       + "half a cell short of the inlet face, and the display says so.  The two pressure displays and the "
-      + "analyser are the engine's pressures and outlet CO2 fraction at the instant shown.  The rotameter shows the "
+      + "analyzer are the engine's pressures and outlet CO2 fraction at the instant shown.  The rotameter shows the "
       + "superficial velocity of the case; the height of its float is drawn for the eye.  The chart marks the "
       + "times at which the outlet reaches 5, 50 and 95 % of the feed and the {@stoichiometric-time|stoichiometric time}, all read "
       + "from the engine.  A gas bed does not bubble and 100 Pa does not move a dial, so none is drawn.",
@@ -75,7 +75,7 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "of the particle, the crystal diffusion, the voidage of the extrudates and the three isotherms, which are "
       + "teaching data of a sample, not measurements of a real sample.  The extrudate is drawn as a cylinder of 1.6 by "
       + "3.2 mm; the engine knows a particle only as the sphere of equal volume and a sphericity, and integrates "
-      + "that.  Drawn for the eye (illustrative): the colour and surface of the adsorbent, the arrangement of the particles, "
+      + "that.  Drawn for the eye (illustrative): the color and surface of the adsorbent, the arrangement of the particles, "
       + "the height of the float in the rotameter, the tubing, the room, and the choice of downflow (the engine has "
       + "no gravity, so the direction changes nothing in its numbers).",
   },
@@ -86,11 +86,11 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "start of the run to its end; Play moves it at the rate printed beside the button (model seconds per "
       + "second of the clock), Pause holds it, and the slider puts it anywhere.  Between two engine instants the "
       + "instruments show the straight line between the two, never a number the engine did not compute.  The "
-      + "analyser and the chart recorder follow the cursor: the curve is drawn up to it.  With reduced motion "
+      + "analyzer and the chart recorder follow the cursor: the curve is drawn up to it.  With reduced motion "
       + "requested the picture holds still at the cursor and Play is off; the slider still works.  Sound is off until its button is pressed: the level of the hiss is the "
       + "feed velocity of the case over the full scale of the rotameter, and one blip sounds when the cursor passes the engine's "
       + "breakthrough time (a higher pitch for the second bed); the loudness follows the case, the timbre is "
-      + "synthesised and illustrative.",
+      + "synthesized and illustrative.",
   },
   {
     n: 6,
@@ -108,7 +108,7 @@ export const GLASS_ADSORBER_LIMITS: readonly LessonLimit[] = [
   {
     id: "gas-bed-one-dimension",
     title: "A gas bed in one dimension",
-    body: "The engine's fixed bed is a gas bed along one axis.  Gravity, fluidisation, wall channelling (the bore "
+    body: "The engine's fixed bed is a gas bed along one axis.  Gravity, fluidization, wall channeling (the bore "
       + "is 12.5 particle diameters at 4 mm) and attrition lie outside the model; the bed is isothermal by "
       + "declaration, so the temperature wave of a real bed is left out of the picture.  A liquid-phase bed is "
       + "outside the engine.",
@@ -146,12 +146,12 @@ export const GLASS_ADSORBER_PROBLEMS: readonly GlassProblem[] = [
     n: 2, title: "Capacity used and the unused bed",
     statement: "From the breakthrough time t_5 and the stoichiometric time t_st of the 4 mm bed and of the 1 mm bed "
       + "of Problem 1, calculate for each the capacity used at breakthrough and the length of unused bed of the "
-      + "0.50 m, and by how many millimetres the finer particle shortens the unused length.",
+      + "0.50 m, and by how many millimeters the finer particle shortens the unused length.",
   },
   {
     n: 3, title: "Why the powder is not used in a bed",
     statement: "A powder of 0.2 mm gives the narrowest front of the packings of the page.  From its run, calculate "
-      + "its capacity used at breakthrough and its unused length, read its pressure drop (first cell centre to outlet), divide it "
+      + "its capacity used at breakthrough and its unused length, read its pressure drop (first cell center to outlet), divide it "
       + "by the bed length, and express it as a fraction of the outlet pressure.  Compare it with the 4 mm bed and "
       + "say what the gain in unused length costs.",
   },

@@ -118,7 +118,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "The liquid-film coefficient: two errors that cancelled",
+    title: "The liquid-film coefficient: two errors that canceled",
     body: "The first laboratory did not measure the film coefficient alone; it measured the product \\(k_L a\\), and the "
       + "engine's value of that product was low by about half when the low area of the previous section was used.  The "
       + "film coefficient of the same law is high against the second laboratory's measured \\(k_L\\), by more than a "
@@ -163,7 +163,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     ],
     body: "Definition. As the gas rate rises at a fixed liquid rate the gas holds up more liquid, first slowly (up to the "
       + "loading point) and then fast; at the flood point the liquid can no longer flow down and the pressure drop rises "
-      + "without bound.  The packing factor of the generalised pressure-drop chart is the one number that places a packing on it.  "
+      + "without bound.  The packing factor of the generalized pressure-drop chart is the one number that places a packing on it.  "
       + "The engine evaluates the pressure drop and the holdup per cell and reports the largest fraction of the flood "
       + "point; it stops, by name, a bed that floods (the sentence of a bed whose diameter is too small is on the card).  The card reads the deviation of the pressure drop (dry and "
       + "irrigated) and of the holdup against a laboratory's points, for two packings and the two hydraulic "
@@ -220,7 +220,7 @@ export const PACKING_PROBLEMS: readonly { n: number; title: string; statement: s
   { n: 2, title: "A bed that is too short",
     statement: "A bed 4 m high returns a height of transfer unit of 0.5 m and 8 units.  A second law gives a height of 0.4 m for the same duty and the same number of units.  Calculate the bed height it recommends, and the recovery shortfall if the bed is built to it and the real height of a unit is the first law's." },
   { n: 3, title: "A chart that reads high",
-    statement: "The generalised chart overstates the irrigated pressure drop by 60 % on average.  A bed's measured drop is 1000 Pa/m and the flood criterion of the laboratory is 1630 Pa/m.  Calculate the drop the chart reports, and the fraction of the criterion the bed appears to be at, against the fraction it is at." },
+    statement: "The generalized chart overstates the irrigated pressure drop by 60 % on average.  A bed's measured drop is 1000 Pa/m and the flood criterion of the laboratory is 1630 Pa/m.  Calculate the drop the chart reports, and the fraction of the criterion the bed appears to be at, against the fraction it is at." },
 ];
 
 export const PACKING_QUIZ: readonly QuizQuestion[] = [
@@ -259,7 +259,7 @@ export const PACKING_LIMITS: readonly { id: string; title: string; body: string 
     title: "In-sample and independent comparisons",
     body: "A fitted law evaluated on the points it was fitted on is not tested by them.  The constants of the "
       + "Billet and Schultes records are the authors' fits; the film laws of the second laboratory were fitted on its own "
-      + "points; the six constants of the generalised chart were fitted on a published set.  The area of the first "
+      + "points; the six constants of the generalized chart were fitted on a published set.  The area of the first "
       + "laboratory and the pressure-drop points are independent of the engine's constants.  The text of each section says "
       + "which is which.",
   },

@@ -428,7 +428,7 @@ export function CompoundBrowser({
             {!m.vleAble && (
               <Tooltip withArrow multiline w={220}
                 label={m.kind === "nonvolatile"
-                  ? "no vapour pressure — cannot appear in VLE / ternary plots"
+                  ? "no vapor pressure — cannot appear in VLE / ternary plots"
                   : "no Tc / no Antoine — cannot appear in VLE / ternary plots"}>
                 <Badge size="xs" variant="light" color="gray">
                   {m.kind === "nonvolatile" ? "nonvol" : "frag"}

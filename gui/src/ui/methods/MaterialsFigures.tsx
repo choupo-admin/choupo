@@ -143,10 +143,10 @@ export function WindowFigure(): JSX.Element {
   let y = 8;
   return (
     <Frame id="temperature-window" caption={"One scale of temperature for three families of metals; a bar is a range in which something other than even corrosion decides.  Carbon steel is closed on both sides: cold makes it brittle, heat makes it creep.  The austenitic steel and the "
-      + "aluminium, both face-centered cubic, keep their toughness in the cold, and their left side is open.  The bar of the chlorides starts at about 60 degrees C, far below any limit of strength, and it applies only with "
+      + "aluminum, both face-centered cubic, keep their toughness in the cold, and their left side is open.  The bar of the chlorides starts at about 60 degrees C, far below any limit of strength, and it applies only with "
       + "chlorides and tensile stress together.  Positions are those of the text: the onset of creep is four tenths of the melting temperature, a rule of thumb, and the bar of the cold is drawn from 0 degrees C, the line the green-ammonia case uses; "
       + "the transition of a given steel is read from its own test."}>
-      <svg viewBox="0 0 400 244" style={wide(620)} role="img" aria-label="Temperature ranges in which carbon steel, austenitic stainless steel and aluminium meet brittleness, cracking, sensitisation or creep">
+      <svg viewBox="0 0 400 244" style={wide(620)} role="img" aria-label="Temperature ranges in which carbon steel, austenitic stainless steel and aluminum meet brittleness, cracking, sensitization or creep">
         {WINDOWS.map((w) => {
           const top = y; y += 20 + 22 * w.bars.length + 6;
           return (

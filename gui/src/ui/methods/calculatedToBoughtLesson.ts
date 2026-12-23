@@ -119,7 +119,7 @@ export const CB_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Margin against a named uncertainty, and its cost",
-    body: "A margin pays for an uncertainty: a film coefficient of a condensing vapour is a correlation with a scatter, and a fouling allowance is a typical value, not a measurement.  "
+    body: "A margin pays for an uncertainty: a film coefficient of a condensing vapor is a correlation with a scatter, and a fouling allowance is a typical value, not a measurement.  "
       + "If the overall coefficient may turn out a fraction \\(u\\) below the one used, a bundle delivers only \\(1-u\\) of what was calculated and still serves the duty when its area is at "
       + "least the calculated area divided by \\(1-u\\).  Read the other way, a bought bundle tolerates a fall \\(u_{\\max}\\) of the coefficient, fixed by the duty it delivers "
       + "over the duty required.  A margin is stated by the sentence: this extra area, for this uncertainty in this quantity, at this price.  The cost rises in steps with the bought area, so the cheapest swept margin that covers the "

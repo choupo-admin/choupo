@@ -159,7 +159,7 @@ CLAIMS = [
      "a packing model (fill height / plan area) in the cooling tower unit",
      [("absent", "src/unitOperations/heatTransfer/CoolingTower.cpp",
        r"lookup\w*\(\s*\"(packing\w*|fill\w*|planArea|height|area)\"")]),
-    (M + "optimizersLesson.ts", "An optimiser refuses such a run",
+    (M + "optimizersLesson.ts", "An optimizer refuses such a run",
      "history: the driver's replay check that refuses an optimum at a point that breaks conservation is in the tree",
      [("present", "src/outerDriver/OptimizationDriver.cpp", r"this is NOT an optimum and none is")]),
     (M + "relaxationLesson.ts", "plants, is not built in Choupo",
@@ -182,7 +182,7 @@ CLAIMS = [
      [("absent", "src/**/*.cpp", r"[Ee]jector"),
       ("absent", "src/**/*.H", r"[Ee]jector")]),
     #  2026-12-19: two sentences that say what the ENGINE does where a relation or a datum is absent.
-    (M + "pumpSystemLesson.ts", "where that relation has no value, the vapour-pressure curve is used",
+    (M + "pumpSystemLesson.ts", "where that relation has no value, the vapor-pressure curve is used",
      "the pump's fallback from the package's saturation relation to the record's vapour-pressure curve",
      [("present", "src/unitOperations/rotating/Pump.cpp", r"saturationPressureOrCurve\(thermo, i, T_in\)"),
       ("present", "src/thermo/PureSaturation.cpp", r"scalar saturationPressureOrCurve\(")]),

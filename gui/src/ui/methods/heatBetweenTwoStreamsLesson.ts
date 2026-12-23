@@ -74,7 +74,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "A stream that only changes temperature, with a constant specific heat capacity.",
         eq: String.raw`Q = C_h\,(T_{h,\mathrm{in}} - T_{h,\mathrm{out}}) = C_c\,(T_{c,\mathrm{out}} - T_{c,\mathrm{in}}), \qquad C = m\,c_p` },
-      { step: "A saturated pure vapour condensed to {@saturation|saturated liquid}, or a saturated liquid boiled, at "
+      { step: "A saturated pure vapor condensed to {@saturation|saturated liquid}, or a saturated liquid boiled, at "
         + "constant pressure: the temperature is the saturation temperature throughout.",
         eq: String.raw`Q = m\,\lambda` },
     ],
@@ -93,7 +93,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       { sym: "T_{c,\\mathrm{out}}", means: "Outlet temperature of the cold stream.", unit: "K" },
       { sym: "m", means: "Mass flow of a stream.", unit: "kg/s" },
       { sym: "c_p", means: "Specific heat capacity of a stream at constant pressure.", unit: "kJ/(kg K)" },
-      { sym: "\\lambda", means: "Latent heat of vaporisation at the pressure of the stream.", unit: "kJ/kg" },
+      { sym: "\\lambda", means: "Latent heat of vaporization at the pressure of the stream.", unit: "kJ/kg" },
     ],
     note: "The second law adds one condition: at every point of the wall the hot fluid is hotter than the "
       + "cold fluid.  The balances alone admit outlet temperatures that violate it; the rate equation "
@@ -205,7 +205,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       { step: "Balance of the hot stream on the element.",
         eq: String.raw`C_h\,dT_h = -dQ` },
       { step: "Balance of the cold stream on the element: the upper sign for co-current flow, the "
-        + "lower for counter-current flow, in which the cold stream moves towards smaller A.",
+        + "lower for counter-current flow, in which the cold stream moves toward smaller A.",
         eq: String.raw`C_c\,dT_c = \pm\,dQ` },
       { step: "With constant U and heat capacity rates, from the hot inlet, where the difference is "
         + "\\(\\Delta T_1\\).",

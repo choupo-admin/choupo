@@ -139,7 +139,7 @@ function OneFit({ fit, paths }: { fit: OperationResult; paths: string[] }) {
   if (invertible && !wellConditioned)
     reasons.push(`the fit is ill-conditioned (cond(JᵀJ) ≈ ${fmt(cond)}) — small data changes swing the parameters wildly`);
   if (culprits.length > 0)
-    reasons.push(`these parameter pairs are essentially perfectly correlated (they trade off — a change in one is cancelled by a change in the other): ${culprits.join("; ")}. For NRTL, τ = a + b/T is linear in BOTH a and b/T at a fixed pressure, so varying temperature alone cannot separate them — add bubble-T data at a DIFFERENT PRESSURE.`);
+    reasons.push(`these parameter pairs are essentially perfectly correlated (they trade off — a change in one is canceled by a change in the other): ${culprits.join("; ")}. For NRTL, τ = a + b/T is linear in BOTH a and b/T at a fixed pressure, so varying temperature alone cannot separate them — add bubble-T data at a DIFFERENT PRESSURE.`);
   if (atBound > 0)
     reasons.push(`${atBound} parameter(s) pinned at a bound — the optimum may lie outside the allowed range; widen the bounds and refit`);
 

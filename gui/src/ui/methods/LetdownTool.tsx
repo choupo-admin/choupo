@@ -214,8 +214,8 @@ export function LetdownTool(): JSX.Element {
     ["pressure ratio P1/P2", (v) => fx(v.P_in / v.P_out, 1)],
     ["inlet temperature T1 [K]", (v) => fx(v.T_in, 2)],
     ["outlet temperature T2 [K]", (v) => fx(v.T_out, 2)],
-    ["vapour, molar fraction out", (v) => fx(v.vf, 5)],
-    ["vapour, mass fraction out", (v) => fx(v.x_mass_out, 5)],
+    ["vapor, molar fraction out", (v) => fx(v.vf, 5)],
+    ["vapor, mass fraction out", (v) => fx(v.x_mass_out, 5)],
     ["density in [kg/m3]", (v) => fx(v.rho_in, 1)],
     ["density out, no slip [kg/m3]", (v) => fx(v.rho_out, 2)],
     ["volume ratio out/in", (v) => fx(v.volumeRatio, 2)],
@@ -225,7 +225,7 @@ export function LetdownTool(): JSX.Element {
       <OriginMark of={["engine", "assumption"]} run={solveRun}
         set={["storage pressure", "line bore", "F_L"]} />
       <OriginMark of="engine" run={propsRun} />
-      <OriginMark of="page" arithmetic="the pressure at the vena contracta from F_L and the two pressures; the regime from its position against the vapour pressure" />
+      <OriginMark of="page" arithmetic="the pressure at the vena contracta from F_L and the two pressures; the regime from its position against the vapor pressure" />
       <Box mt={8} style={KNOB_GRID}>
         <KnobSlider knob={{ id: "P2", label: "storage pressure, outlet of the second throttle",
           unit: "bar", min: 1.01325, max: 15, step: 0.05 }}
@@ -240,8 +240,8 @@ export function LetdownTool(): JSX.Element {
       {okLiq && (
         <Figure caption={<>Second throttle, {bar(P1)} bar to {bar(P2, 3)} bar, F_L = {fx(FL, 2)}.
           Top: a flow-up globe valve in section. Bottom: static pressure along the flow path
-          (ordinate linear from zero; abscissa not to scale), with the vapour pressure of ammonia
-          at the inlet temperature, {bar(Pv, 3)} bar (dashed). Circles: vapour; crosses: collapse.
+          (ordinate linear from zero; abscissa not to scale), with the vapor pressure of ammonia
+          at the inlet temperature, {bar(Pv, 3)} bar (dashed). Circles: vapor; crosses: collapse.
           Regime: {regime === "neither" ? "neither cavitation nor flashing" : regime}
           {phys?.choked ? "; liquid flow choked, minimum drawn at F_F P_v" : ""}.</>}>
           <ValveProfileDrawing P1={P1} P2={P2} Pvc={phys ? phys.P_vc : Pvc} Pv={Pv}
@@ -265,7 +265,7 @@ export function LetdownTool(): JSX.Element {
       <PanelNote>
         Case {LETDOWN_WITNESS}, solved in the browser (choupoSolve); the storage pressure
         replaces the outlet pressure of the second valve, {bar(SHIPPED_P_OUT.ValveLP, 5)} bar as
-        shipped. The vapour pressure is from case {LETDOWN_PROPS} (choupoProps). The default
+        shipped. The vapor pressure is from case {LETDOWN_PROPS} (choupoProps). The default
         F_L = {FL_DEFAULT} is the keyword default of the open fluids library, not the value of any
         valve; F_L falls as a valve opens. The default bore is a round number.
       </PanelNote>
@@ -283,7 +283,7 @@ export function LetdownTool(): JSX.Element {
           <Text size="sm">
             The engine lets the separator liquid down from {bar(hp.P_in)} to {bar(hp.P_out)} bar:
             T_1 = {fx(hp.T_in, 2)} K, T_2 = {fx(hp.T_out, 2)} K, a change of {fx(hp.dT, 2)} K, with a
-            molar vapour fraction of {fx(hp.vf, 5)} at the outlet.
+            molar vapor fraction of {fx(hp.vf, 5)} at the outlet.
           </Text>
           <Text {...MONO} data-example-arithmetic="">
             v = Q_1/ṅ = {have(vHP) ? (vHP! * 1e6).toFixed(2) : "—"} cm³/mol;  c_p,L = {fx(cpL, 1)} J/(mol K);
@@ -303,13 +303,13 @@ export function LetdownTool(): JSX.Element {
   // ---- Example 2: the flashed fraction, hand estimate against the engine ----------------
   const est = lp && have(cpL, lambda) ? flashFractionEstimate(cpL!, lp.T_in, lp.T_out, lambda!) : NaN;
   const exampleFlash = (
-    <Example n={2} title="Vapour fraction at the outlet of the second throttle">
+    <Example n={2} title="Vapor fraction at the outlet of the second throttle">
       {marks("c_p,L (T_1 − T_2)/λ, with c_p,L and λ (HvapTb) from the NH3 record of the case", ["storage pressure"])}
       {!lp ? pending : (
         <>
           <Text size="sm">
             At a storage pressure of {bar(lp.P_out, 3)} bar the engine gives T_1 = {fx(lp.T_in, 2)} K,
-            T_2 = {fx(lp.T_out, 2)} K and a molar vapour fraction of {fx(lp.vf, 5)} (mass
+            T_2 = {fx(lp.T_out, 2)} K and a molar vapor fraction of {fx(lp.vf, 5)} (mass
             fraction {fx(lp.x_mass_out, 5)}).
           </Text>
           <Text {...MONO} data-example-arithmetic="">
@@ -318,7 +318,7 @@ export function LetdownTool(): JSX.Element {
           </Text>
           <Text size="sm">
             {okLiq && lp.P_out > Pv
-              ? <>The outlet is above the vapour pressure of ammonia ({bar(Pv, 3)} bar): the vapour is
+              ? <>The outlet is above the vapor pressure of ammonia ({bar(Pv, 3)} bar): the vapor is
                 mostly released gas, and the estimate, written for a pure liquid that flashes, does
                 not apply.</>
               : <>The estimate is for pure ammonia with constant properties; the engine flashes the
@@ -353,7 +353,7 @@ export function LetdownTool(): JSX.Element {
             {" "}ρ_L/ρ_V = {have(rhoL, rhoV) ? fx(rhoL! / rhoV!, 0) : "—"}
           </Text>
           <Text size="sm">
-            With a mass fraction of vapour of {fx(lp.x_mass_out, 4)} the outlet of the second throttle
+            With a mass fraction of vapor of {fx(lp.x_mass_out, 4)} the outlet of the second throttle
             carries {fx(lp.volumeRatio, 1)} times the inlet volume. The velocities are homogeneous
             (no slip), in the bore set in the controls.
           </Text>
@@ -477,8 +477,8 @@ export function LetdownTool(): JSX.Element {
               ? <>The single-phase value lies below F_F P_v (Example 10): it is an extrapolation,
                 nonphysical, and the flow is choked before it is reached.</>
               : Pvc <= Pv
-                ? <>The minimum is below the vapour pressure: vapour forms at the vena contracta.</>
-                : <>The minimum stays above the vapour pressure of ammonia.</>}
+                ? <>The minimum is below the vapor pressure: vapor forms at the vena contracta.</>
+                : <>The minimum stays above the vapor pressure of ammonia.</>}
           </Text>
         </>
       )}
@@ -493,7 +493,7 @@ export function LetdownTool(): JSX.Element {
         </Text>
       )}
       <Text size="sm">
-        The index approaches 1 as the outlet pressure approaches the vapour pressure and is below 1
+        The index approaches 1 as the outlet pressure approaches the vapor pressure and is below 1
         when the outlet is under it. The value at which a given valve starts to cavitate is its
         maker&apos;s.
       </Text>
@@ -506,7 +506,7 @@ export function LetdownTool(): JSX.Element {
         <Text size="sm">
           At P_2 = {bar(P2, 3)} bar and F_L = {fx(FL, 2)}, with P_v = {bar(Pv, 3)} bar:{" "}
           <b>{regime === "neither" ? "neither cavitation nor flashing" : regime}</b>. The engine&apos;s
-          outlet holds a molar vapour fraction of {fx(lp.vf, 5)} at {fx(lp.T_out, 2)} K, dissolved gas
+          outlet holds a molar vapor fraction of {fx(lp.vf, 5)} at {fx(lp.T_out, 2)} K, dissolved gas
           included.
         </Text>
       )}
@@ -545,8 +545,8 @@ export function LetdownTool(): JSX.Element {
       {okLiq && (
         <Figure caption={<>The drop of Example 7 (same F_L and storage pressure) in {n} stage{n > 1 ? "s" : ""} of
           equal pressure ratio. Each restriction has its own vena contracta; a circle marks a stage
-          whose minimum reaches the vapour pressure (dashed).
-          {P2 <= Pv ? <> The outlet is below the vapour pressure: the last stage flashes whatever
+          whose minimum reaches the vapor pressure (dashed).
+          {P2 <= Pv ? <> The outlet is below the vapor pressure: the last stage flashes whatever
             the number of stages.</> : need !== null
             ? <> With these values {need} stage{need > 1 ? "s" : ""} keep every minimum above it.</>
             : <> No number of stages up to 20 keeps every minimum above it.</>}</>}>
@@ -664,7 +664,7 @@ export function LetdownTool(): JSX.Element {
     section("cavitation", 8,
       bench(
         <Figure caption={<>Collapse of a cavitation bubble near a wall. Formed where the pressure
-          of the jet is below the vapour pressure, the bubble grows; carried to where the pressure
+          of the jet is below the vapor pressure, the bubble grows; carried to where the pressure
           has recovered, it collapses asymmetrically, folding in from the side away from the wall
           and driving a thin jet of liquid at the metal. Schematic, not to scale.</>}>
           <BubbleCollapseDrawing />
@@ -696,7 +696,7 @@ export function LetdownTool(): JSX.Element {
           <Figure caption={<>A fixed restriction orifice in series with the control valve: the
             valve takes part of the drop (solid) instead of all of it (dotted). The orifice is
             sized for the normal flow and the valve keeps the control. It raises the back-pressure
-            of the valve, which acts against cavitation; with a final pressure below the vapour
+            of the valve, which acts against cavitation; with a final pressure below the vapor
             pressure the two-phase transition moves to the orifice.</>}>
             <SeriesDrawing />
           </Figure>
@@ -743,7 +743,7 @@ export function LetdownTool(): JSX.Element {
           {lp
             ? <>Second throttle, {bar(lp.P_in)} to {bar(lp.P_out, 3)} bar: the stream leaves
               at {fx(lp.T_out, 2)} K, {fx(lp.T_out - lp.T_in, 2)} K from its inlet temperature,
-              with {fx(lp.vf * 100, 2)} % of its moles as vapour and {fx(lp.volumeRatio, 1)} times
+              with {fx(lp.vf * 100, 2)} % of its moles as vapor and {fx(lp.volumeRatio, 1)} times
               its inlet volume.</>
             : <>The outlet state of the second throttle is read from the engine&apos;s run and
               appears when it has finished.</>}

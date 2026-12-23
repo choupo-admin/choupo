@@ -142,7 +142,7 @@ export const ARRANGEMENT_USES: readonly ArrangementUse[] = [
     id: "countercurrent",
     when: "The lowest final moisture, in a solid that stands heat.",
     why: "The exiting solid meets the hottest, driest gas, which gives a low final moisture "
-      + "content by minimising the local equilibrium moisture; for that reason it is \"obviously "
+      + "content by minimizing the local equilibrium moisture; for that reason it is \"obviously "
       + "unsuitable for thermally sensitive solids\" (Perry).  van 't Land says the same: a very "
       + "low final moisture content, at the risk of overheating the processed material.",
     src: "Perry 9th ed., p. 12-36; van 't Land, section 4.1, p. 42",

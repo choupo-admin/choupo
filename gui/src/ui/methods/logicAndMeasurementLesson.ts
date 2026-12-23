@@ -195,7 +195,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
       + "three of them give the volume of steam at low pressure within a small fraction of a per cent of one another.  Near the "
       + "critical point the choice is the answer.  At a state of water just above the critical temperature and near the critical "
       + "pressure the volumes of the three equations spread by a factor of about two, two of them return one root and the third "
-      + "returns two, a liquid and a vapour, where the fluid has one phase and the reference equation finds one density.  The "
+      + "returns two, a liquid and a vapor, where the fluid has one phase and the reference equation finds one density.  The "
       + "ratio between equations needs no molar mass, so the card gives ratios; the reference density stands "
       + "beside them on its own basis, a mass per volume.  The page tags this exhibit assumes: three models, none of "
       + "them a measurement here.",

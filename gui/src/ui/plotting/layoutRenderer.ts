@@ -643,7 +643,7 @@ export function mountLayoutScene(m: LayoutModules, el: HTMLDivElement, scene: La
     const nm = notModelled(s, opts.facts);
     const tooltip = [...s.tooltip.slice(0, 2), `drawn as: ${drawing.describes}`,
                      ...s.tooltip.slice(2),
-                     ...(nm ? ["NOT MODELLED: declared by the case, not sized by the engine"] : [])];
+                     ...(nm ? ["NOT MODELED: declared by the case, not sized by the engine"] : [])];
     const pick = { kind: "item", id: s.id, shell: !!s.shell };
     //  The material of a part: a FLAGGED item's envelope parts are safety
     //  orange whatever they are made of (its decoration keeps its own);
@@ -724,7 +724,7 @@ export function mountLayoutScene(m: LayoutModules, el: HTMLDivElement, scene: La
       group.add(edges);
     }
     world.add(group);
-    label(nm && !s.nonProcess ? `${s.label} · not modelled` : s.label,
+    label(nm && !s.nonProcess ? `${s.label} · not modeled` : s.label,
       [s.center[0], s.center[1] + s.size[1] / 2 + 0.6, s.center[2]],
       s.flagged ? LABEL_PRIORITY.finding : LABEL_PRIORITY.item, s.flagged);
   }

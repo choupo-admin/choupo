@@ -50,7 +50,7 @@ export const SYSTEM_OPENING = "A thermodynamic calculation begins with a boundar
   + "state of what is inside, or of what flows, is fixed by a small number of variables, and every other "
   + "property follows from them.  The chapter writes the three balances once, applies them to a turbine "
   + "and to a condenser on engine runs, and ends where the subject divides.  "
-  + "The caveat line above this page is the engine's note on the runs behind it: the saturation law of water asked at the turbine inlet temperature, above the critical point of water, where the engine continues the curve from the edge of its window, and the vapour pressure of nitrogen, oxygen and argon evaluated for air above their critical temperatures.  The inlet of the turbine is superheated steam, a single-phase state whose enthalpy and entropy are read from the stream table, and the air of the gas chapters is a single-phase gas.";
+  + "The caveat line above this page is the engine's note on the runs behind it: the saturation law of water asked at the turbine inlet temperature, above the critical point of water, where the engine continues the curve from the edge of its window, and the vapor pressure of nitrogen, oxygen and argon evaluated for air above their critical temperatures.  The inlet of the turbine is superheated steam, a single-phase state whose enthalpy and entropy are read from the stream table, and the air of the gas chapters is a single-phase gas.";
 
 export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
@@ -126,10 +126,10 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "system of several phases in equilibrium.  One phase of one component has two: temperature and "
       + "pressure fix its state.  Two phases of one component have one: on the {@saturation|saturation line} the "
       + "temperature follows from the pressure, and the pair temperature and pressure no longer says how "
-      + "much of the stream is vapour.  When the amount of each component is known, two independent "
+      + "much of the stream is vapor.  When the amount of each component is known, two independent "
       + "variables fix the whole state, the split between the phases included, but they must be a pair "
       + "that distinguishes the states on the saturation line: pressure with enthalpy, pressure with "
-      + "entropy, or pressure or temperature with the vapour fraction.  The engine holds a stream in the "
+      + "entropy, or pressure or temperature with the vapor fraction.  The engine holds a stream in the "
       + "same way, as its component flows and two variables, and its flashSpec operation returns the "
       + "state for the pairs named PH, PS, TVF and PVF.",
     formula: String.raw`F = C - \pi + 2`,
@@ -379,7 +379,7 @@ export const SYSTEM_PROBLEMS: readonly SystemProblem[] = [
     n: 1, title: "Turbine on a new inlet state",
     statement: `Steam at ${P.turbine.Pin} bar and ${P.turbine.Tin} K expands in an adiabatic turbine of `
       + `isentropic efficiency ${P.turbine.eta.toFixed(2)} to ${P.turbine.Pout} bar.  Calculate the `
-      + "vapour fraction of the isentropic exhaust, the work per kg of steam, the vapour fraction of the "
+      + "vapor fraction of the isentropic exhaust, the work per kg of steam, the vapor fraction of the "
       + "real exhaust and the entropy generated per kg of steam.  Use a steam table.",
   },
   {
@@ -387,7 +387,7 @@ export const SYSTEM_PROBLEMS: readonly SystemProblem[] = [
     statement: `Liquid water at ${P.valve.Pin} bar and ${P.valve.Tin} K passes through an insulated valve `
       + `to ${P.valve.Pout} bar.  Throw the switches of the figure for this device, state what is `
       + "conserved, and calculate the outlet temperature, the fraction of the water that leaves as "
-      + "vapour and the entropy generated per kg.  Use a steam table.",
+      + "vapor and the entropy generated per kg.  Use a steam table.",
   },
   {
     n: 3, title: "Heater on a gas mixture",

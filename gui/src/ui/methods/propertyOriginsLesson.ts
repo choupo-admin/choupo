@@ -74,36 +74,36 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
       + "transition enthalpies integrated from low temperature).  The molar mass is a different case: it is the "
       + "sum of the standard atomic masses over the formula, with no model of the substance behind it.  A "
       + "correlated value is a parameter of an equation fitted to measurements; it describes the equation and "
-      + "the window of the data and is not a property of the substance.  The Antoine coefficients of the vapour "
+      + "the window of the data and is not a property of the substance.  The Antoine coefficients of the vapor "
       + "pressure and the polynomial of the ideal-gas heat capacity are of this kind, and the acentric factor "
-      + "belongs here too, since it is defined by a {@vapour-pressure|vapour pressure} (next section).  An estimated value was "
+      + "belongs here too, since it is defined by a {@vapour-pressure|vapor pressure} (next section).  An estimated value was "
       + "never measured: the molecule is priced by its parts.  All three origins stand in one record, which is "
       + "why a value is judged by its origin and then by its number.  The table lists the fields of a record, "
       + "the origin the catalogue's record declares for each in the case of acetone, and the calculation that "
       + "stands on it.",
     note: "In the engine: the record is read by src/thermo/Component.cpp, where the formation enthalpy and the "
-      + "entropy fix the datum of h_pure_ig and s_pure_ig; the vapour pressure model is chosen by the record "
+      + "entropy fix the datum of h_pure_ig and s_pure_ig; the vapor pressure model is chosen by the record "
       + "(src/thermo/vaporPressure/Antoine.cpp).",
   },
   {
     n: 2,
-    title: "Correlated values: vapour pressure and the acentric factor",
+    title: "Correlated values: vapor pressure and the acentric factor",
     defines: [
       { id: "antoine-equation", name: "Antoine equation",
         terms: ["Antoine equation", "Antoine"] },
     ],
-    body: "The Antoine equation expresses the vapour pressure through three fitted coefficients, valid over the "
+    body: "The Antoine equation expresses the vapor pressure through three fitted coefficients, valid over the "
       + "temperature range of the data; the engine announces an evaluation outside that range.  The acentric "
-      + "factor is defined from the vapour pressure of the fluid at a reduced temperature of 0.7, relative to the "
+      + "factor is defined from the vapor pressure of the fluid at a reduced temperature of 0.7, relative to the "
       + "value of a simple fluid (argon, krypton, xenon) for which \\(\\log_{10} P_r^{\\mathrm{sat}}\\) at "
       + "\\(T_r = 0.7\\) is close to -1.  It is therefore a parameter of a corresponding-states model that is "
-      + "read from vapour-pressure data or from a correlation, and no instrument reads it.  Setting the "
+      + "read from vapor-pressure data or from a correlation, and no instrument reads it.  Setting the "
       + "definition against the Antoine fit of the same record is a check of the record on itself: the two "
-      + "numbers rest on the same vapour-pressure measurements.  Example 1 evaluates it for acetone.",
+      + "numbers rest on the same vapor-pressure measurements.  Example 1 evaluates it for acetone.",
     formula: String.raw`\omega = -\log_{10}\!\left.\frac{P^{\mathrm{sat}}}{P_c}\right|_{T_r = 0.7} - 1, \qquad \log_{10}\frac{P^{\mathrm{sat}}}{\text{bar}} = A - \frac{B}{T/\text{K} + C}`,
     where: [
       { sym: "\\omega", means: "the acentric factor, equal to 0 for a simple fluid" },
-      { sym: "P^{\\mathrm{sat}}", means: "the vapour pressure at the stated temperature", unit: "bar" },
+      { sym: "P^{\\mathrm{sat}}", means: "the vapor pressure at the stated temperature", unit: "bar" },
       { sym: "P_c", means: "the critical pressure", unit: "bar" },
       { sym: "T_r", means: "the reduced temperature, T divided by the critical temperature" },
       { sym: "A", means: "the first Antoine coefficient, fitted" },
@@ -121,8 +121,8 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
     body: "A group-contribution method postulates that a property of a molecule is a constant plus the sum of an "
       + "increment for every structural group present, each group counted as often as it occurs.  The increments "
       + "are obtained once, by regression over a training set of molecules whose property was measured: with the "
-      + "counts collected in a matrix, the sum of squared {@residual|residuals} is minimised by the normal equations of the "
-      + "derivation.  The postulate is first-order: the increment of a group does not depend on its neighbours, "
+      + "counts collected in a matrix, the sum of squared {@residual|residuals} is minimized by the normal equations of the "
+      + "derivation.  The postulate is first-order: the increment of a group does not depend on its neighbors, "
       + "so isomers with the same groups receive the same estimate, and a strong interaction between groups "
       + "(hydrogen bonding, conjugation) is outside it.  The method needs the structure and nothing else, "
       + "which is its use and its limit.",
@@ -132,7 +132,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
         eq: String.raw`P_m = P_0 + \sum_k n_{mk}\,\Delta_k` },
       { step: "With y the measured properties less the constant, and N the matrix of the counts n_mk, the M equations read y = N Δ, with more molecules than groups.",
         eq: String.raw`y_m = P_m^{\mathrm{exp}} - P_0, \qquad y \approx N\,\Delta` },
-      { step: "The increments minimise the sum of squared residuals; the gradient with respect to Δ vanishes.",
+      { step: "The increments minimize the sum of squared residuals; the gradient with respect to Δ vanishes.",
         eq: String.raw`\min_{\Delta}\ \lVert y - N\,\Delta \rVert^{2} \;\Rightarrow\; -2\,N'\,(y - N\,\Delta) = 0` },
       { step: "The normal equations follow, solvable when the columns of N are independent: every group must occur in structurally different combinations.",
         eq: String.raw`N' N\,\Delta = N' y` },
@@ -162,7 +162,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
       + "a quadratic function of the sum \\(S_{T_c}\\) fitted by the authors, and it takes the estimated boiling "
       + "point as its input, so an error of \\(T_b\\) carries into \\(T_c\\) (Example 3 of the next section).  "
       + "The same sums give the critical volume, the formation enthalpy and {@gibbs-energy|Gibbs energy}, the heat of "
-      + "vaporisation at \\(T_b\\), and the four coefficients of the ideal-gas heat capacity polynomial.  The "
+      + "vaporization at \\(T_b\\), and the four coefficients of the ideal-gas heat capacity polynomial.  The "
       + "acentric factor is not a group sum: the engine takes it from the estimated \\(T_b\\), \\(T_c\\) and "
       + "\\(P_c\\) by the Lee-Kesler relation, with \\(P_c\\) in atm.  Example 2 evaluates the relations for "
       + "acetone and sets the result beside the engine's.",
@@ -226,14 +226,14 @@ export const ORIGINS_LIMITS: readonly LessonLimit[] = [
   {
     id: "first-order",
     title: "First-order groups",
-    body: "The increments do not depend on the neighbours of a group.  Isomers with the same groups receive "
+    body: "The increments do not depend on the neighbors of a group.  Isomers with the same groups receive "
       + "the same estimate, and interactions between groups, hydrogen bonding above all, are outside the method.",
   },
   {
     id: "reference-values",
     title: "Reference values of the comparison",
     body: "The references of the figure are those the case files cite (NIST, Poling et al.); the "
-      + "enthalpy of formation, the heat of vaporisation and the heat capacity are compared with the values "
+      + "enthalpy of formation, the heat of vaporization and the heat capacity are compared with the values "
       + "of the catalogue's record, which the record describes as individual literature values with the "
       + "primary citation pending.  The error column is the comparison with those values and is no more "
       + "certain than they are.",
@@ -248,7 +248,7 @@ export const ORIGINS_LIMITS: readonly LessonLimit[] = [
   {
     id: "properties",
     title: "Properties of the method",
-    body: "The method gives constants.  The temperature dependence of the vapour pressure and of the liquid "
+    body: "The method gives constants.  The temperature dependence of the vapor pressure and of the liquid "
       + "volume of an estimated component comes from further correlations of the engine (Ambrose-Walton, "
       + "Rackett), applied to the estimated constants and inheriting their error.",
   },
@@ -293,7 +293,7 @@ export const ORIGINS_QUIZ: readonly QuizQuestion[] = [
     q: "Antoine's three coefficients are stored in a component record.  Which origin do they have?",
     options: [
       "Measured: they are properties of the substance",
-      "Correlated: they are the parameters an equation took when regressed to vapour-pressure data, valid inside the declared window",
+      "Correlated: they are the parameters an equation took when regressed to vapor-pressure data, valid inside the declared window",
       "Estimated: nobody measured them",
     ],
     correct: 1,
@@ -392,7 +392,7 @@ export const ORIGINS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "omega-definition", steps: [2],
-    q: "A fluid has a critical pressure of 40 bar and a vapour pressure of 4.0 bar at 0.7 of its critical temperature.  What is its acentric factor?",
+    q: "A fluid has a critical pressure of 40 bar and a vapor pressure of 4.0 bar at 0.7 of its critical temperature.  What is its acentric factor?",
     options: [
       "1.0",
       "0.1",
@@ -400,10 +400,10 @@ export const ORIGINS_QUIZ: readonly QuizQuestion[] = [
       "0.0",
     ],
     correct: 3,
-    hint: "The definition subtracts 1 from the negative common logarithm of the reduced vapour pressure at T_r = 0.7.",
+    hint: "The definition subtracts 1 from the negative common logarithm of the reduced vapor pressure at T_r = 0.7.",
     hintStep: 2,
     feedback: "P_sat / P_c = 4.0 / 40 = 0.1 at T_r = 0.7, so ω = -log10(0.1) - 1 = 1 - 1 = 0: the fluid "
-      + "follows the simple-fluid curve.  A positive ω marks a vapour pressure at T_r = 0.7 below the "
+      + "follows the simple-fluid curve.  A positive ω marks a vapor pressure at T_r = 0.7 below the "
       + "simple-fluid value.",
   },
 ];

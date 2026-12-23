@@ -124,7 +124,7 @@ export function matrixStart(): { sites: string[]; criteria: Criterion[] } {
     sites: ["Site A", "Site B", "Site C"],
     criteria: [
       { name: "Utilities availability and price", weight: 3, scores: [8, 6, 5] },
-      { name: "Labour qualification and cost", weight: 2, scores: [5, 8, 6] },
+      { name: "Labor qualification and cost", weight: 2, scores: [5, 8, 6] },
       { name: "Transport access", weight: 2, scores: [6, 7, 9] },
       { name: "Incentives", weight: 1, scores: [4, 5, 9] },
     ],
@@ -135,7 +135,7 @@ export function matrixStart(): { sites: string[]; criteria: Criterion[] } {
 export const SITE_PROMPTS: readonly { name: string; ask: string }[] = [
   { name: "Raw-material and customer proximity", ask: "The distance and route to each source and each customer, and the cost of moving one tonne over it." },
   { name: "Utilities availability and price", ask: "The utilities the process needs, and the duty and the price at which the site delivers each." },
-  { name: "Labour qualification and cost", ask: "The crew of the running-cost chapter, with the qualifications the plant needs, staffed at the cost of the site." },
+  { name: "Labor qualification and cost", ask: "The crew of the running-cost chapter, with the qualifications the plant needs, staffed at the cost of the site." },
   { name: "Transport access", ask: "The road, rail, port or pipeline that the product and the feed use." },
   { name: "Climate", ask: "Cooling-water temperature, freezing, wind and flooding, each wherever it touches a design variable." },
   { name: "Incentives", ask: "The grants, tax terms or zones that apply, for how long and under what conditions, each declared with its source." },

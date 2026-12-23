@@ -97,7 +97,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Cycle time, limiting cycle time and utilisation",
+    title: "Cycle time, limiting cycle time and utilization",
     defines: [
       { id: "limiting-cycle-time", name: "Limiting cycle time",
         terms: ["limiting cycle time"] },
@@ -106,7 +106,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       + "discharging and cleaning.  Lots enter the train at a common interval, and a stage with "
       + "\\(N_\\mathrm{op}\\) units out of phase can accept a lot every \\(t_j/N_\\mathrm{op}\\) at best, "
       + "so the interval cannot be shorter than the largest of these.  That largest value is the limiting "
-      + "cycle time \\(T_\\mathrm{L}\\), and the stage that holds it is the limiting stage.  Utilisation "
+      + "cycle time \\(T_\\mathrm{L}\\), and the stage that holds it is the limiting stage.  Utilization "
       + "is a stage's share of the limit: the limiting stage is at 1 and every other stage waits for it.  "
       + "The Gantt chart outlines the limiting stage.  The method is the single-product batch-plant "
       + "method of Biegler, Grossmann and Westerberg, Systematic Methods of Chemical Process Design "
@@ -118,7 +118,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
         eq: String.raw`T\ge \frac{t_j}{N_{\mathrm{op},j}}\quad\text{for every stage }j` },
       { step: "The smallest interval that every stage can sustain is the largest of these terms.",
         eq: String.raw`T_{\mathrm{L}}=\max_j\frac{t_j}{N_{\mathrm{op},j}}` },
-      { step: "The utilisation of stage j is the interval it needs against the interval of the train.",
+      { step: "The utilization of stage j is the interval it needs against the interval of the train.",
         eq: String.raw`u_j=\frac{t_j/N_{\mathrm{op},j}}{T_{\mathrm{L}}}\le 1` },
     ],
     formula: String.raw`t_j=t_{\mathrm{ch},j}+t_{\mathrm{pr},j}+t_{\mathrm{di},j}+t_{\mathrm{cl},j},\qquad T_{\mathrm{L}}=\max_j\frac{t_j}{N_{\mathrm{op},j}},\qquad u_j=\frac{t_j}{N_{\mathrm{op},j}\,T_{\mathrm{L}}}`,
@@ -131,7 +131,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       { sym: "T_{\\mathrm{L}}", means: "limiting cycle time of the train: the interval at which a lot can enter it", unit: "h" },
       { sym: "T", means: "interval at which lots enter the train", unit: "h" },
       { sym: "N_{\\mathrm{op},j}", means: "units of stage j that run out of phase, taking alternate lots" },
-      { sym: "u_j", means: "utilisation of stage j: its share of the limiting cycle" },
+      { sym: "u_j", means: "utilization of stage j: its share of the limiting cycle" },
     ],
     note: "In the engine: T_L and u_j are evaluated per train in BatchPlanPass.cpp; a later stage takes "
       + "the title of limiting stage only by exceeding the earlier by more than 1e-12 h.",
@@ -272,7 +272,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
 export const CAMPAIGN_PLAN_QUIZ: readonly QuizQuestion[] = [
   {
     id: "limiting",
-    q: "A train has stages of cycle 7 h, 4 h and 3 h, one unit each, and the 7 h stage receives a second unit out of phase.  What is the limiting cycle time, and what is the utilisation of the former limiting stage?",
+    q: "A train has stages of cycle 7 h, 4 h and 3 h, one unit each, and the 7 h stage receives a second unit out of phase.  What is the limiting cycle time, and what is the utilization of the former limiting stage?",
     options: [
       "7 h; 1.00",
       "3.5 h; 1.00",
@@ -286,7 +286,7 @@ export const CAMPAIGN_PLAN_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "tank",
-    q: "A solution tank has charge 1 h, processing 1 h and clean 1 h, and empties through a spray dryer whose operating time is 4 h (cycle 4 h).  Which stage limits a train of these two stages, and at what utilisation does the other work?",
+    q: "A solution tank has charge 1 h, processing 1 h and clean 1 h, and empties through a spray dryer whose operating time is 4 h (cycle 4 h).  Which stage limits a train of these two stages, and at what utilization does the other work?",
     options: [
       "The tank, at a cycle of 7 h; the dryer at 4/7 = 0.57",
       "The dryer, at a cycle of 4 h; the tank at 3/4 = 0.75",
@@ -296,7 +296,7 @@ export const CAMPAIGN_PLAN_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "The tank discharges through the stage it feeds, so its discharge time is the dryer's "
       + "4 h and its cycle is 1 + 1 + 4 + 1 = 7 h.  The dryer's cycle is its run, 4 h, and its "
-      + "utilisation is 4/7 = 0.57.",
+      + "utilization is 4/7 = 0.57.",
     steps: [6],
   },
   {

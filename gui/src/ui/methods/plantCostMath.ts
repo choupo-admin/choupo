@@ -247,7 +247,7 @@ export const EXAMPLES: Readonly<Record<ExampleId, ExampleDef>> = {
     // Table 3, p. 12 of the printed article, column "Costs (M EUR)".
     // The paper gives no bare-module multiplier: F_BM is a PLACEHOLDER of 1.0.
     items: [
-      { name: "AEL (alkaline electrolyser)", cp: 0.19, fbm: 1.0 },
+      { name: "AEL (alkaline electrolyzer)", cp: 0.19, fbm: 1.0 },
       { name: "Catalyst and sorbent material", cp: 0.00187, fbm: 1.0 },
       { name: "Reactors and containers for sorbent material", cp: 0.183, fbm: 1.0 },
       { name: "Compressors", cp: 0.242, fbm: 1.0 },
@@ -585,7 +585,7 @@ export const ENGINE_SOURCES: readonly EngineSource[] = [
     says: "each item's total module cost is 1.18 times its bare-module cost" },
   { file: "src/postProcessing/EconomicsPass.cpp", line: 280,
     needle: "WorkingCapitalBuildUp buildWorkingCapital(",
-    says: "the itemised working capital build-up (days of stock, receivables, payables, minimum cash)" },
+    says: "the itemized working capital build-up (days of stock, receivables, payables, minimum cash)" },
   { file: "src/postProcessing/EconomicsPass.cpp", line: 256,
     needle: "of an annual figure is 1/365 of it, for every line alike.",
     says: "a day of an annual figure is 1/365 of it, for every line alike" },

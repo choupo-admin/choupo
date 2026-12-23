@@ -346,7 +346,7 @@ export function FitExample({ tables, busy, err }: { tables: EngineTables | null;
       <Text size="sm">
         The file with <b>role fit</b> is what the parameters are adjusted to, and the file with <b>role validation</b> is compared
         afterwards.  The band is <b>{band.value} {band.unit}</b> of the measured temperature, and its rule is written beside it: the
-        stated uncertainty of the held-out set plus an error of the vapour-pressure model at the pure ends, so that a model is not
+        stated uncertainty of the held-out set plus an error of the vapor-pressure model at the pure ends, so that a model is not
         required to be closer than the measurement.  The declaration is frozen in the fingerprint{" "}
         <Text span ff="monospace" size="sm">{rec.fingerprint}</Text>.
       </Text>
@@ -463,7 +463,7 @@ export function IndependenceExample(): JSX.Element {
           <b>{indep.level === "anotherStudy" ? "Another study." : indep.level === "splitOfOneStudy" ? "A split of one study." : "Not stated."}</b>{" "}
           The case declares {indep.words}.  The engine decides the part a machine can: it stops a run that places the same evidence in
           both roles, and announces the identity facts it reads.  Whether two laboratories are scientifically independent remains a
-          judgement of the reader.
+          judgment of the reader.
         </Text>
       </Box>
       <OriginMark of={["reference", "page"]} note="read from the evidence declaration of the case and the DOI of each file" />
@@ -533,7 +533,7 @@ export function CoverageExample({ tables }: { tables: EngineTables | null }): JS
           {inRequest.length ? ` (${inRequest.map((g) => `${f(g.P, 2)} kPa: rms ${f(rmsOf(g.pts), 2)} K`).join("; ")})` : ""}.
         </li>
         <li>
-          <b>The property tested is the temperature.</b> A column also requires the vapour composition.  The case compares it with the held-out
+          <b>The property tested is the temperature.</b> A column also requires the vapor composition.  The case compares it with the held-out
           data and publishes {f(yAad, 4)} (mole fraction, mean absolute), whose band is undeclared: a comparison and not a validation.
         </li>
         <li>
@@ -559,7 +559,7 @@ export function CoverageExample({ tables }: { tables: EngineTables | null }): JS
 
 const CHECKS = [
   "the test set it rests on (which points, from which article, at which pressure)",
-  "the property it was tested on (bubble temperature, not vapour composition)",
+  "the property it was tested on (bubble temperature, not vapor composition)",
   "the range the test touches, and the range of the request it does not",
   "the criterion it was held to, and that the criterion was declared before the fit",
   "how independent the test is of the fit",
@@ -575,7 +575,7 @@ export function DecisionExample({ tables }: { tables: EngineTables | null }): JS
     `Accept for ${f(heldP, 1)} kPa and the composition range ${f(rec.heldOut.x1[0], 3)} to ${f(rec.heldOut.x1[1], 3)}, for the bubble `
     + `temperature: ${rec.heldOut.points} held-out points from another study (${HELD_SERIES.doi}) gave ${f(rec.heldOut.aad_pct, 3)} % `
     + `(${f(rec.heldOut.aad_K, 2)} K) against a band of ${f(rec.maxAAD_pct, 2)} % declared before the fit. `
-    + `Below ${f(rec.validity.PmaxPa / 1000, 1)} kPa the pair rests on fitted points only, and the vapour composition lacks a declared band; `
+    + `Below ${f(rec.validity.PmaxPa / 1000, 1)} kPa the pair rests on fitted points only, and the vapor composition lacks a declared band; `
     + (bad.length ? `x of methanol near ${f(Math.min(...bad.map((p) => p.x)), 2)} to ${f(Math.max(...bad.map((p) => p.x)), 2)} is poorly represented. ` : "")
     + `The data are transcribed, not checked against the articles.`;
   return (

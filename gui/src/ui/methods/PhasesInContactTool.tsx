@@ -102,7 +102,7 @@ export function BinaryFigure({ s }: { s: States }): JSX.Element {
   const line = (p: { c: number; T: number }[]): string => p.map((q) => `${x(q.c).toFixed(1)},${y(q.T).toFixed(1)}`).join(" ");
   return (
     <svg viewBox={`0 0 ${FIG.w} ${FIG.h}`} width="100%" style={{ maxWidth: FIG.w, display: "block" }} role="img"
-      aria-label="Temperature against the benzene mole fraction at 101325 pascal: the liquid curve through the bubble, half-vaporised and dew states, the vapour curve beside it, and the tie line of the half-vaporised state">
+      aria-label="Temperature against the benzene mole fraction at 101325 pascal: the liquid curve through the bubble, half-vaporized and dew states, the vapor curve beside it, and the tie line of the half-vaporized state">
       <rect x={FIG.l} y={FIG.t} width={FIG.w - FIG.l - FIG.r} height={FIG.h - FIG.b - FIG.t} fill="none" stroke={ink} strokeWidth={0.6} />
       {[0, 0.25, 0.5, 0.75, 1].map((c) => (
         <g key={c}><line x1={x(c)} x2={x(c)} y1={FIG.h - FIG.b} y2={FIG.h - FIG.b + 3} stroke={ink} /><text x={x(c)} y={FIG.h - FIG.b + 15} textAnchor="middle" {...t}>{c}</text></g>
@@ -110,7 +110,7 @@ export function BinaryFigure({ s }: { s: States }): JSX.Element {
       {[364, 366, 368, 370, 372].map((T) => (
         <g key={T}><line x1={FIG.l - 3} x2={FIG.l} y1={y(T)} y2={y(T)} stroke={ink} /><text x={FIG.l - 6} y={y(T) + 4} textAnchor="end" {...t}>{T}</text></g>
       ))}
-      <text x={FIG.w / 2} y={FIG.h - 6} textAnchor="middle" {...t}>mole fraction of benzene (liquid x, vapour y)</text>
+      <text x={FIG.w / 2} y={FIG.h - 6} textAnchor="middle" {...t}>mole fraction of benzene (liquid x, vapor y)</text>
       <text x={12} y={FIG.h / 2} {...t} transform={`rotate(-90 12 ${FIG.h / 2})`} textAnchor="middle">temperature, K</text>
       {s && (
         <g>
@@ -136,11 +136,11 @@ function WaterCard({ w, busy }: { w: WaterFacts | null; busy: boolean }): JSX.El
       <Row what="temperature of both states" value={g4(w?.liquid.T)} unit="K" by="engine" />
       <Row what="pressure of both states" value={g6(w?.liquid.p)} unit="Pa" by="engine" />
       <Row what="Gibbs energy of the liquid" value={g6(w?.liquid.g)} unit="J/kg" by="engine" />
-      <Row what="Gibbs energy of the vapour" value={g6(w?.vapour.g)} unit="J/kg" by="engine" />
+      <Row what="Gibbs energy of the vapor" value={g6(w?.vapour.g)} unit="J/kg" by="engine" />
       <Row what="fugacity coefficient of the liquid" value={g6(w?.liquid.phi)} unit="-" by="engine" />
-      <Row what="fugacity coefficient of the vapour" value={g6(w?.vapour.phi)} unit="-" by="engine" />
+      <Row what="fugacity coefficient of the vapor" value={g6(w?.vapour.phi)} unit="-" by="engine" />
       <Row what="fugacity of the liquid, phi p" value={g6(w?.fLiquid)} unit="Pa" by="page" />
-      <Row what="fugacity of the vapour, phi p" value={g6(w?.fVapour)} unit="Pa" by="page" />
+      <Row what="fugacity of the vapor, phi p" value={g6(w?.fVapour)} unit="Pa" by="page" />
     </Frame>
   );
 }
@@ -169,11 +169,11 @@ function RuleCard(): JSX.Element {
 function StatesCard({ s, busy }: { s: States; busy: boolean }): JSX.Element {
   return (
     <Frame id="states" title="Example 3. Three states of one liquid at 101325 Pa (engine run)" run={PHASES_CASE} busy={busy}
-      arithmetic="no arithmetic: the temperature, the vapour fraction and the two benzene mole fractions of each state are the flash's own">
+      arithmetic="no arithmetic: the temperature, the vapor fraction and the two benzene mole fractions of each state are the flash's own">
       {STATE_OPS.flatMap((n) => [
         <Row key={`${n}T`} what={`${STATE_LABEL[n]}: temperature`} value={g6(s?.[n].T)} unit="K" by="engine" />,
         <Row key={`${n}x`} what={`${n}: benzene in the liquid`} value={g6(s?.[n].xB)} unit="mol/mol" by="engine" />,
-        <Row key={`${n}y`} what={`${n}: benzene in the vapour`} value={g6(s?.[n].yB)} unit="mol/mol" by="engine" />,
+        <Row key={`${n}y`} what={`${n}: benzene in the vapor`} value={g6(s?.[n].yB)} unit="mol/mol" by="engine" />,
       ])}
     </Frame>
   );
@@ -182,7 +182,7 @@ function StatesCard({ s, busy }: { s: States; busy: boolean }): JSX.Element {
 function PartialCard({ s, busy }: { s: States; busy: boolean }): JSX.Element {
   return (
     <Frame id="partial" title="Example 2. The partial pressures and the K-values of the three states (engine run)" run={PHASES_CASE} busy={busy}
-      arithmetic="the vapour mole fraction times the pressure for each component, their sum, and the ratio of the vapour to the liquid mole fraction for each component">
+      arithmetic="the vapor mole fraction times the pressure for each component, their sum, and the ratio of the vapor to the liquid mole fraction for each component">
       {STATE_OPS.flatMap((n) => {
         const p = s ? partials(s[n]) : null, k = s ? kValues(s[n]) : null;
         return [
@@ -199,13 +199,13 @@ function PartialCard({ s, busy }: { s: States; busy: boolean }): JSX.Element {
 
 function LeverCard({ s, busy }: { s: States; busy: boolean }): JSX.Element {
   return (
-    <Frame id="lever" title="Example 4. The lever rule on the tie line of the half-vaporised state (engine run)" run={PHASES_CASE} busy={busy}
-      arithmetic="the feed composition less the liquid composition, over the vapour composition less the liquid composition">
+    <Frame id="lever" title="Example 4. The lever rule on the tie line of the half-vaporized state (engine run)" run={PHASES_CASE} busy={busy}
+      arithmetic="the feed composition less the liquid composition, over the vapor composition less the liquid composition">
       <Row what="benzene in the feed (the case's declaration)" value={g6(FEED_BENZENE)} unit="mol/mol" by="page" />
       <Row what="benzene in the liquid" value={g6(s?.between.xB)} unit="mol/mol" by="engine" />
-      <Row what="benzene in the vapour" value={g6(s?.between.yB)} unit="mol/mol" by="engine" />
-      <Row what="vapour fraction asked of the flash" value={g6(s?.between.vf)} unit="-" by="engine" />
-      <Row what="vapour fraction by the lever rule" value={g6(s ? leverFraction(s.between) : null)} unit="-" by="page" />
+      <Row what="benzene in the vapor" value={g6(s?.between.yB)} unit="mol/mol" by="engine" />
+      <Row what="vapor fraction asked of the flash" value={g6(s?.between.vf)} unit="-" by="engine" />
+      <Row what="vapor fraction by the lever rule" value={g6(s ? leverFraction(s.between) : null)} unit="-" by="page" />
     </Frame>
   );
 }
@@ -254,15 +254,15 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `p_i = y_i P: ${R.dalton.y.map((y, i) => `${y} × ${R.dalton.P} = ${d.p[i]!.toFixed(0)} Pa`).join("; ")}.`,
         `Their sum is ${d.sum.toFixed(0)} Pa, the total pressure: the mole fractions add up to one.`,
       ],
-      error: "Using the mole fraction of the liquid instead of the vapour gives the partial pressure of the liquid's composition, not of the vapour in contact with it.",
+      error: "Using the mole fraction of the liquid instead of the vapor gives the partial pressure of the liquid's composition, not of the vapor in contact with it.",
     },
     3: {
       lines: [
         `Trial terms y_i = K_i x_i: ${R.k.K.map((K, i) => `${K} × ${R.k.x[i]!} = ${f2(k.y[i]!)}`).join("; ")}.`,
         `The corresponding pressures y_i P: ${k.p.map((p) => `${f1(p)} Pa`).join(" and ")}; they add to ${f2(k.sumY)} P, not to P.`,
-        `The sum of the K_i x_i is ${f2(k.sumY)}, below one: these terms are trial compositions, not the mole fractions of an equilibrium vapour at P (no such vapour exists with these fractions). The liquid is not yet at its bubble point at this temperature; at the bubble point the sum is one.`,
+        `The sum of the K_i x_i is ${f2(k.sumY)}, below one: these terms are trial compositions, not the mole fractions of an equilibrium vapor at P (no such vapor exists with these fractions). The liquid is not yet at its bubble point at this temperature; at the bubble point the sum is one.`,
       ],
-      error: "Normalising the vapour mole fractions to one hides the information: the sum of K_i x_i is the test of whether the liquid is below, at or above its bubble point.",
+      error: "Normalizing the vapor mole fractions to one hides the information: the sum of K_i x_i is the test of whether the liquid is below, at or above its bubble point.",
     },
   };
 }
@@ -329,8 +329,8 @@ export function PhasesInContactTool({ results }: { results?: PhasesRuns } = {}):
       <Group gap={8} wrap="wrap">
         <Text size="xs" c="dimmed" data-figure-caption="">
           Temperature against the benzene mole fraction at 101325 Pa, from the three states of the engine's run.  Full line: the
-          liquid; dashed: the vapour; filled circle: a liquid composition; open circle: the vapour composition at the same
-          temperature; dotted segment: the tie line of the half-vaporised state.  The lines join the engine's three points
+          liquid; dashed: the vapor; filled circle: a liquid composition; open circle: the vapor composition at the same
+          temperature; dotted segment: the tie line of the half-vaporized state.  The lines join the engine's three points
           with straight segments.
         </Text>
         <OriginMark of="engine" run={liveRun(PHASES_CASE, busyS, `fig:${s?.bubble.T ?? "-"}`)} />

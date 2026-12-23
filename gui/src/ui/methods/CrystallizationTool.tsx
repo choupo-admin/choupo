@@ -284,7 +284,7 @@ function Problems(): JSX.Element {
         Both agree with one stirred vessel within the accuracy of the classes.</> },
     { id: "p3", q: `A vessel with a residence time of ${g(one.residenceTime / 60)} min gives a mass mean size of ${um(one.L_meanMass)} at S = ${g(one.supersaturation)}.  With ten times the volume it gives ${um(ten.L_meanMass)} at S = ${g(ten.supersaturation)}.  Find the growth rate in both, and explain why ten times the time gives ${g(ten.L_meanMass / one.L_meanMass)} times the size.`,
       a: <>L₄,₃ = 4Gτ, so G = L₄,₃/(4τ): {sci(one.L_meanMass / 4 / one.residenceTime)} m/s in the small vessel and {sci(ten.L_meanMass / 4 / ten.residenceTime)} m/s in the large one.  S − 1 falls from {g(one.supersaturation - 1)} to {g(ten.supersaturation - 1)}, and
-        the growth rate falls in the same proportion because g = {ORDERS.growth}.  The gain in time is almost cancelled by the loss of growth.</> },
+        the growth rate falls in the same proportion because g = {ORDERS.growth}.  The gain in time is almost canceled by the loss of growth.</> },
     { id: "p4", q: "A batch is closed: its outflow is zero.  Nucleation and growth are held constant from a clear solution.  Write the first four moments against time and check the units of the last.",
       a: <>From dm₀/dt = B₀, m₀ = B₀t.  Each equation integrates the one before: m₁ = B₀Gt²/2, m₂ = 2G∫m₁dt = B₀G²t³/3, m₃ = 3G∫m₂dt = B₀G³t⁴/4.  Units of m₃: (1/(m³ s)) (m/s)³ s⁴ = 1, a volume of crystals per volume of suspension.  The mass grows
         with the fourth power of time, which is why the start of a batch seems idle.</> },

@@ -205,7 +205,7 @@ describe("optimizers: MADS", () => {
       expect(Number.isInteger(s.centre[0])).toBe(true);
       for (const p of s.poll) {
         expect(Number.isInteger(p.x[0])).toBe(true);
-        if (p.status !== "on the centre") expect(p.x[0] !== s.centre[0] || p.x[1] !== s.centre[1]).toBe(true);
+        if (p.status !== "on the center") expect(p.x[0] !== s.centre[0] || p.x[1] !== s.centre[1]).toBe(true);
       }
     }
   });

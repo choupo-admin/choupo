@@ -52,7 +52,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "The system and the solute balance",
     body: "A fluid carries a solute at the concentration \\(c\\), in mol/m\\(^3\\) or kg/m\\(^3\\).  A solid "
-      + "of mass \\(m\\), a porous material with an internal surface of hundreds of square metres per gram, "
+      + "of mass \\(m\\), a porous material with an internal surface of hundreds of square meters per gram, "
       + "holds the solute at the loading \\(q\\), in mol/kg or kg/kg of adsorbent.  The boundary encloses the "
       + "fluid and the solid.  The solute is neither made nor destroyed, so what the fluid loses the solid "
       + "gains.  For a closed vessel, the first form below, the fluid volume is \\(V\\), the initial state has "

@@ -221,7 +221,7 @@ export function readRun(
     ? decideNormalisation(unitKpis, [comp], { [comp]: last ?? NaN })
     : { cIn: null, caption: "y_out mole-fraction basis: c_in cannot be "
         + "anchored (the anchor KPI is a concentration ratio), so the "
-        + "curve cannot be normalised and the method cannot be run." };
+        + "curve cannot be normalized and the method cannot be run." };
   const cIn = norm.cIn?.[comp] ?? null;
   if (cIn === null) return { blocked: true, unit, caption: norm.caption };
 
@@ -557,14 +557,14 @@ export function LubScaleupTool(): JSX.Element {
         ? `Measured curve: none; the case ships no ${MEASURED_CURVE_PATH} `
           + `(header ${MEASURED_CURVE_HEADER}, # comments allowed, one row per `
           + "sample). When present it is drawn as markers and sized beside the "
-          + "engine's curve, labelled measured."
+          + "engine's curve, labeled measured."
         : `Measured curve read from ${MEASURED_CURVE_PATH}: `
-          + `${view.measured.curve.t.length} samples, labelled measured.`;
+          + `${view.measured.curve.t.length} samples, labeled measured.`;
   const incomplete = cols.filter((a) => !a.stoich.complete);
 
   const figure = (
     <Box data-demo="breakthrough-curve" p="xs" style={CARD}>
-      {engineMark("the laboratory column integrated by choupoBatch; a measured curve, when the case ships one, is drawn as markers and labelled measured")}
+      {engineMark("the laboratory column integrated by choupoBatch; a measured curve, when the case ships one, is drawn as markers and labeled measured")}
       <Box mt={6} style={{ display: "grid", gap: 14,
         gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
         <Stack gap={8}>{controls}</Stack>

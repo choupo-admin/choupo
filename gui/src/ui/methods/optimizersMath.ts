@@ -391,7 +391,7 @@ export function runSqp(land: LandscapeId, x0: Pt = START, spec = SPEC, maxIter =
     };
     const QP = activeSetQP(qp);
     if (QP.infeasible || !QP.converged) {
-      reason = "QP infeasible: the linearised limit cannot hold inside the box"
+      reason = "QP infeasible: the linearized limit cannot hold inside the box"
         + " (the engine relaxes it by Powell's rule; this chapter stops)";
       steps.push({
         it, x: [xs[0] * sc[0], xs[1] * sc[1]], f: base.f, g: base.g,
@@ -494,7 +494,7 @@ export const MADS_SIMPLIFICATIONS: readonly string[] = [
   "The progressive barrier is a simplification written from the survey of Larson, Menickelly and Wild: the violation "
     + "is h = max(0, g)^2, a trial with h above the threshold h_max is thrown away, a feasible incumbent and an "
     + "infeasible one are kept, a trial that lowers both f and h of an incumbent is a success, one that lowers h only "
-    + "is an improving move that closes the barrier to the old incumbent's h.  The poll centre is the feasible "
+    + "is an improving move that closes the barrier to the old incumbent's h.  The poll center is the feasible "
     + "incumbent when there is one.",
 ];
 
@@ -504,7 +504,7 @@ export interface MadsPoll {
   g: number | null;
   h: number | null;
   /** Why this point did what it did, in words. */
-  status: "dominates" | "improves" | "no gain" | "above the barrier" | "outside the box" | "on the centre";
+  status: "dominates" | "improves" | "no gain" | "above the barrier" | "outside the box" | "on the center";
 }
 
 export interface MadsStep {
@@ -610,7 +610,7 @@ export function runMads(land: LandscapeId, x0: Pt = START, seed = 7, maxIter = 1
         continue;
       }
       if (ds === 0 && dr === 0) {
-        poll.push({ x: t, f: null, g: null, h: null, status: "on the centre" });
+        poll.push({ x: t, f: null, g: null, h: null, status: "on the center" });
         continue;
       }
       const e = E(t);

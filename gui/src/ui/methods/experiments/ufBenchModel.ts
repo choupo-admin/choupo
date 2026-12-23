@@ -184,8 +184,8 @@ const rel = (a: number, b: number): number => Math.abs(a - b) / Math.abs(b);
 const FACTORS: readonly [number, string][] = [
   [3600, "multiplied by 3600: seconds were converted to hours the wrong way round"],
   [1 / 3600, "divided by 3600 once too often: the time is in seconds, the flux per hour"],
-  [1000, "a factor 1000: millilitres were not converted to litres"],
-  [1e-3, "a factor 1/1000: millilitres were converted to litres twice"],
+  [1000, "a factor 1000: milliliters were not converted to liters"],
+  [1e-3, "a factor 1/1000: milliliters were converted to liters twice"],
 ];
 
 /** Where did a typed flux go wrong?  The messages name the likely slip, never only "wrong". */

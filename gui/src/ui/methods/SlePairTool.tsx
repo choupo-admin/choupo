@@ -392,7 +392,7 @@ export function SlePairTool(): JSX.Element {
         arithmetic={`exp(−ΔH_fus/R (1/T − 1/T_t)) with ΔH_fus = ${WATER_FUSION.dHfus} J/mol and T_t = ${WATER_FUSION.Tfus} K`}
         note={`the liquor's composition, γ_w x_w and the engine's saturation value aEq are rows of ${ICE_CSV} from the engine's phaseSplitScan on ${ICE_WITNESS}; the water data are those of ${WATER_FUSION.record}`} />
       <Text size="sm">
-        Water (1) crystallises as ice from a liquor of water and ethanol, cooled from 0 to −20 °C at 1 atm; the
+        Water (1) crystallizes as ice from a liquor of water and ethanol, cooled from 0 to −20 °C at 1 atm; the
         engine solves one isothermal flash at each temperature with the NRTL pair of the catalogue.  Where ice
         is present the liquor sits on the saturation line derived above with the solid pure and the solvent
         ethanol.
@@ -405,7 +405,7 @@ export function SlePairTool(): JSX.Element {
           T = {iceRow.T.toFixed(2)} K: the liquor holds x_w = {g(iceRow.xWater)} of water and the engine's
           γ_w x_w = {g(iceRow.aWater)}, hence γ_w = {g(iceRow.aWater / iceRow.xWater)}.  The relation of the next section
           without the heat-capacity term gives exp(−ΔG_fus/RT) = {g(iceWater)}; the engine prints {g(iceRow.aEq)}{" "}
-          as its own saturation value, which is the ice law of Murphy and Koop (2005, eqs. 7 and 10: vapour-pressure ratio of ice
+          as its own saturation value, which is the ice law of Murphy and Koop (2005, eqs. 7 and 10: vapor-pressure ratio of ice
           to supercooled water, carrying the heat-capacity term).  The two differ by {g(Math.abs(iceWater - iceRow.aEq))} and the solid
           fraction at this temperature is {g(iceRow.solidFraction)}.
         </Text>
@@ -587,13 +587,13 @@ export function SlePairTool(): JSX.Element {
         <SvgPlot sig={sig} xLabel="x₁ (the solid's mole fraction)" yLabel={`ln γ₂ at ${T_OTHER_END} K`}
           series={otherSeries} band={[Math.min(...xs), Math.max(...xs)]} height={240} />
         <Text size="xs" c="dimmed" mt={2}>
-          Shaded: the composition window of the measurements.  Inside it the fits nearly agree; towards
+          Shaded: the composition window of the measurements.  Inside it the fits nearly agree; toward
           x₁ = 1, the solvent dilute in the molten solid, they part.
         </Text>
         <Text size="sm" mt={6} data-c300-sentence="">
           A pair obtained from solubility alone leaves the acid-rich end and the solvent's own coefficient
           γ₂ outside what was measured.  Its residuals are in-sample for the points it was fitted to and
-          held-out for the points it only predicted (a grade is labelled for what it is, and
+          held-out for the points it only predicted (a grade is labeled for what it is, and
           a held-out residual is recorded beside the in-sample one, never in place of it); both are residuals
           on the solvent-rich side.
         </Text>

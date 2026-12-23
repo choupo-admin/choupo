@@ -77,7 +77,7 @@ const K_BOLTZMANN = 1.380649e-23;
 
 const SCAN = { fromBar: RECORDED_RUN.scanBar[0]!, toBar: RECORDED_RUN.scanBar[1]!, n: RECORDED_RUN.scanBar[2]! };
 const TEMPERATURES: readonly number[] = RECORDED_RUN.temperatures_K;
-const LIVE_CASE = "propertyScan1D in P, pure fluid, vapour model PCSAFT";
+const LIVE_CASE = "propertyScan1D in P, pure fluid, vapor model PCSAFT";
 const RECORDED: EngineRun = { mode: "recorded", case: RECORDED_RUN.case, commit: RECORDED_RUN.engineCommit };
 
 const KIJ_KNOB: PanelKnob = {
@@ -204,7 +204,7 @@ export function PcSaftTheoryTool(): JSX.Element {
   const engineRun: EngineRun = livePoints
     ? { mode: "live", case: LIVE_CASE, responds: ["Compressibility factor"], busy: live.busy, runKey: `${fluid}-${T}` }
     : RECORDED;
-  const engineName = livePoints ? "engine, vapour root (run now)" : "engine, vapour root (recorded run)";
+  const engineName = livePoints ? "engine, vapor root (run now)" : "engine, vapor root (recorded run)";
   const iLast = engine.Z.length - 1;
 
   const point = RECORDED_RUN.points[fluid];
@@ -228,10 +228,10 @@ export function PcSaftTheoryTool(): JSX.Element {
       </Group>
       <Box mt={6}>
         <OriginMark of="engine" run={engineRun}
-          note="Z of the vapour-like density root along the isotherm: a propertyScan1D in pressure on PC-SAFT, run by choupoProps" />
+          note="Z of the vapor-like density root along the isotherm: a propertyScan1D in pressure on PC-SAFT, run by choupoProps" />
       </Box>
       <ChartBox spec={{
-        title: `${NAME[fluid]}, PC-SAFT, vapour root at ${T} K`, x: "pressure P [bar]", y: "compressibility factor Z",
+        title: `${NAME[fluid]}, PC-SAFT, vapor root at ${T} K`, x: "pressure P [bar]", y: "compressibility factor Z",
         traces: [
           { type: "scatter", mode: "lines+markers", name: engineName, x: engine.P_bar, y: engine.Z,
             line: { color: phaseInk("vapour"), width: 2.5 }, marker: { size: 5 } },
@@ -241,7 +241,7 @@ export function PcSaftTheoryTool(): JSX.Element {
       }} />
       <Text size="xs" c="dimmed">
         Pure {NAME[fluid]} on PC-SAFT, {f(engine.P_bar[0]!, 1)} to {f(engine.P_bar[iLast]!, 1)} bar. The
-        deficit of Z below one is the net attraction of the residual Helmholtz energy at the vapour
+        deficit of Z below one is the net attraction of the residual Helmholtz energy at the vapor
         density{rcd.scheme ? ", with the association term of a 2B fluid included" : ""}.
         {live.err ? ` The engine did not run in the browser (${live.err}); the points are the recorded run.` : ""}
       </Text>
@@ -258,7 +258,7 @@ export function PcSaftTheoryTool(): JSX.Element {
           <Table.Thead><Table.Tr>
             <Table.Th>fluid</Table.Th><Table.Th>m</Table.Th><Table.Th>σ [Å]</Table.Th>
             <Table.Th>ε/k [K]</Table.Th><Table.Th>scheme</Table.Th>
-            <Table.Th>Z, vapour root</Table.Th><Table.Th>Z, liquid root</Table.Th>
+            <Table.Th>Z, vapor root</Table.Th><Table.Th>Z, liquid root</Table.Th>
             <Table.Th>v of liquid [cm³/mol]</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -277,7 +277,7 @@ export function PcSaftTheoryTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="sm">
-        At 298.15 K and 1 bar each fluid is a liquid, and the engine's vapour-like root is a
+        At 298.15 K and 1 bar each fluid is a liquid, and the engine's vapor-like root is a
         metastable state of the same surface; the pressure of the stable liquid is
         {" "}<M t="P = \rho k T Z" /> with the small <M t="Z" /> of the liquid root. The liquid molar
         volumes are predicted from <M t="m" />, <M t="\sigma" /> and <M t="\varepsilon/k" /> alone for
@@ -381,13 +381,13 @@ export function PcSaftTheoryTool(): JSX.Element {
       origin={["page", "engine"]} run={RECORDED}
       originNote="the compressibility factors are the engine's propertyPoint at 298.15 K and 1 bar; the volumes and the pressure are the page's arithmetic on them">
       <Lines>
-        {`${NAME[fluid]}, ${T_LIQUID} K, ${P_LIQUID_BAR} bar (engine):  Z(vapour root) = ${f(point.Z, 5)},  Z(liquid root) = ${sci(point.Z_liquid, 4)}\n`}
-        {`v = Z R T / P:  vapour root ${sci(vVap, 4)} m³/mol (engine ${sci(point.v_molar, 4)}),  liquid root ${sci(vLiq, 4)} m³/mol (engine ${sci(point.v_molar_liq, 4)})\n`}
-        {`P = ρ k T Z at the vapour root, ρ = N_A/v:  ${f(Pback / 1e5, 5)} bar`}
+        {`${NAME[fluid]}, ${T_LIQUID} K, ${P_LIQUID_BAR} bar (engine):  Z(vapor root) = ${f(point.Z, 5)},  Z(liquid root) = ${sci(point.Z_liquid, 4)}\n`}
+        {`v = Z R T / P:  vapor root ${sci(vVap, 4)} m³/mol (engine ${sci(point.v_molar, 4)}),  liquid root ${sci(vLiq, 4)} m³/mol (engine ${sci(point.v_molar_liq, 4)})\n`}
+        {`P = ρ k T Z at the vapor root, ρ = N_A/v:  ${f(Pback / 1e5, 5)} bar`}
       </Lines>
       <Text size="sm">
         The two roots satisfy the one pressure equation at {P_LIQUID_BAR} bar; their volumes differ by a factor of
-        {" "}{f(point.v_molar / point.v_molar_liq, 0)}. The vapour-like root is metastable here, and which of the two
+        {" "}{f(point.v_molar / point.v_molar_liq, 0)}. The vapor-like root is metastable here, and which of the two
         states the fluid occupies is decided by the fugacity, the flash's calculation. A third, unstable root lies
         between them where the pressure would fall on compression.
       </Text>
@@ -399,7 +399,7 @@ export function PcSaftTheoryTool(): JSX.Element {
   const example6 = (
     <Example n={6} title="A predictive mixture flash against a fitted one"
       origin={["engine", "reference"]} run={{ mode: "recorded", case: fl.case, commit: RECORDED_RUN.engineCommit }}
-      originNote="the K-values and the vapour fraction are the stored results of the case, as the engine printed them; the 0.0044 is a quoted earlier result, not run again for this page">
+      originNote="the K-values and the vapor fraction are the stored results of the case, as the engine printed them; the 0.0044 is a quoted earlier result, not run again for this page">
       <Wide>
         <Table withTableBorder withColumnBorders fz="sm" data-example-table="6">
           <Table.Thead><Table.Tr>
@@ -446,7 +446,7 @@ export function PcSaftTheoryTool(): JSX.Element {
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          {NAME[fluid]} at {T} K and {f(engine.P_bar[iLast]!, 1)} bar: Z = {f(engine.Z[iLast]!, 4)} on the vapour root.
+          {NAME[fluid]} at {T} K and {f(engine.P_bar[iLast]!, 1)} bar: Z = {f(engine.Z[iLast]!, 4)} on the vapor root.
         </Text>
         <OriginMark of="engine" run={engineRun} />
       </Group>

@@ -34,11 +34,11 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
 /** The opening paragraph: the chapter's summary. */
-export const RAYLEIGH_OPENING = "A simple batch still is a pot charged once and heated, from which the vapour is "
+export const RAYLEIGH_OPENING = "A simple batch still is a pot charged once and heated, from which the vapor is "
   + "removed as it forms; no feed enters and no liquid returns.  The liquid left in the pot changes "
   + "composition as it is consumed, so the result of the operation is a history and not a state.  For a "
   + "binary mixture, with \\(W\\) the moles of liquid in the pot (mol), \\(x\\) the mole fraction of the more "
-  + "volatile component in it (mol/mol) and \\(y^{*}(x)\\) the mole fraction of that component in the vapour "
+  + "volatile component in it (mol/mol) and \\(y^{*}(x)\\) the mole fraction of that component in the vapor "
   + "in equilibrium with it, a material balance over an instant gives the Rayleigh equation, "
   + "\\(\\ln(W_0/W) = \\int_{x_W}^{x_0} \\mathrm{d}x/(y^{*}-x)\\), where the subscript 0 marks the charge and "
   + "\\(x_W\\) is the pot composition at the end.  The integral is the area under \\(1/(y^{*}-x)\\) between the "
@@ -51,25 +51,25 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Simple batch distillation",
     body: "In a continuous column every stream has a fixed rate and the result of a calculation is a state.  "
-      + "A batch still has no feed: the pot is charged, boiled, and the vapour is taken away, so the "
+      + "A batch still has no feed: the pot is charged, boiled, and the vapor is taken away, so the "
       + "liquid left behind is richer in the less volatile component with every instant and the composition "
       + "being separated changes while the separation proceeds.  The engine's simple still (unit type "
       + "batchStill, model rayleigh, src/unitOperations/batch/BatchStill.cpp) is defined by four "
-      + "statements.  The pot is vaporised at a constant molar rate \\(F_v\\) (the key F_vap, kmol/s in "
-      + "the case).  The vapour leaving is in equilibrium with the boiling liquid, at the bubble "
+      + "statements.  The pot is vaporized at a constant molar rate \\(F_v\\) (the key F_vap, kmol/s in "
+      + "the case).  The vapor leaving is in equilibrium with the boiling liquid, at the bubble "
       + "temperature of the pot liquid, and is removed at once.  The pressure is constant.  The "
       + "temperature is not integrated: it is the algebraic function of composition given by the {@bubble-point|bubble-point} "
       + "equation, evaluated by BubblePoint::compute at every stage of the fourth-order Runge-Kutta "
       + "step, which also returns \\(y_i^{*} = K_i x_i\\).  The vessel volume is carried for bookkeeping and "
-      + "has no part in the balance.  Since the vapour mole fractions sum to one at the bubble point, the "
+      + "has no part in the balance.  Since the vapor mole fractions sum to one at the bubble point, the "
       + "total holdup falls linearly in time, \\(W = W_0 - F_v t\\), to the {@convergence-criterion|tolerance} of the bubble-point "
       + "solution; the rate sets when a composition is reached and leaves the path in \\((x, W)\\) unchanged.",
     formula: String.raw`\frac{\mathrm{d}n_i}{\mathrm{d}t} = -F_v\,y_i^{*}(T, x) \qquad T = T_b(x, P)`,
     where: [
       { sym: "n_i", means: "moles of component i in the pot", unit: "mol" },
       { sym: "t", means: "time", unit: "s" },
-      { sym: "F_v", means: "molar vaporisation rate of the pot, the engine's key F_vap", unit: "mol/s" },
-      { sym: "y_i^{*}", means: "mole fraction of component i in the vapour in equilibrium with the pot liquid", unit: "mol/mol" },
+      { sym: "F_v", means: "molar vaporization rate of the pot, the engine's key F_vap", unit: "mol/s" },
+      { sym: "y_i^{*}", means: "mole fraction of component i in the vapor in equilibrium with the pot liquid", unit: "mol/mol" },
       { sym: "T", means: "temperature of the pot", unit: "K" },
       { sym: "x", means: "mole fractions of the pot liquid", unit: "mol/mol" },
       { sym: "T_b", means: "bubble temperature of the pot liquid at the pressure P", unit: "K" },
@@ -82,7 +82,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Rayleigh equation",
-    body: "Over an interval \\(\\mathrm{d}t\\) the pot loses \\(\\mathrm{d}D\\) moles of vapour, whose "
+    body: "Over an interval \\(\\mathrm{d}t\\) the pot loses \\(\\mathrm{d}D\\) moles of vapor, whose "
       + "composition is \\(y^{*}\\), in equilibrium with the liquid that stays.  The balance on the more "
       + "volatile component, with the total balance, contains no time; separating the variables gives "
       + "an integral over composition alone, evaluated on the equilibrium curve.  The relation holds for "
@@ -92,7 +92,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       + "pure component or an {@azeotrope|azeotrope}, the integrand diverges and the pot cannot be carried past that "
       + "composition.",
     derivation: [
-      { step: "Total balance over the interval; the vapour leaves the pot.", eq: String.raw`\mathrm{d}W = -\mathrm{d}D` },
+      { step: "Total balance over the interval; the vapor leaves the pot.", eq: String.raw`\mathrm{d}W = -\mathrm{d}D` },
       { step: "Balance on the more volatile component.", eq: String.raw`\mathrm{d}(W x) = y^{*}\,\mathrm{d}W` },
       { step: "Expanded.", eq: String.raw`W\,\mathrm{d}x + x\,\mathrm{d}W = y^{*}\,\mathrm{d}W` },
       { step: "Variables separated.", eq: String.raw`\frac{\mathrm{d}W}{W} = \frac{\mathrm{d}x}{y^{*} - x}` },
@@ -102,11 +102,11 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "W", means: "moles of liquid in the pot", unit: "mol" },
       { sym: "W_0", means: "moles charged to the pot", unit: "mol" },
-      { sym: "D", means: "moles of vapour removed from the pot", unit: "mol" },
+      { sym: "D", means: "moles of vapor removed from the pot", unit: "mol" },
       { sym: "x", means: "mole fraction of the more volatile component in the pot liquid", unit: "mol/mol" },
       { sym: "x_0", means: "pot composition at the start", unit: "mol/mol" },
       { sym: "x_W", means: "pot composition at the end", unit: "mol/mol" },
-      { sym: "y^{*}", means: "mole fraction of the more volatile component in the vapour in equilibrium with the pot at x", unit: "mol/mol" },
+      { sym: "y^{*}", means: "mole fraction of the more volatile component in the vapor in equilibrium with the pot at x", unit: "mol/mol" },
     ],
     note: "The star marks an equilibrium value.  The integral runs from the final composition up to the "
       + "charge because the pot composition of the more volatile component falls as the run proceeds.",
@@ -117,7 +117,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
     body: "The integrand \\(1/(y^{*}-x)\\) is plotted against \\(x\\) and the area under it between "
       + "\\(x_W\\) and \\(x_0\\) is \\(\\ln(W_0/W)\\).  In this chapter the curve \\(y^{*}(x)\\) is a "
       + "121-point binary sweep by choupoProps of the same thermodynamic package the still declares "
-      + "(ideal solution, ideal-gas vapour), at the pressure of the still.  The integrand is formed at each "
+      + "(ideal solution, ideal-gas vapor), at the pressure of the still.  The integrand is formed at each "
       + "point; points with \\(y^{*} - x \\le 10^{-9}\\), the two ends of the curve at \\(x = 0\\) and "
       + "\\(x = 1\\) where the integrand diverges, are dropped.  The area is the trapezoid sum between the "
       + "limits, with the end ordinates interpolated linearly; it is returned only when the points cover "
@@ -134,7 +134,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       { sym: "x_k", means: "pot mole fraction at point k", unit: "mol/mol" },
       { sym: "f_{k+1}", means: "integrand at the next point, k + 1", unit: "-" },
       { sym: "x_{k+1}", means: "pot mole fraction at the next point, k + 1", unit: "mol/mol" },
-      { sym: "y_k^{*}", means: "equilibrium vapour mole fraction at point k, from the engine", unit: "mol/mol" },
+      { sym: "y_k^{*}", means: "equilibrium vapor mole fraction at point k, from the engine", unit: "mol/mol" },
     ],
   },
   {
@@ -145,7 +145,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       + "\\(y^{*} = \\alpha x/(1 + (\\alpha - 1)x)\\) and the integral has a closed form, the textbook "
       + "relation for an ideal binary.  The engine does not assume a constant \\(\\alpha\\): its {@k-value|K-values} "
       + "come from the declared model at the bubble temperature, and for an ideal solution "
-      + "\\(\\alpha\\) is the ratio of the two vapour pressures, which varies with temperature as the pot "
+      + "\\(\\alpha\\) is the ratio of the two vapor pressures, which varies with temperature as the pot "
       + "heats.  The closed form is therefore evaluated with a mean \\(\\alpha\\) over the window, and its "
       + "difference from the engine's value measures how far \\(\\alpha\\) varies, not an error of "
       + "either side.",
@@ -161,7 +161,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Batch rectification",
-    body: "A rectifying column on the pot adds stages above the vapour; its {@rectifying-line|rectifying line} is the operating line of that section.  The construction is the "
+    body: "A rectifying column on the pot adds stages above the vapor; its {@rectifying-line|rectifying line} is the operating line of that section.  The construction is the "
       + "McCabe-Thiele walk of a continuous column with one {@operating-line|operating line} anchored on the diagonal at the "
       + "distillate composition \\(x_D\\); there is no stripping section, the pot being the reboiler.  The pot is an "
       + "{@equilibrium-stage|equilibrium stage}, so the walk from \\(x_D\\) down to the pot takes the number of trays plus one "
@@ -180,7 +180,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
       + "own.",
     formula: String.raw`y = \frac{R}{R+1}\,x + \frac{x_D}{R+1} \qquad \ln\!\left(\frac{W_0}{W}\right) = \int_{x_W}^{x_0} \frac{\mathrm{d}x}{x_D - x}`,
     where: [
-      { sym: "y", means: "vapour mole fraction rising between two stages", unit: "mol/mol" },
+      { sym: "y", means: "vapor mole fraction rising between two stages", unit: "mol/mol" },
       { sym: "x", means: "liquid mole fraction on the stage below, and in the pot for the integral", unit: "mol/mol" },
       { sym: "R", means: "reflux ratio L/D at the top" },
       { sym: "x_D", means: "instantaneous distillate composition, a function of the pot composition", unit: "mol/mol" },
@@ -263,7 +263,7 @@ export const RAYLEIGH_QUIZ: readonly QuizQuestion[] = [
       "The still is always at atmospheric pressure",
       "The liquid left in the pot is enriched in the less volatile component as the more volatile one "
         + "leaves, so the composition being separated changes during the run",
-      "The vapour is always pure light component",
+      "The vapor is always pure light component",
       "The feed rate drifts during the run",
     ],
     correct: 1,
@@ -279,7 +279,7 @@ export const RAYLEIGH_QUIZ: readonly QuizQuestion[] = [
       "The logarithm of the charge over the moles left in the pot",
     ],
     correct: 2,
-    feedback: "The balance over one instant, with the vapour leaving at y*(x), integrates to ln(W0/W).  "
+    feedback: "The balance over one instant, with the vapor leaving at y*(x), integrates to ln(W0/W).  "
       + "It is evaluated on the equilibrium curve, with no differential equation in time to solve.",
   },
   {

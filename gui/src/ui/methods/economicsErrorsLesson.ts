@@ -41,7 +41,7 @@ export const ECON_ERRORS_OPENING =
   + "\\(\\mathrm{NPV}=\\sum_j C_j(1+i)^{-j}\\). A relation of the chain is rarely wrong; what is put into it is, and a figure of the wrong unit, year or basis is as plausible as the right one. "
   + "Eight recurring errors are set out here, each as the wrong and the right calculation on the same inputs: a quantity sold that exceeds the production, a break-even computed on another revenue than the NPV's, "
   + "tax charged on sales, a royalty outside its patent window, one of three working capitals chosen for its result, a discount rate read as the cause of an IRR, a utility bill in the wrong unit, "
-  + "and a cost per square metre without a declaration. The figure below is the appraisal of one spray-drying plant by the engine, with the NPV drawn against the discount rate; "
+  + "and a cost per square meter without a declaration. The figure below is the appraisal of one spray-drying plant by the engine, with the NPV drawn against the discount rate; "
   + "the sections that follow set each error against the engine's printed numbers for that plant and state what the engine checks and what is left to the author. "
   + "Every number is the engine's run, this chapter's arithmetic on it, a reference, or a value set by the reader, and is marked as such.";
 
@@ -133,14 +133,14 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
     title: "Royalty window",
     body: "A royalty is a payment for the right to use a protected invention. Once the patent has expired nothing is owed, and a generic plant designed for the day of expiry owes "
       + "none; charging it over the whole life of the project subtracts a cost that does not exist. The opposite error is as frequent: a royalty at a given rate looks like "
-      + "an ordinary cost, but if the patent is in force and no licence is held, the product cannot lawfully be sold and no royalty line repairs that. The royalty is the sales times the "
-      + "rate, in the years in which a licence that is held applies, and its present value is that of an annuity of \\(E\\) years. "
+      + "an ordinary cost, but if the patent is in force and no license is held, the product cannot lawfully be sold and no royalty line repairs that. The royalty is the sales times the "
+      + "rate, in the years in which a license that is held applies, and its present value is that of an annuity of \\(E\\) years. "
       + "As the engine evaluates it, a `royalty {}` block carries a rate, a basis, the last operating year \\(E\\) that carries it, and a source and a reason; "
       + "the royalty is a cost of manufacture deducted before the tax, charged in years 1 to \\(E\\), and a block without \\(E\\) is refused.",
     formula: String.raw`R_j=r\,S_j\quad (j\le E),\qquad R_j=0\quad (j>E)\qquad \mathrm{PV}=\sum_{j=1}^{E}\frac{r\,S_j}{(1+i)^{j}}`,
     where: [
       { sym: "R_j", means: "royalty paid in operating year j", unit: "million EUR per year" },
-      { sym: "r", means: "royalty rate on net sales, from the licence held" },
+      { sym: "r", means: "royalty rate on net sales, from the license held" },
       { sym: "S_j", means: "net sales of operating year j", unit: "million EUR per year" },
       { sym: "j", means: "operating year, 1 to the project life" },
       { sym: "E", means: "last operating year in which the licensed patent is in force; 0 when it expired before the launch" },
@@ -162,7 +162,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "W_{\\mathrm{F}}", means: "working capital as a fraction of the fixed capital", unit: "million EUR" },
       { sym: "W_{\\mathrm{S}}", means: "working capital as a fraction of the annual sales", unit: "million EUR" },
-      { sym: "W_{\\mathrm{i}}", means: "itemised working capital: days of stock, receivables and cash, less payables (the product stock of the plant-cost build-up is not used here)", unit: "million EUR" },
+      { sym: "W_{\\mathrm{i}}", means: "itemized working capital: days of stock, receivables and cash, less payables (the product stock of the plant-cost build-up is not used here)", unit: "million EUR" },
       { sym: "\\beta", means: "fraction of the fixed capital" },
       { sym: "\\alpha", means: "fraction of the annual sales" },
       { sym: "F", means: "fixed capital investment", unit: "million EUR" },
@@ -204,15 +204,15 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Units of a utility bill",
-    body: "A price is quoted per unit (per kilowatt-hour, per gigajoule, per cubic metre, per litre) and the quantity is measured in another. A number of litres multiplied by a price per cubic metre "
+    body: "A price is quoted per unit (per kilowatt-hour, per gigajoule, per cubic meter, per liter) and the quantity is measured in another. A number of liters multiplied by a price per cubic meter "
       + "is wrong by a factor of 1000; a quantity in gigajoules multiplied by a price per kilowatt-hour is wrong by a factor of 278. The bill is the quantity converted into the unit "
-      + "of the price, times the price, and a quantity of energy cannot be priced per unit of volume. The conversion goes through the SI base unit, joule or cubic metre. "
+      + "of the price, times the price, and a quantity of energy cannot be priced per unit of volume. The conversion goes through the SI base unit, joule or cubic meter. "
       + "As the engine evaluates it, the utility cost of a record is a bare number in EUR per GJ, and the bill of a unit is its duty in watts converted to GJ per hour times that cost.",
     formula: String.raw`B=\frac{q\,f_q}{f_p}\,c`,
     where: [
       { sym: "B", means: "the bill", unit: "EUR" },
       { sym: "q", means: "the quantity, as measured, in its own unit" },
-      { sym: "f_q", means: "the quantity's unit expressed in the SI base unit (joule or cubic metre)" },
+      { sym: "f_q", means: "the quantity's unit expressed in the SI base unit (joule or cubic meter)" },
       { sym: "f_p", means: "the unit the price is quoted per, expressed in the same SI base unit" },
       { sym: "c", means: "the price, per its unit", unit: "EUR per priced unit" },
     ],
@@ -220,10 +220,10 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Unit cost of a building",
-    body: "A cost per square metre depends on what the square metre is: a classified clean room with its air handling, a warehouse or an office; on the year; and on whether services and fit-out "
-      + "are included. Two reports quoting 200 and 1000 EUR per square metre for \"the building\" differ by a factor of five and cannot be compared, because neither states what it covers. "
+    body: "A cost per square meter depends on what the square meter is: a classified clean room with its air handling, a warehouse or an office; on the year; and on whether services and fit-out "
+      + "are included. Two reports quoting 200 and 1000 EUR per square meter for \"the building\" differ by a factor of five and cannot be compared, because neither states what it covers. "
       + "A unit cost is a declaration with its year, its source and the reason it describes this building. The total is the area times the declared unit cost, and the spread between two declarations "
-      + "is the size of the question the report has to answer. As the engine evaluates it, a `buildings {}` block prices each room grade per square metre, with a source and a reason; "
+      + "is the size of the question the report has to answer. As the engine evaluates it, a `buildings {}` block prices each room grade per square meter, with a source and a reason; "
       + "the area is the sum of the declared rooms' floor areas (a lower bound, since walls and corridors not listed as rooms are not counted), and a price without its source and reason is refused.",
     formula: String.raw`C_{\mathrm{b}}=\sum_{g}A_{g}\,u_{g}`,
     where: [
@@ -239,7 +239,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
     body: "The engine refuses a few quantities that are arithmetically impossible (a ramp-up above 1, two homes for the year's hours, a royalty without an end, a price without a source). "
       + "It announces a few (an IRR above 200 %, an IRR that may not be unique). It evaluates its own chain once, in one place, and writes the lines that a hand calculation can be compared with. "
       + "For a break-even computed by hand, the choice of a working-capital method, the size of the discount rate, a royalty window declared against the wrong patent and a unit cost "
-      + "it applies no judgement, and the check belongs to the author. A consistent run proves that the engine's chain is consistent; it does not prove that the inputs are those of the plant described.",
+      + "it applies no judgment, and the check belongs to the author. A consistent run proves that the engine's chain is consistent; it does not prove that the inputs are those of the plant described.",
   },
 ];
 
@@ -347,8 +347,8 @@ export const ECON_ERRORS_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "not-advice",
-    title: "Tax rules, licences and risk",
-    body: "Whether a royalty is owed, a licence is held or a patent is in force is a legal question that this chapter cannot answer. A discount rate is a judgement of risk that the chapter displays "
+    title: "Tax rules, licenses and risk",
+    body: "Whether a royalty is owed, a license is held or a patent is in force is a legal question that this chapter cannot answer. A discount rate is a judgment of risk that the chapter displays "
       + "and does not derive.",
   },
 ];

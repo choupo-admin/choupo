@@ -192,7 +192,7 @@ export function PsychroPlot({ csv, yMax = 0, unit, path }: {
         },
         yaxis: {
           ...darkLayout.yaxis,
-          title: { text: "Humidity ratio  Y  (kg vapour / kg dry gas)" },
+          title: { text: "Humidity ratio  Y  (kg vapor / kg dry gas)" },
           minor: { dtick: (yRange ?? 0.1) / 10, showgrid: true, gridcolor: minorGrid },
           ...(yRange ? { range: [0, yRange] } : { rangemode: "tozero" }),
         },

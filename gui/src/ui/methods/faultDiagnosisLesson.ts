@@ -59,7 +59,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
 /** The opening paragraph of the chapter: its summary. */
-export const FD_OPENING = "Fault detection establishes that a plant departs from its normal behaviour; fault diagnosis "
+export const FD_OPENING = "Fault detection establishes that a plant departs from its normal behavior; fault diagnosis "
   + "names the departure. Both rest on a comparison: a measurement against a limit, against a model (the residual "
   + "\\(r = y_{\\mathrm{meas}} - y_{\\mathrm{model}}\\)), against a redundant measurement of the same quantity, or "
   + "against its own history (a control chart). A comparison accuses the set of quantities that enter it, so naming a "
@@ -94,7 +94,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Controller sensing its own effect",
-    body: "The unit switched on above 55 % relative humidity and off below 50 %. The band is narrow and the sensor sat in the unit's own warm air. The saturation pressure of water rises with temperature, so the same vapour reads as a lower percentage: a running unit lowers its own reading by about the width of the band. The controller then regulates its own heating more than the moisture of the room. In the figure the self-heating is a control: with none the unit switches a few times an hour, with a kelvin or two it switches many times. The band of an on/off controller must be wide compared with the error its sensor can make by sensing the controller's own effect.",
+    body: "The unit switched on above 55 % relative humidity and off below 50 %. The band is narrow and the sensor sat in the unit's own warm air. The saturation pressure of water rises with temperature, so the same vapor reads as a lower percentage: a running unit lowers its own reading by about the width of the band. The controller then regulates its own heating more than the moisture of the room. In the figure the self-heating is a control: with none the unit switches a few times an hour, with a kelvin or two it switches many times. The band of an on/off controller must be wide compared with the error its sensor can make by sensing the controller's own effect.",
     formula: String.raw`\Delta\varphi \approx \varphi\left(1 - \frac{p_{\mathrm{sat}}(T)}{p_{\mathrm{sat}}(T+\Delta T)}\right)`,
     where: [
       { sym: "\\Delta\\varphi", means: "how much lower the sensor reads than the room, in points of relative humidity" },
@@ -107,11 +107,11 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Comparison on a common basis: humidity ratio and absolute humidity",
-    body: "Relative humidity is a ratio against a saturation value that rises with temperature, so two correct sensors in two places at different temperatures can differ by tens of points. Each reading converts to the mass of water per volume of air, the absolute humidity, and the conversions are compared. (The mass of water is conserved when a parcel of air is heated at constant pressure, but the mass per volume is not: the volume grows and the density of the vapour falls by the ratio of the absolute temperatures. Heating from 18.4 to 22.3 C explains about 0.14 of the 0.43 g/m3 difference; a comparison of the mixing ratio, kg of water per kg of dry air, or of both densities reduced to one state, removes it.) In the history, one sensor read 18.4 C and 68 %, another 22.3 C and 52 %: sixteen points apart, yet within half a gram per cubic metre of each other, which is compatible with the same air (about 0.14 of that difference is the heating itself; the rest needs the sensors' uncertainties, the pressure and a check that both see the same air). The unit's own sensor, compared on this basis with an independent one, read about 15 points high. A second sensor of the same quantity, compared on a common basis, is the cheapest fault detector.",
+    body: "Relative humidity is a ratio against a saturation value that rises with temperature, so two correct sensors in two places at different temperatures can differ by tens of points. Each reading converts to the mass of water per volume of air, the absolute humidity, and the conversions are compared. (The mass of water is conserved when a parcel of air is heated at constant pressure, but the mass per volume is not: the volume grows and the density of the vapor falls by the ratio of the absolute temperatures. Heating from 18.4 to 22.3 C explains about 0.14 of the 0.43 g/m3 difference; a comparison of the mixing ratio, kg of water per kg of dry air, or of both densities reduced to one state, removes it.) In the history, one sensor read 18.4 C and 68 %, another 22.3 C and 52 %: sixteen points apart, yet within half a gram per cubic meter of each other, which is compatible with the same air (about 0.14 of that difference is the heating itself; the rest needs the sensors' uncertainties, the pressure and a check that both see the same air). The unit's own sensor, compared on this basis with an independent one, read about 15 points high. A second sensor of the same quantity, compared on a common basis, is the cheapest fault detector.",
     formula: String.raw`\rho_{\mathrm{v}} = \frac{\varphi\,p_{\mathrm{sat}}(T)}{R_s\,(T + 273.15)}`,
     where: [
-      { sym: "\\rho_{\\mathrm{v}}", means: "absolute humidity: mass of water vapour per volume of air (the figure prints it in g/m3)", unit: "kg/m3" },
-      { sym: "R_s", means: "specific gas constant of water vapour: the gas constant R over the molar mass of water", unit: "J/(kg K)" },
+      { sym: "\\rho_{\\mathrm{v}}", means: "absolute humidity: mass of water vapor per volume of air (the figure prints it in g/m3)", unit: "kg/m3" },
+      { sym: "R_s", means: "specific gas constant of water vapor: the gas constant R over the molar mass of water", unit: "J/(kg K)" },
     ],
     note: "The chapter's arithmetic gives 10.70 and 10.27 g/m3 for the two sensors; the history rounded them to about 10.7 and 10.2.",
   },
@@ -129,7 +129,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Balance residuals",
-    body: "A fault that stays inside every limit is detected by comparison with a model of the plant. The difference between the measured and the predicted value is the residual: zero, apart from noise, when the plant behaves as modelled, non-zero otherwise. The simplest model is the balance of a tank: the inflow less the outflow equals the rate at which the level accounts for the volume. In the example of the figure the inlet meter reads 10 m3/h, the outlet meter 9 m3/h and the level is constant. The balance fails and so signals a fault, but the residual accuses the whole set of quantities in the balance (the two meters, the level reading and any stream nobody measures, such as a leak) and not one of them. A third independent piece of information, such as the pump curve or another meter, is needed to name the culprit.",
+    body: "A fault that stays inside every limit is detected by comparison with a model of the plant. The difference between the measured and the predicted value is the residual: zero, apart from noise, when the plant behaves as modeled, non-zero otherwise. The simplest model is the balance of a tank: the inflow less the outflow equals the rate at which the level accounts for the volume. In the example of the figure the inlet meter reads 10 m3/h, the outlet meter 9 m3/h and the level is constant. The balance fails and so signals a fault, but the residual accuses the whole set of quantities in the balance (the two meters, the level reading and any stream nobody measures, such as a leak) and not one of them. A third independent piece of information, such as the pump curve or another meter, is needed to name the culprit.",
     formula: String.raw`r = \dot V_{\mathrm{in}} - \dot V_{\mathrm{out}} - A\,\frac{\mathrm{d}h}{\mathrm{d}t}`,
     where: [
       { sym: "r", means: "the balance residual: zero when the meters and the level agree", unit: "m3/h" },
@@ -224,7 +224,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 12,
     title: "Time signatures",
-    body: "Faults leave shapes in time. A step is a jump that persists: a shifted sensor, a valve moved to a new position. A drift is a steady slope: fouling, a sensor losing calibration, an ageing catalyst. An oscillation repeats: a hunting loop, a stick-slip valve, a tank that fills and empties on a cycle, a controller band that is too narrow. The period is a fingerprint: in the dehumidifier it was that of the tank and not of the weather. The figure builds each shape with noise and applies a small classifier with three measures: the share of the variance a straight line explains, the share a single step explains, and the autocorrelation of the remainder. A signal smaller than the noise is classified as noise: no classifier finds a shape that the data do not carry.",
+    body: "Faults leave shapes in time. A step is a jump that persists: a shifted sensor, a valve moved to a new position. A drift is a steady slope: fouling, a sensor losing calibration, an aging catalyst. An oscillation repeats: a hunting loop, a stick-slip valve, a tank that fills and empties on a cycle, a controller band that is too narrow. The period is a fingerprint: in the dehumidifier it was that of the tank and not of the weather. The figure builds each shape with noise and applies a small classifier with three measures: the share of the variance a straight line explains, the share a single step explains, and the autocorrelation of the remainder. A signal smaller than the noise is classified as noise: no classifier finds a shape that the data do not carry.",
     formula: String.raw`R^{2} = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}}`,
     where: [
       { sym: "R^{2}", means: "the share of the signal's variance that a model (a line, or a step) explains" },
@@ -266,14 +266,14 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
     q: "One sensor reads 68 % at 18.4 degrees C and another 52 % at 22.3 degrees C. Do they disagree about the air?",
     options: [
       "Yes, by 16 points, so one is badly wrong",
-      "No: in absolute humidity they are within about half a gram per cubic metre, which is compatible with the same air",
+      "No: in absolute humidity they are within about half a gram per cubic meter, which is compatible with the same air",
       "Yes, because the warmer air must be the drier",
       "It cannot be told without a third sensor",
     ],
     correct: 1,
     feedback: "Relative humidity is a ratio against a ceiling that rises with "
-      + "temperature. In grams of water per cubic metre the two readings are 10.7 and "
-      + "10.3, a difference that heating alone explains in part (the density of the vapour falls as the air warms): compatible with the same air.",
+      + "temperature. In grams of water per cubic meter the two readings are 10.7 and "
+      + "10.3, a difference that heating alone explains in part (the density of the vapor falls as the air warms): compatible with the same air.",
     steps: [4],
     origins: ["page"],
   },

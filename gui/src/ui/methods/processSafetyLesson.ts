@@ -182,7 +182,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
     body: "On Saturday 1 June 1974 the Nypro works at Flixborough were "
       + "\"virtually demolished by an explosion of warlike dimensions\"; 28 "
       + "people on the site were killed and 36 injured (Court of Inquiry, "
-      + "para. 1).  Cyclohexane was oxidised with air in a train of six "
+      + "para. 1).  Cyclohexane was oxidized with air in a train of six "
       + "reactors at about 8.8 kg/cm2 and 155 °C (para. 28).  A crack had "
       + "been found in reactor 5; it was taken out and a 20-inch bypass pipe "
       + "joined reactors 4 and 6 through the existing bellows.  The Court "
@@ -216,7 +216,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
     title: "Bhopal, 1984: the layers that existed on paper",
     body: "In the night of 2 to 3 December 1984, water entered a tank of "
       + "methyl isocyanate (MIC) at the Union Carbide plant in Bhopal, and "
-      + "the exothermic reaction that followed ran away until toxic vapour "
+      + "the exothermic reaction that followed ran away until toxic vapor "
       + "left through the relief system (IChemE incident summary).  "
       + "Broughton's review (2005) puts about forty tons of MIC in the tank "
       + "and the immediate deaths at an estimated 3,800, with far higher "
@@ -252,7 +252,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "inherently-safer-design", name: "Inherently safer design", terms: ["inherently safer design", "inherently safer", "inherent safety"] },
     ],
-    body: "Kletz and Amyotte organise inherently safer design under five "
+    body: "Kletz and Amyotte organize inherently safer design under five "
       + "headings, in this order (Process Plants: A Handbook for Inherently "
       + "Safer Design, 2nd ed., 2010; the definitions here are ours).  "
       + "Intensification: hold less of the hazardous material (a smaller "
@@ -357,7 +357,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "maximum temperature for technical reasons, is usually the boiling "
       + "point of the reaction mass in an open vessel (or the temperature at "
       + "which a closed one reaches its relief pressure): if the runaway "
-      + "reaches it, the mass boils, which removes heat if the vapour can "
+      + "reaches it, the mass boils, which removes heat if the vapor can "
       + "get away and raises the pressure if it cannot.  It is one technical "
       + "limit among others (a vessel's design temperature, the temperature "
       + "at which a dissolved gas is released or a product degrades), and "
@@ -418,19 +418,19 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
     body: "The runs in this chapter use a reaction that does not exist.  "
       + "A + B -> P, in an inert solvent S, is fictitious: its four "
       + "substances are records written for this chapter, and every number "
-      + "in them (molar masses, vapour pressures, heat capacities, the heat "
+      + "in them (molar masses, vapor pressures, heat capacities, the heat "
       + "of reaction, the rate constants) is an author-set assumption, "
       + "chosen to make the quantities of the chapter visible and coherent "
       + "by construction: each boiling point and {@latent-heat|latent heat} follows from "
-      + "its own {@vapour-pressure|vapour-pressure} equation, the heat of reaction (-60 kJ per "
+      + "its own {@vapour-pressure|vapor-pressure} equation, the heat of reaction (-60 kJ per "
       + "mol of B) follows from the records' own formation data and does "
       + "not change with temperature, and mass is conserved.  Five properties of the model bound what the "
-      + "runs state.  The reactor has no vapour phase: it is a closed "
+      + "runs state.  The reactor has no vapor phase: it is a closed "
       + "liquid, so past the boiling point it goes on heating where a real "
-      + "open vessel would boil and a closed one would pressurise; "
+      + "open vessel would boil and a closed one would pressurize; "
       + "temperatures above the MTT are the hypothetical the methodology "
       + "defines the MTSR on, not a prediction of what a vessel does.  "
-      + "T_D24 is assumed: no decomposition is modelled, so its value is an "
+      + "T_D24 is assumed: no decomposition is modeled, so its value is an "
       + "input.  The liquid is declared ideal ({@raoult-law|Raoult's law}), so it has no "
       + "{@azeotrope|azeotrope} and its bubble point lies between the boiling points of "
       + "the substances in it.  Each component's heat capacity is a "
@@ -577,7 +577,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "things change between them, not one: the converter outlet is at "
       + "150 bar and 733 K in one, at 50 bar and 673 K in the other, each "
       + "5 K short of equilibrium at its outlet.  The lower temperature "
-      + "favours ammonia at equilibrium and the lower pressure works "
+      + "favors ammonia at equilibrium and the lower pressure works "
       + "against it; the {@single-pass-conversion|per-pass conversion} the engine reports is the net "
       + "of both through the cases' approach-to-equilibrium model, not the "
       + "effect of pressure alone.  It is lower at 50 bar, so to make the "
@@ -630,7 +630,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "gas is 193 kg at 150 bar and 115 kg at 50 bar: a larger "
       + "volume at a third of the density holds less.  The separator's "
       + "liquid ammonia is 4.3 t at 150 bar and 23.4 t at 50 bar, because a "
-      + "drum sized on vapour residence at a third of the pressure is a much "
+      + "drum sized on vapor residence at a third of the pressure is a much "
       + "larger drum.  The lower-pressure loop therefore holds less gas in "
       + "the converter and far more liquid ammonia in the separator: the "
       + "inventory moves from the gas to the liquid, against the "
@@ -741,10 +741,10 @@ export const SAFETY_TECH_NOTES: readonly LessonLimit[] = [
 
 export const SAFETY_LIMITS: readonly LessonLimit[] = [
   { id: "vapour",
-    title: "Reactor without a vapour phase",
+    title: "Reactor without a vapor phase",
     body: "The batch reactor is a closed liquid.  Above the MTT a real open "
-      + "vessel would boil (and cool itself if the vapour can leave), and a "
-      + "closed one would pressurise.  The engine's temperature there is the "
+      + "vessel would boil (and cool itself if the vapor can leave), and a "
+      + "closed one would pressurize.  The engine's temperature there is the "
       + "hypothetical the methodology defines the MTSR on, not a prediction "
       + "of what the vessel does.  Venting a runaway is the subject of the "
       + "overpressure chapter (Designing for overpressure, two-phase venting of a runaway)." },

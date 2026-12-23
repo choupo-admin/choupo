@@ -716,7 +716,7 @@ function HonestyAlert(): JSX.Element {
       atom. The only figures read from a source are the IEA's{" "}
       {G.volumes.length} production volumes and {c.bands.literature} ammonia
       intensities (energy and direct CO2). {c.routesWithoutCase} of the {c.routes} routes link
-      no Choupo case and are labelled so.
+      no Choupo case and are labeled so.
     </Alert>
   );
 }
@@ -724,13 +724,13 @@ function HonestyAlert(): JSX.Element {
 function SourcesTable(): JSX.Element {
   return (
     <Box>
-      <Title order={5}>Sources, with their licence and how well each is known</Title>
+      <Title order={5}>Sources, with their license and how well each is known</Title>
       <OriginMark of="reference" note="the list of sources in the records" />
       <PanTable>
         <Table.Thead>
           <Table.Tr>
             <Table.Th>id</Table.Th><Table.Th>work</Table.Th>
-            <Table.Th>licence</Table.Th><Table.Th>verification</Table.Th>
+            <Table.Th>license</Table.Th><Table.Th>verification</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>

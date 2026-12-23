@@ -558,7 +558,7 @@ export function SecondLawBody({ surface }: { surface: SecondLawSurface }) {
         {surface.runReason !== "" ? ` — ${surface.runReason}` : ""} — the engine's second-law ledger.
       </Text>
       <Text size="xs" c="dimmed" mt={2}>
-        S_gen = Σ(F s)out − Σ(F s)in − Σ Q/T, each heat taken at the stream temperature that favours the
+        S_gen = Σ(F s)out − Σ(F s)in − Σ Q/T, each heat taken at the stream temperature that favors the
         unit, so S_gen is a LOWER BOUND on the entropy generated and a negative S_gen (beyond the
         tolerance) is a definite violation of the second law. Exergy destroyed = T0 · S_gen
         {surface.T0_K !== null ? ` (T0 = ${sig(surface.T0_K, 5)} K, the engine's reference state)` : ""};

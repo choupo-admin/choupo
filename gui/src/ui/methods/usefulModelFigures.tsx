@@ -123,7 +123,7 @@ export function CorrelationFigure(): JSX.Element {
   return (
     <Figure id="correlation" w={W} h={H}
       label="Friction factor against Reynolds number: the laminar law comes from theory, the turbulent curve is calibrated, and at high Reynolds number theory says that the curve becomes level"
-      caption={`Friction factor of a pipe with the relative roughness of the line. Both axes are logarithmic. In the grey band, between Reynolds numbers of 2300 and 4000, the curve only joins its two sides.`}>
+      caption={`Friction factor of a pipe with the relative roughness of the line. Both axes are logarithmic. In the gray band, between Reynolds numbers of 2300 and 4000, the curve only joins its two sides.`}>
       <rect x={x(2300)} y={T} width={x(4000) - x(2300)} height={B - T} fill={INK} fillOpacity={0.15} />
       {[0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1].map((v) => <g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke={GRID} strokeDasharray="2 4" /><text x={L - 6} y={y(v) + 4} textAnchor="end" {...SMALL}>{v}</text></g>)}
       {[2, 3, 4, 5, 6, 7, 8].map((d) => <g key={d}><line x1={x(10 ** d)} x2={x(10 ** d)} y1={B} y2={B + 5} stroke={INK} /><text x={x(10 ** d)} y={B + 20} textAnchor="middle" {...SMALL}>10<tspan dy={-5} fontSize={9}>{d}</tspan></text></g>)}

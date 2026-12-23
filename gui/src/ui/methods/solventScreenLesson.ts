@@ -83,9 +83,9 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
       + "the engine's printed distance.",
     formula: String.raw`R_a^2 = 4\,(\delta_d - \delta_{d0})^2 + (\delta_p - \delta_{p0})^2 + (\delta_h - \delta_{h0})^2, \qquad \mathrm{RED} = \frac{R_a}{R_0}`,
     where: [
-      { sym: "R_a", means: "the Hansen distance from the candidate to the centre of the solute's sphere", unit: "MPa½" },
+      { sym: "R_a", means: "the Hansen distance from the candidate to the center of the solute's sphere", unit: "MPa½" },
       { sym: "\\delta_d", means: "the dispersion parameter of the candidate", unit: "MPa½" },
-      { sym: "\\delta_{d0}", means: "the dispersion parameter of the solute, the centre of its sphere", unit: "MPa½" },
+      { sym: "\\delta_{d0}", means: "the dispersion parameter of the solute, the center of its sphere", unit: "MPa½" },
       { sym: "\\delta_p", means: "the polar parameter of the candidate", unit: "MPa½" },
       { sym: "\\delta_{p0}", means: "the polar parameter of the solute", unit: "MPa½" },
       { sym: "\\delta_h", means: "the hydrogen-bonding parameter of the candidate", unit: "MPa½" },
@@ -104,7 +104,7 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
       + "the bench, the count inside the sphere says how forgiving the solute is, and the rows far outside "
       + "are the non-solvents that a precipitation step may use.  Changing the radius moves only the cut at "
       + "RED equal to 1; changing the solute moves every row.  A solvent taken as the solute leaves the list, "
-      + "and its neighbours in the space of triples rise to the top.",
+      + "and its neighbors in the space of triples rise to the top.",
     note: "In the engine: SolventScreen.cpp sorts the pool by RED with a stable sort and counts the solvents "
       + "below 1.",
   },
@@ -202,7 +202,7 @@ export const SOLVENT_SCREEN_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The blend sits on the straight line between the two points of the parameter space, so the "
-      + "line crosses the sphere when the segment passes within \\(R_0\\) of its centre, as for two points on opposite sides.  The average of the two distances is not "
+      + "line crosses the sphere when the segment passes within \\(R_0\\) of its center, as for two points on opposite sides.  The average of the two distances is not "
       + "the distance of the average.",
   },
   {

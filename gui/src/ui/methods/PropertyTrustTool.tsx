@@ -136,7 +136,7 @@ export function PropertyTrustTool(): JSX.Element {
   const figureBench = (
     <Stack gap={6} data-card="property-trust-figure">
       <Text size="xs" c={INK}>
-        Vapour pressure of thirteen pure-component records at the temperature each record declares as its normal
+        Vapor pressure of thirteen pure-component records at the temperature each record declares as its normal
         boiling point, 1 atm, evaluated by the engine from the record's own correlation (Pa divided by 101 325 Pa).
         The residual r = P_sat/P_atm − 1 is printed in per cent; a value above {FLAG_PCT} per cent in magnitude is bold.
       </Text>
@@ -261,7 +261,7 @@ export function PropertyTrustTool(): JSX.Element {
   // ---- Example 4: glycerol ------------------------------------------------------
   const advisory = estimateAdvisory(ladderRun.log, "glycerol");
   const example4 = (
-    <Example n={4} title="Glycerol: a predicted vapour pressure at its declared boiling point">
+    <Example n={4} title="Glycerol: a predicted vapor pressure at its declared boiling point">
       <OriginMark of={["engine", "page", "reference"]} run={liveLadder}
         note="T_b = 563.15 K is the record's declared value (ChemSep import, as the record states); the advisory is the engine's own line"
         arithmetic="factor = P_atm/P_sat(T_b)" />
@@ -301,8 +301,8 @@ export function PropertyTrustTool(): JSX.Element {
   const example5 = (
     <Example n={5} title="Activity coefficients recovered from the ethanol-water measurements">
       <OriginMark of={["engine", "reference", "assumption"]} run={liveVle}
-        note="the (x1, T, y1) set is Carey and Lewis (1932) at 101.3 kPa, as the case cites it; γ from modified Raoult's law with the records' vapour-pressure correlations"
-        assumed="ideal-gas vapour, no Poynting factor, no fugacity coefficients" />
+        note="the (x1, T, y1) set is Carey and Lewis (1932) at 101.3 kPa, as the case cites it; γ from modified Raoult's law with the records' vapor-pressure correlations"
+        assumed="ideal-gas vapor, no Poynting factor, no fugacity coefficients" />
       {vleReady ? (
         <>
           <Text size="xs" c={INK}>
@@ -356,11 +356,11 @@ export function PropertyTrustTool(): JSX.Element {
             </Table.Tbody>
           </Table>
           <Text size="sm">
-            The residual ε is evaluated at the {nGd} points that have a neighbour on each side.  Its largest magnitude
+            The residual ε is evaluated at the {nGd} points that have a neighbor on each side.  Its largest magnitude
             is {fx(diag?.["gd_max_resid"], 3)} and its mean magnitude {fx(diag?.["gd_mean_resid"], 3)}, against slopes of
             ln γ that reach {fx(steepest, 1)} per unit of x1; it changes sign {signChanges} times in {Math.max(nGd - 1, 0)} steps,
             the scatter of a measured set on a coarse grid and not a trend in one direction.  The residual of the first and
-            of the last point is blank, since a central difference needs a neighbour on each side.
+            of the last point is blank, since a central difference needs a neighbor on each side.
           </Text>
         </>
       ) : WAIT}

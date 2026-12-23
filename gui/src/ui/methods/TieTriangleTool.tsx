@@ -462,7 +462,7 @@ export function TieTriangleTool(): JSX.Element {
       title="A published composition does not sum to one">
       <Text size="xs">
         {cons.openCompositions.join("; ")}. The compositions are drawn as published, without
-        renormalisation.
+        renormalization.
       </Text>
     </Alert>);
 
@@ -587,7 +587,7 @@ export function TieTriangleTool(): JSX.Element {
 
             <Text size="xs" c="dimmed" data-figure-caption="">
               Mole fractions at {fx(T_K, 2)} K and {fx(P_Pa, 0)} Pa. Dots: the grid nodes of the
-              scan, classified by the flash as one liquid (grey) or two liquids (brown). Thin
+              scan, classified by the flash as one liquid (gray) or two liquids (brown). Thin
               segments: the published tie lines; their ends are points of the binodal curve.
               Thick segments: the pairs R_j, E_j of the cascade, one per stage. Squares: the feed
               F, the solvent S, the final extract E₁ and the final raffinate R_N. Dashed lines:

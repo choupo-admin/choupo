@@ -114,7 +114,7 @@ export const UNIT_LABEL: Record<string, string> = {
   gasSolidSplitter: "Gas-solid splitter",
   sprayDryer: "Spray Dryer",
   solidDryer: "Solid Dryer",
-  crystalliser: "Crystalliser",
+  crystalliser: "Crystallizer",
   evaporator: "Evaporator",
   mixer: "Mixer",
   splitter: "Splitter",

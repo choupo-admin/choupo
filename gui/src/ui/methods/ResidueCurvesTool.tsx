@@ -479,7 +479,7 @@ export function ResidueCurvesTool(): JSX.Element {
           </Group>
           <Text size="xs" c="dimmed">
             Each curve is integrated with fourth-order Runge-Kutta on
-            dx/dξ = x − y*, the direction normalised to a step of {fmt(0.25 / field.n, 4)} in mole
+            dx/dξ = x − y*, the direction normalized to a step of {fmt(0.25 / field.n, 4)} in mole
             fraction, forwards and backwards from {geometry.curves.length} seeds spread over the
             triangle, y* and T taken from the engine's grid by linear interpolation inside each
             grid cell.  A curve ends when it comes within {fmt(0.6 / field.n, 3)} of a node.
@@ -493,7 +493,7 @@ export function ResidueCurvesTool(): JSX.Element {
           operation per composition of the grid ({nGrid} compositions at {n} intervals per edge), each
           asking for <Text span ff="monospace" size="xs">T_bubble</Text>{" "}
           and <Text span ff="monospace" size="xs">y_eq_&lt;component&gt;</Text> at {pStr} bar, with
-          NRTL for the liquid and an ideal-gas vapour, and runs with choupoProps in the browser.
+          NRTL for the liquid and an ideal-gas vapor, and runs with choupoProps in the browser.
           {field ? ` The engine returned ${nGrid - field.missing} of them`
             + (field.missing ? `; ${field.missing} returned no finite answer and are left out.` : ".") : ""}
         </Text>
@@ -596,7 +596,7 @@ export function ResidueCurvesTool(): JSX.Element {
   // ---- Example 3: the regions ------------------------------------------------------------
   const exampleRegions = (
     <Example n={3} title="Distillation regions of the selected mixture" origin="page"
-      originNote="every seed of a 12-by-12 interior grid integrated both ways by the chapter, and labelled by where it starts and ends">
+      originNote="every seed of a 12-by-12 interior grid integrated both ways by the chapter, and labeled by where it starts and ends">
       {!geometry || !field ? <Text size="sm" c="dimmed">The grid is running in choupoProps.</Text> : (
         <>
           <Text size="sm">

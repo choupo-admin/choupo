@@ -270,8 +270,8 @@ export function CosmoSacTheoryTool(): JSX.Element {
     ["c_HB", K2.cHB, KL.cHB, "kcal Å⁴/(mol e²)", "hydrogen-bond constant"],
     ["σ_HB", K2.sigmaHB, KL.sigmaHB, "e/Å²", "hydrogen-bond cutoff"],
     ["z", K2.z, KL.z, "-", "coordination number"],
-    ["r₀", K2.r0, KL.r0, "Å³", "volume normalisation"],
-    ["q₀", K2.q0, KL.q0, "Å²", "area normalisation"],
+    ["r₀", K2.r0, KL.r0, "Å³", "volume normalization"],
+    ["q₀", K2.q0, KL.q0, "Å²", "area normalization"],
     ["R", K2.R, KL.R, "kcal/(mol K)", "gas constant in the units of the fitted constants"],
   ];
   const pairs: readonly (readonly [number, number])[] = [
@@ -471,7 +471,7 @@ export function CosmoSacTheoryTool(): JSX.Element {
       </Table.ScrollContainer>
       <Text size="sm">
         The profiles of the 2002 row are the synthetic profiles of the case props/molecular/cosmoSAC01_water_ethanol;
-        its numbers show the behaviour of the model and are no prediction.  The LVPP row uses the open profiles of the
+        its numbers show the behavior of the model and are no prediction.  The LVPP row uses the open profiles of the
         case props/molecular/cosmoSAC03_ethanol_water_predictive.
       </Text>
     </Example>

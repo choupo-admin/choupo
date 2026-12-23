@@ -201,7 +201,7 @@ function sizingAbsentRow(unitName: string, unreadable: number,
   if (ambiguous > 0)
     return `The run wrote ${ambiguous} specification sheets for this unit that `
       + `are all <code>${EQUIPMENT}</code>, so this page cannot say which one `
-      + `it is drawing.  A unit that realises several items of one kind -- a `
+      + `it is drawing.  A unit that realizes several items of one kind -- a `
       + `distillation column has a condenser AND a reboiler -- needs the item `
       + `named, and nothing is drawn until it is.  The sheets themselves are `
       + `under <code>design/</code> in the Case tab.`;

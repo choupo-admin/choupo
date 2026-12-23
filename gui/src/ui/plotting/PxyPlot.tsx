@@ -70,7 +70,7 @@ export function PxyPlot({ csv, partner, T }: {
   };
   const dew = {
     type: "scatter" as const, mode: "lines+markers" as const,
-    name: `dew  (vapour · y_${comp})`,
+    name: `dew  (vapor · y_${comp})`,
     x: rows.map((r) => r.y), y: P,
     line: { color: PLOT_COLORS.warm, width: 2.5 }, marker: { size: 5, color: PLOT_COLORS.warm },
     fill: "tonexty" as const, fillcolor: "rgba(255, 183, 77, 0.10)",
@@ -87,7 +87,7 @@ export function PxyPlot({ csv, partner, T }: {
           font: { ...darkLayout.font, size: 14 } },
         xaxis: { ...darkLayout.xaxis, title: { text: `mole fraction   x_${comp} (liquid), y_${comp} (vapour)` },
           range: [0, 1], autorange: false },
-        yaxis: { ...darkLayout.yaxis, title: { text: `pressure   P   [${pU}]   (liquid above, vapour below)` } },
+        yaxis: { ...darkLayout.yaxis, title: { text: `pressure   P   [${pU}]   (liquid above, vapor below)` } },
         legend: { ...darkLayout.legend, orientation: "h", y: -0.18, x: 0.5, xanchor: "center" },
         margin: { ...darkLayout.margin, t: 48, b: 80 },
       }}

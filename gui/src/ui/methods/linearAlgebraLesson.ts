@@ -103,12 +103,12 @@ export const LA_INTRO_DIAGRAMS: readonly string[] = ["map"];
 /** The chapter's opening paragraph: its summary. */
 export const LA_OPENING = "A process simulator reduces each nonlinear problem to a sequence of linear systems "
   + "A x = b: every Newton iteration solves J Δx = −F, and every implicit step of a stiff integrator solves a "
-  + "system of the same form. This chapter treats the linear algebra that follows: LU factorisation and its "
+  + "system of the same form. This chapter treats the linear algebra that follows: LU factorization and its "
   + "reuse, partial pivoting, the condition number that limits the accuracy of any solution, the "
   + "block-tridiagonal structure of a column's Jacobian, the quadratic form and its definiteness, and the "
   + "conjugate-gradient method for a positive definite table. Two words open the chapter: the Jacobian is "
   + "the slope when there are many equations (it says how each equation reacts to each unknown), and the "
-  + "Hessian is the curvature of a function to be minimised (it says how far to step, and it is the Jacobian "
+  + "Hessian is the curvature of a function to be minimized (it says how far to step, and it is the Jacobian "
   + "of the gradient). Each section states its relation with its "
   + "validity and gives a worked example. The tables of the figures are two or three equations declared by the "
   + "chapter; the engine appears as the source file in which each relation is evaluated.";
@@ -151,17 +151,17 @@ export const LA_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "LU factorisation and its reuse",
+    title: "LU factorization and its reuse",
     body: "Gaussian elimination reduces A to an upper-triangular U by subtracting from row i the multiple "
       + "m = a_ik / a_kk of the pivot row k, for k = 1, ..., n − 1 and every i > k. Storing the multipliers "
       + "in a unit lower-triangular L gives A = L U (with row interchanges, P A = L U; see the section on "
-      + "pivoting). The factorisation depends on A alone; a solve for any right-hand side b is a forward "
+      + "pivoting). The factorization depends on A alone; a solve for any right-hand side b is a forward "
       + "substitution L y = b followed by a back substitution U x = y. Counting one division or one "
-      + "multiply-add as one operation, the factorisation costs (n³ − n)/3 operations and each "
+      + "multiply-add as one operation, the factorization costs (n³ − n)/3 operations and each "
       + "solve n² (counted in the loops of this chapter; the leading terms are n³/3 and n²). For n = "
       + "1000 these are " + e1(W1000.factor) + " against " + e1(W1000.solve) + ", a factor of "
       + Math.round(W1000.factor / W1000.solve) + ". A sequence of right-hand sides on one matrix therefore "
-      + "costs one factorisation, as in the three back-solves of one step of a Rosenbrock integrator. The "
+      + "costs one factorization, as in the three back-solves of one step of a Rosenbrock integrator. The "
       + "inverse of A is never formed: it costs about n³ operations and adds nothing to the solution. "
       + "Source: Trefethen and Bau (1997), Lectures 20 and 21; Golub and Van Loan (2013), Section 3.2.",
     derivation: [
@@ -172,7 +172,7 @@ export const LA_STEPS: readonly LessonStep[] = [
           + "eliminated matrix is U.",
         eq: String.raw`A = L\,U` },
       { step: "At stage k there are n − k rows below the pivot; each costs one division and n − k multiply-adds. "
-          + "Summing over the stages gives the cost of the factorisation.",
+          + "Summing over the stages gives the cost of the factorization.",
         eq: String.raw`W_{\mathrm{LU}} = \sum_{k=1}^{n-1} (n-k)(n-k+1) = \frac{n^3 - n}{3}` },
       { step: "A solve for any right-hand side is two triangular passes, n(n − 1)/2 operations each, plus n "
           + "divisions in the back substitution.",
@@ -189,7 +189,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       { sym: "m", means: "a multiplier: the multiple of the pivot row subtracted from the row below" },
       { sym: "a_{ik}", means: "the entry of A in row i, column k" },
       { sym: "a_{kk}", means: "the pivot: the diagonal entry by which the row operation divides" },
-      { sym: "W_{\\mathrm{LU}}", means: "the operation count of the factorisation", unit: "operations" },
+      { sym: "W_{\\mathrm{LU}}", means: "the operation count of the factorization", unit: "operations" },
       { sym: "W_{\\mathrm{solve}}", means: "the operation count of one solve with the stored factors", unit: "operations" },
       { sym: "n", means: "the number of equations" },
       { sym: "k", means: "the index of the elimination stage" },
@@ -233,7 +233,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: the pivot of column k is the entry of largest magnitude at or below the diagonal "
       + "(src/solver/LU.cpp:71) and is swapped into place (src/solver/LU.cpp:103). A pivot that is zero to "
-      + "working precision, measured on the equilibrated matrix, stops the factorisation by name "
+      + "working precision, measured on the equilibrated matrix, stops the factorization by name "
       + "(src/solver/LU.cpp:99).",
   },
   {
@@ -266,7 +266,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       { sym: "A^{-1}", means: "the inverse of A (a statement about the solve; it is never formed)" },
     ],
     note: "In the engine: a pivot that is zero to working precision on the equilibrated matrix stops the "
-      + "factorisation with a named error instead of dividing by it (src/solver/LU.cpp:99). For the lines "
+      + "factorization with a named error instead of dividing by it (src/solver/LU.cpp:99). For the lines "
       + "above, δx = (−e/t, e/t) exactly; "
       + "the amplification of this perturbation is close to 2√2/t, about 0.7 of the bound κ, which is close to 4/t.",
   },
@@ -359,7 +359,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "active-set-qp",
       toolLabel: "Quadratic programming with constraints (active set)",
-      stepTitle: "Convex quadratic programme and its optimality conditions",
+      stepTitle: "Convex quadratic program and its optimality conditions",
       body: "The bowl in a box: the same quadratic with constraints, and the inner problem of an SQP step.",
     },
     note: "In the engine: the active-set QP solver states the requirement that B is symmetric positive "
@@ -378,7 +378,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "LU, run on the symmetric table without interchanges, give a second decomposition A = L D L' and a "
       + "second sum, Σ d_k w_k², so all n pivots positive is also a test of positive definiteness "
       + "(Cholesky takes the square root of each pivot). For the 3 × 3 table of Figure 8 (diagonal 2, 3, 4, "
-      + "coupling c between neighbours) the determinant is 24 - 6c², so the smallest eigenvalue vanishes "
+      + "coupling c between neighbors) the determinant is 24 - 6c², so the smallest eigenvalue vanishes "
       + "at c = 2 and is negative beyond. In floating point a pivot of order 1e-17 is zero for this "
       + "purpose, so the test carries a {@convergence-criterion|tolerance}. A mixture is locally stable when the matrix of second "
       + "derivatives of its {@gibbs-energy|Gibbs energy} with respect to composition is positive definite: a negative "
@@ -418,12 +418,12 @@ export const LA_STEPS: readonly LessonStep[] = [
     title: "Steepest descent and conjugate gradient",
     body: "For a positive definite A the solution of A x = g is the minimum of the quadratic of the previous "
       + "sections, and it can be approached without factoring A. Steepest descent steps along the residual "
-      + "r = g − A x with the step length that minimises f on that line. Successive steps are orthogonal, "
+      + "r = g − A x with the step length that minimizes f on that line. Successive steps are orthogonal, "
       + "and in a long narrow valley they re-cross it: the energy-norm error contracts by at most "
       + "(κ − 1)/(κ + 1) per step. On the chapter's bowl (condition number " + SD_KAPPA + ", start at ("
       + SD_START.join(", ") + ")) steepest descent needs " + SD_STEPS + " steps to bring the residual below "
       + "1e-8. Conjugate gradient chooses each direction A-conjugate to all earlier ones, d_i'A d_j = 0, so "
-      + "that the minimisation along a new direction does not undo the earlier ones; an n-unknown problem is "
+      + "that the minimization along a new direction does not undo the earlier ones; an n-unknown problem is "
       + "then solved in at most n steps in exact arithmetic. Here it takes " + CG_STEPS + " on the 2x2 and "
       + CG3_STEPS + " on a 3x3, and its error contracts by about (√κ − 1)/(√κ + 1) per step "
       + "when it is stopped early. Only products of A with a vector are required, which makes the method "
@@ -442,7 +442,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     formula: String.raw`r = g - A\,x \qquad d_i'A\,d_j = 0 \;(i \ne j)`,
     where: [
       { sym: "r", means: "the residual: the downhill direction, zero exactly at the minimum" },
-      { sym: "\\alpha", means: "the step length along a direction: the value that minimises f on that line" },
+      { sym: "\\alpha", means: "the step length along a direction: the value that minimizes f on that line" },
       { sym: "d", means: "the search direction of conjugate gradient" },
       { sym: "\\beta", means: "the weight of the previous direction in the new one" },
       { sym: "d_{\\mathrm{new}}", means: "the next search direction" },
@@ -484,7 +484,7 @@ export const LA_LIMITS: readonly LessonLimit[] = [
     title: "Pivot selection and equilibration",
     body: "The engine selects the pivot of column k by the largest magnitude of the entries as given, as the "
       + "chapter's arithmetic does (src/solver/LU.cpp:71). A two-sided equilibration (row maxima, then "
-      + "column maxima of the scaled rows) enters only the singularity test, so that the factorisation stops "
+      + "column maxima of the scaled rows) enters only the singularity test, so that the factorization stops "
       + "when a pivot is below 1e-14 times the product of the two scales and the verdict does not depend on the "
       + "units of an equation or an unknown (src/solver/LU.cpp:99).",
   },
@@ -493,7 +493,7 @@ export const LA_LIMITS: readonly LessonLimit[] = [
     title: "Conjugate gradient",
     body: "The engine contains no conjugate-gradient solver: its tables are small or block-structured and "
       + "are factored. The method belongs to tables too large to hold and to positive definite ones, and "
-      + "is treated here as the counterpart of the factorisation on the quadratic of the section on "
+      + "is treated here as the counterpart of the factorization on the quadratic of the section on "
       + "definiteness.",
   },
   {
@@ -506,7 +506,7 @@ export const LA_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-sparse-in-general",
     title: "Declared structure",
-    body: "Block-Thomas elimination applies when each tray's equations couple only the neighbouring trays. "
+    body: "Block-Thomas elimination applies when each tray's equations couple only the neighboring trays. "
       + "A recycle, a side stream or a pump-around adds entries outside the three block diagonals; the "
       + "engine checks the declaration and stops on a false one by name, and no answer is returned from "
       + "a wrong structure.",
@@ -539,7 +539,7 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
   {
     id: "lu-receipt",
     q: "A table of n = 200 equations is solved for 10 right-hand sides. Using (n³ − n)/3 operations to "
-      + "factor and n² per solve, by what factor does one factorisation, reused, reduce the work "
+      + "factor and n² per solve, by what factor does one factorization, reused, reduce the work "
       + "compared with a full elimination for every right-hand side?",
     options: [
       "About 1.2",
@@ -548,7 +548,7 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
       "About 67",
     ],
     correct: 2,
-    feedback: "Factorisation: (200³ − 200)/3 = 2.67e6 operations. Reused: 2.67e6 + 10·2e2² = 3.07e6. "
+    feedback: "Factorization: (200³ − 200)/3 = 2.67e6 operations. Reused: 2.67e6 + 10·2e2² = 3.07e6. "
       + "Repeated: 10·(2.67e6 + 4e4) = 2.71e7. The ratio is 2.71e7/3.07e6 = 8.8; with more right-hand "
       + "sides it tends to (n³/3 + n²)/n², about 68.",
     steps: [2],

@@ -171,7 +171,7 @@ export const ESTIMATE_ROWS = [
   { key: "Tc_K", label: "Critical temperature", unit: "K", dp: 1 },
   { key: "Pc_bar", label: "Critical pressure", unit: "bar", dp: 2 },
   { key: "omega", label: "Acentric factor", unit: "-", dp: 3 },
-  { key: "Hvap_kJmol", label: "Heat of vaporisation at Tb", unit: "kJ/mol", dp: 2 },
+  { key: "Hvap_kJmol", label: "Heat of vaporization at Tb", unit: "kJ/mol", dp: 2 },
   { key: "dHf_kJmol", label: "Enthalpy of formation, ideal gas, 298.15 K", unit: "kJ/mol", dp: 2 },
   { key: "Cp298", label: "Ideal-gas heat capacity at 298.15 K", unit: "J/(mol K)", dp: 2 },
 ] as const;

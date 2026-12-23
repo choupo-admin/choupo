@@ -420,7 +420,7 @@ export function criticalTimeState(k: DryingKpis): CriticalTimeState {
 // The honesty chip quotes WHICHEVER of the two the run printed, verbatim,
 // rather than a paraphrase of it.
 
-const FALLING_RATE_MARKS = ["MODELLING CHOICE", "CHARACTERISTIC DRYING CURVE"];
+const FALLING_RATE_MARKS = ["MODELING CHOICE", "CHARACTERISTIC DRYING CURVE"];
 const DRYER_TAG = /\[batchDryer '([^']*)'\]/;
 
 /**
@@ -542,7 +542,7 @@ export const DRYING_KNOBS: readonly DryingKnob[] = [
     key: "area",
     def: 4, min: 1, max: 20, step: 0.5, unit: "kg/m2",
     dictUnit: "m2", dictDef: 0.5, toDict: (L) => TRAY_DRY_SOLID_KG / L,
-    why: String.raw`kilograms of dry solid on each square metre of exposed `
+    why: String.raw`kilograms of dry solid on each square meter of exposed `
       + String.raw`surface: the page writes the area \(A = m_s/L\) into the `
       + String.raw`case.  It scales the time of the whole curve, \(t_c\) and `
       + String.raw`the tail alike, without touching the flux \(R_c\), so `
@@ -810,7 +810,7 @@ function XversusTSvg(
       <svg viewBox={`0 0 ${FW} ${FH}`} width="100%" height="100%"
         preserveAspectRatio="xMidYMid meet" role="img"
         aria-label="Drying curve: moisture content against time, the
-          constant-rate stretch and the falling-rate tail in two colours,
+          constant-rate stretch and the falling-rate tail in two colors,
           with the engine's critical and equilibrium moisture as guides">
         <Axes frame={frame}
           xLabel="time t (s)"
@@ -1167,10 +1167,10 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
           ? `The engine announces this every run, verbatim: "${view.notice}"`
           : "This run's log did not carry the engine's own sentence, so "
             + "there is nothing to quote here.  The falling-rate law is "
-            + "still a declared modelling choice: it is in the run log."}>
+            + "still a declared modeling choice: it is in the run log."}>
         <Badge variant="light" color="grape" tt="none"
           styles={{ root: { cursor: "help" } }}>
-          falling-rate law: a MODELLING CHOICE
+          falling-rate law: a MODELING CHOICE
           {view.notice === null ? " (engine wording unavailable)" : ""}
         </Badge>
       </Tooltip>
@@ -1242,7 +1242,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
         <Text size="xs" c="dimmed">
           X(t) is the dryer&apos;s published column{" "}
           <b>{view.unit}.{X_COLUMN_SUFFIX}</b> against the driver&apos;s
-          own t.  The colour split is the one thing computed here: each
+          own t.  The color split is the one thing computed here: each
           emitted sample is compared with the engine&apos;s X_c using the
           engine&apos;s own strict inequality (X &gt; X_c is constant
           rate), so a sample exactly on X_c is falling-rate here

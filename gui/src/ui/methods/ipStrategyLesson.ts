@@ -66,7 +66,7 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "1,478 US manufacturing R&D labs found that firms protect the "
       + "profits of invention with patents, secrecy, lead time and "
       + "complementary manufacturing and marketing, and that patents were "
-      + "the least emphasised of these in most industries, secrecy and lead "
+      + "the least emphasized of these in most industries, secrecy and lead "
       + "time the most.  Where firms did patent, a large part of the reason "
       + "was not to use the invention but to block: in discrete-product "
       + "industries such as chemicals, to block rivals' substitutes; in "
@@ -114,7 +114,7 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "one firms lose: need-to-know access, confidentiality agreements and "
       + "access control are what 'reasonable steps' looks like in practice, "
       + "and without them there is no secret to protect.  The law forbids "
-      + "taking a secret by unauthorised access or copying, using it in "
+      + "taking a secret by unauthorized access or copying, using it in "
       + "breach of a confidentiality agreement, or using one that the user knew or ought to have known was taken unlawfully (Art. 4).  It allows "
       + "independent discovery and the 'observation, study, disassembly or "
       + "testing of a product' that was made available to the public or is "
@@ -135,7 +135,7 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "marketed product is not excluded from the state of the art merely "
       + "because its composition could not be reproduced), so that selling first and filing later can destroy the firm's own novelty.  (2) Can "
       + "infringement be detected?  A product on the market can be bought "
-      + "and analysed; a process run inside someone else's plant usually "
+      + "and analyzed; a process run inside someone else's plant usually "
       + "cannot be seen.  The law helps only part of the way: for a process "
       + "that makes a new product, an identical product is presumed made by "
       + "the patented process unless proven otherwise (TRIPS Art. 34; CPI "
@@ -154,8 +154,8 @@ export const IP_STEPS: readonly LessonStep[] = [
     title: "The criteria applied to two inventions",
     body: "The five questions applied to two inventions.  A catalyst recipe and its activation procedure, used in the firm's own plant to make a commodity product: the product is the same as everyone else's, so "
       + "it reveals nothing; a competitor using the recipe in its own plant "
-      + "cannot be seen; the product is not new, so no presumption helps the owner; and a patent would publish the recipe at 18 months to the very people the owner cannot police.  The criteria point to secrecy, provided the firm takes the reasonable steps, keeps dated records (see ‘Prior-user rights and dated evidence’), and accepts that a rival may find it independently.  A new molecule that the firm sells: the first customer can analyse it; the moment it is on the market it is prior art, against the firm too; infringement is visible on any "
-      + "shelf; and its useful life often matches the term.  The criteria point to a patent, filed before the product is shown to anyone.  What carries over is the set of questions, not the answer: when one fact changes -- the catalyst is sold, as a product, to other plants -- the catalyst moves toward the patent side, because it is then in a customer's hands to be analysed.",
+      + "cannot be seen; the product is not new, so no presumption helps the owner; and a patent would publish the recipe at 18 months to the very people the owner cannot police.  The criteria point to secrecy, provided the firm takes the reasonable steps, keeps dated records (see ‘Prior-user rights and dated evidence’), and accepts that a rival may find it independently.  A new molecule that the firm sells: the first customer can analyze it; the moment it is on the market it is prior art, against the firm too; infringement is visible on any "
+      + "shelf; and its useful life often matches the term.  The criteria point to a patent, filed before the product is shown to anyone.  What carries over is the set of questions, not the answer: when one fact changes -- the catalyst is sold, as a product, to other plants -- the catalyst moves toward the patent side, because it is then in a customer's hands to be analyzed.",
   },
   {
     n: 6,
@@ -234,7 +234,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "ends the day it is published, competitors may use the idea freely, "
       + "and the publisher loses its own right to patent it -- the EPC disregards an "
       + "earlier disclosure only in two narrow cases, an evident abuse in "
-      + "relation to the applicant and display at an officially recognised "
+      + "relation to the applicant and display at an officially recognized "
       + "international exhibition, within six months before filing (Art. "
       + "55(1)).  The United States is "
       + "different: an inventor's own disclosure up to one year before "
@@ -255,7 +255,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "proof is on whoever invokes it (105(3)); it lets the user continue only to the extent of its earlier knowledge, for its own business, and "
       + "it can be transferred only together with that business (105(5)); "
       + "and it is national -- it protects a Portuguese plant, not a plant abroad.  Other laws differ: the United States has a prior-"
-      + "commercial-use defence that requires commercial use at least one "
+      + "commercial-use defense that requires commercial use at least one "
       + "year before the patent's effective filing date (35 USC 273(a)).  "
       + "Prior-user rights vary by jurisdiction, and the European Patent "
       + "Convention leaves infringement to national law (Art. 64(3)).  In "
@@ -318,7 +318,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "The law permits some of this on its merits -- for example a known "
       + "substance may be patented for a new medical use (EPC Art. 54(4)-"
       + "(5)), and some countries extend protection for products that "
-      + "needed a marketing authorisation (Art. 63(2)(b)).  Limitation: each "
+      + "needed a marketing authorization (Art. 63(2)(b)).  Limitation: each "
       + "later patent must itself be new and inventive and covers only what "
       + "it claims; the original product falls free when the first patent "
       + "expires.  Utility models: a cheaper, faster right for 'minor' "
@@ -433,7 +433,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "whole case (UPCA Art. 33(3)).  Portugal hosts a local division, in "
       + "Lisbon (UPC Presidium, 17 April 2023), and the Agreement places one "
       + "of the two seats of the court's patent mediation and arbitration "
-      + "centre in Lisbon, the other in Ljubljana (UPCA Art. 35(1)).  One "
+      + "center in Lisbon, the other in Ljubljana (UPCA Art. 35(1)).  One "
       + "decision, many states.  A decision covers, for a European patent, "
       + "every participating state in which that patent has effect (UPCA "
       + "Art. 34), and is enforceable in any of them (UPCA Art. 82(1)).  "
@@ -461,10 +461,10 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   },
   {
     n: 13,
-    title: "Cross-licences, pools, standard-essential patents and assertion entities",
-    body: "Firms that block each other usually settle.  A cross-licence "
+    title: "Cross-licenses, pools, standard-essential patents and assertion entities",
+    body: "Firms that block each other usually settle.  A cross-license "
       + "lets each use the other's patents; a patent pool gathers many "
-      + "owners' patents into one package licence.  Both help firms through "
+      + "owners' patents into one package license.  Both help firms through "
       + "a thicket, at the cost of transactions, and both meet competition "
       + "law, which is wary of cooperation between rivals -- package "
       + "licensing suits complementary patents, not substitutes (Shapiro, "
@@ -474,13 +474,13 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "reasonable and non-discriminatory (FRAND) terms, the Court of "
       + "Justice held that seeking an injunction against an "
       + "alleged infringer can then abuse a dominant position unless the "
-      + "owner first follows a set procedure, including a specific licence "
+      + "owner first follows a set procedure, including a specific license "
       + "offer (Huawei v ZTE, C-170/13, 2015).  Patent assertion entities "
       + "acquire patents from others and earn revenue by asserting them "
       + "against makers of products; the US Federal Trade Commission's 2016 "
       + "study distinguished portfolio PAEs, which license broadly, from "
       + "litigation PAEs, which typically sue first (FTC, 2016).  Limitation for a manufacturer: an entity that makes nothing infringes none of the manufacturer's patents, so it cannot be counter-sued and a "
-      + "cross-licence offers it nothing it needs.",
+      + "cross-license offers it nothing it needs.",
   },
   {
     n: 14,
@@ -503,7 +503,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   {
     n: 15,
     title: "Unlawful conduct in the use of patents",
-    body: "Everything above is lawful when done honestly.  The limits follow, stated so that they can be recognised, not as a manual.  "
+    body: "Everything above is lawful when done honestly.  The limits follow, stated so that they can be recognized, not as a manual.  "
       + "Sham litigation.  In US antitrust law, a lawsuit loses its immunity "
       + "as a 'sham' if it is objectively baseless -- no reasonable litigant "
       + "could realistically expect success on the merits -- and it conceals "
@@ -516,13 +516,13 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "extended protection it was not entitled to (AstraZeneca v "
       + "Commission, T-321/05, 2010); and seeking an injunction on a "
       + "standard-essential patent without the FRAND procedure can be an "
-      + "abuse (Huawei v ZTE, see ‘Cross-licences, pools, standard-essential patents and assertion entities’).  Inequitable conduct.  In the United "
+      + "abuse (Huawei v ZTE, see ‘Cross-licenses, pools, standard-essential patents and assertion entities’).  Inequitable conduct.  In the United "
       + "States, a patent can be held unenforceable if the applicant, with "
       + "specific intent to deceive the patent office, withheld information "
       + "that was 'but-for' material to the grant (Therasense v. Becton, "
       + "Dickinson, 649 F.3d 1276, Fed. Cir. 2011, en banc).  "
       + "Misappropriation of trade secrets.  Acquiring a rival's secret by "
-      + "unauthorised access or copying, using it in breach of a "
+      + "unauthorized access or copying, using it in breach of a "
       + "confidentiality agreement, or using one known, or that ought to have been known, to have been taken unlawfully is unlawful (Directive 2016/943 Art. 4; "
       + "CPI Art. 314) -- hiring a rival's engineer is lawful, having them "
       + "bring the rival's files is not.  The tests, sanctions and remedies "
@@ -600,7 +600,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "not give 'well-known ancillary features' (Guidelines F-III 1).  If "
       + "the missing piece is common general knowledge, the skilled person "
       + "fills the gap and the disclosure is sufficient; it fails only if "
-      + "making it work needs a research programme or an invention of its "
+      + "making it work needs a research program or an invention of its "
       + "own (Guidelines F-III 3).  Is blade cooling common general "
       + "knowledge?  NACA was testing air-cooled turbine blades in a "
       + "turbojet engine by 1950 (RM E50I04 and its series, research "
@@ -619,16 +619,16 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "features (Guidelines F-IV 4.20; infringement itself is decided "
       + "under national law, Art. 64(3)), so adding cooling does not escape "
       + "it; and the first owner cannot use the cooling without the "
-      + "improver's licence.  (4) The normal way out is a cross-licence.  "
-      + "Failing agreement, the law provides a compulsory licence for a "
+      + "improver's license.  (4) The normal way out is a cross-license.  "
+      + "Failing agreement, the law provides a compulsory license for a "
       + "dependent patent: TRIPS Art. 31(l) allows it where the second "
       + "invention is 'an important technical advance of considerable "
-      + "economic significance', gives the first owner a cross-licence on "
-      + "reasonable terms, and ties the licence to the second patent.  "
-      + "Portugal provides compulsory licences for dependence between "
+      + "economic significance', gives the first owner a cross-license on "
+      + "reasonable terms, and ties the license to the second patent.  "
+      + "Portugal provides compulsory licenses for dependence between "
       + "patents (CPI Art. 108(1)(b)), only after reasonable efforts to "
-      + "obtain a contractual licence have failed (Art. 108(3)), with the "
-      + "conditions and the reciprocal licence set out in Art. 110.",
+      + "obtain a contractual license have failed (Art. 108(3)), with the "
+      + "conditions and the reciprocal license set out in Art. 110.",
   },
   {
     n: 18,
@@ -658,7 +658,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "allowed.  The real attack would have been undue burden: more than a "
       + "decade lay between the filing and the flight.  Against it: a "
       + "patent must teach how to carry out the invention, not deliver an "
-      + "optimised product -- a single example may suffice (Guidelines "
+      + "optimized product -- a single example may suffice (Guidelines "
       + "F-III 1).  Where that line falls is the contested question, and "
       + "this chapter gives no verdict.  The law then was not today's: the "
       + "Patents and Designs Act 1907 made available as revocation grounds "
@@ -744,7 +744,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "on a water surface and laminated onto a separate microporous film, "
       + "so that the two layers could be studied separately; microporous "
       + "supports of engineering plastics, polysulfone above all, followed "
-      + "in 1966; and in 1970 the polyethylenimine-based NS-100, optimised "
+      + "in 1966; and in 1970 the polyethylenimine-based NS-100, optimized "
       + "to over 99 % {@rejection|salt rejection} in seawater tests (Cadotte, 1985).  "
       + "Interfacial polyamides made on polysulfone in the late 1960s all "
       + "appeared highly defective and were abandoned as 'inherently "
@@ -822,7 +822,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "performance -- as well as its use and its preparation (US "
       + "4,277,344, claims 1, 6, 9 and 10).  A claim drawn on the reactants "
       + "reaches anyone who makes that layer by any route, and a membrane on "
-      + "the market can be bought and analysed (see ‘Criteria for choosing between patent and secret’).  FilmTec sued "
+      + "the market can be bought and analyzed (see ‘Criteria for choosing between patent and secret’).  FilmTec sued "
       + "Allied-Signal and UOP in April 1988 and Hydranautics in May 1990 "
       + "(67 F.3d at 934); the district court found Allied's TFCL membrane "
       + "a literal infringement of claims 6 and 7 (939 F.2d at 1570), and "
@@ -833,7 +833,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "The first appeal, 1991.  The district court had enjoined Allied "
       + "from making, using or selling TFCL under claim 7, holding that the "
       + "Government could have no more than an equitable title, which an "
-      + "infringer could not raise as a defence (939 F.2d at 1569-70).  The "
+      + "infringer could not raise as a defense (939 F.2d at 1569-70).  The "
       + "Federal Circuit vacated the injunction: the contract had granted "
       + "MRI's rights in future inventions to the Government, and if "
       + "Cadotte's employment obliged him to assign to MRI and the invention "
@@ -981,11 +981,11 @@ export interface DecisionQuestion { id: string; q: string; secretIf: string; pat
 export const DECISION_QUESTIONS: readonly DecisionQuestion[] = [
   { id: "reverse", q: "Can it be reverse-engineered from what the firm sells?",
     secretIf: "No: nothing the firm sells reveals it",
-    patentIf: "Yes: the first customer can analyse it, and a marketed "
+    patentIf: "Yes: the first customer can analyze it, and a marketed "
       + "product is prior art" },
   { id: "detect", q: "Can infringement be detected?",
     secretIf: "No: it runs inside a plant the owner cannot see",
-    patentIf: "Yes: the product can be bought and analysed" },
+    patentIf: "Yes: the product can be bought and analyzed" },
   { id: "life", q: "How long is the useful life against the 20-year term?",
     secretIf: "Short, or far longer than the term",
     patentIf: "Comparable to the term" },
@@ -1013,7 +1013,7 @@ export const CONTRAST: readonly {
   { id: "molecule", name: "New molecule sold by the firm",
     lands: "patent",
     answers: {
-      reverse: "Yes -- any customer can analyse it",
+      reverse: "Yes -- any customer can analyze it",
       detect: "Yes -- the product is on the market",
       life: "Often comparable to the term",
       cost: "Filing in the markets where it is sold",
@@ -1115,7 +1115,7 @@ export const EXERCISE: readonly ExerciseInvention[] = [
       + "Standard analysis identifies its structure in a day.",
     outcomes: {
       patent: {
-        rival: "Rivalis reads the application, files on close analogues to "
+        rival: "Rivalis reads the application, files on close analogs to "
           + "fence Fictitia in, and considers an opposition within nine months of "
           + "grant (EPC Art. 99).",
         result: "The claims cover the molecule and any copy on the market can be seen.  The fence is the risk: the answer is to claim the family broadly enough, support it with examples (Art. 83), and use the priority year and a divisional against Rivalis's filings.",
@@ -1144,13 +1144,13 @@ export const EXERCISE: readonly ExerciseInvention[] = [
       patent: {
         rival: "Rivalis reads the application and designs a different "
           + "measurement.",
-        result: "Fictitia holds a right worth little as a licence, paid for in every country, and has published the method.  Defensible "
+        result: "Fictitia holds a right worth little as a license, paid for in every country, and has published the method.  Defensible "
           + "only if the method itself is a product Fictitia can sell.",
       },
       secret: {
         rival: "Rivalis develops a similar method independently and files "
           + "a patent on it.",
-        result: "Its patent may now cover the method Fictitia's plant relies on.  The defence is a prior-user right, national and only with "
+        result: "Its patent may now cover the method Fictitia's plant relies on.  The defense is a prior-user right, national and only with "
           + "dated proof of use (CPI Art. 105) -- or an opposition with "
           + "prior art, if any was ever public.",
       },
@@ -1247,7 +1247,7 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
       + "theoretical possibility of access is enough -- no one has to have "
       + "read it.  The publication creates no right for its author; it "
       + "destroys novelty for all, and the EPC disregards an earlier "
-      + "disclosure only for an evident abuse or a recognised exhibition "
+      + "disclosure only for an evident abuse or a recognized exhibition "
       + "(Art. 55).",
   },
   {
@@ -1293,17 +1293,17 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
       + "the improvement.  What is the position?",
     options: [
       "B is free to sell its turbine, because it added a feature",
-      "The two patents block each other; a cross-licence, or failing it a "
-        + "compulsory licence for the dependent patent, is the way out",
+      "The two patents block each other; a cross-license, or failing it a "
+        + "compulsory license for the dependent patent, is the way out",
       "A's patent is void, because the original turbine did not work",
     ],
     correct: 1,
     feedback: "B's turbine still has every feature of A's claim, and a "
       + "'comprising' claim does not exclude extra features, so B needs A's "
-      + "licence; A needs B's to use the cooling.  If blade cooling is "
+      + "license; A needs B's to use the cooling.  If blade cooling is "
       + "common general knowledge, A's patent is probably sufficient and "
       + "survives.  TRIPS Art. 31(l) and CPI Art. 108(1)(b) and 110 provide "
-      + "the compulsory licence for dependence.",
+      + "the compulsory license for dependence.",
   },
   {
     id: "prior-use", steps: [8],
@@ -1449,7 +1449,7 @@ export const IP_SOURCES: readonly IpSource[] = [
   { short: "EPO Guidelines", cite: "Guidelines for Examination in the "
       + "European Patent Office, 2025",
     read: "E-VI 3 (third-party observations, anonymous); F-III 1, 3, 4 "
-      + "(sufficiency, research programme, burden); F-IV 4.20 "
+      + "(sufficiency, research program, burden); F-IV 4.20 "
       + "('comprising'), 4.22 (broad claims); G-VII 5.2",
     url: "https://www.epo.org/en/legal/guidelines-epc" },
   { short: "Case Law", cite: "Case Law of the Boards of Appeal of the EPO, "
@@ -1499,7 +1499,7 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "state's law gives), 32 (exclusive competence; national courts keep "
       + "the rest), 33 (divisions, counterclaims, revocation without "
       + "opposition, stay), 34 (territorial scope), 35(1) (mediation and "
-      + "arbitration centre, Ljubljana and Lisbon), 83 (transitional period, "
+      + "arbitration center, Ljubljana and Lisbon), 83 (transitional period, "
       + "opt-out and its withdrawal)",
     url: "https://www.unifiedpatentcourt.org/sites/default/files/upc-agreement.pdf",
     note: "Read 2026-11-09 in the Official Journal text as the court "
@@ -1592,13 +1592,13 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "Walsh, Protecting Their Intellectual Assets: Appropriability "
       + "Conditions and Why U.S. Manufacturing Firms Patent (or Not), NBER "
       + "Working Paper 7552, 2000",
-    read: "Abstract: secrecy and lead time most emphasised, patents least; "
+    read: "Abstract: secrecy and lead time most emphasized, patents least; "
       + "blocking substitutes in chemicals; reasons to patent",
     url: "https://www.nber.org/papers/w7552" },
   { short: "Shapiro", cite: "C. Shapiro, Navigating the Patent Thicket: "
       + "Cross Licenses, Patent Pools, and Standard Setting, Innovation "
       + "Policy and the Economy 1 (2001)",
-    read: "Abstract: thickets, cross-licences, pools, complements and "
+    read: "Abstract: thickets, cross-licenses, pools, complements and "
       + "substitutes",
     url: "https://www.nber.org/books-and-chapters/innovation-policy-and-economy-volume-1/navigating-patent-thicket-cross-licenses-patent-pools-and-standard-setting" },
   { short: "WIPO", cite: "WIPO, PATENTSCOPE glossary and the utility "
@@ -1660,7 +1660,7 @@ export const IP_SOURCES: readonly IpSource[] = [
     read: "Reference 19: British application 347,206, filed 16 January 1930",
     url: "https://www.aerosociety.com/media/12516/paper-2019-01-starr-whittle-thesis.pdf" },
   { short: "Science Museum Group", cite: "Science Museum Group collection, "
-      + "Gloster-Whittle E28/39 jet aeroplane",
+      + "Gloster-Whittle E28/39 jet airplane",
     read: "First official flight on 15 May 1941",
     url: "https://collection.sciencemuseumgroup.org.uk/objects/co29600/gloster-whittle-e28-39-jet-aeroplane-built-1941" },
   { short: "NACA RM E50I04", cite: "H. H. Ellerbrock, F. S. Stepka, "
@@ -1721,7 +1721,7 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "assignment entries were read in Google Patents' legal-events table, "
       + "not in the USPTO's assignment database, which refused the "
       + "connection; the same table shows a later entry, a declaration by "
-      + "Cadotte in favour of FilmTec recorded 4 October 1993 (reel/frame "
+      + "Cadotte in favor of FilmTec recorded 4 October 1993 (reel/frame "
       + "006728/0868), whose content was not read" },
   { short: "EP 0 015 149", cite: "FilmTec Corporation (inventor J. E. "
       + "Cadotte), European patent application EP 0 015 149 A1, filed 21 "

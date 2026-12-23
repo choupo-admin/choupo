@@ -89,7 +89,7 @@ export function buildChartExample(rec: ChartDecisionRecord): ChartExample {
   const larger = roomierDay(rec);
   const [A, B] = rows;
   const sentences: string[] = [
-    `Sensible heating adds no vapour: each stream keeps its humidity ratio, ${g3(A.heated.Y)} kg/kg dry air for `
+    `Sensible heating adds no vapor: each stream keeps its humidity ratio, ${g3(A.heated.Y)} kg/kg dry air for `
       + `${A.id} and ${g3(B.heated.Y)} for ${B.id}, while its relative humidity falls from ${g3(A.intake.RH_pct)} % to `
       + `${g3(A.heated.RH_pct)} % for ${A.id} and from ${g3(B.intake.RH_pct)} % to ${g3(B.heated.RH_pct)} % for ${B.id}.`,
   ];

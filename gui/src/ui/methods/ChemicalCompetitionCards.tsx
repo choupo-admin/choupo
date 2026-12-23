@@ -320,7 +320,7 @@ export function Step11({ ctx }: { ctx: CardsCtx }): JSX.Element {
 // ---- step 12: licensing --------------------------------------------------------------------------------------------------
 export function Step12(): JSX.Element {
   return (
-    <Frame id="step12" title="A licence as a row of another case">
+    <Frame id="step12" title="A license as a row of another case">
       <OriginMark of="engine" run={{ mode: "recorded", case: `tutorials/${ROYALTY.case}`, commit: "stored results of the case" }} note="the royalty rows of the plant case economics04" />
       {pageMark("the royalty per year inside the window and its ratio to the cost of manufacture")}
       <Box style={SCROLL}>
@@ -377,7 +377,7 @@ export function questions(demand: number): Question[] {
     { id: "q4", q: "How much of the cost is feedstock?", step: 8, answer: `${sig(100 * c.run.C_RM / (sh.variable + sh.fixed), 3)} % of the yearly cost of the break-even appraisal is the raw-material bill of producer ${BASE_ID}` },
     { id: "q5", q: "Who carries the volume risk?", step: 10, answer: "the seller's exposure is the band of the operating-rate family; a take-or-pay clause on the feed moves it to the ammonia plant" },
     { id: "q6", q: "Who carries the price risk?", step: 10, answer: "a fixed price leaves the seller with the hydrogen cost; a formula that passes the hydrogen cost through leaves the allocation of the estimate" },
-    { id: "q7", q: "What does a licence cost?", step: 12, answer: `${mEur(royaltyPerYear())} M EUR per year inside the window on the plant case of the royalty row, for ${ROYALTY.rows.royalty_years} years` },
+    { id: "q7", q: "What does a license cost?", step: 12, answer: `${mEur(royaltyPerYear())} M EUR per year inside the window on the plant case of the royalty row, for ${ROYALTY.rows.royalty_years} years` },
     { id: "q8", q: "What is the plant worth at the bottom of the cycle?", step: 6, answer: `${mEur(goldenRow("sens_price_ProductNH3_NPV_low"))} M EUR if the lowest monthly price held for the plant's life` },
     { id: "q9", q: "Which market does a plant serve?", step: 11, answer: t.importer === null ? "its own region at the default knobs" : `${REGION_NAME[t.importer]} imports at the default knobs, ${t.setBy === "local" ? "and its price is set by its own marginal producer" : "and its price is set by the import parity"}` },
     { id: "q10", q: "What must an entrant charge?", step: 13, answer: `its full cost, ${eur(c.full)} EUR/kg at the scale of producer ${BASE_ID}, ${eur(c.full - c.cash)} EUR/kg above an incumbent's running price` },
@@ -420,7 +420,7 @@ export function Problems(): JSX.Element {
     { id: "p3", statement: `At a duty of five per cent, at what freight does producer A, in region 1, deliver ammonia into region 2 at the cash cost of producer E?`,
       solution: <>The delivered cost is (cash cost + freight) x (1 + duty); set equal to the cash cost of producer E, {eur(s.e.cash)} EUR/kg, the freight is {sig(s.tau, 4)} EUR per tonne (page, {eur(s.a.cash)} EUR/kg at the gate).  Above it producer A cannot undercut E in region 2.</> },
     { id: "p4", statement: "At a hydrogen cost of 3.9 EUR/kg, what share of the hydrogen cost must a formula price pass through to hold the net present value at its value at 1.7 EUR/kg, and what does the answer say?",
-      solution: <>The net present value is linear in the product price, so the share is read from two recorded runs: {sig(s.hold, 4)} (page).  A share of one covers the hydrogen alone; the excess over one is the estimate's allocation of general expenses on the raw-material bill, an artefact of the costing method and not a cost a seller carries.</> },
+      solution: <>The net present value is linear in the product price, so the share is read from two recorded runs: {sig(s.hold, 4)} (page).  A share of one covers the hydrogen alone; the excess over one is the estimate's allocation of general expenses on the raw-material bill, an artifact of the costing method and not a cost a seller carries.</> },
   ];
   return (
     <Frame id="problems" title="Open problems, with worked solutions">

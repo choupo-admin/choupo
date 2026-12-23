@@ -69,7 +69,7 @@ export function GmpLegend({ building }: { building: GmpBuilding }) {
     <Box mb={6}>
       <Text size="xs" c="dimmed">
         Declared in <code>system/layoutDict</code>, <code>building {"{}"}</code>.  A room is
-        tinted by its grade and labelled with its pressure to outside; an airlock has a
+        tinted by its grade and labeled with its pressure to outside; an airlock has a
         dashed outline and names its role and regime; a room the engine named in a finding
         is outlined in orange with ⚠.  Cascade step declared: {building.minimumStep} Pa
         ({building.stepSource}).

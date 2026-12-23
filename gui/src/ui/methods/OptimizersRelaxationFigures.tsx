@@ -98,7 +98,7 @@ export function PollBlocksFigure(): JSX.Element {
         </g>
       ))}
       <rect x={cx - 6} y={cy - 6} width={12} height={12} fill={WARN} stroke={TEXT} />
-      <T x={cx + 12} y={cy + 18}>centre</T>
+      <T x={cx + 12} y={cy + 18}>center</T>
       <T x={10} y={250}>numbers = list order; filled = the first to improve</T>
 
       <T x={310} y={16} bold>Blocks of 2 on 2 processes</T>
@@ -135,13 +135,13 @@ export function PollBlocksFigure(): JSX.Element {
 export function SearchFigure(): JSX.Element {
   const gx = (i: number): number => 20 + 22 * i;
   return (
-    <Svg w={600} h={270} label="the search step: a speculative point beyond the last success, and the minimiser of a quadratic model fitted to simulated points">
+    <Svg w={600} h={270} label="the search step: a speculative point beyond the last success, and the minimizer of a quadratic model fitted to simulated points">
       <T x={10} y={16} bold>Speculative: the same step again</T>
       {Array.from({ length: 11 }, (_, i) => Array.from({ length: 8 }, (_, j) => (
         <circle key={`${i}-${j}`} cx={gx(i)} cy={40 + 24 * j} r={1.3} fill={INK} opacity={0.5} />
       )))}
       <circle cx={gx(1)} cy={196} r={6} fill={BODY} stroke={TEXT} />
-      <T x={gx(1)} y={216} anchor="middle">old centre</T>
+      <T x={gx(1)} y={216} anchor="middle">old center</T>
       <circle cx={gx(4)} cy={148} r={6} fill={ACCENT} stroke={TEXT} />
       <T x={gx(4) + 4} y={170}>last success</T>
       <polygon points={`${gx(7)},${100 - 8} ${gx(7) + 8},100 ${gx(7)},${100 + 8} ${gx(7) - 8},100`} fill={WARN} stroke={TEXT} />
@@ -322,7 +322,7 @@ export function SearchCard(): JSX.Element {
             Read honestly: the quadratic search used fewer simulations at every seed (88 to 108 against 127 to 174), and the price is where it stops.  At seed 3 it ends 0.18 % above
             optim06's enumerated optimum, the worst answer of the twelve.  The poll-size tolerance, not the model, decides where a run stops, so a shorter run is a coarser one.
             On the two analytic problems of the engine's self-check the same search needed more simulations than none (728 against 580, 239 against 145).  Four seeds of one problem are not a rule.
-            The one-variable model of the worked example has curvature {q.h.toFixed(1)}, positive, so its minimiser is a minimum.
+            The one-variable model of the worked example has curvature {q.h.toFixed(1)}, positive, so its minimizer is a minimum.
           </Text>
         </Box>
         <Cites ids={["optim12", "searchWord", "searchLine", "searchSummary"]} />
@@ -383,7 +383,7 @@ export function RelaxationCard(): JSX.Element {
         </Box>
         <Box data-orf-engine-run="optim13">
           <Text size="sm" fw={700}>optim13: the feed tray of Biegler, Grossmann and Westerberg, Table 17.4</Text>
-          <OriginMark of="engine" run={run(OPTIM13_CASE, b.busy)} note="optim13_column_relaxation_biegler, run in the page; a comparison with the book, whose pressures and vapour pressures differ from the case's" />
+          <OriginMark of="engine" run={run(OPTIM13_CASE, b.busy)} note="optim13_column_relaxation_biegler, run in the page; a comparison with the book, whose pressures and vapor pressures differ from the case's" />
           {b.err && <Text size="xs" c="red">{b.err}</Text>}
           {b.busy && Lb.neighbours.length === 0 && <Text size="xs" c="dimmed">the engine is running</Text>}
           {Lb.neighbours.length > 0 && <NeighbourTable L={Lb} />}
@@ -421,7 +421,7 @@ export function Mt1Card(): JSX.Element {
           <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{MT1_LOG.tightLine}</Text>
           <Text size="sm" mt={4}>
             The relaxed answer: objective {MT1_LOG.relaxed.objective.toFixed(3)}, {MT1_LOG.relaxed.nActive} active stages, largest fractional share {MT1_LOG.relaxed.fractional} (the run marks it FRACTIONAL), {MT1_LOG.relaxed.solves} column solves.
-            The neighbourhood ran {MT1_LOG.best.neighbourhoodSolves} more; its best column has {MT1_LOG.best.stages} stages and objective {MT1_LOG.best.objective.toFixed(3)}, so it lies above the relaxed value by {MT1_LOG.best.gap.toFixed(3)} and the replay equals its table row.
+            The neighborhood ran {MT1_LOG.best.neighbourhoodSolves} more; its best column has {MT1_LOG.best.stages} stages and objective {MT1_LOG.best.objective.toFixed(3)}, so it lies above the relaxed value by {MT1_LOG.best.gap.toFixed(3)} and the replay equals its table row.
           </Text>
         </Box>
         <Text size="sm">

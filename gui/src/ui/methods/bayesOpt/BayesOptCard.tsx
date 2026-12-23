@@ -182,7 +182,7 @@ export function BayesWorkbench(): JSX.Element {
           </Box>
           <Group gap="xs">
             <Button size="xs" onClick={step} disabled={!model.ok}>
-              Next point (maximise EI)
+              Next point (maximize EI)
             </Button>
             <Button size="xs" variant="default"
               onClick={() => { setData(init(setting)); setLast(null); }}>
@@ -205,8 +205,8 @@ export function BayesWorkbench(): JSX.Element {
         <Box style={{ width: "100%", overflowX: "auto" }}>
           <svg viewBox={`0 0 ${VW} ${H1 + H2}`} width="100%"
             style={{ display: "block", minWidth: 300 }} role="img"
-            aria-label={"Top: the true function (grey, hidden from the "
-              + "optimiser), the Gaussian-process mean and its 95 percent "
+            aria-label={"Top: the true function (gray, hidden from the "
+              + "optimizer), the Gaussian-process mean and its 95 percent "
               + "band, the evaluated points and the next point.  Bottom: "
               + "the expected improvement."}>
             {/* top panel */}
@@ -250,15 +250,15 @@ export function BayesWorkbench(): JSX.Element {
         </Box>
 
         <Group gap="md" wrap="wrap" mt={4}>
-          <Legend color={TRUTH} dashed text="true f (hidden from the optimiser)" />
+          <Legend color={TRUTH} dashed text="true f (hidden from the optimizer)" />
           <Legend color={MEAN} text="GP mean, with 95 % band" />
           <Legend color={POINT} dot text="calls of f made" />
           <Legend color={GRAD} tri text="gradient sketch, same budget" />
-          <Legend color={NEXT} dashed text="next point (EI maximiser)" />
+          <Legend color={NEXT} dashed text="next point (EI maximizer)" />
         </Group>
 
         <Group gap="md" align="stretch" wrap="wrap" mt="sm">
-          <Counter title="Bayesian optimisation" calls={nBo} best={boBest}
+          <Counter title="Bayesian optimization" calls={nBo} best={boBest}
             sub={`${setting.initial.length} initial + ${nBo - setting.initial.length} chosen by EI`}
             wall={nBo * costS} />
           <Counter title="Gradient method (sketch)" calls={nGrad} best={gradBest}
@@ -280,7 +280,7 @@ export function BayesWorkbench(): JSX.Element {
 
         {last && (
           <PanelNote>
-            Last step: the EI maximiser chose x = {last.x.toFixed(3)}
+            Last step: the EI maximizer chose x = {last.x.toFixed(3)}
             {last.exploration ? " (expected improvement was zero everywhere, so the most uncertain point was taken instead)." : "."}
           </PanelNote>
         )}
@@ -292,7 +292,7 @@ export function BayesWorkbench(): JSX.Element {
           </PanelNote>
         )}
         <PanelNote>
-          Bayesian optimisation returns a point and a value only, never
+          Bayesian optimization returns a point and a value only, never
           multipliers or a shadow price.  The gradient method is a one-variable
           sketch of this chapter, not the engine&apos;s <code>sqp</code>.
         </PanelNote>

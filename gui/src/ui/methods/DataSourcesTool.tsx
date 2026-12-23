@@ -68,7 +68,7 @@ const PENDING = "The example is evaluated when the engine run has finished.";
 
 const CLASS_WORD: Record<LicenceClass, string> = {
   "public-domain": "public domain",
-  open: "open licence",
+  open: "open license",
   aggregator: "aggregator, no grant",
   noncommercial: "NonCommercial",
   "no-grant": "no grant",
@@ -124,7 +124,7 @@ function SourceMap(): JSX.Element {
     <Box>
       <Title order={6}>The map of free sources</Title>
       <OriginMark of="reference"
-        note="each licence as the source's own page states it, on the date shown" />
+        note="each license as the source's own page states it, on the date shown" />
       <Stack gap="xs" mt={6}>
         {SOURCES.map((s) => (
           <Box key={s.id} px="sm" py={8} data-source={s.id} style={CARD}>
@@ -135,7 +135,7 @@ function SourceMap(): JSX.Element {
             <Text size="xs" mt={4}><b>Holds:</b> {s.holds}</Text>
             <Text size="xs"><b>Access:</b> {s.access}</Text>
             <Text size="xs"><b>Citation:</b> {s.cite}</Text>
-            <Text size="xs"><b>Licence:</b> {s.licence}</Text>
+            <Text size="xs"><b>License:</b> {s.licence}</Text>
             <Text size="xs"><b>Treatment under Choupo's policy:</b> {s.allows}</Text>
             <Text size="xs" c="dimmed">Read {s.date}: {s.read}.</Text>
             <Anchor href={s.url} target="_blank" rel="noopener noreferrer"
@@ -339,9 +339,9 @@ export function DataSourcesTool(): JSX.Element {
 
   // ---- Example 1: the treatment of six data -------------------------------------
   const example1 = (
-    <Example n={1} title="Treatment of six data of a design project by licence class">
+    <Example n={1} title="Treatment of six data of a design project by license class">
       <OriginMark of="reference"
-        note="the treatments follow from the licences read on the dates shown; the six data are constructed on the real sources" />
+        note="the treatments follow from the licenses read on the dates shown; the six data are constructed on the real sources" />
       <PanTable>
         <Table.Thead>
           <Table.Tr>
@@ -411,7 +411,7 @@ export function DataSourcesTool(): JSX.Element {
           <Text size="sm" data-example-band="">
             The held-out rows are {reading.held.map((r) => r.row).join(", ")}, with a mean temperature of
             {" "}{fx(reading.meanT, 2)} K and a largest stated uncertainty of {fx(reading.maxU, 2)} K.  The case
-            gives the errors of the catalogue's vapour-pressure models at the pure endpoints as
+            gives the errors of the catalogue's vapor-pressure models at the pure endpoints as
             {" "}{fx(reading.endpoints.water, 3)} K for water and {fx(reading.endpoints.ethanol, 3)} K for ethanol.
             Then Δ<sub>max</sub> = {fx(reading.maxU, 2)} + {fx(reading.endpoints.water, 3)} + {fx(reading.endpoints.ethanol, 3)} = {fx(dmax, 3)} K,
             b<sub>raw</sub> = 100 × {fx(dmax, 3)} / {fx(reading.meanT, 2)} = {fx(raw, 4)} %, and b = {fx(up, 3)} % after rounding up.{" "}
@@ -555,7 +555,7 @@ export function DataSourcesTool(): JSX.Element {
 
   const doc: LessonDoc = {
     form: "handbook",
-    title: "Sources of property data: selection, licence and provenance",
+    title: "Sources of property data: selection, license and provenance",
     question: DS_OPENING,
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">

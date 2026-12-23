@@ -471,7 +471,7 @@ export function ApproachToEquilibriumTool(): JSX.Element {
           {busy && (
             <Group gap="sm" wrap="nowrap" align="center" mb={6}>
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">two Gibbs minimisations in progress</Text>
+              <Text size="xs" c="dimmed">two Gibbs minimizations in progress</Text>
             </Group>
           )}
           {chart}

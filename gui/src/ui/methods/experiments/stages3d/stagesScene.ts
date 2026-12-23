@@ -127,7 +127,7 @@ export function stageCard(run: RunRow, k: number): CardRow[] {
     { label: "shaft work, isentropic", value: `${fmt(Math.abs(st.W_shaft_kW))} kW ${st.W_shaft_kW < 0 ? "out" : "in"}, ${fmt(Math.abs(st.W_isen_kW))} kW`, origin: "engine" },
     { label: "entropy made", value: `${fmt(st.S_gen_W_per_K / 1000, 3)} kW/K (${secondLawWords(st.second_law)})`, origin: "engine" },
   ];
-  if (out) rows.push({ label: "outlet vapour fraction, h", value: `${fmt(out.vf)}, ${fmt(out.h_kJ_per_kg)} kJ/kg`, origin: "engine" });
+  if (out) rows.push({ label: "outlet vapor fraction, h", value: `${fmt(out.vf)}, ${fmt(out.h_kJ_per_kg)} kJ/kg`, origin: "engine" });
   const c = run.coolers.find((x) => x.cooler === k);
   if (c) rows.push({ label: "cooler after it", value: `${fmt(c.Q_kW)} kW`, origin: "engine" });
   return rows;

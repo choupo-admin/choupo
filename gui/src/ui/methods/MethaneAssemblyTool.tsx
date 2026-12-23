@@ -174,7 +174,7 @@ function SensitivityExample({ n }: { n: number }): JSX.Element {
         <>
           <Text size="sm">
             Base ignition delay {tau !== null ? `${fmt(tau * 1e6, 3)} µs` : "—"} (the log line of the run).  The
-            eight reactions of largest |S| among all those of the case; the bar is the size and the colour the
+            eight reactions of largest |S| among all those of the case; the bar is the size and the color the
             sign (blue: a faster reaction brings the ignition forward).
           </Text>
           <Wide>

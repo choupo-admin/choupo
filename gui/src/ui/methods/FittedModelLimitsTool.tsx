@@ -173,7 +173,7 @@ export function FittedModelLimitsTool(): JSX.Element {
   const figure = (
     <Box data-fitted-limits-figure="">
       <OriginMark of={["engine", "reference"]} run={shipEngine}
-        note={`points of the shipped set: ${ship.case}; grey line: stored liquid-liquid scan of a copy of ${scan.case} with NRTL on the three catalogue pairs (engine commit ${ENGINE.engineCommit}); measured layers: ${ship.measuredFrom}`} />
+        note={`points of the shipped set: ${ship.case}; gray line: stored liquid-liquid scan of a copy of ${scan.case} with NRTL on the three catalogue pairs (engine commit ${ENGINE.engineCommit}); measured layers: ${ship.measuredFrom}`} />
       <Box mt={6}>
         <XYPlot ariaLabel="Partition of ethanol between the benzene-rich and the water-rich liquid against the mole fraction of ethanol in the water-rich liquid"
           xLabel="mole fraction of ethanol in the water-rich liquid"

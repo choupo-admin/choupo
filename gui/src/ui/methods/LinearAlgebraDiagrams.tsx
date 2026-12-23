@@ -232,7 +232,7 @@ export function BandDiagram(): JSX.Element {
       })}
     </g>);
   return (
-    <Diagram id="band" w={440} h={200} caption="Every unknown against every unknown (left) against each tray talking only to its neighbours (right): 144 entries against 90 here, and the gap widens with every added tray.">
+    <Diagram id="band" w={440} h={200} caption="Every unknown against every unknown (left) against each tray talking only to its neighbors (right): 144 entries against 90 here, and the gap widens with every added tray.">
       {grid(10, false, "dense: n squared entries")}
       {grid(230, true, "block-tridiagonal")}
     </Diagram>);
@@ -393,7 +393,7 @@ export function FanDiagram(): JSX.Element {
   const rows: [string, number, number][] = [["2 unknowns", 2, 3], ["3 unknowns", 3, 1], ["6 unknowns", 6, 1.2]];
   return (
     <Diagram id="fan" w={460} h={290}
-      caption="Along each principal axis the surface is a parabola whose curvature is the eigenvalue. Green opens up, red down, grey is flat. All green: a bowl in any number of variables.">
+      caption="Along each principal axis the surface is a parabola whose curvature is the eigenvalue. Green opens up, red down, gray is flat. All green: a bowl in any number of variables.">
       {rows.map(([lab, n, c], r) => (
         <g key={lab}>
           <text x={8} y={22 + r * 92} fontWeight={700}>{lab}</text>
@@ -408,7 +408,7 @@ export function VocabularyDiagram(): JSX.Element {
     ["positive definite", [[2, 0.5], [0.5, 1]]], ["semi-definite", [[1, 1], [1, 1]]], ["indefinite", [[1, 2], [2, 1]]]];
   return (
     <Diagram id="vocabulary" w={520} h={210}
-      caption="x'Ax is a quadratic form. Walk round every direction: positive all the way round (definite), zero along one direction, drawn grey (semi-definite), or the sign changes with the direction (indefinite).">
+      caption="x'Ax is a quadratic form. Walk round every direction: positive all the way round (definite), zero along one direction, drawn gray (semi-definite), or the sign changes with the direction (indefinite).">
       {cases.map(([name, A], k) => {
         const cx = 90 + k * 170, cy = 90, r = 56;
         return (

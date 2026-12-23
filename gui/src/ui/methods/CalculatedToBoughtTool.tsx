@@ -146,7 +146,7 @@ function AreaBars({ calc, req, bought }: { calc: number; req: number; bought: nu
   ];
   return (
     <svg viewBox={`0 0 ${W} 130`} style={{ display: "block", width: "100%", maxWidth: 560 }}
-      role="img" aria-label={`Three areas: calculated ${fx(calc, 1)} square metres, required with the margin ${fx(req, 1)}, bought ${fx(bought, 1)}.`}>
+      role="img" aria-label={`Three areas: calculated ${fx(calc, 1)} square meters, required with the margin ${fx(req, 1)}, bought ${fx(bought, 1)}.`}>
       {rows.map((r) => (
         <g key={r.label}>
           <text x={x0 - 6} y={r.y + 18} textAnchor="end" fontSize={11} fill="var(--mantine-color-text)">{r.label}</text>

@@ -141,7 +141,7 @@
     },
     {
       "id": "economiser",
-      "name": "Economiser",
+      "name": "Economizer",
       "terms": [
         "economiser",
         "economizer"
@@ -412,10 +412,10 @@
     },
     {
       "id": "vapour-compression-cycle",
-      "name": "Vapour-compression cycle",
+      "name": "Vapor-compression cycle",
       "terms": [
-        "vapour-compression cycle",
-        "vapour compression cycle",
+        "vapor-compression cycle",
+        "vapor compression cycle",
         "refrigeration cycle"
       ],
       "not": [],
@@ -615,8 +615,8 @@
       "not": [],
       "tool": "heat-pump-cycle",
       "toolLabel": "How a heat pump works",
-      "key": "size-heat-per-cubic-metre-of-suction-vapour",
-      "title": "Size: heat per cubic metre of suction vapour",
+      "key": "size-heat-per-cubic-meter-of-suction-vapor",
+      "title": "Size: heat per cubic meter of suction vapor",
       "linkedFrom": []
     },
     {
@@ -1061,8 +1061,8 @@
       "not": [],
       "tool": "property-origins",
       "toolLabel": "Origin of property data (measurement, correlation, Joback)",
-      "key": "correlated-values-vapour-pressure-and-the-acentric-factor",
-      "title": "Correlated values: vapour pressure and the acentric factor",
+      "key": "correlated-values-vapor-pressure-and-the-acentric-factor",
+      "title": "Correlated values: vapor pressure and the acentric factor",
       "linkedFrom": [
         {
           "tool": "open-molecular-tools",
@@ -1153,7 +1153,7 @@
       ],
       "not": [],
       "tool": "mixture-equilibrium",
-      "toolLabel": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "toolLabel": "A liquid mixture and its vapor: fugacity, activity and the models",
       "key": "two-ways-to-write-the-fugacity-of-the-liquid",
       "title": "Two ways to write the fugacity of the liquid",
       "linkedFrom": [
@@ -1192,7 +1192,7 @@
       ],
       "not": [],
       "tool": "mixture-equilibrium",
-      "toolLabel": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "toolLabel": "A liquid mixture and its vapor: fugacity, activity and the models",
       "key": "low-pressure-modified-raoult-s-law-and-raoult-s-law",
       "title": "Low pressure: modified Raoult's law and Raoult's law",
       "linkedFrom": [
@@ -1246,7 +1246,7 @@
       ],
       "not": [],
       "tool": "mixture-equilibrium",
-      "toolLabel": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "toolLabel": "A liquid mixture and its vapor: fugacity, activity and the models",
       "key": "the-activity-coefficient-and-the-excess-gibbs-energy",
       "title": "The activity coefficient and the excess Gibbs energy",
       "linkedFrom": [
@@ -1346,7 +1346,7 @@
       ],
       "not": [],
       "tool": "mixture-equilibrium",
-      "toolLabel": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "toolLabel": "A liquid mixture and its vapor: fugacity, activity and the models",
       "key": "deviations-azeotropes-and-two-liquids",
       "title": "Deviations, azeotropes and two liquids",
       "linkedFrom": [
@@ -2833,13 +2833,13 @@
       "name": "Trouton's rule",
       "terms": [
         "Trouton's rule",
-        "entropy of vaporisation"
+        "entropy of vaporization"
       ],
       "not": [],
       "tool": "orders-of-magnitude",
       "toolLabel": "Orders of magnitude",
-      "key": "latent-heat-boiling-point-and-vapour-pressure",
-      "title": "Latent heat, boiling point and vapour pressure",
+      "key": "latent-heat-boiling-point-and-vapor-pressure",
+      "title": "Latent heat, boiling point and vapor pressure",
       "linkedFrom": []
     },
     {
@@ -3341,16 +3341,16 @@
     },
     {
       "id": "vapour-pressure",
-      "name": "Vapour pressure",
+      "name": "Vapor pressure",
       "terms": [
-        "vapour pressure",
+        "vapor pressure",
         "vapor pressure"
       ],
       "not": [],
       "tool": "pure-fluid-states",
       "toolLabel": "States of a pure fluid",
-      "key": "the-saturation-line-vapour-pressure-against-temperature",
-      "title": "The saturation line: vapour pressure against temperature",
+      "key": "the-saturation-line-vapor-pressure-against-temperature",
+      "title": "The saturation line: vapor pressure against temperature",
       "linkedFrom": [
         {
           "tool": "heat-pump-cycle",
@@ -3507,7 +3507,7 @@
         "saturation pressure",
         "saturation temperature",
         "saturated liquid",
-        "saturated vapour",
+        "saturated vapor",
         "saturated vapor",
         "saturated steam"
       ],
@@ -3517,8 +3517,8 @@
       ],
       "tool": "pure-fluid-states",
       "toolLabel": "States of a pure fluid",
-      "key": "the-saturation-line-vapour-pressure-against-temperature",
-      "title": "The saturation line: vapour pressure against temperature",
+      "key": "the-saturation-line-vapor-pressure-against-temperature",
+      "title": "The saturation line: vapor pressure against temperature",
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
@@ -3679,8 +3679,8 @@
       "not": [],
       "tool": "pure-fluid-states",
       "toolLabel": "States of a pure fluid",
-      "key": "the-saturation-line-vapour-pressure-against-temperature",
-      "title": "The saturation line: vapour pressure against temperature",
+      "key": "the-saturation-line-vapor-pressure-against-temperature",
+      "title": "The saturation line: vapor pressure against temperature",
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
@@ -3724,8 +3724,8 @@
       ],
       "tool": "pure-fluid-states",
       "toolLabel": "States of a pure fluid",
-      "key": "the-saturation-line-vapour-pressure-against-temperature",
-      "title": "The saturation line: vapour pressure against temperature",
+      "key": "the-saturation-line-vapor-pressure-against-temperature",
+      "title": "The saturation line: vapor pressure against temperature",
       "linkedFrom": [
         {
           "tool": "heat-pump-cycle",
@@ -3779,9 +3779,9 @@
     },
     {
       "id": "vapour-quality",
-      "name": "Vapour quality",
+      "name": "Vapor quality",
       "terms": [
-        "vapour quality",
+        "vapor quality",
         "vapor quality",
         "steam quality",
         "dryness fraction"
@@ -3881,9 +3881,9 @@
       "name": "Latent heat",
       "terms": [
         "latent heat",
-        "heat of vaporisation",
         "heat of vaporization",
-        "enthalpy of vaporisation",
+        "heat of vaporization",
+        "enthalpy of vaporization",
         "enthalpy of vaporization"
       ],
       "not": [],
@@ -4866,8 +4866,8 @@
       "not": [],
       "tool": "reboiler-condenser-choice",
       "toolLabel": "Reboiler and condenser",
-      "key": "the-condenser-where-the-vapour-condenses-and-how-much-of-it",
-      "title": "The condenser: where the vapour condenses and how much of it",
+      "key": "the-condenser-where-the-vapor-condenses-and-how-much-of-it",
+      "title": "The condenser: where the vapor condenses and how much of it",
       "linkedFrom": [
         {
           "tool": "column-case-study",
@@ -8821,8 +8821,8 @@
       "not": [],
       "tool": "steam-distillation",
       "toolLabel": "Steam distillation",
-      "key": "two-liquids-that-stay-apart-each-keep-their-own-vapour-pressure",
-      "title": "Two liquids that stay apart each keep their own vapour pressure",
+      "key": "two-liquids-that-stay-apart-each-keep-their-own-vapor-pressure",
+      "title": "Two liquids that stay apart each keep their own vapor pressure",
       "linkedFrom": []
     },
     {
@@ -8835,8 +8835,8 @@
       "not": [],
       "tool": "steam-distillation",
       "toolLabel": "Steam distillation",
-      "key": "the-vapour-and-the-steam-it-costs",
-      "title": "The vapour and the steam it costs",
+      "key": "the-vapor-and-the-steam-it-costs",
+      "title": "The vapor and the steam it costs",
       "linkedFrom": []
     },
     {
@@ -9343,9 +9343,9 @@
         "Archimedes' principle"
       ],
       "tool": "fluidised-beds",
-      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
-      "key": "minimum-fluidisation-velocity",
-      "title": "Minimum fluidisation velocity",
+      "toolLabel": "Fluidized beds: minimum fluidization, regimes and bubbles",
+      "key": "minimum-fluidization-velocity",
+      "title": "Minimum fluidization velocity",
       "linkedFrom": [
         {
           "tool": "dimensionless-groups",
@@ -9362,9 +9362,9 @@
       ],
       "not": [],
       "tool": "fluidised-beds",
-      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
-      "key": "minimum-fluidisation-velocity",
-      "title": "Minimum fluidisation velocity",
+      "toolLabel": "Fluidized beds: minimum fluidization, regimes and bubbles",
+      "key": "minimum-fluidization-velocity",
+      "title": "Minimum fluidization velocity",
       "linkedFrom": [
         {
           "tool": "glass-adsorber",
@@ -9389,7 +9389,7 @@
       ],
       "not": [],
       "tool": "fluidised-beds",
-      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "toolLabel": "Fluidized beds: minimum fluidization, regimes and bubbles",
       "key": "terminal-velocity-and-the-regime-boundaries",
       "title": "Terminal velocity and the regime boundaries",
       "linkedFrom": [
@@ -9469,16 +9469,16 @@
     },
     {
       "id": "concentration-polarisation",
-      "name": "Concentration polarisation",
+      "name": "Concentration polarization",
       "terms": [
-        "concentration polarisation",
+        "concentration polarization",
         "concentration polarization"
       ],
       "not": [],
       "tool": "membrane-separation",
       "toolLabel": "The membrane as a separator",
-      "key": "concentration-polarisation-the-wall-is-not-the-bulk",
-      "title": "Concentration polarisation: the wall is not the bulk",
+      "key": "concentration-polarization-the-wall-is-not-the-bulk",
+      "title": "Concentration polarization: the wall is not the bulk",
       "linkedFrom": []
     },
     {
@@ -9797,7 +9797,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "limits/local-meaning-of-a-multiplier",
       "title": "Local meaning of a multiplier",
       "linkedFrom": [
@@ -9836,13 +9836,13 @@
       "name": "Mixed-integer nonlinear program",
       "terms": [
         "mixed-integer nonlinear program",
-        "mixed-integer nonlinear programme",
+        "mixed-integer nonlinear program",
         "mixed-integer program",
         "MINLP"
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "what-a-mixed-integer-nonlinear-program-is",
       "title": "What a mixed-integer nonlinear program is",
       "linkedFrom": [
@@ -9863,7 +9863,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "what-a-mixed-integer-nonlinear-program-is",
       "title": "What a mixed-integer nonlinear program is",
       "linkedFrom": [
@@ -9882,7 +9882,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "a-continuous-stand-in-the-relaxation",
       "title": "A continuous stand-in: the relaxation",
       "linkedFrom": []
@@ -9896,22 +9896,22 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "searching-several-integer-variables",
       "title": "Searching several integer variables",
       "linkedFrom": []
     },
     {
       "id": "integer-neighbourhood",
-      "name": "Integer neighbourhood",
+      "name": "Integer neighborhood",
       "terms": [
-        "integer neighbourhood",
-        "integer neighbourhoods",
-        "neighbourhood of ordinary columns"
+        "integer neighborhood",
+        "integer neighborhoods",
+        "neighborhood of ordinary columns"
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "searching-several-integer-variables",
       "title": "Searching several integer variables",
       "linkedFrom": []
@@ -9926,7 +9926,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "what-the-end-of-a-run-certifies",
       "title": "What the end of a run certifies",
       "linkedFrom": []
@@ -9941,7 +9941,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "what-the-end-of-a-run-certifies",
       "title": "What the end of a run certifies",
       "linkedFrom": [
@@ -9977,7 +9977,7 @@
         "KKT multipliers"
       ],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "the-lagrangian-and-the-four-conditions",
       "title": "The Lagrangian and the four conditions",
       "linkedFrom": [
@@ -10009,7 +10009,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "complementarity-read-on-a-run",
       "title": "Complementarity read on a run",
       "linkedFrom": []
@@ -10023,7 +10023,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "complementarity-read-on-a-run",
       "title": "Complementarity read on a run",
       "linkedFrom": [
@@ -10050,7 +10050,7 @@
       ],
       "not": [],
       "tool": "optimizers",
-      "toolLabel": "Optimisation of a flowsheet",
+      "toolLabel": "Optimization of a flowsheet",
       "key": "stationarity-as-a-vector-sum",
       "title": "Stationarity as a vector sum",
       "linkedFrom": [
@@ -10369,7 +10369,7 @@
     },
     {
       "id": "sensitisation",
-      "name": "Sensitisation",
+      "name": "Sensitization",
       "terms": [
         "sensitisation",
         "sensitised"
@@ -10377,8 +10377,8 @@
       "not": [],
       "tool": "materials",
       "toolLabel": "Materials of construction, seals and gaskets",
-      "key": "sensitisation-the-l-grades-and-loss-of-passivity",
-      "title": "Sensitisation, the L grades and loss of passivity",
+      "key": "sensitization-the-l-grades-and-loss-of-passivity",
+      "title": "Sensitization, the L grades and loss of passivity",
       "linkedFrom": []
     },
     {
@@ -10554,8 +10554,8 @@
       "not": [],
       "tool": "plant-running-cost",
       "toolLabel": "Operating cost, cash flow and break-even of a plant",
-      "key": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
-      "title": "Cost of manufacture: the itemised sum and the three-term form",
+      "key": "cost-of-manufacture-the-itemized-sum-and-the-three-term-form",
+      "title": "Cost of manufacture: the itemized sum and the three-term form",
       "linkedFrom": [
         {
           "tool": "chemical-competition",
@@ -10855,7 +10855,7 @@
       ],
       "not": [],
       "tool": "campaign-plan",
-      "toolLabel": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "toolLabel": "Batch plant organization: lots, campaigns and the Gantt chart",
       "key": "lot-size-and-number-of-lots",
       "title": "Lot size and number of lots",
       "linkedFrom": []
@@ -10868,9 +10868,9 @@
       ],
       "not": [],
       "tool": "campaign-plan",
-      "toolLabel": "Batch plant organisation: lots, campaigns and the Gantt chart",
-      "key": "cycle-time-limiting-cycle-time-and-utilisation",
-      "title": "Cycle time, limiting cycle time and utilisation",
+      "toolLabel": "Batch plant organization: lots, campaigns and the Gantt chart",
+      "key": "cycle-time-limiting-cycle-time-and-utilization",
+      "title": "Cycle time, limiting cycle time and utilization",
       "linkedFrom": []
     },
     {
@@ -10882,7 +10882,7 @@
       ],
       "not": [],
       "tool": "campaign-plan",
-      "toolLabel": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "toolLabel": "Batch plant organization: lots, campaigns and the Gantt chart",
       "key": "campaign-span-changeover-and-occupancy",
       "title": "Campaign span, changeover and occupancy",
       "linkedFrom": []
@@ -12349,11 +12349,11 @@
         },
         {
           "concept": "vapour-pressure",
-          "in": "Realisation of ITS-90"
+          "in": "Realization of ITS-90"
         },
         {
           "concept": "triple-point",
-          "in": "Realisation of ITS-90"
+          "in": "Realization of ITS-90"
         }
       ]
     },
@@ -12376,7 +12376,7 @@
         },
         {
           "concept": "equation-of-state",
-          "in": "Correlated values: vapour pressure and the acentric factor"
+          "in": "Correlated values: vapor pressure and the acentric factor"
         },
         {
           "concept": "residual",
@@ -12508,23 +12508,23 @@
       "marks": [
         {
           "concept": "vapour-pressure",
-          "in": "Normal boiling point and the vapour-pressure record"
+          "in": "Normal boiling point and the vapor-pressure record"
         },
         {
           "concept": "residual",
-          "in": "Normal boiling point and the vapour-pressure record"
+          "in": "Normal boiling point and the vapor-pressure record"
         },
         {
           "concept": "clapeyron-equation",
-          "in": "Sensitivity of the vapour pressure to the boiling point"
+          "in": "Sensitivity of the vapor pressure to the boiling point"
         },
         {
           "concept": "latent-heat",
-          "in": "Sensitivity of the vapour pressure to the boiling point"
+          "in": "Sensitivity of the vapor pressure to the boiling point"
         },
         {
           "concept": "saturation",
-          "in": "Sensitivity of the vapour pressure to the boiling point"
+          "in": "Sensitivity of the vapor pressure to the boiling point"
         },
         {
           "concept": "poynting-factor",
@@ -12648,7 +12648,7 @@
     },
     {
       "tool": "mixture-equilibrium",
-      "label": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "label": "A liquid mixture and its vapor: fugacity, activity and the models",
       "homes": 4,
       "marks": [
         {
@@ -12740,35 +12740,35 @@
       "marks": [
         {
           "concept": "k-value",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "newton-method",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "fugacity",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "poynting-factor",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "equation-of-state",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "vapour-pressure",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "activity-coefficient",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "bubble-point",
-          "in": "Bubble temperature and vapour composition at fixed pressure"
+          "in": "Bubble temperature and vapor composition at fixed pressure"
         },
         {
           "concept": "gibbs-duhem",
@@ -12870,11 +12870,11 @@
         },
         {
           "concept": "critical-point",
-          "in": "Vapour phase and pressure"
+          "in": "Vapor phase and pressure"
         },
         {
           "concept": "pitzer-equations",
-          "in": "Electrolytes, associating vapours and polymers"
+          "in": "Electrolytes, associating vapors and polymers"
         }
       ]
     },
@@ -13003,11 +13003,11 @@
         },
         {
           "concept": "latent-heat",
-          "in": "Saturated-liquid and saturated-vapour enthalpy"
+          "in": "Saturated-liquid and saturated-vapor enthalpy"
         },
         {
           "concept": "component-balance",
-          "in": "Saturated-liquid and saturated-vapour enthalpy"
+          "in": "Saturated-liquid and saturated-vapor enthalpy"
         },
         {
           "concept": "equilibrium-stage",
@@ -13050,27 +13050,27 @@
         },
         {
           "concept": "gibbs-energy",
-          "in": "Gibbs-energy minimisation with element balances"
+          "in": "Gibbs-energy minimization with element balances"
         },
         {
           "concept": "stoichiometric-coefficient",
-          "in": "Gibbs-energy minimisation with element balances"
+          "in": "Gibbs-energy minimization with element balances"
         },
         {
           "concept": "fugacity",
-          "in": "Gibbs-energy minimisation with element balances"
+          "in": "Gibbs-energy minimization with element balances"
         },
         {
           "concept": "chemical-potential",
-          "in": "Gibbs-energy minimisation with element balances"
+          "in": "Gibbs-energy minimization with element balances"
         },
         {
           "concept": "vapour-pressure",
-          "in": "Gibbs-energy minimisation with element balances"
+          "in": "Gibbs-energy minimization with element balances"
         },
         {
           "concept": "partial-molar-property",
-          "in": "Gibbs-energy minimisation with element balances"
+          "in": "Gibbs-energy minimization with element balances"
         },
         {
           "concept": "stationarity-condition",
@@ -13239,11 +13239,11 @@
         },
         {
           "concept": "dew-point",
-          "in": "Vapour fraction"
+          "in": "Vapor fraction"
         },
         {
           "concept": "lever-rule",
-          "in": "Vapour fraction"
+          "in": "Vapor fraction"
         },
         {
           "concept": "k-value",
@@ -13634,15 +13634,15 @@
         },
         {
           "concept": "vapour-pressure",
-          "in": "Latent heat, boiling point and vapour pressure"
+          "in": "Latent heat, boiling point and vapor pressure"
         },
         {
           "concept": "clapeyron-equation",
-          "in": "Latent heat, boiling point and vapour pressure"
+          "in": "Latent heat, boiling point and vapor pressure"
         },
         {
           "concept": "antoine-equation",
-          "in": "Latent heat, boiling point and vapour pressure"
+          "in": "Latent heat, boiling point and vapor pressure"
         },
         {
           "concept": "arrhenius-law",
@@ -13744,11 +13744,11 @@
         },
         {
           "concept": "entropy",
-          "in": "The saturation line: vapour pressure against temperature"
+          "in": "The saturation line: vapor pressure against temperature"
         },
         {
           "concept": "latent-heat",
-          "in": "The saturation line: vapour pressure against temperature"
+          "in": "The saturation line: vapor pressure against temperature"
         },
         {
           "concept": "equilibrium-criterion",
@@ -14168,19 +14168,19 @@
         },
         {
           "concept": "total-condenser",
-          "in": "The condenser: where the vapour condenses and how much of it"
+          "in": "The condenser: where the vapor condenses and how much of it"
         },
         {
           "concept": "partial-condenser",
-          "in": "The condenser: where the vapour condenses and how much of it"
+          "in": "The condenser: where the vapor condenses and how much of it"
         },
         {
           "concept": "latent-heat",
-          "in": "The condenser: where the vapour condenses and how much of it"
+          "in": "The condenser: where the vapor condenses and how much of it"
         },
         {
           "concept": "azeotrope",
-          "in": "The condenser: where the vapour condenses and how much of it"
+          "in": "The condenser: where the vapor condenses and how much of it"
         }
       ]
     },
@@ -14356,7 +14356,7 @@
         },
         {
           "concept": "working-capital",
-          "in": "Working capital, itemised"
+          "in": "Working capital, itemized"
         }
       ]
     },
@@ -14383,7 +14383,7 @@
         },
         {
           "concept": "azeotrope",
-          "in": "An ideal liquid mixture and an ideal vapour"
+          "in": "An ideal liquid mixture and an ideal vapor"
         }
       ]
     },
@@ -15201,23 +15201,23 @@
       "marks": [
         {
           "concept": "equilibrium-stage",
-          "in": "Murphree vapour efficiency"
+          "in": "Murphree vapor efficiency"
         },
         {
           "concept": "partial-condenser",
-          "in": "Murphree vapour efficiency"
+          "in": "Murphree vapor efficiency"
         },
         {
           "concept": "bubble-point",
-          "in": "Murphree vapour efficiency"
+          "in": "Murphree vapor efficiency"
         },
         {
           "concept": "k-value",
-          "in": "Murphree vapour efficiency"
+          "in": "Murphree vapor efficiency"
         },
         {
           "concept": "jacobian",
-          "in": "Murphree vapour efficiency"
+          "in": "Murphree vapor efficiency"
         },
         {
           "concept": "operating-line",
@@ -15312,15 +15312,15 @@
         },
         {
           "concept": "steady-state",
-          "in": "Vapour into a condenser under vacuum"
+          "in": "Vapor into a condenser under vacuum"
         },
         {
           "concept": "subcooling",
-          "in": "Vapour into a condenser under vacuum"
+          "in": "Vapor into a condenser under vacuum"
         },
         {
           "concept": "triple-point",
-          "in": "Vapour into a condenser under vacuum"
+          "in": "Vapor into a condenser under vacuum"
         }
       ]
     },
@@ -16403,7 +16403,7 @@
         },
         {
           "concept": "boundary-layer",
-          "in": "Idealisation of the shock tube"
+          "in": "Idealization of the shock tube"
         }
       ]
     },
@@ -16446,7 +16446,7 @@
         },
         {
           "concept": "latent-heat",
-          "in": "Flashing of a liquid and the vapour fraction at the outlet"
+          "in": "Flashing of a liquid and the vapor fraction at the outlet"
         },
         {
           "concept": "equation-of-state",
@@ -16575,15 +16575,15 @@
       "marks": [
         {
           "concept": "raoult-law",
-          "in": "Two liquids that stay apart each keep their own vapour pressure"
+          "in": "Two liquids that stay apart each keep their own vapor pressure"
         },
         {
           "concept": "partial-pressure",
-          "in": "Two liquids that stay apart each keep their own vapour pressure"
+          "in": "Two liquids that stay apart each keep their own vapor pressure"
         },
         {
           "concept": "vapour-pressure",
-          "in": "Two liquids that stay apart each keep their own vapour pressure"
+          "in": "Two liquids that stay apart each keep their own vapor pressure"
         },
         {
           "concept": "phase-rule",
@@ -16626,39 +16626,39 @@
         },
         {
           "concept": "newton-method",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "k-value",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "activity-coefficient",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "nrtl",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "pair-parameter",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "vapour-pressure",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "fugacity",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "poynting-factor",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "saturation",
-          "in": "Equilibrium vapour and bubble temperature"
+          "in": "Equilibrium vapor and bubble temperature"
         },
         {
           "concept": "azeotrope",
@@ -16899,7 +16899,7 @@
         },
         {
           "concept": "total-condenser",
-          "in": "Vapour load and reboiler duty"
+          "in": "Vapor load and reboiler duty"
         },
         {
           "concept": "degrees-of-freedom",
@@ -17099,23 +17099,23 @@
       "marks": [
         {
           "concept": "gibbs-energy",
-          "in": "Equilibrium by Gibbs-energy minimisation"
+          "in": "Equilibrium by Gibbs-energy minimization"
         },
         {
           "concept": "fugacity",
-          "in": "Equilibrium by Gibbs-energy minimisation"
+          "in": "Equilibrium by Gibbs-energy minimization"
         },
         {
           "concept": "element-balance",
-          "in": "Equilibrium by Gibbs-energy minimisation"
+          "in": "Equilibrium by Gibbs-energy minimization"
         },
         {
           "concept": "chemical-potential",
-          "in": "Equilibrium by Gibbs-energy minimisation"
+          "in": "Equilibrium by Gibbs-energy minimization"
         },
         {
           "concept": "lagrange-multiplier",
-          "in": "Equilibrium by Gibbs-energy minimisation"
+          "in": "Equilibrium by Gibbs-energy minimization"
         },
         {
           "concept": "saturation",
@@ -17303,11 +17303,11 @@
       "marks": [
         {
           "concept": "gibbs-energy",
-          "in": "Equilibrium composition by Gibbs minimisation"
+          "in": "Equilibrium composition by Gibbs minimization"
         },
         {
           "concept": "element-balance",
-          "in": "Equilibrium composition by Gibbs minimisation"
+          "in": "Equilibrium composition by Gibbs minimization"
         },
         {
           "concept": "vant-hoff-equation",
@@ -17938,16 +17938,16 @@
     },
     {
       "tool": "fluidised-beds",
-      "label": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "label": "Fluidized beds: minimum fluidization, regimes and bubbles",
       "homes": 3,
       "marks": [
         {
           "concept": "plug-flow-reactor",
-          "in": "Minimum fluidisation velocity"
+          "in": "Minimum fluidization velocity"
         },
         {
           "concept": "reynolds-number",
-          "in": "Minimum fluidisation velocity"
+          "in": "Minimum fluidization velocity"
         },
         {
           "concept": "stokes-law",
@@ -17955,7 +17955,7 @@
         },
         {
           "concept": "steady-state",
-          "in": "Fixed beds below minimum fluidisation"
+          "in": "Fixed beds below minimum fluidization"
         }
       ]
     },
@@ -18010,7 +18010,7 @@
         },
         {
           "concept": "mass-transfer-coefficient",
-          "in": "Concentration polarisation: the wall is not the bulk"
+          "in": "Concentration polarization: the wall is not the bulk"
         },
         {
           "concept": "osmotic-coefficient",
@@ -18444,11 +18444,11 @@
       "marks": [
         {
           "concept": "local-optimum",
-          "in": "Convex quadratic programme and its optimality conditions"
+          "in": "Convex quadratic program and its optimality conditions"
         },
         {
           "concept": "kkt-conditions",
-          "in": "Convex quadratic programme and its optimality conditions"
+          "in": "Convex quadratic program and its optimality conditions"
         },
         {
           "concept": "convergence-criterion",
@@ -18456,7 +18456,7 @@
         },
         {
           "concept": "electroneutrality",
-          "in": "Reconciliation of a laboratory analysis as a quadratic programme"
+          "in": "Reconciliation of a laboratory analysis as a quadratic program"
         },
         {
           "concept": "stationarity-condition",
@@ -18470,7 +18470,7 @@
     },
     {
       "tool": "optimizers",
-      "label": "Optimisation of a flowsheet",
+      "label": "Optimization of a flowsheet",
       "homes": 12,
       "marks": [
         {
@@ -18522,7 +18522,7 @@
       "marks": [
         {
           "concept": "newton-method",
-          "in": "Curvature learnt from the steps taken"
+          "in": "Curvature learned from the steps taken"
         },
         {
           "concept": "recovery",
@@ -18850,11 +18850,11 @@
         },
         {
           "concept": "flux",
-          "in": "Gas or vapour valve: critical flow"
+          "in": "Gas or vapor valve: critical flow"
         },
         {
           "concept": "compressibility-factor",
-          "in": "Gas or vapour valve: critical flow"
+          "in": "Gas or vapor valve: critical flow"
         },
         {
           "concept": "vapour-pressure",
@@ -19229,7 +19229,7 @@
     },
     {
       "tool": "campaign-plan",
-      "label": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "label": "Batch plant organization: lots, campaigns and the Gantt chart",
       "homes": 3,
       "marks": []
     },

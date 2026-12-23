@@ -187,7 +187,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     note: "The engine differs from the textbook form here. Its rate-based segment "
       + "(src/unitOperations/distillation/RateBasedSegment.cpp) uses the low-flux coefficient and writes the "
       + "convective term explicitly, with the arithmetic mean of the compositions at the two faces of the "
-      + "film, in the vapour film and in the liquid film: the split of the first line of the derivation. With "
+      + "film, in the vapor film and in the liquid film: the split of the first line of the derivation. With "
       + "B stagnant that expression is the low-flux coefficient divided by the arithmetic mean of y_B, where "
       + "the film model gives the log mean; the two means differ by a term of second order in the composition "
       + "difference across the film. That segment applies no further high-flux correction.",
@@ -282,7 +282,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "it solves both films with the interface compositions as unknowns and the interface in equilibrium. "
       + "The sum of resistances appears in that file as the first guess of the profile, 1/(1/β_V + m/β_L) on "
       + "the segment's own coefficients; in the limit mode kept for comparison with the {@transfer-unit|transfer-unit} bed, "
-      + "where the interface equation is linearised about the bulk liquid with one slope m; and in the height "
+      + "where the interface equation is linearized about the bulk liquid with one slope m; and in the height "
       + "form H_OG = H_G + (m V/L) H_L, evaluated on every segment and published as the profile column HOG. "
       + "That column is a diagnostic: the liquid-film share (m V/L) H_L/H_OG is the share defined in this "
       + "section, and the solution does not use it.",
@@ -310,9 +310,9 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "K_x", means: "overall coefficient on the liquid side, per mole fraction", unit: "mol/(m2 s)" },
       { sym: "K_G", means: "overall coefficient per partial pressure (Seader's K_G)", unit: "mol/(m2 s Pa)" },
       { sym: "K_L", means: "overall coefficient per liquid concentration (Seader's K_L)", unit: "m/s" },
-      { sym: "K_\\mathrm{OV}", means: "overall vapour-side coefficient in velocity units (Taylor and Kooijman)", unit: "m/s" },
-      { sym: "k_V", means: "vapour film coefficient in velocity units (Taylor and Kooijman's k_V; this chapter's k_c)", unit: "m/s" },
-      { sym: "c_t^{V}", means: "total molar density of the vapour (c_t^V; the superscript names the phase)", unit: "mol/m3" },
+      { sym: "K_\\mathrm{OV}", means: "overall vapor-side coefficient in velocity units (Taylor and Kooijman)", unit: "m/s" },
+      { sym: "k_V", means: "vapor film coefficient in velocity units (Taylor and Kooijman's k_V; this chapter's k_c)", unit: "m/s" },
+      { sym: "c_t^{V}", means: "total molar density of the vapor (c_t^V; the superscript names the phase)", unit: "mol/m3" },
       { sym: "c_t^{L}", means: "total molar density of the liquid", unit: "mol/m3" },
     ],
     note: "\"Controlling\" in this chapter means a film with 90 % or more of the resistance; the threshold is the "
@@ -369,7 +369,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "first-order or pseudo-first-order reaction (B in excess, at the same concentration everywhere) the "
       + "film equation has the exact solution E = Ha/tanh Ha (Eq. 9.2-49): E → 1 as Ha → 0 and E → Ha when Ha "
       + "is large. When the reaction is fast enough to exhaust B near the interface, the rate is set by the "
-      + "diffusion of B towards A: the instantaneous limit E_i (Eq. 9.2-53). Between the two, for a "
+      + "diffusion of B toward A: the instantaneous limit E_i (Eq. 9.2-53). Between the two, for a "
       + "second-order reaction, van Krevelen and Hoftijzer's approximation is an implicit equation for E "
       + "(Eqs. 9.2-51 and 9.2-52), drawn by Missen as his Figure 9.8 and by Seader as his Figure 6.45 (p. "
       + "182); the page solves it by bisection and plots it. Seader adds the reaction to the resistances in "
@@ -429,7 +429,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "has a general solution with two numbers, a = Ha coth Ha and b = Ha/sinh Ha, both functions of the "
       + "{@hatta-number|Hatta number} alone. The film of thickness δ = D_A/k_L, on the {@two-film-model|two-film model}, is "
       + "bounded by the interface concentration c_I on one side and by c_b on the other; the flux J_0 enters at the "
-      + "interface and the flux J_δ leaves at the bulk edge, both counted positive towards the bulk. With a gas film in "
+      + "interface and the flux J_δ leaves at the bulk edge, both counted positive toward the bulk. With a gas film in "
       + "series, c_I is itself an unknown, fixed by the equality of J_0 and the gas-film flux. The engine solves this "
       + "closed form in src/unitOperations/separation/packed/LinearReactiveFilm.cpp and prints it through the properties "
       + "operation reactiveFilm (src/propertyOps/ReactiveFilmBench.cpp); the Theory Guide section \"The linear reactive "
@@ -450,7 +450,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
         eq: String.raw`D_\mathrm{A}\,\frac{\mathrm{d}^2 c}{\mathrm{d}z^2} = k'\,c \;\Rightarrow\; \frac{\mathrm{d}^2 c}{\mathrm{d}\zeta^2} = \mathrm{Ha}^2\,c, \qquad c(0)=c_I,\; c(1)=c_b, \qquad \mathrm{Ha}=\frac{\sqrt{k'\,D_\mathrm{A}}}{k_L}` },
       { step: "Its solution; for c_b = 0 it is the profile of the previous section:",
         eq: String.raw`c(\zeta) = \frac{c_I\,\sinh\left[\mathrm{Ha}\,(1-\zeta)\right] + c_b\,\sinh\left(\mathrm{Ha}\,\zeta\right)}{\sinh \mathrm{Ha}}` },
-      { step: "The fluxes are the gradients at the two edges, J = −D_A dC/dz, positive towards the bulk (the engine's lines "
+      { step: "The fluxes are the gradients at the two edges, J = −D_A dC/dz, positive toward the bulk (the engine's lines "
           + "J0 = kL (a CI − b Cb) and Jdelta = kL (b CI − a Cb)):",
         eq: String.raw`J_0 = k_L\,(a\,c_I - b\,c_b), \qquad J_\delta = k_L\,(b\,c_I - a\,c_b), \qquad a=\frac{\mathrm{Ha}}{\tanh\mathrm{Ha}}, \quad b=\frac{\mathrm{Ha}}{\sinh\mathrm{Ha}}` },
       { step: "The gas film in series fixes the interface: k_G (c_G,b − m_c c_I) = J_0, with m_c = c_G^I/c_I:",
@@ -467,8 +467,8 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "k'", means: "pseudo-first-order rate constant", unit: "1/s" },
       { sym: "a", means: "Ha coth Ha, the film number of the interface gradient" },
       { sym: "b", means: "Ha/sinh Ha, the film number that carries the far edge to the interface" },
-      { sym: "J_0", means: "flux into the film at the interface, positive towards the bulk", unit: "mol/(m2 s)" },
-      { sym: "J_\\delta", means: "flux out of the film at its bulk edge, positive towards the bulk", unit: "mol/(m2 s)" },
+      { sym: "J_0", means: "flux into the film at the interface, positive toward the bulk", unit: "mol/(m2 s)" },
+      { sym: "J_\\delta", means: "flux out of the film at its bulk edge, positive toward the bulk", unit: "mol/(m2 s)" },
       { sym: "k_G", means: "gas film coefficient", unit: "m/s" },
       { sym: "m_c", means: "distribution ratio c_G/c_L at the interface" },
       { sym: "c_{G,b}", means: "concentration in the bulk gas", unit: "mol/m3" },
@@ -496,7 +496,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "for the liquid (src/unitOperations/distillation/RateBasedSegment.cpp). The segment solves the two "
       + "films with the interface as an unknown, in equilibrium at the K-values of the interface, so its "
       + "solution needs no overall coefficient and is not restricted to a straight equilibrium line; only its "
-      + "limit mode linearises the interface about the bulk liquid with one slope. It has no reaction in the "
+      + "limit mode linearizes the interface about the bulk liquid with one slope. It has no reaction in the "
       + "film: the rate-based segment is a binary at total reflux, and the units absorber and stripper are {@equilibrium-stage|equilibrium "
       + "stages}. The unit packedAbsorber solves the two films along the bed. The other units of the table keep the structure and change the driving "
       + "force: numbers of transfer units on a tray, an enthalpy difference in the cooling tower, a pressure "
@@ -505,7 +505,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "full.",
     derivation: [
       { step: "Rate-based packed segment (src/unitOperations/distillation/RateBasedSegment.cpp): the coefficient of "
-          + "the vapour film, and the two film equations of the light key, each a diffusive term plus the total "
+          + "the vapor film, and the two film equations of the light key, each a diffusive term plus the total "
           + "transfer rate times the arithmetic mean of the film's two face compositions; the rates are in units "
           + "of V_ref:",
         eq: String.raw`\beta_V = \frac{c_G\,k_G\,a_e\,A_T\,\Delta z}{V_\mathrm{ref}}, \qquad w = \beta_V\,(y_i - y_b) + \tfrac{1}{2}(y_i + y_b)\,w_t = \beta_L\,(x_b - x_i) + \tfrac{1}{2}(x_i + x_b)\,w_t` },
@@ -532,13 +532,13 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\text{transfer rate} = \text{coefficient} \times \text{driving force}`,
     where: [
-      { sym: "\\beta_V", means: "vapour-film coefficient of a segment, k_y a times the segment's volume over V_ref" },
+      { sym: "\\beta_V", means: "vapor-film coefficient of a segment, k_y a times the segment's volume over V_ref" },
       { sym: "k_G", means: "gas film coefficient of the packing correlation, a velocity (this chapter's k_c)", unit: "m/s" },
       { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of packing", unit: "m2/m3" },
       { sym: "A_T", means: "cross-section of the column", unit: "m2" },
       { sym: "\\Delta z", means: "height of a segment", unit: "m" },
       { sym: "V_\\mathrm{ref}", means: "reference boil-up that makes the segment's rates dimensionless", unit: "kmol/s" },
-      { sym: "w", means: "transfer rate of the light key from the liquid to the vapour in a segment, over V_ref" },
+      { sym: "w", means: "transfer rate of the light key from the liquid to the vapor in a segment, over V_ref" },
       { sym: "\\beta_L", means: "liquid-film coefficient of a segment, k_x a times the segment's volume over V_ref" },
       { sym: "w_t", means: "total transfer rate in a segment, over V_ref" },
       { sym: "N_\\mathrm{OG}", means: "overall number of gas-phase transfer units of a tray" },
@@ -579,7 +579,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     leadsTo: {
       tool: "equilibrium-or-rate-based", toolLabel: "Equilibrium-stage and rate-based column models",
-      stepTitle: "Murphree vapour efficiency",
+      stepTitle: "Murphree vapor efficiency",
       body: "The two films summed over a column: the conditions under which one efficiency per tray is sufficient, "
         + "and those under which the film coefficients enter the column model itself.",
     },
@@ -599,7 +599,7 @@ export interface FluxHome {
 export const FLUX_HOMES: readonly FluxHome[] = [
   {
     unit: "packed segment, model rateBased",
-    drivingForce: "mole-fraction difference across each film: y_i − y_b in the vapour, x_b − x_i in the liquid",
+    drivingForce: "mole-fraction difference across each film: y_i − y_b in the vapor, x_b − x_i in the liquid",
     coefficient: "β_V, β_L, dimensionless: c k a_e A_T Δz/V_ref, from k_G and k_L in m/s and a_e in m²/m³",
     relation: "w = β Δ + (arithmetic mean composition) w_t in each film; interface in equilibrium, y_i = K x_i",
     file: "src/unitOperations/distillation/PackingRBF.cpp; src/unitOperations/distillation/RateBasedSegment.cpp",
@@ -796,7 +796,7 @@ export const OFMU_QUIZ: readonly QuizQuestion[] = [
       "The interface is at equilibrium with the bulk gas",
     ],
     correct: 0,
-    feedback: "J_δ is counted positive towards the bulk. A negative value means the bulk concentration exceeds c_I/cosh Ha, so the film's own consumption draws solute from the bulk edge too; the solute consumed in the film is J_0 − J_δ, which is then larger than J_0 alone.",
+    feedback: "J_δ is counted positive toward the bulk. A negative value means the bulk concentration exceeds c_I/cosh Ha, so the film's own consumption draws solute from the bulk edge too; the solute consumed in the film is J_0 − J_δ, which is then larger than J_0 alone.",
   },
 
 ];

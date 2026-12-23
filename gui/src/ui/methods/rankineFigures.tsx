@@ -114,7 +114,7 @@ export function PlantSchematic({ run }: { run: RunResult | null }): JSX.Element 
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         The four devices of a steam power plant and the working fluid between them.  Each line carries the
-        numbered state with its temperature, pressure and vapour fraction x from the engine's run; the
+        numbered state with its temperature, pressure and vapor fraction x from the engine's run; the
         powers are the engine's duties and shaft works, positive magnitudes drawn along the direction of
         the flow of energy.  The heat source and the cooling water lie outside the boundary.
       </Text>
@@ -258,7 +258,7 @@ function Diagram({ run, domeRun, kind, isobarBar = ISOBAR_P_BAR }: DiagramProps 
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         {ts
-          ? "The cycle on the saturation dome of water.  The grey bell is the saturation curve; the heavy line is the cycle, 1 to 2 the pump, 2 to 3 the boiler at constant pressure through the dome, 3 to 4 the real expansion, 4 to 1 the condenser; the dashed line from 3 is the isentropic expansion, ending at 4s.  The dashed horizontal line is the mean temperature of heat addition.  The pump leg is too short to see at this scale."
+          ? "The cycle on the saturation dome of water.  The gray bell is the saturation curve; the heavy line is the cycle, 1 to 2 the pump, 2 to 3 the boiler at constant pressure through the dome, 3 to 4 the real expansion, 4 to 1 the condenser; the dashed line from 3 is the isentropic expansion, ending at 4s.  The dashed horizontal line is the mean temperature of heat addition.  The pump leg is too short to see at this scale."
           : "The same cycle on the enthalpy-entropy diagram.  Vertical distances are energies per kg: the rise from 2 to 3 is the boiler heat, the drop from 3 to 4 the turbine work and the drop from 3 to 4s the work of the isentropic expansion."}
         {" "}Dome and boiler isobar from the properties case, states from the cycle's run.
       </Text>

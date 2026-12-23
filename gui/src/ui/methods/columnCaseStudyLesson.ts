@@ -62,7 +62,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Which model prices the equilibrium, and at what pressure",
     body: "The column works only as well as its {@k-value|K-values}.  The case declares the liquid by an "
-      + "{@activity-coefficient|activity coefficient} model and the vapour by an {@equation-of-state|equation of state}, "
+      + "{@activity-coefficient|activity coefficient} model and the vapor by an {@equation-of-state|equation of state}, "
       + "the pair the source used, so a disagreement with the plant cannot be shifted onto the model.  The pressure is "
       + "the plant's top pressure, one number for every stage.  The reflux leaves the condenser colder than its "
       + "{@bubble-point|bubble point}: the engine splits the condenser duty into the part that condenses and the part "
@@ -73,7 +73,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       tool: "mixture-equilibrium",
       toolLabel: "Liquid mixtures",
       stepTitle: "Two ways to write the fugacity of the liquid",
-      body: "That chapter builds the two models of the liquid and the vapour that the case declares; the choice of the column pressure against the coolant is the section \"Column pressure and the condenser coolant\" of the column-design chapter.",
+      body: "That chapter builds the two models of the liquid and the vapor that the case declares; the choice of the column pressure against the coolant is the section \"Column pressure and the condenser coolant\" of the column-design chapter.",
     },
   },
   {
@@ -160,7 +160,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "equilibrium-or-rate-based",
       toolLabel: "Equilibrium or rate-based",
-      stepTitle: "Murphree vapour efficiency",
+      stepTitle: "Murphree vapor efficiency",
       body: "That chapter defines the efficiency the plant measured, relates it to the overall efficiency, and gives the HETP of a packed bed.",
     },
   },
@@ -184,7 +184,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
     n: 9,
     title: "The two duties, and what could supply them",
     body: "The reboiler takes heat at the bottom temperature and the condenser gives it up near the top temperature; "
-      + "the condenser duty is two parts, the heat of condensing the vapour and the heat of "
+      + "the condenser duty is two parts, the heat of condensing the vapor and the heat of "
       + "{@subcooling|subcooling} the reflux below its bubble point.  The two duties and the products' enthalpies "
       + "close the boundary, and the card shows the sum of the duties beside the heat the engine reports crossing it.  "
       + "The area behind each duty's cost follows from the way the reboiler boils the bottoms, by {@nucleate-boiling|nucleate boiling} in a kettle or by "
@@ -218,8 +218,8 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
   {
     n: 11,
     title: "When the cooling fails: the relief load",
-    body: "If the cooling water stops, the vapour that was condensed has nowhere to go and the pressure rises; the "
-      + "relief device is sized for the vapour the overhead line carries.  The card gives that flow as the page's "
+    body: "If the cooling water stops, the vapor that was condensed has nowhere to go and the pressure rises; the "
+      + "relief device is sized for the vapor the overhead line carries.  The card gives that flow as the page's "
       + "arithmetic on the distillate and the reflux ratio, the heat the condenser removes, the top pressure of the "
       + "plant, and the reflux drum with the time it is sized for.  The engine's relief sizing evaluates a blocked "
       + "outlet and a fire; for a failure of cooling it stops with a message that names the scenario, so the chapter sizes no device.",
@@ -256,8 +256,8 @@ export const CASE_STUDY_PROBLEMS: readonly { n: number; title: string; statement
     statement: "A column report gives the feed enthalpy flow as -12000 kW, the products' as -12350 kW, a reboiler duty of 4000 kW and a condenser duty of -3700 kW.  Calculate the energy residual of the boundary and say what it means." },
   { n: 3, title: "The pressure of the bottom",
     statement: "A column of 40 trays runs at 500 kPa at the top and loses 0.5 kPa on each tray.  Calculate the pressure at the bottom and say what a model with one pressure on every stage does to the bottom temperature." },
-  { n: 4, title: "The vapour of a failed condenser",
-    statement: "A column delivers 50 kmol/h of distillate at a reflux ratio of 3, and its overhead vapour has a molar mass of 58 kg/kmol.  Calculate the vapour that reaches the condenser, in kmol/h and in kg/h, and say why it is not a sized relief device." },
+  { n: 4, title: "The vapor of a failed condenser",
+    statement: "A column delivers 50 kmol/h of distillate at a reflux ratio of 3, and its overhead vapor has a molar mass of 58 kg/kmol.  Calculate the vapor that reaches the condenser, in kmol/h and in kg/h, and say why it is not a sized relief device." },
 ];
 
 export const CASE_STUDY_QUIZ: readonly QuizQuestion[] = [
@@ -274,9 +274,9 @@ export const CASE_STUDY_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "Heat cannot flow to a coolant warmer than the stream being cooled; the case declares the water and the reflux and the engine's cross check does not read the subcooled reflux." },
   { id: "relief-load", q: "What is the relief load of a column whose cooling stops, as this chapter gives it?", steps: [11],
-    options: ["The vapour the overhead line carries, the distillate and the reflux together, as arithmetic and not as a sized device", "The distillate rate alone", "The feed rate", "The reboiler duty divided by the condenser duty"],
+    options: ["The vapor the overhead line carries, the distillate and the reflux together, as arithmetic and not as a sized device", "The distillate rate alone", "The feed rate", "The reboiler duty divided by the condenser duty"],
     correct: 0,
-    feedback: "All the vapour that was condensed is now to be vented, reflux included; the engine does not size that scenario, so the number is a page figure."},
+    feedback: "All the vapor that was condensed is now to be vented, reflux included; the engine does not size that scenario, so the number is a page figure."},
   { id: "closure-first", q: "What does the energy closure of the boundary compare?", steps: [1, 9],
     options: ["The enthalpy flows of the feed and the products with the two duties", "The reflux with the distillate", "The steam cost with the cooling-water cost", "The stage count with the plant's tray count"],
     correct: 0,
@@ -298,7 +298,7 @@ export const CASE_STUDY_LIMITS: readonly { id: string; title: string; body: stri
     title: "Arithmetic of the page",
     body: "The page converts kmol/s to kmol/h, adds the engine's products and subtracts its feed, forms the ratio of the "
       + "reflux to the shortcut's minimum, the relative differences of the engine's numbers from the plant's, the sum of "
-      + "the two duties, the vapour D (1 + R), the differences of the profile's neighbouring stages, and the arithmetic "
+      + "the two duties, the vapor D (1 + R), the differences of the profile's neighboring stages, and the arithmetic "
       + "of the four problems.  Nothing else is computed.",
   },
   {

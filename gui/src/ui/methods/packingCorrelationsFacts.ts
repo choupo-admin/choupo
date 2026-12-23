@@ -129,14 +129,14 @@ export function stepRows(n: number): Row[] {
       pg("area, Onda / Billet-Schultes", ratio(kpi(R06, "aeOverAp_mean"), kpi(R05, "aeOverAp_mean")), "-", "ratebased06 / ratebased05"),
       eng("liquid holdup, mean, Billet-Schultes", kpi(R05, "holdup_mean"), "-", R05),
       eng("liquid holdup, mean, Onda", kpi(R06, "holdup_mean"), "-", R06),
-      eng("pressure drop per metre, Billet-Schultes", kpi(R05, "dP_bed_mbar_per_m"), "mbar/m", R05),
-      eng("pressure drop per metre, Onda", kpi(R06, "dP_bed_mbar_per_m"), "mbar/m", R06),
+      eng("pressure drop per meter, Billet-Schultes", kpi(R05, "dP_bed_mbar_per_m"), "mbar/m", R05),
+      eng("pressure drop per meter, Onda", kpi(R06, "dP_bed_mbar_per_m"), "mbar/m", R06),
       eng("HETP, Rocha-Bravo-Fair (structured)", kpi(P01, "HETP"), "m", P01),
       eng("HETP, Delft (structured)", kpi(P03, "HETP"), "m", P03),
       eng("effective area over geometric, mean, Rocha-Bravo-Fair", kpi(P01, "aeOverAp_mean"), "-", P01),
       eng("effective area over geometric, mean, Delft", kpi(P03, "aeOverAp_mean"), "-", P03),
-      eng("pressure drop per metre, Rocha-Bravo-Fair", kpi(P01, "dP_bed_mbar_per_m"), "mbar/m", P01),
-      eng("pressure drop per metre, Delft", kpi(P03, "dP_bed_mbar_per_m"), "mbar/m", P03),
+      eng("pressure drop per meter, Rocha-Bravo-Fair", kpi(P01, "dP_bed_mbar_per_m"), "mbar/m", P01),
+      eng("pressure drop per meter, Delft", kpi(P03, "dP_bed_mbar_per_m"), "mbar/m", P03),
     ];
     case 4: return [
       ...trio("valenz", "valenz_RBF", "ae", "first laboratory, Rocha-Bravo-Fair area", "packingAnchor01"),
@@ -167,7 +167,7 @@ export function stepRows(n: number): Row[] {
     case 7: return [
       ...trio("hydraulics", "wang_MP250Y_RBF", "holdup", "holdup, Mellapak 250Y, Rocha-Bravo-Fair", "packingHydraulics01"),
       ...trio("hydraulics", "wang_MP250Y_RBF", "dPdz_wet", "irrigated pressure drop, Rocha-Bravo-Fair", "packingHydraulics01"),
-      ...trio("hydraulics", "wang_MP250Y_GPDC", "dPdz_wet", "irrigated pressure drop, generalised chart", "packingHydraulics01"),
+      ...trio("hydraulics", "wang_MP250Y_GPDC", "dPdz_wet", "irrigated pressure drop, generalized chart", "packingHydraulics01"),
       ...trio("hydraulics", "wang_MP250Y_RBF", "dPdz_dry", "dry pressure drop, Rocha-Bravo-Fair", "packingHydraulics01"),
       eng("points above the laboratory's flood criterion", diag("hydraulics", "wang_MP250Y_RBF", "nAboveFloodCriterion"), "-", "packingHydraulics01"),
       eng("of them flagged flooded by the engine", diag("hydraulics", "wang_MP250Y_RBF", "nFlooded"), "-", "packingHydraulics01"),
@@ -176,7 +176,7 @@ export function stepRows(n: number): Row[] {
       ...trio("raschig", "sheet_RSR05_BS", "dPdz_wet", "irrigated pressure drop against the maker's sheet, Super-Ring 0.5", "packingHydraulics02"),
       eng("largest flood fraction, the first bed", kpi(A03, "floodFraction_max"), "-", A03),
       eng("gas feed of the first bed", kpi(A03, "V_in"), "kmol/s", A03),
-      eng("largest flood fraction, bed near flood (generalised chart)", kpi(A03C, "floodFraction_max"), "-", A03C),
+      eng("largest flood fraction, bed near flood (generalized chart)", kpi(A03C, "floodFraction_max"), "-", A03C),
       eng("gas feed of the bed near flood", kpi(A03C, "V_in"), "kmol/s", A03C),
       pg("gas feed, near flood / the first bed", ratio(kpi(A03C, "V_in"), kpi(A03, "V_in")), "-", "packedAbsorber03c / 03"),
       eng("pressure drop of the bed near flood", kpi(A03C, "dP_bed_Pa"), "Pa", A03C),
@@ -219,7 +219,7 @@ export function valenzAreaTable(): { L: number; uG: number; meas: number; rbf: n
 export const WINDOWS: readonly { law: string; text: string; needle: string; label: string }[] = [
   { law: "Tsai et al. effective area", text: "geometric area 125-500 m²/m³, liquid load 2.5-75 m³/(m² h), surface tension 30-72 mN/m, viscosity 1-15 mPa s, gas 0.6-2.3 m/s", needle: "125--500", label: "sec:packing-tsai" },
   { law: "Tsai et al. effective area", text: "the liquid load window opens at 2.5 m³/(m² h)", needle: "2.5--75", label: "sec:packing-tsai" },
-  { law: "generalised pressure-drop chart", text: "flow parameter F_LV from 0.005 to 5", needle: "0.005 to 5", label: "sec:packing-gpdc" },
+  { law: "generalized pressure-drop chart", text: "flow parameter F_LV from 0.005 to 5", needle: "0.005 to 5", label: "sec:packing-gpdc" },
 ];
 
 /** PAGE arithmetic of the three problems. */

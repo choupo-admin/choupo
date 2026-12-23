@@ -225,7 +225,7 @@ function Tree(): JSX.Element {
       )}
       <Group gap="md" align="flex-end" mt={6}>
         <Switch size="xs" data-flammable=""
-          label="5. The dust or the solvent vapour can burn or explode"
+          label="5. The dust or the solvent vapor can burn or explode"
           checked={inp.flammable} onChange={(e) => set({ flammable: e.currentTarget.checked })} />
         {inp.feed !== "solution" && (
           <Switch size="xs" data-sticky=""
@@ -694,7 +694,7 @@ function EnergyBench(): JSX.Element {
           step={0.01} decimalScale={3} w={170} size="xs" />
       </Group>
       <Text size="sm" mt={6}>
-        Water to evaporate: <strong>{fx(mw, 1)} kg/h</strong>.  Heat of vaporisation used:{" "}
+        Water to evaporate: <strong>{fx(mw, 1)} kg/h</strong>.  Heat of vaporization used:{" "}
         {LATENT_HEAT_KJ_PER_KG} kJ/kg (Perry p.12-71).
       </Text>
       <Table withTableBorder withColumnBorders fz="xs" mt={6}>

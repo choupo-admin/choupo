@@ -242,7 +242,7 @@ export function stepRows(n: number): Row[] {
     case 11: return [
       eng("distillate flow", flowKmolH("distillate"), "kmol/h", m),
       eng("reflux ratio", gold("sized", "kpi", "splitter", "R"), "-", s),
-      pg("vapour sent to the condenser, D (1 + R)", overheadVapour(), "kmol/h", s),
+      pg("vapor sent to the condenser, D (1 + R)", overheadVapour(), "kmol/h", s),
       eng("heat the condenser removes, condensing part", gold("sized", "kpi", "splitter", "Q_condenserCondensing_kW"), "kW", s),
       pl("top pressure of the plant", declared("P"), "kPa", m),
       eng("condensate flow", gold("sized", "kpi", "splitter", "Q_condensate_m3_s"), "m3/s", s),
@@ -308,7 +308,7 @@ export function caseStudyProblemSolutions(): Readonly<Record<number, CaseProblem
     1: {
       lines: [
         `Overall efficiency = ideal stages / real trays = ${E.ideal} / ${E.real} = ${f1(overall)} %.`,
-        "It is above one hundred per cent, as the plant's own figure is: the number is a ratio of stage counts, and a tray whose liquid is not mixed can enrich the vapour more than one equilibrium stage would.",
+        "It is above one hundred per cent, as the plant's own figure is: the number is a ratio of stage counts, and a tray whose liquid is not mixed can enrich the vapor more than one equilibrium stage would.",
         "The ratio is a property of the column, the feed and the pressure together: it is not carried to another column without the Murphree efficiency of the trays.",
       ],
       error: "Reading the ratio as a defect of the data: the number only says that the real tray does more than the ideal stage of the same liquid composition.",
@@ -325,17 +325,17 @@ export function caseStudyProblemSolutions(): Readonly<Record<number, CaseProblem
       lines: [
         `Pressure drop of the column = ${P.perTray} kPa per tray × ${P.trays} trays = ${f1(P.perTray * P.trays)} kPa.`,
         `Bottom pressure = ${P.top} + ${f1(P.perTray * P.trays)} = ${f1(bottom)} kPa, ${f1((bottom / P.top - 1) * 100)} % above the top.`,
-        "A column modelled at one pressure on every stage, as this chapter's, prices the bottom stages at a pressure lower than the one they run at, and so reads a bottom temperature that is too low.",
+        "A column modeled at one pressure on every stage, as this chapter's, prices the bottom stages at a pressure lower than the one they run at, and so reads a bottom temperature that is too low.",
       ],
       error: "Taking the pressure at the top as the pressure of the reboiler: the reboiler boils at the pressure of the bottom stage.",
     },
     4: {
       lines: [
-        `Vapour to the condenser = D (1 + R) = ${R.D} × (1 + ${R.R}) = ${f1(vapour)} kmol/h.`,
+        `Vapor to the condenser = D (1 + R) = ${R.D} × (1 + ${R.R}) = ${f1(vapour)} kmol/h.`,
         `In mass: ${f1(vapour)} kmol/h × ${R.M} kg/kmol = ${f1(vapour * R.M)} kg/h.`,
-        "That is the vapour the relief valve would have to pass if the condenser stopped and the column kept boiling; the engine's relief sizing stops with a message that names this scenario, so the figure is the page's arithmetic, not a sized device.",
+        "That is the vapor the relief valve would have to pass if the condenser stopped and the column kept boiling; the engine's relief sizing stops with a message that names this scenario, so the figure is the page's arithmetic, not a sized device.",
       ],
-      error: "Using the distillate flow as the relieving rate: it is the vapour including the part that returns as reflux that the overhead line carries.",
+      error: "Using the distillate flow as the relieving rate: it is the vapor including the part that returns as reflux that the overhead line carries.",
     },
   };
 }

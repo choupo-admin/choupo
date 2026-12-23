@@ -111,7 +111,7 @@ export const CURRICULUM_TREE: TreeNode =
       id: "balances", title: "1. Process formulation and balances",
       line: "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
       entry: "process-formulation",
-      accent: "Modelling & scale-up",
+      accent: "Modeling & scale-up",
       seeAlso: [
         { tool: "logic-and-measurement", why: "Closure is not validity: a decanter whose every balance closes while the second liquid is lost." },
         { tool: "tank-response", why: "Accumulation: the same tank with the term a steady balance sets to zero, a ramp with a pump and a first-order lag for a tracer." },
@@ -192,7 +192,7 @@ export const CURRICULUM_TREE: TreeNode =
               id: "phase-equilibrium", title: "Phase equilibrium",
               intro: "Three chapters on the phases a mixture forms: the entry chapter on phases in contact, the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
               children: [
-                { tool: "phases-in-contact", label: "Phases in contact", why: "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them." },
+                { tool: "phases-in-contact", label: "Phases in contact", why: "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them." },
                 { tool: "how-many-phases", label: "Stability", why: "Gibbs energy of mixing, the tangent-plane distance and the liquid-liquid split of a binary mixture." },
                 { tool: "sle-pair", label: "Solid-liquid", why: "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for." },
               ],
@@ -204,10 +204,10 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "mixtures", title: "Liquid-mixture models",
-              intro: "Eight chapters in a handbook's order: a liquid mixture and its vapour, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+              intro: "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
               entry: "mixture-equilibrium",
               children: [
-                { tool: "mixture-equilibrium", label: "System", why: "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models." },
+                { tool: "mixture-equilibrium", label: "System", why: "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models." },
                 { tool: "four-ways-mixture", label: "Models", why: "Six liquid-mixture models by the information each requires; four evaluated against measured data." },
                 { tool: "local-composition", label: "Local composition", why: "Three excess Gibbs energy models built on one local-composition relation." },
                 { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
@@ -218,7 +218,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "fitted-model-limits", label: "Validity", why: "Consistency of the data, fit windows, extrapolation, and the partition between two liquids." },
               ],
               seeAlso: [
-                { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licences." },
+                { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
               ],
             },
           ],
@@ -237,7 +237,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "equilibrium-landscapes", label: "Maps", why: "Equilibrium composition against T and P, and the approach temperature." },
             { tool: "declared-pathways", label: "Declared reactions", why: "Equilibrium along the declared reactions against every pathway the species permit." },
             { tool: "element-potential", label: "Element potentials", why: "Newton on element potentials, with live engine logs." },
-            { tool: "claus-gibbs", label: "Claus furnace", why: "Gibbs minimisation of a Claus furnace and boiler, run live." },
+            { tool: "claus-gibbs", label: "Claus furnace", why: "Gibbs minimization of a Claus furnace and boiler, run live." },
             { tool: "syngas", label: "Synthesis gas", why: "Synthesis gas" },
           ],
           seeAlso: [
@@ -366,7 +366,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "thiele", label: "Pellet", why: "Diffusion and reaction in a catalyst pellet: Thiele modulus and effectiveness factor." },
           ],
           seeAlso: [
-            { tool: "fluidised-beds", why: "Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass." },
+            { tool: "fluidised-beds", why: "Minimum fluidization, Geldart groups, regimes, bubbles and gas bypass." },
           ],
         },
         {
@@ -441,7 +441,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "reboiler-condenser-choice", label: "Reboiler and condenser", why: "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers." },
                 { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
                 { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
-                { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs." },
+                { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs." },
                 { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
                 { tool: "stages-to-hardware", label: "Hardware", why: "The decisions between a stage model and a real column: stages, diameter, efficiency, trays or packing, and the solvent of an absorber." },
                 { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
@@ -489,10 +489,10 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "drying", title: "Drying",
-              intro: "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+              intro: "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapor goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
               entry: "drying-balance",
               children: [
-                { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination." },
+                { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination." },
                 { tool: "psychro", label: "Gas-side chart", why: "For drying into a carrier gas: humid-gas properties and the psychrometric chart." },
                 { tool: "equilibrium-moisture", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
                 { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
@@ -509,7 +509,7 @@ export const CURRICULUM_TREE: TreeNode =
               intro: "The membrane as a separator: the balances every membrane process obeys, recovery and rejection, the driving force and flux law of each variant, and the wall concentration; then the batch filtration of a UF or NF solution by concentration and diafiltration.",
               entry: "membrane-separation",
               children: [
-                { tool: "membrane-separation", label: "Separator", why: "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation." },
+                { tool: "membrane-separation", label: "Separator", why: "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization." },
                 { tool: "uf-virtual-lab", label: "Ultrafiltration bench", why: "The IST session on a plate-and-frame module: PEG and salt, the protocol's tables and figures, and the concentration to stop at before washing." },
                 { tool: "batch-membrane", label: "Batch filtration", why: "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances." },
               ],
@@ -530,7 +530,7 @@ export const CURRICULUM_TREE: TreeNode =
             {
               id: "fluid-particle", title: "Fluid-particle mechanics",
               children: [
-                { tool: "fluidised-beds", label: "Fluidised bed", why: "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed." },
+                { tool: "fluidised-beds", label: "Fluidized bed", why: "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed." },
               ],
             },
             {
@@ -592,7 +592,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
             { tool: "heat-exchanger-network", label: "Exchanger network", why: "From the pinch targets to a network of exchangers that meets them, and what one match across the pinch costs." },
             { tool: "water-network", label: "Fresh water and reuse", why: "The least fresh water of operations with a fixed contaminant load, its pinch, and the network that reaches it by reuse." },
-            { tool: "column-exergy-heat-pump", label: "Heat pump on a column", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
+            { tool: "column-exergy-heat-pump", label: "Heat pump on a column", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out." },
           ],
           seeAlso: [
             { tool: "heat-pump-cycle", why: "The machine behind a heat pump on a column: the cycle, its coefficient of performance and its Carnot bound, on ammonia." },
@@ -764,9 +764,9 @@ export const CURRICULUM_TREE: TreeNode =
     },
     {
       id: "computation-data", title: "9. Computational methods and data",
-      line: "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
+      line: "From equations and measurements to a verifiable result: property data, regression, solvers and optimization.",
       entry: "equations-to-result",
-      intro: "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimisation.",
+      intro: "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimization.",
       accent: "Flowsheeting & numerics",
       children: [
         { tool: "equations-to-result", label: "From equations to a result", why: "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables." },
@@ -775,11 +775,11 @@ export const CURRICULUM_TREE: TreeNode =
           intro: "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
           children: [
             { tool: "property-origins", label: "Origins", why: "Measured, correlated and estimated property values" },
-            { tool: "property-data-sources", label: "Sources", why: "Where property data come from, their licences, and a held-out fit." },
+            { tool: "property-data-sources", label: "Sources", why: "Where property data come from, their licenses, and a held-out fit." },
             { tool: "property-trust", label: "Consistency", why: "Consistency tests of property records and measured equilibrium data." },
           ],
           seeAlso: [
-            { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licences." },
+            { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
           ],
         },
         {
@@ -802,7 +802,7 @@ export const CURRICULUM_TREE: TreeNode =
           id: "equations", title: "Algebraic and differential equations",
           intro: "The linear algebra of the Newton step, and why chemical kinetics is stiff and what the integrators do about it.",
           children: [
-            { tool: "linear-algebra-without-pain", label: "Linear algebra", why: "LU factorisation, pivoting, conditioning, block structure and definiteness." },
+            { tool: "linear-algebra-without-pain", label: "Linear algebra", why: "LU factorization, pivoting, conditioning, block structure and definiteness." },
             { tool: "stiff-chemistry", label: "Stiff integration", why: "Stability limits, Jacobians and the cost of stiff integrators in kinetics." },
           ],
           seeAlso: [
@@ -822,12 +822,12 @@ export const CURRICULUM_TREE: TreeNode =
           ],
         },
         {
-          id: "optimisation", title: "Optimisation",
-          intro: "Constrained optimisation from the quadratic programme and the quasi-Newton step to the interior-point method, and the optimisation of a flowsheet.",
+          id: "optimisation", title: "Optimization",
+          intro: "Constrained optimization from the quadratic program and the quasi-Newton step to the interior-point method, and the optimization of a flowsheet.",
           children: [
-            { tool: "active-set-qp", label: "Quadratic programme", why: "The working set of a constrained quadratic programme, and its multipliers." },
-            { tool: "quasi-newton", label: "Quasi-Newton", why: "How an optimiser learns curvature from its steps" },
-            { tool: "optimizers", label: "Optimisation", why: "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables." },
+            { tool: "active-set-qp", label: "Quadratic program", why: "The working set of a constrained quadratic program, and its multipliers." },
+            { tool: "quasi-newton", label: "Quasi-Newton", why: "How an optimizer learns curvature from its steps" },
+            { tool: "optimizers", label: "Optimization", why: "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables." },
             { tool: "global-optimisation", label: "Local optima", why: "A blend with several local optima, two certified answers to one problem, and the bound that closes the gap." },
             { tool: "interior-point", label: "Interior point", why: "Interior-point optimizer" },
           ],
@@ -842,7 +842,7 @@ export const CURRICULUM_TREE: TreeNode =
       children: [
         { tool: "rules-of-thumb", label: "Design heuristics", why: "Design heuristics and the index of the Process Design Heuristics guide." },
         { tool: "tree-of-chemistry", label: "Tree of chemistry", why: "Commodity chemicals as one graph of routes from eleven roots." },
-        { tool: "open-molecular-tools", label: "Open molecular tools", why: "Open programs that compute properties from molecular structure, with licences." },
+        { tool: "open-molecular-tools", label: "Open molecular tools", why: "Open programs that compute properties from molecular structure, with licenses." },
       ],
     },
   ],

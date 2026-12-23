@@ -169,22 +169,22 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
     n: 6,
     title: "Inside the dome: the lever rule at constant volume",
     body: "While two phases remain, the pressure is the {@saturation|saturation} pressure of the temperature, the same for every "
-      + "fill, and the contents are a mixture of the saturated liquid and the saturated vapour at that "
-      + "temperature.  Their masses follow from the specific volume of the tank by the {@lever-rule|lever rule}: the {@vapour-quality|vapour quality} is the share "
-      + "of the vapour in the mass, and the level of the sight glass is the volume fraction of the liquid.  The "
+      + "fill, and the contents are a mixture of the saturated liquid and the saturated vapor at that "
+      + "temperature.  Their masses follow from the specific volume of the tank by the {@lever-rule|lever rule}: the {@vapour-quality|vapor quality} is the share "
+      + "of the vapor in the mass, and the level of the sight glass is the volume fraction of the liquid.  The "
       + "specific volumes of the two saturated legs change with temperature, so the quality and the level change "
       + "although the tank's own specific volume does not.  The internal energy of each leg is its enthalpy less "
       + "\\(P v\\).",
     formula: String.raw`x = \frac{v - v_f}{v_g - v_f}, \qquad \varepsilon = \frac{(1-x)\,v_f}{v}, \qquad u = (1-x)\,u_f + x\,u_g, \quad u = h - P_\mathrm{sat}\,v`,
     where: [
-      { sym: "x", means: "Vapour quality, the vapour's share of the mass.", unit: "-" },
+      { sym: "x", means: "Vapor quality, the vapor's share of the mass.", unit: "-" },
       { sym: "v_f", means: "Specific volume of the saturated liquid at the temperature.", unit: "m3/kg" },
-      { sym: "v_g", means: "Specific volume of the saturated vapour at the temperature.", unit: "m3/kg" },
+      { sym: "v_g", means: "Specific volume of the saturated vapor at the temperature.", unit: "m3/kg" },
       { sym: "\\varepsilon", means: "Liquid volume fraction of the tank: the level in the sight glass.", unit: "-" },
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure at the temperature.", unit: "Pa" },
       { sym: "h", means: "Specific enthalpy of a saturated leg.", unit: "J/kg" },
       { sym: "u_{f}", means: "Specific internal energy of the saturated liquid.", unit: "J/kg" },
-      { sym: "u_{g}", means: "Specific internal energy of the saturated vapour.", unit: "J/kg" },
+      { sym: "u_{g}", means: "Specific internal energy of the saturated vapor.", unit: "J/kg" },
     ],
     note: "A fill below the critical density ends with the last drop of liquid gone; a fill above it ends with "
       + "the last bubble gone, the liquid filling the tank.  Only the critical fill reaches the {@critical-point|critical point}, "
@@ -228,7 +228,7 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
     body: "The system is a closed charge of two liquids under a piston at constant pressure.  The charge is closed, so "
       + "the overall composition never changes, and the piston's work is inside the enthalpy at constant pressure, so the "
       + "heat added is the change of enthalpy.  A pure liquid boils at one temperature; a mixture boils from the "
-      + "{@bubble-point|bubble point}, where the first vapour appears, to the {@dew-point|dew point}, where the last liquid "
+      + "{@bubble-point|bubble point}, where the first vapor appears, to the {@dew-point|dew point}, where the last liquid "
       + "disappears, and both phases change composition on the way.  The first bubble is richer in the more volatile "
       + "component than the liquid, and the last drop is poorer than the charge.  At every state in between the "
       + "{@lever-rule|lever rule} on the benzene balance divides the charge between the phases.  Solved for \\(y\\), the same balance is the {@flash-line|operating line of the flash}.",
@@ -236,8 +236,8 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
     where: [
       { sym: "z", means: "Overall benzene mole fraction of the charge, fixed.", unit: "-" },
       { sym: "x", means: "Benzene mole fraction of the liquid.", unit: "-" },
-      { sym: "y", means: "Benzene mole fraction of the vapour.", unit: "-" },
-      { sym: "\\psi", means: "Vapour fraction: moles of vapour per mole of charge.", unit: "-" },
+      { sym: "y", means: "Benzene mole fraction of the vapor.", unit: "-" },
+      { sym: "\\psi", means: "Vapor fraction: moles of vapor per mole of charge.", unit: "-" },
       { sym: "Q", means: "Heat added to the charge at constant pressure.", unit: "J" },
       { sym: "n", means: "Moles in the charge.", unit: "mol" },
       { sym: "h", means: "Molar enthalpy of the whole charge.", unit: "J/mol" },
@@ -266,7 +266,7 @@ export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: str
     id: "heat-capacity-range",
     title: "Temperature range of the gas data",
     body: "The ideal-gas heat capacity of nitrogen in the catalogue is fitted over 250 K to 1500 K, and its "
-      + "behaviour above 1200 K is not settled.  The pressure slider stops where the sudden path "
+      + "behavior above 1200 K is not settled.  The pressure slider stops where the sudden path "
       + "from 300 K stays below 1200 K, and the expansion side stops at 0.5 bar so that the reversible end "
       + "stays inside the fitted range.  The reversible search visits lower temperatures on its way, and the run "
       + "announces that as a trial advisory.",
@@ -301,8 +301,8 @@ export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: str
     id: "boil-ideal-pair",
     title: "Equilibrium at every instant",
     body: "Both phases are uniform and in equilibrium at every state of the charge, the liquid is an ideal solution "
-      + "({@raoult-law|Raoult's law} declared) and the vapour an ideal gas at 1 atm.  The height of the piston in the drawing follows "
-      + "the vapour fraction and is schematic.",
+      + "({@raoult-law|Raoult's law} declared) and the vapor an ideal gas at 1 atm.  The height of the piston in the drawing follows "
+      + "the vapor fraction and is schematic.",
   },
 ];
 
@@ -416,8 +416,8 @@ export const BOIL_PROBLEMS: readonly ExperimentProblem[] = [
       + "the first bubble to the last drop, and the relative volatility at the first bubble and at the last drop.",
   },
   {
-    n: 2, title: "Heating until the vapour is 60 % benzene",
+    n: 2, title: "Heating until the vapor is 60 % benzene",
     statement: `A closed charge of ${BOIL_PROBLEM.z2} benzene is heated at 1 atm from its first bubble.  Calculate the heat `
-      + `needed to reach a vapour of ${BOIL_PROBLEM.y2} benzene, the moles of liquid left and the composition of that liquid.`,
+      + `needed to reach a vapor of ${BOIL_PROBLEM.y2} benzene, the moles of liquid left and the composition of that liquid.`,
   },
 ];

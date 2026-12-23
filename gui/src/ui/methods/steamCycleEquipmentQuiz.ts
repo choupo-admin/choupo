@@ -38,11 +38,11 @@ export function steamEquipmentQuiz(): QuizQuestion[] {
   const own = boilerRow(OWN_GAS_PER_WATER)!, lo = boilerRow(GAS_VALUES[0]!)!, hi = boilerRow(GAS_VALUES[GAS_VALUES.length - 1]!)!;
   const sh = sectionShares(own);
   const biggest = SECTIONS.reduce((a, b) => (sh[b] > sh[a] ? b : a));
-  const q1 = { options: ["the economiser", "the evaporator section", "the superheater"], correct: SECTIONS.indexOf(biggest) };
+  const q1 = { options: ["the economizer", "the evaporator section", "the superheater"], correct: SECTIONS.indexOf(biggest) };
 
   const extraHeating = own.sections.evaporator.Q_kW > own.sections.evaporator.Q_latent_kW;
   const q2 = place(extraHeating ? "the section also heats the water over the last kelvin below boiling" : "the section only boils the water",
-    ["the gas is hottest in this section", "the drum is at a lower pressure than the economiser"], 1);
+    ["the gas is hottest in this section", "the drum is at a lower pressure than the economizer"], 1);
 
   const sameWater = SECTIONS.every((s) => Math.abs(lo.sections[s].Q_kW / hi.sections[s].Q_kW - 1) < 1e-6);
   const q3 = { options: ["they stay the same", "they rise", "they fall"], correct: sameWater ? 0 : vsOne(hi.sections.economiser.Q_kW / lo.sections.economiser.Q_kW, 1e-6) === 0 ? 1 : 2 };
@@ -86,7 +86,7 @@ export function steamEquipmentQuiz(): QuizQuestion[] {
       feedback: "The evaporator section carries the latent heat of all the water, which is larger than either "
         + "sensible duty." },
     { id: "se-latent-row", steps: [2], q: "Why is the duty of the evaporator section larger than the latent heat of the water it boils?", ...q2,
-      feedback: "The economiser stops a few kelvin below boiling (the approach). The evaporator section heats the water over those last kelvin as well as boiling it." },
+      feedback: "The economizer stops a few kelvin below boiling (the approach). The evaporator section heats the water over those last kelvin as well as boiling it." },
     { id: "se-water-duties", steps: [2, 3], q: "The gas flow is raised from its lowest computed value to its highest.  What do the three water-side duties do?", ...q3,
       feedback: "The water side is fixed (pressure, feedwater and steam temperature), so the three duties are the "
         + "same at every gas flow. Only the gas temperatures change." },

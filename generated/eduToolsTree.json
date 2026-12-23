@@ -139,7 +139,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -157,7 +157,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -247,7 +247,7 @@
         {
           "tool": "claus-gibbs",
           "label": "Claus furnace",
-          "why": "Gibbs minimisation of a Claus furnace and boiler, run live.",
+          "why": "Gibbs minimization of a Claus furnace and boiler, run live.",
           "href": "/app/?workspace=methods&tool=claus-gibbs"
         },
         {
@@ -535,7 +535,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -655,7 +655,7 @@
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -697,7 +697,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -714,8 +714,8 @@
         },
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         },
         {
@@ -787,7 +787,7 @@
         {
           "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
-          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
@@ -973,7 +973,7 @@
         {
           "tool": "property-data-sources",
           "label": "Sources",
-          "why": "Where property data come from, their licences, and a held-out fit.",
+          "why": "Where property data come from, their licenses, and a held-out fit.",
           "href": "/app/?workspace=methods&tool=property-data-sources"
         },
         {
@@ -1003,7 +1003,7 @@
         {
           "tool": "linear-algebra-without-pain",
           "label": "Linear algebra",
-          "why": "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+          "why": "LU factorization, pivoting, conditioning, block structure and definiteness.",
           "href": "/app/?workspace=methods&tool=linear-algebra-without-pain"
         },
         {
@@ -1032,20 +1032,20 @@
         },
         {
           "tool": "active-set-qp",
-          "label": "Quadratic programme",
-          "why": "The working set of a constrained quadratic programme, and its multipliers.",
+          "label": "Quadratic program",
+          "why": "The working set of a constrained quadratic program, and its multipliers.",
           "href": "/app/?workspace=methods&tool=active-set-qp"
         },
         {
           "tool": "quasi-newton",
           "label": "Quasi-Newton",
-          "why": "How an optimiser learns curvature from its steps",
+          "why": "How an optimizer learns curvature from its steps",
           "href": "/app/?workspace=methods&tool=quasi-newton"
         },
         {
           "tool": "optimizers",
-          "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
+          "label": "Optimization",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -1075,7 +1075,7 @@
         {
           "tool": "open-molecular-tools",
           "label": "Open molecular tools",
-          "why": "Open programs that compute properties from molecular structure, with licences.",
+          "why": "Open programs that compute properties from molecular structure, with licenses.",
           "href": "/app/?workspace=methods&tool=open-molecular-tools"
         }
       ],
@@ -1352,7 +1352,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -1370,7 +1370,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -1460,7 +1460,7 @@
         {
           "tool": "claus-gibbs",
           "label": "Claus furnace",
-          "why": "Gibbs minimisation of a Claus furnace and boiler, run live.",
+          "why": "Gibbs minimization of a Claus furnace and boiler, run live.",
           "href": "/app/?workspace=methods&tool=claus-gibbs"
         },
         {
@@ -1676,7 +1676,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -1694,7 +1694,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -1807,7 +1807,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -1849,7 +1849,7 @@
         "mixtures"
       ],
       "line": null,
-      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapour, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "entry": "mixture-equilibrium",
       "sequence": false,
       "lookup": false,
@@ -1859,7 +1859,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -1915,7 +1915,7 @@
       "seeAlso": [
         {
           "tool": "open-molecular-tools",
-          "why": "Open programs that compute properties from molecular structure, with licences."
+          "why": "Open programs that compute properties from molecular structure, with licenses."
         }
       ]
     },
@@ -1974,7 +1974,7 @@
         {
           "tool": "claus-gibbs",
           "label": "Claus furnace",
-          "why": "Gibbs minimisation of a Claus furnace and boiler, run live.",
+          "why": "Gibbs minimization of a Claus furnace and boiler, run live.",
           "href": "/app/?workspace=methods&tool=claus-gibbs"
         },
         {
@@ -2530,7 +2530,7 @@
       "seeAlso": [
         {
           "tool": "fluidised-beds",
-          "why": "Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass."
+          "why": "Minimum fluidization, Geldart groups, regimes, bubbles and gas bypass."
         }
       ]
     },
@@ -2715,7 +2715,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -2835,7 +2835,7 @@
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -2877,7 +2877,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -2894,8 +2894,8 @@
         },
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         },
         {
@@ -3160,7 +3160,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -3280,7 +3280,7 @@
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -3322,7 +3322,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -3421,7 +3421,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -3620,7 +3620,7 @@
         "drying"
       ],
       "line": null,
-      "intro": "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+      "intro": "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapor goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
       "entry": "drying-balance",
       "sequence": false,
       "lookup": false,
@@ -3630,7 +3630,7 @@
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -3698,7 +3698,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -3759,8 +3759,8 @@
       "chapters": [
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         },
         {
@@ -3816,8 +3816,8 @@
       "chapters": [
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         }
       ],
@@ -3992,7 +3992,7 @@
         {
           "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
-          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
@@ -4195,7 +4195,7 @@
         {
           "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
-          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         }
       ],
@@ -4862,8 +4862,8 @@
         "edutools",
         "computation-data"
       ],
-      "line": "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
-      "intro": "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimisation.",
+      "line": "From equations and measurements to a verifiable result: property data, regression, solvers and optimization.",
+      "intro": "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimization.",
       "entry": "equations-to-result",
       "sequence": false,
       "lookup": false,
@@ -4885,7 +4885,7 @@
         {
           "tool": "property-data-sources",
           "label": "Sources",
-          "why": "Where property data come from, their licences, and a held-out fit.",
+          "why": "Where property data come from, their licenses, and a held-out fit.",
           "href": "/app/?workspace=methods&tool=property-data-sources"
         },
         {
@@ -4915,7 +4915,7 @@
         {
           "tool": "linear-algebra-without-pain",
           "label": "Linear algebra",
-          "why": "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+          "why": "LU factorization, pivoting, conditioning, block structure and definiteness.",
           "href": "/app/?workspace=methods&tool=linear-algebra-without-pain"
         },
         {
@@ -4944,20 +4944,20 @@
         },
         {
           "tool": "active-set-qp",
-          "label": "Quadratic programme",
-          "why": "The working set of a constrained quadratic programme, and its multipliers.",
+          "label": "Quadratic program",
+          "why": "The working set of a constrained quadratic program, and its multipliers.",
           "href": "/app/?workspace=methods&tool=active-set-qp"
         },
         {
           "tool": "quasi-newton",
           "label": "Quasi-Newton",
-          "why": "How an optimiser learns curvature from its steps",
+          "why": "How an optimizer learns curvature from its steps",
           "href": "/app/?workspace=methods&tool=quasi-newton"
         },
         {
           "tool": "optimizers",
-          "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
+          "label": "Optimization",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -5001,7 +5001,7 @@
         {
           "tool": "property-data-sources",
           "label": "Sources",
-          "why": "Where property data come from, their licences, and a held-out fit.",
+          "why": "Where property data come from, their licenses, and a held-out fit.",
           "href": "/app/?workspace=methods&tool=property-data-sources"
         },
         {
@@ -5015,7 +5015,7 @@
       "seeAlso": [
         {
           "tool": "open-molecular-tools",
-          "why": "Open programs that compute properties from molecular structure, with licences."
+          "why": "Open programs that compute properties from molecular structure, with licenses."
         }
       ]
     },
@@ -5097,7 +5097,7 @@
         {
           "tool": "linear-algebra-without-pain",
           "label": "Linear algebra",
-          "why": "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+          "why": "LU factorization, pivoting, conditioning, block structure and definiteness.",
           "href": "/app/?workspace=methods&tool=linear-algebra-without-pain"
         },
         {
@@ -5160,14 +5160,14 @@
     },
     {
       "id": "optimisation",
-      "title": "Optimisation",
+      "title": "Optimization",
       "path": [
         "edutools",
         "computation-data",
         "optimisation"
       ],
       "line": null,
-      "intro": "Constrained optimisation from the quadratic programme and the quasi-Newton step to the interior-point method, and the optimisation of a flowsheet.",
+      "intro": "Constrained optimization from the quadratic program and the quasi-Newton step to the interior-point method, and the optimization of a flowsheet.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -5176,20 +5176,20 @@
       "chapters": [
         {
           "tool": "active-set-qp",
-          "label": "Quadratic programme",
-          "why": "The working set of a constrained quadratic programme, and its multipliers.",
+          "label": "Quadratic program",
+          "why": "The working set of a constrained quadratic program, and its multipliers.",
           "href": "/app/?workspace=methods&tool=active-set-qp"
         },
         {
           "tool": "quasi-newton",
           "label": "Quasi-Newton",
-          "why": "How an optimiser learns curvature from its steps",
+          "why": "How an optimizer learns curvature from its steps",
           "href": "/app/?workspace=methods&tool=quasi-newton"
         },
         {
           "tool": "optimizers",
-          "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
+          "label": "Optimization",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -5238,7 +5238,7 @@
         {
           "tool": "open-molecular-tools",
           "label": "Open molecular tools",
-          "why": "Open programs that compute properties from molecular structure, with licences.",
+          "why": "Open programs that compute properties from molecular structure, with licenses.",
           "href": "/app/?workspace=methods&tool=open-molecular-tools"
         }
       ],

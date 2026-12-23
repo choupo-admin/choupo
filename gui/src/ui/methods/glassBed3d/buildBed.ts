@@ -192,7 +192,7 @@ function buildBed(kit: Kit, run: GlassBedRun, label?: string, ownRod = false): K
   const dDP = display(0.15, 0.07, 0.25, 0.84, lcd("DIFFERENTIAL PRESSURE", () => tx().dP));
   const dIn = display(0.07, 0.035, 0.19, 0.76, lcd("P IN", () => tx().pIn));
   const dOut = display(0.07, 0.035, 0.28, 0.76, lcd("P OUT", () => tx().pOut));
-  const dAn = display(0.15, 0.06, 0.25, 0.22, lcd("CO2 ANALYSER, OUTLET", () => tx().analyser));
+  const dAn = display(0.15, 0.06, 0.25, 0.22, lcd("CO2 ANALYZER, OUTLET", () => tx().analyser));
   const dRot = display(0.14, 0.04, XR, 0.46, lcd("FEED", () => tx().rotameter));
   const marks = recorderMarks(run);
   const tEnd = run.instants[run.instants.length - 1]!.t_s;

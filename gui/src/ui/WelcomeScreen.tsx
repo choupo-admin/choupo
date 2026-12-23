@@ -296,7 +296,7 @@ export function WelcomeScreen() {
         </Stack>
 
         <Text size="xs" c="dimmed" ta="center" maw={620}>
-          Cases are plain-text dicts on disk — the GUI runs and visualises them.
+          Cases are plain-text dicts on disk — the GUI runs and visualizes them.
           Author with a text editor or the in-app assistant; the dicts stay the
           source of truth.
         </Text>

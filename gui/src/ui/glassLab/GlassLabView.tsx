@@ -126,7 +126,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
           onChange={(v) => { const m = v as ViewMode; setMode(m); p.onMode?.(m); }} />
         <Button size="compact-xs" variant="default" onClick={() => setPaused((x) => !x)}>{paused ? "Play" : "Pause"}</Button>
         <Button size="compact-xs" variant="default" onClick={snapshot} title="Save the picture as a PNG for slides">Snapshot</Button>
-        {p.soundMap && <Button size="compact-xs" variant={soundOn ? "filled" : "default"} onClick={() => void toggleSound()} title="Synthesised sound: rate and loudness follow the engine's flows; timbre is illustrative">{soundOn ? "Sound on" : "Sound off"}</Button>}
+        {p.soundMap && <Button size="compact-xs" variant={soundOn ? "filled" : "default"} onClick={() => void toggleSound()} title="Synthesized sound: rate and loudness follow the engine's flows; timbre is illustrative">{soundOn ? "Sound on" : "Sound off"}</Button>}
         {p.toolbarExtra}
       </Group>
       {p.banner}

@@ -135,7 +135,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "a `royalty {}` without the last operating year that carries it stops the run, and the royalty is charged in years 1..expiry only; a royalty with no end is the error.",
       gate: "check_economic_extensions" },
     { kind: "none", file: "", needle: "",
-      says: "Choupo does not catch a royalty whose window was declared wrongly against the patent, nor one paid for a licence that is not held; the check belongs to the author (the calendar is in the patent-expiry tool)." },
+      says: "Choupo does not catch a royalty whose window was declared wrongly against the patent, nor one paid for a license that is not held; the check belongs to the author (the calendar is in the patent-expiry tool)." },
   ],
   workingCapital: [
     { kind: "refuses", file: "src/postProcessing/EconomicsPass.cpp",

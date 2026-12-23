@@ -675,7 +675,7 @@ export function BatchMembraneTool(): JSX.Element {
           ? "The engine published the ideal and this chapter recomputed it "
             + "from the same R_0 and N; where the two rows agree, one law is "
             + "quoted twice and not two laws."
-          : "In concentration mode the engine publishes no idealisation, "
+          : "In concentration mode the engine publishes no idealization, "
             + "because the washout law is not the law of this mode "
             + "(BatchDiafilter.cpp).  The power-law row is this chapter's own, "
             + "from the engine's R_0 and VCF."}
@@ -719,7 +719,7 @@ export function BatchMembraneTool(): JSX.Element {
           ? "This run declares no fouling block, so the permeance is the "
             + "membrane record's clean value throughout and the flux moves "
             + "only through the physics of osmotic pressure and "
-            + "polarisation.  The membrane control selects the twin that "
+            + "polarization.  The membrane control selects the twin that "
             + "declares one."
           : `This run declares Hermia's \`${vessel.fouling.law}\` law with `
             + `k = ${fmt(vessel.fouling.k)}.  The case's own required `
@@ -894,7 +894,7 @@ export function BatchMembraneTool(): JSX.Element {
                 + `curve would give a second maximum with the true optimum `
                 + `between them, and the conservative rule would take the `
                 + `lower.  No case in the corpus declares a second buffer's `
-                + `flux behaviour, so the curve is not drawn.`}{" "}
+                + `flux behavior, so the curve is not drawn.`}{" "}
             {view.cAxis.converted
               ? `The bench method plots g/L against L/(m²·h), and so does `
                 + `the axis above: the run publishes the concentration in `

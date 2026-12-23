@@ -102,12 +102,12 @@ export function GibbsFigure({ w }: { w: WaterFacts | null }): JSX.Element {
   const t = { fontSize: 11, fill: ink } as const;
   return (
     <svg viewBox="0 0 720 190" width="100%" style={{ maxWidth: 720, display: "block" }} role="img"
-      aria-label="The Gibbs energy per unit mass of water in the liquid and in the vapour at the same temperature and pressure, drawn as two bars of equal length">
+      aria-label="The Gibbs energy per unit mass of water in the liquid and in the vapor at the same temperature and pressure, drawn as two bars of equal length">
       <text x={10} y={22} {...t} fontWeight={700}>Water at {g4(w?.liquid.T)} K and {g6(w?.liquid.p)} Pa</text>
       <text x={10} y={64} {...t}>liquid</text>
       <rect x={90} y={48} width={w ? 420 : 0} height={22} fill="none" stroke={ink} strokeWidth={1.4} />
       <text x={520} y={64} {...t}>g = {g6(w?.liquid.g)} J/kg</text>
-      <text x={10} y={104} {...t}>vapour</text>
+      <text x={10} y={104} {...t}>vapor</text>
       <rect x={90} y={88} width={w ? 420 : 0} height={22} fill="none" stroke={ink} strokeWidth={1.4} />
       <text x={520} y={104} {...t}>g = {g6(w?.vapour.g)} J/kg</text>
       <text x={10} y={146} {...t}>The two states differ in density, enthalpy and entropy; their Gibbs energies are the same.</text>
@@ -125,12 +125,12 @@ function WaterCard({ w, busy }: { w: WaterFacts | null; busy: boolean }): JSX.El
       <Row what="temperature of both states" value={g4(w?.liquid.T)} unit="K" by="engine" />
       <Row what="pressure of both states" value={g6(w?.liquid.p)} unit="Pa" by="engine" />
       <Row what="Gibbs energy of the liquid, g" value={g6(w?.liquid.g)} unit="J/kg" by="engine" />
-      <Row what="Gibbs energy of the vapour, g" value={g6(w?.vapour.g)} unit="J/kg" by="engine" />
-      <Row what="g liquid less g vapour" value={e2(w?.dg)} unit="J/kg" by="page" />
+      <Row what="Gibbs energy of the vapor, g" value={g6(w?.vapour.g)} unit="J/kg" by="engine" />
+      <Row what="g liquid less g vapor" value={e2(w?.dg)} unit="J/kg" by="page" />
       <Row what="density of the liquid" value={g4(w?.liquid.rho)} unit="kg/m3" by="engine" />
-      <Row what="density of the vapour" value={g4(w?.vapour.rho)} unit="kg/m3" by="engine" />
-      <Row what="enthalpy of vaporisation, h vapour less h liquid" value={g6(w?.dh)} unit="J/kg" by="page" />
-      <Row what="T times (s vapour less s liquid)" value={g6(w?.TdS)} unit="J/kg" by="page" />
+      <Row what="density of the vapor" value={g4(w?.vapour.rho)} unit="kg/m3" by="engine" />
+      <Row what="enthalpy of vaporization, h vapor less h liquid" value={g6(w?.dh)} unit="J/kg" by="page" />
+      <Row what="T times (s vapor less s liquid)" value={g6(w?.TdS)} unit="J/kg" by="page" />
     </Frame>
   );
 }
@@ -140,10 +140,10 @@ function FugacityCard({ w, busy }: { w: WaterFacts | null; busy: boolean }): JSX
     <Frame id="fugacity" title="Example 5. The fugacity coefficient of water in the two phases (engine run)" run={GIBBS_WATER_CASE} busy={busy}
       arithmetic="f = phi p of each phase (a pure fluid); the difference of the two coefficients">
       <Row what="fugacity coefficient of the liquid, phi" value={g6(w?.liquid.phi)} unit="-" by="engine" />
-      <Row what="fugacity coefficient of the vapour, phi" value={g6(w?.vapour.phi)} unit="-" by="engine" />
-      <Row what="phi liquid less phi vapour" value={e2(w?.dphi)} unit="-" by="page" />
+      <Row what="fugacity coefficient of the vapor, phi" value={g6(w?.vapour.phi)} unit="-" by="engine" />
+      <Row what="phi liquid less phi vapor" value={e2(w?.dphi)} unit="-" by="page" />
       <Row what="fugacity of the liquid, phi p" value={g6(w?.fLiquid)} unit="Pa" by="page" />
-      <Row what="fugacity of the vapour, phi p" value={g6(w?.fVapour)} unit="Pa" by="page" />
+      <Row what="fugacity of the vapor, phi p" value={g6(w?.fVapour)} unit="Pa" by="page" />
     </Frame>
   );
 }
@@ -191,7 +191,7 @@ function PairCard({ p, busy }: { p: PairFacts | null; busy: boolean }): JSX.Elem
 function DuhemCard({ p, busy }: { p: PairFacts | null; busy: boolean }): JSX.Element {
   return (
     <Frame id="duhem" title="Example 1. The Gibbs-Duhem relation on the engine's activities (engine run)" run={GIBBS_PAIR_CASE} busy={busy}
-      arithmetic="x1 d ln a1/dx1 and x2 d ln a2/dx1 by the central difference of the two neighbouring nodes of the engine's activity table; their sum">
+      arithmetic="x1 d ln a1/dx1 and x2 d ln a2/dx1 by the central difference of the two neighboring nodes of the engine's activity table; their sum">
       <Row what="composition of the node, x (water)" value={g4(p?.gd?.x)} unit="-" by="engine" />
       <Row what="x1 d ln a1/dx1" value={g4(p?.gd?.t1)} unit="-" by="page" />
       <Row what="x2 d ln a2/dx1" value={g4(p?.gd?.t2)} unit="-" by="page" />
@@ -333,7 +333,7 @@ export function GibbsChemicalPotentialTool({ results }: { results?: GibbsRuns } 
       <GibbsFigure w={w} />
       <Group gap={8} wrap="wrap">
         <Text size="xs" c="dimmed" data-figure-caption="">
-          Water at one temperature and one pressure on its saturation line: a liquid state and a vapour state of the
+          Water at one temperature and one pressure on its saturation line: a liquid state and a vapor state of the
           IAPWS-95 formulation.  Each bar is the Gibbs energy per unit mass of one state.
         </Text>
         <OriginMark of="engine" run={liveRun(GIBBS_WATER_CASE, live && water.busy, `fig:${w?.liquid.g ?? "-"}`)} />
@@ -349,7 +349,7 @@ export function GibbsChemicalPotentialTool({ results }: { results?: GibbsRuns } 
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          Water at {g4(w?.liquid.T)} K and {g6(w?.liquid.p)} Pa, liquid and vapour: g = {g6(w?.liquid.g)} J/kg and
+          Water at {g4(w?.liquid.T)} K and {g6(w?.liquid.p)} Pa, liquid and vapor: g = {g6(w?.liquid.g)} J/kg and
           g = {g6(w?.vapour.g)} J/kg, the same Gibbs energy in two states of very different density.
         </Text>
         <OriginMark of="engine" run={liveRun(GIBBS_WATER_CASE, live && water.busy, `open:${w?.liquid.g ?? "-"}`)} />

@@ -118,7 +118,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "fraction of flooding is given, and the answer is the diameter that keeps the busiest stage at that "
       + "fraction. In rating mode the designer gives the diameter, and the answer is how close to flooding "
       + "the column runs. The diameter is the next hardware decision. It comes before the efficiency, "
-      + "because the efficiency of a tray depends on the vapour and liquid velocities, which depend on the "
+      + "because the efficiency of a tray depends on the vapor and liquid velocities, which depend on the "
       + "area. Both modes appear here. The cyclohexane splitter is rated at its built diameter, and the "
       + "diameter its busiest section would need is shown beside it. The ethanol column of the design "
       + "chapter is designed, and its busiest stage runs at the fraction asked. The two modes are the same "
@@ -139,7 +139,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
     body: "A real tray does not reach equilibrium. The stage model allows for this with a Murphree efficiency. "
       + "The efficiency can be given in one of two ways, never both. It can be declared, as one value for "
       + "the whole column. The table shows the cyclohexane splitter with one efficiency equal to the mean of "
-      + "the computed values. Or it can be computed for every tray from the tray geometry, the vapour and "
+      + "the computed values. Or it can be computed for every tray from the tray geometry, the vapor and "
       + "liquid flows and the properties of the phases. The flows depend on the profile and the profile "
       + "depends on the efficiencies, so the column is solved again until the efficiencies stop changing. "
       + "The number of passes is shown. The computed efficiencies differ from tray to tray. Using one value "
@@ -207,7 +207,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
     title: "Trays, random packing or structured packing",
     body: "What pressure drop does one theoretical stage cost? Three devices give three answers, each from one "
       + "calculation at total reflux. A sieve-tray column gives its pressure drop and the number of "
-      + "theoretical stages of its trays. A packed bed gives the pressure drop per metre and the height of "
+      + "theoretical stages of its trays. A packed bed gives the pressure drop per meter and the height of "
       + "one stage. The table forms the pressure drop per theoretical stage for each. It also shows how "
       + "loaded each device is: the approach to flooding of the trays, the approach of the structured bed to "
       + "its flooding pressure drop, and the liquid load and holdup of the two beds. The three devices "
@@ -313,7 +313,7 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
     id: "witness-not-validation",
     title: "The example column is an illustration, not a validation",
     body: "The tray geometry and liquid viscosity of the splitter come from a laboratory paper at total "
-      + "reflux. The feed, reflux and distillate rate are assumed, and chosen to give a vapour flow close to "
+      + "reflux. The feed, reflux and distillate rate are assumed, and chosen to give a vapor flow close to "
       + "that of the paper. No measurements at finite reflux with these trays are available, so the computed "
       + "efficiencies are predictions that have not been checked against experiment.",
   },

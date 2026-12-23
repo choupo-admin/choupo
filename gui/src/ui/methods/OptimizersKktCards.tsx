@@ -79,7 +79,7 @@ export function KktCertificateCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="sm" c="dimmed">
-        Status as printed: {run.status}, {run.reason}; {run.iterations} iterations, {run.simulatorRuns} simulator runs.  Objective (the recovery, maximised) {f6(run.objective)}.
+        Status as printed: {run.status}, {run.reason}; {run.iterations} iterations, {run.simulatorRuns} simulator runs.  Objective (the recovery, maximized) {f6(run.objective)}.
       </Text>
     </Frame>
   );

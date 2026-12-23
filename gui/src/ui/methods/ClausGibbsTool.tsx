@@ -185,7 +185,7 @@ export function ClausGibbsTool(): JSX.Element {
             <XYPlot series={series} tight
               xLabel="boiler temperature, K"
               yLabel="mole fraction in the outlet gas"
-              ariaLabel="Mole fractions of S2 and S8 in the boiler outlet gas against the boiler temperature, computed by the engine by Gibbs-energy minimisation" />
+              ariaLabel="Mole fractions of S2 and S8 in the boiler outlet gas against the boiler temperature, computed by the engine by Gibbs-energy minimization" />
           ) : (
             <Text size="sm" c={INK}>{bSweep.busy ? "the engine is running the case…" : "the engine's runs have yet to arrive"}</Text>
           )}
@@ -298,7 +298,7 @@ export function ClausGibbsTool(): JSX.Element {
   const fit = dg && dg.every((r) => r.dg !== null) ? linearFit(dg.map((r) => [r.T, r.dg!] as const)) : null;
   const cross = dg ? crossing(dg.map((r) => r.T), dg.map((r) => r.y2), dg.map((r) => r.y8)) : null;
   const exampleAllotrope = (
-    <Example n={4} title="Dimerisation of S2 to S8 from the boiler sweep">
+    <Example n={4} title="Dimerization of S2 to S8 from the boiler sweep">
       <OriginMark of="engine" run={liveB} note="the mole fractions of S2 and S8 of the nine boiler runs, at the air rate set" />
       <OriginMark of="page" arithmetic={`Δg° = −R T ln[ y8 / (y2⁴ (P/P°)³) ], P = the boiler pressure, P° = 1 bar; a least-squares line Δg° = Δh − T Δs through the nine points; the crossing of y2 and y8 by linear interpolation between sweep points`} />
       {dg ? (
@@ -363,7 +363,7 @@ export function ClausGibbsTool(): JSX.Element {
         </Table.ScrollContainer>
       ) : WAIT}
       <Text size="sm">
-        The furnace temperature rises with the air rate over this range, as more hydrogen sulfide is oxidised to
+        The furnace temperature rises with the air rate over this range, as more hydrogen sulfide is oxidized to
         sulfur dioxide and water.
       </Text>
     </Example>

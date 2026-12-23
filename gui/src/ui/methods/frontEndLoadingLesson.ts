@@ -335,7 +335,7 @@ export const FEL_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "Individual process items solved at FEED-like fidelity do not make the project definition FEED. The class follows the maturity of the whole "
-      + "multidisciplinary definition and estimating basis, not the rigour of one process model (section Choupo at each stage).",
+      + "multidisciplinary definition and estimating basis, not the rigor of one process model (section Choupo at each stage).",
     origins: ["reference"],
   },
   {

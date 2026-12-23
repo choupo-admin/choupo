@@ -315,7 +315,7 @@ export const PRESS_LIMITS: readonly { id: string; title: string; body: string }[
   {
     id: "one-press",
     title: "One press with cycle-averaged streams",
-    body: "The steady flowsheet represents the press by cycle averages; the chapter maximises the "
+    body: "The steady flowsheet represents the press by cycle averages; the chapter maximizes the "
       + "average rate of one press and treats neither the filtrate buffer, the feed pump nor the "
       + "downstream units that a stop-start cycle loads differently.",
   },

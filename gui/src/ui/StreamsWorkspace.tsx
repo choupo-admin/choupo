@@ -824,8 +824,8 @@ function PSDBlock({
         <Text size="sm" c="dimmed">
           Not computed by the producer of this stream.  PSD is generated
           only by units that solve a population balance (MSMPR / FVM
-          crystalliser, spray dryer, cyclone cut, bag-filter cake).
-          For an equilibrium crystalliser the magma carries the crystal
+          crystallizer, spray dryer, cyclone cut, bag-filter cake).
+          For an equilibrium crystallizer the magma carries the crystal
           mass but no size distribution -- switch the unit's{" "}
           <Text span ff="monospace">model</Text> to{" "}
           <Text span ff="monospace">MSMPR</Text> or{" "}
@@ -906,7 +906,7 @@ function PSDBlock({
 // of having to guess.  Matched by a prefix of the row label (labels carry
 // units, e.g. "Ḣ (kW)").
 const FIELD_HELP: { match: string; help: string }[] = [
-  { match: "vf", help: "Vapour fraction: mole fraction of the stream that is vapour (0 = all liquid, 1 = all vapour)." },
+  { match: "vf", help: "Vapor fraction: mole fraction of the stream that is vapor (0 = all liquid, 1 = all vapor)." },
   { match: "Ḣ", help: "Enthalpy flow = molar flow × molar enthalpy. The energy the stream carries per unit time." },
   { match: "H ", help: "Molar enthalpy: energy content per mole, relative to the package's reference state." },
   { match: "F_mass", help: "Mass flow rate of the stream (kg per unit time)." },

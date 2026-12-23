@@ -178,7 +178,7 @@ export function columnDatasheetHtml(
       + `The vertical position of the stack within the shell is not published: `
       + `the sheet gives H and the tray spacing but not how the leftover height `
       + `splits between the disengagement space above and the sump below, so `
-      + `the stack is drawn centred. `
+      + `the stack is drawn centered. `
       + `The auxiliary boxes are drawn only for items this run actually sized, `
       + `and they carry no scale at all. `
       + `Nozzles are STUBS with a service label: Choupo computes no nozzle size `
@@ -412,7 +412,7 @@ export function columnDatasheetHtml(
        <p class="cap">One flowsheet unit, several physical objects.  Each was
        sized by the same pass and has its own specification sheet; the ones
        below have no schematic Choupo can draw from a sheet alone, and a
-       labelled box is what goes there instead of another kind's picture.</p>
+       labeled box is what goes there instead of another kind's picture.</p>
        <div class="grid">${otherBlocks}</div>`
     : ""}
   <div class="foot">

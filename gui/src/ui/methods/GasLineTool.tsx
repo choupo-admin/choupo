@@ -305,7 +305,7 @@ export function GasLineTool(): JSX.Element {
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-flag-note="">
         Relative error of the outlet pressure of the mean-density formula against the length, at the flow
-        of the control, up to 98 % of L_max.  The grey line is where the pressure has fallen by 40 % of the
+        of the control, up to 98 % of L_max.  The gray line is where the pressure has fallen by 40 % of the
         inlet pressure{L40 !== null ? ` (L = ${g4(L40)} m at this flow)` : ""}: the level at which the
         engine issues its advisory, a convention of the engine and not a bound derived from the equations.
       </Text>

@@ -68,7 +68,7 @@ export const BUND_SOURCES: readonly BundSource[] = [
       + "3(2)(d), no valve, pipe or opening for draining through them; "
       + "3(2)(e), a fill or draw-off pipe through them adequately sealed; "
       + "3(5), drip trays for drums; and regulation 2, its scope -- England, "
-      + "oil, and not containers of 200 litres or less, containers in a "
+      + "oil, and not containers of 200 liters or less, containers in a "
       + "building or wholly underground, small domestic stores, premises "
       + "refining oil or distributing it onward, or oil used on a farm." },
   { id: "hse-hsg176", kind: "guidance",
@@ -174,7 +174,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "no operator to act at the moment of the spill, which is exactly the "
       + "moment the power, the instruments and the operators may be "
       + "occupied or gone.  HSG176 (paragraph 156) lists what it is for: to "
-      + "keep a flammable liquid or its vapour from ignition sources and out "
+      + "keep a flammable liquid or its vapor from ignition sources and out "
       + "of the drains, to let the spill be recovered under control, to "
       + "limit the surface of the liquid and so the size of a fire, to stop "
       + "a burning liquid spreading to other plant and people, to hold the "
@@ -234,7 +234,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
     body: "The geometric capacity is the volume of the empty box: the floor "
       + "area times the wall height.  It is the number most easily written "
       + "down; it takes no account of the tanks standing in the box.  A floor is rarely "
-      + "flat: it falls towards a low collection point (a sump) so that a "
+      + "flat: it falls toward a low collection point (a sump) so that a "
       + "small spill or the rain runs to one place and not round the tanks "
       + "(HSG176 paragraphs 164-165).  If the wall height is measured at the sump "
       + "and the floor rises away from it, the box holds less than A h by "
@@ -249,7 +249,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "the floor area inside the wall, L times W", unit: "m2" },
       { sym: "h_\\mathrm{w}", means: "the wall height, above the floor at its lowest point", unit: "m" },
       { sym: "\\Delta", means: "the fall of the floor across the bund", unit: "m" },
-      { sym: "s", means: "the slope of the floor towards the sump", unit: "m/m" },
+      { sym: "s", means: "the slope of the floor toward the sump", unit: "m/m" },
       { sym: "L", means: "the length of the bund, along the fall", unit: "m" },
       { sym: "W", means: "the width of the bund, across the fall", unit: "m" },
       { sym: "x", means: "the distance from the sump, along L", unit: "m" },
@@ -355,7 +355,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "keeps the top of the wall empty, for the things a static volume "
       + "cannot see: the wave a sudden failure throws at the wall, foam, "
       + "wind.  And a bund round a burning tank receives the water used to "
-      + "fight the fire and to cool its neighbours (HSG176 paragraph 156 "
+      + "fight the fire and to cool its neighbors (HSG176 paragraph 156 "
       + "counts holding it among a bund's purposes): the chapter computes no "
       + "fire-water volume, because that depends on the fire-fighting the "
       + "site plans, which nothing here knows.",
@@ -376,7 +376,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "compulsory unless it says so; and England's Control of Pollution "
       + "(Oil Storage) Regulations 2001, regulation 3(2)(a), make the same "
       + "two figures law for the oil stores they cover, which excludes, among "
-      + "others, containers of 200 litres or less, containers in a building, "
+      + "others, containers of 200 liters or less, containers in a building, "
       + "and premises that refine oil or distribute it onward (regulation 2). "
       + "Read as arithmetic, the 110 % is a margin over the largest tank, one "
       + "tank being expected to fail rather than all, and the 25 % governs "
@@ -452,7 +452,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "small but loads the wall more (the thrust of the liquid grows as "
       + "the square of its depth, the overturning moment as the cube; "
       + "bund.ts, function wallLoad), turns the bund into a pit that can hold "
-      + "vapour heavier than air and is harder to escape from (HSG176 "
+      + "vapor heavier than air and is harder to escape from (HSG176 "
       + "paragraph 160 says a fixed means of escape may be necessary, and "
       + "warns that a 225 mm "
       + "brick or block wall over 600 mm high is likely to collapse under a "
@@ -469,7 +469,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "with four walls.",
     formula: String.raw`F = \frac{\rho\,g\,h_\mathrm{w}^2}{2}, \qquad M = \frac{\rho\,g\,h_\mathrm{w}^3}{6}`,
     where: [
-      { sym: "F", means: "the thrust of the liquid on one metre of wall, the bund full", unit: "N/m" },
+      { sym: "F", means: "the thrust of the liquid on one meter of wall, the bund full", unit: "N/m" },
       { sym: "M", means: "its overturning moment about the wall's foot", unit: "N m/m" },
       { sym: "\\rho", means: "the density of the stored liquid", unit: "kg/m3" },
     ],
@@ -481,7 +481,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "pull in opposite directions.  It stops the liquid spreading -- to "
       + "the drains, under other plant, to an ignition source.  And by "
       + "holding it, it makes a pool whose surface is the bund's free floor: "
-      + "the area the liquid evaporates from (the flammable vapour), and the "
+      + "the area the liquid evaporates from (the flammable vapor), and the "
       + "area a pool fire would burn over.  Both grow with the surface, so a "
       + "low, wide bund makes a larger cloud and a larger fire than a high, "
       + "narrow one for the same spill, and a fire in a bund heats the tanks "
@@ -494,7 +494,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       tool: "pool-fire",
       toolLabel: "Pool-fire radiation and the distance it sets",
       stepTitle: "Burning rate: the Burgess correlation and one measurement",
-      body: "A pool burns at a rate per square metre of its surface, so the "
+      body: "A pool burns at a rate per square meter of its surface, so the "
         + "pool the bund makes sets the fire.  The pool-fire chapter builds that "
         + "rate from the fuel up and carries it to a radiation distance.",
     },
@@ -563,7 +563,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "can hold.  For any chosen length, width, wall height and freeboard "
       + "the example below gives the geometric, net and useful capacities, "
       + "ruptures the largest tank, and reports where the level stops and "
-      + "how much margin remains, in cubic metres and in centimetres of wall.",
+      + "how much margin remains, in cubic meters and in centimeters of wall.",
   },
   {
     n: 16,
@@ -582,7 +582,7 @@ export const BUND_LIMITS: readonly LessonLimit[] = [
   { id: "static", title: "Static volume",
     body: "The arithmetic balances volumes.  The surge of a catastrophic failure, "
       + "which can carry liquid over a wall the volume says is high enough, "
-      + "is not modelled; the freeboard stands for it, and no value is "
+      + "is not modeled; the freeboard stands for it, and no value is "
       + "suggested for it." },
   { id: "loss", title: "Losses from the pool",
     body: "Nothing leaves the pool except over the wall and through the "
@@ -595,10 +595,10 @@ export const BUND_LIMITS: readonly LessonLimit[] = [
       + "valve and its pipe." },
   { id: "geometry", title: "Bund geometry",
     body: "The bund is a rectangle; the tanks stand in one row along it, "
-      + "evenly spaced, and the section is drawn through their centres.  The "
+      + "evenly spaced, and the section is drawn through their centers.  The "
       + "floor falls in one direction to a sump at one end, whose own small "
       + "volume is not counted; a tank on the sloped floor is counted as if "
-      + "level at its centre, which is exact once the liquid covers its "
+      + "level at its center, which is exact once the liquid covers its "
       + "footprint." },
   { id: "engine", title: "Engine arithmetic and chapter arithmetic",
     body: "Choupo's layout check (BundArithmetic.H) computes the gross, "
@@ -720,15 +720,15 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
       + "one of the same volume.  Which statement is right?",
     options: [
       "They are equivalent, since they hold the same volume",
-      "The low wide one makes a larger pool — more vapour, a larger fire — "
+      "The low wide one makes a larger pool — more vapor, a larger fire — "
         + "but leaves the tanks ventilated and reachable",
       "The low wide one is safer in every respect, because its wall is lower",
       "The high narrow one is safer in every respect, because its pool is smaller",
     ],
     correct: 1,
     feedback: "The pool's surface is the bund's free floor, and both the "
-      + "vapour and a pool fire grow with it.  A high wall keeps "
-      + "the pool small but loads the wall more, can hold heavy vapour like "
+      + "vapor and a pool fire grow with it.  A high wall keeps "
+      + "the pool small but loads the wall more, can hold heavy vapor like "
       + "a pit, is harder to escape from and keeps fire-fighters further "
       + "away.  The choice is a compromise, not neutral.",
   },

@@ -49,7 +49,7 @@ export interface SectionAccent { light: string; dark: string }
 
 export const SECTION_ACCENTS: Record<MethodDiscipline, SectionAccent> = {
   "How Choupo works":                { light: "#7a6a58", dark: "#c9b8a3" },
-  "Modelling & scale-up":            { light: "#8a3fc0", dark: "#cd9cf0" },
+  "Modeling & scale-up":            { light: "#8a3fc0", dark: "#cd9cf0" },
   "Thermodynamics":                  { light: "#4a43d0", dark: "#a6a3ff" },
   "Property data & parameters":      { light: "#0b7a75", dark: "#4fd1c5" },
   "Separations & phase equilibria":  { light: "#0b78a8", dark: "#5ec2ee" },

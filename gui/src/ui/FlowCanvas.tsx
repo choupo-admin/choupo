@@ -1505,7 +1505,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
       const format = (ev as CustomEvent<{ format?: "svg" | "png" }>).detail?.format ?? "svg";
       if (!wrapperRef.current) return;
       const what = cc.follow ? `following ${cc.follow}`
-        : colourField ? `coloured by ${legends[0]?.title ?? colourField}` : "coloured by phase";
+        : colourField ? `colored by ${legends[0]?.title ?? colourField}` : "colored by phase";
       void exportFlowsheetFigure({
         format,
         wrapper: wrapperRef.current,
@@ -1830,7 +1830,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
               <Button size="compact-xs" variant="white" color="dark"
                 leftSection={<IconX size={12} />}
                 onClick={() => cc.set({ follow: null })}
-                title="Return to the normal colouring">
+                title="Return to the normal coloring">
                 back to normal
               </Button>
             </Group>

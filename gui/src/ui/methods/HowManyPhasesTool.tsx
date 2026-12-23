@@ -545,9 +545,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
         <Text size="sm" data-summary="engine">
           The lines follow the order of the section: the test of the feed
           {log.some((l) => /stability-driven route/.test(l))
-            && <>, the split from the incipient phase that the test names (Rachford-Rice, successive substitution, Newton&apos;s method), with no minimisation</>}
+            && <>, the split from the incipient phase that the test names (Rachford-Rice, successive substitution, Newton&apos;s method), with no minimization</>}
           {flash && flash.starts !== null && flash.evaluations !== null
-            && <>, the minimisation ({flash.starts} starts, {flash.evaluations} evaluations of G)</>}
+            && <>, the minimization ({flash.starts} starts, {flash.evaluations} evaluations of G)</>}
           {flash && <>, G/RT of the pair ({g4(flash.gSplit)}) below that of the feed as one liquid ({g4(flash.gFeed)})</>},
           the equal-activity residual before and after Newton&apos;s method, and the two liquids
           at x1 = {g4(d.binodal[0]!.x)} and {g4(d.binodal[1]!.x)}, the ends of the common tangent of the figure.

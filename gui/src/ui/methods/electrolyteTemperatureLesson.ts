@@ -156,7 +156,7 @@ export const ET_LIMITS: readonly LessonLimit[] = [
     id: "three-points",
     title: "One anchor, three molalities",
     body: "The measured KCl table has three molalities at each temperature. It anchors the "
-      + "temperature behaviour of one salt in the 1-1 family and measures it nowhere else: the "
+      + "temperature behavior of one salt in the 1-1 family and measures it nowhere else: the "
       + "tree holds no measured activity coefficient of a 2-1 salt away from 25 °C, so in the "
       + "window figure neither family is judged right.",
   },
@@ -165,7 +165,7 @@ export const ET_LIMITS: readonly LessonLimit[] = [
     title: "No measured solubility in the tree",
     body: "The solubility of gypsum and anhydrite against temperature is the engine's answer and "
       + "is not compared with a measured curve: the tree holds no such data. The page shows "
-      + "where the temperature behaviour comes from, not that it is right.",
+      + "where the temperature behavior comes from, not that it is right.",
   },
   {
     id: "above-range",

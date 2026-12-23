@@ -432,7 +432,7 @@ export const MARKERS: readonly LogMarker[] = [
       + "viewer's selector changes it, and the log grows or shrinks with it." },
   { id: "outerDict", kind: "header", stream: "out", startsWith: "outerDict:",
     cite: "outerDictLine",
-    means: "Whether an outer driver (a sweep, an optimisation) wraps the "
+    means: "Whether an outer driver (a sweep, an optimization) wraps the "
       + "solve. \"not present\" means one pass." },
   { id: "postDict", kind: "header", stream: "out", startsWith: "postDict:",
     cite: "postDictLine",
@@ -448,14 +448,14 @@ export const MARKERS: readonly LogMarker[] = [
   { id: "v2GammaPhi", kind: "header", stream: "out",
     startsWith: "[v2 native] equilibrium gammaPhi", cite: "v2GammaPhi",
     means: "The property package, as assembled: the formulation, the liquid "
-      + "model and the vapour model. It is printed each time a package is "
+      + "model and the vapor model. It is printed each time a package is "
       + "built — once for the solve, and again by the steps after it that "
       + "rebuild one (the T-x-y scan, the writers) — so it repeats." },
   { id: "v2Reactive", kind: "header", stream: "out",
     startsWith: "[v2 native] equilibrium electrolyteGammaPhi", cite: "v2Reactive",
     means: "The property package, as assembled, for a reactive electrolyte "
       + "system: speciation network, gas-liquid transfer records, which "
-      + "species may enter the vapour." },
+      + "species may enter the vapor." },
   { id: "resolvedView", kind: "header", stream: "out",
     startsWith: "[properties]", cite: "resolvedView",
     means: "The resolved view of a property context, printed before the "
@@ -470,7 +470,7 @@ export const MARKERS: readonly LogMarker[] = [
     means: "The classifier's conclusions about each component (how it takes "
       + "part in the chemistry, which convention prices it), printed by the "
       + "loop cited here; the builder then adds [resolver] lines naming "
-      + "what it built and what the case authorised." },
+      + "what it built and what the case authorized." },
   { id: "chemistryMasters", kind: "header", stream: "out",
     startsWith: "[chemistry] masters DERIVED", cite: "chemistryMasters",
     means: "The master species of the aqueous network, derived from the "
@@ -582,7 +582,7 @@ export const MARKERS: readonly LogMarker[] = [
     startsWith: "outer-Newton convergence (normalized residual",
     opens: { startsWith: "verdict" }, cite: "fiveNumbers",
     means: "The full verdict: the raw residual at the start and the end, the "
-      + "normalised residual at the start and the end, their reduction, the "
+      + "normalized residual at the start and the end, their reduction, the "
       + "controls, the criterion that decided and the verdict. A residual "
       + "quoted alone is a magnitude compared with nothing; this block says "
       + "what it was compared with." },
@@ -684,7 +684,7 @@ export const MARKERS: readonly LogMarker[] = [
   // ---- advisories at their site -------------------------------------------------
   { id: "psat", kind: "advisory", stream: "err", startsWith: "[psat] ",
     cite: "psat",
-    means: "A vapour pressure was evaluated outside the temperature range its "
+    means: "A vapor pressure was evaluated outside the temperature range its "
       + "fit declares. The value is still returned — extrapolation is a "
       + "legitimate choice — and said, here and again in the caveat block.",
     act: ACT_ADVISORY },

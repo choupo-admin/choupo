@@ -105,7 +105,7 @@ function IgnitionCard({ name, setName, run }: { name: IntegratorName; setName: (
   if (counters && counters.intervals > 0) {
     rows.push([`accepted and rejected steps, summed over ${counters.intervals} intervals`, `${int(counters.accepted)} and ${int(counters.rejected)}`]);
     if (counters.jacobians !== null)
-      rows.push(["Jacobians, factorisations, right-hand sides (seulex)",
+      rows.push(["Jacobians, factorizations, right-hand sides (seulex)",
         `${int(counters.jacobians)}, ${int(counters.factorisations ?? 0)}, ${int(counters.rhs ?? 0)}`]);
     if (lam !== null) {
       rows.push(["largest |λ| of the run (Gershgorin bound)", `${sci(lam)} 1/s`]);
@@ -208,7 +208,7 @@ function SparseCard(): JSX.Element {
       <OriginMark of="page" note="n³/3 and its ratio to the recorded sparse count" />
       <Text size="sm" data-sc-dense-lu="">
         Dense LU of the {NOX03_ROWS}-row matrix: n³/3 = {int(dense)} multiply-adds; recorded sparse count {int(NOX03_SPARSE_MULTIPLY_ADDS)};
-        ratio {(dense / NOX03_SPARSE_MULTIPLY_ADDS).toFixed(2)}. The whole run gains 1.07 times, because the factorisation is one part of the time
+        ratio {(dense / NOX03_SPARSE_MULTIPLY_ADDS).toFixed(2)}. The whole run gains 1.07 times, because the factorization is one part of the time
         of one step.
       </Text>
     </Stack>
@@ -345,7 +345,7 @@ export function StiffChemistryTool(): JSX.Element {
       step(1),
       bench(<Example n={2} title="Amplification factors and step counts of RK4 and implicit Euler"><Calculator /></Example>)] },
     section(2, bench(<Example n={3} title="Three Jacobians and the audit of the analytic one"><JacobianCard name={name} run={run} /></Example>)),
-    section(3, bench(<Example n={4} title="Dense and sparse factorisation of the nox03 matrix"><SparseCard /></Example>)),
+    section(3, bench(<Example n={4} title="Dense and sparse factorization of the nox03 matrix"><SparseCard /></Example>)),
     section(4, bench(<Example n={5} title="Step counts of nox03 by integrator and tolerance"><CountsCard run={run} /></Example>)),
     section(5, bench(<Example n={6} title="Where the time of one nox03 run goes"><CostCard /></Example>)),
     section(6, bench(<Example n={7} title="The 17 vessels of nox02 against Cantera"><VesselCard /></Example>)),
@@ -356,7 +356,7 @@ export function StiffChemistryTool(): JSX.Element {
           Related chapters:{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("linear-algebra-without-pain")}>
             Linear algebra without pain
-          </Anchor>{" "}(the LU factorisation),{" "}
+          </Anchor>{" "}(the LU factorization),{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("fast-and-slow")}>
             Fast and slow
           </Anchor>{" "}(time scales in a model) and{" "}

@@ -66,7 +66,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
       + "in each molecule, and two published tables: the group parameters and the main-group interaction "
       + "parameters.  A binary parameter fitted to the mixture is absent from the list of inputs, which is "
       + "the sense of the word predictive.  The engine's model is the original UNIFAC with the "
-      + "vapour-liquid parameter table (class UNIFAC, file src/thermo/activityCoefficient/UNIFAC.cpp); its "
+      + "vapor-liquid parameter table (class UNIFAC, file src/thermo/activityCoefficient/UNIFAC.cpp); its "
       + "result depends on temperature and liquid composition and is independent of pressure.  The figure "
       + "is one run of the engine: the operation propertyScan1D evaluates \\(\\gamma_1\\) and "
       + "\\(\\gamma_2\\) at 41 compositions from \\(x_1 = 0\\) to 1 at the temperature set.  The pair and "
@@ -152,7 +152,7 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
       + "form of the UNIQUAC residual term, with \\(\\Theta\\) for the molecular area fraction, \\(\\Psi\\) "
       + "for the molecular interaction factor and \\(Q_k\\) for \\(q_i\\).  It depends on the group "
       + "composition and the temperature, and on the molecules only through the groups they supply: the "
-      + "model assigns a group the same behaviour in every molecule.  The engine evaluates it in "
+      + "model assigns a group the same behavior in every molecule.  The engine evaluates it in "
       + "lnGammaGroups, with the sum \\(\\sum_n \\Theta_n \\Psi_{nm}\\) formed once for each \\(m\\).",
     formula: String.raw`X_m = \frac{\sum_i \nu_m^{(i)} x_i}{\sum_i \sum_n \nu_n^{(i)} x_i} \qquad \Theta_m = \frac{Q_m X_m}{\sum_n Q_n X_n} \qquad \ln\Gamma_k = Q_k\left[\,1 - \ln\!\Big(\sum_m \Theta_m \Psi_{mk}\Big) - \sum_m \frac{\Theta_m \Psi_{km}}{\sum_n \Theta_n \Psi_{nm}}\right]`,
     where: [
@@ -215,9 +215,9 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
       + "that lacks its pair is a different case: there the remedy is a regression of data for that pair, "
       + "while an unlisted group pair is a gap of the published table, closed only by a new, named "
       + "parameter set.  A component whose record declares no groups stops the run with a message "
-      + "naming it.  Where the case authorises the approximation, such a component is given "
+      + "naming it.  Where the case authorizes the approximation, such a component is given "
       + "\\(\\gamma = 1\\) and the others are evaluated at the composition restricted to the components "
-      + "with groups and renormalised, which keeps the model consistent with the {@gibbs-duhem|Gibbs-Duhem} relation.",
+      + "with groups and renormalized, which keeps the model consistent with the {@gibbs-duhem|Gibbs-Duhem} relation.",
   },
 ];
 
@@ -302,9 +302,9 @@ export const UNIFAC_LIMITS: readonly LessonLimit[] = [
   {
     id: "table",
     title: "Parameter table",
-    body: "The engine's table is the original UNIFAC table for vapour-liquid equilibrium (the record's "
+    body: "The engine's table is the original UNIFAC table for vapor-liquid equilibrium (the record's "
       + "header names its source).  Liquid-liquid equilibrium is a different use of the same equations, "
-      + "for which the vapour-liquid parameters are a weak basis.",
+      + "for which the vapor-liquid parameters are a weak basis.",
   },
   {
     id: "accuracy",

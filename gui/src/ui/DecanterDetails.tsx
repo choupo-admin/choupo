@@ -27,7 +27,7 @@ export function DecanterDetails({ unit, kpis, tUnit }: {
       </Text>
       <Table withTableBorder fz="xs">
         <Table.Thead><Table.Tr>
-          <Table.Th>mole fraction</Table.Th><Table.Th>vapour in</Table.Th><Table.Th>L1 organic</Table.Th>
+          <Table.Th>mole fraction</Table.Th><Table.Th>vapor in</Table.Th><Table.Th>L1 organic</Table.Th>
           <Table.Th>L2 aqueous</Table.Th><Table.Th>reflux</Table.Th><Table.Th>draw</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>

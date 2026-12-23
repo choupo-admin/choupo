@@ -77,8 +77,8 @@ export function FluidsCard(): JSX.Element {
 
 export function SizeCard(): JSX.Element {
   return (
-    <Frame id="fluid-size" title="Example 12. Heat per cubic metre of suction vapour" arithmetic="heat per kg and per kmol from the duty, the mass flow and the molar mass of the record; the suction volume is one megawatt over the capacity">
-      <Grid id="fluid-size" head={["fluid", "molar mass / (kg/kmol)", "heat per kg / (kJ/kg)", "heat per kmol / (MJ/kmol)", "suction vapour / (kg/m3)", "capacity / (kJ/m3)", "suction for 1 MW of heat / (m3/s)"]}
+    <Frame id="fluid-size" title="Example 12. Heat per cubic meter of suction vapor" arithmetic="heat per kg and per kmol from the duty, the mass flow and the molar mass of the record; the suction volume is one megawatt over the capacity">
+      <Grid id="fluid-size" head={["fluid", "molar mass / (kg/kmol)", "heat per kg / (kJ/kg)", "heat per kmol / (MJ/kmol)", "suction vapor / (kg/m3)", "capacity / (kJ/m3)", "suction for 1 MW of heat / (m3/s)"]}
         rows={compared().map((r) => ({ key: r.id, cells: [label(r), g5(r.molarMass), g4(heatPerKg(r)), g4(heatPerKmol(r)), g4(r.rho_suction), g4(r.vhc_kJ_m3), g3(suctionPerMW(r))] }))} />
     </Frame>
   );
@@ -88,7 +88,7 @@ export function ValveCard(): JSX.Element {
   const rows = compared();
   return (
     <Frame id="fluid-valve" title="Example 13. The valve's toll" arithmetic="the reduced temperature is the rejection temperature over the record's critical temperature; the share is the valve's exergy destroyed over the shaft work">
-      <Grid id="fluid-valve" head={["fluid", "critical T / K", "T of rejection / critical T", "vapour after the valve", "exergy destroyed in the valve / kW", "valve's share of the work", "COP heating"]}
+      <Grid id="fluid-valve" head={["fluid", "critical T / K", "T of rejection / critical T", "vapor after the valve", "exergy destroyed in the valve / kW", "valve's share of the work", "COP heating"]}
         rows={rows.map((r) => ({ key: r.id, cells: [label(r), g5(r.criticalT), g3(reducedHot(r)), g3(r.vf_valve), g4(r.destroyed_kW["expansionValve"]), g3(valveShare(r)), g4(copHeating(r))] }))} />
       <PointChart id="valve-toll" ariaLabel="Valve's share of the work against the reduced rejection temperature, one point per fluid"
         xLabel="rejection temperature / critical temperature" yLabel="valve's share of the work"
@@ -102,7 +102,7 @@ export function DischargeCard(): JSX.Element {
     <Frame id="fluid-discharge" title="Example 14. The compressor's outlet temperature" arithmetic="the yes and no column compares the isentropic outlet with the saturation temperature of the condenser">
       <Grid id="fluid-discharge" head={["fluid", "isentropic outlet / K", "outlet / K", "isentrope ends below the condensing temperature", "desuperheat duty / kW"]}
         rows={compared().map((r) => ({ key: r.id, cells: [label(r), g5(r.T_isentropic), g5(r.T_discharge), yesNo(r.isentropeInDome), g4(r.Q_sensible_hot_kW)] }))} />
-      <Text size="xs" c="dimmed">On a row marked yes, the isentropic end state lies inside the two-phase region and the run prices it on the vapour branch: the work of that row carries that reading.</Text>
+      <Text size="xs" c="dimmed">On a row marked yes, the isentropic end state lies inside the two-phase region and the run prices it on the vapor branch: the work of that row carries that reading.</Text>
     </Frame>
   );
 }

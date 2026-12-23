@@ -125,7 +125,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "equal-activity equations above, accepted only when it converges, the two liquids stay "
       + "distinct and the {@gibbs-energy|Gibbs energy} is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
       + "The start matters because an iteration from the feed itself can converge to the trivial root in which "
-      + "both liquids equal the feed.  Only when this route fails does the engine find the two liquids by minimising the Gibbs energy of mixing "
+      + "both liquids equal the feed.  Only when this route fails does the engine find the two liquids by minimizing the Gibbs energy of mixing "
       + "with a simplex search from several starting points.  The "
       + "map of the diagram is the ternary scan (PropertyScanTernary.cpp): this flash at every "
       + "interior node of a triangular grid, each node classified as one liquid or two, and the "
@@ -148,7 +148,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "by settling.",
     note: "The engine locates no plait point: the scan classifies grid nodes and the flash solves "
       + "tie lines, and neither solves the {@critical-point|critical-point} conditions.  Close to it the Newton "
-      + "iteration of the flash returns the trivial root, which the engine recognises by a "
+      + "iteration of the flash returns the trivial root, which the engine recognizes by a "
       + "composition difference below 1e-6 between the two liquids and discards "
       + "(LiquidLiquidSplit.H).  The page reports the shortest tie line the scan published, which "
       + "bounds the plait point on one side only.",
@@ -387,7 +387,7 @@ export const HUNTER_NASH_QUIZ: readonly QuizQuestion[] = [
     q: "Where does the mixture of two streams lie on the triangular diagram?",
     options: [
       "On the straight line joining them, nearer the larger stream",
-      "At the centre of the triangle",
+      "At the center of the triangle",
       "On the plait point",
       "On the nearest side",
     ],

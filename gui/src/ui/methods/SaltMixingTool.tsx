@@ -379,11 +379,11 @@ function DesignTable({ model, fitRep }: { model: ModelId; fitRep: ReturnType<typ
                 <Table.Td>{g(r.hot.mM)} mol NaCl + {g(r.hot.mN)} mol KCl per kg water</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>KCl left in solution at {g(Tcold)} K</Table.Td>
                 <Table.Td>{g(r.coldN)} mol/kg water</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>KCl crystallised</Table.Td>
+              <Table.Tr><Table.Td>KCl crystallized</Table.Td>
                 <Table.Td>{g(r.kclCrystallisedGkg)} g per kg water</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>NaCl saturation ratio at {g(Tcold)} K (IAP/K_sp)</Table.Td>
                 <Table.Td>{g(r.naclSaturationRatioCold)} {r.naclSaturationRatioCold < 1
-                  ? "(below 1: NaCl stays dissolved)" : "(at or above 1: NaCl crystallises too)"}</Table.Td></Table.Tr>
+                  ? "(below 1: NaCl stays dissolved)" : "(at or above 1: NaCl crystallizes too)"}</Table.Td></Table.Tr>
             </Table.Tbody>
           </Table>
         ) : <Text size="xs" c="dimmed" mt={4}>The result requires a cold temperature below the hot one.</Text>}
@@ -757,7 +757,7 @@ export function SaltMixingTool(): JSX.Element {
     </Example>
   );
   const exampleCooling = (
-    <Example n={9} title="KCl crystallised by cooling a brine saturated with both salts">
+    <Example n={9} title="KCl crystallized by cooling a brine saturated with both salts">
       <DesignTable model={model} fitRep={fitRep} />
     </Example>
   );

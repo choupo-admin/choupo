@@ -395,7 +395,7 @@ export function mountInteraction(c: InteractionContext): InteractionHandle {
   function renderControls() {
     controlsBox.replaceChildren();
     if (compact) controlsBox.appendChild(button(controlsOpen ? "Hide controls" : "Controls",
-      "Show or hide the camera, tour and colour controls", () => { controlsOpen = !controlsOpen; renderControls(); renderColour(); }));
+      "Show or hide the camera, tour and color controls", () => { controlsOpen = !controlsOpen; renderControls(); renderColour(); }));
     if (!controlsOpen) return;
     const tourBtn = button(tourAt >= 0 ? "Tour (on)" : "Tour", "Guided tour, generated from the result",
       () => (tourAt >= 0 ? endTour() : startTour()), tourAt >= 0);
@@ -421,20 +421,20 @@ export function mountInteraction(c: InteractionContext): InteractionHandle {
   function renderLegend() {
     colourBox.replaceChildren();
     colourBox.style.display = (compact && (!controlsOpen || tourAt >= 0)) ? "none" : "block";
-    const opts: { value: string; label: string }[] = [{ value: "phase", label: "Colour by phase" }];
-    if (modes.T) opts.push({ value: "T", label: "Colour by temperature" });
-    if (modes.P) opts.push({ value: "P", label: "Colour by pressure" });
-    if (modes.x) opts.push({ value: "x", label: "Colour by mole fraction" });
+    const opts: { value: string; label: string }[] = [{ value: "phase", label: "Color by phase" }];
+    if (modes.T) opts.push({ value: "T", label: "Color by temperature" });
+    if (modes.P) opts.push({ value: "P", label: "Color by pressure" });
+    if (modes.x) opts.push({ value: "x", label: "Color by mole fraction" });
     const row = h("div", { display: "flex", gap: "4px", flexWrap: "wrap", alignItems: "center" });
     row.appendChild(select(opts, colourMode.kind, (v) => {
       colourMode = v === "x" ? { kind: "x", component: facts?.components[0] ?? "" }
         : { kind: v as "phase" | "T" | "P" };
       recolour();
-    }, "What the pipes are coloured by"));
+    }, "What the pipes are colored by"));
     if (colourMode.kind === "x" && facts)
       row.appendChild(select(facts.components.map((k) => ({ value: k, label: k })),
         colourMode.component, (v) => { colourMode = { kind: "x", component: v }; recolour(); },
-        "The component whose mole fraction colours the pipes"));
+        "The component whose mole fraction colors the pipes"));
     colourBox.appendChild(row);
     if (legend) {
       colourBox.appendChild(h("div", { fontWeight: "700", marginTop: "4px" }, legend.title));
@@ -453,7 +453,7 @@ export function mountInteraction(c: InteractionContext): InteractionHandle {
       for (const n of legend.notes) colourBox.appendChild(h("div", { opacity: "0.8", marginTop: "2px" }, n));
     }
     colourBox.appendChild(h("div", { opacity: "0.8", marginTop: "3px" },
-      "Particles: stylised. The engine publishes no line velocity; speed only grows with the mass flow."));
+      "Particles: stylized. The engine publishes no line velocity; speed only grows with the mass flow."));
     //  UTILITY LINES (C268 slice 2): a fixed colour per service family, the words beside it.
     const fams: string[] = [];
     for (const u of scene.utilityLines) if (!fams.includes(u.family)) fams.push(u.family);

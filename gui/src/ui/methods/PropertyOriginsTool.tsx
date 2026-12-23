@@ -131,12 +131,12 @@ const FIELDS: readonly { field: string; quantity: string; origin: string; consum
     consumer: "the temperature dependence of H, S and G" },
   { field: "Tc, Pc", quantity: "critical point", origin: "measured",
     consumer: "the parameters of a cubic equation of state (inactive under the ideal gas)" },
-  { field: "omega", quantity: "acentric factor", origin: "correlated, from the vapour pressure",
+  { field: "omega", quantity: "acentric factor", origin: "correlated, from the vapor pressure",
     consumer: "the temperature function of the cubic equation of state" },
   { field: "Tb, HvapTb", quantity: "boiling point, latent heat at Tb", origin: "measured",
-    consumer: "the latent heat at any temperature, by the Watson relation, unless the record carries a vaporisation datum at 298.15 K" },
+    consumer: "the latent heat at any temperature, by the Watson relation, unless the record carries a vaporization datum at 298.15 K" },
   { field: "vaporPressure", quantity: "Antoine coefficients and window", origin: "correlated",
-    consumer: "the vapour pressure and the K-values of every equilibrium calculation" },
+    consumer: "the vapor pressure and the K-values of every equilibrium calculation" },
   { field: "groups", quantity: "structural groups of the molecule", origin: "estimated",
     consumer: "the proposal of a component whose constants were never measured" },
 ];
@@ -274,7 +274,7 @@ export function PropertyOriginsTool(): JSX.Element {
     <Example n={1} title="Acentric factor of acetone against its Antoine fit">
       <OriginMark of={["reference", "page"]}
         arithmetic="T = 0.7 T_c; P_sat = P_c 10^-(1 + ω); log10 P = A - B/(T + C); difference = 100 (first - second)/second"
-        note="the critical constants, ω and the Antoine coefficients are the catalogue's record of acetone; the two vapour pressures are the page's arithmetic" />
+        note="the critical constants, ω and the Antoine coefficients are the catalogue's record of acetone; the two vapor pressures are the page's arithmetic" />
       {exOmega ? (
         <Text size="sm" data-example-omega="">
           At T<sub>r</sub> = 0.7 the temperature is {fx(exOmega.T, 2)} K.  The definition of ω with ω = {fx(recAcetone!.omega, 4)} and
@@ -282,8 +282,8 @@ export function PropertyOriginsTool(): JSX.Element {
           the same record gives {fx(exOmega.fromAntoine, 4)} bar at that temperature, which
           {exOmega.inWindow ? " lies inside" : " lies outside"} the window of the fit
           ({recAcetone!.antoineRange.join(" to ")} K).  The two differ by {sgn(exOmega.diff, 2)} %: the acentric factor
-          of the record and its vapour-pressure correlation describe the same curve at this point, as a value read
-          from vapour-pressure data must.
+          of the record and its vapor-pressure correlation describe the same curve at this point, as a value read
+          from vapor-pressure data must.
         </Text>
       ) : <Text size="sm" c="dimmed">The record of acetone is read when the catalogue is available.</Text>}
     </Example>
@@ -386,13 +386,13 @@ export function PropertyOriginsTool(): JSX.Element {
 
   // ---- Example 5: the consistency of the estimated constants -------------------
   const exampleConsistency = (
-    <Example n={5} title="Vapour pressure at the estimated boiling point">
+    <Example n={5} title="Vapor pressure at the estimated boiling point">
       <OriginMark of={["engine", "page"]} run={exRun}
         arithmetic="difference = 100 (P_sat(T_b) - 1.01325 bar)/1.01325 bar"
-        note="the vapour pressure is the engine's Ambrose-Walton evaluation on the estimated constants; the normal-boiling-point pressure is the definition" />
+        note="the vapor pressure is the engine's Ambrose-Walton evaluation on the estimated constants; the normal-boiling-point pressure is the definition" />
       {dAcetone && dAcetone.Psat_Tb_bar !== undefined ? (
         <Text size="sm" data-example-consistency="">
-          By definition the vapour pressure at the normal boiling point is {cc.atm_bar} bar.  The engine's vapour pressure
+          By definition the vapor pressure at the normal boiling point is {cc.atm_bar} bar.  The engine's vapor pressure
           of the estimated constants, evaluated at the estimated T<sub>b</sub> = {fx(dAcetone.Tb_K, 2)} K, is
           {" "}{fx(dAcetone.Psat_Tb_bar, 4)} bar, which differs by {sgn(pctError(dAcetone.Psat_Tb_bar, cc.atm_bar), 2)} %.  The difference is
           the disagreement of the Joback and Lee-Kesler relations with the Ambrose-Walton correlation, taken together;

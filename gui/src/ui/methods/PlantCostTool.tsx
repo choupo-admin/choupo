@@ -502,7 +502,7 @@ export function PlantCostTool(): JSX.Element {
       <OriginMark of={["reference", "page"]}
         arithmetic="K x ΣC_p with the paper's K and its Table 3 costs"
         note="the numbers of Table 3 are re-typed as numbers; no figure is copied" />
-      <Text size="xs" c="dimmed">Source: {ap.paper!.citation}. Licence: {ap.paper!.licence}.</Text>
+      <Text size="xs" c="dimmed">Source: {ap.paper!.citation}. License: {ap.paper!.licence}.</Text>
       <Text size="sm" data-paper-lang="">
         The paper totals the list at {fx(ap.paper!.printedTotal, 3)} million EUR (the list sums to {fx(pl.sum, 5)}) and applies K = {fx(ap.paper!.langK, 1)}: {ap.paper!.where}.
         {" "}{fx(ap.paper!.langK, 1)} x {fx(pl.sum, 5)} = {fx(pl.product, 3)} million EUR, printed by the paper as {fx(ap.paper!.printedPlant, 2)} million EUR
@@ -584,7 +584,7 @@ export function PlantCostTool(): JSX.Element {
 
   // ---- Example 8: working capital ------------------------------------------------------------------------
   const ex8 = (
-    <Example n={8} title="Working capital of the loop by the engine's fraction and by the itemised rule">
+    <Example n={8} title="Working capital of the loop by the engine's fraction and by the itemized rule">
       <OriginMark of={["engine", "page", "assumption"]} run={runInfo} set={["fraction of the fixed capital", "days"]}
         arithmetic="W_i = (d_r M + d_p K + d_s S + d_k K − d_y M)/365;  W_S = α S;  W_F = β F, with M, K, S and F from the engine's appraisal"
         assumed="the day counts and α are illustrations set by the reader" />
@@ -610,7 +610,7 @@ export function PlantCostTool(): JSX.Element {
             </Table.Tbody>
           </PanTable>
           <PanTable>
-            <Table.Thead><Table.Tr><Table.Th>itemised line</Table.Th><Table.Th>million EUR</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>itemized line</Table.Th><Table.Th>million EUR</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               <Table.Tr><Table.Td>raw-material stock = M d / 365</Table.Td><Table.Td>{fx(wr.rawStock, 3)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>product stock = K d / 365 (at cost)</Table.Td><Table.Td>{fx(wr.productStock, 3)}</Table.Td></Table.Tr>
@@ -622,7 +622,7 @@ export function PlantCostTool(): JSX.Element {
           <PanTable>
             <Table.Thead><Table.Tr><Table.Th>method</Table.Th><Table.Th>working capital, million EUR</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
-              <Table.Tr data-wc="itemised"><Table.Td>(i) itemised</Table.Td><Table.Td><b>{fx(wr.itemised, 2)}</b></Table.Td></Table.Tr>
+              <Table.Tr data-wc="itemised"><Table.Td>(i) itemized</Table.Td><Table.Td><b>{fx(wr.itemised, 2)}</b></Table.Td></Table.Tr>
               <Table.Tr data-wc="sales"><Table.Td>(ii) {pct(days.sales)} of sales</Table.Td><Table.Td><b>{fx(wr.ofSales, 2)}</b></Table.Td></Table.Tr>
               <Table.Tr data-wc="fci"><Table.Td>(iii) {pct(wcFrac)} of the fixed capital, page</Table.Td><Table.Td><b>{fx(wr.ofFci, 2)}</b></Table.Td></Table.Tr>
               <Table.Tr data-wc="engine"><Table.Td>(iii) the same, printed by the engine</Table.Td><Table.Td><b>{fx(cl.wc * M, 2)}</b></Table.Td></Table.Tr>
@@ -630,7 +630,7 @@ export function PlantCostTool(): JSX.Element {
           </PanTable>
           <Text size="sm" data-wc-spread="">
             Spread of the three methods (largest over smallest): {fx(wr.spread, 2)}, from {fx(wr.min, 2)} to {fx(wr.max, 2)} million EUR. The engine&apos;s case declares the fraction model;
-            the itemised rule on the same annual flows, with these day counts, gives {fx(wr.itemised / wr.ofFci, 1)} times that value, because the flows of a feedstock-dominated loop are large against its fixed capital.
+            the itemized rule on the same annual flows, with these day counts, gives {fx(wr.itemised / wr.ofFci, 1)} times that value, because the flows of a feedstock-dominated loop are large against its fixed capital.
           </Text>
           <Group gap="md" align="flex-end">
             <Num label="share x of the total capital in a book" unit="gives β = x/(1−x)" value={tciShare} step={0.01} w={190} onChange={setTciShare} />
@@ -662,7 +662,7 @@ export function PlantCostTool(): JSX.Element {
         <>
           <PanTable>
             <Table.Thead><Table.Tr>
-              <Table.Th>year</Table.Th><Table.Th>draw, page</Table.Th><Table.Th>draw, engine</Table.Th><Table.Th>interest capitalised, page</Table.Th><Table.Th>interest capitalised, engine</Table.Th>
+              <Table.Th>year</Table.Th><Table.Th>draw, page</Table.Th><Table.Th>draw, engine</Table.Th><Table.Th>interest capitalized, page</Table.Th><Table.Th>interest capitalized, engine</Table.Th>
               <Table.Th>interest paid, page</Table.Th><Table.Th>interest paid, engine</Table.Th><Table.Th>repayment, page</Table.Th><Table.Th>repayment, engine</Table.Th>
               <Table.Th>balance, page</Table.Th><Table.Th>balance, engine</Table.Th>
             </Table.Tr></Table.Thead>

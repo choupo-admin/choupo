@@ -148,7 +148,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "pressure-drop group into the friction factor times the Reynolds number, the "
       + "Poiseuille number, which is the constant 64 in laminar flow; density, "
       + "viscosity and diameter turn it into \\(f\\,\\mathrm{Re}^2\\), a group in which "
-      + "the velocity has cancelled, the natural group when the pressure drop is given "
+      + "the velocity has canceled, the natural group when the pressure drop is given "
       + "and the flow is the unknown.  The method does not prefer one basis; "
       + "convenience, tradition and the question being asked do.  Nor does it supply "
       + "the numbers that conventionally accompany a group: the 2 in the definition of "
@@ -357,7 +357,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Loss of scale separation",
-    body: "Linearisation of the full system about its fixed point gives the two rates "
+    body: "Linearization of the full system about its fixed point gives the two rates "
       + "of return as the roots of a quadratic.  When \\(\\gamma\\) is much larger than "
       + "\\(\\varepsilon\\) one root is close to \\(-2\\varepsilon\\), the master's own "
       + "rate, which is exactly what the reduced equation gives (its slope at "
@@ -370,7 +370,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "is proportional to the separation of scales.",
     formula: String.raw`\lambda^2 + \gamma\,\lambda + 2\varepsilon\gamma = 0 \;\Rightarrow\; \lambda_{1,2} = \frac{-\gamma \pm \sqrt{\gamma^2 - 8\varepsilon\gamma}}{2} \approx -2\varepsilon,\; -\gamma \quad (\gamma \gg \varepsilon)`,
     where: [
-      { sym: "\\lambda", means: "a rate of return to the fixed point (an eigenvalue of the linearised system)", unit: "1/time" },
+      { sym: "\\lambda", means: "a rate of return to the fixed point (an eigenvalue of the linearized system)", unit: "1/time" },
       { sym: "\\lambda_{1,2}", means: "the two eigenvalues", unit: "1/time" },
     ],
   },
@@ -525,7 +525,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "given pipe runs laminar or turbulent depends on the disturbances it meets "
       + "(how the fluid entered, how still the supply is, vibration reaching the line, "
       + "the imperfections of the wall) and is not determined by Re alone.  What "
-      + "appears is intermittent: turbulent puffs travelling through laminar flow, "
+      + "appears is intermittent: turbulent puffs traveling through laminar flow, "
       + "each of which may decay or split.  The state reached depends on the path, a "
       + "hysteresis: a flow brought up gently from rest can stay laminar far above the "
       + "Re at which an already turbulent flow, slowed down, becomes laminar again.  "
@@ -646,7 +646,7 @@ export const SIMPLICITY_SOURCES: readonly SimplicitySource[] = [
       + "intermittent flashes, the coil of wire bringing eddies in at less "
       + "than half the critical velocity, the two critical values and their "
       + "ratio of 43.7 to 278 (articles 16, 23 and 24).  Reynolds states his "
-      + "critical velocities as formulas in metres and degrees centigrade, "
+      + "critical velocities as formulas in meters and degrees centigrade, "
       + "not as Reynolds numbers; the two numbers the section gives, about "
       + "13 000 and close to 2000, are as the next source states them." },
   { id: "mukund-hof-2018",
@@ -810,7 +810,7 @@ export const SIMPLICITY_QUIZ: readonly QuizQuestion[] = [
   {
     id: "slaving-fails", steps: [9, 10],
     q: "In Haken's model the damping rate of the slave is four times the growth "
-      + "rate of the master, γ = 4ε.  What do the eigenvalues of the linearised "
+      + "rate of the master, γ = 4ε.  What do the eigenvalues of the linearized "
       + "system about the fixed point give?",
     options: [
       "-2ε and -4ε: real, the reduction is accurate",
@@ -828,9 +828,9 @@ export const SIMPLICITY_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "one-decade", steps: [12],
-    q: "The local exponent of a curve is -0.25 at the centre of a decade of Re and "
+    q: "The local exponent of a curve is -0.25 at the center of a decade of Re and "
       + "changes at 0.02 per unit of ln Re.  A power law tangent to the curve at the "
-      + "centre is used over the decade, half a decade (Δ ln Re = 1.15) on either "
+      + "center is used over the decade, half a decade (Δ ln Re = 1.15) on either "
       + "side.  What is its largest relative error, to the order of the Taylor "
       + "expansion?",
     options: [

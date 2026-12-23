@@ -114,9 +114,9 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
         + "leaving above it, and under it the pressure along that path: "
         + `flat at P1 = ${bar(P1)} bar, falling to its lowest at the vena `
         + `contracta just past the seat (${below ? "below zero, which a liquid cannot follow"
-          : choked ? `held near ${bar(Pvc)} bar by vaporisation: the flow is choked`
+          : choked ? `held near ${bar(Pvc)} bar by vaporization: the flow is choked`
           : `${bar(Pvc)} bar`}), `
-        + `then recovering to P2 = ${bar(P2)} bar, drawn against the vapour `
+        + `then recovering to P2 = ${bar(P2)} bar, drawn against the vapor `
         + `pressure Pv = ${bar(Pv)} bar.  ${flashing ? "The outlet is below Pv: flashing."
           : cavitating ? "Only the vena contracta is below Pv: cavitation." : "Nothing falls below Pv."}`}>
       {/* -- the valve body (cutaway) -- */}
@@ -196,7 +196,7 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
             </g>
           )}
           {flashing && (
-            <Label x={xs.out + 14} y={Math.min(y(P2), yPv) - 26} size={10} fill={HUE_B}>vapour stays</Label>
+            <Label x={xs.out + 14} y={Math.min(y(P2), yPv) - 26} size={10} fill={HUE_B}>vapor stays</Label>
           )}
         </g>
       )}
@@ -299,7 +299,7 @@ export function StagesDrawing({ stages, Pv }: { stages: readonly Stage[]; Pv: nu
     <svg viewBox={`0 0 ${W} ${H}`} style={SVG_STYLE} role="img"
       aria-label={`A trim of ${n} stage${n > 1 ? "s" : ""} drawn as ${n} restrictions in a pipe, `
         + "and under them the pressure stepping down through each, with a dip "
-        + `at each vena contracta.  ${bad} of the ${n} dips reach the vapour pressure.`}>
+        + `at each vena contracta.  ${bad} of the ${n} dips reach the vapor pressure.`}>
       {/* the pipe and its restrictions */}
       <line x1={x0} x2={x1} y1={18} y2={18} stroke={INK} strokeWidth={1.5} />
       <line x1={x0} x2={x1} y1={56} y2={56} stroke={INK} strokeWidth={1.5} />
@@ -514,7 +514,7 @@ export function BubbleCollapseDrawing(): JSX.Element {
   return (
     <svg viewBox="0 0 360 190" style={SVG_STYLE} role="img"
       aria-label={"The life of a cavitation bubble near a wall, left to "
-        + "right along the flow.  Where the pressure is below the vapour "
+        + "right along the flow.  Where the pressure is below the vapor "
         + "pressure the bubble grows; carried to where the pressure has "
         + "recovered, it collapses unevenly, its far side folding in to "
         + "drive a thin jet of liquid at the wall; repeated millions of times "

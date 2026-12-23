@@ -557,7 +557,7 @@ export function WhatIsExergyTool(): JSX.Element {
         operation (<Mono>src/propertyOps/Exergy.cpp</Mono>) calls the
         package’s real-fluid enthalpy and entropy four times, at{" "}
         <M t="(T, P, z)" /> and at <M t="(T_0, P_0, z)" /> with the same
-        normalised composition <M t="z" />, and publishes{" "}
+        normalized composition <M t="z" />, and publishes{" "}
         <Mono>dh</Mono> <M t="= h - h_0" />, <Mono>T0ds</Mono>{" "}
         <M t="= T_0\,(s - s_0)" /> and <Mono>b_physical</Mono>, their
         difference, per mole of stream.  Each property is the ideal-gas value

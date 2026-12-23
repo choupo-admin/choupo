@@ -42,7 +42,7 @@ export const EFZ_OPENING = "A plant earns money in a year and spends it in the s
   + "make and sell it; the cash-flow statement follows the cash itself; the balance sheet lists what the plant owns and what it "
   + "owes at the end of each year.  The chapter reads the three on one small plant, a spray dryer making a powder, for ten years, "
   + "with every number taken from a run of the engine.  Each step changes one thing and shows which rows move and which stay.  "
-  + "The same plant is the ladder of three runs: the first keeps the working capital as one line, the second itemises it, the third adds a loan.";
+  + "The same plant is the ladder of three runs: the first keeps the working capital as one line, the second itemizes it, the third adds a loan.";
 
 /** Which rung each step runs on (named in the step's data, as the review of the design asked). */
 export const EFZ_RUNG: Readonly<Record<number, "r0" | "r1" | "r2">> = { 1: "r0", 2: "r0", 3: "r0", 4: "r0", 5: "r0", 6: "r0", 7: "r0", 8: "r0", 9: "r0", 10: "r0", 11: "r1", 12: "r1", 13: "r2" };
@@ -88,7 +88,7 @@ export const EFZ_STEPS: readonly LessonStep[] = [
     ],
     body: "The income statement of a year starts from revenue and takes charges off one after another until what is left belongs to "
       + "the owners.  The variable cost follows production; the fixed cost is paid whatever is produced, and it is an "
-      + "{@operating-cost|operating cost} built by the rule of the neighbouring chapter.  The royalty is a licence fee paid in the years of a patent window.  "
+      + "{@operating-cost|operating cost} built by the rule of the neighboring chapter.  The royalty is a license fee paid in the years of a patent window.  "
       + "The line after these is EBITDA, the earnings before interest, tax and depreciation: the cash the operation earns before the "
       + "owners' and the state's shares are taken.  {@depreciation|Depreciation}, interest and tax follow, in that order, to the profit after tax.  "
       + "The table gives every account the engine publishes, with the engine's own sentence for it, for three years: the first year "
@@ -120,7 +120,7 @@ export const EFZ_STEPS: readonly LessonStep[] = [
       + "row above the tax line in the income statement stays where it was.  A year with a negative taxable income earns a credit "
       + "in the engine's default reading, which assumes the owner has other profit to set the loss against; the appraisal prints the "
       + "count of such years, and the count for this plant is zero.",
-    note: "The rate is the case's declaration; the same knob is the one of the neighbouring chapter on operating cost and {@cash-flow|cash flow}, "
+    note: "The rate is the case's declaration; the same knob is the one of the neighboring chapter on operating cost and {@cash-flow|cash flow}, "
       + "and the base results of the two chapters come from the same run.",
   },
   {
@@ -176,7 +176,7 @@ export const EFZ_STEPS: readonly LessonStep[] = [
       + "table gives the flow, the factor, the discounted flow and the running sum of each year as the engine prints them.  The "
       + "discount rate belongs to the appraisal and to none of the three statements: raise it and the net present value falls, while "
       + "every row of the income statement, the cash-flow statement and the balance sheet stays where it was.  The formula of the sum "
-      + "is in the neighbouring chapter on operating cost and cash flow.",
+      + "is in the neighboring chapter on operating cost and cash flow.",
     note: "The rate is the owners' choice of what the money must earn; the plant's own return, the next step, does not depend on it.",
   },
   {
@@ -197,14 +197,14 @@ export const EFZ_STEPS: readonly LessonStep[] = [
       + "the net present value is zero with every other input held; the engine prints it beside the declared price.  The run below puts "
       + "that price into the case: the net present value is zero, the internal rate of return equals the discount rate, and the income "
       + "statement still shows a profit after tax in every operating year.  The profit repays the plant's capital over the life and earns "
-      + "the owners' required rate, and no more.  The two other break-evens, in the volume of production, are in the neighbouring chapter.",
+      + "the owners' required rate, and no more.  The two other break-evens, in the volume of production, are in the neighboring chapter.",
     note: "The price is the one declared for the powder, the first price of the case's price list.",
   },
   {
     n: 11,
-    title: "Working capital, itemised",
+    title: "Working capital, itemized",
     body: "The first rungs of the ladder carried the {@working-capital|working capital} as one line, a fraction of the fixed capital.  "
-      + "The second rung itemises it, from the flows each account follows: days of raw materials in store, days of sales that customers "
+      + "The second rung itemizes it, from the flows each account follows: days of raw materials in store, days of sales that customers "
       + "owe, a cash reserve of days of operating cost, less the days of purchases that suppliers have not yet been paid.  The last is "
       + "the first liability of the books.  The table prints each line with the rule the engine states for it.  The plant changes here "
       + "once: the rung adds this block and nothing else.  Changing the days customers take to pay moves the capital tied up and the "
@@ -214,12 +214,12 @@ export const EFZ_STEPS: readonly LessonStep[] = [
   {
     n: 12,
     title: "Which input matters: the sensitivity",
-    body: "The bars stand on the itemised plant of the second rung, the plant of the step before, with its working capital built from days; "
+    body: "The bars stand on the itemized plant of the second rung, the plant of the step before, with its working capital built from days; "
       + "its net present value is the base line of the bars and is printed beside them.  The engine moves each of seven inputs alone, to a low and to a high value, and reads the net present value at each end on the "
       + "same converged plant.  The bars are in the order of the swing, the largest first.  The table prints the engine's caveat as it is: "
       + "the bars say which input the result is most exposed to, and say nothing of how likely any end is.  The bar of the worse end that "
       + "leaves the smallest net present value names the input to question first.",
-    note: "The sensitivity block is declared on the itemised rung (the second); every number of the bars and of problem 4 is that plant's, and the first rung's net present value is a different number of a different plant.",
+    note: "The sensitivity block is declared on the itemized rung (the second); every number of the bars and of problem 4 is that plant's, and the first rung's net present value is a different number of a different plant.",
   },
   {
     n: 13,
@@ -255,7 +255,7 @@ export const EFZ_LIMITS: readonly { id: string; title: string; body: string }[] 
     id: "one-plant",
     title: "One plant, constant prices",
     body: "The books are those of one plant on constant prices, without dividends, deferred tax or carry-forward of losses.  "
-      + "Inflation, exchange rates and price levels are the subject of the neighbouring chapter on operating cost.",
+      + "Inflation, exchange rates and price levels are the subject of the neighboring chapter on operating cost.",
   },
 ];
 
@@ -266,13 +266,13 @@ export const EFZ_QUESTIONS: readonly Ask[] = [
   { id: "price", q: "Who says the powder sells at that price?", open: false, answer: "The engine prints the origin of every price; this one is an author-set teaching assumption, and the break-even price shows how far it can fall.", rows: [{ label: "break-even price of the powder", from: "kpi0", key: "breakEven_price_powder", unit: "EUR/kg" }] },
   { id: "hours", q: "Does it sell all it makes, every year, from year 1?", open: false, answer: "The plant runs a fixed share of the hours of the year and sells all it makes from the first operating year.  A ramp-up of production is a case of its own, in the chapter on start-up years.", rows: [{ label: "hours on stream", from: "eco0", key: "operatingHours", unit: "h/yr" }] },
   { id: "building", q: "Why is the plant mostly a building?", open: false, answer: "The building is a share of the fixed capital that the table of the second step shows, priced from the rooms' floor areas.", rows: [{ label: "building in the fixed capital", from: "kpi0", key: "building_inFCI", unit: "EUR" }, { label: "fixed capital", from: "eco0", key: "FCI", unit: "EUR" }] },
-  { id: "people", q: "So many people for one dryer?", open: false, answer: "The crew follows the operating-labour rule of the neighbouring chapter: positions per shift times the shifts.  The rows give the count the rule produced.", rows: [{ label: "operating positions", from: "kpi0", key: "operatingPositions", unit: "-" }] },
+  { id: "people", q: "So many people for one dryer?", open: false, answer: "The crew follows the operating-labor rule of the neighboring chapter: positions per shift times the shifts.  The rows give the count the rule produced.", rows: [{ label: "operating positions", from: "kpi0", key: "operatingPositions", unit: "-" }] },
   { id: "class", q: "How good is the capital number?", open: false, answer: "An estimate of its class has a band; the sensitivity step reads the net present value over that band.", rows: [{ label: "estimate class", from: "eco0", key: "estimateClass", unit: "-" }, { label: "band, low end", from: "eco0", key: "accLo", unit: "%" }, { label: "band, high end", from: "eco0", key: "accHi", unit: "%" }] },
   { id: "cash", q: "What happens to the cash that piles up?", open: true, answer: "The books pay no dividend: the cash accumulates in the plant, and what an owner does with it is outside the plant's accounts.", rows: [{ label: "closing cash of the last year", from: "books0", key: "closingCash", unit: "EUR" }, { label: "share capital paid in", from: "books0", key: "shareCapitalPaidIn", unit: "EUR" }] },
   { id: "stock", q: "Where is the stock of product?", open: false, answer: "The engine values product held in the tanks the flowsheet declares, and this flowsheet declares none; the rule sentence of the line is the engine's.", rows: [{ label: "product stock", from: "wc1", key: "productStock", unit: "EUR" }] },
   { id: "loss", q: "Is the tax on a loss year really a credit?", open: false, answer: "In the engine's default reading it is, on the assumption that the owner has other profit; the case can ask for the stand-alone reading.  The appraisal prints how many loss years the plant has.", rows: [{ label: "loss years", from: "eco0", key: "lossYears", unit: "-" }] },
-  { id: "inflation", q: "What will the prices be in ten years?", open: true, answer: "The appraisal runs on constant prices.  The neighbouring chapter on operating cost treats price levels.", rows: [] },
-  { id: "royalty", q: "What if the licence is not renewed, or costs more?", open: true, answer: "The royalty rows of the income statement show the window; the royalty rate is not among the seven inputs of the sensitivity block and can be added as an eighth.", rows: [{ label: "royalty in year 1", from: "books0", key: "royaltyYear1", unit: "EUR" }] },
+  { id: "inflation", q: "What will the prices be in ten years?", open: true, answer: "The appraisal runs on constant prices.  The neighboring chapter on operating cost treats price levels.", rows: [] },
+  { id: "royalty", q: "What if the license is not renewed, or costs more?", open: true, answer: "The royalty rows of the income statement show the window; the royalty rate is not among the seven inputs of the sensitivity block and can be added as an eighth.", rows: [{ label: "royalty in year 1", from: "books0", key: "royaltyYear1", unit: "EUR" }] },
   { id: "believable", q: "Is that internal rate of return believable?", open: true, answer: "The engine cannot say.  The sensitivity step names the inputs the result is most exposed to, and all of them are assumptions of the case.", rows: [{ label: "internal rate of return", from: "eco0", key: "IRR", unit: "-" }] },
   { id: "sale", q: "What is the plant worth if it must be sold in year 5?", open: true, answer: "The engine prints a book value for the plant, the balance sheet's net fixed assets, and a book value differs from a sale price.  A resale value is a separate input that the case leaves out.", rows: [{ label: "net fixed assets at the end of year 5", from: "books0", key: "netFixedAssetsYear5", unit: "EUR" }] },
 ];

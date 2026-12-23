@@ -281,7 +281,7 @@ export function MaterialsTool(): JSX.Element {
         </Table>
       </Box>
       <Text size="xs" mt={4} fw={600}>
-        * Teaching estimate, temperature-dependent strength not modelled. Each wall is the thin-shell formula on one stress per record, the
+        * Teaching estimate, temperature-dependent strength not modeled. Each wall is the thin-shell formula on one stress per record, the
         same at 300 K and at 700 K, with no minimum design temperature: it shows the response of the formula to a material and is not a
         mechanical design of the vessel at its service temperature.
       </Text>
@@ -326,7 +326,7 @@ export function MaterialsTool(): JSX.Element {
         </Table.Tbody>
       </PanTable>
       <Text size="sm">
-        The formula and the engine agree where both columns are filled. The pressure wall of aluminium over that of SS316 is{" "}
+        The formula and the engine agree where both columns are filled. The pressure wall of aluminum over that of SS316 is{" "}
         {fx(((): number | null => {
           const al = answer("aluminium"), ss = answer("SS316");
           const a = al?.D_m != null ? handWall(vs.pressureDesign, al.D_m, recOf("aluminium")) : null;

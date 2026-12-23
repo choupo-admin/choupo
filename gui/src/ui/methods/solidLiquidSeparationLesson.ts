@@ -66,7 +66,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       { step: "The weight grows with the cube of the diameter and the drag with its first power, so the velocity grows with the square", eq: String.raw`u_s = \frac{g\,d^2\,(\rho_s-\rho_\ell)}{18\,\mu}` },
     ],
     note: "For an irregular particle the diameter is the one that sedimentation itself measures, one of its {@equivalent-diameter|equivalent diameters}. "
-      + "Above the limit the drag is larger than in slow flow and the law gives a velocity that is too high; the chapter Fluidised beds carries the drag law for any Reynolds number.",
+      + "Above the limit the drag is larger than in slow flow and the law gives a velocity that is too high; the chapter Fluidized beds carries the drag law for any Reynolds number.",
   },
   {
     n: 2,

@@ -35,7 +35,7 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, LessonLimit };
 
 /** The opening paragraph: the chapter's summary. */
-export const APPROACH_OPENING = "A Gibbs reactor returns the composition that minimises the Gibbs energy of its "
+export const APPROACH_OPENING = "A Gibbs reactor returns the composition that minimizes the Gibbs energy of its "
   + "outlet mixture at the temperature T and pressure P of the unit, subject to conservation of every element of "
   + "the feed.  No reaction is declared: the candidate species of the unit's list are all the chemistry it is "
   + "given.  A converter in service leaves its catalyst short of that composition.  The temperature approach "
@@ -50,9 +50,9 @@ export const APPROACH_OPENING = "A Gibbs reactor returns the composition that mi
 export const APPROACH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Equilibrium by Gibbs-energy minimisation",
+    title: "Equilibrium by Gibbs-energy minimization",
     body: "A Gibbs reactor is specified by its elements, a list of candidate species with their atom counts, a "
-      + "temperature T and a pressure P.  Its outlet is the vector of molar flows n that minimises the {@gibbs-energy|Gibbs "
+      + "temperature T and a pressure P.  Its outlet is the vector of molar flows n that minimizes the {@gibbs-energy|Gibbs "
       + "energy} G of the mixture with every element conserved: A n = b, with A the atom matrix and b the atom "
       + "inventory of the feed.  Choupo builds b from the feed itself, as A n_feed (GibbsReactor.cpp, solve), "
       + "and stops the run with the element named when the feed contains an element that the unit does not "
@@ -64,13 +64,13 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       + "engine.  With a real-gas package the same equation holds with g°_i/RT replaced by "
       + "g°_i/RT + ln φ_i, the {@fugacity|fugacity} coefficients being evaluated at the outlet composition and iterated; "
       + "for an ideal-gas package φ_i = 1 and one pass suffices.  The species list is the only kinetic "
-      + "statement the model admits: a species that is listed is available to the minimisation, and one that "
-      + "is not listed cannot form, however favourable its formation.  The element-potential construction is "
+      + "statement the model admits: a species that is listed is available to the minimization, and one that "
+      + "is not listed cannot form, however favorable its formation.  The element-potential construction is "
       + "developed in the chapter on the Claus furnace; this chapter takes it as given.",
     formula: String.raw`\min_{n \ge 0}\; \dot G(T,P,n) = \sum_i n_i\,\mu_i(T,P,n)
 \qquad \text{subject to} \qquad A\,n = b`,
     where: [
-      { sym: "\\dot G", means: "total Gibbs energy flow of the outlet mixture, the quantity minimised", unit: "J/s" },
+      { sym: "\\dot G", means: "total Gibbs energy flow of the outlet mixture, the quantity minimized", unit: "J/s" },
       { sym: "n", means: "vector of outlet molar flows, one entry per candidate species: the unknown", unit: "mol/s" },
       { sym: "n_i", means: "outlet molar flow of species i, one component of n", unit: "mol/s" },
       { sym: "\\mu_i", means: "{@chemical-potential|chemical potential} of species i in the outlet mixture; for an ideal gas the "
@@ -91,7 +91,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       { sym: "\\varphi_i", means: "fugacity coefficient of species i in the outlet gas; 1 for an ideal-gas package" },
     ],
     derivation: [
-      { step: "Stationarity of the Lagrangian of the minimisation, with one multiplier π_j (the element "
+      { step: "Stationarity of the Lagrangian of the minimization, with one multiplier π_j (the element "
           + "potential, dimensionless, in units of RT) per {@element-balance|element balance}.",
         eq: String.raw`\frac{\mu_i}{RT} = \sum_j a_{ji}\,\pi_j` },
       { step: "Ideal-gas outlet: the chemical potential of species i inserted.",
@@ -107,7 +107,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
     body: "A reactor model in a flowsheet is chosen by the data that exist.  A yield reactor needs a declared "
       + "conversion, a kinetic reactor needs a rate law and its parameters, and a Gibbs reactor needs the "
       + "species list and thermodynamic data only.  It is used in the first screening of a design because the "
-      + "kinetics belong to a licensor or have not been measured; an organisation that owns the kinetics of "
+      + "kinetics belong to a licensor or have not been measured; an organization that owns the kinetics of "
       + "its own process may use the kinetic model from the first flowsheet.  The data available, not the date "
       + "of the project, place the model.  A process-design reference states the use in the same terms: the "
       + "Gibbs reactor is the model of choice when no data on the reaction are at hand (Northwestern University "
@@ -145,7 +145,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
     where: [
       { sym: "\\Delta T", means: "temperature approach to equilibrium, declared as temperatureApproach in the "
         + "operation block of the reactor; zero, the default, is true equilibrium", unit: "K" },
-      { sym: "n_\\mathrm{eq}", means: "equilibrium composition function: the Gibbs-energy minimiser at the "
+      { sym: "n_\\mathrm{eq}", means: "equilibrium composition function: the Gibbs-energy minimizer at the "
         + "temperature and pressure it is given", unit: "mol/s" },
       { sym: "\\dot H", means: "enthalpy flow carried by the outlet stream, on the elements and formation datum of "
         + "the engine; the quantity the energy balance and the downstream exchangers use", unit: "J/s" },
@@ -226,7 +226,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "calibrated against plant data closes whatever gap remains between model and measurement and cannot "
       + "identify what the gap is made of.  In a 200 bar ammonia converter the non-ideality is large: the "
       + "case gibbs10_ammonia_fugacity reports an ammonia mole fraction of 32.4 % with the package's SRK "
-      + "fugacity coefficients and 30.0 % with an ideal-gas package, from the same minimisation.  A ΔT "
+      + "fugacity coefficients and 30.0 % with an ideal-gas package, from the same minimization.  A ΔT "
       + "fitted with the ideal-gas package then represents the {@equation-of-state|equation of state} as well as the catalyst, and "
       + "it carries that error to another pressure.  (The 32.4 % is the stored result of the case; the "
       + "30.0 % was obtained by setting the case's fugacityModel to idealGas and running it.)",
@@ -266,7 +266,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
   {
     n: 7,
     title: "Gibbs beds in series",
-    body: "A converter with three catalyst beds and coolers between them is often modelled as three Gibbs "
+    body: "A converter with three catalyst beds and coolers between them is often modeled as three Gibbs "
       + "reactors in series.  A Gibbs reactor has no volume and no path: it returns the equilibrium of the "
       + "atoms that enter, at the temperature and pressure it is given.  A cooler changes the temperature and "
       + "moves no atom, so every bed sees the same atom inventory b, and the last bed returns the equilibrium "
@@ -275,7 +275,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "boilers leave at 736.48 K with an ammonia mole fraction of 0.1917; one isothermal Gibbs "
       + "reactor at 736.48 K, fed the same gas, gives the same 0.1917.  Its duty, −30 058 kW, equals the two "
       + "boilers' −30 062 kW to 0.01 %, because enthalpy is a {@exact-differential|state function} and the beds were adiabatic.  "
-      + "The intermediate temperatures of the three-bed model are artefacts of the assumption that each bed "
+      + "The intermediate temperatures of the three-bed model are artifacts of the assumption that each bed "
       + "reaches equilibrium: bed 1 left at 532 °C, above the catalyst's 520 °C limit, a result of the model "
       + "and not of the plant.  A first-pass model of a converter is therefore one Gibbs reactor at the outlet "
       + "temperature with an approach, and its duty is the heat the intercoolers remove.  The number of beds, "
@@ -404,13 +404,13 @@ export const APPROACH_QUIZ: readonly QuizQuestion[] = [
     q: "A Gibbs reactor is given no reactions.  Where does the only kinetic statement of the model reside?",
     options: [
       "In a rate law declared on the unit",
-      "In the species list: a species that is not listed cannot form, however favourable",
+      "In the species list: a species that is not listed cannot form, however favorable",
       "In the order in which the elements are declared",
       "Nowhere: a Gibbs reactor makes no statement about kinetics at all",
     ],
     correct: 1,
-    feedback: "A listed species is available to the minimisation and an unlisted one cannot form.  The species "
-      + "list is a modelling decision that takes the form of an inventory (Equilibrium by Gibbs-energy "
+    feedback: "A listed species is available to the minimization and an unlisted one cannot form.  The species "
+      + "list is a modeling decision that takes the form of an inventory (Equilibrium by Gibbs-energy "
       + "minimisation).",
   },
   {
@@ -423,7 +423,7 @@ export const APPROACH_QUIZ: readonly QuizQuestion[] = [
       "The size of the plant",
     ],
     correct: 1,
-    feedback: "A Gibbs reactor is used early because the kinetics are not yet available; an organisation that "
+    feedback: "A Gibbs reactor is used early because the kinetics are not yet available; an organization that "
       + "owns its kinetics may use the kinetic model in the first flowsheet (Place among reactor models).",
   },
   {

@@ -384,7 +384,7 @@ function ExampleVapour(): JSX.Element {
   const rmin = shortcutRows()[0]!.R_min!;
   const b24 = RECORD.column24.base;
   return (
-    <Example n={2} title="Vapour load and reboiler duty of the extractive plant"
+    <Example n={2} title="Vapor load and reboiler duty of the extractive plant"
       origin={["engine", "page"]}
       originNote="distillate rates and duties are the engine's base run; the reflux ratios are the case's declared values; V = (R + 1) D and the ratios are this page's"
       run={RUN23}>
@@ -406,16 +406,16 @@ function ExampleVapour(): JSX.Element {
         </Table>
       </Wide>
       <Group gap={8} wrap="wrap">
-        <Chip filled color="teal">sequence: vapour {f(vE + vR, 2)} kmol/h, reboilers {f(b.Qreb_extractive_kW! + rec.Qreb_recovery_kW!, 1)} kW</Chip>
+        <Chip filled color="teal">sequence: vapor {f(vE + vR, 2)} kmol/h, reboilers {f(b.Qreb_extractive_kW! + rec.Qreb_recovery_kW!, 1)} kW</Chip>
         <Chip color="orange">recovery column at the shortcut&apos;s R_min {f(rmin, 3)}: V_min = {f(topVapour(rmin, dR), 2)} kmol/h</Chip>
         <Chip color="gray">pressure-swing pair, base run: reboilers {f(b24.Qreb_lp_kW, 0)} + {f(b24.Qreb_hp_kW, 0)} = {f(totalReboiler24(b24), 0)} kW</Chip>
       </Group>
       <Text size="xs" c="dimmed">
         The record of the extractive plant was made with the full MESH model: the reboiler&apos;s own
         envelope on the stage traffic equals the duty of the overall first law, which is the check that the
-        stage energy balances close. The top vapour (R + 1) D is the balance around the total condenser. The
-        duty per unit of vapour is each column&apos;s own: it carries the latent heat of the mixture boiling
-        at the base and the sensible heat of the bottoms. A minimum vapour for the extractive column is
+        stage energy balances close. The top vapor (R + 1) D is the balance around the total condenser. The
+        duty per unit of vapor is each column&apos;s own: it carries the latent heat of the mixture boiling
+        at the base and the sensible heat of the bottoms. A minimum vapor for the extractive column is
         left blank on purpose: Underwood&apos;s constant volatility is invalid across its azeotrope.
       </Text>
       <RecordedLine run={RUN23} />
@@ -874,7 +874,7 @@ function ExampleShipped(): JSX.Element {
         the pressure-swing design is a published optimum scaled to 100 kmol/h, which the procedure leaves
         as it is, and the pressure row is the page&apos;s addition. On the recovery column the reflux near the
         shortcut&apos;s minimum is judged by the rigorous plant: its own point and its
-        neighbours save reboiler duty and leave water in the recycled glycol. The row at the intermediate reflux is better than the shipped column, short of optimal.
+        neighbors save reboiler duty and leave water in the recycled glycol. The row at the intermediate reflux is better than the shipped column, short of optimal.
       </Text>
       <RecordedLine run={RUN23} />
       <RecordedLine run={RUN24} />
@@ -918,7 +918,7 @@ export function ColumnNetworkTool(): JSX.Element {
       + "columns (one feed, a distillate and a bottoms each), and the splits can be ordered in "
       + "\\(S_N\\) ways: two for three products, the direct sequence (lightest product overhead "
       + "first) and the indirect sequence (heaviest product as bottoms first), and five for four. "
-      + "Sequences are ranked by heuristics and compared by the vapour each column generates, "
+      + "Sequences are ranked by heuristics and compared by the vapor each column generates, "
       + "\\(V = (R + 1)\\,D\\) in kmol/h, or by the reboiler duties in kW, which is the measure the "
       + "engine publishes. An azeotrope removes the choice of order: the split takes a second "
       + "column and a recycle, and the recycle is an unknown of the network material balance. "

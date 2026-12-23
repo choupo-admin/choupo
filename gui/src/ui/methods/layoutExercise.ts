@@ -90,9 +90,9 @@ export const PRESETS: readonly LayoutPreset[] = [
   { id: "drum-overlap", label: "3 · drum into the separator", knobs: { ...SHIPPED, drumX: 57.5 },
     expect: "a refusal: the two footprints interpenetrate, and the run stops with exit status 2 "
       + "and no layout published." },
-  { id: "centre", label: "4 · measure centre to centre",
+  { id: "centre", label: "4 · measure center to center",
     knobs: { ...SHIPPED, measure: "centreToCentre" },
-    expect: "the same pair, 3.5 m apart centre to centre, below the same 4 m: a different rule "
+    expect: "the same pair, 3.5 m apart center to center, below the same 4 m: a different rule "
       + "under the same number." },
   { id: "wind-ne", label: "5 · wind from the north-east", knobs: { ...SHIPPED, windFrom: 45 },
     expect: "the control room, unmoved, lies downwind of both compressors." },

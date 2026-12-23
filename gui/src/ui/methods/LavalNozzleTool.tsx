@@ -83,7 +83,7 @@ export const PS_KNOB = { id: "Ps", label: "suction pressure", unit: "mbar", min:
 export const CR_KNOB = { id: "cr", label: "design compression ratio of one stage", unit: "", min: 1.5, max: 8, step: 0.1,
   def: 3, why: "discharge pressure over suction pressure the stage is built for" } as const;
 export const LOAD_KNOB = { id: "load", label: "load", unit: "kg/h", min: 5, max: 500, step: 5, def: 50,
-  why: "the gas the ejector must draw: air leaking in and uncondensed vapour" } as const;
+  why: "the gas the ejector must draw: air leaking in and uncondensed vapor" } as const;
 export const STAGES_KNOB = { id: "stages", label: "number of stages to the atmosphere", unit: "", min: 1, max: 5, step: 1,
   def: 3, why: "stages in series at equal compression ratio, from the suction pressure to 1.013 bar" } as const;
 export const STEAM_PRICE_KNOB = { id: "steamPrice", label: "price of steam", unit: "EUR/t", min: 5, max: 80, step: 1,
@@ -324,7 +324,7 @@ const EjectorFigure = (): JSX.Element => (
 );
 
 const TwoStageFigure = (): JSX.Element => (
-  <Figure id="two-stage" caption="Two ejector stages on a vacuum column, with a condenser between them.  The intercondenser removes the motive steam of stage 1 (and the condensable vapour), so that stage 2 compresses the non-condensable gas only.  Each condenser drains through a barometric leg, about 10 m of water for a full vacuum, into a sealed hotwell.">
+  <Figure id="two-stage" caption="Two ejector stages on a vacuum column, with a condenser between them.  The intercondenser removes the motive steam of stage 1 (and the condensable vapor), so that stage 2 compresses the non-condensable gas only.  Each condenser drains through a barometric leg, about 10 m of water for a full vacuum, into a sealed hotwell.">
     <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Vacuum column, first ejector stage, intercondenser with barometric leg, second ejector stage, aftercondenser and vent">
       <rect x={20} y={40} width={60} height={160} fill="none" stroke={INK} strokeWidth={2} />
       <T x={50} y={120} size={11} weight={700}>column</T>
@@ -360,7 +360,7 @@ const TwoStageFigure = (): JSX.Element => (
       <rect x={495} y={196} width={60} height={22} fill="none" stroke={INK} strokeWidth={2} />
       <T x={525} y={211} size={10}>hotwell</T>
       <T x={405} y={150} size={10} fill={DIM}>condensate: motive steam that has touched</T>
-      <T x={405} y={164} size={10} fill={DIM}>the process vapour (an effluent)</T>
+      <T x={405} y={164} size={10} fill={DIM}>the process vapor (an effluent)</T>
     </svg>
   </Figure>
 );
@@ -454,7 +454,7 @@ export function LavalNozzleTool(): JSX.Element {
           aria="Area ratio against Mach number: a minimum of one at Mach one, two Mach numbers for every larger area" />
       </Box>
       <Text size="xs" c="dimmed" mt={4}>
-        Area over the sonic area against the Mach number, at k = {g4(k)}.  The minimum is at Ma = 1.  The grey line is the exit of
+        Area over the sonic area against the Mach number, at k = {g4(k)}.  The minimum is at Ma = 1.  The gray line is the exit of
         the nozzle of the controls, A_e/A* = {g4(exitRatio)}: it is met at Ma = {g4(lim.MaSub)} (subsonic) and Ma = {g4(lim.MaSup)} (supersonic).
       </Text>
     </Box>
@@ -715,14 +715,14 @@ export function LavalNozzleTool(): JSX.Element {
               <Table.Tr><Table.Td>what it consumes</Table.Td><Table.Td>{g4(sys.steam)} kg/h of steam</Table.Td><Table.Td>{g4(pumpW / 1000)} kW of electricity</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>per kg of load</Table.Td><Table.Td>{g4(sys.steam !== null ? sys.steam / load : NaN)} kg of steam</Table.Td><Table.Td>{g4(pumpW / 1000 / load)} kWh</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>cost per year</Table.Td><Table.Td>{g3(steamCost)} EUR</Table.Td><Table.Td>{g3(powerCost)} EUR</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>effluent</Table.Td><Table.Td>{g4(sys.steam)} kg/h of condensate that has met the process vapour</Table.Td><Table.Td>none from the machine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>effluent</Table.Td><Table.Td>{g4(sys.steam)} kg/h of condensate that has met the process vapor</Table.Td><Table.Td>none from the machine</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>{condensers ? "without condensers" : "with condensers"}</Table.Td><Table.Td>{g4(other.steam)} kg/h of steam</Table.Td><Table.Td>—</Table.Td></Table.Tr>
             </Table.Tbody>
           </Table>
           <Text size="xs" c="dimmed" mt={4}>
             The stages share the compression from the suction pressure to 1.013 bar at equal ratio ({g4(Math.pow(P_ATM / ej.Ps, 1 / stages))} each).
             A stage the model cannot build at that ratio is named; add a stage.  The pump's energy is small beside the steam's: the
-            ejector is chosen for its price, its tolerance of corrosive and dirty vapours and its absence of moving parts, and it is
+            ejector is chosen for its price, its tolerance of corrosive and dirty vapors and its absence of moving parts, and it is
             paid for in steam and in condensate.
           </Text>
         </Box>

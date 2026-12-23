@@ -93,7 +93,7 @@ export const RT_STEPS: readonly LessonStep[] = [
       + "hours, the condition holds with wide margin for any screen that passes a small fraction of the designs; "
       + "the risk of a screen is that the best design is among the \\(N - n\\) discarded, a risk that the "
       + "cost relation leaves out of its accounting.  That risk is the reason the guide states ranges and reasons: the reason "
-      + "lets a design that violates the rule's premise be recognised and passed to simulation.",
+      + "lets a design that violates the rule's premise be recognized and passed to simulation.",
     formula: String.raw`C_0 = N\,c \qquad C_1 = N\,s + n\,c \qquad \frac{s}{c} < 1 - \frac{n}{N}`,
     where: [
       { sym: "C_0", means: "cost of simulating every design", unit: "cost units" },
@@ -124,7 +124,7 @@ export const RT_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\delta", means: "relative deviation of the heuristic from the run", unit: "-" },
       { sym: "Q_s", means: "quantity returned by the simulation of the chosen case" },
-      { sym: "Q_h", means: "quantity returned by the heuristic (centre of its range)" },
+      { sym: "Q_h", means: "quantity returned by the heuristic (center of its range)" },
       { sym: "Q_a", means: "lower end of the range the heuristic states" },
       { sym: "Q_b", means: "upper end of the range the heuristic states" },
     ],
@@ -233,8 +233,8 @@ export const RT_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "deviation", steps: [3],
-    q: "A heuristic states the range 1.5 to 3.0 for a dimensionless quantity, centred on 2.25.  A simulation "
-      + "of the case returns 2.7.  What is the relative deviation of the centre from the run, and does the "
+    q: "A heuristic states the range 1.5 to 3.0 for a dimensionless quantity, centered on 2.25.  A simulation "
+      + "of the case returns 2.7.  What is the relative deviation of the center from the run, and does the "
       + "run lie inside the range?",
     options: [
       "0.167, and the run lies inside the range",
@@ -244,7 +244,7 @@ export const RT_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The deviation is (2.7 - 2.25)/2.7 = 0.167; 2.7 lies between 1.5 and 3.0, so the rule holds "
-      + "for the case, and the deviation of the centre is smaller than the half-width of the range, "
+      + "for the case, and the deviation of the center is smaller than the half-width of the range, "
       + "0.75/2.7 = 0.28 (Deviation of a heuristic from a run).",
   },
 ];

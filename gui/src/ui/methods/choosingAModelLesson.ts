@@ -94,7 +94,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
       + "the {@unifac|group} information takes the deviation of the {@bubble-point|bubble temperature} down by more than an {@order-of-magnitude|order of magnitude}; "
       + "going from the groups to a fitted pair of the {@nrtl|NRTL} or the Wilson equation takes it down by a smaller factor again.  "
       + "The surface-charge model {@cosmo-sac|COSMO-SAC} asks for no pair parameter either; it is scored on its own eleven points of "
-      + "the same pair, a different data set, and the row says so.  The neighbouring chapter on that model weighs its accuracy "
+      + "the same pair, a different data set, and the row says so.  The neighboring chapter on that model weighs its accuracy "
       + "against a fitted one.",
     leadsTo: {
       tool: "cosmo-sac-theory",
@@ -123,9 +123,9 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     formula: String.raw`\alpha_{12} = \frac{y_1 / x_1}{y_2 / x_2}`,
     where: [
       { sym: "\\alpha_{12}", means: "Relative volatility of component 1 over component 2.", unit: "-" },
-      { sym: "y_1", means: "Mole fraction of component 1 in the vapour.", unit: "mol/mol" },
+      { sym: "y_1", means: "Mole fraction of component 1 in the vapor.", unit: "mol/mol" },
       { sym: "x_1", means: "Mole fraction of component 1 in the liquid.", unit: "mol/mol" },
-      { sym: "y_2", means: "Mole fraction of component 2 in the vapour.", unit: "mol/mol" },
+      { sym: "y_2", means: "Mole fraction of component 2 in the vapor.", unit: "mol/mol" },
       { sym: "x_2", means: "Mole fraction of component 2 in the liquid.", unit: "mol/mol" },
     ],
     leadsTo: {
@@ -159,7 +159,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     title: "The more physical model is not always the nearer",
     body: "Water above the critical temperature of its record and above its critical pressure is one fluid in one phase, and the "
       + "reference equation answers with one root.  The two cubics answer with one root as well.  The equation with the most physics "
-      + "in it, the chain and association terms of PC-SAFT, answers with TWO: a vapour-like volume and a liquid-like volume, in a "
+      + "in it, the chain and association terms of PC-SAFT, answers with TWO: a vapor-like volume and a liquid-like volume, in a "
       + "state where the fluid has one phase.  The card gives the roots counted and the ratio of the two volumes.  A model is judged "
       + "where it will be used: near the {@critical-point|critical point} a cubic with two parameters per fluid can place the "
       + "single phase correctly where a model of many parameters returns a pair of roots, and the equilibrium routines then have to "
@@ -167,7 +167,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "pure-fluid-states",
       toolLabel: "States of a pure fluid",
-      stepTitle: "The saturation line: vapour pressure against temperature",
+      stepTitle: "The saturation line: vapor pressure against temperature",
       body: "That chapter follows water along the line of its boiling states up to its critical point, the state this step sits beside.",
     },
   },
@@ -188,7 +188,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     body: "A parameter-free law is exact where it was derived and is applied beyond it.  The Davies equation of ionic solutions, "
       + "one law with no fitted parameter, is read beside the {@pitzer-equations|Pitzer-HMW} model on the same sodium chloride solutions: the two agree "
       + "at low {@molality|molality} and part at high molality.  This is one MODEL against another, and Pitzer-HMW stands in for a measurement "
-      + "that the neighbouring chapter holds; the measured score of the Davies equation against tabulated coefficients is that "
+      + "that the neighboring chapter holds; the measured score of the Davies equation against tabulated coefficients is that "
       + "chapter's, and the page does not restate it.  What carries over is the {@validity-range|validity range}: a model is "
       + "worth what it gives inside the range of the data or the derivation that supports it, and a state outside that range needs "
       + "its own evidence.  The same holds for a fitted pair outside its window of temperature and composition.",
@@ -203,7 +203,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     n: 9,
     title: "Equipment correlations are models too",
     body: "A correlation for the {@effective-interfacial-area|effective area of a packing}, a shortcut for a column, a tray efficiency: each asks for data and gives a "
-      + "deviation, and the same scale weighs them.  Two numbers are read from the neighbouring chapters through their own readers.  "
+      + "deviation, and the same scale weighs them.  Two numbers are read from the neighboring chapters through their own readers.  "
       + "A packing correlation for the area lands far below the measured area in one laboratory while another lands near it, and a "
       + "{@mass-transfer-coefficient|film coefficient} that looks wrong by a hundred per cent can hide behind a product that looks wrong by half.  A column "
       + "solved stage by stage lands within a per cent of the plant's key {@purity|purity}, and the shortcut that precedes it stops on the "
@@ -219,7 +219,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "The decision sets the complexity",
-    body: "Two pairs of runs with opposite outcomes are read from the cases of the neighbouring chapter on what a run proves.  In the "
+    body: "Two pairs of runs with opposite outcomes are read from the cases of the neighboring chapter on what a run proves.  In the "
       + "first the tube side of one exchanger is priced by two correlations for the {@nusselt-number|Nusselt number}, and the two numbers differ by a "
       + "large relative amount while the duty, the quantity the decision reads, differs by a few per cent: the decision does not feel "
       + "the model.  In the second a decanter splits water and butanol with one {@pair-parameter|pair parameter} record, and the same "
@@ -296,8 +296,8 @@ export const CHOOSING_LIMITS: readonly { id: string; title: string; body: string
   {
     id: "no-density-percent",
     title: "Densities stay on their own bases",
-    body: "The engine prints molar volumes in cubic metres per mole and the reference equation prints densities in kilograms per "
-      + "cubic metre; a molar mass joins them, and the engine prints it as no result key.  The page therefore gives the ratios among "
+    body: "The engine prints molar volumes in cubic meters per mole and the reference equation prints densities in kilograms per "
+      + "cubic meter; a molar mass joins them, and the engine prints it as no result key.  The page therefore gives the ratios among "
       + "the three equations at one state and the reference density beside them, and forms no percentage between the two bases.  A "
       + "question that needs one (the sign of a deviation of a liquid density, the error of a pump head from it) waits until the "
       + "molar mass is printed.",

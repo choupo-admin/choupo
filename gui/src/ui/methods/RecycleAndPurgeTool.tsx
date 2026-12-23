@@ -97,7 +97,7 @@ function BoundariesCard({ f }: { f: LoopFacts }): JSX.Element {
       <Row k="reactorIn" what="reactor feed, as the reactor reports it" value={g6(f.reactorIn)} unit="kmol/h" by="engine" />
       <Row k="mixerResidual" what="inner boundary: fresh plus recycle less mixer outlet" value={g2(f.mixerResidual)} unit="kmol/h" by="page" />
       <Row k="liqProd" what="liquid product" value={g6(f.liqProd)} unit="kmol/h" by="page" />
-      <Row k="vapProd" what="vapour product" value={g6(f.vapProd)} unit="kmol/h" by="page" />
+      <Row k="vapProd" what="vapor product" value={g6(f.vapProd)} unit="kmol/h" by="page" />
       <Row k="boundaryResidual" what="outer boundary: fresh feed less the two products" value={g2(f.boundaryResidual)} unit="kmol/h" by="page" />
       <Row k="recycleRatio" what="recycle ratio, recycle over fresh feed" value={g4(f.recycleRatio)} unit="-" by="page" />
       <Row k="splitFraction" what="share of the flash liquid sent back" value={g4(f.splitFraction)} unit="-" by="page" />

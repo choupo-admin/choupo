@@ -126,7 +126,7 @@ function DofCounter(): JSX.Element {
         <Text size="sm">
           Independent valves: <b>{c.valves}</b>. Variables to hold: <b>{c.held}</b>.{" "}
           {c.spare === 0 && "The count is square: every valve has a variable."}
-          {c.spare > 0 && `${c.spare} valve(s) spare: available for an optimisation or a further variable.`}
+          {c.spare > 0 && `${c.spare} valve(s) spare: available for an optimization or a further variable.`}
           {c.spare < 0 && `${-c.spare} variable(s) in excess: at least one cannot be held independently.`}
         </Text>
       </Alert>
@@ -350,7 +350,7 @@ export function LoopPlacementTool(): JSX.Element {
   // ---- the model declaration, after the figure it qualifies -----------------------------
   const modelNote = (
     <Alert color="yellow" variant="light" title="Model of the chapter" data-toy-banner="">
-      The reactor is the shipped two-loop case ctrl22 (a first-order isomerisation in a jacketed vessel with a level),
+      The reactor is the shipped two-loop case ctrl22 (a first-order isomerization in a jacketed vessel with a level),
       re-wired by the chapter. The gains, the array and every closed-loop outcome are runs of choupoCtrl in the browser;
       the valve count and the 2x2 arithmetic are the chapter&apos;s. The reaction is not fitted to data and the tuning
       recipe is an assumption of the chapter.

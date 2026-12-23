@@ -77,7 +77,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       + "crystalline aluminosilicates with identical cages and windows, which differ chiefly "
       + "in the cation and so in the window. The carbon molecular sieve is structured and "
       + "hydrophobic. Polymeric resins are a further class, named by the handbook for the "
-      + "removal of organic vapours from air; they are outside the eight adsorbents tabulated "
+      + "removal of organic vapors from air; they are outside the eight adsorbents tabulated "
       + "here. The table gives, for each of the eight, the pore size, the polarity, the heats "
       + "of adsorption the cited pages print and the temperature at which a TSA reactivates it.",
     note: "Each value carries its page; the tooltip says what the page holds.",
@@ -93,7 +93,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       + "holds water, a hydrophobic one organics. The specific area is printed below where a cited page gives it "
       + "(activated carbon 200 to 2000 m2/g, activated alumina 320 m2/g). The packed bulk "
       + "density is the mass of solid per volume of bed; it converts a loading per kilogram "
-      + "into a capacity per cubic metre of vessel.",
+      + "into a capacity per cubic meter of vessel.",
     note: "Where two books print different figures both are shown and neither is preferred: "
       + "the pore size of alumina, the bulk densities, silica gel in PSA.",
   },

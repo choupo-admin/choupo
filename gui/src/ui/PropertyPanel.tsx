@@ -1011,7 +1011,7 @@ function SchemaSection({
         <Tooltip
           label={"These are the unit's SPECIFICATION -- the degrees of freedom "
                + "the case fixes.  Everything else, including the outlet "
-               + "streams' temperature, vapour fraction and phase, is "
+               + "streams' temperature, vapor fraction and phase, is "
                + "COMPUTED from them and cannot be typed here."}
           withArrow position="right" multiline w={280}
         >
@@ -1168,8 +1168,8 @@ const PHASE_SET_NAMES = ["VL", "LL", "VLLE"];
 // alpha fraction under V_over_F and this table called it "β/F".
 const KPI_PHASE_LABELS: { [ps: string]: { [k: string]: string } } = {
   VL: {
-    V_over_F: "V/F  (vapour fraction)",
-    F_beta:   "vapour flow [kmol/s]",
+    V_over_F: "V/F  (vapor fraction)",
+    F_beta:   "vapor flow [kmol/s]",
     F_alpha:  "liquid flow [kmol/s]",
   },
   LL: {
@@ -1178,8 +1178,8 @@ const KPI_PHASE_LABELS: { [ps: string]: { [k: string]: string } } = {
     F_alpha:  "α-liquid flow [kmol/s]",
   },
   VLLE: {
-    V_over_F: "V/F  (vapour fraction)",
-    F_vapor:  "vapour flow [kmol/s]",
+    V_over_F: "V/F  (vapor fraction)",
+    F_vapor:  "vapor flow [kmol/s]",
     F_beta:   "β-liquid flow [kmol/s]",
     F_alpha:  "α-liquid flow [kmol/s]",
   },

@@ -44,7 +44,7 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 
 /** The opening paragraph: the chapter's summary. */
 export const CLAUS_OPENING = "The thermal stage of a Claus sulfur plant burns one third of the hydrogen sulfide in an acid gas "
-  + "to sulfur dioxide with air, and a waste-heat boiler cools the furnace gas.  The sulfur leaves as a vapour "
+  + "to sulfur dioxide with air, and a waste-heat boiler cools the furnace gas.  The sulfur leaves as a vapor "
   + "\\(\\mathrm{S}_x\\) whose molecule size \\(x\\) depends on temperature, so the stream table cannot be written "
   + "from a stoichiometric equation without first assuming \\(x\\).  The Gibbs-energy formulation avoids the "
   + "assumption: the elements of the feed and a list of candidate species are declared, and the composition of "
@@ -60,11 +60,11 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     title: "Sulfur recovery: the Claus reactions",
     body: "An amine unit strips hydrogen sulfide from a sour gas and delivers an acid gas.  The thermal stage "
       + "of a Claus plant converts it to elemental sulfur by two reactions that are not independent: a burner "
-      + "reaction, in which one third of the \\(\\mathrm{H_2S}\\) is oxidised to \\(\\mathrm{SO_2}\\), and the "
-      + "Claus reaction, in which that \\(\\mathrm{SO_2}\\) oxidises the remaining two thirds.  The sum of the two "
+      + "reaction, in which one third of the \\(\\mathrm{H_2S}\\) is oxidized to \\(\\mathrm{SO_2}\\), and the "
+      + "Claus reaction, in which that \\(\\mathrm{SO_2}\\) oxidizes the remaining two thirds.  The sum of the two "
       + "in the ratio one to one consumes oxygen in the proportion one half of a mole per mole of "
       + "\\(\\mathrm{H_2S}\\) fed, so the air rate is the single manipulated variable of the furnace.  The sulfur "
-      + "vapour is a mixture of molecules \\(\\mathrm{S}_x\\) from \\(\\mathrm{S}_2\\) to \\(\\mathrm{S}_8\\) "
+      + "vapor is a mixture of molecules \\(\\mathrm{S}_x\\) from \\(\\mathrm{S}_2\\) to \\(\\mathrm{S}_8\\) "
       + "whose proportions depend on temperature.  The {@element-balance|atom balance} closes for any \\(x\\), since \\(3/x\\) "
       + "moles of \\(\\mathrm{S}_x\\) carry three moles of sulfur atoms, but the mole count does not: it changes "
       + "the flow of every stream downstream.  A hand calculation therefore fixes \\(x\\) by assumption and "
@@ -73,14 +73,14 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "boiler at 1.4 bar and 600 K.",
     formula: String.raw`\ce{H2S} + \tfrac{3}{2}\,\ce{O2} \rightarrow \ce{SO2} + \ce{H2O} \qquad 2\,\ce{H2S} + \ce{SO2} \rightarrow \tfrac{3}{x}\,\ce{S}_x + 2\,\ce{H2O}`,
     where: [
-      { sym: "x", means: "number of sulfur atoms in the molecule of sulfur vapour that forms" },
+      { sym: "x", means: "number of sulfur atoms in the molecule of sulfur vapor that forms" },
     ],
     note: "The case declares no conversion, no furnace temperature and no sulfur species as a product; the "
       + "air stream is the only specification that sets the stoichiometry of the burner.",
   },
   {
     n: 2,
-    title: "Gibbs-energy minimisation with element balances",
+    title: "Gibbs-energy minimization with element balances",
     body: "At fixed temperature and pressure a closed system is at equilibrium when its {@gibbs-energy|Gibbs energy} is a "
       + "minimum over the compositions that conserve every element.  The elements are declared in the case "
       + "(C, H, N, O and S, in that order) and each candidate species carries its atoms per molecule in an "
@@ -90,9 +90,9 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(RT\\ln(y_iP/P^\\circ)\\) with \\(P^\\circ = 10^5\\) Pa.  The engine (GibbsReactor.cpp, "
       + "GibbsMethod.cpp) takes \\(\\ln(P/P^\\circ)\\) with the standard pressure of 1 bar, not the pressure "
       + "in pascal.  The result depends on the list of species: a species left out cannot form, however "
-      + "favourable its Gibbs energy, and every species on the list needs a standard-state Gibbs energy "
+      + "favorable its Gibbs energy, and every species on the list needs a standard-state Gibbs energy "
       + "(Standard-state Gibbs energy of a species).  The engine also tests the gas for supersaturation with a pure liquid for species that "
-      + "have a {@vapour-pressure|vapour pressure}; the sulfur species of this case are declared nonvolatile, so the gas is the "
+      + "have a {@vapour-pressure|vapor pressure}; the sulfur species of this case are declared nonvolatile, so the gas is the "
       + "only phase.",
     formula: String.raw`\min_{n}\; G = \sum_i n_i\,\mu_i \quad \text{subject to} \quad \sum_i A_{ji}\,n_i = b_j,\; n_i \ge 0 \qquad \mu_i = g^{\circ}_i(T) + RT\ln\frac{y_i\,P}{P^{\circ}}`,
     where: [
@@ -127,14 +127,14 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "potentials of its atoms, which is the condition of reaction equilibrium for every reaction that can "
       + "be written among the species.",
     derivation: [
-      { step: "Lagrangian of the minimisation, with one multiplier per element balance.",
+      { step: "Lagrangian of the minimization, with one multiplier per element balance.",
         eq: String.raw`L = \sum_i n_i\,\mu_i - \sum_j \lambda_j\left(\sum_i A_{ji}\,n_i - b_j\right)` },
       { step: "Stationarity in n_i, with the ideal-gas chemical potential of the preceding section.",
         eq: String.raw`g^{\circ}_i + RT\ln\frac{n_i\,P}{n_t\,P^{\circ}} = \sum_j \lambda_j\,A_{ji}` },
     ],
     formula: String.raw`n_i = \exp\!\left(\ln n_t - \ln\frac{P}{P^{\circ}} - \frac{g^{\circ}_i}{RT} + \sum_j \pi_j\,A_{ji}\right) \qquad \pi_j = \frac{\lambda_j}{RT}`,
     where: [
-      { sym: "L", means: "Lagrangian of the constrained minimisation", unit: "J" },
+      { sym: "L", means: "Lagrangian of the constrained minimization", unit: "J" },
       { sym: "\\lambda_j", means: "{@lagrange-multiplier|Lagrange multiplier} of the balance of element j (element potential)", unit: "J/mol" },
       { sym: "\\pi_j", means: "element potential in units of RT, dimensionless" },
       { sym: "n_t", means: "total amount of gas at equilibrium", unit: "mol" },
@@ -143,17 +143,17 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Standard-state Gibbs energy of a species",
-    body: "The minimisation rests on one function per species, \\(g^\\circ_i(T)\\).  The engine "
+    body: "The minimization rests on one function per species, \\(g^\\circ_i(T)\\).  The engine "
       + "(Component.cpp, g_pure_ig) evaluates it from the component's own record as \\(h_i - T s_i\\), with "
       + "the enthalpy of formation at 298.15 K and the absolute {@entropy|entropy} at 298.15 K from the record's "
       + "standardThermochemistry block, both integrated to \\(T\\) with the record's ideal-gas heat capacity.  "
-      + "A species enters the minimisation only when its record carries such a block; the engine stops on a species without one and names it.  The heat "
+      + "A species enters the minimization only when its record carries such a block; the engine stops on a species without one and names it.  The heat "
       + "capacity of a record is a polynomial or a NASA nine-coefficient law, each with a declared validity "
       + "window; a soft window is left by extrapolation, which the engine announces.  For two species that differ by "
       + "a reaction among the same atoms the potentials drop out of the equilibrium condition: the "
-      + "dimerisation \\(4\\,\\mathrm{S_2} \\rightleftharpoons \\mathrm{S_8}\\) conserves sulfur atoms, so "
+      + "dimerization \\(4\\,\\mathrm{S_2} \\rightleftharpoons \\mathrm{S_8}\\) conserves sulfur atoms, so "
       + "its equilibrium relates the two mole fractions to \\(\\Delta g^\\circ = g^\\circ_8 - 4\\,g^\\circ_2\\) "
-      + "alone.  The relation shows that the larger molecule is favoured by high pressure, through the cube "
+      + "alone.  The relation shows that the larger molecule is favored by high pressure, through the cube "
       + "of \\(P/P^\\circ\\), and by low temperature, through \\(\\Delta g^\\circ\\).  The textbook form "
       + "uses tabulated {@equilibrium-constant|equilibrium constants} of chosen reactions; the engine obtains the same "
       + "\\(\\Delta g^\\circ\\) from the two records and does not need the reaction to be chosen.",
@@ -185,8 +185,8 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "composition at the unknown \\(T\\), and \\(T\\) is the value at which the enthalpy flow of the outlet "
       + "equals that of the feed plus the heat added \\(\\dot Q\\), which is zero here.  The engine "
       + "(GibbsReactor.cpp) iterates on \\(T\\) with a safeguarded one-dimensional Newton method, bounded to "
-      + "250 K to 5000 K with a step limited to 200 K; each trial temperature is one complete minimisation of "
-      + "the element-potential system, and a trial at which the minimisation does not converge is treated as infeasible and "
+      + "250 K to 5000 K with a step limited to 200 K; each trial temperature is one complete minimization of "
+      + "the element-potential system, and a trial at which the minimization does not converge is treated as infeasible and "
       + "backtracked.  The outlet enthalpy is priced as the published stream is, on the elements datum "
       + "(enthalpy of formation plus the sensible part), and the inlet at the feed's own temperature and "
       + "pressure.  The seed in the case (operation T) only starts the iteration.  The textbook adiabatic "
@@ -207,16 +207,16 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     body: "The boiler is a second gibbsReactor with the same species list and the same elements as the "
       + "furnace, isothermal at the set temperature and pressure.  Its feed is the furnace outlet, so its "
       + "element totals are those of the furnace outlet.  Only the temperature and the pressure (1.5 and 1.4 bar) differ between the two "
-      + "minimisations, and the sulfur vapour changes from mostly \\(\\mathrm{S_2}\\) to mostly "
+      + "minimizations, and the sulfur vapor changes from mostly \\(\\mathrm{S_2}\\) to mostly "
       + "\\(\\mathrm{S_8}\\): both were offered and the minimum of Gibbs energy selects the proportions at "
       + "each temperature, which determines \\(x\\) of the Claus reaction.  The mean molecule size of the elemental "
       + "sulfur, \\(\\bar{x}\\), measures it.  The boiler's duty is the enthalpy change of the gas between "
       + "the two temperatures, \\(\\dot H_{\\mathrm{out}} - \\dot H_{\\mathrm{in}}\\), negative for cooling.  The gas "
-      + "phase is the only phase of the model, so the composition is that of the vapour; the condensation "
+      + "phase is the only phase of the model, so the composition is that of the vapor; the condensation "
       + "of sulfur that follows in a plant is outside it (Limits and sources).",
     formula: String.raw`\bar{x} = \frac{y_1 + 2\,y_2 + 8\,y_8}{y_1 + y_2 + y_8}`,
     where: [
-      { sym: "\\bar{x}", means: "mean number of sulfur atoms per molecule of elemental sulfur vapour" },
+      { sym: "\\bar{x}", means: "mean number of sulfur atoms per molecule of elemental sulfur vapor" },
       { sym: "y_1", means: "mole fraction of atomic sulfur S in the gas", unit: "mol/mol" },
     ],
   },
@@ -230,8 +230,8 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "balances of oxygen and hydrogen require \\(y_{\\mathrm{H_2S}} = 2\\,y_{\\mathrm{SO_2}}\\) at an "
       + "equilibrium in which the hydrogen is present only as \\(\\mathrm{H_2S}\\) and \\(\\mathrm{H_2O}\\), "
       + "the carbon only as \\(\\mathrm{CO_2}\\), the oxygen only in these and \\(\\mathrm{SO_2}\\), and the sulfur "
-      + "in these and elemental vapour.  At the furnace temperature this is not the case: "
-      + "hydrogen sulfide cracks to hydrogen and sulfur vapour, and carbon monoxide and carbonyl sulfide "
+      + "in these and elemental vapor.  At the furnace temperature this is not the case: "
+      + "hydrogen sulfide cracks to hydrogen and sulfur vapor, and carbon monoxide and carbonyl sulfide "
       + "form, so the furnace ratio departs from two, and it is the equilibrium of the cooled gas, in "
       + "which hydrogen and carbon monoxide are negligible, that returns to two.  Excess air "
       + "lowers the ratio below two and raises the flame temperature; deficiency raises the ratio above two.  "
@@ -247,10 +247,10 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Species absent from the catalogue",
-    body: "A species enters the minimisation only with a record that carries formation data.  Two of the "
+    body: "A species enters the minimization only with a record that carries formation data.  Two of the "
       + "fourteen species of the case are incomplete in the catalogue, in different ways.  The record of "
       + "\\(\\mathrm{S_8}\\) is absent, and the case carries one of its own in constant/components.  The "
-      + "catalogue record of carbonyl sulfide has molecular weight, critical constants, a vapour-pressure "
+      + "catalogue record of carbonyl sulfide has molecular weight, critical constants, a vapor-pressure "
       + "fit and an ideal-gas heat capacity but no formation block, so the case carries an overlay that adds "
       + "the formation block and nothing else; the catalogue continues to supply the remaining fields.  Both "
       + "case records were written from the NASA TM-4513 polynomials (McBride, Gordon "
@@ -271,21 +271,21 @@ export const CLAUS_QUIZ: readonly QuizQuestion[] = [
       "The air rate is unknown",
     ],
     correct: 0,
-    feedback: "Sulfur vapour is mostly S2 when hot and mostly S8 when cool, so a value of x changes the mole count "
+    feedback: "Sulfur vapor is mostly S2 when hot and mostly S8 when cool, so a value of x changes the mole count "
       + "of every stream downstream (Sulfur recovery: the Claus reactions).",
   },
   {
     id: "no-reactions", steps: [2],
     q: "What replaces the list of reactions in the Gibbs formulation?",
     options: [
-      "The atoms and the candidate species: minimise G subject to element conservation, with no stoichiometric coefficient or conversion",
+      "The atoms and the candidate species: minimize G subject to element conservation, with no stoichiometric coefficient or conversion",
       "A list of conversions",
       "A kinetic rate for each species",
       "A fixed value of x",
     ],
     correct: 0,
     feedback: "The atom matrix and the species list are the model; a species left off the list cannot appear "
-      + "(Gibbs-energy minimisation with element balances).",
+      + "(Gibbs-energy minimization with element balances).",
   },
   {
     id: "multipliers", steps: [3],
@@ -304,19 +304,19 @@ export const CLAUS_QUIZ: readonly QuizQuestion[] = [
     id: "furnace-temperature", steps: [5],
     q: "How is the temperature of the adiabatic Claus furnace obtained?",
     options: [
-      "It is the temperature at which the enthalpy of the equilibrium products equals the enthalpy of the feed, found by an outer iteration around the minimisation",
+      "It is the temperature at which the enthalpy of the equilibrium products equals the enthalpy of the feed, found by an outer iteration around the minimization",
       "It is entered in the case",
       "It is the boiling point of sulfur",
       "It is fixed at the boiler temperature",
     ],
     correct: 0,
-    feedback: "Each evaluation of the residual is a complete minimisation at a trial temperature "
+    feedback: "Each evaluation of the residual is a complete minimization at a trial temperature "
       + "(Adiabatic furnace temperature).",
     origins: ["engine"],
   },
   {
     id: "same-species-different-answer", steps: [6],
-    q: "The same fourteen species are minimised at the furnace temperature and again in the boiler.  What differs between the two calculations?",
+    q: "The same fourteen species are minimized at the furnace temperature and again in the boiler.  What differs between the two calculations?",
     options: [
       "Only the temperature and pressure, and S2 and S8 exchange places without the engine being told which to prefer",
       "The species list",
@@ -324,14 +324,14 @@ export const CLAUS_QUIZ: readonly QuizQuestion[] = [
       "The method",
     ],
     correct: 0,
-    feedback: "Both allotropes are offered and the minimisation selects the proportions at each temperature "
+    feedback: "Both allotropes are offered and the minimization selects the proportions at each temperature "
       + "(Sulfur allotropes in the furnace and the boiler).",
   },
   {
     id: "two-to-one", steps: [7],
     q: "Why is the ratio of H2S to SO2 close to two in the boiler outlet when the air burns one third of the H2S?",
     options: [
-      "The oxygen and hydrogen balances require it once the hydrogen is present only as H2S and H2O, so the minimisation decides only how far the ratio departs from two",
+      "The oxygen and hydrogen balances require it once the hydrogen is present only as H2S and H2O, so the minimization decides only how far the ratio departs from two",
       "The engine is given a ratio of two",
       "The catalyst requires it",
       "It is a coincidence",
@@ -362,9 +362,9 @@ export const CLAUS_LIMITS: readonly LessonLimit[] = [
   {
     id: "ideal-gas",
     title: "Ideal gas at 1.4 to 1.5 bar",
-    body: "The case declares an ideal-gas vapour with fugacity coefficients of 1.  At the pressures of the "
+    body: "The case declares an ideal-gas vapor with fugacity coefficients of 1.  At the pressures of the "
       + "case and at furnace temperatures this is a good approximation; the engine supports an {@equation-of-state|equation of "
-      + "state} in the same minimisation, which the case does not use.",
+      + "state} in the same minimization, which the case does not use.",
   },
   {
     id: "heat-capacity-windows",

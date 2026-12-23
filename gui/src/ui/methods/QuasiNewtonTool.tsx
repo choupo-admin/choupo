@@ -319,7 +319,7 @@ function TryCard(): JSX.Element {
       <RunTable runs={runs} fn={fn} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-qn-learnt="">
-          <Table.Thead><Table.Tr><Table.Th>rule</Table.Th><Table.Th>learnt picture B at the end</Table.Th><Table.Th>true curvature at that point</Table.Th><Table.Th>‖B − true‖ / ‖true‖</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>rule</Table.Th><Table.Th>learned picture B at the end</Table.Th><Table.Th>true curvature at that point</Table.Th><Table.Th>‖B − true‖ / ‖true‖</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {runs.map((r) => {
               const T = trueH(r.path[r.path.length - 1]!);
@@ -332,7 +332,7 @@ function TryCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="xs" c="dimmed">
-        A picture that has learnt the true curvature is not needed to stop: the run ends when the slope is small.  On the
+        A picture that has learned the true curvature is not needed to stop: the run ends when the slope is small.  On the
         quadratic bowl with an exact search both pictures equal A after two steps; on Rosenbrock they stay near, not at, the
         true curvature.  A starting picture of 0.1 I or 10 I shows how a wrong first picture is repaired.
       </Text>
@@ -430,7 +430,7 @@ function RelatedChapters(): JSX.Element {
       Related chapters:{" "}
       <Anchor component="button" type="button" onClick={() => setActiveMethodTool("active-set-qp")}>Quadratic programming with constraints</Anchor>{" "}
       (the inner problem of every SQP step) and{" "}
-      <Anchor component="button" type="button" onClick={() => setActiveMethodTool("optimizers")}>Optimisation of a flowsheet</Anchor>{" "}
+      <Anchor component="button" type="button" onClick={() => setActiveMethodTool("optimizers")}>Optimization of a flowsheet</Anchor>{" "}
       (the outer loop, with the shadow prices).
     </Text>
   );

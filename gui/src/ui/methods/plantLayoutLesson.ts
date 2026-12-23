@@ -41,11 +41,11 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 /** The chapter's opening paragraph: its summary. */
 export const PLANT_LAYOUT_OPENING =
   "A plot plan places every sized item of a flowsheet on the ground and fixes three things the "
-  + "flowsheet cannot: the distance between neighbours that limits the spread of a fire or a "
+  + "flowsheet cannot: the distance between neighbors that limits the spread of a fire or a "
   + "release, the length of pipe that joins connected items, and the clear space that operation "
   + "and maintenance need.  Choupo checks a plan that the case declares.  A separation is "
   + "\\(s \\ge s_\\mathrm{min}(k_a, k_b)\\) for each pair of equipment kinds, measured edge to edge "
-  + "or centre to centre as the table states; an ignition source is announced inside a declared "
+  + "or center to center as the table states; an ignition source is announced inside a declared "
   + "downwind sector or a declared zone envelope; pipes are routed on a rack and their lengths "
   + "published.  The engine ships no spacing table: every distance is the case's own, with its "
   + "source and reason.  The figure is the declared plot plan of the ammonia synthesis loop, "
@@ -104,10 +104,10 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
     title: "The plot plan and what it settles",
     body: "A plot plan is the arrangement of the sized items on the ground.  It settles three "
       + "quantities that pull in different directions.  Safety: a fire or an explosion at one "
-      + "item heats, overpressures or throws fragments at its neighbours, and a neighbour that "
+      + "item heats, overpressures or throws fragments at its neighbors, and a neighbor that "
       + "fails in turn releases more (the domino effect); distance is the protection that needs "
-      + "neither instrument nor operator.  Cost: every metre between two connected items is a "
-      + "metre of pipe with its supports, insulation and pressure drop.  Operation and "
+      + "neither instrument nor operator.  Cost: every meter between two connected items is a "
+      + "meter of pipe with its supports, insulation and pressure drop.  Operation and "
       + "maintenance: every valve must be reachable, a crane must reach every heavy item, and a "
       + "removable tube bundle is pulled along its own axis through a clear space at least as "
       + "long as the bundle.  A layout is the compromise among the three, made explicit.  In "
@@ -151,9 +151,9 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
     body: "A separation distance is the least clear distance a layout keeps between two items, "
       + "chosen so that a fire, an explosion or a release at one does not take the other with "
       + "it and so that people and machines can pass between them.  A distance means nothing "
-      + "until the table says what it measures: the plan distance between the two centres "
+      + "until the table says what it measures: the plan distance between the two centers "
       + "\\(s_\\mathrm{c}\\), or between the nearest edges \\(s_\\mathrm{e}\\).  For two "
-      + "standing cylinders the two differ by the sum of the radii, which is metres for large "
+      + "standing cylinders the two differ by the sum of the radii, which is meters for large "
       + "vessels, and the engine refuses a table that does not state the word, "
       + "edgeToEdge or centreToCentre.  For boxes, and for a box beside a cylinder, the engine "
       + "measures the plan gap between the two shapes in the same sense.  Two footprints that "
@@ -166,7 +166,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "s_\\mathrm{e}", means: "clear distance between the two footprints, edge to edge; "
         + "negative when they overlap", unit: "m" },
-      { sym: "s_\\mathrm{c}", means: "distance between the two plan centres", unit: "m" },
+      { sym: "s_\\mathrm{c}", means: "distance between the two plan centers", unit: "m" },
       { sym: "D_a", means: "diameter of item a", unit: "m" },
       { sym: "D_b", means: "diameter of item b", unit: "m" },
       { sym: "x", means: "plan x of the item placed east of the reference", unit: "m" },
@@ -177,16 +177,16 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
         unit: "m" },
     ],
     derivation: [
-      { step: "Two standing cylinders of diameters \\(D_a\\) and \\(D_b\\), plan centres \\(s_\\mathrm{c}\\) apart.  The "
-          + "nearest points of the two walls lie on the line of the centres, each one radius "
-          + "from its own centre.",
+      { step: "Two standing cylinders of diameters \\(D_a\\) and \\(D_b\\), plan centers \\(s_\\mathrm{c}\\) apart.  The "
+          + "nearest points of the two walls lie on the line of the centers, each one radius "
+          + "from its own center.",
         eq: String.raw`s_\mathrm{e} = s_\mathrm{c} - \frac{D_a}{2} - \frac{D_b}{2}` },
       { step: "On one line of y, \\(s_\\mathrm{c} = x - x_\\mathrm{ref}\\).  The edge-to-edge rule \\(s_\\mathrm{e} \\ge s_\\mathrm{min}\\) then "
           + "bounds x from below.",
         eq: String.raw`x - x_\mathrm{ref} - \frac{D_\mathrm{ref} + D}{2} \ge s_\mathrm{min}` },
     ],
     note: "In the engine: clearPlan in PlantLayout.cpp gives the edge-to-edge distance for each "
-      + "pair of shapes; the table's measure word selects clearPlan or the centre distance; a "
+      + "pair of shapes; the table's measure word selects clearPlan or the center distance; a "
       + "table without a measure word, and a pair of kinds declared twice, are refused.  A "
       + "footprint overlap (negative clear distance with overlapping heights) is refused with "
       + "exit status 2.",
@@ -254,7 +254,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "that keeps a clear gap to its predecessor equal to the larger plan extent of the two, a "
       + "drafting spacing for access and not a safety distance, and then moved east where a "
       + "declared separation to any earlier item requires more; the result is rounded up to the "
-      + "centimetre that the file prints, so a printed position never sits closer than the rule "
+      + "centimeter that the file prints, so a printed position never sits closer than the rule "
       + "that placed it.  Items without a size of their own are listed, commented out, for the "
       + "author to place with a box that can be defended, and no separation table, wind or zone "
       + "is written.  An existing layoutDict is overwritten only with --force, which carries the "
@@ -268,7 +268,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       { sym: "x_{i-1}", means: "plan x of the item placed before it", unit: "m" },
       { sym: "w_{i-1}", means: "extent of the earlier item along x", unit: "m" },
       { sym: "w_i", means: "extent of item i along x", unit: "m" },
-      { sym: "g", means: "drafting gap: the largest plan extent of the two neighbours",
+      { sym: "g", means: "drafting gap: the largest plan extent of the two neighbors",
         unit: "m" },
       { sym: "x_j", means: "plan x of an earlier item j whose kind has a declared edge-to-edge "
         + "separation to item i", unit: "m" },
@@ -278,7 +278,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: the function draft in PlantLayout.cpp; the gap is the maximum of both "
       + "items' dx and dy, each declared separation can raise x, and the printed position is "
-      + "rounded up with a ceiling at 0.01 m.  For a centre-to-centre table the second term is "
+      + "rounded up with a ceiling at 0.01 m.  For a center-to-center table the second term is "
       + "\\(x_j\\) plus the larger of the declared distance and the sum of the half-extents.",
   },
   {
@@ -291,8 +291,8 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "rule in the simplest form that can be checked, every number of it the case's own.  The "
       + "wind blows from a declared true bearing \\(\\theta_\\mathrm{from}\\), the plan's north "
       + "points at a declared true bearing \\(\\theta_\\mathrm{N}\\), and an ignition source is "
-      + "announced when the true bearing from a release source's centre to its centre lies "
-      + "within a declared half-angle \\(\\alpha\\) of the downwind direction and the centres "
+      + "announced when the true bearing from a release source's center to its center lies "
+      + "within a declared half-angle \\(\\alpha\\) of the downwind direction and the centers "
       + "are within a declared reach \\(R\\).  Release sources and ignition sources are "
       + "declared, each with its reason; the engine never infers that a building ignites.  An "
       + "angle carries its unit (225 deg), because a bare number would be read as radians.  The "
@@ -301,10 +301,10 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "is right only for the wind of the site it stands on.",
     formula: String.raw`\beta = \beta_\mathrm{plan} + \theta_\mathrm{N}, \qquad \left| \beta - (\theta_\mathrm{from} + 180\,\text{deg}) \right| \le \alpha \quad\text{and}\quad s_\mathrm{c} \le R`,
     where: [
-      { sym: "\\theta_\\mathrm{down}", means: "true bearing the wind blows towards, opposite to the one it blows from", unit: "deg" },
+      { sym: "\\theta_\\mathrm{down}", means: "true bearing the wind blows toward, opposite to the one it blows from", unit: "deg" },
       { sym: "v_x", means: "east component of the plan vector from the release source to the ignition source", unit: "m" },
       { sym: "v_y", means: "north component of the same plan vector, along the plan's +y axis", unit: "m" },
-      { sym: "\\beta", means: "true bearing from the release source's centre to the ignition "
+      { sym: "\\beta", means: "true bearing from the release source's center to the ignition "
         + "source's", unit: "deg" },
       { sym: "\\beta_\\mathrm{plan}", means: "the same bearing on the plan, clockwise from the "
         + "plan's +y", unit: "deg" },
@@ -314,7 +314,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
         + "blows toward this plus 180 deg", unit: "deg" },
       { sym: "\\alpha", means: "declared half-angle of the downwind sector (halfAngle)",
         unit: "deg" },
-      { sym: "s_\\mathrm{c}", means: "distance between the two plan centres", unit: "m" },
+      { sym: "s_\\mathrm{c}", means: "distance between the two plan centers", unit: "m" },
       { sym: "R", means: "declared reach, beyond which the pair is not checked (reach)",
         unit: "m" },
     ],
@@ -347,13 +347,13 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "IEC 60079-10-1, EI 15 or API RP 505; the case declares each release source's zones as "
       + "envelopes with their source.  The engine checks one thing, that no declared ignition "
       + "source lies inside a declared envelope.  An envelope is a vertical cylinder about the "
-      + "release item's plan centre, of the declared radius, from the item's base up to the "
+      + "release item's plan center, of the declared radius, from the item's base up to the "
       + "declared height; an ignition source is inside when its footprint comes within the "
       + "radius of the axis and its height range meets the envelope's.",
     formula: String.raw`d_\mathrm{axis} < r_\mathrm{z} \quad\text{and}\quad \min(z_\mathrm{ig} + h_\mathrm{ig},\, z_\mathrm{rel} + h_\mathrm{z}) > \max(z_\mathrm{ig},\, z_\mathrm{rel})`,
     where: [
-      { sym: "d_\\mathrm{axis}", means: "plan distance from the release item's centre to the "
-        + "nearest point of the ignition source's footprint (zero if the centre is inside it)",
+      { sym: "d_\\mathrm{axis}", means: "plan distance from the release item's center to the "
+        + "nearest point of the ignition source's footprint (zero if the center is inside it)",
         unit: "m" },
       { sym: "r_\\mathrm{z}", means: "declared radius of the zone", unit: "m" },
       { sym: "z_\\mathrm{ig}", means: "base elevation of the ignition source", unit: "m" },
@@ -375,7 +375,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "puts ignition sources inside zones and leaves no room to lift, pull or reach anything.  "
       + "Spreading the items does the opposite.  The designer looks for the place of each item "
       + "that holds every distance with the least pipe, and flow order is the first guide: items "
-      + "that exchange large or hazardous flows stand as neighbours.  Access belongs to the same "
+      + "that exchange large or hazardous flows stand as neighbors.  Access belongs to the same "
       + "trade, and the grammar can keep it: the space a tube bundle is pulled into is declared "
       + "as a non-process box (kind accessSpace) beside its exchanger, and the overlap rule then "
       + "refuses anything that stands in it.  The engine routes every stream it can reach "
@@ -386,7 +386,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "footprint, routed pipe, declared road and declared sector area, grown by the margin the "
       + "case declares for its fence, with the share that the footprints themselves cover.  Where "
       + "the case declares a land price, the economic appraisal prices that area, so a move of an "
-      + "item shows in metres of pipe, in square metres of plot and in money.  Pipe diameter, "
+      + "item shows in meters of pipe, in square meters of plot and in money.  Pipe diameter, "
       + "pressure drop and pipe cost lie outside the layout block.",
     formula: String.raw`L = \sum_{k=1}^{n} \lVert \vec{p}_k - \vec{p}_{k-1} \rVert, \qquad f = \frac{A_\mathrm{fp}}{A_\mathrm{plot}}`,
     where: [
@@ -415,7 +415,7 @@ export const PLANT_LAYOUT_LIMITS: readonly LessonLimit[] = [
       + "its piping cost is not computed (the land the layout occupies is published as the plot area, and the "
       + "economic appraisal prices it when the case declares a land price).  A route that runs "
       + "through a placed item is announced (pipeClash) and kept; the piping inside a unit that "
-      + "realises several items is not drawn." },
+      + "realizes several items is not drawn." },
   { id: "structures", title: "Structures and floors",
     body: "Elevation is declared and checked for collisions.  A steel structure, the floor of a "
       + "multi-level unit and the support of an item lie outside the model; the pipe rack is a "
@@ -443,7 +443,7 @@ export const PLANT_LAYOUT_LIMITS: readonly LessonLimit[] = [
       + "judge whether they suit the plant.  That is the case's to defend, with a source.  A "
       + "plot plan that raises no finding meets the rules declared; it is not thereby shown "
       + "safe, which needs the consequence and the frequency of each scenario." },
-  { id: "physics", title: "Consequence modelling",
+  { id: "physics", title: "Consequence modeling",
     body: "The wind test is a sector and not a dispersion model, and a zone is an envelope "
       + "declared by the case, not one computed from a release.  Fire radiation, blast "
       + "overpressure and toxic exposure are outside this chapter; the pool-fire chapter "
@@ -454,13 +454,13 @@ export const PLANT_LAYOUT_LIMITS: readonly LessonLimit[] = [
 export const PLANT_LAYOUT_QUIZ: readonly QuizQuestion[] = [
   {
     id: "measure-word", steps: [3],
-    q: "A table gives 4 m between two vessels, measured centre to centre.  Two vessels of "
-      + "diameters 3.0 m and 1.0 m stand with their centres 4 m apart.  What is the clear "
+    q: "A table gives 4 m between two vessels, measured center to center.  Two vessels of "
+      + "diameters 3.0 m and 1.0 m stand with their centers 4 m apart.  What is the clear "
       + "distance between their walls?",
     options: ["4.0 m", "6.0 m", "3.0 m", "2.0 m"],
     correct: 3,
     feedback: "s_e = s_c - (D_a + D_b)/2 = 4 - (3.0 + 1.0)/2 = 2.0 m.  The same 4 m read edge to "
-      + "edge would need the centres 6.0 m apart, so the word that states the measure is part "
+      + "edge would need the centers 6.0 m apart, so the word that states the measure is part "
       + "of the rule.",
   },
   {
@@ -517,7 +517,7 @@ export const PLANT_LAYOUT_QUIZ: readonly QuizQuestion[] = [
   {
     id: "zone-distance", steps: [8],
     q: "A release item has a zone 2 envelope of radius 4.5 m and height 5 m.  A control room "
-      + "of 15 m by 10 m and 4 m high, at the same base elevation, has its centre 10 m east of "
+      + "of 15 m by 10 m and 4 m high, at the same base elevation, has its center 10 m east of "
       + "the item's axis on the same y.  What is the plan distance from the axis to the room, "
       + "and is it inside the envelope?",
     options: ["7.5 m, outside", "10.0 m, outside", "2.5 m, inside", "5.0 m, inside"],

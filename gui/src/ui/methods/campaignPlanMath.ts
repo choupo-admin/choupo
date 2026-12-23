@@ -522,7 +522,7 @@ export const CAMPAIGN_SOURCES: readonly CampaignSource[] = [
   { file: "src/postProcessing/BatchPlanPass.H", line: 111, needle: "T_L   = max_j t_j / N_op,j",
     says: "the limiting cycle time" },
   { file: "src/postProcessing/BatchPlanPass.H", line: 112, needle: "u_j   = t_j / (N_op,j T_L)",
-    says: "cycle utilisation" },
+    says: "cycle utilization" },
   { file: "src/postProcessing/BatchPlanPass.H", line: 113, needle: "N     = ceil(Q / B)",
     says: "lots a year" },
   { file: "src/postProcessing/BatchPlanPass.H", line: 114, needle: "campaigns = ceil(N / n_c)",

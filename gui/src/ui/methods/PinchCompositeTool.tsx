@@ -445,7 +445,7 @@ function UtilityArrow({ x0, x1, y, label, below }: {
 
 export const GCC_CAPTION =
   "Each temperature interval has a net surplus or a net deficit of heat, so the cascade moves left or right as T* falls. "
-  + "Where it moves back towards Q = 0, a surplus at higher temperature covers a deficit at lower temperature (a pocket).";
+  + "Where it moves back toward Q = 0, a surplus at higher temperature covers a deficit at lower temperature (a pocket).";
 
 export const GCC_POCKET_TEXT =
   "pocket: heat the process exchanges with itself; no utility is placed here";
@@ -1057,7 +1057,7 @@ export function PinchCompositeTool(
         The two composites are the engine&apos;s own: the horizontal overlap
         of the two curves is what the process can recover from itself
         (the green bracket), and the two overhangs are the utility targets
-        (the coloured brackets, Q_C,min at the cold end and Q_H,min at the
+        (the colored brackets, Q_C,min at the cold end and Q_H,min at the
         hot end).  The cold curve is drawn slid right by Q_C,min, which is
         what makes the overlap the maximum recovery; the horizontal axis is
         a heat flow rate in kW, and a stream of constant CP is a straight

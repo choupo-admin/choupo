@@ -236,7 +236,7 @@ function BubbleSchematic(): JSX.Element {
       <Text size="xs" c="dimmed">
         A schematic of the picture, not to scale: the bubble is nearly free of particles; gas
         circulates through the cloud around it; the wake carries particles up behind it; the
-        emulsion is the rest of the bed, at minimum fluidisation.
+        emulsion is the rest of the bed, at minimum fluidization.
       </Text>
     </Box>
   );
@@ -401,7 +401,7 @@ export function FluidisedBedsTool(): JSX.Element {
 
   // ---- the examples, one in the section of its quantity ----
   const example1 = mf ? (
-    <Example n={1} title="Minimum fluidisation velocity of the declared bed" origin="page"
+    <Example n={1} title="Minimum fluidization velocity of the declared bed" origin="page"
       originNote="Ergun's gradient, the weight line, the bisection and Wen and Yu's correlation, evaluated by this chapter at the controls">
       <Text size="sm">
         Ar = {fmt(Ar)}.  Ergun&apos;s gradient meets the weight line at <b>u_mf = {fmtU(mf.u)}</b>{" "}
@@ -426,7 +426,7 @@ export function FluidisedBedsTool(): JSX.Element {
       <Text size="sm">
         Particle diameter.  u_mf(2d)/u_mf(d): {ex.doubling.map((x) => `${Number((x.d * 1e6).toPrecision(3))} µm → ×${fmt(x.ratio, 3)}`).join("; ")}.
         Doubling the diameter raises u_mf: by a factor near 4 for fine particles, where the viscous term of
-        Ergun&apos;s equation dominates (u_mf grows as d²), towards √2 = 1.41 for coarse ones, where the
+        Ergun&apos;s equation dominates (u_mf grows as d²), toward √2 = 1.41 for coarse ones, where the
         inertial term dominates (u_mf grows as d^½).
       </Text>
       <Text size="sm">
@@ -469,7 +469,7 @@ export function FluidisedBedsTool(): JSX.Element {
           <Table.Tbody>
             <Table.Tr><Table.Td>u_mf</Table.Td><Table.Td>{fmtU(regimes.umf)}</Table.Td><Table.Td>Ergun = weight</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>u_mb</Table.Td><Table.Td>{fmtU(regimes.umb)}</Table.Td>
-              <Table.Td>{group === "A" ? `Abrahamsen-Geldart, F = ${fmt(F, 3)} (empirical)` : group === "C" ? "cohesive group C powder: it does not fluidise properly (the value shown is u_mf, not an onset of bubbling)" : `= u_mf: a group ${group} powder bubbles as it fluidises`}</Table.Td></Table.Tr>
+              <Table.Td>{group === "A" ? `Abrahamsen-Geldart, F = ${fmt(F, 3)} (empirical)` : group === "C" ? "cohesive group C powder: it does not fluidize properly (the value shown is u_mf, not an onset of bubbling)" : `= u_mf: a group ${group} powder bubbles as it fluidizes`}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>u_c</Table.Td><Table.Td>{fmtU(regimes.uc)}</Table.Td><Table.Td>Bi-Grace, Re_c = 1.24 Ar^0.45</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>u_se</Table.Td><Table.Td>{fmtU(regimes.use)}</Table.Td><Table.Td>Bi-Grace, Re_se = 1.53 Ar^0.5</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>u_t</Table.Td><Table.Td>{fmtU(term.u)}</Table.Td>
@@ -480,7 +480,7 @@ export function FluidisedBedsTool(): JSX.Element {
       </Wide>
       <Text size="sm">
         At the operating velocity the bed is <b>{regimes.at}</b>, at {fmt(regimes.ratio, 3)} times u_mf.
-        {group === "C" ? "  This powder is group C (cohesive): it channels and plugs instead of fluidising, so the regime named here, and the bubble bypass of Example 5, describe a bubbling bed it does not form." : ""}
+        {group === "C" ? "  This powder is group C (cohesive): it channels and plugs instead of fluidizing, so the regime named here, and the bubble bypass of Example 5, describe a bubbling bed it does not form." : ""}
         {" "}The terminal velocity was found by bisection on Re in {term.iterations} halvings; drag
         and net weight agree there to a relative {fmt(term.balanceResidual, 2)}.  Stokes&apos; law
         alone gives {fmtU(term.uStokes)}
@@ -499,7 +499,7 @@ export function FluidisedBedsTool(): JSX.Element {
       )}
       <RegimeAxis bands={regimes.bands} u={u} ut={term.u} />
       <Text size="xs" c="dimmed">
-        Above u_se the bed is in fast fluidisation or pneumatic transport, according to the rate at which
+        Above u_se the bed is in fast fluidization or pneumatic transport, according to the rate at which
         solids are returned to the bottom, a quantity the chapter does not take.  The boundaries are
         correlations with scatter, not lines a bed obeys.
       </Text>
@@ -531,8 +531,8 @@ export function FluidisedBedsTool(): JSX.Element {
           {group === "C" && (
             <Alert color="orange" variant="light" title="Group C: not a bubbling bed">
               <Text size="sm">
-                A cohesive powder of this size does not fluidise properly (Geldart&apos;s powder groups): the figures below
-                are the bubbling-bed model applied to it, not a prediction of its behaviour.
+                A cohesive powder of this size does not fluidize properly (Geldart&apos;s powder groups): the figures below
+                are the bubbling-bed model applied to it, not a prediction of its behavior.
               </Text>
             </Alert>
           )}
@@ -594,7 +594,7 @@ export function FluidisedBedsTool(): JSX.Element {
           </Text>
           <Text size="xs" c="dimmed">
             The cloud is counted as contact with the emulsion, the emulsion is held at minimum
-            fluidisation, and every constant of the bubble correlations is unchecked against its source.
+            fluidization, and every constant of the bubble correlations is unchecked against its source.
             At this velocity the cloud around the top bubble is
             {lastPoint.cloudRatio === Infinity
               ? " absent: the bubble rises more slowly than the emulsion gas, which flows through it."
@@ -689,7 +689,7 @@ export function FluidisedBedsTool(): JSX.Element {
 
   const doc: LessonDoc = {
     form: "handbook",
-    title: "Fluidised beds: minimum fluidisation, regimes and bubbles",
+    title: "Fluidized beds: minimum fluidization, regimes and bubbles",
     question: FLUID_OPENING,
     openingNumber: mf ? (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
@@ -706,7 +706,7 @@ export function FluidisedBedsTool(): JSX.Element {
   const alerts = (
     <Alert color="gray" variant="light" title="Engine coverage">
       <Text size="sm">
-        The engine&apos;s unit operations lack a fluidised bed.  Every number of this chapter is computed in
+        The engine&apos;s unit operations lack a fluidized bed.  Every number of this chapter is computed in
         the browser from the formulas written in it; Ergun&apos;s pressure drop and the terminal velocity
         are written in the form the engine uses.
       </Text>

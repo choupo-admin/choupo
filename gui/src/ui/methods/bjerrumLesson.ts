@@ -188,7 +188,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "carries the ion pair NaHCO3(aq), so the sodium added as titrant associates weakly with bicarbonate and "
       + "removes a little carbon from the three-form drawing: through the middle of the range the three molalities "
       + "sum to 0.9997 of the total carbon, not 1.  The shortfall is the pair and not round-off.  The curves of the "
-      + "figure are renormalised onto the three drawn forms, so they sum to exactly 1; the shortfall is reported "
+      + "figure are renormalized onto the three drawn forms, so they sum to exactly 1; the shortfall is reported "
       + "separately.  The pair is reported only where the species exists in the engine's table: in the solutions "
       + "that contain no sodium (the acid side and the first base solution) the diagnostic is absent, which differs "
       + "from a reported zero.",

@@ -430,7 +430,7 @@ export const RAYLEIGH_KNOBS: readonly RayleighKnob[] = [
   { id: "P", label: "still pressure P", file: FLOWSHEET, key: "P",
     def: 1.013, min: 0.3, max: 3, step: 0.05, unit: "bar" },
   // flowsheetDict declares `F_vap 1.5e-6;` BARE (kmol/s in a comment).
-  { id: "F_vap", label: "vapour offtake F_vap (kmol/s)", file: FLOWSHEET,
+  { id: "F_vap", label: "vapor offtake F_vap (kmol/s)", file: FLOWSHEET,
     key: "F_vap", def: 1.5e-6, min: 1.0e-7, max: 1.0e-5, step: 1.0e-7,
     unit: "" },
   // controlDict declares `endTime 600;` BARE (raw SI seconds).
@@ -462,9 +462,9 @@ export function knobOverrides(values: RayleighKnobValues): ScalarOverride[] {
 // The provenance line, always visible for the chapter case.
 const PROVENANCE =
   `Case ${RAYLEIGH_WITNESS}: a binary charge of benzene and toluene, ideal `
-  + "Raoult behaviour as declared, run by choupoBatch in the browser with the "
+  + "Raoult behavior as declared, run by choupoBatch in the browser with the "
   + "controls above.  y*(x) is a separate choupoProps sweep of the same "
-  + "package (ideal activity coefficient, ideal-gas vapour) at the pressure "
+  + "package (ideal activity coefficient, ideal-gas vapor) at the pressure "
   + "control.";
 
 const CURVE_POINTS = 121;
@@ -1008,7 +1008,7 @@ export function RayleighTool(): JSX.Element {
               {relDev !== null && (
                 <Tooltip withArrow multiline w={440}
                   label={"Both sides model the same chemistry: the case declares ideal "
-                    + "Raoult behaviour with the vapour leaving at y*(x) of the pot, and the "
+                    + "Raoult behavior with the vapor leaving at y*(x) of the pot, and the "
                     + "sweep declares the same package at the same pressure.  The relative "
                     + "difference measures the trapezoid grid and the Runge-Kutta step."}>
                   <Badge variant="light"

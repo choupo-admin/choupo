@@ -281,7 +281,7 @@ function ThreeThings(): JSX.Element {
     <Group gap={10} align="stretch" wrap="wrap" data-three-things="">
       {cell("quantity", "T", "The thermodynamic property of the system, present whether or not it is measured.")}
       {cell("unit", "\\mathrm{K}", "The unit of T, fixed since 2019 by declaring the Boltzmann constant exact; a convention.")}
-      {cell("practical scale", "T_{90}", "ITS-90, the scale through which precision temperature measurements are realised and disseminated.")}
+      {cell("practical scale", "T_{90}", "ITS-90, the scale through which precision temperature measurements are realized and disseminated.")}
     </Group>
   );
 }

@@ -139,7 +139,7 @@ function ProgramCard({ card }: { card: OtCard }): JSX.Element {
         <Badge size="sm" variant="light">{card.licence}</Badge>
       </Group>
       <Text size="xs" mt={4}><b>Computes:</b> {card.computes}</Text>
-      <Text size="xs" mt={2}><b>Licence, as read:</b> {card.licenceHow}.</Text>
+      <Text size="xs" mt={2}><b>License, as read:</b> {card.licenceHow}.</Text>
       <Text size="xs" mt={2}>
         <b>Official page:</b>{" "}
         <Anchor href={card.url} target="_blank" rel="noopener noreferrer" size="xs"
@@ -162,7 +162,7 @@ function Programs(): JSX.Element {
     <Box data-ot-programs="">
       <Title order={5}>Programs, by quantity delivered</Title>
       <OriginMark of="reference"
-        note="each licence and description as the project's own file or site states it, on 2026-11-22; each example marked ran or not run" />
+        note="each license and description as the project's own file or site states it, on 2026-11-22; each example marked ran or not run" />
       <Box data-pan-x="" style={{ overflowX: "auto" }} mt={6}>
         <SegmentedControl size="xs" value={group} onChange={(v) => setGroup(v as OtGroup | "all")}
           data={[{ value: "all", label: "all" }, ...OT_GROUPS.map((x) => ({ value: x.id, label: x.id }))]} />
@@ -263,7 +263,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
   const example1 = (
     <Example n={1} title="Entropy of water from its structure">
       <OriginMark of={["engine", "page", "reference"]} run={exRun}
-        arithmetic="m = 18.015 u; I from the three atoms' coordinates about the centre of mass; S_t, S_r, S_v from Section 1; S(101325 Pa) = S(1 bar) - R ln(1.01325)"
+        arithmetic="m = 18.015 u; I from the three atoms' coordinates about the center of mass; S_t, S_r, S_v from Section 1; S(101325 Pa) = S(1 bar) - R ln(1.01325)"
         note="the geometry and frequencies are those of the PySCF example; the record's s_298 is the catalogue's; the engine's value is the live run" />
       <Text size="sm" data-example-entropy="">
         The molecule has mass {fx(waterMass(), 3)} u and principal moments of inertia
@@ -274,7 +274,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
         s<sub>298</sub> = {fx(s298, 3)} J/(mol K) at 1 bar, a literature value from calorimetry and spectroscopy; at 101325 Pa it
         becomes {fx(sStd, 3)} J/(mol K), and the engine prints {fx(eng298, 4)}.  The structure-based total lies{" "}
         {rr298.total < (eng298 ?? Infinity) ? "below" : "above"} the engine's by {fx(eng298 !== undefined ? Math.abs(rr298.total - eng298) : null, 2)} J/(mol K)
-        ({fx(eng298 !== undefined ? 100 * Math.abs(rr298.total - eng298) / eng298 : null, 2)} %): the geometry was not optimised and the
+        ({fx(eng298 !== undefined ? 100 * Math.abs(rr298.total - eng298) / eng298 : null, 2)} %): the geometry was not optimized and the
         frequencies are harmonic and from a small basis, and the record's own uncertainty is 0.010 J/(mol K).  The deviation
         grows slowly with temperature in the figure, as an unmodelled anharmonic contribution would.
       </Text>
@@ -395,7 +395,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
             Related chapters:{" "}
             <Anchor component="button" type="button" size="xs" onClick={() => setActiveMethodTool("property-data-sources")}>
               Property data sources
-            </Anchor>{" "}(measured data and what its licence allows),{" "}
+            </Anchor>{" "}(measured data and what its license allows),{" "}
             <Anchor component="button" type="button" size="xs" onClick={() => setActiveMethodTool("cosmo-sac-theory")}>
               COSMO-SAC, derived
             </Anchor>{" "}and{" "}

@@ -59,12 +59,12 @@ export const EXAMPLE_DATASETS = "data/curation/pairs/dimethylCarbonate-methanol/
 /** The chapter's summary: the selection, the classification, the rule of use. */
 export const DS_OPENING =
   "A property datum has a source, and two attributes of the source decide its use: the measurement or method "
-  + "behind the value, and the licence that governs its reuse.  Three attributes of the datum, the property, "
+  + "behind the value, and the license that governs its reuse.  Three attributes of the datum, the property, "
   + "the system and the conditions, select the source.  The value is then classified as measured, fitted or "
-  + "estimated, and the licence class of the source fixes whether the value may be copied into a record that "
+  + "estimated, and the license class of the source fixes whether the value may be copied into a record that "
   + "others download or may only be read and cited.  A fitted value is accepted against a band declared before "
   + "the fit, from the uncertainty of the measurements, and is judged on points the fit never saw.  The chapter "
-  + "sets out the selection, the free sources with their licences as the sources' own pages state them, the "
+  + "sets out the selection, the free sources with their licenses as the sources' own pages state them, the "
   + "permitted uses, the held-out test and a fitted record of the catalogue read line by line.  The engine's "
   + "own run of one measured series, fitted and held out, stands beside the arithmetic.";
 
@@ -91,7 +91,7 @@ export const PICKER: readonly PickerRow[] = [
   },
   {
     id: "pure-curve",
-    property: "a pure-component curve (vapour pressure, heat capacity, density)",
+    property: "a pure-component curve (vapor pressure, heat capacity, density)",
     system: "one substance",
     conditions: "a temperature range; the fit must cover the temperatures of the application",
     lookFirst: "measured series in journal articles, located through the "
@@ -107,7 +107,7 @@ export const PICKER: readonly PickerRow[] = [
   },
   {
     id: "mixture-vle",
-    property: "vapour-liquid equilibrium of a pair (to fit NRTL, UNIQUAC, Wilson)",
+    property: "vapor-liquid equilibrium of a pair (to fit NRTL, UNIQUAC, Wilson)",
     system: "two volatile liquids",
     conditions: "the pressure or temperature and the composition range of the application",
     lookFirst: "the ThermoML archive, which locates the articles; the pair is "
@@ -173,7 +173,7 @@ export const SOURCES: readonly SourceRow[] = [
       + "toolchain is bin/choupo-thermoml.",
     cite: "The article whose data are used, by its DOI.  The archive is cited "
       + "as the place where the data were found.",
-    licence: "The data.nist.gov record (version 1.2.6) carries the licence "
+    licence: "The data.nist.gov record (version 1.2.6) carries the license "
       + "https://www.nist.gov/open/license.  That page: NIST works not under "
       + "the Standard Reference Data Act are not subject to US copyright "
       + "(17 U.S.C. 105), and NIST makes \u201cno warranty of "
@@ -186,8 +186,8 @@ export const SOURCES: readonly SourceRow[] = [
       + "(thirdParty/thermoml/README.md).",
     url: "https://data.nist.gov/od/id/mds2-2422",
     read: "the record's metadata through data.nist.gov/rmm/records "
-      + "(title, DOI, licence field, version 1.2.6, file "
-      + "ThermoML.v2020-09-30.tgz) and the licence page www.nist.gov/open/license",
+      + "(title, DOI, license field, version 1.2.6, file "
+      + "ThermoML.v2020-09-30.tgz) and the license page www.nist.gov/open/license",
     date: "2026-11-12",
   },
   {
@@ -244,7 +244,7 @@ export const SOURCES: readonly SourceRow[] = [
     licence: "The NTRS record: distribution PUBLIC, rights determination "
       + "GOV_PUBLIC_USE_PERMITTED.  A US government work (17 U.S.C. 105).",
     cls: "public-domain",
-    allows: "Values may enter a public record, cited, with `licence "
+    allows: "Values may enter a public record, cited, with `license "
       + "publicDomain;` declared beside them.",
     url: "https://ntrs.nasa.gov/citations/20020085330",
     read: "the record through ntrs.nasa.gov/api/citations/20020085330 "
@@ -259,7 +259,7 @@ export const SOURCES: readonly SourceRow[] = [
     access: "The table at codata.info; the book by Cox, Wagman and Medvedev "
       + "(Hemisphere, 1989).",
     cite: "Cox, Wagman and Medvedev (1989).",
-    licence: "The page states no licence.  It says the use of the values "
+    licence: "The page states no license.  It says the use of the values "
       + "\u201cis encouraged in the analysis of thermodynamic measurements, "
       + "data reduction, and preparation of other thermodynamic tables\u201d.",
     cls: "no-grant",
@@ -269,7 +269,7 @@ export const SOURCES: readonly SourceRow[] = [
       + "page grants copying the table.",
     url: "https://www.codata.info/resources/databases/key1.html",
     read: "the whole table page: its introduction, its reference and its "
-      + "disclaimer; no licence or copyright statement appears on it",
+      + "disclaimer; no license or copyright statement appears on it",
     date: "2026-11-12",
   },
   {
@@ -290,7 +290,7 @@ export const SOURCES: readonly SourceRow[] = [
       + "benzonitrile-water.dat does.",
     url: "https://acp.copernicus.org/articles/23/10901/2023/",
     read: "the article pages of acp-23-10901-2023 and acp-15-4399-2015 "
-      + "(licence lines) and www.henrys-law.org (the citation request and "
+      + "(license lines) and www.henrys-law.org (the citation request and "
       + "the database's size)",
     date: "2026-11-12",
   },
@@ -363,17 +363,17 @@ export const EXCLUDED: readonly ExcludedRow[] = [
     example: "Commercial property databanks sold by subscription or with a "
       + "simulator; printed handbooks; any table whose page says nothing "
       + "about reuse.",
-    why: "No licence gives the right to copy the arrangement.  Such "
+    why: "No license gives the right to copy the arrangement.  Such "
       + "compilations are read, their references followed and the primary "
       + "source cited.  Silence is not permission.",
   },
   {
     id: "laundered",
-    what: "A restricted table re-published under an open licence",
+    what: "A restricted table re-published under an open license",
     example: "An interaction-parameter table copied inside an MIT-licensed "
       + "code package, while the table's own header names a commercial "
       + "compilation.",
-    why: "The open licence covers the packager's code, not the table.  "
+    why: "The open license covers the packager's code, not the table.  "
       + "This is provenance laundering, and the value stays out.",
   },
 ];
@@ -406,12 +406,12 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
   },
   {
     cls: "open",
-    name: "Open licence, share-alike included (CC BY, CC BY-SA, Artistic-2.0)",
+    name: "Open license, share-alike included (CC BY, CC BY-SA, Artistic-2.0)",
     examples: "Sander 2023; the ChemSep pure-component databank",
     read: "yes", cite: "yes, required",
-    copyValues: "yes, with attribution, share-alike honoured on that data, "
+    copyValues: "yes, with attribution, share-alike honored on that data, "
       + "changes stated",
-    redistribute: "yes, under its own licence",
+    redistribute: "yes, under its own license",
     rule: { file: "docs/design/where-to-find-property-data.md", line: 124, contains: "**DATA**" },
   },
   {
@@ -435,7 +435,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
   },
   {
     cls: "no-grant",
-    name: "No grant, or a licence that excludes the use",
+    name: "No grant, or a license that excludes the use",
     examples: "commercial databanks; ChemSep's interaction-parameter tables",
     read: "yes, where access exists", cite: "yes",
     copyValues: "no: local only, in the private data/local/ tree",
@@ -461,7 +461,7 @@ export const RECORD_LINES: readonly RecordLine[] = [
     means: "No person has read the series back against the articles yet.  "
       + "The engine says so on every run that reads the pair." },
   { line: 61, text: "reuse         \"Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree\";",
-    means: "The licence position, in one line: the parameters are Choupo's, "
+    means: "The license position, in one line: the parameters are Choupo's, "
       + "the data are the authors'." },
   { line: 69, text: "doi       \"10.1021/je0601309\";",
     means: "The fit set: the primary article, by its DOI." },
@@ -517,7 +517,7 @@ export const DS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Selection of a source",
     body: "A source is selected by three attributes of the datum: the property, the system and the conditions.  "
-      + "A critical temperature is one number for one substance.  A {@vapour-pressure|vapour pressure} is a curve, and the fit must "
+      + "A critical temperature is one number for one substance.  A {@vapour-pressure|vapor pressure} is a curve, and the fit must "
       + "cover the temperature range of the application.  A mixture property belongs to a pair and to a range of "
       + "pressure or temperature, and data on other pairs do not transfer.  Each combination points to a different "
       + "kind of source, and the table gives the source consulted first.",
@@ -526,10 +526,10 @@ export const DS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "Free sources and their licences",
-    body: "A source is described by three attributes: what it holds, how it is reached and what its licence "
+    title: "Free sources and their licenses",
+    body: "A source is described by three attributes: what it holds, how it is reached and what its license "
       + "permits.  The third is stated on the source's own page and nowhere else, so each row below was read on "
-      + "its own page on the date shown.  The licence of a compilation differs from that of the measurements in "
+      + "its own page on the date shown.  The license of a compilation differs from that of the measurements in "
       + "it: the measurements belong to the articles, and the arrangement of the compilation belongs to its "
       + "compiler.",
     note: "In the engine: bin/choupo-thermoml reads one article file from the ThermoML archive at a time; "
@@ -537,10 +537,10 @@ export const DS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Licence classes and permitted use",
+    title: "License classes and permitted use",
     body: "Reading, citing, copying a value into a record that others download, and redistributing a whole table "
-      + "are four different permissions.  A public page grants the first two.  The last two need a licence that "
-      + "grants them, and the class of the source's licence decides.  The table is the project's own policy, "
+      + "are four different permissions.  A public page grants the first two.  The last two need a license that "
+      + "grants them, and the class of the source's license decides.  The table is the project's own policy, "
       + "with the file and line where each rule is written.  Its governing rule: the primary source is cited "
       + "for each value, and the arrangement of the aggregator is not.  Example 1 applies the table to six "
       + "data.",
@@ -579,7 +579,7 @@ export const DS_STEPS: readonly LessonStep[] = [
       { sym: "b", means: "the acceptance band, declared before the fit", unit: "%" },
       { sym: "U_k", means: "the stated expanded uncertainty (95 % level) of the temperature measured at point k", unit: "K" },
       { sym: "U_{\\max}", means: "the largest U_k of the held-out set", unit: "K" },
-      { sym: "\\delta_1", means: "the error of the catalogue's vapour-pressure model of the first component at the pure endpoint of the series, as a magnitude", unit: "K" },
+      { sym: "\\delta_1", means: "the error of the catalogue's vapor-pressure model of the first component at the pure endpoint of the series, as a magnitude", unit: "K" },
       { sym: "\\delta_2", means: "the same for the second component", unit: "K" },
       { sym: "\\Delta_{\\max}", means: "the allowance, the largest deviation in kelvin that the declared rule accepts", unit: "K" },
       { sym: "\\overline{T}", means: "the mean of the measured temperatures of the held-out set", unit: "K" },
@@ -588,7 +588,7 @@ export const DS_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "A calculated temperature within the {@measurement-uncertainty|stated uncertainty} of a held-out measurement cannot be told from it by the measurement.",
         eq: String.raw`\lvert T_{\mathrm{calc},k} - T_{\mathrm{meas},k}\rvert \le U_k` },
-      { step: "Near the pure endpoints of the series the model also carries the error of the pure-component vapour-pressure correlation, which no {@pair-parameter|pair parameter} can reduce.  The allowance in kelvin is the largest uncertainty of the held-out set plus the two endpoint errors.",
+      { step: "Near the pure endpoints of the series the model also carries the error of the pure-component vapor-pressure correlation, which no {@pair-parameter|pair parameter} can reduce.  The allowance in kelvin is the largest uncertainty of the held-out set plus the two endpoint errors.",
         eq: String.raw`\Delta_{\max} = U_{\max} + \delta_1 + \delta_2` },
       { step: "Divided by the mean held-out temperature and expressed in per cent, the allowance is the raw band.",
         eq: String.raw`b_{\mathrm{raw}} = 100\,\frac{\Delta_{\max}}{\overline{T}}` },
@@ -656,7 +656,7 @@ export const DS_EXERCISE: readonly ExerciseCase[] = [
   },
   {
     id: "webbook-psat",
-    datum: "A vapour-pressure equation shown on a WebBook page, with a journal reference below it.",
+    datum: "A vapor-pressure equation shown on a WebBook page, with a journal reference below it.",
     source: "webbook", answer: "primary",
     why: "The WebBook reserves its compilation.  The referenced paper is read, its range checked and the "
       + "paper cited.",
@@ -665,7 +665,7 @@ export const DS_EXERCISE: readonly ExerciseCase[] = [
     id: "ipd-nrtl",
     datum: "An NRTL pair from ChemSep's interaction-parameter table.",
     source: "ipd", answer: "local",
-    why: "The Artistic licence covers only the pure-component databank; the interaction tables lie outside "
+    why: "The Artistic license covers only the pure-component databank; the interaction tables lie outside "
       + "it.  The pair belongs in the private data/local/ tree.",
   },
   {
@@ -697,10 +697,10 @@ export const DS_RECORD_OF_A_DATUM: readonly string[] = [
   "Measured, fitted or estimated; for a fitted value, fitted to what and valid over which range; for an "
     + "estimated one, by which method and with which typical error.",
   "The primary paper in which the value was measured, with its DOI.",
-  "The licence text on the source's own page, and the date on which it was read.",
-  "The class of that licence, which decides the treatment: entered and cited, entered from the primary "
+  "The license text on the source's own page, and the date on which it was read.",
+  "The class of that license, which decides the treatment: entered and cited, entered from the primary "
     + "source, kept local, or used only as a cross-check.",
-  "The origin, the source, the licence, the uncertainty and the validity range, written into the record.",
+  "The origin, the source, the license, the uncertainty and the validity range, written into the record.",
 ];
 
 // ---- the limits ---------------------------------------------------------------
@@ -708,22 +708,22 @@ export const DS_RECORD_OF_A_DATUM: readonly string[] = [
 export const DS_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-legal-advice",
-    title: "Licences",
+    title: "Licenses",
     body: "The chapter reports what each source's own page said on the date shown and what Choupo's policy "
-      + "does with it.  Licences change, and the source's own page is read again before a value is relied on.  Nothing "
+      + "does with it.  Licenses change, and the source's own page is read again before a value is relied on.  Nothing "
       + "here is legal advice.",
   },
   {
     id: "not-a-ranking",
     title: "Selection of sources",
-    body: "The map lists the free sources that can be reached, by content and licence.  It does not order "
+    body: "The map lists the free sources that can be reached, by content and license.  It does not order "
       + "them by accuracy for a given substance.",
   },
   {
     id: "pubchem-unread",
     title: "PubChem terms",
     body: "PubChem's own terms page could not be read on 2026-11-12.  The chapter uses PubChem for identity "
-      + "only and claims no licence for it.",
+      + "only and claims no license for it.",
   },
   {
     id: "one-series",
@@ -787,13 +787,13 @@ export const DS_QUIZ: readonly QuizQuestion[] = [
       + "that others download?",
     options: [
       "Yes: anything public may be copied",
-      "Only if the source's own licence grants copying; reading and citing are different permissions",
+      "Only if the source's own license grants copying; reading and citing are different permissions",
       "Yes, as long as the page is cited",
       "No: no public value may ever enter a record",
     ],
     correct: 1,
     feedback: "Reading, citing, copying and redistributing are four different permissions.  Public availability "
-      + "grants the first two; copying into a downloaded record needs a licence that says so, and the "
+      + "grants the first two; copying into a downloaded record needs a license that says so, and the "
       + "source's own page is where that is written.",
   },
   {
@@ -836,12 +836,12 @@ export const DS_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "A non-commercial compilation is not rescued by a citation: the primary source is cited for each "
       + "value and the compilation serves only for comparison.  Each record then keeps its own origin and "
-      + "licence, as the record of Example 6 does.",
+      + "license, as the record of Example 6 does.",
   },
   {
     id: "band-arithmetic", steps: [5],
     q: `A held-out study states U95 = ${P_U} K for bubble temperatures with a mean of ${P_T} K.  The catalogue's `
-      + `vapour-pressure models err by ${P_E1} K and ${P_E2} K at the two pure endpoints.  What is the `
+      + `vapor-pressure models err by ${P_E1} K and ${P_E2} K at the two pure endpoints.  What is the `
       + "acceptance band, rounded up to two significant figures?",
     options: [
       `${f3(pBandNoEnd)} %`,

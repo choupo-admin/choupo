@@ -48,10 +48,10 @@ export const GMP_LAYOUT_OPENING =
   + "the grade of that room, the pressure that sets which way air leaks through its doors, and the "
   + "routes that people, material and waste take through it.  A room carries a grade of cleanliness "
   + "\\(r\\) (A to D, or CNC for a room with none), a pressure \\(p\\) above outside, and openings to "
-  + "its neighbours.  The cascade holds when the cleaner of two connected rooms is above the other by "
+  + "its neighbors.  The cascade holds when the cleaner of two connected rooms is above the other by "
   + "at least a step \\(\\Delta p_\\mathrm{min}\\), \\(p_\\mathrm{clean} - p_\\mathrm{less} \\ge "
   + "\\Delta p_\\mathrm{min}\\); an airlock is classed by its pressure against the spaces it opens on; "
-  + "a contained room is held below its neighbours; and a hazardous-area room stands at least "
+  + "a contained room is held below its neighbors; and a hazardous-area room stands at least "
   + "\\(s_\\mathrm{ATEX}\\) from an ignition room.  Choupo reads such a building from the case, stops "
   + "on one that cannot exist and announces each rule that a building breaks.  The figure is the "
   + "teaching building of the examples, a small oral-solid-dose block, as the engine checked it.";
@@ -73,7 +73,7 @@ export const GMP_SOURCES: readonly GmpSource[] = [
     used: "section 1 (scope), paras 4.4 (the four grades), 4.12 "
       + "(airlocks, personnel and material, changing in stages), 4.13 (doors "
       + "not opened together), 4.14 (the 10 Pa guidance value and the "
-      + "positively or negatively pressurised airlocks of containment) and "
+      + "positively or negatively pressurized airlocks of containment) and "
       + "the glossary entry for an airlock.  Reused under the Commission's "
       + "document-reuse policy (Decision 2011/833/EU), the source acknowledged here." },
   { id: "atex-1999-92",
@@ -241,7 +241,7 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
     body: "Annex 1 asks for an airlock wherever people or material move between grades, "
       + "separate ones for personnel and material where possible, with doors that are not "
       + "opened together; its glossary describes an airlock as an enclosed space with "
-      + "interlocked doors that keeps the pressure difference between its neighbours.  "
+      + "interlocked doors that keeps the pressure difference between its neighbors.  "
       + "What an airlock does is set by its pressure, and the case declares which of "
       + "three it is.  A cascade airlock lies between its two sides, one more step down "
       + "the cascade.  A bubble airlock is above both sides by the step, so air leaves "
@@ -259,9 +259,9 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
         + "through door j leaves the airlock when \\(p_\\mathrm{AL} - p_j > 0\\).",
         eq: String.raw`\operatorname{sgn}\,(p_\mathrm{AL} - p_j)` },
       { step: "Bubble: both signs positive, with margin at least the step over the "
-        + "highest neighbour.  Sink: both negative, with margin at least the step under "
-        + "the lowest neighbour.  Cascade: one positive and one negative, the airlock "
-        + "strictly between its neighbours.",
+        + "highest neighbor.  Sink: both negative, with margin at least the step under "
+        + "the lowest neighbor.  Cascade: one positive and one negative, the airlock "
+        + "strictly between its neighbors.",
         eq: String.raw`\text{bubble: } p_\mathrm{AL} - \max_j p_j \ge \Delta p_\mathrm{min}, \qquad \text{sink: } \min_j p_j - p_\mathrm{AL} \ge \Delta p_\mathrm{min}, \qquad \text{cascade: } \min_j p_j < p_\mathrm{AL} < \max_j p_j` },
     ],
     formula: String.raw`\text{bubble: } p_\mathrm{AL} - \max_j p_j \ge \Delta p_\mathrm{min}, \qquad \text{sink: } \min_j p_j - p_\mathrm{AL} \ge \Delta p_\mathrm{min}, \qquad \text{cascade: } \min_j p_j < p_\mathrm{AL} < \max_j p_j`,
@@ -309,7 +309,7 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
       + "the supplier's safety data sheet and the company's industrial hygienists "
       + "provide.  The engine takes no exposure band.  The case says a room is "
       + "contained, with its reason, and the engine asks two things of that room.  It is "
-      + "below its neighbours by the step, so the air moves in and the dust stays in: "
+      + "below its neighbors by the step, so the air moves in and the dust stays in: "
       + "the cascade turned round, which Annex 1 para 4.14 allows by letting the "
       + "pressures be modified for hazardous materials.  And it opens only on another "
       + "contained room or through a bubble or sink airlock, never directly onto a "
@@ -322,10 +322,10 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
       + "does not reach the dispensary.  The pressures support that intent with the "
       + "doors closed; they do not demonstrate it.  A sink is lower than the contained "
       + "room by design, and the engine exempts a sink from the rule that a contained "
-      + "room be below its neighbours.  A bubble loses the exemption: the suite must "
+      + "room be below its neighbors.  A bubble loses the exemption: the suite must "
       + "then be below it by the step.  A cascade airlock passes the room's air to the "
       + "next room, which a contained room must not do, and the engine says so.",
-    formula: String.raw`p_j - p_\mathrm{c} \ge \Delta p_\mathrm{min} \quad \text{for every neighbour } j \text{ that is not a sink airlock}`,
+    formula: String.raw`p_j - p_\mathrm{c} \ge \Delta p_\mathrm{min} \quad \text{for every neighbor } j \text{ that is not a sink airlock}`,
     where: [
       { sym: "p_j", means: "the pressure of the space the contained room opens on",
         unit: "Pa" },
@@ -349,7 +349,7 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
       + "and less clean product together.  Waste leaves by its own route.  The engine "
       + "reads each flow as the list of spaces it passes through and checks it against "
       + "the rules the building declares.  The one-way material rule is a way of "
-      + "organising this plant and a GMP requirement of none: campaigns, closed systems "
+      + "organizing this plant and a GMP requirement of none: campaigns, closed systems "
       + "and separation in time can justify another arrangement, and each needs its own "
       + "analysis.  Every step of a flow crosses a declared door, stair or lift; people "
       + "use personnel airlocks and material and waste use material airlocks; a material "
@@ -375,7 +375,7 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
       + "stays amorphous and dissolves well, is often made by spray drying a solution in "
       + "an organic solvent.  The suite where the solvent evaporates is a hazardous area.  "
       + "The European workplace directive on explosive atmospheres classifies a place by "
-      + "how often and how long an explosive atmosphere is present: for a gas or vapour, "
+      + "how often and how long an explosive atmosphere is present: for a gas or vapor, "
       + "zone 0 where it is present continuously, for long periods or frequently; zone 1 "
       + "where it is likely occasionally in normal operation; zone 2 where it is unlikely "
       + "in normal operation and short-lived if it occurs; and zones 20, 21 and 22 the "
@@ -506,7 +506,7 @@ export const GMP_LAYOUT_QUIZ: readonly QuizQuestion[] = [
     correct: 3,
     feedback: "The cascade is asked across the airlock, 15 - 5 = 10 Pa, which "
       + "meets the step.  The airlock rule asks for a pressure strictly between "
-      + "its neighbours, and 15 Pa is not between 5 Pa and 15 Pa "
+      + "its neighbors, and 15 Pa is not between 5 Pa and 15 Pa "
       + "(sections Pressure and the cascade, Airlocks).",
   },
   {
@@ -516,7 +516,7 @@ export const GMP_LAYOUT_QUIZ: readonly QuizQuestion[] = [
       "Because sinks are always cleaner",
       "A contained room needs no airlock",
       "A mistake that the engine overlooks",
-      "Air leaves the suite into the sink and is exhausted there, so the suite's powder does not reach the neighbouring room",
+      "Air leaves the suite into the sink and is exhausted there, so the suite's powder does not reach the neighboring room",
     ],
     correct: 3,
     feedback: "For a contained room the powder stays in, so the cascade is "

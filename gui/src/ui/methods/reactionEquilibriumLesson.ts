@@ -115,7 +115,7 @@ export const REACTION_STEPS: readonly LessonStep[] = [
       + "quotient takes one value that depends on temperature alone: the equilibrium constant.  "
       + "Two routes of the engine reach it independently.  The reaction-pricing operation forms the standard reaction "
       + "enthalpy and {@entropy|entropy} from the formation data of the four species and gives the standard Gibbs energy and "
-      + "the logarithm of K at seven temperatures; the Gibbs reactor never forms K, it minimises G.  At 800 K the "
+      + "the logarithm of K at seven temperatures; the Gibbs reactor never forms K, it minimizes G.  At 800 K the "
       + "quotient of the reactor's equilibrium mole fractions equals the exponential of the logarithm of K from "
       + "the other route.  For an ideal gas the activity of a species is its {@partial-pressure|partial pressure} over the standard "
       + "pressure, and for a reaction that leaves the number of moles unchanged the pressure drops out of the quotient.  "
@@ -194,7 +194,7 @@ export const REACTION_STEPS: readonly LessonStep[] = [
     body: "The reaction of the chapter is an ideal gas at one temperature and its answer is one number, the constant, and one "
       + "composition.  The next questions are the heat the reaction releases and how it changes with temperature, the "
       + "equilibrium composition over a grid of temperature and pressure, the choice among the reactions the species permit, "
-      + "the solution of the minimisation, a reaction that is far from equilibrium because it is slow, and a reaction "
+      + "the solution of the minimization, a reaction that is far from equilibrium because it is slow, and a reaction "
       + "among ions.  The table names where each is treated.",
   },
 ];
@@ -206,12 +206,12 @@ export const REACTION_VARIANTS: readonly ReactionVariant[] = [
     answer: "The standard enthalpy follows the heat capacities of the species; the constant of this chapter moves with it by the van 't Hoff relation.",
     chapters: ["reaction-enthalpy", "standard-state"], where: "" },
   { id: "maps", question: "The composition over a grid of temperature and pressure",
-    answer: "The same minimisation is repeated on a grid and the equilibrium composition is drawn against both variables.",
+    answer: "The same minimization is repeated on a grid and the equilibrium composition is drawn against both variables.",
     chapters: ["equilibrium-landscapes"], where: "" },
   { id: "pathways", question: "Which reactions to write among the species permitted",
     answer: "Equilibrium over the declared reactions is set against every pathway the species allow.",
     chapters: ["declared-pathways"], where: "" },
-  { id: "potentials", question: "How the minimisation is solved",
+  { id: "potentials", question: "How the minimization is solved",
     answer: "Newton's method on the element potentials, with the iterations of a live run.",
     chapters: ["element-potential"], where: "" },
   { id: "approach", question: "A reactor that does not reach equilibrium",
@@ -269,7 +269,7 @@ export interface ReactionProblem { n: number; title: string; statement: string }
 const R = REACTION_PROBLEM_DATA;
 export const REACTION_PROBLEMS: readonly ReactionProblem[] = [
   {
-    n: 1, title: "The extent of an isomerisation",
+    n: 1, title: "The extent of an isomerization",
     statement: `An ideal gas A turns into its isomer B at ${R.extent.T} K and the standard Gibbs energy of the reaction A to B is ${R.extent.dG0_kJ} kJ/mol.  `
       + `Calculate the equilibrium constant, and the extent and the mole fractions at equilibrium for a vessel that starts with ${R.extent.n0} mol of A and no B.`,
   },

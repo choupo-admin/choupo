@@ -215,7 +215,7 @@ export const LEDGER_META = [
     cite: "src/thermo/Component.cpp · Component::s_formation",
     note: "Closed form per $c_p$ model; phase crossings are explicit legs "
       + "between the 298 K standard states, which are in equilibrium with "
-      + "each other only at a saturation point, so the vaporisation leg keeps "
+      + "each other only at a saturation point, so the vaporization leg keeps "
       + "its Gibbs term, "
       + "$\\Delta s = (\\Delta h_{\\mathrm{vap}} - \\Delta g)/(298.15\\ "
       + "\\mathrm{K})$.  On the saturation curve, where $\\Delta g = 0$, "

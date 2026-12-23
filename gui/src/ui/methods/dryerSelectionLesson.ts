@@ -93,20 +93,20 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "A liquid is a solution, a slurry (solid suspended in liquid) or a paste (a thick wet "
       + "mass that flows, or can be made to).  A cake is the damp solid that comes off a "
       + "centrifuge or a filter: lumpy, not a liquid, not free-flowing.  A free-flowing solid "
-      + "is a powder, a granule, a fragile crystal, a pellet or a fibre; the table's last "
+      + "is a powder, a granule, a fragile crystal, a pellet or a fiber; the table's last "
       + "column is formed solids.  The spray dryer and the drum dryer take the liquids "
       + "(solution, slurry, paste) and nothing else; neither is ticked for a cake.  The rotary, "
-      + "fluidised-bed and flash dryers and the tray dryers are ticked for both kinds of cake "
+      + "fluidized-bed and flash dryers and the tray dryers are ticked for both kinds of cake "
       + "(centrifuge and filter) and for powders and granules, but not for a paste; the "
-      + "fluidised bed is also ticked for a solution and a slurry.  The belt dryer takes "
-      + "granules, pellets, fragile crystals, fibres and formed solids, and no cake.  A paste "
+      + "fluidized bed is also ticked for a solution and a slurry.  The belt dryer takes "
+      + "granules, pellets, fragile crystals, fibers and formed solids, and no cake.  A paste "
       + "and a cake therefore go to different dryers, and the selection tree takes them as two "
       + "feed forms.  A sheet or web (paper, film, fabric) is none of the nine: it is "
       + "dried on cylinders or by impinging gas.  For liquid feeds the choice is normally "
       + "limited to a spray dryer, a drum dryer or an agitated batch vacuum dryer.  Perry's "
       + "Table 12-11 is more careful than the ticks, because it attaches a condition to "
       + "each (for example, a spray dryer takes a paste only if it can be pumped to the "
-      + "atomiser); the conditions are in Limits and sources.",
+      + "atomizer); the conditions are in Limits and sources.",
     note: "A tick in Table 1.1 means the type is used for that form, not that it is the "
       + "best; Perry's Table 12-11 attaches the conditions of use.",
   },
@@ -117,7 +117,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "time excludes more.  A product is damaged by temperature and by time, and the types "
       + "differ greatly in both.  The residence time is how long the solid stays in the dryer.  "
       + "Mujumdar's Table 1.2 (p.21) gives the typical residence time: 10 to 30 s in a spray "
-      + "dryer and in a drum dryer, 0 to 10 s in a flash dryer, 10 to 60 min in a fluidised bed, a "
+      + "dryer and in a drum dryer, 0 to 10 s in a flash dryer, 10 to 60 min in a fluidized bed, a "
       + "rotary dryer and a belt dryer, 1 to 6 h in a batch tray dryer, and Towler gives 3 to 12 h "
       + "for the cycle of a double-cone vacuum dryer (his Table 10.7 prints it '3.12 h'); van 't Land gives 10 to 20 h for a 1 cm layer of "
       + "a simple material in a freeze dryer (p.236).  While the surface is wet the solid sits "
@@ -133,7 +133,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "operation is expensive and is recommended only if the product must be dried at low "
       + "temperature or without oxygen (Mujumdar p.22).  The "
       + "page uses van 't Land's two temperature bands: at a maximum product temperature of "
-      + "30 degC or less, or if the product oxidises in air or is toxic, his batch tree goes to "
+      + "30 degC or less, or if the product oxidizes in air or is toxic, his batch tree goes to "
       + "vacuum drying (Figure 3.1, p.23).  His continuous tree (Figure 3.2, p.25) is drawn "
       + "for a particulate solid, and the 75 degC question reaches the spray dryer only "
       + "together with a second one: if the maximum product temperature is 75 degC or more "
@@ -142,14 +142,14 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "A liquid feed is outside that tree, and reaches the spray dryer by the feed-form "
       + "tables of the section Form of the feed.",
     note: "Freeze drying costs two to three times what spray drying does, for coffee, and "
-      + "keeps the flavour better (Mujumdar p.22).  The higher cost of freeze drying comes from the "
+      + "keeps the flavor better (Mujumdar p.22).  The higher cost of freeze drying comes from the "
       + "vacuum, the cold condenser and the long cycle, not from a lower heat of sublimation; the "
       + "book's sentence to the contrary is checked against its own Chapter 11 in Limits and "
       + "sources.  The condenser, and not the vacuum pump, takes the water away, because the "
-      + "{@vapour-pressure|vapour pressure} of its ice is below that of the ice in the product.  The pump empties the "
+      + "{@vapour-pressure|vapor pressure} of its ice is below that of the ice in the product.  The pump empties the "
       + "chamber at the start and then removes the air that leaks in.  Air left inside is swept to "
-      + "the condenser by the vapour and gathers there as a layer the vapour has to diffuse through, "
-      + "so a little of it slows the drying much.  With the air removed, the vapour can flow as fast "
+      + "the condenser by the vapor and gathers there as a layer the vapor has to diffuse through, "
+      + "so a little of it slows the drying much.  With the air removed, the vapor can flow as fast "
       + "as the pressure difference drives it, up to the speed of sound in the duct, which is the ceiling "
       + "of the drying rate.  A {@isolation-valve|valve} in that duct separates the chamber from the condenser.",
   },
@@ -170,20 +170,20 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "manufacturing practice (van 't Land p.232).  The mode also limits the choice of type: "
       + "among the nine, the spray, rotary, belt, drum and flash dryers are continuous, the tray "
       + "and agitated vacuum dryers are batch, the freeze dryer is batch for pharmaceuticals, "
-      + "and the fluidised-bed dryer comes in both.",
+      + "and the fluidized-bed dryer comes in both.",
   },
   {
     n: 4,
     title: "Classification of dryers",
     body: "Hundreds of dryers are sold, but a handful of types account for most of what a "
       + "chemical or food plant meets: the spray dryer, the direct-heat rotary dryer, the "
-      + "fluidised-bed dryer, the tray dryer, the belt (band) dryer, the drum dryer, the "
+      + "fluidized-bed dryer, the tray dryer, the belt (band) dryer, the drum dryer, the "
       + "freeze dryer, the flash (pneumatic-conveying) dryer and the agitated vacuum dryer "
       + "(the conical, double-cone or pan dryer).  Mujumdar sorts dryers by three things: how heat is supplied "
       + "(convection, conduction or radiation), the temperature and pressure of operation, and "
       + "how the material is handled inside (Mujumdar 2006, section 1.5, p.21).  In a convective "
-      + "(direct) dryer hot gas touches the product and carries the vapour away: spray, rotary, "
-      + "fluidised bed, belt and flash, which carries the solid up a duct in the gas "
+      + "(direct) dryer hot gas touches the product and carries the vapor away: spray, rotary, "
+      + "fluidized bed, belt and flash, which carries the solid up a duct in the gas "
       + "(Perry p.12-67).  In a conduction (indirect) dryer a heated wall touches it: the "
       + "drum, the heated-shelf tray and the jacket of an agitated vacuum dryer, whose "
       + "contents are stirred or tumbled under vacuum (Perry p.12-46); the thermal efficiency of conduction dryers tends to be "
@@ -192,10 +192,10 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "under vacuum, below the {@triple-point|triple point} (Mujumdar p.22).  "
       + "By mode of operation the same nine divide into continuous types (spray, rotary, belt, "
       + "drum and flash), batch types (tray and agitated vacuum, and the freeze dryer for "
-      + "pharmaceuticals) and one built in both modes (the fluidised bed); the comparison table "
+      + "pharmaceuticals) and one built in both modes (the fluidized bed); the comparison table "
       + "gives the mode of each as its book states it.  The page draws each type as a "
-      + "schematic made for it, with one colour code: wet feed and wet material in blue, hot "
-      + "gas in red, dry product in amber, vapour in grey, a cold surface in teal.  Each "
+      + "schematic made for it, with one color code: wet feed and wet material in blue, hot "
+      + "gas in red, dry product in amber, vapor in gray, a cold surface in teal.  Each "
       + "drawing was checked against the chapter of Mujumdar's Handbook that describes the "
       + "equipment (the rotary shell, for one, in Mujumdar p.151-152).",
     note: "The drawings carry no dimension: they show where the feed enters, where the gas "
@@ -218,7 +218,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "every length of the solid receives gas at the inlet state, the gas passes through it "
       + "once, and the exhaust is the mixture of the gas leaving each length (the three books that "
       + "describe them are named in Limits and sources).  The three drawings below use the "
-      + "page's colour code and add one thing: the gas is red where it is hot and grey where "
+      + "page's color code and add one thing: the gas is red where it is hot and gray where "
       + "it is cool and humid, and the solid goes from the feed's blue to the product's amber, so "
       + "the end of the solid that meets the red gas can be read off the picture.",
     note: "The drawings carry no dimension; the arrows show which way each stream goes.",
@@ -261,7 +261,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
     where: [
       { sym: "S", means: "The flow of dry solid through the dryer, counted without its moisture.",
         unit: "kg/s" },
-      { sym: "G", means: "The flow of dry gas, counted without its water vapour.", unit: "kg/s" },
+      { sym: "G", means: "The flow of dry gas, counted without its water vapor.", unit: "kg/s" },
       { sym: "X", means: "The solid's moisture on a dry basis at the place considered.",
         unit: "kg/kg" },
       { sym: "X_\\mathrm{in}", means: "The moisture of the solid as it enters.", unit: "kg/kg" },
@@ -294,7 +294,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
     ],
     note: "Engine and textbook differ in the temperature of the solid.  In the falling-rate period "
       + "a solid warms toward the dry-bulb temperature of the gas (Mujumdar p.21-22); the engine "
-      + "holds it at the local wet-bulb temperature in both periods (the warm-up is not modelled, "
+      + "holds it at the local wet-bulb temperature in both periods (the warm-up is not modeled, "
       + "and the unit announces it), so its solid "
       + "leaves at nearly the same temperature in all three arrangements, and the heat-sensitivity "
       + "argument of the paragraph Choice of arrangement is carried by the gas temperature along "
@@ -327,14 +327,14 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
     n: 8,
     title: "Choice of arrangement",
     body: "The choice is made by the product more than by the outlet moisture of Example 2.  "
-      + "For a heat-sensitive product the books favour co-current flow: the gas cools as it "
+      + "For a heat-sensitive product the books favor co-current flow: the gas cools as it "
       + "dries the wet solid, the final solids temperature is far below the inlet gas "
       + "temperature, and Perry calls co-current dryers very suitable for heat-sensitive "
       + "materials (p. 12-36), while van 't Land notes that parallel flow exposes the feed "
       + "to the highest temperature and that too rapid an evaporation may harden the case "
       + "(p. 42).  For the lowest final moisture, in a solid that stands heat, the books "
-      + "favour counter-current flow, which Perry says gives a low final moisture by "
-      + "minimising the local equilibrium moisture and which he calls obviously unsuitable "
+      + "favor counter-current flow, which Perry says gives a low final moisture by "
+      + "minimizing the local equilibrium moisture and which he calls obviously unsuitable "
       + "for thermally sensitive solids (p. 12-36); van 't Land says the same of it (p. 42).  "
       + "For a bed of particles that the gas can cross, as on a through-circulation belt or "
       + "in a plug-flow fluid bed, the arrangement is cross-flow: van 't Land lists fluid-bed "
@@ -356,9 +356,9 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "time, so it cannot say whether a few seconds are enough, and the drying duct is the "
       + "pneumaticConveyor unit, which dries nothing.  No unit of the engine stands "
       + "near the agitated vacuum dryer (the batchDryer is a tray in a gas stream, not a jacketed vessel under vacuum).  The spray dryer is the engine's sprayDryer unit, and its "
-      + "case dries a sugar solution.  The fluidised-bed type is nearest to the engine's "
+      + "case dries a sugar solution.  The fluidized-bed type is nearest to the engine's "
       + "solidDryer, a powder dried toward the moisture set by the hot air and its sorption "
-      + "isotherm (water activity and the isotherm are defined in the chapter on equilibrium {@moisture-content|moisture content}); it has no fluidisation or bed height.  The continuous convective dryers "
+      + "isotherm (water activity and the isotherm are defined in the chapter on equilibrium {@moisture-content|moisture content}); it has no fluidization or bed height.  The continuous convective dryers "
       + "(co-current or counter-current over a contact area, as in a rotary dryer) are "
       + "nearest to the convectiveDryer unit, which has no shell, flights or belt.  The "
       + "batch tray dryer is the engine's batchDryer, one tray of wet sucrose in declared "
@@ -370,13 +370,13 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
     title: "Energy consumption",
     body: "Mujumdar's Table 1.4 (p.26) lists, for the dryers it prices, a typical energy "
       + "consumption in kJ per kg of water evaporated: 3,200 to 6,500 for a drum dryer, "
-      + "4,000 to 6,000 for a fluidised bed and for a belt dryer, 4,500 to 9,000 for a flash "
+      + "4,000 to 6,000 for a fluidized bed and for a belt dryer, 4,500 to 9,000 for a flash "
       + "dryer, 4,600 to 9,200 for a rotary dryer and 4,500 to 11,500 for a spray dryer; the figures are approximate and are "
       + "current practice, not the limit of the art.  The book gives none for a batch tray "
       + "dryer, a freeze dryer or an agitated vacuum dryer, and the page leaves them blank.  Evaporating a kilogram of "
       + "water at 100 degC needs 2257 kJ (Perry's Example 12-19, p.12-71), so the ratio of "
       + "that heat to the table's energy is the share of the energy that does the evaporating: "
-      + "at 4,500 kJ/kg a spray dryer sends about half of it into the vapour, at 11,500 about a "
+      + "at 4,500 kJ/kg a spray dryer sends about half of it into the vapor, at 11,500 about a "
       + "fifth.  The water to be removed follows from the dry-solid rate and the moisture "
       + "before and after, on a dry basis; the duty is that water times the energy per "
       + "kilogram.  For 1000 kg/h of water the spray dryer's range is 1,250 to 3,194 kW.  This "
@@ -403,7 +403,7 @@ Q = \frac{\dot m_\mathrm{w}\,e}{3600},\qquad
       { sym: "\\eta", means: "The share of the consumed energy that is the {@latent-heat|latent heat} of "
         + "evaporation itself: an upper bound on how well the dryer uses its heat, since heat "
         + "also warms the solid, the gas and the surroundings." },
-      { sym: "\\Delta h_\\mathrm{vap}", means: "The heat of vaporisation of water, 2257 kJ/kg "
+      { sym: "\\Delta h_\\mathrm{vap}", means: "The heat of vaporization of water, 2257 kJ/kg "
         + "at 100 degC in Perry's worked example.", unit: "kJ/kg" },
     ],
     note: "The shares above are a few percent low, because the 2257 kJ/kg is the heat at 100 degC "
@@ -417,7 +417,7 @@ Q = \frac{\dot m_\mathrm{w}\,e}{3600},\qquad
     body: "The selection tables of the handbooks are reproduced below, each "
       + "transcribed at its page and printed as the book prints it.  Mujumdar's Table 1.1 "
       + "(p.21) ticks the dryers against eleven feed forms (solution, slurry, pastes; "
-      + "centrifuge and filter cakes; powder, granule, fragile crystal, pellet, fibre; "
+      + "centrifuge and filter cakes; powder, granule, fragile crystal, pellet, fiber; "
       + "formed solids), which is finer than the five feed forms of the tree.  His Table 1.5 "
       + "(p.27) gives, for a very rough sizing, the volumetric coefficient ha of the "
       + "convection dryers in kcal/(h degC m3), the {@log-mean-difference|log-mean temperature difference} and the "
@@ -433,7 +433,7 @@ Q = \frac{\dot m_\mathrm{w}\,e}{3600},\qquad
       + "select and quote a dryer, to be read with van 't Land's list of the data to assess "
       + "(Table 3.1) and of the criteria for judging the dried product (Table 3.2), both on "
       + "p.22.  Two places where the books give different numbers are the tray's evaporation "
-      + "per square metre and the drum dryer's: Perry's Table 12-46 (p.12-81) gives the drum a "
+      + "per square meter and the drum dryer's: Perry's Table 12-46 (p.12-81) gives the drum a "
       + "typical specific evaporation of 7 to 11 g/(m2 s), which is 25 to 40 kg/(m2 h), and "
       + "Mujumdar's Table 1.4 gives 6 to 20 kg/(m2 h) for pastes.  Both are shown, none is "
       + "averaged; the comparison is worked in Limits and sources.",
@@ -453,9 +453,9 @@ Q = \frac{\dot m_\mathrm{w}\,e}{3600},\qquad
       + "(p.24 and p.27).  Where the books disagree the page says so: Perry marks the batch "
       + "tray dryer not applicable to a free-flowing powder, while van 't Land's batch tree "
       + "and Mujumdar's Table 1.1 admit it; for a fine powder in a continuous dryer Perry "
-      + "admits a fluidised bed 'if not too dusty' (Table 12-11) while van 't Land's tree and "
+      + "admits a fluidized bed 'if not too dusty' (Table 12-11) while van 't Land's tree and "
       + "Mujumdar's remark on entrainment (p.152) point to an indirect rotary or a disk "
-      + "dryer; and the drum's evaporation per square metre differs between Perry and "
+      + "dryer; and the drum's evaporation per square meter differs between Perry and "
       + "Mujumdar (Selection tables of the handbooks).  A book can also disagree with itself, as Mujumdar does on the heat "
       + "of sublimation (Heat-sensitive materials).  A disagreement between books is settled by "
       + "a test, not by an average.",
@@ -473,7 +473,7 @@ Q = \frac{\dot m_\mathrm{w}\,e}{3600},\qquad
       + "temperatures, 30 and 75 degC, are those of van 't Land's Figures 3.1 (p.23) and 3.2 "
       + "(p.25); the two throughputs, 50 kg/h and 1 t/h, are Perry's (p.12-36).  The order of "
       + "the questions and the pairing of a rule with its types are the page's.  A flammable "
-      + "dust or solvent vapour and a sticky feed add warnings to the answer and, with one "
+      + "dust or solvent vapor and a sticky feed add warnings to the answer and, with one "
       + "exception, change no type: a fine, flammable granular solid dried in batches goes to "
       + "the agitated vacuum dryer.  The answer is a preliminary selection in the sense of "
       + "Perry's procedure (p.12-37): a rough comparison of size and cost, drying tests on the "
@@ -512,13 +512,13 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
     body: "Mujumdar's Table 1.4 is excerpted from Toei's compilation of operating industrial dryers "
       + "(Mujumdar's reference 24) and says its figures are approximate and 'based on "
       + "current practice'; better results can often be "
-      + "obtained.  The evaporation capacities are per cubic metre of shell or chamber for "
-      + "some types and per square metre of surface for others, as the book prints them, and "
+      + "obtained.  The evaporation capacities are per cubic meter of shell or chamber for "
+      + "some types and per square meter of surface for others, as the book prints them, and "
       + "cannot be compared across a row.  A cell the three books do not give is blank and "
       + "marked 'not cited': the batch tray dryer's energy, the freeze dryer's energy and "
-      + "the evaporation capacity of the fluidised-bed dryer (Towler's Table 10.7 prints a "
+      + "the evaporation capacity of the fluidized-bed dryer (Towler's Table 10.7 prints a "
       + "dash for it).  The tray's and the belt's capacity come from Towler's Table 10.7, per "
-      + "square metre of heat-transfer area and per cubic metre of dryer volume respectively, "
+      + "square meter of heat-transfer area and per cubic meter of dryer volume respectively, "
       + "and are not comparable with each other or with Mujumdar's.",
   },
   {
@@ -537,7 +537,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
     title: "Engine models and the equipment",
     body: "The five cases that open are the engine's models of a spray dryer, a convective "
       + "dryer, a solid dryer, a tray and an evaporative dryer, each with the limits its page states; none models a "
-      + "rotary shell, a fluidised bed's hydrodynamics or a belt, and there is no drum or "
+      + "rotary shell, a fluidized bed's hydrodynamics or a belt, and there is no drum or "
       + "freeze dryer.  The page reads no number from them, except from the three "
       + "convective-dryer cases of Example 2 (co-current, counter-current, cross-flow), whose "
       + "profiles and outlets it draws from the engine's run, and the declared inputs of the tray and "
@@ -549,11 +549,11 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
     id: "feed-conditions",
     title: "Perry's conditions on the feed form",
     body: "Perry's Table 12-11 is more careful than the ticks of Mujumdar's Table 1.1: it attaches "
-      + "conditions.  A spray dryer takes a paste only if it can be pumped to the atomiser (a "
+      + "conditions.  A spray dryer takes a paste only if it can be pumped to the atomizer (a "
       + "cake is slurried first); a drum dryer takes a paste only if it can be made to flow; a "
       + "tray takes a paste only if it can be pre-formed; a flash dryer takes a paste only with "
       + "dry product mixed back and the lumps disintegrated, and a cake only with its lumps "
-      + "dispersed in the gas; a fluidised bed takes a liquid only as a granulator with an inert "
+      + "dispersed in the gas; a fluidized bed takes a liquid only as a granulator with an inert "
       + "bed or with dry solid mixed back.",
   },
   {
@@ -581,8 +581,8 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   {
     id: "energy-share",
     title: "Latent heat in the energy shares",
-    body: "The 2257 kJ/kg is the heat of vaporisation at 100 degC; a solid surface at the "
-      + "wet-bulb temperature of 30 to 60 degC has a heat of vaporisation of about 2.36 to 2.43 "
+    body: "The 2257 kJ/kg is the heat of vaporization at 100 degC; a solid surface at the "
+      + "wet-bulb temperature of 30 to 60 degC has a heat of vaporization of about 2.36 to 2.43 "
       + "MJ/kg, so the shares of the section Energy consumption are a few percent low (about 4 to 8 % in relative terms).",
   },
   {
@@ -648,11 +648,11 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
     options: [
       "A spray dryer",
       "A drum dryer",
-      "A rotary or a fluidised-bed dryer",
+      "A rotary or a fluidized-bed dryer",
       "None of the nine",
     ],
     correct: 2,
-    feedback: "Mujumdar's Table 1.1 ticks the rotary and the fluidised-bed dryers for centrifuge "
+    feedback: "Mujumdar's Table 1.1 ticks the rotary and the fluidized-bed dryers for centrifuge "
       + "and filter cakes, powders and granules, and the spray and drum dryers only for "
       + "liquids (solution, slurry, paste), not for a cake; Perry's Table 12-11 says a spray "
       + "dryer is not applicable to a solid unless it is made pumpable.  A paste is a "
@@ -699,7 +699,7 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
     q: "Mujumdar's table gives a spray dryer 4,500 to 11,500 kJ per kg of water, and "
       + "evaporating water takes 2257 kJ/kg.  What does the low end of the range say?",
     options: [
-      "About half of the energy ends in the vapour as latent heat",
+      "About half of the energy ends in the vapor as latent heat",
       "The dryer evaporates 4,500 kg of water per hour",
       "The dryer uses 4,500 kg of gas per kg of water",
       "The product must stay 4,500 s in the chamber",
@@ -754,7 +754,7 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
     hint: "Compare the outlet moisture and the outlet gas humidity of the three arrangements in the table of Example 2.",
     hintStep: 7,
     q: "A heat-sensitive product must be dried continuously in hot air.  Which arrangement do "
-      + "the books favour, and what does the run on this page show it costs?",
+      + "the books favor, and what does the run on this page show it costs?",
     options: [
       "Counter-current, because it dries furthest; the cost is a bigger dryer",
       "Co-current, because the gas is cool where the dry solid leaves; the cost is the "

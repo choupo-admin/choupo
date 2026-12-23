@@ -188,14 +188,14 @@ function StateRows({ f }: { f: DeviceFacts }): JSX.Element {
       <Row what="mass flow, ṁ" value={g5(f.m)} unit="kg/s" by="engine" />
       <Row what="inlet: pressure" value={bar(f.P_in)} unit="bar" by="engine" />
       <Row what="inlet: temperature" value={g5(f.T_in)} unit="K" by="engine" />
-      <Row what="inlet: vapour fraction" value={g4(f.vf_in)} unit="–" by="engine" />
+      <Row what="inlet: vapor fraction" value={g4(f.vf_in)} unit="–" by="engine" />
       <Row what="inlet: enthalpy flow, ṁ h_in" value={g5(f.H_in)} unit="kW" by="engine" />
       <Row what="inlet: specific enthalpy, h_in" value={g5(f.h_in)} unit="kJ/kg" by="page" />
       <Row what="inlet: entropy flow, ṁ s_in" value={g5(f.ledger.S_in)} unit="W/K" by="engine" />
       <Row what="inlet: specific entropy, s_in" value={g5(f.s_in)} unit="kJ/(kg K)" by="page" />
       <Row what="outlet: pressure" value={bar(f.P_out)} unit="bar" by="engine" />
       <Row what="outlet: temperature" value={g5(f.T_out)} unit="K" by="engine" />
-      <Row what="outlet: vapour fraction" value={g4(f.vf_out)} unit="–" by="engine" />
+      <Row what="outlet: vapor fraction" value={g4(f.vf_out)} unit="–" by="engine" />
       <Row what="outlet: enthalpy flow, ṁ h_out" value={g5(f.H_out)} unit="kW" by="engine" />
       <Row what="outlet: specific enthalpy, h_out" value={g5(f.h_out)} unit="kJ/kg" by="page" />
       <Row what="outlet: entropy flow, ṁ s_out" value={g5(f.ledger.S_out)} unit="W/K" by="engine" />
@@ -216,7 +216,7 @@ function TurbineExample({ f, busy, err }: { f: DeviceFacts; busy: boolean; err: 
       </Text>
       <Busy busy={busy} err={err} what="solving the turbine" />
       <OriginMark of="engine" run={liveRun(TURBINE_WITNESS, busy, `turbine:${f.H_out ?? "-"}`)}
-        note="flows, pressures, temperatures, vapour fractions, enthalpy flows, shaft work and efficiency are stream rows and kpis of the run; the entropy flows and the entropy generated are the unit's row of the run's entropy balance" />
+        note="flows, pressures, temperatures, vapor fractions, enthalpy flows, shaft work and efficiency are stream rows and kpis of the run; the entropy flows and the entropy generated are the unit's row of the run's entropy balance" />
       <OriginMark of="page"
         arithmetic="h = enthalpy flow / ṁ; s = entropy flow / ṁ; energy residual = W + ṁ h_in − ṁ h_out; isentropic work = w / η_s; h_out,s = h_in + w / η_s; entropy generated = ṁ s_out − ṁ s_in"
         note="specific properties, the residual of the energy balance, the isentropic reference and the second reading of the entropy generated are the page's arithmetic on engine numbers" />
@@ -240,7 +240,7 @@ function TurbineExample({ f, busy, err }: { f: DeviceFacts; busy: boolean; err: 
         The energy balance closes on the engine's own numbers: the work extracted is the enthalpy the steam
         loses.  No heat crosses the boundary, so the entropy generated is the entropy rise of the stream,
         and the two readings of it are one number.  The exhaust is a mixture of saturated liquid and
-        vapour: its temperature is the saturation temperature at the exhaust pressure, and its state is
+        vapor: its temperature is the saturation temperature at the exhaust pressure, and its state is
         fixed by the pressure and the enthalpy, not by the pressure and the temperature.
       </Text>
     </Box>
@@ -321,13 +321,13 @@ export function problemSolutions(runs: ProblemRuns): Readonly<Record<number, { l
   return {
     1: {
       lines: [
-        `Inlet, ${B.turbine.Pin} bar and ${B.turbine.Tin} K (superheated vapour): h_in = ${g5(t.inlet.h)} kJ/kg, s_in = ${g5(t.inlet.s)} kJ/(kg K).`,
+        `Inlet, ${B.turbine.Pin} bar and ${B.turbine.Tin} K (superheated vapor): h_in = ${g5(t.inlet.h)} kJ/kg, s_in = ${g5(t.inlet.s)} kJ/(kg K).`,
         `Isentropic exhaust, ${B.turbine.Pout} bar and s = s_in: inside the saturation dome at ${g5(t.isen.T)} K; x_s = (s_in − s_f) / (s_g − s_f) = ${g4(t.isen.x)}, h_out,s = h_f + x_s (h_g − h_f) = ${g5(t.isen.h)} kJ/kg.`,
         `Isentropic work = h_in − h_out,s = ${g5(t.ws)} kJ/kg; work delivered = ${B.turbine.eta.toFixed(2)} × ${g5(t.ws)} = ${g5(t.w)} kJ/kg.`,
         `Real exhaust: h_out = h_in − w = ${g5(t.hOut)} kJ/kg at ${B.turbine.Pout} bar; x = (h_out − h_f) / (h_g − h_f) = ${g4(t.outlet.x)}, s_out = ${g5(t.outlet.s)} kJ/(kg K).`,
         `Entropy generated = s_out − s_in = ${g4(t.sgen)} kJ/(kg K).`,
       ],
-      error: "Applying the efficiency to the vapour fraction or to the temperature in place of the enthalpy drop; "
+      error: "Applying the efficiency to the vapor fraction or to the temperature in place of the enthalpy drop; "
         + "or reading the real exhaust at the isentropic entropy, which gives zero entropy generated.",
     },
     2: {
@@ -374,7 +374,7 @@ function Problems({ runs, busy, err }: { runs: ProblemRuns; busy: boolean; err: 
     <Stack gap="sm" data-problems="">
       <Busy busy={busy} err={err} what="computing the states of the problems" />
       <OriginMark of="engine" run={liveRun(FLASH_WITNESS, busy, `problems:${key}`)}
-        note="problems 1 and 2: every h, s, temperature and vapour fraction of the worked solutions is a state returned by the engine's flashSpec operation for the pairs pressure and enthalpy or pressure and entropy, on water by IAPWS-IF97; problem 3: the engine line is a run of the air heater case as shipped; problem 4: the enthalpy and entropy of the states D, E, C2 and B of the case of Example 1" />
+        note="problems 1 and 2: every h, s, temperature and vapor fraction of the worked solutions is a state returned by the engine's flashSpec operation for the pairs pressure and enthalpy or pressure and entropy, on water by IAPWS-IF97; problem 3: the engine line is a run of the air heater case as shipped; problem 4: the enthalpy and entropy of the states D, E, C2 and B of the case of Example 1" />
       <OriginMark of={["page", "assumption"]}
         assumed={<>the states of the three statements; in problem 3 a constant heat capacity
           of {SYSTEM_PROBLEM.heater.cp} J/(mol K) and a source at {SYSTEM_PROBLEM.heater.Tsource} K</>}

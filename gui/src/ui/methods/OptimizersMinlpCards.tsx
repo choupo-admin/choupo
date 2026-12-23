@@ -139,7 +139,7 @@ export function RelaxationStartCard(): JSX.Element {
           <Table.Tbody>
             <Table.Tr><Table.Td>{T.cases.optim15}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim15.nStages} stages, feed stage {g.optim15.feedStage}, R {g.optim15.R.toFixed(4)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>{T.cases.optim13}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim13.nStages} stages, feed stage {g.optim13.feedStage}, R {g.optim13.R.toFixed(4)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>{T.cases.optim14}</Table.Td><Table.Td>fractional: {m.relaxed.nActive} active stages at a converged tight step</Table.Td><Table.Td>{g.optim14.nStages} stages, the best of the neighbourhood</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>{T.cases.optim14}</Table.Td><Table.Td>fractional: {m.relaxed.nActive} active stages at a converged tight step</Table.Td><Table.Td>{g.optim14.nStages} stages, the best of the neighborhood</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
@@ -166,7 +166,7 @@ export function IntegerFamiliesCard(): JSX.Element {
       <OriginMark of="page" note={`powers of the ${v} values of optim06's integer box; the ratio of two stored results`} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-costs="">
-          <Table.Thead><Table.Tr><Table.Th>integer variables p</Table.Th><Table.Th>exhaustive product, {v} values each</Table.Th><Table.Th>lattice neighbours of radius one</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>integer variables p</Table.Th><Table.Th>exhaustive product, {v} values each</Table.Th><Table.Th>lattice neighbors of radius one</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{[1, 2, 3].map((p) => (
             <Table.Tr key={p}><Table.Td>{p}</Table.Td><Table.Td>{integerCosts(p, v).product}</Table.Td><Table.Td>{integerCosts(p, v).neighbours}</Table.Td></Table.Tr>
           ))}</Table.Tbody>
@@ -185,17 +185,17 @@ export function IntegerFamiliesCard(): JSX.Element {
 
 export function IntegerSearchCard(): JSX.Element {
   const q = integerSearchFacts();
-  const runs = [{ id: "neighbourhood", word: "neighbourhood (as shipped)", r: q.near }, { id: "exhaustive", word: "exhaustive", r: q.all }];
+  const runs = [{ id: "neighbourhood", word: "neighborhood (as shipped)", r: q.near }, { id: "exhaustive", word: "exhaustive", r: q.all }];
   const Ns = [...new Set(q.around.map((p) => p.stages))].sort((a, b) => a - b), fs = [...new Set(q.around.map((p) => p.feed))].sort((a, b) => a - b);
   const at = (N: number, f: number): string => {
     const p = q.around.find((x) => x.stages === N && x.feed === f);
     return p === undefined ? "-" : p.objective === null ? "no state" : p.status === "solved" ? p.objective.toFixed(4) : p.status;
   };
   return (
-    <Frame id="integer-search" title="optim17: two integers, searched by neighbourhood and exhaustively">
+    <Frame id="integer-search" title="optim17: two integers, searched by neighborhood and exhaustively">
       <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is the one in the case's stored results`} />
       <Text size="sm">
-        Objective: the stage count plus {q.weightVstrip} times the stripping vapour in kmol/s, with at least {q.purity} of the light component in the distillate.
+        Objective: the stage count plus {q.weightVstrip} times the stripping vapor in kmol/s, with at least {q.purity} of the light component in the distillate.
         The {q.stagesValues} stage counts and {q.feedValues} feed stages make {q.combinations} combinations.
       </Text>
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
@@ -258,7 +258,7 @@ export function Mt1StripCard(): JSX.Element {
           <rect x={X(m.nStages) - 9} y={y - 9} width={18} height={18} rx={2} fill="none" stroke={TEXT} strokeWidth={2} />
           <text x={X(m.nStages)} y={y - 16} fontSize={11} textAnchor="end" fill={TEXT}>best found: {m.nStages}</text>
           <text x={x0} y={y + 55} fontSize={11} textAnchor="start" fill={TEXT}>run: {[...v.infeasibleCounts, ...v.feasibleCounts].join(", ")} (filled); skipped: {v.skippedCounts.join(", ")} (dashed)</text>
-          <text x={x0} y={y + 40} fontSize={11} textAnchor="start" fill={TEXT}>stage count, {c.stageCountMin} to {c.stageCountMax}; empty squares are outside the neighbourhood</text>
+          <text x={x0} y={y + 40} fontSize={11} textAnchor="start" fill={TEXT}>stage count, {c.stageCountMin} to {c.stageCountMax}; empty squares are outside the neighborhood</text>
         </svg>
       </Box>
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
@@ -270,7 +270,7 @@ export function Mt1StripCard(): JSX.Element {
             <Table.Tr><Table.Td>distillate by the balance</Table.Td><Table.Td>{s.byBalance.F.toFixed(0)} x ({s.byBalance.z.toFixed(2)} - {s.xB}) / ({s.xD} - {s.xB})</Table.Td><Table.Td>{f3(s.byBalance.D)} kmol/h; stored result {s.goldenD.toFixed(4)}; paper {MT1_PAPER.distillate_kmol_h}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>distillate plus bottoms</Table.Td><Table.Td>stored D + stored B, in kmol/h</Table.Td><Table.Td>{s.goldenSum.toFixed(4)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>feed stages from the bottom</Table.Td><Table.Td>{m.feedsFromTop.map((f) => `${m.nStages} - ${f} + 1`).join("; ")}</Table.Td><Table.Td>{m.feedsFromBottom.join(" and ")}; paper {MT1_PAPER.feedsFromBottom.join(" and ")}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>neighbourhood</Table.Td><Table.Td>{v.counts.length} counts x 3 x 3 feed positions, two starts each; {v.skipped} skipped</Table.Td><Table.Td>{v.tuples} columns, {v.ran} run, {v.optimisationsRun} optimisations</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>neighborhood</Table.Td><Table.Td>{v.counts.length} counts x 3 x 3 feed positions, two starts each; {v.skipped} skipped</Table.Td><Table.Td>{v.tuples} columns, {v.ran} run, {v.optimisationsRun} optimizations</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>share of the posed space</Table.Td><Table.Td>{v.ran} / {thousands(c.columns)}</Table.Td><Table.Td>{v.percentOfSpace.toFixed(2)} %</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
@@ -302,7 +302,7 @@ export function CertifiesCard(): JSX.Element {
   const m = mt1Facts();
   const rows = [
     { what: "global optimum", needs: "the whole integer space, each continuous subproblem at its own global optimum; or bounds on a convex problem", who: "outer approximation and branch and bound on a convex problem (reference)" },
-    { what: "local optimum in a declared integer neighbourhood", needs: "every listed neighbour run, or a failed poll at the mesh floor", who: "the enumeration of optim06 and an exhaustive integer search (the whole box, local inside each combination); the neighbourhood search of optim17 as shipped; MADS; the neighbourhood of the relaxation, its skipped columns excepted" },
+    { what: "local optimum in a declared integer neighborhood", needs: "every listed neighbor run, or a failed poll at the mesh floor", who: "the enumeration of optim06 and an exhaustive integer search (the whole box, local inside each combination); the neighborhood search of optim17 as shipped; MADS; the neighborhood of the relaxation, its skipped columns excepted" },
     { what: "feasible design, closed and replayed", needs: "the balances closed and the replay identical to the table row", who: "every run of the engine, pass or fail" },
   ];
   return (
@@ -326,10 +326,10 @@ export function CertifiesCard(): JSX.Element {
         </Text>
       </Box>
       <Box p="xs" style={CARD} data-minlp-mads-floor="">
-        <OriginMark of="engine" note="the cited lines of src/solver/MADS.cpp; the count of lattice neighbours is the page's" />
+        <OriginMark of="engine" note="the cited lines of src/solver/MADS.cpp; the count of lattice neighbors is the page's" />
         <Text size="sm" fw={700}>MADS at the floor</Text>
         <Text size="sm">
-          A poll is a set of directions and not the list of the 3 to the power p, less one, lattice neighbours.  Before the engine lets MADS stop it also tries one unit up and one unit down along each integer.
+          A poll is a set of directions and not the list of the 3 to the power p, less one, lattice neighbors.  Before the engine lets MADS stop it also tries one unit up and one unit down along each integer.
           So no better point stands one unit away in a single integer; a better one may stand where two integers change together.
         </Text>
       </Box>
@@ -356,7 +356,7 @@ export function MinlpRecallCard(): JSX.Element {
 export function MinlpProblemsCard(): JSX.Element {
   return (
     <Frame id="problems" title="Open problems on integer decisions, with worked solutions">
-      <OriginMark of={["page", "assumption"]} note="counts and balances by the page; an equal cost for every continuous optimisation (problem 1) and the feeds and limits of problem 2 are declared inputs" />
+      <OriginMark of={["page", "assumption"]} note="counts and balances by the page; an equal cost for every continuous optimization (problem 1) and the feeds and limits of problem 2 are declared inputs" />
       {MINLP_PROBLEMS.map((p, i) => (
         <Box key={p.id} mt="xs" data-minlp-problem={p.id}>
           <Text size="sm" fw={700}>Problem {i + 1}. {p.title}</Text>

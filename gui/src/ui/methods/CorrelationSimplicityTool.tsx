@@ -675,7 +675,7 @@ export function SlopeExample({ moody }: { moody: SweepTable }): JSX.Element {
           </Table>
         </Box>
         <Text size="xs" c="dimmed">
-          The slope is a finite difference of ln f against ln Re between neighbouring grid
+          The slope is a finite difference of ln f against ln Re between neighboring grid
           points of the same regime, central inside a regime and one-sided at its ends,
           computed in the chapter. Blasius&apos; exponent is −0.25 for comparison.
         </Text>

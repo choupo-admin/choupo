@@ -546,7 +546,7 @@ export function EconomicsErrorsTool(): JSX.Element {
   // ---- Example 8: the page's royalty ----------------------------------------------------
   const ex8 = (
     <Example n={8} title="Royalty window of an illustrative plant">
-      <OriginMark of={["page", "assumption"]} note="the rate and the window are declared by the author; nothing here is a licence term" />
+      <OriginMark of={["page", "assumption"]} note="the rate and the window are declared by the author; nothing here is a license term" />
       <Group gap="md" align="flex-end" wrap="wrap">
         <Num label="Royalty rate r" value={roy.rate} step={0.01} onChange={(v) => setRoy({ ...roy, rate: v })} />
         <Num label="Net sales S" unit="M EUR / yr" value={roy.sales} onChange={(v) => setRoy({ ...roy, sales: v })} />
@@ -566,7 +566,7 @@ export function EconomicsErrorsTool(): JSX.Element {
             {roy.window} year{roy.window === 1 ? "" : "s"} charged: present value <b>{f(rr.pvRight, 2)} M EUR</b>.
           </Text>
           <Text size="xs" c="dimmed" mt={4}>
-            If the patent is in force and no licence is held, the product cannot be sold lawfully; a royalty line does not repair that.
+            If the patent is in force and no license is held, the product cannot be sold lawfully; a royalty line does not repair that.
           </Text>
         </Side>
       </Group>
@@ -630,7 +630,7 @@ export function EconomicsErrorsTool(): JSX.Element {
         </Table.Tbody>
       </PanTable>
       <Text size="sm" data-wc-spread="">
-        Largest over smallest: <b>{f(wr.spread, 1)} x</b>. Itemised lines (M EUR): stock {f(wr.cLines.stock, 2)},
+        Largest over smallest: <b>{f(wr.spread, 1)} x</b>. Itemized lines (M EUR): stock {f(wr.cLines.stock, 2)},
         receivables {f(wr.cLines.receivables, 2)}, cash {f(wr.cLines.cash, 2)}, less payables {f(wr.cLines.payables, 2)}.
         The cost to the NPV is the time value only, because the capital is recovered at the end of year {wc.L}.
       </Text>
@@ -761,7 +761,7 @@ export function EconomicsErrorsTool(): JSX.Element {
             <CheckRow label="building cost, EUR (sum of the grades)" engine={bld.total} relation={bld.grades.reduce((a, g) => a + g.cost, 0)} />
           </CheckTable>
           <Text size="sm">
-            Two grades of one building differ by a factor of {f(spreadOf(bld.grades.map((g) => g.cost / g.area)), 2)} in unit cost; a single bare price per square metre would misstate
+            Two grades of one building differ by a factor of {f(spreadOf(bld.grades.map((g) => g.cost / g.area)), 2)} in unit cost; a single bare price per square meter would misstate
             one of them by that factor. The area of {f(bld.area, 1)} m² is the sum of the {bld.rooms} declared rooms and a lower bound of the built area.
           </Text>
         </>

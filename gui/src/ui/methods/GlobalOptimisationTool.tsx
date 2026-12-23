@@ -49,7 +49,7 @@ const pc = (x: number): string => `${g4(x * 100)} %`;
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
 const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
 const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from the computed values"} />;
-const relaxMark = (): JSX.Element => <OriginMark of="page" arithmetic={"linear programmes solved on this page from the data of the case"} note={"the relaxation, not a simulation"} />;
+const relaxMark = (): JSX.Element => <OriginMark of="page" arithmetic={"linear programs solved on this page from the data of the case"} note={"the relaxation, not a simulation"} />;
 
 const ONE = startRun("start1"), TWO = startRun("start2"), INC = incumbent(), ROOT = rootNode();
 
@@ -169,13 +169,13 @@ function EnvelopeCard(): JSX.Element {
       <McCormickFigure />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="envelope">
-          <Table.Thead><Table.Tr><Table.Th>interval of q</Table.Th><Table.Th>product q u at the centre</Table.Th><Table.Th>lower bound</Table.Th><Table.Th>upper bound</Table.Th><Table.Th>width</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>interval of q</Table.Th><Table.Th>product q u at the center</Table.Th><Table.Th>lower bound</Table.Th><Table.Th>upper bound</Table.Th><Table.Th>width</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map((e, i) => (
             <Table.Tr key={i} data-row={i}><Table.Td>{pc(e.qLo)} to {pc(e.qHi)}</Table.Td><Table.Td>{g6(e.product)}</Table.Td><Table.Td>{g6(e.lower)}</Table.Td><Table.Td>{g6(e.upper)}</Table.Td><Table.Td>{g6(e.width)}</Table.Td></Table.Tr>))}
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm">Halving the interval halves the width at the centre ({g4(rows[0]!.width / rows[1]!.width)} between the first two widths).</Text>
+      <Text size="sm">Halving the interval halves the width at the center ({g4(rows[0]!.width / rows[1]!.width)} between the first two widths).</Text>
     </Box>
   );
 }
@@ -271,7 +271,7 @@ function Problems(): JSX.Element {
       <Title order={5}>Open problems, with worked solutions</Title>
       {pageMark("the four McCormick expressions, and differences and ratios of computed values")}
       <Box mt="xs" data-problem="p1">
-        <Text size="sm">Write the four inequalities for the pool quality on the half {intervalText(left)} and a flow from 0 to {g6(box.uHi)} kmol/h, and evaluate the bounds on w at the centre of that box.</Text>
+        <Text size="sm">Write the four inequalities for the pool quality on the half {intervalText(left)} and a flow from 0 to {g6(box.uHi)} kmol/h, and evaluate the bounds on w at the center of that box.</Text>
         <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
           <Text size="sm" mt={4}>The box has qL = {g4(box.qLo)}, qU = {g4(box.qHi)}, uL = 0, uU = {g6(box.uHi)}.  At q = {g4(centre.q)}, u = {g6(centre.u)} the four inequalities give {rows.map((r) => `${r.side} ${g6(r.at(centre.q, centre.u))}`).join(", ")}.  The tightest lower bound is {g6(env.lower)} and the tightest upper bound {g6(env.upper)}, a width of {g6(env.upper - env.lower)}; the product is {g6(centre.q * centre.u)}.</Text>
         </details>
@@ -295,7 +295,7 @@ function Problems(): JSX.Element {
 // ---- the predictions and the chapter ---------------------------------------------------------------------------------------
 
 export const PREDICTIONS: readonly Prediction[] = [
-  { id: "go-a", q: "The interval of the pool quality is halved.  What happens to the width of the envelope at the centre of the box?",
+  { id: "go-a", q: "The interval of the pool quality is halved.  What happens to the width of the envelope at the center of the box?",
     options: ["it doubles", "it stays the same", "it halves"],
     observed: (() => { const r = envelopeRows(); const q = r[1]!.width / r[0]!.width; return q > 1.0001 ? 0 : q < 0.9999 ? 2 : 1; })(),
     why: "From the envelope table." },

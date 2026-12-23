@@ -244,7 +244,7 @@ function Step4(): JSX.Element {
           ))}</Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" mt="xs" data-clouds="">The centres of the two clouds (geometric means) are {sig(cd.rho, 2)} powers of ten apart in density and {sig(cd.mu, 2)} in viscosity.
+      <Text size="sm" mt="xs" data-clouds="">The centers of the two clouds (geometric means) are {sig(cd.rho, 2)} powers of ten apart in density and {sig(cd.mu, 2)} in viscosity.
         Hydrogen, not drawn (no density row): viscosity {sig(hydrogenViscosity())} Pa s.</Text>
     </Frame>
   );
@@ -255,7 +255,7 @@ function Step5(): JSX.Element {
   const v = molarVolumes();
   return (
     <Frame id="step5" title="Molar volume, the pressure under a head of water, the kilowatt-hour">
-      {engineMark(CASE_A)}{engineMark(CASE_PIPE)}{pageMark("litres per mole; the elevation row over the rise, times the head")}
+      {engineMark(CASE_A)}{engineMark(CASE_PIPE)}{pageMark("liters per mole; the elevation row over the rise, times the head")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="volumes">
           <Table.Thead><Table.Tr><Table.Th>state</Table.Th><Table.Th>molar volume, L/mol</Table.Th><Table.Th>head number</Table.Th><Table.Th>row</Table.Th></Table.Tr></Table.Thead>
@@ -268,7 +268,7 @@ function Step5(): JSX.Element {
       </Box>
       <Predict id="head-of-water" question={`What pressure does a column of water ${PAGE_INPUTS.headOfWater_m} m high exert at its foot?`} unit="kPa" engine={pressureUnderHead()} headUnitScale={0.001}>
       <Text size="sm" data-head="" mt="xs">
-        The line's elevation row over its rise of {sig(PIPE_DZ_M)} m is {sig(pressurePerMetre() / 1000)} kPa per metre, at the water density of that line ({sig(pipeDensity())} kg/m3, 300 K);
+        The line's elevation row over its rise of {sig(PIPE_DZ_M)} m is {sig(pressurePerMetre() / 1000)} kPa per meter, at the water density of that line ({sig(pipeDensity())} kg/m3, 300 K);
         {" "}{sig(PAGE_INPUTS.headOfWater_m)} m of it is {sig(pressureUnderHead() / 1000)} kPa (head number {sig(headNumber(pressureUnderHead() / 1000), 2)} kPa).
       </Text>
       </Predict>
@@ -282,7 +282,7 @@ function Step5(): JSX.Element {
 function Step6(): JSX.Element {
   const q = kettle();
   return (
-    <Frame id="step6" title="One litre of water: to the boiling point, then evaporated (reference equation)">
+    <Frame id="step6" title="One liter of water: to the boiling point, then evaporated (reference equation)">
       {engineMark(CASE_C)}{pageMark("differences of enthalpies of one case; the mass is the density times the declared volume; the time is energy over the declared power")}
       <Predict id="kettle-ratio" question="How many times larger is the heat that evaporates water than the heat that brings it to the boil?" unit="-" engine={q.ratio}>
       <Box style={SCROLL}>
@@ -301,7 +301,7 @@ function Step6(): JSX.Element {
               ["saturation pressure at 40 C", q.psat40 / 1000, "kPa", "engine"],
               ["saturation pressure at the boiling point", q.psatBoil / 1000, "kPa", "engine"],
               [`shower duty at ${sig(PAGE_INPUTS.showerFlow_kgPerS)} kg/s, 20 C to 40 C`, q.shower_kW, "kW", "page"],
-              ["vapour density at the boiling point", q.rhoVapourBoil, "kg/m3", "engine"],
+              ["vapor density at the boiling point", q.rhoVapourBoil, "kg/m3", "engine"],
               ["liquid density at the boiling point", q.rhoLiquidBoil, "kg/m3", "engine"],
             ].map(([what, val, unit, by], i) => (
               <Table.Tr key={i} data-number-of={String(by).startsWith("page") ? "page" : "engine"}>
@@ -325,12 +325,12 @@ function Step7(): JSX.Element {
   const x = (c: { Tb: number }, T: number): number => (axis === "inverse" ? 1000 / T : c.Tb / T);
   const colors = [PLOT_COLORS.accent, PLOT_COLORS.warm, PLOT_COLORS.accent2];
   return (
-    <Frame id="step7" title="Entropy of vaporisation and the vapour pressure of three liquids">
+    <Frame id="step7" title="Entropy of vaporization and the vapor pressure of three liquids">
       {engineMark(CASE_C)}{pageMark("latent heat over boiling temperature; the curves are a recorded run of the same case, inside each record's window")}
-      <Predict id="trouton" question="What is the entropy of vaporisation of toluene, a liquid without hydrogen bonds?" unit="J/(mol K)" engine={rows[0]!.entropy}>
+      <Predict id="trouton" question="What is the entropy of vaporization of toluene, a liquid without hydrogen bonds?" unit="J/(mol K)" engine={rows[0]!.entropy}>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="trouton">
-          <Table.Thead><Table.Tr><Table.Th>liquid</Table.Th><Table.Th>boiling temperature, K</Table.Th><Table.Th>latent heat, J/mol</Table.Th><Table.Th>entropy of vaporisation, J/(mol K)</Table.Th><Table.Th>head number</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>liquid</Table.Th><Table.Th>boiling temperature, K</Table.Th><Table.Th>latent heat, J/mol</Table.Th><Table.Th>entropy of vaporization, J/(mol K)</Table.Th><Table.Th>head number</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map((r) => (
             <Table.Tr key={r.id} data-trouton={r.id}><Table.Td>{r.label}{r.hbonded ? " (hydrogen bonds)" : ""}</Table.Td><Table.Td>{sig(r.Tb)}</Table.Td><Table.Td>{sig(r.hvap)}</Table.Td>
               <Table.Td>{sig(r.entropy)}</Table.Td><Table.Td>{sig(r.head, 2)}</Table.Td></Table.Tr>
@@ -349,7 +349,7 @@ function Step7(): JSX.Element {
           layout={{
             ...darkLayout, margin: { l: 60, r: 20, t: 20, b: 50 },
             xaxis: { ...darkLayout.xaxis, title: { text: axis === "inverse" ? "1000 / T, 1/K" : "T_b / T" } },
-            yaxis: { ...darkLayout.yaxis, type: "log", title: { text: "vapour pressure, Pa (log axis)" } },
+            yaxis: { ...darkLayout.yaxis, type: "log", title: { text: "vapor pressure, Pa (log axis)" } },
           }}
           useResizeHandler style={{ width: "100%", height: "100%" }}
         />
@@ -457,7 +457,7 @@ function Step10(): JSX.Element {
       <Text size="sm" mt="xs" data-moody-ratio={sig(mc[0]!.points[0]!.f / mc[0]!.points[mc[0]!.points.length - 1]!.f)}>
         Over the recorded span of the water line the Reynolds number grows by a factor of {sig(mc[0]!.points[mc[0]!.points.length - 1]!.Re / mc[0]!.points[0]!.Re, 3)} while the
         friction factor falls by a factor of {sig(mc[0]!.points[0]!.f / mc[0]!.points[mc[0]!.points.length - 1]!.f, 3)} (page quotients of engine rows).</Text>
-      {pageMark("quotients of recorded engine rows; the local exponents between neighbouring points; the six-tenths line by the plant-cost chapter's scaleBySize")}
+      {pageMark("quotients of recorded engine rows; the local exponents between neighboring points; the six-tenths line by the plant-cost chapter's scaleBySize")}
       <OriginMark of="engine" run={{ mode: "recorded", case: CASE_PATH.cost!, commit: "recorded runs" }} note={`stirred-tank volume swept, feed in proportion; ${cc.correlation}; index ${cc.cepci} (base ${cc.cepci2001}); year ${cc.year}; ${cc.currency}`} />
       <Box style={{ minWidth: 0, height: 300 }} data-chart="C5">
         <Plot
@@ -547,9 +547,9 @@ function Problems(): JSX.Element {
       solution: <>The engine's row of {CASE_PIPE}: {sig(s.p1.dPf)} Pa at a velocity of {sig(s.p1.v)} m/s and a friction factor of {sig(s.p1.f)}.  An estimate within a factor of two is good; the working is in the chapter on the line of pipe.</> },
     { id: "p2", statement: "Estimate the area of the gas cooler from the gas film alone: the duty over the film coefficient and the log-mean temperature difference.",
       solution: <>The page's quotient of three rows of {CASE_GAS_COOLER}: {sig(s.p2.estimate)} m2, against the case's area of {sig(s.p2.engine)} m2; the gas film governs, and the remaining resistances account for the difference.</> },
-    { id: "p3", statement: "How long does a solute need to cross one centimetre of still water, and what makes that time irrelevant in practice?",
+    { id: "p3", statement: "How long does a solute need to cross one centimeter of still water, and what makes that time irrelevant in practice?",
       solution: <>The page's definition, length squared over the diffusivity, gives {sig(s.p3.time)} s ({sig(s.p3.time / 86400, 2)} days); stirring replaces diffusion over the length by convection, which is why a liquid is stirred.</> },
-    { id: "p4", statement: "Estimate the steam needed to bring ten cubic metres of water from twenty to eighty degrees Celsius, from the two numbers of step 6.",
+    { id: "p4", statement: "Estimate the steam needed to bring ten cubic meters of water from twenty to eighty degrees Celsius, from the two numbers of step 6.",
       solution: <>The mass of water is {sig(s.p4.waterKg)} kg; taking the heat to eighty degrees as three times the row to forty (a declared straight-heat-capacity approximation) and the latent heat of the boiling state, the steam is {sig(s.p4.steamKg)} kg, all heat of condensation, no sensible heat of the steam counted.</> },
   ];
   return (

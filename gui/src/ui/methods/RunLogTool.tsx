@@ -679,15 +679,15 @@ export function RunLogTool(): JSX.Element {
           <Rows head={["quantity", "initial", "final"]}
             rows={[
               ["raw residual |r|1", sci(five.rawInitial), sci(five.rawFinal)],
-              ["normalised residual", sci(five.normInitial), sci(five.normFinal)],
+              ["normalized residual", sci(five.normInitial), sci(five.normFinal)],
             ]} />
           <Text size="sm">
             Printed reduction normFinal / normInitial = {sci(five.reduction)}; the
-            quotient of the two normalised values above is{" "}
+            quotient of the two normalized values above is{" "}
             {sci(five.normFinal / five.normInitial)}.  The block names the criterion
             that decided: <Mono>{five.criterion}</Mono>.  The raw residual of the
             reactive flash is a sum in mixed units and is not compared with the
-            tolerance; the normalised residual is.
+            tolerance; the normalized residual is.
           </Text>
         </>
       ) : !exVerdict.state.busy && (

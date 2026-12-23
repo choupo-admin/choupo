@@ -65,7 +65,7 @@ const REGION_COLOR: Record<string, string> = {
 };
 const REGION_LABEL: Record<string, string> = {
   ONE_PHASE: "1 phase",
-  VL: "vapour + liquid",
+  VL: "vapor + liquid",
   LL: "two liquids (LL)",
   VLLE: "three phases (VLLE)",
 };
@@ -154,7 +154,7 @@ export function TernaryPlot({ csv, labels }: { csv: string; labels?: [string, st
     return (
       <Plot
         data={[frameTrace, surface]}
-        layout={{ ...baseLayout(`${scalarKey} surface (colour = value)  ·  ${A} / ${B} / ${C}`, A, B, C), showlegend: false }}
+        layout={{ ...baseLayout(`${scalarKey} surface (color = value)  ·  ${A} / ${B} / ${C}`, A, B, C), showlegend: false }}
         config={PLOT_CONFIG}
         style={{ width: "100%", height: "100%" }}
         useResizeHandler

@@ -92,7 +92,7 @@ function NetworkCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="network">
       <Title order={5}>Example 3. The network Choupo finds</Title>
-      {engineMark("results of the optimised network")}
+      {engineMark("results of the optimized network")}
       <NetworkFigure />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="network">

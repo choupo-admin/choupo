@@ -115,20 +115,20 @@ function DevicesCard({ r, busy }: { r: Runs; busy: boolean }): JSX.Element {
   const valveIn = state(r.cycle, VALVE.inlet), valveOut = state(r.cycle, VALVE.outlet);
   return (
     <Frame id="devices" title="Example 2. The four states and the valve"
-      marks={<><OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, "cycle")} note="T, P, vapour fraction and enthalpy flow of the four streams" />
+      marks={<><OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, "cycle")} note="T, P, vapor fraction and enthalpy flow of the four streams" />
         <OriginMark of="engine" run={live(DOME_WITNESS, busy, "dome")} />{pageMark("an enthalpy flow divided by a mass flow; the lever rule")}</>}>
       {STATES.map((s) => {
         const st = state(r.cycle, s.stream);
         return (
-          <Row key={s.stream} what={`state ${s.n}, ${s.role}: temperature, pressure, vapour fraction, enthalpy`}
+          <Row key={s.stream} what={`state ${s.n}, ${s.role}: temperature, pressure, vapor fraction, enthalpy`}
             value={`${g5(st.T)} K, ${g5(bar(st.P))} bar, ${g4(st.vf)}, ${g5(st.h)} kJ/kg`} unit="" by="engine" />
         );
       })}
       <Row what="enthalpy before the valve" value={g5(valveIn.h)} unit="kJ/kg" by="page" />
       <Row what="enthalpy after the valve" value={g5(valveOut.h)} unit="kJ/kg" by="page" />
       <Row what="temperature fall across the valve" value={g4(valveIn.T !== null && valveOut.T !== null ? valveIn.T - valveOut.T : null)} unit="K" by="page" />
-      <Row what="vapour fraction after the valve, the engine's" value={g4(kpi(r.cycle, VALVE.unit, "vf"))} unit="-" by="engine" />
-      <Row what="vapour fraction after the valve, the lever rule" value={g4(leverRule(valveOut.h, ev.hL, ev.hV))} unit="-" by="page" />
+      <Row what="vapor fraction after the valve, the engine's" value={g4(kpi(r.cycle, VALVE.unit, "vf"))} unit="-" by="engine" />
+      <Row what="vapor fraction after the valve, the lever rule" value={g4(leverRule(valveOut.h, ev.hL, ev.hV))} unit="-" by="page" />
     </Frame>
   );
 }
@@ -325,11 +325,11 @@ function FluidCard({ runs, busy }: { runs: HeatPumpRuns; busy: boolean }): JSX.E
     <Box p="xs" style={CARD} data-card="working-fluid">
       <Title order={5}>Example 9. Ammonia at five operating points</Title>
       <OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, "fluid")} note="the saturation row of the properties run and the compressor outlet of the cycle run at each point" />
-      {pageMark("the volumetric capacity is the vapour density times the heat picked up per kilogram")}
+      {pageMark("the volumetric capacity is the vapor density times the heat picked up per kilogram")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="working-fluid">
           <Table.Thead><Table.Tr>
-            <Table.Th>point</Table.Th><Table.Th>T<sub>e</sub> / K</Table.Th><Table.Th>P<sub>e</sub> / bar</Table.Th><Table.Th>vapour density / (kg/m3)</Table.Th>
+            <Table.Th>point</Table.Th><Table.Th>T<sub>e</sub> / K</Table.Th><Table.Th>P<sub>e</sub> / bar</Table.Th><Table.Th>vapor density / (kg/m3)</Table.Th>
             <Table.Th>capacity / (kJ/m3)</Table.Th><Table.Th>outlet T / K</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -415,7 +415,7 @@ export function heatPumpPredictions(runs: HeatPumpRuns): Prediction[] {
       id: "hp-b", q: "With a perfect compressor (isentropic efficiency one), does the coefficient of performance of cooling reach the Carnot value between the same two temperatures?",
       options: ["yes, it reaches it", "no, it stays below it"],
       observed: index(p === null || pb === null ? null : p >= pb),
-      why: `With the compressor perfect the coefficient is ${g4(p)} against the Carnot value ${g4(pb)}: the valve's throttling and the cooling of the hot vapour remain.`,
+      why: `With the compressor perfect the coefficient is ${g4(p)} against the Carnot value ${g4(pb)}: the valve's throttling and the cooling of the hot vapor remain.`,
     },
   ];
 }
@@ -439,8 +439,8 @@ export function problemSolutions(runs: HeatPumpRuns): Record<number, { lines: st
     2: {
       lines: [
         `Coefficient of performance of cooling: ${g4(cops(eFr).cooling)} (the heat picked up ${g4(eFr.Qe)} kW over the work ${g4(eFr.W)} kW).`,
-        `The compressor outlet reaches ${g5(kpi(fr?.cycle, COMPRESSOR.unit, "T_out"))} K: a single stage over this pressure ratio delivers the vapour much hotter than the condensing temperature.`,
-        "A colder service raises the pressure ratio further; the hot vapour then threatens the oil and the materials of the compressor, and the designer compresses in two stages with the vapour cooled between them.",
+        `The compressor outlet reaches ${g5(kpi(fr?.cycle, COMPRESSOR.unit, "T_out"))} K: a single stage over this pressure ratio delivers the vapor much hotter than the condensing temperature.`,
+        "A colder service raises the pressure ratio further; the hot vapor then threatens the oil and the materials of the compressor, and the designer compresses in two stages with the vapor cooled between them.",
       ],
       error: "Reading the low coefficient as a bad compressor: most of the loss is the large lift, which the Carnot value already charges.",
     },
@@ -448,7 +448,7 @@ export function problemSolutions(runs: HeatPumpRuns): Record<number, { lines: st
       lines: [
         `Heat picked up: ${g4(eB.Qe)} kW in the base case, ${g4(eSub.Qe)} kW with 5 K of subcooling; the work: ${g4(eB.W)} kW and ${g4(eSub.W)} kW.`,
         `Coefficient of performance of cooling: ${g4(cB.cooling)} to ${g4(cops(eSub).cooling)}.`,
-        "The liquid leaves the condenser colder, so less of it flashes in the valve and more of the circulating fluid is liquid ready to evaporate; the compressor sees the same vapour and the same work.",
+        "The liquid leaves the condenser colder, so less of it flashes in the valve and more of the circulating fluid is liquid ready to evaporate; the compressor sees the same vapor and the same work.",
       ],
       error: "Counting subcooling as a free gain without a heat sink: the extra cooling of the liquid needs a sink colder than the condensing temperature.",
     },

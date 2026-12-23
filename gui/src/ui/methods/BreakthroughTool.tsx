@@ -235,13 +235,13 @@ export function decideNormalisation(
   if (components.length > 0 && unanchored.length === 0) {
     return {
       cIn,
-      caption: "Normalised to c/c_in — c_in anchored by the run's own late "
+      caption: "Normalized to c/c_in — c_in anchored by the run's own late "
         + "plateau via the engine KPI c_out_over_cin_final.",
     };
   }
   return {
     cIn: null,
-    caption: `Unnormalised outlet history — no engine anchor for c_in (`
+    caption: `Unnormalized outlet history — no engine anchor for c_in (`
       + `c_out_over_cin_final missing or plateau unusable for: `
       + `${unanchored.join(", ") || "all components"}); c_in is never invented.`,
   };
@@ -534,7 +534,7 @@ export function BreakthroughTool(): JSX.Element {
     // is a c-ratio; a y_out-only run stays raw with its basis stated.
     const norm: NormalisationDecision = detection.concentrationBasis
       ? decideNormalisation(unitKpis, detection.components, lastOutlet)
-      : { cIn: null, caption: "y_out mole-fraction basis — plotted unnormalised "
+      : { cIn: null, caption: "y_out mole-fraction basis — plotted unnormalized "
           + "(the c_in anchor KPI is a concentration ratio)." };
 
     // The displayed trajectory: outlet columns (divided by the anchored c_in
@@ -963,12 +963,12 @@ export function BreakthroughTool(): JSX.Element {
 
   // ---- Example 7: length of unused bed and utilisation ----------------------
   const exampleLub = (
-    <Example n={7} title="Length of unused bed and bed utilisation">
+    <Example n={7} title="Length of unused bed and bed utilization">
       {liveMark()}
       <OriginMark of="page" arithmetic="η = t_b/t_st; LUB = L (1 − t_b/t_st), with the engine's t_b (0.05 level) and t_st and the L of the controls" />
       {!chapter ? chapterOnly : ready && eta !== undefined && lub !== undefined ? (
         <Text size="sm" data-example-lub="">
-          With t_b = {fx(t5, 1)} s and t_st = {fx(tSt, 1)} s the utilisation at
+          With t_b = {fx(t5, 1)} s and t_st = {fx(tSt, 1)} s the utilization at
           breakthrough is η = {fx(eta, 4)}, and the length of unused bed is
           LUB = {fx(kL, 2)} m × (1 − {fx(eta, 4)}) = {fp(100 * lub, 3)} cm,
           {" "}{fp(100 * (1 - eta), 3)} % of the bed.  A longer bed at the same
@@ -1091,14 +1091,14 @@ export function BreakthroughTool(): JSX.Element {
           {ready && tSt !== undefined && t5 !== undefined && eta !== undefined
             ? <>In the bed of the controls the engine gives a stoichiometric time
               of {fx(tSt, 0)} s and a breakthrough time of {fx(t5, 0)} s at the 0.05
-              level: a utilisation of {fx(eta, 3)} at breakthrough
+              level: a utilization of {fx(eta, 3)} at breakthrough
               {lub !== undefined ? <>, and a length of unused bed of {fp(100 * lub, 3)} cm</> : null}.</>
-            : <>The stoichiometric time, the breakthrough time and the utilisation
+            : <>The stoichiometric time, the breakthrough time and the utilization
               of the bed of the controls appear here when the engine has integrated
               it.</>}
         </Text>
         {liveMark()}
-        <OriginMark of="page" arithmetic="utilisation = t_b/t_st; LUB = L (1 − t_b/t_st)" />
+        <OriginMark of="page" arithmetic="utilization = t_b/t_st; LUB = L (1 − t_b/t_st)" />
       </Group>
     ),
     steps: BREAKTHROUGH_STEPS, quiz: BREAKTHROUGH_QUIZ,
