@@ -10,8 +10,7 @@
   membrane30_ro_ion_basis_pitzer -- ONE seawater RO stage on the ION basis:
   a high-pressure pump and a bank of TM820E-400 elements (the manufacturer's
   case study of swro01_campoDalias, ASSUMED rejections and geometry as there),
-  the six major ions as components, Pitzer-HMW as the activity model.  Its
-  twin membrane30_ro_ion_basis_bromley changes ONE word (`ionic bromley;`).
+  the six major ions as components, Pitzer-HMW as the activity model.
   Pressure and vessel count are chosen here for a recovery near 45 %, not
   solved against a document.
 \*---------------------------------------------------------------------------*/

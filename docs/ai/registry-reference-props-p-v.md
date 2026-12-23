@@ -296,7 +296,6 @@ output.file* s
 ### scalingScan
 Concentration scan of a water analysis, the RO/evaporator scaling audit: the declared analysis is... [`src/propertyOps/ScalingScan.H`]
 ```
-compareWith s {bromley}
 analyticalTotals o
 totals o
 pH ?
@@ -347,7 +346,6 @@ output.file* s
 ### speciate
 Aqueous speciation: distributes the declared analytical totals over the curated equilibrium network and... [`src/propertyOps/Speciate.H`]
 ```
-compareWith s {bromley}
 analyticalTotals o
 totals o
 composition o

@@ -295,7 +295,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   freezePath:        { pdf: "theoryGuide.pdf", dest: "sec:freeze-path" },  // ice withdrawn from the speciation by an outer loop on ln W (low-T L3)
   exchange:          { pdf: "theoryGuide.pdf", dest: "ch:ion-exchange" },  // Gaines-Thomas mass action
   pitzerActivity:    { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },  // ionic strength, phi, Pitzer 1:1
-  ionActivity:       { pdf: "theoryGuide.pdf", dest: "sec:bromley-engineering" },  // gamma+-/phi of one salt by a per-ion model (Bromley)
+  ionActivity:       { pdf: "theoryGuide.pdf", dest: "ch:pitzer-hmw" },  // gamma+-/phi of one salt by a per-ion model (Pitzer HMW)
   electrolyteActivity: { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },
   electrolyteMixingFit: { pdf: "theoryGuide.pdf", dest: "par:hmw-mixing-fit" },  // theta/psi from solubilities (C570)
   enrtlMixedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-mixed" },  // Chen & Song segment eNRTL
@@ -461,8 +461,6 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   LevenbergMarquardt: { guide: "theory", dest: "ch:lm" },
   Joback:             { guide: "props",  dest: "ch:joback" },
   pitzerHMW:          { guide: "theory", dest: "ch:pitzer-hmw" },
-  bromley:            { guide: "theory", dest: "sec:bromley-engineering" },
-  meissner:           { guide: "theory", dest: "sec:meissner-q" },  // C698 S3: reduced activity coefficient (q), props-grade; caloric door refuses it  // C698 S1: engineering rung, one excess-Gibbs surface
   PPR78:              { guide: "theory", dest: "ch:cubic-eos" },
   Thiele:             { guide: "theory", dest: "ch:thiele" },
   ratelaw:            { guide: "theory", dest: "eq:ratelaw" },
@@ -756,11 +754,12 @@ export function postDictKeyTheoryLink(key: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
-// The props-operation KEYS that switch on a report with a section of its own
-// (C698 S5): `compareWith bromley;` on `speciate` / `scalingScan` prints the
-// Pitzer/Bromley side-by-side table.  A real \label of docs/theoryGuide.tex.
+// The props-operation KEYS with a section of their own.  A real \label of
+// docs/theoryGuide.tex.  `compareWith` (C698 S5) is now REFUSED by the engine
+// (its only family was retired on 2026-12-23); its link opens the note that
+// says so.
 const OP_KEY_DEST: Record<string, string> = {
-  compareWith: "sec:electrolyte-side-by-side",
+  compareWith: "sec:retired-electrolyte-models",
 };
 
 // The Theory link of such a key, or null for a key with no section of its own.

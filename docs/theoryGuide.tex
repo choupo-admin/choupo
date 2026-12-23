@@ -12221,8 +12221,8 @@ single-salt $\partial\beta/\partial T$ calorimetric slots).
 \emph{The water factor below 0\,\textdegree C.}\label{sec:aphi-below-zero}
 Above 273.15\,K $A_\phi(T)/A_\phi(25\,^\circ\mathrm{C})$
 is the curated quintic of Silvester \& Pitzer~\cite{SilvesterPitzer1977} (Table~II,
-0--300\,\textdegree C), and every electrolyte kernel (Davies, Pitzer, Bromley,
-Meissner, eNRTL, Edwards) reads it.  Between 238.15 and 273.15\,K the same
+0--300\,\textdegree C), and every electrolyte kernel (Davies, Pitzer,
+eNRTL, Edwards) reads it.  Between 238.15 and 273.15\,K the same
 factor is the water of Archer \& Wang~\cite{ArcherWang1990},
 \begin{equation}\label{eq:aphi-archer-wang}
 A_\phi=\frac{e^3\,(2\pi N_A\rho)^{1/2}}{3\,(4\pi\,\varepsilon\,\varepsilon_0 k_B T)^{3/2}},
@@ -12443,334 +12443,31 @@ binaries, $\theta/\psi$ ternaries and $E_\theta$ pairs.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
-\section{Bromley's engineering model on one excess-Gibbs
-surface}\label{sec:bromley-engineering}
+\section{Retired electrolyte models: Bromley and Meissner}\label{sec:retired-electrolyte-models}
+\label{sec:bromley-engineering}\label{sec:bromley-temperature}%
+\label{sec:electrolyte-side-by-side}\label{sec:meissner-q}%
 
-Pitzer's expansion (\S\ref{ch:pitzer-hmw}) is the rigorous rung of the
-electrolyte ladder and is paid for by three to six parameters per pair.
-Bromley's 1973 correlation~\cite{Bromley1973} is the \emph{engineering}
-rung: one number $B$ per salt, or none at all when it is built from the two
-ions, at $25\,^\circ$C, to a stated ionic strength.  It is registered as
-\code{model bromley;} and, as a per-ion model of the speciation family, it
-also drives the property operation \code{ionActivity}.
+Until 2026-12-23 Choupo carried two one-parameter-per-salt correlations of
+the mean ionic activity coefficient: Bromley's equation~\cite{Bromley1973}
+(\code{model bromley;}) and Meissner's reduced activity coefficient
+$q$~\cite{Meissner1980} (\code{model meissner;}), with the Pitzer/Bromley
+side-by-side table (\code{compareWith bromley;}).  They were removed by
+decision of the owner, on two grounds.  Measured on the same NaCl data
+against Pitzer (\S\ref{ch:pitzer-hmw}) and eNRTL, they erred eight to eleven
+times more in the osmotic coefficient and three to four times more in the
+heat of dilution.  And neither is an excess-Gibbs function from which a heat
+of mixing and a heat capacity can be derived, which is what an energy
+balance on an electrolyte needs.
 
-\paragraph{In a flowsheet (C698 S4).}
-Since C698 S4 \code{ionic bromley;} is accepted by a flowsheet's reactive
-\code{electrolyteGammaPhi} package beside \code{davies} and
-\code{pitzerHMW}; the twin cases
-\code{membrane30\_ro\_ion\_basis\_pitzer} and
-\code{membrane30\_ro\_ion\_basis\_bromley} differ in that one word.  The
-entropy is priced from the same excess-Gibbs surface, but the heat of
-dilution is \emph{omitted} from $H$ (it is printed as \code{omittedL}, not
-added), and for Bromley its sign is unreliable.  The run says so in the
-engine's own words: ``the heat of dilution is NOT in H (omittedL, the
-Gibbs-Helmholtz residual of the solution part); bromley's temperature slope
-is a CORRELATION of activity data (Bromley eq.~33, Meissner-Kusik-Tester),
-not calorimetry: the sign of omittedL is not reliable''.
-
-\paragraph{Single salt (Bromley's equations).}
-For a salt of charges $z_+, z_-$ (written $z_+z_-$ for $|z_+z_-|$) at ionic
-strength $I=\tfrac12\sum_i m_i z_i^2$ (mol/kg), Bromley's working equation
-(eq.~(4) of the paper) is
-%
-\begin{equation}
-  \log_{10}\gamma_\pm = -\frac{A\,z_+z_-\sqrt I}{1+\sqrt I}
-    + \frac{(0.06+0.6B)\,z_+z_-\,I}{\bigl(1+\tfrac{1.5}{z_+z_-}I\bigr)^2}
-    + B\,I ,
-  \label{eq:bromley4}
-\end{equation}
-%
-with $A=0.511$ at $25\,^\circ$C.  His osmotic coefficient, derived from
-\eqref{eq:bromley4} by the Gibbs--Duhem relation (eq.~(5)--(7)), is
-%
-\begin{equation}
-  1-\phi = \ln 10\left[ A\,z_+z_-\frac{\sqrt I}{3}\,\sigma(\sqrt I)
-    - (0.06+0.6B)\,z_+z_-\frac I2\,\psi(aI) - \frac{B I}{2}\right],
-  \quad a=\frac{1.5}{z_+z_-},
-  \label{eq:bromley5}
-\end{equation}
-%
-with $\sigma(x)=\tfrac{3}{x^3}\bigl[1+x-\tfrac1{1+x}-2\ln(1+x)\bigr]$ and
-$\psi(x)=\tfrac2x\bigl[\tfrac{1+2x}{(1+x)^2}-\tfrac{\ln(1+x)}{x}\bigr]$.
-When a salt has no $B$ of its own, Bromley's ion additivity (eq.~(14))
-builds it from two ion values and a product of two correction terms,
-%
-\begin{equation}
-  B = B_+ + B_- + \delta_+\delta_- ,
-  \label{eq:bromley14}
-\end{equation}
-%
-with $B_i,\delta_i$ from his Table~2.  The paper says to use Table~2 only
-when the salt is absent from Table~1.
-
-\paragraph{The mixture surface is this project's construction.}
-Bromley's multicomponent equations (16)--(22) average the pair terms with a
-weight $\bar Z^2$, $\bar Z=\tfrac12(|z_c|+|z_a|)$.  They are not
-Gibbs--Duhem exact (the paper calls them accurate ``if $B$ is a slowly
-varying function of $I$'') and give no osmotic coefficient, whereas the
-speciation kernel needs, from \emph{one} function, every $\ln\gamma_i$ and
-$\phi$ (the water activity and the caloric door both read them).  Choupo
-therefore \emph{defines} the mixture as a single excess-Gibbs surface per
-kilogram of water.  \textbf{This surface is not printed by Bromley}; it is
-built so that a single salt returns \eqref{eq:bromley4} and
-\eqref{eq:bromley5} exactly:
-%
-\begin{align}
-  \frac{G^{\mathrm{ex}}}{w\,RT} &= g_{\mathrm{DH}}(I)
-     + \sum_{c}\sum_{a} m_c m_a\,\theta_{ca}(I),
-  \label{eq:bromley-surface}\\
-  g_{\mathrm{DH}}(I) &= -2\,a_\varphi\left[I-2\sqrt I+2\ln(1+\sqrt I)\right],
-  \qquad a_\varphi=\ln 10\,A ,\nonumber\\
-  \theta_{ca}(I) &= \frac{2\bar Z_{ca}^2}{I^2}\int_0^I
-     \ln\gamma^{\mathrm{SR}}_{\pm,ca}(I')\,\mathrm dI' ,
-  \nonumber
-\end{align}
-%
-where $\ln\gamma^{\mathrm{SR}}_{\pm,ca}$ is the pair's own
-\eqref{eq:bromley4} without its Debye--H\"uckel term.  The derivation is
-one line: for one salt $G/(wRT)=\nu m\,I^{-1}\!\int_0^I\ln\gamma_\pm\,\mathrm dI'$
-and $\nu_c\nu_a m^2 = I^2/(z_cz_a\bar Z^2)$.  For \eqref{eq:bromley4} the
-integral is closed,
-%
-\begin{equation}
-  \theta_{ca}= 2\bar Z^2\ln 10\Bigl[(0.06+0.6B)\,z_cz_a\,K(aI)+\tfrac B2\Bigr],
-  \quad K(x)=\frac{\ln(1+x)+\frac1{1+x}-1}{x^2},
-  \label{eq:bromley-theta}
-\end{equation}
-%
-($K$ is evaluated by its series below $x=0.05$) and Bromley's $\bar Z^2$
-weighting falls out of the construction instead of being assumed.  Every
-per-ion quantity then follows from the same $G$:
-%
-\begin{align}
-  \ln\gamma_i &= \tfrac{z_i^2}{2}\Bigl[g_{\mathrm{DH}}'
-      + \sum_c\sum_a m_cm_a\,\theta_{ca}'\Bigr] + \sum_{j}m_j\,\theta_{ij},\\
-  \phi-1 &= \frac{I g_{\mathrm{DH}}' - g_{\mathrm{DH}}
-      + \sum_c\sum_a m_cm_a(\theta_{ca}+I\theta_{ca}')}{\sum_i m_i},
-\end{align}
-%
-the sum over $j$ running over the ions of opposite sign (like-sign pairs
-carry no term, as in Bromley: ``ignore interactions between like charged
-species'').  The result is Gibbs--Duhem exact by construction.  It differs
-from Bromley's printed (16)--(22) by the $\theta'$ term, the ionic-strength
-derivative of the pair function, which he neglects; for a single salt the
-two coincide.
-
-\paragraph{Where $B$ comes from: a precedence, announced.}
-For each (cation, anion) the model takes, in order, (1)~a pair record
-\file{data/standards/parameters/Bromley/pairs/<cation>-<anion>.dat}
-(Bromley's Table~1, fitted to that salt); (2)~\eqref{eq:bromley14} from the
-two ion records \file{.../ions/<ion>.dat} (Table~2), announced as \emph{not
-a fitted salt}; (3)~ESTIMATED, $B=0$, announced by name.  The origin of each
-pair is printed once per run; nothing is silent.  The record key
-\code{complexes ( ... );} has the same meaning as in the Pitzer pair
-records.
-
-\paragraph{Validity.}
-Bromley states strong, nearly completely ionised salts to $I\le 6$\,mol/kg,
-with an average maximum error in $\gamma_\pm$ of $5.1$\,\% over the salts with
-data to that range (AIChE J.\ 19, p.~314); he warns against extrapolating
-beyond $I=6$, and the correlation is poor for divalent-metal sulfates,
-sulfuric acid, zinc and cadmium halides, and erratic for nitrates.  The temperature and
-ion-association extensions of the paper are described next.
-
-\paragraph{Temperature: $B(T)$ by eq.~(33).}\label{sec:bromley-temperature}
-Bromley gives no tabulated temperature constants; for a salt without data at
-$t$ he prescribes (eq.~(33), after Meissner, Kusik \& Tester 1972) that
-$\log\Gamma_t(I{=}10)=[1-0.0050\,(t-25)]\,\log\Gamma_{25}(I{=}10)$,
-and that $B$ at $t$ be determined from \eqref{eq:bromley4}.  Because
-\eqref{eq:bromley4} is linear in $B$ the determination is closed form.  With
-$s=\sqrt{10}/(1+\sqrt{10})$, $k=10/(1+15/z_+z_-)^2$ and
-$A(T)=0.511\,f_{\mathrm{DH}}(T)$,
-%
-\begin{equation}
-  B(T)=\frac{[1-0.005\,(t-25)]\,\log\Gamma_{25}(10)
-      + A(T)\,z_+z_-\,s - 0.06\,z_+z_-\,k - \mathcal E_{34}(10)}
-     {0.6\,z_+z_-\,k+10},
-  \label{eq:bromley-BT}
-\end{equation}
-%
-where $\log\Gamma_{25}(10)$ is \eqref{eq:bromley4} (plus the eq.~(34) term
-$\mathcal E_{34}$ of a bivalent sulfate, zero otherwise) at $I=10$ with
-$B_{25}$ and $A=0.511$.  $f_{\mathrm{DH}}(T)$ is the engine's Debye--H\"uckel
-factor (\file{src/thermo/electrolyte/SolventProperties.H}, the one the Pitzer
-slope $A_\varphi(T)$ uses through \file{PitzerForm.H}); it is exactly $1$ at
-$25\,^\circ$C, so $B(298.15\,\mathrm K)=B_{25}$ to round-off (verified: the
-$25\,^\circ$C curves of the Hamer--Wu case are byte-identical before and
-after).  $B(T)$ is cached per temperature.  \emph{Implemented exactly as
-printed; nothing else of eq.~(31)--(32) is used} (those need four constants
-per salt, none tabulated).  Validity: $0$--$100\,^\circ$C is the range
-checked here (a temperature outside it is announced); the rule is a
-correlation of \emph{activity} data, so the heat of dilution implied by its
-$\partial\ln\gamma_\pm/\partial T$ has the wrong sign against calorimetry
-(about $-0.0011$\,K$^{-1}$ for NaCl at 1\,m, against $+0.0004$ measured):
-use it for $\gamma_\pm$ and $a_w$, not for enthalpies.
-
-\paragraph{Bivalent sulfates: eq.~(34).}
-For 2--2 salts (strong ion association) Bromley adds to the right side of
-\eqref{eq:bromley4}
-$-E\,\alpha\sqrt I\,[1-\exp(-\alpha\sqrt I)]$ (in $\log_{10}$) with
-$\alpha=70$; $B$ and $E$ of the nine sulfates are his Table~4
-(\file{parameters/Bromley/sulfates/}, fitted to Pitzer's data to 4\,m).
-The term enters the surface through its own closed-form integral
-($u=\sqrt{I'}$: $\int_0^I\alpha\sqrt{I'}(1-e^{-\alpha\sqrt{I'}})\mathrm dI'
-=2\alpha\int_0^{\sqrt I}u^2(1-e^{-\alpha u})\mathrm du$), so the surface stays
-Gibbs--Duhem exact.  Eq.~(35) (unsymmetrical salts) is not implemented.
-$E$ is held constant with temperature.
-
-\paragraph{Measured against temperature.}
-The case \code{bromley\_kcl\_temperature\_anchor} compares KCl at $40$, $60$,
-$80\,^\circ$C and $1$, $2$, $4$\,mol/kg with Snipes, Manly \&
-Ensor~\cite{Snipes1975} (Table~V): errors $-1.5$ to $-3.6$\,\%, nine
-\code{anchor} rows at 6\,\%.  Bromley's $B$ is a $25\,^\circ$C fit and the
-rule comes from vapour pressures, so the data test the claim of the family.
-NaCl against the tree's Pitzer pair (Silvester \& Pitzer temperature
-function), 1/3/6\,m: $+4.7/+12.1/+10.5$\,\% at $0\,^\circ$C,
-$-3.0/-4.6/-6.6$\,\% at $50$, $-5.0/-6.7/-3.6$\,\% at $100\,^\circ$C.
-MgSO$_4$ at $25\,^\circ$C through \eqref{eq:bromley4}+eq.~(34) against the
-Pitzer-based column of the same table, 0.1--2\,m: $-3.2$ to $+2.0$\,\%.
-
-\paragraph{What the engine measures.}
-The case \code{bromley\_gamma\_hamer\_wu} compares the model with the NBS
-tables of Hamer \& Wu~\cite{HamerWu1972} (CaCl$_2$: Goldberg \&
-Nuttall) with nothing refitted.  Average absolute deviation in $\gamma_\pm$
-(golden): NaCl $0.57$\,\%, KCl $0.11$\,\%, LiCl $1.92$\,\%, CaCl$_2$
-$1.54$\,\% (Pitzer on NaCl in the same case: $0.11$\,\%).  Each
-\code{ionActivity} run also prints three identity checks, gated at
-$10^{-8}$: the model against \eqref{eq:bromley4} (\code{dev\_bromley\_eq4},
-$\sim10^{-16}$), against \eqref{eq:bromley5} (\code{dev\_bromley\_eq5},
-$\sim10^{-15}$) and a finite-difference Gibbs--Duhem test of the surface on a
-four-ion mixture (\code{dev\_bromley\_gibbsDuhem}, $\sim10^{-12}$).  They prove the
-implementation of the surface, not the physics: the physics is the
-comparison with the tables.
-
-\paragraph{Source.} Bromley, L.~A., ``Thermodynamic properties of strong
-electrolytes in aqueous solutions'', \emph{AIChE J.}\ \textbf{19} (1973)
-313--320.  The surface \eqref{eq:bromley-surface} and the closed form
-\eqref{eq:bromley-theta} are this project's.
-
-\subsection{Pitzer and Bromley on the same state, side by side}\label{sec:electrolyte-side-by-side}
-A state priced by Pitzer-HMW can be read through the engineering rung without
-changing the run: the operation says \code{compareWith bromley;} (on
-\code{speciate} or \code{scalingScan}) and the report prints, once per reported
-state, one table (\file{src/thermo/electrolyte/SideBySide.cpp}).  For each
-cation--anion pair that carries more than $1$\,\% of the ionic strength $I$ it
-lists $\gamma_\pm$ from each family on the same speciated molalities, the
-difference in per cent (Bromley against Pitzer), and the water activity of
-each family.  A pair marked \code{*} has its Bromley $B$ estimated from
-eq.~\eqref{eq:bromley4}, not taken from a fitted salt.
-
-Two rules are printed, not applied.  A WARNING is raised when a pair above
-$1$\,\% of $I$ differs by more than $25$\,\%.  A temperature sentence is
-printed when a Pitzer pair record's temperature window does not reach the run's
-$T$: the slopes of that pair are then extrapolated, and Bromley is the only
-family with a stated temperature rule (eq.~(33), \eqref{eq:bromley-BT}).
-Pitzer remains the reference inside both domains; the table is a reading and
-moves no number of the run.  Nothing is printed when the model is not
-\code{pitzerHMW} or when a major pair has no Bromley value.
-
-The comparison is opt-in because reading the Bromley records is a pinned
-consumption: a case that asks pins the records it reads, a case that did not
-ask never reads them (a default read broke a strictly pinned case).  The case
-\code{pitzer\_vs\_bromley\_side\_by\_side} runs CaCl$_2$ at $1$\,mol/kg: at
-$25\,^\circ$C the Ca--Cl pair differs by $+1.2$\,\% and no sentence is printed;
-at $60\,^\circ$C it differs by $+4.0$\,\% and the sentence fires (the Pitzer
-Ca--Cl slopes are fitted for $5$--$45\,^\circ$C); NaCl at $60\,^\circ$C differs
-by $-3.7$\,\% with no sentence, the Na--Cl record carrying the Silvester and
-Pitzer temperature functions to $300\,^\circ$C.  The differences sit inside the
-engineering band of the family (\S\ref{sec:bromley-engineering}); they are a
-reading, not a validation of either.
-
-% ---------------------------------------------------------------------
-\section{Meissner's reduced activity coefficient (the $q$ method)}\label{sec:meissner-q}
-
-Meissner's method~\cite{Meissner1980,KusikMeissner1978} is the second
-\emph{engineering} rung beside Bromley's, selected by \code{model meissner;}
-(op \code{ionActivity}, or \code{activityModel meissner;} as a per-ion model).
-It is wider in ionic strength (to saturation, $I\sim15$\,mol/kg) and looser
-(CaCl$_2$ against the NBS table: $9$\,\% in $\gamma_\pm$ here), and it is
-\emph{not} one excess-Gibbs surface.
-
-\paragraph{Single salt.}  With the reduced activity coefficient
-$\Gamma=\gamma_\pm^{1/(z_+z_-)}$ and the salt's single parameter $q$,
-\begin{equation}
-  \Gamma_0=\bigl[1+B\,(1+0.1I)^q-B\bigr]\,\Gamma^{*},\qquad
-  B=0.75-0.065\,q,
-  \label{eq:meissner-gamma0}
-\end{equation}
-\begin{equation}
-  \log\Gamma^{*}=-\frac{A\sqrt I}{1+C\sqrt I},\qquad
-  C=1+0.055\,q\,e^{-0.023I^3},\quad A=0.5107 .
-  \label{eq:meissner-gstar}
-\end{equation}
-The engine reproduces the printed KCl value $0.55571$ at $80\,^\circ$C and
-$4$\,mol/kg to $8\times10^{-7}$ (\code{dev\_meissner\_kcl80\_4m}).
-
-\paragraph{Temperature.}  Meissner's rule, eq.~(5) of~\cite{Meissner1980},
-\begin{equation}
-  q_t=q_{25}\Bigl[1-0.0027\,\frac{t-25}{z_+z_-}\Bigr],\quad t\ \text{in}\ ^\circ\text{C},
-  \label{eq:meissner-qT}
-\end{equation}
-is stated for $25$--$120\,^\circ$C (it gives $q_{100}=5.33$, $2.61$, $0.35$ for HCl,
-MgCl$_2$, Al$_2$(SO$_4$)$_3$; \code{dev\_meissner\_q100\_tableIII}).  Where a salt
-carries the cubic $q=a+bT+cT^2+dT^3$ of Cisternas \&
-Galleguillos~\cite{CisternasGalleguillos1989} ($T$ in K; eleven salts: KCl, KBr,
-LiCl, NaOH, NaBr, NaCl, BaCl$_2$, CdBr$_2$, CdCl$_2$, ZnCl$_2$, ZnI$_2$) and $T$ is
-inside the window that cubic was fitted on, the cubic is \emph{preferred}, with the
-true Debye--H\"uckel slope $A(T)$ it was fitted with; elsewhere eq.~\eqref{eq:meissner-qT}
-acts and a $T$ outside $25$--$120\,^\circ$C is announced as an extrapolation.  Each
-choice is printed once per pair in the run.  The printed KOH cubic contradicts the
-paper's own isotherms and is not carried.
-
-\paragraph{The sign finding.}  For NaCl, KCl, KBr, NaBr, BaCl$_2$ and NaOH the
-measured $q$ \emph{rises} with temperature where eq.~\eqref{eq:meissner-qT} makes it
-fall (NaCl: $2.22$, $2.69$, $2.70$ at $25$, $60$, $100\,^\circ$C against the rule's
-$2.23$, $2.02$, $1.78$; at $25\,^\circ$C $\partial\ln\gamma_\pm/\partial T$ is
-$-0.0004$ to $-0.0020$\,K$^{-1}$ by the rule against $+0.0004$ to $+0.0016$ by the
-calorimetric Pitzer set).  The activity stays inside a $25$\,\% band because the
-effect is small, but an enthalpy $-RT^2\partial(\ldots)/\partial T$ derived from the
-rule would have the wrong sign.  Hence \textbf{the caloric door (enthalpy and
-entropy from the activity model) refuses \code{meissner} by name}.
-
-\paragraph{Mixtures, per ion.}  With $I_j=\tfrac12 m_jz_j^2$ and each cation--anion
-pair's $\Gamma_{0,ij}$ evaluated at the \emph{total} $I$ with the pair's own
-$q(T)$, the Kusik--Meissner split (handbook eq.~5.28) is
-\begin{equation}
-  \ln\gamma_i=z_i^2\ln10\sum_j V_{ij}\frac{I_j}{I}\log\Gamma_{0,ij},\qquad
-  V_{ij}=\frac{(z_i+z_j)^2}{2z_iz_j},
-  \label{eq:meissner-split}
-\end{equation}
-$j$ over the ions of opposite sign.  For one salt it returns
-$\ln\gamma_\pm=z_+z_-\ln\Gamma_0$ exactly (\code{dev\_meissner\_split},
-$\sim10^{-16}$).  Absent from the tables, a pair is ESTIMATED with $q=0$ and
-announced by name.
-
-\paragraph{Water activity.}  For one salt the osmotic coefficient is the
-Gibbs--Duhem integral, eq.~(6) of~\cite{Meissner1980} (the paper prints $\log$; the
-derivation gives $\ln$),
-\begin{equation}
-  \nu m\,\phi=\frac{2I}{z_+z_-}+2\int_0^I I'\,d\ln\Gamma_0 ,
-  \label{eq:meissner-gd}
-\end{equation}
-evaluated by parts and a Gauss--Legendre quadrature in $\sqrt I$; it is tested
-against a finite difference of the model (\code{dev\_meissner\_gibbsDuhem},
-$\sim10^{-12}$).  In a mixture the water activity is the \emph{separate}
-correlation of handbook eq.~(5.31), $\sum m\,\phi=\sum_{ij}W_{ij}\Phi_{ij}(I)$,
-$W_{ij}=(I_iI_j/I^2)(z_i+z_j)^2/(z_iz_j)$, residue omitted; it is not the
-Gibbs--Duhem partner of eq.~\eqref{eq:meissner-split}, and the run says so.
-
-\paragraph{Validity.}  Each salt's $q$ was checked up to the maximum-$I$ class
-printed with it ($3$--$4$, $4.5$--$6$, $9$ or $15$\,mol/kg); the run announces a pair
-whose class is exceeded.  Meissner \& Tester report $18$\,\% average deviation when
-one point at $I=2$ locates the curve and it is extrapolated to $9$ over $59$ salts;
-$q$ itself is known to about $\pm0.1$--$0.3$.  Against the NBS tables at $25\,^\circ$C
-the case \code{meissner\_q\_curves} measures NaCl $2.1$\,\% and CaCl$_2$ $9.2$\,\% in
-$\gamma_\pm$.  Parameters: $129$ records under
-\file{data/standards/parameters/Meissner/pairs} (Zemaitis et al.\ 1986, Appendix 4.3, from
-Kusik \& Meissner 1978; Meissner 1980 Table III; Cisternas \& Galleguillos 1989
-Tables 2--3), each citing its table and page.  The one-salt equations are Meissner's;
-the quadrature, the per-ion extension to a speciation state and the refusal are this
-project's.
+What remains: Pitzer HMW (\S\ref{ch:pitzer-hmw}), with Davies for dilute
+water speciation; eNRTL; and the dedicated formulations of single systems.
+A case that still declares \code{bromley} or \code{meissner} (as an
+\code{ionActivity} model, a speciation \code{activityModel}, an
+\code{ionic} word of a reactive package or a package
+\code{aqueousProperties} model), or \code{compareWith}, is refused with a
+sentence that names the model as retired and says what to declare instead;
+nothing is substituted for it.  The code, the parameter records and the
+cases that taught the two models are in the repository's history.
 
 % ---------------------------------------------------------------------
 \section{Molecular solutes in a Pitzer expansion: the Edwards
@@ -53919,16 +53616,7 @@ for H$_2$O ice Ih'', \emph{J.\ Phys.\ Chem.\ Ref.\ Data}, 35, 1021--1047
 electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
 313--320.
 
-\bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
-Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
-MgCl$_2$ and Na$_2$SO$_4$ at 40 and 60\,\textdegree C, the independent
-calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
-
 \bibitem{Meissner1980} Meissner, H. P., ``Prediction of activity coefficients of strong electrolytes in aqueous systems'', in \emph{Thermodynamics of Aqueous Systems with Industrial Applications}, ACS Symp.\ Ser.\ \textbf{133} (1980), ch.~25, p.~495ff.
-
-\bibitem{KusikMeissner1978} Kusik, C. L., \& Meissner, H. P., \emph{AIChE Symp.\ Ser.}\ \textbf{173} (74) (1978) 14 (the analytic curve and the revised mixing rule, as printed in~\cite{Meissner1980}).
-
-\bibitem{CisternasGalleguillos1989} Cisternas, L. A., \& Galleguillos, H. R., ``Effects of temperature on activity coefficients in aqueous electrolyte solutions'', \emph{AIChE J.}\ \textbf{35} (1989) 1215--1218.
 
 \bibitem{Edwards1978} Edwards, T. J., Maurer, G., Newman, J. and
 Prausnitz, J. M., ``Vapor-Liquid Equilibria in Multicomponent Aqueous
@@ -54599,6 +54287,11 @@ eqs.~1--3 and steps 1--7 (p.~4580).
 327--337 (1978). Temperature slopes of $\beta^{(0)}$, $\beta^{(1)}$,
 $\beta^{(2)}$ and $C^\phi$ from calorimetry near 25\,\textdegree C, Tables~I--III
 (\S\ref{par:pitzer-linear-slopes-1978}).
+
+\bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
+Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
+MgCl$_2$ and Na$_2$SO$_4$ at 40 and 60\,\textdegree C, the independent
+calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
 
 \bibitem{HolmesMesmer1983} Holmes, H. F., \& Mesmer, R. E.,
 ``Thermodynamic Properties of Aqueous Solutions of the Alkali Metal Chlorides

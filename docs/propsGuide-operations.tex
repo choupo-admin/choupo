@@ -320,7 +320,6 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 \code{activitySetReason} & Reason for the parameter set [-] \\
 \code{analyticalTotals} & Analytical totals \\
 \code{atmosphere} & Open-system gas partial pressures \\
-\code{compareWith} & Compare with an engineering family [-] \\
 \code{composition} & Composition form \\
 \code{diagMeanIonic} & Cation/anion pairs to publish a mean ionic activity coefficient for \\
 \code{diagSpecies} & Species to pin as diagnostics \\
@@ -343,7 +342,7 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 
 \begin{tutoriallink}
 \file{tutorials/props/electrolyte/borate01\_felmyWeare}
-\quad (and 18 more)
+\quad (and 17 more)
 \end{tutoriallink}
 
 \paragraph{\code{pitzerActivity}}\label{op:pitzerActivity}
@@ -430,7 +429,6 @@ Concentration scan of a water analysis, the RO/evaporator scaling audit: the dec
 \code{activitySetReason} & Reason for the parameter set [-] \\
 \code{analyticalTotals} & Water analysis \\
 \code{atmosphere} & Open-system gas pins \\
-\code{compareWith} & Compare with an engineering family [-] \\
 \code{diagSpecies} & Species to pin as diagnostics \\
 \code{equilibrate} & Allowed precipitation \\
 \code{feedFlow} & Feed flow [m3/s] \\
@@ -938,7 +936,7 @@ The Hansen distance Ra\textasciicircum{}2 = 4(dD - dD,t)\textasciicircum{}2 + (d
 \end{tutoriallink}
 
 \paragraph{\code{ionActivity}}\label{op:ionActivity}
-Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family (Bromley's single excess-Gibbs surface), as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality. Bromley records: a pair record wins over eq. (14) built from the ion values; a salt with neither is ESTIMATED with B = 0 and announced. For model bromley the run also reports the identity diagnostics dev\_bromley\_eq4, dev\_bromley\_eq5 and dev\_bromley\_gibbsDuhem.
+Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family, as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality.
 
 \begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
 \hline
@@ -954,8 +952,7 @@ Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-i
 
 
 \begin{tutoriallink}
-\file{tutorials/props/electrolyte/bromley\_gamma\_hamer\_wu}
-\quad (and 2 more)
+\file{tutorials/props/electrolyte/pitzer\_kcl\_temperature\_anchor}
 \end{tutoriallink}
 
 \paragraph{\code{lleTieLines}}\label{op:lleTieLines}

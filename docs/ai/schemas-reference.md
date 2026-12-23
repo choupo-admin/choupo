@@ -903,17 +903,17 @@ A hydrocyclone classifying a slurry on the case's size grid. Model declared: the
 
 ## `ionActivity`  (ionActivity operation)
 
-Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family (Bromley's single excess-Gibbs surface), as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality. Bromley records: a pair record wins over eq. (14) built from the ion values; a salt with neither is ESTIMATED with B = 0 and announced. For model bromley the run also reports the identity diagnostics dev_bromley_eq4, dev_bromley_eq5 and dev_bromley_gibbsDuhem.
+Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family, as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `cation` | ✓ | string | — | Species key of the cation, e.g. Na. Its charge comes from its own species record. |
 | `anion` | ✓ | string | — | Species key of the anion, e.g. Cl. |
 | `molality` |   | object | — | `{ from ...; to ...; n ...; }` — the molality range to sweep. Absent, a default scan is used. |
-| `temperature` |   | number | K | Defaults to 298.15 K. Bromley's B is a 25 C value: off 298.15 K the run announces that. |
+| `temperature` |   | number | K | Defaults to 298.15 K. |
 | `validation` |   | object | — | `{ dataset <file>; series <name>; }` -- a published dataset (a `series (...)` list or a `columns`/`data` table with m, gamma, phi) to com… |
 | `output` |   | object | — | `{ file <name>.csv; }` — where the per-row results are written, relative to the case directory. |
-| `model` | ✓ | string | — | Name of the per-ion activity model, e.g. bromley. |
+| `model` | ✓ | string | — | Name of the per-ion activity model, e.g. pitzerHMW. |
 
 ## `ionExchanger`  (ionExchanger operation)
 
@@ -1522,7 +1522,6 @@ Concentration scan of a water analysis, the RO/evaporator scaling audit: the dec
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
-| `compareWith` |   | string | - | Opt-in (C698 S5): prints, once per reported state, a table of mean ionic activity coefficients by pitzerHMW and by the named family, thei… |
 | `analyticalTotals` |   | object | — | `{ Ca 84 mg/L; ... }` — the feed water. `totals` is a synonym. |
 | `totals` |   | object | — |  |
 | `pH` |   | ? | — | A number to fix it, or `solve` to compute it per point. |
@@ -1622,7 +1621,6 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
-| `compareWith` |   | string | - | Opt-in (C698 S5): prints, once per reported state, a table of mean ionic activity coefficients by pitzerHMW and by the named family, thei… |
 | `analyticalTotals` |   | object | — | `{ Na 0.486 mol/kg; Cl 0.566 mol/kg; ... }` — the element/master totals the solution is made of. `totals` is accepted as a synonym. |
 | `totals` |   | object | — | Synonym of `analyticalTotals`. |
 | `composition` |   | object | — | Alternative to the totals block for a case that states the solution as a composition. |

@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2208,
+  "cases": 2204,
   "witnesses": 16,
-  "validationOp": 12,
-  "anchored": 53
+  "validationOp": 10,
+  "anchored": 52
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24665,39 +24665,6 @@
    ],
    "hasGolden": true
   },
-  "tutorials/props/electrolyte/bromley_gamma_hamer_wu": {
-   "application": "choupoProps",
-   "ops": [
-    "ionActivity"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "ideal"
-    ]
-   },
-   "roles": [
-    "validationOp"
-   ],
-   "hasGolden": true
-  },
-  "tutorials/props/electrolyte/bromley_kcl_temperature_anchor": {
-   "application": "choupoProps",
-   "ops": [
-    "ionActivity"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "ideal"
-    ]
-   },
-   "roles": [
-    "validationOp",
-    "anchored"
-   ],
-   "hasGolden": true
-  },
   "tutorials/props/electrolyte/citricAcid01_speciation": {
    "application": "choupoProps",
    "ops": [
@@ -25012,22 +24979,6 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/props/electrolyte/meissner_q_curves": {
-   "application": "choupoProps",
-   "ops": [
-    "ionActivity"
-   ],
-   "thermo": {
-    "formulation": "gammaPhi",
-    "activityModels": [
-     "ideal"
-    ]
-   },
-   "roles": [
-    "validationOp"
-   ],
-   "hasGolden": true
-  },
   "tutorials/props/electrolyte/neutralWater01_pH_against_temperature": {
    "application": "choupoProps",
    "ops": [
@@ -25175,6 +25126,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/pitzer_kcl_temperature_anchor": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T": {
    "application": "choupoProps",
    "ops": [
@@ -25260,14 +25227,6 @@
      "ideal"
     ]
    },
-   "roles": [],
-   "hasGolden": true
-  },
-  "tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side": {
-   "application": "choupoProps",
-   "ops": [
-    "speciate"
-   ],
    "roles": [],
    "hasGolden": true
   },
@@ -33356,26 +33315,6 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley": {
-   "application": "choupoSolve",
-   "unitTypes": [
-    "pump",
-    "spiralWoundModule"
-   ],
-   "unitModels": [
-    "SchockMiquel",
-    "package"
-   ],
-   "thermo": {
-    "formulation": "electrolyteGammaPhi",
-    "activityModels": [
-     "bromley"
-    ],
-    "aqueousChemistry": true
-   },
-   "roles": [],
-   "hasGolden": true
-  },
   "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37512,8 +37451,6 @@
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
     "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
     "tutorials/props/electrolyte/borate01_felmyWeare",
-    "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
-    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/citricAcid01_speciation",
     "tutorials/props/electrolyte/composition01_nacl",
     "tutorials/props/electrolyte/composition02_nacl_dilute",
@@ -37540,7 +37477,6 @@
     "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/mea01_austgen1989",
     "tutorials/props/electrolyte/mea03_zhang2011",
-    "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/neutralWater01_pH_against_temperature",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
@@ -37552,13 +37488,13 @@
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu",
     "tutorials/props/electrolyte/pitzer_gamma_kim_frederick",
     "tutorials/props/electrolyte/pitzer_hmw_hot_agreement",
+    "tutorials/props/electrolyte/pitzer_kcl_temperature_anchor",
     "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot",
     "tutorials/props/electrolyte/pitzer_seawater_verify",
     "tutorials/props/electrolyte/pitzer_tseries_mixing_identity",
     "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence",
-    "tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side",
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
     "tutorials/props/electrolyte/precipitation_ro_brackish",
     "tutorials/props/electrolyte/rainwater_air",
@@ -38123,7 +38059,6 @@
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
     "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
-    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
     "tutorials/steady/optimisation/designSpec01_triple_equal_areas",
     "tutorials/steady/optimisation/optim01_column_reflux",
@@ -39242,7 +39177,6 @@
     "tutorials/steady/membranes/membrane21_two_stage_nf_array",
     "tutorials/steady/membranes/membrane22_two_stage_nf_array_dspmde",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
-    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/libr04_single_effect_chiller",
@@ -39333,7 +39267,6 @@
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
     "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
-    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
     "tutorials/steady/optimisation/optim04_membrane_recovery_scaling",
     "tutorials/steady/optimisation/optim08_bayesian_membrane",
@@ -40535,9 +40468,6 @@
    ],
    "Wilson": [
     "tutorials/steady/flash/flash03_wilson_ethanol_water"
-   ],
-   "bromley": [
-    "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley"
    ],
    "cosmoSAC": [
     "tutorials/props/molecular/cosmoSAC01_water_ethanol",
@@ -41935,17 +41865,15 @@
     "tutorials/props/curation/curate11_nrtl_acetone_ethanol",
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
-    "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
-    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/electrolyteFit01_nacl",
     "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso",
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
-    "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu",
     "tutorials/props/electrolyte/pitzer_gamma_kim_frederick",
+    "tutorials/props/electrolyte/pitzer_kcl_temperature_anchor",
     "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot",
@@ -43521,9 +43449,7 @@
     "tutorials/props/hydraulics/moody02_correlation_sweeps"
    ],
    "ionActivity": [
-    "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
-    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
-    "tutorials/props/electrolyte/meissner_q_curves"
+    "tutorials/props/electrolyte/pitzer_kcl_temperature_anchor"
    ],
    "isothermEval": [
     "tutorials/props/adsorption/isotherm01_eval_13x_co2"
@@ -44919,7 +44845,6 @@
     "tutorials/props/electrolyte/pitzer_seawater_verify",
     "tutorials/props/electrolyte/pitzer_tseries_mixing_identity",
     "tutorials/props/electrolyte/pitzer_tseries_nacl_equivalence",
-    "tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side",
     "tutorials/props/electrolyte/precipitation_ro_brackish",
     "tutorials/props/electrolyte/rainwater_air",
     "tutorials/props/electrolyte/scaling_ro_brackish",

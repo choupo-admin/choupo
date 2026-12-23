@@ -720,8 +720,9 @@ EVIDENCE_LEGACY_DATASETS = {
         "grid,provenance,subject",
     "tutorials/props/electrolyte/bromley_gamma_hamer_wu/constant/experiments/hamer_wu_1972.dat":
         "grid,provenance,subject",
-    #  C698 S3 (2026-12-14): a byte-identical copy of the two above, read by the
-    #  `validation {}` op of meissner_q_curves; it lacks what they lack.
+    #  C698 S3 (2026-12-14): a byte-identical copy of the two above; it lacks
+    #  what they lack.  Its case was deleted on 2026-12-23 with its model; the
+    #  measured file stays until it is given a home.
     "tutorials/props/electrolyte/meissner_q_curves/constant/experiments/hamer_wu_1972.dat":
         "grid,provenance,subject",
     "tutorials/props/electrolyte/pitzer_lphi_silvester1978/constant/experiments/silvester1978_eq9_phiL.dat":

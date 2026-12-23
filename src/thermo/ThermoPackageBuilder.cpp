@@ -16,6 +16,7 @@
 #include "thermo/activityCoefficient/ElectrolyteActivity.H"
 #include "thermo/electrolyte/PitzerSingleSalt.H"
 #include "thermo/electrolyte/PatekLiBr.H"   // the dedicated kernel's salt (C776 S3)
+#include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/equationOfState/CubicMixingRule.H"
@@ -246,6 +247,17 @@ struct AqueousActivityDeclaration
     std::string reason;             // low-T L1a: why the set (required for a Pitzer set)
 };
 
+//  A retired model (bromley, meissner) is refused HERE, the one reader of the
+//  aqueous declaration, by name, never replaced by another (owner's
+//  decision, 2026-12-23).
+void refuseRetiredIonic(const AqueousActivityDeclaration& d)
+{
+    const std::string retired = electrolyte::retiredActivityModelRefusal(d.ionic);
+    if (!retired.empty())
+        throw std::runtime_error("thermophysicalPropertySystem:"
+            " equilibrium.aqueous.activityModel: " + retired);
+}
+
 AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
 {
     AqueousActivityDeclaration d;
@@ -255,6 +267,7 @@ AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
     if (std::holds_alternative<std::string>(ev))
     {
         d.ionic = std::get<std::string>(ev);
+        refuseRetiredIonic(d);
         return d;
     }
     auto am = aq->subDict("activityModel");
@@ -274,6 +287,7 @@ AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
     if (am->found("molecular")) d.molecular = am->lookupWord("molecular");
     if (am->found("set"))       d.set       = am->lookupWord("set");
     if (am->found("reason"))    d.reason    = am->lookupWord("reason");
+    refuseRetiredIonic(d);
     return d;
 }
 
@@ -1168,27 +1182,24 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
                 " part of the liquid on another model.  Remove it, or drop the"
                 " set and use a tree activity model.");
     }
-    if (actSet.empty() && actModel != "davies" && actModel != "pitzerHMW"
-        && actModel != "bromley")
+    if (actSet.empty() && actModel != "davies" && actModel != "pitzerHMW")
         throw std::runtime_error("thermophysicalPropertySystem: the REACTIVE"
-            " electrolyteGammaPhi slice serves ionic davies, ionic"
-            " pitzerHMW or ionic bromley (the speciation kernel's registered engines); '"
+            " electrolyteGammaPhi slice serves ionic davies or ionic"
+            " pitzerHMW (the speciation kernel's registered engines); '"
             + actModel + "' declared.");
     //  The COMPOSITE routes were ratified ON DAVIES (mixed-solvent v1's
     //  multiplicative a_w decomposition and the second liquid's equality
     //  both carry Davies-validated postures) -- running pitzerHMW under
     //  either would be a physics claim nobody checked.  Refused by name,
     //  never silently narrowed.
-    if ((actModel == "pitzerHMW" || actModel == "bromley")
-        && !molecularModel.empty())
+    if (actModel == "pitzerHMW" && !molecularModel.empty())
         throw std::runtime_error("thermophysicalPropertySystem: the composite"
             " mixed-solvent route (`activityModel { ionic ...; molecular"
             " ...; }`) is ratified on ionic davies; pitzerHMW under the"
             " molecular backbone is its own slice (unvalidated) -- declare"
             " `ionic davies;` IN PLACE OF the pitzerHMW word (one ionic key,"
             " `model` or `ionic`, never both), or drop the backbone.");
-    if ((actModel == "pitzerHMW" || actModel == "bromley")
-        && eq->found("organic"))
+    if (actModel == "pitzerHMW" && eq->found("organic"))
         throw std::runtime_error("thermophysicalPropertySystem: the reactive"
             " second liquid (`equilibrium { organic {...} }`) is ratified on"
             " ionic davies; pitzerHMW under the organic split is its own"

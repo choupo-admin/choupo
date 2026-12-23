@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-description   "A small ion-basis reverse-osmosis stage (six seawater ions on Pitzer-HMW, a pump and one spiral-wound bank): the witness that the engineering ionic model (bromley) runs the same flowsheet; the twin case is membrane30_ro_ion_basis_bromley";
+description   "A small ion-basis reverse-osmosis stage: six seawater ions on Pitzer-HMW, a pump and one spiral-wound bank, the membrane's osmotic pressure from the package's water activity";
 verbosity     3;
 tier          showcase;
 

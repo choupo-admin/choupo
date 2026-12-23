@@ -33,7 +33,7 @@ License
 #include "core/Dimensions.H"
 #include "thermo/electrolyte/ScalingIndices.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
-#include "thermo/electrolyte/SideBySide.H"
+#include "thermo/electrolyte/AqueousActivity.H"
 #include "CasePackage.H"
 
 #include "thermo/RecordResolver.H"
@@ -167,6 +167,9 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
     // column is never a dead artefact.  Absence-tolerant: no diagSpecies => no
     // columns (byte-identical to a pre-feature scan).
     std::vector<std::string> gammaCols;
+    if (dict->found("compareWith"))
+        throw std::runtime_error("scalingScan: `compareWith " + dict->lookupWord("compareWith") + ";` -- the Pitzer/Bromley side-by-side table was retired with the bromley model (2026-12-23); remove the keyword.  "
+                + electrolyte::retiredActivityModelRefusal("bromley"));
     if (dict->found("diagSpecies"))
     {
         // `pitzerHMW` is the per-ION Pitzer-Harvie-Moller-Weare engine.  The bare
@@ -176,10 +179,10 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
         // diagnostics.  Accept both: the old name still reaches a per-ion engine
         // wherever it is still legal.
         if (activityModel != "pitzerHMW" && activityModel != "pitzer"
-            && activityModel != "davies" && activityModel != "bromley" && activityModel != "meissner")
+            && activityModel != "davies")
             throw std::runtime_error("scalingScan: `diagSpecies` (per-ion gamma "
                 "columns) is only meaningful for a per-ION activity model "
-                "(activityModel pitzer | davies | bromley | meissner); the active model is '"
+                "(activityModel pitzer | davies); the active model is '"
                 + activityModel + "'");
         gammaCols = dict->lookupWordList("diagSpecies");
     }
@@ -237,9 +240,6 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
         electrolyte::SpeciationInput inRaw = feed;
         for (auto& [name, tot] : inRaw.totals) tot = tot / (1.0 - r);
         const auto raw = solver.solve(inRaw, k == 0 ? verbosity : std::min(verbosity, 1));
-        if (k == 0 && dict->found("compareWith"))   // C698 S5: the feed point
-            electrolyte::reportSideBySide(solver, raw, inRaw.T, verbosity,
-                                          dict->lookupWord("compareWith"));
 
         // EQUILIBRATED speciation (precipitation to SI = 0) -- only when
         // asked, through the ONE door (S3b; coupled route, narration off:

@@ -2220,87 +2220,6 @@ The pH scale is the HMW one (free H+ activity, single-ion convention); the seawa
 \end{tutgolden}
 
 \clearpage
-\tutentry{bromley\_gamma\_hamer\_wu}{tutorials/props/electrolyte/bromley\_gamma\_hamer\_wu}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gamma\_nacl}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gamma\_kcl}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gamma\_licl}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gamma\_cacl2}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{gamma\_nacl\_pitzer}\\[-1pt]{\tiny ionActivity}};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Bromley (1973) gamma\_pm/phi vs Hamer \& Wu 1972 and Goldberg \& Nuttall 1978 -- NaCl KCl LiCl CaCl2, seawater NaCl vs Pitzer}
-\begin{tutnarrative}
-Bromley's 1973 equations (eq. 4, 5, 14 of AIChE J. 19, 313) against the NBS critically-evaluated gamma\_pm tables -- Hamer \& Wu, J. Phys. Chem. Ref. Data 1 (1972) 1047 -- and Goldberg \& Nuttall (1978) for CaCl2, at 25 C. The pair parameters B are Bromley's own Table 1 (data/standards/parameters/ Bromley); nothing is refit. Every ionActivity op also prints its three identity checks (eq. 4 and eq. 5 against the closed forms, and the Gibbs-Duhem consistency of the surface); they are gated at 1e-8.
-
-HONESTY NOTE: Bromley's B is one number per salt, fitted by its author to data of this vintage; LiCl here is an INDEPENDENT test of the equation, not a fit-consistency row as in the Pitzer case. Validity I <= 6 mol/kg.
-
-\end{tutnarrative}
-\begin{tutgolden}
-\goldrow{diag}{gamma\_nacl}{aw\_1m}{0.966820119233}
-\goldrow{diag}{gamma\_nacl}{dev\_bromley\_eq4}{1.11022302463e-16}
-\goldrow{diag}{gamma\_nacl}{dev\_bromley\_eq5}{1.83186799063e-15}
-\goldrow{diag}{gamma\_nacl}{dev\_bromley\_gibbsDuhem}{1.54154466969e-12}
-\goldrow{diag}{gamma\_nacl}{gamma\_AAD\_pct}{0.566180370771}
-\goldrow{diag}{gamma\_nacl}{gamma\_nMeas}{8}
-\goldrow{diag}{gamma\_nacl}{gamma\_pm\_1m}{0.656160979126}
-\goldrow{diag}{gamma\_nacl}{gamma\_pm\_3m}{0.720451801652}
-\goldrow{diag}{gamma\_nacl}{phi\_1m}{0.93652012877}
-\goldrow{diag}{gamma\_nacl}{phi\_AAD\_pct}{0.414447503035}
-\goldrow{diag}{gamma\_nacl}{phi\_nMeas}{8}
-\goldrow{diag}{gamma\_kcl}{aw\_1m}{0.96819181533}
-\goldrow{diag}{gamma\_kcl}{dev\_bromley\_eq4}{1.11022302463e-16}
-\goldrow{diag}{gamma\_kcl}{dev\_bromley\_eq5}{1.83186799063e-15}
-\goldmore{38}
-\end{tutgolden}
-
-\clearpage
-\tutentry{bromley\_kcl\_temperature\_anchor}{tutorials/props/electrolyte/bromley\_kcl\_temperature\_anchor}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{kcl40\_m1}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{kcl40\_m2}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{kcl40\_m4}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{kcl60\_m1}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{kcl60\_m2}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{kcl60\_m4}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{kcl80\_m1}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{kcl80\_m2}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{kcl80\_m4}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{mgso4\_25\_m0p1}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{mgso4\_25\_m0p2}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{mgso4\_25\_m0p5}\\[-1pt]{\tiny ionActivity}};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Bromley (1973) gamma\_pm/phi vs Hamer \& Wu 1972 and Goldberg \& Nuttall 1978 -- NaCl KCl LiCl CaCl2, seawater NaCl vs Pitzer}
-\begin{tutnarrative}
-Bromley's B(T) rule (eq. 33 of AIChE J. 19, 313: log Gamma at I = 10 scaled by 1 - 0.005 (t - 25), Meissner-Kusik-Tester 1972; B solved from eq. 4 at that T with the Debye-Hueckel slope of the solvent) tested on three things.
-
-1. THE ANCHOR. KCl gamma\_pm at 40, 60 and 80 C, 1, 2 and 4 mol/kg, against Snipes, Manly \& Ensor, J. Chem. Eng. Data 20 (1975) 287, Table V p. 290 (constant/experiments/snipes1975\_kcl\_$\ast$K.dat). Bromley's B is a 25 C fit and the T rule comes from vapour pressures: neither saw these numbers, which come from heats of dilution. Each (T, m) is one op, so the gamma\_AAD\_pct of that op IS the error of that point; the nine rows are `anchor` rows with a 6 \% band. 2. NaCl at 0, 50 and 100 C, Bromley against the tree's Pitzer-HMW NaCl pair (Silvester \& Pitzer 1977 temperature function): two ops per T, same molality grid; the pinned gamma\_pm\_1m and gamma\_pm\_3m of the pair give the difference (plain rows, a model-to-model comparison, not an anchor). 3. MgSO4 at 25 C, the bivalent sulfate through Bromley's eq. (34) (Table 4, parameters/Bromley/sulfates), against Snipes Table V 25 C column (its ref. 12, Pitzer): 0.1-2 mol/kg, band 12 \%.
-
-HONEST LIMIT: B(T) is a correlation of ACTIVITY data; the sign of the implied heat of dilution disagrees with calorimetry (Theory Guide).
-
-\end{tutnarrative}
-\begin{tutgolden}
-\goldrow{diag}{kcl40\_m1}{aw\_1m}{0.968230072382}
-\goldrow{diag}{kcl40\_m1}{dev\_bromley\_eq4}{1.94289029309e-16}
-\goldrow{diag}{kcl40\_m1}{dev\_bromley\_eq5}{1.83186799063e-15}
-\goldrow{diag}{kcl40\_m1}{dev\_bromley\_gibbsDuhem}{2.28261853863e-12}
-\goldrow{diag}{kcl40\_m1}{gamma\_AAD\_pct}{1.51347794461}
-\goldrow{diag}{kcl40\_m1}{gamma\_AAD\_pct}{0}
-\goldrow{diag}{kcl40\_m1}{gamma\_nMeas}{1}
-\goldrow{diag}{kcl40\_m1}{gamma\_pm\_1m}{0.596828323656}
-\goldrow{diag}{kcl40\_m1}{gamma\_pm\_3m}{0.566503659643}
-\goldrow{diag}{kcl40\_m1}{phi\_1m}{0.896073879155}
-\goldrow{diag}{kcl40\_m2}{aw\_1m}{0.968230072382}
-\goldrow{diag}{kcl40\_m2}{dev\_bromley\_eq4}{1.94289029309e-16}
-\goldrow{diag}{kcl40\_m2}{dev\_bromley\_eq5}{1.83186799063e-15}
-\goldrow{diag}{kcl40\_m2}{dev\_bromley\_gibbsDuhem}{2.28261853863e-12}
-\goldmore{154}
-\end{tutgolden}
-
-\clearpage
 \tutentry{citricAcid01\_speciation}{tutorials/props/electrolyte/citricAcid01\_speciation}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3287,45 +3206,6 @@ jou40 CO2 partial pressure over 30 wt \% MEA at 40 C against Jou, Mather \& Otto
 \end{tutgolden}
 
 \clearpage
-\tutentry{meissner\_q\_curves}{tutorials/props/electrolyte/meissner\_q\_curves}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gamma\_nacl\_25}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gamma\_cacl2\_25}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gamma\_kcl\_80}\\[-1pt]{\tiny ionActivity}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gamma\_nacl\_100}\\[-1pt]{\tiny ionActivity}};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Meissner reduced-activity-coefficient method: gamma\_pm of NaCl, CaCl2 (25 C), KCl (80 C), NaCl (100 C, cubic q(T)); identity checks}
-\begin{tutnarrative}
-Meissner's reduced-activity-coefficient (q) method -- Kusik \& Meissner 1978 curve, Meissner 1980 eq. (4)-(6) -- through the `meissner` per-ion activity model (data/standards/parameters/Meissner), in four small runs:
-
-gamma\_nacl\_25 NaCl, 25 C, against the NBS tables (Hamer \& Wu 1972); gamma\_cacl2\_25 CaCl2, 25 C, against Goldberg \& Nuttall 1978; gamma\_kcl\_80 KCl, 80 C, 0.1-4 mol/kg: by Meissner's eq. (5) rule (KCl's cubic ends at 40 C), g(+-) at 4 mol/kg = 0.55571, the handbook's printed value; gamma\_nacl\_100 NaCl, 100 C: the Cisternas \& Galleguillos (1989) cubic q(T) is inside its window and is preferred (the run announces each choice) -- the eq. (5) rule has the OPPOSITE slope.
-
-Every ionActivity op prints the four identity checks: eq. (5.28) per-ion split against z+ z- ln Gamma0 (1e-12), Gibbs-Duhem of the single-salt osmotic coefficient by finite difference, the KCl value above, and Meissner's Table III q at 100 C (HCl 5.33, MgCl2 2.61, Al2(SO4)3 0.35).
-
-HONESTY NOTE: Meissner's q is a correlation known to about +-0.1..0.3 in q; a few per cent in gamma(+-) at 25 C is its claim, not a defect. Its eq. (5) has the wrong sign of d q/dT for NaCl, KCl, KBr, NaBr, BaCl2 and NaOH (Cisternas \& Galleguillos 1989): the model prices gamma and a\_w only, and its enthalpy and entropy door is REFUSED by name. Water activity here is the single-salt Gibbs-Duhem integral (eq. 6); in a mixture it is the separate eq. (5.31) correlation and the run says so.
-
-\end{tutnarrative}
-\begin{tutgolden}
-\goldrow{diag}{gamma\_nacl\_25}{aw\_1m}{0.966534465623}
-\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_gibbsDuhem}{7.84261544595e-13}
-\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_kcl80\_4m}{8.01116615157e-07}
-\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_q100\_tableIII}{0.005275}
-\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_split}{2.22044604925e-16}
-\goldrow{diag}{gamma\_nacl\_25}{gamma\_AAD\_pct}{2.09843276968}
-\goldrow{diag}{gamma\_nacl\_25}{gamma\_nMeas}{8}
-\goldrow{diag}{gamma\_nacl\_25}{gamma\_pm\_1m}{0.656560991022}
-\goldrow{diag}{gamma\_nacl\_25}{gamma\_pm\_3m}{0.724241267191}
-\goldrow{diag}{gamma\_nacl\_25}{phi\_1m}{0.944721641102}
-\goldrow{diag}{gamma\_nacl\_25}{phi\_AAD\_pct}{1.63942671128}
-\goldrow{diag}{gamma\_nacl\_25}{phi\_nMeas}{8}
-\goldrow{diag}{gamma\_cacl2\_25}{aw\_1m}{0.94058916238}
-\goldrow{diag}{gamma\_cacl2\_25}{dev\_meissner\_gibbsDuhem}{7.84261544595e-13}
-\goldmore{26}
-\end{tutgolden}
-
-\clearpage
 \tutentry{neutralWater01\_pH\_against\_temperature}{tutorials/props/electrolyte/neutralWater01\_pH\_against\_temperature}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3682,6 +3562,47 @@ to numerical noise. BEFORE the fix the HMW held its virials at 25 C and this cas
 \end{tutgolden}
 
 \clearpage
+\tutentry{pitzer\_kcl\_temperature\_anchor}{tutorials/props/electrolyte/pitzer\_kcl\_temperature\_anchor}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{kcl40\_m1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{kcl40\_m2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{kcl40\_m4}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{kcl60\_m1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{kcl60\_m2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{kcl60\_m4}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{kcl80\_m1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{kcl80\_m2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{kcl80\_m4}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{mgso4\_25\_m0p1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{mgso4\_25\_m0p2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{mgso4\_25\_m0p5}\\[-1pt]{\tiny ionActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pitzer-HMW KCl gamma\_pm at 40, 60 and 80 C against Snipes, Manly and Ensor 1975 (from measured heats of dilution); MgSO4 at 25 C against the same table}
+\begin{tutnarrative}
+The tree's Pitzer-HMW K-Cl pair away from 25 C, against numbers its temperature slopes never saw. The pair's 25 C values are Appelo (2015); its dbeta0/dT, dbeta1/dT and dCphi/dT are a CALORIMETRIC fit to Parker's apparent relative molal enthalpies at 25 C (see the record). 1. THE ANCHOR. KCl gamma\_pm at 40, 60 and 80 C, 1, 2 and 4 mol/kg, against Snipes, Manly \& Ensor, J. Chem. Eng. Data 20 (1975) 287, Table V p. 290 (constant/experiments/snipes1975\_kcl\_$\ast$K.dat), which the authors computed from their OWN measured heats of dilution. Each (T, m) is one op, so the gamma\_AAD\_pct of that op IS the error of that point, pinned as a plain row. Measured on conversion (2026-12-23): 0.3 to 1.0 \% at 40 C, 1.4 to 4.0 \% at 60 C, 2.7 to 8.9 \% at 80 C, the error growing with molality and temperature: the linear slopes, fitted to 25 C enthalpies, do not carry the pair to 80 C at 4 mol/kg. 2. MgSO4 at 25 C, the 2-2 pair (beta2) of the tree, against Snipes Table V 25 C column, 0.1-2 mol/kg. That column is the table's ref. 12, Pitzer: these rows are a CONSISTENCY check of the tree's pair against a Pitzer-derived table, plain rows, not an anchor. HONEST LIMIT: linear temperature slopes; the K-Cl record caps the enthalpy side at saturation (4.8 mol/kg).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{kcl40\_m1}{aw\_1m}{0.967931368895}
+\goldrow{diag}{kcl40\_m1}{gamma\_AAD\_pct}{0.27658936941}
+\goldrow{diag}{kcl40\_m1}{gamma\_nMeas}{1}
+\goldrow{diag}{kcl40\_m1}{gamma\_pm\_1m}{0.607676131579}
+\goldrow{diag}{kcl40\_m1}{gamma\_pm\_3m}{0.584565296413}
+\goldrow{diag}{kcl40\_m1}{phi\_1m}{0.90463763867}
+\goldrow{diag}{kcl40\_m2}{aw\_1m}{0.967931368895}
+\goldrow{diag}{kcl40\_m2}{gamma\_AAD\_pct}{0.622052369518}
+\goldrow{diag}{kcl40\_m2}{gamma\_nMeas}{1}
+\goldrow{diag}{kcl40\_m2}{gamma\_pm\_1m}{0.607676131579}
+\goldrow{diag}{kcl40\_m2}{gamma\_pm\_3m}{0.584565296413}
+\goldrow{diag}{kcl40\_m2}{phi\_1m}{0.90463763867}
+\goldrow{diag}{kcl40\_m4}{aw\_1m}{0.967931368895}
+\goldrow{diag}{kcl40\_m4}{gamma\_AAD\_pct}{0.989605536883}
+\goldmore{70}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pitzer\_koh\_holmes\_mesmer\_T}{tutorials/props/electrolyte/pitzer\_koh\_holmes\_mesmer\_T}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3942,48 +3863,6 @@ The standards record is a hybrid (25 C values from Appelo 2015, temperature devi
 \goldrow{diag}{h\_27315\_m6}{gamma\_Na}{3.42787199435}
 \goldrow{diag}{k\_29815}{aw\_1m}{0.966826401114}
 \goldmore{51}
-\end{tutgolden}
-
-\clearpage
-\tutentry{pitzer\_vs\_bromley\_side\_by\_side}{tutorials/props/electrolyte/pitzer\_vs\_bromley\_side\_by\_side}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{cacl2\_25C}\\[-1pt]{\tiny speciate}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{cacl2\_60C}\\[-1pt]{\tiny speciate}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{nacl\_60C}\\[-1pt]{\tiny speciate}};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{Pitzer-HMW and Bromley side by side on one speciated state: CaCl2 and NaCl at 25 and 60 C (the table and the temperature sentence)}
-\begin{tutnarrative}
-A state priced by Pitzer-HMW is printed beside the engineering family (Bromley 1973) on the SAME speciated state: per major pair the gamma(+-) of each, the difference, and the water activity of each. Pitzer stays the reference; the table is a reading, it changes no number of the run.
-
-THREE STATES (one speciate operation each; read the run log): cacl2\_25C CaCl2 1.0 m at 25 C. Both families inside their own temperature reach: the table, no temperature sentence. cacl2\_60C the same solution at 60 C. The Ca-Cl Pitzer record carries calorimetric slopes fitted for 5-45 C (Silvester \& Pitzer 1978, dilute only): at 60 C they are extrapolated, and the run says Bromley is the only one of the two with a stated temperature rule (eq. 33, 0-100 C). nacl\_60C NaCl 1.0 m at 60 C. The Na-Cl record carries the full Silvester \& Pitzer 1977 functions (0-300 C): no sentence.
-
-The 25 \% warning (a pair above 1 \% of I where the families differ by more than 25 \%) is printed when it applies and is silent here: both families fit these chlorides, which is itself the reading.
-
-OPT-IN (`compareWith bromley;` on the operation): reading the Bromley records is a consumption the case must pin. Nothing is printed when a major pair has no Bromley value.
-
-\end{tutnarrative}
-\tutreadme{A state priced by Pitzer-HMW is printed beside Bromley (1973) on the same speciated state (C698 S5): per pair above 1 \% of the ionic strength the gamma(+-) of each family, the difference in per cent, and the water activity of each. Pitzer stays the reference; the table is a reading and moves no number of the run.}
-\tutreadme{Rules (one home, src/thermo/electrolyte/SideBySide.cpp; speciate and scalingScan print that table):}
-\tutreadme{$\ast$ a WARNING when a pair above 1 \% of I differs by more than 25 \%; $\ast$ opt-in: the operation says compareWith bromley; (the case then pins the Bromley records it reads); a case that did not ask never reads them; $\ast$ nothing is printed when the model is not pitzerHMW, or when a major pair has no Bromley value (a case sealed without the Bromley records prints nothing); $\ast$ a pair marked $\ast$ has its Bromley B from eq. (14), not a fitted salt.}
-\tutreadme{Run: runCase tutorials/props/electrolyte/pitzer\_vs\_bromley\_side\_by\_side.}
-\begin{tutgolden}
-\goldrow{diag}{cacl2\_25C}{I}{2.99999936412}
-\goldrow{diag}{cacl2\_25C}{SI\_portlandite}{-9.77789881508}
-\goldrow{diag}{cacl2\_25C}{T\_K}{298.15}
-\goldrow{diag}{cacl2\_25C}{aw}{0.944920654795}
-\goldrow{diag}{cacl2\_25C}{chargeImposed}{0}
-\goldrow{diag}{cacl2\_25C}{chargeResidual}{-2.74082554082e-07}
-\goldrow{diag}{cacl2\_25C}{gamma\_Ca}{0.120589858119}
-\goldrow{diag}{cacl2\_25C}{gamma\_Cl}{1.0134786957}
-\goldrow{diag}{cacl2\_25C}{m\_Ca}{0.999999346683}
-\goldrow{diag}{cacl2\_25C}{m\_Cl}{2}
-\goldrow{diag}{cacl2\_25C}{pH}{7}
-\goldrow{diag}{cacl2\_60C}{I}{3.00000215116}
-\goldrow{diag}{cacl2\_60C}{SI\_portlandite}{-9.8853126765}
-\goldrow{diag}{cacl2\_60C}{T\_K}{333.15}
-\goldmore{34}
 \end{tutgolden}
 
 \clearpage

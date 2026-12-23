@@ -244,7 +244,7 @@ void PropertyOperation::registerBuiltins()
     reg("phaseSplitScan", []{ return std::make_unique<PhaseSplitScan>(); });
     reg("psychrometricChart", []{ return std::make_unique<PsychrometricChart>(); });
     reg("pitzerActivity", []{ return std::make_unique<PitzerActivity>(); });
-    //  Any per-ion aqueous activity model (davies, pitzerHMW, bromley, ...)
+    //  Any per-ion aqueous activity model (davies, pitzerHMW, ...)
     //  as gamma(+-), phi, a_w curves through the speciation kernel's interface.
     reg("ionActivity", []{ return std::make_unique<AqueousIonActivity>(); });
     //  The ice witness: the freezing-point curve solved THROUGH SolidPhase,

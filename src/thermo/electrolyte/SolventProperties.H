@@ -111,7 +111,7 @@ inline double vWater(double T)
 //  dT = T - 273.15 K, tau = 10 K, that makes the factor and its slope continuous with
 //  the quintic at 273.15 K (the raw jumps are 9.8e-4 in f and 5.3e-5 /K in df/dT,
 //  0.1 % and 3.9 %).  Above 273.15 K the quintic is untouched.
-//  Every electrolyte kernel (Davies, Pitzer, Bromley, Meissner, eNRTL, Edwards) reads
+//  Every electrolyte kernel (Davies, Pitzer, eNRTL, Edwards) reads
 //  this one factor, so this is the one home of the announcement.
 namespace aphiWater
 {
