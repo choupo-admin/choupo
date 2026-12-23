@@ -484,7 +484,7 @@ export function LookAround(): JSX.Element {
       {panels.map((p) => (
         <g key={p.title}>
           <Label x={p.cx} y={30} t={p.title} weight={700} size={16} />
-          <circle cx={p.cx} cy={cy} r={L + 14} fill="none" stroke={DIM} strokeWidth={1} strokeDasharray="3 4" opacity={0.6} />
+          <circle cx={p.cx} cy={cy} r={L + 4} fill="none" stroke={DIM} strokeWidth={1} strokeDasharray="3 4" opacity={0.6} />
           {([[1, 0], [-1, 0]] as V2[]).map(([dx, dy], i) => (
             <Arrow key={`e${i}`} x1={p.cx + dx * 8} y1={cy} x2={p.cx + dx * L} y2={cy + dy * L} c={colOf(p.ew)} w={4} head={12} />))}
           {([[0, 1], [0, -1]] as V2[]).map(([dx, dy], i) => (
@@ -492,8 +492,8 @@ export function LookAround(): JSX.Element {
           <Dot x={p.cx} y={cy} c={INK} r={6} />
           <Label x={p.cx + L + 10} y={cy + 5} t={p.ew} c={colOf(p.ew)} anchor="start" size={12} weight={600} />
           <Label x={p.cx - L - 10} y={cy + 5} t={p.ew} c={colOf(p.ew)} anchor="end" size={12} weight={600} />
-          <Label x={p.cx + 8} y={cy - L - 8} t="up" c={GREEN} anchor="start" size={12} weight={600} />
-          <Label x={p.cx + 8} y={cy + L + 18} t="up" c={GREEN} anchor="start" size={12} weight={600} />
+          <Label x={p.cx + 14} y={cy - L - 8} t="up" c={GREEN} anchor="start" size={12} weight={600} />
+          <Label x={p.cx + 14} y={cy + L + 18} t="up" c={GREEN} anchor="start" size={12} weight={600} />
           <Label x={p.cx} y={cy + L + 48} t={p.verdict} size={13} />
         </g>))}
       <Label x={280} y={254} t="the final check: look at the real ground" c={ORANGE} weight={700} />

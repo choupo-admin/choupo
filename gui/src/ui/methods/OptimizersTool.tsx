@@ -200,7 +200,7 @@ function Cites({ ids }: { ids: readonly string[] }): JSX.Element {
   return (
     <Box data-opt-cites="" px="sm" py={6} style={{ border: BORDER, borderRadius: 4 }}>
       <Text size="xs" c="dimmed" fw={700}>In the engine</Text>
-      <OriginMark of="engine" note="each line was read in this tree; the lesson test reads every one back" />
+      <OriginMark of="engine" note="lines of the engine's source, by file and line" />
       {ids.map((id) => {
         const c = CITATIONS.find((x) => x.id === id);
         return c ? (
@@ -213,13 +213,13 @@ function Cites({ ids }: { ids: readonly string[] }): JSX.Element {
   );
 }
 
-function Stepper({ n, i, setI, label }: { n: number; i: number; setI: (v: number) => void; label: string }): JSX.Element {
+function Stepper({ n, i, setI, label, first = 0 }: { n: number; i: number; setI: (v: number) => void; label: string; first?: number }): JSX.Element {
   return (
     <Group gap="xs" data-opt-stepper="">
       <Button size="compact-xs" variant="light" disabled={i <= 0} onClick={() => setI(i - 1)}>previous</Button>
       <Button size="compact-xs" variant="light" disabled={i >= n - 1} onClick={() => setI(i + 1)}>next</Button>
       <Button size="compact-xs" variant="subtle" onClick={() => setI(n - 1)}>last</Button>
-      <Text size="xs">{label} <b>{i}</b> of {n - 1}</Text>
+      <Text size="xs">{label} <b>{i + first}</b> of {n - 1 + first}</Text>
     </Group>
   );
 }
@@ -313,7 +313,7 @@ function NelderMeadCard(): JSX.Element {
       </Text>
       <Text size="sm" data-opt-nm-final="">
         The run ends after <b>{res.steps.length - 1}</b> iterations and <b>{res.steps[res.steps.length - 1]!.evaluations}</b> evaluations
-        with "{res.reason}" at s = <b>{fmt(res.best[0], 3)}</b>, r = <b>{fmt(res.best[1], 3)}</b>, cost + penalty {fmt(res.fBest, 4)}
+        with "{res.reason}" at s = <b>{fmt(res.best[0], 3)}</b>, r = <b>{fmt(res.best[1], 3)}</b>, cost + penalty {fmt(res.fBest, 4)}{" "}
         (the limit is violated by {fmt(Math.max(0, limit(land, res.best[0], res.best[1])), 5)}; the penalty weight is {NM_PENALTY}, an assumed value).
         {land === "stepped" ? " On the staircase the simplex can lie on a flat step, where the values agree and the stop test fires." : ""}
       </Text>
@@ -388,7 +388,7 @@ function SqpCard(): JSX.Element {
         Ends after <b>{res.steps.length - 1}</b> iterations and <b>{res.evaluations}</b> evaluations: {res.reason}, at s = <b>{fmt(res.x[0], 4)}</b>,
         r = <b>{fmt(res.x[1], 4)}</b>, f = <b>{fmt(res.f, 4)}</b>, multiplier <b>{fmt(end.lambda, 2)}</b>.
         {land === "stepped"
-          ? " The slope in s is zero on the plateau, so s never moved: KKT is satisfied for the function the method measured, and 14 stages is cheaper (see card 1)."
+          ? " The slope in s is zero on the plateau, so s never moved: KKT is satisfied for the function the method measured, and 14 stages is cheaper (see the landscape of the first section)."
           : ""}
       </Text>
       {land === "smooth" && (
@@ -397,7 +397,7 @@ function SqpCard(): JSX.Element {
           <Text size="xs">purity limit p_spec = <b>{spec.toFixed(3)}</b></Text>
           <Slider min={0.95} max={0.985} step={0.005} value={spec} onChange={setSpec} aria-label="purity limit" />
           <Text size="sm" mt={4}>
-            At this limit SQP finds f* = <b>{fmt(shadow.a.f, 4)}</b> (exact {fmt(shadow.exactF, 4)}) with multiplier <b>{fmt(shadow.a.lambda, 2)}</b>
+            At this limit SQP finds f* = <b>{fmt(shadow.a.f, 4)}</b> (exact {fmt(shadow.exactF, 4)}) with multiplier <b>{fmt(shadow.a.lambda, 2)}</b>{" "}
             (closed form {fmt(shadow.closed.lambda, 2)}).
             Moving the limit by 0.001 each way and repeating the run gives df*/dp = <b>{fmt(shadow.central, 2)}</b> by SQP and <b>{fmt(shadow.exact, 2)}</b> by the exact
             search: tightening the purity by 0.001 costs about <b>{fmt(shadow.a.lambda * 0.001, 3)}</b>.
@@ -472,7 +472,7 @@ function MadsCard(): JSX.Element {
         <Text size="xs">random seed <b>{seed}</b></Text>
         <Slider w={160} min={1} max={20} step={1} value={seed} onChange={(v) => { setSeed(v); setI(0); }} aria-label="random seed of the poll directions" />
       </Group>
-      <Stepper n={res.steps.length} i={i} setI={setI} label="iteration" />
+      <Stepper n={res.steps.length} i={i} setI={setI} label="iteration" first={1} />
       <Text size="sm" data-opt-mads-iter="">
         Iteration {st.it}: mesh level l = {st.level} (poll size {st.pollSize.toFixed(4)}, mesh size {st.meshSize.toExponential(2)}); poll centre
         s = {fmt(st.centre[0], 3)}, r = {fmt(st.centre[1], 3)} ({st.centreFeasible ? "feasible" : "infeasible"}); outcome <b>{st.outcome}</b>
@@ -537,7 +537,7 @@ function RunCard(): JSX.Element {
   const central = (rows[3]![1] - rows[1]![1]) / (rows[3]![0] - rows[1]![0]);
   return (
     <Box data-opt-card="run" px="sm" py={8} style={{ border: BORDER, borderRadius: 4 }}>
-      <OriginMark of="engine" run={OPTIM06_RUN} note="recorded native run of optim06_integer_stages, 2026-11-24; the chapter's test re-reads the run's outputs" />
+      <OriginMark of="engine" run={OPTIM06_RUN} note="recorded native run of optim06_integer_stages, 2026-11-24" />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-opt-run-table="">
           <Table.Thead><Table.Tr><Table.Th>stages</Table.Th><Table.Th>verdict</Table.Th><Table.Th>V_strip (kmol/s)</Table.Th><Table.Th>R</Table.Th><Table.Th>multiplier of x_D_LK &gt;= 0.98</Table.Th><Table.Th>reading</Table.Th></Table.Tr></Table.Thead>
@@ -555,7 +555,7 @@ function RunCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="xs" c="dimmed">
-        The best row (14 stages) is the case's golden: V_strip 0.03479, R 2.8994, x_D_LK 0.979999; 7 values tried, 3 converged and feasible.
+        The best row (14 stages) is the stored result of the case: V_strip 0.03479, R 2.8994, x_D_LK 0.979999; 7 values tried, 3 converged and feasible.
       </Text>
       <Box px="sm" py={6} style={{ border: BORDER, borderRadius: 4 }} data-opt-shadow-check="">
         <Text size="xs" fw={700} c="dimmed">The multiplier checked against the engine</Text>

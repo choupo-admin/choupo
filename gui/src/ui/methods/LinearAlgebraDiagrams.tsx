@@ -100,12 +100,12 @@ export function MapDiagram(): JSX.Element {
     <Diagram id="map" w={560} h={250} caption="Newton's J dx = -F in the middle; each section of the chapter treats one aspect of it.">
       <Box_ x={200} y={100} w={160} h={48} text={"Newton step in Choupo\nJ dx = -F"} fill="#fff3e0" stroke={ORANGE} />
       {[
-        [10, 10, "1  Newton step\ntangent lines", 200, 100],
-        [200, 10, "2  LU\nelimination, reuse", 280, 100],
-        [390, 10, "3  pivoting\nrounding error", 330, 100],
-        [10, 190, "4  conditioning\ncondition number", 220, 148],
-        [200, 190, "5  structure\nblock bands", 280, 148],
-        [390, 190, "6-8  definiteness\nconjugate gradient", 340, 148],
+        [10, 10, "Newton step\ntangent lines", 200, 100],
+        [200, 10, "LU\nelimination, reuse", 280, 100],
+        [390, 10, "pivoting\nrounding error", 330, 100],
+        [10, 190, "conditioning\ncondition number", 220, 148],
+        [200, 190, "structure\nblock bands", 280, 148],
+        [390, 190, "definiteness\nconjugate gradient", 340, 148],
       ].map(([x, y, t, tx, ty], i) => (
         <g key={i}>
           <Box_ x={x as number} y={y as number} w={160} h={44} text={t as string} />
@@ -118,16 +118,20 @@ export function MapDiagram(): JSX.Element {
 export function RulerDiagram(): JSX.Element {
   const pts: string[] = [];
   for (let x = 20; x <= 260; x += 8) pts.push(`${x},${150 - 90 * Math.sin((x - 20) / 90) + 30}`);
+  // the guess and the tangent there, from the same curve: y = 180 - 90 sin((x - 20) / 90)
+  const gx = 92, gy = 180 - 90 * Math.sin((gx - 20) / 90), slope = -Math.cos((gx - 20) / 90);
+  const at = (x: number): number => gy + slope * (x - gx);
+  const zero = gx + (150 - gy) / slope;
   return (
     <Diagram id="ruler" w={300} h={190} caption="The tangent of a curve at the current guess: its zero lies close to the curve's own zero.">
       <line x1={10} y1={150} x2={290} y2={150} stroke={INK} />
       <polyline points={pts.join(" ")} fill="none" stroke={BLUE} strokeWidth={2} />
-      <circle cx={92} cy={pts.length ? 150 - 90 * Math.sin(72 / 90) + 30 : 0} r={4} fill={ORANGE} />
-      <line x1={40} y1={30} x2={190} y2={150} stroke={RED} strokeDasharray="5 3" strokeWidth={1.6} />
-      <circle cx={190} cy={150} r={4} fill={GREEN} />
-      <text x={100} y={60} fill={RED}>tangent</text>
-      <text x={176} y={170} fill={GREEN}>next guess</text>
-      <text x={60} y={118} fill={ORANGE}>guess</text>
+      <circle cx={gx} cy={gy} r={4} fill={ORANGE} />
+      <line x1={24} y1={at(24)} x2={190} y2={at(190)} stroke={RED} strokeDasharray="5 3" strokeWidth={1.6} />
+      <circle cx={zero} cy={150} r={4} fill={GREEN} />
+      <text x={196} y={at(190) + 4} fill={RED}>tangent</text>
+      <text x={zero + 8} y={166} fill={GREEN}>next guess</text>
+      <text x={gx + 8} y={gy + 14} fill={ORANGE}>guess</text>
     </Diagram>);
 }
 
@@ -158,8 +162,8 @@ export function CostBlocksDiagram(): JSX.Element {
     <Diagram id="costBlocks" w={560} h={190} caption="Work as area: factoring grows like n cubed over three (orange), each reuse like n squared (green). Double n: eight times the first, four times the second.">
       {ns.map((n) => {
         const a = (n ** 3) / 3 / 6, b = n * n / 6; // scaled to pixels
-        const sa = Math.sqrt(a) * 4, sb = Math.sqrt(b) * 4;
-        const x0 = x; x += sa + 24;
+        const sa = Math.sqrt(a) * 20, sb = Math.sqrt(b) * 20;
+        const x0 = x; x += Math.max(sa, sb, 46) + 34;
         return (<g key={n}>
           <rect x={x0} y={150 - sa} width={sa} height={sa} fill={ORANGE} opacity={0.55} stroke={ORANGE} />
           <rect x={x0} y={150 - sb} width={sb} height={sb} fill={GREEN} stroke={GREEN} />
@@ -173,7 +177,7 @@ export function CostBlocksDiagram(): JSX.Element {
 export function DigitsDiagram(): JSX.Element {
   const big = "10000000", small = "00000001";
   return (
-    <Diagram id="digits" w={560} h={170} caption="Six significant digits. In ten million and one the final 1 lies beyond the sixth digit and is lost, and with it the information the solution needs.">
+    <Diagram id="digits" w={560} h={185} caption="Six significant digits. In ten million and one the final 1 lies beyond the sixth digit and is lost, and with it the information the solution needs.">
       <text x={20} y={22} fontWeight={700}>10000000 + 1 on a six-digit calculator</text>
       {big.split("").map((d, i) => (
         <g key={i}>
@@ -181,7 +185,7 @@ export function DigitsDiagram(): JSX.Element {
           <text x={45 + i * 34} y={60} textAnchor="middle">{d}</text>
           <text x={45 + i * 34} y={95} textAnchor="middle" fill={i === 7 ? RED : INK}>{small[i]}</text>
         </g>))}
-      <text x={30} y={118} fill={RED}>the 1 sits in the 8th place; the window holds six</text>
+      <text x={30} y={172} fill={RED}>the 1 sits in the 8th place; the window holds six</text>
       <Arrow x1={45 + 7 * 34} y1={100} x2={45 + 7 * 34} y2={145} c={RED} />
       <text x={290} y={150} fill={RED}>gone</text>
     </Diagram>);
@@ -227,7 +231,7 @@ export function BandDiagram(): JSX.Element {
       })}
     </g>);
   return (
-    <Diagram id="band" w={440} h={200} caption="Every unknown against every unknown (left) against each tray talking only to its neighbours (right): 144 entries against 72 here, and the gap widens with every added tray.">
+    <Diagram id="band" w={440} h={200} caption="Every unknown against every unknown (left) against each tray talking only to its neighbours (right): 144 entries against 90 here, and the gap widens with every added tray.">
       {grid(10, false, "dense: n squared entries")}
       {grid(230, true, "block-tridiagonal")}
     </Diagram>);
@@ -300,9 +304,9 @@ export function ZigzagDiagram(): JSX.Element {
         {cg.map((p, i) => <circle key={i} cx={cx + S * p[0]!} cy={cy - S * p[1]!} r={4} fill={GREEN} />)}
         <text x={cx + S * 4 + 6} y={cy - S * 1 - 6}>start</text>
       </g>
-      <text x={330} y={60} fill={RED}>steepest descent: {sd.length - 1}+ steps</text>
-      <text x={330} y={80} fill={GREEN}>conjugate gradient: {cg.length - 1} steps</text>
-      <text x={330} y={110}>3 x 3 bowl: {conjugateGradient(BOWL3, [1, 2, 3], [0, 0, 0], 10, 1e-10).path.length - 1} steps</text>
+      <text x={370} y={60} fill={RED}>steepest descent: {sd.length - 1}+ steps</text>
+      <text x={370} y={80} fill={GREEN}>conjugate gradient: {cg.length - 1} steps</text>
+      <text x={370} y={110}>3 x 3 bowl: {conjugateGradient(BOWL3, [1, 2, 3], [0, 0, 0], 10, 1e-10).path.length - 1} steps</text>
     </Diagram>);
 }
 
@@ -339,20 +343,20 @@ export function PolarForm({ A, cx, cy, R = 52, k = 14, angle }: {
 }
 
 export function PositiveMeansDiagram(): JSX.Element {
-  const cases: [string, Mat, string][] = [
-    ["A = [[1, 2], [2, 1]]", A_ALL_POSITIVE, "every entry positive, yet x'Ax dips below zero: NOT positive definite"],
-    ["A = [[2, -1], [-1, 2]]", A_NEGATIVE_ENTRIES, "negative entries, yet x'Ax is positive in every direction: positive definite"]];
+  const cases: [string, Mat, string[]][] = [
+    ["A = [[1, 2], [2, 1]]", A_ALL_POSITIVE, ["every entry positive, yet x'Ax", "dips below zero:", "NOT positive definite"]],
+    ["A = [[2, -1], [-1, 2]]", A_NEGATIVE_ENTRIES, ["negative entries, yet x'Ax is", "positive in every direction:", "positive definite"]]];
   return (
-    <Diagram id="positiveMeans" w={520} h={250}
+    <Diagram id="positiveMeans" w={520} h={290}
       caption="'Positive' is about the number x'Ax (the rise for a step in direction x), never about the entries of A. Dashed ring: zero. Green outside it: positive. Red inside it: negative.">
       {cases.map(([name, A, note], k) => (
         <g key={name}>
           <text x={130 + k * 260} y={16} textAnchor="middle" fontWeight={700}>{name}</text>
-          <PolarForm A={A} cx={130 + k * 260} cy={100} />
-          <text x={130 + k * 260} y={190} textAnchor="middle">
+          <PolarForm A={A} cx={130 + k * 260} cy={122} />
+          <text x={130 + k * 260} y={234} textAnchor="middle">
             {"x = (1, -1): x'Ax = " + rise(A, [1, -1])}</text>
-          <text x={130 + k * 260} y={208} textAnchor="middle" fontSize={10}>{note.slice(0, 44)}</text>
-          <text x={130 + k * 260} y={222} textAnchor="middle" fontSize={10}>{note.slice(44)}</text>
+          {note.map((t, i) => (
+            <text key={i} x={130 + k * 260} y={252 + 14 * i} textAnchor="middle" fontSize={10}>{t}</text>))}
         </g>))}
     </Diagram>);
 }
@@ -403,7 +407,7 @@ export function VocabularyDiagram(): JSX.Element {
     ["positive definite", [[2, 0.5], [0.5, 1]]], ["semi-definite", [[1, 1], [1, 1]]], ["indefinite", [[1, 2], [2, 1]]]];
   return (
     <Diagram id="vocabulary" w={520} h={210}
-      caption="x'Ax is a quadratic form. Walk round every direction: positive all the way round (definite), zero along one direction (semi-definite), or the sign changes with the direction (indefinite).">
+      caption="x'Ax is a quadratic form. Walk round every direction: positive all the way round (definite), zero along one direction, drawn grey (semi-definite), or the sign changes with the direction (indefinite).">
       {cases.map(([name, A], k) => {
         const cx = 90 + k * 170, cy = 90, r = 56;
         return (
@@ -412,7 +416,8 @@ export function VocabularyDiagram(): JSX.Element {
             {Array.from({ length: 72 }, (_, i) => {
               const a0 = (i / 72) * 2 * Math.PI, a1 = ((i + 1.15) / 72) * 2 * Math.PI;
               const f = formSign(A, (a0 + a1) / 2);
-              const col = f > 1e-9 ? GREEN : f < -1e-9 ? RED : "#888";
+              // a segment spans 5 degrees, so a direction of exact zero is drawn by its nearest segments
+              const col = Math.abs(f) < 0.01 ? "#888" : f > 0 ? GREEN : RED;
               return <line key={i} x1={cx + r * Math.cos(a0)} y1={cy - r * Math.sin(a0)}
                 x2={cx + r * Math.cos(a1)} y2={cy - r * Math.sin(a1)} stroke={col} strokeWidth={7} />;
             })}

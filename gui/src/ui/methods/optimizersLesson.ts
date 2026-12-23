@@ -124,7 +124,7 @@ export const CITATIONS: readonly Citation[] = [
     says: "Powell's damped BFGS keeps the Hessian positive definite" },
   //  ---- C587: MADS in blocks, its search step, column design by relaxation (read 2026-12-08) ----
   { id: "blockKeys", file: "src/outerDriver/OptimizationDriver.cpp", line: 435, contains: 'op->found("evaluationBlock")',
-    says: "the pool is active when options declares evaluationBlock or threads; with neither, today's run, bit for bit" },
+    says: "the pool is active when options declares evaluationBlock or threads; with neither, the poll runs one point at a time" },
   { id: "poolLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1304, contains: "[evaluation pool] mads: ",
     says: "the back end and the thread counts go to stderr, never to the results" },
   { id: "poolAnnounce", file: "src/outerDriver/OptimizationDriver.cpp", line: 1310, contains: "in the pool, block ",
@@ -426,13 +426,13 @@ export const OPT_STEPS: readonly LessonStep[] = [
     title: "Termination of Nelder-Mead at a non-stationary point",
     body: "McKinnon (1998) gives a family of smooth, strictly convex functions of two variables on which Nelder-Mead, "
       + "with the standard coefficients and a specified initial simplex, contracts indefinitely toward (0, 0), where "
-      + "the slope in y is not zero.  The engine's rules applied to the function end on the simplex-size test and "
+      + "the slope in y is not zero.  The engine's rules applied to the function end on the test of the function values and "
       + "report convergence.  A small simplex shows that the simplex became small, not that the point is stationary; "
       + "a restart from the answer is the check.",
     formula: String.raw`f(x,y) = \begin{cases} \theta\varphi\,|x|^{\tau} + y + y^{2} & x \le 0\\ \theta\,x^{\tau} + y + y^{2} & x \ge 0 \end{cases}`,
     where: [
       { sym: "f", means: "McKinnon's function, here with tau = 2, theta = 6 and phi = 60" },
-      { sym: "x", means: "the first variable, the one the function is not smooth in" },
+      { sym: "x", means: "the first variable, the one whose second derivative of f jumps at x = 0" },
       { sym: "y", means: "the second variable: at x = 0 the function is y + y squared, which is lowest, minus one quarter, at y = minus one half" },
       { sym: "\\theta", means: "the coefficient of the right branch, 6" },
       { sym: "\\varphi", means: "the ratio of the two branches' coefficients, 60" },
@@ -448,7 +448,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       + "differences, builds a quadratic model of the cost (the Hessian of the Lagrangian, learnt by damped BFGS) and "
       + "a straight-line model of the limit, and solves that quadratic program for a step; the quadratic program is "
       + "the inner problem of the active-set QP chapter.  A merit function and a backtracking line search decide how "
-      + "far to go.  At the answer the limit is active and carries a Lagrange multiplier, and the optimum satisfies the {@kkt-conditions|KKT conditions} that step 27 states and the run's certificate checks.  The multiplier is the "
+      + "far to go.  At the answer the limit is active and carries a Lagrange multiplier, and the optimum satisfies the {@kkt-conditions|KKT conditions} that the group on optimality conditions states and the run's certificate checks.  The multiplier is the "
       + "rate at which the optimal cost rises as the limit is tightened, so that relaxing the limit by one unit gains "
       + "that much: a shadow price.  On the stepped landscape a finite-difference slope across a plateau is zero, the "
       + "quadratic program sees no reason to move the stage count, and the method reports a converged answer at the "
@@ -459,7 +459,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       { step: "At the optimum the gradient of the cost is balanced by the gradient of the active limit; the balance "
           + "factor is the multiplier (Nocedal and Wright, chapters 12 and 18).",
         eq: String.raw`\nabla f + \lambda\,\nabla g = 0,\qquad \lambda \ge 0` },
-      { step: "The optimal cost equals the Lagrangian f + \\lambda g at the optimum.  The Lagrangian is stationary in "
+      { step: "The optimal cost equals the Lagrangian \\(f + \\lambda g\\) at the optimum.  The Lagrangian is stationary in "
           + "the variables there, so only its explicit dependence on the limit remains, and g contains p_spec with "
           + "unit coefficient (the envelope argument).",
         eq: String.raw`f^{*}(p_\mathrm{spec}) = \big(f + \lambda\,g\big)\big|_{x^{*}}\quad\Rightarrow\quad \frac{\mathrm{d}f^{*}}{\mathrm{d}\,p_\mathrm{spec}} = \lambda\,\frac{\partial g}{\partial p_\mathrm{spec}} = \lambda` },
@@ -533,7 +533,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       + "thirteen and fourteen converge, and the cost falls as stages are added.  The multiplier of the purity "
       + "limit at 14 stages is the shadow price: tightening the purity by 0.001 costs about 0.001 times the "
       + "multiplier of boil-up, which the second table checks against the engine by moving the limit.",
-    note: "The best row, 14 stages, is the case's golden: V_strip 0.03479 kmol/s at R 2.8994, x_D_LK 0.979999.  "
+    note: "The best row, 14 stages, is the stored result of the case: V_strip 0.03479 kmol/s at R 2.8994, x_D_LK 0.979999.  "
       + "Fourteen is also the largest stage count in the case's box, so the enumeration reports that more stages are "
       + "cheaper and stops where the box does; widening the box is a decision for the case's author.",
   },
@@ -544,7 +544,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       + "returns the answer and the shadow prices, and whose own certificate states whether they are to be believed.  "
       + "An integer is enumerated, with the remaining variables optimised inside each value.  A function with tables, "
       + "kinks, regime switches or noise belongs to MADS, at the price of many evaluations and a local answer.  "
-      + "Nelder-Mead suits a first look at a small unconstrained problem, with the failure of the previous section.  "
+      + "Nelder-Mead suits a first look at a small unconstrained problem, with the failure of McKinnon's function in mind.  "
       + "The no free lunch theorem of Wolpert and Macready (1997) states that, averaged over all objective functions "
       + "on a finite search space, every function equally likely, every search algorithm performs the same, random "
       + "search included.  A real problem is not drawn from all possible functions: it is smooth or not, "
@@ -592,7 +592,7 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
       { step: "A list of m points is cut into blocks of b; the poll stops after the block that holds the first improvement, so the number of blocks is at most the quotient rounded up.",
         eq: String.raw`K \le \lceil m/b \rceil` },
     ],
-    note: "Theory Guide sec:mads-block, with the self-check that block 1 equals the one-point poll and that block 4 gives the same history on one and on four threads.",
+    note: "Theory Guide, 'Evaluating the poll in blocks', with the self-check that block 1 equals the one-point poll and that block 4 gives the same history on one and on four threads.",
   },
   {
     n: 15,
@@ -623,7 +623,7 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
       { step: "The slope of the model vanishes at its minimiser, which exists as a minimum only where the curvature is positive.",
         eq: String.raw`m'(u^{*}) = g + h\,u^{*} = 0` },
     ],
-    note: "Theory Guide sec:mads-search; the engine's models are in several variables (least squares when enough points, minimum Frobenius norm when fewer) and of each limit as well.",
+    note: "Theory Guide, 'The search step'; the engine's models are in several variables (least squares when enough points, minimum Frobenius norm when fewer) and of each limit as well.",
   },
   {
     n: 16,
@@ -648,7 +648,7 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
       { step: "The Theory Guide's example, an eight-stage column with shares 0.408, 0.592 and 0 on stages 1 to 3, reproduces its printed count.",
         eq: String.raw`0.408 \cdot 8 + 0.592 \cdot 7 = 7.408` },
     ],
-    note: "Kraemer, Kossack and Marquardt (2009), superstructure (a), p. 6752; Theory Guide sec:column-relaxation.  The relaxed value bounds the integer optimum only if the relaxed problem was solved to its global optimum, which nothing in the run proves.",
+    note: "Kraemer, Kossack and Marquardt (2009), superstructure (a), p. 6752; Theory Guide, 'The relaxed column design problem'.  The relaxed value bounds the integer optimum only if the relaxed problem was solved to its global optimum, which nothing in the run proves.",
   },
   {
     n: 17,
@@ -659,8 +659,8 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
       + "The loose step begins at 11 active stages, passes through fractional counts while the interior-point iterations cut the objective, and ends with all the reflux on stage 1: 14 stages, shares integral to 8e-8.  "
       + "The neighbourhood tries 13, 14 and 15 stages; 15 is inadmissible, because no reflux candidate lies above stage 1.  The best column is the 14-stage one, and its fingerprint equals its table row's bit for bit.  "
       + "optim13 is the book problem of Biegler, Grossmann and Westerberg (Table 17.4): the feed tray of an eight-stage column, six candidates.  The relaxed shares come out integral on one stage and the neighbouring feed stages are worse.  "
-      + "Both runs are comparisons, not checks: the book's pressures and vapour pressures differ from the case's, and the golden pins what the run prints, unchanged and not right.  The engine runs below are executed in the page.",
-    note: "Theory Guide sec:column-relaxation-witnesses; the headers of optim13 and optim15.",
+      + "Both runs are comparisons, not checks: the book's pressures and vapour pressures differ from the case's, and the stored results of the case hold what the run prints, which is not a proof that it is right.  The engine runs below are executed in the page.",
+    note: "Theory Guide, 'The witnesses as tutorials'; the headers of optim13 and optim15.",
   },
   {
     n: 18,
@@ -670,7 +670,7 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
       + `The best has ${M1.nStages} active stages, feeds ${M1.feedsFromBottom.join(" and ")} from the bottom and R = ${M1.R.toFixed(4)}: an objective of ${f3(M1.objectivePaperForm)} in the paper's form (${f3(M1.objectiveEngine)} as the engine counts, the reboiler included).  The paper's design has ${MT1_PAPER.stages} stages and ${MT1_PAPER.objective}.  `
       + `The two problems are not identical: the case has one pressure where the paper has four.  The paper's design solved in the case's model needs R = ${M1.paperDesign.R.toFixed(4)} against the printed ${MT1_PAPER.reflux}, so the models nearly agree there; whether fewer than ${MT1_PAPER.stages} trays are feasible in the paper's own model is not determined.  `
       + "With the damped BFGS estimate of the curvature the same relaxed problem did not converge in 300 iterations.  The case keeps one secant estimate per response instead (options hessian rowSecant).  The run takes over ten minutes natively, so the page quotes it as recorded.",
-    note: "Theory Guide sec:column-relaxation-witnesses, the table of optim14; Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, Tables VIII, XV and XVI.",
+    note: "Theory Guide, 'The witnesses as tutorials', the table of optim14; Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, Tables VIII, XV and XVI.",
   },
   {
     n: 19,
@@ -1031,7 +1031,7 @@ export const TRICKS: readonly Trick[] = [
   { n: 4, group: "parallel", name: "The cache",
     plain: "A point simulated before is not simulated again; it is counted as a cache hit.",
     why: "A mesh is revisited whenever the poll size returns to a value it had.",
-    hides: "The simulations counted exclude the hits: the live run of optim12 reports 101 simulations and 22 cache hits.  A budget counted in simulations is a budget of new points.",
+    hides: "The simulations counted exclude the hits: the live run of optim12 reports 102 simulations and 22 cache hits.  A budget counted in simulations is a budget of new points.",
     log: "The poll and cached columns of the iteration table, and \"cache hits (not re-simulated): n\" in the end block.",
     cites: ["cacheHit", "cacheLine"] },
   { n: 5, group: "search", name: "The search is its own block",
@@ -1050,7 +1050,7 @@ export const TRICKS: readonly Trick[] = [
     plain: "The minimiser of the model is found by running MADS on the model, up to 2000 evaluations of the model and no simulation of the flowsheet.",
     why: "The model can be non-convex, with a limit model beside it, and the same derivative-free routine already handles integers and the progressive barrier.",
     hides: "The point found is the minimiser of the model, inside the box and the radius, not of the flowsheet.",
-    log: "Announced in no log line today; the line shows only the predicted cost (\"-> predicted f ...\").",
+    log: "Announced in no log line; the line shows only the predicted cost (\"-> predicted f ...\").",
     cites: ["subMads"] },
   { n: 8, group: "search", name: "The speculative stand-in",
     plain: "When the models give no point, the speculative point, one more step along the last success, is simulated instead.",
@@ -1061,7 +1061,7 @@ export const TRICKS: readonly Trick[] = [
   { n: 9, group: "search", name: "What stops the run",
     plain: "The run stops when the poll size falls below the tolerance, not when the model says the bottom is reached.",
     why: "It is the termination of MADS, and the search does not change it.",
-    hides: "A shorter run is a coarser one: at seed 3 the quadratic search used 87 simulations and ended 0.18 % above optim06's optimum, the worst answer of the twelve.",
+    hides: "A shorter run is a coarser one: at seed 3 the quadratic search used 88 simulations and ended 0.18 % above optim06's optimum, the worst answer of the twelve.",
     log: "\"status: converged (poll size below tolerance)\" in the end block.",
     cites: ["pollStop"] },
   { n: 10, group: "relaxation", name: "Loose, then tight",
@@ -1074,7 +1074,7 @@ export const TRICKS: readonly Trick[] = [
     plain: "The shares written into the column are scaled to sum exactly to 1, and the gradients carry that scaling.",
     why: "The column stops on a sum that is off by more than 1e-12.",
     hides: "The optimiser's coordinates are not the printed shares; a share is the coordinate divided by the sum.",
-    log: "Announced in no log line today.",
+    log: "Announced in no log line.",
     cites: ["relaxShares", "relaxCumulative"] },
   { n: 12, group: "relaxation", name: "What converged means for the interior point",
     plain: "A step is converged when its scaled KKT error E_0 is at most ipTol, and it stops after maxIter iterations whether converged or not.",
@@ -1104,7 +1104,7 @@ export const TRICKS: readonly Trick[] = [
     plain: "The bounds on r and D are the case's own, to keep the search finite, and the engine counts the reboiler as a stage: the objective r + stages is the paper's plus one.",
     why: "A search needs a box, and the engine's stage count includes the kettle.",
     hides: "A fence can decide the answer: on MT1 the reflux sits at its bound in the relaxed steps.  A comparison with a paper needs the same counting.",
-    log: "Announced in no log line today; the case headers state them.",
+    log: "Announced in no log line; the case headers state them.",
     cites: ["optim13", "optim14", "optim15"] },
 ];
 
@@ -1139,7 +1139,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       { sym: "x_{\\mathrm{lo}}", means: "the lower edge of the box of the continuous decisions" },
       { sym: "x_{\\mathrm{hi}}", means: "the upper edge of that box" },
     ],
-    note: "Theory Guide sec:minlp-what-is-certified.  The class is named mixed because of the two kinds of variable and nonlinear because of the column's equations; with linear equations it would be a mixed-integer linear program.",
+    note: "Theory Guide, 'Integer decisions: the problem class and what a run certifies'.  The class is named mixed because of the two kinds of variable and nonlinear because of the column's equations; with linear equations it would be a mixed-integer linear program.",
   },
   {
     n: 21,
@@ -1179,7 +1179,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       + `A corner can be trusted because it is an ordinary column: the Theory Guide records that an eight-stage superstructure at an integer vertex equals the ordinary seven-stage column to the printed digits.  `
       + `Two of the shipped relaxations end on such a corner, with integral shares: optim15 on ${T.golden.optim15.nStages} stages with the feed on stage ${T.golden.optim15.feedStage}, and optim13 on ${T.golden.optim13.nStages} stages with the feed on stage ${T.golden.optim13.feedStage}.  `
       + `optim14 ends fractional, at ${M1.relaxed.nActive} active stages, and the next sections follow what the engine does from there.`,
-    note: "Kraemer, Kossack and Marquardt (2009), superstructure (a); Theory Guide sec:column-relaxation, paragraph Measured, for the corner identity.  The relaxed runs of optim15 and optim13 are executed in the page in the section on the engine's runs.",
+    note: "Kraemer, Kossack and Marquardt (2009), superstructure (a); Theory Guide, 'The relaxed column design problem', paragraph 'Measured', for the corner identity.  The relaxed runs of optim15 and optim13 are executed in the page in the section on the engine's runs.",
   },
   {
     n: 23,
@@ -1199,7 +1199,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       + `optim17 shows both.  Its stage count from ${IS.stages.min} to ${IS.stages.max} and its feed stage from ${IS.feeds.min} to ${IS.feeds.max} make ${IS.combinations} combinations.  `
       + `The neighbourhood search tried ${IS.near.subproblems} of them from ${IS.near.starts} starts, with ${thousands(IS.near.simulations)} simulations; the exhaustive search tried all ${IS.all.subproblems}, with ${thousands(IS.all.simulations)}, of which ${IS.all.byStatus.solved} were solved, ${IS.all.byStatus.infeasible} ended infeasible and ${IS.all.unknown} gave no state.  `
       + `Both end on the same design: ${IS.all.best.stages} stages, the feed on stage ${IS.all.best.feed}, R = ${IS.all.best.R.toFixed(4)}.  The agreement was measured on this column and is not a property of the search.  `
-      + `On the one-integer problem both ends are in the goldens: one MADS run (optim07) ends on the same ${T.golden.optim07.nStages} stages as the enumeration (optim06), with a boil-up ${pct(EM.percentAbove, 3)} % above it.`,
+      + `On the one-integer problem both ends are in the stored results: one MADS run (optim07) ends on the same ${T.golden.optim07.nStages} stages as the enumeration (optim06), with a boil-up ${pct(EM.percentAbove, 3)} % above it.`,
     formula: String.raw`n_{\mathrm{product}} = v^{\,p},\qquad n_{\mathrm{neighbours}} = 3^{\,p} - 1`,
     where: [
       { sym: "n_{\\mathrm{product}}", means: "the number of inner optimisations of an exhaustive product" },
@@ -1207,7 +1207,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       { sym: "p", means: "the number of integer variables" },
       { sym: "n_{\\mathrm{neighbours}}", means: "the number of lattice points one unit away in at least one variable" },
     ],
-    note: "Theory Guide sec:integer-search, sec:minlp-what-is-certified, sec:column-relaxation-neighbourhood and sec:mads-int.  The simulation counts of the enumeration and of MADS on this problem are in the recorded comparison cited in the section on the selection of a method.",
+    note: "Theory Guide, 'Several integer decisions', 'Integer decisions: the problem class and what a run certifies', 'The neighbourhood of ordinary columns' and 'Bounds, integers, failures'.  The simulation counts of the enumeration and of MADS on this problem are in the recorded comparison cited in the section on the selection of a method.",
   },
   {
     n: 24,
@@ -1220,7 +1220,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       + `The best has ${M1.nStages} stages, the least count found to meet the purities, with its feeds on stages ${M1.feedsFromTop.join(" and ")} from the top, which are ${M1.feedsFromBottom.join(" and ")} from the bottom; the paper has ${MT1_PAPER.feedsFromBottom.join(" and ")}.  `
       + `Its objective, the reflux ratio plus the stage count, is ${f3(M1.objectiveEngine)} as the engine counts and ${f3(M1.objectivePaperForm)} in the paper's form, ${pct(M1.percentBelowPaper, 1)} % below the paper's ${MT1_PAPER.objective}.  `
       + `This is an answer to the case's problem and not a better answer to the paper's: the case has one pressure where the paper has four.  The paper's design of ${MT1_PAPER.stages} stages, solved in the case's model, needs R = ${M1.paperDesign.R.toFixed(4)} and costs ${f3(M1.paperDesign.objectiveEngine)} as the engine counts.  Whether fewer than ${MT1_PAPER.stages} trays are feasible in the paper's own model is not determined.  `
-      + `The distillate is no evidence either way: the two purities and the feeds fix it, ${f3(MS.byBalance.D)} kmol/h by the balance and ${f3(MS.goldenD)} in the golden row, so the whole search is over the stage count, the feed stages and the reflux ratio.`,
+      + `The distillate is no evidence either way: the two purities and the feeds fix it, ${f3(MS.byBalance.D)} kmol/h by the balance and ${f3(MS.goldenD)} in the case's stored result, so the whole search is over the stage count, the feed stages and the reflux ratio.`,
     formula: String.raw`D = F\,\frac{z - x_B}{x_D - x_B},\qquad n_{\mathrm{columns}} = \sum_{m=1}^{N_{\max} - 2} m^{2}`,
     where: [
       { sym: "D", means: "the distillate rate", unit: "kmol/h" },
@@ -1232,7 +1232,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       { sym: "N_{\\max}", means: "the number of stages of the superstructure" },
       { sym: "m", means: "the number of admissible positions of one feed, N - 2 for a column of N stages" },
     ],
-    note: "The golden rows are those of the earlier section on optim14, read through one function.  Viswanathan and Grossmann (1993), Tables XV and XVI, for the paper's column.  The assumption behind the skipped counts is stated in Theory Guide sec:column-relaxation-neighbourhood.",
+    note: "The stored results are those of the earlier section on optim14.  Viswanathan and Grossmann (1993), Tables XV and XVI, for the paper's column.  The assumption behind the skipped counts is stated in Theory Guide, 'The neighbourhood of ordinary columns'.",
   },
   {
     n: 25,
@@ -1250,7 +1250,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       + "The third is a feasible design with its balances closed and its replay identical to its table row, which every run of the engine checks, pass or fail.  "
       + `The relaxed value is a lower bound only when the relaxed problem was solved to its global optimum.  On MT1 the relaxed objective, ${f3(M1.relaxed.objective)}, lies below the ${f3(M1.objectiveEngine)} of the best column found, as a lower bound must.  `
       + "The run shows that the relaxed point is a local optimum and no more, so the gap between the two is printed and proves nothing; the engine prints that sentence itself.",
-    note: "Theory Guide sec:minlp-what-is-certified.  The {@kkt-conditions|KKT conditions} that each inner optimisation reports, and the {@lagrange-multiplier|Lagrange multiplier} it prints, hold for the continuous variables at one integer value; they say nothing across integer values.",
+    note: "Theory Guide, 'Integer decisions: the problem class and what a run certifies'.  The {@kkt-conditions|KKT conditions} that each inner optimisation reports, and the {@lagrange-multiplier|Lagrange multiplier} it prints, hold for the continuous variables at one integer value; they say nothing across integer values.",
   },
   {
     n: 26,
@@ -1397,7 +1397,7 @@ export const OPT_MINLP_QUIZ: readonly QuizQuestion[] = [
       `The two purities and the feeds fix the split, ${MS.byBalance.D.toFixed(2)} kmol/h; it says nothing about the stage count`,
     ],
     correct: 3,
-    feedback: `Benzene fed is ${MS.byBalance.lightFed.toFixed(0)} kmol/h of ${MS.byBalance.F.toFixed(0)}; with both purities at their limits D = ${f3(MS.byBalance.D)} kmol/h whatever the stage count (golden row ${f3(MS.goldenD)}, paper ${MT1_PAPER.distillate_kmol_h}).`,
+    feedback: `Benzene fed is ${MS.byBalance.lightFed.toFixed(0)} kmol/h of ${MS.byBalance.F.toFixed(0)}; with both purities at their limits D = ${f3(MS.byBalance.D)} kmol/h whatever the stage count (stored result ${f3(MS.goldenD)}, paper ${MT1_PAPER.distillate_kmol_h}).`,
     steps: [24],
     origins: ["engine", "page", "reference"],
   },

@@ -191,7 +191,7 @@ function WorkedTables(): JSX.Element {
   return (
     <Box data-qn-worked-example="" p="xs" style={CARD}>
       <Title order={5}>Example 3. The two rules on A = [[4, 1], [1, 3]] from x₀ = (1, 1)</Title>
-      <OriginMark of={["page", "reference"]} note="the page's arithmetic; the numbers are those printed in Theory Guide sec:sqp-dfp-bfgs, paragraph (e), reproduced there to 1e-12 by test/sqp_dfp_bfgs_check.cpp" />
+      <OriginMark of={["page", "reference"]} note="the page's arithmetic; the numbers are those printed in Theory Guide, 'Learning quasi-Newton', paragraph (e), reproduced there to 1e-12 by test/sqp_dfp_bfgs_check.cpp" />
       <Stack gap="xs">
         {rule("DFP", WORKED_DFP)}
         {rule("BFGS", WORKED_BFGS)}
@@ -268,7 +268,7 @@ function ExactAgainstInexact(): JSX.Element {
       </Text>
       <Box data-qn-engine-counts="" px="sm" py={6} style={CARD}>
         <Text size="sm" fw={700}>What the engine measured on the same function</Text>
-        <OriginMark of="reference" note={`recorded in ${ENGINE_ROSENBROCK.file}, as Theory Guide sec:sqp-dfp-bfgs paragraph (f) prints them; the engine's SQP with its backtracking search, no constraints`} />
+        <OriginMark of="reference" note={`recorded in ${ENGINE_ROSENBROCK.file}, as Theory Guide, 'Learning quasi-Newton', paragraph (f) prints them; the engine's SQP with its backtracking search, no constraints`} />
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3}>
           <Table.Thead><Table.Tr><Table.Th>update</Table.Th><Table.Th>forward differences: iterations</Table.Th><Table.Th>evaluations</Table.Th><Table.Th>central differences: iterations</Table.Th><Table.Th>evaluations</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -372,7 +372,7 @@ function EngineCard(): JSX.Element {
           <Table.Tbody>
             {L.rows.map((r) => (
               <Table.Tr key={r.iter} data-qn-engine-row={r.iter}>
-                <Table.Td>{r.iter}</Table.Td><Table.Td>{e(r.gradL, 3)}</Table.Td><Table.Td>{e(r.maxG, 2)}</Table.Td>
+                <Table.Td>{r.iter}</Table.Td><Table.Td>{e(r.gradL, 2)}</Table.Td><Table.Td>{e(r.maxG, 2)}</Table.Td>
                 <Table.Td>{r.alpha.toFixed(4)}</Table.Td><Table.Td>{r.theta.toFixed(4)}</Table.Td><Table.Td>{r.note}</Table.Td>
               </Table.Tr>
             ))}
