@@ -91,6 +91,14 @@ scalar PatekLiBr::Terms::sum(scalar x, scalar xShift, scalar y) const
     return s;
 }
 
+scalar PatekLiBr::Terms::sumOverX(scalar x, scalar xShift, scalar y) const
+{
+    scalar s = 0.0;
+    for (std::size_t i = 0; i < a.size(); ++i)
+        s += a[i] * std::pow(x, m[i] - 1.0) * std::pow(xShift - x, n[i]) * std::pow(y, t[i]);
+    return s;
+}
+
 scalar PatekLiBr::Series::sum(scalar u, scalar r) const
 {
     scalar s = 0.0;
@@ -100,7 +108,7 @@ scalar PatekLiBr::Series::sum(scalar u, scalar r) const
 }
 
 PatekLiBr PatekLiBr::fromRecord(const DictPtr& rec, const DictPtr& waterRec,
-                                const std::string& where)
+                                const std::string& where, const DictPtr& saltRec)
 {
     PatekLiBr o;
     o.citation_ = rec->lookupWordOrDefault("citation", "");
@@ -131,6 +139,15 @@ PatekLiBr PatekLiBr::fromRecord(const DictPtr& rec, const DictPtr& waterRec,
     o.cpt_  = rec->subDict("heatCapacity")->lookupScalar("cpt");
     o.hc_   = rec->subDict("enthalpy")->lookupScalar("hc");
     o.sc_   = rec->subDict("entropy")->lookupScalar("sc");
+    //  Phi_H, Phi_S divide the salt terms by x: every term must carry x^m, m >= 1.
+    for (const auto* blk : { &o.hT_, &o.sT_ })
+        for (std::size_t i = 0; i < blk->m.size(); ++i)
+            if (blk->m[i] < 1.0)
+                throw std::runtime_error(where + " " + (blk == &o.hT_ ? "enthalpy" : "entropy")
+                    + ": term " + std::to_string(i + 1) + " has m = " + num(blk->m[i])
+                    + " < 1 -- the salt's apparent molar quantity (sum / x) would"
+                    " diverge at x = 0; the (1-x)-weighted water term carries the"
+                    " pure solvent.");
 
     auto wat = rec->subDict("water");
     o.rhoW_ = readSeries(wat, "liquidDensity", where);
@@ -223,7 +240,112 @@ PatekLiBr PatekLiBr::fromRecord(const DictPtr& rec, const DictPtr& waterRec,
     if (o.checks_.empty())
         throw std::runtime_error(where + ": `checks` is empty -- the record"
             " carries the paper's own computed values, and they are held.");
+
+    if (saltRec) o.loadSaltDatum_(rec, saltRec, where);
+    else
+        o.datum_.hOwed = o.datum_.sOwed = "no component record of the salt was"
+            " given to PatekLiBr::fromRecord (components/" + o.salt_ + ".dat)";
     return o;
+}
+
+//  ---- the salt datum ---------------------------------------------------------
+//  On the engine datum a solution is n_w h_w(T) + n_s [Phi_H(T, m) + B_h], h_w the
+//  engine's water.  At the anchor (298.15 K, 0.1 MPa) the NBS tables print the
+//  apparent enthalpy of formation of LiBr in n H2O, DfH(n), defined (p. 2-22) on
+//  n mol H2O(l) at its own DfH: so n_s DfH(n) = H - n_w DfH(H2O, l), i.e.
+//  Phi_H,engine(298.15, m(n)) = DfH(n) and B_h = DfH(n) - Phi_H(298.15, m(n)).
+void PatekLiBr::loadSaltDatum_(const DictPtr& rec, const DictPtr& saltRec,
+                               const std::string& where)
+{
+    const std::string w = where + " saltDatum";
+    const std::string cname = saltRec->lookupWordOrDefault("name", "");
+    if (cname != salt_)
+        throw std::runtime_error(w + ": the component record given is '" + cname
+            + "', but the formulation is for salt '" + salt_ + "' -- the salt"
+            " constants belong to one salt.");
+    if (!saltRec->found("dissociatesTo"))
+        throw std::runtime_error(w + ": components/" + cname + ".dat carries no"
+            " `dissociatesTo` -- an apparent molar quantity is per mole of the"
+            " dissolved salt, and the record must say it is one.");
+
+    if (!rec->found("saltDatum"))
+    {
+        datum_.hOwed = datum_.sOwed = "the record carries no `saltDatum` block";
+        return;
+    }
+    auto sd = rec->subDict("saltDatum");
+
+    if (!sd->found("enthalpy"))
+        datum_.hOwed = "`saltDatum` carries no `enthalpy` anchor";
+    else
+    {
+        auto e = sd->subDict("enthalpy");
+        const std::string anchor = e->lookupWordOrDefault("anchor", "");
+        if (anchor != "nbs.dilution")
+            throw std::runtime_error(w + ".enthalpy: anchor '" + anchor + "' -- the"
+                " one implemented form is `nbs.dilution` (a row of anchors.nbs.dilution:"
+                " the apparent DfH of the salt in n H2O).");
+        if (!e->found("n"))
+            throw std::runtime_error(w + ".enthalpy: `n` (mol water per mol salt,"
+                " the anchor row) is missing.");
+        const scalar n = e->lookupScalar("n");
+        if (!rec->found("anchors") || !rec->subDict("anchors")->found("nbs"))
+            throw std::runtime_error(w + ".enthalpy: the record carries no"
+                " `anchors.nbs` block -- the anchor it names.");
+        auto nbs = rec->subDict("anchors")->subDict("nbs");
+        if (!nbs->found("T"))
+            throw std::runtime_error(w + ".enthalpy: anchors.nbs carries no `T`"
+                " (the tables' temperature) -- the anchor is a state.");
+        if (!nbs->found("dilution"))
+            throw std::runtime_error(w + ".enthalpy: anchors.nbs carries no"
+                " `dilution` block.");
+        auto dil = nbs->subDict("dilution");
+        const auto rows = dil->lookupDictList("rows");
+        DictPtr row;
+        for (const auto& r : rows)
+            if (std::abs(r->lookupScalar("n") - n) <= 1.0e-12 * n) { row = r; break; }
+        if (!row)
+            throw std::runtime_error(w + ".enthalpy: no row n = " + num(n)
+                + " in anchors.nbs.dilution -- the anchor must be a printed row.");
+        if (row->found("flag"))
+            throw std::runtime_error(w + ".enthalpy: the row n = " + num(n)
+                + " is flagged '" + row->lookupWordOrDefault("flag", "")
+                + "' -- a flagged row is never an anchor.");
+        datum_.T = nbs->lookupScalar("T", Dims::temperature);
+        datum_.nAnchor = n;
+        datum_.mAnchor = 1.0 / (n * Mw_);
+        datum_.DfHAnchor = row->lookupScalar("DfH", Dims::molarEnergy);
+        datum_.Bh = datum_.DfHAnchor - PhiH(datum_.T, datum_.mAnchor);
+        datum_.hEstablished = true;
+        datum_.hSource = "anchors.nbs.dilution row n = " + num(n) + " ("
+            + dil->lookupWordOrDefault("page", "") + "), "
+            + num(datum_.T) + " K";
+    }
+
+    if (sd->found("entropy"))
+        throw std::runtime_error(w + ".entropy: no entropy anchor form is"
+            " implemented -- remove the block, or implement the form it names.");
+    datum_.sOwed = "`saltDatum` carries no `entropy` anchor: the record's anchors"
+        " hold no entropy of the salt at a finite molality (the NBS dilution rows"
+        " print S as dashes), and the ideal-state S alone does not fix it";
+}
+
+scalar PatekLiBr::Bh() const
+{
+    if (!datum_.hEstablished)
+        throw std::runtime_error("PatekLiBr: the salt's enthalpy constant B_h is"
+            " not established -- " + datum_.hOwed + ".  Without it the solution's"
+            " enthalpy cannot be put on the engine datum (elements, 298.15 K).");
+    return datum_.Bh;
+}
+
+scalar PatekLiBr::Bs() const
+{
+    if (!datum_.sEstablished)
+        throw std::runtime_error("PatekLiBr: the salt's entropy constant B_s is"
+            " not established -- " + datum_.sOwed + ".  Without it the solution's"
+            " entropy cannot be put on the engine's third-law scale.");
+    return datum_.Bs;
 }
 
 //  ---- the equations ---------------------------------------------------------
@@ -266,6 +388,28 @@ scalar PatekLiBr::h(scalar T, scalar x) const
 scalar PatekLiBr::s(scalar T, scalar x) const
 {
     return (1.0 - x) * sWater(T) + sc_ * sT_.sum(x, xShift_, Tc_ / (T - T0_));
+}
+
+//  ---- the salt's apparent molar quantities ---------------------------------
+
+scalar PatekLiBr::xOfMolality(scalar molality) const
+{
+    return molality * Mw_ / (1.0 + molality * Mw_);
+}
+
+scalar PatekLiBr::molalityOfX(scalar x) const
+{
+    return x / ((1.0 - x) * Mw_);
+}
+
+scalar PatekLiBr::PhiH(scalar T, scalar molality) const
+{
+    return hc_ * hT_.sumOverX(xOfMolality(molality), xShift_, Tc_ / (T - T0_));
+}
+
+scalar PatekLiBr::PhiS(scalar T, scalar molality) const
+{
+    return sc_ * sT_.sumOverX(xOfMolality(molality), xShift_, Tc_ / (T - T0_));
 }
 
 //  ---- composition, Eqs. (6)-(8) -------------------------------------------

@@ -81,6 +81,8 @@ public:
     {
         std::vector<scalar> m, n, t, a;
         scalar sum(scalar x, scalar xShift, scalar y) const;
+        //- sum / x, term by term (x^(m_i - 1)): finite at x = 0 when every m_i >= 1.
+        scalar sumOverX(scalar x, scalar xShift, scalar y) const;
     };
 
     //- sum_i alpha_i u^beta_i r^gamma_i  (gamma_i = 0 when the block has none).
@@ -122,14 +124,38 @@ public:
         scalar got = 0.0, want = 0.0, unit = 0.0;   // unit = one last printed digit
     };
 
+    //- The salt's constants on the engine datum (elements at 298.15 K, 0.1 MPa).
+    //  A solution of n_s mol salt in n_w mol water is, on the engine datum,
+    //      H = n_w h_w(T) + n_s [Phi_H(T, m) + B_h],
+    //      S = n_w s_w(T) + n_s [Phi_S(T, m) + B_s],
+    //  with h_w, s_w the ENGINE's water and Phi_H, Phi_S the formulation's
+    //  apparent molar quantities (below).  B_h is read from the record's
+    //  `saltDatum`, which names ONE row of the record's `anchors`; it is never
+    //  a literal here.  Not established -> the accessor refuses by name.
+    struct SaltDatum
+    {
+        bool   hEstablished = false, sEstablished = false;
+        scalar Bh = 0.0;          // [J/mol salt]
+        scalar Bs = 0.0;          // [J/(mol salt K)]
+        scalar T = 0.0;           // [K] the anchor's temperature
+        scalar mAnchor = 0.0;     // [mol/kg] the anchor's molality
+        scalar nAnchor = 0.0;     // [mol water / mol salt] the anchor row
+        scalar DfHAnchor = 0.0;   // [J/mol salt] the anchor's apparent DfH
+        std::string hSource;      // the row and page the constant comes from
+        std::string hOwed, sOwed; // why it is NOT established (empty when it is)
+    };
+
     PatekLiBr() = default;
 
     //- Read the formulation record and the water record (its `vaporPressure`);
     //  refuses by name a missing block, a length mismatch, reducing constants
     //  that disagree, and any check value off by more than one unit of its last
-    //  printed digit.
+    //  printed digit.  With the salt's component record (`saltRec`, e.g.
+    //  components/LiBr.dat) the salt datum is loaded from the record's
+    //  `saltDatum` and `anchors`; without it, Bh() and Bs() refuse.
     static PatekLiBr fromRecord(const DictPtr& rec, const DictPtr& waterRec,
-                                const std::string& where);
+                                const std::string& where,
+                                const DictPtr& saltRec = nullptr);
 
     const std::string& citation() const { return citation_; }
     const std::string& solubilityCitation() const { return solCitation_; }
@@ -147,6 +173,21 @@ public:
     scalar cpWater (scalar T) const;               // Eq. (30) [J/(mol K)]
     scalar hWater  (scalar T) const;               // Eq. (31) [J/mol]
     scalar sWater  (scalar T) const;               // Eq. (32) [J/(mol K)]
+
+    //  ---- the SALT's apparent molar quantities, paper's datum -------------
+    //  Phi_Y(T, m) = [Y_solution - n_w Y'(T)] / n_s = [Y(T,x) - (1-x) Y'(T)] / x
+    //             = Yc sum a_i x^(m_i - 1) (xShift-x)^n_i (Tc/(T-T0))^t_i,
+    //  Y = h, s; per mole of salt; m the molality [mol/kg water, on the
+    //  record's M_water].  Finite at m = 0 (every m_i >= 1, held at load).
+    scalar PhiH(scalar T, scalar molality) const;  // [J/mol salt]
+    scalar PhiS(scalar T, scalar molality) const;  // [J/(mol salt K)]
+    scalar xOfMolality(scalar molality) const;
+    scalar molalityOfX(scalar x) const;
+
+    //  ---- the salt datum (see SaltDatum) ---------------------------------
+    scalar Bh() const;                             // refuses when not established
+    scalar Bs() const;                             // refuses when not established
+    const SaltDatum& saltDatum() const { return datum_; }
 
     //  ---- composition (Eqs. 6-8) --------------------------------------
     scalar xOfW(scalar w) const;
@@ -183,8 +224,10 @@ private:
     scalar Tmin_ = 0.0, Tmax_ = 0.0, wMax_ = 0.0;
     std::vector<CrystalPoint> cryst_;
     std::vector<CheckRow> checks_;
+    SaltDatum datum_;
 
     scalar Tcryst_(scalar w) const;
+    void loadSaltDatum_(const DictPtr& rec, const DictPtr& saltRec, const std::string& where);
 };
 
 } // namespace electrolyte

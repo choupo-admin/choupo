@@ -124,34 +124,165 @@ degC, 60 wt %) the line is at 295.74 K and the margin 17.41 K.
 
 ## 5. Datum
 
+### 5.1 The two datums and the decided split
+
 The formulation's datum (p. 571, p. 576): the water's is IAPWS-95 (u = s = 0
-for the saturated liquid at the triple point); the solution's linear term
-in composition is chosen so that h = 0 and s = 0 at w = 0.50, 273.15 K.
+for the saturated liquid at the triple point); the solution's linear term in
+composition is chosen so that h = 0 and s = 0 at w = 0.50, 273.15 K.
 Evaluated: h(273.15 K, w 0.50) = -0.001 kJ/kg, s = -2e-6 kJ/(kg K).
 
-The engine's datum is the elements at 298.15 K, 1 bar (liquid water
-hf298 = -285830 J/mol, `data/standards/components/water.dat`
-`standardThermochemistry`).  Re-referencing is a linear function of
-composition per mole of solution,
+The engine's datum is the elements at 298.15 K, 0.1 MPa (liquid water
+-285830 J/mol, `components/water.dat`, CODATA).  Decided (2026-12-23, not to
+be reopened): the WATER legs of every balance are the engine's own water,
+never the paper's Eqs. (30)-(32); the formulation contributes only the
+SALT's apparent molar quantities, per mole of LiBr,
 
-    h_engine(T, x) = h_paper(T, x) + (1-x) A + x B,
+    Phi_H(T, m) = [h(T,x) - (1-x) h'(T)] / x = h_c sum a_i x^(m_i-1) (0.4-x)^n_i (Tc/(T-T0))^t_i
+    Phi_S(T, m) = [s(T,x) - (1-x) s'(T)] / x      (same form, s_c, Table 8)
 
-with `A = h_w,engine(298.15) - h'(298.15)` (h'(298.15) = 1890.12 J/mol, so A
-is fixed by the water records alone) and `B` the salt's: the enthalpy of
-LiBr in the paper's convention against its formation enthalpy from the
-elements.  `B` needs an independent anchor -- the standard formation
-enthalpy of LiBr(aq) or LiBr(cr) plus a measured heat of solution, cited to
-the primary -- and is NOT established by this slice.  The same holds for s
-(`A_s`, `B_s` from the third-law entropies).  `saltSolutionTables` prints h
-and s on the paper's datum and says so.
+(h', s' the paper's own water, Eqs. 31-32), and a solution of n_s mol LiBr in
+n_w mol water is, on the engine datum,
+
+    H = n_w h_w,engine(T) + n_s [Phi_H(T, m) + B_h]
+    S = n_w s_w,engine(T) + n_s [Phi_S(T, m) + B_s]
+
+B_h and B_s are constants of the salt.  Every enthalpy and entropy term of
+Tables 7 and 8 carries x^m with m >= 1, so Phi_H and Phi_S are finite at
+m = 0; the load refuses a record where that fails.  Code:
+`PatekLiBr::PhiH`, `PhiS`, `Bh`, `Bs` (`src/thermo/electrolyte/PatekLiBr.{H,cpp}`);
+the identities x Phi + (1-x) Y' = Y hold to 4e-13 (test (F)).
+
+### 5.2 Where B_h comes from
+
+At 298.15 K the NBS tables print the apparent enthalpy of formation of LiBr
+in n H2O, DfH(n), defined (p. 2-22) on n mol H2O(l) at its own DfH, so at an
+NBS row Phi_H,engine(298.15, m(n)) = DfH(n) and
+
+    B(n) = DfH(n) - Phi_H(298.15 K, m(n)).
+
+Parker's Table XIII gives the same thing through the ideal state:
+Phi_H,engine = DfH(ai) + PhiL(n), DfH(ai) = -400.041 kJ/mol (Table 98,
+p. 2-292).  If the formulation's dilution enthalpy had the measured shape,
+B(n) would be one constant.  Measured (`test/libr_patek_check.cpp` (G), every
+row of both tables; m on the record's M_water):
+
+| n (mol H2O/mol LiBr) | wt % | m (mol/kg) | NBS B(n) [J/mol] | Parker B(n) [J/mol] |
+|---|---|---|---|---|
+| 3.25 | 59.73 | 17.080 | -391941.8 | -391942.6 |
+| 4 | 54.65 | 13.877 | -391732.4 | -391732.3 |
+| 5 | 49.09 | 11.102 | -391630.0 | -391629.9 |
+| 6 | 44.55 | 9.251 | -391762.9 | -391763.7 |
+| 8 | 37.60 | 6.939 | -392166.9 | -392167.2 |
+| 10 | 32.53 | 5.551 | -392319.6 | -392319.6 |
+| 15 | 24.32 | 3.701 | -391980.6 | -391980.7 |
+| 20 | 19.42 | 2.775 | -391338.9 | -391339.6 |
+| 50 | 8.79 | 1.110 | -387893.4 | -387894.1 |
+| 100 | 4.60 | 0.555 | -385282.6 | -385282.6 |
+| 1000 | 0.48 | 0.0555 | -381835.4 | -381835.7 |
+| 10000 | 0.05 | 0.00555 | -381555.3 | -381556.0 |
+
+The two anchors agree with each other to 12.7 J/mol at worst (n = 1500).
+The formulation's shape does not: B(n) is flat to 0.69 kJ/mol over n 3.25-10
+(32.5-59.7 wt %), and drifts by 10.8 kJ/mol between n = 10 and the dilute
+end.  The formulation cannot carry the Debye-Hueckel sqrt(m) behaviour of
+PhiL (its sums are polynomial in x), and its dilution enthalpy below about
+20 wt % is not the measured one.
+
+### 5.3 The anchor chosen: n = 3.25 (m 17.08 mol/kg, 59.73 wt %)
+
+B_h only acts where LiBr is not conserved: where the salt changes phase
+(the hydrates crystallise along Boryta's line, 45-70 wt %) or meets another
+model of the same salt.  In every balance that conserves LiBr it cancels
+(5.4).  The anchor is therefore put where the salt changes phase inside the
+formulation's domain: the most concentrated row the tables print, n = 3.25,
+which is the solution 3.14 K above Boryta's line at 298.15 K (the line is at
+295.01 K at 59.73 wt %) and the measured state nearest the cycle's strong
+solution.  The record's `saltDatum { enthalpy { anchor nbs.dilution; n 3.25; } }`
+names the row; B_h is computed at load,
+
+    B_h = -385233.0 - 6708.8 = -391941.8 J/mol LiBr,
+
+never stored and never a literal in C++.  A flagged row (n = 100000), a row
+not printed, an anchor block without its temperature and a component record
+of another salt are refused by name (test (H)).
+
+Residual of every row against this anchor, r(n) = B(n) - B_h, honestly:
+
+| band | worst r [J/mol LiBr] | worst r per kg of solution |
+|---|---|---|
+| n 3.25-6 (44.6-59.7 wt %, the cycle) | +311.8 (n 5) | 1.76 kJ/kg |
+| n 3.25-10 (32.5-59.7 wt %) | +311.8 / -377.8 (n 10) | 1.76 / -1.42 kJ/kg |
+| all rows | +10386.4 (n 10000) | 4.12 kJ/kg (Parker n 55.51, 8 wt %) |
+
+Per kg of solution, r/(M_s + n M_w), the worst is 4.12 kJ/kg, inside the
+paper's own stated +-10 kJ/kg (Sec. 4) everywhere: on the scale the
+formulation claims, the datum move is sound over the whole range.  Per mole
+of salt the dilute end is 10.4 kJ/mol off; that is what a seam with a
+dilute model (Sec. 6 item 4) would see as a jump, and it is the seam's to
+measure, not the anchor's to hide.
+
+The anchor's own premise: the NBS DfH(n) are relative to NBS's H2O(l), the
+engine's liquid water at 298.15 K is -285830.0 J/mol (CODATA, measured in
+test (I)).  The record does not yet carry the NBS H2O(l) row, so the
+equality of the two water values is not held by a check (owed, 5.5).
+
+### 5.4 B-invariance (test (I))
+
+An absorber, LiBr 1 mol/s: strong solution 60 wt %, 318.15 K in; weak
+solution 55 wt %, 308.15 K out; water vapour 0.7304 mol/s at 278.15 K and
+872.5 Pa in; cooling water at 303.15 K.  Water legs from
+`ThermoPackage::purePhase` of an ideal water package (elements datum); the
+salt as n_s [Phi + B].
+
+* Duty: Q = -38155.719732 W with B_h, with 0 and with B_h + 1e6 J/mol;
+  worst difference 1.2e-10 W against terms of 3.0e6 W.
+* Entropy generated: 4.190510661 W/K with B_s = 0 and B_s = 1e3 J/(mol K);
+  difference 8.5e-14 W/K.  (B_s is not established, 5.5: invariance needs
+  only that it is a constant.)
+* Control: a balance that loses 1e-3 of the salt moves by exactly
+  -1.0000 W per 1e3 J/mol of B, (n_out - n_in) dB: the test sees a balance
+  that does not conserve the salt.
+* The same absorber on the paper's own datum (Eq. 4 for both solutions,
+  IAPWS-95 saturated vapour): Q = -38154.041 W, S_gen = 4.2084 W/K.  The
+  engine datum differs by -1.679 W (0.004 %) and -0.018 W/K, from the water
+  legs alone (the engine's water against the paper's Eqs. 30-32 and
+  IAPWS-95).
+* A trap met on the way: `purePhase(...,"gas").s(T, P)` is the standard-state
+  entropy at P° = 1 bar and does not apply P (Component::s_formation); the
+  vapour at 872.5 Pa carries -R ln(p/P°) = +39.4 J/(mol K).  Missing it
+  made S_gen 32.99 W/K.  Whoever writes the adapter must apply the pressure
+  term where the phase model does.
+
+### 5.5 Still owed
+
+1. **B_s.**  The anchors hold no entropy of LiBr at a finite molality (NBS
+   p. 2-293 prints S as dashes); the ideal state's S = 95.8 J/(mol K) alone
+   does not fix it, because the formulation's Phi_S is finite at m = 0 and
+   cannot follow the ideal -2R ln m.  On the third-law scale,
+   Phi_S,engine(298.15, m) = S(ai) + PhiL(m)/T - 2R ln(m gamma+-) + 2R phi,
+   so the missing numbers are the mean ionic activity coefficient gamma+- and
+   the osmotic coefficient phi of LiBr(aq) at 298.15 K at the anchor
+   molality (or at any concentrated molality), from a primary table.  Not
+   in the record; `PatekLiBr::Bs()` refuses by name until they are.
+   (A hydrate route -- S and DfG of LiBr.2H2O with Boryta's solubility --
+   needs the hydrate rows of NBS p. 2-293, also not curated.)
+2. **The NBS H2O(l) row** in the anchors, so that the premise of 5.3 (NBS's
+   water = the engine's water at 298.15 K) is a check, not a statement.
+3. **The case pin.**  The record changed, so `libr01_patek_absorption`'s
+   `propertyManifest` was re-pinned (hash only); the case itself was not run
+   in this slice (`saltSolutionTables` does not ask for the salt datum, so
+   its output cannot move).
+4. **Pressure.**  The paper's states are at their vapour pressure, the
+   anchors at 0.1 MPa; v dp for the liquid is of the order `components/water.dat`
+   states for water (1.6 J/mol from Psat(298.15 K) to 1 bar), not carried.
 
 ## 6. What the flowsheet route still needs
 
 Not done, by decision (this slice lands the props level alone):
 
-1. **The salt datum B (and B_s)** of Sec. 5, from a cited primary, held in
-   the record and checked at load.  Without it the solution's enthalpy cannot
-   enter an energy balance beside pure-water streams.
+1. **The salt datum B (and B_s)** of Sec. 5.  B_h DONE 2026-12-23 (S1): the
+   record's `saltDatum` names the NBS row n = 3.25, B_h is computed at load,
+   residuals and invariance in Sec. 5.3-5.4.  B_s OWED (Sec. 5.5 item 1).
 2. **A LiBr component.**  `data/standards/components/` has no `LiBr.dat`
    (species `Li.dat`, `Br.dat` and the Pitzer pair
    `parameters/Pitzer/pairs/Li-Br.dat` exist): molar mass, formation data of

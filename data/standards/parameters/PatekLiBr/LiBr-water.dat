@@ -207,6 +207,24 @@ checks
     { x 0.4;  T 450; p 43075.149;  rho 45941.8; cp 70.294; h 21024.4; s 33.3788; digits ( 8 6 5 6 6 ); }
 );
 
+//  ---- THE SALT DATUM: which anchor puts the formulation on the engine datum ----
+//  On the engine datum (elements, 298.15 K, 0.1 MPa) a solution of n_s mol salt in
+//  n_w mol water is  H = n_w h_w(T) + n_s [Phi_H(T, m) + B_h],  h_w the ENGINE's
+//  water, Phi_H the formulation's apparent molar enthalpy on its own water
+//  (PatekLiBr.H).  At an NBS dilution row Phi_H,engine = DfH(n) (p. 2-22), so
+//  B_h = DfH(n) - Phi_H(298.15 K, m(n)) is computed at load, never stored.
+//  The row: n = 3.25 (m 17.08 mol/kg, 59.73 wt %), the most concentrated row
+//  printed -- the nearest measured state to the cycle's strong solution and to
+//  the crystallisation line (Boryta's line crosses 59.73 wt % near 22 C), where
+//  the salt changes phase and B_h acts.  The measured spread of B over all
+//  rows is in docs/design/libr-water-patek2006.md Sec. 5 (test/libr_patek_check.cpp
+//  prints it).  No entropy anchor: the anchors hold no entropy at a finite
+//  molality (Sec. 5 says what is owed); PatekLiBr::Bs() refuses by name.
+saltDatum
+{
+    enthalpy { anchor nbs.dilution; n 3.25; }
+}
+
 //  ---- ANCHORS: what two primary tables print for LiBr-water at 25 C ------
 //  Read off the page images (neither scan has a text layer), each table twice
 //  and independently (200 dpi page, then 300 dpi crops); the two readings agree
@@ -221,6 +239,7 @@ anchors
         citation "D. D. Wagman, W. H. Evans, V. B. Parker, R. H. Schumm, I. Halow, S. M. Bailey, K. L. Churney and R. L. Nuttall, The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) Suppl. 2";
         read     "2026-12-23, page images: the whole page at 200 dpi, then 300 dpi crops (a 3x zoom where a digit was in doubt); the two readings agree everywhere";
         conditions "298.15 K, 0.1 MPa (column heads of every table page)";
+        T          298.15 K;     // the column heads' temperature, as a number (read by saltDatum)
         convention "p. 2-22: the DfH of LiBr in n H2O is the apparent enthalpy of formation of the solution from the elements and n mol H2O(l); a dilution enthalpy is a difference of two such DfH; ai = hypothetical ideal solution at unit mean ionic molality (p. 2-21); ao = ion standard state; H+(ao) has DfH, DfG, S and Cp zero";
 
         //  Table 98 (Li, prepared 1980), p. 2-292 (PDF p. 300)
