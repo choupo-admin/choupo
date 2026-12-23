@@ -132,7 +132,7 @@ export function problemSolution(p: EtProblem, runs: { window: EsRun | null; gyps
       `d ln K / dT = ΔH° / (R T²) holds for the constant of ONE defined reaction at constant pressure. The ratio of two analytical solubilities, across a change of solid and of speciation, does not give the sign of ΔH°: it is compatible with an exothermic dissolution of anhydrite, not a proof of it. To infer a mean sign, read the anhydrite's own K at two temperatures and take the slope of ln K against 1/T.`,
       `The solubility is the total minus the precipitated amount, the page's arithmetic on the engine's n_gypsum and n_anhydrite.`,
     ],
-    error: "Reading the fall of solubility as a property of the activity model: the Ca-SO4 coefficients stay at 25 °C in every run, and the change is the constants of the solids.",
+    error: "Reading the fall of solubility as a property of the activity model: the Ca-SO4 coefficients stay at 25 °C in every run, and the change comes from the constants of the solids and the Debye-Hückel slope.",
   };
 }
 

@@ -219,7 +219,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the ripple's frequency, in oscillations per decade of Re, set with the control of Example 2", unit: "1/decade" },
     ],
     note: "The curve under the ripple is Colebrook at the selected roughness, read "
-      + "from the witness's sweep; only the ripple is computed in the chapter.",
+      + "from the case's sweep; only the ripple is computed in the chapter.",
   },
 
   // ---- Asymptotic regimes and similarity ---------------------------------------------
@@ -244,7 +244,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
           + "at the wall:",
         eq: String.raw`u(s) = \frac{G}{4\mu}\left(R_0^2 - s^2\right)` },
       { step: "The mean velocity is the integral over the cross-section divided by "
-          + "its area, and the friction factor of step 3 follows:",
+          + "its area, and the friction factor of the section on the non-uniqueness of the groups follows:",
         eq: String.raw`u_\mathrm{m} = \frac{G R_0^2}{8\mu}, \qquad f = \frac{G D}{\rho u_\mathrm{m}^2/2} = \frac{64}{\mathrm{Re}}` },
     ],
     where: [
@@ -253,7 +253,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       { sym: "z", means: "the axial coordinate", unit: "m" },
       { sym: "s", means: "the radial coordinate", unit: "m" },
       { sym: "R_0", means: "the pipe radius, D/2", unit: "m" },
-      { sym: "u_\\mathrm{m}", means: "the mean velocity over the cross-section (u of step 3)", unit: "m/s" },
+      { sym: "u_\\mathrm{m}", means: "the mean velocity over the cross-section (u in the section on the non-uniqueness of the groups)", unit: "m/s" },
     ],
     note: "In the engine: FrictionFactorCorrelation.cpp holds the laminar law once, "
       + "as the function laminar, and the three turbulent correlations that need it "
@@ -465,7 +465,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
     note: "The fit is ordinary least squares on (ln Re, ln y) over the 21 grid points of "
       + "the decade, which starts on a grid point and ends ten times further on, "
       + "computed in the chapter and only on points inside the correlation's own "
-      + "window.  The curve fitted is the engine's, read from the witness's sweep.",
+      + "window.  The curve fitted is the engine's, read from the case's sweep.",
   },
   {
     n: 13,
@@ -484,7 +484,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "Churchill friction factor is this form with \\(n=12\\), joining the laminar "
       + "law to a turbulent branch, and the turbulent branch is itself a blend, with "
       + "exponent 16 on \\(\\sqrt{8/f}\\), of a turbulent term and a second term that "
-      + "only shapes the join.  The witness publishes both pieces, and Example 9 "
+      + "only shapes the join.  The case publishes both pieces, and Example 9 "
       + "recomputes the blend from them: at \\(n=12\\) it reproduces the engine's "
       + "\\(f\\) to round-off, which checks the reading of the equation.  Every "
       + "exponent \\(n\\) gives a smooth curve in the band, and nothing in the physics "
@@ -727,7 +727,7 @@ export const SIMPLICITY_LIMITS: readonly LessonLimit[] = [
   {
     id: "provenance",
     title: "Provenance of the textbook relations",
-    body: "The relations of the last four sections are stated as the engine's "
+    body: "The relations of the chapter are stated as the engine's "
       + "sources print them; the derivations of Hagen-Poiseuille and of the "
       + "boundary-layer scaling are the standard ones, with no book chapter or "
       + "equation number cited, since none was consulted for this chapter.",

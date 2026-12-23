@@ -80,14 +80,14 @@ export const SBS_STEPS: readonly LessonStep[] = [
     body: "The difference is not a constant of a salt: it depends on molality and on temperature. "
       + "The figure draws the difference of Bromley from Pitzer-HMW against molality at three "
       + "temperatures for one salt, each point an engine value of the same ionActivity grid "
-      + "that chapter 4 draws against temperature. The shape of the difference depends on the salt, the molality and the temperature, and for a "
+      + "that the chapter on temperature draws against temperature. The shape of the difference depends on the salt, the molality and the temperature, and for a "
       + "2-1 chloride it changes sign; beyond about 45 °C the Pitzer record of a 2-1 chloride is itself outside "
       + "the span of its calorimetric slopes. "
       + "A difference between two models there says "
-      + "that the answer is uncertain by at least that much, and says nothing on which of the "
+      + "that at least one of the two is off by half of it or more, and says nothing on which of the "
       + "two is closer to the truth: the tree holds no measured activity coefficient of these "
       + "salts away from 25 °C.",
-    note: "In the engine: the grid is the one of chapter 4 (one ionActivity operation per family and temperature, "
+    note: "In the engine: the grid is the one of the chapter on temperature (one ionActivity operation per family and temperature, "
       + "src/propertyOps/AqueousIonActivity.H, line 48 for the operation's validation block); the same case is "
       + "sent here, so a value shown in both chapters has one origin.",
   },
@@ -133,7 +133,7 @@ export const SBS_STEPS: readonly LessonStep[] = [
     body: "The table sets, for each salt and temperature, the largest molality of the grid up to which "
       + "the two families stay within 5 % of each other at every molality of the grid below it, "
       + "and the same for 25 %. It is generated from the runs of this page: the grid of "
-      + "chapter 4, from 0.5 to 3 mol/kg in steps of 0.5. A dash means that the two already "
+      + "the chapter on temperature, from 0.5 to 3 mol/kg in steps of 0.5. A dash means that the two already "
       + "differ by more than the band at the first point; a value equal to the end of the "
       + "grid means that no limit was found, not that none exists. The table is where the "
       + "choice of family matters for a result, and where it can be left to convenience.",

@@ -285,7 +285,7 @@ export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
     id: "recorded",
     title: "Recorded compressor run",
     body: "Examples 5 and 6 quote compressor01_air: its dS_gen from the "
-      + "case's golden record and its exergy-balance row from a run of the "
+      + "stored result of the case and its exergy-balance row from a run of the "
       + "engine at the commit named beside it.  They do not follow the "
       + "controls of the table, and the compressor case uses its own "
       + "property package.",

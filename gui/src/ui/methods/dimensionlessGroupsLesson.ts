@@ -192,7 +192,7 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "alone would move through a layer of thickness L, so a value of order one means conduction alone across "
       + "that length; the exact conduction value depends on the geometry and on the length chosen (\\(2\\) for a sphere on its diameter).  The Sherwood number does the same for mass: the {@mass-transfer-coefficient|mass-transfer "
       + "coefficient} times a length divided by the diffusion coefficient.  Both use the property of the "
-      + "fluid and not of the wall, which separates them from the Biot number of a later step.  "
+      + "fluid and not of the wall, which separates them from the Biot number of a later section.  "
       + "The Stanton number is the Nusselt number divided by the product of the Reynolds and Prandtl "
       + "numbers; it is the heat transferred at the wall divided by the heat the stream carries past, a "
       + "ratio of a rate across the film to a rate along it.  The mass form follows with the Sherwood number "
@@ -324,12 +324,11 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "heat form to the mass form, and the {@biot-number|Biot number} turns the same letters into the "
       + "question of which resistance controls.  The {@damkohler-number|Damköhler number} compares a reaction "
       + "with transport.  The diffusivities behind them are the {@kinematic-viscosity|kinematic viscosity} and "
-      + "the {@thermal-diffusivity|thermal diffusivity} of the first step.  "
+      + "the {@thermal-diffusivity|thermal diffusivity} of the first section.  "
       + "A few groups keep their home in the chapter of the equipment that uses them, because the definition "
       + "there is the local derivation: the {@thiele-modulus|Thiele modulus} and the {@weisz-modulus|Weisz modulus} of a catalyst pellet, the "
       + "{@mach-number|Mach number} of a nozzle, the {@archimedes-number|Archimedes number} of a fluidised bed and the {@friction-factor|friction factor} of a line.  "
-      + "The groups of natural convection, of transient conduction and of two-phase flow are not used in this tree, "
-      + "and a home is added the day a chapter uses one.",
+      + "The groups of natural convection, of transient conduction and of two-phase flow are outside this chapter.",
     note: "A group of order one decides nothing: each group is a ratio of estimates of the terms, and the "
       + "boundary between two regimes is a range and not a line.",
   },
@@ -362,7 +361,7 @@ export const DIMENSIONLESS_LIMITS: readonly { id: string; title: string; body: s
     title: "Values of the properties",
     body: "The chapter states the definitions and what each group compares.  The values of the property groups "
       + "of real fluids are estimates from the property models and the records of the engine, each with its own "
-      + "uncertainty, and they come with the live case of a later part of this chapter, not from the text.",
+      + "uncertainty, and the chapter quotes none.",
   },
 ];
 

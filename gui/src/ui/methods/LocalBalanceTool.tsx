@@ -78,8 +78,8 @@ function Frame({ id, title, busy, arithmetic, source, children }: {
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{title}</Title>
       {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">running the case</Text></Group>}
-      <OriginMark of="engine" run={source.mode === "live" ? liveRun(source.case, busy, id) : { mode: "recorded", case: source.case, commit: "golden master" }}
-        note="the values marked engine are results of the run, or golden rows of the case" />
+      <OriginMark of="engine" run={source.mode === "live" ? liveRun(source.case, busy, id) : { mode: "recorded", case: source.case, commit: "stored result" }}
+        note="the values marked engine are results of the run, or stored results of the case" />
       <OriginMark of="page" arithmetic={arithmetic} note="every quotient, product and difference marked page is the page's arithmetic on the engine's numbers" />
       <Box style={SCROLL}><Table withTableBorder withColumnBorders fz="xs" data-table={id}>{HEAD}<Table.Tbody>{children}</Table.Tbody></Table></Box>
     </Box>
@@ -90,7 +90,7 @@ function Frame({ id, title, busy, arithmetic, source, children }: {
 
 function CoefficientCard(): JSX.Element {
   return (
-    <Frame id="coefficients" title="Example 1. The three coefficients at 20 °C and 1 atm (golden rows)" busy={false}
+    <Frame id="coefficients" title="Example 1. The three coefficients at 20 °C and 1 atm (stored results)" busy={false}
       arithmetic="viscosity over density, and conductivity over density times heat capacity, each from the same case's rows"
       source={{ case: COEFFICIENT_CASE, mode: "golden" }}>
       {coefficientRows().map((r) => <Row key={r.id} what={`${r.what} (${r.law})`} value={g4(r.value)} unit={r.unit} by="engine" />)}
@@ -249,7 +249,7 @@ function Problems(): JSX.Element {
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed={<>steady state, constant coefficients and no source in the first two problems; a first-order reaction in a sphere in the third</>}
-        arithmetic="the flux laws of Step 2, the modulus and the centre concentration of Step 4, evaluated on the numbers of each statement"
+        arithmetic="the three flux laws, the modulus and the centre concentration of the sphere, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {LOCAL_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>

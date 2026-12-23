@@ -297,7 +297,7 @@ describe("the chapter's statements about the engine, read in the engine", () => 
       expect(s, f).toContain("const scalar dS_gen     = s_out_real - s_in;");
       expect(s, f).toMatch(/kpis_\["dS_gen"\]\s+= dS_gen;/);
     }
-    expect(CODE).toContain("IsentropicCore.cpp");
+    expect(CODE).toContain("Compressor.cpp, Turbine.cpp · dS_gen KPI");
     expect(TEXT.toLowerCase()).toContain("adiabatic");
     expect(TEXT).toContain("fixed entropy generation");
   });

@@ -62,7 +62,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "leaves, plus what the volume generates, is what accumulates; letting the volume shrink to a point turns the "
       + "statement into one equation for each quantity.  In a solid pellet the fluid does not move and the convective term "
       + "is absent; in {@steady-state|steady state} the accumulation is absent as well, and what remains is the divergence of the molecular "
-      + "flux against the source.  That remainder is the balance that step 4 solves.",
+      + "flux against the source.  That remainder is the balance solved on the pellet in the section on the sphere with reaction.",
     formula: String.raw`\frac{\partial c}{\partial t} + \nabla\!\cdot(c\,\vec{v}) + \nabla\!\cdot\vec{J} = S`,
     where: [
       { sym: "c", means: "Amount of the conserved quantity per unit volume.", unit: "mol/m3 (or J/m3, kg m/s per m3)" },
@@ -123,13 +123,13 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "water, the viscosity divided by the density, is in square metres per second and sits beside the diffusion "
       + "coefficients, because it is the diffusivity of momentum.  What this chapter claims about the three numbers is "
       + "only their units and their ranking; the groups that compare them are in the chapter on dimensionless groups.",
-    note: "The values are golden rows of the case headNumbers01, read through the same table as the chapter on orders of "
+    note: "The values are stored results of the case headNumbers01, read through the same table as the chapter on orders of "
       + "magnitude, so one number has one value in both chapters.",
   },
   {
     n: 4,
     title: "A species balance in a sphere with reaction",
-    body: "A porous catalyst sphere is the smallest case in which the balance of step 1 is solved in full.  The reactant "
+    body: "A porous catalyst sphere is the smallest case in which the balance on a differential volume is solved in full.  The reactant "
       + "diffuses inward through the pores and is consumed by a first-order reaction, the pellet does not move, and the "
       + "state is steady, so the divergence of the flux equals the consumption.  With Fick's law written for the "
       + "effective diffusion coefficient of the pores, and the sphere's symmetry, the balance is an ordinary differential "
@@ -148,7 +148,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "Rate constant of the first-order reaction, per unit volume of the pellet.", unit: "1/s" },
       { sym: "c_{\\mathrm{centre}}", means: "Concentration at the centre of the pellet.", unit: "mol/m3" },
       { sym: "c_s", means: "Concentration at the surface of the pellet.", unit: "mol/m3" },
-      { sym: "\\phi", means: "{@thiele-modulus|Thiele modulus} on the radius, the ratio of the reaction rate to the diffusion rate across the pellet.", unit: "-" },
+      { sym: "\\phi", means: "{@thiele-modulus|Thiele modulus} on the radius, the square root of the ratio of the reaction rate to the diffusion rate across the pellet.", unit: "-" },
       { sym: "R", means: "Radius of the pellet.", unit: "m" },
     ],
     leadsTo: {
@@ -158,7 +158,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       body: "That chapter varies the modulus, the shape and the temperature of the same operation, and draws the effectiveness factor against the modulus.",
     },
     note: "The heat balance of the same volume has the same shape with the conductivity in place of the diffusion coefficient "
-      + "and the heat of reaction as the source; step 5 reads it on the second run.",
+      + "and the heat of reaction as the source; the section on the boundary conditions reads it on the second run.",
   },
   {
     n: 5,
@@ -171,7 +171,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "order in the space coordinate needs one at each end.  Three kinds are used.  A condition of symmetry sets the flux to "
       + "zero where the geometry makes the two sides alike, as at the centre of the pellet.  A fixed value sets the "
       + "quantity itself, as the concentration at the surface of the pellet.  A condition on the flux sets the gradient or "
-      + "relates it to the difference with the surroundings, which is the subject of the next step.  The table shows the "
+      + "relates it to the difference with the surroundings, which is the subject of the next section.  The table shows the "
       + "first two on the field the engine wrote: the value at the surface is the declared one, and the centre is where "
       + "the field flattens.  The same volume carries a heat balance with the same boundary conditions, and the engine "
       + "solves it on the second run: the temperature at the centre rises above the surface by an amount fixed by the heat of "
@@ -188,7 +188,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       { sym: "h", means: "Coefficient that relates the flux at the surface to a concentration difference.", unit: "m/s" },
       { sym: "c_b", means: "Concentration in the surroundings of the pellet.", unit: "mol/m3" },
     ],
-    note: "The run uses the first two conditions.  The third is written to name the kind; the next step forms "
+    note: "The run uses the first two conditions.  The third is written to name the kind; the next section forms "
       + "its coefficient from the engine's flux.",
   },
   {
@@ -232,7 +232,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Where the subject divides",
-    body: "The balance of step 1, the three laws of step 2 and the boundary conditions of step 5 are what every chapter of the "
+    body: "The balance on a differential volume, the three flux laws and the boundary conditions are what every chapter of the "
       + "branch uses.  The questions that remain are which terms matter and which coefficient is needed for the geometry at "
       + "hand.  The table names where each is treated, and marks the sub-branches of this branch that are in preparation.",
   },
@@ -278,7 +278,7 @@ export const LOCAL_LIMITS: readonly { id: string; title: string; body: string }[
     id: "momentum-not-run",
     title: "Momentum is stated, not run",
     body: "The {@component-balance|species balance} and the heat balance of the pellet are solved by the engine; the balance of momentum is "
-      + "written in the first step and its law in the second, and the chapter reads no velocity profile of the engine.  "
+      + "written in the first section and its law in the second, and the chapter reads no velocity profile of the engine.  "
       + "The viscosity enters through the table of coefficients alone.",
   },
   {
@@ -298,8 +298,8 @@ export const LOCAL_LIMITS: readonly { id: string; title: string; body: string }[
   {
     id: "ratios-elsewhere",
     title: "The ratios of the coefficients are in the next chapter",
-    body: "The table gives the three coefficients and the kinematic viscosity of water; the Prandtl, Schmidt and Lewis "
-      + "numbers need the heat capacity and the density of each fluid and are defined in the chapter on dimensionless groups.",
+    body: "The table gives the three coefficients and the diffusivities of momentum and of heat; the Prandtl, Schmidt and Lewis "
+      + "numbers are ratios of diffusivities and are defined in the chapter on dimensionless groups.",
   },
   {
     id: "page-arithmetic",

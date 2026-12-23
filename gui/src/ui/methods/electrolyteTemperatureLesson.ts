@@ -34,7 +34,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
  *  (held by tests/electrolyteTemperature.test.ts). */
 export const ET_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
   { file: "src/thermo/electrolyte/PitzerSingleSalt.H", line: 72, contains: "tCorrelationForm linearSlopes" },
-  { file: "src/thermo/electrolyte/PitzerHMW.cpp", line: 412, contains: '(above ? "ABOVE" : "BELOW")' },
+  { file: "src/thermo/PairAudit.H", line: 362, contains: '(above ? "ABOVE" : "BELOW")' },
   { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1586, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
   { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1608, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
   { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
@@ -88,8 +88,8 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "of their data. A record without a span is used at any temperature without a sentence "
       + "from the engine; a record with one makes the engine say so on leaving it. The counts "
       + "change when the catalogue does; the page reads the directory and types none of them.",
-    note: "In the engine: the span is announced by the validity note of the Pitzer-HMW kernel "
-      + "(src/thermo/electrolyte/PitzerHMW.cpp, line 394), which names the pair, the temperature "
+    note: "In the engine: the span is announced by the validity note the activity kernels share "
+      + "(src/thermo/PairAudit.H, line 362), which names the pair, the temperature "
       + "of the run and the distance to the span.",
   },
   {
@@ -117,10 +117,10 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "extrapolation, once per run, with the pair, the temperature and the distance to the span. "
       + "The figure puts Pitzer-HMW beside Bromley for one salt over the temperature range of "
       + "Bromley's rule; the shaded part lies beyond the span the engine states for the Pitzer "
-      + "record of the pair. Where the two families part is an estimate of the uncertainty of the "
-      + "answer, and a lower bound on it: neither is measured here, since the tree holds no "
+      + "record of the pair. Where the two families part, at least one of them is off by half of "
+      + "the difference or more, and the difference says nothing on which: neither is measured here, since the tree holds no "
       + "activity coefficient of these salts away from 25 °C apart from KCl.",
-    note: "In the engine: the sentence is the validity note of the kernel (PitzerHMW.cpp, line 326); "
+    note: "In the engine: the sentence is the same validity note (src/thermo/PairAudit.H, line 362); "
       + "it is printed the first time the pair is used outside its span in a run, so the page "
       + "starts a run of its own for the temperature chosen.",
   },
@@ -134,7 +134,8 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "and anhydrite are the case: the Ca-SO4 record carries no temperature dependence, so its "
       + "coefficients stay at 25 °C, and the whole change of solubility with temperature, "
       + "including the change of the stable solid between the hydrate and the anhydrous salt, "
-      + "comes from the two constants K(T). The engine prints a sentence saying so for every run.",
+      + "comes from the two constants K(T) and from the Debye-Hückel slope of the solvent, the only part of the "
+      + "activity model that follows T here. The engine prints a sentence saying so for every run.",
     formula: String.raw`\frac{\mathrm{d}\ln K_{sp}}{\mathrm{d}T} = \frac{\Delta H^{\circ}}{R T^{2}}, \qquad \ln K_{sp}(T) = \ln K_{sp}(T_0) - \frac{\Delta H^{\circ}}{R}\left(\frac{1}{T}-\frac{1}{T_0}\right)`,
     where: [
       { sym: "K_{sp}", means: "solubility constant of the solid, on the activity scale" },

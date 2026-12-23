@@ -395,7 +395,7 @@ export const FAST_SLOW_LIMITS: readonly LessonLimit[] = [
   {
     id: "synthetic",
     title: "Author-set species and constants",
-    body: "A, B and C are the corpus's synthetic stand-ins, and every rate constant and holdup is chosen for the "
+    body: "A, B and C are synthetic species, and every rate constant and holdup is chosen for the "
       + "chapter; each number is an assumption of the case.  The reactors are isothermal, so no heat of "
       + "reaction enters.",
   },

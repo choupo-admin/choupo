@@ -200,7 +200,7 @@ export function ElectrolyteSideBySideTool({ runs }: { runs?: SbsRuns } = {}): JS
   const allD = MAP_T.flatMap((tc) => mapPts(tc).map(([, y]) => y));
   const mapPanel = (
     <Panel title={`${salt.label}: Bromley from Pitzer-HMW against molality at three temperatures`} origin={["engine", "page"]}
-      originNote="both gamma values are engine runs of the ionActivity grid of chapter 4; the difference is the page's arithmetic, 100 (Bromley / Pitzer − 1)">
+      originNote="both gamma values are engine runs of the ionActivity grid of the chapter on temperature; the difference is the page's arithmetic, 100 (Bromley / Pitzer − 1)">
       <Status busy={winHooks[SBS_SALTS.findIndex((s) => s.id === saltId)]!.busy && !runs} err={null} what="engine run in progress: Pitzer and Bromley over temperature" />
       <Plot aria="difference of Bromley from Pitzer against molality" logX={false} x0={0.5} x1={3}
         y0={Math.min(0, ...allD) - 1} y1={Math.max(0, ...allD) + 1} xLabel="m, mol/kg" yLabel="Bromley from Pitzer, %"

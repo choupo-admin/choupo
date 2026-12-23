@@ -341,7 +341,7 @@ function SixSystemsTable(): JSX.Element {
       {rows.map((s) => (
         <Text key={s.sys.id} size="xs" c="dimmed" mt={2}>
           {s.sys.label}: {s.computed
-            ? `mean (measured − θ = ψ = 0) = ${g(s.meanDevZeroPct)} % of the measured solubility; ${s.why}`
+            ? `mean (measured − prediction with θ = ψ = 0) = ${g(s.meanDevZeroPct)} % of the measured solubility; ${s.why}`
             : `not computed: ${s.why}`}
         </Text>
       ))}
@@ -412,7 +412,7 @@ function EngineTable(): JSX.Element {
   return (
     <Box data-table="engine">
       <OriginMark of={["engine", "page"]}
-        note={`engine: a recorded ${ENGINE_RECORD.binary} run at commit ${ENGINE_RECORD.commit} (${ENGINE_RECORD.date}), pitzerHMW speciate and pitzerActivity, every record from data/standards/; page: the chapter's TypeScript`} />
+        note={`engine: a recorded ${ENGINE_RECORD.binary} run at commit ${ENGINE_RECORD.commit} (${ENGINE_RECORD.date}), pitzerHMW speciate and pitzerActivity, every record from data/standards/; page: the chapter's arithmetic`} />
       <Table withTableBorder fz="xs" mt={4}>
         <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>engine</Table.Th>
           <Table.Th>chapter</Table.Th><Table.Th>|Δ ln γ|</Table.Th></Table.Tr></Table.Thead>
@@ -683,7 +683,7 @@ export function SaltMixingTool(): JSX.Element {
   const exampleRoutes = (
     <Example n={4} title="Binary solubility from the catalogue's K_sp and from the measurement">
       <OriginMark of={["page", "reference"]}
-        note="points and dotted lines: Farelo et al. 1993 Tables 1 and 2; solid lines: the catalogue K_sp (logK25, van't Hoff dH) solved with the catalogue's single-salt Pitzer" />
+        note="points and dotted lines: Farelo et al. 1993 Tables 1 and 2; the other lines: the catalogue K_sp (logK25, van't Hoff dH) solved with the catalogue's single-salt Pitzer" />
       <BinaryFigure />
       <Text size="xs" c="dimmed">
         Above 300 K the catalogue's sylvite constant, carried by a van&apos;t Hoff enthalpy of {KSP_KCL.dH} J/mol,
