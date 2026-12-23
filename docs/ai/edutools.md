@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 172 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 173 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -14,6 +14,7 @@ The case a run reads, the log it writes and what the result is worth: the pages 
 
 - Assembly of a case from its dictionaries (`case-assembly`, I): Folders, grammar, order of reading and record precedence of a case.
 - The run log (`run-log`, I): Header, unit traces, verdicts and exit codes of an engine run.
+- What makes a model useful? (`useful-model`, I): One motor sized by a law, a correlation and a rule.
 - Proof and assumption (`logic-and-measurement`, C): What a run proves for any input, what only a measurement gives.
 
 ### 1. Process formulation and balances
@@ -237,7 +238,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 
 ## Guided sequences (one subject, several tools in order)
 
-- How Choupo works (`how-choupo-works`): `case-assembly`, `run-log`, `logic-and-measurement`.
+- How Choupo works (`how-choupo-works`): `case-assembly`, `run-log`, `useful-model`, `logic-and-measurement`.
 - State, laws and properties (`thermodynamics`): `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `gibbs-chemical-potential`.
 - Pure substances and cycles (`pure-fluids-cycles`): `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`.
 - Equations of state (`equations-of-state`): `two-roots`, `pcsaft-theory`.

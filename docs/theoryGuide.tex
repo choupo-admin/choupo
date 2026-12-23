@@ -26937,6 +26937,40 @@ engine's advisory calls indicative beyond an ionic strength of about one half, f
 several at 4 to 6\,mol/kg; Pitzer--HMW is itself held to the measured coefficients of Hamer and Wu (cases
 \code{tutorials/props/electrolyte/davies01\_band\_edge}, \code{pitzer\_gamma\_hamer\_wu}).  Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.
 
+\subsection{Three kinds of knowledge in one decision: bound, correlation and rule}\label{sec:useful-model}
+
+A calculation serves a decision when its margin is compared with the step between the choices.  The example is the motor of a pump that moves a
+liquid of constant density through a line in steady flow.  The energy balance gives the shaft power
+\begin{equation}\label{eq:um-power}
+P=\frac{\dot m}{\eta}\left(g\,\Delta z+\frac{\Delta p}{\rho}+w_\mathrm{f}\right),
+\end{equation}
+with $\dot m$ the mass flow, $g$ the acceleration of gravity, $\Delta z$ the lift, $\Delta p$ the pressure difference between the two ends, $\rho$
+the density, $w_\mathrm{f}$ the friction work per unit mass and $\eta$ the pump efficiency.  The second law gives $w_\mathrm{f}\ge0$ and
+$\eta\le1$, so that
+\begin{equation}\label{eq:um-bound}
+P\ge P_\mathrm{min}=\dot m\left(g\,\Delta z+\frac{\Delta p}{\rho}\right),
+\end{equation}
+a \emph{bound} free of any fitted number.  A \emph{semi-empirical correlation} supplies $w_\mathrm{f}$: theory gives the form (the loss is
+proportional to $\tfrac{L}{D}\tfrac{v^2}{2}$, the factor depends on $\mathrm{Re}$ and $\varepsilon/D$ only, and it equals $64/\mathrm{Re}$ in
+laminar flow) and measurements give the constants and exponents of the turbulent branch~\cite{Colebrook1939,Haaland1983,Churchill1977}.  The
+efficiency and its uncertainty come from Eqs.~\ref{eq:pump-eta} and~\ref{eq:pump-eta-band}.  A \emph{rule of thumb} replaces both: a loss of
+0.5\,kPa/m for liquids of low viscosity pumped at 1 to 3\,m/s~\cite{TowlerSinnott2008} (p.~265), and a pump efficiency of 45\,\% at 100\,gpm
+and 70\,\% at 500\,gpm (Couper, Penney, Fair and Walas, \emph{Chemical Process Equipment}, 2nd ed., 2005, p.~xv).
+
+The motor is the first rated output at or above $P$, $N=\min\{N_i:N_i\ge P\}$, on the list of Table~1 of Annex~I of Regulation (EU) 2019/1781.
+The \emph{decision margin} of a quantity $x$ is the change $\delta x$, the others held, for which $P(x+\delta x)=N$.  A refinement of $x$ can
+change the choice only when its uncertainty reaches $\delta x$.  For the pressure terms and for the efficiency,
+\begin{equation}\label{eq:um-margin}
+\delta(\Delta p_\mathrm{pump})=\frac{N\eta}{\dot V}-\Delta p_\mathrm{pump},\qquad \eta_\mathrm{limit}=\frac{\dot V\,\Delta p_\mathrm{pump}}{N},
+\end{equation}
+with $\dot V$ the volume flow and $\Delta p_\mathrm{pump}$ the pressure difference the pump supplies.  On the line of
+\code{pipe01\_water\_line} at 2000\,kmol/h the bound is 0.196\,kW, the rule gives 0.639 to 0.994\,kW and the correlations 0.456 to 0.518\,kW, that is one
+motor, 0.55\,kW; friction would have to rise by 62\,\% to change it, and the three friction correlations differ by 1.7\,\%.  At 2150\,kmol/h the
+band of the correlations, 0.523 to 0.592\,kW, contains the size 0.55\,kW and the efficiency decides.  Validity: single-phase liquid of constant density, a pump inside the
+window of Section~\ref{sec:pump-selection}, no project margin on the motor, losses at the two ends of the line left out.  The spread between
+correlations is a measure of their agreement and not of their distance from a real pipe.  The runs are repeated by
+\file{bin/curate/c1031\_useful\_model\_runs.py}.  Chapter: \code{tool=useful-model} of the EduTools Guide.
+
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
 \begin{figure}[ht]
@@ -54080,6 +54114,29 @@ operator can change in real time) and \emph{design constraints}
 that live on a higher control layer.  Same conceptual split as
 Choupo's unit-op vs DesignSpec layering.
 
+\bibitem{Colebrook1939} Colebrook, C. F., ``Turbulent Flow in Pipes,
+with Particular Reference to the Transition Region between the Smooth and
+Rough Pipe Laws,'' \emph{J. Inst. Civ. Eng.}\ \textbf{11}(4),
+133--156, 1939.  The implicit friction-factor equation interpolating
+Nikuradse's smooth- and rough-pipe data; Choupo's \code{Colebrook}
+model.
+
+\bibitem{Haaland1983} Haaland, S. E., ``Simple and Explicit Formulas for
+the Friction Factor in Turbulent Pipe Flow,'' \emph{J. Fluids Eng.}\
+\textbf{105}(1), 89--90, 1983.  The explicit approximation to
+Colebrook used by Choupo's \code{Haaland} model.
+
+\bibitem{Churchill1977} Churchill, S. W., ``Friction-Factor Equation
+Spans All Fluid-Flow Regimes,'' \emph{Chem. Eng.}\ \textbf{84}(24),
+91--92, 1977.  The single explicit expression defined for every
+$\mathrm{Re}$, an interpolation through the transition band; Choupo's
+default \code{Churchill} model.
+
+\bibitem{TowlerSinnott2008} Towler, G., \& Sinnott, R. (2008). \emph{Chemical Engineering Design:
+Principles, Practice and Economics of Plant and Process Design}, 1st ed., Butterworth-Heinemann
+(\S5 typical pipe velocities; \S10.9 gas--liquid separators, eqs.\ 10.10--10.11, Fig.\ 10.51,
+examples 10.5--10.6).
+
 \bibitem{Michelsen} Michelsen, M. L., ``The Isothermal Flash Problem.
 Part I --- Stability'' and ``Part II --- Phase-Split Calculation'',
 \emph{Fluid Phase Equilibria}, 9, 1--19, 21--40 (1982). The
@@ -54528,18 +54585,6 @@ les tuyaux}, Mallet-Bachelier, Paris, 1857.  The velocity-head form of
 the pipe-friction law and the experiments behind the friction factor;
 the modern name credits both.
 
-\bibitem{Colebrook1939} Colebrook, C. F., ``Turbulent Flow in Pipes,
-with Particular Reference to the Transition Region between the Smooth and
-Rough Pipe Laws,'' \emph{J. Inst. Civ. Eng.}\ \textbf{11}(4),
-133--156, 1939.  The implicit friction-factor equation interpolating
-Nikuradse's smooth- and rough-pipe data; Choupo's \code{Colebrook}
-model.
-
-\bibitem{Haaland1983} Haaland, S. E., ``Simple and Explicit Formulas for
-the Friction Factor in Turbulent Pipe Flow,'' \emph{J. Fluids Eng.}\
-\textbf{105}(1), 89--90, 1983.  The explicit approximation to
-Colebrook used by Choupo's \code{Haaland} model.
-
 \bibitem{Reynolds1883} Reynolds, O., ``An Experimental Investigation of
 the Circumstances Which Determine Whether the Motion of Water Shall Be
 Direct or Sinuous, and of the Law of Resistance in Parallel Channels,''
@@ -54560,12 +54605,6 @@ D. and Hof, B., ``The Onset of Turbulence in Pipe Flow,'' \emph{Science}
 \textbf{333}, 192--196, 2011.  The abstract was read; the value
 $\mathrm{Re}_c \approx 2040$ is cited as Mukund and Hof report
 it.
-
-\bibitem{Churchill1977} Churchill, S. W., ``Friction-Factor Equation
-Spans All Fluid-Flow Regimes,'' \emph{Chem. Eng.}\ \textbf{84}(24),
-91--92, 1977.  The single explicit expression defined for every
-$\mathrm{Re}$, an interpolation through the transition band; Choupo's
-default \code{Churchill} model.
 
 \bibitem{Butterworth1975} Butterworth, D., ``A Comparison of Some
 Void-Fraction Relationships for Co-Current Gas--Liquid Flow,''
@@ -54594,11 +54633,6 @@ Transfer}, Butterworth--Heinemann (edition and equation numbers not verified
 against a primary page by the author of the section).  The compressible-flow
 chapter treats isothermal flow of an ideal gas in a pipe, whose result is
 Eq.~(\ref{eq:gasline-exact}); Choupo's gas line.
-
-\bibitem{TowlerSinnott2008} Towler, G., \& Sinnott, R. (2008). \emph{Chemical Engineering Design:
-Principles, Practice and Economics of Plant and Process Design}, 1st ed., Butterworth-Heinemann
-(\S5 typical pipe velocities; \S10.9 gas--liquid separators, eqs.\ 10.10--10.11, Fig.\ 10.51,
-examples 10.5--10.6).
 
 \bibitem{KuniiLevenspiel1991} Kunii, D., \& Levenspiel, O., \emph{Fluidization
 Engineering}, 2nd ed., Butterworth-Heinemann, 1991, ISBN 978-0-409-90233-4.

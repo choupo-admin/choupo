@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 331 concepts, each with one home section, and 1599 links to them from the prose of 170 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 333 concepts, each with one home section, and 1605 links to them from the prose of 171 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -66,7 +66,7 @@ There are 331 concepts, each with one home section, and 1599 links to them from 
 | UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 9 chapters |
 | Activity coefficient at infinite dilution (`infinite-dilution-activity-coefficient`) | activity coefficients at infinite dilution, infinite-dilution activity coefficient, infinite-dilution activity coefficients | `unifac-theory`: Activity coefficient at infinite dilution (`step=activity-coefficient-at-infinite-dilution`) | 4 chapters |
-| Design heuristic (`design-heuristic`) | design heuristics, heuristic, heuristics, rule of thumb, rules of thumb | `rules-of-thumb`: Design heuristic (`step=design-heuristic`) | 10 chapters |
+| Design heuristic (`design-heuristic`) | design heuristics, heuristic, heuristics, rule of thumb, rules of thumb | `rules-of-thumb`: Design heuristic (`step=design-heuristic`) | 11 chapters |
 | Operating line of a flash (`flash-line`) | operating line of the flash | `flash-operating-line`: Flash balance and operating line (`step=flash-balance-and-operating-line`) | 1 chapters |
 | Rachford-Rice equation (`rachford-rice-equation`) | Rachford-Rice, Rachford and Rice | `flash-operating-line`: Rachford-Rice equation (`step=rachford-rice-equation`) | 3 chapters |
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 5 chapters |
@@ -129,6 +129,8 @@ There are 331 concepts, each with one home section, and 1599 links to them from 
 | Single-pass conversion (`single-pass-conversion`) | conversion per pass, per-pass conversion | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 3 chapters |
 | Overall conversion (`overall-conversion`) | overall conversions | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 0 chapters |
 | Purge fraction (`purge-fraction`) | purge fractions | `recycle-and-purge`: An inert leaves only by the purge (`step=an-inert-leaves-only-by-the-purge`) | 0 chapters |
+| Semi-empirical correlation (`semi-empirical-correlation`) | semi-empirical correlations | `useful-model`: Friction: form from theory, numbers from measurements (`step=friction-form-from-theory-numbers-from-measurements`) | 0 chapters |
+| Decision margin (`decision-margin`) | decision margins | `useful-model`: The motor: which refinement changes the choice (`step=the-motor-which-refinement-changes-the-choice`) | 0 chapters |
 | Law verdict (`law-verdict`) | verdict of the laws | `logic-and-measurement`: One run, five verdicts (`step=one-run-five-verdicts`) | 0 chapters |
 | Declared assumption (`model-assumption`) | - | `logic-and-measurement`: An assumed efficiency (`step=an-assumed-efficiency`) | 3 chapters |
 | Validation anchor (`validation-anchor`) | anchor row | `logic-and-measurement`: What only a measurement gives (`step=what-only-a-measurement-gives`) | 0 chapters |
@@ -179,12 +181,12 @@ There are 331 concepts, each with one home section, and 1599 links to them from 
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 28 chapters |
 | Order of convergence (`order-of-convergence`) | rate of convergence, convergence rate, quadratic convergence, linear convergence | `equations-to-result`: How fast: the order of convergence (`step=how-fast-the-order-of-convergence`) | 1 chapters |
 | Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 24 chapters |
-| Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 2 chapters |
+| Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 3 chapters |
 | Total condenser (`total-condenser`) | total condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 10 chapters |
 | Partial condenser (`partial-condenser`) | partial condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 6 chapters |
 | Energy balance of a column (`column-energy-balance`) | energy balance of the column | `column-system`: Energy balance of the column (`step=energy-balance-of-the-column`) | 1 chapters |
 | Rectifying line (`rectifying-line`) | rectifying operating line | `column-system`: Balance on a section: the operating line (`step=balance-on-a-section-the-operating-line`) | 4 chapters |
-| Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 2 chapters |
+| Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 3 chapters |
 | Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 0 chapters |
 | Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 5 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
@@ -218,7 +220,7 @@ There are 331 concepts, each with one home section, and 1599 links to them from 
 | Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
-| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 11 chapters |
+| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 12 chapters |
 | Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 2 chapters |
 | Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 8 chapters |
@@ -229,7 +231,7 @@ There are 331 concepts, each with one home section, and 1599 links to them from 
 | Chilton-Colburn analogy (`chilton-colburn-analogy`) | Chilton-Colburn, j-factor, j factor | `dimensionless-groups`: The analogy between heat and mass transfer (`step=the-analogy-between-heat-and-mass-transfer`) | 3 chapters |
 | Biot number (`biot-number`) | - | `dimensionless-groups`: Biot number: resistance inside against resistance outside (`step=biot-number-resistance-inside-against-resistance-outside`) | 2 chapters |
 | Damköhler number (`damkohler-number`) | Damkohler number | `dimensionless-groups`: Damköhler number: reaction against transport (`step=damkohler-number-reaction-against-transport`) | 3 chapters |
-| Pi theorem (`pi-theorem`) | Buckingham | `correlation-simplicity`: Number of dimensionless groups: the Pi theorem (`step=number-of-dimensionless-groups-the-pi-theorem`) | 1 chapters |
+| Pi theorem (`pi-theorem`) | Buckingham | `correlation-simplicity`: Number of dimensionless groups: the Pi theorem (`step=number-of-dimensionless-groups-the-pi-theorem`) | 2 chapters |
 | Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 7 chapters |
 | Fall-off of a rate constant (`fall-off`) | fall-off, Lindemann, Troe | `how-do-we-know-k`: Pressure dependence: Lindemann and Troe fall-off (`step=pressure-dependence-lindemann-and-troe-fall-off`) | 1 chapters |
 | Ignition delay (`ignition-delay`) | ignition delays | `methane-assembly`: Ignition delay (`step=ignition-delay`) | 0 chapters |
@@ -333,7 +335,7 @@ There are 331 concepts, each with one home section, and 1599 links to them from 
 | Partition curve (`partition-curve`) | partition curves | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 0 chapters |
 | Cut size of a screen or classifier (`screen-cut-size`) | cut size of a screen, cut size of the screen, cut size of the classifier | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 0 chapters |
 | Circulating load (`circulating-load`) | circulating loads | `particle-size-milling`: Closed circuit and circulating load (`step=closed-circuit-and-circulating-load`) | 0 chapters |
-| Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
+| Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 7 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |
 | Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 37 chapters |

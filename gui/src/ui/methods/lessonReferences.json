@@ -6992,6 +6992,68 @@
           }
         }
       ]
+    },
+    "useful-model": {
+      "references": [
+        {
+          "text": "Towler, G.; Sinnott, R. (2008). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 1st ed. Butterworth-Heinemann (Elsevier), Amsterdam.",
+          "note": "Section 5.6, p. 265: velocity and pressure loss per meter of pumped liquids of low viscosity, as the line list of the engine cites them.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/towler-chemical-engineering-design-1ed.pdf: title, authors, 'Copyright 2008, Elsevier Inc.' and ISBN 978-0-7506-8423-1 read in the text layer of PDF pp. 1-5; PDF pp. 588-593 read in the text layer, Table 10.7 read as a 300 dpi page image, row by row, and Figs. 10.25-10.28 viewed (printed page = PDF page - 18) (dryer-selection, expert review 2026-11-21)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Couper, J. R.; Penney, W. R.; Fair, J. R.; Walas, S. M. (2005). Chemical Process Equipment: Selection and Design, 2nd ed. Gulf Professional Publishing (Elsevier). Rules of Thumb: Summary.",
+          "note": "Page xv, Pumps, rule 4: the efficiency of centrifugal pumps, 45 % at 100 gpm and 70 % at 500 gpm.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the front-matter chapter Rules of Thumb: Summary read in the text layer of an open copy (eprints2.undip.ac.id/id/eprint/1460, PDF page 6, running foot 'Couper: Chemical Process Equipment Final proof 13.11.2004 page xv'); title, authors and edition from the publisher's catalogue as listed by globalspec.com (reference 22838); the rest of the book was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "European Commission (2019). Commission Regulation (EU) 2019/1781 of 1 October 2019 laying down ecodesign requirements for electric motors and variable speed drives. Official Journal of the European Union L 272, 25.10.2019, 74–94.",
+          "url": "https://data.europa.eu/eli/reg/2019/1781/oj",
+          "note": "Annex I, Table 1 (pp. 83–84): the rated outputs of motors, 0.12 kW to 1000 kW, taken here as the sizes on sale up to 11 kW.",
+          "verified": {
+            "method": "official",
+            "evidence": "the Official Journal text L 272 of 25.10.2019 read as the PDF republished by the Swedish Energy Agency (energimyndigheten.se, motors-ecodesign-2019-1781_191025_en.pdf): the column of rated outputs of Tables 1 to 3 read row by row",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Gülich, J. F. (2020). Centrifugal Pumps, 4th ed. Springer.",
+          "doi": "10.1007/978-3-030-14788-4",
+          "note": "Table 3.9, p. 163: the efficiency expected of a well-designed single-stage pump and its uncertainty, as the engine evaluates them.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-3-030-14788-4: author, title, publisher and year matched; the edition, table and page are those the engine cites (docs/theoryGuide.tex, sec:pump-selection); the book was not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Colebrook, C. F. (1939). Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws. Journal of the Institution of Civil Engineers 11(4), 133–156.",
+          "doi": "10.1680/ijoti.1939.13150",
+          "note": "One of the three friction-factor equations compared at the flow of the line. The article was not read; the equation is the one the engine evaluates.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1680/ijoti.1939.13150 fetched 2026-12-12: author C. F. Colebrook, title, Journal of the Institution of Civil Engineers, volume 11, issue 4, pages 133-156 and year 1939 matched (C674, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Haaland, S. E. (1983). Simple and explicit formulas for the friction factor in turbulent pipe flow. Journal of Fluids Engineering 105(1), 89–90.",
+          "doi": "10.1115/1.3240948",
+          "note": "One of the three friction-factor equations compared at the flow of the line. The article was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.3240948 fetched 2026-12-12: author S. E. Haaland, title, Journal of Fluids Engineering, volume 105, issue 1, pages 89-90 and year 1983 matched (C674, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        }
+      ]
     }
   }
 }
