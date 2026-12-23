@@ -181,7 +181,7 @@ function GravityCard(): JSX.Element {
       </Text>
       <OriginMark of={["page", "assumption"]}
         assumed="the two fluid properties, the geometry of the line and the loss coefficients listed in the sentence above"
-        arithmetic="v = √(2 g H / (f L/D + ΣK)); Re = ρ v D / μ; f from the Churchill expression of section 3 at that Re and ε/D; repeated until v changes by less than 1 part in 10 000"
+        arithmetic="v = √(2 g H / (f L/D + ΣK)); Re = ρ v D / μ; f from the Churchill expression of the section on the friction factor at that Re and ε/D; repeated until v changes by less than 1 part in 10 000"
         note="an iteration of the page with the expression the engine's pipe uses for f; no engine run stands behind these numbers" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-gravity-table="">
@@ -244,7 +244,7 @@ function FamilyTable(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <OriginMark of="page" note="a reading of the family's chapters against the balance of section 1; it carries no computed number" />
+      <OriginMark of="page" note="a reading of the family's chapters against the mechanical-energy balance of the first section; it carries no computed number" />
     </Box>
   );
 }
@@ -297,7 +297,7 @@ function ExampleCard({ f, busy, err }: { f: LineFacts; busy: boolean; err: strin
             <Row what="Reynolds number, ρ v D / μ" value={g4(f.Re_page)} unit="—" by="page" />
             <Row what="regime" value={regime} unit="—" by="engine" />
             <Row what="friction factor, reported by the unit" value={g4(f.f)} unit="—" by="engine" />
-            <Row what="friction factor, Churchill expression of section 3" value={g4(f.f_page)} unit="—" by="page" />
+            <Row what="friction factor, Churchill expression" value={g4(f.f_page)} unit="—" by="page" />
             <Row what="laminar value 64/Re at this Reynolds number, for comparison" value={g3(f.f_laminar)} unit="—" by="page" />
             <Row what="temperature at the inlet and at the outlet" value={`${g4(f.T_in)} and ${g4(f.T_out)}`} unit="K" by="engine" />
           </Table.Tbody>
@@ -413,8 +413,8 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `Elevation: ${w.rho} × ${G_STANDARD} × ${q.dz} = ${f0(s.dPz)} Pa.`,
         `P₁ − P₂ = ${f0(s.dP)} Pa = ${f1(s.dP / 1000)} kPa; inlet pressure = ${q.Pout} + ${f1(s.dP / 1000)} = ${f1(s.Pin / 1000)} kPa.`,
       ],
-      error: "Omitting the elevation term, or giving it the wrong sign for a rising line, shifts the answer by "
-        + `${f1(s.dPz / 1000)} kPa.  Entering the diameter in mm in the Reynolds number or in L/D, and reading a `
+      error: "Omitting the elevation term shifts the answer by "
+        + `${f1(s.dPz / 1000)} kPa, and giving it the wrong sign for a rising line shifts it by twice that.  Entering the diameter in mm in the Reynolds number or in L/D, and reading a `
         + "Fanning chart as a Darcy factor, are the other frequent errors.",
     },
     3: {

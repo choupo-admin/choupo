@@ -217,7 +217,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "rate constant are independent of temperature, so the temperature is locked to the concentration "
       + "(Prater's relation) and no second differential equation is solved.  The engine evaluates it when "
       + "the case declares a thermal block: \\(\\beta\\) is formed from the declared heat of reaction, the "
-      + "effective conductivity and the surface concentration, with \\(D_\\mathrm{eff}\\) from step 2, and the "
+      + "effective conductivity and the surface concentration, with \\(D_\\mathrm{eff}\\) from the section on the effective diffusivity, and the "
       + "temperature field is \\(T_s\\,[1 + \\beta(1 - u)]\\), with its maximum at the centre.  The relation is "
       + "exact within this model.  Its assumptions are a diffusivity evaluated once at \\(T_s\\) by the Fuller "
       + "correlation and held across the pellet, a constant conductivity, and a rate constant that does not rise "
@@ -233,8 +233,8 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       { sym: "T_s", means: "temperature on the external surface, prescribed by the case", unit: "K" },
       { sym: "\\beta", means: "Prater number: relative temperature excursion between surface and centre at \\(u = 0\\)", unit: "-" },
       { sym: "\\Delta H_\\mathrm{rxn}", means: "heat of reaction per mole of reactant, negative for an exothermic reaction.  The case's key "
-        + "heatOfReaction holds it per kilomole, in J/kmol; the page's one conversion (heatOfReactionKJPerMol of its facts "
-        + "module) divides that by a million.  With \\(C_s\\) in kmol/m3 the product of the two in \\(\\beta\\) is in MJ/m3",
+        + "heatOfReaction holds it per kilomole, in J/kmol, which is a million times the value in "
+        + "kJ/mol.  With \\(C_s\\) in kmol/m3 the product of the two in \\(\\beta\\) is in MJ/m3",
         unit: "kJ/mol" },
       { sym: "k_\\mathrm{eff}", means: "effective thermal conductivity of the pellet", unit: "W/(m K)" },
     ],
@@ -284,8 +284,8 @@ export const THIELE_LIMITS: readonly LessonLimit[] = [
       + "dynamicCSTR) do not apply it.  They read the catalyst loading as a unit conversion and evaluate the "
       + "rate at bulk conditions, which is \\(\\eta = 1\\), announced on every run that declares a loading.  A bed "
       + "sized on the intrinsic rate is undersized by the factor \\(1/\\eta\\); an effectiveness factor of 0.2, "
-      + "for example, corresponds to a fivefold undersizing, and this chapter's value is not yet carried into "
-      + "any reactor.",
+      + "for example, corresponds to a fivefold undersizing, and none of the four reactors applies the "
+      + "value computed here.",
   },
   {
     id: "same-dimension",
@@ -298,7 +298,7 @@ export const THIELE_LIMITS: readonly LessonLimit[] = [
   {
     id: "bulk-diffusion",
     title: "Bulk diffusion route",
-    body: "The derived \\(D_\\mathrm{eff}\\) is the molecular route of step 2 at the surface temperature.  "
+    body: "The derived \\(D_\\mathrm{eff}\\) is the molecular route of the section on the effective diffusivity, at the surface temperature.  "
       + "Knudsen diffusion, surface diffusion and the dependence of \\(D_\\mathrm{eff}\\) on temperature across "
       + "the pellet are outside it; a case that needs them declares a measured effective diffusivity.",
   },

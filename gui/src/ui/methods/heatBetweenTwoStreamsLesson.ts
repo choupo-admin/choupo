@@ -321,8 +321,8 @@ export const TWO_STREAMS_LIMITS: readonly { id: string; title: string; body: str
       + "shell-and-tube bundle from its geometry; its condenser and boiler solve a condensing or "
       + "boiling film with the wall temperature; its heater takes a duty.  Choupo has no plate "
       + "exchanger, no air-cooled exchanger and no fired heater among its units, and it takes the "
-      + "jacket of a stirred vessel as a duty in the balance of the contents, with no coefficient or "
-      + "area.",
+      + "jacket of a stirred vessel in the balance of the contents, as a declared duty or as a declared "
+      + "product \\(UA\\) with the temperature of the coolant, and computes no film coefficient for it.",
   },
   {
     id: "variants-table",

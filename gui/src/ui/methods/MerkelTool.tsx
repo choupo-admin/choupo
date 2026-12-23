@@ -496,7 +496,7 @@ export function MerkelTool(): JSX.Element {
             {" "}· cold water {cx(k?.["T_water_out"], 2)} °C
             {" "}· T_wb,in {cx(k?.["T_wb_in"], 2)} °C
             {" "}· range {fmt(k?.["range_K"])} K
-            {" "}· approach {fmt(k?.["approach_K"])} K
+            {" "}· approach {fx(k?.["approach_K"], 2)} K
             {" "}· Me {fmt(k?.["merkelNumber"])}
             {" "}· L/G {fmt(k?.["L_over_G"])}
             {" "}· evaporation {fmt(k?.["evaporation_pct_of_L"], 3)} % of L
@@ -836,7 +836,7 @@ function MerkelDiagram({ active, busyOverlay }: {
               strokeWidth={2} />
             <polyline points={line(hOp)} fill="none" stroke={OP_COLOR}
               strokeWidth={2} />
-            <text x={toX(Tc[n - 1]!) - 6} y={toY(hSat[n - 1]!) + 14}
+            <text x={toX(Tc[n - 1]!) - 16} y={toY(hSat[n - 1]!) + 4}
               textAnchor="end" fontSize={10} fill={SAT_COLOR}>h*(T)</text>
             <text x={toX(Tc[n - 1]!) - 6} y={toY(hOp[n - 1]!) - 8}
               textAnchor="end" fontSize={10} fill={OP_COLOR}>operating</text>
