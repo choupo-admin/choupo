@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*137 of 137 registered operations carry a schema and are documented below.*
+*138 of 138 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -1504,6 +1504,18 @@ A pure fluid from its REFERENCE (multiparameter Helmholtz-energy) equation of st
 | `state` |   | object | — | One state. With p the density is SOLVED: every root of the isotherm is listed (below T_c one per branch; crossings inside the unstable re… |
 | `saturation` |   | object | — | psat, rhoL, rhoV, h and s of both phases and hLV at T, by the Maxwell criterion (equal p and g), from the triple point to the critical po… |
 | `output` |   | object | — | `{ file <name>.csv; }` -- optional; writes a one-row CSV of the state (12 significant digits, SI). |
+
+## `saltSolutionTables`  (saltSolutionTables operation)
+
+Properties of an aqueous salt solution from a Patek-Klomfar formulation record (model PatekLiBr; first record LiBr-water, Patek & Klomfar, Int. J. Refrig. 29 (2006) 566; crystallisation line Boryta 1970). A propsDict operation under choupoProps, NOT a flowsheet unit. At load the record's check values (the paper's Table 9) are reproduced and the run is REFUSED if any is off by more than one unit of its last printed digit. Give exactly ONE mode block: point, isosteres or crystallisation. A state outside the window (273.16-500 K, 0-75 wt %), below the crystallisation line or beyond the last measured crystallisation point is refused, the margin in K in the sentence. h and s are on the formulation's datum (IAPWS-95 water; solution h = s = 0 at w = 0.50, 273.15 K), not the engine's element datum. Theory Guide sec:patek-libr; tutorial tutorials/props/electrolyte/libr01_patek_absorption.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `formulation` | ✓ | string | — | The record name under data/standards/parameters/PatekLiBr/ (case-local constant/parameters/PatekLiBr/ first), e.g. LiBr-water. |
+| `point` |   | object | — | p, rho, cp, h, s per kg of solution, the mole fraction x and the margin to crystallisation in K, printed and stored as diagnostics (p_kPa… |
+| `isosteres` |   | object | — | One table per mass fraction, n temperatures from `from` to `to`. A row outside the window or below the crystallisation line is NOT evalua… |
+| `crystallisation` |   | object | — | The record's measured crystallisation points (w, T) and, for those inside the window, the vapour pressure there. Takes no keys. An output… |
+| `output` |   | object | — | `{ file <name>.csv; }` -- required by `isosteres` and `crystallisation`, optional for `point`. Columns canonical SI per kg of solution. |
 
 ## `scalingScan`  (scalingScan operation)
 

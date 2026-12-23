@@ -3078,6 +3078,50 @@ Speciation/mineral data: case-local constant/electrolyte/ -- a self- contained S
 \end{tutgolden}
 
 \clearpage
+\tutentry{libr01\_patek\_absorption}{tutorials/props/electrolyte/libr01\_patek\_absorption}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{isosteres}\\[-1pt]{\tiny saltSolutionTables}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{crystallisation}\\[-1pt]{\tiny saltSolutionTables}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{absorber}\\[-1pt]{\tiny saltSolutionTables}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{generator}\\[-1pt]{\tiny saltSolutionTables}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Aqueous lithium bromide on the Patek \& Klomfar (2006) formulation: vapour pressure against temperature at constant mass fraction, the measured crystallisation line of Boryta (1970), and the absorber and generator states of a single-effect absorption chiller with their margin to crystallisation.}
+\begin{tutnarrative}
+the working pair of an absorption chiller.
+
+Aqueous lithium bromide on the formulation of Patek \& Klomfar, Int. J. Refrig. 29 (2006) 566 (record data/standards/parameters/PatekLiBr/ LiBr-water.dat; the water vapour pressure, Eq. 28, is the tree's water record). Every run reproduces the paper's Table 9 at load and announces the worst deviation.
+
+`isosteres` -- p, rho, cp, h, s against T at w = 0.50, 0.55, 0.60, 0.65 (mass fraction of LiBr), 275 .. 450 K in 5 K steps. A row below the crystallisation line is NOT evaluated: the CSV says `crystallises` and writes its (negative) margin in K; the run prints the refusal of the first such row of each isostere. `crystallisation` -- the 30 measured points of Boryta (1970), the line below which the solution crystallises; for the points inside the formulation's window (T >= 273.16 K) the vapour pressure there. `absorber` -- 40 degC, w = 0.60: the strong solution leaving the absorber of a single-effect chiller; its vapour pressure (0.66 kPa) is what lets it absorb water vapour from an evaporator at 5-7 degC. `generator` -- 90 degC, w = 0.65: the solution leaving the generator.
+
+VALIDATED: the formulation against the paper's printed values (Table 9, 30 values, at load) and its water equations against IAPWS-95 (test/libr\_patek\_check.cpp). The golden rows pin that the numbers have not moved, never that they are right.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on aqueous lithium bromide, the solution that absorbs water vapour in a single-effect absorption chiller. Every property comes from the formulation of Patek \& Klomfar, Int. J. Refrig. 29 (2006) 566 (model PatekLiBr, record data/standards/parameters/PatekLiBr/LiBr-water.dat); the crystallisation line is the 30 measured points of Boryta, J. Chem. Eng. Data 15 (1970) 142. The props operation is saltSolutionTables; four runs of it:}
+\tutreadme{$\ast$ isosteres: p, rho, cp, h, s against T at w = 0.50, 0.55, 0.60, 0.65 (mass fraction of LiBr), 275 to 450 K in 5 K steps. A row below the crystallisation line is NOT evaluated: 130 rows are, 14 are refused (w = 0.60 and 0.65 at low T), and the CSV says crystallises with the (negative) margin in K. $\ast$ crystallisation: Boryta's line; for the 19 of his 30 points inside the formulation's window (T >= 273.16 K) the vapour pressure there. $\ast$ absorber: 40 degC, w = 0.60, the strong solution leaving the absorber. $\ast$ generator: 90 degC, w = 0.65, the solution leaving the generator.}
+\tutreadme{1. A salt solution's vapour pressure is far below that of water at the same temperature. At 40 degC and 60 wt \% LiBr it is 0.664 kPa; pure water at 5 degC is at 0.87 kPa. So a solution as warm as cooling water still draws vapour from an evaporator at 5 degC: that pressure difference IS the chiller. 2. The strong solution is close to solid. At w = 0.60 the measured crystallisation line is at 295.74 K; the absorber state is 17.41 K above it. Cool it by that much, or concentrate it further, and the solution crystallises in the heat exchanger. The run refuses a state below the line by name and says how far to heat it. 3. In the generator (90 degC, 65 wt \%) the solution's vapour pressure is 5.50 kPa, the saturation pressure of pure water near 35 degC: the vapour boiled off condenses against cooling water. Its margin to crystallisation is 46.57 K.}
+\tutreadme{$\ast$ The run's load line: the paper's check values: 30 reproduced within one unit of the last printed digit; worst p(x = 0.05, T = 450 K) = 835097.4769 against 835097.47 (0.69 of a digit). Table 9 of the paper (p. 573) is reproduced at every load; a record or code change that moves it is refused there. $\ast$ absorber: p = 0.664 kPa, rho = 1706.0 kg/m3, cp = 1.885 kJ/(kg K), h = 117.98 kJ/kg, s = 0.2224 kJ/(kg K), margin to crystallisation 17.41 K. $\ast$ generator: p = 5.50 kPa, h = 241.06 kJ/kg, margin 46.57 K. $\ast$ The rows of expected pin these numbers; they say "unchanged", not "right". The model's own test (test/libr\_patek\_check.cpp) holds Table 9 and the water equations against IAPWS-95.}
+\tutreadme{$\ast$ h and s are on the paper's datum (water: u = s = 0 for the saturated liquid at the triple point; solution: h = s = 0 at w = 0.50, 273.15 K), not the engine's element datum. This case is a property bench; the model is not yet a route of a flowsheet package. $\ast$ The paper's own water equations for h' and s' exceed its stated deviation from IAPWS-95 in places (0.41 kJ/kg at 422 K against 0.33; 0.0015 kJ/(kg K) at 376 K against 0.001); the formulation is shipped as printed. Detail: docs/design/libr-water-patek2006.md. $\ast$ Window: 273.16 K (or the crystallisation line) to 500 K, 0 to 75 wt \%; Boryta's points stop at 70.08 wt \%, and a state above that is refused.}
+\begin{tutgolden}
+\goldrow{diag}{isosteres}{n\_points}{130}
+\goldrow{diag}{isosteres}{n\_refused}{14}
+\goldrow{diag}{crystallisation}{TLast}{375.17}
+\goldrow{diag}{crystallisation}{n\_inWindow}{19}
+\goldrow{diag}{crystallisation}{n\_points}{30}
+\goldrow{diag}{crystallisation}{wLast}{0.7008}
+\goldrow{diag}{absorber}{cp}{1.88457811637}
+\goldrow{diag}{absorber}{h}{117.981263468}
+\goldrow{diag}{absorber}{marginAtLeast}{0}
+\goldrow{diag}{absorber}{margin\_K}{17.4135714286}
+\goldrow{diag}{absorber}{p\_kPa}{0.664332416778}
+\goldrow{diag}{absorber}{rho}{1705.99666898}
+\goldrow{diag}{absorber}{s}{0.222410152203}
+\goldrow{diag}{absorber}{x}{0.237307572964}
+\goldmore{8}
+\end{tutgolden}
+
+\clearpage
 \tutentry{lithium03\_li2co3\_solubility\_T}{tutorials/props/electrolyte/lithium03\_li2co3\_solubility\_T}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

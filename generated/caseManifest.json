@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2204,
+  "cases": 2205,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 53
@@ -24945,6 +24945,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/libr01_patek_absorption": {
+   "application": "choupoProps",
+   "ops": [
+    "saltSolutionTables"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/lithium03_li2co3_solubility_T": {
    "application": "choupoProps",
    "ops": [
@@ -37462,6 +37476,7 @@
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
+    "tutorials/props/electrolyte/libr01_patek_absorption",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
     "tutorials/props/electrolyte/lowT01_toner_check",
     "tutorials/props/electrolyte/mea01_austgen1989",
@@ -41852,6 +41867,7 @@
     "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso",
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
+    "tutorials/props/electrolyte/libr01_patek_absorption",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
@@ -44774,6 +44790,9 @@
     "tutorials/props/thermo/throttle01_gas_inversion",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C"
+   ],
+   "saltSolutionTables": [
+    "tutorials/props/electrolyte/libr01_patek_absorption"
    ],
    "scalingScan": [
     "tutorials/props/electrolyte/evaporite01_major_salts",
