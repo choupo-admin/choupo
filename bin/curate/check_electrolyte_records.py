@@ -154,7 +154,9 @@ if euq_sets:
     for label, old, new, want in (
             ("a row without ut", r"(\{ i Na;\s+j H2O;\s+u0\s+\S+;)\s+ut\s+\S+;", r"\1",
              "missing ut"),
-            ("a row naming a species outside the set", r"pairs\s*\(", "pairs\n(\n    { i Ca; j H2O; u0 100; ut 1; }",
+            # the foreign label is one no set can carry (not a chemical name),
+            # so the negative holds whichever sets exist.
+            ("a row naming a species outside the set", r"pairs\s*\(", "pairs\n(\n    { i __noSuchSpecies__; j H2O; u0 100; ut 1; }",
              "not a species of the set")):
         t = dict(base)
         t["interactions.dat"] = re.sub(old, new, t["interactions.dat"], count=1)

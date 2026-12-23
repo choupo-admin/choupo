@@ -263,8 +263,10 @@ def main():
                 ("ut removed from one pair",
                  lambda t: re.sub(r"(\{ i Na;\s+j H2O;\s+u0\s+\S+;)\s+ut\s+\S+;", r"\1", t, count=1),
                  "has no ut"),
+                # the foreign label is one no set can carry (not a chemical
+                # name), so the negative holds whichever sets exist.
                 ("a pair naming a species outside the set",
-                 lambda t: t.replace("pairs\n(\n", "pairs\n(\n    { i Ca; j H2O; u0 100; ut 1; }\n", 1),
+                 lambda t: t.replace("pairs\n(\n", "pairs\n(\n    { i __noSuchSpecies__; j H2O; u0 100; ut 1; }\n", 1),
                  "which is not a species of the set")):
             with tempfile.TemporaryDirectory() as tmp:
                 dd = Path(tmp) / esets[0].name
