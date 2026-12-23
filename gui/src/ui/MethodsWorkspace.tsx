@@ -360,9 +360,6 @@ const ElectrolyteSideBySideTool = lazy(() =>
 const ElectrolyteTemperatureTool = lazy(() =>
   import("./methods/ElectrolyteTemperatureTool.js")
     .then((m) => ({ default: m.ElectrolyteTemperatureTool })));
-const ElectrolyteEngineeringTool = lazy(() =>
-  import("./methods/ElectrolyteEngineeringTool.js")
-    .then((m) => ({ default: m.ElectrolyteEngineeringTool })));
 const ElectrolyteParameterSetsTool = lazy(() =>
   import("./methods/ElectrolyteParameterSetsTool.js")
     .then((m) => ({ default: m.ElectrolyteParameterSetsTool })));
@@ -878,7 +875,6 @@ export function MethodsWorkspace() {
               : tool === "column-network" ? <ColumnNetworkTool />
               : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
               : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
-              : tool === "electrolyte-engineering" ? <ElectrolyteEngineeringTool />
               : tool === "electrolyte-parameter-sets" ? <ElectrolyteParameterSetsTool />
               : tool === "electrolyte-temperature" ? <ElectrolyteTemperatureTool />
               : tool === "electrolyte-side-by-side" ? <ElectrolyteSideBySideTool />

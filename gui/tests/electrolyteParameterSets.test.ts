@@ -53,7 +53,7 @@ describe("electrolyte-parameter-sets: its place in the tree", () => {
     const fam = familyOf("electrolyte-parameter-sets")!;
     expect(fam.id).toBe("electrolyte-model-choice");
     const tools = fam.steps.map((x) => x.tool);
-    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-engineering") + 1);
+    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-side-by-side") + 1);
     const node = treeIndex().byId.get("electrolyte-model-choice")!.node;
     expect(treeIndex().chaptersUnder(node).map((c) => c.tool)).toEqual(tools);
   });

@@ -37,7 +37,6 @@ import {
   SBS_MOLALITY_CHOICES, SBS_TEMPERATURE_CHOICES, ElectrolyteSideBySideTool, problemSolution, userKey, SBS_DEFAULT, type SbsRuns,
 } from "../src/ui/methods/ElectrolyteSideBySideTool.js";
 import { windowGamma } from "../src/ui/methods/electrolyteTemperatureData.js";
-import { EE_STEPS } from "../src/ui/methods/electrolyteEngineeringLesson.js";
 import { ET_STEPS } from "../src/ui/methods/electrolyteTemperatureLesson.js";
 import { METHOD_TOOLS, familyOf, treeIndex } from "../src/ui/methods/registry.js";
 
@@ -51,11 +50,11 @@ const rowsOf = (html: string, attr: string): string[][] =>
     .map((m) => [...m[1]!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1]!.replace(/<[^>]+>/g, "").trim()));
 
 describe("electrolyte-side-by-side: its place in the tree", () => {
-  it("is the sixth chapter of the node, after the temperature chapter", () => {
+  it("is the third chapter of the node, after the equations", () => {
     const f = familyOf("electrolyte-side-by-side")!;
     expect(f.id).toBe("electrolyte-model-choice");
     const tools = f.steps.map((x) => x.tool);
-    expect(tools.indexOf("electrolyte-side-by-side")).toBe(tools.indexOf("electrolyte-temperature") + 1);
+    expect(tools.indexOf("electrolyte-side-by-side")).toBe(tools.indexOf("electrolyte-models") + 1);
     const node = treeIndex().byId.get("electrolyte-model-choice")!.node;
     expect(treeIndex().chaptersUnder(node).map((c) => c.tool)).toContain("electrolyte-side-by-side");
   });
@@ -87,7 +86,7 @@ describe("electrolyte-side-by-side: the text", () => {
   it("section titles are unique and repeat no title of chapters 2 and 4", () => {
     const t = [...SBS_STEPS.map((s) => s.title), "Problems"];
     expect(new Set(t).size).toBe(t.length);
-    for (const s of [...EE_STEPS, ...ET_STEPS]) expect(t).not.toContain(s.title);
+    for (const s of ET_STEPS) expect(t).not.toContain(s.title);
   });
   it("prints no measured number in its prose, and states the two limits that bound it", () => {
     expect(SBS_STEPS.map((s) => s.body).join(" ")).not.toMatch(/\b\d+\.\d{2,}\b/);
