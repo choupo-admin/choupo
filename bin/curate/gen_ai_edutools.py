@@ -53,8 +53,7 @@ def render():
         if not ts:
             continue
         o += ["### " + sh["title"], ""]
-        if sh.get("line"):
-            o += [sh["line"], ""]
+        #  the shelf's own line is in the app; here it only cost size
         for t in ts:
             placed.add(t["id"])
             o.append("- %s (`%s`, %s): %s" % (

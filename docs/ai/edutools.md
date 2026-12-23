@@ -10,8 +10,6 @@ Level after each id: I = introductory, C = core, A = advanced.
 
 ### How Choupo works
 
-The case a run reads, the log it writes and what the result is worth: the pages to open first.
-
 - Assembly of a case from its dictionaries (`case-assembly`, I): Folders, grammar, order of reading and record precedence of a case.
 - The run log (`run-log`, I): Header, unit traces, verdicts and exit codes of an engine run.
 - What makes a model useful? (`useful-model`, I): One motor sized by a law, a correlation and a rule.
@@ -19,14 +17,10 @@ The case a run reads, the log it writes and what the result is worth: the pages 
 
 ### 1. Process formulation and balances
 
-Boundary, streams, basis, unknowns and specifications before any equation is solved.
-
 - Process formulation (`process-formulation`, C): Boundary, streams, basis, unknowns and specifications, and the closure of a balance.
 - Recycle and purge (`recycle-and-purge`, C): Two boundaries of a loop: recycle ratio, conversion per pass, purge.
 
 ### 2. Thermodynamics
-
-State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.
 
 - System, state and balances (`thermodynamic-system`, I): System and boundary; mass, energy and entropy balances; state variables.
 - Temperature (`what-is-temperature`, I): Heat direction, units and scales, thermometer measurement, reported value.
@@ -75,8 +69,6 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 
 ### 3. Transport phenomena
 
-Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.
-
 - Local balances and fluxes (`local-balance`, C): Balance on a small volume, three flux laws, boundary conditions, wall flux.
 - Dimensionless groups: ratios of mechanisms (`dimensionless-groups`, I): What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare.
 - Dimensional analysis and the form of correlations (`correlation-simplicity`, I): Why dimensional analysis leaves correlations arbitrary, and what makes them simple.
@@ -84,8 +76,6 @@ Local balances and the fluxes of momentum, heat and mass; dimensional analysis c
 - Orders of magnitude (`orders-of-magnitude`, C): The numbers an engineer carries, each with its reason and its limit.
 
 ### 4. Reaction engineering
-
-The mole balance on a reacting volume, rate constants, ideal reactors, catalysts and mechanisms.
 
 - Mole and energy balances of a chemical reactor (`reactor-balances`, C): Mole balance of a reacting volume; batch, tank and tube design equations.
 - Measurement of rate constants (`how-do-we-know-k`, C): Rate constants from decays: pseudo-first order, Arrhenius, fall-off.
@@ -98,8 +88,6 @@ The mole balance on a reacting volume, rate constants, ideal reactors, catalysts
 - Assembly of a methane combustion mechanism (`methane-assembly`, A): Methane mechanism assembled from library reactions, checked against a shock tube.
 
 ### 5. Unit operations
-
-Moving fluids, heating and cooling, the separations, and the operations with solids.
 
 - The principle of a unit operation (`unit-operation-principle`, C): Purity, recovery, separation factor, agent, stage, countercurrent.
 - Flow of a fluid in a line (`flow-in-a-line`, C): Mechanical-energy balance of a line, friction factor, fittings, gravity flow.
@@ -161,8 +149,6 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 
 ### 6. Synthesis, design and economics of processes
 
-From the product and the capacity to the route, the integration and the investment decision.
-
 - From product to investment (`product-to-investment`, C): Capacity, economic potential and the order of design decisions.
 - Screening routes to a product (methanol) (`route-screening`, C): Screening routes to a product, cheapest filter first.
 - Heating and cooling utilities (`utilities-heat-quality`, C): Utility levels, the level each duty takes, and the work of cold.
@@ -189,8 +175,6 @@ From the product and the capacity to the route, the integration and the investme
 
 ### 7. Dynamics, instrumentation and control
 
-Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.
-
 - The tank in time (`tank-response`, C): The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.
 - Where to put a control loop (`loop-placement`, C): Valve count, inventory first, loop pairing by relative gain.
 - Distillation column control (`column-control`, C): Control structures of a two-product column and its temperature-sensing tray.
@@ -201,8 +185,6 @@ Response to a disturbance, loops and their stability, alarms and the diagnosis o
 
 ### 8. Process safety
 
-Inherent safety, overpressure, the radiation and dispersion of a release, and containment.
-
 - Process safety: inherent safety and layers of protection (`process-safety`, I): Removal of the hazard before protective layers are added.
 - Designing for overpressure: scenarios, devices and relief sizing (`overpressure`, C): Relief scenarios, pressure levels and sizing of gas, liquid and fire devices.
 - Pool-fire radiation and the distance it sets (`pool-fire`, C): Radiant flux of a pool fire and the distance to each threshold.
@@ -210,8 +192,6 @@ Inherent safety, overpressure, the radiation and dispersion of a release, and co
 - Secondary containment: designing a bund (`bund`, C): Geometric, net and useful capacity of a bund, and four failure scenarios.
 
 ### 9. Computational methods and data
-
-From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.
 
 - From equations to a result (`equations-to-result`, C): Residual, iteration, order, tolerance and measurement uncertainty.
 - Origin of property data (measurement, correlation, Joback) (`property-origins`, C): Measured, correlated and estimated property values; Joback group contribution.
@@ -232,8 +212,6 @@ From equations and measurements to a verifiable result: property data, regressio
 - Interior-point method: barrier, filter and restoration (`interior-point`, A): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 
 ### Reference shelf
-
-Look-up pages only: the heuristics index, the tree of chemistry, the open molecular tools.
 
 - Design heuristics (choosing equipment before simulating) (`rules-of-thumb`, I): Design heuristics and the index of the Process Design Heuristics guide.
 - The tree of chemistry: a hundred products, eleven roots (`tree-of-chemistry`, I): Commodity chemicals as one graph of routes from eleven roots.
