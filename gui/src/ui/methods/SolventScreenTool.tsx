@@ -37,6 +37,7 @@ import { SOLVENT_SCREEN_LIMITS, SOLVENT_SCREEN_OPENING, SOLVENT_SCREEN_QUIZ, SOL
 import { pureRow, readScreenCsv, rowLabel, type ScreenRow, type ScreenTable } from "./solventScreenRead.js";
 import { readHansenRecord } from "./solventMixtureRead.js";
 import { distance, mixTriple, type Triple } from "./solventMixtureHand.js";
+import { BlendPlaneFigure, DistanceMapFigure } from "./SolventScreenFigures.js";
 
 /** The bundled case the chapter runs and the CSV its propsDict declares. */
 export const SCREEN_WITNESS = "props/solvents/solvent04_screen_polystyrene";
@@ -273,12 +274,20 @@ export function SolventScreenTool(): JSX.Element {
     </Example>
   );
 
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const map = ready && soluteTriple && Number.isFinite(R0) ? [bench(
+    <DistanceMapFigure rows={table.pure} solute={soluteTriple} name={solute} R0={R0}
+      mark={<OriginMark of={["engine", "page"]} set={["solute", "radius"]} arithmetic="abscissa = 2 (δd − δd0); ordinate = square root of (δp − δp0)² + (δh − δh0)²"
+        note="the triples and the distances are the rows of the CSV" />} />)] : [];
+  const plane = b2 && handBlend && soluteTriple && Number.isFinite(R0)
+    ? [bench(<BlendPlaneFigure pair={b2} parents={[handBlend.a, handBlend.c]} solute={soluteTriple} name={solute} R0={R0} />)] : [];
+
   const blocks: LessonBlock[] = [
     { id: "question", title: SOLVENT_SCREEN_STEPS[0]!.title,
       pieces: [{ kind: "bench", node: controls } as Piece, { kind: "step", n: 1 }] },
-    { id: "distance", title: SOLVENT_SCREEN_STEPS[1]!.title, pieces: [{ kind: "step", n: 2 }, { kind: "bench", node: exHand }] },
+    { id: "distance", title: SOLVENT_SCREEN_STEPS[1]!.title, pieces: [{ kind: "step", n: 2 }, ...map, { kind: "bench", node: exHand }] },
     { id: "ranking", title: SOLVENT_SCREEN_STEPS[2]!.title, pieces: [{ kind: "step", n: 3 }, { kind: "bench", node: exList }] },
-    { id: "blends", title: SOLVENT_SCREEN_STEPS[3]!.title, pieces: [{ kind: "step", n: 4 }, { kind: "bench", node: exBlend }] },
+    { id: "blends", title: SOLVENT_SCREEN_STEPS[3]!.title, pieces: [{ kind: "step", n: 4 }, ...plane, { kind: "bench", node: exBlend }] },
     { id: "open", title: SOLVENT_SCREEN_STEPS[4]!.title, pieces: [{ kind: "step", n: 5 }] },
   ];
   const doc: LessonDoc = {
