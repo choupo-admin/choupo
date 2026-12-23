@@ -257,7 +257,7 @@ describe("the page", () => {
   it("is a handbook chapter: the figure first, one section per step, no second person, no coaching", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ResidueCurvesTool)));
     expect(html.indexOf("data-rcm-figure")).toBeGreaterThan(-1);
-    expect(html.indexOf("data-rcm-figure")).toBeLessThan(html.indexOf("Equilibrium vapour and bubble temperature"));
+    expect(html.indexOf("data-rcm-figure")).toBeLessThan(html.indexOf("Equilibrium vapor and bubble temperature"));
     expect(html).not.toContain("data-lesson-lead");
     expect(html).not.toContain("data-waits-for-prediction");
     for (let k = 1; k <= 8; k++) expect(html).toContain(`data-example="${k}"`);

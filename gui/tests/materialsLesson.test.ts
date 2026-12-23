@@ -223,7 +223,7 @@ describe("materials: the bench's sentences, against the engine's arithmetic", ()
     expect(by("SS304").F_M).toBeLessThan(by("SS316").F_M!);
     expect(allText).toContain("SS304 and SS316 give the same wall");
   });
-  it("aluminium: a thicker wall, a lighter shell, more than a quarter of a metre at 220 bar", () => {
+  it("aluminum: a thicker wall, a lighter shell, more than a quarter of a meter at 220 bar", () => {
     for (const v of BENCH_VESSELS) {
       const al = priced(v.unit, by("aluminium"), v.pressureDesign);
       const st = priced(v.unit, by("SS316"), v.pressureDesign);
@@ -231,9 +231,9 @@ describe("materials: the bench's sentences, against the engine's arithmetic", ()
       expect(al.weight).toBeLessThan(st.weight);
       if (v.pressureDesign === 220) expect(al.t).toBeGreaterThan(0.25);
     }
-    expect(allText).toContain("a wall more than a quarter of a metre thick");
+    expect(allText).toContain("a wall more than a quarter of a meter thick");
   });
-  it("at 220 bar aluminium prices below SS316, and carbon steel is cheapest on every vessel", () => {
+  it("at 220 bar aluminum prices below SS316, and carbon steel is cheapest on every vessel", () => {
     for (const v of BENCH_VESSELS) {
       const cost = new Map(mats.map((m) => [m.name, priced(v.unit, m, v.pressureDesign).C_BM]));
       const min = Math.min(...cost.values());
@@ -243,7 +243,7 @@ describe("materials: the bench's sentences, against the engine's arithmetic", ()
     expect(allText).toContain("Carbon steel is the cheapest choice on every vessel");
     expect(allText).toContain("that the price comes out below SS316's");
   });
-  it("every record's maxP is below 220 bar; aluminium's maxT is below the converter's 700 K", () => {
+  it("every record's maxP is below 220 bar; aluminum's maxT is below the converter's 700 K", () => {
     for (const m of mats) expect(m.maxP!).toBeLessThan(220);
     expect(by("aluminium").maxT!).toBeLessThan(700);
     expect(tree(`${CASE}/system/postDict`)).toContain("at this converter's own 700 K and 200 bar");
@@ -390,7 +390,7 @@ describe("materials: the problems", () => {
     expect(0.002 / (tp + 0.002)).toBeCloseTo(0.651, 3);
     expect(right("allowance-share")).toBe("65 %");
   });
-  it("the material problem: the pressure walls of aluminium and SS316 at 25 bar differ by 1.74", () => {
+  it("the material problem: the pressure walls of aluminum and SS316 at 25 bar differ by 1.74", () => {
     expect(wall(25, 1, 80, 0) / wall(25, 1, 138, 0)).toBeCloseTo(1.74, 2);
     expect(right("wall-material")).toBe("1.74");
   });

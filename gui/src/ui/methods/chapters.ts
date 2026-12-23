@@ -454,11 +454,12 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "tortuous-paths-and-drilled-cages": "multi-stage-trims-drilled-cages-and-tortuous-paths",
     "try-it-with-the-engine": "letdown-case-and-pressure-profile",
     "what-a-turbine-would-take-back": "energy-recovery-hydraulic-turbine-and-expander",
-    "what-the-liquid-does-first-the-gas-it-held-then-the-ammonia-itself": "flashing-of-a-liquid-and-the-vapour-fraction-at-the-outlet",
+    "what-the-liquid-does-first-the-gas-it-held-then-the-ammonia-itself": "flashing-of-a-liquid-and-the-vapor-fraction-at-the-outlet",
     "what-you-see": "staged-pressure-reduction",
     "when-the-valve-passes-gas-it-was-not-sized-for": "gas-blow-by-through-a-liquid-letdown-valve",
     "where-the-valve-stands-and-a-second-restriction": "installation-of-a-flashing-valve-and-restrictions-in-series",
     "why-it-goes-wrong": "noise",
+    "flashing-of-a-liquid-and-the-vapour-fraction-at-the-outlet": "flashing-of-a-liquid-and-the-vapor-fraction-at-the-outlet",
   },
   "pump-system": {
     // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
@@ -544,15 +545,16 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
     "an-isotherm-is-the-loading-against-the-fluid-concentration": "isotherm-and-its-shape",
     "an-isotherm-is-the-loading-against-the-fluid-concentration-at-one-temperature": "isotherm-and-its-shape",
-    "fitting-straight-lines-in-transformed-variables-or-least-squares-on-q": "fitting-by-linearised-plots",
+    "fitting-straight-lines-in-transformed-variables-or-least-squares-on-q": "fitting-by-linearized-plots",
     "the-question": "concentration-and-loading",
     "the-words-adsorbate-adsorbent-concentration-loading": "concentration-and-loading",
     "three-models-three-assumptions": "langmuir-isotherm",
-    "try-it-with-the-engine": "fitting-by-linearised-plots",
+    "try-it-with-the-engine": "fitting-by-linearized-plots",
     "using-it-how-much-adsorbent-a-single-flask-or-tank-needs": "single-stage-batch-dose",
     "what-you-see": "residuals-and-standard-errors",
     "which-model-residuals-errors-and-the-standard-error-of-each-parameter": "residuals-and-standard-errors",
     "why-it-goes-wrong": "discrimination-between-models",
+    "fitting-by-linearised-plots": "fitting-by-linearized-plots",
   },
   "batch-adsorption": {
     // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
@@ -574,14 +576,16 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "check-yourself": "problems",
     "declared-against-what-the-literature-says": "transport-coefficients",
     "now-read-the-bed-the-engine-integrated": "breakthrough-curve",
-    "the-consequence-a-designer-acts-on-the-bed-is-only-partly-used": "breakthrough-time-and-bed-utilisation",
+    "the-consequence-a-designer-acts-on-the-bed-is-only-partly-used": "breakthrough-time-and-bed-utilization",
     "the-mass-transfer-zone-a-band-of-half-loaded-solid-travelling": "mass-transfer-zone",
     "the-question": "breakthrough-curve",
     "the-s-shaped-breakthrough-curve": "breakthrough-curve",
     "try-it-with-the-engine": "breakthrough-curve",
-    "what-makes-the-zone-sharp-or-broad-and-why-beds-work-in-pairs": "favourable-and-unfavourable-isotherms",
+    "what-makes-the-zone-sharp-or-broad-and-why-beds-work-in-pairs": "favorable-and-unfavorable-isotherms",
     "what-you-see": "breakthrough-curve",
-    "why-it-goes-wrong": "breakthrough-time-and-bed-utilisation",
+    "why-it-goes-wrong": "breakthrough-time-and-bed-utilization",
+    "breakthrough-time-and-bed-utilisation": "breakthrough-time-and-bed-utilization",
+    "favourable-and-unfavourable-isotherms": "favorable-and-unfavorable-isotherms",
   },
   chromatography: {
     // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
@@ -685,13 +689,14 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "demonstration-1-the-efficiency-you-assume-decides-a-trace-specification": "example-1-distillate-impurity-for-0-1-of-efficiency",
     "demonstration-2-one-tray-three-correlations-and-a-measurement": "example-3-three-correlations-on-one-sieve-tray",
     "how-many-trays-a-target-needs": "example-2-real-trays-for-a-ppm-specification",
-    "one-number-per-tray-the-murphree-efficiency": "murphree-vapour-efficiency",
+    "one-number-per-tray-the-murphree-efficiency": "murphree-vapor-efficiency",
     "the-decision": "choice-of-model",
-    "the-question": "murphree-vapour-efficiency",
+    "the-question": "murphree-vapor-efficiency",
     "try-it-with-the-engine": "example-1-distillate-impurity-for-0-1-of-efficiency",
     "what-you-see": "example-3-three-correlations-on-one-sieve-tray",
     "where-hetp-fails-it-is-not-a-property-of-the-packing-alone": "stripping-factor-along-a-bed-and-the-local-hetp",
     "why-it-goes-wrong": "published-comparisons-of-the-two-models",
+    "murphree-vapour-efficiency": "murphree-vapor-efficiency",
   },
   "mccabe": {
     // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
@@ -730,7 +735,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "put-enthalpy-on-the-vertical-axis-instead-of-vapour-composition": "enthalpy-concentration-diagram",
     "the-construction-on-the-engine-s-own-curves": "enthalpy-concentration-diagram",
     "the-engine-half-exists-the-drawing-is-one-ray": "fixed-feed-and-bottoms",
-    "the-gaps-are-the-engine-s-and-are-not-anchored-to-a-measurement": "heats-of-vaporisation-of-the-pure-components",
+    "the-gaps-are-the-engine-s-and-are-not-anchored-to-a-measurement": "heats-of-vaporization-of-the-pure-components",
     "the-lever-readback-is-an-identity-not-a-check": "lever-rule-at-the-top-stage",
     "the-lever-rule-flows-read-off-the-diagram-with-a-ruler": "internal-flows-by-the-lever-rule",
     "the-liquid-curve-carries-no-heat-of-mixing": "heat-of-mixing",
@@ -739,6 +744,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "total-condenser": "condenser-assumed-total",
     "two-balances-at-once-and-why-that-forces-a-straight-line": "difference-point-of-the-rectifying-section",
     "what-ponchon-savarit-adds-and-it-is-the-point-of-the-whole-page": "constant-molar-overflow",
+    "heats-of-vaporisation-of-the-pure-components": "heats-of-vaporization-of-the-pure-components",
   },
   "two-roots": {
     // 2026-12-06 (C535 rollout, Phase equilibrium): the page became a handbook chapter, its sections named by the quantity.
@@ -748,7 +754,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "equal-fugacities-equal-areas-the-vapour-pressure-of-the-model": "saturation-pressure-of-the-equation-of-state",
     "one-temperature-one-pressure-three-volumes": "isotherm-of-a-cubic-equation-of-state",
     "the-question": "isotherm-of-a-cubic-equation-of-state",
-    "the-root-the-engine-returned-along-the-isotherm": "example-6-compressibility-factor-under-the-vapour-label-along-an-isotherm",
+    "the-root-the-engine-returned-along-the-isotherm": "example-6-compressibility-factor-under-the-vapor-label-along-an-isotherm",
     "the-spinodals-of-every-recorded-isotherm": "example-2-spinodals-of-propane-on-six-isotherms",
     "the-spinodals-where-the-loop-turns": "spinodals",
     "try-it": "isotherm-of-a-cubic-equation-of-state",
@@ -758,6 +764,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-you-see": "spinodals",
     "which-root-the-engine-takes-and-why": "root-selection-in-the-engine",
     "why-it-goes-wrong": "metastable-states",
+    "example-6-compressibility-factor-under-the-vapour-label-along-an-isotherm": "example-6-compressibility-factor-under-the-vapor-label-along-an-isotherm",
   },
   "four-ways-mixture": {
     // 2026-12-06 (C535 rollout, Mixtures and Phase equilibrium): the page became a handbook chapter, its sections named by the quantity.
@@ -766,9 +773,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "check-yourself": "problems",
     "nrtl-equation": "nrtl-record-of-the-pair",
     "one-binary-one-question": "thermodynamic-consistency-of-the-measured-data",
-    "the-ladder-of-information": "bubble-temperature-and-vapour-composition-at-fixed-pressure",
+    "the-ladder-of-information": "bubble-temperature-and-vapor-composition-at-fixed-pressure",
     "unifac": "unifac-on-the-pair",
-    "the-question": "bubble-temperature-and-vapour-composition-at-fixed-pressure",
+    "the-question": "bubble-temperature-and-vapor-composition-at-fixed-pressure",
     "wilson-equation": "wilson-record-of-the-case",
     "cosmo-sac": "cosmo-sac-and-the-profiles-of-the-public-tree",
     "the-score-live": "average-absolute-deviation",
@@ -779,6 +786,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "example-3-deviation-of-four-models-from-the-measured-points": "example-5-deviation-of-four-models-from-the-measured-points",
     "example-4-nrtl-constants-inside-and-outside-their-data": "example-2-nrtl-constants-inside-and-outside-their-data",
     "example-5-one-flash-with-nrtl-and-with-pc-saft": "example-3-one-flash-with-nrtl-and-with-pc-saft",
+    "bubble-temperature-and-vapour-composition-at-fixed-pressure": "bubble-temperature-and-vapor-composition-at-fixed-pressure",
   },
   "unifac-theory": {
     // 2026-12-06 (C535 rollout, Mixtures and Phase equilibrium): the page became a handbook chapter, its sections named by the quantity.
@@ -844,7 +852,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "fitted-model-limits": {
     // 2026-12-06 (C535 rollout, Mixtures): the page became a handbook chapter, its sections named by the quantity.
-    "a-change-of-kind-vapour-liquid-parameters-asked-for-a-liquid-split": "liquid-liquid-partition-from-vapour-liquid-parameters",
+    "a-change-of-kind-vapour-liquid-parameters-asked-for-a-liquid-split": "liquid-liquid-partition-from-vapor-liquid-parameters",
     "a-fitted-model-is-a-summary-of-its-data": "fitted-parameters-and-their-data",
     "a-ternary-fit-pairs-alone-and-with-ternary-terms": "example-7-non-randomness-factor-of-ethanol-benzene-in-the-ternary-regression",
     "check-yourself": "problems",
@@ -858,6 +866,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "try-it-with-the-engine": "thermodynamic-consistency-of-measured-data",
     "what-you-see": "extrapolation-in-composition",
     "why-it-goes-wrong": "ternary-terms-and-the-spread-of-the-measurements",
+    "liquid-liquid-partition-from-vapour-liquid-parameters": "liquid-liquid-partition-from-vapor-liquid-parameters",
   },
   "declared-pathways": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -893,32 +902,34 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "approach-to-equilibrium": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
-    "a-reactor-that-is-told-no-reactions-at-all": "equilibrium-by-gibbs-energy-minimisation",
+    "a-reactor-that-is-told-no-reactions-at-all": "equilibrium-by-gibbs-energy-minimization",
     "check-your-understanding": "problems",
-    "now-move-it": "equilibrium-by-gibbs-energy-minimisation",
+    "now-move-it": "equilibrium-by-gibbs-energy-minimization",
     "the-sign-which-is-the-engine-s-to-assign": "direction-of-the-approach",
     "the-three-caveats-the-engine-prints-on-its-own": "restrictions-of-a-single-approach-parameter",
     "three-gibbs-beds-in-series-are-one-gibbs-reactor": "gibbs-beds-in-series",
     "what-approach-practice-uses-and-where-each-number-comes-from": "published-approach-values",
     "why-it-turns-up-early-and-the-reason-is-not-the-one-you-expect": "place-among-reactor-models",
+    "equilibrium-by-gibbs-energy-minimisation": "equilibrium-by-gibbs-energy-minimization",
   },
   "equilibrium-landscapes": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
-    "now-survey-it": "equilibrium-composition-by-gibbs-minimisation",
-    "one-kernel-five-chemistries-what-a-landscape-is": "equilibrium-composition-by-gibbs-minimisation",
+    "now-survey-it": "equilibrium-composition-by-gibbs-minimization",
+    "one-kernel-five-chemistries-what-a-landscape-is": "equilibrium-composition-by-gibbs-minimization",
     "read-the-shape-before-the-number-thermicity-and-mole-change-decide-the-two-axes": "effect-of-temperature-and-pressure-on-the-equilibrium",
     "the-approach-moves-the-curve-sideways-and-the-engine-decides-which-way-at-every-": "temperature-approach",
     "the-contrast-three-overall-routes-to-fixed-nitrogen-priced-on-one-surface": "standard-gibbs-energy-of-three-routes-to-ammonia",
     "the-global-caveat-drawn-thermal-no-inside-a-flame": "global-direction-of-the-approach-and-a-minor-product",
     "where-δt-matters-and-where-it-is-indifferent-the-local-slope": "local-slope-of-the-equilibrium-curve",
+    "equilibrium-composition-by-gibbs-minimisation": "equilibrium-composition-by-gibbs-minimization",
   },
   "claus-gibbs": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "and-now-read-the-sulfur": "sulfur-allotropes-in-the-furnace-and-the-boiler",
     "check-your-understanding": "problems",
     "one-multiplier-per-element": "element-potentials",
-    "stop-writing-reactions": "gibbs-energy-minimisation-with-element-balances",
+    "stop-writing-reactions": "gibbs-energy-minimization-with-element-balances",
     "the-2-1-and-what-set-it": "hydrogen-sulfide-to-sulfur-dioxide-ratio",
     "the-compound-the-catalogue-did-not-have": "species-absent-from-the-catalogue",
     "the-furnace-temperature-as-an-answer": "adiabatic-furnace-temperature",
@@ -926,6 +937,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-two-answers-side-by-side": "example-6-furnace-and-boiler-outlet-compositions",
     "what-to-try": "sulfur-allotropes-in-the-furnace-and-the-boiler",
     "where-g-comes-from-and-why-cos-could-not-play": "standard-state-gibbs-energy-of-a-species",
+    "gibbs-energy-minimisation-with-element-balances": "gibbs-energy-minimization-with-element-balances",
   },
   "limiting-reactant": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1066,19 +1078,22 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-classical-results-and-the-assumption-every-one-of-them-spends": "retention-at-constant-rejection",
     "the-trade-you-actually-make-purity-against-product-and-time": "diafiltration-time-and-the-flux-concentration-product",
     "two-modes-and-the-one-line-that-differs": "concentration-and-constant-volume-diafiltration",
-    "why-the-rejection-is-not-constant-and-how-to-see-it": "observed-rejection-and-concentration-polarisation",
+    "why-the-rejection-is-not-constant-and-how-to-see-it": "observed-rejection-and-concentration-polarization",
+    "observed-rejection-and-concentration-polarisation": "observed-rejection-and-concentration-polarization",
   },
   "fluidised-beds": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
-    "an-exercise-three-statements-to-refute": "minimum-fluidisation-velocity",
+    "an-exercise-three-statements-to-refute": "minimum-fluidization-velocity",
     "bubbles-expansion-and-the-gas-that-bypasses": "bubbles-bed-expansion-and-gas-bypass",
     "check-your-understanding": "problems",
     "elutriation-and-where-the-fines-go": "elutriation-and-the-cut-diameter",
-    "from-a-packed-bed-to-a-fluidised-one": "minimum-fluidisation-velocity",
-    "limits-and-where-to-go-next": "fixed-beds-below-minimum-fluidisation",
+    "from-a-packed-bed-to-a-fluidised-one": "minimum-fluidization-velocity",
+    "limits-and-where-to-go-next": "fixed-beds-below-minimum-fluidization",
     "the-laboratory": "laboratory-columns",
     "the-velocities-that-bound-the-regime": "terminal-velocity-and-the-regime-boundaries",
     "what-kind-of-powder-geldart-s-groups": "geldart-s-powder-groups",
+    "minimum-fluidisation-velocity": "minimum-fluidization-velocity",
+    "fixed-beds-below-minimum-fluidisation": "fixed-beds-below-minimum-fluidization",
   },
   "bjerrum": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1209,23 +1224,25 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "from-an-area-to-a-valve": "from-required-area-to-a-standard-orifice",
     "part-1-the-cause-decides-the-rate": "governing-scenario",
     "part-2-the-devices-and-the-pressure-ladder": "operating-design-set-and-relieving-pressure",
-    "part-3-sizing": "gas-or-vapour-valve-critical-flow",
+    "part-3-sizing": "gas-or-vapor-valve-critical-flow",
     "part-4-disposal": "disposal",
     "part-5-two-phase-venting-of-a-runaway": "two-phase-venting-of-a-runaway",
     "relief-is-not-finished-at-the-valve-outlet": "disposal",
     "runaway-reaction-tube-rupture-thermal-expansion": "runaway-reaction-tube-rupture-and-thermal-expansion",
-    "sizing-a-gas-or-vapour-valve-critical-flow": "gas-or-vapour-valve-critical-flow",
+    "sizing-a-gas-or-vapour-valve-critical-flow": "gas-or-vapor-valve-critical-flow",
     "sizing-a-liquid-valve-while-the-liquid-stays-liquid": "liquid-valve",
-    "subcritical-flow-when-the-back-pressure-is-high": "gas-or-vapour-valve-subcritical-flow",
+    "subcritical-flow-when-the-back-pressure-is-high": "gas-or-vapor-valve-subcritical-flow",
     "the-devices-and-the-pressure-behind-them": "relief-devices-and-back-pressure",
-    "the-fire-bench-an-acetone-drum": "gas-or-vapour-valve-subcritical-flow",
+    "the-fire-bench-an-acetone-drum": "gas-or-vapor-valve-subcritical-flow",
     "the-ladder-for-your-vessel": "operating-design-set-and-relieving-pressure",
     "the-liquid-equation-checked-and-used": "liquid-valve",
-    "the-loop-bench-a-blocked-outlet-at-150-and-at-50-bar": "gas-or-vapour-valve-subcritical-flow",
+    "the-loop-bench-a-blocked-outlet-at-150-and-at-50-bar": "gas-or-vapor-valve-subcritical-flow",
     "the-pressure-ladder": "operating-design-set-and-relieving-pressure",
     "the-same-heat-vented-two-phase": "two-phase-venting-of-a-runaway",
     "which-cause-governs-the-acetone-drum": "from-required-area-to-a-standard-orifice",
     "why-a-runaway-vent-is-often-two-phase-and-what-that-does-to-the-mass-it-passes": "two-phase-venting-of-a-runaway",
+    "gas-or-vapour-valve-critical-flow": "gas-or-vapor-valve-critical-flow",
+    "gas-or-vapour-valve-subcritical-flow": "gas-or-vapor-valve-subcritical-flow",
   },
   "pool-fire": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1281,11 +1298,12 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   "thermometer-trust": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
-    "how-t90-is-realised-across-the-whole-range": "realisation-of-its-90",
+    "how-t90-is-realised-across-the-whole-range": "realization-of-its-90",
     "the-asymmetry-which-is-the-surprise": "range-of-the-platinum-resistance-thermometer",
     "the-bridge-instrument-and-where-it-breaks": "gas-thermometer-and-compressibility-factor",
     "the-four-circles-and-the-four-ways-out": "circularity-of-validation",
     "what-this-page-is-not": "limits-and-sources",
+    "realisation-of-its-90": "realization-of-its-90",
   },
   "bode": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1391,13 +1409,15 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "adding-a-constraint-walk-until-something-stops-you": "step-length-and-blocking-constraint",
     "check-your-understanding": "problems",
     "dropping-a-constraint-a-negative-multiplier-is-a-constraint-asking-to-leave": "multipliers-and-release-of-a-constraint",
-    "measured-a-water-analysis-that-does-not-balance-reconciled": "reconciliation-of-a-laboratory-analysis-as-a-quadratic-programme",
+    "measured-a-water-analysis-that-does-not-balance-reconciled": "reconciliation-of-a-laboratory-analysis-as-a-quadratic-program",
     "the-multiplier-is-a-price-and-here-it-is-a-number-of-standard-deviations": "multipliers-of-the-reconciliation-as-corrections-in-standard-deviations",
     "the-one-idea-if-you-knew-which-constraints-were-tight-you-would-be-done": "working-set-and-the-equality-constrained-step",
-    "the-problem-and-why-this-shape-is-worth-a-method-of-its-own": "convex-quadratic-programme-and-its-optimality-conditions",
-    "the-working-set-watched-changing": "convex-quadratic-programme-and-its-optimality-conditions",
-    "where-a-chemical-engineer-meets-this-and-why-the-multiplier-is-the-point": "reconciliation-of-a-laboratory-analysis-as-a-quadratic-programme",
+    "the-problem-and-why-this-shape-is-worth-a-method-of-its-own": "convex-quadratic-program-and-its-optimality-conditions",
+    "the-working-set-watched-changing": "convex-quadratic-program-and-its-optimality-conditions",
+    "where-a-chemical-engineer-meets-this-and-why-the-multiplier-is-the-point": "reconciliation-of-a-laboratory-analysis-as-a-quadratic-program",
     "why-it-terminates-and-what-would-make-it-fail": "termination-and-degeneracy",
+    "reconciliation-of-a-laboratory-analysis-as-a-quadratic-programme": "reconciliation-of-a-laboratory-analysis-as-a-quadratic-program",
+    "convex-quadratic-programme-and-its-optimality-conditions": "convex-quadratic-program-and-its-optimality-conditions",
   },
   "element-potential": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1422,7 +1442,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
     "conditioning-the-wobbly-table": "condition-number",
-    "elimination-by-hand-and-lu-as-its-receipt": "lu-factorisation-and-its-reuse",
+    "elimination-by-hand-and-lu-as-its-receipt": "lu-factorization-and-its-reuse",
     "glossary-of-every-symbol": "notation",
     "many-variables-n-parabolas-one-per-axis": "eigenvalues-and-pivots-in-n-variables",
     "pivoting-do-not-divide-by-a-tiny-number": "pivoting-and-rounding-error",
@@ -1430,6 +1450,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "structure-why-a-column-s-jacobian-is-cheap": "block-tridiagonal-structure",
     "the-bowl-a-matrix-that-has-one-bottom": "quadratic-form-and-definiteness",
     "why-a-linear-solve-at-all-every-newton-step-is-one": "newton-step-and-the-jacobian-system",
+    "lu-factorisation-and-its-reuse": "lu-factorization-and-its-reuse",
   },
   "optimizers": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1443,9 +1464,10 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "sqp-a-quadratic-model-an-active-constraint-and-a-price": "sequential-quadratic-programming-and-the-lagrange-multiplier",
     "the-landscape-an-objective-a-limit-and-two-variables-you-can-see": "problem-statement-and-test-landscapes",
     "the-loop-and-a-fair-count": "the-evaluation-loop-at-an-equal-budget",
-    "when-bayesian-optimisation-is-the-wrong-tool": "conditions-that-disfavour-bayesian-optimisation",
+    "when-bayesian-optimisation-is-the-wrong-tool": "conditions-that-disfavor-bayesian-optimization",
     "when-one-evaluation-is-the-expensive-thing": "expensive-evaluations",
     "which-one-and-when": "selection-of-a-method",
+    "conditions-that-disfavour-bayesian-optimisation": "conditions-that-disfavor-bayesian-optimization",
   },
   "relaxation": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1551,19 +1573,20 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "campaigns-changeovers-and-the-year-s-hours": "campaign-span-changeover-and-occupancy",
     "check-your-understanding": "problems",
     "parallel-units-in-phase-out-of-phase": "units-in-phase-and-out-of-phase",
-    "the-cycle-of-a-stage-and-the-stage-that-paces-the-train": "cycle-time-limiting-cycle-time-and-utilisation",
+    "the-cycle-of-a-stage-and-the-stage-that-paces-the-train": "cycle-time-limiting-cycle-time-and-utilization",
     "the-lot-is-the-unit-qc-releases-and-it-fixes-the-number-of-lots": "lot-size-and-number-of-lots",
     "two-products-on-one-plant-why-the-order-barely-matters-and-when-it-does": "several-products-campaign-order-and-directional-cleans",
+    "cycle-time-limiting-cycle-time-and-utilisation": "cycle-time-limiting-cycle-time-and-utilization",
   },
   "materials": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-plant-is-a-set-of-containers-that-must-not-fail": "the-wall-corrosion-strength-toughness-and-cost",
-    "copper-alloys-in-exchangers-aluminium-in-the-cold": "copper-alloys-and-aluminium",
+    "copper-alloys-in-exchangers-aluminium-in-the-cold": "copper-alloys-and-aluminum",
     "corrosion-rate-corrosion-allowance-and-the-wall": "shell-wall-and-corrosion-allowance",
     "cost-the-material-factor-and-what-it-multiplies": "the-material-factor-in-bare-module-cost",
     "creep-strength-that-leaks-away-with-time": "creep-and-the-homologous-temperature",
     "on-the-bench-one-vessel-every-material-the-records-carry": "wall-and-cost-of-one-vessel-in-every-material-record",
-    "sensitisation-the-l-grades-and-why-passivity-can-fail": "sensitisation-the-l-grades-and-loss-of-passivity",
+    "sensitisation-the-l-grades-and-why-passivity-can-fail": "sensitization-the-l-grades-and-loss-of-passivity",
     "the-pareto-carbon-steel-first-and-why": "carbon-steel",
     "the-pareto-drawn": "families-of-materials-in-order-of-use",
     "the-temperature-window-and-the-mechanisms-that-crack": "temperature-window-and-cracking-mechanisms",
@@ -1572,6 +1595,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "when-316-is-not-enough-duplex-nickel-alloys-titanium": "duplex-stainless-steel-nickel-alloys-and-titanium",
     "where-a-plant-actually-leaks-joints-and-shafts": "gaskets-and-flanged-joints",
     "why-carbon-steel-breaks-in-the-cold-and-stainless-does-not": "the-ductile-brittle-transition",
+    "copper-alloys-and-aluminium": "copper-alloys-and-aluminum",
+    "sensitisation-the-l-grades-and-loss-of-passivity": "sensitization-the-l-grades-and-loss-of-passivity",
   },
   "plant-layout": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1610,11 +1635,13 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "check-your-understanding": "problems",
     "depreciation-by-asset-class-against-one-straight-line": "depreciation-straight-line-and-asset-classes",
     "fixed-and-variable-costs-and-the-capacity-at-which-the-plant-breaks-even": "break-even-the-operating-npv-and-price-answers",
-    "labour-by-shifts-operators-on-duty-are-not-operators-on-the-payroll": "operating-labour-crew-from-shifts-and-hours",
+    "labour-by-shifts-operators-on-duty-are-not-operators-on-the-payroll": "operating-labor-crew-from-shifts-and-hours",
     "sensitivity-which-input-moves-the-answer-and-by-how-much-per-cent": "sensitivity-one-input-at-a-time",
     "the-cash-flow-the-discount-rate-and-what-npv-irr-and-payback-say": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
-    "the-cost-of-production-line-by-line-and-choupo-s-three-term-version-of-it": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
+    "the-cost-of-production-line-by-line-and-choupo-s-three-term-version-of-it": "cost-of-manufacture-the-itemized-sum-and-the-three-term-form",
     "the-market-arithmetic-that-feeds-the-price-and-the-volume": "price-levels-currency-and-market-arithmetic",
+    "operating-labour-crew-from-shifts-and-hours": "operating-labor-crew-from-shifts-and-hours",
+    "cost-of-manufacture-the-itemised-sum-and-the-three-term-form": "cost-of-manufacture-the-itemized-sum-and-the-three-term-form",
   },
   "route-screening": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1738,7 +1765,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "a-mixing-parameter-fitted-at-one-temperature-is-in-sample-there": "in-sample-error-at-the-fitted-temperature",
     "a-salt-dissolves-until-its-ions-reach-the-solubility-product": "solubility-product",
     "check-your-understanding": "problems",
-    "design-crystallising-kcl-selectively-from-a-nacl-kcl-brine": "cooling-crystallisation-of-kcl-from-a-nacl-kcl-brine",
+    "design-crystallising-kcl-selectively-from-a-nacl-kcl-brine": "cooling-crystallization-of-kcl-from-a-nacl-kcl-brine",
     "experiment-predictions-the-fit-and-a-design": "estimation-of-θ-and-ψ-from-a-measured-branch",
     "first-the-binary-solubilities-from-a-k-sp-record-and-from-the-measurement": "origin-of-the-solubility-product",
     "fit-θ-and-ψ-to-one-temperature": "estimation-of-θ-and-ψ-from-a-measured-branch",
@@ -1758,6 +1785,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "where-the-solubility-product-comes-from": "origin-of-the-solubility-product",
     "why-a-fitted-parameter-is-only-as-good-as-what-it-was-held-beside": "pure-salt-end-points-and-the-case-s-own-k-t",
     "θ-and-ψ-held-constant-in-temperature": "temperature-dependence-of-θ-and-ψ",
+    "cooling-crystallisation-of-kcl-from-a-nacl-kcl-brine": "cooling-crystallization-of-kcl-from-a-nacl-kcl-brine",
   },
   "property-trust": {
     // 2026-12-23 (C1028): examples in reading order, or reworded.
@@ -1799,10 +1827,11 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   "open-molecular-tools": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
-    "choosing-a-thesis": "licences-of-open-programs-and-of-their-data",
-    "how-to-read-a-card": "licences-of-open-programs-and-of-their-data",
+    "choosing-a-thesis": "licenses-of-open-programs-and-of-their-data",
+    "how-to-read-a-card": "licenses-of-open-programs-and-of-their-data",
     "one-chain-from-a-smiles-string-to-a-record": "ideal-gas-entropy-from-molecular-structure",
-    "start-from-the-question-not-the-program": "licences-of-open-programs-and-of-their-data",
+    "start-from-the-question-not-the-program": "licenses-of-open-programs-and-of-their-data",
+    "licences-of-open-programs-and-of-their-data": "licenses-of-open-programs-and-of-their-data",
   },
   "solvent-mixture": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1817,16 +1846,18 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   "property-data-sources": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-real-record-read-line-by-line": "a-fitted-record-of-the-catalogue",
-    "a-source-is-three-things": "free-sources-and-their-licences",
+    "a-source-is-three-things": "free-sources-and-their-licenses",
     "check-your-understanding": "problems",
     "cite-the-measurement-not-the-compiler": "citation-of-the-primary-measurement",
-    "exercise-may-it-go-into-a-public-repository": "licence-classes-and-permitted-use",
-    "four-permissions-five-classes": "licence-classes-and-permitted-use",
+    "exercise-may-it-go-into-a-public-repository": "license-classes-and-permitted-use",
+    "four-permissions-five-classes": "license-classes-and-permitted-use",
     "measured-fitted-estimated": "measured-fitted-and-estimated-values",
-    "read-cite-copy-redistribute": "licence-classes-and-permitted-use",
+    "read-cite-copy-redistribute": "license-classes-and-permitted-use",
     "the-record-quoted": "a-fitted-record-of-the-catalogue",
     "three-questions-pick-the-source": "selection-of-a-source",
     "uncertainty-travels-with-the-number": "uncertainty-and-the-held-out-deviation",
+    "free-sources-and-their-licences": "free-sources-and-their-licenses",
+    "licence-classes-and-permitted-use": "license-classes-and-permitted-use",
   },
   "filter-press-cycle": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
@@ -1852,7 +1883,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   "ip-strategy": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-catalyst-recipe-and-a-new-molecule-land-on-opposite-sides": "the-criteria-applied-to-two-inventions",
-    "armed-peace-cross-licences-pools-standards-and-the-assertion-business": "cross-licences-pools-standard-essential-patents-and-assertion-entities",
+    "armed-peace-cross-licences-pools-standards-and-the-assertion-business": "cross-licenses-pools-standard-essential-patents-and-assertion-entities",
     "case-study-part-1-the-first-membrane-and-the-composite-that-followed": "reverse-osmosis-part-1-the-first-membrane-and-the-composite",
     "case-study-part-2-filmtec-allied-signal-and-hydranautics-in-the-federal-circuit": "reverse-osmosis-part-2-title-in-the-federal-circuit",
     "case-study-part-3-why-history-remembers-the-first-and-what-a-strategist-learns": "reverse-osmosis-part-3-title-claims-and-the-remembered-first",
@@ -1879,6 +1910,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "worked-case-the-turbine-whose-blades-melt": "dependent-patents-an-improvement-on-a-patented-turbine",
     "worked-case-whittle-s-turbojet-patent": "whittle-s-turbojet-patent",
     "worked-cases": "insufficiency-of-disclosure-a-process-patent-whose-recipe-fails",
+    "cross-licences-pools-standard-essential-patents-and-assertion-entities": "cross-licenses-pools-standard-essential-patents-and-assertion-entities",
   },
   "demand-forecast": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.

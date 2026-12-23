@@ -53,7 +53,7 @@ const REFUSAL = [
   "  MISSING  0/V1  (graph stream, no state file)",
   "  MISSING  0/SEP/L  (graph stream, no state file)",
   "  ORPHAN   0/stale  (state file, no graph stream)",
-  "An invalid 0/ must never contaminate the seeds -- fix the state tree (bin/choupo-init0 materialises missing files; ...",
+  "An invalid 0/ must never contaminate the seeds -- fix the state tree (bin/choupo-init0 materializes missing files; ...",
 ].join("\n");
 
 const base = (): CaseFiles => ({
@@ -111,9 +111,9 @@ describe("generated marks", () => {
 describe("init0Announcements", () => {
   it("returns the engine's [init0] lines verbatim, in order", () => {
     const log = ["noise", "[stderr] [init0] note", "  [init0] wrote     0/A  (internal estimate)",
-                 "", "[init0] 0/ materialised: 2 stream(s)"].join("\n");
+                 "", "[init0] 0/ materialized: 2 stream(s)"].join("\n");
     expect(init0Announcements(log)).toEqual([
-      "[init0] note", "  [init0] wrote     0/A  (internal estimate)", "[init0] 0/ materialised: 2 stream(s)"]);
+      "[init0] note", "  [init0] wrote     0/A  (internal estimate)", "[init0] 0/ materialized: 2 stream(s)"]);
   });
 });
 
@@ -149,7 +149,7 @@ describe("the wiring (source arms)", () => {
     expect(w).toContain("hasOwnProperty.call(msg.files, rel)");
   });
   it("the three doors are wired to the one dialog", () => {
-    expect(read("gui/src/ui/MenuBar.tsx")).toContain("Complete 0/ (materialise missing streams)");
+    expect(read("gui/src/ui/MenuBar.tsx")).toContain("Complete 0/ (materialize missing streams)");
     expect(read("gui/src/ui/MenuBar.tsx")).toContain('"choupo:complete-zero"');
     expect(read("gui/src/ui/TopBar.tsx")).toContain("parseIncomplete0(result.log)");
     expect(read("gui/src/ui/TopBar.tsx")).toContain("<CompleteZeroDialog />");
@@ -165,7 +165,7 @@ describe("C634: outlets are completed without a dialog", () => {
     "[stderr] ERROR: Flowsheet: 0/ COMPLETENESS violated BEFORE the solve (graph stream IDs != 0/ state files):",
     "[stderr]   MISSING  0/bottoms  (graph stream, no state file)",
     "[stderr]   MISSING  0/distillate  (graph stream, no state file)",
-    "[stderr] An invalid 0/ must never contaminate the seeds -- fix the state tree (bin/choupo-init0 materialises missing files; a RELOCATED file is moved with `mv`, its contents unchanged).",
+    "[stderr] An invalid 0/ must never contaminate the seeds -- fix the state tree (bin/choupo-init0 materializes missing files; a RELOCATED file is moved with `mv`, its contents unchanged).",
   ].join("\n");
   const column = (): CaseFiles => ({
     controlDict: {}, thermoPackage: {},

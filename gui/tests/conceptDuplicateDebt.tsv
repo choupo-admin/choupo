@@ -24,7 +24,7 @@ sour-water	k-values-of-a-reactive-stage	partial-pressure	D2	restated	no	the reac
 economics-errors	three-rules-for-the-working-capital	working-capital	D2	restated	yes	the three rules of plant-cost in its letters (W_F, W_S, W_i; alpha of the sales, beta of the fixed capital) because the step compares them and discounts the one it adopts; marked
 sle-pair	two-nrtl-parameters-from-the-activity-coefficients	nrtl	D2	restated	no	binary NRTL with a = 0, the form the regression fits; the braces of a one-token subscript no longer hide it from D2; marked
 four-ways-mixture	unifac-on-the-pair	uniquac	D2	restated	no	UNIFAC's split ln gamma = combinatorial + residual in the form of the home; D2 sees it since the canonical form drops one-token braces; marked
-claus-gibbs	gibbs-energy-minimisation-with-element-balances	partial-molar-property	D2	restated	no	G = sum n_i mu_i is the objective of the minimisation, the sum rule of the home (gibbsChemicalPotentialLesson.ts:164); marked
+claus-gibbs	gibbs-energy-minimization-with-element-balances	partial-molar-property	D2	restated	no	G = sum n_i mu_i is the objective of the minimisation, the sum rule of the home (gibbsChemicalPotentialLesson.ts:164); marked
 route-screening	composition-at-the-minimum-of-gibbs-energy	partial-molar-property	D2	restated	yes	G = sum n_i mu_i is the objective of the route's Gibbs reactor, the sum rule of the home; marked
 transfer-unit	hetp-and-its-relation-to-the-height-of-a-transfer-unit	hetp	D2	restated	yes	the HETP relation of the home derived here from Kremser and Colburn; the body names the home; marked
 drying	moisture-content	moisture-content	D2	restated	no	the dry-basis moisture X = w/(1-w) of the home in the drying chapter's own section; marked

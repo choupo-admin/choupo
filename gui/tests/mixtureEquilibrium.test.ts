@@ -97,7 +97,7 @@ describe("(a) the chapter as data", () => {
     expect(blocks.map((b) => b.title)).toEqual([...SECTIONS, "Problems"]);
   });
   it("opens on the equality of fugacities and names both routes, the activity coefficient and the azeotrope", () => {
-    expect(MIXTURE_OPENING.startsWith("A liquid mixture in contact with its vapour")).toBe(true);
+    expect(MIXTURE_OPENING.startsWith("A liquid mixture in contact with its vapor")).toBe(true);
     for (const w of ["fugacity", "gamma-phi", "phi-phi", "modified Raoult", "Gibbs-Duhem", "azeotrope", "splits the liquid in two"])
       expect(MIXTURE_OPENING).toContain(w);
   });
@@ -155,13 +155,13 @@ describe("(c) the engine reading, on the recorded run", () => {
     expect(f.minGE!).toBeGreaterThanOrEqual(0);
     expect(f.maxGE!).toBeGreaterThan(0.25);
   });
-  it("Raoult: the ideal run is the straight line between the two vapour pressures", () => {
+  it("Raoult: the ideal run is the straight line between the two vapor pressures", () => {
     expect(f.Psat1!).toBeCloseTo(72217.58, 1);
     expect(f.Psat2!).toBeCloseTo(31202.2, 1);
     expect(f.maxRelGapIdeal).toBeLessThan(1e-7);
     for (let i = 0; i < 41; ++i) expect(f.real!.P[i]!).toBeGreaterThanOrEqual(f.ideal!.P[i]! * (1 - 1e-12));
   });
-  it("modified Raoult reproduces the engine's bubble pressure and vapour composition from its gammas", () => {
+  it("modified Raoult reproduces the engine's bubble pressure and vapor composition from its gammas", () => {
     expect(f.maxRelGapP).toBeLessThan(1e-7);
     expect(f.maxGapY).toBeLessThan(1e-7);
   });

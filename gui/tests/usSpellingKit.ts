@@ -1,8 +1,27 @@
 /*---------------------------------------------------------------------------*\
-  Choupo -- educational, glass-box process simulator
-  Copyright (C) 2026 Vítor Geraldes and the Choupo contributors
-  SPDX-License-Identifier: GPL-3.0-or-later
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
 -------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
   One English spelling (US) in the text a reader sees (BACKLOG C1035).
 
   The kit reads a TypeScript or TSX source with the compiler's own parser and
@@ -200,6 +219,9 @@ export function findings(file: string, text: string): Finding[] {
         || (ts.isNewExpression(p) && ts.isIdentifier(p.expression) && /^(RegExp|Map|Set)$/.test(p.expression.text))
         //  a citation: the words are another file's, held to it by `repoint_lesson_citations`
         || (ts.isPropertyAssignment(p) && QUOTED.test(p.name.getText(sf).replace(/^["']|["']$/g, "")))
+        //  { file: ..., text: ... }: the text is that file's own sentence
+        || (ts.isPropertyAssignment(p) && p.name.getText(sf) === "text" && ts.isObjectLiteralExpression(p.parent)
+          && p.parent.properties.some((q) => ts.isPropertyAssignment(q) && q.name.getText(sf) === "file"))
         || (ts.isArrayLiteralExpression(p) && p.elements.length > 1 && ts.isStringLiteralLike(p.elements[0]!)
           && /^(src|tutorials|bin|data|docs|gui)\/|\.(cpp|H|py|dat|tex)(:\d+)?$/.test((p.elements[0] as ts.StringLiteralLike).text))
         || (ts.isJsxAttribute(p) && KEY_ATTRS.test(p.name.getText(sf)));
@@ -237,7 +259,7 @@ if (argv.includes("--report") || argv.includes("--write"))
   const count = new Map<string, number>();
   let files = 0, total = 0;
   for (const dir of dirs.length ? dirs : ["src/ui", "tests"])
-    for (const file of sourcesUnder(dir))
+    for (const file of statSync(dir).isFile() ? [dir] : sourcesUnder(dir))
     {
       const text = readFileSync(file, "utf8"), found = findings(file, text);
       if (!found.length) continue;

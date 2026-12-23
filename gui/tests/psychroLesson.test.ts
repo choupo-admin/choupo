@@ -81,7 +81,7 @@ const step = (n: number) => PSYCHRO_STEPS.find((s) => s.n === n)!;
 const SECTIONS = [
   "The psychrometric chart", "Humidity ratio", "Saturation and relative humidity", "Dew point of humid air",
   "Adiabatic saturation temperature", "Wet-bulb temperature", "Enthalpy of humid gas",
-  "Processes on the chart", "Effect of total pressure", "Other gas-vapour systems",
+  "Processes on the chart", "Effect of total pressure", "Other gas-vapor systems",
 ] as const;
 
 describe("the chapter as data: one section per quantity", () => {
@@ -117,7 +117,7 @@ describe("the chapter as data: one section per quantity", () => {
     expect(b).toContain("Abscissa: the dry-bulb temperature");
     expect(b).toContain("in °C");
     expect(b).toContain("Ordinate: the humidity ratio");
-    expect(b).toContain("in kg of vapour per kg of dry carrier gas");
+    expect(b).toContain("in kg of vapor per kg of dry carrier gas");
     expect(b).toContain("four families of lines");
     for (const f of ["saturation curve", "constant relative humidity", "Adiabatic-saturation lines, dashed",
       "Wet-bulb lines, dotted"]) expect(b, f).toContain(f);
@@ -126,7 +126,7 @@ describe("the chapter as data: one section per quantity", () => {
 
   it("defines the humidity ratio on the DRY gas and says why, with its validity", () => {
     const s = step(2);
-    expect(prose(s.body)).toContain("mass of vapour carried by unit mass of dry carrier gas");
+    expect(prose(s.body)).toContain("mass of vapor carried by unit mass of dry carrier gas");
     expect(prose(s.body)).toContain("the carrier is conserved through a heater, a cooler, a dryer or a humidifier");
     expect(prose(s.body)).toContain("Validity: both species ideal gases");
     expect(prose(s.formula!)).toContain(String.raw`Y &= \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v}`);
@@ -137,7 +137,7 @@ describe("the chapter as data: one section per quantity", () => {
     const s = step(3);
     expect(prose(s.body)).toContain("a ratio of pressures, not of humidity ratios");
     expect(prose(s.formula!)).toContain(String.raw`\varphi &= \frac{p_v}{P_\mathrm{sat}(T)}`);
-    expect(prose(s.note!)).toContain("although no vapour is removed");
+    expect(prose(s.note!)).toContain("although no vapor is removed");
     expect(prose(s.note!)).toContain("A mass balance is written in");
   });
 
@@ -153,8 +153,8 @@ describe("the chapter as data: one section per quantity", () => {
     const s = step(5);
     const f = prose(s.formula!);
     expect(f).toContain(String.raw`c_s (T - T_\mathrm{as}) = \left( Y_\mathrm{sat}(T_\mathrm{as}) - Y \right) \lambda(T_\mathrm{as})`);
-    expect(f).toContain(String.raw`\text{engine, state point:}\quad & c_s = c_\mathrm{p,carrier}(T_\mathrm{as}) + Y_\mathrm{sat}(T_\mathrm{as})\, c_\mathrm{p,vapour}(T_\mathrm{as})`);
-    expect(f).toContain(String.raw`\text{textbook:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapour}`);
+    expect(f).toContain(String.raw`\text{engine, state point:}\quad & c_s = c_\mathrm{p,carrier}(T_\mathrm{as}) + Y_\mathrm{sat}(T_\mathrm{as})\, c_\mathrm{p,vapor}(T_\mathrm{as})`);
+    expect(f).toContain(String.raw`\text{textbook:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapor}`);
     expect(prose(s.body)).toContain("taken at the saturated end");
     // C633 F7: the old sentence presented the textbook form and the engine's as two alternatives; the textbook form is the energy balance itself and the engine's is biased high.
     expect(prose(s.body)).toContain("is the energy balance itself");
@@ -184,7 +184,7 @@ describe("the chapter as data: one section per quantity", () => {
     expect(prose(s.body)).toContain("the carrier gas and the liquid condensable, both at 0 °C");
     expect(prose(s.body)).toContain("the textbook relation uses their mean values");
     expect(prose(s.body)).toContain("neither an enthalpy scale nor lines of constant");
-    expect(prose(s.formula!)).toContain(String.raw`h = c_\mathrm{p,carrier}(T)\, t + Y \left[ \lambda_0 + c_\mathrm{p,vapour}(T)\, t \right]`);
+    expect(prose(s.formula!)).toContain(String.raw`h = c_\mathrm{p,carrier}(T)\, t + Y \left[ \lambda_0 + c_\mathrm{p,vapor}(T)\, t \right]`);
   });
 
   it("gives the four processes as paths, and says the engine evaluates states, not processes", () => {
@@ -275,7 +275,7 @@ describe("the page's own arithmetic is closed form and nothing more", () => {
     const eng = readFileSync(join(REPO, "src/propertyOps/PsychrometricChart.cpp"), "utf-8");
     expect(eng).toContain('if (!diag_.count("Y_sat_first")) diag_["Y_sat_first"] = ys;');
   });
-  it("which air holds more vapour is an ordering of two engine numbers; a tie is a tie", () => {
+  it("which air holds more vapor is an ordering of two engine numbers; a tie is a tie", () => {
     expect(richerState(0.0133, 0.0072)).toBe(0);
     expect(richerState(0.0072, 0.0133)).toBe(1);
     expect(richerState(0.0100, 0.0102)).toBe(2);
@@ -317,7 +317,7 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
     // the caption states the pressure and both axes with their units; the controls are drawn
     expect(html).toContain("Total pressure:");
     expect(html).toContain("Abscissa: dry-bulb temperature, °C.");
-    expect(html).toContain("Ordinate: humidity ratio Y, kg of vapour per kg of dry gas.");
+    expect(html).toContain("Ordinate: humidity ratio Y, kg of vapor per kg of dry gas.");
     for (const c of ['data-testid="psychro-state-inputs"', 'data-testid="psychro-state-readout"',
       "carrier gas", "condensable", "T from (°C)", "RH % — from / to / step"]) expect(html, c).toContain(c);
     // in the DOM the chart precedes its controls (a narrow screen shows it first)
@@ -435,7 +435,7 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
     expect(fam.steps.find((s) => s.tool === "psychro")!.label).toBe("Gas-side chart");
   });
 
-  it("did not leak the neighbouring lesson into this one", () => {
+  it("did not leak the neighboring lesson into this one", () => {
     //  A whole-file replace once put the DISTILLATION lesson inside this
     //  tool, because both functions ended with the same lines.
     const mccabe = readFileSync(

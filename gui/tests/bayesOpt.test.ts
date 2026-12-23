@@ -224,7 +224,7 @@ describe("the workbench renders", () => {
     const html = renderToStaticMarkup(
       createElement(MantineProvider, null, createElement(BayesWorkbench)),
     );
-    expect(html).toContain("Bayesian optimisation");
+    expect(html).toContain("Bayesian optimization");
     expect(html).toContain("Gradient method (sketch)");
     expect(html).toContain("data-bayes-workbench");
     expect(html).not.toContain("did not render");

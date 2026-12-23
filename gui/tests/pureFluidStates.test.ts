@@ -78,7 +78,7 @@ const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g
 
 const SECTIONS = [
   "The surface of one substance and its views",
-  "The saturation line: vapour pressure against temperature",
+  "The saturation line: vapor pressure against temperature",
   "Inside the dome: quality and the lever rule",
   "Latent heat and the slope of the saturation line",
   "Outside the dome, and which pair of variables names a state",
@@ -93,12 +93,12 @@ describe("(a) the chapter as data", () => {
     expect(blocks.map((b) => b.title)).toEqual([...SECTIONS, "Problems"]);
     expect(PURE_OPENING.trim().endsWith("?")).toBe(false);
   });
-  it("is the home of the ten concepts and of nothing else (vapour-pressure moved here by C747 M3)", () => {
+  it("is the home of the ten concepts and of nothing else (vapor-pressure moved here by C747 M3)", () => {
     const ids = PURE_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
     expect(ids).toEqual(["vapour-pressure", "saturation", "triple-point", "critical-point", "vapour-quality", "lever-rule", "latent-heat",
       "clapeyron-equation", "superheat", "subcooling"]);
   });
-  it("defines the vapour pressure in the step of the saturation line and does not mark it there", () => {
+  it("defines the vapor pressure in the step of the saturation line and does not mark it there", () => {
     const step = PURE_STEPS.find((s) => (s.defines ?? []).some((d) => d.id === "vapour-pressure"))!;
     expect(step.n).toBe(2);
     expect(step.body).not.toContain("{@vapour-pressure|");
@@ -151,7 +151,7 @@ describe("(b) the engine reading", () => {
     expect(c.T).toBeGreaterThan(370);
     expect(c.T).toBeLessThan(377);
   });
-  it("three of the four states lie on the plateau and the saturated vapour does not", () => {
+  it("three of the four states lie on the plateau and the saturated vapor does not", () => {
     const f = flashStates(FLASH)!;
     expect(FLASH_OPS.filter((n) => f[n]!.plateau)).toEqual(["expand", "throttle", "halfBoil"]);
     expect(f["dewP"]!.x).toBe(1);

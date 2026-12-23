@@ -39,7 +39,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Phases in contact (`phases-in-contact`, C): Phase rule, partial pressure, K-value, bubble and dew points.
 - Phase stability and the tangent plane (`how-many-phases`, A): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
 - Pair parameters from the solubility of a solid (`sle-pair`, A): NRTL pair fitted to the solubility of a solid.
-- A liquid mixture and its vapour: fugacity, activity and the models (`mixture-equilibrium`, C): Fugacity, gamma-phi and phi-phi, activity, and the map of the models.
+- A liquid mixture and its vapor: fugacity, activity and the models (`mixture-equilibrium`, C): Fugacity, gamma-phi and phi-phi, activity, and the map of the models.
 - Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT) (`four-ways-mixture`, A): Liquid-mixture models, ordered by the information each requires about a pair.
 - Local-composition models (Wilson · NRTL · UNIQUAC) (`local-composition`, A): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
 - UNIFAC (activity coefficients from groups) (`unifac-theory`, A): Activity coefficients of a liquid mixture from its structural groups.
@@ -54,7 +54,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Equilibrium composition maps and the temperature approach (`equilibrium-landscapes`, C): Equilibrium composition against T and P, and the approach temperature.
 - Equilibrium over declared reactions (`declared-pathways`, A): Equilibrium along the declared reactions against every pathway the species permit.
 - Element potentials: how a Gibbs reactor solves (`element-potential`, A): Newton on element potentials, with live engine logs.
-- Gibbs equilibrium: the Claus thermal stage (`claus-gibbs`, A): Gibbs minimisation of a Claus furnace and boiler, run live.
+- Gibbs equilibrium: the Claus thermal stage (`claus-gibbs`, A): Gibbs minimization of a Claus furnace and boiler, run live.
 - Synthesis gas: one gas, many products (`syngas`, C): Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.
 - Ionic solutions (`ionic-solutions`, C): Charge balance, molality, ionic strength, mean coefficient, pH.
 - Carbonate speciation against pH (Bjerrum) (`bjerrum`, C): Carbonate speciation against pH from 44 engine equilibrium calculations.
@@ -111,7 +111,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Reboiler and condenser (`reboiler-condenser-choice`, C): A kettle and a thermosiphon on one duty, and the condenser.
 - Feed-stage location (`feed-stage`, C): Optimum feed stage, and the penalty of a misplaced feed.
 - Batch distillation (Rayleigh) (`rayleigh`, C): Rayleigh equation for a batch still, graphical and rectified.
-- Steam distillation (`steam-distillation`, C): Two immiscible liquids boil where their vapour pressures add up.
+- Steam distillation (`steam-distillation`, C): Two immiscible liquids boil where their vapor pressures add up.
 - Equilibrium-stage and rate-based column models (`equilibrium-or-rate-based`, A): Tray efficiency, HETP and the rate-based model of a column.
 - Hardware (`stages-to-hardware`, C): The decisions that turn a stage model into a real column.
 - Residue curve maps (azeotropic and extractive distillation) (`residue-curves`, A): Map where a boiling ternary goes and which products a column reaches.
@@ -131,7 +131,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Scale-up of a fixed-bed adsorber (length of unused bed) (`lub-scaleup`, C): Plant bed length and diameter from a laboratory breakthrough curve.
 - Elution chromatography (`chromatography`, C): Retention, plate height, resolution and overload of an elution column.
 - Selection of an adsorbent (`adsorbent-selection`, C): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
-- Moisture and heat balances of a dryer (`drying-balance`, C): Water to remove, heat required, heat supply and vapour destination of dryers.
+- Moisture and heat balances of a dryer (`drying-balance`, C): Water to remove, heat required, heat supply and vapor destination of dryers.
 - Psychrometrics (`psychro`, C): Humid-gas properties and the psychrometric chart, computed at the pressure set.
 - Equilibrium moisture content (`equilibrium-moisture`, C): The moisture a solid dries toward in a gas of given state.
 - Drying curve (batch dryer) (`drying`, C): Batch drying: the drying curve, its two periods and the drying time.
@@ -141,7 +141,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - The membrane as a separator (`membrane-separation`, C): Balances, recovery, rejection, flux and wall concentration of any membrane process.
 - Ultrafiltration bench: PEG and salt on a plate-and-frame module (`uf-virtual-lab`, C): Ultrafiltration bench: tables, plateau and optimum concentration.
 - Batch membrane filtration (UF/NF) (`batch-membrane`, C): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
-- Fluidised beds: minimum fluidisation, regimes and bubbles (`fluidised-beds`, C): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
+- Fluidized beds: minimum fluidization, regimes and bubbles (`fluidised-beds`, C): Minimum fluidization, Geldart groups, regimes, bubbles and gas bypass.
 - Settling, thickening and centrifuging (`solid-liquid-separation`, C): Thickener area, centrifuge cut size and the hydrocyclone.
 - Cake filtration: the filter-press cycle (`filter-press-cycle`, C): Best volume per cycle of a filter press and its flat maximum.
 - Cyclones for removing dust from a gas (`cyclones`, C): Cut size, grade efficiency and pressure drop of gas cyclones.
@@ -161,7 +161,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Materials of construction, seals and gaskets (`materials`, C): Materials of construction, seals and gaskets: wall and cost in each material.
 - Plant layout: where each item stands, and why (`plant-layout`, C): Separation, wind and zone checks and pipe lengths of a plot plan.
 - The GMP interior of a tablet plant: rooms, air and the ways through them (`gmp-layout`, C): Rooms, cleanliness grades, pressures and routes of a tablet plant building.
-- Batch plant organisation: lots, campaigns and the Gantt chart (`campaign-plan`, C): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
+- Batch plant organization: lots, campaigns and the Gantt chart (`campaign-plan`, C): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
 - Books from zero (`economics-from-zero`, C): The three statements of one plant, one change at a time.
 - Front-end loading and estimate classes (`front-end-loading`, I): Estimate classes, stage gates and when two cost bands separate options.
 - Capital cost of a plant (`plant-cost`, C): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
@@ -196,19 +196,19 @@ Level after each id: I = introductory, C = core, A = advanced.
 
 - From equations to a result (`equations-to-result`, C): Residual, iteration, order, tolerance and measurement uncertainty.
 - Origin of property data (measurement, correlation, Joback) (`property-origins`, C): Measured, correlated and estimated property values; Joback group contribution.
-- Sources of property data (selection, licence, provenance) (`property-data-sources`, I): Where property data come from, their licences, and a held-out fit.
+- Sources of property data (selection, license, provenance) (`property-data-sources`, I): Where property data come from, their licenses, and a held-out fit.
 - Consistency of property data (`property-trust`, C): Consistency tests of property records and measured equilibrium data.
 - Least squares: what a fitted parameter is worth (`least-squares`, C): Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.
 - Fitting and testing a binary pair: from a request to a decision (`sentence-to-decision`, A): Fit, held-out test and verdict of a binary pair, run live.
 - Model choice (`choosing-a-model`, C): What a model asks and what it gives, weighed for one decision.
-- Linear algebra of the Newton step (`linear-algebra-without-pain`, C): LU factorisation, pivoting, conditioning, block structure and definiteness.
+- Linear algebra of the Newton step (`linear-algebra-without-pain`, C): LU factorization, pivoting, conditioning, block structure and definiteness.
 - Stiff chemical kinetics and stiff integrators (`stiff-chemistry`, A): Stability limits, Jacobians and the cost of stiff integrators in kinetics.
 - Relaxation (the first rung of recycle numerics) (`relaxation`, C): Relaxation factor and loop gain of a recycle, with measured engine runs.
 - Wegstein acceleration (closing a recycle) (`wegstein`, C): Wegstein acceleration of a recycle: secant, coefficient and clamp per tear variable.
 - Tear streams (where to cut a recycle) (`tear-streams`, C): Where to cut a recycle: tears, declared order and the engine's refusals.
-- Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic programme, and its multipliers.
-- Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimiser learns curvature from its steps: DFP and BFGS.
-- Optimisation of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS, Bayesian optimisation; shadow prices; integer variables (MINLP).
+- Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic program, and its multipliers.
+- Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimizer learns curvature from its steps: DFP and BFGS.
+- Optimization of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; integer variables (MINLP).
 - Local optima and a bound (`global-optimisation`, A): Local optima of a blend, and the bound that closes the gap.
 - Interior-point method: barrier, filter and restoration (`interior-point`, A): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 
@@ -216,7 +216,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 
 - Design heuristics (choosing equipment before simulating) (`rules-of-thumb`, I): Design heuristics and the index of the Process Design Heuristics guide.
 - The tree of chemistry: a hundred products, eleven roots (`tree-of-chemistry`, I): Commodity chemicals as one graph of routes from eleven roots.
-- From molecular structure to properties: the open tools (`open-molecular-tools`, A): Open programs that compute properties from molecular structure, with licences.
+- From molecular structure to properties: the open tools (`open-molecular-tools`, A): Open programs that compute properties from molecular structure, with licenses.
 
 ## Guided sequences (one subject, several tools in order)
 
@@ -249,4 +249,4 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Regression and validation: `least-squares`, `sentence-to-decision`, `choosing-a-model`.
 - Algebraic and differential equations: `linear-algebra-without-pain`, `stiff-chemistry`.
 - Flowsheets: `relaxation`, `wegstein`, `tear-streams`.
-- Optimisation: `active-set-qp`, `quasi-newton`, `optimizers`, `global-optimisation`, `interior-point`.
+- Optimization: `active-set-qp`, `quasi-newton`, `optimizers`, `global-optimisation`, `interior-point`.

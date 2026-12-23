@@ -99,7 +99,7 @@ const SECTIONS = [
   "The system: one feed, two products",
   "Recovery, stage cut and rejection",
   "Flux, permeance and driving force",
-  "Concentration polarisation: the wall is not the bulk",
+  "Concentration polarization: the wall is not the bulk",
   "Variants and the chapters that follow",
   "Example: seawater reverse osmosis through one element",
 ] as const;
@@ -150,7 +150,7 @@ describe("(b) the figures", () => {
     expect(h).toContain("system boundary: the module");
     expect(h).toContain("m_F = m_P + m_R");
     expect(h).toContain("The membrane processes by what crosses the barrier, the driving force and the flux law");
-    expect(h).toContain("Concentration polarisation of a retained species");
+    expect(h).toContain("Concentration polarization of a retained species");
     for (const n of ["Gas separation", "Pervaporation", "Electrodialysis", "Reverse osmosis"]) expect(h).toContain(n);
   });
 });
@@ -219,7 +219,7 @@ describe("(c) the engine reading, on the recorded run", () => {
   it("the record's permeability is the one the membrane file declares", () => {
     expect(read("data/standards/assets/SW30HR.dat")).toMatch(/A_w\s+1\.0e-6\s+m\/s\/bar/);
   });
-  it("the film model reproduces the engine's polarisation index at the feed end", () => {
+  it("the film model reproduces the engine's polarization index at the feed end", () => {
     const x = f.nodes[0]!;
     const k = (FIXTURE.profiles[0]!.columns as Record<string, number[]>)["k_film"]![0]!;
     expect(Math.abs((Math.exp(x.J / k) - 1) / x.Gamma - 1)).toBeLessThan(0.02);
@@ -286,7 +286,7 @@ describe("(e) the page", () => {
     expect(h.split(pct(f.recovery!)).length - 1).toBeGreaterThanOrEqual(2);
     expect(h.split(pct(f.R_obs!)).length - 1).toBeGreaterThanOrEqual(2);
   });
-  it("draws three tables, a stage-cut note, and the polarisation test", () => {
+  it("draws three tables, a stage-cut note, and the polarization test", () => {
     const raw = draw(recordedRun());
     expect(raw).toContain("data-balance-table");
     expect(raw).toContain("data-performance-table");

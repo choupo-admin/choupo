@@ -168,11 +168,11 @@ describe("decideNormalisation — c_in from the run itself or not at all", () =>
     expect(d.caption).toContain("c_out_over_cin_final");
   });
 
-  it("draws unnormalised when the anchor KPI is absent — c_in never invented", () => {
+  it("draws unnormalized when the anchor KPI is absent — c_in never invented", () => {
     const d = decideNormalisation(
       { t_stoichiometric_CO2: 3040 }, ["CO2"], { CO2: 40.36 });
     expect(d.cIn).toBeNull();
-    expect(d.caption).toContain("Unnormalised");
+    expect(d.caption).toContain("Unnormalized");
     expect(d.caption).toContain("never invented");
   });
 
@@ -182,7 +182,7 @@ describe("decideNormalisation — c_in from the run itself or not at all", () =>
     expect(d.caption).toContain("CO2");
   });
 
-  it("all-or-nothing over multiple components (no mixed-axis normalisation)", () => {
+  it("all-or-nothing over multiple components (no mixed-axis normalization)", () => {
     const kpis = { ...BED_KPIS["bed"], c_out_over_cin_final_N2: 0.98 };
     const both = decideNormalisation(kpis, ["CO2", "N2"], { CO2: 40, N2: 12 });
     expect(both.cIn).not.toBeNull();

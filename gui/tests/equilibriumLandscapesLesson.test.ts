@@ -67,7 +67,7 @@ describe("the equilibrium-landscapes chapter", () => {
   it("has six sections, numbered without a gap, each titled by its quantity", () => {
     expect(LANDSCAPE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(LANDSCAPE_STEPS.map((s) => chapterSlug(s.title))).toEqual([
-      "equilibrium-composition-by-gibbs-minimisation",
+      "equilibrium-composition-by-gibbs-minimization",
       "effect-of-temperature-and-pressure-on-the-equilibrium",
       "temperature-approach",
       "local-slope-of-the-equilibrium-curve",
@@ -76,9 +76,9 @@ describe("the equilibrium-landscapes chapter", () => {
     ]);
   });
 
-  it("opens on the Gibbs minimisation and the two permitted metrics, and names the ban", () => {
+  it("opens on the Gibbs minimization and the two permitted metrics, and names the ban", () => {
     const t = stripConceptMarks(all(1));
-    expect(t).toContain("minimises the Gibbs energy of the mixture subject to the element balances");
+    expect(t).toContain("minimizes the Gibbs energy of the mixture subject to the element balances");
     expect(t).toContain("element-potential kernel");
     expect(t).toContain("mole fraction");
     expect(t).toContain("element yield");
@@ -89,7 +89,7 @@ describe("the equilibrium-landscapes chapter", () => {
   it("reads the shape off two signs: thermicity and mole change", () => {
     const t = all(2);
     expect(t).toContain("van 't Hoff");
-    expect(t).toContain("fewer moles is favoured by pressure");
+    expect(t).toContain("fewer moles is favored by pressure");
     expect(t).toContain("the curves of all pressures coincide");
     expect(t).toContain("supersaturated, condenses it");
     expect(step(2).formula).toContain("K_y");
@@ -101,7 +101,7 @@ describe("the equilibrium-landscapes chapter", () => {
     expect(t).toContain("GibbsReactor::approachDirection");
     expect(t).toContain("overall");
     expect(t).toContain("T' = T + s|\\Delta T|");
-    expect(t).toContain("vapour pressures and the enthalpy at \\(T\\)");
+    expect(t).toContain("vapor pressures and the enthalpy at \\(T\\)");
     expect(t).toContain("refused if negative");
     expect(t).toContain("deltaT_K");
     expect(t).toContain("one home, TemperatureApproach.H");

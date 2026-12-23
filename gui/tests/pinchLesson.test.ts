@@ -246,7 +246,7 @@ describe("the limits", () => {
 
   it("a target is a target: it claims no network and nothing is designed", () => {
     const l = prose(limit("targets-not-a-network").body);
-    expect(l).toContain("not a claim that the flowsheet analysed reaches them");
+    expect(l).toContain("not a claim that the flowsheet analyzed reaches them");
     expect(l).toContain("writes no match into the flowsheet");
     expect(l).toContain("changes no topology");
   });

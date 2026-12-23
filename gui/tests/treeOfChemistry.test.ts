@@ -98,8 +98,8 @@ describe("tree-of-chemistry: the honesty rules on the rendered page", () => {
     expect(c.bands.yieldSlateAssumed).toBe(189);          // the gate's "189 of 189"
     expect(text).toContain(`All ${c.bands.yieldSlateAssumed} yield and slate bands`);
     expect(text).toContain("origin assumed");
-    expect(text).toContain(`${c.routesWithoutCase} of the ${c.routes} routes link no Choupo case and are labelled so`);
-    expect(text).toContain("are labelled so");
+    expect(text).toContain(`${c.routesWithoutCase} of the ${c.routes} routes link no Choupo case and are labeled so`);
+    expect(text).toContain("are labeled so");
     expect(c.bands.literature).toBe(4);
     expect(G.volumes.length).toBe(5);
   });
@@ -122,9 +122,9 @@ describe("tree-of-chemistry: the honesty rules on the rendered page", () => {
     expect(text).not.toMatch(/\bNaN\b|\bundefined\b|Infinity/);
   });
 
-  it("draws the lesson, the sources with their licences, the quiz and the limits", () => {
+  it("draws the lesson, the sources with their licenses, the quiz and the limits", () => {
     for (const s of TREE_STEPS) expect(text, s.title).toContain(s.title);
-    expect(text).toContain("Sources, with their licence and how well each is known");
+    expect(text).toContain("Sources, with their license and how well each is known");
     for (const s of G.sources) expect(html).toContain(`data-source="${s.id}"`);
     expect(text).toContain("citedWork");
     expect(text).toContain("ccBy4");

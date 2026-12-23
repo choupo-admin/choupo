@@ -328,7 +328,7 @@ describe("equilibrium-or-rate-based: the handbook form", () => {
       expect(h, gone).not.toContain(gone);
     expect(h).toContain("data-handbook-opening");
     expect(h).toContain("data-opening-number");
-    for (const w of ["Murphree vapour efficiency", "rate-based", "height equivalent to a theoretical plate"])
+    for (const w of ["Murphree vapor efficiency", "rate-based", "height equivalent to a theoretical plate"])
       expect(EQ_RB_OPENING).toContain(w);
   });
   it("the figure stands in the first section, before its text, and the sections follow in the order of the steps", () => {

@@ -120,10 +120,10 @@ const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g
 const SECTIONS = [
   "Moisture content and the water to remove",
   "Heat requirement",
-  "Heat supply and vapour destination",
-  "Vapour into a carrier gas",
-  "Vapour into a condenser under vacuum",
-  "Vapour into superheated steam",
+  "Heat supply and vapor destination",
+  "Vapor into a carrier gas",
+  "Vapor into a condenser under vacuum",
+  "Vapor into superheated steam",
   "Example: one solid by two routes",
 ] as const;
 
@@ -137,7 +137,7 @@ describe("(a) the chapter as data", () => {
   it("opens on the solid, names both choices, and puts the chart in one branch", () => {
     expect(BALANCE_OPENING.startsWith("Drying removes a liquid, usually water, from a wet solid")).toBe(true);
     expect(BALANCE_OPENING).toContain("how the heat reaches the solid");
-    expect(BALANCE_OPENING).toContain("where the vapour goes");
+    expect(BALANCE_OPENING).toContain("where the vapor goes");
     expect(BALANCE_OPENING).toContain("only the first of the three uses the humidity of a gas and its chart");
     expect(/psychromet|humid/i.test(BALANCE_STEPS[0]!.body + BALANCE_STEPS[1]!.body)).toBe(false);
   });
@@ -160,7 +160,7 @@ describe("(a) the chapter as data", () => {
 });
 
 describe("(b) the figure", () => {
-  it("is three heat supplies against three vapour destinations, every cell filled", () => {
+  it("is three heat supplies against three vapor destinations, every cell filled", () => {
     expect(DRYER_MATRIX.destinations.map((d) => d.id)).toEqual(["gas", "condenser", "steam"]);
     expect(DRYER_MATRIX.supplies.map((s) => s.id)).toEqual(["direct", "indirect", "radiant"]);
     for (const s of DRYER_MATRIX.supplies) {
@@ -177,10 +177,10 @@ describe("(b) the figure", () => {
   });
   it("is drawn with its caption and units", () => {
     const h = text(draw(null));
-    expect(h).toContain("Dryers by heat supply (rows) and vapour destination (columns)");
+    expect(h).toContain("Dryers by heat supply (rows) and vapor destination (columns)");
     expect(h).toContain("kg of water per kg of dry solid");
     expect(h).toContain("Vacuum tray (shelf) dryer");
-    expect(h).toContain("Superheated-steam fluidised-bed, pneumatic and band dryers");
+    expect(h).toContain("Superheated-steam fluidized-bed, pneumatic and band dryers");
   });
 });
 
@@ -254,7 +254,7 @@ describe("(d) the page's balances", () => {
     expect(v.Qc).toBeCloseTo(387.5 * 2392 / 3600, 6);
     expect(v.perKg).toBeLessThan(solveAir().perKg);
   });
-  it("problem 4: the steam's sensible heat is the heat the solid and its vapour take", () => {
+  it("problem 4: the steam's sensible heat is the heat the solid and its vapor take", () => {
     const s = solveSteam();
     const given = s.S * BALANCE_PROBLEM.cv * (BALANCE_PROBLEM.TsIn - BALANCE_PROBLEM.TsOut) / 3600;
     expect(given).toBeCloseTo(s.floor + s.superheat, 9);
@@ -266,13 +266,13 @@ describe("(d) the page's balances", () => {
 describe("(e) the page", () => {
   const h = text(draw(goldenRun()));
   it("draws the engine route with its numbers and says whose each number is", () => {
-    expect(h).toContain("Route 1. Direct dryer, vapour into hot air (engine run)");
+    expect(h).toContain("Route 1. Direct dryer, vapor into hot air (engine run)");
     expect(h).toContain("computed now by Choupo");
     expect(h).toContain(String(Number(gold(`kpi ${BALANCE_UNIT} water_removed`).toPrecision(4))));
   });
   it("says the engine has no contact or vacuum dryer and marks the route as the page's", () => {
     expect(h).toContain("Choupo has no contact dryer and no vacuum dryer among its units");
-    expect(h).toContain("Route 2. Contact dryer under vacuum, vapour into a condenser (balance of the page)");
+    expect(h).toContain("Route 2. Contact dryer under vacuum, vapor into a condenser (balance of the page)");
     expect(h).toContain("Both routes remove");
   });
   it("without a run it draws dashes and no comparison", () => {

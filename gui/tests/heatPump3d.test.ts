@@ -83,7 +83,7 @@ describe("the scene state is the run's", () => {
 });
 
 describe("the phase reads right in every glass section", () => {
-  it("the pipes: liquid after the condenser, mist after the valve, vapour on both sides of the compressor", () => {
+  it("the pipes: liquid after the condenser, mist after the valve, vapor on both sides of the compressor", () => {
     for (const r of RUNS) {
       const s = scene(r);
       expect([1, 2, 3, 4].map((n) => phaseOf(s[`vf${n}`]!)), r.id).toEqual(["liquid", "two-phase", "vapour", "vapour"]);
@@ -92,7 +92,7 @@ describe("the phase reads right in every glass section", () => {
       expect(beadCount(0)).toBeGreaterThan(beadCount(1)); expect(beadSpeed(0)).toBeLessThan(beadSpeed(1));
     }
   });
-  it("the mist density is the engine's vapour fraction after the valve (both routes the same row)", () => {
+  it("the mist density is the engine's vapor fraction after the valve (both routes the same row)", () => {
     for (const r of RUNS) {
       const s = scene(r);
       expect(s.vf2).toBe(kpi(r.cycle, VALVE.unit, "vf"));
@@ -100,7 +100,7 @@ describe("the phase reads right in every glass section", () => {
       expect(s.vfIn).toBeCloseTo(s.vf2!, 9);
     }
   });
-  it("the evaporator thins from the valve's vapour fraction to dry vapour; superheat adds a dry stretch that warms to the outlet", () => {
+  it("the evaporator thins from the valve's vapor fraction to dry vapor; superheat adds a dry stretch that warms to the outlet", () => {
     for (const r of RUNS) {
       const s = scene(r), sl = evaporatorSlices(s);
       expect(sl.length).toBe(HP_DRAW.slices);
@@ -196,10 +196,10 @@ describe("one quantity, one value; engine and drawing are named", () => {
     expect(organCard(CYCLE, DOME, "condenser").find((r) => r.label.startsWith("desuperheating"))!.origin).toBe("page");
     expect(organCard(CYCLE, DOME, "evaporator").find((r) => r.label === "duty")!.value).toBe(`${g4(energy(CYCLE).Qe)} kW`);
   });
-  it("the banner says what the engine computed and what is a drawing; the colour bar carries the run's tint range", () => {
+  it("the banner says what the engine computed and what is a drawing; the color bar carries the run's tint range", () => {
     expect(HP_BANNER).toMatch(/computed by the engine/);
     expect(HP_BANNER).toMatch(/are a drawing, not to scale/);
-    for (const w of ["tint", "phase", "vapour fraction", "duties", "pipes", "compressor's mechanism", "beads", "1 kg/s"]) expect(HP_BANNER).toContain(w);
+    for (const w of ["tint", "phase", "vapor fraction", "duties", "pipes", "compressor's mechanism", "beads", "1 kg/s"]) expect(HP_BANNER).toContain(w);
     const s = scene({ cycle: CYCLE, dome: DOME }), b = scaleFor(s);
     expect(HP_BANNER.split(/\.\s+/).length).toBe(2);
     expect([b.lo, b.hi]).toEqual([`${Number(s.tLo!.toPrecision(4))} K`, `${Number(s.tHi!.toPrecision(4))} K`]);

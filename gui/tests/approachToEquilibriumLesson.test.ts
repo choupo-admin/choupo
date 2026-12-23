@@ -71,13 +71,13 @@ describe("the Gibbs-reactor approach chapter", () => {
 
   it("opens with a summary that names the approach and its sign rule", () => {
     const o = prose(APPROACH_OPENING);
-    expect(o).toContain("minimises the Gibbs energy");
+    expect(o).toContain("minimizes the Gibbs energy");
     expect(o).toContain("the engine assigns the sign");
     expect(o).toContain("enthalpy, the saturation pressure and the energy balance stay at the physical T");
   });
 
-  it("states the minimisation, its element-potential form and the species list", () => {
-    expect(all(1)).toContain("minimises the {@gibbs-energy|Gibbs energy}");
+  it("states the minimization, its element-potential form and the species list", () => {
+    expect(all(1)).toContain("minimizes the {@gibbs-energy|Gibbs energy}");
     expect(all(1)).toContain("The species list is the only kinetic statement");
     expect(prose(step(1).formula!)).toContain(String.raw`A\,n = b`);
     expect(prose(step(1).derivation!.map((d) => d.eq ?? "").join(" ")))

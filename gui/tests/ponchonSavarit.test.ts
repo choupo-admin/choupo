@@ -72,7 +72,7 @@ describe("ponchon-savarit geometry", () => {
     expect(rows.some((r) => r.x1 === 0.5)).toBe(false);
   });
 
-  it("reads the VAPOUR curve at a vapour composition, not at a liquid one",
+  it("reads the VAPOR curve at a vapor composition, not at a liquid one",
     () => {
       //  At y = 0.6 the vapour curve gives -34000 exactly (a tabulated node).
       expect(vapourEnthalpyAt(rows, 0.6)).toBeCloseTo(-34000, 6);
@@ -84,7 +84,7 @@ describe("ponchon-savarit geometry", () => {
         vapourEnthalpyAt(rows, 0.8)!, 1);
     });
 
-  it("indexes the vapour curve by y even though readHxy sorts by x", () => {
+  it("indexes the vapor curve by y even though readHxy sorts by x", () => {
     //  readHxy's contract is x1 order; the vapour curve is a y1 curve, and a
     //  lookup that walked the array as delivered would interpolate over the
     //  wrong axis wherever y1 is not monotone in x1.
@@ -108,7 +108,7 @@ describe("ponchon-savarit geometry", () => {
     expect(Math.abs(d.y - wrong)).toBeGreaterThan(3000);
   });
 
-  it("keeps Delta_D above the vapour curve, and further with more reflux",
+  it("keeps Delta_D above the vapor curve, and further with more reflux",
     () => {
       const a = deltaD(rows, 0.6, 0.5)!.y;
       const b = deltaD(rows, 0.6, 2.0)!.y;
@@ -262,7 +262,7 @@ describe("the construction on straight, parallel enthalpy curves is McCabe-Thiel
     expect(mt.status === "pinch" || mt.status === "limit").toBe(true);
   });
 
-  it("varies the flows where the vapour curve is NOT parallel to the liquid curve", () => {
+  it("varies the flows where the vapor curve is NOT parallel to the liquid curve", () => {
     //  lambda falling with y: the latent heat of the light component is the smaller
     const bent = ["x1,y1,T_K,h_liquid_J_per_mol,H_vapour_J_per_mol,role,status"];
     for (let k = 0; k <= 50; ++k) {
@@ -289,7 +289,7 @@ describe("the chapter Ponchon-Savarit method (handbook form)", () => {
 
   it("titles each section by its quantity or method", () => {
     expect(PONCHON_STEPS.map((s) => s.title)).toEqual([
-      "Enthalpy-concentration diagram", "Saturated-liquid and saturated-vapour enthalpy", "Tie lines",
+      "Enthalpy-concentration diagram", "Saturated-liquid and saturated-vapor enthalpy", "Tie lines",
       "Difference point of the rectifying section", "Difference point of the stripping section",
       "Internal flows by the lever rule", "Stage construction", "Minimum reflux and total reflux",
       "Constant molar overflow",

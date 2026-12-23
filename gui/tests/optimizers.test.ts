@@ -150,7 +150,7 @@ describe("optimizers: SQP", () => {
     expect(Math.abs(r.f - en[5]!.f!)).toBeLessThan(1e-6);
     expect(r.f).toBeGreaterThan(en[6]!.f!);
   });
-  it("it stops by name when the linearised limit cannot hold inside the box", () => {
+  it("it stops by name when the linearized limit cannot hold inside the box", () => {
     const r = runSqp("stepped", [10, 3]);
     expect(r.converged).toBe(false);
     expect(r.reason).toContain("QP infeasible");
@@ -435,7 +435,7 @@ describe("optimizers: the chapter", () => {
   it("draws the figure before the first section text, every example, the quiz, the references and no NaN", () => {
     for (const c of ["landscape", "nelder-mead", "sqp", "mads", "run", "decision"]) expect(html, c).toContain(`data-opt-card="${c}"`);
     for (let n = 1; n <= 8; ++n) expect(html, `Example ${n}`).toContain(`data-example="${n}"`);
-    expect(html.indexOf('data-opt-card="landscape"')).toBeLessThan(html.indexOf("An optimisation problem of a flowsheet"));
+    expect(html.indexOf('data-opt-card="landscape"')).toBeLessThan(html.indexOf("An optimization problem of a flowsheet"));
     expect(html).toContain("data-lesson-quiz");
     expect(html).toContain("data-opt-mads-seeds");
     expect(html).toContain("data-opt-mads-engine");

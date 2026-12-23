@@ -158,7 +158,7 @@ describe("sequences of simple columns and the two measures, against hand calcula
     }
     expect(sequencesOf(["A", "B", "C"])).toEqual([["A/BC", "B/C"], ["AB/C", "A/B"]]);
   });
-  it("top vapour (1.5 + 1) x 84.5 = 211.25 kmol/h; 1000 kW on 100 kmol/h = 36 kJ/mol", () => {
+  it("top vapor (1.5 + 1) x 84.5 = 211.25 kmol/h; 1000 kW on 100 kmol/h = 36 kJ/mol", () => {
     near(topVapour(1.5, 84.5), 211.25, 1e-12);
     near(dutyPerVapour(1000, 100), 36, 1e-12);
   });
@@ -220,7 +220,7 @@ describe("what the sweeps show", () => {
     for (let i = 1; i < sc.length; ++i)
       expect(sc[i]!.N_theoretical!, "Gilliland falls with R").toBeLessThan(sc[i - 1]!.N_theoretical!);
   });
-  it("recovery column: the procedure's point (R 0.5, feed stage 5) and its neighbour on stage 10 cut the reboiler and lose purity", () => {
+  it("recovery column: the procedure's point (R 0.5, feed stage 5) and its neighbor on stage 10 cut the reboiler and lose purity", () => {
     const rmin = shortcutRows()[0]!.R_min!;
     const proc = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 5)!;
     expect(didConverge(proc)).toBe(true);
@@ -340,7 +340,7 @@ describe("the lesson", () => {
     expect(lim).toContain("recorded with the full MESH model");
     expect(lim).toContain("equals it");
     //  the defect this holds: prose that still tells the constant-molar-overflow story of the old record
-    const step3 = COLUMN_NETWORK_STEPS.find((s) => s.title === "Vapour load and reboiler duty")!.body;
+    const step3 = COLUMN_NETWORK_STEPS.find((s) => s.title === "Vapor load and reboiler duty")!.body;
     expect(step3).toContain("are one number");
     for (const row of [RECORD.column23.base, ...RECORD.column23.reflux, ...RECORD.column23.recovery])
       if (didConverge(row))
@@ -361,7 +361,7 @@ describe("the lesson", () => {
     expect(Math.abs(mid.xD_ethanol! - ship.xD_ethanol!)).toBeLessThan(1e-5);
     expect(mid.water_in_recycle!).toBeLessThan(1e-5);
     const body = COLUMN_NETWORK_STEPS.find((s) => s.title === "Shipped designs and the procedure")!.body;
-    expect(body).toContain("The procedure's own point and every neighbour");
+    expect(body).toContain("The procedure's own point and every neighbor");
     expect(body).not.toContain("without converging");
     //  the limitation names a point the record still carries as failed
     expect(COLUMN_NETWORK_LIMITS.find((l) => l.id === "convergence")!.body).toContain("stage 6 of the extractive column");
@@ -427,7 +427,7 @@ describe("the page prints the record's numbers", () => {
     expect(out).toContain("data-column-network-heuristics");
     expect(out).toContain("data-lesson-quiz");
   });
-  it("Example 11 draws the procedure's point, its neighbour and the intermediate reflux", () => {
+  it("Example 11 draws the procedure's point, its neighbor and the intermediate reflux", () => {
     for (const row of ["procedurePoint", "procedureNeighbour", "intermediateReflux"])
       expect(out, row).toContain(`data-column-network-row="${row}"`);
     expect(out).not.toContain("the run stopped without converging");
