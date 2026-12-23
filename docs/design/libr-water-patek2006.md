@@ -156,7 +156,10 @@ Not done, by decision (this slice lands the props level alone):
    (species `Li.dat`, `Br.dat` and the Pitzer pair
    `parameters/Pitzer/pairs/Li-Br.dat` exist): molar mass, formation data of
    the solid and aqueous states, the crystallisation hydrates if a
-   crystalliser is to use them.
+   crystalliser is to use them.  PARTLY DONE 2026-12-23 (C776):
+   `components/LiBr.dat` carries the identity, the molar mass, the ion
+   stoichiometry and the formation data of LiBr(cr) (Wagman 1982); the
+   aqueous state and the hydrates are still owed.
 3. **A builder route.**  In `src/thermo/ThermoPackageBuilder.cpp`: the model
    name list at the `activityModel` check (lines 3266-3269, today
    `Pitzer | eNRTL | OlssonNaOH`), the dispatch beside `isOlsson` (lines
