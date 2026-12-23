@@ -130,15 +130,15 @@ function WaterCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX.Ele
   );
 }
 
-// ---- step 3: the box that says why the engine calculates no absorption machine ---------------
+// ---- step 3: the box that says what the engine can calculate of an absorption machine ---------------
 
 function AbsorptionBox(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="absorption-box">
-      <Title order={5}>Why the engine calculates no absorption machine</Title>
+      <Title order={5}>What the engine can calculate of an absorption machine</Title>
       <OriginMark of="reference" note="the two records of the catalogue that carry the working pairs" />
       <Text size="sm" mt={4}>
-        The refrigerant half of the machine is the loop run above.  The solution half would need the vapor pressure, the enthalpy and
+        The refrigerant half of the machine is the loop run above.  The solution half needs the vapor pressure, the enthalpy and
         the solubility limit of the working pair over the range of a chiller, and the catalogue holds each pair as follows.
       </Text>
       <Stack gap={2} mt={4} data-records="">
@@ -150,9 +150,9 @@ function AbsorptionBox(): JSX.Element {
       </Stack>
       <Text size="sm" mt={4}>
         A chiller holds lithium bromide at about half the mass of the solution between about thirty and a hundred degrees Celsius, and a
-        generator holds ammonia in water at a large fraction of ammonia at high pressure.  A number from either record at those
-        conditions would lie outside the range of its fit.  A number of an absorption machine would need a
-        model of lithium bromide and water over the range of a chiller, or one of ammonia and water at generator conditions.
+        generator holds ammonia in water at a large fraction of ammonia at high pressure.  The first pair is inside its record, and the
+        tutorial steady/power/libr04_single_effect_chiller closes a single-effect machine on it.  The second lies outside the range of its fit.
+        This chapter keeps to the drawing and to the heat ratio quoted in the next section.
       </Text>
     </Box>
   );

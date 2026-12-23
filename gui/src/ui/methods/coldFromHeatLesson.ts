@@ -20,7 +20,7 @@
   THE TASK, in one sentence: answer "can steam make cold?" with a yes and the two
   ways, price what the engine can price (the compressor against the pump on water
   at vacuum, the steam of a jet through the Laval chapter's ejector function) and
-  draw, without a number, what it cannot price yet (an absorption machine).
+  draw, without a number, what it runs no case of (an absorption machine).
 
   THE ANSWER COMES FIRST (decision 8 of the design): step 1 says yes and names the
   two ways before any device is drawn.
@@ -30,11 +30,12 @@
   utility record, or the return of the Laval chapter's own ejector function; the
   heat ratio of the jet and the reversible bound are page arithmetic in
   coldFromHeatFacts.ts.  The heat ratio of an absorption machine is a QUOTATION
-  (ABSORPTION_QUOTE there): the engine carries neither working pair as a model of a
-  chiller (step 3 says so and names the records).
+  (ABSORPTION_QUOTE there): the page runs no chiller
+  (step 3 names the records of the two working pairs and the tutorial that closes one).
 
-  STATUS: live in its reduced form (slice B1).  The complete form waits for a
-  lithium bromide property model (request M3) and an ejector unit (M5); B2 and B3
+  STATUS: live in its reduced form (slice B1).  The lithium bromide
+  formulation (M3) landed with libr04_single_effect_chiller; the complete form
+  waits for a slice on it and for an ejector unit (M5); B2 and B3
   replace the drawing and the perfect-gas entrainment when they land.
 \*---------------------------------------------------------------------------*/
 
@@ -142,8 +143,8 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "condenser, the valve and the evaporator is the loop of the run above, live.  The figure draws the solution half beside it.  "
       + "Followed upwards from the absorber, the solution crosses the line between the pressures as a liquid, so its pump takes little work; it "
       + "crosses back through a valve after giving its vapor to the condenser.  The two green lines meet in the heat exchanger because one leaves the "
-      + "generator hot and the other has to arrive there hot.  The box under the figure says why the engine calculates no number for this half.",
-    note: "The next section quotes the heat ratio of a typical machine; the limits say which property models a calculation would need.",
+      + "generator hot and the other has to arrive there hot.  The box under the figure says what the engine can calculate of this half.",
+    note: "The next section quotes the heat ratio of a typical machine; the limits say why the page quotes it.",
   },
   {
     n: 4,
@@ -221,10 +222,10 @@ export const COLD_STEPS: readonly LessonStep[] = [
 export const COLD_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "absorption-drawn",
-    title: "Absorption is drawn and quoted, not calculated",
-    body: "The records of the catalogue carry lithium bromide in water as a {@pitzer-equations|Pitzer} pair at one temperature and ammonia in "
-      + "water as a dilute {@henry-law|Henry constant}.  A chiller works far outside both.  A calculated number of an absorption machine would "
-      + "need a model of the lithium bromide pair over the working range, and one of the ammonia pair.",
+    title: "Absorption is drawn and quoted on this page",
+    body: "The heat ratio of the absorption machine is a typical value from a reference, at the conditions of that reference.  The engine holds a "
+      + "formulation of lithium bromide in water over the working range of a chiller, and a tutorial closes a machine on it; this page runs the refrigerant "
+      + "half only.  Ammonia in water stands in the catalogue as a dilute {@henry-law|Henry constant}, far from the conditions of a generator.",
   },
   {
     id: "jet-model",

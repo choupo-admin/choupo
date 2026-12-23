@@ -14,10 +14,10 @@
 
 
 /*---------------------------------------------------------------------------*\
-  ElectrolyteSideBySideTool -- "Two tracks on one solution", the third chapter
+  ElectrolyteSideBySideTool -- "Pitzer and eNRTL on one solution", the third chapter
   of the section "Electrolyte activity models" (C704; rewritten for C1047).
 
-  THE TASK: see what the two tracks of the engine, Pitzer and eNRTL, give for
+  THE TASK: see what each electrolyte model is for, what Pitzer and eNRTL give for
   the same salt at 25 C, how far each is from a measured table, where they
   separate, what a refit changes and what it cannot, and what the enthalpy
   still leaves out.
@@ -40,8 +40,8 @@ import { OriginMark, type OriginKind } from "./origin.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { SBS_LIMITS, SBS_OPENING, SBS_PROBLEMS, SBS_STEPS, SBS_TITLE, type SbsProblem } from "./electrolyteSideBySideLesson.js";
 import {
-  FIT_PARAMETERS, RECORD_COUNT, SALT_NAME, SBS_SALTS, SHOWN_M, TRACK_LABEL, WEIGHED, WEIGHED_SHOWN, atEnd, enrtlWindow, fitValue,
-  heldOutMax, largestInside, lastRow, saltOf, sharedMisses, tableOf, trackDeviation, tracksCaseFiles, valueAt, weighedAt, type Track,
+  FIT_PARAMETERS, LIBR_WINDOW, RECORD_COUNT, SALT_NAME, SBS_SALTS, SHOWN_M, MODEL_LABEL, WEIGHED, WEIGHED_SHOWN, atEnd, enrtlWindow, fitValue,
+  heldOutMax, largestInside, lastRow, saltOf, sharedMisses, tableOf, modelDeviation, bothModelsCaseFiles, valueAt, weighedAt, type PairModel,
 } from "./electrolyteSideBySideData.js";
 import { CoefficientFigure, DeviationFigure, DifferenceFigure, WeighingsFigure } from "./electrolyteSideBySideFigures.js";
 
@@ -99,7 +99,7 @@ export function problemSolution(p: SbsProblem, runOf: (id: string) => EsRun | nu
     if (!a || !b) return null;
     const phi = 2 * w.mRef * w.phiRef / (3 * p.m), win = enrtlWindow(saltOf(p.salt))!;
     return {
-      statement: `Stokes found CaCl₂ at ${fx(p.m, 2)} mol/kg in isopiestic balance with NaCl at ${fx(w.mRef, 3)} mol/kg, whose osmotic coefficient is ${fx(w.phiRef, 4)}.  Pitzer gives φ = ${fx(a.phi, 4)} for CaCl₂ and eNRTL ${fx(b.phi, 4)}.  Which track is supported, and why does the other fail here?`,
+      statement: `Stokes found CaCl₂ at ${fx(p.m, 2)} mol/kg in isopiestic balance with NaCl at ${fx(w.mRef, 3)} mol/kg, whose osmotic coefficient is ${fx(w.phiRef, 4)}.  Pitzer gives φ = ${fx(a.phi, 4)} for CaCl₂ and eNRTL ${fx(b.phi, 4)}.  Which model is supported, and why does the other fail here?`,
       lines: [
         `Equal water activity means equal ν m φ: φ = 2 × ${fx(w.mRef, 3)} × ${fx(w.phiRef, 4)} / (3 × ${fx(p.m, 2)}) = ${fx(phi, 4)}.`,
         `Pitzer deviates by ${signed(diffPct(a.phi, phi), 1)} % and eNRTL by ${signed(diffPct(b.phi, phi), 1)} %.  The weighing supports Pitzer.`,
@@ -110,25 +110,25 @@ export function problemSolution(p: SbsProblem, runOf: (id: string) => EsRun | nu
   }
   if (p.n === 3)
   {
-    const s = saltOf(p.salt), run = runOf(p.salt), v = (t: Track, k: string): number => fitValue(run, s, t, k);
-    const worst = (t: Track): number => Math.max(v(t, "inSample_max_pct"), v(t, "heldOut_max_pct"));
+    const s = saltOf(p.salt), run = runOf(p.salt), v = (t: PairModel, k: string): number => fitValue(run, s, t, k);
+    const worst = (t: PairModel): number => Math.max(v(t, "inSample_max_pct"), v(t, "heldOut_max_pct"));
     if (!Number.isFinite(worst("pitzer")) || !Number.isFinite(worst("enrtl"))) return null;
     return {
       statement: `Both models are fitted to the table of KCl, 0.1 to ${fx(lastRow(s), 1)} mol/kg.  The largest deviation is ${fx(v("pitzer", "inSample_max_pct"), 2)} % on the fitted rows and ${fx(v("pitzer", "heldOut_max_pct"), 2)} % on the rows kept aside for Pitzer, and ${fx(v("enrtl", "inSample_max_pct"), 2)} % and ${fx(v("enrtl", "heldOut_max_pct"), 2)} % for eNRTL.  Which fit may be kept for a tolerance of 1 %, and which for 0.3 %?`,
       lines: [
         `The worst row decides: ${fx(worst("pitzer"), 2)} % for Pitzer and ${fx(worst("enrtl"), 2)} % for eNRTL.`,
-        "For 1 % both serve, and the choice turns on what comes next: eNRTL if alcohol or heat will enter the problem, Pitzer if other ions near 25 °C will.",
+        "For 1 % both serve, and the choice turns on what comes next: eNRTL if an alcohol will enter the problem, Pitzer if other ions will.",
         "For 0.3 % only Pitzer serves.  The rows kept aside show errors no larger than the fitted ones, so neither curve bends between the points.  They come from the same table and leave the table itself untested.",
       ],
       error: "Judging by the mean deviation.  A tolerance must hold at every molality of the range.",
     };
   }
   return {
-    statement: "Choose a track for each task: (a) the first solid that deposits from a softened river water concentrated four times at 25 °C; (b) the solubility of NaCl in water with 20 % ethanol; (c) the vapor pressure over the lithium bromide solution of an absorption chiller.",
+    statement: "Choose a model for each task: (a) the first solid that deposits from a softened river water concentrated four times at 25 °C; (b) the solubility of NaCl in water with 20 % ethanol; (c) the vapor pressure over the lithium bromide solution of an absorption chiller.",
     lines: [
-      "(a) Pitzer.  Many ions, moderate concentration, 25 °C: the case for which the set of parameters was made.",
-      "(b) eNRTL.  The solvent changes, and the parameters of Pitzer belong to water.  The two numbers of the salt with ethanol must be fitted to measured solubilities.",
-      "(c) Neither, at the concentrations of a chiller.  The mixture deserves its own formulation, valid in its own range of temperature and concentration.",
+      "(a) Pitzer.  Many ions, moderate concentration, 25 °C: the case for which the set of parameters is kept.",
+      "(b) eNRTL.  The solvent changes, and the parameters of Pitzer belong to water.  The ethanol enters through the permittivity of the mixture, and the result should be compared with a measured solubility.",
+      "(c) Neither.  The engine finds the formulation of lithium bromide in water from the list of components and takes the vapor pressure from it.  The run stops at a state outside its range of temperature and concentration.",
     ],
     error: "Choosing the model with the smallest deviation in a table of single salts at 25 °C.  The task decides first: which ions, which solvent, which temperature.",
   };
@@ -136,24 +136,26 @@ export function problemSolution(p: SbsProblem, runOf: (id: string) => EsRun | nu
 
 export function ElectrolyteSideBySideTool({ runs }: { runs?: SbsRuns } = {}): JSX.Element {
   const [saltId, setSaltId] = useState<string>(SBS_DEFAULT_SALT);
-  const hooks = SBS_SALTS.map((s) => useCaseFilesRun(runs ? null : () => filesToCaseFiles(ES_CASE_NAME, tracksCaseFiles(s)), `SBS|${s.id}`, "choupoProps"));
+  const hooks = SBS_SALTS.map((s) => useCaseFilesRun(runs ? null : () => filesToCaseFiles(ES_CASE_NAME, bothModelsCaseFiles(s)), `SBS|${s.id}`, "choupoProps"));
   const runOf = (id: string): EsRun | null => (runs ? runs[id] ?? null : hooks[SBS_SALTS.findIndex((s) => s.id === id)]!.result as EsRun | null);
   const err = runs ? null : hooks.map((h) => h.err).find((e) => e) ?? null, busy = !runs && hooks.some((h) => h.busy);
   const salt: SaltDef = saltOf(saltId), run = runOf(saltId), name = SALT_NAME[saltId]!, table = tableOf(salt);
   const status = err ? <Text size="sm" c="red" data-run-error="">The engine run stopped: {err}</Text> : busy ? <Text size="sm" c="dimmed">The engine is running the four salts.</Text> : null;
 
-  const tracksCard = (
-    <Panel id="tracks" title="The tracks of the engine" origin="reference" note="the counts are those of data/standards, generated with the catalogue">
-      <Rows id="track" min={560} head={["track", "work", "records in the catalogue", "how it grows"]} rows={[
-        { key: "pitzer", cells: ["Pitzer, with Davies for dilute waters", "membranes, scaling, natural waters near 25 °C", `${RECORD_COUNT.pitzer} pairs of ions`, "kept as it is"] },
-        { key: "enrtl", cells: ["eNRTL", "concentrated solutions, other solvents, solids and heats", `${RECORD_COUNT.enrtl} salts, each at 25 °C`, "with every new set of data"] },
-        { key: "exact", cells: ["exact formulations", "lithium bromide or caustic soda in water, very concentrated", "one per mixture", "planned: chosen from the list of components"] },
+  const rolesCard = (
+    <Panel id="roles" title="The electrolyte models of the engine" origin="reference" note="the counts are those of data/standards, generated with the catalogue; the ranges are those the records declare, and that of Pitzer is the project's rule of use">
+      <Rows id="role" min={620} head={["model", "work", "records in the catalogue", "limits"]} rows={[
+        { key: "pitzer", cells: ["Pitzer, with Davies for dilute waters", "speciation, scaling and osmotic pressure of waters", `${RECORD_COUNT.pitzer} pairs of ions`, "water only, near 25 °C, to about 6 mol/kg"] },
+        { key: "enrtl", cells: ["eNRTL", "mixed solvents; amine solutions that absorb CO₂", `${RECORD_COUNT.enrtl} salts in water; sets for monoethanolamine`, "single salts at 25 °C; water and one second solvent"] },
+        { key: "edwards", cells: ["Edwards-Pitzer", "NH₃, CO₂ and H₂S dissolved in water, with their ions", "ions and neutral molecules of these three gases", "water only"] },
+        { key: "libr", cells: ["formulation of LiBr-water", "the solution of an absorption chiller", "one, found from the list of components", `${fx(LIBR_WINDOW.tMin, 0)} to ${fx(LIBR_WINDOW.tMax, 0)} K, to ${fx(100 * LIBR_WINDOW.wMax, 0)} % LiBr by mass; the run stops outside`] },
+        { key: "naoh", cells: ["formulation of NaOH-water", "caustic soda, very concentrated", "one, named by the case", "to 80 % NaOH by mass, less below 150 °C"] },
       ]} />
     </Panel>
   );
 
   const saltCard = (
-    <Panel id="salt" title={`${name} at 25 °C on both tracks`} origin={["engine", "reference", "page", "assumption"]}
+    <Panel id="salt" title={`${name} at 25 °C under both models`} origin={["engine", "reference", "page", "assumption"]}
       note={`ionActivity (Pitzer) and electrolyteActivity (eNRTL), run in the browser; measured: ${table.source.split(",")[0]}, ${table.location}; the deviations are the page's; the salt is set here`}>
       <SegmentedControl fullWidth aria-label="salt" data={SBS_SALTS.map((s) => ({ value: s.id, label: SALT_NAME[s.id]! }))} value={saltId} onChange={setSaltId} />
       {status}
@@ -169,14 +171,14 @@ export function ElectrolyteSideBySideTool({ runs }: { runs?: SbsRuns } = {}): JS
     <Panel id="aad" title="Average absolute deviation of the four salts" origin={["engine", "reference", "page"]}
       note="over every row of each measured table; the engine prints the same means for Pitzer">
       <Rows id="aad" min={560} head={["salt", "rows", "range, mol/kg", "γ±: Pitzer, %", "γ±: eNRTL, %", "φ: Pitzer, %", "φ: eNRTL, %"]} rows={SBS_SALTS.map((s) => {
-        const t = tableOf(s), d = (k: Track, w: "gamma" | "phi"): string => fx(trackDeviation(runOf(s.id), s, k, w)?.aadPct, 2);
+        const t = tableOf(s), d = (k: PairModel, w: "gamma" | "phi"): string => fx(modelDeviation(runOf(s.id), s, k, w)?.aadPct, 2);
         return { key: s.id, cells: [SALT_NAME[s.id], t.rows.length, `${t.rows[0]!.m} to ${lastRow(s)}`, d("pitzer", "gamma"), d("enrtl", "gamma"), d("pitzer", "phi"), d("enrtl", "phi")] };
       })} />
     </Panel>
   );
 
   const partCard = (
-    <Panel id="difference" title="Difference of the tracks" origin={["engine", "page", "reference"]} note="the difference is the page's, from the two engine curves of each salt; the range is the one the eNRTL record declares">
+    <Panel id="difference" title="Difference of the two models" origin={["engine", "page", "reference"]} note="the difference is the page's, from the two engine curves of each salt; the range is the one the eNRTL record declares">
       {status}
       <DifferenceFigure runOf={runOf} />
       <Rows id="difference" min={560} head={["salt", "last measured row, mol/kg", "range on the eNRTL record, mol/kg", "largest difference up to that row, %", "at, mol/kg", "difference at 6 mol/kg, %"]} rows={SBS_SALTS.map((s) => {
@@ -197,23 +199,23 @@ export function ElectrolyteSideBySideTool({ runs }: { runs?: SbsRuns } = {}): JS
   );
   const misses = SBS_SALTS.flatMap((s) => sharedMisses(runOf(s.id), s).map((r) => ({ s, ...r })));
   const missCard = (
-    <Panel id="misses" title="Rows that both tracks miss together" origin={["engine", "reference", "page"]} note="the measured rows of the four salts where each model deviates, on the same side, by more than the two differ">
+    <Panel id="misses" title="Rows that both models miss together" origin={["engine", "reference", "page"]} note="the measured rows of the four salts where each model deviates, on the same side, by more than the two differ">
       <Rows id="miss" head={["salt", "m, mol/kg", "Pitzer, %", "eNRTL, %", "difference of the two, %"]} rows={misses.map((r) => ({ key: `${r.s.id}|${r.m}`, cells: [SALT_NAME[r.s.id], r.m, signed(r.pitzer, 2), signed(r.enrtl, 2), signed(r.difference, 2)] }))} />
       <Text size="sm">The deviations of KCl are close to the last digit of its table.  Those of CaCl₂ at 1.5 mol/kg are well above it: the two models agree there better than either agrees with the measurement.</Text>
     </Panel>
   );
 
-  const refit = (t: Track): { key: string; cells: React.ReactNode[] }[] => {
+  const refit = (t: PairModel): { key: string; cells: React.ReactNode[] }[] => {
     const v = (k: string): number => fitValue(run, salt, t, k);
     return [
-      { key: `${t}-record`, cells: [`${TRACK_LABEL[t]}, catalogue record`, fx(trackDeviation(run, salt, t, "gamma", true)?.aadPct, 2), fx(trackDeviation(run, salt, t, "phi", true)?.aadPct, 2), fx(heldOutMax(run, salt, t), 2)] },
-      { key: `${t}-refit`, cells: [`${TRACK_LABEL[t]}, fitted here`, fx(v("heldOut_gamma_AAD_pct"), 2), fx(v("heldOut_phi_AAD_pct"), 2), fx(v("heldOut_max_pct"), 2)] },
+      { key: `${t}-record`, cells: [`${MODEL_LABEL[t]}, catalogue record`, fx(modelDeviation(run, salt, t, "gamma", true)?.aadPct, 2), fx(modelDeviation(run, salt, t, "phi", true)?.aadPct, 2), fx(heldOutMax(run, salt, t), 2)] },
+      { key: `${t}-refit`, cells: [`${MODEL_LABEL[t]}, fitted here`, fx(v("heldOut_gamma_AAD_pct"), 2), fx(v("heldOut_phi_AAD_pct"), 2), fx(v("heldOut_max_pct"), 2)] },
     ];
   };
-  const parameters = (t: Track): string => FIT_PARAMETERS[t].map((p) => `${p.label} = ${fx(fitValue(run, salt, t, p.key), p.digits)}`).join(", ");
+  const parameters = (t: PairModel): string => FIT_PARAMETERS[t].map((p) => `${p.label} = ${fx(fitValue(run, salt, t, p.key), p.digits)}`).join(", ");
   const sameRecord = salt.id === "CaCl2" || salt.id === "Na2SO4";
   const refitCard = (
-    <Panel id="refit" title={`${name}: both tracks fitted to the measured table`} origin={["engine", "reference", "page"]}
+    <Panel id="refit" title={`${name}: both models fitted to the measured table`} origin={["engine", "reference", "page"]}
       note="electrolyteFit for each model, run in the browser on the same table; the errors of the fits are the engine's, those of the catalogue records the page's, on the same rows; the salt is the one chosen above">
       {status}
       <Rows id="refit" min={520} head={["on the rows kept aside", "mean deviation of γ±, %", "mean deviation of φ, %", "largest, %"]} rows={[...refit("pitzer"), ...refit("enrtl")]} />
@@ -249,7 +251,7 @@ export function ElectrolyteSideBySideTool({ runs }: { runs?: SbsRuns } = {}): JS
   const node = (n: React.ReactNode): Piece => ({ kind: "bench", node: n });
   const section = (id: string, n: number, ...cards: React.ReactNode[]): LessonBlock => ({ id, title: SBS_STEPS[n - 1]!.title, pieces: [{ kind: "step", n }, ...cards.map(node)] });
   const blocks: LessonBlock[] = [
-    section("tracks", 1, tracksCard),
+    section("roles", 1, rolesCard),
     section("one-salt", 2, saltCard, aadCard),
     section("part", 3, partCard, weighCard, missCard),
     section("refit", 4, refitCard),

@@ -20,7 +20,7 @@
   Debye-Hueckel limit, Davies, Pitzer and eNRTL each give for the mean
   activity and osmotic coefficients, how far each is from the evaluated
   table of the same salt at 25 C, what the difference costs as an osmotic
-  pressure, which track and model a solution calls for, and what
+  pressure, which model a solution calls for, and what
   the engine does when the catalogue lacks a pair.
 
   WHAT IS THE ENGINE'S.  Four props cases per salt run in the browser with
@@ -48,7 +48,7 @@ import {
   awFromPhi, chooseModel, daviesHandGamma, daviesMolalities, debyeHuckelLimit, deviation, deviationNearI,
   emMolalities, emOnOpenCaseFiles, emPackageCaseFiles, emPackageThermo, ionicStrength, nuOf,
   osmoticPressureBar, pairedSpecies, pitzerHandGamma, readDaviesRun, readPackageRun, saltById,
-  type ChoiceAnswers, type ChoiceModel, type ChoiceTrack, type MeasuredTable, type ModelPoint, type SaltDef,
+  type ChoiceAnswers, type ChoiceModel, type ChoiceUse, type MeasuredTable, type ModelPoint, type SaltDef,
 } from "../../case/electrolyteModels.js";
 import { inSampleAgainst, measuredTable, pairRecord, pairStem, pitzerParams } from "./electrolyteModelsData.js";
 import { OriginMark, type OriginKind } from "./origin.js";
@@ -228,11 +228,12 @@ export function Status({ busy, err, what }: { busy: boolean; err: string | null;
 }
 
 
-const TRACK_LABEL: Record<ChoiceTrack, string> = {
-  waters: "waters near 25 °C", broad: "broad spectrum", volatile: "volatile weak electrolytes", dedicated: "a mixture with its own formulation",
+const USE_LABEL: Record<ChoiceUse, string> = {
+  waters: "a water near 25 °C", mixedSolvent: "a mixed solvent", amine: "amine gas treating", volatile: "volatile weak electrolytes",
+  dedicated: "a mixture with its own formulation", record: "a salt in water outside the uses above",
 };
 const MODEL_LABEL: Record<ChoiceModel, string> = {
-  davies: "Davies", pitzerHMW: "Pitzer (pitzerHMW)", eNRTL: "eNRTL", edwardsPitzer: "Edwards-Pitzer", dedicated: "the formulation of the mixture",
+  davies: "Davies", pitzerHMW: "Pitzer (pitzerHMW)", eNRTL: "eNRTL", edwardsPitzer: "Edwards-Pitzer", dedicated: "the formulation of the mixture", byRecord: "Pitzer or eNRTL, by the record of the salt",
 };
 
 const SALT_SHORT: Record<string, string> = { NaCl: "NaCl", KCl: "KCl", CaCl2: "CaCl₂", Na2SO4: "Na₂SO₄" };
@@ -336,7 +337,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
 
   // ---- selection --------------------------------------------------------------------------
   const [ans, setAns] = useState<ChoiceAnswers>({
-    acidGases: false, dedicatedMixture: false, otherSolvent: false, temperatureOrHeat: false, question: "water", ionicStrength: "above0.1",
+    amine: false, acidGases: false, dedicatedMixture: false, otherSolvent: false, temperatureOrHeat: false, question: "water", ionicStrength: "above0.1",
   });
   const verdict = chooseModel(ans);
   const dav01 = deviationNearI(davies, table, s, 0.1), dav05 = deviationNearI(davies, table, s, 0.5);
@@ -632,11 +633,12 @@ export function ElectrolyteModelsTool(): JSX.Element {
 
   // ---- Example 7: selection -----------------------------------------------------------------------
   const example7 = (
-    <Example n={7} title="Track and model of a given solution" origin={["engine", "page", "assumption"]}
+    <Example n={7} title="Model for a given solution" origin={["engine", "page", "assumption"]}
       originNote="the answers are inputs; the deviations quoted are this chapter's arithmetic on the engine runs of the bench">
       <Stack gap={8}>
         {([
-          ["acidGases", "Dissolved NH₃, CO₂ or H₂S present"],
+          ["amine", "Amine solution that absorbs CO₂"],
+          ["acidGases", "NH₃, CO₂ or H₂S dissolved in water, without an amine"],
           ["dedicatedMixture", "Concentrated LiBr-water or NaOH-water"],
           ["otherSolvent", "Solvent besides water present (an alcohol, a glycol)"],
           ["temperatureOrHeat", "Temperature away from 25 °C, or heats asked for"],
@@ -654,7 +656,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
             value={ans.question} onChange={(v) => setAns({ ...ans, question: v as ChoiceAnswers["question"] })} />
         </Box>
         <Box>
-          <Text size="sm" fw={500} mb={4}>Highest ionic strength reached, mol/kg (decides inside the waters track)</Text>
+          <Text size="sm" fw={500} mb={4}>Highest ionic strength reached, mol/kg (decides for a water near 25 °C)</Text>
           <SegmentedControl size="xs"
             data={[{ value: "below0.1", label: "below 0.1" }, { value: "above0.1", label: "above 0.1" }]}
             value={ans.ionicStrength}
@@ -662,7 +664,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
         </Box>
       </Stack>
       <Box px="sm" py="xs" data-choice={verdict.model} style={{ borderLeft: `3px solid ${ink("info")}` }}>
-        <Text size="sm" fw={700}>Track: {TRACK_LABEL[verdict.track]}. Model: {MODEL_LABEL[verdict.model]}</Text>
+        <Text size="sm" fw={700}>Use: {USE_LABEL[verdict.use]}. Model: {MODEL_LABEL[verdict.model]}</Text>
         <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{verdict.declare}</Text>
         <Stack gap={2} mt={4}>{verdict.because.map((b) => <Text key={b} size="sm">{b}</Text>)}</Stack>
         {verdict.seeTool && <Text size="xs" c="dimmed" mt={4}>Related EduTool: <Text span ff="monospace" size="xs">{verdict.seeTool}</Text>.</Text>}

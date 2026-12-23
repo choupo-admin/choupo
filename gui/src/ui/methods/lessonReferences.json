@@ -5927,7 +5927,7 @@
         {
           "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
           "doi": "10.1063/1.3253108",
-          "note": "Tables 16 and 28: the evaluated coefficients of NaCl and KCl that both tracks are compared with and fitted to.",
+          "note": "Tables 16 and 28: the evaluated coefficients of NaCl and KCl that both models are compared with and fitted to.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
@@ -5957,7 +5957,7 @@
         {
           "text": "Pitzer, K. S. (1973). Thermodynamics of electrolytes. I. Theoretical basis and general equations. J. Phys. Chem. 77, 268-277.",
           "doi": "10.1021/j100621a026",
-          "note": "The general equations of the Pitzer track.",
+          "note": "The general equations of the Pitzer model.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/j100621a026: author, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
@@ -5966,7 +5966,7 @@
         },
         {
           "text": "Chen, C.-C.; Britt, H. I.; Boston, J. F.; Evans, L. B. (1982). Local composition model for excess Gibbs energy of electrolyte systems. Part I: Single solvent, single completely dissociated electrolyte systems. AIChE J. 28(4), 588–596.",
-          "note": "The equations of the eNRTL track, and in Table 1 (p. 592) the two numbers of NaCl that the catalogue carries.",
+          "note": "The equations of the eNRTL model, and in Table 1 (p. 592) the two numbers of NaCl that the catalogue carries.",
           "verified": {
             "method": "pdf",
             "evidence": "~/Choupo-Literature/Articles/Electrolytes/chen1982-local-composition-electrolyte-part1.pdf read: title, authors, AIChE J. Vol. 28 No. 4, July 1982, pages 588-596 (page headers 590-593 seen); not checked on Crossref (electrolyte-models review) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",

@@ -18,9 +18,8 @@
   5, slice S5; the chapter
   numbers below are that design's, and its chapter 2 was withdrawn by C1047).
   A number the reader sees in more than one chapter must come
-  from one source and read the same everywhere: the Pitzer gamma, the
-  Bromley-from-Pitzer differences, the gypsum solubility of the shipped set,
-  the pair counts of the catalogue, the mean deviations of the two tracks.
+  from one source and read the same everywhere: the Pitzer gamma, the gypsum solubility of the shipped set,
+  the pair counts of the catalogue, the mean deviations of the two models.
 
   Two halves.  (1) The pages are rendered with their recorded fixtures and the
   number is read out of the rendered text, so what the student SEES is what is
@@ -39,17 +38,15 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import { EM_SALTS, deviation, emPackageCaseFiles, readPackageRun } from "../src/case/electrolyteModels.js";
-import {
-  ES_FAMILIES, ES_T_25, ionActivityCaseFiles, pointAt, readCurve, type EsRun,
-} from "../src/case/electrolyteSection.js";
+import type { EsRun } from "../src/case/electrolyteSection.js";
 import { measuredTable } from "../src/ui/methods/electrolyteModelsData.js";
 import { EM_STEPS } from "../src/ui/methods/electrolyteModelsLesson.js";
 import { ElectrolyteParameterSetsTool } from "../src/ui/methods/ElectrolyteParameterSetsTool.js";
 import { ElectrolyteSideBySideTool } from "../src/ui/methods/ElectrolyteSideBySideTool.js";
 import { ElectrolyteTemperatureTool } from "../src/ui/methods/ElectrolyteTemperatureTool.js";
 import { solubility, type GypRun } from "../src/ui/methods/electrolyteParameterSetsData.js";
-import { TRACKS, saltOf, trackDeviation, valueAt } from "../src/ui/methods/electrolyteSideBySideData.js";
-import { gypsumRow, pitzerPairCounts, windowGamma } from "../src/ui/methods/electrolyteTemperatureData.js";
+import { PAIR_MODELS, saltOf, modelDeviation, valueAt } from "../src/ui/methods/electrolyteSideBySideData.js";
+import { WINDOW_SALTS, gypsumRow, pitzerPairCounts, windowCaseFiles, windowGamma } from "../src/ui/methods/electrolyteTemperatureData.js";
 import { runNativeProps } from "./nativeProps.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -72,7 +69,7 @@ const PAGES = {
 
 describe("one number: the Pitzer coefficient of CaCl2 at 1 mol/kg and 25 C", () => {
   it("the Pitzer gamma of CaCl2 at 1 mol/kg and 25 C is the same four digits in chapters 4 and 5", () => {
-    const g4 = windowGamma(FX.temp.window.CaCl2!, 25, "pitzerHMW", 1);
+    const g4 = windowGamma(FX.temp.window.CaCl2!, 25, 1);
     const g5 = valueAt(FX.sbs.CaCl2!, saltOf("CaCl2"), "pitzer", 1)!.gamma;
     for (const g of [g4, g5]) expect(g.toFixed(4)).toBe("0.4985");
     for (const name of ["temperature", "sideBySide"] as const) expect(PAGES[name], name).toContain("0.4985");
@@ -105,9 +102,9 @@ describe("one number: the pair counts of the catalogue", () => {
   });
 });
 
-describe("one number: the two tracks of the last chapter and the tables of chapter 1", () => {
-  it("the last chapter's values are those of chapter 1's package runs, and so are the mean deviations", () => {
-    for (const s of EM_SALTS) for (const t of TRACKS) {
+describe("one number: the two models side by side and the tables of chapter 1", () => {
+  it("the side-by-side values are those of chapter 1's package runs, and so are the mean deviations", () => {
+    for (const s of EM_SALTS) for (const t of PAIR_MODELS) {
       const table = measuredTable(s), ms = table.rows.map((r) => r.m), model = t === "pitzer" ? "Pitzer" as const : "eNRTL" as const;
       const pkg = runNativeProps(emPackageCaseFiles(s, model, ms));
       expect(pkg.status, pkg.out.split("\n").slice(-4).join(" | ")).toBe(0);
@@ -115,7 +112,7 @@ describe("one number: the two tracks of the last chapter and the tables of chapt
       expect(pts.length).toBe(ms.length);
       for (const p of pts) expect(Math.abs(valueAt(FX.sbs[s.id]!, s, t, p.m)!.gamma / p.gamma - 1), `${s.id} ${t} ${p.m}`).toBeLessThan(1e-6);
       for (const w of ["gamma", "phi"] as const) {
-        const here = trackDeviation(FX.sbs[s.id]!, s, t, w)!.aadPct;
+        const here = modelDeviation(FX.sbs[s.id]!, s, t, w)!.aadPct;
         expect(deviation(pts, table, w)!.aadPct, `${s.id} ${t} ${w}`).toBeCloseTo(here, 3);
         expect(PAGES.sideBySide, `${s.id} ${t} ${w}`).toContain(here.toFixed(2));
       }
@@ -130,22 +127,22 @@ describe("one number: chapter 1's package run and the ionActivity runs of chapte
       const ms = [1, 3];
       const pkg = runNativeProps(emPackageCaseFiles(s, "Pitzer", ms));
       expect(pkg.status, pkg.out.split("\n").slice(-4).join(" | ")).toBe(0);
-      const ion = runNativeProps(ionActivityCaseFiles(s, ES_T_25, null, ES_FAMILIES));
+      const ion = runNativeProps(windowCaseFiles(WINDOW_SALTS.find((x) => x.id === id)!));
       expect(ion.status, ion.out.split("\n").slice(-4).join(" | ")).toBe(0);
       const one = readPackageRun(pkg.run as never, s, "Pitzer", ms);
       expect(one.length).toBe(ms.length);
       for (const p of one) {
-        const g = pointAt(readCurve(ion.run, s, "pitzerHMW"), p.m)!.gamma;
+        const g = windowGamma(ion.run, 25, p.m);
         expect(Math.abs(g / p.gamma - 1), `${id} ${p.m} mol/kg`).toBeLessThan(1e-4);
         //  and the recorded fixture of chapter 4 is what the engine answers now
-        expect(Math.abs(windowGamma(FX.temp.window[id]!, 25, "pitzerHMW", p.m) / g - 1), `fixture ${id} ${p.m}`).toBeLessThan(1e-4);
+        expect(Math.abs(windowGamma(FX.temp.window[id]!, 25, p.m) / g - 1), `fixture ${id} ${p.m}`).toBeLessThan(1e-4);
       }
     }, 120_000);
   }
   it("the shipped single-salt tutorials print the same values as chapter 4's grid", () => {
     const raw = readFileSync(join(REPO, "tutorials", "props", "electrolyte", "pitzer01_nacl", "expected"), "utf-8");
     for (const m of [1, 3]) {
-      const g = windowGamma(FX.temp.window.NaCl!, 25, "pitzerHMW", m);
+      const g = windowGamma(FX.temp.window.NaCl!, 25, m);
       expect(raw).toContain(g.toFixed(4));
     }
   });

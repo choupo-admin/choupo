@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 368,
-  "linkCount": 1648,
+  "linkCount": 1647,
   "chapterCount": 176,
   "concepts": [
     {
@@ -708,6 +708,10 @@
       "key": "absorption-dissolve-pump-boil-out",
       "title": "Absorption: dissolve, pump, boil out",
       "linkedFrom": [
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
         {
           "tool": "utilities-heat-quality",
           "marks": 1
@@ -3003,10 +3007,6 @@
         },
         {
           "tool": "sle-pair",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -7183,10 +7183,6 @@
       "key": "pitzer-equations",
       "title": "Pitzer equations",
       "linkedFrom": [
-        {
-          "tool": "cold-from-heat",
-          "marks": 1
-        },
         {
           "tool": "local-composition",
           "marks": 1
@@ -12285,12 +12281,8 @@
           "in": "The steam jet: an ejector for a compressor"
         },
         {
-          "concept": "pitzer-equations",
-          "in": "Absorption is drawn and quoted, not calculated"
-        },
-        {
           "concept": "henry-law",
-          "in": "Absorption is drawn and quoted, not calculated"
+          "in": "Absorption is drawn and quoted on this page"
         },
         {
           "concept": "saturation",
@@ -15078,7 +15070,7 @@
         },
         {
           "concept": "ph",
-          "in": "Two tracks and the choice of a model"
+          "in": "Choice of a model by what the solution is for"
         },
         {
           "concept": "partial-molar-property",
@@ -15128,31 +15120,31 @@
       "marks": [
         {
           "concept": "pitzer-equations",
-          "in": "What each track is for"
+          "in": "What each model is for"
         },
         {
           "concept": "nrtl",
-          "in": "What each track is for"
+          "in": "What each model is for"
         },
         {
-          "concept": "gibbs-energy",
-          "in": "What each track is for"
+          "concept": "absorption-refrigeration",
+          "in": "What each model is for"
         },
         {
           "concept": "mean-ionic-activity-coefficient",
-          "in": "One salt on both tracks"
+          "in": "One salt under both models"
         },
         {
           "concept": "osmotic-coefficient",
-          "in": "One salt on both tracks"
+          "in": "One salt under both models"
         },
         {
           "concept": "molality",
-          "in": "One salt on both tracks"
+          "in": "One salt under both models"
         },
         {
           "concept": "average-absolute-deviation",
-          "in": "One salt on both tracks"
+          "in": "One salt under both models"
         },
         {
           "concept": "isopiestic-equilibrium",

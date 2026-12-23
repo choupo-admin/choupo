@@ -23,7 +23,7 @@
       chapter 1's limit text and its test read it from here.
   (2) the MEASURED KCl activity coefficients of Snipes, Manly and Ensor (1975,
       Table V) at 40, 60 and 80 C, the files of the published case
-      bromley_kcl_temperature_anchor, read raw: the engine scores the model
+      pitzer_kcl_temperature_anchor, read raw: the engine scores the model
       against them (`gamma_AAD_pct`) and the page draws the same rows as dots.
   (3) the case builders, all on Pitzer (C1047): KCl at three temperatures, a
       salt over a temperature grid, one salt at one temperature, and gypsum with
@@ -33,7 +33,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { emControlDict } from "../../case/electrolyteModels.js";
-import { ES_THERMO, type EsFamily, type EsRun } from "../../case/electrolyteSection.js";
+import { ES_THERMO, type EsRun } from "../../case/electrolyteSection.js";
 
 // ---- (1) the catalogue --------------------------------------------------------------------
 
@@ -98,9 +98,8 @@ export function functionWindowK(pair: string): [number, number] | null {
 
 // ---- (2) the measured KCl rows -----------------------------------------------------------------
 
-// as written in tutorials/props/electrolyte/bromley_kcl_temperature_anchor: the engine's owner moves these tables; the path follows
 const SNIPES_RAW = import.meta.glob(
-  "../../../../tutorials/props/electrolyte/bromley_kcl_temperature_anchor/constant/experiments/snipes1975_kcl_*K.dat",
+  "../../../../tutorials/props/electrolyte/pitzer_kcl_temperature_anchor/constant/experiments/snipes1975_kcl_*K.dat",
   { query: "?raw", import: "default", eager: true },
 ) as Record<string, string>;
 
@@ -191,14 +190,14 @@ export const WINDOW_SALTS: readonly WindowSalt[] = [
 export const WINDOW_T_C: readonly number[] = [10, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100];
 /** The molalities of the grid: the selector offers the whole numbers, the problems use the halves. */
 export const WINDOW_M = { from: 0.5, to: 3, n: 6 } as const;
-export const windowOp = (tc: number, f: EsFamily): string => `win${tc}_${f}`;
+export const windowOp = (tc: number): string => `win${tc}_pitzerHMW`;
 
 /** One salt over the temperature grid, on Pitzer: one `ionActivity` operation per temperature. */
 export function windowCaseFiles(s: WindowSalt): Record<string, string> {
   const ops = WINDOW_T_C.map((tc) =>
-    `    { name ${windowOp(tc, "pitzerHMW")}; type ionActivity; model pitzerHMW; cation ${s.cation}; anion ${s.anion}; `
+    `    { name ${windowOp(tc)}; type ionActivity; model pitzerHMW; cation ${s.cation}; anion ${s.anion}; `
     + `temperature ${num(tc + 273.15)}; molality { from ${WINDOW_M.from}; to ${WINDOW_M.to}; n ${WINDOW_M.n}; } `
-    + `output { file ${windowOp(tc, "pitzerHMW")}.csv; } }`);
+    + `output { file ${windowOp(tc)}.csv; } }`);
   return skeleton(`${s.id} over temperature, Pitzer`, ops, ES_THERMO);
 }
 
@@ -210,9 +209,9 @@ export function windowPointFiles(s: WindowSalt, tc: number): Record<string, stri
   return skeleton(`${s.id} at ${tc} C, Pitzer`, [op], ES_THERMO);
 }
 
-/** The value of the grid at (T, m, family): the engine's CSV row. */
-export function windowGamma(run: EsRun | null, tc: number, f: EsFamily, m: number): number {
-  return gammaIn(gammaCurve(run, windowOp(tc, f)), m);
+/** The value of the grid at (T, m): the engine's CSV row. */
+export function windowGamma(run: EsRun | null, tc: number, m: number): number {
+  return gammaIn(gammaCurve(run, windowOp(tc)), m);
 }
 
 /** The validity sentence the engine prints for a Pitzer pair (a `validity` note whose message begins

@@ -27,7 +27,7 @@ import { describe, expect, it } from "vitest";
 
 import type { EsRun } from "../src/case/electrolyteSection.js";
 import {
-  GRID_N, SBS_SALTS, TRACKS, WEIGHED_PROBLEM, WEIGHED_SHOWN, curveOf, fitOp, saltOf, tableOf, tracksCaseFiles, valueAt, weighedAt,
+  GRID_N, SBS_SALTS, PAIR_MODELS, WEIGHED_PROBLEM, WEIGHED_SHOWN, curveOf, fitOp, saltOf, tableOf, bothModelsCaseFiles, valueAt, weighedAt,
 } from "../src/ui/methods/electrolyteSideBySideData.js";
 import { SBS_PROBLEMS } from "../src/ui/methods/electrolyteSideBySideLesson.js";
 import { problemSolution, type SbsRuns } from "../src/ui/methods/ElectrolyteSideBySideTool.js";
@@ -38,18 +38,18 @@ const FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "fixtures", "elect
 describe("electrolyte-side-by-side: the runs the page starts on open", () => {
   const rec: Record<string, EsRun> = {};
   for (const s of SBS_SALTS)
-    it(`${s.id}: exits 0 and answers every measured row on both tracks`, () => {
-      const r = runNativeProps(tracksCaseFiles(s));
+    it(`${s.id}: exits 0 and answers every measured row in both models`, () => {
+      const r = runNativeProps(bothModelsCaseFiles(s));
       expect(r.status, r.out.split("\n").slice(-6).join(" | ")).toBe(0);
-      for (const t of TRACKS) {
+      for (const t of PAIR_MODELS) {
         expect(curveOf(r.run, s, t).length).toBe(GRID_N);
         for (const row of tableOf(s).rows) expect(valueAt(r.run, s, t, row.m), `${t} ${row.m}`).not.toBeNull();
         expect(r.run.operationResults!.some((o) => o.name === fitOp(s, t))).toBe(true);
       }
       rec[s.id] = r.run;
     }, 120_000);
-  it("the weighed molalities are answered on both tracks", () => {
-    for (const m of [...WEIGHED_SHOWN, WEIGHED_PROBLEM]) for (const t of TRACKS) expect(weighedAt(rec.CaCl2!, t, m)!.m).toBeCloseTo(m, 9);
+  it("the weighed molalities are answered in both models", () => {
+    for (const m of [...WEIGHED_SHOWN, WEIGHED_PROBLEM]) for (const t of PAIR_MODELS) expect(weighedAt(rec.CaCl2!, t, m)!.m).toBeCloseTo(m, 9);
   });
   it("the four problems are answered by the runs", () => {
     for (const p of SBS_PROBLEMS) expect(problemSolution(p, (id) => rec[id]!), `problem ${p.n}`).not.toBeNull();
@@ -59,7 +59,7 @@ describe("electrolyte-side-by-side: the runs the page starts on open", () => {
     const fixture = JSON.parse(readFileSync(FIXTURE, "utf-8")) as SbsRuns;
     expect(Object.keys(fixture)).toEqual(SBS_SALTS.map((s) => s.id));
     for (const s of SBS_SALTS) {
-      for (const t of TRACKS) {
+      for (const t of PAIR_MODELS) {
         const a = curveOf(fixture[s.id]!, s, t), b = curveOf(rec[s.id]!, saltOf(s.id), t);
         a.forEach((p, k) => { for (const c of ["gamma", "phi", "aw"] as const) expect(Math.abs(p[c] / b[k]![c] - 1), `${s.id} ${t} ${p.m} ${c}`).toBeLessThan(1e-8); });
       }

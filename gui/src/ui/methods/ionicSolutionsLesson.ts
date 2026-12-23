@@ -230,7 +230,7 @@ export interface IonicVariant { id: string; question: string; answer: string; ch
 
 export const IONIC_VARIANTS: readonly IonicVariant[] = [
   { id: "models", question: "A solution above the dilute range",
-    answer: "The coefficient of an ion is then given by another model than the one the dilute case uses. A water near 25 °C takes Pitzer, whose dilute end is the simple law used here; another solvent, one concentrated salt or a heat effect takes eNRTL. The chapter on the models sets each against measured mean coefficients.",
+    answer: "The coefficient of an ion is then given by another model than the one the dilute case uses. A water near 25 °C takes Pitzer, whose dilute end is the simple law used here; a second solvent takes eNRTL. The chapter on the models sets each against measured mean coefficients.",
     chapters: ["electrolyte-models"], where: "" },
   { id: "weak-acid", question: "A weak acid or base, and the pH as the variable",
     answer: "Each equilibrium adds a species and a law; the pH is imposed or solved, and the distribution of the species against it is drawn.",
