@@ -57,7 +57,7 @@ import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { PHASE_BIAS_DEG_FOR_TEST } from "./tankResponseHelpers.js";
 import {
-  IMPOSED_T_STEP, IMPOSED_TIMES, TRACER_T_STEP, VALVE_TIMES, bodeFacts, molesSlope, tankRows, tracerFacts,
+  IMPOSED_T_STEP, IMPOSED_TIMES, TRACER_T_STEP, VALVE_TIMES, bodeFacts, coveredSeries, molesSlope, tankRows, tankSeries, tracerFacts,
 } from "../src/ui/methods/tankResponseFacts.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
 import { TankResponseTool, type TankRuns } from "../src/ui/methods/TankResponseTool.js";
@@ -138,5 +138,35 @@ describe("tank-response: the cases and the wiring", () => {
     expect(html).toContain("-45.1802");
     expect(html).toContain("0.632");
     for (const q of TANK_QUIZ) expect(html).toContain(`data-quiz-question="${q.id}"`);
+  });
+});
+
+describe("tank-response: the figures (C1030)", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null,
+    createElement(TankResponseTool as (p: { results?: TankRuns }) => JSX.Element, { results: FIX as unknown as TankRuns })));
+  const pump = tankSeries(FIX.imposed)!, valve = tankSeries(FIX.valve)!, f = tracerFacts(FIX.tracer)!, cov = coveredSeries(FIX.tracer)!;
+  it("draws the three figures from the whole trajectories, and nothing before a run ends", () => {
+    for (const id of ["gap-and-ramp", "time-constant", "pump-or-valve"]) expect(html).toContain(`data-figure="${id}"`);
+    expect(html).not.toContain("NaN");
+    expect(pump.length).toBeGreaterThan(IMPOSED_TIMES.length); expect(tankSeries(null)).toBeNull(); expect(coveredSeries(null)).toBeNull();
+    const added = [...html.matchAll(/data-added="([^"]+)"/g)].map((m) => Number(m[1]));
+    expect(added[0]).toBeCloseTo(pump[pump.length - 1]!.n - pump[0]!.n, 12);
+    expect(added[2]).toBeCloseTo(valve[valve.length - 1]!.level - valve[0]!.level, 12);
+  });
+  it("the shaded gap is what the tank gained, in both runs", () => {
+    //  the inlet of a written row is the one of the interval that ends there; the outlet is read by trapezes
+    for (const [s, tol] of [[pump, 1e-6], [valve, 0.01]] as const) {
+      let area = 0;
+      for (let i = 1; i < s.length; i++) area += (s[i]!.t - s[i - 1]!.t) * (s[i]!.fIn - (s[i]!.fOut + s[i - 1]!.fOut) / 2);
+      expect(Math.abs(area / (s[s.length - 1]!.n - s[0]!.n) - 1)).toBeLessThan(tol);
+    }
+  });
+  it("a tangent of the run meets the final value one time constant later", () => {
+    for (const p of [0, f.tau]) {
+      const i = cov.findIndex((r) => Math.abs(r.t - p) < 1e-6), a = cov[i]!, b = cov[i + 1]!, h = b.t - a.t;
+      const slope = (b.covered - a.covered) / h, exact = (1 - a.covered) / f.tau;
+      expect(Math.abs(slope / exact - 1)).toBeLessThan(h / f.tau);
+    }
+    expect(Number(/data-covered="([^"]+)"/.exec(html)![1])).toBe(f.coveredTau);
   });
 });

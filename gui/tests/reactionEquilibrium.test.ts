@@ -44,10 +44,11 @@ import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import { REACTION_THEORY_LABEL, ReactionEquilibriumTool, g6, problemSolutions, reactionBlocks } from "../src/ui/methods/ReactionEquilibriumTool.js";
+import { K_LINES } from "../src/ui/methods/ReactionEquilibriumFigures.js";
 import { REACTION_LIMITS, REACTION_OPENING, REACTION_PROBLEMS, REACTION_STEPS, REACTION_VARIANTS } from "../src/ui/methods/reactionEquilibriumLesson.js";
 import {
-  ADDITION, ATOMS, ELEMENTS, FEED_N0, K_OP, K_TEMPERATURES, NU, R_GAS, SHIFT_T, SPECIES, atomRank, directionRows, elementSums, kRows, rowAt,
-  routesMeet, shiftFacts, solveDirection, solveExtent, solveTemperature, sumNu, vantHoffEstimate,
+  ADDITION, ATOMS, ELEMENTS, FEED_N0, K_OP, K_TEMPERATURES, NU, R_GAS, SHIFT_T, SPECIES, atomRank, directionRows, elementSums, gibbsCurve, kRows, quotientAt, rowAt,
+  routesMeet, shiftFacts, slopeAt, solveDirection, solveExtent, solveTemperature, sumNu, vantHoffEstimate,
 } from "../src/ui/methods/reactionEquilibriumFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -236,5 +237,33 @@ describe("(g) the wiring", () => {
     expect(tree).not.toContain('"toWrite":"reaction-equilibrium"');
     expect(tree).toContain('"entry":"reaction-equilibrium"');
     expect(read("docs/theoryGuide.tex")).toContain(`\\label{${REACTION_THEORY_LABEL}}`);
+  });
+});
+
+describe("(h) the figures (C1030)", () => {
+  const s = shiftFacts(SHIFT)!, rows = kRows(KRUN)!, K = rowAt(rows, SHIFT_T)!.K, c = gibbsCurve(), html = draw(SHIFT, KRUN);
+  it("the curve of G is lowest at the extent of the Gibbs reactor, a third route to the same point", () => {
+    const i = c.reduce((m, r, j) => (r.g_kJ < c[m]!.g_kJ ? j : m), 0);
+    expect(c[i - 1]!.xi).toBeLessThan(s.xi.CO); expect(c[i + 1]!.xi).toBeGreaterThan(s.xi.CO);
+    expect(c[0]!.xi).toBe(0); expect(c[c.length - 1]!.xi).toBe(FEED_N0.CO);
+  });
+  it("its differences are the integral of R T ln(Q/K): the slope drawn is the slope of the curve", () => {
+    for (let i = 10; i < 24; i++) {
+      const a = c[i]!, b = c[i + 1]!, m = (a.xi + b.xi) / 2, simpson = (slopeAt(a.xi, K) + 4 * slopeAt(m, K) + slopeAt(b.xi, K)) / 6;
+      expect((b.g_kJ - a.g_kJ) / (b.xi - a.xi)).toBeCloseTo(simpson, 1);
+    }
+    expect(quotientAt(s.xi.CO)).toBeCloseTo(s.q, 6);
+    const sl = (id: string): number => Number(new RegExp(`data-slope="${id}" data-value="([^"]+)"`).exec(html)![1]);
+    expect(sl("forward")).toBeLessThan(0); expect(sl("backward")).toBeGreaterThan(0);
+  });
+  it("the curve sags below the line of the unmixed gases everywhere inside", () => {
+    const e = c[c.length - 1]!;
+    for (const r of c.slice(1, -1)) expect(r.g_kJ).toBeLessThan((r.xi / e.xi) * e.g_kJ);
+  });
+  it("both figures are drawn, with the constant at three temperatures of the table", () => {
+    for (const id of ["gibbs-along-extent", "quotient-and-constant"]) expect(html).toContain(`data-figure="${id}"`);
+    for (const t of K_LINES) { expect(html).toContain(`data-k-line="${t}"`); expect(rowAt(rows, t)).not.toBeNull(); }
+    expect(html).not.toContain("NaN");
+    expect(draw(null, null)).not.toContain("NaN");
   });
 });

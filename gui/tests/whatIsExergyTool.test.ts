@@ -40,10 +40,11 @@ import {
   COLD_STATE, COMPRESSOR_LEDGER, DEAD_P0_PA, DEAD_T0_K, EXERGY_META,
   EXERGY_REPORT_ITEMS, EXERGY_WITNESS, ISOTHERMAL_STATE, MACHINE, R_GAS,
   RESERVOIRS, STATE_DEFAULT, STATE_RANGE, WHAT_IS_EXERGY_LIMITS,
-  WHAT_IS_EXERGY_QUIZ, WHAT_IS_EXERGY_STEPS, WhatIsExergyTool, exergyBlocks,
+  WHAT_IS_EXERGY_QUIZ, WHAT_IS_EXERGY_STEPS, WhatIsExergyTool, compressorSplit, exergyBlocks,
   heatExergy, isothermalIdealGasExergy, lostWork, rebuildExergy,
   secondLawEfficiency, stateOverrides,
 } from "../src/ui/methods/WhatIsExergyTool.js";
+import { HEAT_SCALE, POWER_SCALE } from "../src/ui/methods/WhatIsExergyFigures.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -400,5 +401,31 @@ describe("claims kept from the 2026-08-31 and 2026-09-28 reviews", () => {
       expect(texParses(tex), `does not parse: ${tex}`).toBe(true);
     }
     expect(HTML).not.toContain("katex-error");
+  });
+});
+
+describe("the figures (C1030)", () => {
+  const { Q_kJ, T0_K, T_hot_K, T_warm_K } = RESERVOIRS;
+  const bands = (h: string, id: string): number[] => [...h.matchAll(new RegExp(`data-band="${id}" data-width="([^"]+)"`, "g"))].map((m) => Number(m[1]));
+  const fig = (id: string): string => { const i = HTML.indexOf(`data-figure="${id}"`); expect(i, id).toBeGreaterThan(0); const n = HTML.indexOf('data-figure="', i + 13); return HTML.slice(i, n < 0 ? undefined : n); };
+  it("the two engines split the same heat as the example does, to scale", () => {
+    const h = fig("two-reservoirs"), w = [T_hot_K, T_warm_K].map((T) => heatExergy(Q_kJ, T, T0_K));
+    bands(h, "heat").forEach((v) => expect(v).toBeCloseTo(Q_kJ * HEAT_SCALE, 9));
+    bands(h, "work").forEach((v, i) => expect(v).toBeCloseTo(w[i]! * HEAT_SCALE, 9));
+    bands(h, "rest").forEach((v, i) => expect(v).toBeCloseTo((Q_kJ - w[i]!) * HEAT_SCALE, 9));
+    for (const v of w) expect(h).toContain(`work ${v.toFixed(1)} kJ`);
+  });
+  it("the areas of the rectangle are in the ratio of the exergy and the rest", () => {
+    const h = fig("heat-as-area"), H = (id: string): number => Number(new RegExp(`height="([^"]+)"[^>]*data-area="${id}"`).exec(h)![1]);
+    expect(H("exergy") / (H("exergy") + H("rest"))).toBeCloseTo(heatExergy(1, T_hot_K, T0_K), 9);
+  });
+  it("the compressor's exergy account adds to the shaft power and agrees with the recorded row", () => {
+    const s = compressorSplit(), C = COMPRESSOR_LEDGER, h = fig("energy-and-exergy");
+    expect(s.isentropic + s.heatKept + s.destroyed).toBeCloseTo(C.W_kW, 12);
+    expect(s.destroyed).toBeCloseTo(C.Ex_destroyed_kW, 4);
+    expect(s.kept).toBeCloseTo(C.Ex_out_kW - C.Ex_in_kW, 4);
+    expect(bands(h, "work")).toEqual([C.W_kW * POWER_SCALE, C.W_kW * POWER_SCALE]);
+    expect(bands(h, "enthalpy")).toEqual([C.W_kW * POWER_SCALE]);
+    expect(bands(h, "destroyed")[0]).toBeCloseTo(s.destroyed * POWER_SCALE, 12);
   });
 });

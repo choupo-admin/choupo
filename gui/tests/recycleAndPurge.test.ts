@@ -52,8 +52,9 @@ import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS, nodeEntryTool } from "../src/ui/methods/registry.js";
 import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import { RECYCLE_THEORY_LABEL, RecycleAndPurgeTool, g4, recycleBlocks } from "../src/ui/methods/RecycleAndPurgeTool.js";
+import { LOOP_SCALE, PURGE_SCALE } from "../src/ui/methods/RecycleAndPurgeFigures.js";
 import { RECYCLE_QUIZ, RECYCLE_STEPS } from "../src/ui/methods/recycleAndPurgeLesson.js";
-import { LOOP_CASE, PURGE_CASE, feedFlows, goldenRow, loopFacts, purgeFacts } from "../src/ui/methods/recycleAndPurgeFacts.js";
+import { CASE_PURGE_FRACTION, LOOP_CASE, PURGE_CASE, feedFlows, goldenRow, loopFacts, purgeFacts, purgeRuns } from "../src/ui/methods/recycleAndPurgeFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
@@ -146,5 +147,40 @@ describe("recycle-and-purge: the wiring", () => {
   it("its Theory Guide and EduTools Guide sections exist", () => {
     expect(read("docs/theoryGuide.tex")).toContain(`\\label{${RECYCLE_THEORY_LABEL}}`);
     expect(read("docs/eduToolsGuide.tex")).toContain("\\label{sec:edu-recycle-and-purge}");
+  });
+});
+
+describe("recycle-and-purge: the figures (C1030)", () => {
+  const f = loopFacts(), p = purgeFacts(), runs = purgeRuns();
+  const fig = (id: string): string => { const i = html.indexOf(`data-figure="${id}"`); expect(i, id).toBeGreaterThan(0); const n = html.indexOf('data-figure="', i + 13); return html.slice(i, n < 0 ? undefined : n); };
+  const width = (h: string, id: string): number => Number(new RegExp(`data-band="${id}" data-width="([^"]+)"`).exec(h)![1]);
+  it("the bands of the two boundaries are the flows of the table, and the recycle joins the feed at the mixer", () => {
+    const h = fig("two-boundaries");
+    for (const k of ["fresh", "recycle", "mixed", "liqProd", "vapProd"] as const) expect(width(h, k)).toBeCloseTo(f[k] * LOOP_SCALE, 9);
+    expect(width(h, "fresh") + width(h, "recycle")).toBeCloseTo(width(h, "mixed"), 3);
+    for (const k of ["recycle", "mixed", "liqProd", "vapProd"] as const) expect(h).toContain(g4(f[k]));
+  });
+  it("the two conversions are ratios of the lengths drawn", () => {
+    const h = fig("two-conversions"), len = (id: string): number => Number(new RegExp(`width="([^"]+)"[^>]*data-len="${id}"`).exec(h)![1]);
+    expect(len("reacted") / len("fresh")).toBeCloseTo(f.xOverall, 9);
+    expect(len("reacted") / (len("fresh") + len("recycled"))).toBeCloseTo(f.xPass, 9);
+  });
+  it("the run at the fraction of the case is the golden loop; the argon falls and the hydrogen lost rises with the purge", () => {
+    const own = runs.find((r) => r.fraction === CASE_PURGE_FRACTION)!;
+    for (const k of ["recycle", "mixed", "purge", "makeup"] as const) expect(own[k] / p[k]).toBeCloseTo(1, 6);
+    expect(own.arLoop / own.reacted).toBeCloseTo(p.yAr, 6);
+    expect(p.purgeFraction).toBeCloseTo(own.fraction, 6);
+    for (let i = 1; i < runs.length; i++) {
+      expect(runs[i]!.yAr).toBeLessThan(runs[i - 1]!.yAr); expect(runs[i]!.h2Share).toBeGreaterThan(runs[i - 1]!.h2Share);
+      expect(runs[i]!.recycle).toBeLessThan(runs[i - 1]!.recycle); expect(runs[i]!.product).toBeLessThan(runs[i - 1]!.product);
+    }
+    for (const r of runs) expect(r.arShare).toBeGreaterThan(0.75);
+  });
+  it("the three loops are drawn on one scale, the argon to it as well", () => {
+    const h = fig("three-purges");
+    for (const r of runs) {
+      const q = h.slice(h.indexOf(`data-purge-loop="${r.fraction}"`));
+      expect(width(q, "recycle")).toBeCloseTo(r.recycle * PURGE_SCALE, 9); expect(width(q, "arRecycle")).toBeCloseTo(r.arRecycle * PURGE_SCALE, 9);
+    }
   });
 });

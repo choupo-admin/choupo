@@ -25,8 +25,8 @@
   The chapter FOUNDS four concepts (stoichiometric coefficient, reaction Gibbs
   energy, reaction quotient, Le Chatelier's principle).  The extent of reaction
   keeps its home in the reactor-balances chapter and is linked; the equilibrium
-  constant is homed here (moved from the standard-state chapter by C747 M5).  The curve of G against the extent is NOT drawn: the engine publishes no
-  such curve (request C749).
+  constant is homed here (moved from the standard-state chapter by C747 M5).  The curve of G against the extent is drawn from a recorded run
+  (figureRowsRecorded.json, H and S of the mixtures along the reaction).
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Two runs stand under it, read by
   reactionEquilibriumFacts.ts: steady/gibbs/gibbs01_water_gas_shift (the Gibbs
@@ -83,7 +83,9 @@ export const REACTION_STEPS: readonly LessonStep[] = [
     body: "At fixed temperature and pressure the {@gibbs-energy|Gibbs energy} of the contents is a function of the extent "
       + "alone.  Its slope along the extent is the reaction Gibbs energy: the sum of the stoichiometric coefficient "
       + "times the {@chemical-potential|chemical potential} of each species.  A positive slope means that G falls as the extent "
-      + "decreases, a negative one that it falls as the extent grows; the vessel settles where the slope is zero.  The "
+      + "decreases, a negative one that it falls as the extent grows; the vessel settles where the slope is zero.  The figure "
+      + "draws the curve, its slope at three points and the reason its lowest point lies between the two ends: the "
+      + "products mix with what is left of the reactants.  The "
       + "Gibbs reactor of the engine finds that point through its element potentials: the chemical potential of "
       + "each species is the sum over its atoms of the number of atoms times the potential of the element.  "
       + "The page forms the four chemical potentials from the element potentials of the run, "
@@ -145,7 +147,7 @@ export const REACTION_STEPS: readonly LessonStep[] = [
       + "coefficient, evaluated on the mixture in hand.  Substituting the constant into the slope gives the slope as "
       + "R T times the logarithm of the quotient over the constant: the sign says which way the mixture moves.  A quotient "
       + "below the constant gives a negative slope and the extent grows; above it, the extent falls; equal to it, the "
-      + "mixture rests.  Le Chatelier's principle is the same statement read for a disturbance of a mixture at rest: "
+      + "mixture rests, at the crossing of the two lines of the figure.  Le Chatelier's principle is the same statement read for a disturbance of a mixture at rest: "
       + "adding a product raises the quotient above the constant and the reaction turns back; adding a reactant "
       + "lowers it and the reaction goes forward.  A rise of temperature moves the constant instead, in the direction "
       + "the standard enthalpy gives: K falls on heating for an exothermic reaction, so a mixture at rest "
@@ -231,10 +233,11 @@ export const REACTION_LIMITS: readonly { id: string; title: string; body: string
       + "quotient, a liquid or a solid carries its own standard state, and the reactions of those are read in the later chapters.",
   },
   {
-    id: "no-curve",
-    title: "The curve of the Gibbs energy is not drawn",
-    body: "The page states that G has its minimum where the slope is zero and reads the slope at the minimum from the element "
-      + "potentials.  The curve needs G along the extent of reaction, which is not among the results of the run.",
+    id: "recorded-curve",
+    title: "The curve of the Gibbs energy is a recorded run",
+    body: "The enthalpy and the entropy of the mixtures between the feed and full conversion were computed by the engine at 800 K and "
+      + "1 bar on the property package of the shift reaction, and the page forms G = H - T S from them.  The minimum marked on the curve is that of the "
+      + "Gibbs reactor, which reaches it by another route.",
   },
   {
     id: "delta-nu",

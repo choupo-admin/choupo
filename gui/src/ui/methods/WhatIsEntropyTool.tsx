@@ -67,6 +67,7 @@ import {
   LessonDocument, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
 import { UsedIn } from "./UsedIn.js";
+import { LedgerBars, TwoBlocksFigure } from "./WhatIsEntropyFigures.js";
 import { MACHINE as EXERGY_MACHINE } from "./WhatIsExergyTool.js";
 
 const INK = "var(--mantine-color-dimmed)";
@@ -147,6 +148,8 @@ export function twoBlocks(C: number, T_hot: number, T_cold: number): TwoBlocks {
   const dS_cold = C * Math.log(Tf / T_cold);
   return { Tf, Q: C * (T_hot - Tf), dS_hot, dS_cold, S_gen: dS_hot + dS_cold };
 }
+/** The temperature [K] of a block of constant C that started at T0 and has received dS [kJ/K] (negative: given): the inverse of C ln(T/T0). */
+export const blockTemperature = (C: number, T0: number, dS: number): number => T0 * Math.exp(dS / C);
 export const BLOCKS = { C_kJ_K: 1.0, T_hot_K: 400, T_cold_K: 300 } as const;
 
 /** The ledger of one state, read from the diagnostics of the explainProperty
@@ -425,6 +428,7 @@ function LedgerFigure({ run, lg, T, P, onT, onP }: {
           {row(<>the engine’s <M t="s^{\mathrm{ig}}" /> (<Mono>S_ig</Mono>)</>, lg.S_ig, true)}
           {row(<>model line <M t="s^{\mathrm{R}}" /> (<Mono>S_residual</Mono>, SRK)</>, lg.S_R)}
           {row(<>the engine’s <M t="s" /> (<Mono>S_real</Mono>)</>, lg.S_real, true)}
+          <Box px="sm"><LedgerBars lg={lg} /></Box>
         </>
       )}
       <Text size="xs" c={INK} px="sm" py={6}>
@@ -568,6 +572,7 @@ export function WhatIsEntropyTool(): JSX.Element {
           <M t="\Delta S = C\ln(T_f/T_0)" />.
         </Para>
         <BlocksTable />
+        <TwoBlocksFigure />
         <Para>
           The hot block’s entropy falls: entropy leaves it with the heat.  The
           cold block gains more than the hot one loses, because the same heat
@@ -663,7 +668,8 @@ export function WhatIsEntropyTool(): JSX.Element {
         <Mono>src/propertyOps/ExplainProperty.cpp</Mono>) publishes the three
         lines and the assembled <Mono>S_ig</Mono> of the same state, and
         stops if its own re-addition and the engine’s total differ.  The
-        figure at the head of the chapter shows them.
+        figure at the head of the chapter shows them, in a table and as steps
+        from the datum.
       </Para>
       <Example n={3} title="Compression of the gas from 2 bar to 20 bar at 400 K">
         {lgLow && lgHigh ? (

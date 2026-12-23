@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Vítor Geraldes
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""c1030_figure_rows -- writes gui/src/ui/methods/figureRowsRecorded.json from native runs.
+
+    bin/curate/c1030_figure_rows.py           run (needs built choupoSolve and choupoProps) and write
+    bin/curate/c1030_figure_rows.py --check   re-run and fail when the rows on disk differ
+
+WHAT IS RECORDED (C1030, the curves two chapters draw and no golden row holds):
+
+  purge   tutorials/steady/flowsheets/ammonia01_synthesis_loop at three purge
+          fractions, on scratch copies (chapter recycle-and-purge): the molar flow
+          of every stream and of its argon and hydrogen, as converged/ writes them.
+  gibbs   H_ig and S_ig of the propertyPoint operation on the mixtures the shift
+          reaction passes through between the feed and full conversion (chapter
+          reaction-equilibrium), on the property package of
+          reactionEquilibrium01_water_gas_shift_K at 800 K and 1 bar.  The page
+          forms G = H - T S from them, and nothing else.
+
+THE RECORDER REFUSES when a run does not exit 0, when the run at the fraction of
+the case leaves its golden stream flows, or when the argon of the three exits is
+not the argon of the make-up.  --check compares numbers to 1e-6 relative.
+
+The binaries: those of this tree when built, else $CHOUPO_BIN.
+"""
+import json, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "gui/src/ui/methods/figureRowsRecorded.json"
+ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
+LOOP = "steady/flowsheets/ammonia01_synthesis_loop"
+FRACTIONS = (0.01, 0.05, 0.20)
+CASE_FRACTION = 0.05
+STREAMS = ("makeup", "recycle", "mixed", "reacted", "unreactedGas", "purge", "productNH3", "letdownGas")
+SHIFT = "props/gibbs/reactionEquilibrium01_water_gas_shift_K"
+SHIFT_T, SHIFT_P = 800, 1
+# conversion of the feed: denser at the two ends, where the logarithms turn
+CONVERSION = (0, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06, 0.08) + tuple(round(0.1 + 0.05 * i, 2) for i in range(17)) \
+    + (0.92, 0.94, 0.96, 0.98, 0.99, 0.995, 0.998, 1)
+FEED = {"CO": 0.5, "water": 0.5, "CO2": 0.0, "H2": 0.0}
+NU = {"CO": -1, "water": -1, "CO2": 1, "H2": 1}
+SKIP = shutil.ignore_patterns("converged", "reports", "postProcessing", "README.md")
+
+
+def die(why):
+    sys.exit("c1030_figure_rows REFUSES: " + why)
+
+
+def run(name, case, edit):
+    for c in (ROOT / name, Path(os.environ.get("CHOUPO_BIN", "/home/user/choupo")) / name):
+        if c.exists():
+            break
+    else:
+        die("no %s: build this tree or set CHOUPO_BIN" % name)
+    dst = Path(tempfile.mkdtemp(prefix="c1030_")) / Path(case).name
+    shutil.copytree(ROOT / "tutorials" / case, dst, ignore=SKIP)
+    edit(dst)
+    p = subprocess.run([str(c)], cwd=dst, env=ENV, capture_output=True, text=True)
+    if p.returncode != 0:
+        die("%s exit %d: %s" % (case, p.returncode, (p.stdout + p.stderr)[-400:]))
+    return dst, p.stdout
+
+
+def flows(path):
+    text = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
+    block = re.search(r"componentMolarFlows\s*\{([^}]*)\}", text)
+    if not block:
+        die("no componentMolarFlows in " + path.name)
+    return {k: float(v) for k, v in re.findall(r"(\w+)\s+([-+.0-9eE]+)\s+kmol/h\s*;", block.group(1))}
+
+
+def purge_row(fraction):
+    def edit(dst):
+        f = dst / "system/flowsheetDict"
+        new, n = re.subn(r"fractions \( 0\.05  0\.95 \);", "fractions ( %g  %g );" % (fraction, round(1 - fraction, 6)), f.read_text())
+        if n != 1:
+            die("the splitter line of %s changed" % LOOP)
+        f.write_text(new)
+
+    dst, _ = run("choupoSolve", LOOP, edit)
+    st = {}
+    for s in STREAMS:
+        f = flows(dst / "converged" / s)
+        st[s] = {"F": float("%.9g" % sum(f.values())), "Ar": f.get("Ar", 0.0), "H2": f.get("H2", 0.0), "NH3": f.get("NH3", 0.0)}
+    out = sum(st[s]["Ar"] for s in ("purge", "productNH3", "letdownGas"))
+    if abs(out - st["makeup"]["Ar"]) > 1e-3 * st["makeup"]["Ar"]:
+        die("argon in %r, out %r at purge fraction %g" % (st["makeup"]["Ar"], out, fraction))
+    if fraction == CASE_FRACTION:
+        for s in STREAMS:
+            m = re.search(r"^stream\s+%s\s+F\s+(\S+)" % s, (dst / "expected").read_text(), re.M)
+            if abs(st[s]["F"] / (float(m.group(1)) * 3600) - 1) > 1e-6:
+                die("%s leaves its golden row" % s)
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    return {"fraction": fraction, "streams": st}
+
+
+def gibbs_rows():
+    def edit(dst):
+        f = dst / "system/propsDict"
+        t = f.read_text()
+        ops = "".join("    { name x%d; type propertyPoint; state { T %g K; P %g bar; composition { %s } } }\n" % (
+            i, SHIFT_T, SHIFT_P, " ".join("%s %.6g;" % (s, FEED[s] + NU[s] * 0.5 * c) for s in FEED)) for i, c in enumerate(CONVERSION))
+        f.write_text(t[:t.index("operations\n")] + "operations\n(\n" + ops + ");\n")
+
+    dst, log = run("choupoProps", SHIFT, edit)
+    H = [float(v) for v in re.findall(r'"H_ig": (-?[0-9.eE+]+)', log)]
+    S = [float(v) for v in re.findall(r'"S_ig": (-?[0-9.eE+]+)', log)]
+    if len(H) != len(CONVERSION) or len(S) != len(CONVERSION):
+        die("%d mixtures asked, %d enthalpies and %d entropies read" % (len(CONVERSION), len(H), len(S)))
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    return [{"xi": round(0.5 * c, 6), "H": h, "S": s} for c, h, s in zip(CONVERSION, H, S)]
+
+
+def build():
+    return {"_comment": "RECORDED native runs by bin/curate/c1030_figure_rows.py; --check re-runs. Do not edit.",
+            "purge": {"case": LOOP, "unit": "kmol/h", "caseFraction": CASE_FRACTION, "rows": [purge_row(f) for f in FRACTIONS]},
+            "gibbs": {"case": SHIFT, "T": SHIFT_T, "P_bar": SHIFT_P,
+                      "what": "per mole of mixture (the reaction keeps the number of moles): xi in mol, H in J/mol, S in J/(mol K)",
+                      "rows": gibbs_rows()}}
+
+
+def same(a, b):
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(map(same, a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= 1e-6 * max(abs(a), abs(b), 1e-3)
+    return a == b
+
+
+def main(argv):
+    data = build()
+    if "--check" in argv:
+        if not OUT.exists() or not same(json.loads(OUT.read_text()), data):
+            print("c1030_figure_rows: %s is stale; run bin/curate/c1030_figure_rows.py" % OUT.relative_to(ROOT))
+            return 1
+        print("c1030_figure_rows: OK")
+        return 0
+    OUT.write_text(json.dumps(data, indent=1) + "\n")
+    print("wrote", OUT.relative_to(ROOT))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

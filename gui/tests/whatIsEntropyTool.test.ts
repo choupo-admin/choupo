@@ -50,12 +50,13 @@ import { tutorialByName } from "../src/cases/tutorials.js";
 import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
-  BLOCKS, ENTROPY_WITNESS, HIGH_STATE, LEDGER_META, LOW_STATE, MACHINE,
+  BLOCKS, ENTROPY_WITNESS, blockTemperature, HIGH_STATE, LEDGER_META, LOW_STATE, MACHINE,
   R_GAS, REPORT_ITEMS, STATE_DEFAULT, STATE_RANGE, WHAT_IS_ENTROPY_LIMITS,
   WHAT_IS_ENTROPY_QUIZ, WHAT_IS_ENTROPY_STEPS, WITNESS_P_PA, WITNESS_T_K,
   WITNESS_Y, WhatIsEntropyTool, entropyBlocks, minSeparationWork,
   mixingLine, pressureLine, rebuildLedger, stateOverrides, twoBlocks,
 } from "../src/ui/methods/WhatIsEntropyTool.js";
+import { ENTROPY_SCALE, ledgerSteps } from "../src/ui/methods/WhatIsEntropyFigures.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -429,5 +430,31 @@ describe("claims kept from the earlier reviews", () => {
       expect(texParses(tex), `does not parse: ${tex}`).toBe(true);
     expect(HTML).not.toContain("katex-error");
     expect(SRC).not.toContain("Δs_mix = −R·Σy·ln y");
+  });
+});
+
+describe("the figures (C1030)", () => {
+  const b = twoBlocks(BLOCKS.C_kJ_K, BLOCKS.T_hot_K, BLOCKS.T_cold_K);
+  it("the entropy bands are to scale and their difference is the generation of the table", () => {
+    const h = (id: string): number => Number(new RegExp(`height="([^"]+)"[^>]*data-entropy="${id}"`).exec(HTML)![1]);
+    expect(h("out")).toBeCloseTo(-b.dS_hot * ENTROPY_SCALE, 9);
+    expect(h("generated")).toBeCloseTo(b.S_gen * ENTROPY_SCALE, 9);
+    for (const v of [-b.dS_hot, b.dS_cold, b.S_gen]) expect(TEXT).toContain(v.toFixed(4));
+  });
+  it("on temperature against entropy the two areas are the heat, and both blocks end at one temperature", () => {
+    const area = (T0: number, dS: number): number => { const N = 2000; let a = 0; for (let i = 0; i < N; i++) a += blockTemperature(BLOCKS.C_kJ_K, T0, (dS * (i + 0.5)) / N) * Math.abs(dS) / N; return a; };
+    expect(area(BLOCKS.T_hot_K, b.dS_hot)).toBeCloseTo(b.Q, 5);
+    expect(area(BLOCKS.T_cold_K, b.dS_cold)).toBeCloseTo(b.Q, 5);
+    expect(blockTemperature(BLOCKS.C_kJ_K, BLOCKS.T_hot_K, b.dS_hot)).toBeCloseTo(b.Tf, 9);
+    expect(blockTemperature(BLOCKS.C_kJ_K, BLOCKS.T_cold_K, b.dS_cold)).toBeCloseTo(b.Tf, 9);
+  });
+  it("the steps of the ledger start at the datum and end at the engine's own total", () => {
+    const g: Record<string, number> = {};
+    for (const l of repo("tutorials/props/molecular/entropy01_air_ledger/expected").split("\n")) { const c = l.trim().split(/\s+/); if (c[1] === "explainS") g[c[2]!] = Number(c[3]); }
+    const lg = rebuildLedger(g)!, { datum, steps } = ledgerSteps(lg);
+    expect(steps.map((s) => s.id)).toEqual(["heating", "mixing", "pressure", "model"]);
+    expect(steps[0]!.to).toBeCloseTo(WITNESS_Y.N2 * lg.dsCp_N2 + WITNESS_Y.O2 * lg.dsCp_O2, 5);
+    for (let i = 1; i < steps.length; i++) expect(steps[i]!.from).toBe(steps[i - 1]!.to);
+    expect(datum + steps[3]!.to).toBeCloseTo(lg.S_real, 5);
   });
 });
