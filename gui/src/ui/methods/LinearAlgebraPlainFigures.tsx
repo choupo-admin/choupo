@@ -419,7 +419,7 @@ export function PretendBowlOverSaddle(): JSX.Element {
       <Dot x={bottom[0]} y={bottom[1]} c={ORANGE} r={5} />
       <line x1={w[0] - 5} y1={w[1] - 6} x2={w[0] - 50} y2={w[1] - 40} stroke={INK} strokeWidth={1.2} />
       <Label x={w[0] - 54} y={w[1] - 44} t="walker" anchor="end" weight={600} />
-      <Label x={bottom[0] + 14} y={bottom[1] + 18} t="bottom of the pretend bowl" c={ORANGE} anchor="start" size={12} />
+      <Label x={bottom[0] + 6} y={bottom[1] + 32} t="bottom of the pretend bowl" c={ORANGE} anchor="start" size={12} />
       <Label x={280} y={262} t="the pretend bowl chooses the step" c={ORANGE} weight={700} />
     </Fig>
   );

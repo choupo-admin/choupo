@@ -2374,7 +2374,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  arrives at a design, and on the linear-solves path after the page whose
   //  QP every SQP step solves.
   {
-    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables (MINLP).",
+    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS, Bayesian optimisation; shadow prices; integer variables (MINLP).",
     label: "Optimisation of a flowsheet",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
