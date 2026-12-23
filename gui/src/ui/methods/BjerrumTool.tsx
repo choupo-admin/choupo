@@ -63,9 +63,16 @@ import {
   BJERRUM_LIMITS, BJERRUM_OPENING, BJERRUM_QUIZ, BJERRUM_RECORDED, BJERRUM_STEPS,
 } from "./bjerrumLesson.js";
 import {
-  apparentPK, baseRatio, BJERRUM_DAVIES, BJERRUM_DAVIES_RECORDER, closure, crossing, fractions, logActivityRatio,
-  logGammaRatioAt, nearestRatio, pkSpread, readBeakers, type Beaker, type Spread,
+  apparentPK, baseRatio, BJERRUM_DAVIES, closure, crossing, fractions, logActivityRatio,
+  logGammaRatioAt, nearestRatio, pkSpread, readBeakers, titrantOf, type Beaker, type Spread,
 } from "./bjerrumBench.js";
+
+/** A solution as the reader sees it: its titrant and the amount of it. */
+function solutionName(name: string | undefined): string {
+  const t = name === undefined ? null : titrantOf(name);
+  if (!t) return name ?? "—";
+  return t.mmol === 0 ? "no titrant" : `${t.mmol} mmol/kg ${t.kind === "Na" ? "NaOH" : "HCl"}`;
+}
 
 export const BJERRUM_WITNESS = "props/electrolyte/bjerrum01_carbonate_pH";
 export const BJERRUM_PROPS_DICT = "system/propsDict";
@@ -378,7 +385,7 @@ export function BjerrumTool(): JSX.Element {
               <Table.Tbody>
                 {thin(bs, 8).map((b) => (
                   <Table.Tr key={b.name}>
-                    <Table.Td>{b.name}</Table.Td><Table.Td>{fx(b.pH, 3)}</Table.Td>
+                    <Table.Td>{solutionName(b.name)}</Table.Td><Table.Td>{fx(b.pH, 3)}</Table.Td>
                     <Table.Td>{fx(logActivityRatio(b, 0), 3)}</Table.Td><Table.Td>{fx(apparentPK(b, 0), 4)}</Table.Td>
                     <Table.Td>{fx(logActivityRatio(b, 1), 3)}</Table.Td><Table.Td>{fx(apparentPK(b, 1), 4)}</Table.Td>
                   </Table.Tr>
@@ -398,11 +405,11 @@ export function BjerrumTool(): JSX.Element {
       ) : WAIT}
       <Stack gap={4} data-example-recorded="">
         <OriginMark of="engine" run={RECORDED}
-          note="the golden record of the case at its own controls (298.15 K, 1 mmol/kg), apparent exponents formed from its rows" />
+          note="the stored results of the case at its own controls (298.15 K, 1 mmol/kg), apparent exponents formed from its rows" />
         <Text size="sm">
           Stored result at 298.15 K and 1 mmol/kg: the apparent exponents are 6.3520 and 10.3290 in every solution
           within a decade, equal to the exponents of the records to the four decimals printed, and the smallest water
-          activity of the 44 solutions is 0.9997 (the solution base_8p0).
+          activity of the 44 solutions is 0.9997 (the solution with 8 mmol/kg NaOH).
         </Text>
       </Stack>
     </Example>
@@ -424,7 +431,7 @@ export function BjerrumTool(): JSX.Element {
               <Table.Tr><Table.Td>solutions with electroneutrality imposed, pH solved (chargeImposed = 1)</Table.Td><Table.Td>{nImposed}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>largest |chargeResidual|</Table.Td><Table.Td>{fe(maxRes)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>pH, lowest and highest</Table.Td>
-                <Table.Td>{fx(bs[0]?.pH, 3)} ({bs[0]?.name}) and {fx(bs[bs.length - 1]?.pH, 3)} ({bs[bs.length - 1]?.name})</Table.Td></Table.Tr>
+                <Table.Td>{fx(bs[0]?.pH, 3)} ({solutionName(bs[0]?.name)}) and {fx(bs[bs.length - 1]?.pH, 3)} ({solutionName(bs[bs.length - 1]?.name)})</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>ionic strength, lowest and highest, mol/kg</Table.Td>
                 <Table.Td>{fe(Math.min(...bs.map((b) => b.I)))} and {fe(Math.max(...bs.map((b) => b.I)))}</Table.Td></Table.Tr>
             </Table.Tbody>
@@ -464,7 +471,7 @@ export function BjerrumTool(): JSX.Element {
                 const mean = 0.5 * (pkMean1 + pkMean2);
                 return (
                   <Table.Tr key={r}>
-                    <Table.Td>{b.name}</Table.Td><Table.Td>{fx(baseRatio(b.name, knobs.C_T), 2)}</Table.Td>
+                    <Table.Td>{solutionName(b.name)}</Table.Td><Table.Td>{fx(baseRatio(b.name, knobs.C_T), 2)}</Table.Td>
                     <Table.Td>{fx(b.pH, 4)}</Table.Td>
                     <Table.Td>{f.map((v) => v.toPrecision(3)).join(", ")}</Table.Td>
                     <Table.Td>{fx(mean, 4)}</Table.Td><Table.Td>{fs(shift, 4)}</Table.Td>
@@ -477,8 +484,8 @@ export function BjerrumTool(): JSX.Element {
         </Table.ScrollContainer>
       ) : WAIT}
       <Text size="sm">
-        The sum of the mean of the exponents and the shift equals the pH of the engine in every row: the identity of
-        step 3 follows from the two mass-action laws alone.  The textbook estimate, the mean of the exponents, applies
+        The sum of the mean of the exponents and the shift equals the pH of the engine in every row: the identity
+        above follows from the two mass-action laws alone.  The textbook estimate, the mean of the exponents, applies
         to the solution of sodium bicarbonate (Na/C_T = 1); the difference between it and the engine's pH is the shift,
         which is set by the unequal amounts of carbonate and dissolved CO2 in that solution and by the activity
         coefficient of the carbonate ion.  Where the titrant amounts of the case no longer reach a ratio, the nearest
@@ -523,14 +530,14 @@ export function BjerrumTool(): JSX.Element {
       ) : WAIT}
       <Text size="sm">
         Each crossing lies below the exponent of its step by the logarithm of the ratio of the activity coefficients
-        of the two forms, the relation of step 4.  The two columns agree to the accuracy of the interpolation between
+        of the two forms, the relation above.  The two columns agree to the accuracy of the interpolation between
         solutions a fraction of a pH unit apart.  A crossing reads as absent where the series of solutions does not
         pass through it, which happens when the total carbonate is large against the fixed titrant amounts of the
         case.
       </Text>
       <Stack gap={4} data-example-recorded-crossings="">
         <OriginMark of="engine" run={RECORDED}
-          note="the golden record of the case at its own controls, crossings interpolated from its rows" />
+          note="the stored results of the case at its own controls, crossings interpolated from its rows" />
         <Text size="sm">
           Stored result at 298.15 K and 1 mmol/kg: the crossings lie at pH {BJERRUM_RECORDED.crossing1} and pH {BJERRUM_RECORDED.crossing2}, against the
           exponents 6.352 and 10.329; the activity coefficient of the carbonate ion is {BJERRUM_RECORDED.gamma1} at the
@@ -558,7 +565,7 @@ export function BjerrumTool(): JSX.Element {
               <Table.Tbody>
                 {[...new Set([worst, ...landmarks.map((l) => l.b).filter((b): b is Beaker => !!b)])].map((b) => (
                   <Table.Tr key={b.name}>
-                    <Table.Td>{b.name}{b === worst ? " (smallest φ)" : ""}</Table.Td><Table.Td>{fx(b.pH, 3)}</Table.Td>
+                    <Table.Td>{solutionName(b.name)}{b === worst ? " (smallest φ)" : ""}</Table.Td><Table.Td>{fx(b.pH, 3)}</Table.Td>
                     <Table.Td>{b.pair === null ? "not reported" : fe(b.pair)}</Table.Td>
                     <Table.Td>{closure(b).toFixed(5)}</Table.Td>
                   </Table.Tr>
@@ -613,7 +620,7 @@ export function BjerrumTool(): JSX.Element {
         Both exponents change with temperature by different amounts, and neither follows a straight line in the
         temperature: the engine evaluates the analytic expression of the record, whose terms in log10 T and 1/T^2
         bend the curve, where the textbook relation with one constant enthalpy of reaction is a straight line in
-        1/T.  The crossings follow their exponents, shifted by the activity-coefficient terms of step 4.
+        1/T.  The crossings follow their exponents, shifted by the activity-coefficient terms of Example 4.
       </Text>
     </Example>
   );
@@ -625,7 +632,7 @@ export function BjerrumTool(): JSX.Element {
     <Example n={7} title="Effect of the ionic strength on the crossings (Davies)">
       <OriginMark of={["engine", "page"]} run={{ mode: "recorded", case: BJERRUM_WITNESS, commit: "recorded rows" }}
         arithmetic="first crossing = pK1 + log10 γ1; second crossing = pK2 + log10(γ2/γ1); the ion pairs are left out"
-        note={`I, γ of the univalent ion (bicarbonate) and γ of the divalent ion (carbonate) are the engine's rows at ${BJERRUM_DAVIES.T_K} K: the witness with the chloride of four acid beakers set to ${BJERRUM_DAVIES.rows.map((r) => r.Cl_molkg).join(", ")} mol/kg (${BJERRUM_DAVIES_RECORDER}); Davies' law, log10 γ_z = −A z² (√I/(1+√I) − 0.3 I), with the engine's A at that temperature (SpeciationSolver::daviesA)`} />
+        note={`I, γ of the univalent ion (bicarbonate) and γ of the divalent ion (carbonate) are the engine's rows at ${BJERRUM_DAVIES.T_K} K: the witness with the chloride of four acid beakers set to ${BJERRUM_DAVIES.rows.map((r) => r.Cl_molkg).join(", ")} mol/kg; Davies' law, log10 γ_z = −A z² (√I/(1+√I) − 0.3 I), with the engine's A at that temperature (SpeciationSolver::daviesA)`} />
       <OriginMark of="engine" run={liveS} set={["total carbonate"]} note="pK1 and pK2 at 298.15 K from the sweep of Example 6" />
       {pk298[0] !== null && pk298[1] !== null ? (
         <Table.ScrollContainer minWidth={560}>

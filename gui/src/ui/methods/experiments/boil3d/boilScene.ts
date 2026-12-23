@@ -53,8 +53,8 @@ export function readout(s: BoilSceneState): ReadoutRow[] {
   const liq = s.V < 1, vap = s.V > 0;
   return [
     { label: "T", value: `${fmt(s.T, 5)} K` },
-    { label: "vapour fraction", value: fmt(s.V) },
+    { label: "vapor fraction", value: fmt(s.V) },
     { label: "x (benzene, liquid)", value: liq ? fmt(s.x) : "no liquid" },
-    { label: "y (benzene, vapour)", value: vap ? fmt(s.y) : "no vapour" },
+    { label: "y (benzene, vapor)", value: vap ? fmt(s.y) : "no vapor" },
   ];
 }

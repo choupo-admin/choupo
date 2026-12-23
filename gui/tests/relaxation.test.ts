@@ -376,7 +376,7 @@ describe("step 8: inexact inner solves", () => {
     const body = card.body;
     expect(321 + 407 + 378 + 526).toBe(1632);
     expect(239 + 309 + 278 + 390).toBe(1216);
-    for (const n of ["1632", "1216", "ad528a8c48", "dated, not live"]) expect(body).toContain(n);
+    for (const n of ["1632", "1216", "dated, not live"]) expect(body).toContain(n);
     for (const w of ["ratebased01_schulz_0p10bar", "ratebased04_schulz_delft_0p02bar"])
       expect(readFileSync(join(REPO, "tutorials/steady/distillation", w, "system/controlDict"), "utf8")).toContain("application");
   });

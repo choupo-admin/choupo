@@ -17,7 +17,7 @@
   flowsheetDict header for the full table and the cascade worked by hand.
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Pinch: two pinches; a dTmin-feasible match that raises the targets";
 

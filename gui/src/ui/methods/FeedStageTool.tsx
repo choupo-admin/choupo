@@ -83,7 +83,7 @@ const LIVE_KNOBS: readonly PanelKnob[] = [
   { id: "feedT", label: "Feed temperature \\(T_F\\)", unit: "K",
     min: 320, max: 390, step: 1,
     why: "Temperature of the feed stream at 1 atm. The engine derives the feed quality q from it: "
-      + "subcooled liquid below the bubble point, two phases between bubble and dew point, superheated vapour above." },
+      + "subcooled liquid below the bubble point, two phases between bubble and dew point, superheated vapor above." },
 ];
 
 /** The knob for a sweep: the same declaration, ended at the last interior stage of its column. */
@@ -253,7 +253,7 @@ function normalisedSpec(): ChartSpec {
   const stars: object = { type: "scatter", mode: "markers", name: "each sweep's optimum",
     x: SWEEP_IDS.map((id) => optimumFraction(id)), y: SWEEP_IDS.map(() => 1),
     marker: { size: 14, symbol: "star", color: COL.good } };
-  return { title: "The four U curves, normalised", x: "feed stage over stage count, N_F / N",
+  return { title: "The four U curves, normalized", x: "feed stage over stage count, N_F / N",
     y: "duty over the least duty of the sweep", traces: [...traces, stars],
     xRange: [0, 1], yRange: [0.95, Math.min(Math.max(...tops), 4)] };
 }
@@ -269,7 +269,7 @@ function xySpec(c: ColumnRun): ChartSpec {
   const traces: object[] = [
     { type: "scatter", mode: "lines", name: "y = x", x: [0, 1], y: [0, 1],
       line: { color: COL.grey, width: 1 }, hoverinfo: "skip" },
-    { type: "scatter", mode: "lines+markers", name: "engine: liquid and vapour leaving each stage (equilibrium)",
+    { type: "scatter", mode: "lines+markers", name: "engine: liquid and vapor leaving each stage (equilibrium)",
       x: c.x, y: c.y, line: { color: COL.rig, width: 1.5, shape: "spline" }, marker: { color: COL.rig, size: 7 },
       customdata: c.x.map((_, j) => j + 1),
       hovertemplate: "stage %{customdata}<br>x = %{x:.4f}<br>y = %{y:.4f}<extra></extra>" },
@@ -286,7 +286,7 @@ function xySpec(c: ColumnRun): ChartSpec {
       x: [c.x[c.NF - 1]], y: [c.y[c.NF - 1]], marker: { size: 14, symbol: "diamond", color: COL.warm } },
   ];
   return { title: `Stages of the column with the feed on stage ${c.NF}, light key ${c.lightKey}, 1 atm`,
-    x: `liquid mole fraction of ${c.lightKey}, x`, y: `vapour mole fraction of ${c.lightKey}, y`,
+    x: `liquid mole fraction of ${c.lightKey}, x`, y: `vapor mole fraction of ${c.lightKey}, y`,
     traces, xRange: [0, 1], yRange: [0, 1] };
 }
 
@@ -421,7 +421,7 @@ export function FeedStageTool(): JSX.Element {
         <Table withTableBorder withColumnBorders fz="xs" data-feed-stage-table="curve">
           <Table.Thead><Table.Tr>
             <Table.Th>feed stage</Table.Th><Table.Th>R</Table.Th><Table.Th>D [kmol/h]</Table.Th>
-            <Table.Th>x_D reached</Table.Th><Table.Th>x_B reached</Table.Th>
+            <Table.Th>x_D reached</Table.Th><Table.Th>heavy key in the bottoms reached</Table.Th>
             <Table.Th>Q_reb [kW]</Table.Th><Table.Th>above the least duty</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -554,7 +554,7 @@ export function FeedStageTool(): JSX.Element {
     <Panel n={7} title="Position of the optimum in four sweeps"
       origin={["engine", "page"]} run={RECORDED_RUN}
       arithmetic="abscissa = N_F ÷ N; ordinate = Q_reb ÷ least Q_reb of the sweep"
-      originNote="four recorded sweeps of the engine's rigorous column, normalised by the page">
+      originNote="four recorded sweeps of the engine's rigorous column, normalized by the page">
       <ChartBox spec={normalisedSpec()} />
       <Wide>
         <Table withTableBorder withColumnBorders fz="xs" data-feed-stage-table="moves">
@@ -601,10 +601,10 @@ export function FeedStageTool(): JSX.Element {
       arithmetic="rectifying line y = R/(R+1) x + x_D/(R+1); stripping line y = (L'/V') x − (B/V') x_B with L' = R D + q F, V' = L' − B; q = (V' + B − R D)/F; F = D + B; z = (D x_D + B x_B)/F"
       originNote="stage compositions, purities and flows: the engine's simultaneous column, solved once per feed stage; operating lines, q-line and staircase: the page's, on the engine's values">
       <Box style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
-        {live ? <ChartBox spec={xySpec(live)} height={360} />
-          : <Box style={{ height: 360 }} data-feed-stage-chart="">{waiting}</Box>}
-        {liveRuns.length > 0 ? <ChartBox spec={sweepSpec(liveRuns, nfLive, ruleStage)} height={360} />
-          : <Box style={{ height: 360 }} data-feed-stage-chart="" />}
+        {live ? <ChartBox spec={xySpec(live)} height={560} />
+          : <Box style={{ height: 560 }} data-feed-stage-chart="">{waiting}</Box>}
+        {liveRuns.length > 0 ? <ChartBox spec={sweepSpec(liveRuns, nfLive, ruleStage)} height={560} />
+          : <Box style={{ height: 560 }} data-feed-stage-chart="" />}
       </Box>
       <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}>
         <KnobSlider knob={feedKnob(knobs.nStages)} value={nfLive} onChange={setNfLiveAsked} />
@@ -675,8 +675,8 @@ export function FeedStageTool(): JSX.Element {
             ? ` The q-line through (z, z) = (${f(live.z, 3)}, ${f(live.z, 3)}) has slope ${f(live.q / (live.q - 1), 2)}`
             : ` The q-line through (z, z) = (${f(live.z, 3)}, ${f(live.z, 3)}) is vertical`}
           {" "}and meets the rectifying line at x_I = {f(liveLines.cross.x, 4)}.
-          A colder feed raises q and moves the intersection towards higher x, so the optimum feed stage moves up;
-          a more vaporised feed lowers q and moves it down.
+          A colder feed raises q and moves the intersection toward higher x, so the optimum feed stage moves up;
+          a more vaporized feed lowers q and moves it down.
         </Text>) : waiting}
     </Panel>
   );

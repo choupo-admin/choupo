@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "Adiabatic air compressor: 10 kW shaft, eta 0.75 --- P_out and T_out are RESULTS";
 

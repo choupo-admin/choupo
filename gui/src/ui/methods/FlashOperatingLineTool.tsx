@@ -109,7 +109,7 @@ function Diagram({ curve, sol, z, comp }: {
       aria-label={"Equilibrium diagram for a binary flash: the equilibrium "
         + "curve y*(x), the 45 degree diagonal, the operating line through "
         + "the feed point on the diagonal, and their intersection marking the "
-        + "liquid and vapour compositions"}>
+        + "liquid and vapor compositions"}>
       {[0, 0.25, 0.5, 0.75, 1].map((v) => (
         <g key={v}>
           <line x1={sx(v)} y1={sy(0)} x2={sx(v)} y2={sy(1)} stroke={GRID}
@@ -124,16 +124,16 @@ function Diagram({ curve, sol, z, comp }: {
       ))}
       <line x1={sx(0)} y1={sy(0)} x2={sx(1)} y2={sy(1)} stroke={INK}
         strokeWidth={1} strokeDasharray="3 3" />
-      <text x={sx(0.86)} y={sy(0.90)} fontSize={10} fill={INK}>y = x</text>
+      <text x={sx(0.90)} y={sy(0.86)} fontSize={10} fill={INK}>y = x</text>
 
       {eqRuns.map((pts, k) => (
         <polyline key={k} points={pts} fill="none" stroke={ACCENT} strokeWidth={2} />
       ))}
-      <text x={sx(0.30)} y={sy(0.62)} fontSize={11} fill={ACCENT}>y*(x)</text>
+      <text x={sx(0.70)} y={sy(0.93)} textAnchor="end" fontSize={11} fill={ACCENT}>y*(x)</text>
 
       <line x1={sx(ax)} y1={sy(ay)} x2={sx(bx)} y2={sy(by)} stroke={HOT}
         strokeWidth={2} />
-      <text x={sx(0.03)} y={sy(0.06)} fontSize={11} fill={HOT}>
+      <text x={sx(1) - 6} y={sy(0.03)} textAnchor="end" fontSize={11} fill={HOT}>
         operating line
       </text>
 
@@ -165,7 +165,7 @@ function Diagram({ curve, sol, z, comp }: {
       <text x={16} y={(sy(0) + sy(1)) / 2} fontSize={11} fill={TEXT}
         transform={`rotate(-90 16 ${(sy(0) + sy(1)) / 2})`}
         textAnchor="middle">
-        y — vapour mole fraction of {comp}
+        y — vapor mole fraction of {comp}
       </text>
     </svg>
   );
@@ -222,17 +222,17 @@ export function FlashOperatingLineTool(): JSX.Element {
     <Stack gap="xs" data-card="flash-diagram">
       <Text size="xs" c={INK}>
         Benzene and toluene at {pBar.toFixed(2)} bar; x and y are mole fractions of benzene (mol/mol).  The
-        pressure control re-runs the engine; the feed and vapour-fraction controls redraw the operating line.
+        pressure control re-runs the engine; the feed and vapor-fraction controls redraw the operating line.
       </Text>
       <Box style={{ display: "grid", gap: 14,
         gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
         <Stack gap={10}>
-          <OriginMark of="assumption" set={["feed composition z", "vapour fraction V/F", "pressure"]} />
+          <OriginMark of="assumption" set={["feed composition z", "vapor fraction V/F", "pressure"]} />
           <KnobField label={`feed z = ${z.toFixed(3)}`}>
             <Slider min={0.02} max={0.98} step={0.01} value={z}
               onChange={setZ} label={null} />
           </KnobField>
-          <KnobField label={`vapour fraction V/F = ${vf.toFixed(3)}`}>
+          <KnobField label={`vapor fraction V/F = ${vf.toFixed(3)}`}>
             {/*  step 0.001: Example 4 quotes the engine's V/F = 0.30398, and at
                  a step of 0.01 the nearest reachable values are 0.30 and 0.31.  */}
             <Slider min={0} max={1} step={0.001} value={vf} onChange={setVf}
@@ -291,9 +291,9 @@ export function FlashOperatingLineTool(): JSX.Element {
         <Alert variant="light" color="yellow" title="Single phase at this setting">
           <Text size="sm">
             {sol.regime === "all-liquid"
-              ? "Vapour fraction 0: the operating line is vertical, the liquid has the feed composition, "
+              ? "Vapor fraction 0: the operating line is vertical, the liquid has the feed composition, "
                 + "and the temperature is the bubble point of the feed."
-              : "Vapour fraction 1: the operating line is horizontal, the vapour has the feed composition, "
+              : "Vapor fraction 1: the operating line is horizontal, the vapor has the feed composition, "
                 + "and the temperature is the dew point of the feed."}
           </Text>
         </Alert>
@@ -309,7 +309,7 @@ export function FlashOperatingLineTool(): JSX.Element {
       <OriginMark of="page" arithmetic="slope = −(1−ψ)/ψ; intercept = z/ψ; intersection with y*(x) on the linearly interpolated rows" />
       {sol && two && !line.vertical ? (
         <Text size="sm" data-example-line="">
-          Feed z = {z.toFixed(3)}, vapour fraction ψ = {vf.toFixed(3)}, pressure {pBar.toFixed(2)} bar.  Slope
+          Feed z = {z.toFixed(3)}, vapor fraction ψ = {vf.toFixed(3)}, pressure {pBar.toFixed(2)} bar.  Slope
           −(1 − ψ)/ψ = {fx(line.m, 3)}; intercept z/ψ = {fx(line.b, 3)}.  The line y = {fx(line.m, 3)} x
           + {fx(line.b, 3)} meets the engine's equilibrium curve at x = {fx(sol.xLiq, 4)}, y = {fx(sol.yVap, 4)}.
           The bubble temperature of that liquid, read on the same rows, is the flash temperature:
@@ -325,7 +325,7 @@ export function FlashOperatingLineTool(): JSX.Element {
 
   // ---- Example 2: the lever rule ----------------------------------------------
   const exampleLever = (
-    <Example n={2} title="Vapour fraction by the lever rule">
+    <Example n={2} title="Vapor fraction by the lever rule">
       <OriginMark of={["engine", "assumption"]} run={live} set={["z", "V/F", "pressure"]} />
       <OriginMark of="page" arithmetic="ψ = (z − x)/(y − x); L/V = (y − z)/(z − x)" />
       {sol && two ? (
@@ -359,7 +359,7 @@ export function FlashOperatingLineTool(): JSX.Element {
     <Example n={3} title="K-values and relative volatility at the flash">
       <OriginMark of={["engine", "assumption"]} run={live} set={["z", "V/F", "pressure"]} />
       <OriginMark of="page" arithmetic="K₁ = y/x; K₂ = (1 − y)/(1 − x); α = K₁/K₂"
-        note="the K-values are ratios of the engine's equilibrium compositions; the page evaluates no vapour pressure" />
+        note="the K-values are ratios of the engine's equilibrium compositions; the page evaluates no vapor pressure" />
       {K1 !== null && K2 !== null && sol ? (
         <>
           <Text size="sm" data-example-k="">
@@ -398,7 +398,7 @@ export function FlashOperatingLineTool(): JSX.Element {
         <Text size="sm" data-example-rr="">
           With the K-values of Example 3, K₁ − 1 = {fx(a, 4)} and K₂ − 1 = {fx(b, 4)}:
           ψ = −({z.toFixed(3)} × {fx(a, 4)} + {(1 - z).toFixed(3)} × {fx(b, 4)}) / ({fx(a, 4)} × {fx(b, 4)})
-          = {fx(psiRR, 3)}, the vapour fraction set.  The agreement is an identity: these K-values were
+          = {fx(psiRR, 3)}, the vapor fraction set.  The agreement is an identity: these K-values were
           read at the intersection that the balance fixed.
         </Text>
       ) : (
@@ -440,7 +440,7 @@ export function FlashOperatingLineTool(): JSX.Element {
           <Table withTableBorder withColumnBorders fz="xs" data-example-envelope="">
             <Table.Thead><Table.Tr>
               <Table.Th>state of the feed, z = {z.toFixed(3)}</Table.Th><Table.Th>T, K</Table.Th>
-              <Table.Th>liquid x</Table.Th><Table.Th>vapour y</Table.Th>
+              <Table.Th>liquid x</Table.Th><Table.Th>vapor y</Table.Th>
             </Table.Tr></Table.Thead>
             <Table.Tbody>
               <Table.Tr>
@@ -462,7 +462,7 @@ export function FlashOperatingLineTool(): JSX.Element {
       {sol && sol.regime !== "withheld" && (
         <Text size="sm">
           The feed is two-phase over {fx(sol.Tdew - sol.Tbubble, 2)} K at {pBar.toFixed(2)} bar.  The first
-          bubble has the composition y*(z); the last drop is the liquid whose equilibrium vapour is the feed.
+          bubble has the composition y*(z); the last drop is the liquid whose equilibrium vapor is the feed.
         </Text>
       )}
       <Text size="xs" c={TEXT}>

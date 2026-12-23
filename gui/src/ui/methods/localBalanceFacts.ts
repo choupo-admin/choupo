@@ -61,7 +61,7 @@ export function coefficientRows(): CoefficientRow[] {
     { id: "mu-gas", what: "dynamic viscosity of nitrogen", value: d(CASE_A, "n2gas20", "viscosity"), unit: "Pa s", law: "momentum" },
     { id: "k-water", what: "thermal conductivity of liquid water", value: d(CASE_A, "water20", "thermal_conductivity_liquid"), unit: "W/(m K)", law: "heat" },
     { id: "k-gas", what: "thermal conductivity of nitrogen", value: d(CASE_A, "n2gas20", "thermal_conductivity"), unit: "W/(m K)", law: "heat" },
-    { id: "d-gas", what: "diffusion coefficient of water vapour in nitrogen", value: dGas(), unit: "m²/s", law: "species" },
+    { id: "d-gas", what: "diffusion coefficient of water vapor in nitrogen", value: dGas(), unit: "m²/s", law: "species" },
     { id: "d-liquid", what: "diffusion coefficient of ethanol in water, infinite dilution", value: dLiquid(), unit: "m²/s", law: "species" },
   ];
 }

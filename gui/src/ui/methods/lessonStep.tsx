@@ -82,6 +82,7 @@ import { Anchor, Box, Text, Title } from "@mantine/core";
 import { renderTex, splitInlineTex } from "./lessonTex.js";
 import { chapterSlug } from "./chapters.js";
 import { ConceptLink, jumpWithReturn } from "./ConceptLink.js";
+import { UsedIn } from "./UsedIn.js";
 import { lessonReferences } from "./lessonReferences.js";
 import { openMethodToolAt, type MethodToolId } from "./registry.js";
 
@@ -205,6 +206,15 @@ export function Tex(
   );
 }
 
+/** Words between backticks in a lesson text are what a case dictionary holds
+ *  (`flow counter`): drawn in the fixed-width face, without the backticks. */
+function withCode(text: string): string | JSX.Element[] {
+  if (!text.includes("`")) return text;
+  return text.split(/`([^`\n]+)`/).map((t, i) => (i % 2 === 1
+    ? <Text key={i} span inherit ff="monospace">{t}</Text>
+    : <span key={i}>{t}</span>));
+}
+
 /** A line of text with its variables set as math: every `\(...\)` piece is
  *  drawn by KaTeX inline (a failure drawn AS a failure, like any `Tex`), the
  *  rest is plain text.  A string with no delimiter renders exactly as before,
@@ -217,7 +227,7 @@ export function TexText({ text }: { text: string }): JSX.Element {
         // C719 S2: a concept mark is a link to the section that explains it.
         : p.concept
           ? <ConceptLink key={i} id={p.concept}>{p.s === "" ? undefined : p.s}</ConceptLink>
-          : <span key={i}>{p.s}</span>))}
+          : <span key={i}>{withCode(p.s)}</span>))}
     </>
   );
 }
@@ -337,6 +347,7 @@ export function LessonStepView(
           </Text>
         </Box>
       )}
+      {step.defines && step.defines.length > 0 && <UsedIn ids={step.defines.map((d) => d.id)} />}
     </Box>
   );
 }
@@ -369,6 +380,7 @@ export function LessonLimits(
           <Box key={l.id} mb={8} data-chapter-anchor={chapterSlug(l.title)}>
             <Text size="sm" fw={600}>{l.title}</Text>
             <Text size="sm" c="dimmed"><TexText text={l.body} /></Text>
+            {l.defines && l.defines.length > 0 && <UsedIn ids={l.defines.map((d) => d.id)} />}
           </Box>
         ))}
       </Box>

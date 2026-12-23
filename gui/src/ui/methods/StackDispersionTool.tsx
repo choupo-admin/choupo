@@ -76,9 +76,11 @@ type Unit = "ug" | "mg";
 const UNIT_LABEL: Record<Unit, string> = { ug: "µg/m3", mg: "mg/m3" };
 const unitFactor = (u: Unit): number => (u === "ug" ? G_PER_M3_TO_UG : G_PER_M3_TO_MG);
 
+/** At most `p` decimals and at most four significant digits. */
 const f = (x: number | null | undefined, p = 1): string =>
   typeof x === "number" && Number.isFinite(x)
-    ? (Math.abs(x) >= 1e5 || (x !== 0 && Math.abs(x) < 0.01) ? x.toExponential(2) : x.toFixed(p))
+    ? (Math.abs(x) >= 1e5 || (x !== 0 && Math.abs(x) < 0.01) ? x.toExponential(2)
+      : x.toFixed(Math.min(p, Math.max(0, 3 - Math.floor(Math.log10(Math.abs(x) || 1))))))
     : "—";
 
 const KNOB_GRID = {
@@ -296,7 +298,7 @@ export function sideViewTraces(d: Derived, terrain: Terrain, hs: number) {
       line: { color: "#868e96", width: 3 } },
     { x: [0, 0], y: [0, hs], type: "scatter", mode: "lines", name: `stack, ${f(hs, 0)} m`,
       line: { color: "#495057", width: 6 } },
-    { x: xs, y: centre, type: "scatter", mode: "lines", name: `plume centre line, H = ${f(H, 0)} m`,
+    { x: xs, y: centre, type: "scatter", mode: "lines", name: `plume center line, H = ${f(H, 0)} m`,
       line: { color: col, width: 3 } },
     { x: xs, y: aboveEnv, type: "scatter", mode: "lines", name: "± one sigma-z envelope",
       line: { color: col, width: 1.5, dash: "dot" } },
@@ -373,7 +375,7 @@ function GlcFigure({ s, d }: { s: Setup; d: Derived }): JSX.Element {
       <Plot data={traces}
         layout={{
           ...darkLayout,
-          title: { text: "Ground-level concentration on the centre line, all six classes",
+          title: { text: "Ground-level concentration on the center line, all six classes",
             font: { ...darkLayout.font, size: 14 } },
           xaxis: { ...darkLayout.xaxis, type: "log", range: [Math.log10(WINDOW_M[0]), Math.log10(WINDOW_M[1])],
             title: { text: "distance downwind x  [m]  (the window of the fits)" } },
@@ -389,45 +391,85 @@ function GlcFigure({ s, d }: { s: Setup; d: Derived }): JSX.Element {
 
 // ---- figure (iv): the plan view with a fence ----------------------------------------
 
-export function planGrid(r: Release, cls: StabilityClass, t: Terrain, xmax: number, nx = 70, ny = 45) {
-  const xs = Array.from({ length: nx }, (_, i) => -0.2 * xmax + (1.2 * xmax * i) / (nx - 1));
-  const ymax = 0.45 * xmax;
-  const ys = Array.from({ length: ny }, (_, j) => -ymax + (2 * ymax * j) / (ny - 1));
-  const z = ys.map((y) => xs.map((x) => {
-    if (x < WINDOW_M[0] * 0.5) return NaN;
-    const c = glcAt(r, cls, t, x) * Math.exp(-(y * y) / (2 * sigmaY(x, cls, t) ** 2));
-    return c > 0 ? c : NaN;
-  }));
-  return { xs, ys, z };
+/** The closed curve on which the ground concentration of the plume equals `level`:
+ *  C(x,y,0) = C(x,0,0) exp(-y^2/(2 sigma_y^2)) solved for y.  Upper half downwind,
+ *  lower half back; NaN breaks the line where the curve leaves the drawn window. */
+export function isopleth(r: Release, cls: StabilityClass, t: Terrain, level: number, xmax: number, n = 240) {
+  const lo = WINDOW_M[0] * 0.5;
+  const C = (x: number): number => glcAt(r, cls, t, x);
+  const cross = (a: number, b: number): number => {
+    const up = C(b) > C(a);
+    for (let k = 0; k < 50; k++) { const m = Math.sqrt(a * b); if ((C(m) > level) === up) b = m; else a = m; }
+    return Math.sqrt(a * b);
+  };
+  const xs: number[] = [], half: number[] = [];
+  const grid = Array.from({ length: n + 1 }, (_, i) => lo * Math.pow(xmax / lo, i / n));
+  grid.forEach((x, i) => {
+    if (i > 0 && (C(x) > level) !== (C(grid[i - 1]!) > level)) { xs.push(cross(grid[i - 1]!, x)); half.push(0); }
+    const c = C(x);
+    if (c > level) { xs.push(x); half.push(sigmaY(x, cls, t) * Math.sqrt(2 * Math.log(c / level))); }
+  });
+  const back = xs.map((_, i) => xs.length - 1 - i);
+  const open = half.length > 0 && half[half.length - 1]! > 0;
+  return {
+    x: [...xs, ...(open ? [NaN] : []), ...back.map((i) => xs[i]!)],
+    y: [...half, ...(open ? [NaN] : []), ...back.map((i) => -half[i]!)],
+    top: half.reduce((m, h, i) => (h > (half[m] ?? -1) ? i : m), 0),
+  };
 }
 
-function PlanView({ s, d }: { s: Setup; d: Derived }): JSX.Element {
+/** The 1-2-5 levels below `max`, the `count` highest, largest first. */
+export function isoplethLevels(max: number, count = 6): number[] {
+  if (!(max > 0)) return [];
+  const e = Math.floor(Math.log10(max));
+  return [e, e - 1, e - 2, e - 3].flatMap((k) => [5, 2, 1].map((m) => m * Math.pow(10, k)))
+    .filter((v) => v < 0.95 * max).slice(0, count);
+}
+
+export function planViewTraces(s: Setup, d: Derived): { traces: object[]; xmax: number } {
   const k = s.k;
   const fac = unitFactor(s.unit);
   const xmax = Math.min(10000, Math.max(1.6 * d.activeMax.x, 2 * k.fence, 600));
-  const g = useMemo(() => planGrid(d.r, d.active, k.terrain, xmax), [d.r, d.active, k.terrain, xmax]);
-  const zl = g.z.map((row) => row.map((v) => (Number.isFinite(v) ? Math.log10(v * fac) : null)));
-  const lim = Math.log10(d.limitG * fac);
+  //  Equal scales on the two axes widen the drawn x beyond xmax: the curves go on to the edge of the picture.
+  const xdraw = Math.min(10000, 2.6 * xmax);
+  const curves = isoplethLevels(d.activeMax.C * fac)
+    .map((level) => {
+      const near = isopleth(d.r, d.active, k.terrain, level / fac, xmax);
+      return { level, c: isopleth(d.r, d.active, k.terrain, level / fac, xdraw),
+        lx: near.x[near.top] ?? NaN, ly: near.y[near.top] ?? NaN };
+    })
+    .filter((q) => q.c.x.length > 0);
+  const lim = isopleth(d.r, d.active, k.terrain, d.limitG, xdraw);
   const th = Array.from({ length: 73 }, (_, i) => (2 * Math.PI * i) / 72);
   const inside = d.activeMax.x < k.fence;
+  const col = CLASS_COLORS[d.active];
   const traces: object[] = [
-    { type: "contour", x: g.xs, y: g.ys, z: zl, name: "isopleths",
-      colorscale: "Viridis", contours: { coloring: "heatmap" }, ncontours: 14,
-      colorbar: { title: { text: `log10 C [${UNIT_LABEL[s.unit]}]` }, thickness: 12 },
-      hovertemplate: "x %{x:.0f} m, y %{y:.0f} m, log10 C %{z:.2f}<extra></extra>" },
-    { type: "contour", x: g.xs, y: g.ys, z: zl, showscale: false, name: "the limit",
-      contours: { type: "constraint", operation: "=", value: lim },
+    { type: "scatter", mode: "lines", name: `lines of equal concentration [${UNIT_LABEL[s.unit]}]`,
+      x: curves.flatMap((q) => [...q.c.x, NaN]), y: curves.flatMap((q) => [...q.c.y, NaN]),
+      line: { color: col, width: 1.5 }, hoverinfo: "skip" },
+    { type: "scatter", mode: "text", name: "concentration of each line", showlegend: false,
+      x: curves.map((q) => q.lx), y: curves.map((q) => q.ly),
+      text: curves.map((q) => String(Number(q.level.toPrecision(1)))), textposition: "top left",
+      textfont: { size: 11, color: col }, hoverinfo: "skip" },
+    { type: "scatter", mode: "lines",
+      name: lim.x.length > 0 ? "the limit" : "the limit (reached nowhere on the ground)",
+      x: lim.x.length > 0 ? lim.x : [NaN], y: lim.x.length > 0 ? lim.y : [NaN],
       line: { color: "#e03131", width: 3 }, hoverinfo: "skip" },
     { type: "scatter", mode: "lines", name: `fence, radius ${f(k.fence, 0)} m`,
       x: th.map((t) => k.fence * Math.cos(t)), y: th.map((t) => k.fence * Math.sin(t)),
-      line: { color: "#fff", width: 3, dash: "dash" } },
+      line: { color: "#868e96", width: 3, dash: "dash" } },
     { type: "scatter", mode: "markers", name: "stack", x: [0], y: [0],
-      marker: { symbol: "x", size: 11, color: "#fff" } },
+      marker: { symbol: "x", size: 11, color: "#868e96" } },
     { type: "scatter", mode: "markers",
       name: `ground maximum, ${inside ? "inside" : "outside"} the fence`,
       x: [d.activeMax.x], y: [0],
       marker: { symbol: "diamond", size: 13, color: inside ? "#74c0fc" : "#ff6b6b", line: { color: "#fff", width: 1 } } },
   ];
+  return { traces, xmax };
+}
+
+function PlanView({ s, d }: { s: Setup; d: Derived }): JSX.Element {
+  const { traces, xmax } = useMemo(() => planViewTraces(s, d), [s, d]);
   return (
     <Box data-figure="iv" mt="sm" style={{ width: "100%", height: 460 }}>
       <Plot data={traces}
@@ -436,7 +478,7 @@ function PlanView({ s, d }: { s: Setup; d: Derived }): JSX.Element {
           title: { text: `Plan view, class ${d.active}, wind to the right: the red line is the limit`,
             font: { ...darkLayout.font, size: 14 } },
           xaxis: { ...darkLayout.xaxis, range: [-0.2 * xmax, xmax], title: { text: "x downwind  [m]" } },
-          yaxis: { ...darkLayout.yaxis, range: [-0.45 * xmax, 0.45 * xmax], scaleanchor: "x",
+          yaxis: { ...darkLayout.yaxis, range: [-0.52 * xmax, 0.52 * xmax], scaleanchor: "x",
             title: { text: "y across the wind  [m]" } },
           legend: { ...darkLayout.legend, orientation: "h", y: -0.25 },
           margin: { ...darkLayout.margin, b: 120 },
@@ -572,8 +614,8 @@ export function StackDispersionTool(): JSX.Element {
   const ground1 = plumeConcentration(k.Q, k.u, sy1, sz1, H1, 0, 0);
   const single1 = (k.Q / (2 * Math.PI * k.u * sy1 * sz1)) * Math.exp(-(H1 * H1) / (2 * sz1 * sz1));
   const example1 = (
-    <Example n={1} title="Ground-level concentration on the centre line at 1 km" origin={["page", "assumption"]}
-      originNote="plume equation of this section evaluated at the declared release; the spreads from the fits of section 3">
+    <Example n={1} title="Ground-level concentration on the center line at 1 km" origin={["page", "assumption"]}
+      originNote="plume equation of this section evaluated at the declared release; the spreads from the fits of the section on dispersion coefficients">
       <Text size="sm">
         Class {d.active}, {k.terrain === "rural" ? "open country" : "town"}, Q = {f(k.Q, 1)} g/s,
         u = {f(k.u, 1)} m/s, H = {f(H1, 1)} m, x = 1000 m.
@@ -662,8 +704,8 @@ export function StackDispersionTool(): JSX.Element {
         ["search over formula", f(m5.C / hand5, 3)],
       ]} />
       <Text size="xs" c="dimmed">
-        The closed formula assumes σ_y/σ_z constant; the fits of section 3 do not hold the ratio, and the
-        search carries the difference.  At the edge of the window the search value is that of the window&apos;s end.
+        The closed formula assumes σ_y/σ_z constant; the fits of the section on dispersion
+        coefficients do not hold the ratio, and the search carries the difference.  At the edge of the window the search value is that of the window&apos;s end.
       </Text>
     </Example>
   );

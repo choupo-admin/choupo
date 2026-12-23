@@ -112,7 +112,7 @@ export function campaignLedgerHtml(
 <h2>Material ledger — transfers (${view.transfers.length})</h2>
 <p class="note">One record per material edge of the campaign.  <code>dn</code>
 is the engine's per-component amount; <code>H</code> is the enthalpy that
-travelled with it, integrated at each package's own instant and temperature.
+traveled with it, integrated at each package's own instant and temperature.
 An UNPRICEABLE record shows the engine's own reason — it is not zero.</p>
 ${view.transfers.length === 0
   ? `<p class="empty">This run published no material ledger.</p>`

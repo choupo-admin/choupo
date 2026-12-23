@@ -38,11 +38,11 @@ License
   and compared with one measured set.  The figure draws the engine's four
   curves (the scan CSVs) and the measured points (the engine's echo of the
   data set); Example 1 reads the consistency operation's diagnostics,
-  Example 2 the lowest grid point of each curve, Example 3 the engine's own
+  Example 4 the lowest grid point of each curve, Example 5 the engine's own
   validation block.  The page adds no arithmetic to any of them: it selects
   and prints.
 
-  TWO RECORDED RUNS (Examples 4 and 5) quote fitNRTL02 and flash20 from their
+  TWO RECORDED RUNS (Examples 2 and 3) quote fitNRTL02 and flash20 from their
   goldens, each with its case and the commit that last recorded the golden;
   tests/fourWaysMixtureTool.test.ts holds every quoted figure to the golden
   row it is rounded from.  They are typed to three significant figures.
@@ -81,7 +81,7 @@ export const CONSISTENCY_OP = "consistency_etoh_water";
  *  engine's operation name, `csv` the file that operation writes. */
 export const AAD_MODELS = [
   { op: "txy_ideal", csv: "txy_ideal.csv", label: "Ideal solution (γ = 1)",
-    source: "the two vapour-pressure records", color: "var(--mantine-color-gray-6)" },
+    source: "the two vapor-pressure records", color: "var(--mantine-color-gray-6)" },
   { op: "txy_wilson", csv: "txy_wilson.csv", label: "Wilson",
     source: "the case's own pair record, source unstated", color: "var(--mantine-color-orange-6)" },
   { op: "txy_nrtl", csv: "txy_nrtl.csv", label: "NRTL",
@@ -93,7 +93,7 @@ export const AAD_MODELS = [
 /** The models by the information each requires.  `cite` names the engine
  *  file or the bundled case; the text of each model is its section. */
 export const MODEL_LADDER = [
-  { name: "Ideal solution", requires: "the vapour pressure of each pure component",
+  { name: "Ideal solution", requires: "the vapor pressure of each pure component",
     pairData: "none", cite: "src/thermo/activityCoefficient/IdealSolution.cpp" },
   { name: "Wilson", requires: "two energy constants per pair and the pure liquid molar volumes",
     pairData: "regressed on the pair", cite: "src/thermo/activityCoefficient/Wilson.cpp" },
@@ -107,7 +107,7 @@ export const MODEL_LADDER = [
     pairData: "optional k_ij", cite: "src/thermo/equationOfState/PCSAFT.cpp · flash20" },
 ] as const;
 
-/** Example 4: the held-out comparison of fitNRTL02, from its golden. */
+/** Example 2: the held-out comparison of fitNRTL02, from its golden. */
 export const HELDOUT_RUN = {
   case: "steady/optimisation/fitNRTL02_thermoml_isobars",
   engineCommit: "6affc6991d",
@@ -116,7 +116,7 @@ export const HELDOUT_RUN = {
   aadFitted_K: 0.390,
 } as const;
 
-/** Example 5: the two flashes of flash20, from its golden. */
+/** Example 3: the two flashes of flash20, from its golden. */
 export const TWIN_FLASH_RUN = {
   case: "steady/flash/flash20_ethanol_water_pcsaft",
   engineCommit: "7522687652",
@@ -127,10 +127,10 @@ export const TWIN_FLASH_RUN = {
 
 /** What establishes the reliability of a mixture model for a given result. */
 export const MODEL_CHECKS = [
-  "The information the model had about the pair: measured data of the pair, the groups, the charge surface, or the pure-component vapour pressures alone.",
+  "The information the model had about the pair: measured data of the pair, the groups, the charge surface, or the pure-component vapor pressures alone.",
   "The position of the operating conditions relative to the evidence behind a fitted pair: inside its pressures, temperatures and compositions, or an extrapolation of the regression.",
   "For a predictive method, its deviation on a measured system of similar chemistry, and the margin of the design against that deviation.",
-  "The frame of the calculation: one equation of state for both phases (φ-φ), or an activity model for the liquid with a separate vapour model (gamma-phi).",
+  "The frame of the calculation: one equation of state for both phases (φ-φ), or an activity model for the liquid with a separate vapor model (gamma-phi).",
   "A comparison of the model with a measured point of this system, and the place where that number is recorded.",
 ] as const;
 
@@ -193,7 +193,7 @@ function AadTable({ aad }: { aad: readonly AadRecord[] }): JSX.Element {
         <Table.Thead><Table.Tr>
           <Table.Th>model</Table.Th><Table.Th>information about the pair</Table.Th>
           <Table.Th>AAD, bubble temperature, K</Table.Th>
-          <Table.Th>AAD, vapour mole fraction of ethanol</Table.Th>
+          <Table.Th>AAD, vapor mole fraction of ethanol</Table.Th>
           <Table.Th>points used / measured</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
@@ -262,8 +262,8 @@ export function FourWaysMixtureTool(): JSX.Element {
               ...drawn.map((c) => ({ name: c.label, color: c.color, line: pts(c.curve!, c.curve!.T) })),
               ...(measured ? [{ name: "measured", color: "var(--mantine-color-text)", points: pts(measured, measured.T) }] : []),
             ]} />
-          <XYPlot ariaLabel="Vapour against liquid mole fraction of ethanol at 101.325 kPa"
-            xLabel="x, liquid mole fraction of ethanol" yLabel="y, vapour mole fraction of ethanol"
+          <XYPlot ariaLabel="Vapor against liquid mole fraction of ethanol at 101.325 kPa"
+            xLabel="x, liquid mole fraction of ethanol" yLabel="y, vapor mole fraction of ethanol"
             series={[
               { name: "y = x", color: GRID, line: [[0, 0], [1, 1]], dash: "4 3" },
               ...drawn.map((c) => ({ name: c.label, color: c.color, line: pts(c.curve!, c.curve!.y) })),
@@ -273,7 +273,7 @@ export function FourWaysMixtureTool(): JSX.Element {
       )}
       <Text size="xs" c={INK} mt={4}>
         Ethanol and water at 101 325 Pa.  Left: bubble temperature (K) against the liquid mole fraction of
-        ethanol.  Right: mole fraction of ethanol in the equilibrium vapour against that in the liquid; the
+        ethanol.  Right: mole fraction of ethanol in the equilibrium vapor against that in the liquid; the
         dashed line is y = x.  Lines: the engine, one per model, 51 points each.  Points: twelve measured
         values.
       </Text>
@@ -302,10 +302,10 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 2: the azeotrope on each curve ---------------------------------
+  // ---- Example 4: the azeotrope on each curve ---------------------------------
   const lowMeasured = measured ? lowestPoint(measured) : null;
   const exampleAzeotrope = (
-    <Example n={2} title="Azeotrope located by each model">
+    <Example n={4} title="Azeotrope located by each model">
       <OriginMark of={["engine", "reference"]} run={live}
         note="the grid point of lowest bubble temperature of each engine curve, and the measured point of lowest temperature" />
       {drawn.length > 0 ? (
@@ -346,7 +346,7 @@ export function FourWaysMixtureTool(): JSX.Element {
             Each model row is the point of lowest temperature among the 51 the engine computed, so the
             composition is resolved to 0.02.  At an interior minimum y and x agree to within the grid
             spacing.  The curves share their end points, the boiling temperatures of the pure components
-            from the vapour-pressure records.
+            from the vapor-pressure records.
           </Text>
         </>
       ) : (
@@ -355,14 +355,14 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 3: the deviations ----------------------------------------------
+  // ---- Example 5: the deviations ----------------------------------------------
   const tIdeal = aadOf("txy_ideal", "T_bubble");
   const others = (["txy_wilson", "txy_nrtl", "txy_unifac"] as const).map((op) => aadOf(op, "T_bubble"));
   const worstOther = others.every((v): v is number => v !== null) ? Math.max(...others) : null;
   const tNrtl = aadOf("txy_nrtl", "T_bubble"), tUnifac = aadOf("txy_unifac", "T_bubble");
   const yNrtl = aadOf("txy_nrtl", "y_eq_ethanol"), yUnifac = aadOf("txy_unifac", "y_eq_ethanol");
   const exampleAad = (
-    <Example n={3} title="Deviation of four models from the measured points">
+    <Example n={5} title="Deviation of four models from the measured points">
       <OriginMark of={["engine", "reference"]} run={live}
         note="the engine's validation block for the measured set; no arithmetic is added on the page" />
       {aad ? (
@@ -376,7 +376,7 @@ export function FourWaysMixtureTool(): JSX.Element {
                 <>
                   {" "}UNIFAC, which used no measurement of the pair, deviates
                   by {tUnifac.toFixed(2)} K against {tNrtl.toFixed(2)} K for the fitted NRTL record in
-                  temperature, and by {yUnifac.toFixed(4)} against {yNrtl.toFixed(4)} in vapour mole
+                  temperature, and by {yUnifac.toFixed(4)} against {yNrtl.toFixed(4)} in vapor mole
                   fraction{yUnifac < yNrtl
                     ? ": the order of the two models differs between the two properties."
                     : ": the order of the two models is the same for the two properties."}
@@ -393,9 +393,9 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 4 (recorded): constants outside their evidence ------------------
+  // ---- Example 2 (recorded): constants outside their evidence ------------------
   const exampleHeldOut = (
-    <Example n={4} title="NRTL constants inside and outside their data">
+    <Example n={2} title="NRTL constants inside and outside their data">
       <OriginMark of="engine"
         run={{ mode: "recorded", case: HELDOUT_RUN.case, commit: HELDOUT_RUN.engineCommit }} />
       <Text size="sm" data-heldout="">
@@ -409,10 +409,10 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 5 (recorded): the same flash on two models ----------------------
+  // ---- Example 3 (recorded): the same flash on two models ----------------------
   const F = TWIN_FLASH_RUN;
   const exampleTwinFlash = (
-    <Example n={5} title="One flash with NRTL and with PC-SAFT">
+    <Example n={3} title="One flash with NRTL and with PC-SAFT">
       <OriginMark of="engine" run={{ mode: "recorded", case: F.case, commit: F.engineCommit }} />
       <Text size="sm">
         The recorded case flashes one feed of ethanol and water at {F.T_K} K and 101 325 Pa twice: with the
@@ -422,7 +422,7 @@ export function FourWaysMixtureTool(): JSX.Element {
         <Table withTableBorder withColumnBorders fz="xs" mt={6} data-twin-flash="">
           <Table.Thead><Table.Tr>
             <Table.Th>model</Table.Th><Table.Th>K, ethanol</Table.Th><Table.Th>K, water</Table.Th>
-            <Table.Th>vapour fraction V/F</Table.Th>
+            <Table.Th>vapor fraction V/F</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr><Table.Td>NRTL, fitted pair</Table.Td>
@@ -436,7 +436,7 @@ export function FourWaysMixtureTool(): JSX.Element {
       </Table.ScrollContainer>
       <Text size="sm" mt={6}>
         Both rows are model values; the case holds no measurement at this state.  The K-value of water is
-        nearly the same in the two; that of ethanol differs by a factor of more than three, and the vapour
+        nearly the same in the two; that of ethanol differs by a factor of more than three, and the vapor
         fraction follows.  PC-SAFT with k_ij = 0 predicts the mixture from pure-component constants; on a
         polar pair with an azeotrope that prediction is far from an activity model regressed on the pair.
       </Text>

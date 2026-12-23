@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "The glass column: a rated full-MESH benzene/toluene column, profile and parts published";
 verbosity     3;

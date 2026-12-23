@@ -90,7 +90,7 @@ export const CITATIONS: readonly Citation[] = [
   { id: "restart", file: "src/solver/SQP.cpp", line: 1606, contains: "line search failed -- RESTART",
     says: "under fdMode auto, a failed line search resets B to the identity and differences centrally" },
   { id: "relax", file: "src/solver/SQP.cpp", line: 1103, contains: 'relaxNote = "Powell relaxation',
-    says: "when the linearised constraints cannot all hold, the QP removes a fraction of the violation, and says so" },
+    says: "when the linearized constraints cannot all hold, the QP removes a fraction of the violation, and says so" },
   { id: "fdStep", file: "src/solver/SQP.cpp", line: 713, contains: "opts.fdStep * std::max(std::abs(x[j]), typX[j])",
     says: "the finite-difference step of a variable: fdStep times the larger of its size and its typical size" },
   { id: "fdHeader", file: "src/outerDriver/OptimizationDriver.cpp", line: 1783, contains: 'fd gradients:  "',
@@ -126,11 +126,11 @@ export const FOUR_SENTENCES: readonly string[] = [
 ];
 
 /** The chapter's opening paragraph: its summary. */
-export const QN_OPENING = "An optimiser of a flowsheet needs, at the point where it stands, the slope of the cost (which way is "
+export const QN_OPENING = "An optimizer of a flowsheet needs, at the point where it stands, the slope of the cost (which way is "
   + "down) and its curvature (how far the bottom is).  The simulator returns neither: it returns a number.  The slope costs "
   + "one more run of the flowsheet per variable; the curvature would cost one per pair of variables and is lost in the noise "
   + "of a converged flowsheet.  A quasi-Newton method does not buy the curvature.  It learns it from the steps already "
-  + "taken, by comparing how far the optimiser walked with how much the slope changed.  DFP (Davidon, Fletcher, Powell) "
+  + "taken, by comparing how far the optimizer walked with how much the slope changed.  DFP (Davidon, Fletcher, Powell) "
   + "and BFGS (Broyden, Fletcher, Goldfarb, Shanno) are the two classical rules for adding each such measurement to the "
   + "picture.  The example of the chapter is the brackish-water reverse-osmosis problem of two shipped cases, optim04 "
   + "(BFGS, the default) and optim16 (DFP, one word changed): the same flowsheet, the same start and the same answer, "
@@ -160,7 +160,7 @@ export { A_EXAMPLE, X0_EXAMPLE, secantIterates, WD as WORKED_DFP, WB as WORKED_B
 /** The plain-words paragraphs of the first section, drawn under the figure and before the step. */
 export const FOG_PARAS: readonly string[] = [
   "A walker stands on a hillside in thick fog and wants the lowest point of the valley.  Only the ground under the feet is visible.  Two questions decide the next step.  Which way is down?  The slope of the ground answers it; with several variables it is the gradient.  How far is the bottom?  The shape of the ground answers it: in a narrow valley the bottom is near and a short step is right, in a wide valley a long step is.  That shape is the curvature, written for several variables as the Hessian.  Newton's method uses both facts and reaches the bottom of a bowl in one step.",
-  "A process simulator hands an optimiser neither fact.  It returns a number, the cost, for a set of inputs.  The slope can be bought: the flowsheet is run once more for each variable with that variable nudged (a finite difference).  The curvature cannot be bought cheaply: it would cost one run for each pair of variables, and the noise of a converged flowsheet drowns it.",
+  "A process simulator hands an optimizer neither fact.  It returns a number, the cost, for a set of inputs.  The slope can be bought: the flowsheet is run once more for each variable with that variable nudged (a finite difference).  The curvature cannot be bought cheaply: it would cost one run for each pair of variables, and the noise of a converged flowsheet drowns it.",
   "The walker can still feel the shape of the valley by walking it.  One look gives the slope.  A second look, one step further on, gives the slope again, and the change of slope divided by the distance walked measures how the ground curves along that step.",
 ];
 
@@ -169,7 +169,7 @@ export const FOG_PARAS: readonly string[] = [
 export const QN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Curvature learnt from the steps taken",
+    title: "Curvature learned from the steps taken",
     body: "A walker in thick fog who wants the lowest point of a valley can feel the shape of the ground by walking it: "
       + "the slope at one look, the slope again a step further, and the change of slope over the distance walked.  "
       + "Nothing is bought; the steps taken anyway are the measurements.  After steps in several directions the walker "
@@ -199,7 +199,7 @@ export const QN_STEPS: readonly LessonStep[] = [
       { step: "Without the second derivative, the slope measured at two points gives its average rate of change along the step.",
         eq: String.raw`B = \frac{1}{x_{+} - x}\int_{x}^{x_{+}} f''(t)\,\mathrm{d}t = \frac{f'(x_{+}) - f'(x)}{x_{+} - x}` },
     ],
-    note: "Theory Guide sec:sqp-dfp-bfgs, paragraph (b).  The page evaluates the numbers of the figure and of the table below it.",
+    note: "Theory Guide, 'Learning quasi-Newton', paragraph (b).  The page evaluates the numbers of the figure and of the table below it.",
   },
   {
     n: 3,
@@ -228,7 +228,7 @@ export const QN_STEPS: readonly LessonStep[] = [
       { step: "A bowl curves upward in every direction, so the curvature along the step must be positive, and the measurement must satisfy the curvature condition.",
         eq: String.raw`s^{\mathsf T} y > 0` },
     ],
-    note: "Nocedal and Wright (2006), eqs. 6.6 and 6.7, p. 137; Theory Guide sec:sqp-dfp-bfgs, paragraph (c).",
+    note: "Nocedal and Wright (2006), eqs. 6.6 and 6.7, p. 137; Theory Guide, 'Learning quasi-Newton', paragraph (c).",
   },
   {
     n: 4,
@@ -263,15 +263,15 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
         eq: String.raw`H_{+} y = Hy - Hy + s\,\frac{s^{\mathsf T}y}{s^{\mathsf T}y} = s` },
       { step: "The same three lines for the BFGS piece, multiplying by s, give B+ s = y.",
         eq: String.raw`B_{+} s = Bs - Bs + y\,\frac{y^{\mathsf T}s}{s^{\mathsf T}y} = y` },
-      { step: "The engine carries B under both options because its quadratic programme needs B, not H; for DFP it applies the sandwich form, which needs no inversion.  The scalar rho is the reciprocal of the measured curvature.",
+      { step: "The engine carries B under both options because its quadratic program needs B, not H; for DFP it applies the sandwich form, which needs no inversion.  The scalar rho is the reciprocal of the measured curvature.",
         eq: String.raw`B_{+} = (I - \rho\,y s^{\mathsf T})\,B\,(I - \rho\,s y^{\mathsf T}) + \rho\,y y^{\mathsf T},\qquad \rho = \frac{1}{s^{\mathsf T} y}` },
     ],
-    note: "Nocedal and Wright (2006), eqs. 6.13, 6.15, 6.17 and 6.19, pp. 139-140; Fletcher and Powell (1963), eq. (7), p. 164; Theory Guide sec:sqp-dfp-bfgs, paragraph (d).",
+    note: "Nocedal and Wright (2006), eqs. 6.13, 6.15, 6.17 and 6.19, pp. 139-140; Fletcher and Powell (1963), eq. (7), p. 164; Theory Guide, 'Learning quasi-Newton', paragraph (d).",
   },
   {
     n: 5,
     title: "A worked example by hand",
-    body: "Minimise \\(f(x) = \\tfrac12 x^{\\mathsf T}Ax\\) with \\(A = [[4, 1], [1, 3]]\\) from \\(x_0 = (1, 1)\\), starting both rules "
+    body: "Minimize \\(f(x) = \\tfrac12 x^{\\mathsf T}Ax\\) with \\(A = [[4, 1], [1, 3]]\\) from \\(x_0 = (1, 1)\\), starting both rules "
       + "from the identity (\"no knowledge\": the first step is steepest descent).  The gradient is \\(g = Ax\\); on a "
       + "quadratic the best step length along a direction \\(p\\) is the exact line search \\(\\alpha = -g^{\\mathsf T}p / p^{\\mathsf T}Ap\\).  "
       + `The first step is identical for both rules: \\(g_0 = ${WORKED_TEXT.g0}\\), \\(p_0 = -g_0\\), \\(\\alpha_0 = ${WORKED_TEXT.alpha0}\\), `
@@ -291,12 +291,12 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
       { sym: "y", means: "the change of the slope over the step; on a quadratic exactly A times s" },
       { sym: "s", means: "the step, alpha times p" },
     ],
-    note: "Theory Guide sec:sqp-dfp-bfgs, paragraph (e).  Every number is reproduced to 1e-12 by test/sqp_dfp_bfgs_check.cpp; this page recomputes them and its test holds them to the guide's printed digits.",
+    note: "Theory Guide, 'Learning quasi-Newton', paragraph (e).  Every number is reproduced to 1e-12 by test/sqp_dfp_bfgs_check.cpp; this page recomputes them and agrees with the guide's printed digits.",
   },
   {
     n: 6,
     title: "When it works, and when it fails",
-    body: "The learnt picture is good when the ground is smooth, the slopes are accurate and the line search is "
+    body: "The learned picture is good when the ground is smooth, the slopes are accurate and the line search is "
       + "adequate.  Three things spoil it.  First, noise: a slope measured by finite differences carries an error, and a "
       + "step shorter than that error can show a change of slope of the wrong sign (\\(s^{\\mathsf T}y \\le 0\\)), which no "
       + "bowl can fit.  Second, a ground that is not a bowl: where the real curvature along the step is negative the "
@@ -319,13 +319,13 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
       { step: "Where theta is below 1, the blend makes the curvature along the step exactly a fifth of the old picture's.",
         eq: String.raw`s^{\mathsf T} r = \theta\,s^{\mathsf T}y + (1 - \theta)\,s^{\mathsf T}Bs = 0.2\,s^{\mathsf T}Bs` },
     ],
-    note: "Powell (1978), eqs. 3.5-3.7, p. 149; the factor 0.2 is Powell's empirical choice.  The engine applies the damping to DFP as well as BFGS: Choupo's choice, so that the two options differ in the update and in nothing else (Theory Guide sec:sqp-dfp-bfgs, paragraphs (f) and (g)).",
+    note: "Powell (1978), eqs. 3.5-3.7, p. 149; the factor 0.2 is Powell's empirical choice.  The engine applies the damping to DFP as well as BFGS: Choupo's choice, so that the two options differ in the update and in nothing else (Theory Guide, 'Learning quasi-Newton', paragraphs (f) and (g)).",
   },
   {
     n: 7,
     title: "Try the two rules on two variables",
     body: "The page runs DFP and BFGS from the same start on a function of two variables and draws both paths over the "
-      + "contours.  The matrix each rule has learnt at the end is printed beside the true curvature at the minimum.  The "
+      + "contours.  The matrix each rule has learned at the end is printed beside the true curvature at the minimum.  The "
       + "runs are the page's own arithmetic with analytic slopes; the engine's finite-difference runs are in the next "
       + "section.  With an exact line search the two paths coincide for many steps; with the engine's backtracking search "
       + "and Powell's damping they part after the first step.",
@@ -333,7 +333,7 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
   {
     n: 8,
     title: "The engine's DFP and BFGS: optim16 beside optim04",
-    body: "The shipped case optim04 maximises the water {@recovery|recovery} of a brackish-water reverse-osmosis stage over the feed "
+    body: "The shipped case optim04 maximizes the water {@recovery|recovery} of a brackish-water reverse-osmosis stage over the feed "
       + "pressure and the module count, subject to a gypsum and a calcite scaling limit; the SQP's default update is BFGS.  "
       + "optim16 is the same problem with one word changed, `hessianUpdate dfp;`.  The two runs below are the engine's, "
       + "executed in the page.  Both take the same number of iterations and simulations and end at the same point.  The "
@@ -341,7 +341,7 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
       + "constraints, not the curvature, fix both variables.  The Hessian only shapes the path: the two runs differ only in "
       + "the damping factor and the gradient norm at iteration 1, the first update, as the table below shows.  The two updates part "
       + "company only when two or more variables are free at once and curvature, not a bound, decides the optimum.",
-    note: "Theory Guide sec:sqp-dfp-bfgs, paragraphs (g) and (h); the header of tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs/system/outerDict.",
+    note: "Theory Guide, 'Learning quasi-Newton', paragraphs (g) and (h); the header of tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs/system/outerDict.",
   },
   {
     n: 9,
@@ -354,7 +354,7 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
       + "record that the global convergence results extend to the family except DFP (p. 161).  The measure of a bad "
       + "picture there is the trace of \\(B\\) minus the logarithm of its determinant, the sum over the eigenvalues of "
       + "\\(\\lambda - \\ln\\lambda\\), smallest where every eigenvalue is 1.  The engine stores the full \\(n\\)-by-\\(n\\) matrix "
-      + "\\(B\\), which suits the few variables of a flowsheet optimisation; the limited-memory variants that store only "
+      + "\\(B\\), which suits the few variables of a flowsheet optimization; the limited-memory variants that store only "
       + "the last few pairs \\((s, y)\\) are for problems of thousands of variables and are not in the engine.",
   },
   {
@@ -362,7 +362,7 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
     title: "The tricks nobody mentions",
     body: "The formulas of the textbook are not all that runs.  Every device the engine adds is listed here, named, "
       + "in one plain sentence, with why it is needed, what it can hide and the line of the run that announces it, "
-      + "when there is one.  The numbers are those of the loop drawn below.  A device that the page cannot yet explain "
+      + "when there is one.  The numbers are those of the loop drawn below.  A device that the page cannot explain "
       + "simply is marked so, and not left out.",
   },
 ];
@@ -398,12 +398,12 @@ export const TRICKS: readonly Trick[] = [
     plain: "The picture begins as the identity matrix, a round bowl, so the first step is steepest descent; under fdMode auto a failed line search throws the picture away and starts from the identity again.",
     why: "At the start nothing is known, and the identity is a bowl.  A restart forgets a picture that has led the search wrong.",
     hides: "The first steps are only as good as steepest descent, and the identity means the same in every variable only after the variables are scaled (device 9).  A restart discards every earlier measurement.",
-    log: "The identity start is announced in no log line today.  A restart prints \"line search failed -- RESTART: B reset to I, central differences, fresh noise estimate\" in the table.",
+    log: "The identity start is announced in no log line.  A restart prints \"line search failed -- RESTART: B reset to I, central differences, fresh noise estimate\" in the table.",
     cites: ["identity", "restart"] },
   { n: 4, name: "The line search and the merit function",
     plain: "The quadratic problem gives a direction and a full step; the engine tries the full step and halves it until a merit function, the cost plus a weight times the violation of the constraints, has fallen by a small fraction of what the slope promised; every few iterations it accepts the full step without the test.",
     why: "Far from the answer the quadratic picture is wrong and the full step overshoots; the merit function balances lowering the cost against meeting the constraints.",
-    hides: "A short step means the picture is wrong there.  The weight of the merit function is raised and never lowered, so it can over-penalise.  The test looks at the cost only, not at the slope at the new point, so it does not guarantee a positive measured curvature: that is the work of device 1.  Why a step that improves feasibility can still raise the merit function (the Maratos effect, the reason for the every-few-iterations rule) is not explained simply on this page.",
+    hides: "A short step means the picture is wrong there.  The weight of the merit function is raised and never lowered, so it can over-penalize.  The test looks at the cost only, not at the slope at the new point, so it does not guarantee a positive measured curvature: that is the work of device 1.  Why a step that improves feasibility can still raise the merit function (the Maratos effect, the reason for the every-few-iterations rule) is not explained simply on this page.",
     log: "The alpha column of the table (the step length taken); the note \"Maratos: full step improved feasibility but the merit rejected it\" when it applies.",
     cites: ["armijo", "muRaise", "watchdog", "maratos"] },
   { n: 5, name: "Finite-difference slopes",
@@ -415,8 +415,8 @@ export const TRICKS: readonly Trick[] = [
   { n: 6, name: "The Lagrangian, not the cost",
     plain: "The change of slope y is the change of the gradient of the Lagrangian (the cost plus the multiplier-weighted constraints), with the same multipliers at both ends of the step; it is not the change of the cost's gradient.",
     why: "The quadratic model of an SQP is a model of the Lagrangian; using the cost alone silently solves the wrong problem and stalls on active constraints (the engine's own comment).",
-    hides: "In a constrained run the learnt picture describes the curvature of the Lagrangian, which can differ much from that of the cost.",
-    log: "Announced in no log line today.  The ||gradL|| column of the table shows the Lagrangian's gradient norm, but nothing says that y is built from it.",
+    hides: "In a constrained run the learned picture describes the curvature of the Lagrangian, which can differ much from that of the cost.",
+    log: "Announced in no log line.  The ||gradL|| column of the table shows the Lagrangian's gradient norm, but nothing says that y is built from it.",
     cites: ["lagrangian", "yPair"] },
   { n: 7, name: "What the run says about the update",
     plain: "With hessianUpdate dfp the run prints a paragraph that begins [hessian update], the method line reads damped-DFP and the table header ends [B update: DFP]; with bfgs or no word the method line reads damped-BFGS and nothing else is added.",
@@ -427,20 +427,20 @@ export const TRICKS: readonly Trick[] = [
   { n: 8, name: "What converged means",
     plain: "The run stops when four numbers are inside their tolerances and the step is small: the size of the gradient of the Lagrangian (1e-5), the violation of the equalities (1e-6) and of the inequalities (1e-6), and the complementarity of each multiplier with its constraint (1e-6).",
     why: "These are the first-order optimality conditions (KKT): they say the point is a stationary point of the constrained problem.",
-    hides: "None of the four numbers looks at the learnt picture B: a poor picture still ends with \"KKT satisfied\" if the measured slopes are small.  The statement is about the measured slopes, whose error is not among the four numbers (fdMode auto estimates it).  It is a first-order statement: it does not say the point is a minimum rather than a saddle.",
+    hides: "None of the four numbers looks at the learned picture B: a poor picture still ends with \"KKT satisfied\" if the measured slopes are small.  The statement is about the measured slopes, whose error is not among the four numbers (fdMode auto estimates it).  It is a first-order statement: it does not say the point is a minimum rather than a saddle.",
     log: "The note \"<- KKT satisfied\" on the last row of the table, and the five-line KKT certificate at the end of the run.",
     cites: ["kkt", "tolStat", "certificate"] },
   { n: 9, name: "Scaling the variables",
     plain: "The SQP works in the variable divided by a scale, the larger of its starting value and a quarter of its range, so that the identity start means the same in every variable.",
     why: "A pressure in pascal and a count of modules differ by five orders of magnitude; an identity picture in the raw variables would be round in no useful sense.",
-    hides: "A variable that starts far from its typical size gets a poor scale; the learnt picture is in scaled units, not in the units of the case.",
+    hides: "A variable that starts far from its typical size gets a poor scale; the learned picture is in scaled units, not in the units of the case.",
     log: "The lines \"variable scaling (xs = x / s):\" with the scale of each variable.",
     cites: ["scaling"] },
-  { n: 10, name: "Relaxing the linearised constraints",
-    plain: "When no step inside the box can satisfy every linearised constraint, the quadratic problem removes a fraction of the violation instead of failing.",
+  { n: 10, name: "Relaxing the linearized constraints",
+    plain: "When no step inside the box can satisfy every linearized constraint, the quadratic problem removes a fraction of the violation instead of failing.",
     why: "It lets a run that starts infeasible keep moving.",
     hides: "A step that cuts only part of the violation is a compromise; the constraint is still violated afterwards.",
-    log: "The note \"Powell relaxation: the linearised constraints cannot all hold inside the box; the QP removes theta = ...\" in the table.",
+    log: "The note \"Powell relaxation: the linearized constraints cannot all hold inside the box; the QP removes theta = ...\" in the table.",
     cites: ["relax"] },
 ];
 
@@ -474,7 +474,7 @@ export const QN_QUIZ: readonly QuizQuestion[] = [
     steps: [5, 6] },
   { id: "qn-active",
     q: "optim04 (BFGS) and optim16 (DFP) take the same number of iterations and simulations and end at the same point.  Why?",
-    options: ["The engine ignores hessianUpdate", "The active constraints fix both variables, so the curvature only shapes the path", "DFP and BFGS are the same formula for two variables", "The learnt matrices are identical at the end"], correct: 1,
+    options: ["The engine ignores hessianUpdate", "The active constraints fix both variables, so the curvature only shapes the path", "DFP and BFGS are the same formula for two variables", "The learned matrices are identical at the end"], correct: 1,
     feedback: "The feed pressure sits on its lower bound and the calcite limit is active: two constraints for two variables fix the answer.  The option is read (the damping factor at iteration 1, the first update, differs between the runs, as the engine's table shows); the formulas differ for two or more free variables.",
     steps: [6, 8] },
   { id: "qn-theta",
@@ -486,11 +486,11 @@ export const QN_QUIZ: readonly QuizQuestion[] = [
 
 export const QN_LIMITS: readonly LessonLimit[] = [
   { id: "page-arithmetic", title: "The page's runs are not the engine's",
-    body: "The paths and counts of the interactive section use analytic slopes, no constraint and a {@convergence-criterion|tolerance} of 1e-6 on the largest gradient component; the engine differentiates by finite differences, solves a quadratic programme with a merit function and counts simulator runs.  The engine's own counts on Rosenbrock are those of test/sqp_dfp_bfgs_check.cpp, quoted with that origin." },
+    body: "The paths and counts of the interactive section use analytic slopes, no constraint and a {@convergence-criterion|tolerance} of 1e-6 on the largest gradient component; the engine differentiates by finite differences, solves a quadratic program with a merit function and counts simulator runs.  The engine's own counts on Rosenbrock are those of test/sqp_dfp_bfgs_check.cpp, quoted with that origin." },
   { id: "one-problem", title: "One process problem, no difference",
     body: "optim04 and optim16 end at the same point by construction of the problem: its constraints fix both variables.  They show that the engine reads the option and that the two rules coincide when curvature does not decide the answer; they do not show which rule is faster on a problem where it does." },
   { id: "first-order", title: "A first-order result",
-    body: "The engine's convergence statement is a first-order one (the KKT numbers).  It does not test the curvature of the final point; a second-order certificate is not yet part of the engine." },
+    body: "The engine's convergence statement is a first-order one (the KKT numbers).  It does not test the curvature of the final point; a second-order certificate is not part of the engine." },
   { id: "damping-dfp", title: "Powell's damping for DFP",
     body: "Powell designed the damping for BFGS.  The engine applies it to DFP unchanged so that the options differ in the update only; no convergence result of the literature is claimed for that combination." },
 ];

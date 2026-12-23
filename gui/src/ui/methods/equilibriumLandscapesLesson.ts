@@ -41,17 +41,17 @@ export const LANDSCAPE_OPENING = "The equilibrium composition of a reacting mixt
   + "that of the reaction enthalpy \\(\\Delta_r H\\) and that of the change in the number of gas "
   + "moles \\(\\Delta\\nu\\).  A temperature approach \\(|\\Delta T|\\) moves the chemistry to a shifted "
   + "temperature while the physical state stays at \\(T\\), so that the model reports a composition short of "
-  + "equilibrium; its effect equals the local slope of the curve multiplied by \\(|\\Delta T|\\), and the "
+  + "equilibrium; its effect is, to first order, the local slope of the curve multiplied by \\(|\\Delta T|\\), and the "
   + "engine assigns its sign at every cell from the thermicity of the overall transformation.  The figure is "
-  + "the engine's evaluation of five reaction systems, each a Gibbs minimisation at every cell of its grid.  "
+  + "the engine's evaluation of five reaction systems, each a Gibbs minimization at every cell of its grid.  "
   + "The chapter closes with the standard Gibbs energy of three overall routes to ammonia.";
 
 export const LANDSCAPE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Equilibrium composition by Gibbs minimisation",
+    title: "Equilibrium composition by Gibbs minimization",
     body: "The property operation gibbsMap (GibbsMapOp.cpp) takes a list of species with their atom counts, a "
-      + "feed, a temperature grid and a pressure grid, and at every cell of the grid minimises the {@gibbs-energy|Gibbs "
+      + "feed, a temperature grid and a pressure grid, and at every cell of the grid minimizes the {@gibbs-energy|Gibbs "
       + "energy} of the mixture subject to the {@element-balance|element balances}.  The solution is the element-potential "
       + "kernel (ElementPotential.cpp) on an ideal-gas mixture.  One row per cell is written to a CSV file "
       + "with the approach used, a converged flag, the metric and the gas mole fraction of every species.  "
@@ -86,9 +86,9 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         + "species", unit: "mol" },
     ],
     note: "The species list is the only kinetic statement of the model.  The combustion landscape has no NO in "
-      + "its list and the thermal-NO landscape has the same feed with NO added; the minimisation does not "
+      + "its list and the thermal-NO landscape has the same feed with NO added; the minimization does not "
       + "distinguish which of the two describes a flame.  A species not listed cannot form, however "
-      + "favourable; a species listed forms wherever the minimisation finds it lower in Gibbs energy.  "
+      + "favorable; a species listed forms wherever the minimization finds it lower in Gibbs energy.  "
       + "A second level, in which a declared reaction list replaces the species list and each reaction "
       + "carries its own approach, is the equilibriumReactor (EquilibriumReactor.cpp), treated in the "
       + "chapter on declared pathways.",
@@ -100,7 +100,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "reaction before any solution.  By {@vant-hoff-equation|van 't Hoff}'s relation the {@equilibrium-constant|equilibrium constant} falls with "
       + "temperature for an exothermic reaction and rises for an endothermic one.  For an ideal gas the "
       + "constant in mole fractions carries the pressure to the power minus \\(\\Delta\\nu\\): a reaction that "
-      + "makes fewer moles is favoured by pressure, one that makes more is opposed, and one that conserves "
+      + "makes fewer moles is favored by pressure, one that makes more is opposed, and one that conserves "
       + "moles is indifferent to it.  The five systems cover the table.  Ammonia synthesis is exothermic and "
       + "mole-reducing: the mole fraction falls with temperature and rises with pressure.  The shift is "
       + "exothermic and mole-conserving: the curves of all pressures coincide.  Steam reforming is "
@@ -108,7 +108,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "Methane combustion is complete until the temperature is high enough for CO₂ to dissociate, and the "
       + "dissociation makes moles, so that pressure holds the CO₂ together.  Thermal NO formation is "
       + "endothermic and mole-conserving: a rising curve that pressure hardly moves.  The Gibbs reactor "
-      + "never forms \\(K\\); it minimises \\(G\\).  The relations above are the shortest route to the two "
+      + "never forms \\(K\\); it minimizes \\(G\\).  The relations above are the shortest route to the two "
       + "signs, not the computation.",
     formula: String.raw`\left(\frac{\partial \ln K}{\partial T}\right)_P = \frac{\Delta_r H}{R\,T^{2}}
 \qquad\qquad K_y = K \left(\frac{P}{P^\circ}\right)^{-\Delta\nu}`,
@@ -134,12 +134,12 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         unit: "-" },
     ],
     note: "The engine differs from this textbook picture in one visible respect.  The kernel compares every "
-      + "condensable species with its {@vapour-pressure|vapour pressure} at the physical temperature (ElementPotential.cpp) "
+      + "condensable species with its {@vapour-pressure|vapor pressure} at the physical temperature (ElementPotential.cpp) "
       + "and, where one is supersaturated, condenses it and reports the gas that remains.  On the ammonia "
       + "witness this occurs on the highest-pressure curve at its cold end: the mole fraction reported there "
-      + "is the vapour pressure of ammonia divided by the pressure, rising with temperature up to the {@dew-point|dew "
+      + "is the vapor pressure of ammonia divided by the pressure, rising with temperature up to the {@dew-point|dew "
       + "point}, and only above it is the curve the chemical equilibrium.  The cold end of that curve is a "
-      + "vapour pressure, not a conversion.",
+      + "vapor pressure, not a conversion.",
   },
   {
     n: 3,
@@ -147,7 +147,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
     body: "A declared magnitude \\(|\\Delta T|\\) makes the map evaluate the chemistry at a shifted "
       + "temperature \\(T' = T + s|\\Delta T|\\), while everything physical stays at \\(T\\): in the "
       + "engine the standard-state term \\(g_i^\\circ/(RT')\\) of each species is taken at \\(T'\\), and the "
-      + "vapour pressures and the enthalpy at \\(T\\) (ElementPotential.cpp).  The magnitude is refused "
+      + "vapor pressures and the enthalpy at \\(T\\) (ElementPotential.cpp).  The magnitude is refused "
       + "if negative (GibbsMapOp.cpp).  The sign \\(s\\) is decided at every cell: the op calls "
       + "GibbsReactor::approachDirection, which solves the true equilibrium from the feed at the cell's "
       + "temperature, reads the isothermal enthalpy change of the overall transformation on the package's "
@@ -163,9 +163,9 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "X_\\mathrm{reported}", means: "what the model reports at the "
         + "physical (T, P) once an approach is declared: the metric of the "
-        + "equilibrium at the shifted temperature", unit: "- (the metric)" },
+        + "equilibrium at the shifted temperature", unit: "-" },
       { sym: "X_\\mathrm{eq}", means: "the true equilibrium metric as a "
-        + "function of temperature and pressure, the curve at |ΔT| = 0", unit: "- (the metric)" },
+        + "function of temperature and pressure, the curve at |ΔT| = 0", unit: "-" },
       { sym: "s", means: "the sign the engine assigns at that cell: +1 when "
         + "the overall transformation from the feed is exothermic, −1 when "
         + "endothermic; never declared", unit: "-" },
@@ -242,11 +242,11 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "Three overall routes to fixed nitrogen are priced by the property operation reactionGibbs "
       + "(ReactionGibbs.cpp): industrial synthesis from hydrogen; a heterotrophic route, in which a sugar "
       + "supplies 24 electrons so that one glucose fixes four N₂; and a phototrophic route, in which water "
-      + "oxidised to O₂ supplies 6 electrons per N₂.  The two biological routes carry no hydrogen "
+      + "oxidized to O₂ supplies 6 electrons per N₂.  The two biological routes carry no hydrogen "
       + "feed: the enzyme reduces N₂ with protons and electrons from the organism's substrate, and the "
       + "overall reactions price the minimum of six electrons per N₂, leaving out the H₂ that the "
       + "enzyme evolves as a by-product.  Each species is priced on its declared standard state: the sugar on "
-      + "its pure-solid rung, water as a pure liquid reached by the vaporisation crossing from its "
+      + "its pure-solid rung, water as a pure liquid reached by the vaporization crossing from its "
       + "ideal-gas datum, the gases on theirs, and the run names the route each potential took.  The "
       + "datum is the elements at 298.15 K, and beyond it \\(h_i(T)\\) and \\(s_i(T)\\) come from "
       + "Component::h_formation and s_formation.  The sugar route is exergonic because respiration pays "
@@ -280,7 +280,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       { sym: "s_i(T)", means: "the molar third-law absolute {@entropy|entropy} of species i on "
         + "its declared phase: the record's `s_298` at the datum, or "
         + "`Component::s_formation` beyond it; for liquid water, the "
-        + "vaporisation crossing from the ideal-gas datum", unit: "J/(mol K)" },
+        + "vaporization crossing from the ideal-gas datum", unit: "J/(mol K)" },
       { sym: "T", means: "the temperature the route is priced at: the datum, "
         + "298.15 K, body temperature, 310.15 K, and for the industrial route "
         + "the converter's 700 K", unit: "K" },
@@ -354,15 +354,15 @@ export const LANDSCAPE_LIMITS: readonly LessonLimit[] = [
     title: "Species lists of the corpus cases",
     body: "No radicals, no soot, no ammonia in the flame, no allotropes: the lists are those of gibbs01, "
       + "gibbs02, gibbs03, gibbs06_thermal_nox and gibbs10, so each curve answers the question of those "
-      + "cases.  The species list is a modelling decision, and a change of list changes the landscape.",
+      + "cases.  The species list is a modeling decision, and a change of list changes the landscape.",
   },
   {
     id: "not-a-calibration",
     title: "Calibration and measurement",
     body: "The slider demonstrates a mechanism: no |ΔT| of the chapter is fitted to data and no curve is a "
-      + "measurement.  The measured anchors for these chemistries in the corpus are the Larson and Dodge "
-      + "(1923) pins of nh3_equilibrium_map, at pressures where the ideal-gas kernel is adequate; the "
-      + "numbers of this chapter are the engine's and are pinned against the engine's own records.",
+      + "measurement.  The measured values for these chemistries are those of Larson and Dodge "
+      + "(1923) in the case nh3_equilibrium_map, at pressures where the ideal-gas kernel is adequate; the "
+      + "numbers of this chapter are the engine's own.",
   },
   {
     id: "the-survey-is-five-of-twenty-two",
@@ -381,14 +381,14 @@ export const LANDSCAPE_QUIZ: readonly QuizQuestion[] = [
     q: "A landscape of equilibrium compositions is computed over a species list.  What is the only kinetic statement it makes?",
     options: [
       "The rate constants entered in the case",
-      "The species list: a species left off cannot form, however favourable",
+      "The species list: a species left off cannot form, however favorable",
       "The temperature grid",
       "The feed flow",
     ],
     correct: 1,
-    feedback: "Every cell is the Gibbs minimisation under the element balances, so the combustion "
+    feedback: "Every cell is the Gibbs minimization under the element balances, so the combustion "
       + "landscape without NO and the thermal-NO landscape with it differ only by the species list "
-      + "(Equilibrium composition by Gibbs minimisation).",
+      + "(Equilibrium composition by Gibbs minimization).",
   },
   {
     id: "two-signs", steps: [2],
@@ -401,7 +401,7 @@ export const LANDSCAPE_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "An exothermic reaction loses equilibrium conversion as T rises; a reaction that makes "
-      + "fewer moles is favoured by pressure and one that makes more is opposed "
+      + "fewer moles is favored by pressure and one that makes more is opposed "
       + "(Effect of temperature and pressure on the equilibrium).",
   },
   {

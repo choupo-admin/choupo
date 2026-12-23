@@ -364,7 +364,7 @@ export const FILE_ROLES: readonly FileRole[] = [
       + "components (`components ( benzene toluene );`), and an "
       + "`equilibrium` block saying how phases are computed — formulation "
       + "gammaPhi, a liquid with `activityModel ideal;` (gamma = 1, Raoult's "
-      + "law) on the pure-liquid standard state, a vapour with "
+      + "law) on the pure-liquid standard state, a vapor with "
       + "`fugacityModel idealGas;`.",
     declares: ["recordType", "schemaVersion", "components", "equilibrium",
       "formulation", "activityModel", "standardState", "fugacityModel"],
@@ -453,7 +453,7 @@ export const FILE_ROLES: readonly FileRole[] = [
   },
   {
     path: "0/vapor", folder: "0",
-    says: "The same for the vapour outlet: a starting state, required by "
+    says: "The same for the vapor outlet: a starting state, required by "
       + "the count, replaced by the flash's answer.",
     declares: ["componentMolarFlows", "T", "P"],
     readers: [
@@ -645,7 +645,7 @@ export const BREAKS: readonly CaseBreak[] = [
       find: "P               100000 Pa;\n",
       replace: "P               100000 Pa;\nvaporFraction   0.3;\n" },
     rule: "A stream of known component flows is fixed by two intensive "
-      + "variables; for a mixture T and P already fix the vapour fraction.",
+      + "variables; for a mixture T and P already fix the vapor fraction.",
     stopsAt: "while 0/feed is being read, before the completeness count",
     site: "overSpecified",
     expect: "OVER-SPECIFIED",

@@ -598,7 +598,7 @@ export function SiteProcessPriceTool(): JSX.Element {
       <OriginMark of={["page", "assumption"]} note="the same declared stages, walked in reverse" />
       <Text size="sm" data-roundtrip="">
         Round trip: from the ex-factory price {f(down.exFactory, 4)} back up the chain gives a shelf price of <b>{f(up.shelf, 4)}</b>,
-        against the {f(shelf, 4)} that the walk down started from (difference {Math.abs(up.shelf - shelf).toExponential(1)}).
+        against the {f(shelf, 4)} that the walk down started from (difference {f(Math.abs(up.shelf - shelf), 4)}).
       </Text>
       <Group gap="md" align="flex-end">
         <Num label="Ex-factory price required by the plant" factor="exNeed" unit="currency per pack" value={exNeed} step={0.5} w={220} onChange={setExNeed} />
@@ -649,7 +649,7 @@ export function SiteProcessPriceTool(): JSX.Element {
           <Text size="sm" data-engine-shelf="">
             The engine appraises the plant at the ex-factory price: its annual revenue over the declared production returns the declared price per kilogram. That price reaches
             the patient only after the declared stages: with them, a pack of {pack} tablets must be sold at {f(upEngine?.shelf, 3)}, which is {f(upEngine ? upEngine.shelf / exPack! : null, 2)} times its
-            ex-factory price. The price per kilogram is an assumption of the case (kind: {priceRow.kind}), not a market price.
+            ex-factory price. The price per kilogram is an assumption of the case, not a market price.
           </Text>
         </>
       )}

@@ -4,7 +4,7 @@
  *  the state ThrottleBench already holds.  ENGINE: the upstream and the
  *  downstream temperature of the valve (flashSpec by pressure and enthalpy),
  *  the upstream pressure of the case, the outlet temperature of the
- *  reversible piston between the same pressures.  ILLUSTRATIVE: the scales of
+ *  reversible piston from its own pressure.  ILLUSTRATIVE: the scales of
  *  the gauges and the thermometers, the tint ramp, the size of the piston
  *  (its volume is not computed here and is drawn at one fixed height).
  */
@@ -20,8 +20,8 @@ export type ThrottleSceneState = {
   Tin: number; Pin: number;
   /** K, Pa downstream of the valve (the engine's outlet state) */
   Tout: number; Pout: number;
-  /** K, outlet of the reversible piston between the same pressures; meaningful where hasPiston is 1 */
-  Tpis: number; hasPiston: number;
+  /** K, outlet of the reversible piston, and Pa, its own starting pressure; meaningful where hasPiston is 1 */
+  Tpis: number; Ppis: number; hasPiston: number;
 };
 
 export const T_SCALE = { lo: 100, hi: 350 } as const;
@@ -42,7 +42,7 @@ export const tintPosition = (T: number): number => rampPosition(T, T_SCALE.lo, T
 export function sceneState(v: ValveRow, piston: PistonRow | null, pOutBar: number): ThrottleSceneState {
   return {
     Tin: v.Tin, Pin: v.bar * 1e5, Tout: v.Tout, Pout: pOutBar * 1e5,
-    Tpis: piston ? piston.Tout : v.Tin, hasPiston: piston ? 1 : 0,
+    Tpis: piston ? piston.Tout : v.Tin, Ppis: (piston ? piston.bar : v.bar) * 1e5, hasPiston: piston ? 1 : 0,
   };
 }
 
@@ -53,6 +53,6 @@ export function readout(s: ThrottleSceneState): ReadoutRow[] {
     { label: "upstream", value: `${fmt(s.Tin, 5)} K, ${fmt(s.Pin / 1e5)} bar` },
     { label: "downstream, valve", value: `${fmt(s.Tout, 5)} K, ${fmt(s.Pout / 1e5)} bar` },
   ];
-  if (s.hasPiston > 0.5) rows.push({ label: "reversible piston, outlet", value: `${fmt(s.Tpis, 5)} K` });
+  if (s.hasPiston > 0.5) rows.push({ label: "reversible piston, outlet", value: `${fmt(s.Tpis, 5)} K, from ${fmt(s.Ppis / 1e5)} bar` });
   return rows;
 }

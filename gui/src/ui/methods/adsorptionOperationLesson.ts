@@ -52,7 +52,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "The system and the solute balance",
     body: "A fluid carries a solute at the concentration \\(c\\), in mol/m\\(^3\\) or kg/m\\(^3\\).  A solid "
-      + "of mass \\(m\\), a porous material with an internal surface of hundreds of square metres per gram, "
+      + "of mass \\(m\\), a porous material with an internal surface of hundreds of square meters per gram, "
       + "holds the solute at the loading \\(q\\), in mol/kg or kg/kg of adsorbent.  The boundary encloses the "
       + "fluid and the solid.  The solute is neither made nor destroyed, so what the fluid loses the solid "
       + "gains.  For a closed vessel, the first form below, the fluid volume is \\(V\\), the initial state has "
@@ -99,13 +99,14 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The kinds of isotherm",
-    body: "Six forms cover most of the data a design meets, and they differ in what they do at the two ends of "
-      + "the range.  The linear form, Henry's law, is the low-concentration limit of all the others.  "
+    body: "Seven forms cover most of the data a design meets, and they differ in what they do at the two ends of "
+      + "the range.  The linear form, Henry's law, is the low-concentration limit of the Langmuir, the BET and the Toth forms.  "
       + "{@langmuir-isotherm|Langmuir}'s form saturates at a capacity \\(q_\\mathrm{max}\\) and applies to a uniform surface with one "
       + "layer.  Freundlich's form is a power law with no saturation, used over a middle range of "
       + "concentration, and especially for liquids.  The BET form describes several layers on a surface and is "
-      + "the basis of the measurement of surface area from nitrogen.  The Sips and the Toth forms combine "
-      + "the first two to saturate and to describe a surface that is not uniform.  The Dubinin forms (the "
+      + "the basis of the measurement of surface area from nitrogen.  The Sips form joins "
+      + "Langmuir's and Freundlich's, and the Toth form modifies Langmuir's; both saturate and describe "
+      + "a surface that is not uniform.  The Dubinin forms (the "
       + "Radushkevich and the Astakhov) describe the filling of micropores by a volume rather than by layers "
       + "and apply to activated carbons and to some zeolites.  The figure lists each with its form and when "
       + "it is used.  Only Henry's and Langmuir's forms are read by the engine's adsorbent records; the others "
@@ -145,8 +146,8 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
       { sym: "\\alpha_{ij}", means: "Selectivity of the solid for solute i against solute j.", unit: "-" },
     ],
     note: "The extended Langmuir form requires each solute to follow Langmuir's law alone and the saturation "
-      + "loadings to be near one another; where they are not, the form can break the energy balance of the "
-      + "adsorbed phase and the adsorbed-solution theory is used instead.",
+      + "loadings to be near one another; where they are not, the form is not thermodynamically "
+      + "consistent and the adsorbed-solution theory is used instead.",
   },
   {
     n: 5,
@@ -226,8 +227,8 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "Cross-section of the bed.", unit: "m2" },
       { sym: "n_{\\mathrm{bed}}", means: "Solute held by the solid and by the fluid of the voids at the end of that time.", unit: "mol" },
     ],
-    note: "The second term of the bracket is the retention factor of the solute in the bed: the number of times "
-      + "slower than the fluid the front moves.  A solute held weakly has a small retention factor and "
+    note: "The bracket is the retention factor of the solute in the bed: the superficial velocity of the fluid "
+      + "divided by the velocity of the front.  A solute held weakly has a small retention factor and "
       + "leaves early.  The shape of the front, and the scale-up of a laboratory bed to the plant, are the "
       + "subject of the chapters Bed and Scale-up.",
     leadsTo: {
@@ -246,8 +247,8 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
       + "the crystal.  The resistances add.  The linear {@driving-force|driving-force} model collects them in one rate "
       + "coefficient, \\(k_\\mathrm{LDF}\\), with which the loading follows the isotherm; each resistance has a "
       + "share of the total and the largest decides the width of the front.  A small particle shortens the "
-      + "path in the macropores and the film, and a thick bed packed with large particles has a wider front "
-      + "than a bed of fine ones, at the price of a larger pressure drop.  The numbers below are the "
+      + "path in the macropores and the film, so a bed of large particles has a wider front than a bed "
+      + "of fine ones; the price of the fine ones is a larger pressure drop.  The numbers below are the "
       + "engine's, and say which resistance holds the front of the example.",
     formula: String.raw`\frac{\partial q}{\partial t} = k_\mathrm{LDF}\,(q^{*} - q), \qquad \frac{1}{k_\mathrm{LDF}} = \frac{1}{k_\mathrm{film}} + \frac{1}{k_\mathrm{macro}} + \frac{1}{k_\mathrm{micro}}`,
     where: [
@@ -345,7 +346,7 @@ export const ADSOP_LIMITS: readonly { id: string; title: string; body: string }[
     id: "isothermal-single-bed",
     title: "Isothermal bed, one dimension",
     body: "The fixed-bed example is isothermal by declaration and one-dimensional: the heat of adsorption, "
-      + "the radial profile and the wall are not in it.  The chapters on regeneration cases of the engine "
+      + "the radial profile and the wall are not in it.  The regeneration cases of the engine "
       + "carry the thermal bed.",
   },
 ];

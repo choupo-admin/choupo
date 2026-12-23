@@ -264,14 +264,14 @@ export function FilterPressTool(): JSX.Element {
         <>
           <Text size="sm" mt={6} data-summary="">
             {wash
-              ? `At t_d = ${tMin} min the rate peaks at V* = ${g4(view.o.V)} m3 per cycle: filtering ${g4(view.o.tFilt / 60)} min and washing ${g4(view.o.tWash / 60)} min.  The time that grows as V² is ${g4(view.o.quadraticTime / 60)} min, equal to t_d = ${g4(tD / 60)} min (step 3).`
+              ? `At t_d = ${tMin} min the rate peaks at V* = ${g4(view.o.V)} m3 per cycle: filtering ${g4(view.o.tFilt / 60)} min and washing ${g4(view.o.tWash / 60)} min.  The time that grows as V² is ${g4(view.o.quadraticTime / 60)} min, equal to t_d = ${g4(tD / 60)} min, the condition of the best volume.`
               : `With no washing, at t_d = ${tMin} min the rate peaks at V* = ${g4(view.o.V)} m3 per cycle, where t_f = ${g4(view.o.tFilt / 60)} min and t_d + B V* = ${g4((tD + eng.facts.B * view.o.V) / 60)} min: the classical rule, the filtration time equal to the dead time plus the cloth's share.`}
             {` The rate is within 5 % of the maximum from ${g4(view.bnd.lo)} m3 to ${g4(view.bnd.hi)} m3 per cycle.`}
           </Text>
           {wash && view.dots.length > 0 && (
             <Text size="xs" c="dimmed" mt={2} data-gap="">
-              The six engine runs lie on the closed-form curve to within {g4(100 * view.gap)} % in the
-              average rate.  The optimum itself is the closed form of step 3; Example 5 adds an engine run at its volume.
+              The six engine runs lie on the closed-form curve to {100 * view.gap < 1e-6 ? "better than 1e-6" : `within ${g4(100 * view.gap)}`} % in the
+              average rate.  The optimum itself is the closed form; Example 5 adds an engine run at its volume.
             </Text>
           )}
           <Text size="xs" c="dimmed" mt={4} data-engine-facts="">
@@ -296,7 +296,7 @@ export function FilterPressTool(): JSX.Element {
     <Example n={EXAMPLES.constants} title="Cake and cloth constants of the press">
       <OriginMark of={["engine", "page", "reference"]} run={baseRun}
         arithmetic="K_p = μ α c_S/(A² Δp);  B = μ R_m/(A Δp);  t_f = K_p V²/2 + B V"
-        note="the properties, areas and the cycle are the engine's KPIs; the printed answers are those of Geankoplis, Hersel and Lepek, 5th ed., Example 24.2-1, as recorded in the golden anchor rows of the case" />
+        note="the properties, areas and the cycle are the engine's KPIs; the printed answers are those of Geankoplis, Hersel and Lepek, 5th ed., Example 24.2-1, as recorded in the reference rows of the case" />
       {!eng || !kb || !have(mu, alpha, cS, Rm, A, dp) ? WAITING : (() => {
         const Kp = mu! * alpha! * cS! / (A! * A! * dp!), B = mu! * Rm! / (A! * dp!);
         const V = eng.V, tf = 0.5 * eng.facts.Kp * V * V + eng.facts.B * V;
@@ -342,7 +342,7 @@ export function FilterPressTool(): JSX.Element {
     <Example n={EXAMPLES.cycle} title="Times of the cycle of the case">
       <OriginMark of={["engine", "page", "reference"]} run={baseRun}
         arithmetic="w = Q_w/Q_f;  t_w = (w/f) V (K_p V + B);  t_c = t_f + t_w + t_d"
-        note="the flows, K_p, B and the dead time are the engine's KPIs; f is the case's washFlowPath; the printed answers are those of Geankoplis, Hersel and Lepek, 5th ed., Examples 24.2-2 and 24.2-3, as recorded in the golden anchor rows of the case" />
+        note="the flows, K_p, B and the dead time are the engine's KPIs; f is the case's washFlowPath; the printed answers are those of Geankoplis, Hersel and Lepek, 5th ed., Examples 24.2-2 and 24.2-3, as recorded in the reference rows of the case" />
       {!eng || !kb || wCase === null || fPath === null ? WAITING : (() => {
         const V = eng.V, { Kp, B } = eng.facts;
         const tf = 0.5 * Kp * V * V + B * V, tw = (wCase / fPath) * V * (Kp * V + B);
@@ -495,9 +495,9 @@ export function FilterPressTool(): JSX.Element {
           </Box>
           <Text size="xs" c="dimmed" data-loss-note="">
             The rows at V/V* = 1/2 and 2 (and at 1/3 and 3) lose the same share, as the symmetry in x and 1/x of
-            step 4 requires.  The cake thickness is the engine's value at the case's cycle
+            the ratio requires.  The cake thickness is the engine's value at the case's cycle
             ({g4(kb?.["cakeThickness_mm"])} mm at {g4(view.V0)} m3), scaled in proportion to V.  Presses for the
-            feed is Q_f t_c/V of step 5; the case's own count is {g4(kb?.["pressesRequired"])}.
+            feed is Q_f t_c/V; the case's own count is {g4(kb?.["pressesRequired"])}.
           </Text>
         </>
       )}

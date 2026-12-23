@@ -10,7 +10,7 @@
   flash24_methanol_water_calibration -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Isothermal flash 50/50 methanol/water at 350 K (NRTL), with the measured T-x-y data of the pair drawn beside the model";
 

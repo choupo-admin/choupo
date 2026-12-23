@@ -205,7 +205,7 @@ export function EnvelopeLens({ components, catalogue, localUnifac, componentFile
               value={amountOf(c)} onChange={(v) => setAmounts((a) => ({ ...a, [c]: typeof v === "number" ? v : Number(v) || 0 }))} />
           ))}
           <Text size="xs" c="dimmed">
-            Sum {Number(sumMoles.toPrecision(6))} mol.  Sent as typed; the engine normalises the feed and
+            Sum {Number(sumMoles.toPrecision(6))} mol.  Sent as typed; the engine normalizes the feed and
             says so.  An envelope belongs to this ONE composition.
           </Text>
         </Stack>
@@ -213,7 +213,7 @@ export function EnvelopeLens({ components, catalogue, localUnifac, componentFile
       <Box>
         <Text size="xs" fw={600} c="dimmed" tt="uppercase">Thermophysical system</Text>
         <Stack gap={4} mt={4}>
-          <Select size="xs" label="vapour equation of state" value={eos}
+          <Select size="xs" label="vapor equation of state" value={eos}
             data={ENVELOPE_EOS.map((m) => {
               const v = eosVerdict(m, components, applyCtx);
               return { value: m, label: v.ok ? m : `${m} — ${v.reason}`, disabled: !v.ok };
@@ -228,7 +228,7 @@ export function EnvelopeLens({ components, catalogue, localUnifac, componentFile
           {modelWarning && <Text size="xs" c="orange">{modelWarning}</Text>}
           <Text size="xs" c="dimmed">
             Liquid: the γ model above on the pure-liquid reference (with its saturation fugacity and
-            Poynting factor); vapour: the cubic above, binary kij = 0 unless curated -- the engine says
+            Poynting factor); vapor: the cubic above, binary kij = 0 unless curated -- the engine says
             which.  NRTL and Wilson resolve curated pairs by name, as on the T-x-y.
           </Text>
           {envelopeModelWhy(eos) && <Text size="xs" c="orange">{envelopeModelWhy(eos)}</Text>}
@@ -268,7 +268,7 @@ export function EnvelopeLens({ components, catalogue, localUnifac, componentFile
             <Plot data={figure as never}
               layout={{
                 ...darkLayout, autosize: true, showlegend: true,
-                title: { text: narrow ? "P-T envelope" : `P-T phase envelope  ·  ${components.join(" / ")}  ·  vapour ${eos}`,
+                title: { text: narrow ? "P-T envelope" : `P-T phase envelope  ·  ${components.join(" / ")}  ·  vapor ${eos}`,
                          x: 0.01, xanchor: "left", font: { size: narrow ? 11 : 13 } },
                 legend: { ...darkLayout.legend, orientation: "h", x: 0, y: -0.2, xanchor: "left", yanchor: "top" },
                 xaxis: { ...darkLayout.xaxis, title: { text: `temperature   T   [${tUnit}]` } },

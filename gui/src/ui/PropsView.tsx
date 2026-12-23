@@ -840,7 +840,7 @@ function PropertyPointPanel({
                 <ColHeader label="γ = Cp/Cv"
                   help="Heat-capacity ratio. ~1.40 for diatomic (N2, O2, air), ~1.30 for poliatomic (CH4, CO2). Determines the adiabatic exponent in isentropic compressions / expansions." />
                 <ColHeader label="Z = Pv/RT"
-                  help="Compressibility factor (from the real EoS, vapour root). Z = 1 for an ideal gas. Z < 1 when attractive forces dominate (sub-critical, moderate P); Z > 1 when repulsive forces dominate (very high P, or T ≫ Tc)." />
+                  help="Compressibility factor (from the real EoS, vapor root). Z = 1 for an ideal gas. Z < 1 when attractive forces dominate (sub-critical, moderate P); Z > 1 when repulsive forces dominate (very high P, or T ≫ Tc)." />
                 <ColHeader label="S_real (J/mol·K)"
                   help="Real-fluid entropy = S_ig + S_residual (the EoS departure). Differs from S_ig only when Z ≠ 1." />
               </Table.Tr>
@@ -1115,7 +1115,7 @@ function EstimatePanel({
               <Text size="xs" c="dimmed" mt={6} maw={640}>
                 Joback group contribution + Lee-Kesler ω. Estimation has error — Joback is
                 weak on Tb of strongly H-bonding species and gives no Antoine/Psat or Vliq;
-                fill those (a vapour-pressure fit + Rackett) before a flowsheet flashes or
+                fill those (a vapor-pressure fit + Rackett) before a flowsheet flashes or
                 pumps this component. The per-group build-up is in the <b>Log</b> tab below.
               </Text>
 

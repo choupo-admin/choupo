@@ -10,7 +10,7 @@
   valve03_propane_letdown_evaporator -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Propane on Peng-Robinson, 13.8 -> 3.45 bar through a valve, then boiled to saturated vapour: one saturation temperature in both units";
 

@@ -98,7 +98,7 @@ export function PollBlocksFigure(): JSX.Element {
         </g>
       ))}
       <rect x={cx - 6} y={cy - 6} width={12} height={12} fill={WARN} stroke={TEXT} />
-      <T x={cx + 12} y={cy + 18}>centre</T>
+      <T x={cx + 12} y={cy + 18}>center</T>
       <T x={10} y={250}>numbers = list order; filled = the first to improve</T>
 
       <T x={310} y={16} bold>Blocks of 2 on 2 processes</T>
@@ -135,13 +135,13 @@ export function PollBlocksFigure(): JSX.Element {
 export function SearchFigure(): JSX.Element {
   const gx = (i: number): number => 20 + 22 * i;
   return (
-    <Svg w={600} h={270} label="the search step: a speculative point beyond the last success, and the minimiser of a quadratic model fitted to simulated points">
+    <Svg w={600} h={270} label="the search step: a speculative point beyond the last success, and the minimizer of a quadratic model fitted to simulated points">
       <T x={10} y={16} bold>Speculative: the same step again</T>
       {Array.from({ length: 11 }, (_, i) => Array.from({ length: 8 }, (_, j) => (
         <circle key={`${i}-${j}`} cx={gx(i)} cy={40 + 24 * j} r={1.3} fill={INK} opacity={0.5} />
       )))}
       <circle cx={gx(1)} cy={196} r={6} fill={BODY} stroke={TEXT} />
-      <T x={gx(1)} y={216} anchor="middle">old centre</T>
+      <T x={gx(1)} y={216} anchor="middle">old center</T>
       <circle cx={gx(4)} cy={148} r={6} fill={ACCENT} stroke={TEXT} />
       <T x={gx(4) + 4} y={170}>last success</T>
       <polygon points={`${gx(7)},${100 - 8} ${gx(7) + 8},100 ${gx(7)},${100 + 8} ${gx(7) - 8},100`} fill={WARN} stroke={TEXT} />
@@ -158,9 +158,10 @@ export function SearchFigure(): JSX.Element {
         <circle key={i} cx={x} cy={y} r={3.5} fill={TEXT} />
       ))}
       <circle cx={470} cy={150} r={6} fill={BODY} stroke={TEXT} strokeWidth={2} />
-      <T x={478} y={166}>best point</T>
+      <T x={466} y={168} anchor="middle" size={10}>best point</T>
       <rect x={485 - 6} y={127 - 6} width={12} height={12} fill={WARN} stroke={TEXT} />
-      <T x={496} y={124}>bottom of the bowl</T>
+      <T x={548} y={54} anchor="middle" size={10}>bottom of the bowl</T>
+      <line x1={545} y1={60} x2={489} y2={120} stroke={TEXT} strokeWidth={0.8} />
       {([[496, 150], [444, 150], [470, 176], [470, 124]] as const).map(([x, y], i) => (
         <path key={i} d={`M${x - 4},${y - 4}L${x + 4},${y + 4}M${x - 4},${y + 4}L${x + 4},${y - 4}`} stroke={INK} strokeWidth={1.4} />
       ))}
@@ -181,15 +182,17 @@ export function RelaxationFigure(): JSX.Element {
   const path = Array.from({ length: 36 }, (_, i) => 11.7 + (i * (14.3 - 11.7)) / 35).map((n, i) => `${i === 0 ? "M" : "L"}${sx(n).toFixed(1)},${sy(lag(n)).toFixed(1)}`).join(" ");
   const nStar = activeStages(14, [0.5, 0.5]);
   return (
-    <Svg w={600} h={270} label="the reboiler duty against the number of active stages: three integer columns, a continuous curve between them, the relaxed count 13.5 and its rounding to 13 and 14">
+    <Svg w={600} h={292} label="the reboiler duty against the number of active stages: three integer columns, a continuous curve between them, the relaxed count 13.5 and its rounding to 13 and 14">
       <line x1={X0} y1={Y0} x2={X1} y2={Y0} stroke={INK} />
       <line x1={X0} y1={Y0} x2={X0} y2={Y1} stroke={INK} />
       {[12, 13, 14, 15].map((n) => (<g key={n}><line x1={sx(n)} y1={Y0} x2={sx(n)} y2={Y0 + 4} stroke={INK} /><T x={sx(n)} y={Y0 + 16} anchor="middle" size={10}>{n}</T></g>))}
-      <T x={(X0 + X1) / 2} y={Y0 + 34} anchor="middle">active stages N</T>
+      <T x={(X0 + X1) / 2} y={Y0 + 31} anchor="middle">active stages N</T>
       <text x={14} y={(Y0 + Y1) / 2} fontSize={11} textAnchor="middle" fill={TEXT} transform={`rotate(-90 14 ${(Y0 + Y1) / 2})`}>reboiler duty, kW</text>
       <rect x={sx(14.5)} y={Y1} width={X1 - sx(14.5)} height={Y0 - Y1} fill={INK} opacity={0.15} />
       <T x={sx(14.5) + 6} y={Y1 + 14} size={10}>15: inadmissible</T>
-      <T x={sx(14.5) + 6} y={Y1 + 27} size={10}>(no reflux candidate above stage 1)</T>
+      <T x={sx(14.5) + 6} y={Y1 + 27} size={10}>(no reflux</T>
+      <T x={sx(14.5) + 6} y={Y1 + 39} size={10}>candidate</T>
+      <T x={sx(14.5) + 6} y={Y1 + 51} size={10}>above stage 1)</T>
       <path d={path} fill="none" stroke={TEXT} strokeWidth={1.6} strokeDasharray="6 4" />
       {P.map(([n, c]) => (<g key={n}><circle cx={sx(n)} cy={sy(c)} r={5.5} fill={ACCENT} stroke={TEXT} /><T x={sx(n) + 8} y={sy(c) - 6} size={10}>{c.toFixed(0)} kW</T></g>))}
       <line x1={sx(nStar)} y1={Y0} x2={sx(nStar)} y2={sy(lag(nStar))} stroke={TEXT} strokeDasharray="2 3" />
@@ -197,8 +200,10 @@ export function RelaxationFigure(): JSX.Element {
       <T x={sx(nStar) + 10} y={sy(lag(nStar)) - 8}>relaxed N = {nStar.toFixed(1)}: a column that does not exist</T>
       <line x1={sx(nStar)} y1={Y0 - 22} x2={sx(13) + 4} y2={Y0 - 22} stroke={TEXT} markerEnd="url(#orf-arrow)" />
       <line x1={sx(nStar)} y1={Y0 - 22} x2={sx(14) - 4} y2={Y0 - 22} stroke={TEXT} markerEnd="url(#orf-arrow)" />
-      <T x={sx(nStar)} y={Y0 - 28} anchor="middle" size={10}>round, then solve each ordinary column</T>
-      <T x={X0} y={256} size={10}>dots: optim15's three integer columns (Theory Guide); the dashed curve and the relaxed point are a sketch</T>
+      <T x={sx(13) - 10} y={Y0 - 26} anchor="end" size={10}>round, then solve</T>
+      <T x={sx(13) - 10} y={Y0 - 14} anchor="end" size={10}>each ordinary column</T>
+      <T x={X0} y={271} size={10}>dots: the enumeration of the same problem with the feed on stage 8 (Theory Guide);</T>
+      <T x={X0} y={284} size={10}>the dashed curve and the relaxed point are a sketch</T>
     </Svg>
   );
 }
@@ -314,10 +319,10 @@ export function SearchCard(): JSX.Element {
             </Table>
           </Box>
           <Text size="sm" mt={4}>
-            Read honestly: the quadratic search used fewer simulations at every seed (87 to 107 against 126 to 173), and the price is where it stops.  At seed 3 it ends 0.18 % above
+            Read honestly: the quadratic search used fewer simulations at every seed (88 to 108 against 127 to 174), and the price is where it stops.  At seed 3 it ends 0.18 % above
             optim06's enumerated optimum, the worst answer of the twelve.  The poll-size tolerance, not the model, decides where a run stops, so a shorter run is a coarser one.
             On the two analytic problems of the engine's self-check the same search needed more simulations than none (728 against 580, 239 against 145).  Four seeds of one problem are not a rule.
-            The one-variable model of the worked example has curvature {q.h.toFixed(1)}, positive, so its minimiser is a minimum.
+            The one-variable model of the worked example has curvature {q.h.toFixed(1)}, positive, so its minimizer is a minimum.
           </Text>
         </Box>
         <Cites ids={["optim12", "searchWord", "searchLine", "searchSummary"]} />
@@ -378,7 +383,7 @@ export function RelaxationCard(): JSX.Element {
         </Box>
         <Box data-orf-engine-run="optim13">
           <Text size="sm" fw={700}>optim13: the feed tray of Biegler, Grossmann and Westerberg, Table 17.4</Text>
-          <OriginMark of="engine" run={run(OPTIM13_CASE, b.busy)} note="optim13_column_relaxation_biegler, run in the page; a comparison with the book, whose pressures and vapour pressures differ from the case's" />
+          <OriginMark of="engine" run={run(OPTIM13_CASE, b.busy)} note="optim13_column_relaxation_biegler, run in the page; a comparison with the book, whose pressures and vapor pressures differ from the case's" />
           {b.err && <Text size="xs" c="red">{b.err}</Text>}
           {b.busy && Lb.neighbours.length === 0 && <Text size="xs" c="dimmed">the engine is running</Text>}
           {Lb.neighbours.length > 0 && <NeighbourTable L={Lb} />}
@@ -401,7 +406,7 @@ export function Mt1Card(): JSX.Element {
   return (
     <Box data-orf-card="mt1" p="xs" style={CARD}>
       <Stack gap={6}>
-        <OriginMark of={["engine", "reference"]} note="the Choupo columns are golden rows and recorded runs of optim14_column_relaxation_mt1 with hessian rowSecant, as in the Theory Guide, sec:column-relaxation-witnesses; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: over ten minutes natively" />
+        <OriginMark of={["engine", "reference"]} note="the Choupo columns are stored results and recorded runs of optim14_column_relaxation_mt1 with hessian rowSecant, as in the Theory Guide, 'The witnesses as tutorials'; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: over ten minutes natively" />
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-orf-mt1="">
             <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>paper</Table.Th><Table.Th>Choupo</Table.Th><Table.Th>paper's design in the case's model</Table.Th></Table.Tr></Table.Thead>
@@ -416,7 +421,7 @@ export function Mt1Card(): JSX.Element {
           <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{MT1_LOG.tightLine}</Text>
           <Text size="sm" mt={4}>
             The relaxed answer: objective {MT1_LOG.relaxed.objective.toFixed(3)}, {MT1_LOG.relaxed.nActive} active stages, largest fractional share {MT1_LOG.relaxed.fractional} (the run marks it FRACTIONAL), {MT1_LOG.relaxed.solves} column solves.
-            The neighbourhood ran {MT1_LOG.best.neighbourhoodSolves} more; its best column has {MT1_LOG.best.stages} stages and objective {MT1_LOG.best.objective.toFixed(3)}, so it lies above the relaxed value by {MT1_LOG.best.gap.toFixed(3)} and the replay equals its table row.
+            The neighborhood ran {MT1_LOG.best.neighbourhoodSolves} more; its best column has {MT1_LOG.best.stages} stages and objective {MT1_LOG.best.objective.toFixed(3)}, so it lies above the relaxed value by {MT1_LOG.best.gap.toFixed(3)} and the replay equals its table row.
           </Text>
         </Box>
         <Text size="sm">

@@ -161,7 +161,7 @@ describe("the text", () => {
       expect(l.body.length).toBeGreaterThan(40);
     }
     expect(prose(BJERRUM_LIMITS.find((l) => l.id === "not-validated")!.body)).toMatch(/not agreement with an experiment/);
-    expect(LESSON).toContain("knob is not built");
+    expect(LESSON).toContain("outside the chapter's controls");
     expect(TOOL).not.toMatch(/[Bb]ackground/);
   });
 

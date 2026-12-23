@@ -202,7 +202,7 @@ function readNotebook(s: LabSetup): Notebook {
 
 export function FluidisationLabTab(): JSX.Element {
   const parsed = useMemo(() => parseLab(typeof window === "undefined" ? "" : window.location.search), []);
-  useEffect(() => { document.title = "Fluidisation laboratory"; }, []);
+  useEffect(() => { document.title = "Fluidization laboratory"; }, []);
   if (!parsed.setup) {
     return (
       <Box style={{ padding: 24, maxWidth: 640 }}>
@@ -210,7 +210,7 @@ export function FluidisationLabTab(): JSX.Element {
           <Text fw={700} size="lg">This laboratory link does not read</Text>
           <Text size="sm">{parsed.refused}.</Text>
           <Text size="sm" c="dimmed">
-            The laboratory opens from the fluidised-beds chapter (Methods, the button
+            The laboratory opens from the fluidized-beds chapter (Methods, the button
             &quot;Open the laboratory&quot;), or use the bare link <code>?fluidlab=1</code> for the
             three default columns.
           </Text>
@@ -342,10 +342,10 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
     <Box style={{ height: "var(--choupo-vh)", overflowY: "auto", overflowX: "hidden" }} px="md" py="sm">
       <Stack gap="md" style={{ maxWidth: 1100, margin: "0 auto", minWidth: 0 }}>
         <Box>
-          <Title order={3}>Fluidisation laboratory</Title>
+          <Title order={3}>Fluidization laboratory</Title>
           <Text size="sm" c="dimmed" mt={4}>
             Each column shows the bed at the gas velocity set below, with its instruments.  Readings
-            are recorded in the notebook, and the velocity at which each bed fluidises and the one at
+            are recorded in the notebook, and the velocity at which each bed fluidizes and the one at
             which it is carried away are read off the recorded points and compared with the computed
             values.
           </Text>
@@ -355,10 +355,10 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
           <Text size="sm">
             No particle is simulated: the dots are a drawing.  The bed height, the voids (their
             size at each height, how fast they rise and how many there are), the pressure drop and
-            the regime are computed, by the arithmetic of the fluidised-beds chapter, in the browser;
-            the engine has no fluidised bed.  The number and the size of the dots, the way each
+            the regime are computed, by the arithmetic of the fluidized-beds chapter, in the browser;
+            the engine has no fluidized bed.  The number and the size of the dots, the way each
             one moves, where a void appears across the column and how fast a column empties are
-            not to scale and not computed.  The column itself is drawn to scale: the same metres
+            not to scale and not computed.  The column itself is drawn to scale: the same meters
             per pixel across and up.  Time runs at real speed.
           </Text>
         </Alert>
@@ -450,10 +450,10 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
 
 /** Listed on the screen and in the design record. */
 export const NOT_SHOWN: readonly string[] = [
-  "the hysteresis of a first fluidisation: the small overshoot of the pressure drop on the way up, and the lower curve on the way down after the bed has been fluidised once",
-  "channelling, and the plug a cohesive powder lifts as",
-  "slugging in a narrow column (a computed bubble wider than the column is drawn across it and flagged, never modelled)",
-  "a mixed bed: several kinds of particle in one column, their segregation and the mixture's own minimum fluidisation velocity",
+  "the hysteresis of a first fluidization: the small overshoot of the pressure drop on the way up, and the lower curve on the way down after the bed has been fluidized once",
+  "channeling, and the plug a cohesive powder lifts as",
+  "slugging in a narrow column (a computed bubble wider than the column is drawn across it and flagged, never modeled)",
+  "a mixed bed: several kinds of particle in one column, their segregation and the mixture's own minimum fluidization velocity",
   "the structure of the turbulent and transport regimes: the chapter computes no bed height or voids of its own there",
   "how fast particles are carried out: the chapter computes no elutriation rate",
   "the distributor's own pressure drop, the wall's friction and the jets above the orifices",
@@ -572,7 +572,7 @@ function NotebookPanel({ states, setup, nb, setNb }: {
                   The computed u_mf is <b>{fmtU(st.mf.u)}</b> (Ergun equal to the bed&apos;s weight);
                   Wen and Yu&apos;s correlation gives {fmtU(st.mf.wenYu.u)}.  The read value, {fmtU(mfR.guess)}, is{" "}
                   {mfR.diffPct >= 0 ? "+" : ""}{fmt(mfR.diffPct, 3)} % from the computed value.
-                  {st.group === "C" ? "  For this cohesive powder the chapter's text says the bed does not fluidise cleanly: this number is Ergun's balance, not what the powder would do." : ""}
+                  {st.group === "C" ? "  For this cohesive powder the chapter's text says the bed does not fluidize cleanly: this number is Ergun's balance, not what the powder would do." : ""}
                 </Text>
               )}
               <Group gap="xs" align="flex-end" mt={6} wrap="wrap">

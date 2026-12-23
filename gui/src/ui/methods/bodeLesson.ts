@@ -61,7 +61,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
       + "one cycle to the next, and stability makes the transient decay; an unstable system has "
       + "no steady sinusoidal response.  The output differs from the input in two quantities "
       + "only, its amplitude and its phase, and a sweep of the frequency gives two curves: the "
-      + "Bode diagram.  The engine realises the experiment directly: its `sinusoidal` signal "
+      + "Bode diagram.  The engine realizes the experiment directly: its `sinusoidal` signal "
       + "writes the drive onto a manipulated variable (src/control/signal/Signals.H:124), the "
       + "dynamic driver integrates the plant, and the `frequencyResponse {}` block fits the "
       + "outlet after a discard window (src/dynamicDriver/DynamicDriver.cpp:2110-2157).  One run "
@@ -102,7 +102,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
     ],
     note: "Around an operating point and over a small swing most process units behave linearly, "
       + "and a control loop holds a plant near one operating point with small swings; the "
-      + "diagram describes that linearised behaviour.",
+      + "diagram describes that linearized behavior.",
   },
   {
     n: 2,
@@ -158,7 +158,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
         eq: String.raw`N \frac{\mathrm{d}x}{\mathrm{d}t} = F x_\mathrm{in} - F x`},
       { step: "Division by F introduces the residence time.",
         eq: String.raw`\tau = \frac{N}{F} \qquad \tau \frac{\mathrm{d}x}{\mathrm{d}t} + x = x_\mathrm{in}`},
-      { step: "The sinusoid of section 1 is substituted and the sine and cosine parts are matched; "
+      { step: "The sinusoid of \"Frequency response of a linear system\" is substituted and the sine and cosine parts are matched; "
           + "in complex form (x_in = exp(iωt)) the result is one expression.",
         eq: String.raw`G(i\omega) = \frac{1}{1 + i\omega\tau}`},
       { step: "The magnitude and the angle of that complex number.",
@@ -179,7 +179,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
     ],
     note: "The response depends on \\(\\omega\\) and \\(\\tau\\) only through their product, so every "
       + "first-order lag has the same curve displaced along the frequency axis by its own "
-      + "\\(\\tau\\); the amplitude ratio cannot exceed 1.  The engine realises the relation in "
+      + "\\(\\tau\\); the amplitude ratio cannot exceed 1.  The engine realizes the relation in "
       + "discrete time: the drive is held across each step, which adds a phase bias stated in "
       + "Limits.",
   },
@@ -215,7 +215,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
       + "curve bodily and leaves the phase unchanged.  An integrator (a level in a tank with a "
       + "pumped outlet, a batch temperature under constant heating) has a magnitude falling at "
       + "-20 dB/decade at every frequency and a constant phase of -90 degrees.  A dead time "
-      + "(a pipe run, a conveyor, an analyser cycle) has a magnitude of exactly one at every "
+      + "(a pipe run, a conveyor, an analyzer cycle) has a magnitude of exactly one at every "
       + "frequency, so that the magnitude curve does not show it, and a phase that falls "
       + "without bound.  The gain of the process is identified by the engine from a step "
       + "response and published with the dead time and the lag (src/propertyOps/ReactionCurve.H:221).  "
@@ -237,7 +237,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
     ],
     note: "The phase of a dead time, \\(-\\omega\\theta\\), is linear in \\(\\omega\\) and passes "
       + "-180 and -360 degrees without limit.  A loop containing a dead time is therefore "
-      + "destabilised by a sufficiently large gain, whatever the derivative action.",
+      + "destabilized by a sufficiently large gain, whatever the derivative action.",
   },
   {
     n: 6,
@@ -332,7 +332,7 @@ L(i\omega) &= G_c(i\omega)\, G_p(i\omega)\\[4pt]
   {
     n: 8,
     title: "Validity of the margin criterion",
-    body: "The reading of section 7 is the Bode form of the Nyquist stability criterion, with "
+    body: "The reading of the two crossover frequencies is the Bode form of the Nyquist stability criterion, with "
       + "conditions: the open loop is itself stable and its phase crosses -180 degrees once, "
       + "falling.  A resonance, an unstable open loop (an exothermic reactor held at the middle "
       + "steady state) or a magnitude curve that crosses 0 dB three times can make the simple "
@@ -342,7 +342,7 @@ L(i\omega) &= G_c(i\omega)\, G_p(i\omega)\\[4pt]
       + "condition; the construction then reports whether the phase already lies below -180 "
       + "degrees at the lowest frequency drawn, in which case no margin is read.",
     where: [
-      { sym: "\\mathrm{margin}", means: "a distance from a boundary, not a statement of acceptable behaviour: a loop of 45 degrees of phase margin can still ring beyond its specification" },
+      { sym: "\\mathrm{margin}", means: "a distance from a boundary, not a statement of acceptable behavior: a loop of 45 degrees of phase margin can still ring beyond its specification" },
     ],
   },
 ];
@@ -351,12 +351,12 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-frequency-domain",
     title: "Frequency-domain computation in the engine",
-    body: "Search across src/ on 2026-09-12: the engine's frequency-domain content is a time "
+    body: "The engine's frequency-domain content is a time "
       + "integrator and the `frequencyResponse {}` experiment, which measures one point of a "
       + "Bode diagram per run (src/dynamicDriver/DynamicDriver.cpp:2110-2157).  The measured "
       + "points of this chapter are that experiment, swept.  Transfer functions, Nyquist "
-      + "plots, the gain margin and the phase margin are evaluated only by this chapter's "
-      + "TypeScript: the constructed curve, the elements and both margins are classical "
+      + "plots, the gain margin and the phase margin are evaluated only by this "
+      + "chapter: the constructed curve, the elements and both margins are classical "
       + "arithmetic and are not an engine answer.",
   },
   {
@@ -364,13 +364,13 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
     title: "Engine check of the first-order lag",
     body: "The measured points are laid on the constructed first-order curve, so that this "
       + "element is compared with the engine at every run.  The integrator, the dead time and "
-      + "the PID have no engine answer in this tree to be compared with: no unit operation "
+      + "the PID have no engine answer to be compared with: no unit operation "
       + "models a transport delay, and the frequency response of the controller is not "
       + "computed.  Their curves are the textbook closed forms.",
   },
   {
     id: "linear-only",
-    title: "Linearisation",
+    title: "Linearization",
     body: "The witness tank is linear in the tracer, which is why the fit residual of the "
       + "engine is small; the case is arranged so that the comparison is meaningful.  A real "
       + "loop is linear near an operating point and over a small swing.  Saturation, the "
@@ -390,7 +390,7 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "no-closed-loop-run",
-    title: "Closed-loop behaviour",
+    title: "Closed-loop behavior",
     body: "The margins are read from the construction; the loop is neither closed nor "
       + "integrated here, so that the margins are not confirmed by a closed-loop run.  Choupo "
       + "runs closed loops (`choupoCtrl` and the PID; tutorials/ctrl/), and the numbers K, "
@@ -403,9 +403,8 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
     id: "theory-guide-gap",
     title: "Theory Guide coverage",
     body: "The Theory Guide destination of this chapter is the PID chapter (ch:pid), which "
-      + "derives the controller whose three terms are drawn here; docs/theoryGuide.tex "
-      + "contains no section on frequency response.  The derivations above are this "
-      + "chapter's own.",
+      + "derives the controller whose three terms are drawn here.  It does not treat the "
+      + "frequency response, whose derivations are this chapter's own.",
   },
 ];
 
@@ -421,7 +420,7 @@ export const BODE_QUIZ: readonly QuizQuestion[] = [
       "A constant",
     ],
     correct: 2,
-    feedback: "Linearity keeps frequency and shape, time invariance keeps the answer the same each cycle, and stability lets the transient decay; only the swing and the lag change (section 1).",
+    feedback: "Linearity keeps frequency and shape, time invariance keeps the answer the same each cycle, and stability lets the transient decay; only the swing and the lag change (frequency response of a linear system).",
     origins: ["page"],
   },
   {
@@ -434,7 +433,7 @@ export const BODE_QUIZ: readonly QuizQuestion[] = [
       "Only for the smoothness of the curves",
     ],
     correct: 0,
-    feedback: "Amplitude ratios multiply and phases add; the logarithm turns the multiplication into addition, and a loop spans decades of frequency that a linear axis cannot hold (section 2).",
+    feedback: "Amplitude ratios multiply and phases add; the logarithm turns the multiplication into addition, and a loop spans decades of frequency that a linear axis cannot hold (logarithmic axes and the decibel).",
     origins: ["page"],
   },
   {
@@ -447,7 +446,7 @@ export const BODE_QUIZ: readonly QuizQuestion[] = [
       "The loop is unstable",
     ],
     correct: 1,
-    feedback: "The two asymptotes meet at the corner, and the true curve lies 3 dB below their intersection, with half of the total phase lag, -45 degrees (section 4).",
+    feedback: "The two asymptotes meet at the corner, and the true curve lies 3 dB below their intersection, with half of the total phase lag, -45 degrees (corner frequency and asymptotes).",
     origins: ["page"],
   },
   {
@@ -460,7 +459,7 @@ export const BODE_QUIZ: readonly QuizQuestion[] = [
       "Neither term affects the phase",
     ],
     correct: 0,
-    feedback: "Integral action removes offset at low frequency and contributes up to -90 degrees of phase; derivative action grows at high frequency, adding up to +90 degrees and amplifying measurement noise (section 6).",
+    feedback: "Integral action removes offset at low frequency and contributes up to -90 degrees of phase; derivative action grows at high frequency, adding up to +90 degrees and amplifying measurement noise (the PID controller as a block).",
     origins: ["page"],
   },
   {
@@ -473,7 +472,7 @@ export const BODE_QUIZ: readonly QuizQuestion[] = [
       "When the controller has no integral term",
     ],
     correct: 1,
-    feedback: "The Bode reading is a special case of Nyquist's criterion.  A resonance, an unstable open loop or a magnitude curve crossing 0 dB three times can make it report a stable loop that is not (section 8; the margins are defined in section 7).",
+    feedback: "The Bode reading is a special case of Nyquist's criterion.  A resonance, an unstable open loop or a magnitude curve crossing 0 dB three times can make it report a stable loop that is not (validity of the margin criterion).",
     origins: ["page"],
   },
 ];

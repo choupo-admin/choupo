@@ -103,6 +103,12 @@ q(5) = 0.1952670621 q(10) = 0.3139520079 q(30) = 0.4727835287 q(60) = 0.49662111
 The pedagogical point the closed vessel adds over the fixed-q$\ast$ packet formula: k\_eff > k -- gas depletion ACCELERATES the approach to equilibrium (the packet's q$\ast$ = const law is the V\_gas $\to$ infinity limit of this same solution). The trajectory rows at t = 5/10/30/60 s must match the table above to 1e-8 mol/kg (RK4 dt = 0.01 s); the golden pins the t = 60 s state.
 
 \end{tutnarrative}
+\tutreadme{A closed vessel at 298.15 K has 10 L of gas space holding 1 mol of CO2, and 1 kg of clean sorbent. The sorbent follows Henry's law, q = K p with K = 0.4 mol/(kg bar), and takes the gas up at a rate k (q$\ast$ - q), with k = 0.05 1/s. How much CO2 is adsorbed after 60 s, and how fast is the approach to equilibrium? The sorbent is invented for teaching.}
+\tutreadme{After 60 s the sorbent holds 0.4966 mol/kg, half of the gas, and the pressure has fallen from 2.479 bar to 1.248 bar.}
+\tutreadme{$\ast$ The gas and the solid share one balance. In trajectory.csv the gas loses exactly what the solid gains; the total stays at 1 mol. $\ast$ The driving force shrinks from both sides. While q rises, the falling pressure lowers q$\ast$. The vessel therefore settles about twice as fast as the rate constant alone suggests (0.0996 1/s in the log, against k = 0.05 1/s). $\ast$ One mole of gas in, half a mole left. Equilibrium stops the uptake, not the kinetics: after 60 s, six time constants, almost nothing moves.}
+\tutreadme{The system is linear, so it has a closed form. With $\alpha$ = K R T / V = 0.4$\times$10\textasciicircum{}-5 $\times$ 8.3145 $\times$ 298.15 / 0.010 = 0.9916 1/kg and m = 1 kg:}
+\tutreadme{q\_inf = $\alpha$ n0 / (1 + $\alpha$ m) = 0.9916 / 1.9916 = 0.4979 mol/kg k\_eff = k (1 + $\alpha$ m) = 0.05 $\times$ 1.9916 = 0.09958 1/s q(60) = q\_inf (1 - e\textasciicircum{}(-k\_eff t)) = 0.4979 (1 - e\textasciicircum{}-5.975) = 0.4966 mol/kg}
+\tutreadme{With m\_ads changed to 2.0 kg, the loading falls to 0.332 mol/kg, yet the total uptake rises to 0.665 mol: more sorbent takes more gas and is less loaded. With the rate constant doubled to 0.10 1/s, the loading after 60 s barely moves (0.498 mol/kg), because equilibrium was already close.}
 \begin{tutgolden}
 \goldrow{kpi}{adsorber}{P\_final}{124785.4636}
 \goldrow{kpi}{adsorber}{Q\_ads\_isosteric\_kJ}{-9.93242221329}
@@ -178,6 +184,12 @@ Numerics: conservative FV, nCells = 100 DECLARED, Danckwerts inlet as the impose
 Log: run header prints the hypotheses, the derived rho\_p, Pe = 250, the Gershgorin step bound term by term, the scheme's numerical dispersion and the stiffness verdict; the initial profile lands in 0/bed.profile (the later <t>/bed.profile files are erased by the instant writer -- a defect recorded in docs/design/fixed-bed-numerics-c375.md); trajectory.csv carries c\_out, y\_out, qbar and the per-species ledger closure.
 
 \end{tutnarrative}
+\tutreadme{A clean bed of zeolite 13X, 0.5 m long and 0.01 m$^2$ in section, is fed 15 \% CO2 in helium at 298 K, 1 bar and a superficial velocity of 0.05 m/s. The bed is isothermal, helium does not adsorb and CO2 follows a Langmuir isotherm. How long does the bed keep the outlet gas clean?}
+\tutreadme{The outlet reaches 5 \% of the feed concentration at 2934 s, against a stoichiometric time of 3041 s.}
+\tutreadme{$\ast$ The front moves 304 times slower than the gas fed. The retention factor is 304.1: nearly all the CO2 in the bed sits on the solid. The log prints it before the integration starts. $\ast$ The front is not a step. The outlet goes from 5 \% to 95 \% of the feed between 2934 s and 3166 s (column bed.c\_out\_CO2 of trajectory.csv). Axial dispersion and the uptake rate spread it; the curved isotherm sharpens it. $\ast$ The price of a constant velocity. The gas should slow down where 15 \% of it disappears. Holding u constant implies 9.19 mol of helium that nobody fed, booked as the inlet stream carrierMakeUp.}
+\tutreadme{The stoichiometric time is a balance: what the feed brings fills the bed.}
+\tutreadme{c\_in = 0.15 $\times$ 10\textasciicircum{}5 / (8.3145 $\times$ 298) = 6.054 mol/m3 q$\ast$ = 5 $\times$ 9 $\times$ 0.15 / (1 + 9 $\times$ 0.15) = 2.872 mol/kg R = $\varepsilon$ + rho\_b q$\ast$/c\_in = 0.4 + 640 $\times$ 2.872 / 6.054 = 304.0 t\_st = (L/u) R = 10 s $\times$ 304.0 = 3040 s}
+\tutreadme{With u changed to 0.1 m/s the stoichiometric time halves (1520 s) and the 5 \% point comes at 1445 s, a larger fraction of the bed being unused. With the rate constant changed to 0.01 1/s the stoichiometric time stays where it was, but the front spreads from 2684 s to 3493 s: slow uptake wastes bed, not capacity.}
 \begin{tutgolden}
 \goldrow{kpi}{bed}{E\_adsorption\_seg0\_kJ}{-413.617021276}
 \goldrow{kpi}{bed}{E\_adsorption\_total\_kJ}{-413.617021276}
@@ -545,6 +557,12 @@ The A6 QUESTION this case makes visible (and does not yet verdict): does the bed
 TIME INTEGRATION: `solver \{ method rodas4; \}` selects the order-4 stiff integrator (Hairer \& Wanner's RODAS4) instead of the default 2(3) Rosenbrock pair. Same rtol, same Jacobian, same golden: 2.4x fewer steps and about half the wall clock on this case (it is the witness for that option; the other adsorber cases keep the default).
 
 \end{tutnarrative}
+\tutreadme{An adiabatic bed of zeolite 13X (0.5 m, 0.01 m$^2$) removes CO2 from helium. Each cycle lasts 7200 s: 3600 s of cold feed (15 \% CO2, 298.15 K), then 3600 s of hot, clean purge gas (400 K). After three cycles, does the bed return to the same state at the end of each cycle?}
+\tutreadme{Not yet: at the end of the third cycle 0.1746 mol/kg of CO2 is left on the solid, and the state still differs from that of the previous cycle by 2.07 \%, against a declared tolerance of 0.1 \%.}
+\tutreadme{$\ast$ The heat of adsorption cuts the bed short. In the first load the outlet passes 5 \% of the feed at 771 s. An isothermal bed would hold until about 3042 s. A warm solid holds less. $\ast$ The purge does not finish. Column bed.qbar\_CO2 of trajectory.csv reads 0.309, 0.240 and 0.175 mol/kg at 7200, 14400 and 21600 s. $\ast$ The swing is what the bed is paid for. In the third cycle the load brings the mean loading to 0.842 mol/kg and the purge takes it down to 0.175: more leaves than entered, so the cycle is still drifting.}
+\tutreadme{The isothermal, stoichiometric time that the real bed misses by so much:}
+\tutreadme{c\_in = 0.15 $\times$ 10\textasciicircum{}5 / (8.3145 $\times$ 298.15) = 6.051 mol/m3 q$\ast$ = 5 $\times$ 9 $\times$ 0.15 / (1 + 9 $\times$ 0.15) = 2.872 mol/kg t\_st = (L/u)($\varepsilon$ + rho\_b q$\ast$/c\_in) = 10 (0.4 + 640 $\times$ 2.872/6.051) = 3042 s}
+\tutreadme{With repeat changed to 6 (and endTime to 43200 s) the loading at the end of the cycles settles at 0.167 mol/kg from the fourth cycle on, and the log reports the cyclic steady state as converged. With the purge at 450 K instead of 400 K the bed is left cleaner, 0.093 mol/kg after three cycles.}
 \begin{tutgolden}
 \goldrow{kpi}{bed}{P\_final}{100029.977681}
 \goldrow{kpi}{bed}{P\_first\_cell\_Pa}{100063.941541}
@@ -1687,6 +1705,12 @@ the campaign energy balance is UNAVAILABLE, and says why in one sentence: the dr
 Method hypotheses, each announced at run time: Lewis = 1 in the adiabatic-saturation equation; the humid heat evaluated at the air's own temperature; the surface held at T\_wb while X > X\_c; the LINEAR falling-rate curve (n = 1; a modelling CHOICE, not physics, and its declared source says so); the solid's own temperature NOT integrated.
 
 \end{tutnarrative}
+\tutreadme{A tray holds 2.0 kg of dry sucrose wetted to 0.30 kg of water per kg of dry solid. Air at 60 $^\circ$C with 0.010 kg of water per kg of dry gas passes over its 0.5 m$^2$ surface. How long does the drying take, and how dry can the sugar get?}
+\tutreadme{The constant-rate period ends at 1028 s; after 3000 s the solid is at 0.0196 kg/kg, close to the 0.0159 kg/kg below which this air cannot take it.}
+\tutreadme{$\ast$ A flat rate, then a falling one. In trajectory.csv the column dryer.R\_kg\_m2\_s stays at 7.006$\times$10\textasciicircum{}-4 kg/(m$^2$ s) while the surface is wet, and falls once the moisture passes the critical value, 0.12 kg/kg. $\ast$ The wet surface is cold. In 60 $^\circ$C air it sits at the wet-bulb temperature, 300.5 K (27 $^\circ$C), because evaporation takes the heat the air brings. $\ast$ The end point belongs to the air. The equilibrium moisture comes from the sorption isotherm at the air's water activity (0.078), not from the time. $\ast$ The heat comes from outside. The air supplies 0.865 kW in the first period.}
+\tutreadme{water removed = 2.0 kg $\times$ (0.30 - 0.12) = 0.360 kg rate = 0.5 m2 $\times$ 7.006$\times$10\textasciicircum{}-4 kg/(m2 s) = 3.503$\times$10\textasciicircum{}-4 kg/s time = 0.360 / 3.503$\times$10\textasciicircum{}-4 = 1028 s}
+\tutreadme{With the air humidity Y changed to 0.020 the driving force falls: the first period lasts 1182 s and the equilibrium moisture rises to 0.0268 kg/kg. With the air at 353.15 K (80 $^\circ$C) the first period takes 689 s, and the wet bulb only rises to 304.7 K.}
+\tutreadme{First case of batch drying; dryer02\_characteristic\_curves follows with four shapes of the falling period. Read by the EduTools chapters "Drying curve" and "Dryer diagnosis". The film coefficient, the critical moisture and the linear falling rate are teaching values, and no measured drying curve is compared.}
 \begin{tutgolden}
 \goldrow{kpi}{campaign}{element\_C\_closure\_rel}{0}
 \goldrow{kpi}{campaign}{element\_H\_closure\_rel}{0}
@@ -1879,6 +1903,12 @@ NOT MODELLED, and it matters to how far this run can be trusted: no salt diffuse
 THE OPERATOR PANEL. `system/panelDict` declares what a person at the rectifier would read: six elements (the diluate conductivity, the actual demineralisation against Faraday's straight line, the stack voltage, the over-limiting lamp, the current density against the stack rating, the rig temperature), each with the reason it is there, two limits taken from the stack record and one from the unit's own film model, three alarms and two messages. The engine reads the file AFTER the time loop and reports FACTS about it -- in the log (`[panel]` lines) and in the result's `panel` block, pinned by the golden's `panel` rows: the lamp's limit is crossed at 9 of 41 written instants from t = 1600 s on the write grid (the unit's own step-resolved crossing is 1593 s); the current density and the temperature never move at constant current. It reports NO GRADE: whether this panel tells a person what the rig is doing is the exercise. It cannot change a number of the run above, which is held by the unchanged golden rows.
 
 \end{tutnarrative}
+\tutreadme{Five litres of 0.1 mol/kg NaCl are desalted by a stack of seven cell pairs, into five litres of 0.5 mol/kg NaCl. Both tanks recirculate and the current is held at 3.5 A for 2000 s. How much salt leaves the dilute tank, and does the current keep doing useful work to the end?}
+\tutreadme{86.2 \% of the salt is removed. Faraday's law at a constant efficiency promises 91.4 \%: the run falls behind after 1591 s.}
+\tutreadme{$\ast$ The limit comes down to the current. The current density stays at 175 A/m$^2$. The limiting value falls from 641 A/m$^2$ to 88.2 A/m$^2$ as the dilute tank empties (columns rig.i\_A\_per\_m2 and rig.i\_lim\_A\_per\_m2 of trajectory.csv). $\ast$ After the crossing, the straight line bends. At the membrane face no salt is left to carry the extra current, so the current efficiency falls from 0.90 to 0.45 and the removal slows. $\ast$ The voltage tells the operator. At constant current it climbs from 3.6 V to 9.0 V because dilute water conducts badly.}
+\tutreadme{Faraday's law with an efficiency of 0.9 and seven pairs in series:}
+\tutreadme{n removed = 0.9 N I t / F = 0.9 $\times$ 7 $\times$ 3.5 $\times$ 2000 / 96485 = 0.457 mol fraction = 0.457 / 0.500 mol in the tank = 0.914}
+\tutreadme{The run prints 0.9141 as the ideal removal. The same line would empty the tank at 2188 s; the real tank never empties.}
 \begin{tutgolden}
 \goldrow{kpi}{campaign}{element\_Cl\_closure\_rel}{8.44232091619e-14}
 \goldrow{kpi}{campaign}{element\_H\_closure\_rel}{0}
@@ -2025,6 +2055,12 @@ Read them together. Where the two agree, the hand derivation was safe. Where the
 WHAT IS PINNED AND WHAT IS NOT. The golden pins the answer this model gives; NOTHING here is validated against a measured diafiltration. The NF270 permeabilities are the case-fitted pedagogical set the record declares (`provenance fittedToCase`, fitted against membrane02\_NF\_sugar), so the rejections are representative of a loose NF membrane and are not a claim about a particular element. Fouling is NOT modelled -- the flux in a real rig would decline with time and this one does not.
 
 \end{tutnarrative}
+\tutreadme{Ten litres of water hold NaCl and MgSO4, 0.02 kmol/m$^3$ of each. They sit behind 5 m$^2$ of nanofiltration membrane at 10 bar. Water is added as fast as it permeates, so the volume is constant. After 160 s, how much of each salt is left?}
+\tutreadme{50.1 \% of the NaCl and 99.2 \% of the MgSO4 are still in the vessel, after 5.44 diavolumes of wash water.}
+\tutreadme{$\ast$ The clock is the diavolume. One diavolume is one vessel volume of permeate. The wash depends on that number, not on seconds or square metres. $\ast$ The separation is a difference of rejections. The membrane holds back 87.1 \% of the NaCl and 99.85 \% of the MgSO4 at the start; repeated over five diavolumes, that gap becomes 50 \% against 99 \%. $\ast$ The rejection drifts. As NaCl leaves, the osmotic pressure falls and the flux rises from 233 to 256 L/(m$^2$ h) (column retentate.J\_w\_LMH of trajectory.csv), so the NaCl rejection climbs to 87.5 \%.}
+\tutreadme{At constant volume and constant rejection the solute balance integrates to c/c0 = exp(-(1 - R) N). With the initial values for NaCl:}
+\tutreadme{The run prints 0.4967 for this law and 0.5013 for the vessel. The gap is the drift of the rejection.}
+\tutreadme{With P\_feed changed to 20 bar the same 160 s pass 11.3 diavolumes and 23.8 \% of the NaCl remains. With k\_film changed to 3$\times$10\textasciicircum{}-5 m/s, salt piles up at the membrane: the initial NaCl rejection drops to 68 \%, so each diavolume washes out more.}
 \begin{tutgolden}
 \goldrow{kpi}{campaign}{element\_Cl\_closure\_rel}{0}
 \goldrow{kpi}{campaign}{element\_H\_closure\_rel}{4.9535921512e-16}
@@ -2949,6 +2985,12 @@ The thermal-safety estimate is T\_cf = T\_p + X\_ac $\ast$ dT\_ad (a batch's mas
 WHAT IS NOT MODELLED: the vessel has no vapour phase -- past the mixture's boiling point a real open vessel would boil and a closed one would pressurise. The MTSR is defined on exactly that hypothetical, which is why it is compared with the boiling point (MTT) rather than trusted beyond it. No decomposition is modelled either: T\_D24 is an assumption the EduTool's reader sets.
 
 \end{tutnarrative}
+\tutreadme{A batch reactor holds 5 mol of A, 5 mol of B and 15 mol of solvent at 330 K. The reaction A + B $\to$ P releases 60 kJ per mole of B, and a jacket removes that heat. After 600 s the jacket fails. How hot does the reactor get? The substances and all their data are invented for teaching.}
+\tutreadme{The mass climbs to 375.0 K, 45 K above the operating temperature, with no more heat leaving.}
+\tutreadme{$\ast$ What is left is what heats. At 600 s, 61 \% of B has not reacted. This accumulation is the fuel of the runaway (column reactor.n\_reactantB of trajectory.csv). $\ast$ The rise accelerates. The rate constant grows from 8.3$\times$10\textasciicircum{}-4 1/s at 330 K, so the temperature curve steepens before B runs out. $\ast$ The jacket had done less than half of the work. It took away 117.9 kJ of the 300 kJ.}
+\tutreadme{The heat capacity of the charge is 5 $\times$ 300 (A and B together) + 15 $\times$ 170 = 4050 J/K, and it stays constant.}
+\tutreadme{k(330 K) = 10\textasciicircum{}8 exp(-70000 / (8.3145 $\times$ 330)) = 8.32$\times$10\textasciicircum{}-4 1/s B left = 5 $\times$ exp(-8.32$\times$10\textasciicircum{}-4 $\times$ 600) = 3.035 mol rise = 3.035 $\times$ 60000 / 4050 = 45.0 K T = 330 + 45.0 = 375.0 K}
+\tutreadme{With the failure at time 0 nothing has reacted yet and the reactor reaches 404.1 K: for a batch, the start is the worst moment. With the failure at 1800 s it reaches only 346.6 K.}
 \begin{tutgolden}
 \goldrow{kpi}{campaign}{energy\_balance\_available}{0}
 \goldrow{kpi}{campaign}{energy\_records\_invalid}{0}
@@ -2995,6 +3037,12 @@ The shipped t\_f is 1 s after the last portion, where the accumulation is close 
 WHAT IS NOT MODELLED, besides what batch26 names: the reactor's volume is held at its declared value while the dosing adds liquid (a batchReactor does not grow its volume on a charge). The rate law is first order in B and zero order in A, so the extent rate k n\_B does not depend on V and this changes no number here; a rate law with a concentration term of another order would be wrong.
 
 \end{tutnarrative}
+\tutreadme{The reaction is that of batch26\_cooling\_failure, with the same amounts at the same 330 K. Here A and the solvent are in the reactor and B is added in 16 equal portions, one every 900 s. The jacket fails one second after the last portion. How hot does the reactor get?}
+\tutreadme{338.8 K, a rise of 9 K. The full batch climbs to 375 K after its failure at 600 s, and to 404 K if it fails at the start.}
+\tutreadme{$\ast$ The inventory is limited, not the heat. The total heat of reaction is the same 300 kJ. Dosing leaves only a small amount of B unreacted at any moment (column reactor.n\_reactantB of trajectory.csv, a saw-tooth). $\ast$ Dosing must be slower than reaction. Between two portions 53 \% of the B present reacts, so the saw-tooth settles below two portions. $\ast$ The feed must stop with the cooling. The recipe moves what is left in the dosing tank out of reach at the instant of the failure: an interlock.}
+\tutreadme{The B present just after the last portion is the sum of what survives from all the portions, each multiplied by r = exp(-8.32$\times$10\textasciicircum{}-4 $\times$ 900) = 0.473 per interval:}
+\tutreadme{B = (5/16) / (1 - 0.473) = 0.593 mol rise = 0.593 $\times$ 60000 / 4050 = 8.8 K T = 330 + 8.8 = 338.8 K}
+\tutreadme{With both failure events moved to 3601 s (after the fifth portion) the reactor reaches 339.7 K: the heat of nearly the same accumulation goes into a smaller mass. With the events at 1801 s and the tank emptied into the reactor (to reactor in place of to heldFeed), the interlock has failed and the temperature reaches 398.0 K, almost the batch again.}
 \begin{tutgolden}
 \goldrow{kpi}{campaign}{energy\_balance\_available}{0}
 \goldrow{kpi}{campaign}{energy\_records\_invalid}{0}
@@ -3563,6 +3611,12 @@ What to watch (trajectory.csv): still.xD\_benzene starts \textasciitilde{}0.949 
 Physics anchors (verified at authoring): x\_D(0) grows with nStages and R (N=1,R=1: 0.806; N=2,R=3: 0.909; N=3,R=3: 0.949) and the R $\to$ infinity limit (R=200: 0.9765) lands inside the Fenske band alpha\textasciicircum{}(N+1) for alpha = 2.35-2.6. With nStages 0 and refluxRatio 0 the model reproduces still01's Rayleigh trajectory to the last digit.
 
 \end{tutnarrative}
+\tutreadme{A pot holds 1 mol of an equal mixture of benzene and toluene at 1.013 bar. It boils 1.5$\times$10\textasciicircum{}-6 kmol/s into a column of three ideal stages with a total condenser, at a constant reflux ratio R = 3. What purity comes over, and how does it change in 600 s?}
+\tutreadme{The distillate starts at 94.9 \% benzene and ends at 90.6 \%. The receiver has collected 0.225 mol, at 93.1 \% benzene.}
+\tutreadme{$\ast$ The purity drifts at constant reflux. The pot loses its benzene, so the same column has poorer liquid to work on. Column still.xD\_benzene of trajectory.csv falls from the first instant. $\ast$ The receiver remembers. Its composition is the average of everything that came over, so it stays above the purity of the last drop. $\ast$ Reflux is paid in time and heat. Three quarters of the vapor returns to the column. The reboiler gives 28.8 kJ to deliver 0.225 mol, four times the vapor actually kept.}
+\tutreadme{The product rate follows from the boilup and the reflux, and the pot from the balance:}
+\tutreadme{D = V / (R + 1) = 1.5$\times$10\textasciicircum{}-6 / 4 = 3.75$\times$10\textasciicircum{}-7 kmol/s collected = 3.75$\times$10\textasciicircum{}-7 $\times$ 600 = 2.25$\times$10\textasciicircum{}-4 kmol benzene left = 0.5000 - 0.2095 (in the receiver) = 0.2905 mol}
+\tutreadme{The run prints 0.2905 mol of benzene in the pot and 0.2095 mol in the receiver.}
 \begin{tutgolden}
 \goldrow{kpi}{campaign}{element\_C\_closure\_rel}{0}
 \goldrow{kpi}{campaign}{element\_H\_closure\_rel}{0}

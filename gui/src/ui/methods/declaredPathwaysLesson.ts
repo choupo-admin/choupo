@@ -71,7 +71,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "\\(n = n_0 + \\nu^{\\top}\\xi\\); the engine imposes this as the conservation laws that the declared "
       + "set leaves intact, and drives each declared reaction to its own {@equilibrium-constant|equilibrium constant} through the "
       + "{@residual|residual} \\(\\ln Q_j - \\ln K_j\\) (EquilibriumReactor.cpp).  Every \\(K_j\\) comes from the same "
-      + "formation data the Gibbs reactor minimises over (pureSolidPhase::reactionEquilibrium, which is "
+      + "formation data the Gibbs reactor minimizes over (pureSolidPhase::reactionEquilibrium, which is "
       + "Reaction::equilibrium itself for a reaction with no pure solid).  The engine evaluates \\(K_j\\) on "
       + "the ideal-gas rung and forms \\(Q_j\\) from mole fractions and the pressure ratio \\(P/P^\\circ\\); "
       + "with the declared {@fugacity|fugacity} model idealGas the textbook relation and the engine's coincide.  The "
@@ -105,8 +105,8 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
         + "species' formation data on the ideal-gas rung" },
     ],
     note: "The species list and the reaction list are statements about kinetics at two resolutions.  A "
-      + "species left off the Gibbs list cannot form however favourable its formation is.  A reaction left "
-      + "off the equilibrium reactor's list cannot run however favourable it is, even when every species it "
+      + "species left off the Gibbs list cannot form however favorable its formation is.  A reaction left "
+      + "off the equilibrium reactor's list cannot run however favorable it is, even when every species it "
       + "involves is present: the second statement can retain methane in the problem and close the pathway "
       + "that produces it.",
   },
@@ -152,7 +152,7 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
       { sym: "\\xi_\\mathrm{methanation}", means: "the extent of the methanation reaction, fixed at zero by "
         + "leaving the reaction off the list", unit: "mol/s" },
     ],
-    note: "The division of labour is fixed: experience decides which pathways exist and thermodynamics "
+    note: "The division of labor is fixed: experience decides which pathways exist and thermodynamics "
       + "decides where each of them stops.  Equilibrium arithmetic cannot show that a catalyst is "
       + "selective, and plant experience cannot show where a reaction's equilibrium lies.",
   },
@@ -201,7 +201,7 @@ s_j = \begin{cases} +1 & \xi_j^{\,0}\,\Delta H_j < 0 \\ -1 & \xi_j^{\,0}\,\Delta
       + "Where methanation runs on the bed, whether through another catalyst, a hotter spot or a poisoned "
       + "promoter, the declared equilibrium is not a conservative estimate; it answers a question the plant "
       + "is not asking.  The Gibbs result on the same feed is the bound that gives the thermodynamic "
-      + "outcome when the kinetics no longer protect the declared selectivity, and the distance between "
+      + "outcome when the kinetics no longer protect the declared {@selectivity|selectivity}, and the distance between "
       + "the two columns of the figure measures the premise the declared list makes.",
     note: "The single-reaction equilibrium across temperature and pressure is the subject of the chapter on "
       + "equilibrium landscapes; the present chapter is the level above it, where the choice of which "
@@ -213,7 +213,7 @@ export const PATHWAYS_LIMITS: readonly LessonLimit[] = [
   {
     id: "premise-not-cited",
     title: "Source of the exclusion",
-    body: "Nothing in this repository documents the selectivity of a methanol catalyst, so the chapter does "
+    body: "No measured selectivity of a methanol catalyst is used here, and the chapter does "
       + "not claim one.  Methanation is omitted from the list because the chapter needs a pathway to close, "
       + "and the witness says so in its own header.  A design cites the catalyst's measured selectivity at "
       + "the operating point.",
@@ -230,10 +230,10 @@ export const PATHWAYS_LIMITS: readonly LessonLimit[] = [
       + "converted.  The exclusion is again a premise, and the chapter cites no catalyst for it.  The engine "
       + "prices the declared route at ln K = 121.5 at 1100 K (Reaction::equilibrium), and the ammonia it "
       + "leaves is 1.7 × 10⁻¹⁴ of the outlet; the value is recomputed by hand from "
-      + "4 ln y_NH₃ = 4 ln y_NO + 6 ln y_H₂O − 5 ln y_O₂ + ln(P/P°) − ln K.  The example required the "
-      + "equilibrium reactor to solve for the logarithms of the amounts "
+      + "4 ln y_NH₃ = 4 ln y_NO + 6 ln y_H₂O − 5 ln y_O₂ + ln(P/P°) − ln K.  The equilibrium reactor "
+      + "solves for the logarithms of the amounts "
       + "(EquilibriumReactor.cpp), where 10⁻¹⁴, or 10⁻³⁰⁰, is an ordinary number; a formulation in the "
-      + "extents themselves held every species above 10⁻¹² of the feed and stalled on it.",
+      + "extents themselves loses such an amount to a subtraction.",
   },
   {
     id: "carbon-formation",
@@ -313,7 +313,7 @@ export const PATHWAYS_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "A Gibbs reactor receives the species, and every transformation they permit is open; an "
       + "equilibrium reactor receives named reactions and moves only along them.  Both lists are "
-      + "statements about kinetics (step 1).",
+      + "statements about kinetics.",
   },
   {
     id: "complete-is-gibbs", steps: [2],
@@ -326,7 +326,7 @@ export const PATHWAYS_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The number of independent reactions is the number of species minus the rank of the element "
-      + "matrix; with all of them declared (three, on the witness) the outlets agree (step 2).",
+      + "matrix; with all of them declared (three, on the witness) the outlets agree.",
   },
   {
     id: "who-supplies-premise", steps: [3],
@@ -339,7 +339,7 @@ export const PATHWAYS_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "Experience decides which pathways exist; thermodynamics decides where each stops.  The engine "
-      + "cannot check the premise, and the difference on the witness is a different product (step 3).",
+      + "cannot check the premise, and the difference on the witness is a different product.",
   },
   {
     id: "approach-direction", steps: [4],
@@ -352,7 +352,7 @@ export const PATHWAYS_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "A negative value is refused by name; the engine reads which way each reaction runs and "
-      + "combines it with the reaction's enthalpy, reaction by reaction and not jointly (step 4).",
+      + "combines it with the reaction's enthalpy, reaction by reaction and not jointly.",
   },
   {
     id: "declared-vs-gibbs", steps: [5],
@@ -366,6 +366,6 @@ export const PATHWAYS_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "A declared list gives the consequence of a premise exactly and does not establish the "
       + "premise; the Gibbs result on the same feed is the bound once the kinetics no longer protect the "
-      + "selectivity (step 5).",
+      + "selectivity.",
   },
 ];

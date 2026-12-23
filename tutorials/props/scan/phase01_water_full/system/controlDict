@@ -11,6 +11,7 @@
     (the negative-slope ice line) + triple and critical points.  Clapeyron
     physics in the purePhaseDiagram engine op; cited solid data in the solid{}
     block (IAPWS/CRC, see solidPhaseData.ts).  Run-only smoke. */
+tier          tutorial;
 application   choupoProps;
 description   "Complete P-T phase diagram of water (purePhaseDiagram, solid+liquid+vapour)";
 verbosity     2;

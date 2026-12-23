@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "From the calculated to the bought: the condenser of column17_exchanger_design with a declared 10 % area margin and a declared stock of tube lengths and shell diameters; the sheet shows calculated, required with margin and bought area, and the cost follows the bought one";
 verbosity     3;

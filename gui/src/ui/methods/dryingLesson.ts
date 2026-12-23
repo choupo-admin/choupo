@@ -113,7 +113,7 @@ export const DRYING_STEPS: readonly LessonStep[] = [
       + "\\(X(t)\\): abscissa, time in s; ordinate, {@moisture-content|moisture content} \\(X\\) in kg of moisture per kg of "
       + "dry solid.  \\(R(X)\\): abscissa, moisture content; ordinate, drying {@flux|flux} \\(R\\) in kg/(m² s); "
       + "the run proceeds from right to left.  Both curves are columns of the engine's trajectory; "
-      + "the two colours separate the samples with \\(X > X_c\\) (constant rate) from those with "
+      + "the two colors separate the samples with \\(X > X_c\\) (constant rate) from those with "
       + "\\(X \\le X_c\\) (falling rate), by the comparison the engine's flux uses.  The dashed lines "
       + "are the critical moisture content \\(X_c\\), a declared input, and the equilibrium moisture "
       + "content \\(X_\\mathrm{eq}\\), a result; on \\(X(t)\\) the vertical line is the time at which the "
@@ -146,7 +146,7 @@ R &= \begin{cases} R_c, & X > X_c\\ R_c\, f(\Phi), & X \le X_c \end{cases}
       { sym: "X_c", means: "Critical moisture content, a declared input.", unit: "kg/kg dry solid" },
       { sym: "f", means: "Characteristic drying curve: the flux relative to the constant-rate flux, "
         + "f = R/R_c, as a function of Φ; f(1) = 1 and f(0) = 0.", unit: "-" },
-      { sym: "\\Phi", means: "Normalised free moisture content: 1 at the critical moisture content, 0 at "
+      { sym: "\\Phi", means: "Normalized free moisture content: 1 at the critical moisture content, 0 at "
         + "equilibrium.", unit: "-" },
       { sym: "X_\\mathrm{eq}", means: "Equilibrium moisture content of the solid in the gas.",
         unit: "kg/kg dry solid" },
@@ -187,7 +187,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
     title: "Constant-rate period",
     body: "While liquid moisture covers the surface, the flux is that of evaporation from a free "
       + "liquid surface and does not depend on the solid.  The surface takes the temperature at which "
-      + "the heat arriving from the gas equals the {@latent-heat|latent heat} leaving with the vapour, the {@wet-bulb-temperature|wet-bulb "
+      + "the heat arriving from the gas equals the {@latent-heat|latent heat} leaving with the vapor, the {@wet-bulb-temperature|wet-bulb "
       + "temperature} \\(T_\\mathrm{wb}\\), below the gas temperature \\(T\\); a heat-sensitive material "
       + "therefore stays cool through this period, whatever the gas temperature.  The engine finds "
       + "\\(T_\\mathrm{wb}\\) from the first relation below by bisection between 273.65 K and \\(T\\), to "
@@ -219,13 +219,12 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature of the gas, here its adiabatic-saturation "
         + "temperature at Le = 1.  The surface is held at it while X > X_c.", unit: "K" },
       { sym: "T", means: "Dry-bulb temperature of the gas, constant through the run.  The temperature of "
-        + "the charge is not a state of this tray: it is carried at the value the case charged, 300.53 K "
-        + "against a wet bulb of 300.6169 K, a closeness the case was authored to and the engine did "
-        + "not compute.", unit: "K" },
+        + "the charge is not a state of this tray: it is carried at the value the case charged, "
+        + "close to the wet bulb of the gas the case declares; the engine did not compute it.", unit: "K" },
       { sym: "c_c", means: "Specific heat capacity of the dry carrier gas at T.", unit: "J/(kg K)" },
-      { sym: "c_v", means: "Specific heat capacity of the moisture vapour at T; c_c + Y c_v is the humid heat.",
+      { sym: "c_v", means: "Specific heat capacity of the moisture vapor at T; c_c + Y c_v is the humid heat.",
         unit: "J/(kg K)" },
-      { sym: "\\lambda", means: "Latent heat of vaporisation of the moisture per unit mass.", unit: "J/kg" },
+      { sym: "\\lambda", means: "Latent heat of vaporization of the moisture per unit mass.", unit: "J/kg" },
       { sym: "k_Y", means: "Gas-film mass-transfer coefficient: flux per unit difference of humidity ratio.  "
         + "Declared data, with no default.", unit: "kg/(m2 s)" },
       { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "kg/kmol" },
@@ -267,7 +266,7 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
       + "dry or receding, and that transport, not the gas film, limits the flux, which falls to zero "
       + "at \\(X_\\mathrm{eq}\\).  The engine represents the period by a characteristic drying curve "
       + "(van Meel, 1958): the flux relative to the constant-rate flux is a function \\(f\\) of the "
-      + "normalised free moisture content \\(\\Phi\\) alone.  This is a modelling choice and not a "
+      + "normalized free moisture content \\(\\Phi\\) alone.  This is a modeling choice and not a "
       + "transport mechanism.  Three shapes are accepted: linear, \\(f = \\Phi\\), used when the case "
       + "declares none; a power law, \\(f = \\Phi^{n}\\); and a measured table, interpolated linearly, "
       + "which can carry two falling-rate periods.  A power law or a table must state its source.  The "
@@ -315,8 +314,8 @@ n \ne 1:\quad \Phi &= \left[\,1 - (1 - n)\,\frac{t - t_c}{\tau}\right]^{1/(1 - n
       + "here: the gas temperature acts through \\(a_w\\) only.  A charge that starts below "
       + "\\(X_\\mathrm{eq}\\) would be wetted by the gas and is rejected, since the unit models drying "
       + "only.  The textbook reads the equilibrium moisture content off a measured isotherm at the "
-      + "relative humidity of the gas, which is \\(a_w\\) expressed in per cent.  The chapter Start of "
-      + "this family dries two trays in two gases to their two values of \\(X_\\mathrm{eq}\\).",
+      + "relative humidity of the gas, which is \\(a_w\\) expressed in per cent.  The chapter "
+      + "Equilibrium moisture content dries two trays in two gases to their two values of \\(X_\\mathrm{eq}\\).",
     formula: String.raw`\begin{aligned}
 p_v &= \frac{P\,Y}{Y + M_w/M_c} \qquad a_w = \frac{p_v}{P_\mathrm{sat}(T)}\\[4pt]
 X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)\,(1 - K a_w + C K a_w)}
@@ -355,7 +354,7 @@ n \ne 1:\quad t &= t_c + \tau\, \frac{1 - \Phi^{\,1 - n}}{1 - n}\\[4pt]
 L &= \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L}{R_c}\,(X_c - X_\mathrm{eq})
 \end{aligned}`,
     where: [
-      { sym: "\\mathrm{d}\\Phi", means: "Change of the normalised free moisture content.", unit: "-" },
+      { sym: "\\mathrm{d}\\Phi", means: "Change of the normalized free moisture content.", unit: "-" },
       { sym: "L", means: "Tray loading: mass of dry solid per unit exposed area.", unit: "kg/m2" },
     ],
   },
@@ -370,7 +369,7 @@ L &= \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L
       + "drying conditions, shortening the drying time raises the output less than in proportion, and "
       + "the handling sets an upper bound on it.  Perry notes that a compartment dryer is rarely "
       + "economical except for a long cycle, for several products that need strict batch identity, or "
-      + "for a quantity too small for a continuous dryer, because of the labour of loading and "
+      + "for a quantity too small for a continuous dryer, because of the labor of loading and "
       + "unloading (Perry, 9th ed., p. 12-39).  The heat duty of the gas heater is largest in the "
       + "constant-rate period, where the latent load is \\(R_c A \\lambda(T_\\mathrm{wb})\\); the engine "
       + "publishes it as the KPI latentDuty_kW.  The gas flow that carries that heat, its humidification "
@@ -432,7 +431,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
     id: "falling-rate-law",
     title: "Declared falling-rate curve",
     body: "Undeclared, the engine runs R = R_c (X − X_eq)/(X_c − X_eq) and announces it as a "
-      + "modelling choice, not physics; a case may instead declare a characteristic drying curve "
+      + "modeling choice, not physics; a case may instead declare a characteristic drying curve "
       + "(van Meel 1958: a power law, as the case of this chapter does, or a measured table that can "
       + "carry two falling-rate periods), and the engine then quotes the declaration.  This case "
       + "declares f = Φⁿ with n = 1, a hypothetical teaching curve whose source line says so; "
@@ -441,7 +440,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
       + "period: the model contains no internal diffusion coefficient, no moisture profile inside the "
       + "solid, no receding evaporation front and no case hardening, and the power curve of this "
       + "chapter has one falling-rate period.  A material whose tail is governed by liquid capillary "
-      + "flow and one governed by vapour diffusion are drawn identically by the same curve.  Sources "
+      + "flow and one governed by vapor diffusion are drawn identically by the same curve.  Sources "
       + "of the formulas: the two-period times t_c and τ, and the corner at X_c, are Treybal 1980, "
       + "chapter 12 (printed pp. 655–670); the split of time between the periods is derived here from "
       + "those formulas, not quoted, and the compartment-dryer remark of the section on sizing is "
@@ -509,7 +508,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "spray-numbers",
     title: "Spray chamber: size exponent and reading rule",
-    body: "The transfer coefficients of a small particle go as one over its diameter while its mass "
+    body: "The {@mean-crystal-size|mean size} of a powder decides how fast it dries.  The transfer coefficients of a small particle go as one over its diameter while its mass "
       + "goes as the diameter cubed, so the time grows as the diameter squared for a drop in still "
       + "gas, and with a lower power once the particle's own motion raises the Nusselt and Sherwood "
       + "numbers, the dimensionless heat and mass transfer coefficients.  The condition "
@@ -585,7 +584,7 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
     q: "What happens to the surface temperature in the falling-rate period?",
     options: [
       "It stays at the wet bulb",
-      "It rises towards the dry-bulb temperature of the gas, where a heat-sensitive product is at risk",
+      "It rises toward the dry-bulb temperature of the gas, where a heat-sensitive product is at risk",
       "It falls below the wet bulb",
       "It oscillates",
     ],
@@ -616,7 +615,7 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "loading", steps: [7],
-    q: "In this model a tray is reloaded with twice the dry solid per square metre. What happens to the times on its drying curve?",
+    q: "In this model a tray is reloaded with twice the dry solid per square meter. What happens to the times on its drying curve?",
     options: [
       "They are unchanged; the gas sets them",
       "They double, because t_c and τ both carry the loading as a factor",

@@ -10,6 +10,7 @@
   flash20_ethanol_water_pcsaft -- meta-control
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "Ethanol/water flash: predictive PC-SAFT (assoc, kij=0) vs fitted NRTL";
 

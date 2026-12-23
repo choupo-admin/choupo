@@ -40,7 +40,7 @@ export const RUN_LOG_OPENING = "The log of a run is the engine's account of what
   + "trace, convergence verdict, balances and files, divergence, caveat block, advisory or refusal.  "
   + "Three messages differ in what they say of the answer: an advisory qualifies it, a divergence "
   + "states that it answers another question than the one posed, and the third states that none exists.  "
-  + "The exit code summarises them: 0 an answer, 1 a run that finished without converging, 2 no "
+  + "The exit code summarizes them: 0 an answer, 1 a run that finished without converging, 2 no "
   + "answer.  The viewer below runs bundled cases in the browser and classifies every line of their "
   + "logs; the worked examples read their numbers from such runs.";
 
@@ -69,7 +69,7 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
       + "a development build the exact commit.  The {@case-folder|case folder} follows, then one line for each "
       + "question the case's system/ answers: the binary, the description, the verbosity, and whether "
       + "an outerDict, a postDict and a solverDict were found; an absent file is reported as \"not "
-      + "present (built-in defaults)\".  The property package follows as assembled, for flash01 "
+      + "present\".  The property package follows as assembled, for flash01 "
       + "`[v2 native] equilibrium gammaPhi: liquid activity.ideal; vapour idealGas`, and the line "
       + "`[state] seeded 3 stream(s) from 0/`.  A flowsheet with a recycle adds a `[plan]` line naming "
       + "the loop and the tear that cuts it.  Each unit opens with a banner: its index in the "
@@ -86,24 +86,24 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Newton trace of a unit",
     body: "Inside a unit's block the unit reports its own solve.  The isothermal flash prints its feed, "
-      + "its {@k-value|K-values} from the vapour pressures, a phase test, and then the {@rachford-rice-equation|Rachford-Rice} {@newton-method|Newton "
-      + "iteration}: on each row the vapour fraction V, the {@residual|residual} g(V), its slope g'(V) and the "
-      + "step.  The equation is derived from the {@component-balance|component balances} with K_i = y_i / x_i (Rachford "
+      + "its {@k-value|K-values} from the vapor pressures, a phase test, and then the {@rachford-rice-equation|Rachford-Rice} {@newton-method|Newton "
+      + "iteration}: on each row the vapor fraction V, the {@residual|residual} g(V), its slope g'(V) and the "
+      + "step.  The equation is derived from the {@component-balance|component balances} with \\(K_i = y_i / x_i\\) (Rachford "
       + "and Rice 1952; Seader, Henley and Roper, Separation Process Principles, isothermal flash "
       + "chapter).  Between the poles of g the residual is strictly decreasing in V, so it has "
       + "at most one root there; that root lies between 0 and 1 when \\(g(0) = \\sum z_i K_i - 1 > 0\\) and "
       + "\\(g(1) = 1 - \\sum z_i/K_i < 0\\), that is when the feed lies between its bubble and dew points, which "
       + "the phase test checks first.  The Newton step uses the two printed numbers.  Near the root "
-      + "the error obeys e_{k+1} ≈ (g''/2g') e_k², the {@order-of-convergence|quadratic convergence} of Newton's method "
+      + "the error obeys \\(e_{k+1} \\approx (g''/2g')\\,e_k^2\\), the {@order-of-convergence|quadratic convergence} of Newton's method "
       + "(Burden and Faires, Numerical Analysis, section on Newton's method): the residual column "
       + "falls by about the square at each row.  A residual that stalls, oscillates or grows marks "
       + "a solve in difficulty.  The unit ends with its result block, for the flash \"Flash Result\" "
       + "with \"Converged: yes\", the iteration count and the final |g(V)|; that block is the "
       + "unit's verdict.",
     derivation: [
-      { step: "The balance of component i on a feed fraction V leaving as vapour, with y_i = K_i x_i.",
+      { step: "The balance of component i on a feed fraction V leaving as vapor, with y_i = K_i x_i.",
         eq: String.raw`z_i = V\,y_i + (1-V)\,x_i = x_i\,\bigl[1 + V\,(K_i - 1)\bigr]` },
-      { step: "The liquid and vapour mole fractions must each sum to one, so their difference vanishes.",
+      { step: "The liquid and vapor mole fractions must each sum to one, so their difference vanishes.",
         eq: String.raw`g(V) = \sum_i (y_i - x_i) = \sum_i \frac{z_i\,(K_i - 1)}{1 + V\,(K_i - 1)} = 0` },
       { step: "Differentiation gives a slope of one sign for every V, hence one root in the interval.",
         eq: String.raw`g'(V) = -\sum_i \frac{z_i\,(K_i - 1)^2}{\bigl[1 + V\,(K_i - 1)\bigr]^2} < 0` },
@@ -114,9 +114,9 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "z_i", means: "the feed mole fraction of component i" },
       { sym: "x_i", means: "the liquid mole fraction of component i" },
-      { sym: "y_i", means: "the vapour mole fraction of component i" },
+      { sym: "y_i", means: "the vapor mole fraction of component i" },
       { sym: "K_i", means: "the K-value y_i / x_i, printed above the table" },
-      { sym: "V", means: "the vapour fraction of the feed, the unknown", unit: "-" },
+      { sym: "V", means: "the vapor fraction of the feed, the unknown", unit: "-" },
       { sym: "V_k", means: "the iterate on row k" },
       { sym: "V_{k+1}", means: "the next iterate" },
       { sym: "g(V)", means: "the Rachford-Rice residual, printed as g(V)" },
@@ -135,21 +135,21 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
       + "plant and large for a trace species.  The convergence home of the engine divides the summed "
       + "absolute residual by the spread of the terms that the equations balance, plus a floor of "
       + "1e-20, and takes the verdict on the quotient.  The textbook test compares one norm of the "
-      + "residual with one {@convergence-criterion|tolerance}; the engine's test compares the normalised residual with the "
+      + "residual with one {@convergence-criterion|tolerance}; the engine's test compares the normalized residual with the "
       + "tolerance (the absolute test) or its reduction since the start with relTol (the relative "
       + "test), whichever holds first.  When the terms carry no spread beyond the residual itself, as "
-      + "in a one-equation balance, the normalisation is declared degenerate in the source and the "
+      + "in a one-equation balance, the normalization is declared degenerate in the source and the "
       + "factor reduces to the residual.  The reactive flash prints five numbers and the criterion "
-      + "that decided: the raw residual at the start and at the end, the normalised residual at the "
+      + "that decided: the raw residual at the start and at the end, the normalized residual at the "
       + "start and at the end, and their reduction.  Other units print the verdict in their own "
       + "terms, the plain flash its final |g(V)| and the recycle its relative residual.",
     derivation: [
       { step: "Raw residual: the sum of the absolute equation residuals, in each equation's own units.",
         eq: String.raw`R = \sum_k |r_k|` },
-      { step: "Normalised residual: R divided by the spread of the balanced terms about their mean, "
+      { step: "Normalized residual: R divided by the spread of the balanced terms about their mean, "
           + "plus a floor.",
         eq: String.raw`\tilde r = \frac{\sum_k |r_k|}{\sum_j |t_j - \bar t| + \epsilon}` },
-      { step: "Absolute test on the normalised residual.",
+      { step: "Absolute test on the normalized residual.",
         eq: String.raw`\tilde r_\mathrm{final} \le \tau` },
       { step: "Relative test on the reduction since the starting guess.",
         eq: String.raw`\frac{\tilde r_\mathrm{final}}{\tilde r_\mathrm{initial}} \le \varepsilon_\mathrm{rel}` },
@@ -157,13 +157,13 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     formula: String.raw`\tilde r = \frac{\sum_k |r_k|}{\sum_j |t_j - \bar t| + \epsilon}`,
     where: [
       { sym: "R", means: "the raw residual, a sum in mixed units" },
-      { sym: "\\tilde r", means: "the normalised residual, on which the verdict is taken", unit: "-" },
+      { sym: "\\tilde r", means: "the normalized residual, on which the verdict is taken", unit: "-" },
       { sym: "r_k", means: "the residual of equation k, in that equation's own units" },
       { sym: "t_j", means: "the terms that the equations balance; their difference within an equation is its residual" },
       { sym: "\\bar t", means: "the mean of the terms" },
       { sym: "\\epsilon", means: "a floor of 1e-20 that keeps the quotient finite; not a physical scale" },
-      { sym: "\\tilde r_\\mathrm{initial}", means: "the normalised residual at the starting guess" },
-      { sym: "\\tilde r_\\mathrm{final}", means: "the normalised residual at the accepted state" },
+      { sym: "\\tilde r_\\mathrm{initial}", means: "the normalized residual at the starting guess" },
+      { sym: "\\tilde r_\\mathrm{final}", means: "the normalized residual at the accepted state" },
       { sym: "\\tau", means: "the tolerance, from system/solverDict or the documented default" },
       { sym: "\\varepsilon_\\mathrm{rel}", means: "the relative tolerance relTol of the same dictionary; 0 leaves the absolute test alone" },
     ],
@@ -222,14 +222,14 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "Advisory, divergence and refusal",
     body: "An advisory qualifies an answer that exists.  The run went on, and the number is the "
-      + "model's value at conditions where the model is extrapolated: a {@vapour-pressure|vapour pressure} evaluated "
+      + "model's value at conditions where the model is extrapolated: a {@vapour-pressure|vapor pressure} evaluated "
       + "outside the range its fit declares, an enthalpy integrated beyond its data, a model beyond "
       + "its trust range.  The advisory is printed where it happens and put on the advisory log, "
       + "which is how it reaches the caveat block.  A divergence states that the answer belongs to a "
       + "different question: shortcut01 asks for a distillation and receives the "
       + "{@fenske-equation|Fenske}-Underwood-Gilliland shortcut, and the block names what was requested, what was "
       + "solved and why.  A refusal states that no answer exists: the engine prints ERROR: with what "
-      + "is wrong, and usually the remedy, and exits with code 2.  The exit code summarises the run "
+      + "is wrong, and usually the remedy, and exits with code 2.  The exit code summarizes the run "
       + "and the browser prints it as the worker's \"run_case returned rc=\" line.  Code 0 is an "
       + "answer; code 1 is a run that finished without converging, with no converged/ written (the "
       + "recount of 0/ after the run also returns 1 when it fails); code 2 marks the third kind.  An advisory "
@@ -306,7 +306,7 @@ export const RUN_LOG_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "converged-verdict", steps: [4],
-    q: "A verdict block prints a normalised residual of 3.0e-2 at the start and 6.0e-14 at the end, "
+    q: "A verdict block prints a normalized residual of 3.0e-2 at the start and 6.0e-14 at the end, "
       + "with a tolerance of 1e-12 and relTol = 0.  What are the reduction and the verdict?",
     options: [
       "Reduction 2.0e-12; not converged, since the reduction exceeds the tolerance",
@@ -315,7 +315,7 @@ export const RUN_LOG_QUIZ: readonly QuizQuestion[] = [
       "Reduction 2.0e-12; converged by the relative test",
     ],
     correct: 1,
-    feedback: "6.0e-14 / 3.0e-2 = 2.0e-12.  The final normalised residual, 6.0e-14, is below "
+    feedback: "6.0e-14 / 3.0e-2 = 2.0e-12.  The final normalized residual, 6.0e-14, is below "
       + "1e-12, so the absolute test holds; with relTol = 0 the relative test cannot decide.",
   },
   {

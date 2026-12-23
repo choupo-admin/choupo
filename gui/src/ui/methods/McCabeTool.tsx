@@ -263,7 +263,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
   if (err) alerts.push(<Alert key="err" color="red" variant="light">{err}</Alert>);
   if (!pairOk) alerts.push(
     <Alert key="pair" color="yellow" variant="light" title="Two different components required">
-      The construction needs two different components that both carry vapour-liquid equilibrium data.
+      The construction needs two different components that both carry vapor-liquid equilibrium data.
     </Alert>);
   if (idealLie) alerts.push(
     <Alert key="ideal" color="orange" variant="light" title="Ideal mixing assumed">
@@ -274,7 +274,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
       {advisories.map((a) => <Text key={a} size="xs">{a}</Text>)}
     </Alert>);
 
-  const where = `${vA}/${vB}, ${activity} liquid, ${eos} vapour, P = ${fmt(paToDisplay(P, Pu), 3)} ${pressureLabel(Pu)}`;
+  const where = `${vA}/${vB}, ${activity} liquid, ${eos} vapor, P = ${fmt(paToDisplay(P, Pu), 3)} ${pressureLabel(Pu)}`;
   const ref = MCCABE_REFERENCE;
   const refText = `x_F = ${fmt(ref.xF, 2)}, x_D = ${fmt(ref.xD, 2)}, x_B = ${fmt(ref.xW, 2)}, q = ${fmt(ref.q, 0)}`;
 
@@ -296,7 +296,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
   const pending = (
     <Text size="sm" c={err ? "red" : "dimmed"} data-example-pending="">
       {err ? err
-        : !pairOk ? "The example needs a pair with vapour-liquid equilibrium data."
+        : !pairOk ? "The example needs a pair with vapor-liquid equilibrium data."
         : "The numbers of this example are computed on the engine's curve and appear when the run has finished."}
     </Text>
   );
@@ -334,7 +334,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
         <Select size="xs" data={["ideal", "NRTL", "Wilson", "UNIFAC"]} value={activity}
           onChange={(v) => setActivity(v ?? "NRTL")} w="100%" allowDeselect={false} />
       </KnobField>
-      <KnobField label="EoS (vapour)">
+      <KnobField label="EoS (vapor)">
         <Select size="xs" data={["idealGas", "SRK", "PR"]} value={eos}
           onChange={(v) => setEos(v ?? "idealGas")} w="100%" allowDeselect={false} />
       </KnobField>
@@ -379,7 +379,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
         </Box>
       </Stack>
       <Text size="xs" c="dimmed" mt={4} data-mccabe-caption="">
-        Abscissa: liquid mole fraction x of the more volatile component. Ordinate: vapour mole
+        Abscissa: liquid mole fraction x of the more volatile component. Ordinate: vapor mole
         fraction y of the same component. Total pressure: {fmt(paToDisplay(P, Pu), 3)} {pressureLabel(Pu)},
         the same at every point of the curve. Curve: y*(x) from the engine. Lines: rectifying,
         stripping and q-line, for the reflux ratio R, the feed condition q and the compositions

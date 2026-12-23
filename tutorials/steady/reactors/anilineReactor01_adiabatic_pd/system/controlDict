@@ -10,7 +10,7 @@
   anilineReactor01_adiabatic_pd -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic nitrobenzene hydrogenation bed with the 5 mm pellet effectiveness factor in the rate law";
 

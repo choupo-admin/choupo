@@ -111,7 +111,7 @@ export const FAIL_SERVICES: readonly FailService[] = [
     role: "Heats a batch reactor whose reaction needs heat to start.",
     consequence: {
       open: "The jacket stays hot. If the reaction has already started and gives heat, the jacket adds to it.",
-      closed: "The jacket cools. An endothermic reaction slows and stops; the batch cools toward the jacket's coolant.",
+      closed: "The jacket cools. An endothermic reaction slows and stops; the batch cools toward the surroundings.",
       inPlace: "The heat input stays at its last value while the reactor drifts.",
     },
     pull: "Closed is the usual safe side for a reaction that releases heat. A product that solidifies when it cools reverses the choice.",
@@ -190,7 +190,7 @@ export const CV_STEPS: readonly LessonStep[] = [
       + "correlation, sums the declared resistance coefficients of its fittings, and adds the static "
       + "head of its rise; friction and fittings are both multiples of the velocity head.  The valve "
       + "of this chapter is placed in that line by the page: at each flow it takes what the pump "
-      + "gives less what the line takes.  The figure stacks the three shares at the rated flow; the "
+      + "gives less what the line takes.  The figure stacks the three shares, with the pump's rise of the rated flow; the "
       + "table gives the engine's numbers at the rated and at the minimum flow.  Controls: the pump's "
       + "shaft power, the rated flow (valve wide open), the minimum flow, and the opening of a linear "
       + "valve, which moves the flow in the figure.",
@@ -419,27 +419,27 @@ Q &= C\,\sqrt{\Delta P_v}\\
     n: 8,
     title: "Choked flow and cavitation",
     body: "The pressure of a liquid falls to a minimum at the vena contracta, just downstream of "
-      + "the restriction, and recovers partly behind it.  When the minimum reaches the vapour "
-      + "pressure, vapour forms; a larger drop then no longer raises the flow, which is choked.  "
-      + "The liquid sizing procedure gives the choked drop from the inlet pressure, the vapour "
+      + "the restriction, and recovers partly behind it.  When the minimum reaches the vapor "
+      + "pressure, vapor forms; a larger drop then no longer raises the flow, which is choked.  "
+      + "The liquid sizing procedure gives the choked drop from the inlet pressure, the vapor "
       + "pressure, the critical pressure and the valve's liquid pressure recovery factor "
       + "\\(F_L\\); without attached fittings it is the first two relations below.  A drop above it "
-      + "means flashing when the outlet pressure is below the {@vapour-pressure|vapour pressure} and cavitation when "
+      + "means flashing when the outlet pressure is below the {@vapour-pressure|vapor pressure} and cavitation when "
       + "it is above.  The page evaluates the choked drop with the functions of the letdown "
       + "chapter, and takes its regime from them too.  That regime is a different test from the "
       + "sizing procedure's: it reports cavitation as soon as the single-phase vena-contracta "
-      + "pressure, \\(P_1 - \\Delta P_v/F_L^2\\), reaches the vapour pressure, which happens at a "
+      + "pressure, \\(P_1 - \\Delta P_v/F_L^2\\), reaches the vapor pressure, which happens at a "
       + "smaller drop than choking because \\(F_F\\) is below 1.  The table therefore prints choking "
       + "and regime separately.  In a pumped line the valve's drop is largest at the smallest "
       + "flow, so that is where the check is made; the figure draws the valve's drop of the "
-      + "constant-pressure model against the relative flow, with the choked drop.  The vapour "
+      + "constant-pressure model against the relative flow, with the choked drop.  The vapor "
       + "pressure of water is an engine evaluation at the temperature of the control; the critical "
       + "pressure is read from the water record of the same case; \\(F_L\\) is a control, and its "
-      + "default is the letdown chapter's labelled default.",
+      + "default is the letdown chapter's labeled default.",
     formula: String.raw`\begin{gathered}F_F = 0.96 - 0.28\sqrt{P_v/P_c}\\ \Delta P_{\mathrm{choked}} = F_L^2\,\big(P_1 - F_F\,P_v\big)\\ \sigma = \frac{P_1 - P_v}{P_1 - P_2}\end{gathered}`,
     where: [
       { sym: "F_F", means: "the liquid critical pressure ratio factor", unit: "-" },
-      { sym: "P_v", means: "the vapour pressure of the liquid at the inlet temperature, from the engine", unit: "Pa" },
+      { sym: "P_v", means: "the vapor pressure of the liquid at the inlet temperature, from the engine", unit: "Pa" },
       { sym: "P_c", means: "the critical pressure of the liquid", unit: "Pa" },
       { sym: "\\Delta P_{\\mathrm{choked}}", means: "the largest pressure drop that still raises the flow", unit: "Pa" },
       { sym: "F_L", means: "the valve's liquid pressure recovery factor", unit: "-" },
@@ -481,7 +481,7 @@ export const CV_LIMITS: readonly LessonLimit[] = [
       + "relations (the letdown chapter treats it), and a liquid that flashes does not obey the square-root law." },
   { id: "friction",
     title: "Stiction and hysteresis",
-    body: "A real valve sticks and lags, most of all at small openings, where these effects dominate its behaviour; the curves here are smooth." },
+    body: "A real valve sticks and lags, most of all at small openings, where these effects dominate its behavior; the curves here are smooth." },
   { id: "conventions",
     title: "Characteristic formulas, rangeability and minimum opening are declared values",
     body: "The names of the three inherent shapes were read in a source; their formulas, the rangeability R and the lowest controlling "

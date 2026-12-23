@@ -130,7 +130,7 @@ sources
         citation      "K. Weissermel, H.-J. Arpe, Industrial Organic Chemistry, 4th ed., Wiley-VCH, Weinheim (2003)";
         licence       citedWork;
         verification  titleOnly;
-        verificationNote "named as the standard reference for the route; no table or page copied; the stoichiometry is checked by the gate, not quoted from the book";
+        verificationNote "named as the standard reference for the route; no table or page copied; the stoichiometry is checked by the balance of the elements, not quoted from the book";
     }
     {
         name          chauvelLefebvre1989;

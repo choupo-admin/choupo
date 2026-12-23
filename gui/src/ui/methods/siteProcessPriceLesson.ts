@@ -55,12 +55,12 @@ export const SITE_PROCESS_PRICE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Weighted score of a site",
-    body: "A site is chosen against criteria: proximity to raw materials and to customers, availability and price of utilities, qualification and cost of labour, "
+    body: "A site is chosen against criteria: proximity to raw materials and to customers, availability and price of utilities, qualification and cost of labor, "
       + "transport access, climate, incentives and land. The additive model of multi-criteria decision analysis gives each criterion \\(j\\) a non-negative weight "
       + "\\(w_j\\) and each candidate site \\(i\\) a score \\(s_{ij}\\) from 0 to 10 on it; the weighted score of the site is the sum of weight times score "
-      + "divided by the sum of the weights, so that it remains on the scale of the scores. Weights and scores are judgements of the designer. A matrix of real "
+      + "divided by the sum of the weights, so that it remains on the scale of the scores. Weights and scores are judgments of the designer. A matrix of real "
       + "places would be a set of numbers that no source supplies, so the chapter ships none: the sites are letters and the starting values are round "
-      + "numbers. The matrix does not decide; it makes the judgement explicit, so that each weight and score can be argued.",
+      + "numbers. The matrix does not decide; it makes the judgment explicit, so that each weight and score can be argued.",
     formula: String.raw`S_i=\frac{\sum_j w_j\,s_{ij}}{\sum_j w_j}`,
     where: [
       { sym: "S_i", means: "weighted score of site i, on the same 0 to 10 scale as the scores" },
@@ -227,7 +227,7 @@ export const SITE_PROCESS_PRICE_STEPS: readonly LessonStep[] = [
       { sym: "a_k", means: "fixed amount per pack taken by stage k", unit: "currency per pack" },
     ],
     derivation: [
-      { step: "Each stage of the downward chain is a one-to-one map of the price, so that its inverse exists: solving the three forms of the previous section for \\(P_k\\) gives the three forms above.",
+      { step: "Each stage of the downward chain is a one-to-one map of the price, so that its inverse exists: solving the three forms of the previous section for \\(P_k\\) gives the three inverse forms.",
         eq: String.raw`P_k=\frac{P_{k+1}}{1-r_k}\;,\quad P_k=P_{k+1}(1+r_k)\;,\quad P_k=P_{k+1}+a_k` },
       { step: "Applying the inverses in reverse order undoes the downward chain exactly, so the round trip returns the shelf price to round-off." },
     ],
@@ -354,9 +354,9 @@ export const SITE_PROCESS_PRICE_LIMITS: readonly LessonLimit[] = [
   {
     id: "judgement",
     title: "Weighted matrix",
-    body: "The weighted score is as good as the weights and the scores, which are judgements. The crossing weight shows the sensitivity of the ranking to each weight alone, "
-      + "never to several at once, and attaches no probability to any weight. The relation is the additive model of multi-criteria decision analysis; its source text was "
-      + "not read for this chapter.",
+    body: "The weighted score is as good as the weights and the scores, which are judgments. The crossing weight shows the sensitivity of the ranking to each weight alone, "
+      + "never to several at once, and attaches no probability to any weight. The relation is the additive model of multi-criteria decision analysis, stated here "
+      + "without a cited source.",
   },
   {
     id: "engine-case",

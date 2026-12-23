@@ -158,6 +158,11 @@ function enginePrice(id: SystemId): number {
   return designCurve(id)[0]!.reboilerUtility.EUR_per_kWh;
 }
 
+/** The reader's words for the two utility records the recorded points name. */
+function utilityName(key: string): string {
+  return ({ coolingWater: "cooling water", steamLP: "low-pressure steam" } as Record<string, string>)[key] ?? key;
+}
+
 const DEFAULT_CHARGE = Number(capitalRecovery(0.10, 15).toFixed(2));
 
 // ---- small layout helpers -----------------------------------------------------------
@@ -288,7 +293,7 @@ function txySpec(id: SystemId, xD: number): ChartSpec {
   if (az !== null) {
     shapes.push({ type: "line", x0: az, x1: az, y0: lo, y1: hi, line: { color: COL.warm2, width: 1.5 } });
     annotations.push({ x: az, y: hi, text: "azeotrope", showarrow: false, yanchor: "bottom",
-      xanchor: "right" });
+      xanchor: "left" });
   }
   return { title: `${feed.label}: T-x-y at 1 atm`,
     x: `light-key (${feed.lk}) mole fraction`, y: "temperature [K], 1 atm",
@@ -482,7 +487,7 @@ export function ColumnDesignTool(): JSX.Element {
           <Table.Thead><Table.Tr>
             <Table.Th>N</Table.Th><Table.Th>feed stage</Table.Th><Table.Th>R</Table.Th>
             <Table.Th>D [kmol/h]</Table.Th><Table.Th>x_D (light key) reached</Table.Th>
-            <Table.Th>x_B (heavy key) reached</Table.Th><Table.Th>Q_reb [kW]</Table.Th>
+            <Table.Th>heavy key in the bottoms reached</Table.Th><Table.Th>Q_reb [kW]</Table.Th>
             <Table.Th>Q_cond [kW]</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -597,7 +602,7 @@ export function ColumnDesignTool(): JSX.Element {
           bottoms side: liquid at x = {f(scan.xBubble[0]!, 3)} boils at {f(scan.Tbubble[0]!, 1)} K
           (scan point richest in {feed.hk})
         </Chip>
-        <Chip color="gray">condenser utility: {optPt.condenserUtility.utility}; reboiler utility: {optPt.reboilerUtility.utility}</Chip>
+        <Chip color="gray">condenser utility: {utilityName(optPt.condenserUtility.utility)}; reboiler utility: {utilityName(optPt.reboilerUtility.utility)}</Chip>
       </Group>
       <Text size="sm">
         At 1 atm the overhead condenses well above the temperature of cooling water, and the base
@@ -612,11 +617,11 @@ export function ColumnDesignTool(): JSX.Element {
   const example5 = (
     <Example n={5} title="Diameter along the design curve" origin={["engine", "page"]} run={RECORDED}
       arithmetic="V = (R + 1) D;  A_t = π D_c² / 4;  the last column is A_t / V"
-      originNote="the diameter is the engine's (widest tray at the declared fraction of flooding); the vapour rate, the cross-section and their ratio are the page's">
+      originNote="the diameter is the engine's (widest tray at the declared fraction of flooding); the vapor rate, the cross-section and their ratio are the page's">
       <Wide>
         <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="diameter">
           <Table.Thead><Table.Tr>
-            <Table.Th>N</Table.Th><Table.Th>R</Table.Th><Table.Th>top vapour V [kmol/h]</Table.Th>
+            <Table.Th>N</Table.Th><Table.Th>R</Table.Th><Table.Th>top vapor V [kmol/h]</Table.Th>
             <Table.Th>diameter D_c [m]</Table.Th><Table.Th>cross-section A_t [m2]</Table.Th>
             <Table.Th>A_t / V [m2 per 100 kmol/h]</Table.Th>
           </Table.Tr></Table.Thead>
@@ -632,9 +637,9 @@ export function ColumnDesignTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="sm">
-        From N = {first.N} to N = {nBig.N} the top vapour falls by a factor of{" "}
+        From N = {first.N} to N = {nBig.N} the top vapor falls by a factor of{" "}
         {f(topVapour(first) / topVapour(nBig), 2)} and the cross-section by a factor of{" "}
-        {f(towerArea(first) / towerArea(nBig), 2)}: the cross-section follows the vapour rate,
+        {f(towerArea(first) / towerArea(nBig), 2)}: the cross-section follows the vapor rate,
         and the last column moves only as far as the flooding velocity of the widest tray does.
       </Text>
     </Example>
@@ -713,8 +718,8 @@ export function ColumnDesignTool(): JSX.Element {
       </Wide>
       <Text size="sm">
         The two exchangers are {f(100 * (capMin.capex_EUR.condenser + capMin.capex_EUR.reboiler) / capMin.capex_EUR.total, 0)} %
-        of the installed cost at its minimum (N = {capMin.N}). Towards fewer stages they and the
-        diameter grow with the reflux; towards more stages the shell and the trays grow with N.
+        of the installed cost at its minimum (N = {capMin.N}). Toward fewer stages they and the
+        diameter grow with the reflux; toward more stages the shell and the trays grow with N.
         The installed cost alone is least at R = {f(capMin.R / nBig.R, 2)} times the lowest
         recorded reflux.
       </Text>
@@ -755,7 +760,7 @@ export function ColumnDesignTool(): JSX.Element {
     <Example n={9} title="What sets the cost optimum" origin={["engine", "page", "assumption"]} run={RECORDED}
       arithmetic="per interval of the grid: capital charge added per stage = f_c ΔC_inst/ΔN; utilities saved per stage = −Δ(h p_E Q_reb + C_cool)/ΔN"
       assumed={`the capital charge and the heat price of the two controls, ${HOURS_PER_YEAR} h/yr`}
-      originNote="installed costs and duties are the engine's; the differences between neighbouring recorded points are the page's">
+      originNote="installed costs and duties are the engine's; the differences between neighboring recorded points are the page's">
       <Group gap={8} wrap="wrap">
         <Chip>
           at the optimum (N = {optRow.N}) the utilities are {f(100 * (optRow.energy + optRow.cooling) / optRow.total, 0)} %

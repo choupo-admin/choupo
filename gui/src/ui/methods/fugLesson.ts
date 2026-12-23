@@ -73,7 +73,7 @@ export const FUG_STEPS: readonly LessonStep[] = [
       + "of the component flows that the Fenske distribution assigns to each product.  A "
       + "stage-by-stage column is specified the other way, by a product flow and a reflux "
       + "ratio, and returns the compositions.  The count \\(N\\) is in equilibrium (ideal) "
-      + "stages, each of which leaves its vapour and its liquid at equilibrium; it is a real "
+      + "stages, each of which leaves its vapor and its liquid at equilibrium; it is a real "
       + "number in every relation of this chapter.",
     formula: String.raw`\begin{aligned}
 r_\mathrm{LK} &= \frac{d_\mathrm{LK}}{F z_\mathrm{LK}} &\qquad r_\mathrm{HK} &= \frac{d_\mathrm{HK}}{F z_\mathrm{HK}}\\[6pt]
@@ -91,7 +91,7 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
       { sym: "d_\\mathrm{LK}", means: "molar flow of the light key in the distillate", unit: "kmol/s" },
       { sym: "d_\\mathrm{HK}", means: "molar flow of the heavy key in the distillate", unit: "kmol/s" },
       { sym: "F", means: "molar flow of the feed", unit: "kmol/s" },
-      { sym: "z_i", means: "mole fraction of component i in the feed, normalised by the "
+      { sym: "z_i", means: "mole fraction of component i in the feed, normalized by the "
         + "engine to a sum of 1", unit: "-" },
       { sym: "z_\\mathrm{LK}", means: "mole fraction of the light key in the feed", unit: "-" },
       { sym: "z_\\mathrm{HK}", means: "mole fraction of the heavy key in the feed", unit: "-" },
@@ -162,7 +162,7 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
         terms: ["Fenske"] },
     ],
     body: "At total reflux the operating lines coincide with the diagonal, the composition of "
-      + "the vapour rising from a stage equals that of the liquid descending to it, and each "
+      + "the vapor rising from a stage equals that of the liquid descending to it, and each "
       + "{@equilibrium-stage|equilibrium stage} multiplies the ratio of the two key mole fractions by "
       + "\\(\\alpha_\\mathrm{LK}\\).  In the Fenske equation the product of the two key ratios between distillate "
       + "and bottoms is the {@separation-factor|separation factor} \\(S\\), and the number of stages that gives it "
@@ -235,7 +235,7 @@ d_i &= F z_i\,\frac{d_i/b_i}{1 + d_i/b_i} &\qquad b_i &= F z_i - d_i
       + "searches the interval between the keys only, from \\(1 + 10^{-6}\\) to "
       + "\\(\\alpha_\\mathrm{LK} - 10^{-6}\\), by bisection, up to 200 halvings, until the "
       + "{@residual|residual} of the first equation is below \\(10^{-10}\\).  It takes \\(q = 1 - "
-      + "v_\\mathrm{f}\\), with the vapour fraction of the feed resolved by a flash at the "
+      + "v_\\mathrm{f}\\), with the vapor fraction of the feed resolved by a flash at the "
       + "feed's declared temperature and pressure unless the feed stream carries one; \\(q\\) "
       + "therefore lies between 0 and 1, and a {@subcooling|subcooled} feed is treated as \\(q = 1\\), a "
       + "{@superheat|superheated} one as \\(q = 0\\).  The distillate composition in the second equation is "
@@ -250,10 +250,10 @@ q &= 1 - v_\mathrm{f}
       { sym: "\\theta", means: "root of the first Underwood equation between the volatilities "
         + "of the two keys", unit: "-" },
       { sym: "q", means: "liquid fraction of the feed as the engine takes it; in a handbook, "
-        + "the heat to vaporise one mole of feed divided by the molar {@latent-heat|heat of vaporisation}, "
+        + "the heat to vaporize one mole of feed divided by the molar {@latent-heat|heat of vaporization}, "
         + "which exceeds 1 for a subcooled feed and is negative for a superheated one",
         unit: "-" },
-      { sym: "v_\\mathrm{f}", means: "molar vapour fraction of the feed", unit: "-" },
+      { sym: "v_\\mathrm{f}", means: "molar vapor fraction of the feed", unit: "-" },
       { sym: "R_\\mathrm{min}", means: "minimum reflux ratio, the reflux-to-distillate molar "
         + "ratio at which the number of stages is infinite", unit: "-" },
     ],
@@ -338,14 +338,14 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
     body: "The shortcut relations give flows and compositions only.  To close the energy "
       + "balance the engine places each product at its own bubble point at the column "
       + "pressure, as {@saturation|saturated liquid}: a total condenser and a partial reboiler.  The "
-      + "condenser duty is the heat of condensation of the overhead vapour, \\((R + 1) D\\), "
+      + "condenser duty is the heat of condensation of the overhead vapor, \\((R + 1) D\\), "
       + "at the distillate composition and bubble point; the reboiler duty is the remainder "
-      + "of the enthalpy balance over the column, with the feed at its declared state.  The vapour is priced at the bubble "
+      + "of the enthalpy balance over the column, with the feed at its declared state.  The vapor is priced at the bubble "
       + "temperature, not at its dew temperature: the sensible heat of the overhead between the two is left out of the "
-      + "condenser and falls on the reboiler, which closes the balance; the two coincide for a pure distillate.  "
+      + "condenser duty, and the reboiler duty, which closes the balance, is lower by the same amount; the two temperatures coincide for a pure distillate.  "
       + "Where the distillate contains a component whose critical temperature is below the "
       + "distillate's bubble point, a liquid distillate is unphysical; the engine then "
-      + "reports a {@partial-condenser|partial condenser}, the distillate leaving as saturated vapour at its {@dew-point|dew "
+      + "reports a {@partial-condenser|partial condenser}, the distillate leaving as saturated vapor at its {@dew-point|dew "
       + "point} and the condenser duty being that of the reflux \\(R D\\) alone, and "
       + "announces the change in the run's report.",
     formula: String.raw`\begin{aligned}
@@ -355,13 +355,13 @@ Q_\mathrm{R} &= D\,h_D + B\,h_B - F\,h_F - Q_\mathrm{C}
     where: [
       { sym: "Q_\\mathrm{C}", means: "condenser duty, negative for heat removed", unit: "kW" },
       { sym: "Q_\\mathrm{R}", means: "reboiler duty", unit: "kW" },
-      { sym: "\\lambda_D", means: "molar enthalpy of vaporisation of the distillate at its "
-        + "bubble point: saturated vapour less saturated liquid at that temperature and "
+      { sym: "\\lambda_D", means: "molar enthalpy of vaporization of the distillate at its "
+        + "bubble point: saturated vapor less saturated liquid at that temperature and "
         + "composition", unit: "J/mol" },
       { sym: "h_D", means: "molar enthalpy of the distillate at its published state", unit: "J/mol" },
       { sym: "h_B", means: "molar enthalpy of the bottoms, saturated liquid", unit: "J/mol" },
       { sym: "h_F", means: "molar enthalpy of the feed at its declared temperature, pressure "
-        + "and resolved vapour fraction", unit: "J/mol" },
+        + "and resolved vapor fraction", unit: "J/mol" },
     ],
   },
   {
@@ -414,7 +414,7 @@ export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] 
     id: "one-near-ideal-witness",
     title: "One near-ideal chapter case and one stage count convention",
     body: "The comparison with the stage-by-stage column is made on benzene and toluene "
-      + "with ideal liquid and ideal-gas vapour, a pair whose \\(\\alpha\\) changes little "
+      + "with ideal liquid and ideal-gas vapor, a pair whose \\(\\alpha\\) changes little "
       + "over the column.  The agreement it shows is a property of that pair and says "
       + "nothing of a strongly non-ideal mixture.  The Fenske count includes every "
       + "equilibrium stage between the two product compositions, so with a total condenser "
@@ -425,8 +425,8 @@ export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] 
   {
     id: "constant-molar-overflow",
     title: "Constant molar overflow",
-    body: "Underwood's derivation assumes equal molar heats of vaporisation, so the internal "
-      + "vapour and liquid flows are constant within each section.  The engine's Wang-Henke "
+    body: "Underwood's derivation assumes equal molar heats of vaporization, so the internal "
+      + "vapor and liquid flows are constant within each section.  The engine's Wang-Henke "
       + "and simultaneous column models make the same assumption; the full MESH model, with "
       + "an enthalpy balance on every stage, is free of it.",
   },

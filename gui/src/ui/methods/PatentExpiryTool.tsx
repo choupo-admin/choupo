@@ -53,6 +53,7 @@ import {
   type PatentInputs, type PriceMode,
 } from "./patentExpiryMath.js";
 import { setActiveMethodTool } from "./registry.js";
+import { niceTicks } from "./axisTicks.js";
 
 export const DEEPER_FACTOR_DEFAULT = 0.5;
 
@@ -88,7 +89,7 @@ function Example({ n, title, children }: { n: number; title: string; children: R
 function InEngine({ id, facts }: { id: string; facts: readonly EngineFact[] }): JSX.Element {
   return (
     <Text size="xs" c="dimmed" data-engine={id}>
-      In the engine: {facts.map((g) => `${g.says} (${g.file})`).join(" ")}
+      In the engine: {facts.map((g) => `${g.says.replace(/\.$/, "")} (${g.file})`).join("; ")}.
     </Text>
   );
 }
@@ -132,7 +133,7 @@ function LineChart({ series, xLabel, yLabel, yMax, caption, id }: {
   const top = yMax ?? Math.max(...series.flatMap((s) => s.ys), 1e-9) * 1.1;
   const sx = (x: number) => ML + ((x - xMin) / Math.max(xMax - xMin, 1e-9)) * (W - ML - MR);
   const sy = (y: number) => H - MB - (y / top) * (H - MT - MB);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * top);
+  const ticks = niceTicks(0, top);
   return (
     <Box data-chart={id} style={{ maxWidth: W }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={caption}>
@@ -198,7 +199,7 @@ function CurveEditor({ curve, onEdit, active }: {
                   onChange={(v) => { if (typeof v === "number" && Number.isFinite(v)) onEdit(i, v); }} />
               </Table.Td>
               <Table.Td>
-                <Badge size="sm" variant={p.origin === "stated" ? "filled" : "light"}
+                <Badge size="sm" miw="max-content" styles={{ label: { whiteSpace: "nowrap", overflowWrap: "normal" } }} variant={p.origin === "stated" ? "filled" : "light"}
                   color={p.origin === "stated" ? "teal" : "orange"}>{p.origin}</Badge>
               </Table.Td>
               <Table.Td>{p.note}</Table.Td>
@@ -293,6 +294,7 @@ export function PatentExpiryTool(): JSX.Element {
         </Text>
       )}
       <Group align="flex-start" gap="lg" mt={8} wrap="wrap">
+        <Box style={{ flex: "1 1 400px", minWidth: 0, maxWidth: 520 }}>
         <LineChart id="volume-chart" caption="Tablets sold per year"
           xLabel="operating year" yLabel="million tablets / yr"
           series={[
@@ -300,9 +302,12 @@ export function PatentExpiryTool(): JSX.Element {
             { label: "design production Q", color: INK, dashed: true, xs: yearsAxis,
               ys: yearsAxis.map(() => inp.capacityMTablets) },
           ]} />
+        </Box>
+        <Box style={{ flex: "1 1 400px", minWidth: 0, maxWidth: 520 }}>
         <LineChart id="price-chart" caption="Net ex-factory price per tablet"
           xLabel="operating year" yLabel="EUR / tablet"
           series={[{ label: "generic price", color: ORANGE, xs: yearsAxis, ys: sum.rows.map((r) => r.price) }]} />
+        </Box>
       </Group>
       <OriginMark of={["page", "assumption"]} note="computed in this chapter from the curves of Examples 2 and 4; a reading of the model, not a forecast" />
     </Box>
@@ -565,7 +570,7 @@ export function PatentExpiryTool(): JSX.Element {
             price) reproduces in the engine.
           </Text>
           <Text size="xs" c="dimmed">
-            The revenue is linear in the one price, so the equality tests the engine&apos;s ramp-up and discounting against the arithmetic of step 5; it is not a
+            The revenue is linear in the one price, so the equality tests the engine&apos;s ramp-up and discounting against the arithmetic of this section; it is not a
             test of the market curves, which the engine does not hold.
           </Text>
         </>
@@ -581,7 +586,7 @@ export function PatentExpiryTool(): JSX.Element {
         note="rampUp and price from the table of Example 4, for the discount rate and tablet mass set above" />
       <Text size="sm" data-paste-summary="">
         Mean volume <b>{fmtM(base.meanTablets)} million tablets a year</b>; revenue <b>{fmt(base.totalRevenueMEUR, 1)} M EUR</b> over {inp.projectLife} years
-        ({fmt(base.pvRevenueMEUR, 1)} M EUR in present value at the launch); simple average price <b>{fmt(base.meanPrice, 3)} EUR a tablet</b>;
+        ({fmt(base.pvRevenueMEUR, 1)} M EUR in present value at the launch); volume-weighted mean price <b>{fmt(base.meanPrice, 3)} EUR a tablet</b>;
         discounted-volume-weighted price p* <b>{fmt(base.pasteTabletPrice, 3)} EUR a tablet = {fmt(base.pastePricePerKg, 1)} EUR/kg</b> of packagedTablets.
         The case declares one price of {fmt(CASE_DECLARED_PRICE_EUR, 1)} EUR a tablet, the four-producer price of the FDA reading.
       </Text>
@@ -610,8 +615,10 @@ export function PatentExpiryTool(): JSX.Element {
               <Table.Td>
                 <Text size="xs">{s.cite}</Text>
                 <Text size="xs" c="dimmed">Read: {s.read}.</Text>
-                <Anchor href={s.url} target="_blank" rel="noopener noreferrer" size="xs"
-                  style={{ overflowWrap: "anywhere" }}>{s.url}</Anchor>
+                {s.url.startsWith("http")
+                  ? <Anchor href={s.url} target="_blank" rel="noopener noreferrer" size="xs"
+                      style={{ overflowWrap: "anywhere" }}>{s.url}</Anchor>
+                  : <Text size="xs" c="dimmed" style={{ overflowWrap: "anywhere" }}>{s.url}</Text>}
               </Table.Td>
             </Table.Tr>
           ))}

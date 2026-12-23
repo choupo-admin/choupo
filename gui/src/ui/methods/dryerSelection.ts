@@ -159,7 +159,7 @@ export const SOURCES: Readonly<Record<SourceId, Source>> = {
 };
 
 export const citeOf = (ids: readonly SourceId[]): string =>
-  ids.map((s) => `${SOURCES[s].work}, ${SOURCES[s].where}`).join("; ");
+  [...new Set(ids)].map((s) => `${SOURCES[s].work}, ${SOURCES[s].where}`).join("; ");
 
 // ---- the nine types (the first seven C460; flash and agitated vacuum C508) ----------------------------------------------------------------
 
@@ -206,9 +206,9 @@ export interface DryerInfo {
 export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
   spray: {
     id: "spray", label: "Spray dryer",
-    idea: "A pumpable liquid is atomised into a hot gas in a tall chamber; each droplet "
+    idea: "A pumpable liquid is atomized into a hot gas in a tall chamber; each droplet "
       + "dries into a particle while it falls; the hot gas enters at the roof around the "
-      + "atomiser, and the powder is separated from the gas at the bottom of the cone and "
+      + "atomizer, and the powder is separated from the gas at the bottom of the cone and "
       + "in a cyclone or bag filter on the exhaust duct.",
     ideaSrc: ["vtl-spray", "perry-t12-11", "muj-spray"],
     heat: { value: "convective (hot gas contacts the droplets)", src: ["muj-heat"] },
@@ -224,7 +224,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     feed: {
       solution: { fit: "yes", why: "suited to large capacities; the product is usually powdery, "
         + "spherical and free-flowing", src: ["perry-t12-11", "muj-t1.1"] },
-      paste: { fit: "conditional", why: "only if the paste can be pumped to the atomiser, which "
+      paste: { fit: "conditional", why: "only if the paste can be pumped to the atomizer, which "
         + "needs special pumping equipment (a filter cake is re-slurried first)",
         src: ["perry-t12-11", "muj-feed"] },
       cake: { fit: "no", why: "Table 1.1 ticks the spray dryer for solutions, slurries and pastes, not for cakes: a cake is re-slurried to a pumpable liquid first",
@@ -234,7 +234,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     },
     engine: {
       name: "steady/drying/sprayDryer01_sugar",
-      note: "the engine's sprayDryer: a 40 wt % sugar solution atomised by a rotary wheel, "
+      note: "the engine's sprayDryer: a 40 wt % sugar solution atomized by a rotary wheel, "
         + "droplet drying on a falling-rate curve, the powder's moisture from a sorption isotherm",
     },
   },
@@ -268,7 +268,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
       cake: { fit: "yes", why: "Table 1.1 ticks the direct rotary dryer for both centrifuge and filter cakes",
         src: ["muj-t1.1"] },
       granular: { fit: "yes", why: "universally applicable to particulate materials; the usual "
-        + "choice for granular crystals above about 300 micrometres", src: ["vtl-rotary", "muj-feed"] },
+        + "choice for granular crystals above about 300 micrometers", src: ["vtl-rotary", "muj-feed"] },
     },
     engine: {
       name: "steady/drying/convDryer01_sugar_curve",
@@ -278,7 +278,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     },
   },
   fluidBed: {
-    id: "fluidBed", label: "Fluidised-bed dryer",
+    id: "fluidBed", label: "Fluidized-bed dryer",
     idea: "Hot gas blown up through a perforated plate keeps a deep bed of particles "
       + "suspended and mixed like a boiling liquid; the particles dry in intimate contact "
       + "with the gas and overflow a weir continuously, or the bed is emptied batchwise; a "
@@ -301,9 +301,9 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
         + "the difficulty", src: ["perry-t12-11", "muj-feed"] },
       cake: { fit: "yes", why: "Table 1.1 ticks the fluid-bed dryer for both centrifuge and filter cakes",
         src: ["muj-t1.1"] },
-      granular: { fit: "yes", why: "suited to crystals, granules and short fibres, at high "
-        + "capacities, when the particles fluidise (about 0.1 mm and larger in van 't Land; "
-        + "Perry admits free-flowing powders of 150 micrometres or less 'if not too dusty'; "
+      granular: { fit: "yes", why: "suited to crystals, granules and short fibers, at high "
+        + "capacities, when the particles fluidize (about 0.1 mm and larger in van 't Land; "
+        + "Perry admits free-flowing powders of 150 micrometers or less 'if not too dusty'; "
         + "Towler gives 1 to 3 mm): the lower size limit is not one number across the books",
         src: ["perry-t12-11", "vtl-text", "tow-text"] },
     },
@@ -311,7 +311,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
       name: "steady/drying/solidDryer01_sugar",
       note: "the engine's solidDryer: a powder dried toward the moisture set by hot air and its "
         + "sorption isotherm, with the binding limit named; it is the nearest model of a "
-        + "well-mixed bed but has no fluidisation, bubbles or bed height",
+        + "well-mixed bed but has no fluidization, bubbles or bed height",
     },
   },
   tray: {
@@ -344,7 +344,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     },
     engine: {
       name: "batch/drying/dryer01_sucrose_tray",
-      note: "the engine's batchDryer: one wet sucrose tray in declared 60 C air, the constant-rate "
+      note: "the engine's batchDryer: one wet sucrose tray in declared nitrogen at 60 °C, the constant-rate "
         + "and falling-rate periods, the wet bulb and the GAB equilibrium moisture as results",
     },
   },
@@ -370,7 +370,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
         + "layer (an extruder or granulator upstream)", src: ["perry-t12-11", "vtl-conveyor"] },
       cake: { fit: "no", why: "Table 1.1 does not tick the belt dryer for cakes (its columns are the free-flowing and formed solids): the cake is pre-formed first",
         src: ["muj-t1.1"] },
-      granular: { fit: "yes", why: "coarse particles, from about 1 mm to several centimetres, "
+      granular: { fit: "yes", why: "coarse particles, from about 1 mm to several centimeters, "
         + "pellets and fragile crystals; the layer must be permeable",
         src: ["vtl-conveyor", "muj-t1.1", "perry-t12-11"] },
     },
@@ -380,7 +380,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     id: "drum", label: "Drum dryer",
     idea: "A thin film of liquid or paste is spread on the outside of a slowly rotating "
       + "steam-heated drum (here by dipping the drum into a pan of the feed), dries during "
-      + "less than one turn and is scraped off by a knife as flakes; the vapour leaves "
+      + "less than one turn and is scraped off by a knife as flakes; the vapor leaves "
       + "through a hood.",
     ideaSrc: ["vtl-drum", "perry-t12-11", "muj-drum"],
     heat: { value: "conductive (steam inside the drum)", src: ["muj-t1.1", "vtl-drum"] },
@@ -408,7 +408,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
   freeze: {
     id: "freeze", label: "Freeze dryer",
     idea: "The product is frozen, then held under a deep vacuum on heated shelves while "
-      + "its ice sublimes; the vapour is caught on a very cold condenser in front of the "
+      + "its ice sublimes; the vapor is caught on a very cold condenser in front of the "
       + "vacuum pumps.",
     ideaSrc: ["vtl-freeze", "muj-heat"],
     heat: { value: "conduction or radiation into a frozen product, air removed", src: ["perry-t12-11"] },
@@ -424,7 +424,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     },
     feed: {
       solution: { fit: "yes", why: "expensive, usually only for high-value, heat-sensitive or "
-        + "easily oxidised products such as pharmaceuticals", src: ["perry-t12-11"] },
+        + "easily oxidized products such as pharmaceuticals", src: ["perry-t12-11"] },
       paste: { fit: "conditional", why: "as for solutions: only where the value of the product "
         + "carries the cost", src: ["perry-t12-11"] },
       cake: { fit: "conditional", why: "not a row of Table 1.1; a cake is a solid like any other here, and the freeze dryer is for a product whose value carries its cost",
@@ -487,8 +487,8 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     idea: "A closed, jacketed vessel holds one batch of wet solid, liquid or paste under vacuum; hot "
       + "water, steam or thermal oil in the jacket heats it by conduction while the contents "
       + "are moved, either by a stirrer inside a fixed vessel (the pan, conical-screw, paddle "
-      + "and plough types) or by turning the whole vessel (the tumbler or double-cone type); "
-      + "the vapour leaves through a dust filter to a condenser, which recovers the solvent, "
+      + "and plow types) or by turning the whole vessel (the tumbler or double-cone type); "
+      + "the vapor leaves through a dust filter to a condenser, which recovers the solvent, "
       + "and the dry batch is discharged through a port.",
     ideaSrc: ["perry-agbatch", "vtl-agvac", "tow-t10.7"],
     heat: { value: "conductive (jacket, and sometimes the stirrer, heated by hot water, steam or "
@@ -516,13 +516,13 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
       cake: { fit: "conditional", why: "not a row of Table 1.1; the books place it with the wet solids that need vacuum, a closed vessel or low temperature, so test the cake in it",
         src: ["muj-feed","perry-t12-11"] },
       granular: { fit: "yes", why: "free-flowing powders in small batches (1000 L or less), when the "
-        + "product is heat-sensitive, oxidises in air, is toxic or is wet with a flammable "
+        + "product is heat-sensitive, oxidizes in air, is toxic or is wet with a flammable "
         + "solvent; the agitation causes some degradation or balling up, so a fragile "
         + "product belongs in a non-agitated vacuum tray",
         src: ["perry-agbatch", "vtl-batch-tree", "perry-t12-11"] },
     },
     engine: null,
-    engineGap: "nothing stands near it: the engine's batchDryer is a tray in air of declared, constant "
+    engineGap: "nothing stands near it: the engine's batchDryer is a tray in a gas of declared, constant "
       + "condition (convective, at atmospheric pressure, no jacket, no stirrer, no vacuum or "
       + "condenser), so it is not this dryer; no unit of the engine models conduction through a "
       + "jacket into a stirred batch under vacuum",
@@ -536,7 +536,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
  *  SUBLIMATION_NOTE). */
 export const FREEZE_COST_NOTE: { text: string; src: readonly SourceId[] } = {
   text: "Freeze drying of coffee costs two to three times what spray drying does, and keeps "
-    + "the flavour better; the cost is the vacuum and the long cycle, not a dearer heat.",
+    + "the flavor better; the cost is the vacuum and the long cycle, not a dearer heat.",
   src: ["muj-heat"],
 };
 
@@ -620,7 +620,7 @@ const flowNotes = (i: Inputs, picks: readonly DryerId[]): Reason[] => {
   }
   if (picks.includes("fluidBed")) {
     out.push({
-      text: "A well-mixed continuous fluidised bed has one temperature, equal to the product and "
+      text: "A well-mixed continuous fluidized bed has one temperature, equal to the product and "
         + "exhaust gas temperatures, so co-current against counter-current does not arise: the "
         + "product temperature is the exhaust temperature chosen.",
       src: ["muj-fluid"] });
@@ -666,7 +666,7 @@ export const RULES: readonly Rule[] = [
           + "choice, and the freeze dryer the one for a product whose value carries it.",
         src: ["muj-feed", "perry-t12-11", "perry-agbatch", "vtl-agvac"] },
       { text: "Pharmaceutical freeze drying is usually batchwise, because of good "
-          + "manufacturing practice, and a heat-sensitive, easily oxidised product is exactly "
+          + "manufacturing practice, and a heat-sensitive, easily oxidized product is exactly "
           + "what the table of feed forms assigns to it.",
         src: ["vtl-freeze", "perry-t12-11"] },
       { text: FREEZE_COST_NOTE.text, src: FREEZE_COST_NOTE.src },
@@ -776,7 +776,7 @@ export const RULES: readonly Rule[] = [
     reasons: (i) => [
       { text: "A drum dryer takes a paste or sludge only when it can be made to flow.",
         src: ["perry-t12-11", "muj-t1.1"] },
-      { text: "A spray dryer takes a paste only if it can be pumped to the atomiser, which "
+      { text: "A spray dryer takes a paste only if it can be pumped to the atomizer, which "
           + "needs special pumping equipment; a hard paste can be diluted to a pumpable slurry "
           + "first, at an extra cost.",
         src: ["perry-t12-11", "muj-feed"] },
@@ -785,7 +785,7 @@ export const RULES: readonly Rule[] = [
           + "Mujumdar: the pneumatic dryer requires mixing of feed with dry product to disperse "
           + "the wet solid in the gas), and it is well suited to high capacities.",
         src: ["perry-t12-11", "muj-feed", "perry-flash"] },
-      { text: "Continuous dryers for pastes and sludges also include fluidised-bed, band and "
+      { text: "Continuous dryers for pastes and sludges also include fluidized-bed, band and "
           + "rotary types, which need the feed blended with dry product or pre-formed.",
         src: ["muj-feed"] },
       ...flowNotes(i, ["drum", "spray", "flash"]),
@@ -851,7 +851,7 @@ export const RULES: readonly Rule[] = [
     picks: ["tray", "agitatedVacuum", "freeze"], outside: null,
     reasons: () => [
       { text: "At a maximum product temperature of 30 degC or below, or when the product "
-          + "oxidises in air or is toxic, the batch tree goes to vacuum drying: a vacuum tray "
+          + "oxidizes in air or is toxic, the batch tree goes to vacuum drying: a vacuum tray "
           + "dryer if no agitation is needed, an agitated vacuum dryer if it is (a tumbler or "
           + "double-cone if the agitation must be gentle).",
         src: ["vtl-batch-tree", "vtl-text", "vtl-agvac"] },
@@ -875,13 +875,13 @@ export const RULES: readonly Rule[] = [
     ],
   },
   {
-    id: "gran-batch-flammable", label: "Granular, batch, fine, flammable vapour or dust",
+    id: "gran-batch-flammable", label: "Granular, batch, fine, flammable vapor or dust",
     when: (i) => i.feed === "granular" && i.mode === "batch" && notLow(i) && i.flammable
       && i.size === "fine" && !i.fragile,
     picks: ["agitatedVacuum", "tray"], outside: null,
     reasons: () => [
-      { text: "In van 't Land's batch tree a flammable vapour sends the product to vacuum drying "
-          + "once a fluidised bed is ruled out, and below 0.1 mm it is: a vacuum tray dryer if no "
+      { text: "In van 't Land's batch tree a flammable vapor sends the product to vacuum drying "
+          + "once a fluidized bed is ruled out, and below 0.1 mm it is: a vacuum tray dryer if no "
           + "agitation is needed, an agitated vacuum dryer if it is.  Perry says the batch forms "
           + "are almost invariably run under vacuum, with a nitrogen bleed late in the cycle to "
           + "keep the solids temperature low, especially for removing flammable organic "
@@ -898,7 +898,7 @@ export const RULES: readonly Rule[] = [
       { text: i.fragile
           ? "Non-agitated dryers (tray, belt, through-circulation) are preferable for fragile "
             + "particles, where attrition is to be avoided."
-          : "A fluidised bed is worth considering from about 0.1 mm; with smaller particles the "
+          : "A fluidized bed is worth considering from about 0.1 mm; with smaller particles the "
             + "equipment needed to handle them may be too large, and the batch tree then ends "
             + "in a tray dryer (post-treatment of lumps is necessary).",
         src: i.fragile ? ["perry-cons", "muj-t1.1"] : ["vtl-text", "vtl-batch-tree"] },
@@ -916,8 +916,8 @@ export const RULES: readonly Rule[] = [
     when: (i) => i.feed === "granular" && i.mode === "batch",
     picks: ["fluidBed", "tray"], outside: null,
     reasons: () => [
-      { text: "From a mean particle size of about 0.1 mm a batch fluidised-bed dryer may be "
-          + "considered, with inert gas if the vapour or dust can burn; a small fluid-bed test "
+      { text: "From a mean particle size of about 0.1 mm a batch fluidized-bed dryer may be "
+          + "considered, with inert gas if the vapor or dust can burn; a small fluid-bed test "
           + "unit is easy to run.",
         src: ["vtl-text", "vtl-batch-tree"] },
       { text: "A batch tray dryer is rarely economical except for long cycles, several products "
@@ -938,9 +938,9 @@ export const RULES: readonly Rule[] = [
       { text: i.fragile
           ? "The belt does not move the material while it dries, which is why it suits fragile "
             + "particles; a rotary dryer breaks crystals unless its flights are designed for them."
-          : "For particles of several millimetres and above, through-circulation, rotary and "
+          : "For particles of several millimeters and above, through-circulation, rotary and "
             + "spouted-bed dryers are all suitable; a direct rotary dryer is the usual choice "
-            + "for granular crystals above about 300 micrometres.",
+            + "for granular crystals above about 300 micrometers.",
         src: i.fragile ? ["vtl-conveyor", "muj-feed", "perry-cons"] : ["perry-cons", "muj-feed"] },
       ...flowNotes(i, ["belt", "rotary"]),
     ],
@@ -958,7 +958,7 @@ export const RULES: readonly Rule[] = [
       { text: "Perry gives the same condition: the moisture must go instantaneously, internal "
           + "diffusion must not limit and the particles must be small enough for heat and mass "
           + "transfer from their interior to be essentially instantaneous; a pneumatic dryer "
-          + "suits heat-sensitive, easily oxidised or flammable material that cannot stay long "
+          + "suits heat-sensitive, easily oxidized or flammable material that cannot stay long "
           + "at the conditions, but rarely an abrasive solid, and it can reduce the particle "
           + "size of a friable one.",
         src: ["perry-flash"] },
@@ -979,16 +979,16 @@ export const RULES: readonly Rule[] = [
     when: (i) => i.feed === "granular" && i.mode === "continuous" && i.size === "medium",
     picks: ["fluidBed", "rotary"], outside: null,
     reasons: (i) => [
-      { text: "In the continuous tree, particles larger than 0.1 mm that fluidise go to a "
-          + "fluidised-bed dryer; what cannot be handled by a flash or fluid-bed dryer can "
+      { text: "In the continuous tree, particles larger than 0.1 mm that fluidize go to a "
+          + "fluidized-bed dryer; what cannot be handled by a flash or fluid-bed dryer can "
           + "often be done in a direct-heat rotary dryer.",
         src: ["vtl-cont-tree", "vtl-text"] },
-      { text: "A fluidised bed suits crystals and granules at high capacities, has no moving "
-          + "parts and a fan duty that is high because the fan fluidises the bed.",
+      { text: "A fluidized bed suits crystals and granules at high capacities, has no moving "
+          + "parts and a fan duty that is high because the fan fluidizes the bed.",
         src: ["perry-fluid", "vtl-fluid"] },
       { text: "If a test on the sample shows the drying is over in about 10 s (surface moisture "
           + "only), say so in the question above: van 't Land's tree then ends at the flash "
-          + "dryer, ahead of the fluidised bed.",
+          + "dryer, ahead of the fluidized bed.",
         src: ["vtl-cont-tree", "vtl-flash-sel"] },
       ...flowNotes(i, ["fluidBed", "rotary"]),
     ],
@@ -998,7 +998,7 @@ export const RULES: readonly Rule[] = [
     when: (i) => i.feed === "granular" && i.mode === "continuous" && i.size === "fine",
     picks: [], outside: "an indirect-heat rotary dryer (steam-tube) or a disk dryer",
     reasons: () => [
-      { text: "Below 0.1 mm van 't Land's continuous tree leaves the fluidised bed and ends at a "
+      { text: "Below 0.1 mm van 't Land's continuous tree leaves the fluidized bed and ends at a "
           + "convection or conduction dryer with a rotating shell or agitation (a rotary or "
           + "disk dryer); if the drying takes about 10 s or less it ends at a flash dryer "
           + "instead, which the question above selects.",
@@ -1007,15 +1007,15 @@ export const RULES: readonly Rule[] = [
           + "fines: if the solids contain extremely fine particles the large gas volumes and "
           + "high gas velocities of a direct dryer entrain them in the exit gas, and the "
           + "indirect types (steam-tube, steam-jacket) need only enough gas to carry the "
-          + "vapour away; Perry likewise advises the indirect mode for a feed with fines, and "
+          + "vapor away; Perry likewise advises the indirect mode for a feed with fines, and "
           + "lists the continuous agitated and rotating dryers, whose chief advantage is low "
           + "dust loss, for free-flowing powders of 100 mesh or less.",
         src: ["muj-rotary", "perry-direct", "muj-feed", "perry-t12-11"] },
-      { text: "THE BOOKS DISAGREE here: Perry's Table 12-11 marks a fluidised bed 'suitable, if "
-          + "not too dusty' for free-flowing powders of 100 mesh (150 micrometres) or less, "
+      { text: "THE BOOKS DISAGREE here: Perry's Table 12-11 marks a fluidized bed 'suitable, if "
+          + "not too dusty' for free-flowing powders of 100 mesh (150 micrometers) or less, "
           + "with internal coils for fine powders, while van 't Land's tree stops the fluid "
           + "bed at 0.1 mm and his batch text says equipment for smaller particles may be too "
-          + "large.  The thresholds differ too (150 against 100 micrometres).  How dusty the "
+          + "large.  The thresholds differ too (150 against 100 micrometers).  How dusty the "
           + "powder is decides it: test it.",
         src: ["perry-t12-11", "vtl-cont-tree", "vtl-text"] },
     ],
@@ -1051,7 +1051,7 @@ export function scaleWarnings(i: Inputs): Reason[] {
   if (i.scale === "medium") {
     out.push({
       text: "Between 50 kg/h and 1 t/h either batch or continuous equipment may be suitable; "
-        + "the neighbouring operations upstream and downstream usually decide.",
+        + "the neighboring operations upstream and downstream usually decide.",
       src: ["perry-cons", "vtl-text"],
     });
   }
@@ -1080,19 +1080,19 @@ export function questionWarnings(i: Inputs): Reason[] {
   if (i.flammable) {
     out.push({
       text: i.mode === "batch"
-        ? "Dust or solvent vapour that can burn changes the dryer, not only its settings.  In the "
+        ? "Dust or solvent vapor that can burn changes the dryer, not only its settings.  In the "
           + "books the way out is to dry under vacuum (a closed vessel, the solvent recovered in a "
           + "condenser, no air to burn it), or in an inert gas such as nitrogen: a batch "
-          + "fluidised bed can run on inert gas.  Where a hot-air dryer stays, Mujumdar's remedies are to cut the oxygen by "
+          + "fluidized bed can run on inert gas.  Where a hot-air dryer stays, Mujumdar's remedies are to cut the oxygen by "
           + "recycling the gas, to fit explosion vents and to avoid any build-up of product; "
           + "removing every source of ignition is not accepted as enough."
-        : "Dust or solvent vapour that can burn changes the dryer, not only its settings.  In "
+        : "Dust or solvent vapor that can burn changes the dryer, not only its settings.  In "
           + "van 't Land's continuous tree a solvent to be evaporated and recovered comes first "
           + "of all and ends at a conduction dryer with an inert stripping gas (a plate dryer), "
           + "because a convective dryer would have to condense the solvent from a large "
-          + "carrier-gas flow; a fluidised bed on warm nitrogen is his example for hexane on "
+          + "carrier-gas flow; a fluidized bed on warm nitrogen is his example for hexane on "
           + "polyethylene.  Mujumdar's remedies for a convective dryer are a closed cycle or "
-          + "self-inertising system with the oxygen cut by recycling, explosion vents and no "
+          + "self-inertizing system with the oxygen cut by recycling, explosion vents and no "
           + "build-up of product (it is often cheaper to inert the system than to build a "
           + "chamber that withstands the explosion); Perry notes that indirect dryers suit "
           + "reduced pressure and inert atmospheres, and that a flash dryer, which holds little "
@@ -1107,7 +1107,7 @@ export function questionWarnings(i: Inputs): Reason[] {
       text: "A sticky or lumpy feed does not feed, disperse or flow as it arrives.  The books' "
         + "remedies are three: mix it back with dry product until it is friable (Mujumdar and "
         + "Perry name the continuous rotary and the pneumatic dryer for pastes and sludges; "
-        + "the difficulty of a fluidised bed is dispersing the feed in the bed), pre-form it by extruding or granulating so a permeable bed can be laid, or "
+        + "the difficulty of a fluidized bed is dispersing the feed in the bed), pre-form it by extruding or granulating so a permeable bed can be laid, or "
         + "break it up in the dryer with a mill or an air-swept disintegrator.  Each has a "
         + "price: the recycled product is dried again, which costs heat and capacity; a "
         + "rotating vessel can ball sticky solids up (a special agitator design prevents it); "
@@ -1130,14 +1130,14 @@ export const AROUND_THE_DRYER: readonly AroundItem[] = [
       + "sticky.  Mujumdar counts the preprocessing (mechanical dewatering, centrifugation, "
       + "evaporation, pressing) as part of the dryer system, and his vendor checklist asks "
       + "about the operations before and after the dryer.  The feed system itself is part of "
-      + "the choice: a spray dryer needs the feed pumped to an atomiser, a flash dryer a "
+      + "the choice: a spray dryer needs the feed pumped to an atomizer, a flash dryer a "
       + "flooded screw and a disperser (or a mill, or back-mixing with dry product), and a tray "
       + "dryer wants a paste pre-formed so that a bed of uniform depth can be laid.",
     src: ["muj-prepost", "perry-t12-11", "vtl-flash", "perry-tray-cycle"],
   },
   {
     heading: "After the gas: cleaning the exhaust",
-    text: "The exhaust carries dust and vapour out of every dryer that uses a large gas flow, "
+    text: "The exhaust carries dust and vapor out of every dryer that uses a large gas flow, "
       + "and the equipment to clean it may be very large and dear, especially for very small "
       + "particles.  A cyclone is the cheap first step (the books' spray and flash dryers have "
       + "one), and bag filters, scrubbers or electrostatic precipitators follow where the "
@@ -1151,7 +1151,7 @@ export const AROUND_THE_DRYER: readonly AroundItem[] = [
     text: "A dried product is hot, and the books do not combine the two jobs: drying and cooling "
       + "can rarely be done in one dryer, so the dry product is cooled in a separate pneumatic "
       + "line after a flash dryer, in an air-swept rotary cooler after a rotary dryer, or in a "
-      + "cooling zone at the end of a fluidised bed or a belt.  Mujumdar lists product "
+      + "cooling zone at the end of a fluidized bed or a belt.  Mujumdar lists product "
       + "collection, cooling, agglomeration, granulation and scrubbing as the postprocessing of "
       + "the dryer system.",
     src: ["vtl-flash", "vtl-rotary", "vtl-conveyor", "tow-text", "muj-prepost"],
@@ -1253,7 +1253,7 @@ export const FEED_LABEL: Readonly<Record<FeedForm, string>> = {
 export const HEAT_LABEL: Readonly<Record<Heat, string>> = {
   high: "Robust: the product may reach 75 degC or more",
   medium: "Sensitive: between 30 and 75 degC",
-  low: "Very sensitive: 30 degC or less, or oxidises in air",
+  low: "Very sensitive: 30 degC or less, or oxidizes in air",
 };
 export const SCALE_LABEL: Readonly<Record<Scale, string>> = {
   small: "Small: below 50 kg/h",

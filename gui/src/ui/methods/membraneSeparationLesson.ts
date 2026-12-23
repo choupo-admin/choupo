@@ -95,8 +95,8 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "the stage cut \\(\\theta\\).  The rejection \\(R\\) measures how much of a retained component stays "
       + "behind.  The observed rejection \\(R_\\mathrm{obs}\\) compares the permeate with the bulk feed and "
       + "is the quantity measured at the module; the intrinsic rejection \\(R_\\mathrm{int}\\) compares the "
-      + "permeate with the concentration at the membrane wall \\(c_m\\), ; it removes the effect of "
-      + "polarisation but not of the flux: in the solution-diffusion model \\(R_\\mathrm{int} = J_v/(J_v + B)\\), so it falls "
+      + "permeate with the concentration at the membrane wall \\(c_m\\); it removes the effect of "
+      + "polarization but not of the flux: in the solution-diffusion model \\(R_\\mathrm{int} = J_v/(J_v + B)\\), so it falls "
       + "along the channel as the net pressure, and with it the water {@flux|flux}, falls.  The two differ "
       + "whenever the wall is more concentrated than the bulk, so a rejection quoted without its basis "
       + "is not a number that can be used.  Recovery and rejection are not independent of the retentate: "
@@ -152,8 +152,8 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "small osmotic pressure, and the flux is the pressure difference over the sum of the resistances "
       + "of the membrane and of the layer deposited on it.  In gas separation the driving force of each "
       + "species is its partial-pressure difference.  In pervaporation the feed is liquid and the "
-      + "permeate leaves as vapour under vacuum, so the driving force is the difference of the activity "
-      + "of the species, expressed as a {@vapour-pressure|vapour pressure}.  In electrodialysis the membrane is charged and "
+      + "permeate leaves as vapor under vacuum, so the driving force is the difference of the activity "
+      + "of the species, expressed as a {@vapour-pressure|vapor pressure}.  In electrodialysis the membrane is charged and "
       + "the driving force is an electric potential: the current carries the ions, and Faraday's law, "
       + "with a current efficiency below one, gives the moles of salt moved.",
     formula: String.raw`J_i = L_i\,\Delta\phi_i`,
@@ -214,27 +214,27 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Concentration polarisation: the wall is not the bulk",
+    title: "Concentration polarization: the wall is not the bulk",
     defines: [
-      { id: "concentration-polarisation", name: "Concentration polarisation", terms: ["concentration polarisation", "concentration polarization"] },
+      { id: "concentration-polarisation", name: "Concentration polarization", terms: ["concentration polarization", "concentration polarization"] },
     ],
     body: "The permeate carries water through the barrier and leaves the retained species behind.  They "
       + "accumulate in a thin layer next to the wall, until the diffusion back into the bulk balances the "
-      + "convection toward the wall.  This build-up is concentration polarisation: at steady state the concentration at the wall \\(c_m\\) exceeds the "
+      + "convection toward the wall.  This build-up is concentration polarization: at steady state the concentration at the wall \\(c_m\\) exceeds the "
       + "concentration in the bulk \\(c_b\\), and the film model of mass transfer gives the ratio from "
       + "the flux and the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) of the channel.  The consequences are the same "
       + "in every variant that retains a solute: the osmotic pressure is that of the wall, so the net "
       + "driving force of reverse osmosis is smaller than the bulk value predicts; the solute flux "
       + "through the barrier, driven by \\(c_m\\), is larger, so the observed rejection is below the "
       + "intrinsic one; and, if the wall concentration reaches the solubility of a salt or the gel "
-      + "concentration of a macromolecule, a deposit forms.  The polarisation index "
+      + "concentration of a macromolecule, a deposit forms.  The polarization index "
       + "\\(\\Gamma\\) measures the excess.  A flux calculated on the bulk concentration is therefore "
       + "too high, and by an amount that grows with the flux itself.",
     formula: String.raw`\frac{c_m - c_P}{c_b - c_P} = \exp\!\left(\frac{J_v}{k}\right), \qquad \Gamma = \frac{c_m - c_b}{c_b}`,
     where: [
       { sym: "c_b", means: "Concentration of the retained component in the bulk of the feed channel, in kmol/m³ as the engine prints it.", unit: "kmol/m3" },
       { sym: "k", means: "Mass-transfer coefficient of the feed channel.", unit: "m/s" },
-      { sym: "\\Gamma", means: "Polarisation index: the relative excess of the wall concentration.", unit: "-" },
+      { sym: "\\Gamma", means: "Polarization index: the relative excess of the wall concentration.", unit: "-" },
       { sym: "\\pi", means: "Osmotic pressure of the solution.", unit: "Pa" },
       { sym: "\\nu", means: "Number of ions per formula unit; 2 for NaCl.", unit: "-" },
       { sym: "c", means: "Molar concentration of the solute, in kmol/m³ as the engine prints it.", unit: "kmol/m3" },
@@ -253,10 +253,10 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
     body: "The figure sets the seven variants against what each sends through the barrier, its driving "
       + "force and its flux law, with the cases of the engine that treat it.  The balances of the first "
       + "two sections apply to every row.  Reverse osmosis and nanofiltration run on one law, with the "
-      + "solute permeability and the polarisation of the previous section; the engine solves their "
+      + "solute permeability and the polarization of the previous section; the engine solves their "
       + "spiral-wound module along the channel and treats the first example of this chapter.  "
       + "Ultrafiltration and microfiltration differ by the resistance of the deposit; the engine's gel "
-      + "law covers the limit of a polarised macromolecule, and the next chapter, Batch filtration, "
+      + "law covers the limit of a polarized macromolecule, and the chapter Batch filtration "
       + "follows a batch of UF or NF feed through concentration and diafiltration.  Electrodialysis "
       + "has a stack unit and a batch form in the engine.  Gas separation and pervaporation have no "
       + "unit in the engine; their balances are those of the first sections and their fluxes are "
@@ -265,12 +265,12 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Example: seawater reverse osmosis through one element",
-    body: "The balances and the polarisation of the previous sections are read from a run of the engine: "
+    body: "The balances and the polarization of the previous sections are read from a run of the engine: "
       + "one spiral-wound reverse-osmosis element receives a sodium chloride solution of seawater "
       + "strength at 55 bar and splits it into permeate and retentate.  The first table closes the "
-      + "balances of Section 1 on water and on salt.  The second gives the recovery and the rejection "
-      + "of Section 2.  The third takes three points along the channel, from the feed end to the "
-      + "retentate end, and tests the flux law of Section 3 with the wall concentration of Section 4 "
+      + "balances on water and on salt.  The second gives the recovery and the rejection.  "
+      + "The third takes three points along the channel, from the feed end to the "
+      + "retentate end, and tests the flux law with the wall concentration of the film model "
       + "and, beside it, with the bulk concentration.",
   },
 ];
@@ -282,7 +282,7 @@ export const SEPARATION_LIMITS: readonly { id: string; title: string; body: stri
     body: "The balances of the first two sections need no model of the barrier and hold for every variant.  "
       + "The flux laws of the third section are the simplest form of each variant: the solution-diffusion "
       + "form for water in reverse osmosis, Darcy's law for filtration, a constant permeability for a gas "
-      + "or a vapour.  Real membranes depart from them: plasticisation and swelling in gas separation "
+      + "or a vapor.  Real membranes depart from them: plasticization and swelling in gas separation "
       + "and pervaporation, coupling of the fluxes in nanofiltration, and the dependence of the current "
       + "efficiency on concentration and current density in electrodialysis.",
   },
@@ -290,7 +290,7 @@ export const SEPARATION_LIMITS: readonly { id: string; title: string; body: stri
     id: "engine-units",
     title: "Engine units",
     body: "The engine has the spiral-wound module with its transport laws (solution-diffusion, constant "
-      + "rejection, gel polarisation, SDEM, DSPM-DE), the electrodialysis stack and its batch form, and a "
+      + "rejection, gel polarization, SDEM, DSPM-DE), the electrodialysis stack and its batch form, and a "
       + "batch diafilter.  It has no gas-separation or pervaporation unit.  The rows of the figure for "
       + "those two variants, and Problem 3, are balances of the page.",
   },
@@ -322,7 +322,7 @@ export const SEPARATION_LIMITS: readonly { id: string; title: string; body: stri
     id: "intrinsic-rejection-average",
     title: "Intrinsic rejection from an average modulus",
     body: "The page takes the intrinsic rejection of the example from the observed rejection and the "
-      + "polarisation index averaged along the channel.  That is an estimate: the engine's local intrinsic "
+      + "polarization index averaged along the channel.  That is an estimate: the engine's local intrinsic "
       + "rejection varies along the channel with the local flux and concentration.",
   },
   {
@@ -364,7 +364,7 @@ export const SEPARATION_PROBLEMS: readonly SeparationProblem[] = [
       + "and confirm that the salt balance closes.",
   },
   {
-    n: 2, title: "Flux with a polarised wall",
+    n: 2, title: "Flux with a polarized wall",
     statement: `A sodium chloride solution of ${B.cBulk} kmol/m³ at ${Math.round(B.T - 273.15)} °C is fed at a pressure `
       + `${B.dp} bar above the permeate pressure.  The membrane has a water permeability of ${Math.round(B.A * 1e6)} × 10⁻⁶ `
       + `m/(s bar), rejects the salt completely, and the channel has a mass-transfer coefficient of `

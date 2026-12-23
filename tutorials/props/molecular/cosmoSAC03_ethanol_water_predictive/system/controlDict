@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application     choupoProps;
 description     "Predictive vs fitted: ethanol-water at 1 atm by COSMO-SAC LVPP-HFTZVP-2018 (no binary parameter), beside the fitted NRTL pair and the measured bubble temperatures.";
 verbosity       2;

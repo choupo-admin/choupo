@@ -58,7 +58,7 @@ export const LIMITING_OPENING = "A reactor fed with two reactants, A and B, in a
   + "per-pass conversion \\(X\\) and the purge fraction \\(p\\), and it divides a relative error \\(\\varepsilon\\) "
   + "of the fresh feed by \\(p\\).  A loss that takes the reactants in another proportion than the loop's own "
   + "(gas dissolved in a liquid product) shifts \\(r_\\mathrm{in}\\) even for \\(\\varepsilon = 0\\).  What is left "
-  + "to choose is which reactant is limiting, decided by safety, selectivity, cost or equilibrium, and the size "
+  + "to choose is which reactant is limiting, decided by safety, {@selectivity|selectivity}, cost or equilibrium, and the size "
   + "of the excess at the inlet, an economic variable.  The figure evaluates the closed form of a loop with a "
   + "non-selective purge for the ammonia stoichiometry, \\(\\mathrm{N_2} + 3\\,\\mathrm{H_2} \\to 2\\,\\mathrm{NH_3}\\).";
 
@@ -195,10 +195,9 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
       + "controls this ratio: the converter-inlet ratio is measured and the make-up ratio is trimmed to hold it "
       + "where it is wanted, which by step 2 is a make-up ratio a small distance from stoichiometric, by the "
       + "selectivity of the losses.",
-    note: "The numbers of this step were read from the converged/ streams of the case on 2026-10-02 and "
-      + "re-measured on 2026-11-23, when the converter became three kinetic beds: the exact-3 run changed "
-      + "the H₂ feed from 4410 to 4409.559 kmol/h and nothing else.  The inlet ratio and the conversion are "
-      + "those of the case's committed golden.",
+    note: "The numbers of this step were read from the converged/ streams of two runs of the case.  The exact-3 "
+      + "run changes the H₂ feed from 4410 to 4409.559 kmol/h and nothing else.  The inlet ratio and the "
+      + "conversion are the stored results of the case.",
   },
   {
     n: 5,
@@ -210,7 +209,7 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
       + "1956); the oxygen is limited because a flammable mixture is excluded whatever the kinetics prefer.  "
       + "Selectivity: in ethylbenzene manufacture \"the ethylbenzene formed is more reactive than benzene with "
       + "respect to ethylene\", so the prior art used \"a strong excess of benzene\" at the reactor entry, a "
-      + "benzene/ethylene ratio \"generally between 2 and 2.5\" with aluminium chloride and up to \"between 8 and "
+      + "benzene/ethylene ratio \"generally between 2 and 2.5\" with aluminum chloride and up to \"between 8 and "
       + "16\" with zeolites in the gas phase (EP 0 873 291 B1, 2002); the excess starves the side reaction of the "
       + "reagent it needs.  Cost: the limiting reactant is the one that is expensive or hard to recover and "
       + "recycle, so that little of it travels round the loop.  Equilibrium: an excess of one reactant usually raises the "
@@ -262,14 +261,14 @@ export const LIMITING_LIMITS: readonly LessonLimit[] = [
     id: "no-kinetics",
     title: "Balances and rates",
     body: "The rate of a reaction depends on the inlet ratio, and for some catalysts the fastest ratio differs "
-      + "from the stoichiometric one.  The chapter evaluates balances; the ratio that maximises the rate comes "
+      + "from the stoichiometric one.  The chapter evaluates balances; the ratio that maximizes the rate comes "
       + "from a kinetic reactor model.",
   },
   {
     id: "one-witness",
     title: "Ammonia numbers from one case",
-    body: "The numbers of step 4 were measured on the green ammonia case as it stood on 2026-10-02 and "
-      + "re-measured on 2026-11-23.  They show the mechanism and are not design values for another plant.",
+    body: "The numbers of step 4 belong to the green ammonia case.  "
+      + "They show the mechanism and are not design values for another plant.",
   },
 ];
 

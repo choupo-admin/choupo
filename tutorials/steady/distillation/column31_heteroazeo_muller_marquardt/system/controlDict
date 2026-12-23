@@ -10,7 +10,7 @@
   column31_heteroazeo_muller_marquardt -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Mueller-Marquardt measured 8-tray ethanol/water/cyclohexane column with decanter: the low-purity steady state (SS2), bottoms anchored on the measurement";
 

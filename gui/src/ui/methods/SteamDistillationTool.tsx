@@ -89,7 +89,7 @@ export function SumFigure(): JSX.Element {
   return (
     <Box data-figure="sum" style={SCROLL}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
-        aria-label="Vapour pressure of water, of benzene and their sum against temperature, with the pressure of the still as a horizontal line">
+        aria-label="Vapor pressure of water, of benzene and their sum against temperature, with the pressure of the still as a horizontal line">
         <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={INK} strokeWidth={1} />
         <line x1={L} y1={T} x2={L} y2={H - B} stroke={INK} strokeWidth={1} />
         <line x1={L} y1={y(P)} x2={W - R} y2={y(P)} stroke={INK} strokeWidth={1} strokeDasharray="5 4" />
@@ -98,12 +98,12 @@ export function SumFigure(): JSX.Element {
         <path d={path((r) => r.benzene)} fill="none" stroke="var(--mantine-color-orange-6)" strokeWidth={1.8} />
         <path d={path((r) => r.sum)} fill="none" stroke={INK} strokeWidth={2.2} />
         <text x={W - R - 4} y={y(rows[rows.length - 1]!.water) - 6} textAnchor="end" {...t}>water</text>
-        <text x={W - R - 4} y={y(rows[rows.length - 1]!.benzene) + 14} textAnchor="end" {...t}>benzene</text>
-        <text x={W - R - 60} y={y(rows[rows.length - 3]!.sum) - 8} textAnchor="end" {...t}>sum</text>
+        <text x={x(rows[rows.length - 3]!.T) - 12} y={y(rows[rows.length - 3]!.benzene) - 6} textAnchor="end" {...t}>benzene</text>
+        <text x={x(rows[rows.length - 3]!.T) - 12} y={y(rows[rows.length - 3]!.sum) - 6} textAnchor="end" {...t}>sum</text>
         <text x={L + 6} y={y(P) - 5} {...t}>pressure of the still</text>
         <text x={x(hand.T) + 5} y={H - B - 6} {...t}>hand rule</text>
         <text x={(L + W - R) / 2} y={H - 8} textAnchor="middle" {...t}>temperature, from {g4(t0)} K to {g4(t1)} K</text>
-        <text x={14} y={(T + H - B) / 2} textAnchor="middle" transform={`rotate(-90 14 ${(T + H - B) / 2})`} {...t}>vapour pressure</text>
+        <text x={14} y={(T + H - B) / 2} textAnchor="middle" transform={`rotate(-90 14 ${(T + H - B) / 2})`} {...t}>vapor pressure</text>
       </svg>
     </Box>
   );
@@ -112,8 +112,8 @@ export function SumFigure(): JSX.Element {
 function SumCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="sum">
-      <Title order={5}>Example 1. The two vapour pressures and their sum</Title>
-      {engineMark("Psat_water and Psat_benzene of the operation psat (propertyScan1D): the vapour-pressure laws of the two component records")}
+      <Title order={5}>Example 1. The two vapor pressures and their sum</Title>
+      {engineMark("Psat_water and Psat_benzene of the operation psat (propertyScan1D): the vapor-pressure laws of the two component records")}
       {pageMark("sum = Psat_water + Psat_benzene")}
       <OriginMark of="reference" note="the pressure the scan boil_atm declares in system/propsDict" />
       <SumFigure />
@@ -143,11 +143,11 @@ function TemperatureRows({ s }: { s: Still }): JSX.Element {
   return (
     <>
       <Row what="pressure of the still" value={g6(pressure(s))} unit="Pa" by="reference" />
-      <Row what="last grid temperature with two liquids and no vapour" value={fix2(b.lo)} unit="K" by="engine" />
-      <Row what="first grid temperature with vapour (the benzene-rich liquid gone)" value={fix2(b.hi)} unit="K" by="engine" />
+      <Row what="last grid temperature with two liquids and no vapor" value={fix2(b.lo)} unit="K" by="engine" />
+      <Row what="first grid temperature with vapor (the benzene-rich liquid gone)" value={fix2(b.hi)} unit="K" by="engine" />
       <Row what="boiling temperature of the two-liquid pot, composition scan (the same at every composition inside the gap)" value={fix2(flat.T)} unit="K" by="engine" />
-      <Row what="hand rule: temperature at which the two vapour pressures add up to the pressure" value={fix2(h.T)} unit="K" by="page" />
-      <Row what="hand rule below the engine's first vapour by" value={g3(b.hi - h.T)} unit="K" by="page" />
+      <Row what="hand rule: temperature at which the two vapor pressures add up to the pressure" value={fix2(h.T)} unit="K" by="page" />
+      <Row what="hand rule below the engine's first vapor by" value={g3(b.hi - h.T)} unit="K" by="page" />
       <Row what="boiling temperature of pure water at this pressure" value={fix2(pure.water)} unit="K" by="engine" />
       <Row what="boiling temperature of pure benzene at this pressure" value={fix2(pure.benzene)} unit="K" by="engine" />
       <Row what="three-phase boiling below the boiling point of benzene by" value={g3(pure.benzene - b.hi)} unit="K" by="page" />
@@ -160,15 +160,15 @@ function VapourRows({ s }: { s: Still }): JSX.Element {
   const v = firstVapour(s), h = handRule(s);
   return (
     <>
-      <Row what="benzene in the vapour, first row with vapour" value={g4(v.yA)} unit="mol/mol" by="engine" />
-      <Row what="water in the vapour, same row" value={g4(v.yW)} unit="mol/mol" by="engine" />
-      <Row what="benzene in the vapour, composition scan" value={g4(flatLine(s).yA)} unit="mol/mol" by="engine" />
-      <Row what="benzene in the vapour by the hand rule" value={g4(h.yA)} unit="mol/mol" by="page" />
+      <Row what="benzene in the vapor, first row with vapor" value={g4(v.yA)} unit="mol/mol" by="engine" />
+      <Row what="water in the vapor, same row" value={g4(v.yW)} unit="mol/mol" by="engine" />
+      <Row what="benzene in the vapor, composition scan" value={g4(flatLine(s).yA)} unit="mol/mol" by="engine" />
+      <Row what="benzene in the vapor by the hand rule" value={g4(h.yA)} unit="mol/mol" by="page" />
       <Row what="molar mass of water" value={String(MOLAR_MASS.water)} unit="kg/kmol" by="reference" />
       <Row what="molar mass of benzene" value={String(MOLAR_MASS.benzene)} unit="kg/kmol" by="reference" />
-      <Row what="steam leaving with each kg of benzene, engine vapour" value={g4(steamPerKg(v.yW, v.yA))} unit="kg/kg" by="page" />
+      <Row what="steam leaving with each kg of benzene, engine vapor" value={g4(steamPerKg(v.yW, v.yA))} unit="kg/kg" by="page" />
       <Row what="steam leaving with each kg of benzene, hand rule" value={g4(steamPerKg(1 - h.yA, h.yA))} unit="kg/kg" by="page" />
-      <Row what="water in the condensate, engine vapour" value={g3(waterMassPercent(v.yW, v.yA))} unit="mass %" by="page" />
+      <Row what="water in the condensate, engine vapor" value={g3(waterMassPercent(v.yW, v.yA))} unit="mass %" by="page" />
     </>
   );
 }
@@ -176,8 +176,8 @@ function VapourRows({ s }: { s: Still }): JSX.Element {
 function TemperatureCard(): JSX.Element {
   return (
     <Frame id="temperature" title="Example 2. The three-phase boiling temperature at atmospheric pressure"
-      marks={<>{engineMark("the two neighbouring rows of the operation boil_atm (phaseSplitScan, three-phase flash per grid value) and rows of txy_atm (propertyScan1D, T_bubble along the composition)")}
-        {pageMark("linear interpolation of the sum of the two vapour pressures (operation psat_atm) to the pressure; differences of temperatures")}
+      marks={<>{engineMark("the two neighboring rows of the operation boil_atm (phaseSplitScan, three-phase flash per grid value) and rows of txy_atm (propertyScan1D, T_bubble along the composition)")}
+        {pageMark("linear interpolation of the sum of the two vapor pressures (operation psat_atm) to the pressure; differences of temperatures")}
         <OriginMark of="reference" note={`the pressure of the scan; the measured boiling point quoted at ${MEASURED.file}:${MEASURED.line} (judged against the model, kept out of the fit)`} /></>}>
       <TemperatureRows s={STILLS.atm} />
       <Row what={`measured boiling point of water with benzene the pair record quotes (${fix2(MEASURED.T_C)} °C)`} value={fix2(measuredT_K())} unit="K" by="reference" />
@@ -187,8 +187,8 @@ function TemperatureCard(): JSX.Element {
 
 function VapourCard(): JSX.Element {
   return (
-    <Frame id="vapour" title="Example 3. The vapour and the steam per kilogram of benzene"
-      marks={<>{engineMark("x_V_benzene and x_V_water of the first row of boil_atm that holds a vapour; y_eq_benzene of txy_atm inside the gap")}
+    <Frame id="vapour" title="Example 3. The vapor and the steam per kilogram of benzene"
+      marks={<>{engineMark("x_V_benzene and x_V_water of the first row of boil_atm that holds a vapor; y_eq_benzene of txy_atm inside the gap")}
         {pageMark("y = Psat / P by the hand rule; mass ratio = mole ratio times the ratio of the molar masses; mass per cent of water")}
         <OriginMark of="reference" note={`MW of the case's component records; the measured composition quoted at ${MEASURED.file}:${MEASURED.line}`} /></>}>
       <VapourRows s={STILLS.atm} />
@@ -204,12 +204,12 @@ function PlateauCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="plateau">
       <Title order={5}>Example 4. Across the plateau and above it</Title>
-      {engineMark("rows of boil_atm on its fine grid and of boil_atm_above on a one-kelvin grid: amounts of the phases per mole of charge and the vapour's benzene")}
-      {pageMark("lever rule: vapour fraction = benzene of the charge over benzene of the vapour")}
+      {engineMark("rows of boil_atm on its fine grid and of boil_atm_above on a one-kelvin grid: amounts of the phases per mole of charge and the vapor's benzene")}
+      {pageMark("lever rule: vapor fraction = benzene of the charge over benzene of the vapor")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="plateau">
           <Table.Thead><Table.Tr>
-            <Table.Th>T, K</Table.Th><Table.Th>vapour, mol/mol of charge</Table.Th><Table.Th>water-rich liquid</Table.Th><Table.Th>benzene-rich liquid</Table.Th><Table.Th>benzene in the vapour</Table.Th>
+            <Table.Th>T, K</Table.Th><Table.Th>vapor, mol/mol of charge</Table.Th><Table.Th>water-rich liquid</Table.Th><Table.Th>benzene-rich liquid</Table.Th><Table.Th>benzene in the vapor</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr data-plateau-row="below">
@@ -228,7 +228,7 @@ function PlateauCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="sm" mt={4} data-lever="">
-        Lever rule with the charge at {g4(z)} of benzene and the vapour at {g4(v.yA)}: vapour fraction {g4(leverVapour(z, v.yA))}; the engine's row gives {g4(v.V)}.
+        Lever rule with the charge at {g4(z)} of benzene and the vapor at {g4(v.yA)}: vapor fraction {g4(leverVapour(z, v.yA))}; the engine's row gives {g4(v.V)}.
         Benzene dissolved in the water-rich liquid, same row: {g3(cell(s.boil, s.firstV, "x_L1_benzene"))} mol/mol; water dissolved in the benzene-rich liquid, last row that holds it: {g3(cell(s.boil, s.lastLL, "x_L2_water"))} mol/mol.
       </Text>
     </Box>
@@ -240,7 +240,7 @@ function PlateauCard(): JSX.Element {
 function LowCard(): JSX.Element {
   return (
     <Frame id="low" title="Example 5. The same still at the lower pressure"
-      marks={<>{engineMark("the two neighbouring rows of boil_50kPa and rows of txy_50kPa")}
+      marks={<>{engineMark("the two neighboring rows of boil_50kPa and rows of txy_50kPa")}
         {pageMark("the hand rule on the operation psat_50kPa; the same ratios as in Examples 2 and 3")}
         <OriginMark of="reference" note="the pressure the scan declares; MW of the component records" /></>}>
       <TemperatureRows s={STILLS.low} />
@@ -258,19 +258,19 @@ export function problemSolutions(): Record<number, { lines: string[]; error: str
   return {
     1: {
       lines: [
-        `The sum of the two vapour pressures equals ${g6(pressure(lo))} Pa at ${fix2(h.T)} K by linear interpolation between two rows of the fine table; the engine's vapour appears between ${fix2(b.lo)} and ${fix2(b.hi)} K.`,
-        `Hand rule: benzene in the vapour = ${g5(h.benzene)} Pa over ${g6(pressure(lo))} Pa = ${g4(h.yA)}; the engine's first vapour holds ${g4(v.yA)}.`,
-        `Steam per kg of benzene: (${g4(1 - h.yA)} times ${MOLAR_MASS.water}) over (${g4(h.yA)} times ${MOLAR_MASS.benzene}) = ${g4(steamPerKg(1 - h.yA, h.yA))} kg/kg by the hand rule; ${g4(steamPerKg(v.yW, v.yA))} kg/kg with the engine's vapour.`,
+        `The sum of the two vapor pressures equals ${g6(pressure(lo))} Pa at ${fix2(h.T)} K by linear interpolation between two rows of the fine table; the engine's vapor appears between ${fix2(b.lo)} and ${fix2(b.hi)} K.`,
+        `Hand rule: benzene in the vapor = ${g5(h.benzene)} Pa over ${g6(pressure(lo))} Pa = ${g4(h.yA)}; the engine's first vapor holds ${g4(v.yA)}.`,
+        `Steam per kg of benzene: (${g4(1 - h.yA)} times ${MOLAR_MASS.water}) over (${g4(h.yA)} times ${MOLAR_MASS.benzene}) = ${g4(steamPerKg(1 - h.yA, h.yA))} kg/kg by the hand rule; ${g4(steamPerKg(v.yW, v.yA))} kg/kg with the engine's vapor.`,
       ],
-      error: "Looking for the temperature at which the vapour pressure of benzene alone equals the pressure: that is the boiling point of pure benzene, and the pot boils before it.",
+      error: "Looking for the temperature at which the vapor pressure of benzene alone equals the pressure: that is the boiling point of pure benzene, and the pot boils before it.",
     },
     2: {
       lines: [
-        `Vapour of the three-phase boiling: ${g4(a.yA)} of benzene and ${g4(a.yW)} of water, in moles.  Steam per kg of benzene: ${g4(ratio)} kg/kg, so one hundred kilograms of benzene take ${g4(100 * ratio)} kg of steam with them.`,
+        `Vapor of the three-phase boiling: ${g4(a.yA)} of benzene and ${g4(a.yW)} of water, in moles.  Steam per kg of benzene: ${g4(ratio)} kg/kg, so one hundred kilograms of benzene take ${g4(100 * ratio)} kg of steam with them.`,
         `Water in the condensate: ${g3(waterMassPercent(a.yW, a.yA))} mass %.`,
-        `Lever rule for the equimolar charge: ${g4(z)} over ${g4(a.yA)} = ${g4(leverVapour(z, a.yA))} of the charge is vapour when the benzene-rich liquid has just gone; the engine's row gives ${g4(a.V)}, the difference being the benzene still dissolved in the water-rich liquid.`,
+        `Lever rule for the equimolar charge: ${g4(z)} over ${g4(a.yA)} = ${g4(leverVapour(z, a.yA))} of the charge is vapor when the benzene-rich liquid has just gone; the engine's row gives ${g4(a.V)}, the difference being the benzene still dissolved in the water-rich liquid.`,
       ],
-      error: "Taking the mole fraction of water in the vapour as the mass of steam per mass of benzene: the mole ratio has to be multiplied by the ratio of the molar masses.",
+      error: "Taking the mole fraction of water in the vapor as the mass of steam per mass of benzene: the mole ratio has to be multiplied by the ratio of the molar masses.",
     },
   };
 }
@@ -279,7 +279,7 @@ function Problems(): JSX.Element {
   const sol = problemSolutions();
   return (
     <Stack gap="sm" data-problems="">
-      {engineMark("every temperature and mole fraction of the worked solutions is a golden row of the case")}
+      {engineMark("every temperature and mole fraction of the worked solutions is a stored result of the case")}
       {pageMark("the hand rule, the steam ratio, the mass per cent and the lever rule of steamDistillationFacts")}
       {STEAMDIST_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>

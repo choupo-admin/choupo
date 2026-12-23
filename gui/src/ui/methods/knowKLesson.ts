@@ -60,7 +60,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "behind it.  A second beam, tuned to an absorption or a fluorescence of the radical, reports a "
       + "signal proportional to its concentration.  The engine needs no instrument model: its batch reactor "
       + "(BatchReactor.cpp) is the cell, a closed vessel of declared volume at constant temperature "
-      + "(mode isothermal, energy gasConstantV) and ideal-gas behaviour, charged with H2 in N2 and, at "
+      + "(mode isothermal, energy gasConstantV) and ideal-gas behavior, charged with H2 in N2 and, at "
       + "\\(t = 0\\), a trace of OH.  All the reactions of the mechanism are integrated at once, not only "
       + "the one under study, and the amount of every species is written against time; the amount of OH "
       + "is the signal.  The mole fractions written into the case are converted to concentrations by "
@@ -94,7 +94,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "with slope \\(-k'\\).  The fit is a least-squares line through the logarithm of the signal over "
       + "the first three lifetimes of the decay, \\(t \\le 3/k'\\), a window found by pilot runs of the "
       + "engine that lengthen or shorten the observation until it contains the fall.  The straightness "
-      + "of the line measures the adequacy of the excess (step 6).  A signal with noise has its logarithm "
+      + "of the line measures the adequacy of the excess (section on the validity of the method).  A signal with noise has its logarithm "
       + "weighted equally at every point; the optional noise of the figure is multiplicative, "
       + "seeded and synthetic, and is applied to the engine's amounts after the run.",
     derivation: [
@@ -130,7 +130,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "the mechanism that remove OH.  A line with a free intercept gives \\(k\\) and displays this "
       + "loss in the same plot.  The standard error of the slope is that of ordinary least squares on "
       + "the \\(k'\\) values.  The recovered slope is compared with \\(k\\) evaluated from the law the "
-      + "engine announced when it loaded the reaction (step 4).",
+      + "engine announced when it loaded the reaction (section on the temperature dependence).",
     formula: String.raw`k' = k\,C_{\mathrm{H}_2,0} + k'_0`,
     where: [
       { sym: "k'", means: "pseudo-first-order constant of one decay", unit: "1/s" },
@@ -157,7 +157,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "\\(b = 0\\); its plot of \\(\\ln k\\) against \\(1/T\\) is a straight line of slope "
       + "\\(-E_a/R\\).  With \\(b\\) nonzero the plot is a curve, because \\(T\\) enters twice, and a "
       + "straight line fitted through it reads the local slope, the apparent activation energy "
-      + "\\(E_a + bRT\\) at the temperatures measured.  The experiment of step 3, repeated at several "
+      + "\\(E_a + bRT\\) at the temperatures measured.  The experiment of the previous section, repeated at several "
       + "temperatures, gives \\(k\\) at each; the engine's law, evaluated from the log's announced "
       + "\\(A\\) and \\(E_a\\) and from \\(b\\) as written in the record, is the check drawn beside the "
       + "recovered values.",
@@ -188,12 +188,12 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "fall-off", name: "Fall-off of a rate constant", terms: ["fall-off", "Lindemann", "Troe"] },
     ],
-    body: "The decomposition H2O2 + M = 2 OH + M needs a third body M to energise the molecule, so its "
-      + "first-order constant depends on pressure.  In Lindemann's picture a collision with M energises "
-      + "the molecule at a rate proportional to \\([\\mathrm{M}]\\), and the energised molecule is either "
-      + "de-energised by a further collision or reacts.  At low pressure every energised molecule reacts "
+    body: "The decomposition H2O2 + M = 2 OH + M needs a third body M to energize the molecule, so its "
+      + "first-order constant depends on pressure.  In Lindemann's picture a collision with M energizes "
+      + "the molecule at a rate proportional to \\([\\mathrm{M}]\\), and the energized molecule is either "
+      + "de-energized by a further collision or reacts.  At low pressure every energized molecule reacts "
       + "and \\(k\\) is proportional to \\([\\mathrm{M}]\\), \\(k_0[\\mathrm{M}]\\); at high pressure "
-      + "energisation is fast, the reaction of the energised molecule limits and \\(k\\) tends to "
+      + "energization is fast, the reaction of the energized molecule limits and \\(k\\) tends to "
       + "\\(k_\\infty\\).  The engine writes the blend with the reduced pressure \\(P_r = k_0[\\mathrm{M}]"
       + "/k_\\infty\\) (Reaction.cpp, falloffRate).  Lindemann's blend is sharper than measured fall-off "
       + "curves, so the engine multiplies it by Troe's broadening factor \\(F\\) built from \\(F_\\mathrm{cent}\\) "
@@ -211,7 +211,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "The reduced pressure compares the low-pressure rate with the high-pressure limit; Lindemann's blend is a hyperbola in it:",
         eq: String.raw`P_r = \frac{k_0\,[\mathrm{M}]}{k_\infty}, \qquad k_\mathrm{L} = k_\infty\,\frac{P_r}{1 + P_r}` },
-      { step: "Troe's factor multiplies the blend; its centre is set by Fcent:",
+      { step: "Troe's factor multiplies the blend; its center is set by Fcent:",
         eq: String.raw`k = k_\mathrm{L}\,F, \qquad \log F = \frac{\log F_\mathrm{cent}}{1 + \left[\dfrac{\log P_r + c}{n - d\,(\log P_r + c)}\right]^2}` },
       { step: "with c, n and d as the engine codes them from Fcent:",
         eq: String.raw`c = -0.4 - 0.67\,\log F_\mathrm{cent}, \quad n = 0.75 - 1.27\,\log F_\mathrm{cent}, \quad d = 0.14` },
@@ -225,22 +225,22 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       { sym: "P_r", means: "reduced pressure: low-pressure rate over the high-pressure limit (dimensionless)" },
       { sym: "k_\\mathrm{L}", means: "Lindemann's blend, k with no broadening", unit: "1/s" },
       { sym: "F", means: "Troe's broadening factor, at most 1, smallest near P_r of order one (dimensionless)" },
-      { sym: "F_\\mathrm{cent}", means: "value of F at the centre of the fall-off, set by the record's Troe numbers and T (dimensionless)" },
-      { sym: "c", means: "shift of the curve's centre along log P_r (dimensionless)" },
+      { sym: "F_\\mathrm{cent}", means: "value of F at the center of the fall-off, set by the record's Troe numbers and T (dimensionless)" },
+      { sym: "c", means: "shift of the curve's center along log P_r (dimensionless)" },
       { sym: "n", means: "width of the curve (dimensionless)" },
       { sym: "d", means: "constant asymmetry term, 0.14 (dimensionless)" },
       { sym: "\\alpha", means: "first Troe number of the record, weight of the T* term (dimensionless)" },
       { sym: "\\log", means: "the base-10 logarithm" },
     ],
     note: "Equation numbers are those of Gilbert, Luther and Troe, Ber. Bunsenges. Phys. Chem. 87 (1983) "
-      + "169, read in the project's literature folder.  Fcent is their Eq. (6.7).  The record's law, "
+      + "169.  Fcent is their Eq. (6.7).  The record's law, "
       + "evaluated by the chapter's arithmetic from the log's announced numbers, is drawn beside the "
       + "measured points as the check; the measurement is the engine's run.",
   },
   {
     n: 6,
     title: "Validity of the pseudo-first-order method",
-    body: "Two effects bend the line of step 2.  The first is a small excess: the H2 consumed is no longer "
+    body: "Two effects bend the line of the pseudo-first-order decay.  The first is a small excess: the H2 consumed is no longer "
       + "negligible, \\(C_{\\mathrm{H}_2}\\) falls during the decay, the logarithmic plot bends and a "
       + "straight line fitted to it still returns a number, wrong by an amount that grows with \\(\\delta\\), "
       + "the ratio of OH to H2 at \\(t = 0\\).  The second is secondary reactions: OH is removed by "
@@ -250,7 +250,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "production of the case's rateOfProduction block, and the table of example 5 is that print read "
       + "from the run.  A laboratory lacks such a print: it reduces the radical concentration until "
       + "the second-order channels are negligible, increases the excess, and checks that \\(k'\\) is "
-      + "proportional to the concentration of the partner (the intercept of step 3).",
+      + "proportional to the concentration of the partner (the intercept of the excess series).",
     formula: String.raw`\delta = \frac{C_{\mathrm{OH},0}}{C_{\mathrm{H}_2,0}}`,
     where: [
       { sym: "\\delta", means: "ratio of the radical to the partner at t = 0: the fraction of the H2 that all the OH could consume (dimensionless)" },
@@ -283,7 +283,7 @@ export const KNOW_K_LIMITS: readonly LessonLimit[] = [
     title: "One excess per temperature",
     body: "To keep the number of runs small, each temperature of the Arrhenius example is one decay at one "
       + "excess, and \\(k\\) is \\(k'\\) over the H2 concentration.  Example 2 shows that this equals the "
-      + "slope of step 3 when the intercept is small.  A laboratory repeats the whole concentration series "
+      + "slope of the excess series when the intercept is small.  A laboratory repeats the whole concentration series "
       + "at each temperature.",
   },
   {
@@ -323,7 +323,7 @@ export const KNOW_K_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "A light pulse or a shock wave produces the radical in an instant and a second beam "
-      + "reports how much remains (step 1).",
+      + "reports how much remains.",
   },
   {
     id: "pseudo-first", steps: [2],
@@ -336,7 +336,7 @@ export const KNOW_K_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The OH formed is a trace, so the H2 it consumes is negligible; the rate law has one "
-      + "changing concentration and the logarithm of the signal is a straight line (step 2).",
+      + "changing concentration and the logarithm of the signal is a straight line.",
   },
   {
     id: "slope", steps: [3],
@@ -349,7 +349,7 @@ export const KNOW_K_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "A line with a free intercept gives k and displays the contamination: diffusion and other "
-      + "removal of OH that the slope leaves out (step 3).",
+      + "removal of OH that the slope leaves out.",
   },
   {
     id: "arrhenius", steps: [4],
@@ -362,7 +362,7 @@ export const KNOW_K_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The engine's law is the modified Arrhenius form; the experiment recovers it from the "
-      + "measured k(T) (step 4).",
+      + "measured k(T).",
   },
   {
     id: "where-breaks", steps: [6],
@@ -375,6 +375,6 @@ export const KNOW_K_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "With a small excess the fit still returns a number, wrong by an amount that grows with "
-      + "the ratio of OH to H2 at t = 0 (step 6).",
+      + "the ratio of OH to H2 at t = 0.",
   },
 ];

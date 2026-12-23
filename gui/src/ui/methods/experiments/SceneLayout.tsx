@@ -34,12 +34,16 @@ export interface SceneLayoutProps<S extends NumRecord> {
   /** the card under the scene, so that the picture takes the whole column */
   below?: boolean;
   banner: string;
-  soundMap(s: S): Record<string, never>;
+  soundMap: NonNullable<GlassLabViewProps<S>["soundMap"]>;
   onPick?(id: string): void;
   /** the parts the reader operates in the scene (C1022) */
   grips?: GlassLabViewProps<S>["grips"];
   fallback: ReactNode;
+  /** a flat drawing shown in place of the scene in the schematic view (default: the scene's own schematic) */
+  drawing?: ReactNode;
   height?: number;
+  /** width over height of the picture in a narrow column (default 4/3, never lower than 260 px); a wide apparatus asks for more */
+  aspect?: number;
   mode?: ViewMode;
   tier?: TierName;
   frozenTime?: number;
@@ -67,7 +71,7 @@ export function SceneLayout<S extends NumRecord>(p: SceneLayoutProps<S>): JSX.El
   //  a narrow column gets a lower picture, so that the apparatus is not a strip in a tall box
   const { ref, width } = useElementSize();
   const base = p.height ?? 480;
-  const height = width > 0 ? Math.min(base, Math.max(260, Math.round(width * 0.75))) : base;
+  const height = width > 0 ? Math.min(base, p.aspect ? Math.round(width / p.aspect) : Math.max(260, Math.round(width * 0.75))) : base;
   const side = p.below ? { alignSelf: "stretch" } : { flex: `0 0 ${p.cardWidth ?? 260}px`, alignSelf: "flex-start" };
   const card = (
     <Paper p="xs" withBorder shadow="xs" style={{ ...side, maxWidth: "100%", background: "var(--mantine-color-body)" }} data-testid={`${p.id}-card`}>
@@ -82,7 +86,7 @@ export function SceneLayout<S extends NumRecord>(p: SceneLayoutProps<S>): JSX.El
     <div style={{ display: "flex", flexDirection: p.below ? "column" : "row", flexWrap: p.below ? "nowrap" : "wrap", gap: p.below ? 8 : 16, alignItems: "flex-start", padding: "0 16px" }} data-testid={`${p.id}-layout`} {...p.attrs}>
       <div ref={ref} style={{ ...(p.below ? { alignSelf: "stretch" } : { flex: "1 1 520px" }), minWidth: 0 }} data-testid={`${p.id}-scene`}>
         <GlassLabView build={p.build} state={p.state} room={p.room} soundMap={p.soundMap} camera={p.camera} light={p.light}
-          fallback={p.fallback} height={height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={p.onPick} grips={p.grips}
+          fallback={p.fallback} drawing={p.drawing} height={height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={p.onPick} grips={p.grips}
           banner={<Text size="xs" c="dimmed" data-testid={`${p.id}-banner`}>{p.banner}</Text>} />
         {p.scales?.map((s) => <ScaleBar key={s.label} id={p.id} s={s} />)}
       </div>

@@ -176,7 +176,7 @@ function RatioFigure({ nu, X, p, epsPpm }: { nu: number; X: number; p: number; e
       </text>
       <text x={12} y={(T + H - B) / 2} fontSize={11} textAnchor="middle" fill="var(--mantine-color-dimmed)"
         transform={`rotate(-90 12 ${(T + H - B) / 2})`}>r_in</text>
-      <text x={W - R - 4} y={T + 12} fontSize={10} textAnchor="end" fill="var(--mantine-color-dimmed)">
+      <text x={L + 6} y={T + 12} fontSize={10} textAnchor="start" fill="var(--mantine-color-dimmed)">
         dotted: p × 3, solid: p, dashed: p ÷ 3
       </text>
     </svg>
@@ -186,7 +186,7 @@ function RatioFigure({ nu, X, p, epsPpm }: { nu: number; X: number; p: number; e
 export function LimitingReactantTool(): JSX.Element {
   const nu = 3;                            // N2 + 3 H2 -> 2 NH3, A = N2
   const [X, setX] = useState<number>(AMMONIA.X);
-  const [logP, setLogP] = useState(-2.7);   // p = 0.2 % (all the nitrogen the loop loses)
+  const [logP, setLogP] = useState(-2.699);   // p = 0.2 % (all the nitrogen the loop loses)
   const [epsPpm, setEpsPpm] = useState(100);   // parts per million
   const p = purgeFromSlider(logP);
   const eps = epsPpm * 1e-6;
@@ -263,7 +263,7 @@ export function LimitingReactantTool(): JSX.Element {
         r<sub>f</sub> = 3 × (1 + {AMMONIA.eps}) = {fmt(rf, 4)}.  Per unit of fresh A, D = {fmt(a.D, 5)}, so
         {" "}{fmt(a.aInPerFresh, 3)} units of A enter the reactor, of which {fmt(a.xi, 5)} react (ξ) and
         {" "}{fmt(a.lossA, 5)} are purged (L<sub>A</sub>); ξ + L<sub>A</sub> = {fmt(a.xi + a.lossA, 5)}, the fresh feed
-        of A.  The purge takes L<sub>B</sub> = {fmt(a.lossB, 5)} of B, and ν ξ + L<sub>B</sub> = {fmt(AMMONIA.nu * a.xi + a.lossB, 5)}
+        of A.  The purge takes L<sub>B</sub> = {fmt(a.lossB, 5)} of B, and ν ξ + L<sub>B</sub> = {fmt(AMMONIA.nu * a.xi + a.lossB, 5)}{" "}
         = {fmt(AMMONIA.nu * (1 + AMMONIA.eps), 5)} = ν (1 + ε): the balance of step 2 closes.
       </Text>
     </Example>

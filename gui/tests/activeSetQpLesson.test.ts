@@ -76,7 +76,7 @@ describe("the chapter's form", () => {
   it("renders the figure before step 1, six examples, the problems and the limits", () => {
     const h = html();
     expect(h.indexOf("data-active-set-figure")).toBeGreaterThan(0);
-    expect(h.indexOf("data-active-set-figure")).toBeLessThan(h.indexOf("The problem is the minimisation"));
+    expect(h.indexOf("data-active-set-figure")).toBeLessThan(h.indexOf("The problem is the minimization"));
     for (let n = 1; n <= 6; n++) expect(h).toContain(`Example ${n}.`);
     expect(h).toContain("Problems");
     expect(h).toContain("Limits and sources");
@@ -128,7 +128,7 @@ describe("the numerical problems have the answers they state", () => {
     expect(t.d[0]).toBeCloseTo(0.2, 12);
     expect(right("no-binding")).toBe("0");
   });
-  it("normalised-row: 2/sqrt(13)", () => {
+  it("normalized-row: 2/sqrt(13)", () => {
     const v = 1 * 2 / Math.hypot(1 * 2, -1 * 3);
     expect(v.toFixed(4)).toBe("0.5547");
     expect(right("normalised-row")).toBe(v.toFixed(4));

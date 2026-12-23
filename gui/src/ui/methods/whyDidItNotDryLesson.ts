@@ -120,7 +120,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       { sym: "X_\\mathrm{eq}", means: "Equilibrium moisture of the solid in the gas, from its sorption "
         + "isotherm (the engine's kpi X_equilibrium).", unit: "kg water / kg dry solid" },
       { sym: "a_{w,\\mathrm{out}}", means: "Water activity of the exhaust: the {@partial-pressure|partial pressure} of water "
-        + "vapour over the {@saturation|saturation pressure} at the outlet temperature (the engine's kpi "
+        + "vapor over the {@saturation|saturation pressure} at the outlet temperature (the engine's kpi "
         + "exhaust_humidity); 1 for saturated gas.", unit: "-" },
       { sym: "T_\\mathrm{out}", means: "Outlet temperature of the gas (and, in the solid and evaporative "
         + "dryers, of the solid).", unit: "K" },
@@ -139,8 +139,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
     note: "The solid dryer itself reports which of its three limits bound the answer (isotherm-reached, "
       + "heat-bound or saturation-bound) in the result block of its run, in "
       + "src/unitOperations/heatTransfer/SolidDryer.cpp (SolidDryer::solve); that word is not among its "
-      + "published results, so the page reconstructs the limit from the numbers that are.  The "
-      + "comparison is the function dryerVerdict of gui/src/ui/methods/dryingBalance.ts.",
+      + "published results, so the page reconstructs the limit from the numbers that are.",
   },
   {
     n: 2,
@@ -175,7 +174,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "supplies the heat of evaporation by cooling.  Each sets an upper bound on the water removed.  "
       + "Capacity: the humidity of the exhaust \\(Y_\\mathrm{out}\\) cannot exceed the saturation humidity "
       + "at the outlet temperature, that is \\(a_{w,\\mathrm{out}} \\le 1\\).  Heat: a wet solid in a gas "
-      + "cools towards the wet-bulb temperature of the gas, so the outlet cannot lie below "
+      + "cools toward the wet-bulb temperature of the gas, so the outlet cannot lie below "
       + "\\(T_\\mathrm{wb}\\).  As the engine evaluates the solid dryer, the outlet temperature is the "
       + "root of the adiabatic enthalpy balance \\(H_\\mathrm{out} = H_\\mathrm{in}\\) between "
       + "\\(T_\\mathrm{wb}\\) and the inlet gas temperature, both streams priced on the enthalpy surface "
@@ -205,7 +204,7 @@ Y_\mathrm{out} &\le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\
 \end{aligned}`,
     where: [
       { sym: "G", means: "Flow of dry gas through the dryer.", unit: "kg/s" },
-      { sym: "Y_\\mathrm{in}", means: "Humidity of the gas entering: mass of water vapour per unit mass "
+      { sym: "Y_\\mathrm{in}", means: "Humidity of the gas entering: mass of water vapor per unit mass "
         + "of dry gas.", unit: "kg water / kg dry gas" },
       { sym: "Y_\\mathrm{out}", means: "Humidity of the exhaust.", unit: "kg water / kg dry gas" },
       { sym: "Y_\\mathrm{sat}", means: "Saturation humidity of the gas at the temperature in brackets and "
@@ -223,9 +222,9 @@ Y_\mathrm{out} &\le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\
       + "the drying rate integrated over the residence time.  Of the units on this page only the spray "
       + "dryer carries a {@spray-residence-time|residence time}, and it is a result of the hardware, not an input: the height of "
       + "the chamber over the velocity of the particle.  In co-current flow the particle moves at the "
-      + "superficial velocity of the gas plus its terminal velocity; the gas velocity is the volume "
+      + "superficial velocity of the gas plus its {@terminal-velocity|terminal velocity}; the gas velocity is the volume "
       + "flow of the gas, at the mean of its inlet and exhaust temperatures, over the cross-section of "
-      + "the chamber; the terminal velocity is Stokes's law for one diameter, the Sauter mean diameter "
+      + "the chamber; the terminal velocity is {@stokes-law|Stokes's law} for one diameter, the Sauter mean diameter "
       + "of the droplets.  (In counter-current flow the engine takes \\(v_t - v_g\\), with a lower bound "
       + "of \\(10^{-4}\\) m/s.)  The solid dryer and the evaporative dryer are steady balances that assume "
       + "contact sufficient to reach the bound that applies: their result is the long-time value, and "
@@ -260,8 +259,8 @@ Y_\mathrm{out} &\le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\
       + "bound on the product: neither more gas at the same state, nor more heat, nor more time takes "
       + "the solid below it.  The engine evaluates the Guggenheim-Anderson-de Boer (GAB) isotherm, the "
       + "first relation below, with the three parameters of the sorption record declared for the solid; "
-      + "the record is a fit to measurements and is extrapolated below the lowest "
-      + "water activity it was fitted over.  The water activity is the partial pressure of water vapour "
+      + "such a record is a fit to a sample, extrapolated below the lowest water activity it was "
+      + "fitted over; the one of these cases is a teaching isotherm and names no measurement.  The water activity is the partial pressure of water vapor "
       + "over the saturation pressure of water at the gas temperature, the relative humidity as a "
       + "fraction; the engine limits it to 0.99 and stops with an error where \\(K a_w \\ge 1\\).  The gas "
       + "at which it is taken differs between units.  The solid dryer takes the inlet gas: its "
@@ -287,7 +286,7 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       { sym: "K", means: "GAB multilayer constant, from the sorption record.", unit: "-" },
       { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.",
         unit: "-" },
-      { sym: "p_v", means: "Partial pressure of water vapour in the gas.", unit: "Pa" },
+      { sym: "p_v", means: "Partial pressure of water vapor in the gas.", unit: "Pa" },
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure of water at the temperature in brackets.",
         unit: "Pa" },
       { sym: "T", means: "Temperature of the gas at which the isotherm is read.", unit: "K" },
@@ -312,7 +311,7 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       + "the solid along a declared gas-solid contact area: the local rate is the constant rate "
       + "\\(R_c\\), a gas-{@mass-transfer-coefficient|film coefficient} times the difference between the saturation humidity at the "
       + "local wet bulb and the local humidity, multiplied by the {@characteristic-drying-curve|characteristic drying curve} "
-      + "\\(f(\\Phi)\\) of the material (its argument \\(\\Phi\\), the normalised free moisture, and the rate law \\(R = R_c f(\\Phi)\\) are defined there), with \\(f = 1\\) above the critical moisture.  The gas cools "
+      + "\\(f(\\Phi)\\) of the material (its argument \\(\\Phi\\), the normalized free moisture, and the rate law \\(R = R_c f(\\Phi)\\) are defined there), with \\(f = 1\\) above the critical moisture.  The gas cools "
       + "and humidifies along the area, so \\(T_\\mathrm{wb}\\), \\(Y\\) and \\(X_\\mathrm{eq}\\) are local.  "
       + "In co-current flow the driest solid meets the most used gas, and the falling-rate factor and "
       + "the humidity difference decline together; in counter-current flow the driest solid meets the "

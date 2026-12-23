@@ -47,8 +47,8 @@ export const BOIL_P_PA = 101325;
 export const BOIL_STATES = ["sub", "bub", "vf25", "vf50", "vf75", "dew", "sup"] as const;
 export type BoilState = (typeof BOIL_STATES)[number];
 export const STATE_LABEL: Readonly<Record<BoilState, string>> = {
-  sub: "liquid below its boiling range", bub: "first bubble", vf25: "a quarter vaporised", vf50: "half vaporised",
-  vf75: "three quarters vaporised", dew: "last drop", sup: "vapour above its boiling range",
+  sub: "liquid below its boiling range", bub: "first bubble", vf25: "a quarter vaporized", vf50: "half vaporized",
+  vf75: "three quarters vaporized", dew: "last drop", sup: "vapor above its boiling range",
 };
 
 export type OpSource = (name: string) => Readonly<Record<string, number>> | undefined;

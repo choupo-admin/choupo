@@ -45,8 +45,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore -- the basic-dist package has no types
-import Plotly from "plotly.js-basic-dist-min";
+// @ts-ignore -- the cartesian-dist package has no types
+import Plotly from "plotly.js-cartesian-dist-min";
 
 import { openHtmlInNewTab, popoutColors } from "./filePopOut.js";
 
@@ -69,7 +69,7 @@ export async function popOutCurrentPlot(title: string): Promise<void> {
 export async function popOutPlotElement(plotDiv: HTMLElement, title: string): Promise<void> {
   let dataUrl: string;
   try {
-    // `as any` for the Plotly typing — basic-dist-min ships incomplete
+    // `as any` for the Plotly typing — cartesian-dist-min ships incomplete
     // typings for toImage.  The runtime call is correct.
     dataUrl = await (Plotly as { toImage: (el: HTMLElement, opts: object) => Promise<string> })
       .toImage(plotDiv, { format: "png", width: 1600, height: 1000, scale: 2 });

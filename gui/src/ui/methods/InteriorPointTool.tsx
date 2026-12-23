@@ -105,6 +105,17 @@ function levelPath(L: number, sign: 1 | -1): string {
   return pts.join(" ");
 }
 
+/** One label for a run of consecutive marks that stand on top of one another: "5-7". */
+function pointLabels(at: readonly { x: number; y: number; n: number }[]): { x: number; y: number; text: string }[] {
+  const runs: { x: number; y: number; from: number; to: number }[] = [];
+  for (const p of at) {
+    const r = runs[runs.length - 1];
+    if (r && Math.hypot(p.x - r.x, p.y - r.y) < 9) r.to = p.n;
+    else runs.push({ x: p.x, y: p.y, from: p.n, to: p.n });
+  }
+  return runs.map((r) => ({ x: r.x, y: r.y, text: r.from === r.to ? String(r.from) : `${r.from}\u2013${r.to}` }));
+}
+
 function PathPlot({ k }: { k: number }): JSX.Element {
   const pts = iterates(HS21);
   const wall = HS21.activeBound?.at ?? 2;
@@ -133,8 +144,10 @@ function PathPlot({ k }: { k: number }): JSX.Element {
             <g key={i}>
               <circle cx={px(p[0] ?? 0)} cy={py(p[1] ?? 0)} r={i === k ? 5.5 : 3.5}
                 fill={i === k ? ACCENT : "var(--mantine-color-body)"} stroke={TEXT} strokeWidth="1.2" />
-              <text x={px(p[0] ?? 0) + 7} y={py(p[1] ?? 0) - 6} fontSize="10" fill={TEXT}>{i}</text>
             </g>
+          ))}
+          {pointLabels(pts.slice(0, k + 1).map((p, i) => ({ x: px(p[0] ?? 0), y: py(p[1] ?? 0), n: i }))).map((l) => (
+            <text key={l.text} x={l.x + 7} y={l.y - 6} fontSize="10" fill={TEXT}>{l.text}</text>
           ))}
         </g>
         <rect x={PM} y={PM / 2} width={PW - 2 * PM} height={PH - 1.5 * PM} fill="none" stroke={INK} />
@@ -145,7 +158,7 @@ function PathPlot({ k }: { k: number }): JSX.Element {
           <text key={v} x={PM - 4} y={py(v) + 3} fontSize="10" textAnchor="end" fill={INK}>{v}</text>
         ))}
         <text x={PW / 2} y={PH - 6} fontSize="11" textAnchor="middle" fill={INK}>x1 (dashed: the bound x1 = 2; hatched: excluded)</text>
-        <text x={10} y={PH / 2} fontSize="11" textAnchor="middle" fill={INK} transform={`rotate(-90 10 ${PH / 2})`}>x2</text>
+        <text x={14} y={py(-0.25)} fontSize="11" textAnchor="middle" fill={INK} transform={`rotate(-90 14 ${py(-0.25)})`}>x2</text>
       </svg>
     </Box>
   );
@@ -155,7 +168,7 @@ function logY(v: number): number { return Math.log10(Math.max(v, 1e-12)); }
 
 /** Two series against the iteration number on a log axis: distance and mu. */
 function CushionChart({ k }: { k: number }): JSX.Element {
-  const W = 440, H = 210, ML = 40, MT = 10, MB = 28, MR = 66;
+  const W = 440, H = 210, ML = 40, MT = 10, MB = 28, MR = 14;
   const n = HS21.rows.length;                       // iterations 0..n; the last iterate ends the run
   const d = wallDistances(HS21);
   const mu = [...HS21.rows.map((r) => r.mu), HS21.rows[n - 1]?.mu ?? 0];
@@ -183,8 +196,8 @@ function CushionChart({ k }: { k: number }): JSX.Element {
         <polyline fill="none" stroke={WARN} strokeWidth="1.6" strokeDasharray="5 3" points={line(mu)} />
         {upto(d).map((v, i) => <circle key={`d${i}`} cx={X(i)} cy={Y(v)} r="3.2" fill={ACCENT} stroke={TEXT} />)}
         {upto(mu).map((v, i) => <rect key={`m${i}`} x={X(i) - 3} y={Y(v) - 3} width="6" height="6" fill="var(--mantine-color-body)" stroke={TEXT} />)}
-        <text x={W - MR + 4} y={Y(d[n] ?? 1e-8) - 2} fontSize="10" fill={TEXT}>slack s (circles)</text>
-        <text x={W - MR + 4} y={Y(mu[n] ?? 1e-8) + 12} fontSize="10" fill={TEXT}>barrier parameter μ (squares)</text>
+        <text x={ML + 8} y={H - MB - 22} fontSize="10" fill={TEXT}>solid line, circles: slack s</text>
+        <text x={ML + 8} y={H - MB - 8} fontSize="10" fill={TEXT}>dashed line, squares: barrier parameter μ</text>
       </svg>
     </Box>
   );
@@ -210,10 +223,10 @@ function CushionCard(): JSX.Element {
       </Group>
       <Grid id="cushion" head={["iterate", "barrier parameter μ", "x1", "x2", "slack s = x1 − 2"]} rows={rows} hi={k} />
       <Text size="xs" c="dimmed">
-        The problem is HS21: minimise 0.01·x1² + x2² − 100 with x1 ≥ 2 and 10·x1 − x2 ≥ 10; the second constraint is inactive
+        The problem is HS21: minimize 0.01·x1² + x2² − 100 with x1 ≥ 2 and 10·x1 − x2 ≥ 10; the second constraint is inactive
         along the iterates, so the bound x1 ≥ 2 alone acts.  The last iterate is the end of the run and takes the μ of the last
         row.  The engine prints the multiplier of the bound as z = {HS21.activeBound?.z}.  At the end, with μ = {sci(mu)} and
-        s = {sci(d[d.length - 1] ?? 0)}, the quotient μ/s = {lastPush(HS21).toPrecision(3)} equals that z (the chapter's
+        s = {sci(d[d.length - 1] ?? 0)}, the quotient μ/s = {lastPush(HS21).toPrecision(3)} agrees with that z (the chapter's
         arithmetic), and s/μ = {((d[d.length - 1] ?? 0) / mu).toPrecision(3)} agrees with the predicted 1/z = 25.  The early steps are long: iterate 2 lies at
         s = {(d[2] ?? 0).toFixed(2)}, farther from the bound than the start (s = {(d[0] ?? 0).toFixed(2)}); the iterates settle
         against the bound only as μ falls.
@@ -249,7 +262,7 @@ const fx = (t: number): number => FL + ((Math.log10(Math.max(t, 1e-12)) - TH[0])
 const fy = (p: number): number => FT + (1 - (p - PHI[0]) / (PHI[1] - PHI[0])) * (FH - FT - FB);
 
 const TYPE_WORD: Record<string, string> = {
-  phi: "φ decreased, filter unchanged", theta: "joined the list", resto: "left restoration",
+  phi: "φ decreased, filter unchanged", theta: "entered the filter", resto: "left restoration",
 };
 
 function FilterPlot({ k }: { k: number }): JSX.Element {
@@ -281,13 +294,12 @@ function FilterPlot({ k }: { k: number }): JSX.Element {
             : r.type === "resto"
               ? <polygon points={`${x},${y - a - 1} ${x - a - 1},${y + a} ${x + a + 1},${y + a}`} fill={WARN} stroke={TEXT} strokeWidth="1.2" />
               : <circle cx={x} cy={y} r={a} fill="var(--mantine-color-body)" stroke={TEXT} strokeWidth="1.2" />;
-          return (
-            <g key={r.it}>
-              {mark}
-              <text x={x + 8} y={y - 6} fontSize="10" fill={TEXT}>{r.it}</text>
-            </g>
-          );
+          return <g key={r.it}>{mark}</g>;
         })}
+        {pointLabels(rows.slice(0, k + 1).map((r) => ({ x: fx(r.theta), y: fy(r.phi), n: r.it }))).map((l) => (
+          <text key={l.text} x={l.x > FW - FR - 18 ? l.x - 8 : l.x + 8} y={l.y - 6} fontSize="10" fill={TEXT}
+            textAnchor={l.x > FW - FR - 18 ? "end" : "start"}>{l.text}</text>
+        ))}
         {[-8, -6, -4, -2, 0].map((e) => (
           <text key={e} x={FL + ((e - TH[0]) / (TH[1] - TH[0])) * (FW - FL - FR)} y={FH - FB + 14} fontSize="10" textAnchor="middle" fill={INK}>1e{e}</text>
         ))}
@@ -309,7 +321,7 @@ function FilterCard(): JSX.Element {
   const rows = WB2000.rows.map((r) => {
     const notes = r.events.filter((e) => e.kind !== "attempt" && !/^mu /.test(e.text ?? "")).map((e) => e.text ?? "").join("; ");
     return [String(r.it), sci(r.theta), r.phi.toFixed(3), String(r.ls), TYPE_WORD[r.type] ?? r.type, String(r.filter),
-      notes.length > 70 ? notes.slice(0, 68) + "…" : notes];
+      notes];
   });
   return (
     <Stack gap={8} data-ip-card="filter">
@@ -330,18 +342,20 @@ function FilterCard(): JSX.Element {
 // ---- Example 4: the stiffness ladder -------------------------------------------------
 
 function Landscapes(): JSX.Element {
-  const bowl = Array.from({ length: 41 }, (_, i) => { const x = -1 + i / 20; return `${60 + 50 * x},${90 - 55 * x * x}`; }).join(" ");
-  const saddle = Array.from({ length: 41 }, (_, i) => { const x = -1 + i / 20; return `${260 + 50 * x},${40 + 55 * x * x}`; }).join(" ");
+  const bowl = Array.from({ length: 41 }, (_, i) => { const x = -1 + i / 20; return `${105 + 50 * x},${90 - 55 * x * x}`; }).join(" ");
+  const saddle = Array.from({ length: 41 }, (_, i) => { const x = -1 + i / 20; return `${315 + 50 * x},${40 + 55 * x * x}`; }).join(" ");
   return (
     <Box data-pan-x="" style={{ overflowX: "auto" }} data-ip-landscapes="">
-      <svg viewBox="0 0 380 130" width="100%" style={{ maxWidth: 380, display: "block" }} role="img"
+      <svg viewBox="0 0 420 140" width="100%" style={{ maxWidth: 420, display: "block" }} role="img"
         aria-label="a cross-section with positive curvature and one with negative curvature">
         <polyline fill="none" stroke={TEXT} strokeWidth="2" points={bowl} />
-        <circle cx="60" cy="90" r="4.5" fill={ACCENT} stroke={TEXT} />
-        <text x="60" y="115" fontSize="11" textAnchor="middle" fill={TEXT}>positive curvature: the stationary point is a minimum</text>
+        <circle cx="105" cy="90" r="4.5" fill={ACCENT} stroke={TEXT} />
+        <text x="105" y="117" fontSize="11" textAnchor="middle" fill={TEXT}>positive curvature:</text>
+        <text x="105" y="131" fontSize="11" textAnchor="middle" fill={TEXT}>the stationary point is a minimum</text>
         <polyline fill="none" stroke={TEXT} strokeWidth="2" strokeDasharray="6 4" points={saddle} />
-        <circle cx="260" cy="40" r="4.5" fill={WARN} stroke={TEXT} />
-        <text x="260" y="115" fontSize="11" textAnchor="middle" fill={TEXT}>negative curvature: the stationary point is a maximum</text>
+        <circle cx="315" cy="40" r="4.5" fill={WARN} stroke={TEXT} />
+        <text x="315" y="117" fontSize="11" textAnchor="middle" fill={TEXT}>negative curvature:</text>
+        <text x="315" y="131" fontSize="11" textAnchor="middle" fill={TEXT}>the stationary point is a maximum</text>
       </svg>
     </Box>
   );
@@ -427,13 +441,13 @@ function MixtureCard(): JSX.Element {
   return (
     <Stack gap={8} data-ip-card="mixture">
       <OriginMark of={["engine", "page"]}
-        note="the rows are the table mode of check_gibbs_interior_point.py (review R1); the counts and maxima are the chapter's arithmetic on them" />
+        note="recorded solves of the Gibbs reactors of the tutorials; the counts and maxima are the chapter's arithmetic on them" />
       <Text size="sm">
         The finishing step of the Gibbs reactor changes the amounts found by the interior point by a relative amount, the
         finishing correction.  A small value means that the interior point's own answer was already the solution.  With the
         barrier on the condensed phase only (the default), <b data-ip-r1-default="">{def.within} of {def.n}</b> recorded solves
-        need a change of 1e-6 or less (largest {sci(def.max)}; the others are named in the table: one reactor the gate exempts
-        because the finish rescued the interior point, and two solves at the edge of the phase boundary).  With a barrier on every
+        need a change of 1e-6 or less (largest {sci(def.max)}; the others are in the table: one reactor whose interior
+        point the finishing step had to correct, and two solves at the edge of the phase boundary).  With a barrier on every
         amount, <b data-ip-r1-every="">{all.within} of {all.n}</b> are within 1e-6 and the largest change is {sci(all.max)}: trace
         species had been left that far from where the finish put them.
       </Text>
@@ -478,7 +492,7 @@ export function InteriorPointTool(): JSX.Element {
   const blocks: LessonBlock[] = [
     //  The figure of Example 1 stands before the text of its section: its top is on the first screen.
     { id: IP_STEP_IDS[1] as string, title: IPM_STEPS[0]!.title, pieces: [
-      bench(<Example n={1} title="Barrier minimiser of HS21 approaching its bound"><CushionCard /></Example>), step(1)] },
+      bench(<Example n={1} title="Barrier minimizer of HS21 approaching its bound"><CushionCard /></Example>), step(1)] },
     section(2, bench(<Example n={2} title="Barrier-parameter sequence of WB2000"><MuCard /></Example>)),
     section(3, bench(<Example n={3} title="Filter and restoration on WB2000"><FilterCard /></Example>)),
     section(4),
@@ -491,10 +505,10 @@ export function InteriorPointTool(): JSX.Element {
           Related chapters:{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("linear-algebra-without-pain")}>
             Linear algebra without pain
-          </Anchor>{" "}(the algebra of the factorisation) and{" "}
+          </Anchor>{" "}(the algebra of the factorization) and{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("optimizers")}>
-            Three ways to optimise a flowsheet
-          </Anchor>{" "}(the other optimisers of the engine).
+            Optimization of a flowsheet
+          </Anchor>{" "}(the other optimizers of the engine).
         </Text>)),
   ];
   const doc: LessonDoc = {

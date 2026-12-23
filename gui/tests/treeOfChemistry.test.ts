@@ -21,7 +21,7 @@
     (b) the HONESTY RULES, on the rendered page: the first screen says every
         band is the curator's estimate, with the census read from the records;
         an assumed band is drawn as one, with its reason; a route with no
-        Choupo case says "no case yet" and links nothing; a route with one
+        Choupo case says "none" and links nothing; a route with one
         links to a case directory that exists;
     (c) the three views for the worked products, read off the rendered tables;
     (d) the lesson's claims against the records they describe;
@@ -98,8 +98,8 @@ describe("tree-of-chemistry: the honesty rules on the rendered page", () => {
     expect(c.bands.yieldSlateAssumed).toBe(189);          // the gate's "189 of 189"
     expect(text).toContain(`All ${c.bands.yieldSlateAssumed} yield and slate bands`);
     expect(text).toContain("origin assumed");
-    expect(text).toContain(`${c.routesWithoutCase} of the ${c.routes} routes link no Choupo case yet`);
-    expect(text).toContain("are labelled so");
+    expect(text).toContain(`${c.routesWithoutCase} of the ${c.routes} routes link no Choupo case and are labeled so`);
+    expect(text).toContain("are labeled so");
     expect(c.bands.literature).toBe(4);
     expect(G.volumes.length).toBe(5);
   });
@@ -122,9 +122,9 @@ describe("tree-of-chemistry: the honesty rules on the rendered page", () => {
     expect(text).not.toMatch(/\bNaN\b|\bundefined\b|Infinity/);
   });
 
-  it("draws the lesson, the sources with their licences, the quiz and the limits", () => {
+  it("draws the lesson, the sources with their licenses, the quiz and the limits", () => {
     for (const s of TREE_STEPS) expect(text, s.title).toContain(s.title);
-    expect(text).toContain("Sources, with their licence and how well each is known");
+    expect(text).toContain("Sources, with their license and how well each is known");
     for (const s of G.sources) expect(html).toContain(`data-source="${s.id}"`);
     expect(text).toContain("citedWork");
     expect(text).toContain("ccBy4");
@@ -143,10 +143,10 @@ describe("tree-of-chemistry: cases are linked when they exist and never invented
     expect(missing).toEqual([]);
   });
 
-  it("a route with no case says 'no case yet' and links nothing (phenol: the three cumene routes)", () => {
+  it("a route with no case says 'none' and links nothing (phenol: the three cumene routes)", () => {
     const html = render(createElement(DepthPanel, { initialProduct: "phenol" }));
     expect(html).toContain("data-no-case");
-    expect(textOf(html)).toContain("no case yet");
+    expect(textOf(html)).toContain("Choupo case: none");
     // select the cumene node's route through the page's own detail: hockCleavage has none
     expect(html).not.toContain("data-case-link");
     for (const n of ["benzenePropylation", "cumeneAutoxidation", "hockCleavage"])

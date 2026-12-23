@@ -53,11 +53,12 @@ import {
 import {
   ECON_DEFAULTS, ECON_WITNESS, econOverrides, npvOfRows, readAppraisalLog, type EconKnobs,
 } from "./plantRunEngine.js";
+import { niceTicks } from "./axisTicks.js";
 
 const f = (x: number | null | undefined, p = 2): string =>
-  (x === null || x === undefined || !Number.isFinite(x) ? "—" : x.toFixed(p));
+  (x === null || x === undefined || !Number.isFinite(x) ? "—" : x.toFixed(p).replace(/^-(?=[0.]*$)/, ""));
 const n0 = (x: number | null | undefined): string =>
-  (x === null || x === undefined || !Number.isFinite(x) ? "—" : Math.round(x).toLocaleString("en-US").replace(/,/g, " "));
+  (x === null || x === undefined || !Number.isFinite(x) ? "—" : (Math.round(x) + 0).toLocaleString("en-US").replace(/,/g, "\u00a0"));
 const pct = (x: number | null, p = 1): string => (x === null ? "none" : `${(100 * x).toFixed(p)} %`);
 
 const GRID = "var(--mantine-color-default-border)";
@@ -119,7 +120,7 @@ function InEngine({ id }: { id: ClassId }): JSX.Element {
       In the engine: {gs.map((g, k) => (
         <span key={k} data-guard-kind={g.kind}>
           {k > 0 ? " " : ""}{KIND_WORD[g.kind]}: {g.says}
-          {g.file !== "" && <> (<code>{g.file}</code>{g.gate ? <>, held by the check <code>{g.gate}</code></> : null})</>}
+          {g.file !== "" && <> (<code>{g.file}</code>)</>}
         </span>
       ))}
     </Text>
@@ -203,11 +204,11 @@ function NpvChart({ rates, npvs, irr, chosen, unitLabel }: {
     <Box data-chart="npv-vs-rate" style={{ maxWidth: W }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Net present value against discount rate">
         <line x1={ML} x2={W - MR} y1={sy(0)} y2={sy(0)} stroke={INK} strokeWidth={0.8} />
-        {rates.filter((_, k) => k % 4 === 0).map((x) => (
-          <text key={x} x={sx(x)} y={H - MB + 13} textAnchor="middle" fontSize={9} fill={INK}>{Math.round(100 * x)}</text>
+        {niceTicks(0, 100 * xMax, 8).map((x) => (
+          <text key={x} x={sx(x / 100)} y={H - MB + 13} textAnchor="middle" fontSize={9} fill={INK}>{x}</text>
         ))}
-        {[lo, (lo + hi) / 2, hi].map((y, k) => (
-          <text key={k} x={ML - 5} y={sy(y) + 3} textAnchor="end" fontSize={9} fill={INK}>{y.toFixed(1)}</text>
+        {niceTicks(lo, hi).map((y, k) => (
+          <text key={k} x={ML - 5} y={sy(y) + 3} textAnchor="end" fontSize={9} fill={INK}>{y}</text>
         ))}
         <text x={(ML + W - MR) / 2} y={H - 5} textAnchor="middle" fontSize={10} fill={TEXTC}>discount rate (%)</text>
         <text x={12} y={(MT + H - MB) / 2} fontSize={10} fill={TEXTC} textAnchor="middle"
@@ -545,7 +546,7 @@ export function EconomicsErrorsTool(): JSX.Element {
   // ---- Example 8: the page's royalty ----------------------------------------------------
   const ex8 = (
     <Example n={8} title="Royalty window of an illustrative plant">
-      <OriginMark of={["page", "assumption"]} note="the rate and the window are declared by the author; nothing here is a licence term" />
+      <OriginMark of={["page", "assumption"]} note="the rate and the window are declared by the author; nothing here is a license term" />
       <Group gap="md" align="flex-end" wrap="wrap">
         <Num label="Royalty rate r" value={roy.rate} step={0.01} onChange={(v) => setRoy({ ...roy, rate: v })} />
         <Num label="Net sales S" unit="M EUR / yr" value={roy.sales} onChange={(v) => setRoy({ ...roy, sales: v })} />
@@ -565,7 +566,7 @@ export function EconomicsErrorsTool(): JSX.Element {
             {roy.window} year{roy.window === 1 ? "" : "s"} charged: present value <b>{f(rr.pvRight, 2)} M EUR</b>.
           </Text>
           <Text size="xs" c="dimmed" mt={4}>
-            If the patent is in force and no licence is held, the product cannot be sold lawfully; a royalty line does not repair that.
+            If the patent is in force and no license is held, the product cannot be sold lawfully; a royalty line does not repair that.
           </Text>
         </Side>
       </Group>
@@ -582,8 +583,8 @@ export function EconomicsErrorsTool(): JSX.Element {
       {eco && lg.wcFciFrac !== null && lg.wcSalesFrac !== null && (
         <>
           <CheckTable>
-            <CheckRow label={`rule F: ${f(lg.wcFciFrac, 2)} x fixed capital, EUR`} engine={lg.wcFraction} relation={lg.wcFciFrac * eco.FCI} />
-            <CheckRow label={`rule S: ${f(lg.wcSalesFrac, 2)} x annual sales, EUR`} engine={lg.wcSales} relation={lg.wcSalesFrac * eco.revenue} />
+            <CheckRow label={`${f(lg.wcFciFrac, 2)} x fixed capital, EUR`} engine={lg.wcFraction} relation={lg.wcFciFrac * eco.FCI} />
+            <CheckRow label={`${f(lg.wcSalesFrac, 2)} x annual sales, EUR`} engine={lg.wcSales} relation={lg.wcSalesFrac * eco.revenue} />
             <CheckRow label="used in the appraisal, EUR (the fraction of the fixed capital declared)" engine={lg.wcUsed} relation={eco.WC} />
           </CheckTable>
           <Text size="sm" data-ee-wc="">
@@ -618,9 +619,9 @@ export function EconomicsErrorsTool(): JSX.Element {
           <Table.Th>as % of F</Table.Th><Table.Th>cost to the NPV (M EUR)</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
-          {([["F  fraction of the fixed capital", wr.a, wr.npvCost.a],
-             ["S  fraction of annual sales", wr.b, wr.npvCost.b],
-             ["i  build-up from days (the engine's block)", wr.c, wr.npvCost.c]] as const).map(([lab, v, c], k) => (
+          {([["fraction of the fixed capital", wr.a, wr.npvCost.a],
+             ["fraction of the annual sales", wr.b, wr.npvCost.b],
+             ["build-up from days (the engine's block)", wr.c, wr.npvCost.c]] as const).map(([lab, v, c], k) => (
             <Table.Tr key={k} data-wc-method={"ABC"[k]}>
               <Table.Td>{lab}</Table.Td><Table.Td>{f(v, 2)}</Table.Td>
               <Table.Td>{f(100 * v / wc.fci, 1)}</Table.Td><Table.Td>{f(c, 2)}</Table.Td>
@@ -629,7 +630,7 @@ export function EconomicsErrorsTool(): JSX.Element {
         </Table.Tbody>
       </PanTable>
       <Text size="sm" data-wc-spread="">
-        Largest over smallest: <b>{f(wr.spread, 1)} x</b>. Itemised lines (M EUR): stock {f(wr.cLines.stock, 2)},
+        Largest over smallest: <b>{f(wr.spread, 1)} x</b>. Itemized lines (M EUR): stock {f(wr.cLines.stock, 2)},
         receivables {f(wr.cLines.receivables, 2)}, cash {f(wr.cLines.cash, 2)}, less payables {f(wr.cLines.payables, 2)}.
         The cost to the NPV is the time value only, because the capital is recovered at the end of year {wc.L}.
       </Text>
@@ -721,7 +722,7 @@ export function EconomicsErrorsTool(): JSX.Element {
           </Side>
           <Side tone="right" title="the quantity converted into the priced unit first">
             <Text size="sm" data-units-right="">
-              {ub.qty} {ub.qtyUnit} = {f(bill.quantityInPriceUnit, 3)} {ub.priceUnit}; bill = <b>{f(bill.right, 2)} EUR</b>.
+              {ub.qty} {ub.qtyUnit} = {Number(bill.quantityInPriceUnit.toPrecision(6)).toLocaleString("en-US").replace(/,/g, "\u00a0")} {ub.priceUnit}; bill = <b>{f(bill.right, 2)} EUR</b>.
             </Text>
           </Side>
         </Group>
@@ -745,7 +746,7 @@ export function EconomicsErrorsTool(): JSX.Element {
         <>
           <PanTable>
             <Table.Thead><Table.Tr>
-              <Table.Th>grade</Table.Th><Table.Th ta="right">area, m2</Table.Th><Table.Th ta="right">cost, EUR</Table.Th><Table.Th ta="right">unit cost, EUR per m2</Table.Th>
+              <Table.Th>grade</Table.Th><Table.Th ta="right">area, m²</Table.Th><Table.Th ta="right">cost, EUR</Table.Th><Table.Th ta="right">unit cost, EUR per m²</Table.Th>
             </Table.Tr></Table.Thead>
             <Table.Tbody data-ee-building="">
               {bld.grades.map((g) => (
@@ -760,8 +761,8 @@ export function EconomicsErrorsTool(): JSX.Element {
             <CheckRow label="building cost, EUR (sum of the grades)" engine={bld.total} relation={bld.grades.reduce((a, g) => a + g.cost, 0)} />
           </CheckTable>
           <Text size="sm">
-            Two grades of one building differ by a factor of {f(spreadOf(bld.grades.map((g) => g.cost / g.area)), 2)} in unit cost; a single bare price per square metre would misstate
-            one of them by that factor. The area of {f(bld.area, 1)} m2 is the sum of the {bld.rooms} declared rooms and a lower bound of the built area.
+            Two grades of one building differ by a factor of {f(spreadOf(bld.grades.map((g) => g.cost / g.area)), 2)} in unit cost; a single bare price per square meter would misstate
+            one of them by that factor. The area of {f(bld.area, 1)} m² is the sum of the {bld.rooms} declared rooms and a lower bound of the built area.
           </Text>
         </>
       )}
@@ -774,9 +775,9 @@ export function EconomicsErrorsTool(): JSX.Element {
     <Example n={15} title="A declared unit cost and the spread between two reports">
       <OriginMark of={["page", "assumption"]} note="the unit costs are placeholders to be replaced by a sourced value" />
       <Group gap="md" align="flex-end" wrap="wrap">
-        <Num label="Floor area A" unit="m2" value={area} step={100} onChange={setArea} />
-        <Num label="Unit cost u" unit="EUR / m2" value={decl.perM2} step={50} onChange={(v) => setDecl({ ...decl, perM2: v })} />
-        <Num label="Another report's u" unit="EUR / m2" value={other} step={50} onChange={setOther} />
+        <Num label="Floor area A" unit="m²" value={area} step={100} onChange={setArea} />
+        <Num label="Unit cost u" unit="EUR / m²" value={decl.perM2} step={50} onChange={(v) => setDecl({ ...decl, perM2: v })} />
+        <Num label="Another report's u" unit="EUR / m²" value={other} step={50} onChange={setOther} />
         <Num label="Price year" value={decl.year} step={1} onChange={(v) => setDecl({ ...decl, year: Math.round(v) })} />
         <TextInput size="xs" label="source" w={230} value={decl.source}
           onChange={(e) => setDecl({ ...decl, source: e.currentTarget.value })} />
@@ -784,7 +785,7 @@ export function EconomicsErrorsTool(): JSX.Element {
           onChange={(e) => setDecl({ ...decl, reason: e.currentTarget.value })} />
       </Group>
       <Group align="stretch" gap="sm" wrap="wrap">
-        <Side tone="wrong" title="a bare number per m2">
+        <Side tone="wrong" title="a bare number per m²">
           <Text size="sm" data-cost-wrong="">
             {f(area * decl.perM2 / 1e6, 2)} M EUR here against {f(area * other / 1e6, 2)} M EUR at the other figure:
             a spread of <b>{f(spreadOf([decl.perM2, other]), 1)} x</b> that cannot be resolved.
@@ -812,7 +813,7 @@ export function EconomicsErrorsTool(): JSX.Element {
   };
   const coverage = (
     <Box data-ee-coverage="">
-      <OriginMark of={["engine"]} note="the guards of the engine read from its source; each is held to the text it cites by the chapter's test" />
+      <OriginMark of={["engine"]} note="the guards of the engine, read from its source" />
       <PanTable>
         <Table.Thead><Table.Tr><Table.Th>class</Table.Th><Table.Th>what the engine does</Table.Th></Table.Tr></Table.Thead>
         <Table.Tbody>

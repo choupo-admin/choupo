@@ -437,7 +437,7 @@ export function FastSlowTool(): JSX.Element {
     const sr = r.red.result ? acceptedSteps(r.red.result.log) : null;
     const fixed = r.id === "tanks" ? declaredFixedSteps(r.c.full) : null;
     return [
-      `${CASE_LABEL[r.id]} (${valueLabel(r.c, r.v)})`,
+      `${CASE_LABEL[r.id]}: ${valueLabel(r.c, r.v)}`,
       r.id === "tanks" ? `${fixed ?? "…"} fixed (both models)` : (sf === null ? "…" : String(sf)),
       r.id === "tanks" ? `${fixed ?? "…"} fixed` : (sr === null ? "…" : String(sr)),
       fmt(fastestRate(r.id, r.v), 4),

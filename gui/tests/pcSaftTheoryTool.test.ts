@@ -100,7 +100,7 @@ describe("the derivation closes, from the surface to the properties", () => {
   it("defines the reduced Helmholtz energy and the NUMBER density", () => {
     expect(step(1).formula).toContain("\\frac{A^{\\mathrm{res}}}{N k T}");
     expect(STEP_TEXT).toContain("the number density");
-    expect(STEP_TEXT).toContain("molecules per cubic metre");
+    expect(STEP_TEXT).toContain("molecules per cubic meter");
   });
 
   it("writes out the diameter, the moments and the contact value", () => {
@@ -198,7 +198,7 @@ describe("the page's arithmetic against the engine's recorded results", () => {
     expect(crossParameters(RECORDS.nHexane!, RECORDS.ethanol!, 0.1).epsK).toBeCloseTo(0.9 * c.epsK, 12);
   });
 
-  it("the recorded scans are the vapour-root Z, below one and rising toward one at low pressure", () => {
+  it("the recorded scans are the vapor-root Z, below one and rising toward one at low pressure", () => {
     for (const id of Object.keys(RECORDS) as FluidId[]) {
       for (const T of RECORDED_RUN.temperatures_K) {
         const { P_bar, Z } = recordedScan(id, T);

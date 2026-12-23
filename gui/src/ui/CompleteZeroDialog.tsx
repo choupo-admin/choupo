@@ -147,7 +147,7 @@ export function CompleteZeroDialog() {
   const close = () => setPhase(null);
   return (
     <Modal opened={phase !== null} onClose={close} size="lg"
-      title={<Text fw={600}>Complete 0/ (materialise missing streams)</Text>}>
+      title={<Text fw={600}>Complete 0/ (materialize missing streams)</Text>}>
       {phase?.kind === "offer" && (
         <Stack gap="sm">
           <Alert color="yellow" variant="light" icon={<IconAlertTriangle size={16} />}>

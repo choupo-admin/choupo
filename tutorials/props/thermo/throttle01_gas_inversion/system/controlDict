@@ -7,6 +7,6 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-tier          witness;
+tier          tutorial;
 description   "A valve beside a piston: nitrogen, hydrogen and carbon dioxide throttled from 300 K to 1 bar (enthalpy kept, flashSpec pair PH) against the reversible piston, hydrogen and nitrogen throttled from several upstream temperatures to find the inversion, and the reference equations of nitrogen and carbon dioxide as a second route";
 verbosity     2;

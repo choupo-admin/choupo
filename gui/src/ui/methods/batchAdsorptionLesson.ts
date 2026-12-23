@@ -143,12 +143,12 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "\\(c\\), the isotherm is read there, and the balance gives \\(M\\).  As \\(R\\) "
       + "approaches 100 % the solute to be removed approaches \\(V c_0\\), a finite amount, "
       + "while the loading the adsorbent reaches, \\(q^{*}\\) at the final concentration, "
-      + "falls towards zero; the dose therefore rises without bound.  For a linear isotherm "
+      + "falls toward zero; the dose therefore rises without bound.  For a linear isotherm "
       + "and fresh adsorbent \\(M\\) is proportional to \\(R/(100 - R)\\): each further tenfold "
       + "reduction of the residual concentration takes about ten times the adsorbent.  A "
       + "Freundlich isotherm with \\(n < 1\\) remains curved at low concentration and its dose "
       + "rises more slowly, by a factor near \\(10^{n}\\) per decade; a Langmuir isotherm is "
-      + "linear at \\(c \\ll K_L\\) and approaches the linear behaviour there.  An adsorbent "
+      + "linear at \\(c \\ll K_L\\) and approaches the linear behavior there.  An adsorbent "
       + "added with a loading \\(q_0 > 0\\) is already in equilibrium with the concentration "
       + "\\(c^{*}(q_0)\\), the isotherm inverted at its loading.  No dose brings the liquid "
       + "below that concentration, the equilibrium limit.  "
@@ -192,12 +192,12 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "the total between the stages matters.  For a linear isotherm and two stages, with "
       + "\\(a = M K/V\\) and a share \\(\\phi\\) in the first stage, "
       + "\\(c_2/c_0 = 1/[(1 + a\\phi)(1 + a(1 - \\phi))]\\), least at \\(\\phi = 1/2\\): equal "
-      + "shares.  For a favourable (concave) Langmuir or Freundlich isotherm the optimum puts "
+      + "shares.  For a favorable (concave) Langmuir or Freundlich isotherm the optimum puts "
       + "more than half in the first stage.  The page finds the best share of two stages by a "
       + "golden-section search on \\(\\phi\\) in the interval 0 to 1, to \\(10^{-10}\\).  For "
       + "the Freundlich isotherm Treybal gives the condition of least total adsorbent in two "
-      + "stages in closed form (his Eq. 11.13); the page's search satisfies it (held by "
-      + "gui/tests/batchAdsorption.test.ts).  The stages here use fresh adsorbent.",
+      + "stages in closed form (his Eq. 11.13); the page's search satisfies it.  "
+      + "The stages here use fresh adsorbent.",
     derivation: [
       { step: "Stage k receives the liquid from stage k − 1 and its own fresh mass M_k; each "
           + "stage is the single-stage problem:",
@@ -294,7 +294,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "place of a time.  The default \\(\\mathrm{Sh} = 2\\) is a "
       + "sphere in a stagnant liquid, the lower bound of the film coefficient: the times "
       + "computed with it are upper bounds for a stirred tank, in which Sh is of the order of "
-      + "tens to a hundred for particles of a fraction of a millimetre (Limits and sources).  "
+      + "tens to a hundred for particles of a fraction of a millimeter (Limits and sources).  "
       + "The rate model uses fresh adsorbent.",
     derivation: [
       { step: "The rate across the film, for the whole tank:",
@@ -313,7 +313,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\begin{aligned} t &= -\frac{1}{k_L a \beta}\,\ln\!\left(\frac{\beta\, c}{c_0} - \alpha\right) \\ k_L a &= \frac{6\,\mathrm{Sh}\, D_{AB}\, M}{\rho_p\, d^2\, V} \end{aligned}`,
     where: [
-      { sym: "V", means: "volume of solution (litres: α = V/(M K) takes K in L/g; only the "
+      { sym: "V", means: "volume of solution (liters: α = V/(M K) takes K in L/g; only the "
         + "area a = 6M/(ρ_p d V) needs m³)", unit: "L" },
       { sym: "c", means: "concentration in the bulk liquid at time t", unit: "mg/L" },
       { sym: "\\mathrm{d}c/\\mathrm{d}t", means: "rate of change of the bulk concentration",
@@ -472,8 +472,8 @@ export const BATCH_LIMITS: readonly LessonLimit[] = [
       + "c = 0 and negative at the largest concentration the balance allows, so the root is "
       + "bracketed and halving the bracket converges on it.  The film uptake equation for the "
       + "Langmuir and Freundlich isotherms is integrated by fourth-order Runge-Kutta with step "
-      + "doubling.  The tests check that every time scales as d² at fixed Sh, for all three "
-      + "isotherms, to 1e-6.",
+      + "doubling.  Every time scales as d² at fixed Sh, for all three "
+      + "isotherms.",
   },
   {
     id: "best-split",
@@ -529,8 +529,8 @@ export const BATCH_LIMITS: readonly LessonLimit[] = [
     title: "Sherwood number of a stirred tank.",
     body: "Sh = 2 is a sphere in a liquid that does not move, and it is the default only "
       + "because it is the one value that needs no impeller.  In a stirred tank the film "
-      + "coefficient is far larger -- Sh of tens to about a hundred for particles of a "
-      + "fraction of a millimetre -- and depends on the power per volume and the particle "
+      + "coefficient is far larger, with Sh of tens to about a hundred for particles of a "
+      + "fraction of a millimeter, and depends on the power per volume and the particle "
       + "size; with that dependence the time grows nearer d^1.2 than d² (the stagnant-liquid "
       + "result of the film model).  Sources: Treybal, Eq. 11.29 (particles under 2 mm: Sh − 2 grows as d^0.83, "
       + "so k_L falls as d^−0.17) gives Sh of about 50 for 0.5 mm particles at 1 kW/m³ in "
@@ -578,13 +578,13 @@ export const BATCH_QUIZ: readonly QuizQuestion[] = [
     q: "Why does the adsorbent dose rise steeply as the specified removal approaches 100 %?",
     options: [
       "The solute still to be removed grows enormously",
-      "The loading reachable at the low final concentration falls towards zero, so each kilogram removes less",
-      "The isotherm becomes unfavourable at high removal",
+      "The loading reachable at the low final concentration falls toward zero, so each kilogram removes less",
+      "The isotherm becomes unfavorable at high removal",
       "Film resistance grows with removal",
     ],
     correct: 1,
     feedback: "The solute to be removed approaches a finite amount, but q* at the final, low "
-      + "concentration falls towards zero, so each kilogram of adsorbent removes less and "
+      + "concentration falls toward zero, so each kilogram of adsorbent removes less and "
       + "the dose rises.",
   },
   {

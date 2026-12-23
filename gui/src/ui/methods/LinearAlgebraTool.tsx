@@ -129,13 +129,13 @@ function Example2(): JSX.Element {
   const f = luFactor(EX_A, false);
   const x = luSolve(f, EX_B);
   return (
-    <Example n={2} title="Factorisation of a 3 × 3 table and a solve with the stored factors"
+    <Example n={2} title="Factorization of a 3 × 3 table and a solve with the stored factors"
       arithmetic="Gaussian elimination without interchanges on the table below; operation counts from the loops of the chapter">
       <Tex mode="display" src={`A = ${bmat(EX_A)} = ${bmat(f.L)}\\,${bmat(f.U)}`} />
       <Text size="sm">
         The multipliers 2, 4 and 3 are the sub-diagonal entries of L. For b = ({EX_B.join(", ")}) the passes
         L y = b and U x = y give x = ({x.map(g4).join(", ")}) without a second elimination. For n = 1000 the
-        factorisation costs {e1(W1000.factor)} operations and each further solve {e1(W1000.solve)}.
+        factorization costs {e1(W1000.factor)} operations and each further solve {e1(W1000.solve)}.
       </Text>
     </Example>
   );
@@ -261,7 +261,7 @@ export const BOX_CHEATING: readonly string[] = [
   "The gradient says where to go; the Hessian says how far.",
   "On the way the ground is pretended to be a bowl so that the walk never climbs: this is not cheating.",
   "At the end the real ground is examined, to check that the point is really the bottom.",
-  "Choupo does not do the last check yet.",
+  "Choupo does not do the last check.",
 ];
 
 function FourSentences({ id, title, lines }: { id: string; title: string; lines: readonly string[] }): JSX.Element {
@@ -359,12 +359,12 @@ const TRICKS_NEWTON: readonly Trick[] = [
     what: "The full Newton step is shortened by a factor α until the residual norm falls by a set fraction of what the linear model predicted (c1 = 1e-4).",
     why: "Far from a root the linear model is wrong and the full step can overshoot and increase the residual.",
     hides: "A very small α means the model was poor there: the solve may be crawling toward a root it will not reach.",
-    log: "Announced in no log line today: α is a column of every iteration's record (NewtonND.cpp:1146); the constant c1 is at NewtonND.cpp:961." },
+    log: "Announced in no log line: α is a column of every iteration's record (NewtonND.cpp:1146); the constant c1 is at NewtonND.cpp:961." },
   { name: "Levenberg-Marquardt fallback",
     what: "When the line search fails, the step is recomputed from (JᵀJ + μI) d = −JᵀF with μ raised tenfold until the residual falls.",
     why: "Adding μI makes the matrix positive definite and the step a descent step, even where J is nearly singular.",
     hides: "A step that is partly steepest descent is slow, and it can reach a point that is not a root (JᵀF = 0 with F ≠ 0).",
-    log: "\"the Armijo line search exhausted and a Levenberg-Marquardt step on the same Jacobian was taken in its place (NDOptions::globalisation = armijo; counted in NDResult::lmSteps)\" (NewtonND.cpp:1057-1060)." },
+    log: "\"the Armijo line search exhausted and a Levenberg-Marquardt step on the same Jacobian was taken in its place (NDOptions::globalization = armijo; counted in NDResult::lmSteps)\" (NewtonND.cpp:1057-1060)." },
   { name: "Step damped to the floor",
     what: "When no trial step reduces the residual, the step is taken anyway at the smallest α allowed (minAlpha = 1e-4) and counted.",
     why: "A lone bad step can be followed by good ones, so the iteration is not stopped at the first failure.",
@@ -374,22 +374,22 @@ const TRICKS_NEWTON: readonly Trick[] = [
     what: "A declared lower and upper bound on each unknown, and a cap on the step, cut the Newton step so that an iterate stays inside the box.",
     why: "A flow, a mole fraction or an absolute temperature is meaningless outside its range, and the models fail there.",
     hides: "A step pinned to a bound is no longer the Newton step: the answer can sit on a bound that the equations alone would not choose.",
-    log: "Announced in no log line today: the cut steps are counted in the result as boundedSteps (NewtonND.cpp:739); the cutting is NewtonND.cpp:528." },
+    log: "Announced in no log line: the cut steps are counted in the result as boundedSteps (NewtonND.cpp:739); the cutting is NewtonND.cpp:528." },
   { name: "Scaling the unknowns (typX)",
     what: "A declared typical size of each unknown replaces the absolute floor of 1 in the finite-difference step of that unknown.",
     why: "An unknown of order 1e-6 and one of order 1e6 need different probe sizes to give a derivative worth using.",
     hides: "With nothing declared the floor is 1, which is a wrong scale for an unknown that is always small.",
-    log: "Announced in no log line today; the rule is described at NewtonND.cpp:153-171 and the declaration at NewtonND.H:305-309." },
+    log: "Announced in no log line; the rule is described at NewtonND.cpp:153-171 and the declaration at NewtonND.H:305-309." },
   { name: "Finite-difference step",
     what: "Each column of J is measured by moving one unknown by h = fdStep × max(|x|, 1), with fdStep = 1e-7, and reading both sides (central difference).",
     why: "The residuals are computed by models with no formula for their derivatives.",
     hides: "Noise in a residual is divided by h and enters J as error; a step too small or too large degrades J without any message.",
-    log: "Announced in no log line today; the default fdStep is NewtonND.H:232 and the rule NewtonND.cpp:153-171." },
+    log: "Announced in no log line; the default fdStep is NewtonND.H:232 and the rule NewtonND.cpp:153-171." },
   { name: "Starting point",
     what: "Newton's method converges to a root near the point it starts from; the start is whatever the case or the caller supplies.",
     why: "Finding a root of many nonlinear equations from nothing is impossible: a method needs a point to start from.",
     hides: "A different start can end at another root, or at none; a converged answer does not say that it is the only one.",
-    log: "No log line announcing the start was found; we do this and it is not yet explained simply here." },
+    log: "No log line announces the start." },
   { name: "What \"converged\" means",
     what: "The solve is converged when the two-norm of the residual vector F is below the tolerance 1e-8 (NewtonND.H:230); the size of the last step is not tested.",
     why: "The residual is the quantity the equations ask to be zero.",
@@ -402,7 +402,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "When the measured curvature s′y along the last step is less than a fifth of what the table B says (s′Bs), y is replaced by a mixture of y and Bs, with θ = 0.8 s′Bs/(s′Bs − s′y).",
     why: "The update keeps B positive definite only if the measured curvature is positive; the mixture makes it so.",
     hides: "B no longer equals the measured curvature: a direction in which the true ground curves downward is smoothed away.",
-    log: "The column theta of the optimiser's iteration table: 1.0000 when the update is undamped, below 1 when it is damped (header OptimizationDriver.cpp:1904, value OptimizationDriver.cpp:1961; the rule SQP.cpp:1668-1671)." },
+    log: "The column theta of the optimizer's iteration table: 1.0000 when the update is undamped, below 1 when it is damped (header OptimizationDriver.cpp:1904, value OptimizationDriver.cpp:1961; the rule SQP.cpp:1668-1671)." },
   { name: "Skipped update",
     what: "When even the damped pair is unusable (the products s′r or s′Bs are not above 1e-14), B is left unchanged for that step.",
     why: "An update with a non-positive s′r would destroy the positive definiteness of B.",
@@ -412,24 +412,24 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "The first curvature table is the identity matrix B₀ = I, so the first step is a steepest-descent step.",
     why: "Nothing has been measured yet, and the identity is positive definite.",
     hides: "The first step is of arbitrary length, as the identity ignores the scale of every unknown.",
-    log: "Announced in no log line today (SQP.cpp:898)." },
+    log: "Announced in no log line (SQP.cpp:898)." },
   { name: "Levenberg-Marquardt term",
     what: "In the Newton solver the matrix JᵀJ + μI replaces J when the line search fails; μI is what makes it positive definite.",
     why: "It gives a descent step where the Jacobian is singular or the model is poor.",
     hides: "A large μ turns the step into a short steepest-descent step.",
-    log: "The same line as in the table of the first section (NewtonND.cpp:1057-1060)." },
+    log: "The same line as in the table of the Newton step (NewtonND.cpp:1057-1060)." },
   { name: "Powell relaxation of the constraints",
-    what: "When the linearised constraints cannot all hold inside the box, the QP is asked to remove only a fraction θ of the violation.",
+    what: "When the linearized constraints cannot all hold inside the box, the QP is asked to remove only a fraction θ of the violation.",
     why: "A QP with no solution gives no step at all.",
     hides: "The step does not restore feasibility in one move; several relaxed steps in a row mean the constraints are in conflict with the bounds.",
-    log: "\"Powell relaxation: the linearised constraints cannot all hold inside the box; the QP removes theta = ... of the violation\" (SQP.cpp:1103-1104)." },
+    log: "\"Powell relaxation: the linearized constraints cannot all hold inside the box; the QP removes theta = ... of the violation\" (SQP.cpp:1103-1104)." },
   { name: "Merit line search",
     what: "A step is shortened until a merit function, the objective plus the constraint violation, decreases (header SQP.cpp:30).",
     why: "The objective and the constraints pull in different directions, and one number is needed to judge a step.",
     hides: "A step that improves feasibility but is rejected by the merit function is the Maratos effect; progress stalls.",
-    log: "The column alpha of the optimiser's iteration table: 1 for the full step, less when the step was shortened (header OptimizationDriver.cpp:1904, value OptimizationDriver.cpp:1960); the Maratos case writes a note to the iteration (SQP.cpp:1729)." },
+    log: "The column alpha of the optimizer's iteration table: 1 for the full step, less when the step was shortened (header OptimizationDriver.cpp:1904, value OptimizationDriver.cpp:1960); the Maratos case writes a note to the iteration (SQP.cpp:1729)." },
   { name: "Convex QP",
-    what: "Every SQP step solves a quadratic programme whose matrix B must be symmetric positive definite.",
+    what: "Every SQP step solves a quadratic program whose matrix B must be symmetric positive definite.",
     why: "A positive definite B makes the QP a bowl in a box: it has one solution that the active-set method finds.",
     hides: "The convexity belongs to the model B, not to the real problem, which may have a saddle.",
     log: "Stated as a requirement of the solver (ActiveSetQP.H:39); no log line, because B is positive definite by construction." },
@@ -442,7 +442,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "The SQP starts from the point the case supplies and keeps every iterate in the declared box.",
     why: "The model is defined only inside its range.",
     hides: "The answer can be a local minimum, not the global one, and the bounds can be what stops the walk.",
-    log: "No log line announcing the start was found; we do this and it is not yet explained simply here." },
+    log: "No log line announces the start." },
   { name: "What \"converged\" means",
     what: "The SQP is converged when the first-order conditions (stationarity, feasibility, complementarity) hold within tolerances and the gradient's error bar is small enough.",
     why: "These conditions are the necessary ones for a minimum with constraints.",
@@ -497,8 +497,8 @@ export function LinearAlgebraTool(): JSX.Element {
           This table is the Jacobian: it is f′ for many equations at once, a map of how each equation reacts to each
           unknown. In a distillation column, if the temperature on tray 3 rises by 1 K, the energy balance of tray 3
           moves a great deal, those of trays 2 and 4 a little, and those of trays 1 and 5 not at all, because a tray is
-          connected only to its neighbours and the entry is zero. The zeros leave a band along the diagonal, which
-          is why the structure of the table decides the cost of the solve (section 5). The Newton step then
+          connected only to its neighbors and the entry is zero. The zeros leave a band along the diagonal, which
+          is why the structure of the table decides the cost of the solve (section on block-tridiagonal structure). The Newton step then
           reads
         </P>
         <Tex mode="display" src={String.raw`J\,\Delta x = -F \qquad x_{\mathrm{new}} = x + \Delta x`} />
@@ -519,9 +519,9 @@ export function LinearAlgebraTool(): JSX.Element {
       { kind: "step", n: 1 }, sketches(1, true), bench(<Example1 />),
       { kind: "heading", title: "The bridge to the chapter on definiteness" },
       bench(<P>
-        When the equations to be solved are the slopes of a function to be minimised (the gradient equals zero),
-        the Jacobian of those equations is the table of second derivatives of the function: the Hessian. Optimising
-        is Newton's method applied to the gradient. Section 6 takes up the Hessian.
+        When the equations to be solved are the slopes of a function to be minimized (the gradient equals zero),
+        the Jacobian of those equations is the table of second derivatives of the function: the Hessian. Optimizing
+        is Newton's method applied to the gradient. The section on the quadratic form and definiteness takes up the Hessian.
       </P>),
       bench(<HessianBridge />),
       bench(<FourSentences id="jacobian-hessian-end" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />),
@@ -548,7 +548,7 @@ export function LinearAlgebraTool(): JSX.Element {
         "this chapter's block-Thomas and dense solves of the same synthetic system, operations counted", <StructureFigure />),
       { kind: "step", n: 5 }, sketches(5),
       bench(<P>
-        With a Murphree tray efficiency each tray's vapour sees the trays below it, so the upper part of the table
+        With a Murphree tray efficiency each tray's vapor sees the trays below it, so the upper part of the table
         fills in and the cost of the solve rises.
       </P>),
       bench(<JacobianGridMurphree />), bench(<Example5 />)] },
@@ -574,7 +574,7 @@ export function LinearAlgebraTool(): JSX.Element {
       { kind: "heading", title: "One unknown: the formula, with numbers" },
       bench(<Stack gap="xs">
         <P>
-          For one unknown the walker minimises g(x) by looking for the point where the slope g′ is zero. Newton's
+          For one unknown the walker minimizes g(x) by looking for the point where the slope g′ is zero. Newton's
           method on g′ gives the step
         </P>
         <Tex mode="display" src={String.raw`x_{\mathrm{new}} = x - \frac{g'(x)}{g''(x)}`} />
@@ -597,7 +597,7 @@ export function LinearAlgebraTool(): JSX.Element {
         <Tex mode="display" src={String.raw`H_{ij} = \frac{\partial^{2} f}{\partial x_i\,\partial x_j} = \frac{\partial}{\partial x_j}\left(\frac{\partial f}{\partial x_i}\right)`} />
         <Where items={[
           { sym: "H_{ij}", means: "the Hessian: row i, column j, the change of the slope along unknown i when unknown j moves" },
-          { sym: "f", means: "the function to be minimised" },
+          { sym: "f", means: "the function to be minimized" },
           { sym: "x_i", means: "unknown number i" },
           { sym: "x_j", means: "unknown number j" },
         ]} />
@@ -634,39 +634,40 @@ export function LinearAlgebraTool(): JSX.Element {
       </P>),
       bench(<P>
         The danger is real all the same. On top of a saddle the real ground is also flat, so a walk that stops
-        there may take a mountain pass between two peaks for the bottom of the valley. Along the ridge the pass dips, across the pass it rises: the two panels together are the saddle.
+        there may take a mountain pass between two peaks for the bottom of the valley. Along
+        the ridge the pass is the lowest point, across the pass it is the highest: the two panels together are the saddle.
       </P>),
       bench(<MountainPassWalker />),
       bench(<P>
-        The defence is to look at the real ground around the point where the walk stops. If it goes up in every
+        The defense is to look at the real ground around the point where the walk stops. If it goes up in every
         direction the point is truly the bottom, a minimum. If it goes down in some direction the point is a
         saddle and not the answer. In the language of this chapter: the true Hessian at the final point
         (reduced to the directions the constraints allow) must be positive definite. Choupo's SQP certifies the
         first-order conditions only; it does not make the second-order check at the final point.
       </P>),
       bench(<LookAround />),
-      { kind: "heading", title: "How the table is learnt, and why it stays a bowl" },
+      { kind: "heading", title: "How the table is learned, and why it stays a bowl" },
       bench(<P>
         A simulator is not given formulas for second derivatives, so the SQP learns the Hessian: it starts from the
         identity (SQP.cpp:898) and after each step corrects the table so that it agrees with the slope change
         measured along that step (the BFGS update; the DFP update is the sibling option). The picture compares the
-        true bowl, A = [[4, 1], [1, 3]], with the learnt one after the first steps of BFGS with an exact line
+        true bowl, A = [[4, 1], [1, 3]], with the learned one after the first steps of BFGS with an exact line
         search: the damping never acts on this bowl, because the measured curvature is positive at every step, and
-        after two steps the learnt table equals A.
+        after two steps the learned table equals A.
       </P>),
       bench(<BfgsLearnsBowl />),
       bench(<P>
-        The update keeps the learnt table positive definite as long as the measured curvature along the step is
+        The update keeps the learned table positive definite as long as the measured curvature along the step is
         positive. Powell's damping mixes the measured change with the table's own prediction when it is not, and the
-        update is skipped when even that fails. The quadratic programme solved at every step is a bowl in a box
+        update is skipped when even that fails. The quadratic program solved at every step is a bowl in a box
         only if the table is positive definite, which is why the requirement is stated at ActiveSetQP.H:39.
-        The Theory Guide section sec:sqp-dfp-bfgs gives the equations of the updates.
+        The Theory Guide gives the equations of the DFP and BFGS updates.
       </P>),
       bench(<Stack gap="xs">
         <FourSentences id="jacobian-hessian-end6" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />
         <FourSentences id="cheating-end" title="Four more, about forcing the bowl" lines={BOX_CHEATING} />
       </Stack>),
-      { kind: "heading", title: "The tricks nobody mentions: the optimiser" },
+      { kind: "heading", title: "The tricks nobody mentions: the optimizer" },
       bench(<P>
         Newton's method on the gradient, as written above, is not what runs. The solver adds the devices of the
         table, each named with its reason, what it can hide and the log line that announces it, or the statement that
@@ -691,7 +692,7 @@ export function LinearAlgebraTool(): JSX.Element {
             <Box key={g.sym} style={{ display: "contents" }}>
               <Box component="dt"><Tex mode="inline" src={g.sym} /></Box>
               <Box component="dd" style={{ margin: 0 }}>
-                <Text size="sm"><TexText text={g.means} /> <Text span size="xs" c="dimmed">(section {g.step})</Text></Text>
+                <Text size="sm"><TexText text={g.means} /> <Text span size="xs" c="dimmed">({titleOf(g.step)})</Text></Text>
               </Box>
             </Box>))}
         </Box>

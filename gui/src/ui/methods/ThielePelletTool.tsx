@@ -215,7 +215,7 @@ function CrossSection({ run, x, paint, tRange }: {
           <line x1={cx} y1={cy - SLAB_HH} x2={cx} y2={cy + SLAB_HH}
             stroke={GRID} strokeWidth={1} strokeDasharray="3 4" />
           <text x={cx} y={cy + SLAB_HH + 14} textAnchor="middle" fontSize={9}
-            fill={INK}>centre plane · faces at ξ = 1</text>
+            fill={INK}>center plane · faces at ξ = 1</text>
         </g>
       ) : (
         <g>
@@ -240,7 +240,7 @@ function CrossSection({ run, x, paint, tRange }: {
         fill={TEXT}>η = {fmt(d?.eta, 5)}</text>
       <text x={cx} y={STRIP_Y + 199} textAnchor="middle" fontSize={9.5}
         fill={INK}>
-        closed form {fmt(d?.etaClosed, 5)} · C(centre)/C_s = {fmt(d?.cCentre, 4)}
+        closed form {fmt(d?.etaClosed, 5)} · C(center)/C_s = {fmt(d?.cCentre, 4)}
       </text>
     </g>
   );
@@ -335,7 +335,7 @@ function ProfileChart({ runs }: { runs: readonly Run[] }): JSX.Element {
       ))}
       <text x={(PLOT_L + PLOT_R) / 2} y={PLOT_B + 28} textAnchor="middle"
         fontSize={11} fill={INK}>
-        ξ — normalised coordinate, 0 at the pellet centre, 1 at its surface
+        ξ — normalized coordinate, 0 at the pellet center, 1 at its surface
       </text>
       <text x={14} y={(PLOT_T + PLOT_B) / 2} fontSize={11} fill={INK}
         transform={`rotate(-90 14 ${(PLOT_T + PLOT_B) / 2})`}
@@ -397,7 +397,7 @@ function FamilyChart({ sweep, runs }: {
       ))}
       <text x={(PLOT_L + PLOT_R) / 2} y={PLOT_B + 28} textAnchor="middle"
         fontSize={11} fill={INK}>
-        φ, the generalised modulus on Λ = V/S (log axis — a view transform over
+        φ, the generalized modulus on Λ = V/S (log axis — a view transform over
         the published φ column)
       </text>
       <text x={14} y={(PLOT_T + PLOT_B) / 2} fontSize={11} fill={INK}
@@ -705,7 +705,7 @@ export function ThielePelletTool(): JSX.Element {
       </KnobField>
       {/* The colour control appears only when a run published a temperature. */}
       {hasTemperature && (
-        <KnobField label="pellet coloured by">
+        <KnobField label="pellet colored by">
           <SegmentedControl size="xs" value={paint} fullWidth
             onChange={(v) => setPaint(v === "temperature"
               ? "temperature" : "concentration")}
@@ -766,7 +766,7 @@ export function ThielePelletTool(): JSX.Element {
               ? runs[0]!.diag!.nodes : "—"} points
           </Badge>
           <Tooltip withArrow multiline w={430}
-            label={"The generalised Weisz modulus (eta times phi squared) with phi "
+            label={"The generalized Weisz modulus (eta times phi squared) with phi "
               + "built on Lambda = V/S, as the engine publishes it.  For a "
               + "sphere Lambda = R/3, so the conventional Weisz-Prater number "
               + "on the radius is nine times this value."}>
@@ -797,7 +797,7 @@ export function ThielePelletTool(): JSX.Element {
               : "C/C_s concentration field, ")
             + "each with its Thiele modulus and effectiveness factor, "
             + "over a chart of the concentration field against the "
-            + "normalised coordinate with the closed form drawn on top "
+            + "normalized coordinate with the closed form drawn on top "
             + "of it"}>
           {runs.map((r, i) => (
             <CrossSection key={r.geometry} run={r} x={CELL_X[i]!}
@@ -820,13 +820,13 @@ export function ThielePelletTool(): JSX.Element {
         <Text size="xs" c={INK} mt={4}>
           Engine output: every band and every solid curve is the <code>c_over_cs</code> column of{" "}
           <code>{FIELD_CSV}</code> against its own <code>xi</code>; every dashed curve is{" "}
-          <code>c_over_cs_closedForm</code> from the same row; η, φ, φ_c, c(centre) and the deviations are the
+          <code>c_over_cs_closedForm</code> from the same row; η, φ, φ_c, c(center) and the deviations are the
           operation's published diagnostics.
           {view === "family" && family && family.read.ok && (
             <> The η(φ) family is <code>{SWEEP_CSV}</code> as the {family.geometry} run wrote it; the three runs
             publish it identically, because it is parametric in φ and holds no pellet fixed.</>)}
           {" "}Drawn by the view: the shapes, the stride that reduces the field to about {MAX_BANDS}{" "}
-          piecewise-constant bands (published rows are dropped and never averaged), the colour ramp and, on the
+          piecewise-constant bands (published rows are dropped and never averaged), the color ramp and, on the
           family chart, a log10 abscissa.  Case: {THIELE_WITNESS}, run once per shape with the control values
           written into its dictionaries; the species is {WITNESS_SPECIES} counter-diffusing against{" "}
           {WITNESS_CARRIER} in the {WITNESS_CATALYST} record.
@@ -908,7 +908,7 @@ export function ThielePelletTool(): JSX.Element {
     return best;
   };
   const example3 = (
-    <Example n={3} title="Profile at the centre and at ξ = 1/2">
+    <Example n={3} title="Profile at the center and at ξ = 1/2">
       {engineMark}
       {ready ? (
         <Grid tag="profile"
@@ -925,7 +925,7 @@ export function ThielePelletTool(): JSX.Element {
       ) : WAIT}
       <Text size="sm">
         The numerical and the closed-form profile agree to the deviation of the last column, which is the
-        discretisation error of the grid shown in the figure.  At one φ_c the sphere has the highest centre
+        discretization error of the grid shown in the figure.  At one φ_c the sphere has the highest center
         value of the three, and the slab the lowest.
       </Text>
     </Example>
@@ -934,7 +934,7 @@ export function ThielePelletTool(): JSX.Element {
   const example4 = (
     <Example n={4} title="Effectiveness factor by three routes">
       {engineMark}
-      {pageMark("relative differences of the published η values; the sphere's closed form on the generalised modulus, (1/φ)[1/tanh(3φ) − 1/(3φ)], from the published φ")}
+      {pageMark("relative differences of the published η values; the sphere's closed form on the generalized modulus, (1/φ)[1/tanh(3φ) − 1/(3φ)], from the published φ")}
       {ready ? (
         <>
           <Grid tag="eta"
@@ -948,7 +948,7 @@ export function ThielePelletTool(): JSX.Element {
                 sci(d.etaRelDeviation), sci(dv)];
             })} />
           <Text size="sm">
-            For the sphere the closed form on the generalised modulus, (1/φ)[1/tanh(3φ) − 1/(3φ)] with φ ={" "}
+            For the sphere the closed form on the generalized modulus, (1/φ)[1/tanh(3φ) − 1/(3φ)] with φ ={" "}
             {fmt(sphereDiag?.phi, 5)}, is{" "}
             {sphereDiag?.phi !== undefined
               ? fmt((1 / sphereDiag.phi) * (1 / Math.tanh(3 * sphereDiag.phi) - 1 / (3 * sphereDiag.phi)), 6)
@@ -1013,7 +1013,7 @@ export function ThielePelletTool(): JSX.Element {
           })} />
       ) : WAIT}
       <Text size="sm">
-        The generalised value M_W is η φ² on Λ.  The number built on the characteristic dimension is larger by
+        The generalized value M_W is η φ² on Λ.  The number built on the characteristic dimension is larger by
         the factor (L_c/Λ)², which is 1, 4 and 9 for the slab, the cylinder and the sphere.  A threshold
         belongs to one of the two conventions.
       </Text>
@@ -1034,7 +1034,7 @@ export function ThielePelletTool(): JSX.Element {
   const example7 = (
     <Example n={7} title="Temperature excursion in the pellet">
       {engineMark}
-      {pageMark("T_centre − T_s from the published temperatures; β = (T_centre − T_s)/[T_s (1 − u_centre)] from the published temperature and concentration at the centre")}
+      {pageMark("T_centre − T_s from the published temperatures; β = (T_centre − T_s)/[T_s (1 − u_centre)] from the published temperature and concentration at the center")}
       {tempRows.every((r) => r !== null) ? (
         <Grid tag="prater"
           head={["shape", "T_s, K (engine)", "T_centre, K (engine)", "T_centre − T_s, K (chapter)",
@@ -1048,7 +1048,7 @@ export function ThielePelletTool(): JSX.Element {
       )}
       <Text size="sm">
         β is the same for the three shapes, since it is formed from D_eff, C_s, k_eff and T_s alone, and the
-        centre is hotter by the excursion β T_s (1 − u(0)); the shapes differ through u(0).
+        center is hotter by the excursion β T_s (1 − u(0)); the shapes differ through u(0).
       </Text>
     </Example>
   );

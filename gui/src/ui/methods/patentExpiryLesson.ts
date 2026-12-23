@@ -68,7 +68,7 @@ export const PATENT_STEPS: readonly LessonStep[] = [
       + "built to launch when exclusivity ends, and year 0 of its {@cash-flow|cash flow} is that launch. The first generic entry follows loss of "
       + "exclusivity by a lag, more than seven months on average in the European Commission's sector inquiry (EC 2009, p. 2). "
       + "The volume the market consumes before that date is the originator's annual net sales in the market divided by its net "
-      + "ex-factory price per tablet; it is held constant in this chapter, because the volume response to a lower price is not modelled.",
+      + "ex-factory price per tablet; it is held constant in this chapter, because the volume response to a lower price is not modeled.",
     formula: String.raw`V_0=\frac{S_0}{P_0}`,
     where: [
       { sym: "V_0", means: "volume of the molecule the market consumes before loss of exclusivity", unit: "tablets per year" },
@@ -346,7 +346,7 @@ export const PATENT_LIMITS: readonly LessonLimit[] = [
     id: "frozen-market",
     title: "Constant market volume",
     body: "Lower prices raise the volume in practice, and the originator "
-      + "cuts its price, launches an authorised generic or switches "
+      + "cuts its price, launches an authorized generic or switches "
       + "patients to a new formulation; the model includes none of that. "
       + "The originator's price also falls after entry (EC 2009 says so "
       + "without a figure), which is why the generic's price ratio is "

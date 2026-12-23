@@ -50,7 +50,7 @@ export const SYSTEM_OPENING = "A thermodynamic calculation begins with a boundar
   + "state of what is inside, or of what flows, is fixed by a small number of variables, and every other "
   + "property follows from them.  The chapter writes the three balances once, applies them to a turbine "
   + "and to a condenser on engine runs, and ends where the subject divides.  "
-  + "The caveat line above this page is the engine's note on the runs behind it: the saturation law of water asked at the turbine inlet temperature, above the critical point of water, where the engine continues the curve from the edge of its window, and the vapour pressure of nitrogen, oxygen and argon evaluated for air above their critical temperatures.  The inlet of the turbine is superheated steam, a single-phase state whose enthalpy and entropy are read from the stream table, and the air of the gas chapters is a single-phase gas.";
+  + "The caveat line above this page is the engine's note on the runs behind it: the saturation law of water asked at the turbine inlet temperature, above the critical point of water, where the engine continues the curve from the edge of its window, and the vapor pressure of nitrogen, oxygen and argon evaluated for air above their critical temperatures.  The inlet of the turbine is superheated steam, a single-phase state whose enthalpy and entropy are read from the stream table, and the air of the gas chapters is a single-phase gas.";
 
 export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
@@ -126,10 +126,10 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "system of several phases in equilibrium.  One phase of one component has two: temperature and "
       + "pressure fix its state.  Two phases of one component have one: on the {@saturation|saturation line} the "
       + "temperature follows from the pressure, and the pair temperature and pressure no longer says how "
-      + "much of the stream is vapour.  When the amount of each component is known, two independent "
+      + "much of the stream is vapor.  When the amount of each component is known, two independent "
       + "variables fix the whole state, the split between the phases included, but they must be a pair "
       + "that distinguishes the states on the saturation line: pressure with enthalpy, pressure with "
-      + "entropy, or pressure or temperature with the vapour fraction.  The engine holds a stream in the "
+      + "entropy, or pressure or temperature with the vapor fraction.  The engine holds a stream in the "
       + "same way, as its component flows and two variables, and its flashSpec operation returns the "
       + "state for the pairs named PH, PS, TVF and PVF.",
     formula: String.raw`F = C - \pi + 2`,
@@ -248,7 +248,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "the four devices of a cycle.  A turbine or a compressor is adiabatic to a good approximation, "
       + "and its work is the enthalpy change of the stream.  A heater, a cooler, a boiler or a condenser "
       + "works without a shaft, and its duty is the enthalpy change.  A valve has neither, and the enthalpy of "
-      + "the stream is unchanged across it.  The first example below is a turbine.",
+      + "the stream is unchanged across it.  Example 3 is a turbine.",
     formula: String.raw`0 = \dot Q + \dot W + \dot m\,(h_\mathrm{in} - h_\mathrm{out}), \qquad h = u + P\,v`,
     where: [
       { sym: "\\dot m", means: "Mass flow through the device.", unit: "kg/s" },
@@ -278,7 +278,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "of the unit and a heat rejected at the coldest.  This is the boundary drawn at the stream, and "
       + "the generation it gives is the least that the duty allows.  A boundary drawn further out, at "
       + "the furnace or at the cooling water, includes the heat transfer across the temperature "
-      + "difference and gives a larger number for the same streams.  The second example shows both.",
+      + "difference and gives a larger number for the same streams.  Example 4 shows both.",
     formula: String.raw`\dot S_\mathrm{gen} = \dot m\,(s_\mathrm{out} - s_\mathrm{in}) - \sum_k \frac{\dot Q_k}{T_{b,k}} \ge 0, \qquad \eta_s = \frac{h_\mathrm{in} - h_\mathrm{out}}{h_\mathrm{in} - h_{\mathrm{out},s}}`,
     where: [
       { sym: "s_\\mathrm{in}", means: "Specific entropy of the inlet stream.", unit: "kJ/(kg K)" },
@@ -317,19 +317,19 @@ export const SYSTEM_LIMITS: readonly { id: string; title: string; body: string }
     title: "Kinetic and potential energy",
     body: "The energy of a stream is taken as its enthalpy.  A stream at 100 m/s carries a kinetic "
       + "energy of 5 kJ/kg, and a rise of 100 m a potential energy of 0.98 kJ/kg; the enthalpy drop of "
-      + "the turbine of the first example is about a thousand kJ/kg.  The terms matter in nozzles, "
+      + "the turbine of Example 3 is about a thousand kJ/kg.  The terms matter in nozzles, "
       + "diffusers and long vertical lines.",
   },
   {
     id: "steady-devices",
     title: "Steady devices",
-    body: "The first two examples and the first three problems are steady; Example 3 and problem 4 follow a closed amount of gas along reversible paths.  The unsteady form is the first equation "
+    body: "Examples 3 and 4 and the first three problems are steady; Examples 1 and 2 and problem 4 follow a closed amount of gas along reversible paths.  The unsteady form is the first equation "
       + "with its left sides kept.",
   },
   {
     id: "ideal-gas-paths",
     title: "Reversible paths of an ideal gas",
-    body: "The paths of Example 3 are reversible and the gas is the ideal gas of the engine, with the "
+    body: "The paths of Example 1 are reversible and the gas is the ideal gas of the engine, with the "
       + "enthalpy a function of the temperature alone.  For that reason the two isobaric legs give one "
       + "heat and the two paths differ only in the isothermal leg; for a real gas the isobaric legs differ "
       + "as well.  The state functions are the same in all cases, and so is the conclusion about the heat.",
@@ -379,7 +379,7 @@ export const SYSTEM_PROBLEMS: readonly SystemProblem[] = [
     n: 1, title: "Turbine on a new inlet state",
     statement: `Steam at ${P.turbine.Pin} bar and ${P.turbine.Tin} K expands in an adiabatic turbine of `
       + `isentropic efficiency ${P.turbine.eta.toFixed(2)} to ${P.turbine.Pout} bar.  Calculate the `
-      + "vapour fraction of the isentropic exhaust, the work per kg of steam, the vapour fraction of the "
+      + "vapor fraction of the isentropic exhaust, the work per kg of steam, the vapor fraction of the "
       + "real exhaust and the entropy generated per kg of steam.  Use a steam table.",
   },
   {
@@ -387,7 +387,7 @@ export const SYSTEM_PROBLEMS: readonly SystemProblem[] = [
     statement: `Liquid water at ${P.valve.Pin} bar and ${P.valve.Tin} K passes through an insulated valve `
       + `to ${P.valve.Pout} bar.  Throw the switches of the figure for this device, state what is `
       + "conserved, and calculate the outlet temperature, the fraction of the water that leaves as "
-      + "vapour and the entropy generated per kg.  Use a steam table.",
+      + "vapor and the entropy generated per kg.  Use a steam table.",
   },
   {
     n: 3, title: "Heater on a gas mixture",
@@ -399,7 +399,7 @@ export const SYSTEM_PROBLEMS: readonly SystemProblem[] = [
   },
   {
     n: 4, title: "Two paths from another state",
-    statement: "The nitrogen of Example 3 is taken from D (300 K, 0.5 bar) to B (600 K, 5 bar) by two reversible "
+    statement: "The nitrogen of Example 1 is taken from D (300 K, 0.5 bar) to B (600 K, 5 bar) by two reversible "
       + "paths.  Path (i) heats it at 0.5 bar to E (600 K, 0.5 bar) and then compresses it at 600 K.  Path (ii) "
       + "compresses it at 300 K to C2 and then heats it at 5 bar.  Calculate the heat and the change of entropy "
       + "of each path from the enthalpies and entropies of the four states, and say which of the two results "

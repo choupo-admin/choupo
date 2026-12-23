@@ -29,6 +29,7 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import { LoadingAndFloodFigure } from "./packingCorrelationsFigures.js";
 import { PACKING_LIMITS, PACKING_OPENING, PACKING_PROBLEMS, PACKING_QUIZ, PACKING_STEPS } from "./packingCorrelationsLesson.js";
 import { PACKING_RUNS, PC, WINDOWS, lowestLoadDev, packingProblemSolutions, stepRows, valenzAreaTable, type Row } from "./packingCorrelationsFacts.js";
 
@@ -49,8 +50,8 @@ function NumberCard({ n, extra }: { n: number; extra?: React.ReactNode }): JSX.E
   return (
     <Box p="xs" style={CARD} data-card={`step${n}`}>
       <Title order={5}>{TITLES[n]}</Title>
-      <OriginMark of="engine" run={{ mode: "recorded", case: PC.absorber, commit: "goldens of the packing cases and recorded native runs" }}
-        note="the rows marked engine are golden rows of the case named in the last column, or a recorded native run of it" />
+      <OriginMark of="engine" run={{ mode: "recorded", case: PC.absorber, commit: "stored results of the packing cases and recorded runs" }}
+        note="the rows marked engine are stored results of the case named in the last column, or a recorded run of it" />
       <OriginMark of="page" arithmetic="a ratio, a product of two engine numbers, a height divided by a count" note="the rows marked page are the page's arithmetic" />
       {rows.length > 0 && (
         <Box style={SCROLL}>
@@ -84,7 +85,7 @@ function ValenzPoints(): JSX.Element {
   const dev = (e: number, m: number): string => sig(((e - m) / m) * 100);
   return (
     <Box mt="xs" style={SCROLL} data-valenz="">
-      <OriginMark of="engine" run={{ mode: "recorded", case: PC.valenz, commit: "recorded native run of packingAnchor01" }}
+      <OriginMark of="engine" run={{ mode: "recorded", case: PC.valenz, commit: "recorded run of packingAnchor01" }}
         note="the engine's area at each of the ten measured points; the measured values are read from the case file" />
       <Table withTableBorder withColumnBorders fz="xs">
         <Table.Thead><Table.Tr><Table.Th>L (m/h)</Table.Th><Table.Th>u_G (m/s)</Table.Th><Table.Th>measured a_e (m²/m³)</Table.Th><Table.Th>Rocha-Bravo-Fair</Table.Th><Table.Th>deviation %</Table.Th><Table.Th>Tsai</Table.Th><Table.Th>deviation %</Table.Th></Table.Tr></Table.Thead>
@@ -109,7 +110,7 @@ const lowLoad = (
 const windowsList = (
   <Stack gap={2} mt="xs" data-windows="">
     {WINDOWS.map((w) => (
-      <Text key={w.text} size="xs" data-window={w.label}>{w.law}: {w.text} (Theory Guide {w.label})</Text>
+      <Text key={w.text} size="xs" data-window={w.label}>{w.law}: {w.text} (Theory Guide)</Text>
     ))}
   </Stack>
 );
@@ -119,7 +120,7 @@ function Problems(): JSX.Element {
   return (
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]} assumed={<>the numbers of each statement; no property is looked up</>}
-        arithmetic="the arithmetic of the steps above, evaluated on the numbers of each statement"
+        arithmetic="the arithmetic of the sections above, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {PACKING_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
@@ -149,7 +150,7 @@ export function packingBlocks(): LessonBlock[] {
   };
   const steps: LessonBlock[] = PACKING_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
-    pieces: [{ kind: "step", n: s.n } as Piece, bench(<NumberCard n={s.n} extra={extras[s.n]} />)],
+    pieces: [{ kind: "step", n: s.n } as Piece, ...(s.n === 7 ? [bench(<LoadingAndFloodFigure mark={<OriginMark of="reference" note="Wang (2015), Appendix C, Table C.1: the measured points of the second laboratory, read from the file of packingHydraulics01, with the flood criterion that case declares" />} />)] : []), bench(<NumberCard n={s.n} extra={extras[s.n]} />)],
   }));
   return [...steps, { id: "problems", title: "Open problems with worked solutions", pieces: [bench(<Problems />)] }];
 }

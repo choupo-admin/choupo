@@ -59,6 +59,7 @@ import {
 } from "./databaseToParametersLesson.js";
 import { OriginMark } from "./origin.js";
 import { setActiveMethodTool, type MethodToolId } from "./registry.js";
+import { niceTicks } from "./axisTicks.js";
 
 /** The name of the example file, said wherever the example is used. */
 export const EXAMPLE_NAME = "binary-bubble-fixture.xml (synthetic, invented numbers)";
@@ -198,7 +199,7 @@ export function ParityFigure({ kept, dropped, kind }: {
   const pad = 0.05 * (hi - lo); lo -= pad; hi += pad;
   const sx = (v: number) => L + (v - lo) / (hi - lo) * (W - L - R);
   const sy = (v: number) => H - B - (v - lo) / (hi - lo) * (H - T - B);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => lo + f * (hi - lo));
+  const ticks = niceTicks(lo, hi);
   const name = kind === "T_bubble" ? "T" : "P";
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: 560, display: "block" }}
@@ -230,7 +231,7 @@ export function ParityFigure({ kept, dropped, kind }: {
           </g>
         );
       })}
-      <text x={W - R} y={T + 12} fontSize={11} textAnchor="end" fill={INK}>
+      <text x={L + 8} y={T + 12} fontSize={11} textAnchor="start" fill={INK}>
         ● kept   ✕ discarded after stage 1   - - model = measured
       </text>
     </svg>

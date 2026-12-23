@@ -106,7 +106,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "and a rate equation for the solid, both written per unit volume of bed and on the "
       + "superficial velocity (volumetric flow over the empty cross-section).  The "
       + "accumulation on the solid carries the bulk density \\(\\rho_b\\), kilograms of "
-      + "adsorbent per cubic metre of bed; the particle density \\(\\rho_p = "
+      + "adsorbent per cubic meter of bed; the particle density \\(\\rho_p = "
       + "\\rho_b/(1-\\varepsilon)\\) is derived and printed, and is not an input.  The uptake "
       + "follows a linear {@driving-force|driving force} (LDF) in the loading of the solid: one declared "
       + "coefficient \\(k_{\\mathrm{LDF},i}\\) stands for the film, macropore and micropore resistances "
@@ -114,7 +114,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "equilibrium with the gas at that position and the loading \\(q_i\\) there.  At the "
       + "inlet the total {@flux|flux} of each component is imposed as \\(u\\,c_{\\mathrm{in},i}\\) "
       + "(the Danckwerts condition); at the outlet the concentration gradient is zero.  The "
-      + "equations are discretised by conservative finite volumes on a uniform mesh whose "
+      + "equations are discretized by conservative finite volumes on a uniform mesh whose "
       + "number of cells the case declares, with a second-order van Leer-limited convection "
       + "scheme by default, and integrated in time by a stiff Rosenbrock method when the case "
       + "declares adaptive stepping.  The {@peclet-number|Péclet number} of the bed, \\(\\mathrm{Pe}\\), is "
@@ -182,7 +182,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "a saturation loading of 5 mol/kg, an affinity of 9 per bar at 298 K and a heat of "
       + "adsorption of −45 kJ/mol.  The {@separation-factor|separation factor} \\(r\\) measures the curvature of "
       + "the isotherm between zero and the feed: 1 for a linear isotherm, below 1 for a "
-      + "favourable one, tending to 0 for an irreversible one.  It is not an engine output; "
+      + "favorable one, tending to 0 for an irreversible one.  It is not an engine output; "
       + "in this chapter it is the page's arithmetic on the engine's loading.  The isotherm "
       + "models registered in the engine (src/thermo/adsorbent/IsothermModel.cpp) are henry, "
       + "which is linear, and langmuir.",
@@ -263,21 +263,21 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f\\[4pt]
   },
   {
     n: 5,
-    title: "Favourable and unfavourable isotherms",
+    title: "Favorable and unfavorable isotherms",
     body: "Without dispersion and without mass-transfer resistance (local equilibrium) each "
       + "concentration travels at its own velocity \\(u_c\\), set by the local slope of the "
-      + "isotherm.  On a favourable isotherm, concave towards the concentration axis as the "
+      + "isotherm.  On a favorable isotherm, concave toward the concentration axis as the "
       + "Langmuir isotherm is, the slope falls as the concentration rises, so high "
       + "concentrations travel faster than low ones: an adsorption front steepens into a "
       + "shock that moves at the chord velocity \\(u_\\mathrm{sh} = u/R_f\\), and with finite "
       + "rates it tends to a constant pattern, a profile of fixed shape in which the "
       + "self-sharpening balances the spreading by dispersion and resistance.  On a linear "
       + "isotherm all concentrations travel at one velocity and the width of the front grows "
-      + "with the square root of the distance travelled.  On an unfavourable isotherm, convex "
-      + "towards the concentration axis, low concentrations travel faster and the front "
-      + "spreads in proportion to the distance travelled (a proportionate pattern), so a "
+      + "with the square root of the distance traveled.  On an unfavorable isotherm, convex "
+      + "toward the concentration axis, low concentrations travel faster and the front "
+      + "spreads in proportion to the distance traveled (a proportionate pattern), so a "
       + "longer bed is used no better.  Desorption exchanges the two cases: an isotherm "
-      + "favourable for adsorption is unfavourable for desorption, and regeneration fronts "
+      + "favorable for adsorption is unfavorable for desorption, and regeneration fronts "
       + "are long.  The engine uses none of these wave relations in its integration; it "
       + "solves the bed balance, and the sharpening or spreading appears in the solution.  "
       + "Its stoichiometric time is the chord relation, which by the balance of the "
@@ -336,7 +336,7 @@ k_\mathrm{LDF}\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X
   },
   {
     n: 7,
-    title: "Breakthrough time and bed utilisation",
+    title: "Breakthrough time and bed utilization",
     body: "The bed is taken off line at \\(t_b\\), when the zone is still inside it: the "
       + "adsorbent upstream of the zone is in equilibrium with the feed and that inside the "
       + "zone is partly loaded.  The solute held by the bed at any time is the feed rate of "
@@ -345,11 +345,11 @@ k_\mathrm{LDF}\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X
       + "use at breakthrough is therefore \\(t_u/t_\\mathrm{st}\\), with \\(t_u\\) the area "
       + "above the curve up to \\(t_b\\).  Because the outlet stays below the breakthrough "
       + "level until \\(t_b\\), \\(t_u\\) is smaller than \\(t_b\\) by less than that level "
-      + "times \\(t_b\\), and the utilisation \\(\\eta\\) is taken as \\(t_b/t_\\mathrm{st}\\).  "
+      + "times \\(t_b\\), and the utilization \\(\\eta\\) is taken as \\(t_b/t_\\mathrm{st}\\).  "
       + "The capacity not in use, expressed as a length of bed, is the length of unused bed "
       + "(LUB).  For a constant pattern the zone, and with it the LUB, does not depend on "
       + "the bed length: a longer bed at the same velocity adds saturated length only, and "
-      + "the utilisation rises towards 1.  This is the basis of the scale-up of a laboratory "
+      + "the utilization rises toward 1.  This is the basis of the scale-up of a laboratory "
       + "curve to a plant bed, the stoichiometric length plus the LUB, treated in the chapter "
       + "on sizing a bed from a breakthrough curve.  The engine publishes \\(t_b\\) and "
       + "\\(t_\\mathrm{st}\\); LUB and \\(\\eta\\) are this page's arithmetic on them.",
@@ -361,7 +361,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
     where: [
       { sym: "t_u", means: "the time equivalent to the capacity in use at breakthrough",
         unit: "s" },
-      { sym: "\\eta", means: "bed utilisation: the fraction of the capacity of the bed in "
+      { sym: "\\eta", means: "bed utilization: the fraction of the capacity of the bed in "
         + "use at breakthrough" },
       { sym: "\\mathrm{LUB}", means: "length of unused bed: the capacity not in use at "
         + "breakthrough as an equivalent length; it lies mostly inside the partly loaded "
@@ -375,7 +375,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
       + "through the feed concentration and through the isotherm.  A higher temperature "
       + "lowers the affinity by the van't Hoff relation, so the equilibrium loading and the "
       + "retention factor fall and the front arrives sooner; the separation factor rises "
-      + "towards 1 and the zone widens.  Thermal-swing regeneration uses this effect.  A "
+      + "toward 1 and the zone widens.  Thermal-swing regeneration uses this effect.  A "
       + "higher pressure raises the feed concentration and the partial pressure in "
       + "proportion, but the Langmuir loading saturates: the bed holds more solute, yet the "
       + "ratio of loading to concentration falls, and the retention factor and the "
@@ -452,7 +452,7 @@ export const BREAKTHROUGH_LIMITS:
       + "mesh entry below). The identity of the section Stoichiometric front, the integral of "
       + "1 - c_out/c_in equal to t_st, is exact for the conservative scheme, "
       + "and the engine publishes both sides, integral_anchor beside "
-      + "t_stoichiometric; they agree here to a relative gap of 2.5e-8, the "
+      + "t_stoichiometric; they agree here to a few parts in 10⁸, the "
       + "trapezoid being truncated at the end time. The engine prints R_f, "
       + "u_zone and t_st before it integrates and publishes R_f and t_st as "
       + "KPIs (retention_factor_<i>). R_f is measured against the "
@@ -460,7 +460,7 @@ export const BREAKTHROUGH_LIMITS:
       + "actually moving between the particles is faster, u/ε = 0.125 m/s, "
       + "4 s across the bed, so against the real gas the lag is R_f/ε; that "
       + "is why R_f carries the + ε term. Under local equilibrium a concentration c "
-      + "travels at u/(ε + ρ_b dq*/dc), and on a favourable isotherm dq*/dc "
+      + "travels at u/(ε + ρ_b dq*/dc), and on a favorable isotherm dq*/dc "
       + "falls with c, so the concentrated part outruns the dilute part. The "
       + "Péclet number Pe = uL/D_ax (advection over dispersion, 250 on the "
       + "chapter case) measures the smearing: a low Pe widens the zone.",
@@ -492,16 +492,16 @@ export const BREAKTHROUGH_LIMITS:
       + "and the stream is the explanation; the plotted CO2 "
       + "balance itself closes at machine level. What the assumption distorts "
       + "is the speed at which the front is carried. `flowModel ergun` needs "
-      + "no such stream, and other cases in the corpus run it.",
+      + "no such stream, and other fixed-bed tutorials run it.",
   },
   {
     id: "single-adsorbate",
     title: "Single adsorbate",
     body: "The chapter case feeds 15 % CO2 in helium; helium carries no isotherm "
       + "record on 13X, so it is transported and never adsorbs. The engine's "
-      + "mixture loading IS the competitive extended Langmuir — a strong "
+      + "mixture loading is the competitive extended Langmuir — a strong "
       + "adsorbate suppresses a weak one through the shared site denominator "
-      + "— but no fixed-bed case in the corpus runs two adsorbing species, so "
+      + "— but no fixed-bed tutorial runs two adsorbing species, so "
       + "nothing on this plot exercises it. The roll-up and displacement a "
       + "real multi-component front shows, where a weakly held species is "
       + "pushed out ahead of a strongly held one and briefly leaves at more "
@@ -545,7 +545,7 @@ export const BREAKTHROUGH_LIMITS:
       + "starts each cycle with whatever the last regeneration failed to "
       + "strip, so its usable swing is smaller than q* and its service "
       + "breakthrough time is shorter than the one drawn from a clean bed. "
-      + "The corpus carries the regeneration steps — a concentration-swing "
+      + "The tutorials carry the regeneration steps — a concentration-swing "
       + "purge, a hot purge, cycling to a cyclic steady state — as separate "
       + "cases; none of them is this plot.",
   },
@@ -622,14 +622,14 @@ export const BREAKTHROUGH_QUIZ: readonly QuizQuestion[] = [
     id: "sharpening", steps: [5],
     q: "On which isotherm does an adsorption front sharpen as it travels?",
     options: [
-      "A favourable (concave) isotherm, on which high concentrations travel faster",
-      "An unfavourable isotherm",
+      "A favorable (concave) isotherm, on which high concentrations travel faster",
+      "An unfavorable isotherm",
       "Any isotherm",
       "Only a linear isotherm",
     ],
     correct: 0,
-    feedback: "On a favourable isotherm the high concentrations of the wave overtake the "
+    feedback: "On a favorable isotherm the high concentrations of the wave overtake the "
       + "low ones, so the front sharpens until dispersion and resistance balance it; on an "
-      + "unfavourable one it spreads in proportion to the distance travelled.",
+      + "unfavorable one it spreads in proportion to the distance traveled.",
   },
 ];

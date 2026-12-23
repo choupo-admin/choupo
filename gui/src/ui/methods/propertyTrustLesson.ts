@@ -47,11 +47,11 @@ import type { QuizQuestion, QuizStepRef } from "./lessonQuiz.js";
 export const TRUST_OPENING = "A property record is internally consistent when the quantities it states separately "
   + "satisfy the thermodynamic relations that connect them, and a record can be tested for that without any "
   + "outside measurement.  Two tests are treated.  For a pure component whose record declares both a normal "
-  + "boiling point \\(T_{\\mathrm{b}}\\) and a vapour-pressure correlation, the correlation evaluated at "
+  + "boiling point \\(T_{\\mathrm{b}}\\) and a vapor-pressure correlation, the correlation evaluated at "
   + "\\(T_{\\mathrm{b}}\\) must return one standard atmosphere, \\(P_{\\mathrm{sat}}(T_{\\mathrm{b}}) = "
   + "101\\,325\\ \\mathrm{Pa}\\), because that is the definition of \\(T_{\\mathrm{b}}\\).  For a "
-  + "binary set of measured vapour-liquid equilibrium data, the activity coefficients recovered from the "
-  + "measurements must satisfy the Gibbs-Duhem equation, which the Herington area test summarises in one "
+  + "binary set of measured vapor-liquid equilibrium data, the activity coefficients recovered from the "
+  + "measurements must satisfy the Gibbs-Duhem equation, which the Herington area test summarizes in one "
   + "statistic.  A correlation also carries a declared validity window and an origin (fitted to measurements, or "
   + "predicted from critical constants), and a value taken outside the window or from a prediction is a "
   + "different kind of number from a fitted one.  The table is the engine's evaluation of the first test on "
@@ -60,51 +60,51 @@ export const TRUST_OPENING = "A property record is internally consistent when th
 export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Normal boiling point and the vapour-pressure record",
+    title: "Normal boiling point and the vapor-pressure record",
     body: "The normal boiling point \\(T_{\\mathrm{b}}\\) of a pure liquid is the temperature at which its "
-      + "{@vapour-pressure|vapour pressure} equals the standard atmosphere \\(P_{\\mathrm{atm}} = 101\\,325\\ \\mathrm{Pa}\\).  "
+      + "{@vapour-pressure|vapor pressure} equals the standard atmosphere \\(P_{\\mathrm{atm}} = 101\\,325\\ \\mathrm{Pa}\\).  "
       + "A record that declares \\(T_{\\mathrm{b}}\\) and also a correlation \\(P_{\\mathrm{sat}}(T)\\) states "
       + "one fact twice, and the two statements agree when the {@residual|residual} \\(r\\) vanishes.  The identity is the "
       + "definition of \\(T_{\\mathrm{b}}\\), so no second database and no measurement enters; the record is "
       + "examined against itself.  A non-zero \\(r\\) shows that one of the two statements is wrong and does not "
-      + "show which.  The table marks a rung in bold when \\(|r|\\) exceeds 2 per cent, a convention of this "
-      + "chapter: the uncertainty of a vapour-pressure correlation is a property of each record, and a residual "
+      + "show which.  The table marks a row in bold when \\(|r|\\) exceeds 2 per cent, a convention of this "
+      + "chapter: the uncertainty of a vapor-pressure correlation is a property of each record, and a residual "
       + "is to be judged against that uncertainty.",
     formula: String.raw`P_{\mathrm{sat}}(T_{\mathrm{b}}) = P_{\mathrm{atm}} \qquad r = \frac{P_{\mathrm{sat}}(T_{\mathrm{b}})}{P_{\mathrm{atm}}} - 1`,
     where: [
-      { sym: "P_{\\mathrm{sat}}", means: "vapour pressure of the pure liquid, from the record's correlation", unit: "Pa" },
+      { sym: "P_{\\mathrm{sat}}", means: "vapor pressure of the pure liquid, from the record's correlation", unit: "Pa" },
       { sym: "T_{\\mathrm{b}}", means: "normal boiling point declared by the record", unit: "K" },
       { sym: "P_{\\mathrm{atm}}", means: "standard atmosphere, 101 325 Pa by definition", unit: "Pa" },
       { sym: "r", means: "residual of the identity; zero for a record that closes", unit: "-" },
     ],
     note: "In the engine: each row is a propertyPoint operation at the record's T_b and 1 atm that asks for "
-      + "Psat_<component>; the value comes from the vapour-pressure model the record names "
+      + "Psat_<component>; the value comes from the vapor-pressure model the record names "
       + "(src/thermo/vaporPressure/VaporPressureModel.H).  The case is tutorials/props/thermo/temperature02_engineers_ladder.",
   },
   {
     n: 2,
-    title: "Sensitivity of the vapour pressure to the boiling point",
+    title: "Sensitivity of the vapor pressure to the boiling point",
     body: "A residual \\(r\\) corresponds to a temperature error, and the relation between them follows from the "
-      + "{@clapeyron-equation|Clapeyron equation}.  For a vapour treated as an ideal gas and a liquid volume neglected beside the "
-      + "vapour's, the slope of \\(\\ln P_{\\mathrm{sat}}\\) against \\(T\\) is \\(\\Delta H_{\\mathrm{vap}} / (R T^2)\\) "
+      + "{@clapeyron-equation|Clapeyron equation}.  For a vapor treated as an ideal gas and a liquid volume neglected beside the "
+      + "vapor's, the slope of \\(\\ln P_{\\mathrm{sat}}\\) against \\(T\\) is \\(\\Delta H_{\\mathrm{vap}} / (R T^2)\\) "
       + "(Clapeyron 1834, in the form of Clausius 1850).  Near \\(T_{\\mathrm{b}}\\), a record whose declared "
       + "\\(T_{\\mathrm{b}}\\) differs by \\(\\delta T\\) from the temperature at which its own correlation gives one "
       + "atmosphere shows \\(r \\approx \\Delta H_{\\mathrm{vap}} \\delta T / (R T_{\\mathrm{b}}^2)\\).  For water the "
-      + "factor is about 3.5 per cent per kelvin, so a vapour-pressure table that is exact to 0.1 per cent places "
+      + "factor is about 3.5 per cent per kelvin, so a vapor-pressure table that is exact to 0.1 per cent places "
       + "its boiling point to within 0.03 K, and a residual of 2.6 per cent is a boiling-point discrepancy of "
       + "0.7 K.",
     formula: String.raw`\frac{\mathrm{d}\ln P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{\Delta H_{\mathrm{vap}}}{R\,T^{2}} \qquad r \approx \frac{\Delta H_{\mathrm{vap}}}{R\,T_{\mathrm{b}}^{2}}\,\delta T`,
     where: [
       { sym: "T", means: "temperature", unit: "K" },
-      { sym: "\\Delta H_{\\mathrm{vap}}", means: "molar {@latent-heat|enthalpy of vaporisation}", unit: "J/mol" },
+      { sym: "\\Delta H_{\\mathrm{vap}}", means: "molar {@latent-heat|enthalpy of vaporization}", unit: "J/mol" },
       { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
       { sym: "\\delta T", means: "declared T_b minus the temperature at which the correlation gives P_atm", unit: "K" },
-      { sym: "\\Delta V", means: "molar volume of the {@saturation|saturated vapour} minus that of the saturated liquid", unit: "m3/mol" },
+      { sym: "\\Delta V", means: "molar volume of the {@saturation|saturated vapor} minus that of the saturated liquid", unit: "m3/mol" },
     ],
     derivation: [
-      { step: "Clapeyron equation for the saturated pure liquid, with the molar volume change of vaporisation",
+      { step: "Clapeyron equation for the saturated pure liquid, with the molar volume change of vaporization",
         eq: String.raw`\frac{\mathrm{d}P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{\Delta H_{\mathrm{vap}}}{T\,\Delta V}` },
-      { step: "Ideal-gas vapour and negligible liquid volume: the change of volume is R T / P_sat",
+      { step: "Ideal-gas vapor and negligible liquid volume: the change of volume is R T / P_sat",
         eq: String.raw`\Delta V \approx \frac{R\,T}{P_{\mathrm{sat}}}` },
       { step: "Substituting and dividing by P_sat gives the slope of ln P_sat",
         eq: String.raw`\frac{\mathrm{d}\ln P_{\mathrm{sat}}}{\mathrm{d}T} = \frac{\Delta H_{\mathrm{vap}}}{R\,T^{2}}` },
@@ -115,7 +115,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Declared validity and origin of a correlation",
-    body: "A vapour-pressure record states the window of temperature in which its correlation was fitted and the "
+    body: "A vapor-pressure record states the window of temperature in which its correlation was fitted and the "
       + "origin of its coefficients: literature, regression to measurements, or prediction.  A value taken "
       + "outside the window is returned and announced, because extrapolation is a legitimate engineering "
       + "choice; a value from a predictive origin carries its origin label.  The predictive law of the "
@@ -124,7 +124,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       + "own documentation gives an accuracy of a few per cent for non-polar and slightly polar species, "
       + "degrading for strongly polar, hydrogen-bonding and associating compounds.  The engine's evaluation does "
       + "not read the record's \\(T_{\\mathrm{b}}\\): the record's declared boiling point and the correlation are "
-      + "two independent statements, and the rung is the test that compares them.",
+      + "two independent statements, and the table is the test that compares them.",
     formula: String.raw`\ln\frac{P_{\mathrm{sat}}}{P_{c}} = \frac{f_0(\tau) + \omega\,f_1(\tau) + \omega^{2} f_2(\tau)}{T_{r}} \qquad T_{r} = \frac{T}{T_{c}} \qquad \tau = 1 - T_{r}`,
     where: [
       { sym: "P_{c}", means: "critical pressure", unit: "Pa" },
@@ -147,23 +147,23 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       { id: "activity-coefficient-from-data", name: "Activity coefficient from measured equilibrium", terms: ["activity coefficient from measured equilibrium", "activity coefficients from measured equilibrium"] },
     ],
     body: "For a binary at constant pressure \\(P\\), a measured set gives, at each point, the liquid mole fraction "
-      + "\\(x_1\\), the vapour mole fraction \\(y_1\\) and the temperature \\(T\\).  With the vapour taken as an "
+      + "\\(x_1\\), the vapor mole fraction \\(y_1\\) and the temperature \\(T\\).  With the vapor taken as an "
       + "ideal gas and the {@poynting-factor|Poynting factor} and the {@fugacity|fugacity} coefficients of the textbook equation of "
       + "equilibrium set to 1 (modified {@raoult-law|Raoult's law}), each {@activity-coefficient|activity coefficient} follows directly from the data "
       + "without a model of the liquid: an activity coefficient from measured equilibrium.  The textbook relation retains the fugacity coefficients of the "
-      + "vapour and of the saturated liquid and a Poynting correction; the engine's leg omits them, and the "
-      + "approximation is the better the lower the pressure.  The vapour pressure \\(P_i^{\\mathrm{sat}}(T)\\) is "
+      + "vapor and of the saturated liquid and a Poynting correction; the engine's leg omits them, and the "
+      + "approximation is the better the lower the pressure.  The vapor pressure \\(P_i^{\\mathrm{sat}}(T)\\) is "
       + "the record's own correlation at the measured temperature of the point, so an error of the "
-      + "correlation of section 1 enters every \\(\\gamma_i\\) of the set.  The pure ends \\(x_1 = 0\\) and "
+      + "vapor-pressure record enters every \\(\\gamma_i\\) of the set.  The pure ends \\(x_1 = 0\\) and "
       + "\\(x_1 = 1\\) give 0/0 and are left out.  The infinite-dilution values the engine reports are "
       + "the coefficients of the most dilute measured point, a proxy for the limit.",
     formula: String.raw`\gamma_i = \frac{y_i\,P}{x_i\,P_i^{\mathrm{sat}}(T)}`,
     where: [
       { sym: "\\gamma_i", means: "activity coefficient of component i in the liquid, pure-liquid standard state", unit: "-" },
-      { sym: "y_i", means: "mole fraction of component i in the vapour", unit: "mol/mol" },
+      { sym: "y_i", means: "mole fraction of component i in the vapor", unit: "mol/mol" },
       { sym: "P", means: "total pressure of the isobaric set", unit: "Pa" },
       { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
-      { sym: "P_i^{\\mathrm{sat}}", means: "vapour pressure of pure i at the measured temperature of the point", unit: "Pa" },
+      { sym: "P_i^{\\mathrm{sat}}", means: "vapor pressure of pure i at the measured temperature of the point", unit: "Pa" },
     ],
     note: "In the engine: vleConsistency (src/propertyOps/VleConsistency.cpp) reads the self-describing dataset "
       + "with columns x[component], T and y[component] and evaluates thermo.Psat(i, T).  The case is "
@@ -177,7 +177,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       + "{@gibbs-duhem|Gibbs-Duhem} equation; at constant temperature and pressure it reduces to a single constraint on the "
       + "slopes of \\(\\ln\\gamma_1\\) and \\(\\ln\\gamma_2\\) with composition.  The engine evaluates the "
       + "residual \\(\\varepsilon\\) of that constraint at each interior point of the set by central differences "
-      + "over the neighbouring points, on their actual spacing.  The textbook equation for an isobaric set "
+      + "over the neighboring points, on their actual spacing.  The textbook equation for an isobaric set "
       + "carries the further term \\(-(H^E/RT^2)\\,\\mathrm{d}T\\); the engine's residual is the isothermal form "
       + "and omits it, so a non-zero \\(\\varepsilon\\) of an isobaric set is partly that omitted term and "
       + "partly the scatter and truncation of the finite differences.  A residual is therefore a "
@@ -212,7 +212,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "herington-area-test", name: "Herington's area test", terms: ["Herington's area test", "area test of Herington", "area test"] },
     ],
-    body: "Integrating the result of section 5 over the whole composition range, with \\(g^E = 0\\) at both "
+    body: "Integrating the Gibbs-Duhem relation over the whole composition range, with \\(g^E = 0\\) at both "
       + "pure ends, gives the area test: \\(\\int_0^1 \\ln(\\gamma_1/\\gamma_2)\\,\\mathrm{d}x_1 = 0\\), so the "
       + "area of \\(\\ln(\\gamma_1/\\gamma_2)\\) above zero and below zero are equal for an isothermal set.  "
       + "Herington's statistic \\(D\\) is the net area as a percentage of the total area; for an isobaric set "
@@ -243,14 +243,14 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     title: "Checks applied to the engine's own records",
     body: "The engine applies the two ideas of this chapter to the records it ships.  A correlation declares "
       + "its validity window, and a value outside it is returned with an announcement.  An estimate is "
-      + "labelled at the value (origin predictive, the estimate and unreviewed marks), so that provenance "
+      + "labeled at the value (origin predictive, the estimate and unreviewed marks), so that provenance "
       + "travels with the number.  The test suite checks that an {@antoine-equation|Antoine} record that declares both a "
-      + "boiling point and its coefficients closes the identity of section 1 within 3 per cent, and the "
+      + "boiling point and its coefficients closes the boiling-point identity within 3 per cent, and the "
       + "records that do not are pinned by name so that the list cannot grow unseen.  That check reads "
       + "Antoine records only, and it passes a record whose residual lies inside the 3 per cent band: the "
       + "retired water set of Example 3, at 2.6 per cent, was inside it.  The ladder of the table is the "
       + "wider test, since it evaluates every record's own law, whatever its form.  A record without a "
-      + "vapour-pressure correlation, such as the hot-oil fluid of the case, cannot be asked the question "
+      + "vapor-pressure correlation, such as the hot-oil fluid of the case, cannot be asked the question "
       + "and is left out of the table, named in the case.",
     note: "In the engine: the record self-consistency gate of the test suite (Antoine records), the "
       + "AmbroseWalton announcement, and the property provenance printed with each run; the header comment of the "
@@ -264,7 +264,7 @@ export const TRUST_SECTIONS: readonly QuizStepRef[] = TRUST_STEPS.map((s) => ({ 
 export const TRUST_QUIZ: readonly QuizQuestion[] = [
   {
     id: "self-check", steps: [1],
-    q: "How can a defect in a record's vapour-pressure correlation be found without an outside measurement?",
+    q: "How can a defect in a record's vapor-pressure correlation be found without an outside measurement?",
     options: [
       "By comparing the record with a second database",
       "By refitting the correlation to new data",
@@ -272,9 +272,9 @@ export const TRUST_QUIZ: readonly QuizQuestion[] = [
       "By checking that the coefficients are rounded sensibly",
     ],
     correct: 2,
-    feedback: "A normal boiling point is the temperature at which the vapour pressure is one atmosphere, so the "
+    feedback: "A normal boiling point is the temperature at which the vapor pressure is one atmosphere, so the "
       + "correlation evaluated at the record's own T_b returns that pressure when the record closes (Normal "
-      + "boiling point and the vapour-pressure record).",
+      + "boiling point and the vapor-pressure record).",
   },
   {
     id: "water", steps: [2],
@@ -289,12 +289,12 @@ export const TRUST_QUIZ: readonly QuizQuestion[] = [
     feedback: "Inside the window, at 373.00 K, the old set already gave about 1.020 atm, so extrapolation "
       + "accounted for about 0.6 of the 2.6 per cent.  The test shows that the two statements cannot both be "
       + "right and does not show which is wrong; the record's law is now the IAPWS saturation equation, and "
-      + "the two agree (Sensitivity of the vapour pressure to the boiling point).",
+      + "the two agree (Sensitivity of the vapor pressure to the boiling point).",
     origins: ["engine", "page"],
   },
   {
     id: "glycerol", steps: [3],
-    q: "Glycerol's record declares its vapour pressure as predictive and asks to be validated against saturation "
+    q: "Glycerol's record declares its vapor pressure as predictive and asks to be validated against saturation "
       + "data, and the table shows a residual of about -95 per cent.  What is the correct reading?",
     options: [
       "The record is dishonest",
@@ -319,7 +319,7 @@ export const TRUST_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "A record that does not say where its numbers came from, over what range they hold and whether it "
       + "closes against itself cannot be judged either way; the engine's practice of announcing extrapolation "
-      + "and labelling estimates exists for that reason (Checks applied to the engine's own records).",
+      + "and labeling estimates exists for that reason (Checks applied to the engine's own records).",
   },
   {
     id: "tb-sensitivity", steps: [2],
@@ -329,7 +329,7 @@ export const TRUST_QUIZ: readonly QuizQuestion[] = [
     options: ["0.35 %", "3.6 %", "12.7 %", "1.3 %"],
     correct: 3,
     feedback: "r = exp(0.0363 x 0.35) - 1 = exp(0.01271) - 1 = 0.0128, that is 1.3 per cent (Sensitivity of the "
-      + "vapour pressure to the boiling point).",
+      + "vapor pressure to the boiling point).",
   },
   {
     id: "herington", steps: [6],
@@ -373,8 +373,8 @@ export const TRUST_LIMITS: readonly LessonLimit[] = [
   {
     id: "modified-raoult",
     title: "Activity coefficients from modified Raoult's law",
-    body: "The activity coefficients of the binary set are computed with an ideal-gas vapour and without a "
-      + "Poynting factor, and the vapour pressures are the record's correlations at the measured "
+    body: "The activity coefficients of the binary set are computed with an ideal-gas vapor and without a "
+      + "Poynting factor, and the vapor pressures are the record's correlations at the measured "
       + "temperatures.  The size of the neglected corrections is not evaluated in this chapter.",
   },
   {
@@ -402,7 +402,7 @@ export const TRUST_LIMITS: readonly LessonLimit[] = [
     id: "sources-read",
     title: "Sources",
     body: "Chapter and equation numbers of the cited texts on data consistency were not read for this chapter; "
-      + "the relations are derived in the steps.  The vapour-pressure sources are those cited in the "
+      + "the relations are derived in the steps.  The vapor-pressure sources are those cited in the "
       + "engine's own files (the water record and AmbroseWalton.H).",
   },
 ];

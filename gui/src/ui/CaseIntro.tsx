@@ -86,7 +86,7 @@ const GUIDE: { [id: string]: { model: string; sequence: string; trace: string } 
       "Raoult VLE,  γ = ideal\n"
       + "Kᵢ = γ · Psatᵢ(T) / P\n"
       + "flash residual:  R(V/F) = Σ zᵢ(Kᵢ−1) / [1 + (V/F)(Kᵢ−1)] = 0\n"
-      + "→ Newton on the vapour fraction V/F",
+      + "→ Newton on the vapor fraction V/F",
     sequence:
       "read the dicts (system/, constant/)\n"
       + "  → check units & components\n"
@@ -139,7 +139,7 @@ const GUIDE: { [id: string]: { model: string; sequence: string; trace: string } 
       + "  4     368.7220    -1.7590e-01\n"
       + "  5     368.7220    -3.3651e-08   ✓\n"
       + "\n"
-      + "T_out = 368.72 K   (ΔT drop 11.28 K — no duty, the vapour pays for itself)\n"
+      + "T_out = 368.72 K   (ΔT drop 11.28 K — no duty, the vapor pays for itself)\n"
       + "V/F  = 0.0604   (two-phase)",
   },
 };

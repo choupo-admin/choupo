@@ -275,7 +275,7 @@ describe("the plain-words parts (C652)", () => {
   it("each of chapters 1 and 6 ends in 'The tricks nobody mentions' and every device row names a log line or says none", () => {
     expect(html.match(/The tricks nobody mentions/g)?.length).toBe(2);
     for (const id of ["newton", "hessian"]) expect(html).toContain(`data-tricks="${id}"`);
-    expect(html).toContain("Announced in no log line today");
+    expect(html).toContain("Announced in no log line");
     expect(html).toContain("BFGS skipped -- curvature condition violated");
   });
   it("the tricks quote the engine's own message strings", () => {
@@ -355,7 +355,7 @@ describe("the handbook chapter (C535): form, tone, problems with answers", () =>
   });
   it("the sections are the eight quantities, the examples are eight, and the problems come last", () => {
     expect(LA_STEPS.map((s) => s.title)).toEqual([
-      "Newton step and the Jacobian system", "LU factorisation and its reuse", "Pivoting and rounding error",
+      "Newton step and the Jacobian system", "LU factorization and its reuse", "Pivoting and rounding error",
       "Condition number", "Block-tridiagonal structure", "Quadratic form and definiteness",
       "Eigenvalues and pivots in n variables", "Steepest descent and conjugate gradient",
     ]);
@@ -370,8 +370,9 @@ describe("the handbook chapter (C535): form, tone, problems with answers", () =>
     expect(pick("why-solve")).toBe("(−1, −1)");
     // 2. reuse ratio at n = 200 with 10 right-hand sides
     const n = 200, fac = (n ** 3 - n) / 3;
-    expect((10 * fac) / (fac + 10 * n ** 2)).toBeCloseTo(8.7, 1);
-    expect(pick("lu-receipt")).toBe("About 8.7");
+    // a full elimination for a right-hand side is its factorisation AND its solve
+    expect((10 * (fac + n ** 2)) / (fac + 10 * n ** 2)).toBeCloseTo(8.8, 1);
+    expect(pick("lu-receipt")).toBe("About 8.8");
     // 3. multipliers
     expect([1 / 1e-10, 1e-10 / 1]).toEqual([1e10, 1e-10]);
     expect(pick("tiny-pivot")).toBe("1e10 without, 1e-10 with");

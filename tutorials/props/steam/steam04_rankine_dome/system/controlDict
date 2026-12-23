@@ -11,6 +11,7 @@
   case evaluates and why.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoProps;
 description   "The saturation dome of water from the triple point to the critical point and the 80 bar isobar of a Rankine boiler, IAPWS-IF97: the two curves the T-s and h-s diagrams of the chapter rankine-cycle are drawn on.";
 verbosity     2;

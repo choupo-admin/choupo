@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*  Synthesised laboratory sound (C672 design 5): Web Audio, no audio files.
  *  NO AudioContext exists before enable() (autoplay policy: the caller calls it
- *  from a click).  Voices: bed, blip, boil, trickle, drop, thud, hiss; each has
+ *  from a click).  Voices: bed, blip, boil, trickle, drop, thud, hiss, pump; each has
  *  set({rate, level, pitch}).  Timbre is ILLUSTRATIVE.
  */
 export interface VoiceSet { rate?: number; level?: number; pitch?: number }
 export interface Voice { set(p: VoiceSet): void }
-export type VoiceName = "bed" | "blip" | "boil" | "trickle" | "drop" | "thud" | "hiss";
+export type VoiceName = "bed" | "blip" | "boil" | "trickle" | "drop" | "thud" | "hiss" | "pump";
 export interface LabSound {
   enable(): Promise<boolean>;
   readonly enabled: boolean;
@@ -45,6 +45,15 @@ export function createLabSound(ctor?: Ctor): LabSound {
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.25 * level, t + 0.003); g.gain.linearRampToValueAtTime(0, t + durS);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + durS + 0.01);
   }
+  /** the hum of a circulation pump: a low tone (55 Hz x pitch) whose loudness pulses `rate` times a second */
+  let hum: { tone: OscillatorNode; beat: OscillatorNode } | null = null;
+  function startHum(): void {
+    const c = ctx!, tone = c.createOscillator(), beat = c.createOscillator(), g = c.createGain(), pulse = c.createGain(), depth = c.createGain();
+    tone.type = "triangle"; tone.frequency.value = 55; g.gain.value = 0; pulse.gain.value = 0.75;
+    beat.type = "sine"; beat.frequency.value = 0; depth.gain.value = 0.25;
+    tone.connect(pulse); pulse.connect(g); g.connect(master!); beat.connect(depth); depth.connect(pulse.gain);
+    tone.start(); beat.start(); gains.pump = g; hum = { tone, beat };
+  }
   /** Poisson scheduler of a voice's blips at its current rate */
   function schedule(name: VoiceName, f0: (p: Required<VoiceSet>) => number, sweep: number, dur: number): void {
     const tick = () => {
@@ -57,13 +66,15 @@ export function createLabSound(ctor?: Ctor): LabSound {
     timers.add(setTimeout(tick, 100));
   }
   const voices: Record<VoiceName, Voice> = {} as never;
-  (["bed", "blip", "boil", "trickle", "drop", "thud", "hiss"] as VoiceName[]).forEach((n) => {
+  (["bed", "blip", "boil", "trickle", "drop", "thud", "hiss", "pump"] as VoiceName[]).forEach((n) => {
     params[n] = { rate: 0, level: 0, pitch: 1 };
     voices[n] = { set(p) {
       params[n] = { rate: p.rate ?? params[n].rate, level: clamp01(p.level ?? params[n].level), pitch: p.pitch ?? params[n].pitch };
+      if (n === "pump" && ctx && !hum && params[n].level > 0) startHum();   //  only a scene with a pump has the tone
       const g = gains[n], c = ctx;
       if (g && c) g.gain.setTargetAtTime(n === "bed" ? 0.5 * params[n].level : 0.4 * params[n].level, c.currentTime, 0.05);
       const f = filters[n];
+      if (n === "pump" && hum && c) { hum.tone.frequency.setTargetAtTime(55 * params[n].pitch, c.currentTime, 0.05); hum.beat.frequency.setTargetAtTime(params[n].rate, c.currentTime, 0.05); }
       if (f && c && (n === "bed")) f.frequency.setTargetAtTime(700 * params[n].pitch, c.currentTime, 0.05);
     } };
   });
@@ -96,7 +107,8 @@ export function createLabSound(ctor?: Ctor): LabSound {
     dispose() {
       disposed = true; on = false;
       timers.forEach(clearTimeout); timers.clear();
-      try { noise?.stop(); } catch { /* ignore */ }
+      try { noise?.stop(); hum?.tone.stop(); hum?.beat.stop(); } catch { /* ignore */ }
+      hum = null;
       void ctx?.close(); ctx = null; master = null; noise = null;
     },
   };

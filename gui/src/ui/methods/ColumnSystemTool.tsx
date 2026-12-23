@@ -206,11 +206,11 @@ function CondenserCard({ f, busy }: { f: SystemFacts | null; busy: boolean }): J
     <Frame id="condenser" title="Example 2. Reflux and condenser of the pilot column (engine run)" busy={busy}
       runKey={`${f?.R ?? "-"}`} arithmetic="(R + 1) D and R D, the engine's reflux ratio times its distillate flow">
       <Row what="reflux ratio, R" value={g4(f?.R)} unit="-" by="engine" />
-      <Row what="vapour leaving the top stage, the overhead stream" value={g4(f?.vapour.engine)} unit="kmol/h" by="engine" />
+      <Row what="vapor leaving the top stage, the overhead stream" value={g4(f?.vapour.engine)} unit="kmol/h" by="engine" />
       <Row what="(R + 1) D" value={g4(f?.vapour.page)} unit="kmol/h" by="page" />
       <Row what="reflux stream" value={g4(f?.reflux.engine)} unit="kmol/h" by="engine" />
       <Row what="R D" value={g4(f?.reflux.page)} unit="kmol/h" by="page" />
-      <Row what="temperature of the vapour leaving the top stage" value={g4(f?.T_top)} unit="K" by="engine" />
+      <Row what="temperature of the vapor leaving the top stage" value={g4(f?.T_top)} unit="K" by="engine" />
       <Row what="heat removed in the condenser, |Q_C| (the engine prints Q_C negative)" value={g4(f ? -f.Q_C : null)} unit="kW" by="engine" />
     </Frame>
   );
@@ -254,7 +254,7 @@ function TrafficCard({ f, busy }: { f: SystemFacts | null; busy: boolean }): JSX
   const Ls = (rows ?? []).map((r) => r.L).filter((x): x is number => x !== null);
   return (
     <Box p="xs" style={CARD} data-card="traffic">
-      <Title order={5}>Example 5. Flows of liquid and vapour stage by stage (engine run, derived by the page)</Title>
+      <Title order={5}>Example 5. Flows of liquid and vapor stage by stage (engine run, derived by the page)</Title>
       {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">solving the column</Text></Group>}
       <OriginMark of="engine" run={liveRun(busy, `traffic:${f?.F ?? "-"}`)}
         note="temperature and the mole fractions of the light component on each stage are the stage profile of the run" />
@@ -354,14 +354,14 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `|Q_C| = V_1 λ = ${f1(c.V1)} × ${Q.lambda} / 3.6 = ${f0(c.Qc)} kW (kmol/h × MJ/kmol = MJ/h; 1 kW = 3.6 MJ/h).`,
       ],
       error: `Taking the duty on the distillate alone, D λ = ${f0(c.wrong)} kW, forgets that the reflux is `
-        + "condensed too: the condenser handles all of the vapour, not the part that leaves.",
+        + "condensed too: the condenser handles all of the vapor, not the part that leaves.",
     },
     3: {
       lines: [
-        `Saturated liquid feed: the feed adds to the liquid and not to the vapour, so V' = V_1 = ${f1(r.Vliquid)} kmol/h and Q_R = V' λ = ${f0(r.QRliquid)} kW, equal to |Q_C| = ${f0(r.Qc)} kW.`,
-        `Saturated vapour feed: the feed brings its own vapour, so V' = V_1 − F = ${f1(c.V1)} − ${Q.F} = ${f1(r.Vvapour)} kmol/h.`,
+        `Saturated liquid feed: the feed adds to the liquid and not to the vapor, so V' = V_1 = ${f1(r.Vliquid)} kmol/h and Q_R = V' λ = ${f0(r.QRliquid)} kW, equal to |Q_C| = ${f0(r.Qc)} kW.`,
+        `Saturated vapor feed: the feed brings its own vapor, so V' = V_1 − F = ${f1(c.V1)} − ${Q.F} = ${f1(r.Vvapour)} kmol/h.`,
         `New reboiler duty Q_R = ${f1(r.Vvapour)} × ${Q.lambda} / 3.6 = ${f0(r.QRvapour)} kW; it falls by F λ = ${f0(r.overall)} kW.`,
-        `The condenser sees the same vapour V_1 = (R + 1) D, so |Q_C| stays ${f0(r.Qc)} kW; check by the energy balance: Q_R − |Q_C| = ${f0(r.QRvapour - r.Qc)} kW, which is the old difference of 0 less F λ.`,
+        `The condenser sees the same vapor V_1 = (R + 1) D, so |Q_C| stays ${f0(r.Qc)} kW; check by the energy balance: Q_R − |Q_C| = ${f0(r.QRvapour - r.Qc)} kW, which is the old difference of 0 less F λ.`,
       ],
       error: "Changing the feed state changes the reboiler and leaves the condenser alone, because the reflux "
         + "and the distillate are the same; lowering both duties, or neither, are the usual slips.",

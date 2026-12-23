@@ -34,7 +34,7 @@
   EVERY ASSUMED BAND IS DRAWN AS THE CURATOR'S ESTIMATE: dashed underline, the
   mark "est.", its reason on hover AND in the detail row of the selected node.
 
-  A ROUTE WITH A CASE LINKS TO IT; A ROUTE WITH NONE SAYS "no case yet".
+  A ROUTE WITH A CASE LINKS TO IT; A ROUTE WITH NONE SAYS "none".
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
@@ -45,7 +45,7 @@ import {
 } from "@mantine/core";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import {
-  Background, MarkerType, ReactFlow, type Edge, type Node,
+  Background, MarkerType, Position, ReactFlow, type Edge, type Node,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
@@ -117,7 +117,7 @@ function BandText({ band, kind, reason }: {
 
 function CaseLinks({ route }: { route: Route }): JSX.Element {
   if (route.cases.length === 0)
-    return <Text span size="xs" c="dimmed" data-no-case="">no case yet</Text>;
+    return <Text span size="xs" c="dimmed" data-no-case="">none</Text>;
   return (
     <>
       {route.cases.map((c, i) => (
@@ -211,7 +211,7 @@ export function layoutDepth(top: DepthNode): { [key: string]: { x: number; y: nu
       const ys = n.children.map((c) => place(c, level + 1));
       y = ys.reduce((a, b) => a + b, 0) / ys.length;
     }
-    pos[n.key] = { x: (depth - 1 - level) * 290, y: y * 86 };
+    pos[n.key] = { x: (depth - 1 - level) * 350, y: y * 86 };
     return y;
   };
   place(top, 0);
@@ -237,6 +237,7 @@ function DepthGraph({ nodes, selected, onSelect }: {
     const pos = layoutDepth(nodes[0]!);
     const rfNodes: Node[] = nodes.map((n) => ({
       id: n.key, position: pos[n.key]!, draggable: false,
+      sourcePosition: Position.Right, targetPosition: Position.Left,
       data: { label: (
         <div style={{ fontSize: 12, lineHeight: 1.25 }}>
           <b>{labelOf(n.substance)}</b>
@@ -714,8 +715,8 @@ function HonestyAlert(): JSX.Element {
       energy figures are estimates too. The stoichiometry is checked atom by
       atom. The only figures read from a source are the IEA's{" "}
       {G.volumes.length} production volumes and {c.bands.literature} ammonia
-      energy intensities. {c.routesWithoutCase} of the {c.routes} routes link
-      no Choupo case yet and are labelled so.
+      intensities (energy and direct CO2). {c.routesWithoutCase} of the {c.routes} routes link
+      no Choupo case and are labeled so.
     </Alert>
   );
 }
@@ -723,13 +724,13 @@ function HonestyAlert(): JSX.Element {
 function SourcesTable(): JSX.Element {
   return (
     <Box>
-      <Title order={5}>Sources, with their licence and how well each is known</Title>
-      <OriginMark of="reference" note="the graph header's own list; a source nobody cites fails the check that reads it" />
+      <Title order={5}>Sources, with their license and how well each is known</Title>
+      <OriginMark of="reference" note="the list of sources in the records" />
       <PanTable>
         <Table.Thead>
           <Table.Tr>
             <Table.Th>id</Table.Th><Table.Th>work</Table.Th>
-            <Table.Th>licence</Table.Th><Table.Th>verification</Table.Th>
+            <Table.Th>license</Table.Th><Table.Th>verification</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>

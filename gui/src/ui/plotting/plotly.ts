@@ -27,11 +27,10 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  Wire react-plotly.js to the lightweight basic-dist bundle (~600 KB
-  instead of the full 3 MB).  Covers scatter / line / bar / histogram /
-  heatmap / contour -- enough for Phase 1.5.  Full bundle returns in
-  Phase 3 when we wire up 3D (VTK.js handles 3D scientific data; full
-  Plotly only if we want WebGL 3D scatter etc.).
+  Wire react-plotly.js to the cartesian bundle (scatter, bar, pie, histogram,
+  heatmap, contour).  The basic bundle holds scatter, bar and pie only: with it
+  the What-if contour map, the correlation map of a fit and the plan view of a
+  plume were not drawn, with no error (C1028, 2026-12-23).
 \*---------------------------------------------------------------------------*/
 
 import { createElement, useState } from "react";
@@ -41,8 +40,8 @@ import { withSecondChannel } from "../../case/plotChannels.js";
 import { applyAxisTypes, collectAxes, effectiveTypes, type AxisTypes } from "./axisScale.js";
 import { AxisScaleToggles } from "./AxisScaleToggles.js";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore -- the basic-dist package has no types
-import Plotly from "plotly.js-basic-dist-min";
+// @ts-ignore -- the cartesian-dist package has no types
+import Plotly from "plotly.js-cartesian-dist-min";
 import createPlotlyComponent from "react-plotly.js/factory";
 
 import { ink, phaseInk } from "../../theme/inks";

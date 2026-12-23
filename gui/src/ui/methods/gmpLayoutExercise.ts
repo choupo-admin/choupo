@@ -194,7 +194,7 @@ export const MOVES: { readonly [P in GmpPart]: readonly GmpMove[] } = {
       edits: [{ room: "coating", from: "pressure 25 Pa;", to: "pressure 15 Pa;" }],
       expect: "the cascade itself holds (exactly 10 Pa above packaging), but "
         + "the exit airlock, also at 15 Pa, is no longer strictly between its "
-        + "neighbours: it is not a step any more.",
+        + "neighbors: it is not a step any more.",
       findings: ["airlockRegime:exitMAL:cascade"] },
     { id: "coating-12", label: "coating at 12 Pa",
       edits: [{ room: "coating", from: "pressure 25 Pa;", to: "pressure 12 Pa;" }],
@@ -208,14 +208,14 @@ export const MOVES: { readonly [P in GmpPart]: readonly GmpMove[] } = {
       edits: [{ room: "sdIn", from: "regime sink;", to: "regime bubble;" }],
       expect: "the word changed and the pressures did not: at 5 Pa the "
         + "airlock is no bubble (it would have to stand 10 Pa above both its "
-        + "neighbours), and once it is not a sink, the contained suite is "
+        + "neighbors), and once it is not a sink, the contained suite is "
         + "asked to be below it by the step -- and it is above it.",
       findings: ["airlockRegime:sdIn:bubble", "containmentNotNegative:sprayDrying:sdIn"] },
     { id: "sdIn-cascade", label: "sdIn declared a cascade",
       edits: [{ room: "sdIn", from: "regime sink;", to: "regime cascade;" }],
       expect: "a cascade airlock passes the contained room's air on to the "
         + "dispensary, so the suite is reached through the wrong kind of "
-        + "airlock; at 5 Pa it is not between its neighbours either, and the "
+        + "airlock; at 5 Pa it is not between its neighbors either, and the "
         + "suite is not below it.",
       findings: ["airlockRegime:sdIn:cascade", "containmentAccess:sprayDrying:sdIn",
         "containmentNotNegative:sprayDrying:sdIn"] },

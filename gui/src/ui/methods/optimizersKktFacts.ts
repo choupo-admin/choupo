@@ -19,7 +19,7 @@
   reads from the engine, and the arithmetic the page does on it.
 
   ONE SOURCE.  optimizersKktTable.json, written by bin/curate/c1012_kkt_runs.py:
-  native SQP runs of scratch copies of optim04_membrane_recovery_scaling with
+  native SQP runs of copies of optim04_membrane_recovery_scaling with
   the calcite limit moved, parsed from what the engine prints (the multiplier
   rows, the five-line certificate, the status), and plain runs of the same
   copy at fixed module counts.  NO PHYSICS HERE: every difference, quotient,
@@ -81,10 +81,10 @@ export function multiplierOf(id: string, path: string): { lambda: number; g: num
 export function certificateRows(id = "shipped"): { condition: string; quantity: string; value: number; tol: string; holds: boolean }[] {
   const c = convergedOf(id).certificate;
   return [
-    { condition: "stationarity", quantity: "||grad L||inf", value: c.stationarity, tol: String(c.stationarityTol), holds: c.stationarity <= c.stationarityTol },
+    { condition: "stationarity", quantity: "||grad L||inf", value: c.stationarity, tol: c.stationarityTol.toExponential(0), holds: c.stationarity <= c.stationarityTol },
     { condition: "primal feasibility, equalities", quantity: "max |h|", value: c.feasEq, tol: "1e-6", holds: c.feasEq <= 1e-6 },
     { condition: "primal feasibility, inequalities", quantity: "max g+", value: c.feasIneq, tol: "1e-6", holds: c.feasIneq <= 1e-6 },
-    { condition: "complementarity", quantity: "max |lambda g|", value: c.complementarity, tol: String(c.complementarityTol), holds: c.complementarity <= c.complementarityTol },
+    { condition: "complementarity", quantity: "max |lambda g|", value: c.complementarity, tol: c.complementarityTol.toExponential(0), holds: c.complementarity <= c.complementarityTol },
     { condition: "dual feasibility", quantity: "max(0, -lambda)", value: c.dualFeas, tol: ">= 0 required", holds: c.dualFeas === 0 },
   ];
 }

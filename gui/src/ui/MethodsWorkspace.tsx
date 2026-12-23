@@ -149,7 +149,7 @@ import { hasCaseOpen, useStore } from "../state/store.js";
 import { tabKindFor } from "./tabChrome.js";
 
 // The three run-fed tools are lazy: BreakthroughTool reaches the plotly seam
-// at module scope (plotly.js-basic-dist-min cannot load under node), and
+// at module scope (plotly.js-cartesian-dist-min cannot load under node), and
 // deferring all three keeps this module importable by the vitest node
 // environment and the initial bundle unchanged until a tool is opened.
 const McCabeTool = lazy(() =>
@@ -519,6 +519,24 @@ const ColdFromHeatTool = lazy(() =>
 const MachineStagesTool = lazy(() =>
   import("./methods/MachineStagesTool.js")
     .then((m) => ({ default: m.MachineStagesTool })));
+const FreezeDryingTool = lazy(() =>
+  import("./methods/FreezeDryingTool.js")
+    .then((m) => ({ default: m.FreezeDryingTool })));
+const UsefulModelTool = lazy(() =>
+  import("./methods/UsefulModelTool.js")
+    .then((m) => ({ default: m.UsefulModelTool })));
+const CrystallizationTool = lazy(() =>
+  import("./methods/CrystallizationTool.js")
+    .then((m) => ({ default: m.CrystallizationTool })));
+const ParticleSizeMillingTool = lazy(() =>
+  import("./methods/ParticleSizeMillingTool.js")
+    .then((m) => ({ default: m.ParticleSizeMillingTool })));
+const SolidLiquidSeparationTool = lazy(() =>
+  import("./methods/SolidLiquidSeparationTool.js")
+    .then((m) => ({ default: m.SolidLiquidSeparationTool })));
+const CyclonesTool = lazy(() =>
+  import("./methods/CyclonesTool.js")
+    .then((m) => ({ default: m.CyclonesTool })));
 const WaterNetworkTool = lazy(() =>
   import("./methods/WaterNetworkTool.js")
     .then((m) => ({ default: m.WaterNetworkTool })));
@@ -892,6 +910,8 @@ export function MethodsWorkspace() {
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
+              : tool === "freeze-drying" ? <FreezeDryingTool />
+              : tool === "crystallization" ? <CrystallizationTool />
               : tool === "water-network" ? <WaterNetworkTool />
               : tool === "global-optimisation" ? <GlobalOptimisationTool />
               : tool === "heat-exchanger-network" ? <HeatExchangerNetworkTool />
@@ -934,6 +954,10 @@ export function MethodsWorkspace() {
               : tool === "dryer-diagnosis" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
               : tool === "filter-press-cycle" ? <FilterPressTool />
+              : tool === "useful-model" ? <UsefulModelTool />
+              : tool === "particle-size-milling" ? <ParticleSizeMillingTool />
+              : tool === "solid-liquid-separation" ? <SolidLiquidSeparationTool />
+              : tool === "cyclones" ? <CyclonesTool />
               : tool === "gas-line" ? <GasLineTool />
               : tool === "laval-nozzle" ? <LavalNozzleTool />
               : tool === "how-many-phases" ? <HowManyPhasesTool />
@@ -1106,8 +1130,12 @@ export function TeachesLine({ tool, pageRef }: {
   const fam = familyOf(tool.id);
   //  2026-12-21: every family, not the pilot alone.  `teaches` is a catalogue
   //  paragraph; on a page it was cut by the ellipsis after a dozen words.
-  const why = fam?.steps.find((s) => s.tool === tool.id)?.why;
-  const caption = why !== undefined ? `${fam!.title}: ${why}` : tool.teaches;
+  //  2026-12-23: a node with one chapter has no family, so its page fell back to
+  //  the paragraph; its line is read from the node that holds the chapter.
+  const home = fam ?? treeIndex().homeOf.get(tool.id) ?? null;
+  const why = fam ? fam.steps.find((s) => s.tool === tool.id)?.why
+    : treeIndex().homeOf.get(tool.id)?.children.filter(isChapterRef).find((c) => c.tool === tool.id)?.why;
+  const caption = why !== undefined ? `${home!.title}: ${why}` : tool.teaches;
   return (
     <Group gap={6} wrap="nowrap" align={narrow ? "flex-start" : "center"} px={12} py={4}
       style={{ flexShrink: 0 }}>

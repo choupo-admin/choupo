@@ -32,7 +32,7 @@ License
   each relation as src/thermo/activityCoefficient/CosmoSac.cpp evaluates it.
 
   WHAT THE ENGINE COMPUTES HERE.  gamma_1 and gamma_2 of ethanol (1) and
-  water (2) against composition at the temperature set, in a scratch copy of
+  water (2) against composition at the temperature set, in a copy of
   a bundled case: props/molecular/cosmoSAC01_water_ethanol for the 2002
   constants (its case-local profiles are synthetic teaching surrogates) and
   props/molecular/cosmoSAC03_ethanol_water_predictive for LVPP-HFTZVP-2018
@@ -194,7 +194,7 @@ export function CosmoSacTheoryTool(): JSX.Element {
         </Stack>
         <Box style={{ minWidth: 0 }}>
           <OriginMark of="engine" run={live(variant, run)}
-            note="choupoProps, operation propertyScan1D with model cosmoSAC, in a scratch copy of the case: its component list and its operation are replaced, its thermodynamic package is kept" />
+            note="choupoProps, operation propertyScan1D with model cosmoSAC, in a copy of the case: its component list and its operation are replaced, its thermodynamic package is kept" />
           {scan ? (
             <XYPlot ylog
               series={[
@@ -270,8 +270,8 @@ export function CosmoSacTheoryTool(): JSX.Element {
     ["c_HB", K2.cHB, KL.cHB, "kcal Å⁴/(mol e²)", "hydrogen-bond constant"],
     ["σ_HB", K2.sigmaHB, KL.sigmaHB, "e/Å²", "hydrogen-bond cutoff"],
     ["z", K2.z, KL.z, "-", "coordination number"],
-    ["r₀", K2.r0, KL.r0, "Å³", "volume normalisation"],
-    ["q₀", K2.q0, KL.q0, "Å²", "area normalisation"],
+    ["r₀", K2.r0, KL.r0, "Å³", "volume normalization"],
+    ["q₀", K2.q0, KL.q0, "Å²", "area normalization"],
     ["R", K2.R, KL.R, "kcal/(mol K)", "gas constant in the units of the fitted constants"],
   ];
   const pairs: readonly (readonly [number, number])[] = [
@@ -449,7 +449,7 @@ export function CosmoSacTheoryTool(): JSX.Element {
   const exampleSets = (
     <Example n={7} title="Ethanol and water under the two constant sets">
       <OriginMark of={["engine", "assumption"]} run={live(variant, run)} set={["temperature T", "composition x₁"]}
-        note="two engine runs at the same temperature, one per constant set, each in a scratch copy of its own host case" />
+        note="two engine runs at the same temperature, one per constant set, each in a copy of its own host case" />
       <Table.ScrollContainer minWidth={520}>
         <Table withTableBorder withColumnBorders fz="xs" data-example-sets="">
           <Table.Thead><Table.Tr>
@@ -471,7 +471,7 @@ export function CosmoSacTheoryTool(): JSX.Element {
       </Table.ScrollContainer>
       <Text size="sm">
         The profiles of the 2002 row are the synthetic profiles of the case props/molecular/cosmoSAC01_water_ethanol;
-        its numbers show the behaviour of the model and are no prediction.  The LVPP row uses the open profiles of the
+        its numbers show the behavior of the model and are no prediction.  The LVPP row uses the open profiles of the
         case props/molecular/cosmoSAC03_ethanol_water_predictive.
       </Text>
     </Example>

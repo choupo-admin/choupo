@@ -82,7 +82,7 @@ export function PlantSchematic({ run }: { run: RunResult | null }): JSX.Element 
               <path d="M0,0 L8,4 L0,8 z" fill={INK} />
             </marker>
           </defs>
-          <rect x={150} y={40} width={470} height={280} rx={16} fill="none" stroke={FAINT} strokeWidth={1.2} strokeDasharray="7 5" />
+          <rect x={130} y={40} width={510} height={280} rx={16} fill="none" stroke={FAINT} strokeWidth={1.2} strokeDasharray="7 5" />
           <text x={300} y={34} {...t}>boundary of the cycle (water inside)</text>
           {dev(180, 60, 130, 50, "BOILER", "heat in")}
           {dev(460, 60, 130, 50, "TURBINE", "shaft work out")}
@@ -114,7 +114,7 @@ export function PlantSchematic({ run }: { run: RunResult | null }): JSX.Element 
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         The four devices of a steam power plant and the working fluid between them.  Each line carries the
-        numbered state with its temperature, pressure and vapour fraction x from the engine's run; the
+        numbered state with its temperature, pressure and vapor fraction x from the engine's run; the
         powers are the engine's duties and shaft works, positive magnitudes drawn along the direction of
         the flow of energy.  The heat source and the cooling water lie outside the boundary.
       </Text>
@@ -205,7 +205,7 @@ function Diagram({ run, domeRun, kind, isobarBar = ISOBAR_P_BAR }: DiagramProps 
   const dots = st.map((s) => (
     <g key={s.n}>
       <circle cx={X(s.s!)} cy={Y(s)} r={4} fill={INK} />
-      <text x={X(s.s!) + (s.n === 2 ? -8 : 7)} y={Y(s) - 6} textAnchor={s.n === 2 ? "end" : "start"} fontSize={12} fill={INK} fontWeight={700}>{s.n}</text>
+      <text x={X(s.s!) + (s.n === 2 ? -8 : 7)} y={Y(s) + (s.n === 1 ? 15 : -6)} textAnchor={s.n === 2 ? "end" : "start"} fontSize={12} fill={INK} fontWeight={700}>{s.n}</text>
     </g>
   ));
   const ticksY = ts ? [300, 400, 500, 600, 700, 800] : [0, 1000, 2000, 3000];
@@ -234,7 +234,7 @@ function Diagram({ run, domeRun, kind, isobarBar = ISOBAR_P_BAR }: DiagramProps 
           {ts && Tm !== null && (
             <g data-line="Tm">
               <line x1={X(s2.s!)} y1={Y(Tm)} x2={X(s3.s!)} y2={Y(Tm)} stroke={ACCENT} strokeWidth={1.2} strokeDasharray="5 4" />
-              <text x={X(s3.s!) + 6} y={Y(Tm) + 4} fontSize={11} fill={ACCENT}>T_m = {g4(Tm)} K</text>
+              <text x={X(s2.s!) + 4} y={Y(Tm) - 5} fontSize={11} fill={ACCENT}>T_m = {g4(Tm)} K</text>
             </g>
           )}
           {/* boiler path */}
@@ -258,7 +258,7 @@ function Diagram({ run, domeRun, kind, isobarBar = ISOBAR_P_BAR }: DiagramProps 
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         {ts
-          ? "The cycle on the saturation dome of water.  The grey bell is the saturation curve; the heavy line is the cycle, 1 to 2 the pump, 2 to 3 the boiler at constant pressure through the dome, 3 to 4 the real expansion, 4 to 1 the condenser; the dashed line from 3 is the isentropic expansion, ending at 4s.  The dashed horizontal line is the mean temperature of heat addition.  The pump leg is too short to see at this scale."
+          ? "The cycle on the saturation dome of water.  The gray bell is the saturation curve; the heavy line is the cycle, 1 to 2 the pump, 2 to 3 the boiler at constant pressure through the dome, 3 to 4 the real expansion, 4 to 1 the condenser; the dashed line from 3 is the isentropic expansion, ending at 4s.  The dashed horizontal line is the mean temperature of heat addition.  The pump leg is too short to see at this scale."
           : "The same cycle on the enthalpy-entropy diagram.  Vertical distances are energies per kg: the rise from 2 to 3 is the boiler heat, the drop from 3 to 4 the turbine work and the drop from 3 to 4s the work of the isentropic expansion."}
         {" "}Dome and boiler isobar from the properties case, states from the cycle's run.
       </Text>
@@ -271,6 +271,9 @@ export function HsDiagram(p: DiagramProps): JSX.Element { return <Diagram {...p}
 
 // ---- F6: the entropy account ---------------------------------------------------
 
+/** The units of the case, as the chapter names the devices. */
+const DEVICE_WORD: Readonly<Record<string, string>> = { feedPump: "pump", steamTurbine: "turbine" };
+
 export function EntropyAccountFigure({ run }: { run: RunResult | null }): JSX.Element {
   const a = entropyAccount(run);
   const rows = a.generated;
@@ -278,7 +281,7 @@ export function EntropyAccountFigure({ run }: { run: RunResult | null }): JSX.El
   const bar = (v: number | null): number => (v === null ? 0 : (360 * Math.abs(v)) / max);
   const lines: { name: string; v: number | null; fill: string }[] = [
     { name: "in with the boiler heat, Q / T", v: a.inWithHeat, fill: WARM },
-    ...rows.map((r) => ({ name: `generated in the ${r.unit}`, v: r.S_gen, fill: INK })),
+    ...rows.map((r) => ({ name: `generated in the ${DEVICE_WORD[r.unit] ?? r.unit}`, v: r.S_gen, fill: INK })),
     { name: "out with the condenser heat, −Q / T", v: a.outWithHeat === null ? null : -a.outWithHeat, fill: ACCENT },
   ];
   return (
@@ -290,7 +293,7 @@ export function EntropyAccountFigure({ run }: { run: RunResult | null }): JSX.El
             <g key={l.name} data-entropy-row={l.name}>
               <text x={240} y={22 + i * 26} textAnchor="end" fontSize={11} fill={INK}>{l.name}</text>
               <rect x={248} y={8 + i * 26} width={bar(l.v)} height={16} fill={l.fill} fillOpacity={0.4} stroke={INK} />
-              <text x={254 + bar(l.v)} y={21 + i * 26} fontSize={11} fill={INK}>{g4(l.v)} W/K</text>
+              <text x={254 + bar(l.v)} y={21 + i * 26} fontSize={11} fill={INK}>{l.v !== null && Math.abs(l.v) < 1e-5 * max ? "0" : g4(l.v)} W/K</text>
             </g>
           ))}
         </svg>

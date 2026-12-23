@@ -194,7 +194,9 @@ describe("calculated-to-bought: the line feed", () => {
     expect(rows.length).toBeGreaterThanOrEqual(3);
     expect(rows.filter((r) => r.cost !== null).length).toBeGreaterThanOrEqual(1);
     expect(rows.some((r) => r.cost === null)).toBe(true);
-    for (const r of rows) {
+    // the pump suction has a ceiling that rises with the bore: not this relation
+    expect(rows.filter((r) => !r.fixedCeiling).map((r) => r.service)).toEqual(["liquidSuction"]);
+    for (const r of rows.filter((q) => q.fixedCeiling)) {
       expect(r.boreMin).toBeLessThanOrEqual(r.bore * (1 + 1e-12));
       // velocity at the minimum bore, flow held, is the ceiling
       expect(r.velocity * (r.bore / r.boreMin) ** 2).toBeCloseTo(r.velocityMax, 9);

@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application  choupoSolve;
 description  "INDUSTRIAL VALIDATION, THE UPPER BOUND. The converter of ammoniaConverter01_industrial with each bed at chemical equilibrium (adiabatic Gibbs reactors, no rate law). It tells how much of each measured bed outlet is equilibrium and how much is catalyst.";
 verbosity    3;

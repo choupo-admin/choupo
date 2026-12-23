@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application  choupoProps;
 description  "The gas thermometer: why the ideal gas is a limit, not a substance";
 verbosity    3;

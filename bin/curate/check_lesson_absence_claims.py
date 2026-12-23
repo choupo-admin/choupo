@@ -135,15 +135,10 @@ CLAIMS = [
     (M + "plantRunMath.ts", "announced as not implemented and straight line is used",
      "a depreciation method other than straightLine",
      [("present", "src/postProcessing/EconomicsPass.cpp", r"not implemented \(only straightLine\)")]),
-    (M + "pinchLesson.ts", "supertargeting step this tool has not built",
-     "a supertargeting (total-annual-cost over dTmin) step",
-     [("absent", "src/**/*.cpp", r"[Ss]upertarget"),
-      ("absent", M + "Pinch*.tsx", r"[Ss]upertarget"),
-      ("absent", M + "pinchMoments.tsx", r"[Ss]upertarget")]),
     (M + "stackDispersionLesson.ts", "A cold jet's momentum rise is not built",
      "a momentum-rise term for a jet with no temperature excess",
      [("absent", M + "stackDispersionMath.ts", r"function \w*[Mm]omentum|momentumFlux|[Mm]omentumRise\s*[=(]")]),
-    (M + "bjerrumLesson.ts", "knob is not built",
+    (M + "bjerrumLesson.ts", "has no control for a background electrolyte",
      "a background-electrolyte knob on the Bjerrum page",
      [("absent", M + "BjerrumTool.tsx", r"[Bb]ackground")]),
     (M + "equilibriumLandscapesLesson.ts", "glucose beside the gases refused",
@@ -164,7 +159,7 @@ CLAIMS = [
      "a packing model (fill height / plan area) in the cooling tower unit",
      [("absent", "src/unitOperations/heatTransfer/CoolingTower.cpp",
        r"lookup\w*\(\s*\"(packing\w*|fill\w*|planArea|height|area)\"")]),
-    (M + "optimizersLesson.ts", "An optimiser refuses such a run",
+    (M + "optimizersLesson.ts", "An optimizer refuses such a run",
      "history: the driver's replay check that refuses an optimum at a point that breaks conservation is in the tree",
      [("present", "src/outerDriver/OptimizationDriver.cpp", r"this is NOT an optimum and none is")]),
     (M + "relaxationLesson.ts", "plants, is not built in Choupo",
@@ -187,7 +182,7 @@ CLAIMS = [
      [("absent", "src/**/*.cpp", r"[Ee]jector"),
       ("absent", "src/**/*.H", r"[Ee]jector")]),
     #  2026-12-19: two sentences that say what the ENGINE does where a relation or a datum is absent.
-    (M + "pumpSystemLesson.ts", "where that relation has no value, the vapour-pressure curve is used",
+    (M + "pumpSystemLesson.ts", "where that relation has no value, the vapor-pressure curve is used",
      "the pump's fallback from the package's saturation relation to the record's vapour-pressure curve",
      [("present", "src/unitOperations/rotating/Pump.cpp", r"saturationPressureOrCurve\(thermo, i, T_in\)"),
       ("present", "src/thermo/PureSaturation.cpp", r"scalar saturationPressureOrCurve\(")]),
@@ -304,7 +299,7 @@ def selftest():
             "unclassified absence sentences")
         arm("probe: thing grew in the tree", (M + "BjerrumTool.tsx", "", '\nconst k = "Background";\n'),
             "the tree has it")
-        arm("claim sentence rewritten", (M + "bjerrumLesson.ts", "knob is not built", "knob is built"),
+        arm("claim sentence rewritten", (M + "bjerrumLesson.ts", "has no control for a background electrolyte", "has a control for a background electrolyte"),
             "the sentence is gone")
         arm("a 'not built yet' sentence put back", (M + "FastSlowTool.tsx", "Not on this page: a cascade", "Not built yet: a cascade"),
             "absence sentence(s) in a file with no pin")   # the file's last pinned sentence was rewritten

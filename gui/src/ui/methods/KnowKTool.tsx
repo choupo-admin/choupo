@@ -444,7 +444,7 @@ function BreakExample({ T, sigma }: { T: number; sigma: number }): JSX.Element {
             <>
               <Text size="sm">
                 The run with seed {BREAK_XOH[demoIx]}: the logarithmic plot against the straight line that
-                the engine's k gives (grey).  The data bend away from it; the rate-of-production table
+                the engine's k gives (gray).  The data bend away from it; the rate-of-production table
                 below lists the reactions that account for the departure.
               </Text>
               <XYPlot tight ariaLabel="ln of the OH signal for a large seed" xLabel="t [s]"

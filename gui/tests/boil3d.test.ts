@@ -20,8 +20,8 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const fx = JSON.parse(readFileSync(join(REPO, "gui", "tests", "fixtures", "c679_boil.json"), "utf-8")) as { ops: Record<string, Record<string, number>> };
 const src: OpSource = (n) => fx.ops[n];
 
-describe("the geometry follows the vapour fraction", () => {
-  it("the liquid falls, the vapour and the piston rise, all inside the glass", () => {
+describe("the geometry follows the vapor fraction", () => {
+  it("the liquid falls, the vapor and the piston rise, all inside the glass", () => {
     const Vs = [0, 0.25, 0.5, 0.75, 1];
     for (let i = 1; i < Vs.length; i++) {
       expect(liquidHeight(Vs[i]!)).toBeLessThan(liquidHeight(Vs[i - 1]!));
@@ -68,11 +68,11 @@ describe("the scene state is the engine's", () => {
       expect(sceneState(rows[rows.length - 1]!).V).toBe(1);
     }
   });
-  it("the vapour is richer in benzene than the liquid and tints differently; absent phases are said", () => {
+  it("the vapor is richer in benzene than the liquid and tints differently; absent phases are said", () => {
     const rows = boilStates(src, 0.5), mid = sceneState(rows.find((r) => r.state === "vf50")!);
     expect(mid.y).toBeGreaterThan(mid.x);
     expect(tintPosition(mid.y)).not.toBe(tintPosition(mid.x));
-    expect(readout(sceneState(rows[0]!)).find((r) => r.label.startsWith("y"))!.value).toBe("no vapour");
+    expect(readout(sceneState(rows[0]!)).find((r) => r.label.startsWith("y"))!.value).toBe("no vapor");
     expect(readout(sceneState(rows[rows.length - 1]!)).find((r) => r.label.startsWith("x"))!.value).toBe("no liquid");
   });
 });

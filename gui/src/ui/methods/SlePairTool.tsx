@@ -392,9 +392,9 @@ export function SlePairTool(): JSX.Element {
         arithmetic={`exp(−ΔH_fus/R (1/T − 1/T_t)) with ΔH_fus = ${WATER_FUSION.dHfus} J/mol and T_t = ${WATER_FUSION.Tfus} K`}
         note={`the liquor's composition, γ_w x_w and the engine's saturation value aEq are rows of ${ICE_CSV} from the engine's phaseSplitScan on ${ICE_WITNESS}; the water data are those of ${WATER_FUSION.record}`} />
       <Text size="sm">
-        Water (1) crystallises as ice from a liquor of water and ethanol, cooled from 0 to −20 °C at 1 atm; the
+        Water (1) crystallizes as ice from a liquor of water and ethanol, cooled from 0 to −20 °C at 1 atm; the
         engine solves one isothermal flash at each temperature with the NRTL pair of the catalogue.  Where ice
-        is present the liquor sits on the saturation line of step 1 with the solid pure and the solvent
+        is present the liquor sits on the saturation line derived above with the solid pure and the solvent
         ethanol.
       </Text>
       <Select size="xs" w={200} label="temperature of the flash, K" allowDeselect={false}
@@ -403,9 +403,9 @@ export function SlePairTool(): JSX.Element {
       {iceRow && iceWater !== null ? (
         <Text size="sm" data-example-ice="">
           T = {iceRow.T.toFixed(2)} K: the liquor holds x_w = {g(iceRow.xWater)} of water and the engine's
-          γ_w x_w = {g(iceRow.aWater)}, hence γ_w = {g(iceRow.aWater / iceRow.xWater)}.  The relation of step 2
-          without the heat-capacity term gives exp(−ΔG_fus/RT) = {g(iceWater)}; the engine prints {g(iceRow.aEq)}
-          as its own saturation value, which is the ice law of Murphy and Koop (2005, eqs. 7 and 10: vapour-pressure ratio of ice
+          γ_w x_w = {g(iceRow.aWater)}, hence γ_w = {g(iceRow.aWater / iceRow.xWater)}.  The relation of the next section
+          without the heat-capacity term gives exp(−ΔG_fus/RT) = {g(iceWater)}; the engine prints {g(iceRow.aEq)}{" "}
+          as its own saturation value, which is the ice law of Murphy and Koop (2005, eqs. 7 and 10: vapor-pressure ratio of ice
           to supercooled water, carrying the heat-capacity term).  The two differ by {g(Math.abs(iceWater - iceRow.aEq))} and the solid
           fraction at this temperature is {g(iceRow.solidFraction)}.
         </Text>
@@ -497,16 +497,16 @@ export function SlePairTool(): JSX.Element {
         <Table.Tbody data-rank-table="">
           {near.map((q) => (
             <Table.Tr key={q.id}>
-              <Table.Td>{q.label}</Table.Td><Table.Td>{g(q.T)}</Table.Td><Table.Td>{g(q.x1)}</Table.Td>
+              <Table.Td>{q.label}</Table.Td><Table.Td>{q.T.toFixed(2)}</Table.Td><Table.Td>{g(q.x1)}</Table.Td>
               <Table.Td>{g(q.xIdeal)}</Table.Td><Table.Td>{g(q.gamma1)}</Table.Td>
             </Table.Tr>
           ))}
         </Table.Tbody>
       </PanTable>
       <Text size="xs" c="dimmed">
-        The ideal column is the same for every solvent, because the solid decides it; the order of the
-        solubilities is the reverse of the order of γ₁.  2-propanol, the fourth solvent of the article,
-        dissolves practically as much as acetone near 298 K.
+        The solid alone decides the ideal column: it differs from row to row only because the measured
+        temperatures differ a little.  The larger γ₁, the smaller the solubility; 2-propanol and acetone
+        dissolve practically the same near 298 K, and their order is that of the two temperatures.
       </Text>
       <SvgPlot sig={sig} xLabel="T  [K]" yLabel="ln γ₁" series={gammaSeries} height={220} />
     </Example>
@@ -516,7 +516,7 @@ export function SlePairTool(): JSX.Element {
   const exampleFit = (
     <Example n={6} title={`Fitted pair beside the measurements (${solvent.label})`}>
       <OriginMark of={["page", "reference", "assumption"]} assumed={`α = ${g(alpha)}; ${fusion.label}`}
-        note={`each row: the measurement of Long et al. 2010, the γ₁ it gives (step 5), the NRTL value of the fitted pair and the solubility the pair predicts`} />
+        note={`each row: the measurement of Long et al. 2010, the γ₁ it gives, the NRTL value of the fitted pair and the solubility the pair predicts`} />
       <PanTable>
         <Table.Thead><Table.Tr>
           <SortTh s={sortable} k="T">T (K)</SortTh>
@@ -572,14 +572,14 @@ export function SlePairTool(): JSX.Element {
             <Table.Th>fit</Table.Th><Table.Th>in-sample rms ln γ₁</Table.Th>
             <Table.Th>mean |Δx₁|/x₁, all points (%)</Table.Th>
             <Table.Th>x₁ at {g(r.Tmid)} K</Table.Th><Table.Th>x₁ at {g(r.Thot)} K</Table.Th>
-            <Table.Th>γ₂^∞ at {T_OTHER_END} K</Table.Th><Table.Th>note</Table.Th>
+            <Table.Th>γ₂^∞ at {T_OTHER_END} K</Table.Th>{r.otherEnd.some((o) => o.split) && <Table.Th>note</Table.Th>}
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {r.otherEnd.map((o) => (
               <Table.Tr key={o.label}>
                 <Table.Td>{o.label}</Table.Td><Table.Td>{g(o.rms)}</Table.Td><Table.Td>{g(100 * o.aardAll)}</Table.Td>
                 <Table.Td>{g(o.xMid)}</Table.Td><Table.Td>{g(o.xHot)}</Table.Td><Table.Td>{g(Math.exp(o.lnG2inf))}</Table.Td>
-                <Table.Td>{o.split ? "two saturated liquids (liquid–liquid split); the most dilute is shown" : ""}</Table.Td>
+                {r.otherEnd.some((q) => q.split) && <Table.Td>{o.split ? "two saturated liquids (liquid–liquid split); the most dilute is shown" : ""}</Table.Td>}
               </Table.Tr>
             ))}
           </Table.Tbody>
@@ -587,13 +587,13 @@ export function SlePairTool(): JSX.Element {
         <SvgPlot sig={sig} xLabel="x₁ (the solid's mole fraction)" yLabel={`ln γ₂ at ${T_OTHER_END} K`}
           series={otherSeries} band={[Math.min(...xs), Math.max(...xs)]} height={240} />
         <Text size="xs" c="dimmed" mt={2}>
-          Shaded: the composition window of the measurements.  Inside it the fits nearly agree; towards
+          Shaded: the composition window of the measurements.  Inside it the fits nearly agree; toward
           x₁ = 1, the solvent dilute in the molten solid, they part.
         </Text>
         <Text size="sm" mt={6} data-c300-sentence="">
           A pair obtained from solubility alone leaves the acid-rich end and the solvent's own coefficient
           γ₂ outside what was measured.  Its residuals are in-sample for the points it was fitted to and
-          held-out for the points it only predicted (a grade is labelled for what it is, and
+          held-out for the points it only predicted (a grade is labeled for what it is, and
           a held-out residual is recorded beside the in-sample one, never in place of it); both are residuals
           on the solvent-rich side.
         </Text>

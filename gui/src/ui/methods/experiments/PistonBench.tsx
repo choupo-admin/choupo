@@ -38,6 +38,8 @@ import { usePistonRun } from "./usePistonRun.js";
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
 export const g4 = sig(4), g5 = sig(5);
+/** A number written after a minus sign: a negative one stands in brackets. */
+export const minus = (v: number): string => (v < 0 ? `(${g5(v)})` : g5(v));
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
@@ -106,11 +108,11 @@ function TsSketch({ r, c }: { r: PistonResult; c: ChosenPath }): JSX.Element {
       {[{ p: a, t: "start" }, { p: e, t: c.reversible ? "reversible end" : "chosen end" }].map(({ p, t }) => (
         <g key={t}>
           <circle cx={sx(p.S)} cy={ty(p.T)} r={3.5} fill={ink} />
-          <text x={sx(p.S) + 6} y={ty(p.T) - 6} fontSize={11} fill={ink}>{t}</text>
+          <text x={sx(p.S) + 8} y={ty(p.T) + (t === "start" && a.T < e.T ? 6 : -6)} fontSize={11} fill={ink}>{t}</text>
         </g>
       ))}
       {!c.reversible && b && <circle cx={sx(b.S)} cy={ty(b.T)} r={3.5} fill="none" stroke={ink} strokeWidth={1.4} />}
-      {!c.reversible && b && <text x={sx(b.S) - 6} y={ty(b.T) - 8} textAnchor="end" fontSize={11} fill={ink}>reversible end</text>}
+      {!c.reversible && b && <text x={sx(b.S) + 8} y={ty(b.T) - 6} fontSize={11} fill={ink}>reversible end</text>}
     </svg>
   );
 }
@@ -154,7 +156,7 @@ export function pistonBalanceLines(r: PistonResult, c: ChosenPath): BalanceLine[
     {
       id: "energy", general: "u2 − u1 = q + w", origin: "engine",
       struck: [{ term: "q", why: "the wall and the piston are insulated" }],
-      surviving: `w = u2 − u1 = ${g5(e.u)} − ${g5(a.u)} = ${g5(c.work)} J/mol  (u = h − P v)`,
+      surviving: `w = u2 − u1 = ${g5(e.u)} − ${minus(a.u)} = ${g5(c.work)} J/mol  (u = h − P v)`,
     },
     {
       id: "entropy", general: "s2 − s1 = ∫δq/T_b + s_gen", origin: "engine",
@@ -251,7 +253,7 @@ export function PistonBench({ initialPext = PISTON_KNOBS.PextDefault_bar, initia
           <Box style={SCROLL}>
             <Table withTableBorder withColumnBorders fz="xs" data-piston-table="">
               <Table.Thead><Table.Tr>
-                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
               </Table.Tr></Table.Thead>
               <Table.Tbody>
                 <Row what="start: temperature, pressure" value={`${g5(r.start.T)}, ${g4(r.start.P / 1e5)}`} unit="K, bar" by="engine" />

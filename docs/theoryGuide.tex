@@ -2669,6 +2669,47 @@ is \emph{drawn, not asserted}: the CSV carries every $(T,P)$ point and
 its curve tag, so a student sees the kink at the triple point and the
 direction of the melting tilt rather than taking them on faith.
 
+\subsection{The path of the vapor in a freeze dryer}\label{sec:freeze-dryer-vapor}
+
+The EduTool ``Freeze drying: where the vapor goes'' (\code{tool=freeze-drying}) reads the sublimation line of
+\file{phase01\_water\_full} between 213 and 273\,K and does the rest as page arithmetic
+(\file{gui/src/ui/methods/freezeDryingFacts.ts}).  Between those temperatures the constant-$\Hsub$ line lies at most 0.9\,\%
+above the ice law of Murphy \& Koop~\cite{MurphyKoop2005} that the record of water carries, the largest distance at the cold end.
+
+\paragraph{Who removes the water.}  Ice in the product at $T_\mathrm{f}$ sublimes and ice on the condenser at $T_\mathrm{c}$ grows because
+the pressure of the vapor lies between the two vapor pressures,
+$p_\mathrm{ice}(T_\mathrm{f}) > P_\mathrm{ch} > P_\mathrm{c} > p_\mathrm{ice}(T_\mathrm{c})$.  The vacuum pump takes only the gas that stays a gas at the coils,
+saturated with the vapor of their ice.  Per kilogram of water the two volumes are
+\begin{equation}
+  v = \frac{RT}{M P_\mathrm{ch}}, \qquad
+  V_\mathrm{pump} = \frac{w_\mathrm{g} R T_\mathrm{c}}{M_\mathrm{g}\,[P_\mathrm{c} - p_\mathrm{ice}(T_\mathrm{c})]},
+  \label{eq:freeze-dryer-volumes}
+\end{equation}
+with $w_\mathrm{g}$ the mass of non-condensable gas per mass of water.
+
+\paragraph{The duct.}  The largest flow is that of a sonic throat fed from rest at the chamber pressure, the choked flow of
+Section~\ref{sec:laval-nozzle}: proportional to $P_\mathrm{ch}$ and to the open section, and independent of $P_\mathrm{c}$ once
+$P_\mathrm{c}/P_\mathrm{ch}$ is below the critical ratio.  Divided by the sublimation rate per unit of shelf area it gives the drying area a duct can serve.
+This ideal nozzle is a quick upper value for a short duct~\cite{MarchisioGalanBarresi2018}.  It gives too much for a duct ten diameters
+long, and too little when the vapor already moves at the inlet and its static pressure is used as the stagnation pressure~\cite{BarresiMarchisio2018}.
+A butterfly valve lowers the flow further, by an equivalent length that grows with the pressure.
+
+\paragraph{Non-condensable gas.}  At the coils the gas is stagnant.  Its diffusion away from the ice balances the convection toward it,
+which gives, across a layer of thickness $\delta$,
+\begin{equation}
+  N_\mathrm{w} = \frac{D_\mathrm{w} P_\mathrm{c}}{R T \delta}\,
+  \ln\frac{P_\mathrm{c} - p_\mathrm{ice}(T_\mathrm{c})}{p_\mathrm{g,b}},
+  \label{eq:freeze-dryer-layer}
+\end{equation}
+with $p_\mathrm{g,b}$ the partial pressure of the gas outside the layer.  In the duct the gas takes part of the choked flow; the page
+evaluates the mixture with mole-average heat capacity and molar mass, and the flow of water falls while the total mass flow rises
+slightly, as the flow simulations also find~\cite{MarchisioGalanBarresi2018}.
+
+\paragraph{Validity.}  Perfect gas; the vapor at the temperature of the sublimating ice; the heat-capacity ratio of steam at 300\,K, the lowest
+temperature of the record the page shares with the nozzle chapter.  At a few pascals the gas around thin coils is no longer a
+continuum, so Eq.~(\ref{eq:freeze-dryer-layer}) shows the direction and the order of the effect.  The nitrogen per kilogram of
+water is that of one pilot dryer~\cite{BarresiRasettoMarchisio2018}.  No measured dryer is compared.
+
 % ---------------------------------------------------------------------
 \section{Saturated-liquid molar volume: the Rackett equation}\label{ch:rackett}
 
@@ -26937,6 +26978,40 @@ engine's advisory calls indicative beyond an ionic strength of about one half, f
 several at 4 to 6\,mol/kg; Pitzer--HMW is itself held to the measured coefficients of Hamer and Wu (cases
 \code{tutorials/props/electrolyte/davies01\_band\_edge}, \code{pitzer\_gamma\_hamer\_wu}).  Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.
 
+\subsection{Three kinds of knowledge in one decision: bound, correlation and rule}\label{sec:useful-model}
+
+A calculation serves a decision when its margin is compared with the step between the choices.  The example is the motor of a pump that moves a
+liquid of constant density through a line in steady flow.  The energy balance gives the shaft power
+\begin{equation}\label{eq:um-power}
+P=\frac{\dot m}{\eta}\left(g\,\Delta z+\frac{\Delta p}{\rho}+w_\mathrm{f}\right),
+\end{equation}
+with $\dot m$ the mass flow, $g$ the acceleration of gravity, $\Delta z$ the lift, $\Delta p$ the pressure difference between the two ends, $\rho$
+the density, $w_\mathrm{f}$ the friction work per unit mass and $\eta$ the pump efficiency.  The second law gives $w_\mathrm{f}\ge0$ and
+$\eta\le1$, so that
+\begin{equation}\label{eq:um-bound}
+P\ge P_\mathrm{min}=\dot m\left(g\,\Delta z+\frac{\Delta p}{\rho}\right),
+\end{equation}
+a \emph{bound} free of any fitted number.  A \emph{semi-empirical correlation} supplies $w_\mathrm{f}$: theory gives the form (the loss is
+proportional to $\tfrac{L}{D}\tfrac{v^2}{2}$, the factor depends on $\mathrm{Re}$ and $\varepsilon/D$ only, and it equals $64/\mathrm{Re}$ in
+laminar flow) and measurements give the constants and exponents of the turbulent branch~\cite{Colebrook1939,Haaland1983,Churchill1977}.  The
+efficiency and its uncertainty come from Eqs.~\ref{eq:pump-eta} and~\ref{eq:pump-eta-band}.  A \emph{rule of thumb} replaces both: a loss of
+0.5\,kPa/m for liquids of low viscosity pumped at 1 to 3\,m/s~\cite{TowlerSinnott2008} (p.~265), and a pump efficiency of 45\,\% at 100\,gpm
+and 70\,\% at 500\,gpm (Couper, Penney, Fair and Walas, \emph{Chemical Process Equipment}, 2nd ed., 2005, p.~xv).
+
+The motor is the first rated output at or above $P$, $N=\min\{N_i:N_i\ge P\}$, on the list of Table~1 of Annex~I of Regulation (EU) 2019/1781.
+The \emph{decision margin} of a quantity $x$ is the change $\delta x$, the others held, for which $P(x+\delta x)=N$.  A refinement of $x$ can
+change the choice only when its uncertainty reaches $\delta x$.  For the pressure terms and for the efficiency,
+\begin{equation}\label{eq:um-margin}
+\delta(\Delta p_\mathrm{pump})=\frac{N\eta}{\dot V}-\Delta p_\mathrm{pump},\qquad \eta_\mathrm{limit}=\frac{\dot V\,\Delta p_\mathrm{pump}}{N},
+\end{equation}
+with $\dot V$ the volume flow and $\Delta p_\mathrm{pump}$ the pressure difference the pump supplies.  On the line of
+\code{pipe01\_water\_line} at 2000\,kmol/h the bound is 0.196\,kW, the rule gives 0.639 to 0.994\,kW and the correlations 0.456 to 0.518\,kW, that is one
+motor, 0.55\,kW; friction would have to rise by 62\,\% to change it, and the three friction correlations differ by 1.7\,\%.  At 2150\,kmol/h the
+band of the correlations, 0.523 to 0.592\,kW, contains the size 0.55\,kW and the efficiency decides.  Validity: single-phase liquid of constant density, a pump inside the
+window of Section~\ref{sec:pump-selection}, no project margin on the motor, losses at the two ends of the line left out.  The spread between
+correlations is a measure of their agreement and not of their distance from a real pipe.  The runs are repeated by
+\file{bin/curate/c1031\_useful\_model\_runs.py}.  Chapter: \code{tool=useful-model} of the EduTools Guide.
+
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
 \begin{figure}[ht]
@@ -28658,10 +28733,10 @@ The page takes $T_\mathrm{g}$ (400.3~K) and $T_0$ (308.15~K) from the supply tem
 \paragraph{The pump against the compressor.}  The compressor does $\dot W = \dot m (h_\mathrm{out} - h_\mathrm{in})$ on a vapour; the pump, on the same mass of liquid across the
 same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperations/rotating/Pump.cpp}), a work smaller by about the ratio of the two specific volumes.  The ratio of the
 two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
-\paragraph{Absorption: drawn, no number.}  The catalogue holds lithium bromide in water as a Pitzer pair at 25~$^\circ$C without temperature terms
+\paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds lithium bromide in water as a Pitzer pair at 25~$^\circ$C without temperature terms
 (\file{data/standards/parameters/Pitzer/pairs/Li-Br.dat}) and ammonia in water as a Henry constant fitted to the dilute end between 273 and 373~K
-(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37).  A chiller works far outside both, so the chapter draws the machine and shows no heat ratio of one; a
-published value enters only as a quotation of a verified reference.  The requests for the two models are named to the engine session (lithium bromide and water over the range of a chiller;
+(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37).  A chiller works far outside both, so the chapter draws the machine and computes no heat ratio of one.  The
+ratio it shows, 0.70 for a single-stage machine driven by hot water at 190~$^\circ$F (87.8~$^\circ$C), is a quotation of DOE/EE-1608, Table~2, at the conditions of that document.  The requests for the two models are named to the engine session (lithium bromide and water over the range of a chiller;
 ammonia and water at generator conditions).
 \paragraph{The steam jet.}  The ejector of Section~\ref{sec:laval-nozzle} is a one-dimensional model of a dry perfect gas with assumed efficiencies; its function returns the
 entrainment ratio $\omega$ that reaches the compression ratio of the run.  The heat ratio is the mixed product
@@ -34454,8 +34529,8 @@ turns out to dominate: the heat of absorption warms the column, raises
 $K$, and self-limits the very absorption that releases it.
 \end{whatyoulllearn}
 
-\subsection{A liquid mixture and its vapour: fugacity, activity and the models}\label{sec:mixture-equilibrium}
-The EduTool \emph{A liquid mixture and its vapour} is the first chapter of the Liquid-mixture models family (C674, review finding S2 of
+\subsection{A liquid mixture and its vapor: fugacity, activity and the models}\label{sec:mixture-equilibrium}
+The EduTool \emph{A liquid mixture and its vapor} is the first chapter of the Liquid-mixture models family (C674, review finding S2 of
 2026-12-12).  It starts at the system, not at a model: a liquid mixture of $N$ components in contact with its vapour at fixed $T$ and $P$.
 Symbols: $\mu_i$ the chemical potential, $f_i$ the fugacity, $x_i$, $y_i$ the mole fractions in the liquid and in the vapour,
 $\gamma_i$ the activity coefficient referred to the pure liquid, $\varphi_i^{\mathrm{V}}$, $\varphi_i^{\mathrm{L}}$ the fugacity coefficients of
@@ -36035,23 +36110,46 @@ n_{\text{solute}})$ into one RK4 state and marches it in time.}
 \subsection{When the moments do not close: the discretised
 PBE}\label{ch:crystalliser-fvm}
 
-The method of moments is exact, but only when the closure works.  Let
-the growth law be \emph{size-dependent} ---
-\begin{equation}
-   G(L) \;=\; G_0\,(1 + \alpha L),
-   \qquad \alpha = \text{sizeFactor} \;\;[1/m]
+The method of moments is exact, but only when the closure works.
+Multiply the population balance \eqref{eq:pbe} by $L^j$, integrate over
+all sizes and take the growth term by parts, with $n \to 0$ at infinite
+size.  For any growth law $G(L)$, and with an outflow at the residence
+time $\tau$,
+\begin{equation}\label{eq:moment-general-growth}
+   \frac{d\mu_j}{dt} \;=\; j\int_0^\infty L^{\,j-1}\,G(L)\,n(L)\,dL
+   \;-\; \frac{\mu_j}{\tau}, \qquad j \ge 1 ,
 \end{equation}
---- and the cascade $d\mu_j/dt = j\,G\,\mu_{j-1}$ no longer closes:
-multiplying the population balance \eqref{eq:pbe} by $L^j$ and
-integrating, the $\alpha L$ term pulls in a moment one step \emph{above}
-the row we are integrating,
-\begin{equation}
-   \frac{d\mu_j}{dt} \;=\; j\,G_0\,\bigl(\mu_{j-1} + \alpha\,\mu_j\bigr),
-\end{equation}
-which is closed only by coincidence ($\alpha=0$).  The same trouble
-shows up in agglomeration, breakage, and any law where $G$ depends on
-$L$ explicitly.  We need a representation of the PDF $n(L)$ that is
-\emph{not} a finite list of moments.
+while $\mu_0$ is fed by nucleation alone.  The integral decides the
+matter:
+\begin{itemize}
+\item \textbf{$G$ independent of $L$}: the integral is
+  $j\,G\,\mu_{j-1}$, a \emph{lower} moment.  The first four equations hold
+  only the first four moments: the set is closed.
+\item \textbf{$G$ linear in $L$}, the law of the cases below,
+  \begin{equation}
+     G(L) \;=\; G_0\,(1 + \alpha L),
+     \qquad \alpha = \text{sizeFactor} \;\;[1/m] ,
+  \end{equation}
+  gives $j\,G_0\,(\mu_{j-1} + \alpha\,\mu_j)$: the moment before and the
+  moment itself, none above.  The set is still closed.  At steady state
+  \begin{equation}\label{eq:moment-linear-growth}
+     \mu_j \;=\; \frac{j\,G_0\tau}{1 - j\,\alpha\,G_0\tau}\;\mu_{j-1},
+     \qquad j\,\alpha\,G_0\tau < 1 ,
+  \end{equation}
+  and the moments whose order violates the inequality are infinite,
+  because the distribution then has a power-law tail.
+\item \textbf{$G$ of a higher or a fractional power of $L$}: a term
+  $L^2$ brings $\mu_{j+1}$, so that each equation asks for the next one
+  and the list never ends; a power $L^{b}$ brings $\mu_{j-1+b}$, which is
+  not among the moments followed.
+\item \textbf{Agglomeration and breakage} bring integrals over products
+  of $n$ or over fragments of larger crystals, in general outside the set.
+\end{itemize}
+For the last two the moments need an assumed form of the distribution or a
+representation of $n(L)$ that is \emph{not} a finite list of moments.  The
+same representation returns the shape of $n(L)$ (the share of fines, a
+second peak), which a finite list of moments leaves open even where it is
+closed.
 
 The \emph{finite-volume method} (FVM) discretises $n(L)$ on $N$
 evenly-spaced size bins,
@@ -36087,20 +36185,26 @@ discretisation error is $\mathcal{O}(\Delta L/(G\tau))$, so 64 bins
 already give $\sim 5\,\%$ tail error and 256 bins close the gap to
 $\sim 1\,\%$.  Tutorial \file{crystalliser03\_pbe\_size\_independent}
 runs the FVM with $\alpha = 0$ against the same kinetics as
-\file{crystalliser02\_msmpr} and reproduces every observable
-($L_{43}$, $\mathrm{CV}$, $M_T$, yield) to better than $1\,\%$ --- the
-numerical sanity check before the model is trusted in the regime where
-the analytic answer does not exist.
+\file{crystalliser02\_msmpr}: $L_{43}$ and $\mathrm{CV}$ agree within
+$0.1\,\%$, $M_T$ and the yield within about $1\,\%$, and the nucleation
+rate, which goes with the square of $S-1$, within $5\,\%$ --- the
+numerical sanity check before the model is used for other growth laws.
 
 \paragraph{The payoff.}  Tutorial
 \file{crystalliser04\_size\_dependent\_growth} repeats the same case
 with $\alpha = 500\,\mathrm{m^{-1}}$ ($+50\,\%$ growth enhancement at
 $L = 1\,\mathrm{mm}$).  The big crystals out-grow the small ones: the
 $n(L)$ profile shifts visibly toward larger sizes, $L_{43}$ climbs
-$298.6 \to 329.4\,\mu\mathrm{m}$ ($+10\,\%$), $\mathrm{CV}$ widens
+$298.7 \to 329.4\,\mu\mathrm{m}$ ($+10\,\%$), $\mathrm{CV}$ widens
 $1.00 \to 1.04$, and the magma density rises $306 \to 311\,\mathrm{kg/m^3}$.
-The closed-form MoM cannot deliver any of these numbers; the FVM does,
-on the same scaffold of kinetics + vessel + supersaturation closure.
+The law is linear, so \eqref{eq:moment-linear-growth} gives the same
+quantities in closed form at the supersaturation of the run and checks the
+classes: with $\alpha G_0\tau = 0.035$ it gives $L_{43} = 325.5\,\mu$m and
+$\mathrm{CV} = 1.037$, against $329.4\,\mu$m and $1.036$ from the FVM, a
+difference of first order in $\Delta L$ like that of the
+size-independent case.  What the moments leave out is the profile $n(L)$
+itself.  The EduTools chapter \emph{Crystallization}
+(\code{tool=crystallization}) works both routes side by side.
 
 \paragraph{What does NOT do.}  The current FVM is restricted to
 primary nucleation ($j = 0$ in $B^0 = k_b (S{-}1)^b M_T^j$); a secondary
@@ -42964,7 +43068,7 @@ refuses to fake it and warns when the loading leaves the dilute range.
 
 
 % ---------------------------------------------------------------------
-\section{Fluidised beds: minimum fluidisation, regimes and
+\section{Fluidized beds: minimum fluidisation, regimes and
 bubbles}\label{sec:fluidised-bed}
 
 Blow a gas up through a bed of particles.  Below the minimum fluidisation
@@ -43039,7 +43143,7 @@ and escaping streams, each with its own (different) distribution.  This
 is why a separator needs a PSD, not just a total solids flow: it does
 not divide the feed proportionally, it \emph{re-sorts} it by size.
 
-\subsection{Cyclone: cheap centrifugal classification}
+\subsection{Cyclone: cheap centrifugal classification}\label{sec:cyclone}
 
 A cyclone spins the gas; inertia throws particles to the wall, where
 they fall out, while the cleaned gas leaves up the core.  The
@@ -43125,20 +43229,35 @@ pneumatic conveyor and the spray dryer, and announces the mixture the same
 way in each.  A solid whose record declares no $\rho_p$ is \emph{refused by
 name} (component, unit, the key to declare and where) --- no density is
 assumed, since a density is a material datum that needs a source.
-The collection efficiency follows by integrating $\eta(d)$ over the
-feed PSD.  The pressure drop is a few velocity heads, $\Delta P = N_H
+
+\emph{Where the law comes from.}  A particle that turns with the gas drifts outward at the velocity where Stokes' drag balances the
+centrifugal force, $u_r=d^2(\rho_p-\rho_g)v_i^2/(18\mu r)$, and the gas gives it the time $t=2\pi rN_e/v_i$.  The particle of the cut size
+crosses half of the layer of width $b$ in that time, $b/2=u_r t$; the radius cancels, and the law above follows.  The number of turns
+$N_e$ (\code{numberOfTurns}, default 5) is declared, not computed.
+
+The collection efficiency is the sum over the size classes, $\eta=\sum_k m_k\,\eta(d_k)$, and the dust that escapes has the
+distribution $m_k'=m_k(1-\eta(d_k))/(1-\eta)$.  The pressure drop is a few velocity heads, $\Delta P = N_H
 \rho_g v_i^2/2$ (Shepherd--Lapple), with $N_H = 16\,a\,b/D_e^2$ from the
 declared inlet (\code{inletHeight} $a$, \code{inletWidth} $b$,
 \code{exitDiameter} $D_e$; $v_i = Q/(ab)$).  A case that declares no inlet
 runs the Lapple standard design ($a = D_c/2$, $b = D_c/4$, $D_e = D_c/2$:
-inlet area $D_c^2/8$, $N_H = 8$) and the run \emph{announces} it.
+inlet area $D_c^2/8$, $N_H = 8$) and the run \emph{announces} it.  The pressure drop is a KPI: the stream of clean gas keeps the inlet
+pressure.  The power given to the gas is $Q\,\Delta P$.
+
+\emph{Diameter and number.}  For one design, one gas and one solid these laws give $\Delta P\propto Q^2/D_c^4$ and
+$d_{50}\propto(D_c^3/Q)^{1/2}$.  The flow shared by $n$ cyclones of $D_c/\sqrt{n}$ keeps the inlet velocity and the pressure drop, and the
+cut size falls by $n^{-1/4}$.  Run on copies of \file{cyclone01\_dust\_removal} (\file{bin/curate/c1033\_cyclone\_runs.py}): one body of
+0.5~m cuts at 2.71~\textmu{}m with 4.90~kPa, and sixteen of 0.2~m cut at 2.74~\textmu{}m with 0.748~kPa.  The EduTool \code{cyclones} draws
+the three lines and moves the diameter live.
 
 The cut is a \emph{selectable sub-model} (the same explicit-factory pattern
 as the EoS and activity models --- ``all models are wrong, some useful''),
 chosen with \code{model <name>;}.  There are \textbf{FIVE}, spanning the three
 classical approaches to the centrifugal/drag balance, and on one real cyclone
 they can disagree by $\sim$3$\times$ in $d_{50}$ (\file{cyclone05\_dirgo\_leith\_validation})
---- which is why you validate against data:
+--- which is why a cyclone is validated against data.  On the standard design with its seven lengths declared, so that every model reads
+one geometry, the gas and the dust of \file{cyclone01\_dust\_removal} give 1.11 (Leith--Licht), 1.47 (Iozia--Leith), 2.71 (Lapple and
+Muschelknautz) and 2.86~\textmu{}m (Barth):
 
 \begin{itemize}
   \item \textbf{Lapple} (1951) --- \emph{timed flight}: the residence-time
@@ -43198,12 +43317,12 @@ the printed 1989 prefactor on $V_{t,\max}$ is $6.1$, which yields a
 supersonic $V_{t,\max}\!\sim\!400$\,m/s and a ten-fold-too-fine cut ---
 contradicting the paper's own Figure~4, where $V_{t,\max}\le\!40$\,m/s.
 The factor of exactly ten is a misplaced decimal; Choupo uses the
-Figure-4-consistent $0.61$.)  Validate it against the measured
-fractional-efficiency curves of Dirgo \& Leith
-(1985)\cite{DirgoLeith1985} in
-\file{cyclone05\_dirgo\_leith\_validation} --- where the five sub-models
-spread over $\sim$3$\times$ in $d_{50}$ on one real cyclone, the reason
-data, not a single correlation, has the last word.
+Figure-4-consistent $0.61$.)  \file{cyclone05\_dirgo\_leith\_validation} takes the size, the flow and the oil mist of the cyclone
+measured by Dirgo \& Leith (1985)\cite{DirgoLeith1985}.  It holds the engine's own result and no measured point: its golden rows are
+self-recorded, and the comparison with the measured fractional-efficiency curves is still to be made.  The case declares no lengths, so
+its printed velocity (11.9~m/s) and pressure drop (649~Pa) are those of the Lapple inlet; with the seven lengths of the tested design
+declared the same run gives 14.9~m/s, 6.4 velocity heads and 811~Pa, and the same $d_{50}$ of 2.24~\textmu{}m, since the
+\code{IoziaLeith} cut already reads those lengths.
 
 \subsection{Bag filter: the cake is the filter}
 
@@ -43224,6 +43343,8 @@ areal dust load, $K_1$ the clean-cloth and $K_2$ the cake resistance.
 Same dust as the cyclone, the bag filter captures \textbf{99.93\,\%}
 (vs $\sim$82\,\%) at $\Delta P\approx 2.7$\,kPa --- which is why the
 classic train is cyclone (cheap pre-cleaner) then bag filter (polish).
+Fed with the dust that escapes from the cyclone, the filter receives 5.6 times less dust and emits 7.0~mg/s against 9.2~mg/s alone:
+the cyclone unloads the filter and takes only a quarter off the emission, since the fine particles that pass the filter had also passed the cyclone.
 
 \subsection{Ideal splitter: when you just want a number}
 
@@ -44047,6 +44168,20 @@ four figures on the cells it ran, so the spread is the model with our Fig.~13
 fit, not an engine artefact).  The circuit's product size distribution exists in
 H\&F only as a figure (Fig.~16) and is not compared.
 
+\paragraph{Closed circuit against one pass.}  What the classifier is worth is
+read by taking it out of a copy of the case (no classifier, no mixer, no
+recycle: the fresh feed goes once through the same two mixers, with the same
+rate and the same breakage function).  At the circuit's own $637$\,kW the single
+pass gives $d_{80} = 195\,\mu$m.  Its power is then raised by bisection until
+$d_{80}$ equals the $75.8\,\mu$m of the circuit's product: $1371$\,kW, $2.15$
+times as much.  The two products share $d_{80}$ and differ elsewhere: the
+fraction finer than $36.9\,\mu$m is $64.8\,\%$ against $46.8\,\%$, and
+$14.7\,\%$ of the single pass is above $104.3\,\mu$m, where the circuit's
+product has none.  This is a result of the model at one classifier and one
+feed, with no measurement beside it.  The runs are repeated by
+\file{bin/curate/c1033\_milling\_runs.py}, which records them for the EduTool
+\code{particle-size-milling}.
+
 \subsubsection{What is deferred or refused}\label{sec:classification-deferred}
 
 \begin{itemize}
@@ -44451,6 +44586,28 @@ held by the identity above (deviation $0$) and the material balance
 ($0.980$\,m$^2$ per t/d) and $A_{CC} = 1102.3$\,m$^2$, are SELF-RECORDED in its
 golden: they pin that the answer has not moved, not that it is right.
 
+\paragraph{The two areas against the target.}\label{sec:thickener-twoAreas}  How far
+the two methods part depends on $C_u$.  The case run at other targets (same test,
+same compression point; \file{bin/curate/c1033\_separation\_runs.py}, recorded for the
+EduTool \code{solid-liquid-separation}) gives
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$C_u$, kg/m$^3$ & $A_{TF}$, m$^2$ & $A_{CC}$, m$^2$ & $A_{CC}/A_{TF}$ & layer that sets $A_{CC}$, kg/m$^3$ \\ \midrule
+620 & 733 & 733 & 1.00 & 357 (the compression point) \\
+700 & 847 & 1102 & 1.30 & 533 \\
+800 & 957 & 2069 & 2.16 & 747 \\
+900 & 1043 & 5320 & 5.10 & 747 \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $620$\,kg/m$^3$ the compression layer governs both, which is the identity of
+Wills~\cite{Wills2006}.  Above it eq.~(\ref{eq:sl-cc}) takes its maximum on layers that are
+already in compression in the test, where Kynch's postulate~\cite{Kynch1952} no longer describes the
+motion; Talmage and Fitch~\cite{TalmageFitch1955} stop at the compression point and leave the rest to the
+depth of the compression zone, which the unit does not compute.  Neither area is
+held to a measured thickener.
+
 \subsubsection{The \texttt{sedimentingCentrifuge}: Sigma theory}\label{sec:sedimentingCentrifuge}
 
 A centrifuge sediments the particles that are denser than the liquid
@@ -44602,6 +44759,15 @@ equals eq.~(\ref{eq:sl-sigma-disc}) evaluated by hand in the case header with th
 same inputs ($n = 100$, $r_2 = 0.10$\,m, $r_1 = 0.04$\,m, $\theta = 40^\circ$,
 6000\,rev/min: $\Sigma = 9405.03$\,m$^2$).  The identity checks the arithmetic of
 the equation as implemented, not the equation against a machine.
+
+\paragraph{One slurry in two bowls.}\label{sec:centrifuge-oneSlurry}  The slurry of
+\file{centrifuge02} was also run in the bowl of \file{centrifuge01}, each at three
+flows (\file{bin/curate/c1033\_separation\_runs.py}).  By eq.~(\ref{eq:sl-cut})
+$d_{50}\propto(Q/\Sigma)^{1/2}$: at $1$\,m$^3$/h the disc stack cuts at $0.119\,\mu$m and the tubular
+bowl at $0.697\,\mu$m, the ratio $(9405/273.2)^{1/2} = 5.87$.  A gravity tank follows the
+same relation with its own area in the place of $\Sigma$; at the case's $10$\,m$^3$/h one of
+$100$\,m$^2$ would cut at $3.64\,\mu$m.  These are results of the ideal $\Sigma$ (Ambler's measured disc
+efficiency~\cite{Ambler1959} is not applied) and nothing measured stands beside them.
 
 \subsubsection{What is deferred or refused}\label{sec:solidliquid-deferred}
 
@@ -53270,6 +53436,22 @@ and activity-coefficient models. Chapters 6 (vapour pressure), 8
 \emph{Ind. Eng. Chem.}, 35, 398 (1943). The heat-of-vaporisation
 correlation.
 
+\bibitem{MurphyKoop2005} Murphy, D. M., \& Koop, T., ``Review of the vapour
+pressures of ice and supercooled water for atmospheric applications'',
+\emph{Q.\ J.\ R.\ Meteorol.\ Soc.}, 131, 1539--1565 (2005). Eq.~(7), p.~1542,
+for ice and eq.~(10), p.~1543, for supercooled water, 123--332\,K.
+
+\bibitem{MarchisioGalanBarresi2018} Marchisio, D. L., Galan, M., \& Barresi, A. A., ``Use of computational fluid dynamics for improving
+freeze-dryers design and process understanding. Part 2: Condenser duct and valve modelling'', \emph{Eur.\ J.\ Pharm.\ Biopharm.}, 129, 45--57
+(2018). Eq.~(1) and sections 3.4, 4.1 and 4.2.
+
+\bibitem{BarresiMarchisio2018} Barresi, A. A., \& Marchisio, D. L., ``Computational Fluid Dynamics data for improving freeze-dryers
+design'', \emph{Data in Brief}, 19, 1181--1213 (2018). Sections 2.2.2 and 3.6.
+
+\bibitem{BarresiRasettoMarchisio2018} Barresi, A. A., Rasetto, V., \& Marchisio, D. L., ``Use of computational fluid dynamics for improving
+freeze-dryers design and process understanding. Part 1: Modelling the lyophilisation chamber'', \emph{Eur.\ J.\ Pharm.\ Biopharm.}, 129,
+30--44 (2018). Section 4.1.3 and Fig.~7.
+
 \bibitem{ChhabraRichardson2008} Chhabra, R. P., \& Richardson, J. F. (2008).
 \emph{Non-Newtonian Flow and Applied Rheology: Engineering Applications}, 2nd ed.,
 Butterworth-Heinemann (printed page numbers; Ch.~1--3 and 8).
@@ -53500,11 +53682,6 @@ Constant of Water and Debye--H\"uckel Limiting Law Slopes'', \emph{J.\ Phys.\
 Chem.\ Ref.\ Data}, 19(2), 371--411 (1990). Eqs.~(1a) and (3), Tables~1, 2
 and~5: the permittivity and the Debye--H\"uckel slopes $A_\phi$, $A_H$, $A_J$
 of water between 238 and 573\,K at 0.1\,MPa or the saturation pressure.
-
-\bibitem{MurphyKoop2005} Murphy, D. M., \& Koop, T., ``Review of the vapour
-pressures of ice and supercooled water for atmospheric applications'',
-\emph{Q.\ J.\ R.\ Meteorol.\ Soc.}, 131, 1539--1565 (2005). Eq.~(7), p.~1542,
-for ice and eq.~(10), p.~1543, for supercooled water, 123--332\,K.
 
 \bibitem{HallSternerBodnar1988} Hall, D. L., Sterner, S. M., \& Bodnar, R. J.,
 ``Freezing point depression of NaCl--KCl--H$_2$O solutions'', \emph{Econ.\
@@ -54066,6 +54243,29 @@ operator can change in real time) and \emph{design constraints}
 that live on a higher control layer.  Same conceptual split as
 Choupo's unit-op vs DesignSpec layering.
 
+\bibitem{Colebrook1939} Colebrook, C. F., ``Turbulent Flow in Pipes,
+with Particular Reference to the Transition Region between the Smooth and
+Rough Pipe Laws,'' \emph{J. Inst. Civ. Eng.}\ \textbf{11}(4),
+133--156, 1939.  The implicit friction-factor equation interpolating
+Nikuradse's smooth- and rough-pipe data; Choupo's \code{Colebrook}
+model.
+
+\bibitem{Haaland1983} Haaland, S. E., ``Simple and Explicit Formulas for
+the Friction Factor in Turbulent Pipe Flow,'' \emph{J. Fluids Eng.}\
+\textbf{105}(1), 89--90, 1983.  The explicit approximation to
+Colebrook used by Choupo's \code{Haaland} model.
+
+\bibitem{Churchill1977} Churchill, S. W., ``Friction-Factor Equation
+Spans All Fluid-Flow Regimes,'' \emph{Chem. Eng.}\ \textbf{84}(24),
+91--92, 1977.  The single explicit expression defined for every
+$\mathrm{Re}$, an interpolation through the transition band; Choupo's
+default \code{Churchill} model.
+
+\bibitem{TowlerSinnott2008} Towler, G., \& Sinnott, R. (2008). \emph{Chemical Engineering Design:
+Principles, Practice and Economics of Plant and Process Design}, 1st ed., Butterworth-Heinemann
+(\S5 typical pipe velocities; \S10.9 gas--liquid separators, eqs.\ 10.10--10.11, Fig.\ 10.51,
+examples 10.5--10.6).
+
 \bibitem{Michelsen} Michelsen, M. L., ``The Isothermal Flash Problem.
 Part I --- Stability'' and ``Part II --- Phase-Split Calculation'',
 \emph{Fluid Phase Equilibria}, 9, 1--19, 21--40 (1982). The
@@ -54514,18 +54714,6 @@ les tuyaux}, Mallet-Bachelier, Paris, 1857.  The velocity-head form of
 the pipe-friction law and the experiments behind the friction factor;
 the modern name credits both.
 
-\bibitem{Colebrook1939} Colebrook, C. F., ``Turbulent Flow in Pipes,
-with Particular Reference to the Transition Region between the Smooth and
-Rough Pipe Laws,'' \emph{J. Inst. Civ. Eng.}\ \textbf{11}(4),
-133--156, 1939.  The implicit friction-factor equation interpolating
-Nikuradse's smooth- and rough-pipe data; Choupo's \code{Colebrook}
-model.
-
-\bibitem{Haaland1983} Haaland, S. E., ``Simple and Explicit Formulas for
-the Friction Factor in Turbulent Pipe Flow,'' \emph{J. Fluids Eng.}\
-\textbf{105}(1), 89--90, 1983.  The explicit approximation to
-Colebrook used by Choupo's \code{Haaland} model.
-
 \bibitem{Reynolds1883} Reynolds, O., ``An Experimental Investigation of
 the Circumstances Which Determine Whether the Motion of Water Shall Be
 Direct or Sinuous, and of the Law of Resistance in Parallel Channels,''
@@ -54546,12 +54734,6 @@ D. and Hof, B., ``The Onset of Turbulence in Pipe Flow,'' \emph{Science}
 \textbf{333}, 192--196, 2011.  The abstract was read; the value
 $\mathrm{Re}_c \approx 2040$ is cited as Mukund and Hof report
 it.
-
-\bibitem{Churchill1977} Churchill, S. W., ``Friction-Factor Equation
-Spans All Fluid-Flow Regimes,'' \emph{Chem. Eng.}\ \textbf{84}(24),
-91--92, 1977.  The single explicit expression defined for every
-$\mathrm{Re}$, an interpolation through the transition band; Choupo's
-default \code{Churchill} model.
 
 \bibitem{Butterworth1975} Butterworth, D., ``A Comparison of Some
 Void-Fraction Relationships for Co-Current Gas--Liquid Flow,''
@@ -54580,11 +54762,6 @@ Transfer}, Butterworth--Heinemann (edition and equation numbers not verified
 against a primary page by the author of the section).  The compressible-flow
 chapter treats isothermal flow of an ideal gas in a pipe, whose result is
 Eq.~(\ref{eq:gasline-exact}); Choupo's gas line.
-
-\bibitem{TowlerSinnott2008} Towler, G., \& Sinnott, R. (2008). \emph{Chemical Engineering Design:
-Principles, Practice and Economics of Plant and Process Design}, 1st ed., Butterworth-Heinemann
-(\S5 typical pipe velocities; \S10.9 gas--liquid separators, eqs.\ 10.10--10.11, Fig.\ 10.51,
-examples 10.5--10.6).
 
 \bibitem{KuniiLevenspiel1991} Kunii, D., \& Levenspiel, O., \emph{Fluidization
 Engineering}, 2nd ed., Butterworth-Heinemann, 1991, ISBN 978-0-409-90233-4.
@@ -54621,9 +54798,9 @@ paper's own Figure~4, and says so at the equation.
 
 \bibitem{DirgoLeith1985} Dirgo, J. \& Leith, D., \emph{Aerosol Sci.
 Technol.}\ \textbf{4}, 401, 1985.  The measured fractional-efficiency
-curves of a Stairmand high-efficiency cyclone that
-\file{cyclone05\_dirgo\_leith\_validation} runs against --- the only
-MEASURED cyclone data in the tree.
+curves of a Stairmand high-efficiency cyclone whose size, flow and
+aerosol \file{cyclone05\_dirgo\_leith\_validation} takes; the measured
+points themselves are not in the case.
 
 \bibitem{Heckel1961a} Heckel, R. W., ``Density-pressure relationships in
 powder compaction'', \emph{Trans.\ Metall.\ Soc.\ AIME}, 221, 671--675

@@ -30,6 +30,7 @@
   held in the page.
 \*---------------------------------------------------------------------------*/
 
+import { niceTicks } from "./axisTicks.js";
 import { Box, Button, SimpleGrid, Stack, Table, Text, Title } from "@mantine/core";
 
 import { caseTabSearch, openAppTab } from "../openInTab.js";
@@ -65,7 +66,8 @@ export function ArrangementCards(): JSX.Element {
               <ArrangementDrawing id={id} label={c.label.toLowerCase()} />
               <Text size="xs" mt={4}>{c.meets}</Text>
               <Stack gap={2} mt={6} data-engine-case={c.witness}>
-                <Button size="compact-xs" variant="light" w="fit-content"
+                <Button size="compact-xs" variant="light" w="fit-content" h="auto" maw="100%"
+                  styles={{ label: { whiteSpace: "normal", textAlign: "left", overflowWrap: "anywhere" } }}
                   onClick={() => openAppTab(caseTabSearch(c.witness))}>
                   Open the case {c.witness.split("/").pop()}
                 </Button>
@@ -108,7 +110,7 @@ function Panel({ spec, series }: {
   const [lo, hi] = niceRange(Math.min(...all), Math.max(...all));
   const x = (v: number): number => ML + v * (PW - ML - MR);
   const y = (v: number): number => MT + (1 - (v - lo) / (hi - lo)) * (PH - MT - MB);
-  const yTicks = [0, 1, 2, 3].map((k) => lo + ((hi - lo) * k) / 3);
+  const yTicks = niceTicks(lo, hi, 5);
   return (
     <Box data-panel={spec.key}>
       <Text size="xs" fw={600}>{spec.title} <Text span size="xs" c="dimmed">[{spec.unit}]</Text></Text>

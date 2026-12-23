@@ -61,6 +61,7 @@ import {
   readFitHistory, readParity, stdErrorOf, weightedSum, widening,
   type DataRow, type FitHistory, type ParityRow,
 } from "./leastSquaresRun.js";
+import { heldOutRows } from "./dataSourcesCase.js";
 import { OriginMark } from "./origin.js";
 
 const GRID = "var(--mantine-color-default-border)";
@@ -70,6 +71,8 @@ const BORDER = "var(--mantine-color-default-border)";
 const VW = 460, VH = 300, PAD = 46;
 
 const fmt = (v: number, d = 4): string => (Number.isFinite(v) ? v.toFixed(d) : "—");
+/** A condition estimate: a plain number while it is small, a power of ten beyond. */
+const condText = (v: number): string => (Math.abs(v) < 1e4 ? v.toPrecision(3) : v.toExponential(2));
 const sci = (v: number, d = 3): string => (Number.isFinite(v) ? v.toExponential(d) : "—");
 
 // ---- Knobs ------------------------------------------------------------------
@@ -243,6 +246,7 @@ export function LeastSquaresTool(): JSX.Element {
     return {
       dataset: dsPath ? readDataset(raw[dsPath]!) : null,
       fdStep: declaredOption(raw[LS_PROPS_FILE] ?? "", "fdStep"),
+      held: heldOutRows(raw[LS_PROPS_FILE] ?? ""),
     };
   }, []);
   const dataset: readonly DataRow[] | null = caseFiles.dataset;
@@ -551,8 +555,8 @@ export function LeastSquaresTool(): JSX.Element {
             <Badge variant="filled" color={(diag["identifiable"] ?? 0) > 0.5 ? "teal" : "orange"}>
               {(diag["identifiable"] ?? 0) > 0.5 ? "parameters separately determined" : "parameters not separately determined"}
             </Badge>
-            <Badge variant="outline">{fmt(nData, 0)} points, {fmt(nParams, 0)} parameters, ν = {fmt(dof, 0)}</Badge>
-            <Badge variant="outline">condition estimate {sci(diag["cond_JtJ"] ?? NaN, 2)}</Badge>
+            <Badge variant="outline">{fmt(nData, 0)} points, {fmt(nParams, 0)} parameters, {fmt(dof, 0)} degrees of freedom</Badge>
+            <Badge variant="outline">condition estimate {condText(diag["cond_JtJ"] ?? NaN)}</Badge>
             <Badge variant="outline">max |correlation| {fmt(diag["max_abs_corr"] ?? NaN, 6)}</Badge>
           </Group>
           <Text size="sm" component="div">
@@ -560,8 +564,8 @@ export function LeastSquaresTool(): JSX.Element {
             {Number.isFinite(spread) && (
               <>
                 The temperatures of the dataset spread over {fmt(100 * spread, 1)} % of their mean, which is the relative
-                variation of 1/T that separates the columns of the Jacobian for a and b if both were fitted{" "}
-                <OriginMark of="page" arithmetic="(Tmax − Tmin) / Tmean over the dataset's rows" />.
+                variation of 1/T that separates the columns of the Jacobian for a and b if both were fitted.{" "}
+                <OriginMark of="page" arithmetic="(Tmax − Tmin) / Tmean over the dataset's rows" />
               </>
             )}
           </Text>
@@ -573,7 +577,7 @@ export function LeastSquaresTool(): JSX.Element {
   // ---- Example 8: the held-out deviation and the band -----------------------------
   const aadPct = diag?.["aad_heldout_pct"] ?? NaN;
   const aadK = diag?.["aad_heldout_K"] ?? NaN;
-  const meanT = meanHeldOutT(aadPct, aadK);
+  const meanT = dataset && caseFiles.held ? meanHeldOutT(dataset, caseFiles.held) : NaN;
   const exampleBand = (
     <Example n={8} title="Held-out deviation against the band">
       <Box style={{ display: "grid", gap: 16, gridTemplateColumns: rail }}>
@@ -589,9 +593,9 @@ export function LeastSquaresTool(): JSX.Element {
         <Stack gap={8}>
           {!Number.isFinite(aadPct) ? <Text size="sm" c="dimmed">{PENDING}</Text> : (
             <>
-              <OriginMark of={["engine", "page"]}
-                note="the deviation, the band and the verdict are the engine's; the kelvin values are formed from them"
-                arithmetic="mean T = 100 × AAD_K / AAD; band in K = band / 100 × mean T" />
+              <OriginMark of={["engine", "reference", "page"]}
+                note="the deviation, the band and the verdict are the engine's; the held-out temperatures are the dataset's"
+                arithmetic="mean T over the held-out rows of the dataset; band in K = band / 100 × mean T" />
               <Group gap="xs" wrap="wrap">
                 <Badge variant="outline">{diag?.["n_heldout"] ?? "—"} held-out points</Badge>
                 <Badge variant="outline">AAD {fmt(aadPct, 4)} % ({fmt(aadK, 4)} K)</Badge>

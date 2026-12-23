@@ -488,7 +488,7 @@ export const SEPARATIONS: readonly Separation[] = [
   { id: "h2Psa", label: "Hydrogen purification (PSA)", phase: "gas",
     asks: "Take a 60-70 vol% hydrogen stream to a hydrogen of 99.9 vol% or more.",
     notes: [
-      { value: "A typical bed has three layers of alumina, activated carbon and zeolites.  The impurities are water vapour, ammonia, carbon oxides, nitrogen, oxygen, methane and heavier hydrocarbons; the handbook does not say which layer takes which, and does not name the zeolite type.  Choupo's case psa01_h2_psa uses zeolite 5A, a choice of the case, not a statement of the handbook.",
+      { value: "A typical bed has three layers of alumina, activated carbon and zeolites.  The impurities are water vapor, ammonia, carbon oxides, nitrogen, oxygen, methane and heavier hydrocarbons; the handbook does not say which layer takes which, and does not name the zeolite type.  Choupo's case psa01_h2_psa uses zeolite 5A, a choice of the case, not a statement of the handbook.",
         cite: perry("16-42", 1487, "the paragraph on hydrogen purification") },
     ] },
   { id: "airSeparation", label: "Nitrogen and oxygen from air", phase: "gas",
@@ -498,13 +498,13 @@ export const SEPARATIONS: readonly Separation[] = [
         cite: perry("16-43", 1488, "the paragraph on ambient air separation") },
     ] },
   { id: "vocRecovery", label: "Solvent and VOC recovery from air", phase: "gas",
-    asks: "Remove organic vapours from an air stream, and recover them when it pays.",
+    asks: "Remove organic vapors from an air stream, and recover them when it pays.",
     notes: [
       { value: "Reticulated styrene-type polymeric resins are in growing use for VOC removal from air; they are not among the eight.",
         cite: perry("16-49", 1494, "the end of the paragraph on steam regeneration") },
     ] },
   { id: "waterTreatment", label: "Water and wastewater treatment", phase: "liquid",
-    asks: "Remove dissolved organics, taste, odour or fluoride from water.",
+    asks: "Remove dissolved organics, taste, odor or fluoride from water.",
     notes: [
       { value: "In wastewater treatment powdered activated carbon is dosed to enhance biological treatment and is not regenerated: it stays with the sludge.",
         cite: perry("16-38", 1483, "the paragraph on nonregenerative systems") },
@@ -530,7 +530,7 @@ export interface Cell {
 export const MATRIX: readonly Cell[] = [
   // -- drying
   { sep: "drying", ads: "silicaGel", role: "dominant",
-    why: "Cheaper than a zeolite and higher in capacity above about 10 mm Hg of water vapour, but it cannot dry the fluid as low; a silica gel layer at the feed end over a zeolite layer at the product end is common.",
+    why: "Cheaper than a zeolite and higher in capacity above about 10 mm Hg of water vapor, but it cannot dry the fluid as low; a silica gel layer at the feed end over a zeolite layer at the product end is common.",
     cite: wk(615, "text on silica gel, section 17.1") },
   { sep: "drying", ads: "activatedAlumina", role: "dominant",
     why: "Competes with silica gel with a capacity a bit lower above about 1 mm Hg, but it is physically more robust and is not damaged by liquid water, which silica gel can be.",

@@ -50,6 +50,7 @@ import {
   rga2, SP_T_K, SP_X, STEP_F_KMOL_S, STEP_TJ_K, stateFromKpis, VALVE_SITES, verdict,
   type Gain2, type LoopState,
 } from "./loopPlacementMath.js";
+import { PairingsFigure, ReturnPathFigure } from "./LoopPlacementFigures.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
 const fmt = (v: number, d = 3): string =>
@@ -125,7 +126,7 @@ function DofCounter(): JSX.Element {
         <Text size="sm">
           Independent valves: <b>{c.valves}</b>. Variables to hold: <b>{c.held}</b>.{" "}
           {c.spare === 0 && "The count is square: every valve has a variable."}
-          {c.spare > 0 && `${c.spare} valve(s) spare: available for an optimisation or a further variable.`}
+          {c.spare > 0 && `${c.spare} valve(s) spare: available for an optimization or a further variable.`}
           {c.spare < 0 && `${-c.spare} variable(s) in excess: at least one cannot be held independently.`}
         </Text>
       </Alert>
@@ -349,7 +350,7 @@ export function LoopPlacementTool(): JSX.Element {
   // ---- the model declaration, after the figure it qualifies -----------------------------
   const modelNote = (
     <Alert color="yellow" variant="light" title="Model of the chapter" data-toy-banner="">
-      The reactor is the shipped two-loop case ctrl22 (a first-order isomerisation in a jacketed vessel with a level),
+      The reactor is the shipped two-loop case ctrl22 (a first-order isomerization in a jacketed vessel with a level),
       re-wired by the chapter. The gains, the array and every closed-loop outcome are runs of choupoCtrl in the browser;
       the valve count and the 2x2 arithmetic are the chapter&apos;s. The reaction is not fitted to data and the tuning
       recipe is an assumption of the chapter.
@@ -367,8 +368,10 @@ export function LoopPlacementTool(): JSX.Element {
       pieces: [bench(<DofCounter />), bench(modelNote), { kind: "step", n: 1 }, bench(example1)] },
     { id: "level", title: titleOf(2), pieces: [{ kind: "step", n: 2 }, bench(example2)] },
     { id: "gain-matrix", title: titleOf(3), pieces: [{ kind: "step", n: 3 }, bench(example3)] },
-    { id: "rga", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(example4)] },
-    { id: "pairings", title: titleOf(5), pieces: [{ kind: "step", n: 5 }, bench(example5)] },
+    { id: "rga", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(example4),
+      ...(K ? [bench(<ReturnPathFigure K={K} mark={<OriginMark of={["engine", "page"]} run={gainRun}
+        arithmetic="direct = own gain x step; back = the other valve's gain x the move that holds the composition; their sum" />} />)] : [])] },
+    { id: "pairings", title: titleOf(5), pieces: [{ kind: "step", n: 5 }, bench(<PairingsFigure K={K} />), bench(example5)] },
     { id: "allocation", title: titleOf(6), pieces: [{ kind: "step", n: 6 }, bench(example6)] },
   ];
 

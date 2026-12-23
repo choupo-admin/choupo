@@ -144,6 +144,11 @@ ENTRIES = [
        [PY, "bin/curate/model_appetite.py", "--check"], "pre",
        note="C666: what each model family asks of the data and what the catalogue holds, "
             "counted from data/standards/ (pair counts equal releaseInventory.json)"),
+    _e("thermoModelGraph", ["generated/thermoModelGraph.json"],
+       [PY, "bin/curate/gen_thermo_model_graph.py"],
+       [PY, "bin/curate/gen_thermo_model_graph.py", "--check"], "pre",
+       note="the map standards -> parameter families -> thermodynamic models, read from "
+            "data/standards/ and the registries in src/"),
     _e("modelCost", ["gui/src/ui/methods/modelCost.json"],
        [PY, "bin/curate/c666_model_cost.py"],
        [PY, "bin/curate/c666_model_cost.py", "--check"], "build",
@@ -193,6 +198,33 @@ ENTRIES = [
        note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
             "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
             "goldens are what a run printed"),
+    _e("usefulModelTable", ["gui/src/case/usefulModelTable.json"],
+       [PY, "bin/curate/c1031_useful_model_runs.py"],
+       [PY, "bin/curate/c1031_useful_model_runs.py", "--check"], "build",
+       note="C1031: native runs of pipe01_water_line at four flows with three friction correlations (the shipped flow held to its "
+            "golden rows), of the pump of pump03_generic_selection at each of those duties, and of the friction bench of "
+            "moody02_correlation_sweeps at the pipe's roughness, read by the chapter useful-model; needs the built engine "
+            "(CHOUPO_BIN or CHOUPO_SOLVE)"),
+    _e("particleSizeMillingTable", ["gui/src/case/particleSizeMillingTable.json"],
+       [PY, "bin/curate/c1033_milling_runs.py"],
+       [PY, "bin/curate/c1033_milling_runs.py", "--check"], "build",
+       note="C1033: native runs of psd01, mill01 to mill03, screen01, screen02 and circuit01 (each KPI held to its golden row), "
+            "of mill01 at a residence time of 0.001 min, of mill02 at five specific energies and of circuit01 without its "
+            "classifier, read by the chapter particle-size-milling; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
+    _e("solidLiquidSeparationTable", ["gui/src/case/solidLiquidSeparationTable.json"],
+       [PY, "bin/curate/c1033_separation_runs.py"],
+       [PY, "bin/curate/c1033_separation_runs.py", "--check"], "build",
+       note="C1033: native runs of thickener01, centrifuge01, centrifuge02 and hydrocyclone01 (each KPI held to its golden row), of "
+            "thickener01 at seven underflow concentrations, of centrifuge01 at half and twice its speed, and of the slurry of "
+            "centrifuge02 at three flows in its disc stack and in the bowl of centrifuge01, read by the chapter "
+            "solid-liquid-separation; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
+    _e("cycloneTable", ["gui/src/case/cycloneTable.json"],
+       [PY, "bin/curate/c1033_cyclone_runs.py"],
+       [PY, "bin/curate/c1033_cyclone_runs.py", "--check"], "build",
+       note="C1033: native runs of cyclone01 to cyclone06 and bagFilter01 (each KPI held to its golden row), of cyclone01 by five "
+            "models with the standard design declared, at eight body diameters, shared among four and sixteen cyclones and on a finer "
+            "dust, of cyclone04 at six dust loadings, of cyclone05 with its own geometry declared and of the filter on the dust that "
+            "the cyclone lets through, read by the chapter cyclones; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("waterTarget", ["gui/src/case/waterTarget.json"],
        [PY, "bin/curate/c1012_water_target.py"],
        [PY, "bin/curate/c1012_water_target.py", "--check"], "build",
@@ -351,11 +383,26 @@ ENTRIES = [
        [PY, "bin/curate/c1011_fluid_runs.py", "--check"], "build",
        note="C1011 L2/L3: recorded native runs of the working-fluid cycle cases (refrigerantNN_*) and heatPump01; "
             "needs the built engine"),
+    _e("crystallizationTable", ["gui/src/ui/methods/crystallizationTable.json"],
+       [PY, "bin/curate/c1033_crystallization_rows.py"],
+       [PY, "bin/curate/c1033_crystallization_rows.py", "--check"], "build",
+       note="C1033 part 1: golden rows and recorded native runs of crystalliser01 to 08 and batch05 (solubility curves, vessel volumes, "
+            "size classes, moments in time) read by the chapter crystallization; needs the built engine"),
+    _e("figureRowsRecorded", ["gui/src/ui/methods/figureRowsRecorded.json"],
+       [PY, "bin/curate/c1030_figure_rows.py"],
+       [PY, "bin/curate/c1030_figure_rows.py", "--check"], "build",
+       note="C1030: recorded native runs behind the figures of five chapters: the glass column with six packings (glass-adsorber), the held-out differences of curate02 (property-data-sources), the pipe of dimensionless-groups at six flows, two temperatures and two diameters; ammonia01_synthesis_loop at three purge fractions (recycle-and-purge) "
+            "and H_ig, S_ig along the shift reaction (reaction-equilibrium); needs the built engine"),
+    _e("freezeDryingTable", ["gui/src/ui/methods/freezeDryingTable.json"],
+       [PY, "bin/curate/c1034_freeze_drying_rows.py"],
+       [PY, "bin/curate/c1034_freeze_drying_rows.py", "--check"], "build",
+       note="C1034: the sublimation line of phase01_water_full beside the ice law of the record of water, read by the chapter "
+            "freeze-drying; needs the built engine"),
     _e("exchangerRatingRecorded", ["gui/src/ui/methods/exchangerRatingRecorded.json"],
        [PY, "bin/curate/c633_exchanger_rows.py"],
        [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",
        note="C633 criterion 6 (A3): recorded native runs of heatExchanger01_water_water at eight declared areas; "
-            "the outlets, duty and smallest temperature difference Example 8 of utilities-heat-quality reads; needs the built engine"),
+            "the outlets, duty and smallest temperature difference Example 9 of utilities-heat-quality reads; needs the built engine"),
     _e("heatPumpFixtures", ["gui/tests/fixtures/c776_heatpump_base.json", "gui/tests/fixtures/c776_heatpump_runs.json",
                             "gui/tests/fixtures/c776_heatpump_corners.json", "gui/tests/fixtures/c776_coldfromheat_water.json"],
        [PY, "bin/curate/c776_heatpump_fixtures.py"],

@@ -59,11 +59,11 @@ export const LETDOWN_SOURCES: readonly LetdownSource[] = [
   { id: "fluids",
     cite: "C. Bell and contributors, fluids -- Fluid dynamics component of "
       + "the Chemical Engineering Design Library (ChEDL), module "
-      + "fluids.control_valve, version 1.0.27 (MIT licence)",
+      + "fluids.control_valve, version 1.0.27 (MIT license)",
     used: "read in full: the liquid and gas choked-flow conditions, the "
       + "factors F_F and F_gamma, the expansion factor Y, the vena-contracta "
       + "pressure written with F_L, the cavitation index, and the keyword "
-      + "defaults F_L = 0.9 and x_T = 0.7 the page offers as labelled "
+      + "defaults F_L = 0.9 and x_T = 0.7 the page offers as labeled "
       + "defaults.  Its noise functions were read for what the IEC methods "
       + "take and predict; the page does not run them." },
   { id: "iec-60534-2-1",
@@ -111,15 +111,15 @@ export const LETDOWN_SOURCES: readonly LetdownSource[] = [
       + "pump.  Vendor material, cited as the example and nothing more." },
   { id: "coolprop",
     cite: "I. H. Bell, J. Wronski, S. Quoilin, V. Lemort, CoolProp (MIT "
-      + "licence), the ammonia reference equation of state it carries",
+      + "license), the ammonia reference equation of state it carries",
     used: "used once, as a cross-check that enters no number on this page: "
-      + "the engine's liquid ammonia density and vapour pressure "
+      + "the engine's liquid ammonia density and vapor pressure "
       + "were compared with it, and the limit below says what that "
       + "found." },
   { id: "plant",
     cite: "Choupo tutorial plant/ammoniaPEQ03_basicDesign",
-    used: "the separator liquid and the loop purge, copied to the digit into "
-      + "the letdown01 witness, and the two drum pressures (20 bar and "
+    used: "the separator liquid and the loop purge, repeated as the inlets of "
+      + "the case letdown01_ammonia_flashing, and the two drum pressures (20 bar and "
       + "1 atm) the plant lets its ammonia down to." },
 ];
 
@@ -151,10 +151,10 @@ export const LETDOWN_CITES: Readonly<Record<string, LetdownCite>> = {
 export const LETDOWN_OPENING = "A letdown is the reduction of the pressure of a stream across a "
   + "restriction, normally a valve, with no shaft work and no heat exchanged.  The steady-flow "
   + "energy balance then leaves the enthalpy unchanged, \\(h_2(T_2, P_2) = h_1(T_1, P_1)\\), and "
-  + "the outlet temperature and vapour fraction follow from it: a liquid let down below its bubble "
+  + "the outlet temperature and vapor fraction follow from it: a liquid let down below its bubble "
   + "pressure flashes and cools, and a real gas changes temperature by the Joule-Thomson effect.  "
   + "What the drop does inside the valve (choked flow, cavitation, flashing, noise) depends on the "
-  + "state of the fluid, its vapour pressure and the valve factors \\(F_L\\) and \\(x_T\\), not on "
+  + "state of the fluid, its vapor pressure and the valve factors \\(F_L\\) and \\(x_T\\), not on "
   + "the pressure ratio alone.  The figure below is the pressure profile through the second of two "
   + "throttles that take liquid ammonia from 140 bar to storage, on the engine's solution of the "
   + "letdown at the values of the controls beside it.";
@@ -175,9 +175,9 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "to the outlet, not to scale.  Ordinate: pressure, linear, from zero to just above the inlet "
       + "pressure.  The inlet pressure \\(P_1\\) is the engine's; the minimum, at the vena "
       + "contracta, follows from the pressure recovery factor \\(F_L\\), the third control; the "
-      + "pressure then recovers to the outlet pressure \\(P_2\\).  The dashed line is the {@vapour-pressure|vapour "
+      + "pressure then recovers to the outlet pressure \\(P_2\\).  The dashed line is the {@vapour-pressure|vapor "
       + "pressure} of ammonia at the inlet temperature of the second throttle, from the engine.  "
-      + "Circles mark vapour and crosses its collapse.  When the liquid flow is choked the "
+      + "Circles mark vapor and crosses its collapse.  When the liquid flow is choked the "
       + "minimum is drawn at \\(F_F P_v\\), not at the single-phase extrapolation (section on "
       + "choked flow of a liquid).  The second control is the bore of the line on both sides of "
       + "each valve, used for the velocities only.  The table under the figure lists what the "
@@ -198,7 +198,7 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "pressure drop destroys is availability ({@exergy|exergy}), the capacity of the stream to do work, "
       + "through the {@entropy-generation|entropy generated} in the dissipation; the {@exergy-destruction|lost work} is the ambient "
       + "temperature times the {@entropy|entropy} generated.  The outlet pressure is the only specification; "
-      + "the outlet temperature and vapour fraction are results.  Textbook special cases: an "
+      + "the outlet temperature and vapor fraction are results.  Textbook special cases: an "
       + "ideal gas, whose enthalpy is independent of pressure, leaves at the inlet temperature; "
       + "an incompressible liquid that does not flash warms by at most \\(v\\,\\Delta P / c_p\\).  "
       + "The engine uses neither.  Its valve unit evaluates the molar enthalpy of the inlet on "
@@ -207,7 +207,7 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "split), and then solves a pressure-enthalpy flash for the state at \\(P_2\\) with that "
       + "enthalpy, to a {@residual|residual} of 1e-6 J/mol.  A pure fluid throttled into its saturation "
       + "plateau is answered in closed form: the {@saturation|saturation temperature} at \\(P_2\\) and the "
-      + "vapour fraction from the {@lever-rule|lever rule} on the saturated enthalpies.  The unit carries no "
+      + "vapor fraction from the {@lever-rule|lever rule} on the saturated enthalpies.  The unit carries no "
       + "kinetic-energy term and no velocity; it returns one outlet stream of unchanged overall "
       + "composition, with the phases not separated; and it refuses an outlet pressure above the "
       + "inlet pressure, since an isenthalpic pressure rise would lower the entropy.",
@@ -229,43 +229,43 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "Flashing of a liquid and the vapour fraction at the outlet",
-    body: "A liquid let down to a pressure below its bubble pressure partly vaporises.  The "
+    title: "Flashing of a liquid and the vapor fraction at the outlet",
+    body: "A liquid let down to a pressure below its bubble pressure partly vaporizes.  The "
       + "{@latent-heat|latent heat} is supplied by the liquid itself, which cools to the two-phase equilibrium "
       + "temperature at the outlet pressure.  For a pure liquid the isenthalpic balance gives the "
-      + "vapour fraction as the lever rule on the saturated enthalpies at the outlet pressure; "
+      + "vapor fraction as the lever rule on the saturated enthalpies at the outlet pressure; "
       + "with a constant liquid heat capacity and latent heat it reduces to the sensible heat "
       + "released between the inlet and outlet temperatures divided by the latent heat (formula "
-      + "below, the hand estimate).  It holds for a pure or nearly pure liquid, a small vapour "
+      + "below, the hand estimate).  It holds for a pure or nearly pure liquid, a small vapor "
       + "fraction and a temperature interval over which \\(c_{p,L}\\) and \\(\\lambda\\) are "
       + "constant.  The engine uses no such formula: at every trial temperature of the "
-      + "pressure-enthalpy flash it solves the vapour-liquid equilibrium of the whole mixture, so "
+      + "pressure-enthalpy flash it solves the vapor-liquid equilibrium of the whole mixture, so "
       + "the outlet temperature is the equilibrium temperature of the mixture at \\(P_2\\), not "
       + "the boiling point of the main component.  In the case of this chapter the separator "
       + "liquid is saturated with the loop gas.  The first throttle, whose outlet is above the "
-      + "vapour pressure of ammonia, releases mostly dissolved hydrogen and nitrogen: the vapour "
+      + "vapor pressure of ammonia, releases mostly dissolved hydrogen and nitrogen: the vapor "
       + "fraction is small and the temperature rises slightly (Example 1).  The second throttle, "
-      + "at the shipped storage pressure, ends below the vapour pressure of ammonia: the ammonia "
+      + "at the shipped storage pressure, ends below the vapor pressure of ammonia: the ammonia "
       + "itself flashes and the stream cools (Example 2).",
     formula: String.raw`x_\mathrm{fl} \approx \frac{c_{p,L}\,(T_1 - T_2)}{\lambda}`,
     where: [
       { sym: "x_\\mathrm{fl}", means: "the molar fraction of the liquid "
-        + "that flashes to vapour", unit: "-" },
+        + "that flashes to vapor", unit: "-" },
       { sym: "c_{p,L}", means: "the molar heat capacity of the liquid", unit:
         "J/(mol K)" },
-      { sym: "\\lambda", means: "the molar latent heat of vaporisation",
+      { sym: "\\lambda", means: "the molar latent heat of vaporization",
         unit: "J/mol" },
     ],
     note: "The hand estimate of Example 2 takes c_p,L and the latent heat at the normal boiling "
       + "point from the NH3 record the case carries (liquidHeatCapacity and HvapTb), and the two "
       + "temperatures from the engine.  The latent heat implied by the enthalpy surface of the "
       + "package at the outlet temperature is not the record's HvapTb, and the dissolved gases "
-      + "leave with the vapour; the two fractions therefore differ by a few per cent.",
+      + "leave with the vapor; the two fractions therefore differ by a few per cent.",
   },
   {
     n: 3,
     title: "Volumetric flow and line velocity at the outlet",
-    body: "The vapour formed occupies far more volume than the liquid it came from: the ratio of "
+    body: "The vapor formed occupies far more volume than the liquid it came from: the ratio of "
       + "the two phase densities at the outlet is given in Example 3.  A few per cent of flash "
       + "therefore multiplies the volumetric flow leaving the valve, and a line of the same bore "
       + "carries it at a velocity higher in the same ratio.  This volume, more than the "
@@ -273,7 +273,7 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "of the trim and of the downstream pipe, noise, and the importance of where the valve is "
       + "installed.  The engine's valve reports the volumetric flow at each end as the sum of "
       + "the phase volumes, the two phases moving at one velocity (homogeneous flow, no slip), "
-      + "with the mass flow and vapour fraction of its own flash and the phase densities of the "
+      + "with the mass flow and vapor fraction of its own flash and the phase densities of the "
       + "thermodynamic package.  Real two-phase flow slips; the homogeneous velocity is a "
       + "reference value, not a prediction of the flow pattern.",
     formula: String.raw`\begin{aligned}
@@ -281,12 +281,12 @@ Q &= \frac{m_L}{\rho_L} + \frac{m_V}{\rho_V}\\
 u &= \frac{4\,Q}{\pi D^2}
 \end{aligned}`,
     where: [
-      { sym: "Q", means: "the volumetric flow, liquid and vapour together "
+      { sym: "Q", means: "the volumetric flow, liquid and vapor together "
         + "and moving together (no slip)", unit: "m3/s" },
       { sym: "m_L", means: "the mass flow of the liquid", unit: "kg/s" },
-      { sym: "m_V", means: "the mass flow of the vapour", unit: "kg/s" },
+      { sym: "m_V", means: "the mass flow of the vapor", unit: "kg/s" },
       { sym: "\\rho_L", means: "the liquid density", unit: "kg/m3" },
-      { sym: "\\rho_V", means: "the vapour density", unit: "kg/m3" },
+      { sym: "\\rho_V", means: "the vapor density", unit: "kg/m3" },
       { sym: "u", means: "the mean velocity in the line", unit: "m/s" },
       { sym: "D", means: "the bore of the line", unit: "m" },
       { sym: "\\pi", means: "the ratio of a circle's circumference to its "
@@ -294,7 +294,7 @@ u &= \frac{4\,Q}{\pi D^2}
     ],
     note: "Engine: src/unitOperations/valve/Valve.cpp builds Q at each end.  The liquid density "
       + "is the record's molar volume at 25 °C carried in temperature by the Rackett equation; "
-      + "the vapour density is the {@equation-of-state|equation of state}'s.  Dissolved hydrogen, nitrogen and argon "
+      + "the vapor density is the {@equation-of-state|equation of state}'s.  Dissolved hydrogen, nitrogen and argon "
       + "lack a liquid density at these temperatures: their mass is carried at the density of "
       + "the rest, and the run prints that it did so.  The velocity is this page's division by "
       + "the bore set in the controls.",
@@ -380,7 +380,7 @@ Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\m
       + "along the isenthalp.  The engine evaluates neither the coefficient nor the integral: "
       + "the outlet temperature is the root of the enthalpy balance on the surface of the "
       + "package.  On an ideal-gas package the result is no temperature change; on a cubic "
-      + "equation of state the vapour enthalpy carries the departure from the ideal gas, and the "
+      + "equation of state the vapor enthalpy carries the departure from the ideal gas, and the "
       + "purge of this chapter, on the Soave-Redlich-Kwong equation, leaves the valve colder "
       + "than it entered (Example 6).  The sign and the size of the change are those of the "
       + "equation of state in use.  The outlet temperature bounds the choice of material of the "
@@ -428,9 +428,9 @@ Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\m
       + "little recovery and a vena contracta close to the outlet pressure; a smaller value "
       + "means a minimum far below it.  The definition of \\(F_L\\), inverted, gives the "
       + "pressure at the vena contracta.  The relation is single-phase: it holds while that "
-      + "pressure stays above the pressure at which the liquid vaporises.  What a liquid does "
+      + "pressure stays above the pressure at which the liquid vaporizes.  What a liquid does "
       + "in a valve is decided by where the minimum and the outlet pressure lie relative to its "
-      + "vapour pressure.",
+      + "vapor pressure.",
     formula: String.raw`\begin{aligned}
 F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
 \Rightarrow\; P_\mathrm{vc} &= P_1 - \frac{P_1 - P_2}{F_L^2}
@@ -443,7 +443,7 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
     ],
     note: "The relation is the definition of F_L, written as the fluids library writes the "
       + "vena-contracta pressure; the default F_L = 0.9 is the keyword default of that library.  "
-      + "The vapour pressure it is compared with is the engine's: Psat of NH3 at the inlet "
+      + "The vapor pressure it is compared with is the engine's: Psat of NH3 at the inlet "
       + "temperature of the second throttle (src/propertyOps/PropertyEvaluator.cpp, the {@antoine-equation|Antoine} "
       + "curve of the record), from the letdown02 case.  A vena contracta is outside the engine's "
       + "valve: this is page arithmetic.",
@@ -451,14 +451,14 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
   {
     n: 8,
     title: "Cavitation",
-    body: "When the pressure at the vena contracta falls below the vapour pressure while the "
-      + "outlet pressure stays above it, vapour bubbles form in the jet and are carried into the "
-      + "region where the pressure has recovered above the vapour pressure, where they collapse.  "
+    body: "When the pressure at the vena contracta falls below the vapor pressure while the "
+      + "outlet pressure stays above it, vapor bubbles form in the jet and are carried into the "
+      + "region where the pressure has recovered above the vapor pressure, where they collapse.  "
       + "A bubble collapsing near a wall does not shrink symmetrically: it folds in from the "
       + "side away from the wall and drives a thin jet of liquid at the surface.  The pressure "
       + "pulses of the collapses pit the trim, the body and the pipe just downstream, and "
       + "radiate noise.  The cavitation index \\(\\sigma\\) compares the margin of the inlet "
-      + "pressure above the vapour pressure with the pressure drop taken by the valve; the "
+      + "pressure above the vapor pressure with the pressure drop taken by the valve; the "
       + "smaller it is, the more severe the service.  The values of \\(\\sigma\\) at which a "
       + "given valve begins to cavitate, to be damaged and to choke are measured by its maker "
       + "for that valve, and none is stated here.",
@@ -466,7 +466,7 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
     where: [
       { sym: "\\sigma", means: "the cavitation index: larger is safer",
         unit: "-" },
-      { sym: "P_v", means: "the vapour pressure of the liquid at the inlet "
+      { sym: "P_v", means: "the vapor pressure of the liquid at the inlet "
         + "temperature", unit: "Pa" },
     ],
     note: "ISA RP75.23 as the fluids docstring cites it; RP75.23 was not read.  Cavitation and "
@@ -476,43 +476,43 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
   {
     n: 9,
     title: "Flashing in the valve",
-    body: "When the outlet pressure itself is at or below the vapour pressure, the vapour formed "
+    body: "When the outlet pressure itself is at or below the vapor pressure, the vapor formed "
       + "in the valve does not collapse: it leaves with the liquid.  This is flashing.  No trim "
       + "prevents it, because the outlet state is fixed by the enthalpy balance and not by the "
       + "valve.  Its effect on the hardware is erosion by a two-phase mixture at the velocities "
       + "of the section on volumetric flow, liquid droplets striking the trim, the body and the "
-      + "bends downstream.  The measures are those that control where the vapour forms and how "
+      + "bends downstream.  The measures are those that control where the vapor forms and how "
       + "fast it moves (sections on staging, trims and installation).  The regime shown on "
       + "this page is read from the positions of \\(P_\\mathrm{vc}\\) and \\(P_2\\) relative "
       + "to \\(P_v\\): flashing when \\(P_2\\) is at or below it, cavitation when only "
       + "\\(P_\\mathrm{vc}\\) is, neither otherwise.  The engine decides nothing of the kind: "
-      + "its outlet is the equilibrium state of the mixture, which in this case holds vapour "
+      + "its outlet is the equilibrium state of the mixture, which in this case holds vapor "
       + "at every storage pressure of the control.",
     formula: String.raw`P_2 \le P_v \;\Rightarrow\; \text{a two-phase outlet}`,
     where: [],
-    note: "P_v is the vapour pressure of pure ammonia, so the classification is an approximation "
+    note: "P_v is the vapor pressure of pure ammonia, so the classification is an approximation "
       + "for this liquid, which also holds dissolved hydrogen, nitrogen and argon; the liquid "
-      + "relations of the control-valve standard are not meant for a mixture that vaporises (the "
+      + "relations of the control-valve standard are not meant for a mixture that vaporizes (the "
       + "fluids implementation says its liquid sizing model does not officially apply to liquid "
       + "mixtures).  Because the drum liquid is in equilibrium with its gas, any pressure below "
-      + "the drum pressure releases dissolved gas, which leaves carrying ammonia vapour at its "
-      + "{@partial-pressure|partial pressure}: the engine's outlet shows a small vapour fraction with the storage "
+      + "the drum pressure releases dissolved gas, which leaves carrying ammonia vapor at its "
+      + "{@partial-pressure|partial pressure}: the engine's outlet shows a small vapor fraction with the storage "
       + "pressure above P_v as well.  A bubble of permanent gas does not collapse on pressure "
-      + "recovery as a vapour bubble does.",
+      + "recovery as a vapor bubble does.",
   },
   {
     n: 10,
     title: "Choked flow of a liquid",
-    body: "Once the liquid vaporises at the vena contracta, lowering the outlet pressure further "
+    body: "Once the liquid vaporizes at the vena contracta, lowering the outlet pressure further "
       + "no longer raises the flow: the liquid flow is choked.  The sizing standard places the "
       + "largest effective pressure drop at \\(F_L^2\\) times the inlet pressure less the "
-      + "fraction \\(F_F\\) of the vapour pressure, with the liquid critical pressure ratio "
-      + "factor \\(F_F\\) falling as the vapour pressure approaches the critical pressure.  A "
+      + "fraction \\(F_F\\) of the vapor pressure, with the liquid critical pressure ratio "
+      + "factor \\(F_F\\) falling as the vapor pressure approaches the critical pressure.  A "
       + "valve sized on a larger drop is undersized, because the flow it was sized for is not "
       + "reached.  The single-phase relation of the vena contracta does not contain this "
       + "limit.  At the shipped conditions of the second throttle, with F_L = 0.9, it gives "
       + "20 - 18.99/0.81 = -3.44 bar: an extrapolation beyond the point where the liquid "
-      + "vaporises, and nonphysical.  The choke comes first: with the engine's P_v "
+      + "vaporizes, and nonphysical.  The choke comes first: with the engine's P_v "
       + "of 2.124 bar and the record's P_c, F_F P_v = 0.9217 × 2.124 = "
       + "1.96 bar, so the largest drop is 0.81 (20 - 1.96) = 14.61 bar and "
       + "the flow is choked once the outlet falls below about 5.39 bar.  Example 10 "
@@ -549,11 +549,11 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
       + "drop.  A staged trim places them inside one valve body.  The model of Example 11 "
       + "divides the drop into stages of equal pressure ratio, each with the same \\(F_L\\); it "
       + "is this page's model, not a maker's distribution.  The first stages take most of the "
-      + "drop in pressure units and keep a wide margin above the vapour pressure; the last one, "
-      + "nearest the vapour pressure, governs.  Staging prevents or mitigates cavitation.  With "
-      + "the outlet below the vapour pressure it does not remove flashing: the vaporisation is "
+      + "drop in pressure units and keep a wide margin above the vapor pressure; the last one, "
+      + "nearest the vapor pressure, governs.  Staging prevents or mitigates cavitation.  With "
+      + "the outlet below the vapor pressure it does not remove flashing: the vaporization is "
       + "required by the outlet state and the last stage flashes whatever the number of stages.  "
-      + "It still lowers the velocities and fixes where the vapour forms.",
+      + "It still lowers the velocities and fixes where the vapor forms.",
     formula: String.raw`P_i = P_1 \left(\frac{P_2}{P_1}\right)^{i/n}, \qquad i = 1, \dots, n`,
     where: [
       { sym: "P_i", means: "the pressure after stage i", unit: "Pa" },
@@ -586,7 +586,7 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
       + "valve, in series with the control valve.  Against cavitation it is effective: the "
       + "orifice raises the back-pressure of the control valve and with it the pressure at its "
       + "vena contracta.  Against flashing it changes only the place: if the final pressure is "
-      + "below the vapour pressure, the two-phase transition moves to the last device, the "
+      + "below the vapor pressure, the two-phase transition moves to the last device, the "
       + "orifice, and the control valve upstream may then stay in liquid.  A flashing valve is "
       + "usually an angle body discharging straight into the outlet pipe, with a trim of "
       + "hardened alloy or ceramic, since its erosion is resisted and not removed.",
@@ -699,7 +699,7 @@ export const LETDOWN_LIMITS: readonly LessonLimit[] = [
       + "Every valve relation here came through the open fluids "
       + "library, named at the foot of the page; the standard governs any use of them.  "
       + "Its liquid relations are not meant for a mixture "
-      + "that vaporises, which ammonia carrying dissolved gas is." },
+      + "that vaporizes, which ammonia carrying dissolved gas is." },
   { id: "no-valve-sizing",
     title: "No valve sizing in the engine",
     body: "The engine's valve is an isenthalpic throttle with a flash.  Flow "
@@ -716,12 +716,12 @@ export const LETDOWN_LIMITS: readonly LessonLimit[] = [
       + "the liquid is compressed and denser, the first throttle's inlet "
       + "density is about 1.5 % low and its inlet volumetric flow about "
       + "1.5 % high.  The dissolved hydrogen, nitrogen and argon are priced "
-      + "at the density of the ammonia.  The vapour pressure used for the regime, "
+      + "at the density of the ammonia.  The vapor pressure used for the regime, "
       + "the record's Antoine curve, is about 0.3 % above the same "
       + "reference at the second throttle's inlet." },
   { id: "homogeneous",
     title: "Homogeneous two-phase volume",
-    body: "The outlet volume is homogeneous: no slip between the vapour and "
+    body: "The outlet volume is homogeneous: no slip between the vapor and "
       + "the liquid.  Real two-phase flow slips, and its velocity, "
       + "pressure drop and erosion depend on the flow pattern." },
   { id: "dissolved-gas",
@@ -752,7 +752,7 @@ export const LETDOWN_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "No shaft work and no heat: the enthalpy is unchanged, and the outlet "
-      + "temperature and vapour fraction are results.  The entropy rises; the availability "
+      + "temperature and vapor fraction are results.  The entropy rises; the availability "
       + "of the pressure drop is destroyed (Isenthalpic expansion).",
   },
   {
@@ -765,7 +765,7 @@ export const LETDOWN_QUIZ: readonly QuizQuestion[] = [
       "The overall composition",
     ],
     correct: 0,
-    feedback: "The vapour density is far below the liquid density, so a small vapour "
+    feedback: "The vapor density is far below the liquid density, so a small vapor "
       + "fraction dominates the outlet volume; mass, enthalpy and overall composition "
       + "are unchanged (Volumetric flow and line velocity at the outlet).",
   },
@@ -785,10 +785,10 @@ export const LETDOWN_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "vena-contracta", steps: [7, 8],
-    q: "Where is the static pressure lowest in a liquid valve, and what follows if it is below the vapour pressure while the outlet pressure is above it?",
+    q: "Where is the static pressure lowest in a liquid valve, and what follows if it is below the vapor pressure while the outlet pressure is above it?",
     options: [
       "At the outlet; nothing follows",
-      "At the vena contracta just downstream of the seat; vapour bubbles form there and collapse where the pressure recovers, damaging the trim",
+      "At the vena contracta just downstream of the seat; vapor bubbles form there and collapse where the pressure recovers, damaging the trim",
       "At the inlet; the liquid freezes",
       "At the pipe wall; the wall erodes uniformly",
     ],
@@ -801,7 +801,7 @@ export const LETDOWN_QUIZ: readonly QuizQuestion[] = [
     id: "flashing-vs-cavitation", steps: [9],
     q: "What distinguishes flashing from cavitation in a valve?",
     options: [
-      "In flashing the outlet pressure is itself at or below the vapour pressure, so the vapour leaves with the liquid and no trim prevents it; in cavitation the vapour collapses on pressure recovery",
+      "In flashing the outlet pressure is itself at or below the vapor pressure, so the vapor leaves with the liquid and no trim prevents it; in cavitation the vapor collapses on pressure recovery",
       "Flashing occurs only with gases",
       "Cavitation makes no noise",
       "Nothing: they are two names for one regime",
@@ -817,11 +817,11 @@ export const LETDOWN_QUIZ: readonly QuizQuestion[] = [
     options: [
       "Each restriction takes part of the drop, so the pressure at each vena contracta falls less far below the stage outlet pressure",
       "It lowers the temperature of the liquid",
-      "It lowers the vapour pressure",
+      "It lowers the vapor pressure",
       "It raises F_L above 1",
     ],
     correct: 0,
-    feedback: "The last stage, nearest the vapour pressure, governs; the first stages "
+    feedback: "The last stage, nearest the vapor pressure, governs; the first stages "
       + "keep a wide margin (Staged pressure reduction).",
   },
 ];

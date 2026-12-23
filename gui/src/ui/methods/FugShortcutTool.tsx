@@ -104,7 +104,7 @@ const REFLUX_KNOB: PanelKnob = {
   label: "Operating reflux, R / R_min",
   min: 1.02, max: 8, step: 0.02,
   why: "The operating reflux ratio as a multiple of the Underwood minimum. "
-    + "Towards 1 the stage count grows without bound; at large values it "
+    + "Toward 1 the stage count grows without bound; at large values it "
     + "tends to the Fenske minimum.",
 };
 
@@ -540,7 +540,7 @@ export function FugShortcutTool(): JSX.Element {
       <PanelNote>
         <strong>Conditions.</strong> Feed {FEED.F_kmol_h} kmol/h, equimolar
         benzene and toluene, 101325 Pa, liquid at 365 K (below its bubble point,
-        so q = 1); ideal liquid solution and ideal-gas vapour in both cases. The
+        so q = 1); ideal liquid solution and ideal-gas vapor in both cases. The
         heavy-key recovery is tied to the light-key recovery
         (r_HK = 1 − r_LK), which fixes the distillate at half the feed, the
         flow the stage-by-stage column declares. The feed composition is fixed
@@ -1000,7 +1000,7 @@ export function FugShortcutTool(): JSX.Element {
           ? ` Here the shortcut gives ${operating.N.toFixed(2)} stages and the`
             + ` stage-by-stage column reaches the same products with`
             + ` ${crossing.nStages}. The difference varies with the reflux`
-            + ` ratio: towards total reflux the Gilliland term vanishes and the`
+            + ` ratio: toward total reflux the Gilliland term vanishes and the`
             + ` shortcut N tends to ${basis ? basis.Nmin.toFixed(2) : "N_min"},`
             + ` while the stage-by-stage answer stays a whole number.`
           : ""}

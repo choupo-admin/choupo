@@ -77,6 +77,9 @@ export const EP_QUOTED = {
 
 const Q = EP_QUOTED;
 
+/** An exponent written "9.47e7" typeset for a formula. */
+const sci = (s: string): string => s.replace(/e(-?\d+)$/, " \\times 10^{$1}");
+
 /** The opening paragraph: the chapter's summary. */
 export const EP_OPENING =
   "A Gibbs reactor of the element-potential kind finds the equilibrium composition of a gas from the "
@@ -93,7 +96,7 @@ export const EP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Unknowns of the element-potential method",
-    body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimises the {@gibbs-energy|Gibbs "
+    body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimizes the {@gibbs-energy|Gibbs "
       + "energy} under the {@element-balance|atom balances} (White, Johnson and Dantzig 1958).  Attaching one {@lagrange-multiplier|Lagrange multiplier} "
       + "to each element balance turns the condition on every species into a statement about the multipliers, and "
       + "that statement can be solved for the amount of the species.  The engine therefore moves the multipliers "
@@ -173,7 +176,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "does near its root.  The column ln N of the table does not change, because CO + H₂O → CO₂ + H₂ "
       + "neither makes nor destroys moles.  No amount can become negative at any iterate: the Newton moves "
       + "\\(\\pi\\) and \\(\\ln N\\), and every \\(n_i\\) is the exponential of a real number.  The price is at the "
-      + "other end: a species the thermodynamics disfavours is not zero but small (at 700 K the ammonia of the "
+      + "other end: a species the thermodynamics disfavors is not zero but small (at 700 K the ammonia of the "
       + `outlet in Example 6 has \\(\\ln n = ${Q.ammoniaReseedLnnNH3}\\) with n in mol/s).`,
     derivation: [
       { step: "The derivatives of the amounts follow from their closed form.",
@@ -243,7 +246,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     body: "Neither a liquid nor a solid makes the Newton larger.  The engine solves the gas alone, tests whether a "
       + "new phase would lower \\(G\\), and only then searches for the amount that forms, by a one-dimensional "
       + "bisection each step of which is a complete gas Newton.  For a liquid the test compares \\(y_iP\\) with "
-      + "\\(P^{sat}_i\\) for every species with a {@vapour-pressure|vapour pressure}; the engine fixes the liquid amount \\(L\\), solves the "
+      + "\\(P^{sat}_i\\) for every species with a {@vapour-pressure|vapor pressure}; the engine fixes the liquid amount \\(L\\), solves the "
       + "gas on the atoms that remain, and bisects \\(L\\) until the gas is exactly saturated (Example 4).  For a solid "
       + "the pure phase has activity one and no mole fraction, so the test is the activity that the gas "
       + "potentials imply, and the bisection runs on the deposited amount between zero and the point at which "
@@ -262,7 +265,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}n", means: "the amount of the solid moved from the gas atoms to the solid phase", unit: "mol" },
       { sym: "\\mathrm{d}G", means: "the change of the Gibbs energy for that move", unit: "J" },
       { sym: "y_c", means: "the gas mole fraction of the one condensing species" },
-      { sym: "P^\\mathrm{sat}_c", means: "its vapour pressure at T, from its own record", unit: "Pa" },
+      { sym: "P^\\mathrm{sat}_c", means: "its vapor pressure at T, from its own record", unit: "Pa" },
       { sym: "a_s", means: "the activity of the pure solid s that the gas implies: above one, depositing s lowers G" },
       { sym: "A_{ks}", means: "the atoms of element k in the solid s (for graphite, one carbon)",
         unit: "atoms per formula unit" },
@@ -281,7 +284,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "15 %.  The least-squares seed takes the feed as the answer, and the fit hands that whole affinity to "
       + `the potentials: water at \\(\\ln n = ${Q.ammoniaSeedLnnWater}\\) and nitrogen at \\(${Q.ammoniaSeedLnnN2}\\), `
       + `that is ${Q.ammoniaSeedNWater} and ${Q.ammoniaSeedNN2} mol/s against ${Q.ammoniaFeedTotal} mol/s fed, `
-      + `\\(|F| = ${Q.ammoniaSeedNormF}\\) mol/s.  The Jacobian of the Newton iteration is a sum over species weighted by their `
+      + `\\(|F| = ${sci(Q.ammoniaSeedNormF)}\\) mol/s.  The Jacobian of the Newton iteration is a sum over species weighted by their `
       + "amounts, and two species now carry every atom (water all the hydrogen and oxygen, nitrogen all the "
       + "nitrogen); the three-by-three block of the elements N, H, O has the rank of two, the Gauss elimination "
       + "meets a zero pivot at iteration 0, and the Newton stops without a step.  The engine then re-seeds from a "
@@ -289,12 +292,12 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "Gordon and McBride), whose matrix is weighted by the current amounts and whose steps are limited so "
       + "that no major species changes by more than a factor \\(e^2\\) at once.  It takes "
       + `${Q.ammoniaPrimalIterations} primal iterations and hands the element-potential Newton a start with `
-      + `\\(|F| = ${Q.ammoniaReseedNormF}\\) mol/s, already below the tolerance, so that Newton converges in `
+      + `\\(|F| = ${sci(Q.ammoniaReseedNormF)}\\) mol/s, already below the tolerance, so that Newton converges in `
       + `${Q.ammoniaReseedIterations} iterations.  On this feed the primal iteration is the solver and the `
       + "element-potential Newton the check; the run log and its caveat block name the route that answered.  "
       + "The equations are the same at 700 K and at 1100 K: what changes is whether the starting point lies "
-      + "close enough to its answer for the Jacobian to be regular.  The temperature at which the "
-      + "least-squares seed alone converges is shown in Example 6.",
+      + "close enough to its answer for the Jacobian to be regular.  The temperature "
+      + "control of Example 6 shows from where the least-squares seed alone converges.",
     formula: String.raw`\Delta\ln n_i = -\frac{\mu_i}{RT} + \sum_k \pi_k A_{ki} + \Delta\ln N`,
     where: [
       { sym: "\\Delta\\ln n_i", means: "the primal step: the change in the logarithm of species i's amount in one primal iteration" },
@@ -321,7 +324,7 @@ export const EP_LIMITS: readonly LessonLimit[] = [
     body: "The method adds a liquid of one pure condensable.  With two species supersaturated at once, or a second "
       + "one left supersaturated after the first has condensed, the gas it returns is not the equilibrium: the "
       + "method marks it and the reactor stops the run, naming each species with its y·P and Psat and pointing at "
-      + "directMin, which carries a multi-component liquid by minimising G directly.  reactiveFlash also carries "
+      + "directMin, which carries a multi-component liquid by minimizing G directly.  reactiveFlash also carries "
       + "several condensables, but chooses them on the gas-only answer, so it stops the same way when a species "
       + "saturates only after the others condense.  Two pure solids supersaturated at once stop the run by "
       + "name too.",
@@ -331,13 +334,13 @@ export const EP_LIMITS: readonly LessonLimit[] = [
     title: "Duty and first law",
     body: "The reactor of gibbs07 publishes a duty, Q_kW = H_out − H_in, with the feed and both outlets priced in "
       + "the state each stream carries, the pricing of the energy report, so that its first law closes unit by "
-      + "unit and at the plant boundary (check_energy_closure).  The chapter treats the equilibrium and the phase "
+      + "unit and at the plant boundary.  The chapter treats the equilibrium and the phase "
       + "search; the duty is outside it.",
   },
   {
     id: "ideal-gas",
     title: "Ideal gas",
-    body: "Every witness declares `fugacityModel idealGas`.  Under a real {@equation-of-state|equation of state} the engine folds "
+    body: "Every case of this chapter declares `fugacityModel idealGas`.  Under a real {@equation-of-state|equation of state} the engine folds "
       + "ln φ_i into g°/RT and repeats the Newton until φ settles; those passes are logged as `warmStartPass` "
       + "stages and are outside the tables of this chapter.",
   },
@@ -401,7 +404,7 @@ export const EP_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "new-phase", steps: [4],
-    q: `On the gas-only answer of the cooled shift reactor at 350 K, y_water P = ${Q.liquidYP} Pa and the vapour pressure `
+    q: `On the gas-only answer of the cooled shift reactor at 350 K, y_water P = ${Q.liquidYP} Pa and the vapor pressure `
       + `of water is ${Q.liquidPsat} Pa.  What does the engine do?`,
     options: [
       "Nothing: y P above Psat is a gas",

@@ -246,7 +246,7 @@ export function sixSystems(): SixSystemRow[] {
     if (s.z2 !== 1) {
       return { sys: s, computed: false,
         why: "no Al-Cl Pitzer record in the catalogue; a 3:1 salt adds the "
-          + "unsymmetric E_θ term; Al³⁺ hydrolyses (pH 1.5-2.8 in the paper)",
+          + "unsymmetric E_θ term; Al³⁺ hydrolyzes (pH 1.5-2.8 in the paper)",
         rows: s.rows.map((r) => ({ T: r.T, mSecond: r.mSecond, measured: r.mSat,
           zero: null, lit: null, table: r.table, page: r.page })),
         meanDevZeroPct: null, literature: null };

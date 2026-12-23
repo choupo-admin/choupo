@@ -66,7 +66,7 @@ function ComponentCoverageTable({ rows }: { rows: ComponentCoverage[] }) {
         <Table.Thead><Table.Tr>
           <Table.Th>component</Table.Th>
           {head("criticals", "Tc, Pc — equation of state / corresponding states")}
-          {head("Psat", "Antoine / vapour pressure — VLE, flash, distillation")}
+          {head("Psat", "Antoine / vapor pressure — VLE, flash, distillation")}
           {head("Vliq", "liquid molar volume — pump, liquid density")}
           {head("Cp_ig", "ideal-gas heat capacity — energy balances")}
           {head("ΔGf", "formation data — Gibbs reactor")}
@@ -247,7 +247,7 @@ export function ThermoView() {
 
         {/* Equation of state */}
         <Box>
-          <SectionTitle text="Vapour phase" />
+          <SectionTitle text="Vapor phase" />
           <ThermoSlot r={ct.vapour} phase="vapour"
             formulation={ct.formulation} reason={ct.unreadableReason} />
         </Box>

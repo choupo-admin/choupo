@@ -86,11 +86,11 @@ function D1(): JSX.Element {
       <rect x={20} y={30} width={210} height={110} fill="none" stroke={INK} strokeWidth={1.4} />
       <path d="M12,32 L125,6 L238,32" fill="none" stroke={INK} strokeWidth={1.4} />
       <Tx x={125} y={50} anchor="middle">room (stores heat)</Tx>
-      <Bx x={40} y={70} w={80} h={36} label="dehumidifier" color={ORANGE} sub="its motor warms the air" />
+      <Bx x={26} y={70} w={112} h={36} label="dehumidifier" color={ORANGE} sub="its motor warms the air" />
       <Bx x={40} y={114} w={80} h={20} label="tank" color={BLUE} />
-      <Ar n={n} x1={120} y1={124} x2={160} y2={124} color={BLUE} />
-      <Bx x={160} y={112} w={56} h={24} label="slow pump" />
-      <Ar n={n} x1={130} y1={88} x2={185} y2={88} color={ORANGE} />
+      <Ar n={n} x1={120} y1={124} x2={150} y2={124} color={BLUE} />
+      <Bx x={150} y={112} w={72} h={24} label="slow pump" />
+      <Ar n={n} x1={140} y1={88} x2={185} y2={88} color={ORANGE} />
       <Tx x={190} y={92} color={ORANGE}>heat</Tx>
       <line x1={270} y1={130} x2={540} y2={130} stroke={INK} />
       <line x1={270} y1={20} x2={270} y2={130} stroke={INK} />
@@ -111,17 +111,17 @@ function D2(): JSX.Element {
   const tank = ["volume / water collected", "volume / pump rate", "the period halves"];
   return (
     <DiagramFrame n={n} title="Two hypotheses predict the same period but different stop lengths and a different response to the load">
-      <Tx x={190} y={22} anchor="middle" color={ORANGE}>auto-defrost (a timer)</Tx>
-      <Tx x={400} y={22} anchor="middle" color={BLUE}>tank full, slow pump</Tx>
+      <Tx x={245} y={22} anchor="middle" color={ORANGE}>auto-defrost (a timer)</Tx>
+      <Tx x={425} y={22} anchor="middle" color={BLUE}>tank full, slow pump</Tx>
       {rows.map((r, i) => (
         <g key={r}>
           <Tx x={10} y={56 + 38 * i}>{r}</Tx>
-          <Bx x={120} y={38 + 38 * i} w={140} h={26} label={defrost[i]!} color={ORANGE} />
-          <Bx x={330} y={38 + 38 * i} w={140} h={26} label={tank[i]!} color={BLUE} />
+          <Bx x={170} y={38 + 38 * i} w={150} h={26} label={defrost[i]!} color={ORANGE} />
+          <Bx x={350} y={38 + 38 * i} w={150} h={26} label={tank[i]!} color={BLUE} />
         </g>
       ))}
-      <Tx x={190} y={158} anchor="middle" size={10}>agree on the period (set equal)</Tx>
-      <Tx x={400} y={158} anchor="middle" size={10}>differ on the other two</Tx>
+      <Tx x={245} y={158} anchor="middle" size={10}>agree on the period (set equal)</Tx>
+      <Tx x={425} y={158} anchor="middle" size={10}>differ on the other two</Tx>
     </DiagramFrame>
   );
 }
@@ -141,8 +141,9 @@ function D3(): JSX.Element {
       <rect x={336} y={46} width={60} height={40} fill={BLUE} opacity={0.25} />
       <Tx x={402} y={64} size={10}>band 50 to 55</Tx>
       <line x1={420} y1={90} x2={420} y2={120} stroke={RED} strokeWidth={2} markerEnd={`url(#ah${n})`} />
-      <Tx x={428} y={110} color={RED} size={10}>own heating lowers the reading</Tx>
-      <Tx x={428} y={124} color={RED} size={10}>by about the band's width</Tx>
+      <Tx x={428} y={98} color={RED} size={10}>own heating lowers</Tx>
+      <Tx x={428} y={111} color={RED} size={10}>the reading by about</Tx>
+      <Tx x={428} y={124} color={RED} size={10}>the band's width</Tx>
     </DiagramFrame>
   );
 }
@@ -151,7 +152,7 @@ function D3(): JSX.Element {
 function D4(): JSX.Element {
   const n = 4;
   return (
-    <DiagramFrame n={n} title="Two sensors at different temperatures disagree in relative humidity but agree in grams of water per cubic metre">
+    <DiagramFrame n={n} title="Two sensors at different temperatures disagree in relative humidity but agree in grams of water per cubic meter">
       <Bx x={20} y={26} w={120} h={46} label="sensor A" color={BLUE} sub="18.4 C, 68 %" />
       <Bx x={20} y={92} w={120} h={46} label="sensor B" color={GREEN} sub="22.3 C, 52 %" />
       <Ar n={n} x1={140} y1={49} x2={210} y2={72} />
@@ -334,8 +335,8 @@ function D12(): JSX.Element {
           <Tx x={62} y={122} anchor="middle">{s.name}</Tx>
         </g>
       ))}
-      <line x1={16 + 136 * 2 + 12} y1={140} x2={16 + 136 * 2 + 60} y2={140} stroke={GREEN} markerEnd="url(#ah12)" />
-      <Tx x={16 + 136 * 2 + 64} y={144} color={GREEN} size={10}>period</Tx>
+      <line x1={16 + 136 * 2 + 9} y1={114} x2={16 + 136 * 2 + 44} y2={114} stroke={GREEN} markerEnd="url(#ah12)" />
+      <Tx x={16 + 136 * 2 + 49} y={118} color={GREEN} size={10}>period</Tx>
     </DiagramFrame>
   );
 }
@@ -345,7 +346,7 @@ function D13(): JSX.Element {
   const n = 13;
   const pts: [number, number][] = [[40, 78], [70, 70], [100, 84], [130, 76], [160, 80], [190, 66], [220, 72], [250, 34], [280, 28], [310, 22]];
   return (
-    <DiagramFrame n={n} title="A control chart with three-sigma limits, where the mean shifts and a later point crosses the upper limit">
+    <DiagramFrame n={n} title="A control chart with three-sigma limits, where the mean shifts and a later point crosses the upper limit" h={172}>
       <line x1={30} y1={104} x2={380} y2={104} stroke={INK} strokeDasharray="2 3" />
       <Tx x={384} y={108} size={10}>mean</Tx>
       <line x1={30} y1={52} x2={380} y2={52} stroke={RED} strokeDasharray="6 3" />

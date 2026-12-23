@@ -37,6 +37,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { METHOD_TOOLS } from "./registry.js";
+import { IonCloudFigure, SpeciesScaleFigure } from "./ionicSolutionsFigures.js";
 import {
   IONIC_LIMITS, IONIC_OPENING, IONIC_PROBLEMS, IONIC_PROBLEM_DATA, IONIC_STEPS, IONIC_VARIANTS,
 } from "./ionicSolutionsLesson.js";
@@ -216,7 +217,7 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `Chloride closes the difference: ${f3(ne.gapIon)} mol/kg.`,
         "A negative answer would mean that the analysis is wrong or that an ion was left out of it: electroneutrality cannot be met by any molality of chloride.",
       ],
-      error: "Counting the sulfate with a charge of one gives a chloride that is too small by the molality of the sulfate.",
+      error: "Counting the sulfate with a charge of one gives a chloride that is too large by the molality of the sulfate.",
     },
     3: {
       lines: [
@@ -235,7 +236,7 @@ function Problems(): JSX.Element {
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed={<>full dissociation in the first problem; the coefficients of the third as given</>}
-        arithmetic="the ionic strength, the charge balance, the molality, the pH and the mean coefficient of Steps 2 to 6, evaluated on the numbers of each statement"
+        arithmetic="the ionic strength, the charge balance, the molality, the pH and the mean coefficient as defined in the sections above, evaluated on the numbers of each statement"
         note="the problems are on solutions that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {IONIC_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
@@ -304,9 +305,21 @@ export function IonicSolutionsTool({ results }: { results?: IonicRuns } = {}): J
     blocks: ionicBlocks({
       species: <SpeciesCard s={s} log={log} busy={busy} />,
       balances: <BalanceCard s={s} busy={busy} />,
-      charge: <ChargeCard s={s} log={log} busy={busy} />,
+      charge: (
+        <Stack gap="sm">
+          <ChargeCard s={s} log={log} busy={busy} />
+          <SpeciesScaleFigure s={s} mark={<><OriginMark of="engine" run={liveRun(IONIC_CASE, busy, "scale")} note="the five molalities of the run" />
+            <OriginMark of="page" arithmetic="ratio of the molalities of Na+ and H+; difference of those of OH- and H+" /></>} />
+        </Stack>
+      ),
       activities: <ActivityCard s={s} busy={busy} />,
-      strength: <StrengthCard s={s} busy={busy} />,
+      strength: (
+        <Stack gap="sm">
+          <IonCloudFigure s={s} mark={<><OriginMark of="engine" run={liveRun(IONIC_CASE, busy, "cloud")} note="the molality and the activity coefficient of Na+" />
+            <OriginMark of="page" arithmetic="activity = coefficient times molality over the standard molality" /></>} />
+          <StrengthCard s={s} busy={busy} />
+        </Stack>
+      ),
       ph: <PhCard s={s} busy={busy} />,
       variants: <VariantsTable />,
       problems: <Problems />,

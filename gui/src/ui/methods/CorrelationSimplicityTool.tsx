@@ -94,6 +94,8 @@ const SURFACE = "var(--mantine-color-body)";
 const SLOT_KINDS = ["info", "warning", "success", "experimental", "model", "heat", "work",
   "error"] as const;
 const slot = (i: number): string => ink(SLOT_KINDS[i % SLOT_KINDS.length]!);
+/** The fifth ink (model) is a blue next to the first (info): the fifth roughness is dashed. */
+const roughDash = (i: number): string | undefined => (i === 4 ? "10 4" : undefined);
 /** The tube-side Nusselt correlations; Kern is shell-side and not drawn. */
 const TUBE_NU = ["Gnielinski", "DittusBoelter"] as const;
 
@@ -105,6 +107,8 @@ export function fmtSig(x: number, n = 4): string {
   if (a !== 0 && (a < 1e-3 || a >= 1e5)) return x.toExponential(n - 1);
   return String(Number(x.toPrecision(n)));
 }
+/** "-0.0000" is a zero. */
+const unsigned0 = (s: string): string => (/^-0\.?0*$/.test(s) ? s.slice(1) : s);
 const SUP: Record<string, string> = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
   "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
 const pow10 = (e: number): string => `10${String(e).split("").map((c) => SUP[c] ?? c).join("")}`;
@@ -238,11 +242,6 @@ function CurvePlot({ series, xLog = true, yLog = true, xLabel, yLabel, yDomain, 
             <rect x={sx(Math.max(b.x0, x0))} y={T}
               width={Math.max(0, sx(Math.min(b.x1, x1)) - sx(Math.max(b.x0, x0)))}
               height={H - T - B} fill={INK} opacity={0.12} />
-            <text x={sx(Math.max(b.x0, x0)) + 3} y={T + 12} fontSize={11} fill={INK}>{b.label}</text>
-            {b.note && (
-              <text x={sx(Math.max(b.x0, x0)) + 3} y={T + 25} fontSize={10} fill={INK}
-                fontStyle="italic">{b.note}</text>
-            )}
           </g>
         ))}
         {xt.map((v) => (
@@ -268,6 +267,15 @@ function CurvePlot({ series, xLog = true, yLog = true, xLabel, yLabel, yDomain, 
         {series.map((s) => (
           <path key={s.label} d={path(s)} fill="none" stroke={s.color} strokeWidth={s.width ?? 2}
             strokeDasharray={s.dash} strokeLinejoin="round" strokeLinecap="round" />
+        ))}
+        {(bands ?? []).map((b) => (
+          <g key={`label ${b.label}`} paintOrder="stroke" stroke={SURFACE} strokeWidth={3}>
+            <text x={sx(Math.max(b.x0, x0)) + 3} y={T + 12} fontSize={11} fill={INK}>{b.label}</text>
+            {b.note && (
+              <text x={sx(Math.max(b.x0, x0)) + 3} y={T + 25} fontSize={10} fill={INK}
+                fontStyle="italic">{b.note}</text>
+            )}
+          </g>
         ))}
         {hover !== null && (
           <g pointerEvents="none">
@@ -346,7 +354,7 @@ function EngineSource(): JSX.Element {
       Every curve here is read from the engine&apos;s own sweep, written by{" "}
       <Text span ff="monospace" size="xs">frictionBench</Text> /{" "}
       <Text span ff="monospace" size="xs">heatTransferBench</Text> when the
-      witness <Text span ff="monospace" size="xs">{SIMPLICITY_WITNESS}</Text> ran
+      case <Text span ff="monospace" size="xs">{SIMPLICITY_WITNESS}</Text> ran
       in the browser: 20 points per decade, each the correlation the pipe and the
       exchanger use. No measurement enters.
     </Text>
@@ -613,7 +621,7 @@ export function MoodyFigure({ moody }: { moody: SweepTable }): JSX.Element {
           bands={[TRANSITION_BAND]}
           series={[
             ...curves.map(({ e, c }, i) => ({ label: `Colebrook, ${label(e)}`, x: c.Re, y: c.y,
-              color: slot(i) })),
+              color: slot(i), dash: roughDash(i) })),
             { label: "64/Re (fL_Churchill)", x: lam.Re, y: lam.y, color: INK, dash: "4 4", width: 1.5 },
           ]} />
         <Text size="xs" c="dimmed">
@@ -643,7 +651,7 @@ export function SlopeExample({ moody }: { moody: SweepTable }): JSX.Element {
         <CurvePlot xLabel="Re" yLabel="local slope d ln f / d ln Re" yLog={false}
           yDomain={[-1.1, 0.1]} bands={[TRANSITION_BAND]}
           series={curves.map(({ e, c, s }, i) => ({ label: label(e), ...brokenAtRegimes(c, s),
-            color: slot(i) }))} />
+            color: slot(i), dash: roughDash(i) }))} />
         <Box style={{ overflowX: "auto" }}>
           <Table withTableBorder fz="xs" style={{ width: "auto" }}>
             <Table.Thead>
@@ -658,7 +666,7 @@ export function SlopeExample({ moody }: { moody: SweepTable }): JSX.Element {
                   <Table.Td>{label(e)}</Table.Td>
                   {decades.map((d) => (
                     <Table.Td key={d} style={{ textAlign: "right", fontFamily: "monospace" }}>
-                      {slopeAt(c, s, d).toFixed(4)}
+                      {unsigned0(slopeAt(c, s, d).toFixed(4))}
                     </Table.Td>
                   ))}
                 </Table.Tr>
@@ -667,7 +675,7 @@ export function SlopeExample({ moody }: { moody: SweepTable }): JSX.Element {
           </Table>
         </Box>
         <Text size="xs" c="dimmed">
-          The slope is a finite difference of ln f against ln Re between neighbouring grid
+          The slope is a finite difference of ln f against ln Re between neighboring grid
           points of the same regime, central inside a regime and one-sided at its ends,
           computed in the chapter. Blasius&apos; exponent is −0.25 for comparison.
         </Text>
@@ -947,7 +955,7 @@ export function FitExample({ moody, nusselt }: { moody: SweepTable; nusselt: Swe
           data={[{ value: "colebrook", label: "Colebrook, smooth pipe" },
             { value: "gnielinski", label: `Gnielinski Nu, Pr = ${fmtSig(pr, 2)}` }]} />
         <LabeledSlider label="the decade fitted starts at Re =" value={iStart} min={0}
-          max={lastStart} step={1} onChange={setI0} show={`${fmtSig(a, 3)} .. ${fmtSig(10 * a, 3)}`} />
+          max={lastStart} step={1} onChange={setI0} show={`${fmtRe(a)} .. ${fmtRe(10 * a)}`} />
         <LabeledSlider label="design tolerance" value={tol} min={0.05} max={0.3} step={0.01}
           onChange={setTol} show={`±${Math.round(tol * 100)} %`} />
         <Group gap={8} wrap="wrap">
@@ -981,7 +989,7 @@ export function FitExample({ moody, nusselt }: { moody: SweepTable; nusselt: Swe
             <Table.Tbody>
               {drift.map((d) => (
                 <Table.Tr key={d.a}>
-                  <Table.Td>{fmtSig(d.a, 4)} .. {fmtSig(10 * d.a, 4)}</Table.Td>
+                  <Table.Td>{fmtRe(d.a)} .. {fmtRe(10 * d.a)}</Table.Td>
                   <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{d.m.toFixed(4)}</Table.Td>
                   <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>
                     {(100 * d.err).toFixed(2)} %

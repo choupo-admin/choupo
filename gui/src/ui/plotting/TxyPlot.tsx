@@ -58,7 +58,7 @@ export function TxyPlot({ txy }: { txy: TxyData }) {
     {
       type: "scatter" as const,
       mode: "lines+markers" as const,
-      name: "dew (vapour)",
+      name: "dew (vapor)",
       x: txy.yDew,
       y: txy.Tdew.map(tConv),
       line: { color: PLOT_COLORS.warm, width: 2, dash: "dash" as const },

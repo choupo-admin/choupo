@@ -460,7 +460,7 @@ function ScenarioBody({ bund }: { bund: Bund }): JSX.Element {
               <Table.Tr><Table.Td>gone through the drain</Table.Td><Table.Td>{fx(at.drained, 3)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td><b>sum</b></Table.Td><Table.Td><b>{fx(at.inTank + at.inBund + at.overtopped + at.drained, 3)}</b></Table.Td></Table.Tr>
               <Table.Tr><Table.Td>{tank} held V_0, plus the rain present</Table.Td><Table.Td>{fx(res.initial, 3)} + {fx(res.rain, 3)} = {fx(res.initial + res.rain, 3)}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>largest imbalance over the whole run</Table.Td><Table.Td>{res.imbalance.toExponential(1)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>largest imbalance over the whole run</Table.Td><Table.Td>{res.imbalance === 0 ? "0" : res.imbalance.toExponential(1)}</Table.Td></Table.Tr>
             </Table.Tbody>
           </PanTable>
           <Text size="sm" mt={6}>
@@ -478,7 +478,7 @@ function ScenarioBody({ bund }: { bund: Bund }): JSX.Element {
         shell at once; a leak flows at the declared flow while the inside
         stands above the pool, and joins it when the two levels meet.  The
         imbalance is rounding: every transfer leaves one store as it enters
-        another.  The wave of a sudden failure is not modelled (see the failure scenarios).
+        another.  The wave of a sudden failure is not modeled (see the failure scenarios).
       </PanelNote>
     </Box>
   );
@@ -486,7 +486,7 @@ function ScenarioBody({ bund }: { bund: Bund }): JSX.Element {
 
 function ScenarioExample({ bund }: { bund: Bund }): JSX.Element {
   return (
-    <Example n={7} title="The four scenarios, balanced to the cubic metre" origin={["page", "assumption"]}
+    <Example n={7} title="The four scenarios, balanced to the cubic meter" origin={["page", "assumption"]}
       originNote="a volume balance integrated in this chapter from the declared flows; the engine runs nothing here">
       <ScenarioBody bund={bund} />
     </Example>
@@ -541,7 +541,7 @@ function WallExample({ bund }: { bund: Bund }): JSX.Element {
           </Table.Thead>
           <Table.Tbody>
             {clear.map((c) => (
-              <Table.Tr key={c.id}><Table.Td>{c.id}</Table.Td><Table.Td>{fx(c.clearance, 2)}</Table.Td><Table.Td>{c.recommended}{c.clearance < c.recommended ? ", the clearance is smaller" : ""}</Table.Td></Table.Tr>
+              <Table.Tr key={c.id}><Table.Td>{c.id}</Table.Td><Table.Td>{fx(c.clearance, 2)}</Table.Td><Table.Td>{c.recommended}{c.clearance < c.recommended - 1e-9 ? ", the clearance is smaller" : ""}</Table.Td></Table.Tr>
             ))}
           </Table.Tbody>
         </PanTable>
@@ -619,6 +619,8 @@ function ExerciseBody(): JSX.Element {
         </>
       )}
       <PanelNote>
+        The useful capacity already has the rain taken out, so it is compared with
+        the rule alone; the net volume is compared with the rule plus the rain.
         The wall height the engine&apos;s check needs is found by bisection on
         net minus required (bund.ts, function wallForEngineRule).  The rupture is the
         largest tank, full, its footprint left free.  The rain is an
@@ -708,7 +710,7 @@ export function BundTool(): JSX.Element {
     openingNumber: problems(bund, EXERCISE_TANKS).length > 0 ? undefined : (
       <Box data-opening-number="">
         <Text size="sm">
-          The declared bund: V_geo = {fx(op.geometric, 2)} m3, V_net = {fx(op.net, 2)} m3, V_use = {fx(op.useful, 2)} m3
+          The declared bund: V_geo = {fx(op.geometric, 2)} m3, V_net = {fx(op.net, 2)} m3 (on a flat floor), V_use = {fx(op.useful, 2)} m3
           against V_req = {fx(op.required, 2)} m3 (largest tank {op.failing} failing).
         </Text>
         <OriginMark of="page" arithmetic="the geometric, net, useful and required volumes of Examples 1 to 5 at the controls of the first section" />

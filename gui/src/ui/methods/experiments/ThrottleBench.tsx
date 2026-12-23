@@ -79,7 +79,7 @@ export function throttleBalanceLines(r: ValveRow): BalanceLine[] {
       surviving: "one mole in, one mole out" },
     { id: "energy", general: "Q + W = n (h_out − h_in)", origin: "engine",
       struck: [{ term: "Q", why: "the valve is insulated" }, { term: "W", why: "no shaft crosses the boundary" }],
-      surviving: `h_out − h_in = ${g5(r.Hout)} − ${g5(r.Hin)} = ${g4(r.Hout - r.Hin)} J/mol` },
+      surviving: `h_out − h_in = ${g5(r.Hout)} − ${r.Hin < 0 ? `(${g5(r.Hin)})` : g5(r.Hin)} = ${g4(r.Hout - r.Hin)} J/mol` },
     { id: "entropy", general: "s_out − s_in = ∫δq/T_b + s_gen", origin: "engine",
       struck: [{ term: "∫δq/T_b", why: "no heat crosses the boundary" }],
       surviving: `s_gen = ${g5(r.Sout)} − ${g5(r.Sin)} = ${g4(r.Sgen)} J/(mol K)` },
@@ -143,8 +143,8 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
   return (
     <Stack gap="sm" data-experiment="throttle">
       <Text size="sm">
-        A cylinder of gas at {T_UP} K discharges through an insulated valve to {P_OUT_BAR} bar.  Beside it, the same gas
-        between the same two pressures does its expansion work against a piston.  The orange handle under the tube and the second
+        A cylinder of gas at {T_UP} K discharges through an insulated valve to {P_OUT_BAR} bar.  {piston && <>Beside it, the same gas
+        expands reversibly against a piston from {piston.bar} bar to {P_OUT_BAR} bar.  </>}The orange handle under the tube and the second
         slider both set the upstream pressure.  The first slider sets the gas, the
         second the upstream pressure.
       </Text>
@@ -194,28 +194,28 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
           <Box style={SCROLL}>
             <Table withTableBorder withColumnBorders fz="xs" data-throttle-table="">
               <Table.Thead><Table.Tr>
-                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
               </Table.Tr></Table.Thead>
               <Table.Tbody>
-                <tr data-number-of="engine"><td>outlet temperature, valve</td><td style={{ textAlign: "right" }}>{g5(row.Tout)}</td><td>K</td><td>engine</td></tr>
-                <tr data-number-of="page"><td>change of temperature, valve</td><td style={{ textAlign: "right" }}>{g4(row.dT)}</td><td>K</td><td>page</td></tr>
-                <tr data-number-of="page"><td>mean coefficient, (T_out − T_in) / (P_out − P_in)</td><td style={{ textAlign: "right" }}>{g4(row.mu)}</td><td>K/bar</td><td>page</td></tr>
-                <tr data-number-of="page"><td>change of temperature, ideal gas</td><td style={{ textAlign: "right" }}>0</td><td>K</td><td>page</td></tr>
-                <tr data-number-of="engine"><td>entropy out of the valve less entropy in</td><td style={{ textAlign: "right" }}>{g4(row.Sgen)}</td><td>J/(mol K)</td><td>engine</td></tr>
-                <tr data-number-of="page"><td>R ln (P_in / P_out), the ideal-gas value</td><td style={{ textAlign: "right" }}>{g4(row.SgenIdeal)}</td><td>J/(mol K)</td><td>page</td></tr>
+                <Table.Tr data-number-of="engine"><Table.Td>outlet temperature, valve</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(row.Tout)}</Table.Td><Table.Td>K</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>change of temperature, valve</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(row.dT)}</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>mean coefficient, (T_out − T_in) / (P_out − P_in)</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(row.mu)}</Table.Td><Table.Td>K/bar</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>change of temperature, ideal gas</Table.Td><Table.Td style={{ textAlign: "right" }}>0</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="engine"><Table.Td>entropy out of the valve less entropy in</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(row.Sgen)}</Table.Td><Table.Td>J/(mol K)</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>R ln (P_in / P_out), the ideal-gas value</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(row.SgenIdeal)}</Table.Td><Table.Td>J/(mol K)</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                 {piston && pistonValve && (
                   <>
-                    <tr data-number-of="engine"><td>reversible piston from 300 K, {piston.bar} bar to {P_OUT_BAR} bar: outlet temperature</td><td style={{ textAlign: "right" }}>{g5(piston.Tout)}</td><td>K</td><td>engine</td></tr>
-                    <tr data-number-of="engine"><td>valve between the same pressures: outlet temperature</td><td style={{ textAlign: "right" }}>{g5(pistonValve.Tout)}</td><td>K</td><td>engine</td></tr>
-                    <tr data-number-of="page"><td>piston colder than the valve by</td><td style={{ textAlign: "right" }}>{g4(pistonValve.Tout - piston.Tout)}</td><td>K</td><td>page</td></tr>
+                    <Table.Tr data-number-of="engine"><Table.Td>reversible piston from 300 K, {piston.bar} bar to {P_OUT_BAR} bar: outlet temperature</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(piston.Tout)}</Table.Td><Table.Td>K</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                    <Table.Tr data-number-of="engine"><Table.Td>valve between the same pressures: outlet temperature</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(pistonValve.Tout)}</Table.Td><Table.Td>K</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                    <Table.Tr data-number-of="page"><Table.Td>piston colder than the valve by</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(pistonValve.Tout - piston.Tout)}</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                   </>
                 )}
                 {ref && refValve && (
                   <>
-                    <tr data-number-of="engine"><td>{ref.equation}, enthalpy of the upstream state at {ref.bar} bar</td><td style={{ textAlign: "right" }}>{g5(ref.hUp)}</td><td>J/kg</td><td>engine</td></tr>
-                    <tr data-number-of="page"><td>temperature at {P_OUT_BAR} bar with that enthalpy, {ref.equation}</td><td style={{ textAlign: "right" }}>{g5(ref.Tout)}</td><td>K</td><td>page</td></tr>
-                    <tr data-number-of="page"><td>change of temperature, {ref.equation}, at {ref.bar} bar</td><td style={{ textAlign: "right" }}>{g4(ref.dT)}</td><td>K</td><td>page</td></tr>
-                    <tr data-number-of="page"><td>the cubic equation's cooling falls short of it by</td><td style={{ textAlign: "right" }}>{g4(shortfall(refValve.dT, ref.dT) * 100)}</td><td>%</td><td>page</td></tr>
+                    <Table.Tr data-number-of="engine"><Table.Td>{ref.equation}, enthalpy of the upstream state at {ref.bar} bar</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(ref.hUp)}</Table.Td><Table.Td>J/kg</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                    <Table.Tr data-number-of="page"><Table.Td>temperature at {P_OUT_BAR} bar with that enthalpy, {ref.equation}</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(ref.Tout)}</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                    <Table.Tr data-number-of="page"><Table.Td>change of temperature, {ref.equation}, at {ref.bar} bar</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(ref.dT)}</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                    <Table.Tr data-number-of="page"><Table.Td>the cubic equation's cooling falls short of it by</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(shortfall(refValve.dT, ref.dT) * 100)}</Table.Td><Table.Td>%</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                   </>
                 )}
               </Table.Tbody>
@@ -233,7 +233,7 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
               <Table.Thead><Table.Tr><Table.Th>gas</Table.Th><Table.Th>T in / K</Table.Th><Table.Th>T out / K (engine)</Table.Th><Table.Th>change / K (page)</Table.Th></Table.Tr></Table.Thead>
               <Table.Tbody>
                 {(["H2", "N2"] as const).flatMap((g) => inversionRows(src, g).map((r) => (
-                  <tr key={`${g}${r.Tin}`} data-number-of="engine"><td>{GAS_NAME[g]}</td><td style={{ textAlign: "right" }}>{r.Tin}</td><td style={{ textAlign: "right" }}>{g5(r.Tout)}</td><td style={{ textAlign: "right" }}>{g4(r.dT)}</td></tr>
+                  <Table.Tr key={`${g}${r.Tin}`} data-number-of="engine"><Table.Td>{GAS_NAME[g]}</Table.Td><Table.Td style={{ textAlign: "right" }}>{r.Tin}</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(r.Tout)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(r.dT)}</Table.Td></Table.Tr>
                 )))}
               </Table.Tbody>
             </Table>
@@ -252,7 +252,7 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
           <Text size="sm" mt={4}>
             With no heat and no work the enthalpy carries the whole balance, and the entropy balance has only the generation
             left.  The cooling a student expects is the piston's, where the gas does work; the valve wastes that work as
-            entropy and cools only as far as the gas's own departure from ideal behaviour allows.
+            entropy and cools only as far as the gas's own departure from ideal behavior allows.
           </Text>
         </Box>
       )}

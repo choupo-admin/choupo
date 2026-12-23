@@ -80,8 +80,8 @@ export const TOWEL_CITES: Readonly<Record<string, TowelCite>> = {
 
 /** The opening paragraph: the chapter's summary. */
 export const TOWEL_OPENING = "A wet solid held in a gas of fixed temperature, pressure and humidity dries "
-  + "toward the {@moisture-content|moisture content} at which the vapour pressure of its moisture equals the partial pressure of "
-  + "the vapour in the gas.  That value is the equilibrium moisture content \\(X_\\mathrm{eq}\\), in kg of "
+  + "toward the {@moisture-content|moisture content} at which the vapor pressure of its moisture equals the partial pressure of "
+  + "the vapor in the gas.  That value is the equilibrium moisture content \\(X_\\mathrm{eq}\\), in kg of "
   + "moisture per kg of dry solid: \\(X_\\mathrm{eq} = f(a_w)\\), the sorption isotherm of the solid read at the "
   + "water activity of the gas, \\(a_w = p_v/P_\\mathrm{sat}(T)\\).  It is a property of the solid and of the "
   + "state of the gas.  The transfer coefficient, the exposed area and the drying time fix how fast the solid "
@@ -97,10 +97,10 @@ export const TOWEL_STEPS: readonly LessonStep[] = [
       + "exposed to a gas of declared, constant state.  Abscissa: time \\(t\\), in s.  Ordinate: "
       + "the {@moisture-content|moisture content} of the solid on the {@dry-basis|dry basis}, \\(X\\), in kg of water per kg of dry solid.  "
       + "Solid lines: \\(X(t)\\) of each tray, a column of the engine's trajectory.  Dotted horizontal lines, "
-      + "in the colour of each tray: its equilibrium moisture content \\(X_\\mathrm{eq}\\), reported by the "
-      + "engine.  Dashed grey line: the critical moisture \\(X_c\\) declared by the case, above which the "
+      + "in the color of each tray: its equilibrium moisture content \\(X_\\mathrm{eq}\\), reported by the "
+      + "engine.  Dashed gray line: the critical moisture \\(X_c\\) declared by the case, above which the "
       + "surface of the solid is wet.  The two gases have the same temperature and pressure and the same "
-      + "gas-{@mass-transfer-coefficient|film coefficient}; they differ in humidity ratio \\(Y\\), in kg of water vapour per kg of dry "
+      + "gas-{@mass-transfer-coefficient|film coefficient}; they differ in humidity ratio \\(Y\\), in kg of water vapor per kg of dry "
       + "carrier gas.  The humidity ratio of gas A is fixed; that of gas B is the control of the figure, and "
       + "both runs are repeated when it is moved.  Each curve has a straight part, down to \\(X_c\\), and a "
       + "tail that approaches its own dotted line.",
@@ -111,10 +111,10 @@ export const TOWEL_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Equilibrium moisture content and the sorption isotherm",
-    body: "A hygroscopic solid holds moisture whose {@vapour-pressure|vapour pressure} is lower than that of the pure liquid "
+    body: "A hygroscopic solid holds moisture whose {@vapour-pressure|vapor pressure} is lower than that of the pure liquid "
       + "at the same temperature; the ratio of the two is the water activity of the moisture in the solid, "
-      + "and it rises with the moisture content.  In a gas in which the vapour has the {@partial-pressure|partial pressure} "
-      + "\\(p_v\\), the solid loses moisture while its vapour pressure exceeds \\(p_v\\) and takes moisture "
+      + "and it rises with the moisture content.  In a gas in which the vapor has the {@partial-pressure|partial pressure} "
+      + "\\(p_v\\), the solid loses moisture while its vapor pressure exceeds \\(p_v\\) and takes moisture "
       + "up while it is lower.  At equilibrium the water activity in the solid equals that of the gas, "
       + "\\(a_w = p_v/P_\\mathrm{sat}(T)\\), which is the relative humidity of the gas as a fraction.  The "
       + "moisture content of the solid at equilibrium, as a function of \\(a_w\\) at constant temperature, "
@@ -137,12 +137,12 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)(1 - K a_w + C\, K a_w)} \q
     where: [
       { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.",
         unit: "-" },
-      { sym: "p_v", means: "Partial pressure of the vapour in the gas.", unit: "Pa" },
+      { sym: "p_v", means: "Partial pressure of the vapor in the gas.", unit: "Pa" },
       { sym: "P_\\mathrm{sat}", means: "{@saturation|Saturation pressure} of the pure moisture at the temperature "
         + "in brackets, from the property package.", unit: "Pa" },
       { sym: "T", means: "Temperature of the gas (dry bulb).", unit: "K" },
-      { sym: "Y", means: "Humidity ratio of the gas: mass of vapour per unit mass of dry carrier gas.",
-        unit: "kg vapour / kg dry gas" },
+      { sym: "Y", means: "Humidity ratio of the gas: mass of vapor per unit mass of dry carrier gas.",
+        unit: "kg vapor / kg dry gas" },
       { sym: "P", means: "Total pressure.", unit: "Pa" },
       { sym: "M_v", means: "Molar mass of the moisture, from its component record.", unit: "g/mol" },
       { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "g/mol" },
@@ -154,7 +154,7 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)(1 - K a_w + C\, K a_w)} \q
     ],
     note: "At constant \\(Y\\) and \\(P\\) a higher gas temperature raises \\(P_\\mathrm{sat}\\), lowers "
       + "\\(a_w\\) and so lowers \\(X_\\mathrm{eq}\\): heating the gas extends the range of drying without "
-      + "removing any vapour from it.  At constant temperature a higher \\(Y\\) raises \\(a_w\\) and "
+      + "removing any vapor from it.  At constant temperature a higher \\(Y\\) raises \\(a_w\\) and "
       + "\\(X_\\mathrm{eq}\\).",
   },
   {
@@ -227,14 +227,14 @@ t_c &= \frac{m_s (X_0 - X_c)}{R_c\, A}
       { sym: "k_Y", means: "Gas-film mass-transfer coefficient on a humidity-ratio {@driving-force|driving force}, "
         + "declared by the case.", unit: "kg/(m2 s) per unit Y" },
       { sym: "Y_\\mathrm{sat}", means: "Saturation humidity ratio of the gas at the temperature in "
-        + "brackets and the total pressure.", unit: "kg vapour / kg dry gas" },
+        + "brackets and the total pressure.", unit: "kg vapor / kg dry gas" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature of the declared gas, as the engine "
         + "evaluates it (adiabatic saturation, Lewis number 1).", unit: "K" },
       { sym: "c_\\mathrm{p,c}", means: "Mass heat capacity of the dry carrier gas at the gas "
         + "temperature.", unit: "J/(kg K)" },
-      { sym: "c_\\mathrm{p,v}", means: "Mass heat capacity of the vapour at the gas temperature.",
+      { sym: "c_\\mathrm{p,v}", means: "Mass heat capacity of the vapor at the gas temperature.",
         unit: "J/(kg K)" },
-      { sym: "\\lambda", means: "Latent heat of vaporisation of the moisture at the temperature in "
+      { sym: "\\lambda", means: "Latent heat of vaporization of the moisture at the temperature in "
         + "brackets.", unit: "J/kg" },
       { sym: "X_0", means: "Initial moisture content of the charge.", unit: "kg moisture / kg dry solid" },
     ],
@@ -245,7 +245,7 @@ t_c &= \frac{m_s (X_0 - X_c)}{R_c\, A}
   {
     n: 5,
     title: "The limit set by the gas state",
-    body: "A drying run in a given gas is characterised by two quantities.  The "
+    body: "A drying run in a given gas is characterized by two quantities.  The "
       + "constant-rate flux \\(R_c\\), with the exposed area and the mass of dry solid, fixes the time "
       + "\\(t_c\\) to the critical moisture and, through \\(\\tau\\), the pace of the falling-rate period.  "
       + "The equilibrium moisture content \\(X_\\mathrm{eq}\\) fixes the moisture content the run "
@@ -266,7 +266,7 @@ t_c &= \frac{m_s (X_0 - X_c)}{R_c\, A}
       + "declared temperature and humidity ratio.  For each run the page changes two entries of the "
       + "case and nothing else: the humidity ratio of the gas (`operation.air.Y`) and the end time of the "
       + "run.  The figure and Example 1 are these two runs.  Example 2 is a recorded run of a second "
-      + "case, dryer04_two_rooms; where the recording is absent the example is not drawn.",
+      + "case, dryer04_two_rooms.",
   },
 ];
 
@@ -301,14 +301,14 @@ export const TOWEL_LIMITS: readonly { id: string; title: string; body: string }[
     title: "Declared k_Y, critical moisture and falling-rate curve",
     body: "The three belong to the sample and to the equipment (the gas velocity, the geometry of the "
       + "tray); the case states them and the unit computes none of them.  The falling-rate curve below "
-      + "the critical moisture is the linear one, a modelling choice and not a measured material.",
+      + "the critical moisture is the linear one, a modeling choice and not a measured material.",
   },
   {
     id: "stored-decision",
     title: "Recorded run of Example 2",
-    body: "The two gases of Example 2 are declared, with a larger k_Y assumed for gas B.  "
+    body: "The two gases of Example 2 are declared, with a larger k_Y assumed for the humid room.  "
       + "The example is a recorded engine run of the case dryer04_two_rooms; it does not respond "
-      + "to the control of the figure, and it is drawn only in a build that carries the recording.",
+      + "to the control of the figure.",
   },
 ];
 
@@ -367,13 +367,13 @@ export const TOWEL_QUIZ: readonly QuizQuestion[] = [
     id: "what-is-y", steps: [2],
     q: "Which quantity is the humidity ratio Y of a gas stream?",
     options: [
-      "The mass of water vapour carried by unit mass of dry carrier gas",
+      "The mass of water vapor carried by unit mass of dry carrier gas",
       "The temperature at which the gas starts to condense",
       "The mass fraction of the carrier gas in the stream",
-      "The partial pressure of the vapour divided by its saturation pressure",
+      "The partial pressure of the vapor divided by its saturation pressure",
     ],
     correct: 0,
-    feedback: "Y is kg of vapour per kg of dry carrier gas.  The ratio of the partial pressure to the "
+    feedback: "Y is kg of vapor per kg of dry carrier gas.  The ratio of the partial pressure to the "
       + "saturation pressure is the water activity (the relative humidity), a different quantity: it "
       + "changes with temperature at constant Y.",
     hint: "Read the unit given for Y in the list of symbols under the relation for the water activity.",

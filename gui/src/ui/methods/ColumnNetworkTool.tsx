@@ -28,7 +28,7 @@
 
   WHERE EVERY NUMBER COMES FROM.  Two shipped cases (column23, the extractive
   plant with a solvent recycle; column24, the pressure-swing pair) were run by
-  the engine on scratch copies, one dict scalar moved at a time: the table the
+  the engine on copies, one dict scalar moved at a time: the table the
   page reads is `gui/src/case/columnNetworkRecorded.json`, written by
   `bin/curate/c560_column_network_table.py`.  A whole-plant run takes seconds
   to tens of seconds, so a live sweep would cost minutes per knob turn; the
@@ -120,7 +120,7 @@ function Example({ n, title, origin, originNote, run, children }: {
 function RecordedLine({ run }: { run: EngineRun }): JSX.Element {
   return (
     <Text size="xs" c="dimmed" data-column-network-recorded="">
-      Recorded engine runs of a scratch copy of {run.case}, engine commit {run.mode === "recorded" ? run.commit : ""}.
+      Recorded engine runs of a copy of {run.case}, engine commit {run.mode === "recorded" ? run.commit : ""}.
     </Text>
   );
 }
@@ -201,16 +201,30 @@ const mark = (name: string, x: number[], y: number[], color: string): object => 
 
 // ---- the failed-points note ---------------------------------------------------------------
 
-function FailedNote({ rows, what }: { rows: readonly { tag: string; failed?: string }[];
-  what: string }): JSX.Element | null {
+/** The engine's message as recorded: its last line, from its first whole sentence
+ *  when the record kept only the end of a longer line. */
+function failedMessage(raw: string): string {
+  const last = raw.split("\n").filter((s) => s.trim()).slice(-1)[0]!.trim();
+  if (/^(ERROR|column |unit |Flowsheet)/.test(last)) return last;
+  const cut = last.search(/\. +[A-Z]/);
+  return cut < 0 ? last : last.slice(cut + 1).trim();
+}
+
+/** The points of a sweep that gave no solution, each named by its setting. */
+function FailedNote<R extends { tag: string; failed?: string }>({ rows, what, nameOf }: {
+  rows: readonly R[]; what: string; nameOf: (r: R) => string }): JSX.Element | null {
   const bad = rows.filter((r) => r.failed !== undefined);
   if (bad.length === 0) return null;
   return (
-    <Alert color="yellow" variant="light" title={`${what}: ${bad.length} recorded point(s) did not converge`}>
-      <Text size="xs" data-column-network-failed="">
-        Recorded as failed: {bad.map((r) => r.tag).join(", ")}. The engine&apos;s message
-        for the first: <code>{bad[0]!.failed!.split("\n").filter((s) => s.trim()).slice(-1)[0]}</code>
-      </Text>
+    <Alert color="yellow" variant="light"
+      title={`${what}: ${bad.length} recorded ${bad.length === 1 ? "point" : "points"} without a solution`}>
+      <Stack gap={2} data-column-network-failed="">
+        {bad.map((r) => (
+          <Text key={r.tag} size="xs">
+            {nameOf(r)}. The engine&apos;s message: <code>{failedMessage(r.failed!)}</code>
+          </Text>
+        ))}
+      </Stack>
     </Alert>
   );
 }
@@ -370,7 +384,7 @@ function ExampleVapour(): JSX.Element {
   const rmin = shortcutRows()[0]!.R_min!;
   const b24 = RECORD.column24.base;
   return (
-    <Example n={2} title="Vapour load and reboiler duty of the extractive plant"
+    <Example n={2} title="Vapor load and reboiler duty of the extractive plant"
       origin={["engine", "page"]}
       originNote="distillate rates and duties are the engine's base run; the reflux ratios are the case's declared values; V = (R + 1) D and the ratios are this page's"
       run={RUN23}>
@@ -392,16 +406,16 @@ function ExampleVapour(): JSX.Element {
         </Table>
       </Wide>
       <Group gap={8} wrap="wrap">
-        <Chip filled color="teal">sequence: vapour {f(vE + vR, 2)} kmol/h, reboilers {f(b.Qreb_extractive_kW! + rec.Qreb_recovery_kW!, 1)} kW</Chip>
+        <Chip filled color="teal">sequence: vapor {f(vE + vR, 2)} kmol/h, reboilers {f(b.Qreb_extractive_kW! + rec.Qreb_recovery_kW!, 1)} kW</Chip>
         <Chip color="orange">recovery column at the shortcut&apos;s R_min {f(rmin, 3)}: V_min = {f(topVapour(rmin, dR), 2)} kmol/h</Chip>
         <Chip color="gray">pressure-swing pair, base run: reboilers {f(b24.Qreb_lp_kW, 0)} + {f(b24.Qreb_hp_kW, 0)} = {f(totalReboiler24(b24), 0)} kW</Chip>
       </Group>
       <Text size="xs" c="dimmed">
         The record of the extractive plant was made with the full MESH model: the reboiler&apos;s own
         envelope on the stage traffic equals the duty of the overall first law, which is the check that the
-        stage energy balances close. The top vapour (R + 1) D is the balance around the total condenser. The
-        duty per unit of vapour is each column&apos;s own: it carries the latent heat of the mixture boiling
-        at the base and the sensible heat of the bottoms. A minimum vapour for the extractive column is
+        stage energy balances close. The top vapor (R + 1) D is the balance around the total condenser. The
+        duty per unit of vapor is each column&apos;s own: it carries the latent heat of the mixture boiling
+        at the base and the sensible heat of the bottoms. A minimum vapor for the extractive column is
         left blank on purpose: Underwood&apos;s constant volatility is invalid across its azeotrope.
       </Text>
       <RecordedLine run={RUN23} />
@@ -599,7 +613,10 @@ function ExampleFeedStages(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Wide>
-      <FailedNote rows={all23} what="Feed-stage sweeps" />
+      <FailedNote rows={all23} what="Feed-stage sweeps"
+        nameOf={(r) => (r.feedStage2 !== undefined
+          ? `Recovery column of ${r.N2} stages, feed on stage ${r.feedStage2}, reflux ratio ${r.R2}`
+          : `Feed on stage ${r.feedStage}, solvent on stage ${r.solventStage}`)} />
       <RecordedLine run={RUN23} />
     </Example>
   );
@@ -650,7 +667,8 @@ function ExampleSolvent({ value, onChange }: { value: number; onChange: (v: numb
         exceeds the seed by one constant in every run (the make-up and the seed&apos;s own water). Each kmol/h of
         circulating glycol costs the extractive reboiler and the cooler their share of the sensible heat of the glycol.
       </Text>
-      <FailedNote rows={RECORD.column23.solvent} what="Solvent sweep" />
+      <FailedNote rows={RECORD.column23.solvent} what="Solvent sweep"
+        nameOf={(r) => `Solvent seed of ${r.solventSeed_kmolh} kmol/h`} />
       <RecordedLine run={RUN23} />
     </Example>
   );
@@ -681,7 +699,8 @@ function ExampleReflux(): JSX.Element {
         <Chip color="orange">best recorded purity at R = {f(best.R1, 1)}</Chip>
       </Group>
       <ChartBox spec={spec} />
-      <FailedNote rows={RECORD.column23.reflux} what="Reflux sweep" />
+      <FailedNote rows={RECORD.column23.reflux} what="Reflux sweep"
+        nameOf={(r) => `Reflux ratio ${r.R1}`} />
       <RecordedLine run={RUN23} />
     </Example>
   );
@@ -738,7 +757,8 @@ function ExamplePressure({ value, onChange }: { value: number; onChange: (v: num
       <Text size="xs" c="dimmed">
         The recycle of the balance rows is the right-hand plot of the opening figure.
       </Text>
-      <FailedNote rows={RECORD.column24.pressure} what="Pressure sweep" />
+      <FailedNote rows={RECORD.column24.pressure} what="Pressure sweep"
+        nameOf={(r) => `High-pressure column at ${r.P_bar} bar`} />
       <RecordedLine run={RUN24} />
     </Example>
   );
@@ -854,7 +874,7 @@ function ExampleShipped(): JSX.Element {
         the pressure-swing design is a published optimum scaled to 100 kmol/h, which the procedure leaves
         as it is, and the pressure row is the page&apos;s addition. On the recovery column the reflux near the
         shortcut&apos;s minimum is judged by the rigorous plant: its own point and its
-        neighbours save reboiler duty and leave water in the recycled glycol. The row at the intermediate reflux is better than the shipped column, short of optimal.
+        neighbors save reboiler duty and leave water in the recycled glycol. The row at the intermediate reflux is better than the shipped column, short of optimal.
       </Text>
       <RecordedLine run={RUN23} />
       <RecordedLine run={RUN24} />
@@ -898,14 +918,14 @@ export function ColumnNetworkTool(): JSX.Element {
       + "columns (one feed, a distillate and a bottoms each), and the splits can be ordered in "
       + "\\(S_N\\) ways: two for three products, the direct sequence (lightest product overhead "
       + "first) and the indirect sequence (heaviest product as bottoms first), and five for four. "
-      + "Sequences are ranked by heuristics and compared by the vapour each column generates, "
+      + "Sequences are ranked by heuristics and compared by the vapor each column generates, "
       + "\\(V = (R + 1)\\,D\\) in kmol/h, or by the reboiler duties in kW, which is the measure the "
       + "engine publishes. An azeotrope removes the choice of order: the split takes a second "
       + "column and a recycle, and the recycle is an unknown of the network material balance. "
       + "The chapter gives the count, the heuristics and the two measures, and then fixes two "
       + "recorded plants from the products inwards: an extractive plant (ethanol and water with "
       + "ethylene glycol, a solvent recycle) and a pressure-swing pair (acetone and methanol at "
-      + "two pressures). Every plant number is a recorded engine run of a scratch copy of the "
+      + "two pressures). Every plant number is a recorded engine run of a copy of the "
       + "shipped case, one dictionary scalar changed per run.",
     openingNumber: (
       <Group gap={8} wrap="wrap" data-column-network-opening="">

@@ -89,7 +89,7 @@ export const EM_STEPS: readonly LessonStep[] = [
         eq: String.raw`I = \tfrac{1}{2}\sum_i m_i z_i^2` },
       { step: "Around a central ion of charge z_i e_0, the Poisson "
           + "equation for the mean potential, with the other ions "
-          + "Boltzmann-distributed and the exponential linearised, gives a "
+          + "Boltzmann-distributed and the exponential linearized, gives a "
           + "screened potential. The inverse Debye length is proportional "
           + "to the square root of the ionic strength:",
         eq: String.raw`\psi_i(r) = \frac{z_i e_0}{4\pi\varepsilon\, r}\exp(-\kappa r), \qquad \kappa^2 = \frac{2 N_A \rho_w e_0^2}{\varepsilon\, k_B T}\, I` },
@@ -121,7 +121,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       { sym: "z_i", means: "charge number of ion i (+1 for Na+, -2 for SO4 2-)" },
       { sym: "i", means: "which ion" },
       { sym: "\\psi_i", means: "mean electric potential at distance r from the central ion i", unit: "V" },
-      { sym: "r", means: "distance from the centre of the central ion", unit: "m" },
+      { sym: "r", means: "distance from the center of the central ion", unit: "m" },
       { sym: "e_0", means: "elementary charge, 1.602177e-19 C", unit: "C" },
       { sym: "\\varepsilon", means: "permittivity of water, relative permittivity times the vacuum permittivity", unit: "F/m" },
       { sym: "\\kappa", means: "inverse Debye length: the reciprocal of the thickness of the ionic atmosphere", unit: "1/m" },
@@ -188,8 +188,8 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "the activity coefficient contains the extended limit \\(f^\\gamma\\), a "
       + "second virial coefficient \\(B^\\gamma\\) that depends on the ionic "
       + "strength through \\(\\beta^{(0)}\\) and \\(\\beta^{(1)}\\), and a "
-      + "third virial coefficient from \\(C^\\phi\\). The records of 2-2 salts "
-      + "add a term in \\(\\beta^{(2)}\\) (Pitzer and Kim 1974), and the "
+      + "third virial coefficient from \\(C^\\phi\\). For 2-2 salts the equation "
+      + "has a further term in \\(\\beta^{(2)}\\) (Pitzer and Kim 1974); the "
       + "catalogue's CaCl\\(_2\\) and MgSO\\(_4\\) records carry one. The "
       + "form is that of Pitzer and Mayorga (1973), eqs 3 and 6-11. The "
       + "parameters are three numbers per salt, four where a record carries "
@@ -200,7 +200,12 @@ export const EM_STEPS: readonly LessonStep[] = [
         eq: String.raw`\ln\gamma_\pm = \lvert z_+ z_-\rvert f^\gamma + m\,\frac{2\nu_+\nu_-}{\nu}\,B^\gamma + m^2\,\frac{2(\nu_+\nu_-)^{3/2}}{\nu}\,C^\gamma` },
       { step: "with the extended limit, the second virial coefficient and "
           + "the third virial coefficient:",
-        eq: String.raw`f^\gamma = -A_\phi\left[\frac{\sqrt{I}}{1+b\sqrt{I}} + \frac{2}{b}\ln\left(1+b\sqrt{I}\right)\right], \qquad B^\gamma = 2\beta^{(0)} + \frac{2\beta^{(1)}}{\alpha_1^2 I}\left[1-\left(1+\alpha_1\sqrt{I}-\frac{\alpha_1^2 I}{2}\right)e^{-\alpha_1\sqrt{I}}\right] + \frac{2\beta^{(2)}}{\alpha_2^2 I}\left[1-\left(1+\alpha_2\sqrt{I}-\frac{\alpha_2^2 I}{2}\right)e^{-\alpha_2\sqrt{I}}\right], \qquad C^\gamma = \tfrac{3}{2}C^\phi` },
+        eq: String.raw`\begin{aligned}
+f^\gamma &= -A_\phi\left[\frac{\sqrt{I}}{1+b\sqrt{I}} + \frac{2}{b}\ln\left(1+b\sqrt{I}\right)\right] \\
+B^\gamma &= 2\beta^{(0)} + \frac{2\beta^{(1)}}{\alpha_1^2 I}\left[1-\left(1+\alpha_1\sqrt{I}-\frac{\alpha_1^2 I}{2}\right)e^{-\alpha_1\sqrt{I}}\right] \\
+&\quad + \frac{2\beta^{(2)}}{\alpha_2^2 I}\left[1-\left(1+\alpha_2\sqrt{I}-\frac{\alpha_2^2 I}{2}\right)e^{-\alpha_2\sqrt{I}}\right] \\
+C^\gamma &= \tfrac{3}{2}C^\phi
+\end{aligned}` },
     ],
     where: [
       { sym: "f^\\gamma", means: "Pitzer's extended Debye-Hückel term" },
@@ -227,8 +232,8 @@ export const EM_STEPS: readonly LessonStep[] = [
     title: "eNRTL",
     body: "eNRTL treats the water and the ion pair as species with interaction "
       + "energies between them: a Pitzer-Debye-Hückel long-range term plus an "
-      + "{@nrtl|NRTL} local-composition term for each ion, averaged like the limit "
-      + "in step 1, on the mole-fraction scale. The local term holds two "
+      + "{@nrtl|NRTL} local-composition term for each ion, averaged like the "
+      + "limiting law, on the mole-fraction scale. The local term holds two "
       + "interaction parameters between water and the salt, "
       + "\\(\\tau_{m,ca}\\) and \\(\\tau_{ca,m}\\), at a non-randomness of "
       + "0.2, and the last factor converts to the molality scale. Another "
@@ -334,8 +339,8 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "and where that disagreement is an honest error bar, is the last chapter "
       + "of this section, \"Two models side by side\".",
     note: "In the engine: the declarations are activityModel edwardsPitzer, eNRTL, "
-      + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter on "
-      + "salt mixtures, the acid-gas route in the sour-water chapter.",
+      + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter "
+      + "\"Salt solubility\", the acid-gas route in the sour-water chapter.",
   },
   {
     n: 8,
@@ -343,7 +348,7 @@ export const EM_STEPS: readonly LessonStep[] = [
     body: "Pitzer and eNRTL are as wide as their records: one file per "
       + "cation-anion pair. When a case asks for a pair that no record "
       + "holds, the engine stops and names the files it searched; it "
-      + "substitutes no neighbour and falls back to no other model. For "
+      + "substitutes no neighbor and falls back to no other model. For "
       + "MgSO\\(_4\\) the catalogue holds a Pitzer record and lacks an eNRTL "
       + "record, and a run of each model shows the answer of the first and "
       + "the refusal of the second. The record files are "
@@ -373,7 +378,7 @@ export const EM_LIMITS: readonly LessonLimit[] = [
       + "the fit worked. For CaCl2 and Na2SO4 the regression held every "
       + "fourth row out; those rows are interleaved points of the same "
       + "source and cannot contradict it. The Pitzer records and the NaCl "
-      + "eNRTL record are not regressed to a table in this tree, but their "
+      + "eNRTL record are not regressed here to a table, but their "
       + "sources fitted them to measurements of the same salts at 25 °C "
       + "(each Pitzer record names its source line, Appelo 2015, Appl. "
       + "Geochem. 55; Chen et al. 1982, Table 1, for the eNRTL record of "
@@ -485,7 +490,7 @@ export const EM_QUIZ: readonly QuizQuestion[] = [
     id: "fitted-or-not", steps: [5],
     q: "A model agrees with a measured table within a small error. What decides whether the agreement shows predictive power?",
     options: [
-      "The colour of the curve",
+      "The color of the curve",
       "Whether the salt is a chloride",
       "Whether the model was fitted to that very table",
       "Nothing: a small error is proof",
@@ -526,7 +531,7 @@ export const EM_QUIZ: readonly QuizQuestion[] = [
     id: "no-pair", steps: [8],
     q: "A case asks for a salt pair for which no Pitzer or eNRTL record exists. What does the engine do?",
     options: [
-      "Substitutes a neighbouring salt",
+      "Substitutes a neighboring salt",
       "Falls back to Davies silently",
       "Sets the activity coefficient to one",
       "Stops and names the files it searched",

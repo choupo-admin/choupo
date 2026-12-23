@@ -51,6 +51,7 @@ import {
   colburnNOG, fenskeStages, hetpFromHog, impliedLambda, kremserStages, logMeanNOG,
   nogByQuadrature, nogCurve, summariseBed,
 } from "./transferUnitMath.js";
+import { niceTicks } from "./axisTicks.js";
 
 export const TRANSFER_UNIT_WITNESS = "ratebased01_schulz_0p10bar";
 
@@ -113,9 +114,9 @@ export function NogPlot({ R, A }: { R: number; A: number }): JSX.Element {
       <text x={12} y={(T + Hh - B) / 2} fontSize="11" textAnchor="middle" fill={INK}
         transform={`rotate(-90 12 ${(T + Hh - B) / 2})`}>N_OG, dimensionless (axis ends at 60)</text>
       <line x1={x(R)} x2={x(R)} y1={T} y2={Hh - B} stroke={MARK} strokeDasharray="5 3" />
-      <text x={x(R) + 4} y={T + 12} fontSize="10" fill={MARK}>A = R: minimum liquid rate</text>
+      <text x={x(1) + 60} y={T + 14} fontSize="10" fill={MARK}>dashed: A = R, minimum liquid rate</text>
       <line x1={x(1)} x2={x(1)} y1={T} y2={Hh - B} stroke={GRID} />
-      <text x={x(1) + 4} y={T + 24} fontSize="10" fill={INK}>A = 1</text>
+      <text x={x(1) + 60} y={T + 28} fontSize="10" fill={INK}>solid: A = 1</text>
       <path d={path} fill="none" stroke={CURVE} strokeWidth={2} />
       {here !== null && (
         <circle cx={x(A)} cy={y(here)} r={5} fill={MARK} stroke="#000" strokeWidth={0.5} />
@@ -199,7 +200,7 @@ export function BedProfilePlot({ bed }: { bed: PublishedBed }): JSX.Element | nu
   const line = (f: (r: SegmentFilms) => number) =>
     rows.map((r, i) => `${i ? "L" : "M"}${x(r.z).toFixed(1)},${y(f(r)).toFixed(1)}`).join(" ");
   const last = rows[rows.length - 1]!;
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * hMax);
+  const ticks = niceTicks(0, hMax);
   return (
     <svg viewBox={`0 0 ${W} ${Hh}`} width="100%" role="img" data-plot="hog-along-bed"
       aria-label="H_OG, H_G and lambda H_L against the distance below the top of the bed">

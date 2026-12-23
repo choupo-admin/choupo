@@ -106,7 +106,7 @@ function Example({ n, title, children }: { n: number; title: string; children: R
   );
 }
 
-/** The lines of the engine's log the chapter quotes (Example 7). */
+/** The lines of the engine's log the chapter quotes (Example 8). */
 export function quotedLines(log: string | null | undefined): string[] {
   if (!log) return [];
   const keep = new RegExp("Michelsen TPD stability test|tm_min|LL flash via Gibbs minimisation|evaluations\\s*:"
@@ -533,9 +533,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
     </Example>
   );
 
-  // ---- Example 7: the flash's log -------------------------------------------------
+  // ---- Example 8: the flash's log -------------------------------------------------
   const example7 = (
-    <Example n={7} title="Log of the liquid-liquid flash">
+    <Example n={8} title="Log of the liquid-liquid flash">
       <OriginMark of="engine" run={live} note="the log of the engine's run of the case, quoted line by line" />
       {log.length > 0
         ? <Box component="pre" p="xs" style={{ ...BOX, overflowX: "auto", fontSize: 12, margin: 0 }}
@@ -545,9 +545,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
         <Text size="sm" data-summary="engine">
           The lines follow the order of the section: the test of the feed
           {log.some((l) => /stability-driven route/.test(l))
-            && <>, the split from the incipient phase that the test names (Rachford-Rice, successive substitution, Newton&apos;s method), with no minimisation</>}
+            && <>, the split from the incipient phase that the test names (Rachford-Rice, successive substitution, Newton&apos;s method), with no minimization</>}
           {flash && flash.starts !== null && flash.evaluations !== null
-            && <>, the minimisation ({flash.starts} starts, {flash.evaluations} evaluations of G)</>}
+            && <>, the minimization ({flash.starts} starts, {flash.evaluations} evaluations of G)</>}
           {flash && <>, G/RT of the pair ({g4(flash.gSplit)}) below that of the feed as one liquid ({g4(flash.gFeed)})</>},
           the equal-activity residual before and after Newton&apos;s method, and the two liquids
           at x1 = {g4(d.binodal[0]!.x)} and {g4(d.binodal[1]!.x)}, the ends of the common tangent of the figure.

@@ -291,11 +291,11 @@ describe("equilibrium-or-rate-based: the lesson", () => {
     for (const r of [...DECISION_ROWS, ...EQ_RB_COSTS])
       for (const part of r.origin.split(";").map((x) => x.trim()))
         if (/^(Krishnamurthy and Taylor|Taylor and Krishna|Taylor and Kooijman)/.test(part))
-          expect(part, part).toContain("read by the project's coordinating session");
+          expect(part, part).toContain("cited from reading notes");
     expect(EQ_RB_LIMITS.find((l) => l.id === "papers-opened")!.body)
       .toContain("Four were opened and read for this page");
     expect(EQ_RB_LIMITS.find((l) => l.id === "papers-opened")!.body)
-      .toContain("Four were read by the project's coordinating session and not opened for this page");
+      .toContain("Four were not opened for this page and are cited from notes of a separate reading");
     const reactive = DECISION_ROWS.find((r) => r.situation.startsWith("A reactive column"))!;
     expect(reactive.origin).toContain("Taylor and Krishna (2000)");
     expect(DECISION_ROWS.find((r) => r.situation.startsWith("A multicomponent"))!.origin)
@@ -328,7 +328,7 @@ describe("equilibrium-or-rate-based: the handbook form", () => {
       expect(h, gone).not.toContain(gone);
     expect(h).toContain("data-handbook-opening");
     expect(h).toContain("data-opening-number");
-    for (const w of ["Murphree vapour efficiency", "rate-based", "height equivalent to a theoretical plate"])
+    for (const w of ["Murphree vapor efficiency", "rate-based", "height equivalent to a theoretical plate"])
       expect(EQ_RB_OPENING).toContain(w);
   });
   it("the figure stands in the first section, before its text, and the sections follow in the order of the steps", () => {

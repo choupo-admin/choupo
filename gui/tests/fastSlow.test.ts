@@ -69,10 +69,10 @@ const traj = (w: string): TrajectoryData =>
   parseTrajectory(witnessOutput(`tutorials/${w}`, "trajectory.csv"));
 
 describe("fast-and-slow: registry and sequence", () => {
-  it("is live on the Modelling & scale-up shelf, anchored in the stiff-ODE chapter", () => {
+  it("is live on the Modeling & scale-up shelf, anchored in the stiff-ODE chapter", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "fast-and-slow");
     expect(t?.status).toBe("live");
-    expect(t?.discipline).toBe("Modelling & scale-up");
+    expect(t?.discipline).toBe("Modeling & scale-up");
     expect(t?.theory).toBe("ch:stiff-ode");
     expect(t?.origins).toEqual(["engine", "page", "assumption"]);
   });

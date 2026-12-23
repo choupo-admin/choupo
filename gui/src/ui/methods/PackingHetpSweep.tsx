@@ -37,7 +37,7 @@ export function PackingHetpSweep(): JSX.Element {
     <Box p="xs" mt="sm" data-hetp-sweep="" style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
       <Text size="sm" fw={600}>The same two film heights at a list of stripping factors (the engine's rows)</Text>
       <Group gap={6} wrap="wrap">
-        <OriginMark of="engine" run={{ mode: "recorded", case: PC.hetpExample, commit: "golden rows of the operation hetp_example" }}
+        <OriginMark of="engine" run={{ mode: "recorded", case: PC.hetpExample, commit: "stored results of the operation hetp_example" }}
           note="the rows H_OG, HETP and liquidShare of the sweep the operation prints for H_G and H_L given; the slider selects a row and the page computes nothing" />
       </Group>
       <Text size="xs" c="dimmed">H_G = {sig(ex.HG)} m, H_L = {sig(ex.HL)} m (given to the operation, not a bed): H_OG = H_G + λ H_L, HETP = H_OG ln λ/(λ − 1), liquid share = λ H_L/H_OG (Rocha, Bravo and Fair 1996, Eqs. 16-17).</Text>
@@ -47,7 +47,7 @@ export function PackingHetpSweep(): JSX.Element {
       </Group>
       <Slider size="xs" mt={4} value={i} min={0} max={ex.sweep.length - 1} step={1} label={null} onChange={setI}
         marks={ex.sweep.map((r, k) => ({ value: k, label: sig(r.lambda) }))} />
-      <Text size="xs" ff="monospace" mt="md" data-hetp-row="">
+      <Text size="xs" ff="monospace" mt="xl" data-hetp-row="">
         H_OG = {sig(row.HOG)} m;  HETP = {sig(row.HETP)} m;  liquid share = {sig(row.liquidShare)}
       </Text>
     </Box>

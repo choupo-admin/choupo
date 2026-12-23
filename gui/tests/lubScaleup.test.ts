@@ -57,7 +57,7 @@ import {
   usedFractionByArea, type Curve,
 } from "../src/ui/methods/lubScaleupMath.js";
 import {
-  DESIGN_KNOB_DEFAULTS, analyseCurve, halfBedOverrides,
+  DESIGN_KNOB_DEFAULTS, analyseCurve, halfBedOverrides, sampledOverrides,
 } from "../src/ui/methods/LubScaleupTool.js";
 import {
   LUB_SCALEUP_LIMITS, LUB_SCALEUP_OPENING, LUB_SCALEUP_QUIZ, LUB_SCALEUP_STEPS,
@@ -214,7 +214,7 @@ describe("readBreakthroughCsv -- the measured-curve format", () => {
       .toThrow(/fewer than two/);
   });
 
-  it("puts a measured curve through the SAME arithmetic, labelled measured", () => {
+  it("puts a measured curve through the SAME arithmetic, labeled measured", () => {
     const curve = erfFront(10, 4200);
     const text = MEASURED_CURVE_HEADER + "\n"
       + curve.t.map((t, i) => `${t},${curve.f[i]}`).join("\n") + "\n";
@@ -251,6 +251,15 @@ describe("readLabColumn -- the witness's own declared column", () => {
     const files = methodCase(BREAKTHROUGH_WITNESS,
       knobOverrides({ u: 0.05, L: 1.25, T: 298, P: 1, endTime: 4200 }));
     expect(readLabColumn(files, "bed").L).toBeCloseTo(1.25, 12);
+  });
+
+  it("the page's runs write 420 samples over the horizon, whatever its length", () => {
+    const at = (endTime: number) => sampledOverrides({ u: 0.05, L: 0.5, T: 298, P: 1, endTime })
+      .find((o) => o.key === "writeInterval");
+    expect(at(4200)).toEqual({ file: "system/controlDict", key: "writeInterval", value: 10 });
+    expect(at(8400)?.value).toBe(20);
+    const files = methodCase(BREAKTHROUGH_WITNESS, sampledOverrides({ u: 0.05, L: 0.5, T: 298, P: 1, endTime: 4200 }));
+    expect(String(files.controlDict["writeInterval"])).toBe("10");
   });
 
   it("matches a flattened sectored name on its last segment", () => {
@@ -373,7 +382,7 @@ describe("the chapter, as data", () => {
     expect(s7.body).toContain("batch21_tsa_hot_purge");
     expect(s7.body).toContain("batch23_tsa_cycles");
     expect(s8.body).toMatch(/linear isotherm/);
-    expect(s8.body).toMatch(/unfavourable isotherm/);
+    expect(s8.body).toMatch(/unfavorable isotherm/);
     expect(s8.body).toMatch(/shorter\s+than/);
     const ids = LUB_SCALEUP_LIMITS.map((l) => l.id);
     for (const id of ["constant-pattern", "isothermal-lab-data", "same-conditions",
@@ -471,7 +480,7 @@ describe("the registry entry and the one-home rule", () => {
     expect(t!.theory).toBe(b!.theory);
   });
 
-  it("IMPORTS the activation, markers and normalisation from BreakthroughTool -- never a copy", () => {
+  it("IMPORTS the activation, markers and normalization from BreakthroughTool -- never a copy", () => {
     const src = readFileSync(
       new URL("../src/ui/methods/LubScaleupTool.tsx", import.meta.url), "utf-8");
     const importBlock = /import \{[^}]*\} from "\.\/BreakthroughTool\.js"/.exec(src)?.[0] ?? "";

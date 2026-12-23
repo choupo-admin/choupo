@@ -148,7 +148,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "pressure-drop group into the friction factor times the Reynolds number, the "
       + "Poiseuille number, which is the constant 64 in laminar flow; density, "
       + "viscosity and diameter turn it into \\(f\\,\\mathrm{Re}^2\\), a group in which "
-      + "the velocity has cancelled, the natural group when the pressure drop is given "
+      + "the velocity has canceled, the natural group when the pressure drop is given "
       + "and the flow is the unknown.  The method does not prefer one basis; "
       + "convenience, tradition and the question being asked do.  Nor does it supply "
       + "the numbers that conventionally accompany a group: the 2 in the definition of "
@@ -219,7 +219,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the ripple's frequency, in oscillations per decade of Re, set with the control of Example 2", unit: "1/decade" },
     ],
     note: "The curve under the ripple is Colebrook at the selected roughness, read "
-      + "from the witness's sweep; only the ripple is computed in the chapter.",
+      + "from the case's sweep; only the ripple is computed in the chapter.",
   },
 
   // ---- Asymptotic regimes and similarity ---------------------------------------------
@@ -244,7 +244,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
           + "at the wall:",
         eq: String.raw`u(s) = \frac{G}{4\mu}\left(R_0^2 - s^2\right)` },
       { step: "The mean velocity is the integral over the cross-section divided by "
-          + "its area, and the friction factor of step 3 follows:",
+          + "its area, and the friction factor of the section on the non-uniqueness of the groups follows:",
         eq: String.raw`u_\mathrm{m} = \frac{G R_0^2}{8\mu}, \qquad f = \frac{G D}{\rho u_\mathrm{m}^2/2} = \frac{64}{\mathrm{Re}}` },
     ],
     where: [
@@ -253,7 +253,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       { sym: "z", means: "the axial coordinate", unit: "m" },
       { sym: "s", means: "the radial coordinate", unit: "m" },
       { sym: "R_0", means: "the pipe radius, D/2", unit: "m" },
-      { sym: "u_\\mathrm{m}", means: "the mean velocity over the cross-section (u of step 3)", unit: "m/s" },
+      { sym: "u_\\mathrm{m}", means: "the mean velocity over the cross-section (u in the section on the non-uniqueness of the groups)", unit: "m/s" },
     ],
     note: "In the engine: FrictionFactorCorrelation.cpp holds the laminar law once, "
       + "as the function laminar, and the three turbulent correlations that need it "
@@ -357,7 +357,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Loss of scale separation",
-    body: "Linearisation of the full system about its fixed point gives the two rates "
+    body: "Linearization of the full system about its fixed point gives the two rates "
       + "of return as the roots of a quadratic.  When \\(\\gamma\\) is much larger than "
       + "\\(\\varepsilon\\) one root is close to \\(-2\\varepsilon\\), the master's own "
       + "rate, which is exactly what the reduced equation gives (its slope at "
@@ -370,7 +370,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "is proportional to the separation of scales.",
     formula: String.raw`\lambda^2 + \gamma\,\lambda + 2\varepsilon\gamma = 0 \;\Rightarrow\; \lambda_{1,2} = \frac{-\gamma \pm \sqrt{\gamma^2 - 8\varepsilon\gamma}}{2} \approx -2\varepsilon,\; -\gamma \quad (\gamma \gg \varepsilon)`,
     where: [
-      { sym: "\\lambda", means: "a rate of return to the fixed point (an eigenvalue of the linearised system)", unit: "1/time" },
+      { sym: "\\lambda", means: "a rate of return to the fixed point (an eigenvalue of the linearized system)", unit: "1/time" },
       { sym: "\\lambda_{1,2}", means: "the two eigenvalues", unit: "1/time" },
     ],
   },
@@ -465,7 +465,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
     note: "The fit is ordinary least squares on (ln Re, ln y) over the 21 grid points of "
       + "the decade, which starts on a grid point and ends ten times further on, "
       + "computed in the chapter and only on points inside the correlation's own "
-      + "window.  The curve fitted is the engine's, read from the witness's sweep.",
+      + "window.  The curve fitted is the engine's, read from the case's sweep.",
   },
   {
     n: 13,
@@ -484,7 +484,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "Churchill friction factor is this form with \\(n=12\\), joining the laminar "
       + "law to a turbulent branch, and the turbulent branch is itself a blend, with "
       + "exponent 16 on \\(\\sqrt{8/f}\\), of a turbulent term and a second term that "
-      + "only shapes the join.  The witness publishes both pieces, and Example 9 "
+      + "only shapes the join.  The case publishes both pieces, and Example 9 "
       + "recomputes the blend from them: at \\(n=12\\) it reproduces the engine's "
       + "\\(f\\) to round-off, which checks the reading of the equation.  Every "
       + "exponent \\(n\\) gives a smooth curve in the band, and nothing in the physics "
@@ -525,7 +525,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "given pipe runs laminar or turbulent depends on the disturbances it meets "
       + "(how the fluid entered, how still the supply is, vibration reaching the line, "
       + "the imperfections of the wall) and is not determined by Re alone.  What "
-      + "appears is intermittent: turbulent puffs travelling through laminar flow, "
+      + "appears is intermittent: turbulent puffs traveling through laminar flow, "
       + "each of which may decay or split.  The state reached depends on the path, a "
       + "hysteresis: a flow brought up gently from rest can stay laminar far above the "
       + "Re at which an already turbulent flow, slowed down, becomes laminar again.  "
@@ -646,7 +646,7 @@ export const SIMPLICITY_SOURCES: readonly SimplicitySource[] = [
       + "intermittent flashes, the coil of wire bringing eddies in at less "
       + "than half the critical velocity, the two critical values and their "
       + "ratio of 43.7 to 278 (articles 16, 23 and 24).  Reynolds states his "
-      + "critical velocities as formulas in metres and degrees centigrade, "
+      + "critical velocities as formulas in meters and degrees centigrade, "
       + "not as Reynolds numbers; the two numbers the section gives, about "
       + "13 000 and close to 2000, are as the next source states them." },
   { id: "mukund-hof-2018",
@@ -727,7 +727,7 @@ export const SIMPLICITY_LIMITS: readonly LessonLimit[] = [
   {
     id: "provenance",
     title: "Provenance of the textbook relations",
-    body: "The relations of the last four sections are stated as the engine's "
+    body: "The relations of the chapter are stated as the engine's "
       + "sources print them; the derivations of Hagen-Poiseuille and of the "
       + "boundary-layer scaling are the standard ones, with no book chapter or "
       + "equation number cited, since none was consulted for this chapter.",
@@ -810,7 +810,7 @@ export const SIMPLICITY_QUIZ: readonly QuizQuestion[] = [
   {
     id: "slaving-fails", steps: [9, 10],
     q: "In Haken's model the damping rate of the slave is four times the growth "
-      + "rate of the master, γ = 4ε.  What do the eigenvalues of the linearised "
+      + "rate of the master, γ = 4ε.  What do the eigenvalues of the linearized "
       + "system about the fixed point give?",
     options: [
       "-2ε and -4ε: real, the reduction is accurate",
@@ -828,9 +828,9 @@ export const SIMPLICITY_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "one-decade", steps: [12],
-    q: "The local exponent of a curve is -0.25 at the centre of a decade of Re and "
+    q: "The local exponent of a curve is -0.25 at the center of a decade of Re and "
       + "changes at 0.02 per unit of ln Re.  A power law tangent to the curve at the "
-      + "centre is used over the decade, half a decade (Δ ln Re = 1.15) on either "
+      + "center is used over the decade, half a decade (Δ ln Re = 1.15) on either "
       + "side.  What is its largest relative error, to the order of the Taylor "
       + "expansion?",
     options: [

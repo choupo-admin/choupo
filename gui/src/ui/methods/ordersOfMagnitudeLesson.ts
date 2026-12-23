@@ -31,7 +31,7 @@ export type { LessonStep, SymbolGloss };
 export const ORDERS_OPENING = "An engineer is rarely asked for a number to six figures; the usual question is whether a result is "
   + "plausible, and that is answered by a few numbers carried in the head and the reasons for their size.  The chapter takes "
   + "the numbers one at a time: water against a gas, the three transports on one ruler, the fluids on a map, the volume of a "
-  + "gas, the pressure under a column of water, and the heat that warms a litre against the heat that boils it.  Each is the "
+  + "gas, the pressure under a column of water, and the heat that warms a liter against the heat that boils it.  Each is the "
   + "engine's value of a named state, rounded by one rule, with the reason for its size and the case where that reason fails.  "
   + "Where the page asks for an estimate first, the reader types it before the engine's value appears.";
 
@@ -47,7 +47,7 @@ export const RATIO_TEXT: Readonly<Record<string, { reason: string; fails: string
   },
   kinematic: {
     reason: "The gas is far less viscous but far lighter, and momentum diffuses as viscosity over density: the gas diffuses it faster.",
-    fails: "At a higher gas pressure the density grows and the ratio falls towards one (the pressure card).",
+    fails: "At a higher gas pressure the density grows and the ratio falls toward one (the pressure card).",
   },
   conductivity: {
     reason: "Heat is carried by the same collisions as momentum, so the ratio resembles the viscosity's; the hydrogen bonds of water raise its conductivity.",
@@ -163,7 +163,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "at the freezing point and at room temperature, and the density of any gas near ambient is its molar mass over "
       + "that volume.  The row holds under the case's own hypothesis that the {@compressibility-factor|compressibility factor} is one; for a state where it is "
       + "not, see the chapter on the {@equation-of-state|equation of state}.  The pressure under a head of water is read "
-      + "from the elevation row of a shipped line: the engine's pressure change over the rise it declares, per metre, "
+      + "from the elevation row of a shipped line: the engine's pressure change over the rise it declares, per meter, "
       + "then the page's head, at the density of that line's water at its own temperature.  The kilowatt-hour is the "
       + "definition of a unit and is shown as one: it is exact and no run is behind it.  The card asks for the pressure "
       + "under the head first.",
@@ -177,7 +177,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Heating water and boiling it",
-    body: "A litre of water from room temperature to its boiling point at atmospheric pressure takes a sensible heat, and "
+    body: "A liter of water from room temperature to its boiling point at atmospheric pressure takes a sensible heat, and "
       + "its evaporation takes a {@latent-heat|latent heat} several times larger; on a heater of declared power the "
       + "card gives the two times.  Every water number of the page is read from the one reference equation, at the "
       + "boiling temperature the package finds (one state, one temperature).  The reason is that the heat capacity of "
@@ -196,17 +196,17 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
-    title: "Latent heat, boiling point and vapour pressure",
+    title: "Latent heat, boiling point and vapor pressure",
     defines: [
       { id: "trouton-rule", name: "Trouton's rule",
-        terms: ["Trouton's rule", "entropy of vaporisation"] },
+        terms: ["Trouton's rule", "entropy of vaporization"] },
     ],
-    body: "At the boiling point the molar latent heat divided by the boiling temperature is the entropy of vaporisation, and "
+    body: "At the boiling point the molar latent heat divided by the boiling temperature is the entropy of vaporization, and "
       + "Trouton's rule says that it is nearly one number for liquids whose molecules do not associate.  The "
       + "card reads the latent heat and the boiling temperature the package itself finds for toluene, water and ethanol, forms "
       + "the quotient, and shows how far the two liquids with hydrogen bonds lie above the rule: the rule is a statement about "
       + "the order of the liquid, and it fails where the liquid is more ordered than a simple one.  The chart then draws "
-      + "the {@vapour-pressure|vapour pressure} of the three on a logarithmic axis, against the reciprocal of the "
+      + "the {@vapour-pressure|vapor pressure} of the three on a logarithmic axis, against the reciprocal of the "
       + "temperature, where each curve is nearly straight with the slope of the latent heat "
       + "({@clapeyron-equation|Clapeyron equation}), and against the boiling temperature over the temperature, where the "
       + "rule says the three curves nearly coincide.  Each curve is drawn only inside the window of its record's law "
@@ -215,7 +215,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "and does not store.",
     formula: String.raw`\Delta s_{vap} = \frac{\Delta h_{vap}}{T_b}`,
     where: [
-      { sym: "\\Delta s_{vap}", means: "The molar entropy of vaporisation at the boiling point: the page's quotient.", unit: "J/(mol K)" },
+      { sym: "\\Delta s_{vap}", means: "The molar entropy of vaporization at the boiling point: the page's quotient.", unit: "J/(mol K)" },
       { sym: "\\Delta h_{vap}", means: "The molar latent heat at the boiling point the package finds.", unit: "J/mol" },
       { sym: "T_b", means: "The boiling temperature at atmospheric pressure, from the boiling temperature the package finds.", unit: "K" },
     ],
@@ -300,7 +300,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "card.  The point halfway between two marks is their geometric mean, not their arithmetic mean.  A ratio that looks "
       + "small on the axis is still a ratio: a factor of two is a third of a power of ten.  And a line that looks straight "
       + "over a few powers of ten proves no power law: the latent heat of water, read from the same reference equation at "
-      + "three states, falls with temperature while the vapour-pressure chart of step 7 looks like three straight lines.  "
+      + "three states, falls with temperature while the vapor-pressure chart of step 7 looks like three straight lines.  "
       + "A last caution is of another kind.  The closure of a balance ({@balance-closure|balance closure}) is not the "
       + "accuracy of a number: the gas cooler of step 9 closes its energy balance to the last digit while its film "
       + "coefficient rests on one correlation, so a number that closes is consistent, not right.",
@@ -317,7 +317,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
     body: "The numbers of the chapter are kept by repeating them.  The card lists nine of them and hides the engine's "
       + "value; the reader types each from memory, and only then does the card show the engine's value, the head number "
       + "(the same value rounded to two significant figures) and the distance in powers of ten.  A recalled number "
-      + "that is within a factor of three is useful for a first judgement of a result; one that is further away says "
+      + "that is within a factor of three is useful for a first judgment of a result; one that is further away says "
       + "which step to read again.  Nothing is stored: the page keeps no score.",
   },
 ];
@@ -327,8 +327,8 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
     id: "runs",
     title: "Runs of the chapter",
     body: "Every number is read from a table written from the expected files of nine shipped cases (water and nitrogen, "
-      + "the map of fluids, the boiling and the vapour pressure of water, the rate law at four temperatures, three exchangers, "
-      + "and two lines).  The three vapour-pressure curves of step 7 are a recorded run of the case, not stored results: "
+      + "the map of fluids, the boiling and the vapor pressure of water, the rate law at four temperatures, three exchangers, "
+      + "and two lines).  The three vapor-pressure curves of step 7 are a recorded run of the case, not stored results: "
       + "the case's expected file holds their point counts.  Nothing runs on the page; the test of the chapter holds the "
       + "table equal to the files again.",
   },
@@ -337,7 +337,7 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
     title: "Arithmetic of the page",
     body: "The page forms quotients and products of engine rows (the ratios, the kinematic viscosity, the thermal diffusivity, "
       + "the dimensionless groups, the diffusion time, the spans, the heat and time of the kettle, the entropy of "
-      + "vaporisation, the ratio of two rate constants, the sum of resistances) and rounds each engine value to two "
+      + "vaporization, the ratio of two rate constants, the sum of resistances) and rounds each engine value to two "
       + "significant figures.  The heater power, the volume, the shower flow, the higher gas pressure, the head of water, the "
       + "exponent of the cost rule and the steam of the last problem are inputs the page declares; the kilowatt-hour is a "
       + "unit's definition.  The page runs no physics of its own.",

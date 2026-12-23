@@ -364,14 +364,14 @@ function LoopExample(): JSX.Element {
       <PanelNote>
         Runs tutorials/{RELIEF_WITNESS_LOOP} with choupoProps in the browser,
         moving only each operation&apos;s pressure to the relieving pressure
-        above.  The relieving rate is the converter feed each witness
+        above.  The relieving rate is the converter feed each
         operation carries as its composition (the plants&apos; converged
         PreheatedFeed, copied), priced with the records&apos; molar masses.
         That rate is a declared hypothesis: the recycle compressor&apos;s
         nominal flow, taken whatever the pressure it pushes against.  A real
         compressor&apos;s delivery into a blocked outlet is set by its curve,
         its antisurge recycle, its trips and the loop&apos;s topology, none of
-        which is modelled.  The MAWP is assumed equal to the Design Guide&apos;s
+        which is modeled.  The MAWP is assumed equal to the Design Guide&apos;s
         preliminary design pressure.  Kd 0.975 and Kc 0.9 are API
         520&apos;s preliminary values as the open fluids implementation
         carries them; Kb is an input.
@@ -474,8 +474,8 @@ function FireExample({ mawpBarg, setMawp, onOutcome }: {
           <Table.Tr><Table.Td>latent heat [kJ/mol]</Table.Td><Table.Td>{atState ? fx((pt?.Hvap ?? NaN) / 1000, 3) : "—"}</Table.Td><Table.Td>engine, Hvap_{FIRE_COMPONENT}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>latent heat λ [kJ/kg]</Table.Td><Table.Td>{fx(lambda / 1000, 1)}</Table.Td><Table.Td>÷ M = {fx(M, 3)} kg/kmol (record)</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>fire heat input Q̇ [kW]</Table.Td><Table.Td>{fx(Q / 1000, 1)}</Table.Td><Table.Td>{fx(fireCoefficientSI(adequate) / 1000, 2)} kW × F × <Tex mode="inline" src={"A^{0.82}"} /></Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>vapour to relieve W [kg/h]</Table.Td><Table.Td>{fx(W, 0)}</Table.Td><Table.Td>Q̇ / λ</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>Z</Table.Td><Table.Td>{atState ? fx(pt?.Z, 4) : "—"}</Table.Td><Table.Td>engine, SRK vapour root</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>vapor to relieve W [kg/h]</Table.Td><Table.Td>{fx(W, 0)}</Table.Td><Table.Td>Q̇ / λ</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>Z</Table.Td><Table.Td>{atState ? fx(pt?.Z, 4) : "—"}</Table.Td><Table.Td>engine, SRK vapor root</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>k = Cp/Cv</Table.Td><Table.Td>{atState ? fx(pt?.k, 4) : "—"}</Table.Td><Table.Td>engine, ideal gas</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>regime</Table.Td><Table.Td>{sizing?.regime ?? "—"}</Table.Td><Table.Td>{sizing ? `P_cf/P1 ${fx(sizing.rc, 3)}, P2/P1 ${fx(sizing.r, 3)}` : ""}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td><b>required area A [mm2]</b></Table.Td><Table.Td><b>{fx(sizing?.A_mm2, 0)}</b></Table.Td><Table.Td>gas equation, critical or subcritical</Table.Td></Table.Tr>
@@ -489,7 +489,7 @@ function FireExample({ mawpBarg, setMawp, onOutcome }: {
         and the {DEFAULT_WETTED_M2} m2 of wetted surface are round numbers
         declared for the example, not a drum anybody built.  The fire coefficient is API
         521&apos;s US-customary one converted to SI; the record&apos;s
-        vapour pressure is fitted to {"507.6"} K, so a MAWP whose boiling
+        vapor pressure is fitted to {"507.6"} K, so a MAWP whose boiling
         temperature passes it is an extrapolation the engine announces.
       </PanelNote>
     </Example>
@@ -572,7 +572,7 @@ function GoverningExample({ fire, liquid, mawpBarg }: {
   const ready = fire?.A_mm2 != null && liquid !== null;
   const gov = governingScenario(scenarios);
   const LABEL: Record<string, string> = {
-    fire: "external fire: acetone vapour",
+    fire: "external fire: acetone vapor",
     pump: "pump blocked in: cold liquid (hypothesis)",
     hotLiquid: "the drum's own boiling liquid, relieved as liquid",
   };
@@ -616,7 +616,7 @@ function GoverningExample({ fire, liquid, mawpBarg }: {
                   the ordering depends on the pump flow and on the wetted area.</>
               : <>The {gov.byFlow === "pump" ? "pump" : "fire"} moves more mass,
                   and the {gov.byArea === "fire" ? "fire" : "pump"} needs the
-                  larger valve: a kilogram of vapour needs far more area than a
+                  larger valve: a kilogram of vapor needs far more area than a
                   kilogram of liquid.</>)
           : "—"}
       </Text>
@@ -641,15 +641,15 @@ function TwoPhaseExample({ fire }: { fire: FireOutcome | null }): JSX.Element {
     <Example n={6} title="The heat of Example 3 vented two-phase" origin={["page", "engine"]}
       originNote="the heat input and latent heat of Example 3 put through the restricted energy estimate of this section">
       <Box style={KNOB_GRID}>
-        <KnobNumber label="vapour mass fraction x of what leaves" value={x}
+        <KnobNumber label="vapor mass fraction x of what leaves" value={x}
           min={0.01} max={1} step={0.01} decimals={3} onChange={(v) => setX(Math.min(1, Math.max(0.01, v)))} />
       </Box>
       <PanTable>
         <Table.Thead>
-          <Table.Tr><Table.Th>what leaves</Table.Th><Table.Th>mass to vent, restricted energy estimate [kg/h]</Table.Th><Table.Th>× the all-vapour vent</Table.Th></Table.Tr>
+          <Table.Tr><Table.Th>what leaves</Table.Th><Table.Th>mass to vent, restricted energy estimate [kg/h]</Table.Th><Table.Th>× the all-vapor vent</Table.Th></Table.Tr>
         </Table.Thead>
         <Table.Tbody>
-          <Table.Tr><Table.Td>all vapour (Example 3)</Table.Td><Table.Td>{fx(fire?.W_kg_h, 0)}</Table.Td><Table.Td>1</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>all vapor (Example 3)</Table.Td><Table.Td>{fx(fire?.W_kg_h, 0)}</Table.Td><Table.Td>1</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>a mixture with x = {fx(x, 3)}</Table.Td><Table.Td>{fx(W, 0)}</Table.Td><Table.Td>{fx(1 / x, 1)}</Table.Td></Table.Tr>
         </Table.Tbody>
       </PanTable>

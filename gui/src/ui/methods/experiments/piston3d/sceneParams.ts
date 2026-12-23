@@ -128,7 +128,7 @@ export function readout(s: PistonSceneState): ReadoutRow[] {
 export type PickId = "gas" | "gauge" | "thermometer" | "piston";
 export function pickNote(id: PickId): string {
   switch (id) {
-    case "gas": return "The gas: its tint is the engine's temperature (Augmented); nitrogen itself is colourless (Real glass).";
+    case "gas": return "The gas: its tint is the engine's temperature (Augmented); nitrogen itself is colorless (Real glass).";
     case "gauge": return "Gauge: the needle reads the engine's pressure of the resting state, linear 0 to 12 bar.";
     case "thermometer": return "Thermometer: the column reads the engine's temperature of the resting state, 200 to 1200 K.";
     case "piston": return "Piston height is the engine's molar volume times a drawing scale; the weights' thickness follows each lot's pressure step.";

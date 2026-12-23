@@ -46,12 +46,13 @@ import { rawRecordFor } from "../../case/catalogue.js";
 import { useMethodRun } from "../../case/methodRun.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  OT_CARDS, OT_CHAIN, OT_GROUPS, OT_LIMITS, OT_OPENING, OT_QUIZ, OT_STEPS, OT_WATER_RECORDED,
+  OT_CARDS, OT_GROUPS, OT_LIMITS, OT_OPENING, OT_QUIZ, OT_STEPS, OT_WATER_RECORDED,
   type OtCard, type OtGroup,
 } from "./openMolecularToolsLesson.js";
 import {
   formulaMass, R_GAS, recordNumber, waterInertia, waterMass, waterRrho,
 } from "./openMolecularRrho.js";
+import { BoxesFigure, RoutesFigure } from "./OpenMolecularToolsFigures.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { setActiveMethodTool } from "./registry.js";
@@ -108,24 +109,6 @@ export function groupsOf(text: string | null, scheme: string): string[] {
   return [...m[1]!.matchAll(/group\s+(\w+)\s*;/g)].map((g) => g[1]!);
 }
 
-function Chain(): JSX.Element {
-  return (
-    <Box data-ot-chain="">
-      <Group gap={6} align="stretch" wrap="wrap">
-        {OT_CHAIN.map((c, i) => (
-          <Group key={c.id} gap={6} wrap="nowrap" align="stretch">
-            <Box px="sm" py={6} data-ot-chain-box={c.id} style={{ ...CARD, minWidth: 130 }}>
-              <Text size="xs" fw={600}>{c.tool}</Text>
-              <Text size="xs" c="dimmed">{c.hands}</Text>
-            </Box>
-            {i < OT_CHAIN.length - 1 && <Text size="lg" c="dimmed" style={{ alignSelf: "center" }}>→</Text>}
-          </Group>
-        ))}
-      </Group>
-    </Box>
-  );
-}
-
 function CodeBlock({ card }: { card: OtCard }): JSX.Element {
   const c = card.code;
   return (
@@ -156,7 +139,7 @@ function ProgramCard({ card }: { card: OtCard }): JSX.Element {
         <Badge size="sm" variant="light">{card.licence}</Badge>
       </Group>
       <Text size="xs" mt={4}><b>Computes:</b> {card.computes}</Text>
-      <Text size="xs" mt={2}><b>Licence, as read:</b> {card.licenceHow}.</Text>
+      <Text size="xs" mt={2}><b>License, as read:</b> {card.licenceHow}.</Text>
       <Text size="xs" mt={2}>
         <b>Official page:</b>{" "}
         <Anchor href={card.url} target="_blank" rel="noopener noreferrer" size="xs"
@@ -179,7 +162,7 @@ function Programs(): JSX.Element {
     <Box data-ot-programs="">
       <Title order={5}>Programs, by quantity delivered</Title>
       <OriginMark of="reference"
-        note="each licence and description as the project's own file or site states it, on 2026-11-22; each example marked ran or not run" />
+        note="each license and description as the project's own file or site states it, on 2026-11-22; each example marked ran or not run" />
       <Box data-pan-x="" style={{ overflowX: "auto" }} mt={6}>
         <SegmentedControl size="xs" value={group} onChange={(v) => setGroup(v as OtGroup | "all")}
           data={[{ value: "all", label: "all" }, ...OT_GROUPS.map((x) => ({ value: x.id, label: x.id }))]} />
@@ -280,7 +263,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
   const example1 = (
     <Example n={1} title="Entropy of water from its structure">
       <OriginMark of={["engine", "page", "reference"]} run={exRun}
-        arithmetic="m = 18.015 u; I from the three atoms' coordinates about the centre of mass; S_t, S_r, S_v from Section 1; S(101325 Pa) = S(1 bar) - R ln(1.01325)"
+        arithmetic="m = 18.015 u; I from the three atoms' coordinates about the center of mass; S_t, S_r, S_v from Section 1; S(101325 Pa) = S(1 bar) - R ln(1.01325)"
         note="the geometry and frequencies are those of the PySCF example; the record's s_298 is the catalogue's; the engine's value is the live run" />
       <Text size="sm" data-example-entropy="">
         The molecule has mass {fx(waterMass(), 3)} u and principal moments of inertia
@@ -289,9 +272,9 @@ export function OpenMolecularToolsTool(): JSX.Element {
         S<sub>r</sub> = {fx(rr298.rot, 2)} and S<sub>v</sub> = {fx(rr298.vib, 3)} J/(mol K), a total of {fx(rr298.total, 2)}, the value
         PySCF prints for the same structure and frequencies.  The record of water in the catalogue carries
         s<sub>298</sub> = {fx(s298, 3)} J/(mol K) at 1 bar, a literature value from calorimetry and spectroscopy; at 101325 Pa it
-        becomes {fx(sStd, 3)} J/(mol K), and the engine prints {fx(eng298, 4)}.  The structure-based total lies
+        becomes {fx(sStd, 3)} J/(mol K), and the engine prints {fx(eng298, 4)}.  The structure-based total lies{" "}
         {rr298.total < (eng298 ?? Infinity) ? "below" : "above"} the engine's by {fx(eng298 !== undefined ? Math.abs(rr298.total - eng298) : null, 2)} J/(mol K)
-        ({fx(eng298 !== undefined ? 100 * Math.abs(rr298.total - eng298) / eng298 : null, 2)} %): the geometry was not optimised and the
+        ({fx(eng298 !== undefined ? 100 * Math.abs(rr298.total - eng298) / eng298 : null, 2)} %): the geometry was not optimized and the
         frequencies are harmonic and from a small basis, and the record's own uncertainty is 0.010 J/(mol K).  The deviation
         grows slowly with temperature in the figure, as an unmodelled anharmonic contribution would.
       </Text>
@@ -365,7 +348,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
           <Text size="sm">
             The engine reproduces the printed values within the rounding of the table (three significant figures), for both
             models.  The original model exceeds the Dortmund model by {fx(100 * (g3[0]!.orig! / g3[0]!.dort! - 1), 0)} % at 25 °C
-            and by {fx(100 * (g3[3]!.orig! / g3[3]!.dort! - 1), 1)} % at 100 °C: the temperature dependence of the Dortmund
+            and {g3[3]!.orig! < g3[3]!.dort! ? "falls below it by" : "exceeds it by"} {fx(100 * Math.abs(g3[3]!.orig! / g3[3]!.dort! - 1), 1)} % at 100 °C: the temperature dependence of the Dortmund
             interaction parameters and its r<sup>3/4</sup> combinatorial part separate the two at low temperature.
             The groups the catalogue assigns to ethanol are {ethGroups("unifac")} (original) and {ethGroups("unifacDortmund")}
             {" "}(Dortmund); the open library ugropy, run on the SMILES string CCO, returned the same two lists on 2026-11-22.
@@ -396,10 +379,11 @@ export function OpenMolecularToolsTool(): JSX.Element {
     id: `s${n}`, title: OT_STEPS.find((s) => s.n === n)!.title,
   });
   const blocks: LessonBlock[] = [
-    { ...sec(1), pieces: [bench(figure), { kind: "step", n: 1 }, bench(<Chain />), bench(example1)] },
+    { ...sec(1), pieces: [bench(figure), { kind: "step", n: 1 }, bench(<RoutesFigure mark={<OriginMark of="page" arithmetic="a scheme of the relations of Sections 1 to 4" />} />), bench(example1)] },
     { ...sec(2), pieces: [{ kind: "step", n: 2 }, bench(example2)] },
     { ...sec(3), pieces: [{ kind: "step", n: 3 }, bench(example3)] },
-    { ...sec(4), pieces: [{ kind: "step", n: 4 }] },
+    { ...sec(4), pieces: [{ kind: "step", n: 4 },
+      bench(<BoxesFigure mark={<OriginMark of="page" arithmetic="prefactor = N_I V_II / ((N_II + 1) V_I) with the molecules and the areas drawn" />} />)] },
     { ...sec(5), pieces: [{ kind: "step", n: 5 }, bench(example4)] },
     {
       ...sec(6),
@@ -411,7 +395,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
             Related chapters:{" "}
             <Anchor component="button" type="button" size="xs" onClick={() => setActiveMethodTool("property-data-sources")}>
               Property data sources
-            </Anchor>{" "}(measured data and what its licence allows),{" "}
+            </Anchor>{" "}(measured data and what its license allows),{" "}
             <Anchor component="button" type="button" size="xs" onClick={() => setActiveMethodTool("cosmo-sac-theory")}>
               COSMO-SAC, derived
             </Anchor>{" "}and{" "}

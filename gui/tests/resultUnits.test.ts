@@ -53,7 +53,7 @@ vi.mock("../src/state/store.js", () => {
 });
 //  Plotly itself is not run: the figure's PROPS (data, themed layout) are what
 //  is read, through a stand-in for the library's React component.
-vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
+vi.mock("plotly.js-cartesian-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({
   default: () => (props: Record<string, unknown>) => { mock.plots.push(props); return null; },
 }));

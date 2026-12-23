@@ -34,7 +34,8 @@ import TABLE from "./packingCorrelationsTable.json";
 import RUNS from "./packingCorrelationsRuns.json";
 
 type PRow = readonly [string, string, string, number];
-interface Table { props: Record<string, readonly PRow[]>; steady: Record<string, readonly PRow[]>; valenzMeasured: readonly (readonly [number, number, string, number])[] }
+interface Table { props: Record<string, readonly PRow[]>; steady: Record<string, readonly PRow[]>; valenzMeasured: readonly (readonly [number, number, string, number])[];
+  wangHydraulics: { points: readonly (readonly [number, number, number, number])[]; floodCriterion: number } }
 interface Point { L: number; uG: number; meas: number; eng: number; dev: number }
 interface Runs {
   valenz: Record<string, { ae: readonly Point[]; kLa: readonly Point[] }>;
@@ -96,6 +97,9 @@ const SHORT = (p: string): string => p.split("/").pop()!.split("_")[0]!;
 const A1 = "packingAnchor01", A2 = "packingAnchor02", A3 = "packingAnchor03", H1 = "packingHydraulics01", H2 = "packingHydraulics02";
 void SHORT; void A1; void A2; void A3; void H1; void H2;
 
+/** The reader's name of a law the case declares by a keyword. */
+const lawName = (k: string): string => ({ RochaBravoFair: "Rocha-Bravo-Fair", Wang: "fitted on the second laboratory" } as Record<string, string>)[k] ?? k;
+
 export function stepRows(n: number): Row[] {
   const a = "packedAbsorber03";
   switch (n) {
@@ -125,14 +129,14 @@ export function stepRows(n: number): Row[] {
       pg("area, Onda / Billet-Schultes", ratio(kpi(R06, "aeOverAp_mean"), kpi(R05, "aeOverAp_mean")), "-", "ratebased06 / ratebased05"),
       eng("liquid holdup, mean, Billet-Schultes", kpi(R05, "holdup_mean"), "-", R05),
       eng("liquid holdup, mean, Onda", kpi(R06, "holdup_mean"), "-", R06),
-      eng("pressure drop per metre, Billet-Schultes", kpi(R05, "dP_bed_mbar_per_m"), "mbar/m", R05),
-      eng("pressure drop per metre, Onda", kpi(R06, "dP_bed_mbar_per_m"), "mbar/m", R06),
+      eng("pressure drop per meter, Billet-Schultes", kpi(R05, "dP_bed_mbar_per_m"), "mbar/m", R05),
+      eng("pressure drop per meter, Onda", kpi(R06, "dP_bed_mbar_per_m"), "mbar/m", R06),
       eng("HETP, Rocha-Bravo-Fair (structured)", kpi(P01, "HETP"), "m", P01),
       eng("HETP, Delft (structured)", kpi(P03, "HETP"), "m", P03),
       eng("effective area over geometric, mean, Rocha-Bravo-Fair", kpi(P01, "aeOverAp_mean"), "-", P01),
       eng("effective area over geometric, mean, Delft", kpi(P03, "aeOverAp_mean"), "-", P03),
-      eng("pressure drop per metre, Rocha-Bravo-Fair", kpi(P01, "dP_bed_mbar_per_m"), "mbar/m", P01),
-      eng("pressure drop per metre, Delft", kpi(P03, "dP_bed_mbar_per_m"), "mbar/m", P03),
+      eng("pressure drop per meter, Rocha-Bravo-Fair", kpi(P01, "dP_bed_mbar_per_m"), "mbar/m", P01),
+      eng("pressure drop per meter, Delft", kpi(P03, "dP_bed_mbar_per_m"), "mbar/m", P03),
     ];
     case 4: return [
       ...trio("valenz", "valenz_RBF", "ae", "first laboratory, Rocha-Bravo-Fair area", "packingAnchor01"),
@@ -163,25 +167,25 @@ export function stepRows(n: number): Row[] {
     case 7: return [
       ...trio("hydraulics", "wang_MP250Y_RBF", "holdup", "holdup, Mellapak 250Y, Rocha-Bravo-Fair", "packingHydraulics01"),
       ...trio("hydraulics", "wang_MP250Y_RBF", "dPdz_wet", "irrigated pressure drop, Rocha-Bravo-Fair", "packingHydraulics01"),
-      ...trio("hydraulics", "wang_MP250Y_GPDC", "dPdz_wet", "irrigated pressure drop, generalised chart", "packingHydraulics01"),
+      ...trio("hydraulics", "wang_MP250Y_GPDC", "dPdz_wet", "irrigated pressure drop, generalized chart", "packingHydraulics01"),
       ...trio("hydraulics", "wang_MP250Y_RBF", "dPdz_dry", "dry pressure drop, Rocha-Bravo-Fair", "packingHydraulics01"),
       eng("points above the laboratory's flood criterion", diag("hydraulics", "wang_MP250Y_RBF", "nAboveFloodCriterion"), "-", "packingHydraulics01"),
       eng("of them flagged flooded by the engine", diag("hydraulics", "wang_MP250Y_RBF", "nFlooded"), "-", "packingHydraulics01"),
       ...trio("hydraulics", "wang_RSR03_BS", "holdup", "holdup, Super-Ring 0.3, Billet-Schultes", "packingHydraulics01"),
       ...trio("raschig", "sheet_RSR03_BS", "dPdz_wet", "irrigated pressure drop against the maker's sheet, Super-Ring 0.3", "packingHydraulics02"),
       ...trio("raschig", "sheet_RSR05_BS", "dPdz_wet", "irrigated pressure drop against the maker's sheet, Super-Ring 0.5", "packingHydraulics02"),
-      eng("largest flood fraction, bed of step 1", kpi(A03, "floodFraction_max"), "-", A03),
-      eng("gas feed of the bed of step 1", kpi(A03, "V_in"), "kmol/s", A03),
-      eng("largest flood fraction, bed near flood (generalised chart)", kpi(A03C, "floodFraction_max"), "-", A03C),
+      eng("largest flood fraction, the first bed", kpi(A03, "floodFraction_max"), "-", A03),
+      eng("gas feed of the first bed", kpi(A03, "V_in"), "kmol/s", A03),
+      eng("largest flood fraction, bed near flood (generalized chart)", kpi(A03C, "floodFraction_max"), "-", A03C),
       eng("gas feed of the bed near flood", kpi(A03C, "V_in"), "kmol/s", A03C),
-      pg("gas feed, near flood / step 1", ratio(kpi(A03C, "V_in"), kpi(A03, "V_in")), "-", "packedAbsorber03c / 03"),
+      pg("gas feed, near flood / the first bed", ratio(kpi(A03C, "V_in"), kpi(A03, "V_in")), "-", "packedAbsorber03c / 03"),
       eng("pressure drop of the bed near flood", kpi(A03C, "dP_bed_Pa"), "Pa", A03C),
     ];
     case 8: return R.fourWay.flatMap((r) => [
-      eng(`H_OG, area ${r.effectiveArea}, films ${r.filmCoefficients}`, r.H_OG, "m", a),
-      eng(`N_OG, area ${r.effectiveArea}, films ${r.filmCoefficients}`, r.N_OG, "-", a),
-      eng(`recovery, area ${r.effectiveArea}, films ${r.filmCoefficients}`, r.recovery, "-", a),
-      pg(`H_OG / shipped, area ${r.effectiveArea}, films ${r.filmCoefficients}`, ratio(r.H_OG, shippedHOG()), "-", a),
+      eng(`H_OG, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, r.H_OG, "m", a),
+      eng(`N_OG, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, r.N_OG, "-", a),
+      eng(`recovery, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, r.recovery, "-", a),
+      pg(`H_OG / shipped, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, ratio(r.H_OG, shippedHOG()), "-", a),
     ]);
     default: return [];
   }
@@ -215,7 +219,7 @@ export function valenzAreaTable(): { L: number; uG: number; meas: number; rbf: n
 export const WINDOWS: readonly { law: string; text: string; needle: string; label: string }[] = [
   { law: "Tsai et al. effective area", text: "geometric area 125-500 m²/m³, liquid load 2.5-75 m³/(m² h), surface tension 30-72 mN/m, viscosity 1-15 mPa s, gas 0.6-2.3 m/s", needle: "125--500", label: "sec:packing-tsai" },
   { law: "Tsai et al. effective area", text: "the liquid load window opens at 2.5 m³/(m² h)", needle: "2.5--75", label: "sec:packing-tsai" },
-  { law: "generalised pressure-drop chart", text: "flow parameter F_LV from 0.005 to 5", needle: "0.005 to 5", label: "sec:packing-gpdc" },
+  { law: "generalized pressure-drop chart", text: "flow parameter F_LV from 0.005 to 5", needle: "0.005 to 5", label: "sec:packing-gpdc" },
 ];
 
 /** PAGE arithmetic of the three problems. */
@@ -252,4 +256,21 @@ export function hetpExample(): { HG: number | null; HL: number | null; sweep: He
     if (lambda !== null && HOG !== null && HETP !== null && liquidShare !== null) sweep.push({ lambda, HOG, HETP, liquidShare });
   }
   return { HG: g("HG"), HL: g("HL"), sweep };
+}
+
+/** LABORATORY (read from the file of packingHydraulics01): one measured hydraulic point of Mellapak 250Y with air and water. */
+export interface HydraulicPoint { L: number; F: number; dPdz: number; holdup: number }
+/** One series of the laboratory, at the liquid load nearest to `load`, m3/(m2 h); the loads of a series differ in the second decimal. */
+export function hydraulicSeries(load: number): HydraulicPoint[] {
+  return T.wangHydraulics.points.filter((p) => Math.abs(p[0] - load) < 1).map(([L, F, dPdz, holdup]) => ({ L, F, dPdz, holdup }));
+}
+/** The pressure drop the laboratory takes as flood, Pa/m (the case's floodCriterion). */
+export const FLOOD_CRITERION = T.wangHydraulics.floodCriterion;
+/** The liquid load of the irrigated series the figure follows, m3/(m2 h): the lowest the laboratory ran. */
+export const FIGURE_LOAD = Math.min(...T.wangHydraulics.points.map((p) => p[0]).filter((l) => l > 0));
+/** The points of the figure: one below loading, the first whose holdup is above the plateau, and the first above the flood criterion. */
+export function hydraulicStates(): { below: HydraulicPoint; loading: HydraulicPoint; flood: HydraulicPoint; plateau: number } {
+  const s = hydraulicSeries(FIGURE_LOAD), plateau = s[Math.floor(s.length / 2)]!.holdup;
+  const i = s.findIndex((p) => p.holdup > plateau), f = s.findIndex((p) => p.dPdz >= FLOOD_CRITERION);
+  return { below: s[Math.floor(i / 2)]!, loading: s[i]!, flood: s[f]!, plateau };
 }

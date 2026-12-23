@@ -55,7 +55,7 @@ export const DR_OPENING = "Plant meters carry random errors, so their readings d
 export const THREE_INGREDIENTS: readonly { word: string; means: string }[] = [
   { word: "prior", means: "what was known before the meters were read; at the least, that the balances hold exactly" },
   { word: "likelihood", means: "what the meters say: how probable today's readings are for each possible true state" },
-  { word: "posterior", means: "what is believed now: the prior times the likelihood, a distribution with a centre and a width" },
+  { word: "posterior", means: "what is believed now: the prior times the likelihood, a distribution with a center and a width" },
 ];
 
 export const DR_STEPS: readonly LessonStep[] = [
@@ -63,8 +63,8 @@ export const DR_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Prior, likelihood and posterior",
-    body: "One idea runs through the whole chapter and is stated before any plant is "
-      + "drawn: Bayes is not merely a different "
+    body: "One idea runs through the whole chapter: "
+      + "Bayes is not merely a different "
       + "way of calculating the same result -- it is a way of representing, "
       + "and updating, what we know about the state of a process.  Three "
       + "ingredients carry it.  The prior is what was known about the true "
@@ -86,9 +86,9 @@ export const DR_STEPS: readonly LessonStep[] = [
       { sym: "m", means: "the vector of the meters' readings", unit: "t/h" },
       { sym: "A", means: "the balances, written as a matrix (the balance constraints): A x = 0 says every node closes", unit: "-" },
     ],
-    note: "The following sections build the likelihood and the balances, read the posterior, "
-      + "treat the case of a failed meter, extend the prior beyond the balances "
-      + "and compare the three answers.",
+    note: "The chapter builds the likelihood and the balances, reads the posterior, "
+      + "treats the case of a failed meter, extends the prior beyond the balances "
+      + "and compares the three answers.",
   },
   {
     n: 2,
@@ -231,7 +231,7 @@ export const DR_STEPS: readonly LessonStep[] = [
         eq: String.raw`p(x \,|\, m) \propto p(m \,|\, x)\; p(x)` },
       { step: "The likelihood of independent Gaussian meters:",
         eq: String.raw`p(m \,|\, x) \propto \exp\!\left(-\frac{1}{2}\sum_{j} \frac{(m_j - x_j)^2}{\sigma_j^2}\right)` },
-      { step: "The flat prior on the balance subspace: a constant where A x = 0, zero elsewhere.  The posterior is then the likelihood restricted to that subspace, and minus twice its logarithm is the sum of squares plus a constant -- so the mode is the minimiser of the weighted least-squares reconciliation.",
+      { step: "The flat prior on the balance subspace: a constant where A x = 0, zero elsewhere.  The posterior is then the likelihood restricted to that subspace, and minus twice its logarithm is the sum of squares plus a constant -- so the mode is the minimizer of the weighted least-squares reconciliation.",
         eq: String.raw`-2 \ln p(x \,|\, m) = \sum_{j} \left(\frac{x_j - m_j}{\sigma_j}\right)^{2} + \text{const}, \qquad A\,x = 0` },
     ],
     formula: String.raw`\hat{x} = \operatorname*{arg\,max}_{A x = 0}\; p(x \,|\, m)`,
@@ -257,14 +257,14 @@ export const DR_STEPS: readonly LessonStep[] = [
       + "balances, every other meter says something about it too, because "
       + "the flows they read are tied to it.  The drawing below puts the two "
       + "beside each other for one stream at a time: the likelihood of the "
-      + "meter alone, centred on its reading and as wide as its sigma, and "
-      + "the posterior after the balances, centred on the reconciled flow "
+      + "meter alone, centered on its reading and as wide as its sigma, and "
+      + "the posterior after the balances, centered on the reconciled flow "
       + "and as wide as the engine's posterior standard deviation.  Then all "
       + "seven at once.  The widths are derived under the posterior covariance.",
     formula: String.raw`x_j \,|\, m \;\sim\; \mathrm{N}\!\left(\hat{x}_j,\ \Sigma_{jj}\right), \qquad \sqrt{\Sigma_{jj}} \;<\; \sigma_j`,
     where: [
       { sym: "x_j", means: "the true flow of stream j, uncertain", unit: "t/h" },
-      { sym: "\\hat{x}_j", means: "the reconciled flow of stream j: the centre of its posterior", unit: "t/h" },
+      { sym: "\\hat{x}_j", means: "the reconciled flow of stream j: the center of its posterior", unit: "t/h" },
       { sym: "\\Sigma_{jj}", means: "the posterior variance of stream j, the engine's sigmaReconciled squared (derived under the posterior covariance)", unit: "t2/h2" },
       { sym: "\\sigma_j", means: "the standard uncertainty of meter j", unit: "t/h" },
       { sym: "\\mathrm{N}", means: "the normal (Gaussian) distribution, written with its mean and variance", unit: "-" },
@@ -343,7 +343,7 @@ export const DR_STEPS: readonly LessonStep[] = [
       + "of calibration, fouled, wired to the wrong transmitter.  Such a "
       + "gross error is not random from one reading to the next, so it is "
       + "not described by the meter's sigma, and reconciliation, which "
-      + "trusts the sigmas, cannot recognise it as different from noise.  "
+      + "trusts the sigmas, cannot recognize it as different from noise.  "
       + "The shipped case plants one: the reactor-effluent meter F3 reads 15 t/h "
       + "high -- five of its own sigmas -- and nothing else changes.  The "
       + "two balances F3 appears in jump at once, the reactor's to about -4.7 "
@@ -399,7 +399,7 @@ export const DR_STEPS: readonly LessonStep[] = [
       + "taken at the level that keeps the chance of any false alarm at "
       + "alpha (the Sidak correction, DataReconciliation.cpp:758), which for "
       + "seven meters is about 2.68 instead of 1.96.  On the drifted "
-      + "snapshot F3 scores about -4.86 and is flagged; F2, its neighbour "
+      + "snapshot F3 scores about -4.86 and is flagged; F2, its neighbor "
       + "across the reactor, scores about +2.57 -- pushed up by F3's error, "
       + "and just under the critical value.  Frequentist too, like the global "
       + "test: alpha is a promise about the long run of healthy snapshots, "
@@ -542,7 +542,7 @@ export const DR_STEPS: readonly LessonStep[] = [
       + "Often something was: yesterday's reconciled flows, which cannot "
       + "have moved far overnight, or a soft sensor -- a flow inferred from "
       + "a valve position and a pump curve.  Such knowledge is written as a "
-      + "Gaussian per flow, with its own centre and its own width.  The "
+      + "Gaussian per flow, with its own center and its own width.  The "
       + "product of two Gaussians in the same variable is a Gaussian, so a "
       + "reading and a prior on one flow combine into one pseudo-measurement "
       + "whose precision -- one over the variance -- is the sum of the two "
@@ -559,9 +559,9 @@ export const DR_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\frac{1}{\sigma^{*2}} = \frac{1}{\sigma^2} + \frac{1}{s^2}, \qquad m^{*} = \sigma^{*2}\left(\frac{m}{\sigma^2} + \frac{x_0}{s^2}\right)`,
     where: [
-      { sym: "x_0", means: "the centre of the prior on one flow", unit: "t/h" },
+      { sym: "x_0", means: "the center of the prior on one flow", unit: "t/h" },
       { sym: "s", means: "the width (standard deviation) of that prior", unit: "t/h" },
-      { sym: "x_{0,j}", means: "the prior's centre for flow j", unit: "t/h" },
+      { sym: "x_{0,j}", means: "the prior's center for flow j", unit: "t/h" },
       { sym: "s_j", means: "the prior's width for flow j", unit: "t/h" },
       { sym: "\\sigma", means: "the meter's standard uncertainty for that flow", unit: "t/h" },
       { sym: "m^{*}", means: "the pseudo-measurement the reconciliation then uses", unit: "t/h" },
@@ -575,7 +575,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     title: "Yesterday's estimate as a prior",
     body: "The fourth operation of the witness uses yesterday's reconciled "
       + "flows as the prior, each with a width of 2 % of its value -- an "
-      + "author's judgement of how far a flow may drift in a day, said so "
+      + "author's judgment of how far a flow may drift in a day, said so "
       + "in the case file, because no meter supplies it.  That 2 % is "
       + "one number per flow, and the engine reads it "
       + "as the whole standard deviation of the prior "
@@ -601,7 +601,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     n: 18,
     title: "Process-evolution widening of a prior",
     body: "Yesterday's reconciliation ended with a posterior of its own, "
-      + "centred on yesterday's flows and as narrow as the posterior covariance made it.  "
+      + "centered on yesterday's flows and as narrow as the posterior covariance made it.  "
       + "Using that posterior unchanged as today's prior would claim the "
       + "plant stood still overnight.  If it may have moved -- a feed rate "
       + "changed, a valve was trimmed -- by an amount judged to have a "
@@ -615,7 +615,7 @@ export const DR_STEPS: readonly LessonStep[] = [
       + "the filter itself is not built.  What the engine does "
       + "today is narrower, and it is said plainly: the prior file declares "
       + "one width per flow, and the engine has no term for q of its own.  "
-      + "The witness's 2 % is that whole width, an author's single judgement "
+      + "The witness's 2 % is that whole width, an author's single judgment "
       + "-- not an evolution term added to a yesterday's posterior the case "
       + "does not carry.  A case that wants the widening computes the sum "
       + "below by hand and declares the result as the width.",
@@ -634,7 +634,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     title: "Soft sensors and prior-data conflict",
     body: "A prior on a flow with no meter at all -- a soft sensor -- is "
       + "simply a pseudo-measurement on its own, and it enters the same "
-      + "reconciliation the same way.  A confident prior centred in the wrong "
+      + "reconciliation the same way.  A confident prior centered in the wrong "
       + "place pulls every "
       + "flow it touches, and the balances spread the pull.  The prior-data "
       + "conflict is the check, and it carries the same caveats as the "
@@ -654,7 +654,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     title: "Classical and Bayesian answers compared",
     body: "The same readings, the same balances, three answers.  Classical "
       + "reconciliation returns a set of flows: the ones that close every "
-      + "balance and minimise the weighted squares of the weighted least-squares reconciliation.  It can attach "
+      + "balance and minimize the weighted squares of the weighted least-squares reconciliation.  It can attach "
       + "a covariance to them, as the posterior covariance did, but read classically that "
       + "covariance is the scatter of the method's answer over repeated "
       + "snapshots -- a statement about the estimator, not about what is "
@@ -723,8 +723,8 @@ export const DR_LIMITS: readonly LessonLimit[] = [
     id: "one-error",
     title: "Single gross error",
     body: "The measurement test is sharp for a single bad meter.  Two biased "
-      + "meters can mask each other, or point at an innocent neighbour; "
-      + "serial elimination and the generalised likelihood ratio tests in the "
+      + "meters can mask each other, or point at an innocent neighbor; "
+      + "serial elimination and the generalized likelihood ratio tests in the "
       + "references deal with that, and are not built here.",
   },
   {
@@ -816,7 +816,7 @@ export const DR_QUIZ: readonly QuizQuestion[] = [
       + "(the global test).  Which meter is the measurement test's question "
       + "(the measurement test).  The probability that a meter has failed is a different, "
       + "Bayesian question that needs a failure prior and a model of a faulty "
-      + "meter, and it is named in the section on fault questions, not computed (the section on fault questions).",
+      + "meter, and it is named, not computed, in the section on fault questions.",
   },
   {
     id: "gross-error-spread", steps: [13],
@@ -843,7 +843,7 @@ export const DR_QUIZ: readonly QuizQuestion[] = [
       + "a width of 2 % of its value.  What is that 2 %?",
     options: [
       "Yesterday's posterior width, which the engine computed and carried over",
-      "One author's judgement, read by the engine as the prior's whole "
+      "One author's judgment, read by the engine as the prior's whole "
         + "width, standing both for how well yesterday was known and how far "
         + "the plant may have moved",
       "A Kalman-filter prediction step the engine adds to yesterday's answer",

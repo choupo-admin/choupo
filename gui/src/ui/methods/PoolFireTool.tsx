@@ -175,13 +175,13 @@ function CombustionExample({ cat, fuel }: { cat: Catalogue; fuel: PoolFuel }): J
           <Table.Tr><Table.Td>O2 per mole of fuel</Table.Td><Table.Td>{fx(ox, 2)}</Table.Td><Table.Td><Tex mode="inline" src={"a + \\frac{b}{4} - \\frac{c}{2}"} /></Table.Td></Table.Tr>
           <Table.Tr><Table.Td>ΔH_f of the fuel, ideal gas [kJ/mol]</Table.Td><Table.Td>{fx(f.dHf / 1000, 3)}</Table.Td><Table.Td>record</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>ΔH_f of CO2 / H2O(g) / O2 [kJ/mol]</Table.Td><Table.Td>{fx(p.dHf_CO2 / 1000, 3)} / {fx(p.dHf_H2O / 1000, 3)} / {fx(p.dHf_O2 / 1000, 1)}</Table.Td><Table.Td>records</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>lower heating value of the vapour [kJ/mol]</Table.Td><Table.Td>{fx(vap / 1000, 2)}</Table.Td><Table.Td>Hess</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>lower heating value of the vapor [kJ/mol]</Table.Td><Table.Td>{fx(vap / 1000, 2)}</Table.Td><Table.Td>Hess</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>latent heat at 298.15 K [kJ/mol]</Table.Td><Table.Td>{fx(hv / 1000, 2)}</Table.Td><Table.Td>Watson from Tb = {fx(f.Tb, 2)} K, Tc = {fx(f.Tc, 2)} K, ΔH_v,b = {fx(f.HvapTb / 1000, 2)} kJ/mol</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>lower heating value of the liquid [kJ/mol]</Table.Td><Table.Td>{fx(liq / 1000, 2)}</Table.Td><Table.Td>vapour minus latent heat</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>lower heating value of the liquid [kJ/mol]</Table.Td><Table.Td>{fx(liq / 1000, 2)}</Table.Td><Table.Td>vapor minus latent heat</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>Δh_c [MJ/kg]</Table.Td><Table.Td>{fx(perKg(liq, f.MW) / 1e6, 3)}</Table.Td><Table.Td>divided by M = {fx(f.MW, 3)} g/mol</Table.Td></Table.Tr>
           {fuel === "methanol" && (
             <Table.Tr>
-              <Table.Td>vapour, Bureau of Mines Bulletin 680 [kJ/mol]</Table.Td>
+              <Table.Td>vapor, Bureau of Mines Bulletin 680 [kJ/mol]</Table.Td>
               <Table.Td>{fx(usbm / 1000, 2)}</Table.Td>
               <Table.Td>{USBM_METHANOL_KCAL_MOL} kcal/mol; the catalogue route is {fx(100 * (vap - usbm) / usbm, 1)} % from it</Table.Td>
             </Table.Tr>
@@ -189,7 +189,7 @@ function CombustionExample({ cat, fuel }: { cat: Catalogue; fuel: PoolFuel }): J
         </Table.Tbody>
       </PanTable>
       <PanelNote>
-        {fuel} appears in the corpus in tutorials/{FUEL_PLANT[fuel]}.
+        {fuel} is one of the components of the case tutorials/{FUEL_PLANT[fuel]}.
       </PanelNote>
     </Example>
   );
@@ -383,10 +383,11 @@ export function PoolFireTool(): JSX.Element {
       line: { color: HUE_LINE, width: 1, dash: "dot" },
     }));
     //  4.18 and 5 kW/m2 are close on a log axis: the lower of the pair is
-    //  labelled under its line, every other one above it.
+    //  labelled under its line, and so is 1.42, whose label would meet that one;
+    //  every other one is labelled above its line.
     const annotations: object[] = THRESHOLDS.map((t) => ({
       xref: "paper", x: 1, xanchor: "right", y: Math.log10(t.q / 1000),
-      yanchor: t.id === "usbm-pain" ? "top" : "bottom", text: t.label, showarrow: false,
+      yanchor: t.id === "usbm-pain" || t.id === "hud-people" ? "top" : "bottom", text: t.label, showarrow: false,
       font: { size: 10, color: HUE_LINE },
     }));
     for (const r of pairs) {
@@ -658,7 +659,7 @@ export function PoolFireTool(): JSX.Element {
           </Text>,
         )] },
     { id: "scope", title: title(13), pieces: [step(13)] },
-    { id: "sources", title: "Sources, how each was reached, and its licence",
+    { id: "sources", title: "Sources, how each was reached, and its license",
       pieces: [bench(
         <Box>
           {POOL_SOURCES.map((s) => (

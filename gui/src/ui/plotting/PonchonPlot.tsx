@@ -75,7 +75,7 @@ export function PonchonPlot({ rows, xD, R, showTies, construction }: {
     {
       x: breaks(rows, (r) => r.y1), y: breaks(rows, (r) => kJ(r.H)),
       connectgaps: false,
-      type: "scatter", mode: "lines", name: "saturated vapour  H(y)",
+      type: "scatter", mode: "lines", name: "saturated vapor  H(y)",
       line: { color: PLOT_COLORS.warm, width: 2 },
     },
   ];

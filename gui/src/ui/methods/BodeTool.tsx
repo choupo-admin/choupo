@@ -117,7 +117,8 @@ function makeAxes(
   for (let v = Math.ceil(magBot / stepDb) * stepDb; v <= magTop; v += stepDb)
     magTicks.push(v);
   const phaseTicks: number[] = [];
-  for (let v = Math.ceil(phaseBot / 45) * 45; v <= phaseTop; v += 45)
+  const stepDeg = (phaseTop - phaseBot) > 360 ? 90 : 45;
+  for (let v = Math.ceil(phaseBot / stepDeg) * stepDeg; v <= phaseTop; v += stepDeg)
     phaseTicks.push(v);
   return { x, yMag, yPhase, magTicks, phaseTicks, magTop, magBot, phaseTop, phaseBot };
 }
@@ -155,14 +156,15 @@ function Frame({ ax, wLo, wHi, kind, label }: {
 function curve(
   ax: Axes, wLo: number, wHi: number,
   value: (w: number) => number, y: (v: number) => number,
-  clampLo: number, clampHi: number,
+  windowLo: number, windowHi: number,
 ): string {
   const n = 320;
   const pts: string[] = [];
   for (let i = 0; i <= n; ++i) {
     const w = wLo * Math.pow(wHi / wLo, i / n);
-    const v = Math.min(clampHi, Math.max(clampLo, value(w)));
-    if (!Number.isFinite(v)) continue;
+    const v = value(w);
+    //  A value outside the drawn window is left out, never drawn as a flat line at its edge.
+    if (!Number.isFinite(v) || v < windowLo || v > windowHi) continue;
     pts.push(`${ax.x(w).toFixed(2)},${y(v).toFixed(2)}`);
   }
   return pts.join(" ");
@@ -510,7 +512,7 @@ export function BodeTool(): JSX.Element {
           style={{ whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.35 }}>
           Measured Bode diagram of the stirred tank.  Points: the engine&apos;s fit at
           seven drive frequencies, ωτ from 0.1 to 10 (case{" "}
-          <Text span ff="monospace" size="xs">tutorials/ctrl/{BODE_WITNESS}</Text>).
+          <Text span ff="monospace" size="xs">tutorials/{BODE_WITNESS}</Text>).
           Line: the first-order closed form of section &quot;The first-order lag of a
           stirred tank&quot; at the same τ, evaluated by this chapter.
         </Text>
@@ -734,12 +736,11 @@ export function BodeTool(): JSX.Element {
       <Alert color="yellow" variant="light" title="Constructed by this chapter, not computed by Choupo">
         <Text size="sm">
           The drawing that follows is classical control arithmetic evaluated by this chapter: the four
-          elements, the open loop, both crossover frequencies and both margins.  A search across the
-          engine source on 2026-09-12 finds the frequency-domain content to be the measurement of the
-          preceding figure.  Only the first-order lag has an engine answer to be compared with, and it
-          was compared.  The integrator, dead-time and PID curves are textbook closed forms; Choupo&apos;s unit
-          operations lack a transport delay, and the frequency response of the controller is evaluated
-          nowhere in the tree.
+          elements, the open loop, both crossover frequencies and both margins.  The engine&apos;s own
+          frequency-domain content is the measurement of the preceding figure.  Only the first-order lag
+          has an engine answer to be compared with, and it was compared.  The integrator, dead-time and PID curves are textbook closed forms; Choupo&apos;s unit
+          operations lack a transport delay, and the engine does not evaluate the frequency
+          response of the controller.
         </Text>
       </Alert>
       <Box mt="sm" style={{ display: "grid", gap: 16, gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
@@ -781,7 +782,7 @@ export function BodeTool(): JSX.Element {
           <OriginMark of="page" note="the loop's frequency responses, evaluated by this chapter" />
           <LoopChart spec={spec} showElements={showElements} />
           <Text size="xs" c="dimmed" mt={4}>
-            Open-loop Bode diagram (solid) and its elements (dashed grey).  The dotted vertical lines mark
+            Open-loop Bode diagram (solid) and its elements (dashed gray).  The dotted vertical lines mark
             the gain crossover (violet) and the phase crossover (cyan); the thick segments are the phase
             margin and the gain margin.
           </Text>
@@ -813,9 +814,9 @@ export function BodeTool(): JSX.Element {
               A margin is read for τ_I above τ + θ, and the pole of the integrator at the origin lies
               outside the open-loop-stable condition of the section on the validity of the criterion.</>
           : !m.gain.found && !m.phase.found
-            ? "Neither curve crosses its line inside the window drawn, so that neither margin exists.  A loop whose magnitude never reaches 1 cannot be destabilised by phase alone."
+            ? "Neither curve crosses its line inside the window drawn, so that neither margin exists.  A loop whose magnitude never reaches 1 cannot be destabilized by phase alone."
             : !m.phase.found
-              ? "The phase stays above −180° inside the window drawn, so that no gain margin exists.  A first-order lag with a pure gain is the textbook case: no gain destabilises it, and a dead time or a second lag brings the phase crossover into the window."
+              ? "The phase stays above −180° inside the window drawn, so that no gain margin exists.  A first-order lag with a pure gain is the textbook case: no gain destabilizes it, and a dead time or a second lag brings the phase crossover into the window."
               : !m.gain.found
                 ? "The magnitude stays below 0 dB inside the window drawn, so that no phase margin exists."
                 : m.stable

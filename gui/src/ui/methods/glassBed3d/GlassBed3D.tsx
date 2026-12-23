@@ -41,7 +41,7 @@ export function InstrumentTable({ run, cursor_s }: { run: GlassBedRun; cursor_s?
     <div data-testid="instrument-table">
       <Text size="sm">Differential pressure: {t.dP} ({t.dPNote})</Text>
       <Text size="sm">Pressure at the inlet cell: {t.pIn}; at the outlet: {t.pOut}</Text>
-      <Text size="sm">Outlet analyser: {t.analyser} at {t.time}</Text>
+      <Text size="sm">Outlet analyzer: {t.analyser} at {t.time}</Text>
       <Text size="sm">Feed: {t.rotameter}</Text>
       <Text size="sm">Bed loaded: {t.loaded}</Text>
     </div>
@@ -65,7 +65,7 @@ export default function GlassBed3D(p: GlassBed3DProps) {
       <Text size="xs" fw={600}>Differential pressure {dp}</Text>
       <Text size="xs" c="dimmed">{DP_NOTE}</Text>
       {packingNotes(p.run.packing, drawing).map((n) => <Text size="xs" key={n}>{n}</Text>)}
-      <Text size="xs" c="dimmed">Illustrative, drawn for the eye: the colour and surface of the adsorbent, the arrangement of the particles, the height of the float in the rotameter, the tubing and the room.</Text>
+      <Text size="xs" c="dimmed">Illustrative, drawn for the eye: the color and surface of the adsorbent, the arrangement of the particles, the height of the float in the rotameter, the tubing and the room.</Text>
     </Paper>
   );
   const view = (

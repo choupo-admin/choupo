@@ -89,6 +89,7 @@ import { PLOT_COLORS } from "../plotting/plotly.js";
 import {
   BREAKTHROUGH_LIMITS, BREAKTHROUGH_OPENING, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS,
 } from "./breakthroughLesson.js";
+import { BedFrontsFigure } from "./breakthroughFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { useNarrowViewport } from "./methodsChrome.js";
 import { OriginMark, type EngineRun } from "./origin.js";
@@ -234,13 +235,13 @@ export function decideNormalisation(
   if (components.length > 0 && unanchored.length === 0) {
     return {
       cIn,
-      caption: "Normalised to c/c_in — c_in anchored by the run's own late "
+      caption: "Normalized to c/c_in — c_in anchored by the run's own late "
         + "plateau via the engine KPI c_out_over_cin_final.",
     };
   }
   return {
     cIn: null,
-    caption: `Unnormalised outlet history — no engine anchor for c_in (`
+    caption: `Unnormalized outlet history — no engine anchor for c_in (`
       + `c_out_over_cin_final missing or plateau unusable for: `
       + `${unanchored.join(", ") || "all components"}); c_in is never invented.`,
   };
@@ -533,13 +534,14 @@ export function BreakthroughTool(): JSX.Element {
     // is a c-ratio; a y_out-only run stays raw with its basis stated.
     const norm: NormalisationDecision = detection.concentrationBasis
       ? decideNormalisation(unitKpis, detection.components, lastOutlet)
-      : { cIn: null, caption: "y_out mole-fraction basis — plotted unnormalised "
+      : { cIn: null, caption: "y_out mole-fraction basis — plotted unnormalized "
           + "(the c_in anchor KPI is a concentration ratio)." };
 
     // The displayed trajectory: outlet columns (divided by the anchored c_in
     // and renamed when normalised, verbatim otherwise) + the thermal columns
     // carried over untouched.  TrajectoryPlot then selects via filterVars.
     const vars: { [name: string]: number[] } = {};
+    const labels: { [name: string]: string } = {};   // what the legend says of each column
     const plotted: string[] = [];
     detection.components.forEach((comp, i) => {
       const col = detection.outletColumns[i];
@@ -550,14 +552,17 @@ export function BreakthroughTool(): JSX.Element {
         const name = `${col}/c_in`;
         vars[name] = ys.map((v) => v / cInComp);
         plotted.push(name);
+        labels[name] = `${comp} at the outlet, c/c_in`;
       } else {
         vars[col] = ys;
         plotted.push(col);
+        labels[col] = `${comp} at the outlet, ${detection.concentrationBasis ? "c" : "y"}`;
       }
     });
     for (const tc of detection.thermalColumns) {
       const ys = trajectory.vars[tc];
       if (ys !== undefined) vars[tc] = ys;
+      labels[tc] = /T_max/.test(tc) ? "largest temperature in the bed" : /T_out/.test(tc) ? "temperature at the outlet" : tc;
     }
 
     // The four KPI-emitted front times per component: three vertical markers +
@@ -571,9 +576,12 @@ export function BreakthroughTool(): JSX.Element {
     detection.components.forEach((comp) => {
       const m = extractFrontMarkers(unitKpis, comp);
       const tag = many ? ` (${comp})` : "";
-      if (m.t5 !== null) markers.push({ x: m.t5, label: `t_5%${tag}` });
-      if (m.t50 !== null) markers.push({ x: m.t50, label: `t_50%${tag}` });
-      if (m.t95 !== null) markers.push({ x: m.t95, label: `t_95%${tag}` });
+      //  One label, at the last line: the three lines stand closer together
+      //  than their names are wide.
+      const fronts = [["t_5%", m.t5], ["t_50%", m.t50], ["t_95%", m.t95]]
+        .filter((f): f is [string, number] => f[1] !== null);
+      fronts.forEach(([, x], i) => markers.push(i < fronts.length - 1
+        ? { x } : { x, label: `${fronts.map(([n]) => n).join(", ")}${tag}` }));
       if (m.tStoich !== null) {
         const plateau = norm.cIn !== null ? 1 : lastOutlet[comp] ?? 0;
         const wave = idealSquareWave(m.tStoich, t0, tEnd, plateau);
@@ -588,7 +596,7 @@ export function BreakthroughTool(): JSX.Element {
     return {
       unit: detection.unit, unitKpis, norm, markers, ghost,
       data: { t: trajectory.t, vars } satisfies TrajectoryData,
-      plotted,
+      plotted, labels,
       leftTitle: detection.concentrationBasis
         ? (norm.cIn !== null ? "c/c_in [-]" : "c_out") : "y_out [-]",
       pe: typeof pe === "number" && Number.isFinite(pe) ? pe : null,
@@ -668,6 +676,7 @@ export function BreakthroughTool(): JSX.Element {
       <TrajectoryPlot
         data={view.data}
         filterVars={filterVars}
+        renameVars={view.labels}
         mvVars={detection.thermalColumns}
         eventMarkers={view.markers}
         ghost={view.ghost}
@@ -812,6 +821,15 @@ export function BreakthroughTool(): JSX.Element {
   );
   const ready = view !== null && comp !== undefined;
 
+  // ---- The bed over its curve: the times of the run, the front velocity of
+  //  Example 4 and the LUB of Example 7, handed to the figure.
+  const outlet = view?.plotted[0];
+  const curve = outlet !== undefined && outlet.endsWith("/c_in") ? view!.data.vars[outlet]!.map((v, i) => [view!.data.t[i]!, v] as const) : undefined;
+  const bedFronts = chapter && curve && t5 !== undefined && t50 !== undefined && t95 !== undefined && tSt !== undefined && uSh !== undefined && lub !== undefined ? (
+    <BedFrontsFigure b={{ L: kL, uSh, t5, t50, t95, tSt, lub, tEnd: curve[curve.length - 1]![0], curve }}
+      mark={<>{liveMark()}<OriginMark of="page" arithmetic="limit of the zone at time t = L − u_sh (t_c − t), with t_c the outlet crossing of 0.05 or of 0.95, u_sh of Example 4 and LUB of Example 7" /></>} />
+  ) : null;
+
   // ---- Example 1: the three times of the curve ------------------------------
   const exampleTimes = (
     <Example n={1} title="Breakthrough, median and exhaustion times">
@@ -945,12 +963,12 @@ export function BreakthroughTool(): JSX.Element {
 
   // ---- Example 7: length of unused bed and utilisation ----------------------
   const exampleLub = (
-    <Example n={7} title="Length of unused bed and bed utilisation">
+    <Example n={7} title="Length of unused bed and bed utilization">
       {liveMark()}
       <OriginMark of="page" arithmetic="η = t_b/t_st; LUB = L (1 − t_b/t_st), with the engine's t_b (0.05 level) and t_st and the L of the controls" />
       {!chapter ? chapterOnly : ready && eta !== undefined && lub !== undefined ? (
         <Text size="sm" data-example-lub="">
-          With t_b = {fx(t5, 1)} s and t_st = {fx(tSt, 1)} s the utilisation at
+          With t_b = {fx(t5, 1)} s and t_st = {fx(tSt, 1)} s the utilization at
           breakthrough is η = {fx(eta, 4)}, and the length of unused bed is
           LUB = {fx(kL, 2)} m × (1 − {fx(eta, 4)}) = {fp(100 * lub, 3)} cm,
           {" "}{fp(100 * (1 - eta), 3)} % of the bed.  A longer bed at the same
@@ -1051,7 +1069,7 @@ export function BreakthroughTool(): JSX.Element {
   const blocks: LessonBlock[] = [
     //  The figure stands before its own text: its top is on the first screen.
     { id: "breakthrough-curve", title: BREAKTHROUGH_STEPS[0]!.title,
-      pieces: [bench(figure), { kind: "step", n: 1 }, bench(exampleTimes)] },
+      pieces: [bench(figure), { kind: "step", n: 1 }, ...(bedFronts ? [bench(bedFronts)] : []), bench(exampleTimes)] },
     section("bed-balance", 2, bench(exampleDispersion)),
     section("isotherm", 3, bench(exampleIsotherm)),
     section("stoichiometric-front", 4, bench(exampleFront), bench(exampleIntegral)),
@@ -1073,14 +1091,14 @@ export function BreakthroughTool(): JSX.Element {
           {ready && tSt !== undefined && t5 !== undefined && eta !== undefined
             ? <>In the bed of the controls the engine gives a stoichiometric time
               of {fx(tSt, 0)} s and a breakthrough time of {fx(t5, 0)} s at the 0.05
-              level: a utilisation of {fx(eta, 3)} at breakthrough
+              level: a utilization of {fx(eta, 3)} at breakthrough
               {lub !== undefined ? <>, and a length of unused bed of {fp(100 * lub, 3)} cm</> : null}.</>
-            : <>The stoichiometric time, the breakthrough time and the utilisation
+            : <>The stoichiometric time, the breakthrough time and the utilization
               of the bed of the controls appear here when the engine has integrated
               it.</>}
         </Text>
         {liveMark()}
-        <OriginMark of="page" arithmetic="utilisation = t_b/t_st; LUB = L (1 − t_b/t_st)" />
+        <OriginMark of="page" arithmetic="utilization = t_b/t_st; LUB = L (1 − t_b/t_st)" />
       </Group>
     ),
     steps: BREAKTHROUGH_STEPS, quiz: BREAKTHROUGH_QUIZ,

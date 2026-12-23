@@ -147,15 +147,18 @@ export function SlopeCobweb({ a, w, onGain }: {
         <text x={8} y={CM - 12} fontSize={9} fill={INK}>
           what comes back
         </text>
+        <clipPath id="relax-cobweb-box">
+          <rect x={CM} y={CM} width={CW - 2 * CM} height={CH - 2 * CM} />
+        </clipPath>
         {/* the diagonal: the answer lies where the curve meets it */}
         <line x1={cx(-CLIM)} y1={cy(-CLIM)} x2={cx(CLIM)} y2={cy(CLIM)}
           stroke={INK} strokeWidth={1} strokeDasharray="1 3" />
         {/* G: slope a */}
         <line x1={cx(-CLIM)} y1={cy(-CLIM * a)} x2={cx(CLIM)} y2={cy(CLIM * a)}
-          stroke={GAIN_COLOUR} strokeWidth={2.2} />
+          stroke={GAIN_COLOUR} strokeWidth={2.2} clipPath="url(#relax-cobweb-box)" />
         {/* H: slope 1 - w + w a */}
         <line x1={cx(-CLIM)} y1={cy(-CLIM * aEff)} x2={cx(CLIM)} y2={cy(CLIM * aEff)}
-          stroke={RELAXED} strokeWidth={2.2} strokeDasharray="6 3" />
+          stroke={RELAXED} strokeWidth={2.2} strokeDasharray="6 3" clipPath="url(#relax-cobweb-box)" />
         {/* direct staircase, dotted; relaxed staircase, solid */}
         <polyline points={poly(staircase(a))} fill="none" stroke={GAIN_COLOUR}
           strokeWidth={1} strokeDasharray="2 2" opacity={0.8} />
@@ -174,7 +177,7 @@ export function SlopeCobweb({ a, w, onGain }: {
           }} />
         <text x={cx(1) + 12} y={cy(clamp(a, -CLIM, CLIM)) + 3} fontSize={10}
           fill={GAIN_COLOUR}>a = {a.toFixed(2)}</text>
-        <text x={CM + 4} y={CM + 4} fontSize={10} fill={RELAXED}>
+        <text x={CW - CM} y={CM - 12} textAnchor="end" fontSize={10} fill={RELAXED}>
           effective slope = {aEff.toFixed(2)}
         </text>
       </svg>
@@ -290,8 +293,10 @@ export function GainMap({ a, w, onPoint }: {
           height={my(ENGINE_W_MAX) - my(W_MAX)} fill={OVER_FILL} />
         <text x={MX1 - 4} y={my(W_MAX) + 12} textAnchor="end" fontSize={9}
           fill={INK}>w &gt; 1: over-relaxation (Wegstein; outside recycleRelaxation)</text>
-        <text x={mx(1.5)} y={my(0.5)} textAnchor="middle" fontSize={10}
-          fill={INK}>a &gt; 1: no w converges</text>
+        <text x={mx(1.5)} y={my(0.55)} textAnchor="middle" fontSize={10}
+          fill={INK}>a &gt; 1:</text>
+        <text x={mx(1.5)} y={my(0.45)} textAnchor="middle" fontSize={10}
+          fill={INK}>no w converges</text>
         <text x={mx(-0.6)} y={my(0.25)} textAnchor="middle" fontSize={10}
           fill={INK}>|1 − w + w a| &lt; 1</text>
         {ticksA.map((t) => (
@@ -322,7 +327,7 @@ export function GainMap({ a, w, onPoint }: {
         {/* the optimal factor */}
         <polyline points={opt.join(" ")} fill="none" stroke={RELAXED}
           strokeWidth={2.2} />
-        <text x={mx(-1.5)} y={my(optimalW(-1.5) ?? 0.4) - 6} fontSize={9}
+        <text x={mx(0.12)} y={my(1.3)} textAnchor="end" fontSize={9}
           fill={RELAXED}>w = 1/(1 − a)</text>
         {/* the point the controls set */}
         <circle cx={mx(a)} cy={my(w)} r={7} fill="#fff" stroke="#000"

@@ -137,8 +137,10 @@ describe("the relations the chapter says the engine evaluates", () => {
     expect(tu).toContain('kpis_["HETP_local_mean"] = sHETP / np;');
     expect(tu).toContain("dy/dz = (y*(x = y) - y) / H_OG(z)");
   });
-  it("the absorber unit counts stages by the Kremser method", () => {
-    expect(read("src/unitOperations/separation/Absorber.H")).toMatch(/solved by the Kremser/);
+  it("the absorber unit solves the balances of a declared number of ideal stages", () => {
+    const src = read("src/unitOperations/separation/Absorber.cpp");
+    expect(src).toContain('oper->lookupScalar("stages")');
+    expect(src).toContain("xs[i] = thomasSolve(a, b, c, d);");
   });
   it("the Theory Guide has the packed-bed label the registry points to", () => {
     expect(read("docs/theoryGuide.tex")).toContain("\\label{sec:packed-bed}");

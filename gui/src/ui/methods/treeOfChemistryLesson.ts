@@ -41,8 +41,8 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 /** The opening paragraph: the chapter's summary. */
 export const TREE_OPENING =
   "The commodity chemicals form one directed graph. A node is a substance; an edge is a named production route "
-  + "with a balanced equation, a yield band and a citation. Following the edges backwards from any product ends at one "
-  + "of eleven roots: seven organic (ethylene, propylene, the C4 olefins, benzene, toluene, the xylenes, and synthesis "
+  + "with a balanced equation, a yield band and a citation. Following the edges backwards from a product leads to one or more "
+  + "of eleven roots, or to a feedstock that no route makes: seven organic (ethylene, propylene, the C4 olefins, benzene, toluene, the xylenes, and synthesis "
   + "gas with methanol as its first derivative) and four inorganic (ammonia, sulfuric acid, chlorine with caustic soda, "
   + "and the nitric and phosphoric acids). The mass of an input per kilogram of product is the stoichiometric floor "
   + "\\(b\\) divided by the yield \\(y\\); along a chain the ratios multiply; a co-product forms in the ratio of the "
@@ -210,14 +210,14 @@ export const TREE_STEPS: readonly LessonStep[] = [
     title: "Hydrogen per carbon atom",
     body: "Replacing a root means making the same molecule from other atoms. Fossil methanol is made from carbon monoxide "
       + "and hydrogen that came from methane; the transition route makes it from carbon dioxide and hydrogen that "
-      + "came from electrolysed water. The quantity common to every step of a carbon chain is the moles of H\\(_2\\) "
+      + "came from electrolyzed water. The quantity common to every step of a carbon chain is the moles of H\\(_2\\) "
       + "the equation consumes for each carbon atom it builds in the target, \\(\\eta_\\mathrm{H}\\). It is derived from the "
       + "stoichiometry and never stored: CO\\(_2\\) to methanol takes three, CO\\(_2\\) to methane four, the reverse "
       + "water-gas shift one. A negative value means the step releases hydrogen (toluene from methanol), and a step "
       + "that carries no H\\(_2\\) term shows none, because its hydrogen entered upstream, inside the substance it consumes.",
     formula: String.raw`\eta_\mathrm{H}=\frac{-\nu_\mathrm{H2}}{\nu_t\,n_\mathrm{C}}`,
     where: [
-      { sym: "\\eta_\\mathrm{H}", means: "moles of H2 consumed per carbon atom of the target", unit: "mol H2 per mol C" },
+      { sym: "\\eta_\\mathrm{H}", means: "moles of H2 consumed per carbon atom of the target", unit: "mol H₂ per mol C" },
       { sym: "\\nu_\\mathrm{H2}", means: "stoichiometric number of H2 in the route (negative when H2 is a reactant)" },
       { sym: "\\nu_t", means: "stoichiometric number of the target (positive)" },
       { sym: "n_\\mathrm{C}", means: "carbon atoms in one molecule of the target, from its formula in the component record" },
@@ -254,7 +254,7 @@ export const TREE_STEPS: readonly LessonStep[] = [
       + "estimates. The figures read from a source are the IEA production volumes and four ammonia intensities (three of "
       + "energy, one of direct CO\\(_2\\)), each with its location in the report. The masses of the chapter are therefore of the "
       + "right order and in the right ratios, and their bands state what is believed of a plant, not what a plant "
-      + "measured. A route that has a Choupo case links to it; a route without one is labelled so.",
+      + "measured. A route that has a Choupo case links to it; a route without one is labeled so.",
     note: "In the engine. The stoichiometric floor is the one quantity that an engine run reproduces (the engine example of the third section); the "
       + "bands have no engine counterpart. Validity. Bands are intervals of belief, not confidence intervals.",
   },
@@ -280,7 +280,7 @@ export const TREE_LIMITS: readonly LessonLimit[] = [
     body: "Only some routes carry an energy figure, and of those only the four ammonia intensities are read from a source. "
       + "The others are the curator's, and the origin word is shown beside each." },
   { id: "citations", title: "Citation of the sources",
-    body: "The text sources of the records (listed in the table of sources, with licence and verification) are cited by "
+    body: "The text sources of the records (listed in the table of sources, with license and verification) are cited by "
       + "work; no book chapter or equation number is quoted for a yield band, and the stoichiometric relations of "
       + "this chapter are derived in the text." },
 ];

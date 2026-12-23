@@ -64,17 +64,16 @@ const nice = (lo: number, hi: number): { lo: number; hi: number } => {
   return { lo: lo - pad, hi: hi + pad };
 };
 
-const tickValues = (lo: number, hi: number, n = 4): number[] => {
+const tickValues = (lo: number, hi: number, n = 4): { at: number[]; digits: number } => {
   const raw = (hi - lo) / n;
   const mag = Math.pow(10, Math.floor(Math.log10(raw)));
   const f = raw / mag;
   const step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag;
+  const digits = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
   const out: number[] = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
-  return out;
+  return { at: out, digits };
 };
-
-const fmt = (v: number): string => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2).replace(/\.?0+$/, ""));
 
 export function TraceChart({
   x, series, bands = [], spans = [], xLabel, yLabel, height = 190, yDomain, ariaLabel, id,
@@ -92,7 +91,7 @@ export function TraceChart({
 }): JSX.Element {
   const W = 560;
   const H = height;
-  const ML = 46, MR = 12, MT = 10, MB = 34;
+  const ML = 46, MR = 12, MT = 20, MB = 34;
   const xs = series.flatMap((s) => s.x ?? x);
   const x0 = Math.min(...xs);
   const x1 = Math.max(...xs);
@@ -109,26 +108,25 @@ export function TraceChart({
           <rect key={i} x={px(s.from)} y={MT} width={Math.max(0, px(s.to) - px(s.from))} height={H - MB - MT}
             fill={s.color ?? "#ffa94d"} opacity={0.18} />
         ))}
-        {yt.map((v) => (
+        {yt.at.map((v) => (
           <g key={`y${v}`}>
             <line x1={ML} x2={W - MR} y1={py(v)} y2={py(v)} stroke={GRID} strokeDasharray="2 4" />
-            <text x={ML - 5} y={py(v) + 3} textAnchor="end" fontSize={9} fill={INK}>{fmt(v)}</text>
+            <text x={ML - 5} y={py(v) + 3} textAnchor="end" fontSize={9} fill={INK}>{v.toFixed(yt.digits)}</text>
           </g>
         ))}
-        {xt.map((v) => (
+        {xt.at.map((v) => (
           <g key={`x${v}`}>
             <line x1={px(v)} x2={px(v)} y1={H - MB} y2={H - MB + 3} stroke={INK} />
-            <text x={px(v)} y={H - MB + 13} textAnchor="middle" fontSize={9} fill={INK}>{fmt(v)}</text>
+            <text x={px(v)} y={H - MB + 13} textAnchor="middle" fontSize={9} fill={INK}>{v.toFixed(xt.digits)}</text>
           </g>
         ))}
         <line x1={ML} x2={W - MR} y1={H - MB} y2={H - MB} stroke={INK} />
         <line x1={ML} x2={ML} y1={MT} y2={H - MB} stroke={INK} />
         <text x={(ML + W - MR) / 2} y={H - 4} textAnchor="middle" fontSize={10} fill={INK}>{xLabel}</text>
-        <text x={10} y={MT + 4} fontSize={10} fill={INK}>{yLabel}</text>
+        <text x={10} y={10} fontSize={10} fill={INK}>{yLabel}</text>
         {bands.map((b, i) => (
           <g key={`b${i}`}>
             <line x1={ML} x2={W - MR} y1={py(b.y)} y2={py(b.y)} stroke={b.color ?? "#ff8787"} strokeWidth={1.3} strokeDasharray="6 3" />
-            <text x={W - MR - 2} y={py(b.y) - 3} textAnchor="end" fontSize={9} fill={b.color ?? "#ff8787"}>{b.label}</text>
           </g>
         ))}
         {series.map((s, si) => {
@@ -153,6 +151,11 @@ export function TraceChart({
           return <path key={si} d={d} fill="none" stroke={col} strokeWidth={1.6}
             strokeDasharray={s.dashed ? "5 3" : undefined} />;
         })}
+        {/* the labels of the reference lines stand over the curves, on a halo of the page's colour */}
+        {bands.map((b, i) => (
+          <text key={`l${i}`} x={W - MR - 2} y={py(b.y) - 3} textAnchor="end" fontSize={9} fill={b.color ?? "#ff8787"}
+            stroke="var(--mantine-color-body)" strokeWidth={3} paintOrder="stroke">{b.label}</text>
+        ))}
       </svg>
       <Legend series={series} />
     </Box>

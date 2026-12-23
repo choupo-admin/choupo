@@ -10,7 +10,7 @@
   column29_refused_two_liquids -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Water + 1-butanol column, refused: a stage liquid splits (C538 slice A)";
 

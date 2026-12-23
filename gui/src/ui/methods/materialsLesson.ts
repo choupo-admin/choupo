@@ -137,8 +137,8 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Austenitic stainless steel: 304 and 316",
-    body: "Steel with at least about 10.5 per cent chromium forms on its surface, by itself, a chromium oxide film a few nanometres thick that is impervious "
-      + "and re-forms wherever oxygen reaches a scratched metal: passivity makes a steel stainless. About 8 per cent nickel keeps the crystal face-centred cubic "
+    body: "Steel with at least about 10.5 per cent chromium forms on its surface, by itself, a chromium oxide film a few nanometers thick that is impervious "
+      + "and re-forms wherever oxygen reaches a scratched metal: passivity makes a steel stainless. About 8 per cent nickel keeps the crystal face-centered cubic "
       + "at room temperature (see the section on crystal structure), which is austenitic stainless steel. Grade 304 (UNS S30400, nominally 18 per cent chromium "
       + "and 8 per cent nickel) is the general grade. Grade 316 (UNS S31600) adds about 2 per cent molybdenum, which makes the film harder to break down locally "
       + "where chlorides are present: the pitting of brines, seawater and many process streams. An empirical index ranks alloys for that resistance.",
@@ -162,19 +162,19 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       + "cracking mechanisms); the limits are a narrower temperature window and more demanding welding. Nickel alloys are the next step in price and resistance: "
       + "a nickel-molybdenum-chromium alloy (UNS N10276) for hot chloride solutions and many reducing acids; a nickel-chromium-molybdenum alloy (UNS N06625) for "
       + "strength and corrosion together; a nickel-copper alloy (UNS N04400) in hydrofluoric acid and seawater. Titanium (commercially pure, UNS R50400) resists "
-      + "seawater and oxidising chloride solutions, which makes it the tube material of seawater coolers and of wet chlorine; reducing acids attack it, and it "
+      + "seawater and oxidizing chloride solutions, which makes it the tube material of seawater coolers and of wet chlorine; reducing acids attack it, and it "
       + "can ignite in dry chlorine, so the metal that serves one chlorine service is a hazard in the next. Each of these is selected after a cheaper material "
       + "has been shown to fail.",
   },
   {
     n: 5,
-    title: "Copper alloys and aluminium",
+    title: "Copper alloys and aluminum",
     body: "Copper alloys conduct heat well and resist marine fouling, which is why copper-nickel (90/10, UNS C70600) and brasses are used for tubes of "
       + "cooling-water exchangers and condensers. Copper alloys crack under stress in ammonia, so an ammonia plant excludes copper and brass from every wetted "
-      + "part. Aluminium is light, conducts heat well and, being face-centred cubic (see the section on the ductile-brittle transition), stays tough to the "
+      + "part. Aluminum is light, conducts heat well and, being face-centered cubic (see the section on the ductile-brittle transition), stays tough to the "
       + "temperature of liquid nitrogen and below. Its niche is cryogenic service, such as the brazed plate-fin exchangers of air separation and gas "
       + "liquefaction. It is weak at high temperature and attacked by alkalis and by mercury, which is why a gas plant removes traces of mercury upstream of "
-      + "its aluminium exchangers.",
+      + "its aluminum exchangers.",
   },
   {
     n: 6,
@@ -182,11 +182,11 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     body: "Where no affordable metal resists a fluid, a metal shell carries the pressure and a lining carries the chemistry. Fluoropolymer linings (PTFE, PFA) "
       + "resist almost every chemical but soften with temperature, are permeated slowly by gases, and a lining that is not bonded or vented can buckle inward "
       + "under vacuum. Glass-lined steel is the batch reactor of fine chemicals and pharmaceuticals: glass resists acids and is damaged by hot alkalis, thermal "
-      + "shock and impact. Fibre-reinforced plastic serves hydrochloric acid, hypochlorite and brines at modest temperature. Impervious graphite makes heat "
-      + "exchangers for hot hydrochloric and sulphuric acids. Refractories (firebrick and castable ceramic) do the same for temperature: in a furnace, a reformer "
-      + "or a sulphur-recovery reactor the lining keeps the steel shell at a temperature at which it keeps its strength. The general rule is to separate the "
+      + "shock and impact. Fiber-reinforced plastic serves hydrochloric acid, hypochlorite and brines at modest temperature. Impervious graphite makes heat "
+      + "exchangers for hot hydrochloric and sulfuric acids. Refractories (firebrick and castable ceramic) do the same for temperature: in a furnace, a reformer "
+      + "or a sulfur-recovery reactor the lining keeps the steel shell at a temperature at which it keeps its strength. The general rule is to separate the "
       + "function of holding pressure from the function of resisting the fluid and to give each to the cheapest material that performs it. Clad plate, a few "
-      + "millimetres of stainless steel or nickel alloy bonded to a carbon-steel backing, applies the same rule in metal.",
+      + "millimeters of stainless steel or nickel alloy bonded to a carbon-steel backing, applies the same rule in metal.",
   },
   {
     n: 7,
@@ -202,12 +202,12 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Crystal structure: ferrite and austenite",
-    body: "Pure iron at room temperature is body-centred cubic (BCC): an atom at each corner of a cube and one at its centre. This is ferrite, alpha iron. Above "
-      + "912 degrees C it is face-centred cubic (FCC), with an atom at each corner and at the centre of each face: austenite, gamma iron. Above 1394 degrees C it "
+    body: "Pure iron at room temperature is body-centered cubic (BCC): an atom at each corner of a cube and one at its center. This is ferrite, alpha iron. Above "
+      + "912 degrees C it is face-centered cubic (FCC), with an atom at each corner and at the center of each face: austenite, gamma iron. Above 1394 degrees C it "
       + "is BCC again (delta iron) until it melts at 1538 degrees C. Alloying moves these boundaries. Nickel, manganese and nitrogen widen the austenite field, and "
-      + "enough nickel holds steel FCC to room temperature and below, which is what an austenitic stainless steel is. Chromium and molybdenum favour ferrite, and a "
+      + "enough nickel holds steel FCC to room temperature and below, which is what an austenitic stainless steel is. Chromium and molybdenum favor ferrite, and a "
       + "duplex steel is balanced to hold the two in roughly equal parts. An FCC crystal has many closely packed planes on which atoms slide; a BCC crystal has "
-      + "fewer and requires thermal activation to use them, and that difference governs the behaviour in the cold (see the ductile-brittle transition).",
+      + "fewer and requires thermal activation to use them, and that difference governs the behavior in the cold (see the ductile-brittle transition).",
   },
   {
     n: 9,
@@ -231,11 +231,11 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     body: "A ferritic steel bar pulled at room temperature stretches, necks and tears, absorbing much energy. Below its ductile-brittle transition it fractures flat, "
       + "like glass, with little energy absorbed. In BCC iron the stress needed to make atoms slip rises steeply as the temperature falls, while the stress "
       + "needed to cleave the crystal hardly changes; below the transition the steel cleaves before it yields. An FCC metal (austenitic stainless steel, "
-      + "aluminium, copper, nickel) slips readily at any temperature and has no such transition. The notched-bar impact test, absorbed energy against "
+      + "aluminum, copper, nickel) slips readily at any temperature and has no such transition. The notched-bar impact test, absorbed energy against "
       + "temperature, measures the transition, and pressure-vessel codes set for each carbon steel a minimum design metal temperature, with impact testing "
       + "below it. The green-ammonia base case shows the consequence of a record that carries no such field: its postDict puts SS304 on every item that goes "
       + "below 0 degrees C, because austenitic stainless steel keeps its toughness there and the generic carbon-steel record states no minimum design "
-      + "temperature. The rule is conservative, adopted because the data to refine it are absent from the tree.",
+      + "temperature. The rule is conservative, adopted because the data to refine it are absent from the records.",
   },
   {
     n: 11,
@@ -253,14 +253,14 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "T_\\mathrm{h}", means: "the homologous temperature: the service temperature as a fraction of the melting temperature", unit: "-" },
       { sym: "T", means: "the metal's service temperature", unit: "K" },
-      { sym: "T_\\mathrm{m}", means: "the metal's melting temperature (iron 1811 K, 1538 degrees C; aluminium 933 K)", unit: "K" },
+      { sym: "T_\\mathrm{m}", means: "the metal's melting temperature (iron 1811 K, 1538 degrees C; aluminum 933 K)", unit: "K" },
     ],
     derivation: [
       { step: "The threshold T_h = 0.4 applied to iron gives the service temperature at which creep enters the design.",
         eq: String.raw`T_\mathrm{h} \approx 0.4 \;\Rightarrow\; T \approx 0.4 \times 1811\ \text{K} \approx 724\ \text{K} \approx 451\ {}^{\circ}\text{C}` },
     ],
     note: "Four tenths is a {@design-heuristic|rule of thumb} that locates the range; the temperature at which creep governs a given steel is read from the code's allowable-stress "
-      + "tables (ASME Section II Part D). The same rule puts the onset for aluminium near 0.4 x 933 = 373 K.",
+      + "tables (ASME Section II Part D). The same rule puts the onset for aluminum near 0.4 x 933 = 373 K.",
   },
   {
     n: 12,
@@ -270,7 +270,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       + "the consumables and the residual stress of the shrinking weld together crack steels hours after welding (cold cracking). Weldability is judged from the "
       + "composition, by one number that weights each alloying element by its tendency to a hard HAZ. The remedies are a low carbon equivalent, low-hydrogen "
       + "consumables, preheat (which slows the cooling) and post-weld heat treatment (PWHT): heating the finished vessel to temper the HAZ and relax the residual "
-      + "stress, required by the codes above a thickness and a standard defence where carbon steel cracks under stress in a fluid, such as caustic, amines and the "
+      + "stress, required by the codes above a thickness and a standard defense where carbon steel cracks under stress in a fluid, such as caustic, amines and the "
       + "ammonia of the section on ammonia cracking.",
     formula: String.raw`\mathrm{CE} = w_\mathrm{C} + \frac{w_\mathrm{Mn}}{6} + \frac{w_\mathrm{Cr} + w_\mathrm{Mo} + w_\mathrm{V}}{5} + \frac{w_\mathrm{Ni} + w_\mathrm{Cu}}{15}`,
     where: [
@@ -288,15 +288,15 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 13,
-    title: "Sensitisation, the L grades and loss of passivity",
+    title: "Sensitization, the L grades and loss of passivity",
     defines: [
-      { id: "sensitisation", name: "Sensitisation",
+      { id: "sensitisation", name: "Sensitization",
         terms: ["sensitisation", "sensitised"] },
     ],
     body: "Austenitic stainless steel has its own welding hazard. Held between roughly 450 and 850 degrees C, a range the HAZ of every weld crosses, the carbon of 304 "
       + "combines with chromium as carbides along the grain boundaries. The metal beside each boundary retains too little chromium to remain passive and, in an "
-      + "acid, corrodes along the boundaries while the grains survive: sensitisation, or weld decay. Two remedies act by composition: the L grades (304L, UNS "
-      + "S30403, and 316L, UNS S31603) hold carbon below 0.03 per cent, and the stabilised grades (321 and 347) add titanium or niobium, which take the carbon "
+      + "acid, corrodes along the boundaries while the grains survive: sensitization, or weld decay. Two remedies act by composition: the L grades (304L, UNS "
+      + "S30403, and 316L, UNS S31603) hold carbon below 0.03 per cent, and the stabilized grades (321 and 347) add titanium or niobium, which take the carbon "
       + "first. Passivity fails in other ways as well. The film requires oxygen to heal, so in a reducing acid or a stagnant crevice it is not repaired; and "
       + "chloride ions break it down locally, so the attack concentrates in a pit or a crack instead of spreading evenly. A stainless steel either corrodes "
       + "negligibly or fails at one spot, and the second case is the more dangerous, because a measurement of wall thickness does not detect it.",
@@ -310,13 +310,13 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       { id: "corrosion-allowance", name: "Corrosion allowance",
         terms: ["corrosion allowance", "corrosion allowances"] },
     ],
-    body: "Where a metal corrodes evenly, the design pays for the loss in advance. A corrosion rate in millimetres per year, from coupon tests in the process "
+    body: "Where a metal corrodes evenly, the design pays for the loss in advance. A corrosion rate in millimeters per year, from coupon tests in the process "
       + "fluid, plant experience or the published corrosion surveys (Fontana; the AMPP data), times the design life is the corrosion allowance, added to the "
       + "thickness the pressure requires. That thickness follows from one force balance, the form in the inside diameter of the cylindrical-shell rule of ASME "
       + "Section VIII Division 1, UG-27(c)(1), t = PR/(SE - 0.6P) with D = 2R, and it is the wall the engine computes for every vessel it sizes. Two consequences "
       + "follow. The allowance is added, not multiplied: on a low-pressure vessel it can be most of the wall. And the material enters through S alone: a "
       + "material of half the allowable stress needs about twice the pressure wall. An allowance pays only for even corrosion; pitting, cracking and "
-      + "intergranular attack (the sections on sensitisation and on cracking mechanisms) are not paid for by extra metal and are avoided by the choice of material.",
+      + "intergranular attack (the sections on sensitization and on cracking mechanisms) are not paid for by extra metal and are avoided by the choice of material.",
     formula: String.raw`c_\mathrm{a} = r\, t_\mathrm{life}, \qquad t = \frac{P\, D}{2\, S\, E - 1.2\, P} + c_\mathrm{a}`,
     where: [
       { sym: "c_\\mathrm{a}", means: "the corrosion allowance: metal added to be removed (the engine's corrosionAllow; 3 mm when a case declares none, announced)", unit: "m" },
@@ -351,12 +351,12 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     n: 15,
     title: "Temperature window and cracking mechanisms",
     body: "Every material has a temperature window. Its lower edge is toughness (the ductile-brittle transition); its upper edge is strength and creep, scaling in "
-      + "air and attack by hot gases. Within the window the sudden failures of chemical plants arise from a few localised mechanisms, not from the even corrosion "
+      + "air and attack by hot gases. Within the window the sudden failures of chemical plants arise from a few localized mechanisms, not from the even corrosion "
       + "an allowance pays for. Chloride stress-corrosion cracking of austenitic stainless steel requires three conditions together, tensile stress (residual stress "
       + "from welding suffices), chlorides, and a temperature above roughly 60 degrees C; it then cracks a wall through in months, and is found classically under "
       + "wet insulation, where rain leaches chlorides onto hot pipe. The remedies are a duplex or nickel alloy, or removing one of the three conditions. Pitting "
       + "and crevice corrosion are the local breakdown of passivity, ranked by the PREN. Hydrogen embrittlement: atomic hydrogen formed at a corroding surface, "
-      + "above all in wet hydrogen sulphide, enters a high-strength steel and cracks it under stress at room temperature; sour-service standards limit the hardness "
+      + "above all in wet hydrogen sulfide, enters a high-strength steel and cracks it under stress at room temperature; sour-service standards limit the hardness "
       + "of steels and welds for that reason (ISO 15156 / NACE MR0175).",
   },
   {
@@ -378,7 +378,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     body: "Carbon and low-alloy steels in liquid anhydrous ammonia (storage spheres, transport tanks, the agricultural nurse tanks where the problem was first seen) "
       + "crack under stress. Loginow's recapitulation of three decades of field and laboratory experience (Materials Performance, 1986) identifies air as the primary "
       + "cause: a few parts per million of oxygen in the ammonia suffice. Water inhibits it: Loginow and Phelps recommended in 1962 at least 0.2 per cent water, and "
-      + "the water must be present at all times, because ammonia condensing on cool steel in the vapour space carries less water and more oxygen than the liquid. "
+      + "the water must be present at all times, because ammonia condensing on cool steel in the vapor space carries less water and more oxygen than the liquid. "
       + "The cracks concentrate in as-welded heat-affected zones and repair welds, and susceptibility rises with stress and with the strength of the steel. The "
       + "mitigations follow: exclude air (purge new vessels, discharge non-condensables), keep the water in, heat treat after any welding, prefer lower-strength "
       + "steels, and inspect periodically, wet fluorescent magnetic-particle testing being the most sensitive method the article names. A Choupo record has no field "
@@ -388,11 +388,11 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     n: 18,
     title: "The material factor in bare-module cost",
     body: "A material is finally chosen against its price, and in a bare-module estimate (Turton et al., Chapter 7 and Appendix A) the material enters as one factor on part "
-      + "of the purchased cost. F_M multiplies only the B_2 part: the installation that B_1 stands for (foundations, piping, instruments, labour) costs the same "
+      + "of the purchased cost. \\(F_M\\) multiplies only the \\(B_2\\) part: the installation that \\(B_1\\) stands for (foundations, piping, instruments, labor) costs the same "
       + "whatever the shell is made of. The material enters a second time through the pressure factor, which for a vessel is the wall formula over a reference "
-      + "thickness, so a material of lower allowable stress raises F_P as well. Two bounds follow from the form. For a given vessel the ratio of the cost in a "
-      + "material of factor F_M to the cost in carbon steel is (B_1 + B_2 F_M F_P)/(B_1 + B_2 F_P), which lies between 1 and F_M and tends to F_M as B_2 F_P grows "
-      + "against B_1. And because the cost is lowest in the cheapest material only at purchase, the material of lowest total cost over the life of a plant can be "
+      + "thickness, so a material of lower allowable stress raises \\(F_P\\) as well. Two bounds follow from the form. For a given vessel and one \\(F_P\\) the ratio of the cost in a "
+      + "material of factor \\(F_M\\) to the cost in carbon steel is \\((B_1 + B_2 F_M F_P)/(B_1 + B_2 F_P)\\), which lies between 1 and \\(F_M\\) and tends to \\(F_M\\) as \\(B_2 F_P\\) grows "
+      + "against \\(B_1\\); a material of much lower allowable stress has a larger \\(F_P\\) of its own and can cost more than \\(F_M\\) times the carbon-steel vessel. And because the cost is lowest in the cheapest material only at purchase, the material of lowest total cost over the life of a plant can be "
       + "a dearer alloy installed once in place of carbon steel replaced twice; the engine prices what is bought, not what is replaced.",
     formula: String.raw`C_\mathrm{BM} = C_p\,(B_1 + B_2\, F_M\, F_P), \qquad F_P = \max\!\left(\frac{t_P + 0.00315}{0.0063},\; 1\right), \qquad t_P = \frac{P_\mathrm{g}\, D}{2\,(S - 0.6\, P_\mathrm{g})}`,
     where: [
@@ -408,9 +408,9 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       { sym: "S", means: "the allowable stress of the material record (its sigma_y)", unit: "bar" },
     ],
     note: "The constants 0.00315 m and 0.0063 m are the reference corrosion allowance and the reference minimum thickness of the textbook correlation. The algebra "
-      + "2(S - 0.6 P_g) = 2S - 1.2 P_g shows that t_P is the wall of the shell section at E = 1 and no allowance; the wall on the design sheet and the wall inside "
-      + "F_P differ because one carries the case's allowance and efficiency and the other the correlation's reference. Engine and textbook: the engine holds one "
-      + "F_M per record for any kind of item, where the textbook tabulates it by kind of equipment. In the engine: costing/Turton.cpp.",
+      + "\\(2(S - 0.6 P_\\mathrm{g}) = 2S - 1.2 P_\\mathrm{g}\\) shows that \\(t_P\\) is the wall of the shell section at E = 1 and no allowance; the wall on the design sheet and the wall inside "
+      + "\\(F_P\\) differ because one carries the case's allowance and efficiency and the other the correlation's reference. Engine and textbook: the engine holds one "
+      + "\\(F_M\\) per record for any kind of item, where the textbook tabulates it by kind of equipment. In the engine: costing/Turton.cpp.",
   },
 
   // ---- Part 5: seals and gaskets ------------------------------------------
@@ -419,9 +419,9 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     title: "Gaskets and flanged joints",
     body: "A welded wall rarely leaks; a plant leaks at its joints (every flange, valve stem and pump shaft) because there two parts that can move against each other "
       + "must seal. A gasket is a softer element squeezed between two flanges by the bolts: it flows into the roughness of the faces, stays tight as the flanges "
-      + "rotate under pressure and as the joint heats and cools, and resists creep away from the bolt load over the years. The common families are compressed fibre "
+      + "rotate under pressure and as the joint heats and cools, and resists creep away from the bolt load over the years. The common families are compressed fiber "
       + "sheet for utilities; PTFE sheet, filled or expanded against the cold flow of plain PTFE, where chemical resistance governs; flexible graphite for high "
-      + "temperature and broad chemical resistance (it oxidises in hot air and is often protected inside a metal construction); spiral-wound gaskets, a V-shaped "
+      + "temperature and broad chemical resistance (it oxidizes in hot air and is often protected inside a metal construction); spiral-wound gaskets, a V-shaped "
       + "metal strip wound with a graphite or PTFE filler between inner and outer rings, the standard for process flanges at higher pressure and temperature; and "
       + "solid metal ring-type joints, seated in machined grooves, for the highest pressures. A gasket is chosen by the fluid, the temperature, the pressure class "
       + "and the flange facing together, and its metal parts suit the fluid as the vessel's do.",
@@ -432,11 +432,11 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     body: "A rotating shaft or a moving stem cannot be gasketed. Packing, rings of braided graphite or PTFE yarn compressed around the shaft by a gland, is the older "
       + "answer; on a pump shaft it leaks a little to stay cool and lubricated, which is acceptable for water and unacceptable for a hydrocarbon or a toxic. The "
       + "mechanical seal replaced it in process pumps: two flat, lapped rings, one turning with the shaft and one fixed in the housing, pressed together by springs "
-      + "and by the fluid pressure and running on a liquid film about a micrometre thick. The faces are a pair, commonly hard silicon carbide against softer "
+      + "and by the fluid pressure and running on a liquid film about a micrometer thick. The faces are a pair, commonly hard silicon carbide against softer "
       + "carbon-graphite, which tolerates a brief dry run, or silicon carbide or tungsten carbide against itself where the fluid carries abrasive solids. Small "
       + "elastomer or PTFE rings seal the faces to the shaft and housing. The arrangement follows from the hazard: a single seal for benign fluids; a dual seal for "
-      + "hazardous ones. In the pressurised dual form a clean barrier fluid between two seals is held above the process pressure, so a leak is barrier fluid entering "
-      + "the process; in the unpressurised form a buffer fluid at low pressure lies between them and the outer seal retains what the inner one passes. Auxiliary "
+      + "hazardous ones. In the pressurized dual form a clean barrier fluid between two seals is held above the process pressure, so a leak is barrier fluid entering "
+      + "the process; in the unpressurized form a buffer fluid at low pressure lies between them and the outer seal retains what the inner one passes. Auxiliary "
       + "piping cools and cleans the seal: a flush from the pump discharge or a clean external source, a quench of steam or water on the atmospheric side, a barrier "
       + "or buffer system, numbered as plans in API 682. Where no leak is acceptable the seal is removed: a magnetic-drive or canned-motor pump has no shaft through "
       + "the casing.",
@@ -459,8 +459,8 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     n: 22,
     title: "Material records in the engine",
     body: "A case names a material per sized item, as one word in its system/postDict (material SS316;), and the engine reads that record from data/standards/assets "
-      + "(only records declaring kind constructionMaterial). Each field has a reader, and some have none. The record's sigma_y is used as the allowable stress S of "
-      + "the shell wall, although its name says yield strength: the header of the material type calls it the allowable stress, and carbonSteel's 140 MPa is labelled "
+      + "(only records declaring kind constructionMaterial). The fields are used as follows. The record's sigma_y is used as the allowable stress S of "
+      + "the shell wall, although its name says yield strength: the header of the material type calls it the allowable stress, and carbonSteel's 140 MPa is labeled "
       + "as an allowable at 250 degrees C. The density gives the weight of the shell, which the design sheet publishes; the cost correlation of a vessel is sized on "
       + "its volume, so the weight, and the density with it, moves no euro. F_M multiplies the cost, and sigma_y enters the cost again through F_P. maxP is compared "
       + "with the design pressure by the vessel sizers, and maxT with the hottest stream on each sized item's ports (the engine has no design temperature, so that is "
@@ -469,7 +469,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       + "the carbon-steel record's maxT, a rule of the author that the engine checks and announces when broken and does not apply for anyone. No record carries a "
       + "corrosion rate, a minimum design temperature, a hydrogen-service limit or a compatibility with any fluid. What is sourced is stated by each record: "
       + "carbonSteel's header calls its six numbers unsourced design assertions; the F_M of SS304 and SS316 cite Turton, Appendix A, and the rest of their numbers "
-      + "await primary citation; the F_M of aluminium is of the same lineage and awaits citation too. The engine therefore does two things with a material, it sizes "
+      + "await primary citation; the F_M of aluminum is of the same lineage and awaits citation too. The engine therefore does two things with a material, it sizes "
       + "the wall and it prices the metal; the remaining choice stays with the engineer.",
     formula: String.raw`m = \rho\, \pi\, D\, H\, t`,
     where: [
@@ -486,14 +486,14 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 23,
     title: "Wall and cost of one vessel in every material record",
-    body: "The bench re-runs a case of the corpus, ammoniaReactor03_equilibriumApproach, an ammonia synthesis loop at 200 bar whose postDict sizes three vessels, with one "
-      + "vessel's material word changed, once for each construction-material record in the tree. Every number in its table is what the engine published for that "
+    body: "The bench re-runs the case ammoniaReactor03_equilibriumApproach, an ammonia synthesis loop at 200 bar whose postDict sizes three vessels, with one "
+      + "vessel's material word changed, once for each construction-material record of the catalogue. Every number in its table is what the engine published for that "
       + "vessel, with every warning it raised, verbatim. SS304 and SS316 give the same wall, because both records declare the same sigma_y; only the price differs, "
-      + "through F_M. Aluminium needs a thicker wall, because its allowable stress is lower, yet the shell weighs less, because its density is about a third of "
+      + "through F_M. Aluminum needs a thicker wall, because its allowable stress is lower, yet the shell weighs less, because its density is about a third of "
       + "steel's, and the weight changes no price, because a vessel is costed on its volume. At 220 bar every record's maxP is exceeded and the engine says so and "
-      + "prices the vessel regardless, aluminium included, at a wall more than a quarter of a metre thick that no one would build; that the price comes out below "
+      + "prices the vessel regardless, aluminum included, at a wall more than a quarter of a meter thick that no one would build; that the price comes out below "
       + "SS316's is the correlation extrapolated, and no recommendation. Carbon steel is the cheapest choice on every vessel, which the ordering of the families "
-      + "states in numbers. On the 700 K catalyst vessel the record of aluminium declares a maxT of 500 K, the engine says so in a second warning, and then sizes and "
+      + "states in numbers. On the 700 K catalyst vessel the record of aluminum declares a maxT of 500 K, the engine says so in a second warning, and then sizes and "
       + "prices the vessel on the allowable stress of room temperature: a warning is not a design.",
   },
 ];
@@ -501,7 +501,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
 export const MATERIALS_LIMITS: readonly LessonLimit[] = [
   { id: "no-corrosion",
     title: "Corrosion model",
-    body: "The engine computes no corrosion rate. The allowance is a number the case declares (or the announced 3 mm default), and localised mechanisms (pitting, "
+    body: "The engine computes no corrosion rate. The allowance is a number the case declares (or the announced 3 mm default), and localized mechanisms (pitting, "
       + "cracking, hydrogen attack) are outside its model." },
   { id: "one-stress",
     title: "Allowable stress at every temperature",
@@ -515,13 +515,13 @@ export const MATERIALS_LIMITS: readonly LessonLimit[] = [
       + "construction; the records lack a field for either, and clad plate is not declarable." },
   { id: "gauge-margin",
     title: "Design pressure as gauge",
-    body: "The wall and the pressure factor both read the case's pressureDesign as a gauge pressure. Plant cases that once derived it as 1.1 times an absolute stream "
-      + "pressure now derive it on the gauge operating pressure by the preliminary rule of the Design Guide, and a case written afresh does the same. The exchanger "
+    body: "The wall and the pressure factor both read the case's pressureDesign as a gauge pressure. The plant cases derive "
+      + "it from the gauge operating pressure by the preliminary rule of the Design Guide. The exchanger "
       + "pressure factor is a polynomial its source states up to 140 bar g; an ammonia loop's exchangers lie above that, and the engine evaluates it there and says "
       + "so on the costing line, F_P extrapolated." },
   { id: "four-records",
     title: "Records of construction materials",
-    body: "Carbon steel, SS304, SS316 and aluminium are the records of the tree; duplex, nickel alloys, titanium, copper alloys and non-metallics lack one, so the "
+    body: "Carbon steel, SS304, SS316 and aluminum are the records of the catalogue; duplex, nickel alloys, titanium, copper alloys and non-metallics lack one, so the "
       + "families of the second part beyond these cannot be costed. The numbers of carbonSteel are unsourced design assertions by its own header, and only two F_M "
       + "values cite a source." },
   { id: "no-seals",
@@ -548,7 +548,7 @@ export const PARETO_ROWS: readonly ParetoRow[] = [
     defeatedBy: "corrosion in water and acids, cold (brittleness), heat (creep), hot hydrogen" },
   { family: "austenitic stainless (304/304L, 316/316L)",
     firstFor: "corrosion carbon steel does not resist, product purity, the cold",
-    defeatedBy: "chlorides (pitting, stress-corrosion cracking), reducing acids, sensitisation" },
+    defeatedBy: "chlorides (pitting, stress-corrosion cracking), reducing acids, sensitization" },
   { family: "duplex stainless",
     firstFor: "chlorides with strength: thinner walls, resistance to cracking",
     defeatedBy: "a narrower temperature window, demanding welding" },
@@ -556,12 +556,12 @@ export const PARETO_ROWS: readonly ParetoRow[] = [
     firstFor: "hot chlorides, reducing acids, hydrofluoric acid",
     defeatedBy: "price" },
   { family: "titanium",
-    firstFor: "seawater, oxidising chloride solutions, wet chlorine",
+    firstFor: "seawater, oxidizing chloride solutions, wet chlorine",
     defeatedBy: "reducing acids; it can ignite in dry chlorine" },
   { family: "copper alloys",
     firstFor: "cooling-water and condenser tubes",
     defeatedBy: "ammonia (stress-corrosion cracking)" },
-  { family: "aluminium (and nickel steels, austenitics)",
+  { family: "aluminum (and nickel steels, austenitics)",
     firstFor: "cryogenic service",
     defeatedBy: "heat, alkalis, mercury" },
   { family: "linings and non-metallics (PTFE/PFA, glass, FRP, graphite)",
@@ -593,7 +593,7 @@ export const MATERIALS_QUIZ: readonly QuizQuestion[] = [
     q: "What makes a steel stainless?",
     options: [
       "A large nickel content alone",
-      "A self-forming, self-repairing chromium oxide film a few nanometres thick, from at least about 10.5 % chromium",
+      "A self-forming, self-repairing chromium oxide film a few nanometers thick, from at least about 10.5 % chromium",
       "A low carbon content",
       "A coating of zinc",
     ],
@@ -616,10 +616,10 @@ export const MATERIALS_QUIZ: readonly QuizQuestion[] = [
     id: "welding", steps: [12, 13],
     q: "What is the weld hazard of austenitic stainless steel, and its remedy by composition?",
     options: [
-      "Held between about 450 and 850 degrees C the carbon combines with chromium along the grain boundaries (sensitisation); the L grades have low carbon",
+      "Held between about 450 and 850 degrees C the carbon combines with chromium along the grain boundaries (sensitization); the L grades have low carbon",
       "The weld becomes magnetic; nickel is added",
       "The weld melts; thicker plate is used",
-      "The weld oxidises; argon is used",
+      "The weld oxidizes; argon is used",
     ],
     correct: 0,
     feedback: "The metal beside each boundary retains too little chromium to stay passive and corrodes along the boundaries; the HAZ of every weld crosses that range.",
@@ -666,7 +666,7 @@ export const MATERIALS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "wall-material", steps: [14, 22],
-    q: "At 25 bar gauge and the same diameter, by what factor is the pressure wall of an aluminium shell (S = 80 MPa) thicker than that of SS316 (S = 138 MPa), joint efficiency 1?",
+    q: "At 25 bar gauge and the same diameter, by what factor is the pressure wall of an aluminum shell (S = 80 MPa) thicker than that of SS316 (S = 138 MPa), joint efficiency 1?",
     options: ["0.57", "1.00", "1.35", "1.74"],
     correct: 3,
     feedback: "The ratio is (2 x 138e6 - 1.2 x 25e5)/(2 x 80e6 - 1.2 x 25e5) = 273/157 = 1.74. The ratio of the allowable stresses, 1.73, is the limit at low pressure.",
@@ -680,7 +680,7 @@ export const MATERIALS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "creep-onset", steps: [11],
-    q: "At what temperature does creep enter the design of an aluminium vessel (melting temperature 933 K), by the rule T_h = 0.4?",
+    q: "At what temperature does creep enter the design of an aluminum vessel (melting temperature 933 K), by the rule T_h = 0.4?",
     options: ["233 K", "373 K", "543 K", "724 K"],
     correct: 1,
     feedback: "T = 0.4 x 933 K = 373 K, about 100 degrees C; the 724 K of iron is the corresponding figure for steel.",

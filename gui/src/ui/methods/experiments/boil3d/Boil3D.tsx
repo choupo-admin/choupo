@@ -23,7 +23,7 @@ import {
   BOIL_DRAW as D, T_SCALE, bubbleActivity, liquidHeight, pistonRise, readout, thermoFraction, tintPosition, vapourHeight, type BoilSceneState,
 } from "./boilScene.js";
 
-export const BANNER = "States computed by the engine.  Schematic: the heights follow the vapour fraction and are NOT to scale, the bubbles are drawn.  The liquid and the vapour are tinted by their benzene fraction.";
+export const BANNER = "States computed by the engine.  Schematic: the heights follow the vapor fraction and are NOT to scale, the bubbles are drawn.  The liquid and the vapor are tinted by their benzene fraction.";
 const SILENT = (): Record<string, never> => ({});
 const RO = D.ri + D.wall;
 

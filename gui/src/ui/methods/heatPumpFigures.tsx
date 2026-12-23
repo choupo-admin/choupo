@@ -67,7 +67,7 @@ export function HeatPumpSchematic({ run }: { run: RunResult | null }): JSX.Eleme
     <Box px="sm" py={8} style={CARD} data-card="schematic" data-figure-bench="">
       <Box style={SCROLL}>
         <svg viewBox="0 0 760 360" width="100%" style={{ minWidth: 600, maxWidth: 820, display: "block" }} role="img"
-          aria-label="A vapour-compression machine: evaporator, compressor, condenser and expansion valve in a closed loop, with the engine's state on each line">
+          aria-label="A vapor-compression machine: evaporator, compressor, condenser and expansion valve in a closed loop, with the engine's state on each line">
           <defs>
             <marker id="hp-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,0 L8,4 L0,8 z" fill={INK} />
@@ -96,8 +96,8 @@ export function HeatPumpSchematic({ run }: { run: RunResult | null }): JSX.Eleme
         </svg>
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
-        The four devices of a vapour-compression machine and the working fluid between them.  Each line carries the numbered
-        state with its temperature, pressure and vapour fraction x from the engine's run; the powers are the engine's duties and
+        The four devices of a vapor-compression machine and the working fluid between them.  Each line carries the numbered
+        state with its temperature, pressure and vapor fraction x from the engine's run; the powers are the engine's duties and
         shaft work as positive magnitudes along the flow of energy.
       </Text>
     </Box>
@@ -199,7 +199,7 @@ export function TsDiagram({ run, dome }: { run: RunResult | null; dome: RunResul
     <Plot id="ts-diagram" xs={pts.map((p) => p[0])} ys={pts.map((p) => p[1])} xLabel="specific entropy / (kJ/(kg K))" yLabel="temperature / K"
       dome={domeBranches(dome, (p) => p.sL, (p) => p.sV, (p) => p.T)} segs={segs}
       marks={[0, 1, 2, 3].map((i) => ({ x: n(i)[0], y: n(i)[1], n: i + 1 }))}
-      caption="The cycle on the T-s diagram, drawn counter-clockwise over the saturation dome of ammonia (grey: liquid and vapour branches up to the highest temperature computed; the critical point lies above).  Blue: the evaporator; red: the condenser; dashed: the compressor and the valve, straight segments between states the engine printed." />
+      caption="The cycle on the T-s diagram, drawn counter-clockwise over the saturation dome of ammonia (gray: liquid and vapor branches up to the highest temperature computed; the critical point lies above).  Blue: the evaporator; red: the condenser; dashed: the compressor and the valve, straight segments between states the engine printed." />
   );
 }
 
@@ -218,7 +218,7 @@ export function PhDiagram({ run, dome }: { run: RunResult | null; dome: RunResul
     <Plot id="ph-diagram" logY xs={pts.map((p) => p[0])} ys={pts.map((p) => p[1])} xLabel="specific enthalpy / (kJ/kg)" yLabel="pressure / bar (log)"
       dome={domeBranches(dome, (p) => p.hL, (p) => p.hV, (p) => p.psat / 1e5)} segs={segs}
       marks={[0, 1, 2, 3].map((i) => ({ x: n(i)[0], y: n(i)[1], n: i + 1 }))}
-      caption="The cycle on the log P-h diagram.  The exchangers are the horizontal lines (blue: evaporator, red: condenser), the valve is the vertical line, the compressor the slanted one; the horizontal lengths are the heat picked up, the work and the heat delivered per kilogram.  The grey saturation branches stop at the highest temperature computed; the critical point lies above." />
+      caption="The cycle on the log P-h diagram.  The exchangers are the horizontal lines (blue: evaporator, red: condenser), the valve is the vertical line, the compressor the slanted one; the horizontal lengths are the heat picked up, the work and the heat delivered per kilogram.  The gray saturation branches stop at the highest temperature computed; the critical point lies above." />
   );
 }
 
@@ -270,7 +270,7 @@ export function ExergyBar({ run }: { run: RunResult | null }): JSX.Element {
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         Each bar starts where the one above ends, so they add to the work: blue, the exergy of the cold delivered; red, the
-        exergy of the heat given to the hot place; grey, the exergy destroyed in each device.{zero.length > 0 ? ` Zero to the balance and not drawn: ${zero.map((p) => p.label.replace("destroyed in ", "the ")).join(", ")}.` : ""}
+        exergy of the heat given to the hot place; gray, the exergy destroyed in each device.{zero.length > 0 ? ` Zero to the balance and not drawn: ${zero.map((p) => p.label.replace("destroyed in ", "the ")).join(", ")}.` : ""}
       </Text>
     </Box>
   );

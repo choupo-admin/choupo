@@ -58,7 +58,7 @@ def table(path):
 
 def build():
     c14 = D / "column14_klemola_c4_splitter"
-    refusal = re.search(r"`(ShortcutColumn: [^`]+)`", (D / "shortcut02_klemola_c4_splitter/README.md").read_text()).group(1)
+    refusal = re.search(r"^`(ShortcutColumn: .+)`$", (D / "shortcut02_klemola_c4_splitter/README.md").read_text(), re.M).group(1)
     th = (c14 / "constant/thermoPhysPropDict").read_text()
     data = {
         "golden": {c: golden(c) for c in CASES},

@@ -92,7 +92,7 @@ export const PUMP_STEPS: readonly LessonStep[] = [
       + "Its curve is the relation of that model, given under Pump characteristic, and it is drawn as such: "
       + "it is the characteristic of no manufactured pump.  When a run specifies the pump by its discharge "
       + "pressure or its pressure rise, the pump column is constant across the sweep; the figure then draws "
-      + "it grey and dashed, as a specification and not a characteristic.",
+      + "it gray and dashed, as a specification and not a characteristic.",
   },
   {
     n: 2,
@@ -181,7 +181,7 @@ P_h &= \Delta p_\mathrm{pump}\, Q, \qquad \eta = \frac{P_h}{W}\\[4pt]
     note: "Differences from a measured characteristic.  The typed-efficiency relation has no shut-off "
       + "head (it diverges as the flow tends to zero), no best-efficiency point and no dependence on "
       + "speed or impeller diameter; it is the curve of constant hydraulic power \\(\\eta W\\).  On a "
-      + "declared curve the engine uses the head in metres as read: it applies no correction for speed, "
+      + "declared curve the engine uses the head in meters as read: it applies no correction for speed, "
       + "impeller trim or viscosity, and it refuses a flow outside the rows of the record.  On either "
       + "path the discharge temperature is the one at which the stream enthalpy has risen by the whole "
       + "shaft work per mole, so the loss \\((1-\\eta)W\\) appears as a temperature rise of the liquid.  A "
@@ -217,9 +217,9 @@ P_h &= \Delta p_\mathrm{pump}\, Q, \qquad \eta = \frac{P_h}{W}\\[4pt]
     n: 6,
     title: "Net positive suction head",
     body: "The net positive suction head available, \\(\\mathrm{NPSH}_a\\), is the total head of the "
-      + "liquid at the pump inlet above the head of its {@vapour-pressure|vapour pressure}.  The pump requires a minimum of "
+      + "liquid at the pump inlet above the head of its {@vapour-pressure|vapor pressure}.  The pump requires a minimum of "
       + "it: \\(\\mathrm{NPSH}_3\\) is the value at which, in a suction test at constant flow and speed, "
-      + "the head has fallen by 3 % through cavitation.  Vapour forms at a higher value than "
+      + "the head has fallen by 3 % through cavitation.  Vapor forms at a higher value than "
       + "\\(\\mathrm{NPSH}_3\\), so a pump is selected with a margin above it.  The engine forms "
       + "\\(\\mathrm{NPSH}_a\\) for a pump on a declared curve (or with a selection block) from the inlet "
       + "stream and three declared suction quantities, reads \\(\\mathrm{NPSH}_3\\) off the record, and "
@@ -236,7 +236,7 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
       { sym: "p_\\mathrm{in}", means: "Absolute pressure of the pump's inlet stream.  With a declared "
         + "static head and line loss it is the pressure on the liquid surface of the suction vessel.",
         unit: "Pa" },
-      { sym: "p_v", means: "Vapour pressure of the liquid at the inlet temperature (p_vapour): the "
+      { sym: "p_v", means: "Vapor pressure of the liquid at the inlet temperature (p_vapour): the "
         + "mole-fraction sum of the pure-component saturation pressures, an estimate for a non-ideal "
         + "mixture.", unit: "Pa" },
       { sym: "z_e", means: "Static head of the liquid surface above the pump axis (staticHead); "
@@ -248,8 +248,8 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
       { sym: "x_i", means: "Mole fraction of component i in the liquid.", unit: "-" },
       { sym: "p^\\mathrm{sat}_i", means: "{@saturation|Saturation pressure} of pure component i, from the one "
         + "saturation relation of the case's thermodynamic package: the {@equation-of-state|equation of state} where the package prices "
-        + "both phases with one, the component's declared pure-fluid method, or the vapour-pressure correlation.  "
-        + "Above a component's critical temperature, and where that relation has no value, the vapour-pressure curve is used.  "
+        + "both phases with one, the component's declared pure-fluid method, or the vapor-pressure correlation.  "
+        + "Above a component's critical temperature, and where that relation has no value, the vapor-pressure curve is used.  "
         + "A dissolved ion adds no term.", unit: "Pa" },
       { sym: "T_\\mathrm{in}", means: "Temperature of the inlet stream.", unit: "K" },
       { sym: "\\mathrm{NPSH}_3", means: "Net positive suction head at which the head has fallen by 3 % "
@@ -294,7 +294,7 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
       + "are therefore the textbook's, stated here and evaluated nowhere on this page.  They relate "
       + "points on the pump's own curves; the operating point of an installation follows them only when "
       + "the system curve passes through the origin.  With a static head the flow falls faster than the "
-      + "speed and the power saving is smaller than the cube.",
+      + "speed, and at a given reduction of flow the power saving is smaller than the cube of the flow ratio gives.",
   },
 ];
 
@@ -318,7 +318,7 @@ export const PUMP_LIMITS: readonly { id: string; title: string; body: string }[]
     title: "NPSH is computed for the pump on a declared curve only.",
     body: "The typed-efficiency pump of the figure reports neither the NPSH available nor a required "
       + "value.  The NPSH available of Example 6 uses a declared suction-line loss, constant with flow, "
-      + "and a vapour pressure by {@raoult-law|Raoult's law}.",
+      + "and a vapor pressure by {@raoult-law|Raoult's law}.",
   },
   {
     id: "constant-efficiency",
@@ -357,7 +357,7 @@ export const PUMP_LIMITS: readonly { id: string; title: string; body: string }[]
     id: "steady-incompressible-liquid",
     title: "Steady state, single-phase incompressible liquid, Newtonian.",
     body: "Start-up, water hammer and surge are outside both units' models, and so is a two-phase or "
-      + "vapour suction: the pump accepts a liquid inlet only, and stops the run on any other.",
+      + "vapor suction: the pump accepts a liquid inlet only, and stops the run on any other.",
   },
 ];
 

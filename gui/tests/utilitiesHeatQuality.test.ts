@@ -100,7 +100,7 @@ describe("chapter 3: steam saturation from the engine's recorded saturation line
   });
 });
 
-describe("chapter 4: Example 8 rates a declared area (recorded engine rows)", () => {
+describe("chapter 4: Example 9 rates a declared area (recorded engine rows)", () => {
   const golden = (key: string): number => {
     const line = readFileSync(join(REPO, "tutorials/steady/heat/heatExchanger01_water_water/expected"), "utf-8").split("\n")
       .find((l) => l.trim().split(/\s+/).slice(0, 3).join(" ") === `kpi hx ${key}`)!;
@@ -294,7 +294,7 @@ describe("the page: a handbook chapter with the levels first and nothing locked"
       expect(html, f).toContain(`>${f}</td>`);
     expect(html).toContain("Work per kW of cold: Carnot and real coefficient of performance");
     expect(html).toContain("Heat pump raising heat from a source at 20 °C to 80 °C");
-    //  The fixed column of Example 7: 288.15 K and 358.15 K, Carnot 5.12, 2.56 at half of Carnot.
+    //  The fixed column of Example 8: 288.15 K and 358.15 K, Carnot 5.12, 2.56 at half of Carnot.
     const h = heatPumpPrice(20 + KELVIN, 80 + KELVIN, 5, 5, 0.5)!;
     expect(html).toContain(">288.15 / 358.15<");
     expect(html).toContain(`>${Number(h.carnotCop.toPrecision(3))}<`);

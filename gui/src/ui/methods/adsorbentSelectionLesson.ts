@@ -77,10 +77,10 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       + "crystalline aluminosilicates with identical cages and windows, which differ chiefly "
       + "in the cation and so in the window. The carbon molecular sieve is structured and "
       + "hydrophobic. Polymeric resins are a further class, named by the handbook for the "
-      + "removal of organic vapours from air; they are outside the eight adsorbents tabulated "
+      + "removal of organic vapors from air; they are outside the eight adsorbents tabulated "
       + "here. The table gives, for each of the eight, the pore size, the polarity, the heats "
       + "of adsorption the cited pages print and the temperature at which a TSA reactivates it.",
-    note: "Each value carries its page; the PDF page of the literature folder is in the tooltip.",
+    note: "Each value carries its page; the tooltip says what the page holds.",
   },
   {
     n: 2,
@@ -93,7 +93,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       + "holds water, a hydrophobic one organics. The specific area is printed below where a cited page gives it "
       + "(activated carbon 200 to 2000 m2/g, activated alumina 320 m2/g). The packed bulk "
       + "density is the mass of solid per volume of bed; it converts a loading per kilogram "
-      + "into a capacity per cubic metre of vessel.",
+      + "into a capacity per cubic meter of vessel.",
     note: "Where two books print different figures both are shown and neither is preferred: "
       + "the pore size of alumina, the bulk densities, silica gel in PSA.",
   },
@@ -175,7 +175,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       + "equilibrium at both ends, and a pressure swing is not isothermal. Multiplied by the "
       + "packed bulk density it is the amount cycled per volume of bed. A strongly held "
       + "species, with a large \\(b\\), is close to saturation over most of a pressure swing "
-      + "and gives back little; Examples 4 and 5 set the two swings side by side for each gas "
+      + "and gives back a smaller fraction of its loading; Examples 4 and 5 set the two swings side by side for each gas "
       + "of the selected adsorbent.",
     formula: String.raw`\Delta q_{\mathrm{TSA}} = q(T_{\mathrm{ads}}, p_{\mathrm{H}}) - q(T_{\mathrm{reg}}, p_{\mathrm{H}}), \qquad \Delta q_{\mathrm{PSA}} = q(T_{\mathrm{ads}}, p_{\mathrm{H}}) - q(T_{\mathrm{ads}}, p_{\mathrm{L}})`,
     derivation: [
@@ -311,9 +311,9 @@ export const ADS_SEL_LIMITS: readonly LessonLimit[] = [
   {
     id: "heat-gaps",
     title: "Heats of adsorption without a printed value",
-    body: "The folder prints heats for 4A, 5A, 13X and the carbon molecular sieve, for "
-      + "named gases. For activated carbon, silica gel, alumina and 3A it prints none "
-      + "per adsorbent; the one range it gives for all common adsorbents is 1000 to "
+    body: "The cited books print heats for 4A, 5A, 13X and the carbon molecular sieve, for "
+      + "named gases. For activated carbon, silica gel, alumina and 3A they print none "
+      + "per adsorbent; the one range they give for all common adsorbents is 1000 to "
       + "4000 kJ/kg. The table states the gap in the cell.",
   },
   {

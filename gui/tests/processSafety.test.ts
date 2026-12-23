@@ -450,9 +450,9 @@ describe("process-safety: the lesson text", () => {
   });
   //  Emphasis capitals in the lesson prose lowered (DEV.md 4c C277); these
   //  assertions now compare lower-case, the claims they pin are unchanged.
-  it("puts the caveats before the runs: fictitious, no vapour phase, T_D24 assumed", () => {
+  it("puts the caveats before the runs: fictitious, no vapor phase, T_D24 assumed", () => {
     const s8 = prose(SAFETY_STEPS.find((s) => s.n === 8)!.body);
-    for (const w of ["FICTITIOUS", "NO VAPOUR PHASE", "T_D24 is ASSUMED",
+    for (const w of ["FICTITIOUS", "NO VAPOR PHASE", "T_D24 is ASSUMED",
       "declared IDEAL", "no azeotrope", "heat capacity is a CONSTANT",
       "MIXTURE's specific heat changes with composition", "1.013 bar"])
       expect(s8.toLowerCase(), w).toContain(w.toLowerCase());

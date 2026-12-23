@@ -302,6 +302,6 @@ describe("the lesson", () => {
     expect(t.discipline).toBe("Hydraulics & control");
     expect(t.theory).toBe("ch:dyn-cstr");
     expect(LOOP_PLACEMENT_LIMITS.find((l) => l.id === "middle-step-is-judgement")!.body)
-      .toContain("carries no section on pairing");
+      .toContain("labeled so");
   });
 });

@@ -57,7 +57,7 @@ export const LUB_SCALEUP_OPENING =
   + "breakthrough curve \\(c_\\mathrm{out}/c_\\mathrm{in}\\) against \\(t\\), is the "
   + "time at which a front with no width would leave the bed, and the length of "
   + "unused bed is \\(\\mathrm{LUB} = L_\\mathrm{lab}(1 - t_b/t_\\mathrm{st})\\), in m. "
-  + "On a favourable isotherm the zone reaches a constant pattern, and LUB then "
+  + "On a favorable isotherm the zone reaches a constant pattern, and LUB then "
   + "depends on the adsorbent, the particle size, the feed, the temperature and the "
   + "superficial velocity \\(u\\), and not on the bed length. A bed for a service time "
   + "\\(t_\\mathrm{req}\\) at the same \\(u\\) is therefore the equilibrium section "
@@ -118,9 +118,9 @@ f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
       + "fixed levels, 0.05, 0.50 and 0.95 (the KPIs t_breakthrough_5pct, t_50 and "
       + "t_breakthrough_95pct), by the same linear interpolation applied to every "
       + "accepted integration step. The page applies it to the written samples, one "
-      + "per writeInterval of the case, at any criterion. When the front is only a "
-      + "few samples wide the two differ, and the difference is sampling: Example 1 "
-      + "prints both. A measured curve has the same limitation at its own sampling "
+      + "per writeInterval, at any criterion; the runs of this page write 420 samples. "
+      + "When the front is only a few samples wide the two differ, and the difference "
+      + "is sampling: Example 1 prints both. A measured curve has the same limitation at its own sampling "
       + "interval.",
   },
   {
@@ -238,7 +238,7 @@ L_\mathrm{MTZ} &\approx 2\, \mathrm{LUB} \qquad \text{(symmetric front)}
   {
     n: 5,
     title: "Constant pattern",
-    body: "On a favourable isotherm, one concave to the concentration axis, the "
+    body: "On a favorable isotherm, one concave to the concentration axis, the "
       + "high-concentration part of the front travels faster than the "
       + "low-concentration part and the front sharpens, while dispersion and the "
       + "resistance to mass transfer spread it. The two effects balance after a "
@@ -251,7 +251,7 @@ L_\mathrm{MTZ} &\approx 2\, \mathrm{LUB} \qquad \text{(symmetric front)}
       + "conditions can, and Example 5 runs the engine on a second bed of half the "
       + "length for that purpose.",
     formula: String.raw`\begin{aligned}
-\frac{\mathrm{d}^2 q^*}{\mathrm{d}c^2} &< 0 \qquad \text{(favourable isotherm)}\\[4pt]
+\frac{\mathrm{d}^2 q^*}{\mathrm{d}c^2} &< 0 \qquad \text{(favorable isotherm)}\\[4pt]
 u_\mathrm{sh} &= \frac{u}{R_f} = \frac{L_\mathrm{lab}}{t_\mathrm{st}}\\[4pt]
 t_b &= \frac{L_\mathrm{lab} - \mathrm{LUB}}{u_\mathrm{sh}}
 \end{aligned}`,
@@ -293,7 +293,7 @@ m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
       { sym: "t_\\mathrm{req}", means: "required service time before the bed is "
         + "taken off stream", unit: "s" },
       { sym: "L_\\mathrm{full}", means: "length of the plant bed", unit: "m" },
-      { sym: "\\eta_\\mathrm{bed}", means: "bed utilisation: the fraction of the "
+      { sym: "\\eta_\\mathrm{bed}", means: "bed utilization: the fraction of the "
         + "plant bed's capacity used at the end of the service time" },
       { sym: "D", means: "diameter of the plant bed", unit: "m" },
       { sym: "Q", means: "design volumetric feed flow at the conditions of the "
@@ -320,7 +320,7 @@ m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
       + "beds, one on stream while the other is regenerated, exchanged at or before "
       + "the service time. The service time sized above is therefore the upper "
       + "bound on the time available for the regeneration of the other bed (heating "
-      + "and purge, depressurisation, displacement) and its return to service "
+      + "and purge, depressurization, displacement) and its return to service "
       + "conditions; if the regeneration takes longer, a third bed is required. "
       + "With a symmetric exchange the full cycle of each bed is twice the service "
       + "time. Regeneration is not sized here. The cases batch21_tsa_hot_purge (one "
@@ -335,11 +335,11 @@ m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
     title: "Failure of the method",
     body: "The method fails where LUB is not a constant of the conditions. On a "
       + "linear isotherm nothing sharpens the front, its width grows with the square "
-      + "root of the distance travelled, and a LUB from a short column "
-      + "underestimates that of a long one. On an unfavourable isotherm the front "
+      + "root of the distance traveled, and a LUB from a short column "
+      + "underestimates that of a long one. On an unfavorable isotherm the front "
       + "is a proportionate pattern whose width grows in proportion to the "
       + "distance, so LUB scales with the bed and adding it once is wrong; the same "
-      + "holds for the desorption front of a favourable isotherm. A column shorter "
+      + "holds for the desorption front of a favorable isotherm. A column shorter "
       + "than the length the pattern needs to form gives a curve that is not the "
       + "constant pattern. A change of velocity, particle size, temperature, "
       + "pressure, feed composition, adsorbent batch or initial loading changes the "
@@ -351,13 +351,13 @@ m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
       + "reach its criterion.",
     formula: String.raw`\begin{aligned}
 \mathrm{LUB} &\propto L_\mathrm{lab}^{1/2} \qquad \text{(linear isotherm)}\\[4pt]
-\mathrm{LUB} &\propto L_\mathrm{lab} \qquad \text{(unfavourable isotherm)}
+\mathrm{LUB} &\propto L_\mathrm{lab} \qquad \text{(unfavorable isotherm)}
 \end{aligned}`,
     note: "None of these is detected by the arithmetic: a curve from a spreading "
       + "front has two times and an area like any other, and the page sizes from "
       + "it without a warning. The capacity check of the loading section detects an "
-      + "incomplete curve only. The witness has a {@langmuir-isotherm|Langmuir} isotherm, which is "
-      + "favourable, at a declared constant temperature.",
+      + "incomplete curve only. The chapter case has a {@langmuir-isotherm|Langmuir} isotherm, which is "
+      + "favorable, at a declared constant temperature.",
   },
 ];
 
@@ -365,17 +365,17 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
   {
     id: "constant-pattern",
     title: "Constant pattern",
-    body: "Every length here rests on the zone travelling unchanged, which a "
-      + "favourable isotherm and a column longer than the formation length give.  "
+    body: "Every length here rests on the zone traveling unchanged, which a "
+      + "favorable isotherm and a column longer than the formation length give.  "
       + "One curve does not show whether the zone had settled; the capacity check "
-      + "detects a cut tail, not a spreading front.  A linear or unfavourable "
+      + "detects a cut tail, not a spreading front.  A linear or unfavorable "
       + "isotherm, or a column shorter than its zone, gives a curve this method "
       + "sizes from wrongly with no warning.",
   },
   {
     id: "isothermal-lab-data",
     title: "Isothermal bed",
-    body: "The witness holds T constant by declaration and the arithmetic "
+    body: "The chapter case holds T constant by declaration and the arithmetic "
       + "assumes the plant bed does too.  Adsorption is exothermic; a large "
       + "bed with a concentrated feed heats where it loads, the affinity "
       + "falls, the zone broadens and arrives early.  A thermal run "
@@ -406,7 +406,7 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
   {
     id: "single-adsorbate",
     title: "Single adsorbate",
-    body: "The witness feeds one adsorbing species in an inert carrier and "
+    body: "The chapter case feeds one adsorbing species in an inert carrier and "
       + "the arithmetic sizes for one front.  A multi-component feed carries "
       + "one zone per species, the weakly held one displaced ahead of the "
       + "strongly held one, and the bed is sized on whichever breaks through "
@@ -442,12 +442,12 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
       + "trapezoid over the outlet (integral_anchor_<i>) and its crossings at 5, 50 "
       + "and 95 %, by linear interpolation, are accumulated in the same file on "
       + "every accepted step; retention_factor_<i> and qbar_<i>_final are published "
-      + "by its kpis().  The witness is batch/adsorber/batch13_breakthrough_co2.",
+      + "by its kpis().  The chapter case is batch/adsorber/batch13_breakthrough_co2.",
   },
   {
     id: "model-not-measurement",
     title: "Computed curve and measured curve",
-    body: "The curve drawn by default is the engine's integration of the witness: "
+    body: "The curve drawn by default is the engine's integration of the chapter case: "
       + "a one-dimensional model with a linear driving force, on the engine's "
       + "default second-order van Leer scheme at the declared mesh.  The case's "
       + "own header records what the mesh does to the front (width, unused length, "
@@ -455,8 +455,8 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
       + "enters through the open case: `constant/experimental/"
       + "breakthrough.csv` (a `t_s,c_over_c0` header, `#` comments allowed, "
       + "one row per sample) is drawn as markers beside the engine's curve and "
-      + "put through the same arithmetic, labelled measured.  No tutorial "
-      + "ships one today.",
+      + "put through the same arithmetic, labeled measured.  The chapter "
+      + "case carries none.",
   },
 ];
 
@@ -500,7 +500,7 @@ export const LUB_SCALEUP_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "The zone travels unchanged, so the unused capacity at breakthrough "
       + "is the same length in every bed.  Proportional to the square root is the "
-      + "linear isotherm; proportional to the length is the unfavourable one.",
+      + "linear isotherm; proportional to the length is the unfavorable one.",
   },
   {
     id: "same-velocity", steps: [6],

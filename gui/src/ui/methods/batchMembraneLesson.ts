@@ -307,14 +307,14 @@ N &= \frac{\int Q_d\, \mathrm{d}t}{V_0} &\qquad& \text{the wash clock}
   },
   {
     n: 5,
-    title: "Observed rejection and concentration polarisation",
+    title: "Observed rejection and concentration polarization",
     body: "The rejection in the closed forms is the observed one, computed from a permeate and "
       + "a bulk sample; it is not a property of the membrane alone.  The engine solves the "
       + "chain that fixes it.  The flux follows from the applied pressure less the osmotic "
       + "pressure difference across the membrane, a Newton solve because the flux appears on "
       + "both sides (SolutionDiffusion.cpp).  The osmotic term is evaluated at the membrane "
       + "wall, not in the bulk (SolutionDiffusion.cpp), and the wall is richer than the bulk "
-      + "by a polarisation factor that grows with the flux (Polarisation.H).  The solute flux "
+      + "by a polarization factor that grows with the flux (Polarisation.H).  The solute flux "
       + "is driven by the wall-to-permeate difference (SolutionDiffusion.cpp).  As the vessel "
       + "composition changes, the osmotic pressure, the flux, the wall concentration and the "
       + "permeate composition change with it, and the observed rejection moves although the "
@@ -395,7 +395,7 @@ c_m > c_b & \text{the wall is richer than the bulk}\\[8pt]
     ],
     note: "Two laws are implemented.  The `standard` law (pore walls narrowing inside the "
       + "membrane) and the `complete` law (pores sealed at their entrances) stop the run and "
-      + "are named, since a neighbouring law that fits the data would mean something else "
+      + "are named, since a neighboring law that fits the data would mean something else "
       + "(BatchDiafilter.cpp).  A blocking law asserts a mechanism, cake a deposited layer and "
       + "intermediate covered pores, and the engine cannot tell which describes a feed, so the "
       + "`fouling {}` block runs only with a written `reason` (BatchDiafilter.cpp).  More than "
@@ -416,7 +416,7 @@ c_m > c_b & \text{the wall is richer than the bulk}\\[8pt]
       + "vessel volume of permeate that must cross the membrane.  The time is where a design "
       + "decision lies.  For a fixed inventory of the retained species, a smaller vessel is a "
       + "more concentrated one, so concentrating before the wash shortens each diavolume; it "
-      + "also raises the osmotic pressure and the polarisation, which lowers the flux.  The "
+      + "also raises the osmotic pressure and the polarization, which lowers the flux.  The "
       + "two effects oppose each other, so some concentration gives the shortest wash, and the "
       + "classical statement is that it is where the product of flux and concentration is "
       + "greatest.  The objective is the time of the diafiltration step at a fixed inventory, "
@@ -444,7 +444,7 @@ V &\propto \frac{1}{c} \text{ at fixed inventory} &\Rightarrow\quad& t_\mathrm{D
       + "(doi:10.1080/01496397608085339): the wash is run where the product of flux and "
       + "retained concentration is greatest.  The closed form often attached to it, a wash at "
       + "the gel concentration divided by e, does not follow from the criterion; it follows "
-      + "from the gel-polarised flux law of ultrafiltration.  The run in this chapter does "
+      + "from the gel-polarized flux law of ultrafiltration.  The run in this chapter does "
       + "not carry that law: its flux comes from an applied pressure less an osmotic pressure "
       + "through the declared solution-diffusion model (the engine has the gel law as "
       + "`transport gelPolarisation`, witness membrane19_uf_gel_polarisation, which this "
@@ -500,13 +500,13 @@ V &\propto \frac{1}{c} \text{ at fixed inventory} &\Rightarrow\quad& t_\mathrm{D
         eq: String.raw`C_\mathrm{opt} \approx \frac{c_g}{e} \qquad (e = 2.718\ldots)`},
     ],
     formula: String.raw`\begin{array}{ll}
-\mathrm{DFOP} = C\, J_f & \text{maximise this; it is the general rule}\\[6pt]
+\mathrm{DFOP} = C\, J_f & \text{maximize this; it is the general rule}\\[6pt]
 C_\mathrm{opt} = \min\left( C_\mathrm{opt,start},\, C_\mathrm{opt,DF} \right) & \text{when the two buffers disagree, take the lower}\\[6pt]
 C_\mathrm{opt} \approx c_g/e & \text{the classical shortcut, and an approximation of the above}
 \end{array}`,
     where: [
       { sym: "\\mathrm{DFOP}",
-        means: "the diafiltration optimisation parameter: the product of concentration and "
+        means: "the diafiltration optimization parameter: the product of concentration and "
         + "flux at a point on a flux curve; the quantity the section on diafiltration time writes J_w c",
         unit: "g/(m2 h)" },
       { sym: "C", means: "the product concentration, the retained species whose inventory "
@@ -525,8 +525,8 @@ C_\mathrm{opt} \approx c_g/e & \text{the classical shortcut, and an approximatio
       { sym: "c_g", means: "the gel concentration of the classical ultrafiltration flux law, "
         + "at which that flux extrapolates to zero.  The run of this chapter declares no such "
         + "law; membrane19_uf_gel_polarisation is the case that does", unit: "g/L" },
-      { sym: "e", means: "Euler's number, 2.718…, which enters only through the maximisation "
-        + "of the gel-polarised flux law" },
+      { sym: "e", means: "Euler's number, 2.718…, which enters only through the maximization "
+        + "of the gel-polarized flux law" },
       { sym: "\\min", means: "the smaller of the two values" },
     ],
     note: "Two practical limits apply to the answer, neither of them thermodynamic.  The "
@@ -535,8 +535,8 @@ C_\mathrm{opt} \approx c_g/e & \text{the classical shortcut, and an approximatio
       + "done at a lower concentration at the price of buffer, membrane area and time; if "
       + "buffer is the scarce item, work above the optimum and pay in area or processing "
       + "time.  The engine sweeps one solution.  The construction needs the flux curve in the "
-      + "diafiltration buffer as well, and no case in the corpus declares a second buffer's "
-      + "flux behaviour, so Example 6 draws the curve the engine has and marks its maximum.  "
+      + "diafiltration buffer as well, and no shipped case declares a second buffer's "
+      + "flux behavior, so Example 6 draws the curve the engine has and marks its maximum.  "
       + "That is one buffer's answer, not the two-buffer construction, and it is not "
       + "bracketed: a second curve would give a second endpoint optimum, the lower of which "
       + "the rule above takes as a screening choice, not as a bound.  The method is Millipore Technical Brief TB032 (Rev. C, 06/03, 03-117), "
@@ -638,7 +638,7 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
       + "fact the unit holds about the wash buffer is its density (the holdup's, from the "
       + "package: the make-up solvent shares it; it closes the solvent mass balance and enters "
       + "no flux law), and the wash buffer carries no solute, so a second flux curve has "
-      + "nothing to be built from, and no case in the corpus declares that density.  The "
+      + "nothing to be built from, and no shipped case declares that density.  The "
       + "figure of Example 6 is one curve and its maximum is one buffer's answer.  The second "
       + "curve would give a second maximum, and the conservative rule would take the lower "
       + "of them as a screening choice; the optimum during the exchange is not bounded by the two "
@@ -648,7 +648,7 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-measured-fouling",
     title: "Fouling data",
-    body: "The tree carries no measured fouling data.  The blocking constant of diafilter02 is "
+    body: "No shipped case carries measured fouling data.  The blocking constant of diafilter02 is "
       + "declared hypothetical in its own header: a fully dissolved brine has nothing to "
       + "deposit, so cake is not a mechanism that feed can claim, and the constant was chosen "
       + "to make the consequence of a decline visible against the clean twin.  Critical flux, "
@@ -657,7 +657,7 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "k-film-is-declared",
-    title: "Polarisation coefficient",
+    title: "Polarization coefficient",
     body: "The unit is told a transmembrane pressure and an area, not a stirrer speed or a "
       + "channel, so it stops without `k_film` rather than inventing a correlation for a "
       + "geometry nobody described (BatchDiafilter.cpp).  A spacer-filled crossflow channel is "

@@ -488,7 +488,7 @@ describe("the page draws the chapter in the handbook form", () => {
 
   it("keeps the quoted method hypotheses and the make-up qualifier on the page", () => {
     expect(CODE).toContain("{METHOD_HYPOTHESES}");
-    expect(prose(CODE)).toContain("drift and blowdown are not modelled");
+    expect(prose(CODE)).toContain("drift and blowdown are not modeled");
   });
 
   it("draws the limits from the data, not a second copy", () => {

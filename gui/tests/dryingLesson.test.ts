@@ -170,9 +170,9 @@ describe("where the engine is not the textbook, the chapter gives both and names
     expect(note).toContain("t_critical");
   });
 
-  it("the falling-rate curve is a modelling choice, and the section says which the engine accepts and which this case declares", () => {
+  it("the falling-rate curve is a modeling choice, and the section says which the engine accepts and which this case declares", () => {
     const b = prose(step(5).body);
-    expect(b).toContain("modelling choice and not a transport mechanism");
+    expect(b).toContain("modeling choice and not a transport mechanism");
     expect(b).toContain("van Meel, 1958");
     for (const shape of ["linear", "a power law", "a measured table"]) expect(b).toContain(shape);
     expect(b).toContain("hypothetical teaching curve");
@@ -281,13 +281,12 @@ describe("the printed arithmetic is the arithmetic the engine runs", () => {
 });
 
 describe("no number of a run is typed in the prose", () => {
-  it("the sections carry no time in ks and no KPI value; the one literal of a run is the registered wet bulb", () => {
+  it("the sections carry no time in ks and no KPI value", () => {
     for (const s of DRYING_STEPS) {
       expect(s.body, `section ${s.n}`).not.toMatch(/\d\s*ks\b/);
       expect(s.body, `section ${s.n}`).not.toMatch(/7\.0\d*e-4|1027|0\.0158/);
     }
-    expect(LESSON.match(/300\.6169/g)).toHaveLength(1);
-    expect(read("bin/curate/check_lesson_typed_numbers.py")).toContain('"dryingLesson.ts", "300.6169"');
+    expect(LESSON).not.toMatch(/300\.\d/);
   });
   it("the examples take their numbers from the run: an engine mark with its run, and the page's arithmetic written out", () => {
     const tail = SRC.slice(SRC.indexOf("the worked examples on the figure's run"));
@@ -354,7 +353,7 @@ describe("the page keeps its glass box", () => {
   it("keeps the provenance chips and the reasoned absence of a break time", () => {
     expect(SRC).toContain("(declared input)");
     expect(SRC).toContain("(GAB result)");
-    expect(SRC).toContain("falling-rate law: a MODELLING CHOICE");
+    expect(SRC).toContain("falling-rate law: a MODELING CHOICE");
     expect(SRC).toContain("t_critical NOT PUBLISHED");
     expect(SRC).toContain("Engine, verbatim:");
   });

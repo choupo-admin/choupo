@@ -307,14 +307,14 @@ export function EliminationFigure(): JSX.Element {
           </Stack>
         </>)}
       <KnobSlider value={n} onChange={setN}
-        knob={knob("n", `size of the table: n = ${nn}`, 1, 3.3, 0.05, "the number of equations (log scale)")} />
+        knob={knob("n", `size of the table: n = ${nn}   (set by its log₁₀)`, 1, 3.3, 0.05, "the number of equations (log scale)")} />
       <Box>
         {[["factor once (about n³/3)", w.factor, ORANGE], ["each new right-hand side (n²)", w.solve, GREEN]].map(([lab, v, c]) => (
           <Box key={lab as string} mb={4}>
             <Text size="xs">{lab as string}: {(v as number).toLocaleString("en-US")} operations</Text>
             <Box style={{ height: 10, background: c as string, width: `${clamp((Math.log10(Math.max(v as number, 1)) / 9) * 100, 1, 100)}%` }} />
           </Box>))}
-        <Text size="xs" c="dimmed">Bars on a log scale (each tick of the full bar is a factor of ten).</Text>
+        <Text size="xs" c="dimmed">Bars on a log scale: the full width is 10⁹ operations and each ninth of it a factor of ten.</Text>
       </Box>
     </Stack>
   );
@@ -344,7 +344,7 @@ export function PivotFigure(): JSX.Element {
         on a calculator that keeps {dg} significant digits after every operation. Truth: x₁ = {f3(truth[0]!)}, x₂ = {f3(truth[1]!)}.
       </Text>
       <KnobSlider value={lg} onChange={setLg}
-        knob={knob("e", `ε = 1e-${lg.toFixed(1)}`, 1, 14, 0.5, "the small number on the diagonal")} />
+        knob={knob("e", `ε = ${Number.isInteger(lg) ? `1e-${lg}` : eps.toExponential(1)}   (set by −log₁₀ ε)`, 1, 14, 0.5, "the small number on the diagonal")} />
       <KnobSlider value={dg} onChange={(v) => setDg(Math.round(v))}
         knob={knob("d", `calculator digits: ${dg}`, 3, 16, 1, "how many significant digits survive each operation")} />
       {row(<>{col("as written: divide by ε", bad, RED)}{col("swap the rows first: divide by 1", good, GREEN)}</>)}
@@ -388,7 +388,7 @@ export function WobbleFigure(): JSX.Element {
               The ring is the true crossing (1, 1) at e = 0; the orange dot is where the lines cross now. The dot is draggable; the slider e sets the same position.
             </Text>
             <KnobSlider value={lt} onChange={setLt}
-              knob={knob("t", `t = ${f3(t)}   (how far from parallel)`, -3, 0, 0.05, "the gap between the two lines' slopes")} />
+              knob={knob("t", `t = ${f3(t)}, how far from parallel   (set by log₁₀ t)`, -3, 0, 0.05, "the gap between the two lines' slopes")} />
             <KnobSlider value={e} onChange={setE}
               knob={knob("e", `error in b₂: e = ${f3(e)}`, -0.5, 0.5, 0.0005, "a measurement error in the second right-hand side")} />
             <Group gap={6} wrap="wrap">
@@ -435,7 +435,7 @@ export function StructureFigure(): JSX.Element {
             <KnobSlider value={N} onChange={(v) => setN(Math.round(v))}
               knob={knob("N", `trays N = ${N}`, 2, 100, 1, "the number of blocks")} />
             <KnobSlider value={nv} onChange={(v) => setNv(Math.round(v))}
-              knob={knob("nv", `unknowns per tray nv = ${nv}`, 1, 6, 1, "the size of each block")} />
+              knob={knob("nv", `unknowns per tray = ${nv}`, 1, 6, 1, "the size of each block")} />
             <Text size="sm" ff="monospace">
               dense solve: {dense.toLocaleString("en-US")} operations<br />
               block-Thomas: {bt.toLocaleString("en-US")} operations<br />
@@ -537,7 +537,7 @@ export function CgFigure(): JSX.Element {
               </>)}
           </PlaneSvg>
           <Stack gap={4}>
-            <KnobSlider value={lk} onChange={setLk} knob={knob("k", `condition number κ = ${f3(kappa)}`, 0, 2, 0.05, "how long and narrow the bowl is")} />
+            <KnobSlider value={lk} onChange={setLk} knob={knob("k", `condition number κ = ${f3(kappa)}   (set by log₁₀ κ)`, 0, 2, 0.05, "how long and narrow the bowl is")} />
             <KnobSlider value={th} onChange={setTh} knob={knob("th", `turn of the axes = ${f3(th)} rad`, 0, 1.5, 0.05, "the valley's direction")} />
             <Group gap={6} wrap="wrap">
               <Badge variant="light" color="red">steepest descent: {sd.length - 1} steps shown{sd.length > 60 ? " (stopped at 60)" : ""}</Badge>
@@ -560,14 +560,14 @@ export function PositiveMeansFigure(): JSX.Element {
   const [th, setTh] = useState(-Math.PI / 4);
   const ref = useRef<SVGSVGElement>(null);
   const drag = useRef(false);
-  const W = 520, H = 230;
+  const W = 520, H = 262, CY = 122;
   const move = (e: PointerEvent<SVGElement>): void => {
     if (!drag.current || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
     const px = ((e.clientX - r.left) / Math.max(r.width, 1)) * W;
     const py = ((e.clientY - r.top) / Math.max(r.height, 1)) * H;
     const cx = px < W / 2 ? 130 : 390;
-    setTh(Math.atan2(-(py - 100), px - cx));
+    setTh(Math.atan2(-(py - CY), px - cx));
   };
   const x: Vec = [Math.cos(th), Math.sin(th)];
   const cases: [string, Mat][] = [["A = [[1, 2], [2, 1]]", A_ALL_POSITIVE], ["A = [[2, -1], [-1, 2]]", A_NEGATIVE_ENTRIES]];
@@ -583,17 +583,17 @@ export function PositiveMeansFigure(): JSX.Element {
           return (
             <g key={name}>
               <text x={130 + k * 260} y={16} textAnchor="middle" fontWeight={700}>{name}</text>
-              <PolarForm A={A} cx={130 + k * 260} cy={100} angle={th} />
-              <text x={130 + k * 260} y={190} textAnchor="middle" fill={v >= 0 ? GREEN : RED} fontWeight={700}>
+              <PolarForm A={A} cx={130 + k * 260} cy={CY} angle={th} />
+              <text x={130 + k * 260} y={234} textAnchor="middle" fill={v >= 0 ? GREEN : RED} fontWeight={700}>
                 {"x'Ax = " + f3(v)}</text>
-              <text x={130 + k * 260} y={208} textAnchor="middle" fontSize={10}>
+              <text x={130 + k * 260} y={252} textAnchor="middle" fontSize={10}>
                 {v >= 0 ? "rises in this direction" : "falls in this direction"}</text>
             </g>);
         })}
       </svg>
       <Group gap="xs" wrap="wrap">
-        <KnobSlider value={th} onChange={setTh}
-          knob={knob("th", `direction angle = ${f3((th * 180) / Math.PI)}°`, -Math.PI, Math.PI, 0.01, "the direction of the step")} />
+        <KnobSlider value={Math.round((th * 1800) / Math.PI) / 10} onChange={(v) => setTh((v * Math.PI) / 180)}
+          knob={{ ...knob("th", "direction angle", -180, 180, 1, "the direction of the step"), unit: "°" }} />
         <Button size="xs" variant="light" onClick={() => setTh(-Math.PI / 4)}>direction (1, −1)</Button>
       </Group>
       <Text size="xs" c="dimmed">
@@ -621,7 +621,7 @@ export function FanFigure(): JSX.Element {
           <Button key={m} size="xs" variant={m === n ? "filled" : "light"} onClick={() => setN(m)}>{m} unknowns</Button>))}
       </Group>
       <KnobSlider value={c} onChange={setC}
-        knob={knob("c", `coupling c = ${f3(c)}`, 0, 3, 0.02, "how strongly neighbouring unknowns pull on each other")} />
+        knob={knob("c", `coupling c = ${f3(c)}`, 0, 3, 0.02, "how strongly neighboring unknowns pull on each other")} />
       <svg viewBox={`0 0 ${Math.max(n, 3) * 70} 90`} width="100%" style={{ maxWidth: 470 }}
         role="img" aria-label="One parabola per principal axis of the perturbed table"
         fontFamily="monospace" fontSize={11} fill={INK}>
@@ -637,7 +637,7 @@ export function FanFigure(): JSX.Element {
       </Group>
       <Text size="xs" c="dimmed">
         The two badges are two routes to one verdict: the curvatures along the n axes, and the n pivots of the
-        elimination of step 2 run on this table without swapping rows. They agree whenever the table is not exactly
+        elimination of the section on LU run on this table without swapping rows. They agree whenever the table is not exactly
         on the edge.
       </Text>
     </Stack>

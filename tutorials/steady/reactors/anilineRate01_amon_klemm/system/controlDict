@@ -10,7 +10,7 @@
   anilineRate01_amon_klemm -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Amon et al. nitrobenzene hydrogenation rate law (Pd/alumina) against nine integral runs";
 

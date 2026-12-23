@@ -32,7 +32,7 @@ License
   relation as src/thermo/activityCoefficient/UNIFAC.cpp evaluates it.
 
   WHAT THE ENGINE COMPUTES HERE.  gamma_1 and gamma_2 against composition at
-  the temperature set, with `model UNIFAC`, in a scratch copy of the bundled
+  the temperature set, with `model UNIFAC`, in a copy of the bundled
   case props/compare/compare_vle_etoh_water (its component list and its
   operation replaced; unifacHand.ts builds the copy).  A second run of the
   same kind holds the pair of Example 7, whose main-group pair the published
@@ -117,7 +117,7 @@ const fx = (v: number | null | undefined, d: number): string =>
   (v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…");
 const census = (g: readonly GroupCount[]): string => g.map((k) => `${k.count} ${k.group}`).join(", ");
 
-/** One engine run: the gamma scan of a pair at T, in the scratch copy. */
+/** One engine run: the gamma scan of a pair at T, in the copy. */
 function useGammaRun(pair: UnifacPair, T_K: number): MethodRunState {
   return useCaseFilesRun(() => {
     const host = tutorialByName(UNIFAC_HOST);
@@ -221,7 +221,7 @@ export function UnifacTheoryTool(): JSX.Element {
         </Stack>
         <Box style={{ minWidth: 0 }}>
           <OriginMark of="engine" run={live}
-            note="choupoProps, operation propertyScan1D with model UNIFAC, in a scratch copy of the case: its component list and its operation are replaced, its thermodynamic package is kept" />
+            note="choupoProps, operation propertyScan1D with model UNIFAC, in a copy of the case: its component list and its operation are replaced, its thermodynamic package is kept" />
           {scan ? (
             <XYPlot ylog
               series={[

@@ -10,7 +10,7 @@
   adiabaticFlash05_if97_trace_compressor -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic flash then compressor on the vapour: IAPWS-IF97 water with 1e-5 methanol";
 

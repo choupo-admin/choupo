@@ -112,6 +112,7 @@ import { useStore } from "../../state/store.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
 import { PUMP_LIMITS, PUMP_OPENING, PUMP_QUIZ, PUMP_STEPS } from "./pumpSystemLesson.js";
 import { OriginMark, type EngineRun } from "./origin.js";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Detection: which sweep CSV feeds the tool ------------------------------
 
@@ -415,6 +416,20 @@ const POINT_COLOR = "#ff8a65";     // the crossing chip's marker
 const fmt = (v: number, d = 4) => Number.isFinite(v) ? v.toPrecision(d) : "—";
 const fmtTick = (v: number) => String(Number(v.toPrecision(4)));
 
+/** What a sweep column is, in words with its unit; an unknown column keeps the engine's key. */
+const COLUMN_WORDS: { readonly [key: string]: string } = {
+  head_m: "head, m", P_out: "outlet pressure, Pa", dP_friction: "distributed friction, Pa",
+  dP_elevation: "elevation term, Pa", head_loss_m: "head loss, m", velocity: "velocity, m/s",
+  reynolds: "Reynolds number",
+};
+function sweepHeading(name: string, flowUnit?: string): string {
+  const flow = /^streams\.(.+)\.F$/.exec(name);
+  if (flow && flowUnit) return `flow of ${flow[1]}, ${flowUnit}`;
+  const cut = name.lastIndexOf(".");
+  const words = COLUMN_WORDS[name.slice(cut + 1)];
+  return cut > 0 && words ? `${name.slice(0, cut)}: ${words}` : name;
+}
+
 // The honesty labels, verbatim on both the chart and the caption.
 const CONSTANT_POWER_LABEL =
   "constant-shaft-power characteristic (fixed W_shaft, \u03B7) of the pump "
@@ -453,8 +468,8 @@ function PumpSystemChart({ sweep, op, flat, busy }: {
   const line = (col: number[]) =>
     col.map((p, i) => `${toX(Fd[i]!).toFixed(2)},${toY(p).toFixed(2)}`).join(" ");
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xLo + f * (xHi - xLo));
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yHi);
+  const xTicks = niceTicks(xLo, xHi);
+  const yTicks = niceTicks(0, yHi);
 
   const opX = op ? toX(op.F * KMOLPS_TO_KMOLPH) : 0;
   const opY = op ? toY(op.dP * PA_TO_BAR) : 0;
@@ -527,7 +542,7 @@ function PumpSystemChart({ sweep, op, flat, busy }: {
           ))}
           <text x={(FX0 + FX1) / 2} y={FH - 6} textAnchor="middle"
             fontSize={12} fill={INK}>
-            {sweep.target} (kmol/h)
+            {sweepHeading(sweep.target, "kmol/h")}
           </text>
           <text x={14} y={(FY0 + FY1) / 2} textAnchor="middle" fontSize={12}
             fill={INK} transform={`rotate(-90 14 ${(FY0 + FY1) / 2})`}>
@@ -570,7 +585,7 @@ function PumpSystemChart({ sweep, op, flat, busy }: {
                 strokeWidth={0.8} strokeDasharray="3 3" />
               <circle cx={opX} cy={opY} r={5} fill={POINT_COLOR}
                 stroke="var(--mantine-color-body)" strokeWidth={1.5} />
-              <text x={opX + 8} y={opY - 8} fontSize={11} fill={POINT_COLOR}>
+              <text x={opX + 24} y={opY + 1} fontSize={11} fill={POINT_COLOR}>
                 F* = {fmt(op.F * KMOLPS_TO_KMOLPH)} kmol/h ·
                 {" "}ΔP* = {fmt(op.dP * PA_TO_BAR)} bar
               </text>
@@ -725,7 +740,7 @@ export function PumpSystemTool(): JSX.Element {
   // Secondary columns: everything the engine published beyond the two curves.
   const secondaryNames = sweep
     ? Object.keys(sweep.columns).filter((n) =>
-        n !== "point" && n !== sweep.target
+        n !== "point" && n !== "status" && n !== "reason" && n !== sweep.target
         && n !== sweep.pumpUnit + ".dP" && n !== sweep.systemUnit + ".deltaP")
     : [];
 
@@ -830,8 +845,8 @@ export function PumpSystemTool(): JSX.Element {
               striped withRowBorders={false} stickyHeader>
               <Table.Thead>
                 <Table.Tr>
-                  <Table.Th>{sweep.target}</Table.Th>
-                  {secondaryNames.map((n) => <Table.Th key={n}>{n}</Table.Th>)}
+                  <Table.Th>{sweepHeading(sweep.target, "kmol/s")}</Table.Th>
+                  {secondaryNames.map((n) => <Table.Th key={n}>{sweepHeading(n)}</Table.Th>)}
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
@@ -1030,7 +1045,7 @@ export function PumpSystemTool(): JSX.Element {
           <Text size="sm">
             {onGridPoint
               ? "The difference is zero at a swept flow: the engine computed the operating point itself."
-              : "The difference changes sign between two neighbouring swept flows; the operating point is the linear interpolation between them.  Below it the pump adds more pressure than the line takes, above it less."}
+              : "The difference changes sign between two neighboring swept flows; the operating point is the linear interpolation between them.  Below it the pump adds more pressure than the line takes, above it less."}
           </Text>
         </>
       )}

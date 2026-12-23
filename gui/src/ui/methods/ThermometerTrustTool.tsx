@@ -85,7 +85,7 @@ export const ITS90_ABOVE_WATER: readonly { what: string; T: number }[] = [
   { what: "indium (freezing)",   T: 429.7485 },
   { what: "tin (freezing)",      T: 505.078 },
   { what: "zinc (freezing)",     T: 692.677 },
-  { what: "aluminium (freezing)", T: 933.473 },
+  { what: "aluminum (freezing)", T: 933.473 },
   { what: "silver (freezing)",   T: 1234.93 },
   { what: "gold (freezing)",     T: 1337.33 },
   { what: "copper (freezing)",   T: 1357.77 },
@@ -433,7 +433,7 @@ export function ThermometerTrustTool(): JSX.Element {
   );
 
   const example1 = (
-    <Example n={1} title="Error of the idealised reading at the top of the scan">
+    <Example n={1} title="Error of the idealized reading at the top of the scan">
       <OriginMark of={["engine", "page"]} run={live}
         arithmetic="ΔT = (Z − 1)·T over the rows of the scan; the largest in magnitude is shown"
         note="Z from the engine at the case's temperature; the product with T is the chapter's" />
@@ -441,7 +441,7 @@ export function ThermometerTrustTool(): JSX.Element {
         <Text size="sm" data-reading-result="">
           At T = {T_SUBJECT_K} K the scan ends at P = {fx(last.P / 1e6, 2)} MPa with
           Z = {fx(last.Z, 5)}.  The largest departure of the scan from the ideal gas is
-          {" "}{fx(worst, 3)} % of Z, and an idealised thermometer reading Pv/R there would give
+          {" "}{fx(worst, 3)} % of Z, and an idealized thermometer reading Pv/R there would give
           T_reading = Z·T = {fx(T_SUBJECT_K + errK, 2)} K, an error of {errK > 0 ? "+" : ""}{fx(errK, 2)} K.
           The error is positive where Z &gt; 1 and negative where Z &lt; 1, and it tends to
           zero with the pressure.
@@ -509,7 +509,7 @@ export function ThermometerTrustTool(): JSX.Element {
       <Text size="sm" data-pt-result="">
         The quoted {T_PT_MELT_C} °C is {fx(T_PT_MELT_K, 2)} K.  The copper point is
         {" "}{ITS90_TOP_K} K, so the quoted melting point lies {fx(T_PT_MELT_K - ITS90_TOP_K, 2)} K
-        above the highest defining fixed point, in the region the scale realises by radiation
+        above the highest defining fixed point, in the region the scale realizes by radiation
         thermometry.  No uncertainty is attached to the figure here.
       </Text>
     </Example>

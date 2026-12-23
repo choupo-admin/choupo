@@ -257,10 +257,10 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "coefficients}, solves the segment rows by Newton and re-evaluates the coefficients.  Its inner "
       + "Newton stops at the larger of the full tolerance 1e-11 and 1e-3 times the last coefficient "
       + "change, never looser than 1e-6, and the outer loop ends only on a pass at the full tolerance.  "
-      + "Measured (dated, not live): on commit ad528a8c48 the four cases ratebased01 to ratebased04 went "
+      + "Measured (dated, not live): the four cases ratebased01 to ratebased04 went "
       + "from 1632 to 1216 inner Newton iterations (321 to 239, 407 to 309, 378 to 278, 526 to 390); the "
       + "printed sweep tables agreed to six digits and the largest relative change of a printed number "
-      + "was 1.0e-10 (recorded in that commit's message).  "
+      + "was 1.0e-10.  "
       + "The {@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} limits the looseness: a difference of two residuals divided by a "
       + "step h turns residual noise epsilon into a slope error of epsilon over h, so the inner tolerance "
       + "must lie well below h on a step that measures a Jacobian.  The engine's tear Newton builds its "
@@ -271,15 +271,15 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "plants (dated, not live): a tolerance 100 times looser in every unit would shorten the wall "
       + "time by 0.9 % on the two green-ammonia plants and by at most 24 % on the others, and on the "
       + "acetic plant removed one column Newton iteration of six.  A column restarts from a cold seed at "
-      + "every recycle iteration and spends its iterations travelling from the seed to the answer, which "
+      + "every recycle iteration and spends its iterations traveling from the seed to the answer, which "
       + "a tolerance does not shorten; the ammonia plants spend 92-93 % of their time in a reactor "
       + "integrated with a fixed number of steps.  Using a quarter of those steps on every pass but the "
       + "last took the reference plant from 20.4 s to 5.2 s with a change of 1e-8 in the result, on one "
       + "plant whose beds lie near equilibrium, and the tears then converge to the coarse model's fixed "
       + "point; the engine runs every pass on the full step count.  An inexact inner solve pays where "
-      + "the inner work is converging, and gives little where it is travelling.",
+      + "the inner work is converging, and gives little where it is traveling.",
     derivation: [
-      { step: "Inexact Newton (Dembo, Eisenstat and Steihaug 1982): the step s_k reduces the linearised "
+      { step: "Inexact Newton (Dembo, Eisenstat and Steihaug 1982): the step s_k reduces the linearized "
           + "residual to a fraction eta_k of the nonlinear one.",
         eq: String.raw`\lVert F(x_{k}) + J_{k}\,s_{k} \rVert \le \eta_{k}\,\lVert F(x_{k}) \rVert`},
       { step: "The engine's rule for a nested fixed point, with the previous outer change c as the size "

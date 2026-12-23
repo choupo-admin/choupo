@@ -94,6 +94,19 @@ import {
 } from "./lubScaleupMath.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
+// ---- The sampling of the curve ------------------------------------------------
+// The page reads t_b and t_st off the WRITTEN samples.  At the case's own 100 s
+// the front is three samples wide and the page's LUB was 0.0211 m beside the
+// engine's 0.0175 m; the engine writes 420 samples here (10 s at the default
+// horizon) and the two agree within half a per cent.  The interval does not
+// touch the integration: the engine's KPIs are the same to every digit.
+const SAMPLES = 420;
+export function sampledOverrides(values: BreakthroughKnobValues): ScalarOverride[] {
+  const all = knobOverrides(values), end = all.find((o) => o.key === "endTime");
+  return end === undefined ? all
+    : [...all, { file: end.file, key: "writeInterval", value: end.value / SAMPLES }];
+}
+
 // ---- The design specifications ----------------------------------------------
 // These three never touch the engine: the criterion is a specification, the
 // service time and the design flow are the plant's requirements.  Their
@@ -208,7 +221,7 @@ export function readRun(
     ? decideNormalisation(unitKpis, [comp], { [comp]: last ?? NaN })
     : { cIn: null, caption: "y_out mole-fraction basis: c_in cannot be "
         + "anchored (the anchor KPI is a concentration ratio), so the "
-        + "curve cannot be normalised and the method cannot be run." };
+        + "curve cannot be normalized and the method cannot be run." };
   const cIn = norm.cIn?.[comp] ?? null;
   if (cIn === null) return { blocked: true, unit, caption: norm.caption };
 
@@ -255,7 +268,7 @@ export function halfBedOverrides(
   knobs: BreakthroughKnobValues, nCells: number | null,
 ): ScalarOverride[] | null {
   if (nCells === null) return null;
-  const all = knobOverrides(knobs);
+  const all = sampledOverrides(knobs);
   //  knobOverrides already sets the mesh from the bed length (one cell length for
   //  every bed); the half bed keeps that cell length, so it takes half the cells.
   const cells = all.find((o) => o.key === "nCells")?.value ?? nCells;
@@ -312,7 +325,7 @@ export function LubScaleupTool(): JSX.Element {
   //  The engine runs when the page opens: nothing waits for a button.
   const { result: classroom, err, busy } = useMethodRun(
     src === "classroom" ? BREAKTHROUGH_WITNESS : null,
-    knobOverrides(knobs), knobsKey, "choupoBatch");
+    sampledOverrides(knobs), knobsKey, "choupoBatch");
 
   const result = src === "current" ? appResult : classroom;
   const trajectory: TrajectoryData | undefined = result?.trajectory;
@@ -322,7 +335,7 @@ export function LubScaleupTool(): JSX.Element {
   // (the same clone the engine ran), or the app's open case.
   const files: CaseFiles | null = useMemo(() => {
     if (src === "current") return appFiles ?? null;
-    try { return methodCase(BREAKTHROUGH_WITNESS, knobOverrides(knobs)); }
+    try { return methodCase(BREAKTHROUGH_WITNESS, sampledOverrides(knobs)); }
     catch { return null; }
     // knobsKey is the change signal for `knobs`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -475,11 +488,14 @@ export function LubScaleupTool(): JSX.Element {
         );
       }
     };
-    shade(engine, "rgba(38,198,218,A)", "");
+    //  The curve comes first in the list and is drawn above the areas: the
+    //  first of the traces that share a line style keeps the solid line, and
+    //  the edges of the areas (width 0) are traces of the same style.
     traces.push({
-      type: "scatter", mode: "lines", name: `engine c_out/c_in (${view.comp})`,
+      type: "scatter", mode: "lines", name: `engine c_out/c_in (${view.comp})`, zorder: 1,
       x: engine.curve.t, y: engine.curve.f, line: { color: PLOT_COLORS.accent, width: 2 },
     });
+    shade(engine, "rgba(38,198,218,A)", "");
     if (measured !== null) {
       shade(measured, "rgba(255,183,77,A)", ", measured");
       traces.push({
@@ -495,13 +511,14 @@ export function LubScaleupTool(): JSX.Element {
     const shapes: object[] = [];
     const annotations: object[] = [];
     const mark = (x: number | null, label: string, color: string,
-      dash: "solid" | "dash" | "dot", yPaper: number) => {
+      dash: "solid" | "dash" | "dot", yPaper: number, side: "left" | "right" = "right") => {
       if (x === null) return;
       shapes.push(vline(x, color, dash));
       annotations.push({ x, y: yPaper, yref: "paper", text: label, showarrow: false,
-        xanchor: "left", xshift: 4, font: { size: 11, color } });
+        xanchor: side === "right" ? "left" : "right", xshift: side === "right" ? 4 : -4,
+        font: { size: 11, color } });
     };
-    mark(engine.tB, "t_b (curve)", PLOT_COLORS.accent, "solid", 0.10);
+    mark(engine.tB, "t_b (curve)", PLOT_COLORS.accent, "solid", 0.10, "left");
     mark(engine.stoich.tSt, "t_st (trapezoid)", PLOT_COLORS.accent, "dash", 0.20);
     mark(view.markers.tStoich, "t_st (engine KPI)", PLOT_COLORS.warm2, "dot", 0.30);
     if (measured !== null) {
@@ -540,14 +557,14 @@ export function LubScaleupTool(): JSX.Element {
         ? `Measured curve: none; the case ships no ${MEASURED_CURVE_PATH} `
           + `(header ${MEASURED_CURVE_HEADER}, # comments allowed, one row per `
           + "sample). When present it is drawn as markers and sized beside the "
-          + "engine's curve, labelled measured."
+          + "engine's curve, labeled measured."
         : `Measured curve read from ${MEASURED_CURVE_PATH}: `
-          + `${view.measured.curve.t.length} samples, labelled measured.`;
+          + `${view.measured.curve.t.length} samples, labeled measured.`;
   const incomplete = cols.filter((a) => !a.stoich.complete);
 
   const figure = (
     <Box data-demo="breakthrough-curve" p="xs" style={CARD}>
-      {engineMark("the laboratory column integrated by choupoBatch; a measured curve, when the case ships one, is drawn as markers and labelled measured")}
+      {engineMark("the laboratory column integrated by choupoBatch; a measured curve, when the case ships one, is drawn as markers and labeled measured")}
       <Box mt={6} style={{ display: "grid", gap: 14,
         gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
         <Stack gap={8}>{controls}</Stack>
@@ -557,7 +574,7 @@ export function LubScaleupTool(): JSX.Element {
         <Text size="xs" c="dimmed">
           Outlet concentration over feed concentration against time, at the declared
           constant u, P and T of the column. Light area: capacity used up to t_b; dark
-          area: capacity between t_b and t_st, left unused at breakthrough. Dashed line:
+          area: capacity between t_b and t_st, left unused at breakthrough. Solid vertical line: t_b; dashed line:
           t_st by the trapezoidal rule over the samples; dotted line: the engine&apos;s
           t_st = (L/u) R_f; horizontal line: the criterion.
         </Text>

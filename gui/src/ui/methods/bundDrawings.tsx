@@ -213,7 +213,9 @@ export function BundSection({ bund: b, tanks, state }: {
               {t.id} {t.capacity} m3{ok ? "" : " failed"}
             </Label>
             {cut && inside > eTop && (
-              <Label x={X(x)} y={yTop + 12} size={8} fill="#ffffff">{`liquid ${m(inside, 2)} m`}</Label>
+              ["liquid", `${m(inside - bottom, 2)} m`].map((line, k) => (
+                <Label key={line} x={X(x)} y={yTop + 12 + 9 * k} size={8} fill="#ffffff">{line}</Label>
+              ))
             )}
           </g>
         );
@@ -273,7 +275,7 @@ export function LevelChart({ points, bund: b, cursor }: {
         <g>
           <line x1={x0} y1={Y(b.wall - b.freeboard)} x2={x1} y2={Y(b.wall - b.freeboard)}
             stroke={INK} strokeDasharray="2 3" />
-          <Label x={x1} y={Y(b.wall - b.freeboard) + 10} anchor="end" size={8} fill={INK}>usable level</Label>
+          <Label x={x0 + 4} y={Y(b.wall - b.freeboard) - 2} anchor="start" size={8} fill={INK}>usable level</Label>
         </g>
       )}
       <path d={path} fill="none" stroke={HUE_LIQUID} strokeWidth={2} />

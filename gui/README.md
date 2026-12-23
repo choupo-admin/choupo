@@ -16,7 +16,7 @@ For project-wide context and the full Emscripten quirk list, see
 | Build           | Vite 5, TypeScript 5 strict |
 | UI              | React 18, Mantine v7, `@tabler/icons-react` |
 | Flowsheet       | React Flow (`@xyflow/react` v12) |
-| Plots           | Plotly basic-dist-min (lazy-loaded chunk) |
+| Plots           | Plotly cartesian-dist-min (lazy-loaded chunk) |
 | State           | Zustand |
 | Solver — WASM   | Emscripten 3.1.6 (apt) ⇒ ES module loaded in a `type:'module'` Worker |
 | Solver — Mock   | Deterministic local fallback when no WASM is built |

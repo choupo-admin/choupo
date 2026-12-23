@@ -80,12 +80,12 @@ export function problemSolution(p: EeProblem, run: EsRun | null):
     return {
       statement: `${s.label} at ${p.m} mol/kg and 25 °C: the engine returns γ± = ${f4(P)} under Pitzer, ${f4(Bm)} under `
         + `Bromley and ${f4(M)} under Meissner. State the difference of each engineering family from Pitzer, in per cent, `
-        + `and say whether the table of the tree can arbitrate.`,
+        + `and say whether the evaluated table can arbitrate.`,
       lines: [
         `Bromley: 100 × (${f4(Bm)} / ${f4(P)} − 1) = ${diffPct(Bm, P).toFixed(1)} %.`,
         `Meissner: 100 × (${f4(M)} / ${f4(P)} − 1) = ${diffPct(M, P).toFixed(1)} %.`,
         `The evaluated table of ${s.id} ends at ${measuredTable(s).rows[measuredTable(s).rows.length - 1]!.m} mol/kg, `
-          + `below ${p.m} mol/kg: nothing in the tree measures the salt here, so neither family is judged right; `
+          + `below ${p.m} mol/kg: no measurement of the table reaches this molality, so neither family is judged right; `
           + `the spread is an error bar on the answer, and a lower bound on it.`,
       ],
       error: "Calling the family with the larger difference the wrong one: the reference is another model, not a measurement.",
@@ -161,7 +161,7 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
       </Panel>
       <Panel title="Mean activity coefficient: three engine families against the evaluated table"
         origin={["engine", "reference"]}
-        originNote="each curve is an ionActivity operation of choupoProps at 25 °C; the dots are the evaluated table of the tree">
+        originNote="each curve is an ionActivity operation of choupoProps at 25 °C; the dots are the evaluated table">
         <Status busy={hook.busy} err={hook.err} what="engine run in progress: three ionActivity operations" />
         <Plot aria="mean activity coefficient of three families" logX={false} x0={0} x1={ES_M_MAX}
           y0={Math.max(0, gMin * 0.8)} y1={gMax * 1.1} shadeFrom={mTable}
@@ -224,7 +224,7 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
   // ---- section 3: the AAD of every salt --------------------------------------------------------
   const aadTable = (
     <Panel title="Mean absolute deviation from the evaluated table, per salt" origin={["engine", "reference"]}
-      originNote="gamma_AAD_pct is the engine's own diagnostic of each ionActivity operation scored against the table of the tree">
+      originNote="gamma_AAD_pct is the engine's own diagnostic of each ionActivity operation scored against rows of the evaluated table">
       <Wide>
         <Table fz="xs" striped withTableBorder style={{ minWidth: 520 }}>
           <Table.Thead><Table.Tr>
@@ -247,8 +247,8 @@ export function ElectrolyteEngineeringTool({ runs }: { runs?: Readonly<Record<st
         </Table>
       </Wide>
       <Text size="xs" c="dimmed">
-        Every family was run at exactly the molalities of the rows named in the last column, the rows the published
-        cases score against; the dots of the figure are the curated table of the tree, a different list of rows, and
+        Every family was run at exactly the molalities of the rows counted in the second column, from the source of the
+        third; the dots of the figure are another list of rows of the evaluated table, and
         carry no deviation of their own. Each value scores the quality of a fit to data of the same salt at 25 °C,
         not a prediction.
       </Text>

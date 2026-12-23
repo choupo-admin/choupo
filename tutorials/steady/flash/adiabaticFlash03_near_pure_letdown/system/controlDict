@@ -10,7 +10,7 @@
   adiabaticFlash03_near_pure_letdown -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic flash, water 450 K 20 bar -> 1 bar: the same letdown with 1e-5 methanol: a near-pure feed";
 

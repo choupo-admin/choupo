@@ -117,7 +117,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
   // ---- the figure and its control: first on the page --------------------------
   const chart = (() => {
     if (!ready || dH0 === null) return null;
-    const W = 560, H = 260, L = 64, R = 18, Tp = 16, B = 42;
+    const W = 560, H = 272, L = 64, R = 18, Tp = 28, B = 42;
     const tLo = 280, tHi = 820;
     const vals = pts.map((p) => p.dH as number);
     const kLo = kirchhoffConstant(dH0, dCp, T_DATUM, tLo);
@@ -133,7 +133,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
         <line x1={L} y1={Tp} x2={L} y2={H - B} stroke={GRID} />
         <text x={(W + L) / 2} y={H - 8} fontSize={11} fill={INK}
           textAnchor="middle">temperature, K</text>
-        <text x={8} y={Tp + 4} fontSize={11} fill={INK}>kJ per mol NH₃</text>
+        <text x={8} y={Tp - 14} fontSize={11} fill={INK}>kJ per mol NH₃</text>
         {[300, 400, 500, 600, 700, 800].map((T) => (
           <text key={T} x={px(T)} y={H - B + 14} fontSize={10} fill={INK}
             textAnchor="middle">{T}</text>
@@ -172,7 +172,8 @@ export function ReactionEnthalpyTool(): JSX.Element {
             <Slider min={-40} max={0} step={0.5} value={dCp} onChange={setDCpSet} label={null} />
           </KnobField>
           <Text size="xs" c={INK}>
-            The initial value is the mean slope of the engine's first interval, 298.15 K to {T_FIRST} K.
+            The initial value is the mean slope of the engine's first interval, 298.15 K to {T_FIRST} K,
+            rounded to the step of the control; Example 2 uses the unrounded slope.
           </Text>
           {run.busy && (
             <Group gap={6} wrap="nowrap">
@@ -272,7 +273,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
       ) : WAIT}
       <Text size="sm">
         The straight line carries the slope of the first interval, {fx(slope0, 2)} J/(K·mol NH₃).  The mean
-        reaction heat capacity rises towards zero as the temperature grows, so the line departs from the
+        reaction heat capacity rises toward zero as the temperature grows, so the line departs from the
         engine's values by an amount that increases with the distance from 298.15 K; at {T_REACTOR} K the
         difference is {fx(lineAt(T_REACTOR) !== null && dHr !== null ? lineAt(T_REACTOR)! - dHr : null, 2)} kJ
         per mole of NH₃.
@@ -308,7 +309,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
                     <Table.Tr key={p.T}>
                       <Table.Td>{p.T}</Table.Td><Table.Td>{fx(reactionCp(sp, p.T), 2)}</Table.Td>
                       <Table.Td>{fx(p.dH, 4)}</Table.Td><Table.Td>{fx(k, 4)}</Table.Td>
-                      <Table.Td>{(k - p.dH!).toExponential(1)}</Table.Td>
+                      <Table.Td>{k === p.dH! ? "0" : (k - p.dH!).toExponential(1)}</Table.Td>
                       <Table.Td>{inRange(sp, p.T) ? "yes" : "no"}</Table.Td>
                     </Table.Tr>
                   );
@@ -319,7 +320,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
           <Text size="sm">
             The page's integral of the three polynomials reproduces the engine's value at every temperature to
             within the digits of the engine's output.  The reaction heat capacity is negative throughout and
-            rises towards zero with temperature; a constant value is a fair description only over a short
+            rises toward zero with temperature; a constant value is a fair description only over a short
             interval.
           </Text>
         </>

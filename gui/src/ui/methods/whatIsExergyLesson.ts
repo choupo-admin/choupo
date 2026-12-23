@@ -285,7 +285,7 @@ export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
     id: "recorded",
     title: "Recorded compressor run",
     body: "Examples 5 and 6 quote compressor01_air: its dS_gen from the "
-      + "case's golden record and its exergy-balance row from a run of the "
+      + "stored result of the case and its exergy-balance row from a run of the "
       + "engine at the commit named beside it.  They do not follow the "
       + "controls of the table, and the compressor case uses its own "
       + "property package.",
@@ -294,7 +294,7 @@ export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
     id: "lower-bound",
     title: "Lower bound on the exergy destroyed with heat transfer",
     body: "The exergy balance of a steady run takes each heat at the stream "
-      + "temperature of the unit that favours it (received at the hottest "
+      + "temperature of the unit that favors it (received at the hottest "
       + "stream, rejected at the coldest), because a case declares a duty "
       + "and not the temperature of its source.  A real source is hotter and "
       + "a real sink colder, so the real destruction is larger.",

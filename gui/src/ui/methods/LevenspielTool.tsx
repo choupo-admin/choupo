@@ -108,6 +108,7 @@ import {
 // both callers onto it.
 import { trapezoidAreaInView, type AreaPoint } from "./RayleighTool.js";
 import { OriginMark, type EngineRun } from "./origin.js";
+import { niceTicks } from "./axisTicks.js";
 
 /** Per-unit KPI block as the adapter delivers it (RunResult.kpis[unit]). */
 export type KpiRow = { [key: string]: number };
@@ -491,8 +492,8 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
   const toX = (x: number) => FX0 + ((FX1 - FX0) * (x - xLo)) / (xHi - xLo || 1);
   const toY = (f: number) => FY1 - ((FY1 - FY0) * f) / (yHi || 1);
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xLo + f * (xHi - xLo));
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yHi);
+  const xTicks = niceTicks(xLo, xHi);
+  const yTicks = niceTicks(0, yHi);
 
   // The shaded PFR area: curve points forward, closed to the f = 0 baseline.
   const areaPts = pts.length >= 2
@@ -1116,7 +1117,7 @@ export function LevenspielTool(): JSX.Element {
             <Table.Tbody>
               <Table.Tr><Table.Td>least ordinate (X*)</Table.Td><Table.Td>{fmt(minPt.x)}</Table.Td><Table.Td>{fmt(minPt.f)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>outlet</Table.Td><Table.Td>{fmt(lastPt.x)}</Table.Td><Table.Td>{fmt(lastPt.f)}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>outlet over least</Table.Td><Table.Td>…</Table.Td><Table.Td>{fmt(lastPt.f / minPt.f, 4)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>outlet over least</Table.Td><Table.Td /><Table.Td>{fmt(lastPt.f / minPt.f, 4)}</Table.Td></Table.Tr>
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>

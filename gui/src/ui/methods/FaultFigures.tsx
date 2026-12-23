@@ -149,7 +149,7 @@ export function HumidistatFigure(): JSX.Element {
     <Box data-figure="humidistat">
       {grid(<>
         <KnobSlider knob={knob("heat", "warming of the air at the sensor while running", 0, 3, 0.1, "K")} value={heat} onChange={setHeat} />
-        <KnobSlider knob={knob("width", "width of the on/off band, centred on 52.5 %", 2, 20, 0.5, "points")} value={width} onChange={setWidth} />
+        <KnobSlider knob={knob("width", "width of the on/off band, centered on 52.5 %", 2, 20, 0.5, "points")} value={width} onChange={setWidth} />
       </>)}
       <TraceChart x={tr.t} xLabel="time, h" yLabel="relative humidity, %" id="humidistat"
         ariaLabel="Relative humidity of the room and as the unit's sensor sees it"
@@ -202,7 +202,7 @@ export function HumidityFigure(): JSX.Element {
       <Readout id="humidity">
         A and B differ by {f(Math.abs(a.rh - b.rh), 0)} points of relative humidity but by only{" "}
         <b>{f(Math.abs(ahA - ahB), 2)} g/m3</b> ({f(z, 1)} noise units at an assumed 0.3 g/m3 each). The unit&apos;s sensor, with its{" "}
-        {f(bias, 0)} points of bias, is {f(ahUnit - ahB, 2)} g/m3 away from B in the same air: that gap, in a conserved quantity, is what exposes it.
+        {f(bias, 0)} points of bias, is {f(ahUnit - ahB, 2)} g/m3 away from B in the same air: two correct sensors in the same air agree, and that gap is what exposes it.
       </Readout>
     </Box>
   );
@@ -419,7 +419,7 @@ export function ReconcileFigure(): JSX.Element {
           {y.map((v, i) => (
             <Table.Tr key={i} data-stream={FLOW_NAMES[i]}>
               <Table.Td>{FLOW_NAMES[i]}</Table.Td><Table.Td>{f(v, 2)}</Table.Td><Table.Td>{f(rec.x[i]!, 2)}</Table.Td>
-              <Table.Td>{f(rec.adjust[i]!, 2)}</Table.Td><Table.Td style={{ fontWeight: rejected && rec.z[i]! > max - 1e-6 ? 700 : 400 }}>{f(rec.z[i]!, 2)}</Table.Td>
+              <Table.Td>{f(rec.x[i]! - v, 2)}</Table.Td><Table.Td style={{ fontWeight: rejected && rec.z[i]! > max - 1e-6 ? 700 : 400 }}>{f(rec.z[i]!, 2)}</Table.Td>
             </Table.Tr>
           ))}
         </Table.Tbody>
@@ -485,7 +485,7 @@ export function ChartFigure(): JSX.Element {
       </>)}
       <TraceChart x={x} xLabel="sample" yLabel="in standard deviations" id="chart" height={170}
         ariaLabel="A Shewhart chart with three-sigma limits and a shift of the mean after sample 40"
-        series={[{ label: "measurement (standardised)", y }]}
+        series={[{ label: "measurement (standardized)", y }]}
         bands={[{ y: 3, label: "upper limit" }, { y: -3, label: "lower limit" }, { y: 0, label: "mean", color: "#868e96" }]}
         spans={[{ from: at, to: n - 1, color: "#ff8787" }]} />
       <Readout id="chart">

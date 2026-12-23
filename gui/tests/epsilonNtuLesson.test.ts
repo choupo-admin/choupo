@@ -122,7 +122,7 @@ describe("each statement about the engine is in the engine's source", () => {
 
   it("names where the engine is not the textbook", () => {
     //  The heat capacity of the inlet phase, at the mean temperature, two passes.
-    expect(prose(step(2).body)).toContain("inlet vapour fraction is below 0.5");
+    expect(prose(step(2).body)).toContain("inlet vapor fraction is below 0.5");
     expect(prose(step(2).body)).toContain("arithmetic mean of the stream's inlet and outlet temperatures");
     expect(prose(step(2).note!)).toContain("Textbook form");
     //  passes >= 2 selects the 1-2 relation; an unknown flow word stops the run.

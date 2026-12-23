@@ -83,7 +83,7 @@ export type Phase = "liquid" | "two-phase" | "vapour";
 export const phaseOf = (vf: number): Phase => (vf <= 1e-9 ? "liquid" : vf >= 1 - 1e-9 ? "vapour" : "two-phase");
 
 export const HP_BANNER =
-  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s): the tint is temperature, the phase follows its vapour fraction, the condenser zones its duties.  The devices, pipes, compressor's mechanism, beads, speed and liquid level are a drawing, not to scale.";
+  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s): the tint is temperature, the phase follows its vapor fraction, the condenser zones its duties.  The devices, pipes, compressor's mechanism, beads, speed and liquid level are a drawing, not to scale.";
 
 /** The scene state of a cycle run (null while a run is missing). */
 export function sceneState(cycle: RunResult | null | undefined, dome: RunResult | null | undefined): HpSceneState | null {
@@ -175,13 +175,13 @@ export function organCard(cycle: RunResult | null | undefined, dome: RunResult |
   if (organ === "valve") {
     const a = state(cycle, VALVE.inlet), b = state(cycle, VALVE.outlet);
     return [row("P in, P out", `${g5(bar(a.P))} bar, ${g5(bar(b.P))} bar`), row("T in, T out", `${g5(a.T)} K, ${g5(b.T)} K`),
-      row("vapour fraction after the valve (mass)", g4(kpi(cycle, VALVE.unit, "vf"))),
+      row("vapor fraction after the valve (mass)", g4(kpi(cycle, VALVE.unit, "vf"))),
       row("liquid share of the volume after the valve", g3(liquidVolumeShare(cycle)), "page"), exergy];
   }
   if (organ === "evaporator") {
     return [row("saturation temperature", `${k(EVAPORATOR.unit, "Tsat")} K`), row("duty", `${g4(kpi(cycle, EVAPORATOR.unit, "Q_kW"))} kW`),
       row("latent, sensible", `${g4(kpi(cycle, EVAPORATOR.unit, "Q_latent_kW"))} kW, ${g4(kpi(cycle, EVAPORATOR.unit, "Q_sensible_kW"))} kW`),
-      row("vapour fraction in, out", `${g4(kpi(cycle, EVAPORATOR.unit, "vf_in"))}, ${g4(kpi(cycle, EVAPORATOR.unit, "vf_out"))}`), exergy];
+      row("vapor fraction in, out", `${g4(kpi(cycle, EVAPORATOR.unit, "vf_in"))}, ${g4(kpi(cycle, EVAPORATOR.unit, "vf_out"))}`), exergy];
   }
   if (organ === "compressor") {
     return [row("shaft work", `${g4(kpi(cycle, COMPRESSOR.unit, "W_shaft_kW"))} kW`), row("T in, T out", `${k(COMPRESSOR.unit, "T_in")} K, ${k(COMPRESSOR.unit, "T_out")} K`),

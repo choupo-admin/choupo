@@ -114,12 +114,12 @@ export function PrincipleFigure({ f }: { f: MethodFacts | null }): JSX.Element {
       <text x={24} y={80} {...tv}>F = {g4(f?.feed.F)} kmol/h</text>
       <text x={24} y={95} {...tv}>T = {g4(f?.feed.T)} K, P = {g6(f?.feed.P)} Pa</text>
       <text x={24} y={110} {...tv}>z = {g3(f?.feed.z_light)} {LIGHT}, {g3(f?.feed.z_heavy)} {HEAVY}</text>
-      <line x1={400} y1={68} x2={738} y2={40} stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
-      <text x={560} y={28} {...t} fontWeight={700}>Top product</text>
-      <text x={560} y={58} {...tv}>rich in {LIGHT}, the more volatile</text>
-      <line x1={400} y1={182} x2={738} y2={214} stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
-      <text x={560} y={206} {...t} fontWeight={700}>Bottom product</text>
-      <text x={560} y={236} {...tv}>rich in {HEAVY}</text>
+      <path d="M 400 70 V 44 H 738" fill="none" stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
+      <text x={560} y={36} {...t} fontWeight={700}>Top product</text>
+      <text x={560} y={60} {...tv}>rich in {LIGHT}, the more volatile</text>
+      <path d="M 400 180 V 206 H 738" fill="none" stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
+      <text x={560} y={198} {...t} fontWeight={700}>Bottom product</text>
+      <text x={560} y={222} {...tv}>rich in {HEAVY}</text>
       <text x={208} y={226} {...tv}>separating agent: energy, or a material added to the system</text>
     </svg>
   );
@@ -202,10 +202,10 @@ function FlashCard({ f, busy }: { f: MethodFacts | null; busy: boolean }): JSX.E
   return (
     <Frame id="flash" title="Example 2. One stage: the flash (engine run)" busy={busy} method="flash" runKey={`${f?.top.F ?? "-"}`}
       arithmetic="S = (y_L / y_H) / (x_L / x_H) from the two products; alpha = K_L / K_H from the two K-values">
-      <Row what="vapour fraction of the feed" value={g6(f?.kpis["V_over_F"])} unit="-" by="engine" />
+      <Row what="vapor fraction of the feed" value={g6(f?.kpis["V_over_F"])} unit="-" by="engine" />
       <Row what={`K-value of ${LIGHT}`} value={g6(f?.kpis["K_benzene"])} unit="-" by="engine" />
       <Row what={`K-value of ${HEAVY}`} value={g6(f?.kpis["K_toluene"])} unit="-" by="engine" />
-      <Row what={`${LIGHT} in the vapour, y`} value={g6(f?.top.x_light)} unit="mole fraction" by="engine" />
+      <Row what={`${LIGHT} in the vapor, y`} value={g6(f?.top.x_light)} unit="mole fraction" by="engine" />
       <Row what={`${LIGHT} in the liquid, x`} value={g6(f?.bottom.x_light)} unit="mole fraction" by="engine" />
       <Row what="separation factor from the two products" value={g6(f?.separationFactor)} unit="-" by="page" />
       <Row what="ratio of the two K-values, the relative volatility" value={g6(alpha)} unit="-" by="page" />
@@ -330,11 +330,11 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
     },
     3: {
       lines: [
-        `Vapour of the first stage: y = \u03b1x / (1 + (\u03b1 \u2212 1)x) = ${f3(t.y1)}; separation factor ${f3(t.S1)}, which is \u03b1 = ${Q.stage.alpha}.`,
-        `Second stage, fed with that vapour condensed: y = ${f3(t.y2)}; the separation factor between that vapour and the original liquid is ${f3(t.S12)}, the square of \u03b1 (${f3(Q.stage.alpha * Q.stage.alpha)}).`,
-        "Repeating the stage multiplies the separation factors: this is what countercurrent contact does with the vapour and the liquid of every stage.",
+        `Vapor of the first stage: y = \u03b1x / (1 + (\u03b1 \u2212 1)x) = ${f3(t.y1)}; separation factor ${f3(t.S1)}, which is \u03b1 = ${Q.stage.alpha}.`,
+        `Second stage, fed with that vapor condensed: y = ${f3(t.y2)}; the separation factor between that vapor and the original liquid is ${f3(t.S12)}, the square of \u03b1 (${f3(Q.stage.alpha * Q.stage.alpha)}).`,
+        "Repeating the stage multiplies the separation factors: this is what countercurrent contact does with the vapor and the liquid of every stage.",
       ],
-      error: "Taking the product of the two vapour compositions or adding the two separation factors is not the rule: the factors multiply, and the compositions follow from the product.",
+      error: "Taking the product of the two vapor compositions or adding the two separation factors is not the rule: the factors multiply, and the compositions follow from the product.",
     },
   };
 }
@@ -421,7 +421,7 @@ export function UnitOperationPrincipleTool({ results }: { results?: PrincipleRun
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          A feed of {g4(anyFacts?.feed.F)} kmol/h at {g4(anyFacts?.feed.T)} K, {g3(anyFacts?.feed.z_light)} {LIGHT}, goes to a flash that returns a vapour of
+          A feed of {g4(anyFacts?.feed.F)} kmol/h at {g4(anyFacts?.feed.T)} K, {g3(anyFacts?.feed.z_light)} {LIGHT}, goes to a flash that returns a vapor of
           purity {g4(facts.flash?.purityTop)} with a recovery of {g4(facts.flash?.recoveryTop)}, and to a column that returns a distillate of purity {g4(facts.column?.purityTop)} with a recovery of {g4(facts.column?.recoveryTop)}.
         </Text>
         <OriginMark of="engine" run={liveRun("column", busy, `open:${facts.column?.top.F ?? "-"}`)} />

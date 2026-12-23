@@ -79,7 +79,7 @@ describe("the optimum concentration, three readings", () => {
     expect(Math.abs(v([5, 20, 40]) - 55.0)).toBeLessThan(0.1);
     expect(Math.abs(parabolaOptimum(plateauPoints()) - 73.3)).toBeLessThan(0.1);
   });
-  it("c_g/e maximises F = C J under the gel law", () => {
+  it("c_g/e maximizes F = C J under the gel law", () => {
     const F = (C: number) => C * J(C);
     expect(cgOverE(cg)).toBeCloseTo(110.36, 1);
     expect(F(cgOverE(cg))).toBeGreaterThan(F(cgOverE(cg) * 0.99));
@@ -123,7 +123,7 @@ describe("the record tables are checked, and the slip is named", () => {
     const J = (r.dV_mL / 1000) / (RUN.area_m2 * (r.dt_s / 3600));
     const base = { Pf: r.Pf_bar, Pr: r.Pr_bar, dV_mL: r.dV_mL, dt_s: r.dt_s };
     expect(checkTable3Row(t, { ...base, J: J * RUN.area_m2 }).messages.join(" ")).toMatch(/area was forgotten/);
-    expect(checkTable3Row(t, { ...base, J: J * 1000 }).messages.join(" ")).toMatch(/millilitres/);
+    expect(checkTable3Row(t, { ...base, J: J * 1000 }).messages.join(" ")).toMatch(/milliliters/);
     expect(checkTable3Row(t, { ...base, J: J * 3600 }).messages.join(" ")).toMatch(/3600/);
     expect(checkTable3Row(t, { ...base, dt_s: r.dt_s * 2, J: J / 2 }).messages.join(" ")).toMatch(/stopwatch shows/);
   });

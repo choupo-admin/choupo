@@ -139,7 +139,7 @@ const OLD_CHAPTER_KEYS: Readonly<Record<string, string>> = {
   "the-three-valves-in-decibels-against-each-other": "Noise",
   "a-letdown-is-a-throttle-and-a-throttle-keeps-the-enthalpy": "Isenthalpic expansion",
   "what-the-liquid-does-first-the-gas-it-held-then-the-ammonia-itself":
-    "Flashing of a liquid and the vapour fraction at the outlet",
+    "Flashing of a liquid and the vapor fraction at the outlet",
   "the-volume-why-the-outlet-is-the-problem": "Volumetric flow and line velocity at the outlet",
   "choked-flow-the-mass-flow-stops-rising-when-the-throat-is-sonic": "Choked flow of a gas in a nozzle",
   "in-a-valve-the-choke-is-set-by-the-factor-x-t": "Choked flow of a gas in a control valve",
@@ -197,7 +197,7 @@ describe("letdown: a handbook chapter (C535)", () => {
     expect(h4).toEqual([
       "Letdown case and pressure profile",
       "Isenthalpic expansion",
-      "Flashing of a liquid and the vapour fraction at the outlet",
+      "Flashing of a liquid and the vapor fraction at the outlet",
       "Volumetric flow and line velocity at the outlet",
       "Choked flow of a gas in a nozzle",
       "Choked flow of a gas in a control valve",
@@ -350,7 +350,7 @@ describe("letdown: the valve arithmetic against the fluids implementation", () =
     expect(liquidRegime(20e5, 3e5, 1.9e5, 0.9)).toBe("cavitation");
     expect(liquidRegime(20e5, 15e5, 1.9e5, 0.9)).toBe("neither");
   });
-  it("equal-ratio stages close on P2, and the fewest that avoid vapour is minimal", () => {
+  it("equal-ratio stages close on P2, and the fewest that avoid vapor is minimal", () => {
     const s = stagedDrop(20e5, 3e5, 5, 0.9);
     expect(s).toHaveLength(5);
     expect(s[4]!.P_out).toBe(3e5);
@@ -528,12 +528,12 @@ describe("letdown: the liquid density the page states (C112 item 7)", () => {
     for (const l of LETDOWN_LIMITS)
       expect(l.body, l.id).not.toMatch(/eighth|too high|old value|re-imported|still carry/);
   });
-  it("the CoolProp source promises what the limit reports: density AND vapour pressure", () => {
+  it("the CoolProp source promises what the limit reports: density AND vapor pressure", () => {
     const lim = LETDOWN_LIMITS.find((l) => l.id === "density")!.body;
     expect(LETDOWN_SOURCES.find((s) => s.id === "coolprop")!.used)
       .toMatch(/enters no number/);
     expect(lim).toMatch(/density/);
-    expect(lim).toMatch(/vapour pressure/);
+    expect(lim).toMatch(/vapor pressure/);
   });
 });
 

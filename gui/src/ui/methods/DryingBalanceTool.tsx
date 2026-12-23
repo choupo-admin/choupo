@@ -48,6 +48,7 @@ import {
   BALANCE_WITNESS, DECLARED, contactRoute, convectiveFacts, heaterDuty,
   solveAir, solveSteam, solveVacuum, solveWater, type ConvectiveFacts,
 } from "./dryingBalanceFacts.js";
+import { DryerFlowsFigure, HeatPerWaterFigure } from "./dryingBalanceFigures.js";
 
 export const BALANCE_THEORY_LABEL = "sec:drying-balance";
 
@@ -74,8 +75,8 @@ function DestinationSketch({ kind }: { kind: Destination }): JSX.Element {
     <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink} strokeWidth={1.2} strokeDasharray={dash}
       markerEnd={`url(#dry-arrow-${kind})`} />
   );
-  const label = kind === "gas" ? "Carrier gas through the chamber; the vapour leaves in the gas"
-    : kind === "condenser" ? "Chamber under vacuum; the vapour flows to a condenser, the vacuum pump takes the non-condensable gas"
+  const label = kind === "gas" ? "Carrier gas through the chamber; the vapor leaves in the gas"
+    : kind === "condenser" ? "Chamber under vacuum; the vapor flows to a condenser, the vacuum pump takes the non-condensable gas"
       : "Loop of superheated steam with a reheater; the excess steam is purged";
   return (
     <svg viewBox="0 0 200 84" width="100%" style={{ maxWidth: 220, display: "block" }} role="img" aria-label={label}>
@@ -137,18 +138,18 @@ export const DRYER_MATRIX = {
   ],
   supplies: [
     { id: "direct", title: "Hot gas or steam over the solid",
-      conditions: "direct (convective): the stream that carries the vapour also brings the heat",
+      conditions: "direct (convective): the stream that carries the vapor also brings the heat",
       cells: [
-        "Tray and band (conveyor) dryers; direct rotary dryer; fluidised-bed dryer; pneumatic (flash) dryer; spray dryer",
+        "Tray and band (conveyor) dryers; direct rotary dryer; fluidized-bed dryer; pneumatic (flash) dryer; spray dryer",
         "Not used: a gas at 1 to 30 kPa is too thin to carry the heat",
-        "Superheated-steam fluidised-bed, pneumatic and band dryers",
+        "Superheated-steam fluidized-bed, pneumatic and band dryers",
       ] },
     { id: "indirect", title: "Heated wall",
       conditions: "indirect (contact): steam, hot water or thermal oil behind a wall, shelf, drum or paddle",
       cells: [
         "Drum dryer; steam-tube rotary dryer; paddle and disc dryers with a gas sweep",
         "Vacuum tray (shelf) dryer; double-cone tumble dryer; vacuum paddle dryer; agitated filter-dryer; freeze dryer (below 0.61 kPa, ice sublimes)",
-        "Fluidised bed in steam with immersed heating tubes",
+        "Fluidized bed in steam with immersed heating tubes",
       ] },
     { id: "radiant", title: "Radiation or dielectric field",
       conditions: "infrared emitters, or a microwave (2 450 MHz) or radio-frequency field absorbed in the wet solid",
@@ -169,7 +170,7 @@ function DryerMatrixFigure(): JSX.Element {
           <Table.Thead>
             <Table.Tr>
               <Table.Th style={{ width: "19%" }}>
-                <Text size="xs" fw={700}>Vapour destination →</Text>
+                <Text size="xs" fw={700}>Vapor destination →</Text>
                 <Text size="xs" fw={700}>Heat supply ↓</Text>
               </Table.Th>
               {M.destinations.map((d) => (
@@ -196,10 +197,10 @@ function DryerMatrixFigure(): JSX.Element {
         </Table>
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
-        Dryers by heat supply (rows) and vapour destination (columns).  Each column head gives the operating
+        Dryers by heat supply (rows) and vapor destination (columns).  Each column head gives the operating
         pressure, the temperature of the solid while it holds free water, and the water balance of that
         destination, with m_s in kg of dry solid per s, X in kg of water per kg of dry solid, G in kg of dry gas
-        per s and Y in kg of vapour per kg of dry gas.  Temperatures in the vacuum column are the saturation
+        per s and Y in kg of vapor per kg of dry gas.  Temperatures in the vacuum column are the saturation
         temperatures of water at 1 and 30 kPa; 0.61 kPa is its triple-point pressure.
       </Text>
       <OriginMark of={["reference", "page"]}
@@ -229,7 +230,7 @@ function ConvectiveRoute({ f, busy, err }: { f: ConvectiveFacts; busy: boolean; 
   const h = heaterDuty(f);
   return (
     <Box p="xs" style={CARD} data-card="route-convective">
-      <Title order={5}>Route 1. Direct dryer, vapour into hot air (engine run)</Title>
+      <Title order={5}>Route 1. Direct dryer, vapor into hot air (engine run)</Title>
       <Text size="sm" mt={4}>
         Wet sucrose and hot air enter one adiabatic dryer; the dried solid and the humid exhaust leave at one
         temperature, which the engine finds from the enthalpy balance.  The case is run as shipped.
@@ -253,8 +254,8 @@ function ConvectiveRoute({ f, busy, err }: { f: ConvectiveFacts; busy: boolean; 
             <Row what="water removed, reported by the unit" value={g4(f.waterRemoved)} unit="kg/s" by="engine" />
             <Row what="solid side, m_s (X_in − X_out)" value={g4(f.solidSide)} unit="kg/s" by="page" />
             <Row what="dry air, G" value={g4(f.gasIn.G)} unit="kg dry air/s" by="page" />
-            <Row what="humidity ratio of the hot air, Y_in" value={g3(f.gasIn.Y)} unit="kg vapour / kg dry air" by="page" />
-            <Row what="humidity ratio of the exhaust, Y_out" value={g3(f.gasOut.Y)} unit="kg vapour / kg dry air" by="page" />
+            <Row what="humidity ratio of the hot air, Y_in" value={g3(f.gasIn.Y)} unit="kg vapor / kg dry air" by="page" />
+            <Row what="humidity ratio of the exhaust, Y_out" value={g3(f.gasOut.Y)} unit="kg vapor / kg dry air" by="page" />
             <Row what="gas side, G (Y_out − Y_in)" value={g4(f.gasSideWater)} unit="kg/s" by="page" />
             <Row what="temperature of the wet feed" value={g4(f.T_feed)} unit="K" by="engine" />
             <Row what="temperature of the hot air" value={g4(f.gasIn.T)} unit="K" by="engine" />
@@ -272,7 +273,7 @@ function ConvectiveRoute({ f, busy, err }: { f: ConvectiveFacts; busy: boolean; 
       </Text>
       <OriginMark of={["page", "assumption"]}
         assumed={<>ambient temperature {g4(DECLARED.T0)} K; heat capacities {DECLARED.cAir} kJ/(kg K) for dry air
-          and {DECLARED.cVapour} kJ/(kg K) for water vapour, constant</>}
+          and {DECLARED.cVapour} kJ/(kg K) for water vapor, constant</>}
         arithmetic="Q_h = G (c_g + Y_in c_v)(T_in − T_0); specific heat consumption = Q_h / water removed"
         note="the case declares hot air and no heater; the heater duty is the page's balance on the engine's air stream" />
       <Box style={SCROLL}>
@@ -294,7 +295,7 @@ function ContactRouteCard({ f }: { f: ConvectiveFacts }): JSX.Element {
   const h = heaterDuty(f);
   return (
     <Box p="xs" style={CARD} data-card="route-contact">
-      <Title order={5}>Route 2. Contact dryer under vacuum, vapour into a condenser (balance of the page)</Title>
+      <Title order={5}>Route 2. Contact dryer under vacuum, vapor into a condenser (balance of the page)</Title>
       <Text size="sm" mt={4} data-no-engine-unit="">
         The same dry solid, between the same two moisture contents and from the same feed temperature, in a
         chamber at {DECLARED.P} kPa heated through its wall.  Choupo has no contact dryer and no vacuum dryer
@@ -364,7 +365,7 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `Q_h = ${f0(a.G)} × ${g4(a.cH)} × (${B.Tin} − ${B.T0}) / 3600 = ${f1(a.Q)} kW.`,
         `Specific heat consumption = ${f1(a.Q)} × 3600 / ${f1(w.mw)} = ${f0(a.perKg)} kJ per kg of water.`,
       ],
-      error: "Dividing the water by Y_out alone ignores the vapour the air brings in; dividing by the flow of "
+      error: "Dividing the water by Y_out alone ignores the vapor the air brings in; dividing by the flow of "
         + "humid air in place of dry air mixes two bases.",
     },
     3: {
@@ -462,8 +463,20 @@ export function DryingBalanceTool({ result }: { result?: RunResult | null } = {}
     limits: BALANCE_LIMITS,
     blocks: balanceBlocks({
       figure: <DryerMatrixFigure />,
-      convective: <ConvectiveRoute f={f} busy={busy} err={result === undefined ? run.err : null} />,
-      contact: <ContactRouteCard f={f} />,
+      convective: (
+        <Stack gap="sm">
+          <DryerFlowsFigure f={f} mark={<><OriginMark of="engine" run={liveRun(busy, `flows:${f.waterRemoved ?? "-"}`)} note="the streams and the moisture contents of the run" />
+            <OriginMark of="page" arithmetic="water in and out = m_s X; vapor in and out = G Y; dry air per kilogram of water = G / water removed" /></>} />
+          <ConvectiveRoute f={f} busy={busy} err={result === undefined ? run.err : null} />
+        </Stack>
+      ),
+      contact: (
+        <Stack gap="sm">
+          <ContactRouteCard f={f} />
+          <HeatPerWaterFigure f={f} mark={<OriginMark of={["page", "assumption"]} assumed="the constants of the heater and of the contact dryer named in the two cards"
+            arithmetic="heat per kilogram = Q_h / water removed for the direct dryer; Q / condensate for the contact dryer, latent and sensible apart" />} />
+        </Stack>
+      ),
       problems: <Problems />,
     }),
   };

@@ -59,6 +59,7 @@ import {
   AIR_O2, ATOMS, CLAUS_WITNESS, ELEMENTS, R_GAS, airOverrides, allotropeDeltaG, boilerT, crossing, dictNumber, elementTotals,
   linearFit, meanAllotrope,
 } from "./clausGibbsBench.js";
+import { ElementalSulfurFigure, SulfurAtomsFigure } from "./clausGibbsFigures.js";
 import { CLAUS_LIMITS, CLAUS_OPENING, CLAUS_QUIZ, CLAUS_STEPS } from "./clausGibbsLesson.js";
 import { KnobField } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
@@ -183,15 +184,11 @@ export function ClausGibbsTool(): JSX.Element {
           {bReady ? (
             <XYPlot series={series} tight
               xLabel="boiler temperature, K"
-              yLabel="mole fraction in the boiler outlet gas, mol/mol"
-              ariaLabel="Mole fractions of S2 and S8 in the boiler outlet gas against the boiler temperature, computed by the engine by Gibbs-energy minimisation" />
+              yLabel="mole fraction in the outlet gas"
+              ariaLabel="Mole fractions of S2 and S8 in the boiler outlet gas against the boiler temperature, computed by the engine by Gibbs-energy minimization" />
           ) : (
             <Text size="sm" c={INK}>{bSweep.busy ? "the engine is running the case…" : "the engine's runs have yet to arrive"}</Text>
           )}
-          <Group gap={12} mt={4}>
-            <Text size="xs" style={{ color: C_S2 }}>━ S2</Text>
-            <Text size="xs" style={{ color: C_S8 }}>━ S8</Text>
-          </Group>
         </Box>
       </Box>
     </Stack>
@@ -301,7 +298,7 @@ export function ClausGibbsTool(): JSX.Element {
   const fit = dg && dg.every((r) => r.dg !== null) ? linearFit(dg.map((r) => [r.T, r.dg!] as const)) : null;
   const cross = dg ? crossing(dg.map((r) => r.T), dg.map((r) => r.y2), dg.map((r) => r.y8)) : null;
   const exampleAllotrope = (
-    <Example n={4} title="Dimerisation of S2 to S8 from the boiler sweep">
+    <Example n={4} title="Dimerization of S2 to S8 from the boiler sweep">
       <OriginMark of="engine" run={liveB} note="the mole fractions of S2 and S8 of the nine boiler runs, at the air rate set" />
       <OriginMark of="page" arithmetic={`Δg° = −R T ln[ y8 / (y2⁴ (P/P°)³) ], P = the boiler pressure, P° = 1 bar; a least-squares line Δg° = Δh − T Δs through the nine points; the crossing of y2 and y8 by linear interpolation between sweep points`} />
       {dg ? (
@@ -323,7 +320,7 @@ export function ClausGibbsTool(): JSX.Element {
       ) : WAIT}
       {fit && (
         <Text size="sm" data-example-allotrope-fit="">
-          The line through the nine points is Δg° = {fx(fit.a / 1e3, 1)} kJ/mol {fit.b < 0 ? "+" : "−"} T × {fx(Math.abs(fit.b), 1)} J/(mol K),
+          The line through the nine points is Δg° = {fx(fit.a / 1e3, 1)} kJ/mol {fit.b < 0 ? "−" : "+"} T × {fx(Math.abs(fit.b), 1)} J/(mol K),
           that is Δh = {fx(fit.a / 1e3, 1)} kJ/mol and Δs = {fx(-fit.b, 1)} J/(mol K) over 500 K to 900 K.
           {cross !== null ? ` The mole fractions of S2 and S8 are equal near ${cross.toFixed(0)} K at this air rate.` : ""}
         </Text>
@@ -344,7 +341,7 @@ export function ClausGibbsTool(): JSX.Element {
       {furnace && hIn !== undefined && hOut !== undefined ? (
         <Text size="sm" data-example-adiabatic="">
           Enthalpy flow of the feed: {fx(hIn, 3)} kW.  Enthalpy flow of the equilibrium outlet at
-          T = {fx(furnace.T, 2)} K: {fx(hOut, 3)} kW.  The difference is {(hOut - hIn).toExponential(1)} kW, the
+          T = {fx(furnace.T, 2)} K: {fx(hOut, 3)} kW.  The difference is {hOut === hIn ? "0" : (hOut - hIn).toExponential(1)} kW, the
           adiabatic condition with Q̇ = 0.
         </Text>
       ) : WAIT}
@@ -366,7 +363,7 @@ export function ClausGibbsTool(): JSX.Element {
         </Table.ScrollContainer>
       ) : WAIT}
       <Text size="sm">
-        The furnace temperature rises with the air rate over this range, as more hydrogen sulfide is oxidised to
+        The furnace temperature rises with the air rate over this range, as more hydrogen sulfide is oxidized to
         sulfur dioxide and water.
       </Text>
     </Example>
@@ -404,7 +401,7 @@ export function ClausGibbsTool(): JSX.Element {
       )}
       <Stack gap={4} data-example-recorded="">
         <OriginMark of="engine" run={{ mode: "recorded", case: "steady/gibbs/claus01_thermal_stage", commit: "7e35907703" }}
-          note="the golden record of the case, at its own controls (air rate 1.00 of stoichiometric, boiler at 600 K)" />
+          note="the stored results of the case, at its own controls (air rate 1.00 of stoichiometric, boiler at 600 K)" />
         <Text size="sm">
           Stored result of the case at its own controls, for comparison with the table above at the same settings.
           Furnace outlet: 1515.34 K; mole per cent S2 10.43, H2S 3.91, SO2 3.75, H2 2.85, CO 0.80, COS 0.037;
@@ -413,6 +410,19 @@ export function ClausGibbsTool(): JSX.Element {
       </Stack>
     </Example>
   );
+
+  // ---- the sulfur atoms through the stage, and the elemental share against temperature ----
+  const share = "share = atoms of sulfur in the species / atoms of sulfur in the gas, from the mole fractions and the atoms( ) lists; elemental = S + S2 + S8";
+  const atomsFigure = acid && acid.T !== undefined && furnace && boiler ? (
+    <SulfurAtomsFigure acid={{ T: acid.T, y: acid.composition }} furnace={furnace} boiler={boiler}
+      mark={<><OriginMark of="engine" run={live} set={["air rate", "boiler temperature"]} note="the mole fractions of the stream acidGas and of the units furnace and boiler" />
+        <OriginMark of="page" arithmetic={share} /></>} />
+  ) : null;
+  const elementalFigure = bReady && furnace ? (
+    <ElementalSulfurFigure sweep={bPts.map((p) => ({ T: p.T, y: p.u!.y }))} furnace={furnace} set={Tb}
+      mark={<><OriginMark of="engine" run={liveB} note="the mole fractions of the nine boiler runs and of the furnace, at the air rate set" />
+        <OriginMark of="page" arithmetic={share} /></>} />
+  ) : null;
 
   // ---- Example 7: the ratio ----------------------------------------------------
   const exampleRatio = (
@@ -459,7 +469,7 @@ export function ClausGibbsTool(): JSX.Element {
     section("element-potentials", 3, bench(exampleLambda)),
     section("standard-gibbs-energy", 4, bench(exampleAllotrope)),
     section("adiabatic-temperature", 5, bench(exampleAdiabatic)),
-    section("sulfur-allotropes", 6, bench(exampleOutlets)),
+    section("sulfur-allotropes", 6, ...(atomsFigure ? [bench(atomsFigure)] : []), bench(exampleOutlets), ...(elementalFigure ? [bench(elementalFigure)] : [])),
     section("h2s-so2-ratio", 7, bench(exampleRatio)),
     section("species-outside-catalogue", 8),
   ];

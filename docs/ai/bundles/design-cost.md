@@ -81,7 +81,7 @@ A shipped case, run by the test suite.  Files inlined verbatim below (the licenc
   process02_with_design -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "process02 with full reports: balances + sizing + Turton costing";
 

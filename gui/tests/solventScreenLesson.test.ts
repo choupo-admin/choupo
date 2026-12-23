@@ -36,7 +36,7 @@ import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
   SOLVENT_SCREEN_CLAIMS, SOLVENT_SCREEN_LIMITS, SOLVENT_SCREEN_OPENING, SOLVENT_SCREEN_QUIZ, SOLVENT_SCREEN_STEPS,
 } from "../src/ui/methods/solventScreenLesson.js";
-import { pureRow, readScreenCsv, rowLabel } from "../src/ui/methods/solventScreenRead.js";
+import { pureRow, readScreenCsv, rowLabel, solventName } from "../src/ui/methods/solventScreenRead.js";
 import { readHansenRecord } from "../src/ui/methods/solventMixtureRead.js";
 import { distance, mixTriple } from "../src/ui/methods/solventMixtureHand.js";
 import { applyDictOverride } from "../src/case/methodRun.js";
@@ -219,5 +219,12 @@ describe("solvent-screen: the lesson text", () => {
     for (const c of SOLVENT_SCREEN_CLAIMS) expect(tree(c.file), `${c.file}: ${c.says}`).toContain(c.fragment);
     const notes = SOLVENT_SCREEN_STEPS.map((s) => s.note ?? "").join(" ");
     for (const f of new Set(SOLVENT_SCREEN_CLAIMS.map((c) => c.file.split("/").pop()!))) expect(notes, f).toContain(f);
+  });
+});
+
+describe("the names a reader sees", () => {
+  it("a catalogue identifier is written as a chemical name, and no ranked solvent keeps its camel case", () => {
+    expect(["14Dioxane", "1Chlorobutane", "2Ethyl1Hexanol", "oDichlorobenzene", "nNDimethylformamide", "methylIsobutylKetone", "CS2", "toluene"].map(solventName))
+      .toEqual(["1,4-dioxane", "1-chlorobutane", "2-ethyl-1-hexanol", "o-dichlorobenzene", "N,N-dimethylformamide", "methyl isobutyl ketone", "CS2", "toluene"]);
   });
 });

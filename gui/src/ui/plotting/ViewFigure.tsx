@@ -53,8 +53,8 @@ import { useMemo, useRef, useState } from "react";
 import { Box, Button, Group, Modal, ScrollArea, Stack, Table, Text } from "@mantine/core";
 import { IconArrowsMaximize, IconDownload } from "@tabler/icons-react";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore -- the basic-dist package has no types
-import Plotly from "plotly.js-basic-dist-min";
+// @ts-ignore -- the cartesian-dist package has no types
+import Plotly from "plotly.js-cartesian-dist-min";
 
 import { Plot, PLOT_CONFIG, darkLayout } from "./plotly.js";
 import { axisRange, axisTitle, viewAxesExtras } from "./viewAxes.js";

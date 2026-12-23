@@ -102,8 +102,8 @@ if (notInstalled.length > 0) {
 const publicDir = join(root, "public");
 writeFileSync(join(publicDir, "THIRD_PARTY_NOTICES"), output.join("\n") + "\n");
 
-const plotlyLicence = join(root, "node_modules", "plotly.js-basic-dist-min", "LICENSE");
+const plotlyLicence = join(root, "node_modules", "plotly.js-cartesian-dist-min", "LICENSE");
 if (!existsSync(plotlyLicence)) throw new Error("Plotly licence file is missing");
-copyFileSync(plotlyLicence, join(publicDir, "plotly-basic.min.js.LICENSE.txt"));
+copyFileSync(plotlyLicence, join(publicDir, "plotly-cartesian.min.js.LICENSE.txt"));
 
 console.log(`[notices] ${packageCount} production package notices generated`);

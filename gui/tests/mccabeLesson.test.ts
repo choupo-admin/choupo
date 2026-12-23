@@ -289,10 +289,10 @@ describe("the page: a handbook chapter with the diagram first and nothing locked
     expect(at("data-opening-number")).toBeLessThan(at("data-mccabe-bench"));
     expect(html.indexOf("data-handbook-section=")).toBe(at('data-handbook-section="equilibrium-curve"'));
     // the figure stands before the text of its own section
-    expect(at("data-mccabe-bench")).toBeLessThan(at("its mole fraction in the vapour"));
+    expect(at("data-mccabe-bench")).toBeLessThan(at("its mole fraction in the vapor"));
     expect(at("data-mccabe-bench")).toBeLessThan(at('data-handbook-section="constant-molar-overflow"'));
-    for (const c of ["Abscissa: liquid mole fraction x", "Ordinate: vapour mole", "Total pressure:",
-      "light", "heavy", "γ (activity model)", "EoS (vapour)", "points on the curve"]) expect(html, c).toContain(c);
+    for (const c of ["Abscissa: liquid mole fraction x", "Ordinate: vapor mole", "Total pressure:",
+      "light", "heavy", "γ (activity model)", "EoS (vapor)", "points on the curve"]) expect(html, c).toContain(c);
   });
 
   it("its index is the table of contents: the sections, then Problems, then Limits and sources", () => {

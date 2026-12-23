@@ -162,10 +162,10 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
       <Group justify="space-between" mb="xs" wrap="wrap">
         <SegmentedControl size="xs" value={mode} onChange={(v) => setMode(v as ColourMode)}
           data={[{ value: "composition", label: "composition" }, { value: "temperature", label: "temperature" }]}
-          aria-label="colour the column by" />
+          aria-label="color the column by" />
       </Group>
       <svg viewBox={`0 0 ${vb.w} ${vb.h}`} width="100%" role="img"
-        aria-label={`Glass cut-away of the ${model.N}-stage column ${model.unit}, coloured by ${mode}`}
+        aria-label={`Glass cut-away of the ${model.N}-stage column ${model.unit}, colored by ${mode}`}
         style={{ maxWidth: 680, display: "block", color: "var(--mantine-color-text)" }}>
         <defs>
           <linearGradient id="glassWall" x1="0" x2="1">
@@ -240,7 +240,7 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
         </text>
       </svg>
       <Text size="xs" c="dimmed" data-caption="figure" mt={4}>
-        Colour, arrow widths, duties, flood gauges{geo.trays.some((t) => t.backupFraction !== undefined) ? ", downcomer levels" : ""} and the feed tray are the engine&apos;s numbers for this run
+        Color, arrow widths, duties, flood gauges{geo.trays.some((t) => t.backupFraction !== undefined) ? ", downcomer levels" : ""} and the feed tray are the engine&apos;s numbers for this run
         {!model.totalReflux && feedFlow(model).feedOrigin === "page" ? " (the feed arrow is the page's sum D + B)" : ""}.
         The glass highlight, the bubbles, the exchanger shapes, the pipe runs and the liquid level drawn in the reboiler are decoration.
         {geo.trays.some((t) => t.liquidIsEngine)
@@ -265,7 +265,7 @@ function PickCard({ model, pick }: { model: GlassModel; pick: Pick | null }): JS
           <Table.Tbody>
             <Table.Tr><Table.Td>duty (heat leaves)</Table.Td><Table.Td ff="monospace">{num(model.Q_condenser_kW, 1)} kW</Table.Td></Table.Tr>
             {model.condenserVariant && <Table.Tr><Table.Td>variant</Table.Td><Table.Td>{model.condenserVariant}</Table.Td></Table.Tr>}
-            {o && <Table.Tr><Table.Td>overhead vapour</Table.Td><Table.Td ff="monospace">{num(o.F_kmolh, 2)} kmol/h at {num(o.T, 2)} K</Table.Td></Table.Tr>}
+            {o && <Table.Tr><Table.Td>overhead vapor</Table.Td><Table.Td ff="monospace">{num(o.F_kmolh, 2)} kmol/h at {num(o.T, 2)} K</Table.Td></Table.Tr>}
             {c && <Table.Tr><Table.Td>condensate</Table.Td><Table.Td ff="monospace">{num(c.F_kmolh, 2)} kmol/h at {num(c.T, 2)} K</Table.Td></Table.Tr>}
             {r && <Table.Tr><Table.Td>reflux</Table.Td><Table.Td ff="monospace">{num(r.F_kmolh, 2)} kmol/h</Table.Td></Table.Tr>}
             <Table.Tr><Table.Td>distillate</Table.Td><Table.Td ff="monospace">{num(model.D, 2)} kmol/h</Table.Td></Table.Tr>

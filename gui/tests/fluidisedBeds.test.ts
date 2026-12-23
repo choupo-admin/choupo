@@ -67,7 +67,7 @@ const rel = (a: number, b: number): number => Math.abs(a - b) / Math.abs(b);
 const SRC = fileURLToPath(new URL("../../src/", import.meta.url));
 const read = (p: string): string => readFileSync(join(SRC, p), "utf-8");
 
-describe("minimum fluidisation", () => {
+describe("minimum fluidization", () => {
   it("matches a hand calculation for one bed", () => {
     //  d = 200 µm, rho_p = 2600, rho_g = 1.2, mu = 1.8e-5, eps_mf = 0.42, g = 9.80665:
     //    a = 150 (0.58)^2 1.8e-5 / (0.42^3 (2e-4)^2)  = 306486.88   Pa s/m2
@@ -290,7 +290,7 @@ describe("the lesson", () => {
     expect(read("unitOperations/separation/Cyclone.cpp").length).toBeGreaterThan(0);
   });
 
-  it("says the engine has no fluidised bed, and the engine's source agrees", () => {
+  it("says the engine has no fluidized bed, and the engine's source agrees", () => {
     //  No source file computes a minimum fluidisation velocity or a bubble
     //  fraction; the only mention of fluidisation in src/ is PSA's statement
     //  that it has none.
@@ -305,7 +305,7 @@ describe("the lesson", () => {
     walk(SRC);
     expect(hits).toEqual(["unitOperations/separation/PSA.cpp"]);
     expect(read("unitOperations/separation/PSA.cpp")).toContain("no Ergun dP, velocity, fluidisation");
-    expect(FLUID_LIMITS.find((l) => l.id === "no-engine")!.body).toContain("lacks a fluidised-bed model");
+    expect(FLUID_LIMITS.find((l) => l.id === "no-engine")!.body).toContain("lacks a fluidized-bed model");
   });
 });
 
@@ -313,7 +313,7 @@ describe("the chapter", () => {
   it("is a handbook chapter: every section, its examples, the engine statement, no exercise or prediction", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(FluidisedBedsTool)));
     expect(html).toContain("Engine coverage");
-    expect(html).toContain("lack a fluidised bed");
+    expect(html).toContain("lack a fluidized bed");
     for (const s of FLUID_STEPS) expect(html).toContain(s.title.slice(0, 20).replace(/'/g, "&#x27;"));
     for (const n of [1, 2, 3, 4, 5, 6]) expect(html).toContain(`data-example="${n}"`);
     expect(html).toContain("Problems");

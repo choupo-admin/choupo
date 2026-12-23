@@ -29,9 +29,10 @@ import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
+import { LagFigure, OutletsFigure, RampFigure } from "./TankResponseFigures.js";
 import {
   BODE_OVERRIDES, IMPOSED_TIMES, TANK_BODE_CASE, TANK_IMPOSED_CASE, TANK_TRACER_CASE, TANK_VALVE_CASE, VALVE_TIMES,
-  bodeFacts, molesSlope, tankRows, tracerFacts, type BodeFacts, type TankRow, type TracerFacts,
+  bodeFacts, coveredSeries, molesSlope, tankRows, tankSeries, tracerFacts, type BodeFacts, type TankRow, type TracerFacts,
 } from "./tankResponseFacts.js";
 import { TANK_LIMITS, TANK_OPENING, TANK_QUIZ, TANK_STEPS } from "./tankResponseLesson.js";
 
@@ -159,6 +160,8 @@ export function TankResponseTool({ results }: { results?: TankRuns } = {}): JSX.
   const pumpRows = tankRows(live ? imposed.result : results?.imposed, IMPOSED_TIMES);
   const valveRows = tankRows(live ? valve.result : results?.valve, VALVE_TIMES);
   const tf = tracerFacts(live ? tracer.result : results?.tracer);
+  const pumpAll = tankSeries(live ? imposed.result : results?.imposed), valveAll = tankSeries(live ? valve.result : results?.valve);
+  const covered = coveredSeries(live ? tracer.result : results?.tracer);
   const bf = bodeFacts(live ? bode.result : results?.bode);
 
   const doc: LessonDoc = {
@@ -177,10 +180,10 @@ export function TankResponseTool({ results }: { results?: TankRuns } = {}): JSX.
     quiz: TANK_QUIZ,
     limits: TANK_LIMITS,
     blocks: tankBlocks({
-      ramp: <RampCard rows={pumpRows} busy={live && imposed.busy} />,
-      tracer: <TracerCard f={tf} busy={live && tracer.busy} />,
+      ramp: <><RampFigure rows={pumpAll} /><RampCard rows={pumpRows} busy={live && imposed.busy} /></>,
+      tracer: <><LagFigure f={tf} series={covered} /><TracerCard f={tf} busy={live && tracer.busy} /></>,
       bode: <BodeCard f={bf} busy={live && bode.busy} />,
-      compare: <CompareCard pump={pumpRows} valve={valveRows} busyV={live && valve.busy} />,
+      compare: <><OutletsFigure pump={pumpAll} valve={valveAll} /><CompareCard pump={pumpRows} valve={valveRows} busyV={live && valve.busy} /></>,
     }),
   };
   return <LessonDocument tool="tank-response" doc={doc} />;

@@ -10,7 +10,7 @@
   column26c_butanol_water_decanter_thermo -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Water + 1-butanol column with an overhead decanter on the heteroazeotrope (C538 B4)";
 

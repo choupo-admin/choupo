@@ -125,20 +125,20 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "and the engine obtains it through a single entry point (ThermoPackage.cpp, stageK).  For a molecular "
       + "package the call returns the ordinary K.  For a package with reactive equilibrium it solves the "
       + "equilibrium of the stage at its own temperature, pressure and overall composition, and returns an "
-      + "effective K of every apparent component: the ratio of apparent vapour to apparent liquid mole fraction "
+      + "effective K of every apparent component: the ratio of apparent vapor to apparent liquid mole fraction "
       + "where the trial state is two-phase, and the equilibrium {@partial-pressure|partial pressure} over the speciated liquid "
       + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its {@bubble-point|bubble "
       + "point}.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
       + "stage, the unknowns of the column are the apparent components alone, and the dimension of the {@jacobian|Jacobian} "
       + "does not depend on the chemistry declared; the cost is one reactive flash per stage per {@residual|residual} "
       + "evaluation, for which the case selects the simultaneous model (the legacy Newton, declared in the case "
-      + "dictionary).  The vapour of the case is an ideal gas and its volatile components are the list "
-      + "NH3, CO2 and water; H2S is listed as a component and not as a volatile, and its vapour mole fraction is zero on "
+      + "dictionary).  The vapor of the case is an ideal gas and its volatile components are the list "
+      + "NH3, CO2 and water; H2S is listed as a component and not as a volatile, and its vapor mole fraction is zero on "
       + "every stage of the recorded run, so the sulfur leaves with the bottoms.",
     formula: String.raw`K_i = \frac{y_i}{x_i} \qquad\text{or}\qquad K_i = \frac{p_i^{\mathrm{eq}}}{P\,x_i}`,
     where: [
       { sym: "K_i", means: "effective distribution ratio of apparent component i on the stage" },
-      { sym: "y_i", means: "apparent vapour mole fraction of component i on the stage", unit: "mol/mol" },
+      { sym: "y_i", means: "apparent vapor mole fraction of component i on the stage", unit: "mol/mol" },
       { sym: "x_i", means: "apparent liquid mole fraction of component i on the stage", unit: "mol/mol" },
       { sym: "p_i^{\\mathrm{eq}}", means: "equilibrium partial pressure of component i over the speciated liquid", unit: "Pa" },
       { sym: "P", means: "pressure of the stage", unit: "Pa" },
@@ -151,13 +151,13 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
     title: "pH profile of a three-family stripper",
     body: "The pH of a stage is the negative decimal logarithm of the hydrogen-ion activity of the speciated "
       + "liquid; the molality printed beside it is that activity divided by the activity coefficient.  Down the "
-      + "recorded column the pH falls, from the top stage to the reboiler, although carbon dioxide, the more "
+      + "recorded column the pH falls between the top stage and the reboiler, with a small rise just below the feed, although carbon dioxide, the more "
       + "volatile acid gas, leaves the liquid first and removal of an acid raises the pH when it is the only "
       + "change.  Two further changes accompany it: ammonia, the base, also leaves the liquid, and the "
-      + "sulfide stays, because the case lists H2S as a component and not as a volatile (section 3), so the "
-      + "bisulfide molality rises toward the reboiler while the bicarbonate molality falls by several {@order-of-magnitude|orders of "
-      + "magnitude}.  The departing ammonia and the accumulating bisulfide acidify the liquid faster than the "
-      + "departing carbonate alkalinises it.  The direction is a property of this feed and of the declared "
+      + "sulfide stays, because the case lists H2S as a component and not as a volatile (K-values of a reactive stage), so the "
+      + "bisulfide molality stays nearly level from the feed stage to the reboiler while the bicarbonate molality falls by several {@order-of-magnitude|orders of "
+      + "magnitude}.  The departing ammonia and the bisulfide that stays acidify the liquid faster than the "
+      + "departing carbonate alkalinizes it.  The direction is a property of this feed and of the declared "
       + "volatile list, and a column of the same machinery fed without sulfide (stripper01_sour_water) rises "
       + "in pH from the second stage down.  The top stage is excluded from comparisons of pH across stages: it "
       + "is colder than the second stage by several kelvin, and the dissociation of water, and with it the "
@@ -217,7 +217,7 @@ export const SOURWATER_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "ph-trend", steps: [4],
-    q: "Carbon dioxide leaves the stripper first.  What does the recorded run show for the pH down the column?",
+    q: "Carbon dioxide leaves the stripper first.  What does the recorded run show for the pH between the top stage and the reboiler?",
     options: [
       "It rises, because an acid is being removed",
       "It stays constant, because the feed alkalinity is fixed",
@@ -255,7 +255,7 @@ export const SOURWATER_LIMITS: readonly LessonLimit[] = [
     id: "volatile-list",
     title: "Declared volatile list",
     body: "The case lists NH3, CO2 and water as volatile and H2S as a component with a speciation record and no "
-      + "gas-liquid record (constant/chemistry holds CO2-dissolution and NH3-dissolution).  The vapour mole fraction of H2S is "
+      + "gas-liquid record (constant/chemistry holds CO2-dissolution and NH3-dissolution).  The vapor mole fraction of H2S is "
       + "zero on every stage of the recorded run, the distillate carries no H2S, and the selectivity between carbon dioxide and hydrogen "
       + "sulfide of the recorded run follows from this declaration.  A case that declares a gas-liquid record for H2S "
       + "would price its volatility.",
@@ -278,15 +278,15 @@ export const SOURWATER_LIMITS: readonly LessonLimit[] = [
     id: "activity-model",
     title: "Davies activity coefficients",
     body: "The case uses the Davies model for the aqueous activity coefficients at an ionic strength of the order of "
-      + "0.3 to 0.5 mol/kg, and an ideal gas for the vapour.  The apparent dissociation exponent of Example 1 differs "
+      + "0.3 to 0.5 mol/kg, and an ideal gas for the vapor.  The apparent dissociation exponent of Example 1 differs "
       + "from the exponent of the record by the activity-coefficient ratio, which the chapter does not evaluate "
       + "separately.",
   },
   {
     id: "claus-feed",
     title: "Relation to sulfur recovery",
-    body: "The same element appears in the Claus thermal stage, where it is an uncharged Gibbs minimisation near "
-      + "1500 K.  The overhead of this stripper is a wet vapour carrying ammonia and is not the acid gas fed to a "
+    body: "The same element appears in the Claus thermal stage, where it is an uncharged Gibbs minimization near "
+      + "1500 K.  The overhead of this stripper is a wet vapor carrying ammonia and is not the acid gas fed to a "
       + "Claus furnace; the two cases are configured independently and neither stream feeds the other.",
   },
 ];

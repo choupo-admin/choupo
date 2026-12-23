@@ -141,6 +141,27 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "cyclonesFacts.ts", "bodyDiameter", 0.0, None,
+     "the body diameter of cyclone01 is a positive length; Lapple's law sets no other bound, and the knob runs 0.45 to 0.8 m, the range of the "
+     "recorded sweep, where the inlet velocity goes from 40.5 to 12.8 m/s around the 18.3 m/s of the EPA fact sheet (C1033)", False),
+    (M + "solidLiquidSeparationFacts.ts", "underflowConcentration", 600.0, 1000.0,
+     "the underflow concentration of thickener01: above 600 kg/m3 the underflow line lies below the compression point and the tangent of "
+     "Talmage and Fitch is the construction in use; at 1000 kg/m3 it meets the last height of the test (C0 H0 / H = 250 x 0.360 / 0.090), "
+     "beyond which the unit refuses; the knob runs 620 to 900, the range of the recorded sweep (C1033)", False),
+    (M + "freezeDryingFacts.ts", "ductDiameter", 0.0, None,
+     "the diameter of a duct is a positive length with no upper physical bound, and the choked flow is page arithmetic valid at any section; "
+     "the knob runs 0.1 to 1.2 m, around the 0.1 to 0.8 m of the published dryers (C1034)", False),
+    (M + "usefulModelFacts.ts", "waterFlow", 1000.0, 4000.0,
+     "the flow of water keeps the pump inside the window of its efficiency correlation (at least 0.005 m3/s and a specific speed of 10 to "
+     "100: runs at 1000 to 4000 kmol/h give 0.0050 to 0.0201 m3/s and a specific speed of 40 to 55 at 1450 rpm); the page offers 1300 to "
+     "3000, which also stays between the two flows of the rule of thumb, 100 and 500 gpm (C1031)", False),
+    (M + "crystallizationFacts.ts", "volume", 0.0, None,
+     "the volume of the vessel is a declared size with no upper physical bound; the solute balance of crystalliser02_msmpr has one root between "
+     "S = 1 and the supersaturation of the feed at every volume above zero (recorded natively at 1 to 20 m3 in crystallizationTable.json); the knob runs 1 to 20 m3 (C1033)", False),
+    (M + "particleSizeMillingFacts.ts", "specificEnergy", 0.5, 8.0,
+     "the specific energy of the two mills of mill02_bond_crosscheck runs over the range of the recorded sweep (0.5 to 8 kWh/t, five "
+     "native runs in particleSizeMillingTable.json): the solid leaves at most 34 K warmer, inside the 298 to 600 K window of the heat "
+     "capacity of calcite, and the first-order rates are the limestone's published ones (C1033)", False),
     (M + "chemicalCompetitionFacts.ts", "demand", 0.0, 3985.9,
      "the demand of the cost-curve chapter lies between zero and the production of the eight producers together, 3985.8 kt/yr "
      "(recorded in chemicalCompetitionTable.json); the knob runs 300 to 3900 kt/yr, and a demand above the production of the industry without producer B "
@@ -514,6 +535,12 @@ DOMAINS = [
      "a length is positive and has no upper bound by physics; past L_max the engine stops the run "
      "(Pipe.cpp:915-918) and the page shows that stop, so lengths beyond L_max are shown on purpose; the box "
      "runs from 10 to 1000 m around pipe09's 300 (C506)", False),
+    (M + "ColdFromHeatFigures.tsx", "Tg", 40.0, None,
+     "a heat source drives an engine only above the surroundings, whose knob stops at 40 degC; the reversible bound has no upper limit; the box runs from 60 to 200 degC around the 127.15 of the steam record (C1030)", False),
+    (M + "ColdFromHeatFigures.tsx", "T0", 10.0, 60.0,
+     "the surroundings lie above the cold level (its knob stops at 10 degC) and below the heat source (its knob starts at 60 degC): outside, the bound has no meaning (C1030)", False),
+    (M + "ColdFromHeatFigures.tsx", "Te", -273.15, 25.0,
+     "a cold level lies above absolute zero and below the surroundings, whose knob starts at 25 degC (C1030)", False),
     (M + "LavalNozzleTool.tsx", "T0", 300.0, 1200.0,
      "the engine's heat capacity is read on the scan 300-1200 K (lavalNozzle.ts ENGINE_GAS_T); above 1200 K the catalogue's ideal-gas polynomial of N2 and O2 turns down (measured 2026-12-12, C673), so the page stops there", False),
     (M + "LavalNozzleTool.tsx", "p0", 0.0, None,

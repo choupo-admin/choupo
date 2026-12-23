@@ -50,10 +50,10 @@ export const BALANCE_OPENING = "Drying removes a liquid, usually water, from a w
   + "and the heat the evaporation takes, which is close to the latent heat of that water at the temperature "
   + "at which it evaporates.  A dryer is then fixed by two independent choices.  The first is how the heat "
   + "reaches the solid: from a hot gas, through a heated wall, or by radiation.  The second is where the "
-  + "vapour goes: into a carrier gas, into a condenser under vacuum, or into superheated steam.  The mass "
-  + "balance of the vapour is written differently for each destination, and only the first of the three "
+  + "vapor goes: into a carrier gas, into a condenser under vacuum, or into superheated steam.  The mass "
+  + "balance of the vapor is written differently for each destination, and only the first of the three "
   + "uses the humidity of a gas and its chart.  "
-  + "The caveat line above this page is the engine's note on the run of the sugar dryer: the vapour pressure of nitrogen, oxygen and argon evaluated above their critical temperatures, a value the engine calls a numerical surface and a different thing from a vapour pressure, and heat-capacity integrals of water and sucrose that run a little past their declared temperature ranges.  The quantities of this page are moisture contents, flows and the humidity ratio, each formed from the declared flows and the stream compositions, and a sum of enthalpy flows that is a closure with both sides evaluated by the same enthalpy function.";
+  + "The caveat line above this page is the engine's note on the run of the sugar dryer: the vapor pressure of nitrogen, oxygen and argon evaluated above their critical temperatures, a value the engine calls a numerical surface and a different thing from a vapor pressure, and heat-capacity integrals of water and sucrose that run a little past their declared temperature ranges.  The quantities of this page are moisture contents, flows and the humidity ratio, each formed from the declared flows and the stream compositions, and a sum of enthalpy flows that is a closure with both sides evaluated by the same enthalpy function.";
 
 export const BALANCE_STEPS: readonly LessonStep[] = [
   {
@@ -64,7 +64,7 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       { id: "dry-basis", name: "Dry basis", terms: ["dry basis", "dry-basis"] },
     ],
     body: "The moisture of a solid is quoted on two bases.  The wet basis \\(w\\) is the mass of water per "
-      + "unit mass of wet solid, the number a moisture analyser prints as a percentage.  The dry basis "
+      + "unit mass of wet solid, the number a moisture analyzer prints as a percentage.  The dry basis "
       + "\\(X\\) is the mass of water per unit mass of dry solid.  The dry solid passes through the dryer "
       + "unchanged, so its flow \\(m_s\\) is the same at the inlet and at the outlet; the wet flow is not.  "
       + "A balance on the water is therefore written on the dry basis, in which both moisture contents "
@@ -103,16 +103,16 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       + "Before that, the wet solid is brought from its feed temperature \\(T_f\\) to \\(T_e\\).  The sum is "
       + "the least heat that any dryer delivers to the solid for this duty, whatever its type: the energy "
       + "floor.  The latent term dominates; for water it is 2 257 kJ/kg at 100 °C and rises as the "
-      + "evaporation temperature falls.  The temperature \\(T_e\\) is set by the vapour destination, treated "
+      + "evaporation temperature falls.  The temperature \\(T_e\\) is set by the vapor destination, treated "
       + "in the sections below: the {@wet-bulb-temperature|wet-bulb temperature} of the gas, the {@saturation|saturation temperature} at the "
       + "chamber pressure, or the saturation temperature at the steam pressure.  A real dryer supplies more "
-      + "than the floor: the product leaves hotter than \\(T_e\\), the vapour leaves {@superheat|superheated}, a carrier "
+      + "than the floor: the product leaves hotter than \\(T_e\\), the vapor leaves {@superheat|superheated}, a carrier "
       + "gas leaves warm, and the casing loses heat.  The ratio of the floor to the heat supplied is the "
       + "thermal efficiency of the dryer.",
     formula: String.raw`Q_\mathrm{min} = m_w\,\lambda(T_e) + m_s\,(c_s + X_\mathrm{in}\,c_w)\,(T_e - T_f)`,
     where: [
       { sym: "Q_\\mathrm{min}", means: "Least heat delivered to the solid: the energy floor.", unit: "kW" },
-      { sym: "\\lambda", means: "Latent heat of vaporisation of water at \\(T_e\\).", unit: "kJ/kg" },
+      { sym: "\\lambda", means: "Latent heat of vaporization of water at \\(T_e\\).", unit: "kJ/kg" },
       { sym: "T_e", means: "Temperature at which the water evaporates.", unit: "K" },
       { sym: "T_f", means: "Temperature of the wet feed.", unit: "K" },
       { sym: "c_s", means: "Specific heat capacity of the dry solid.", unit: "kJ/(kg K)" },
@@ -124,29 +124,29 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Heat supply and vapour destination",
+    title: "Heat supply and vapor destination",
     body: "The handbooks classify dryers first by the way the heat reaches the solid.  In a direct "
       + "(convective) dryer a hot gas flows over or through the solid and gives up its sensible heat to "
       + "it.  In an indirect (contact) dryer the heat is conducted through a wall heated by steam, hot "
       + "water or thermal oil, and the heating medium does not touch the solid.  Radiant and dielectric "
       + "dryers deliver energy by infrared radiation or by a microwave or radio-frequency field.  The "
-      + "second choice is independent of the first: the destination of the vapour.  It leaves in a carrier "
-      + "gas, at a total pressure near atmospheric; or it flows as vapour alone to a condenser, with the "
+      + "second choice is independent of the first: the destination of the vapor.  It leaves in a carrier "
+      + "gas, at a total pressure near atmospheric; or it flows as vapor alone to a condenser, with the "
       + "chamber held under vacuum; or it joins a stream of superheated steam.  The figure sets the two "
-      + "choices against one another, with the dryer types of industry in the cells.  The vapour "
+      + "choices against one another, with the dryer types of industry in the cells.  The vapor "
       + "destination fixes the temperature of the wet solid and the form of the water balance; the heat "
       + "supply fixes the heat-transfer area and the temperature the solid sees at the surface.  A direct "
       + "dryer couples the two choices, because the gas that brings the heat is also the gas that carries "
-      + "the vapour; an indirect dryer separates them.",
+      + "the vapor; an indirect dryer separates them.",
     note: "A heat-sensitive solid is dried at a low \\(T_e\\): under vacuum, or in a gas whose wet-bulb "
       + "temperature is low.  A solvent other than water is recovered in a condenser, and a flammable one "
       + "is kept out of air: both point to the vacuum column of the figure, or to nitrogen as the carrier.",
   },
   {
     n: 4,
-    title: "Vapour into a carrier gas",
+    title: "Vapor into a carrier gas",
     body: "The gas enters with the humidity ratio \\(Y_\\mathrm{in}\\) and leaves with \\(Y_\\mathrm{out}\\), "
-      + "in kg of vapour per kg of dry gas.  The dry gas, like the dry solid, is conserved, and the water "
+      + "in kg of vapor per kg of dry gas.  The dry gas, like the dry solid, is conserved, and the water "
       + "the solid loses is the water the gas gains.  This balance gives the gas flow \\(G\\) for a duty, "
       + "or the outlet humidity for a gas flow.  \\(Y_\\mathrm{out}\\) has a ceiling: the saturation "
       + "humidity at the outlet temperature, and below it the humidity in equilibrium with the product.  "
@@ -159,7 +159,7 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
     formula: String.raw`m_s\,(X_\mathrm{in} - X_\mathrm{out}) = G\,(Y_\mathrm{out} - Y_\mathrm{in})`,
     derivation: [
       { step: "The heater raises the humid gas from the ambient temperature to the inlet temperature; the "
-        + "humid heat is the heat capacity of the gas with its vapour, per kg of dry gas.",
+        + "humid heat is the heat capacity of the gas with its vapor, per kg of dry gas.",
         eq: String.raw`Q_h = G\,c_H\,(T_\mathrm{in} - T_0), \qquad c_H = c_g + Y_\mathrm{in}\,c_v` },
       { step: "With no heat exchanged through the casing, the enthalpy the gas loses is the enthalpy the "
         + "solid and its moisture gain; \\(h\\) is per kg of dry gas and \\(i\\) per kg of dry solid.",
@@ -167,12 +167,12 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
     ],
     where: [
       { sym: "G", means: "Flow of dry carrier gas.", unit: "kg dry gas/s" },
-      { sym: "Y_\\mathrm{in}", means: "Humidity ratio of the gas entering the dryer.", unit: "kg vapour / kg dry gas" },
-      { sym: "Y_\\mathrm{out}", means: "Humidity ratio of the gas leaving the dryer.", unit: "kg vapour / kg dry gas" },
+      { sym: "Y_\\mathrm{in}", means: "Humidity ratio of the gas entering the dryer.", unit: "kg vapor / kg dry gas" },
+      { sym: "Y_\\mathrm{out}", means: "Humidity ratio of the gas leaving the dryer.", unit: "kg vapor / kg dry gas" },
       { sym: "Q_h", means: "Duty of the gas heater, positive: heat added.", unit: "kW" },
       { sym: "c_H", means: "Humid heat of the gas.", unit: "kJ/(kg dry gas K)" },
       { sym: "c_g", means: "Specific heat capacity of the dry gas; 1.005 kJ/(kg K) for air.", unit: "kJ/(kg K)" },
-      { sym: "c_v", means: "Specific heat capacity of water vapour; 1.88 kJ/(kg K) near ambient temperature.",
+      { sym: "c_v", means: "Specific heat capacity of water vapor; 1.88 kJ/(kg K) near ambient temperature.",
         unit: "kJ/(kg K)" },
       { sym: "T_\\mathrm{in}", means: "Temperature of the gas entering the dryer.", unit: "K" },
       { sym: "T_0", means: "Ambient temperature, at which the gas reaches the heater.", unit: "K" },
@@ -187,7 +187,7 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       stepTitle: "Humidity ratio",
       body: "The chapter Gas-side chart defines the humidity ratio, the saturation humidity, the wet-bulb "
         + "temperature and the enthalpy of humid gas, and draws them on the chart of any carrier gas at a "
-        + "set total pressure.  It serves this destination of the vapour and no other.  The chart of a "
+        + "set total pressure.  It serves this destination of the vapor and no other.  The chart of a "
         + "dryer's own air at another pressure is drawn there: the link \"See on the psychrometric chart\" "
         + "of an air stream in the Streams panel, and the air-path link of a dryer's Plots row, open it at "
         + "that stream's pressure with its state marked.",
@@ -195,9 +195,9 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "Vapour into a condenser under vacuum",
-    body: "A vacuum dryer carries the vapour away as vapour alone.  The chamber is evacuated, the solid is "
-      + "heated through a wall or a shelf, and the vapour flows to a condenser held at a lower "
+    title: "Vapor into a condenser under vacuum",
+    body: "A vacuum dryer carries the vapor away as vapor alone.  The chamber is evacuated, the solid is "
+      + "heated through a wall or a shelf, and the vapor flows to a condenser held at a lower "
       + "temperature.  Humidity plays no part.  The chamber pressure \\(P\\) fixes the temperature of the "
       + "wet solid: free water evaporates at its saturation temperature at \\(P\\), 60 °C at 20 kPa and "
       + "46 °C at 10 kPa, so the pressure is chosen from the temperature the product tolerates.  The "
@@ -205,13 +205,13 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       + "condenser duty is its latent heat, with a small sensible term where the condensate is {@subcooling|subcooled}.  "
       + "The heat through the wall is the energy floor of the section Heat requirement, with \\(T_e\\) the "
       + "saturation temperature at \\(P\\), plus the losses of the casing.  The vacuum pump removes only "
-      + "the gas that does not condense: the air that leaks in and the vapour that saturates it at the "
+      + "the gas that does not condense: the air that leaks in and the vapor that saturates it at the "
       + "condenser temperature.  Below the {@triple-point|triple-point} pressure of water, 0.61 kPa, the moisture is ice "
       + "and sublimes: the freeze dryer, with the heat of sublimation in place of \\(\\lambda\\).",
     formula: String.raw`m_c = m_s\,(X_\mathrm{in} - X_\mathrm{out}), \qquad \lvert Q_c\rvert = m_c\,\lambda(T_e), \qquad T_e = T_\mathrm{sat}(P)`,
     where: [
       { sym: "m_c", means: "Condensate leaving the condenser.", unit: "kg/s" },
-      { sym: "\\lvert Q_c\\rvert", means: "Magnitude of the condenser duty, heat removed (the engine prints a duty negative when heat is removed), for saturated vapour condensed to saturated liquid.", unit: "kW" },
+      { sym: "\\lvert Q_c\\rvert", means: "Magnitude of the condenser duty, heat removed (the engine prints a duty negative when heat is removed), for saturated vapor condensed to saturated liquid.", unit: "kW" },
       { sym: "T_\\mathrm{sat}", means: "Saturation temperature of water at the chamber pressure.", unit: "K" },
       { sym: "P", means: "Absolute pressure of the chamber.", unit: "kPa" },
     ],
@@ -222,8 +222,8 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "Vapour into superheated steam",
-    body: "In a superheated-steam dryer the drying medium is the vapour of the liquid being removed.  "
+    title: "Vapor into superheated steam",
+    body: "In a superheated-steam dryer the drying medium is the vapor of the liquid being removed.  "
       + "Steam above its saturation temperature flows over the solid, gives up sensible heat and leaves "
       + "cooler but still superheated; the water evaporated joins it.  The steam is recirculated through "
       + "a reheater, and the loop is kept at constant inventory by purging the excess.  At steady state "
@@ -273,7 +273,7 @@ export const BALANCE_LIMITS: readonly { id: string; title: string; body: string 
     id: "declared-constants",
     title: "Declared constants of the page's balances",
     body: "The saturation temperatures and latent heats of water, the heat capacities of liquid water, "
-      + "water vapour, dry air and the dry solid, and the ambient temperature of the heater are round "
+      + "water vapor, dry air and the dry solid, and the ambient temperature of the heater are round "
       + "values typed by the page and shown with each table.  They are not read from the engine.  The "
       + "humid heat is taken constant between the ambient and the inlet temperature.",
   },
@@ -336,9 +336,9 @@ export const BALANCE_PROBLEMS: readonly BalanceProblem[] = [
   {
     n: 2, title: "Air for the convective route",
     statement: `The cake of Problem 1 is dried in air that enters the dryer with ${B.Yin} and leaves with `
-      + `${B.Yout} kg of vapour per kg of dry air.  The air is heated from ${B.T0} °C to ${B.Tin} °C.  `
+      + `${B.Yout} kg of vapor per kg of dry air.  The air is heated from ${B.T0} °C to ${B.Tin} °C.  `
       + "Calculate the flow of dry air, the heater duty and the specific heat consumption.  Take 1.005 and "
-      + "1.88 kJ/(kg K) for dry air and water vapour.",
+      + "1.88 kJ/(kg K) for dry air and water vapor.",
   },
   {
     n: 3, title: "Contact dryer under vacuum",

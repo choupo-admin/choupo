@@ -323,7 +323,7 @@ export function BatchAdsorptionTool(): JSX.Element {
               <Text size="sm">
                 Final concentration c = c₀ (1 − R/100) = <b>{fmt(dose.c)} mg/L</b>; isotherm there,
                 q* = {fmt(dose.q)} mg/g; dose M = V (c₀ − c)/(q* − q₀) = <b>{fmt(dose.M_g)} g</b>
-                {" "}({fmt(dose.M_g / V)} g per litre).
+                {" "}({fmt(dose.M_g / V)} g per liter).
               </Text>
             )}
             {q0 > 0 && (

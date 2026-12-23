@@ -54,8 +54,8 @@ export const DS_CASE_DIR = "tutorials/props/curation/curate02_vle_heldout_ethano
 export function provenanceField(text: string, key: string): string | null {
   const block = /provenance\s*\{([\s\S]*?)\n\}/.exec(text);
   if (!block) return null;
-  const m = new RegExp(`^\\s*${key}\\s+"?([^";]*)"?;`, "m").exec(block[1]!);
-  return m ? m[1]!.trim() : null;
+  const m = new RegExp(`^\\s*${key}\\s+(?:"([^"]*)"|([^";]*));`, "m").exec(block[1]!);
+  return m ? (m[1] ?? m[2])!.trim() : null;
 }
 
 /** The fields the chapter quotes from the dataset's provenance block. */

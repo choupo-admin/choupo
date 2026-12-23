@@ -22,6 +22,7 @@
   system/flowsheetDict header.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoBatch;
 description   "Semi-batch (fictitious A + B -> P in solvent S): B dosed in 16 portions over 4 h at 330 K, the jacket fails after the last portion, the small accumulation keeps T_cf low";
 

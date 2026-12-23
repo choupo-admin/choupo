@@ -119,7 +119,7 @@ export const CB_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Margin against a named uncertainty, and its cost",
-    body: "A margin pays for an uncertainty: a film coefficient of a condensing vapour is a correlation with a scatter, and a fouling allowance is a typical value, not a measurement.  "
+    body: "A margin pays for an uncertainty: a film coefficient of a condensing vapor is a correlation with a scatter, and a fouling allowance is a typical value, not a measurement.  "
       + "If the overall coefficient may turn out a fraction \\(u\\) below the one used, a bundle delivers only \\(1-u\\) of what was calculated and still serves the duty when its area is at "
       + "least the calculated area divided by \\(1-u\\).  Read the other way, a bought bundle tolerates a fall \\(u_{\\max}\\) of the coefficient, fixed by the duty it delivers "
       + "over the duty required.  A margin is stated by the sentence: this extra area, for this uncertainty in this quantity, at this price.  The cost rises in steps with the bought area, so the cheapest swept margin that covers the "
@@ -180,7 +180,7 @@ export const CB_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{A_{\mathrm{bought}}}{A_{\min}} - 1 = \frac{d^{2}}{d_{\min}^{2}} - 1 = \frac{v_{\max}}{v} - 1` },
     ],
     note: "In the engine (PipeHeaderSize.cpp), the required bore is sqrt(4 Q / (pi v_max)) and the nominal size is the first declared bore at or above it, the same relation as the first form.  The line list "
-      + "prints the bought bore and velocity, so d_min is computed from them.  The suction line follows a different rule and is not read.  The case declares a price for the 4 in line only.",
+      + "prints the bought bore and velocity, so d_min is computed from them.  The ceiling of the suction line rises with the bore, so its smallest bore does not follow from this relation and is not computed.  The case declares a price for the 4 in line only.",
   },
   {
     n: 5,

@@ -71,7 +71,20 @@ export function pureRow(t: ScreenTable, name: string): ScreenRow | undefined {
   return t.pure.find((r) => r.solvents[0] === name);
 }
 
+/** The name a reader sees for a catalogue identifier: the words of the identifier apart, its leading
+ *  locants with their commas (14Dioxane is 1,4-dioxane).  The catalogue holds identifiers only. */
+export function solventName(id: string): string {
+  if (/^[A-Z0-9]+$/.test(id)) return id;                                   // a formula: CS2
+  const locants = (d: string): string => d.split("").join(",");
+  return id
+    .replace(/^nN(?=[A-Z])/, "N,N-").replace(/^([nomp])(?=[A-Z])/, "$1-")
+    .replace(/^(\d+)(?=[A-Z])/, (_, d: string) => `${locants(d)}-`)
+    .replace(/([a-z])(\d+)(?=[A-Z])/g, (_, c: string, d: string) => `${c}-${locants(d)}-`)
+    .replace(/([a-z])(?=[A-Z])/g, "$1 ")
+    .replace(/[A-Z](?=[a-z])/g, (c) => c.toLowerCase());
+}
+
 /** The label of a row: names joined with the fractions of a blend. */
 export function rowLabel(r: ScreenRow): string {
-  return r.kind === "pure" ? r.solvents[0]! : r.solvents.map((s, i) => `${s} ${r.phi[i]!.toFixed(1)}`).join(" + ");
+  return r.kind === "pure" ? solventName(r.solvents[0]!) : r.solvents.map((s, i) => `${solventName(s)} ${r.phi[i]!.toFixed(1)}`).join(" + ");
 }

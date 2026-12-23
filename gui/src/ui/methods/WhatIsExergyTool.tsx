@@ -83,6 +83,8 @@ import { OriginMark } from "./origin.js";
 import {
   LessonDocument, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
+import { UsedIn } from "./UsedIn.js";
+import { CompressorFigure, HeatAreaFigure, TwoReservoirsFigure } from "./WhatIsExergyFigures.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -206,6 +208,14 @@ export const COMPRESSOR_LEDGER = {
   feed_mol_s: 1,
 } as const;
 
+/** The 10 kW of the recorded compressor as exergy [kW]: destroyed (T0 dS_gen F), kept by the stream, and of that the part of the
+ *  isentropic outlet, W times the isentropic efficiency (its entropy is the feed's and the feed is at the dead state, so its
+ *  exergy is the isentropic work), and the part held as the extra temperature. */
+export function compressorSplit(): { destroyed: number; kept: number; isentropic: number; heatKept: number } {
+  const C = COMPRESSOR_LEDGER, destroyed = lostWork(C.T0_K, MACHINE.dS_gen) * C.feed_mol_s / 1000, kept = C.W_kW - destroyed, isentropic = C.W_kW * C.eta_isentropic;
+  return { destroyed, kept, isentropic, heatKept: kept - isentropic };
+}
+
 /** The engine surfaces behind the chapter, each with the statement it carries.
  *  `line` and `note` carry their mathematics between `$` marks (KaTeX). */
 export const EXERGY_META = [
@@ -234,7 +244,7 @@ export const EXERGY_META = [
     line: "b_{\\mathrm{ph}}(T_0, P_0, x) = 0",
     what: "The value at the restricted dead state",
     cite: "tutorials/props/molecular/exergy01_air_dead_state · b_dead",
-    note: "The witness's second row evaluates $(T_0, P_0)$ at the same "
+    note: "The case's second row evaluates $(T_0, P_0)$ at the same "
       + "composition: both terms are exactly zero, by construction, an "
       + "algebraic identity the recorded run pins.",
   },
@@ -251,7 +261,7 @@ export const EXERGY_META = [
     name: "destruction",
     line: "B_{\\mathrm{destroyed}} = T_0\\,S_{\\mathrm{gen}}",
     what: "Exergy destroyed by an irreversibility",
-    cite: "src/unitOperations/rotating/IsentropicCore.cpp · dS_gen KPI; "
+    cite: "src/unitOperations/rotating/Compressor.cpp, Turbine.cpp · dS_gen KPI; "
       + "src/reporting/SecondLawLedger.cpp · exergyBalance_byUnit.csv",
     note: "A compressor or a turbine publishes dS_gen, the entropy rise of "
       + "its stream, which is the generation because the machine is "
@@ -358,7 +368,7 @@ function StreamTable({ run, T, P, onT, onP }: {
     <Box data-exergy-table="" style={BOX}>
       <Box px="sm" pt={6}>
         <OriginMark of={["engine", "page", "assumption"]}
-          note="the two terms and the total are the engine's, from the witness run in this browser at the temperature and pressure set here; their re-addition is this page's"
+          note="the two terms and the total are the engine's, from the case run in this browser at the temperature and pressure set here; their re-addition is this page's"
           run={{ mode: "live", case: WITNESS_SHORT, responds: ["stream temperature", "stream pressure"], busy: run.busy }}
           arithmetic="(h - h0) - T0 (s - s0), from the two terms the engine publishes"
           set={["stream temperature", "stream pressure"]} />
@@ -435,6 +445,7 @@ function ReservoirKnob() {
         <Mono>{B.toFixed(1)}</Mono> kJ of the {Q_kJ} kJ; Carnot factor{" "}
         <Mono>{(B / Q_kJ).toFixed(3)}</Mono>
       </Text>
+      <HeatAreaFigure Tr={T} />
     </Box>
   );
 }
@@ -444,6 +455,7 @@ function GouyStodolaKnob() {
   const S_GEN = MACHINE.dS_gen;
   const [T0, setT0] = useState<number>(DEAD_T0_K);
   const w = lostWork(T0, S_GEN);
+  const T0_SHOWN = String(Number(T0.toFixed(2)));
   return (
     <Box px="sm" py={8} style={BOX}>
       <OriginMark of={["engine", "page", "assumption"]} note="dS_gen is the recorded run of compressor01_air; T0 is set here; the product is this page's"
@@ -451,18 +463,18 @@ function GouyStodolaKnob() {
         arithmetic="b_destroyed = T0 s_gen, with s_gen the compressor's dS_gen"
         set={["environment temperature"]} />
       <Text size="sm" mt={4}>
-        environment <M t="T_0" /> = <Mono>{T0.toFixed(0)} K</Mono>
+        environment <M t="T_0" /> = <Mono>{T0_SHOWN} K</Mono>
       </Text>
       <Slider min={250} max={330} step={1} value={T0}
         onChange={setT0} label={null} my={6} aria-label="environment temperature, K" />
       <Text size="sm">
         <M t="b_{\mathrm{destroyed}} = T_0\,s_{\mathrm{gen}}" /> ={" "}
-        <Mono>{T0.toFixed(0)} × {S_GEN.toFixed(4)} = {w.toFixed(0)}</Mono> J/mol
+        <Mono>{T0_SHOWN} × {S_GEN.toFixed(4)} = {w.toFixed(0)}</Mono> J/mol
       </Text>
       <Text size="xs" c={INK} mt={4}>
         <M t="s_{\mathrm{gen}}" /> is that of {MACHINE.what} of the tutorials,
         {" "}<Mono>{MACHINE.case_}</Mono>, whose recorded run gives{" "}
-        <Mono>dS_gen = {MACHINE.dS_gen}</Mono> J/(mol·K), re-checked by every
+        <Mono>dS_gen = {MACHINE.dS_gen.toFixed(4)}</Mono> J/(mol·K), re-checked by every
         regression run.  For a fixed entropy generation, a higher declared
         {" "}<M t="T_0" /> assigns a larger exergy destruction to the same
         irreversibility.  The control re-evaluates the product; the
@@ -490,14 +502,19 @@ export function exergyBlocks(parts: {
   destruction: ReactNode; efficiency: ReactNode; other: ReactNode;
 }): LessonBlock[] {
   const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  //  These sections draw their own body, not LessonStepView: "Used in" is added here (C1032).
+  const used = (n: number): Piece[] => {
+    const d = WHAT_IS_EXERGY_STEPS.find((s) => s.n === n)!.defines;
+    return d ? [bench(<UsedIn ids={d.map((c) => c.id)} />)] : [];
+  };
   return [
     //  The table stands before its own text: its top is on the first screen.
-    { id: "stream", title: titleOf(1), pieces: [bench(parts.table), bench(parts.stream)] },
-    { id: "dead-state", title: titleOf(2), pieces: [bench(parts.dead)] },
-    { id: "heat", title: titleOf(3), pieces: [bench(parts.heat)] },
-    { id: "destruction", title: titleOf(4), pieces: [bench(parts.destruction)] },
-    { id: "efficiency", title: titleOf(5), pieces: [bench(parts.efficiency)] },
-    { id: "other-terms", title: titleOf(6), pieces: [bench(parts.other)] },
+    { id: "stream", title: titleOf(1), pieces: [bench(parts.table), bench(parts.stream), ...used(1)] },
+    { id: "dead-state", title: titleOf(2), pieces: [bench(parts.dead), ...used(2)] },
+    { id: "heat", title: titleOf(3), pieces: [bench(parts.heat), ...used(3)] },
+    { id: "destruction", title: titleOf(4), pieces: [bench(parts.destruction), ...used(4)] },
+    { id: "efficiency", title: titleOf(5), pieces: [bench(parts.efficiency), ...used(5)] },
+    { id: "other-terms", title: titleOf(6), pieces: [bench(parts.other), ...used(6)] },
   ];
 }
 
@@ -540,7 +557,7 @@ export function WhatIsExergyTool(): JSX.Element {
         operation (<Mono>src/propertyOps/Exergy.cpp</Mono>) calls the
         package’s real-fluid enthalpy and entropy four times, at{" "}
         <M t="(T, P, z)" /> and at <M t="(T_0, P_0, z)" /> with the same
-        normalised composition <M t="z" />, and publishes{" "}
+        normalized composition <M t="z" />, and publishes{" "}
         <Mono>dh</Mono> <M t="= h - h_0" />, <Mono>T0ds</Mono>{" "}
         <M t="= T_0\,(s - s_0)" /> and <Mono>b_physical</Mono>, their
         difference, per mole of stream.  Each property is the ideal-gas value
@@ -661,7 +678,7 @@ export function WhatIsExergyTool(): JSX.Element {
         thermo-mechanical work potential remains; a chemical difference from
         the environment is neither computed nor set to zero.
       </Para>
-      {zero && <OriginMark of="engine" note="the b_dead row of the witness run in this browser"
+      {zero && <OriginMark of="engine" note="the b_dead row of the case run in this browser"
         run={{ mode: "live", case: WITNESS_SHORT, busy: run.busy }} />}
       <Para>
         <strong>Datum independence.</strong>{" "}
@@ -712,6 +729,7 @@ export function WhatIsExergyTool(): JSX.Element {
           <M t="T" /> falls toward <M t="T_0" /> it goes to zero with no
           energy lost.
         </Para>
+        <TwoReservoirsFigure />
         <ReservoirKnob />
       </Example>
     </Stack>
@@ -818,8 +836,10 @@ export function WhatIsExergyTool(): JSX.Element {
           and a stream above <M t="T_0" /> carries exergy.  The isentropic
           efficiency compares the machine with a reversible one reaching the
           same pressure; the second-law efficiency charges it only with
-          what no later process can recover.
+          what no later process can recover.  The two accounts of the figure
+          show the {C.W_kW} kW in both ways.
         </Para>
+        <CompressorFigure />
         <OriginMark of={["engine", "page"]}
           run={{ mode: "recorded", case: C.case, commit: C.engineCommit }}
           arithmetic="1 - T0 dS_gen F / W, with T0 = 298.15 K, F = 1 mol/s, W = 10 kW" />

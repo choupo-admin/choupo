@@ -44,8 +44,8 @@ function UfOpeningNumber(): JSX.Element {
     <Group gap={8} wrap="wrap" align="center" data-opening-number="">
       <Text size="sm">
         Declared membrane of the case: L_p = {g4(permeanceThroughOrigin(run.run).Lp)} L/(m² h bar), k = {g4(declaredK(run.run))} L/(m² h),
-        c_g = {g4(declaredCg(run.run))} g/L, area {g3(run.run.area_m2)} m².  The numbers on this page are a recorded run of the case,
-        not a measurement and not computed in this browser.
+        c_g = {g4(declaredCg(run.run))} g/L, area {g3(run.run.area_m2)} m².  The numbers of the bench are a recorded run of the case,
+        not a measurement; the plant at the end of the chapter is run in the browser.
       </Text>
       <OriginMark of={["engine", "page", "reference", "assumption"]} run={run.origin}
         arithmetic="L_p is the page's least-squares slope through the origin of the case's water points"

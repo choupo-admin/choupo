@@ -102,6 +102,7 @@ import {
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import { TrajectoryPlot } from "../plotting/TrajectoryPlot.js";
 import { OriginMark, type EngineRun } from "./origin.js";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Activation -------------------------------------------------------------
 // A predicate over the trajectory: the classical Rayleigh construction needs a
@@ -429,7 +430,7 @@ export const RAYLEIGH_KNOBS: readonly RayleighKnob[] = [
   { id: "P", label: "still pressure P", file: FLOWSHEET, key: "P",
     def: 1.013, min: 0.3, max: 3, step: 0.05, unit: "bar" },
   // flowsheetDict declares `F_vap 1.5e-6;` BARE (kmol/s in a comment).
-  { id: "F_vap", label: "vapour offtake F_vap (kmol/s)", file: FLOWSHEET,
+  { id: "F_vap", label: "vapor offtake F_vap (kmol/s)", file: FLOWSHEET,
     key: "F_vap", def: 1.5e-6, min: 1.0e-7, max: 1.0e-5, step: 1.0e-7,
     unit: "" },
   // controlDict declares `endTime 600;` BARE (raw SI seconds).
@@ -461,9 +462,9 @@ export function knobOverrides(values: RayleighKnobValues): ScalarOverride[] {
 // The provenance line, always visible for the chapter case.
 const PROVENANCE =
   `Case ${RAYLEIGH_WITNESS}: a binary charge of benzene and toluene, ideal `
-  + "Raoult behaviour as declared, run by choupoBatch in the browser with the "
+  + "Raoult behavior as declared, run by choupoBatch in the browser with the "
   + "controls above.  y*(x) is a separate choupoProps sweep of the same "
-  + "package (ideal activity coefficient, ideal-gas vapour) at the pressure "
+  + "package (ideal activity coefficient, ideal-gas vapor) at the pressure "
   + "control.";
 
 const CURVE_POINTS = 121;
@@ -609,8 +610,8 @@ function ConstructionSvg({ con, pot, busyOverlay }: {
     areaPts.push(`${toX(con.a).toFixed(2)},${toY(0).toFixed(2)}`);
   }
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xLo + f * (xHi - xLo));
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * fHi);
+  const xTicks = niceTicks(xLo, xHi);
+  const yTicks = niceTicks(0, fHi);
 
   const marker = (x: number, label: string) => (
     <g>
@@ -1007,7 +1008,7 @@ export function RayleighTool(): JSX.Element {
               {relDev !== null && (
                 <Tooltip withArrow multiline w={440}
                   label={"Both sides model the same chemistry: the case declares ideal "
-                    + "Raoult behaviour with the vapour leaving at y*(x) of the pot, and the "
+                    + "Raoult behavior with the vapor leaving at y*(x) of the pot, and the "
                     + "sweep declares the same package at the same pressure.  The relative "
                     + "difference measures the trapezoid grid and the Runge-Kutta step."}>
                   <Badge variant="light"
@@ -1104,7 +1105,7 @@ export function RayleighTool(): JSX.Element {
     <Example n={2} title="Closed form for a constant relative volatility">
       <OriginMark of={["engine", "assumption"]} run={live}
         set={["charge", "temperature", "pressure", "offtake", "end time"]} />
-      <OriginMark of="page" arithmetic="α = (y/x)/((1−y)/(1−x)) at each engine curve point in the window; geometric mean; the closed form of Step 4" />
+      <OriginMark of="page" arithmetic="α = (y/x)/((1−y)/(1−x)) at each engine curve point in the window; geometric mean; the closed form of the section on a constant relative volatility" />
       {pot && alphaWin && closedForm !== null && src === "classroom" ? (
         <Text size="sm" data-example-alpha="">
           Over the {alphaWin.count} engine curve points between x_W = {fmt(pot.xEnd, 4)} and
@@ -1126,7 +1127,7 @@ export function RayleighTool(): JSX.Element {
       {rectInt ? (
         <Text size="sm" data-example-rect="">
           The rectifier case runs from W₀ = {fmt(rectInt.W0, 4)} kmol to W = {fmt(rectInt.Wend, 4)} kmol, so
-          the engine's ln(W₀/W) = {fmt(rectInt.lnW)}.  Its pot composition falls from {fmt(rectInt.x0, 4)}
+          the engine's ln(W₀/W) = {fmt(rectInt.lnW)}.  Its pot composition falls from {fmt(rectInt.x0, 4)}{" "}
           to {fmt(rectInt.xW, 4)}, and the distillate composition at each of the {rectInt.count} written
           instants is the engine's.  The trapezoid sum of dx/(x_D − x) over those instants
           is {fmt(rectInt.integral)}, a relative difference of {fmt(Math.abs(rectInt.integral - rectInt.lnW) / rectInt.lnW, 3)}.

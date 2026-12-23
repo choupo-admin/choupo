@@ -21,7 +21,7 @@
   ufBenchModel.ts (one home); the page holds no k, no c_g, no flux.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { Suspense, lazy, useMemo, useState } from "react";
 import { Box, Button, Group, NumberInput, SegmentedControl, Stack, Switch, Table, Text, Title } from "@mantine/core";
 
 import type { LessonBlock, Piece } from "../lessonDocument.js";
@@ -29,10 +29,12 @@ import { OriginMark } from "../origin.js";
 import { UF_STEPS } from "../ufBenchLesson.js";
 import { useUfBenchRun } from "./useUfBenchRun.js";
 import {
-  RUN, cgOverE, checkTable3Row, checkTable5Row, declaredCg, declaredK, diafiltrationTimeFactor, diavolumes, fitGel,
+  RUN, cgOverE, isOnPlateau, checkTable3Row, checkTable5Row, declaredCg, declaredK, diafiltrationTimeFactor, diavolumes, fitGel,
   fluxLMH, gelFlux, measuredPoints, optimumTotalTime, parabolaOptimum, parabolaThrough, permeanceThroughOrigin,
   permeateMLs, plateauPoints, readings, rejectionNaClPct, totalTimeFactor, type RowVerdict, type UfRun,
 } from "./ufBenchModel.js";
+
+const UfBench3D = lazy(() => import("./ufBench3d/UfBench3D.js"));
 
 export const UF_THEORY_LABEL = "sec:uf-gel-plateau";
 
@@ -62,6 +64,11 @@ function ticks(lo: number, hi: number): number[] {
   for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Number(v.toPrecision(10)));
   return out;
 }
+
+/** The mark of a series beside its name in the legend, as it is drawn in the figure. */
+const swatch = (s: Series): string =>
+  s.marker === "square" ? (s.open ? "□" : "■") : s.marker === "triangle" ? (s.open ? "△" : "▲")
+    : s.marker === "circle" ? (s.open ? "○" : "●") : s.dash ? "- -" : "—";
 
 export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt }: {
   id: string; xlabel: string; ylabel: string; xr: [number, number]; yr: [number, number];
@@ -93,10 +100,7 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
         ))}
         <rect x={L} y={T} width={W - L - R} height={H - T - B} fill="none" stroke={INK} strokeWidth={0.8} />
         {vlines.map((v, i) => (
-          <g key={`v${i}`}>
-            <line x1={X(v.x)} x2={X(v.x)} y1={T} y2={H - B} stroke={v.color} strokeWidth={1.4} strokeDasharray={v.dash ? "5 3" : undefined} />
-            <text x={X(v.x) + 3} y={T + 12 + 13 * i} fontSize={10.5} fill={v.color}>{v.label}</text>
-          </g>
+          <line key={`v${i}`} x1={X(v.x)} x2={X(v.x)} y1={T} y2={H - B} stroke={v.color} strokeWidth={1.4} strokeDasharray={v.dash ? "5 3" : undefined} />
         ))}
         {series.map((s) => (
           <g key={s.key}>
@@ -107,12 +111,22 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
             {s.marker && s.pts.map((p, i) => mk(s, X(p.x), Y(p.y), i))}
           </g>
         ))}
+        {vlines.map((v, i) => {
+          // the label stands on the side of its line where neither the frame nor another line cuts it
+          const wide = 3 + 5.4 * v.label.length, x = X(v.x);
+          const cut = x + wide > W - R || vlines.some((u) => X(u.x) > x && X(u.x) < x + wide);
+          const left = cut && x - wide > L;
+          return (
+            <text key={`l${i}`} x={left ? x - 3 : x + 3} y={T + 12 + 13 * i} fontSize={10.5} fill={v.color} textAnchor={left ? "end" : "start"}
+              stroke="var(--mantine-color-body)" strokeWidth={3} style={{ paintOrder: "stroke" }}>{v.label}</text>
+          );
+        })}
         <text x={(L + W - R) / 2} y={H - 6} fontSize={12} textAnchor="middle" fill={INK}>{xlabel}</text>
         <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} fontSize={12} textAnchor="middle" fill={INK}>{ylabel}</text>
       </svg>
       <Stack gap={0} mt={2}>
-        {[...series, ...vlines.map((v) => ({ key: v.label, label: v.label, color: v.color }))].map((s) => (
-          <Text key={s.key} size="xs"><Text span fw={700} style={{ color: s.color }}>■</Text> {s.label}</Text>
+        {[...series, ...vlines.map((v): Series => ({ key: v.label, label: v.label, color: v.color, line: true, dash: v.dash, pts: [] }))].map((s) => (
+          <Text key={s.key} size="xs"><Text span fw={700} style={{ color: s.color }}>{swatch(s)}</Text> {s.label}</Text>
         ))}
       </Stack>
     </Box>
@@ -150,7 +164,7 @@ const nameOf = (id: string, c: number): string => (id === "water" ? "distilled w
 function BenchSchematic({ id, tmp, run, gel }: { id: string; tmp: number; run: UfRun; gel: boolean }): JSX.Element {
   const r = readings(id, tmp, run), sol = run.solutions.find((s) => s.id === id)!;
   const R = rejectionNaClPct(id, tmp, run);
-  const cPerm = run.c_NaCl_gL * (1 - (R ?? 0) / 100);
+  const salted = R !== null, cPerm = run.c_NaCl_gL * (1 - (R ?? 0) / 100);
   const stroke = INK, w = 1.6;
   const gauge = (x: number, y: number, label: string, val: number): JSX.Element => (
     <g>
@@ -162,16 +176,16 @@ function BenchSchematic({ id, tmp, run, gel }: { id: string; tmp: number; run: U
   );
   return (
     <Box style={SCROLL} data-uf-schematic="">
-      <svg viewBox="0 0 760 330" width="100%" style={{ maxWidth: 760 }} role="img" aria-label="Flow sheet of the ultrafiltration bench with the engine's numbers">
+      <svg viewBox="0 0 760 330" width="100%" style={{ maxWidth: 1000, minWidth: 620 }} role="img" aria-label="Flow sheet of the ultrafiltration bench with the engine's numbers">
         {/* tank */}
         <rect x={10} y={150} width={112} height={110} fill="none" stroke={stroke} strokeWidth={w} />
         <rect x={10} y={185} width={112} height={75} fill={PALETTE[0]} opacity={0.18} />
         <text x={66} y={142} fontSize={12} textAnchor="middle" fill={INK}>tank</text>
-        <text x={58} y={205} fontSize={10.5} textAnchor="middle" fill={INK}>{nameOf(id, sol.c_PEG_gL)}</text>
-        <text x={58} y={222} fontSize={10.5} textAnchor="middle" fill={INK}>NaCl {run.c_NaCl_gL} g/L</text>
+        <text x={58} y={205} fontSize={10.5} textAnchor="middle" fill={INK}>{salted ? `PEG ${sol.c_PEG_gL} g/L` : nameOf(id, sol.c_PEG_gL)}</text>
+        <text x={58} y={222} fontSize={10.5} textAnchor="middle" fill={INK}>{salted ? `NaCl ${run.c_NaCl_gL} g/L` : "no salt"}</text>
         <text x={58} y={239} fontSize={10.5} textAnchor="middle" fill={INK}>{g3(r.T_C)} °C</text>
         <line x1={110} y1={165} x2={110} y2={225} stroke={stroke} strokeWidth={w} />
-        <text x={4} y={276} fontSize={10.5} fill={INK}>conductivity probe</text>
+        <text x={4} y={276} fontSize={10.5} fill={INK}>probe of the salt meter</text>
         {/* pump */}
         <line x1={122} y1={250} x2={175} y2={250} stroke={stroke} strokeWidth={w} />
         <circle cx={195} cy={250} r={20} fill="none" stroke={stroke} strokeWidth={w} />
@@ -207,10 +221,10 @@ function BenchSchematic({ id, tmp, run, gel }: { id: string; tmp: number; run: U
         <rect x={355} y={299} width={80} height={8} fill="none" stroke={stroke} strokeWidth={w} />
         <text x={445} y={264} fontSize={11} fill={INK}>cylinder {r.dV_mL} mL</text>
         <text x={445} y={279} fontSize={11} fill={INK}>stopwatch {g4(r.dt_s)} s</text>
-        <text x={445} y={294} fontSize={10.5} fill={INK}>permeate NaCl {cPerm.toFixed(4)} g/L</text>
-        <text x={395} y={322} fontSize={10.5} textAnchor="middle" fill={INK}>permeate cylinder on the balance (balance reading omitted)</text>
-        <text x={640} y={250} fontSize={11} fill={INK}>protocol: 5 L/min</text>
-        <text x={640} y={264} fontSize={10} fill={INK}>(not an engine number)</text>
+        <text x={445} y={294} fontSize={10.5} fill={INK}>{salted ? `permeate NaCl ${cPerm.toFixed(4)} g/L` : "permeate: water"}</text>
+        <text x={395} y={322} fontSize={10.5} textAnchor="middle" fill={INK}>permeate cylinder on the balance (switched off)</text>
+        <text x={640} y={250} fontSize={11} fill={INK}>recirculation 5 L/min</text>
+        <text x={640} y={264} fontSize={10} fill={INK}>(set by the protocol)</text>
       </svg>
     </Box>
   );
@@ -221,8 +235,8 @@ function BenchSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
   const [id, setId] = useState("PEG20");
   const [tmp, setTmp] = useState(String(run.run.tmp_bar[1]));
   const T = Number(tmp), sol = run.run.solutions.find((s) => s.id === id)!;
-  const J = fluxLMH(id, T, run.run), Jfree = d.Lp * T;
-  const gel = id !== "water" && J < Jfree * 0.999;
+  const J = fluxLMH(id, T, run.run), gel = isOnPlateau(id, T, run.run);
+  const sheet = <BenchSchematic id={id} tmp={T} run={run.run} gel={gel} />;
   const Rs = rejectionNaClPct(id, T, run.run);
   const knee = sol.c_PEG_gL > 0 ? (d.k * Math.log(d.cg / sol.c_PEG_gL)) / d.Lp : NaN;
   const sorted = [...run.run.tmp_bar].sort((a, b) => a - b);
@@ -243,7 +257,13 @@ function BenchSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
           arithmetic="the cylinder time is the cylinder volume over the engine's permeate flow; the knee is k ln(c_g/C)/L_p"
           note="a recorded sweep of the case, not run in this browser" />
       </Group>
-      <BenchSchematic id={id} tmp={T} run={run.run} gel={gel} />
+      <Text size="sm">
+        The orange wheel is the back-pressure valve and the orange handle under the tank changes the solution; both do the same as the
+        two controls above and step through the states of the run.
+      </Text>
+      <Suspense fallback={sheet}>
+        <UfBench3D id={id} tmp={T} run={run.run} onSolution={setId} onPressure={(v) => setTmp(String(v))} drawing={sheet} />
+      </Suspense>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="sm" data-uf-readout="">
           <Table.Tbody>
@@ -424,9 +444,8 @@ function FiguresSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX
           { x: cgE, label: `c_g/e ${g3(cgE)} g/L`, color: PALETTE[5]! },
         ]} />
       <Text size="xs" c="dimmed">
-        Both lines mark the concentration at which F is largest, which is the concentration that minimises the washing alone.  The one that
-        minimises the whole process depends on how much washing is needed: see the next section.  The professor has not chosen between the
-        two readings above; both are shown.
+        Both lines mark the concentration at which F is largest, which is the concentration that minimizes the washing alone.  The one that
+        minimizes the whole process depends on how much washing is needed: see the section The concentration that minimizes the total time.
       </Text>
     </Stack>
   );
@@ -476,7 +495,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
       </Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="sm" data-uf-readings="">
-          <Table.Thead><Table.Tr><Table.Th>Reading</Table.Th><Table.Th>C*, g/L</Table.Th><Table.Th>What it minimises</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>Reading</Table.Th><Table.Th>C*, g/L</Table.Th><Table.Th>What it minimizes</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr><Table.Td>Exact parabola through F = C J at {tested.join(", ")} g/L (the protocol)</Table.Td>
               <Table.Td data-uf-cstar="parabola">{g3(parab)}{inRange(parab)}</Table.Td>
@@ -491,7 +510,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
         </Table>
       </Box>
       <Text size="xs" c="dimmed">
-        Which reading the report should take is the professor's to settle; the table shows what each one answers.  The total-time optimum is a
+        The three readings answer different questions; the table says which.  The total-time optimum is a
         function of the inputs above, not a fixed number.
       </Text>
       {valid && (
@@ -622,7 +641,7 @@ export function ufProblems(run: UfRun = RUN): Problem[] {
       lines: [
         `Parabola through the engine's F = ${plateau.map((p) => g4(p.C * p.J)).join(", ")} g/(m² h): C* = ${g3(para)} g/L.`,
         `Gel law: dF/dC = k[ln(c_g/C) - 1] = 0 at C* = c_g/e = ${g3(cgOverE(d.cg))} g/L, outside the tested ${Math.min(...plateau.map((p) => p.C))}-${Math.max(...plateau.map((p) => p.C))} g/L.`,
-        `Both minimise the washing alone.  For the whole process N = ln(${run.c_NaCl_gL}/0.02)/(1 - ${g3(meanRs / 100)}) = ${g3(N)} and C* = c_g exp(-N/(N-1)) = ${g3(optimumTotalTime(d.cg, N, 0))} g/L.`,
+        `Both minimize the washing alone.  For the whole process N = ln(${run.c_NaCl_gL}/0.02)/(1 - ${g3(meanRs / 100)}) = ${g3(N)} and C* = c_g exp(-N/(N-1)) = ${g3(optimumTotalTime(d.cg, N, 0))} g/L.`,
         "The parabola depends on the concentrations tested, the total-time optimum on the amount of washing: a single number is not the answer.",
       ],
       error: "Taking c_g/e as the optimum of the whole process: it is the limit for a very large N.  Or extrapolating the parabola beyond the three points." },

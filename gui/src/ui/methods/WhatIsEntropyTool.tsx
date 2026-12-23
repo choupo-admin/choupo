@@ -66,6 +66,8 @@ import { OriginMark } from "./origin.js";
 import {
   LessonDocument, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
+import { UsedIn } from "./UsedIn.js";
+import { LedgerBars, TwoBlocksFigure } from "./WhatIsEntropyFigures.js";
 import { MACHINE as EXERGY_MACHINE } from "./WhatIsExergyTool.js";
 
 const INK = "var(--mantine-color-dimmed)";
@@ -146,6 +148,8 @@ export function twoBlocks(C: number, T_hot: number, T_cold: number): TwoBlocks {
   const dS_cold = C * Math.log(Tf / T_cold);
   return { Tf, Q: C * (T_hot - Tf), dS_hot, dS_cold, S_gen: dS_hot + dS_cold };
 }
+/** The temperature [K] of a block of constant C that started at T0 and has received dS [kJ/K] (negative: given): the inverse of C ln(T/T0). */
+export const blockTemperature = (C: number, T0: number, dS: number): number => T0 * Math.exp(dS / C);
 export const BLOCKS = { C_kJ_K: 1.0, T_hot_K: 400, T_cold_K: 300 } as const;
 
 /** The ledger of one state, read from the diagnostics of the explainProperty
@@ -211,7 +215,7 @@ export const LEDGER_META = [
     cite: "src/thermo/Component.cpp · Component::s_formation",
     note: "Closed form per $c_p$ model; phase crossings are explicit legs "
       + "between the 298 K standard states, which are in equilibrium with "
-      + "each other only at a saturation point, so the vaporisation leg keeps "
+      + "each other only at a saturation point, so the vaporization leg keeps "
       + "its Gibbs term, "
       + "$\\Delta s = (\\Delta h_{\\mathrm{vap}} - \\Delta g)/(298.15\\ "
       + "\\mathrm{K})$.  On the saturation curve, where $\\Delta g = 0$, "
@@ -246,9 +250,8 @@ export const LEDGER_META = [
       + "mislabelling the derivation.  Each residual is the departure at the "
       + "same $(T, P)$ as the ideal-gas lines, which is what lets the lines "
       + "be added: PC-SAFT computes its residual at $(T, \\rho)$ and converts "
-      + "it with $+R\\ln Z$ ($P = Z\\rho R T$), a term omitted until "
-      + "2026-10-25; "
-      + "check_departure_convention holds all three equations of state to "
+      + "it with $+R\\ln Z$ ($P = Z\\rho R T$); "
+      + "all three equations of state satisfy "
       + "$(\\partial H^{\\mathrm{R}}/\\partial T)_P = T(\\partial s^{\\mathrm{R}}/\\partial T)_P$ and "
       + "$(\\partial G^{\\mathrm{R}}/\\partial P)_T = v - RT/P$.",
   },
@@ -425,6 +428,7 @@ function LedgerFigure({ run, lg, T, P, onT, onP }: {
           {row(<>the engine’s <M t="s^{\mathrm{ig}}" /> (<Mono>S_ig</Mono>)</>, lg.S_ig, true)}
           {row(<>model line <M t="s^{\mathrm{R}}" /> (<Mono>S_residual</Mono>, SRK)</>, lg.S_R)}
           {row(<>the engine’s <M t="s" /> (<Mono>S_real</Mono>)</>, lg.S_real, true)}
+          <Box px="sm"><LedgerBars lg={lg} /></Box>
         </>
       )}
       <Text size="xs" c={INK} px="sm" py={6}>
@@ -492,15 +496,20 @@ export function entropyBlocks(parts: {
   machines: ReactNode; reporting: ReactNode;
 }): LessonBlock[] {
   const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  //  These sections draw their own body, not LessonStepView: "Used in" is added here (C1032).
+  const used = (n: number): Piece[] => {
+    const d = WHAT_IS_ENTROPY_STEPS.find((s) => s.n === n)!.defines;
+    return d ? [bench(<UsedIn ids={d.map((c) => c.id)} />)] : [];
+  };
   return [
     //  The figure stands before its own text: its top is on the first screen.
-    { id: "balance", title: titleOf(1), pieces: [bench(parts.figure), bench(parts.balance)] },
-    { id: "definition", title: titleOf(2), pieces: [bench(parts.definition)] },
-    { id: "ideal-mixture", title: titleOf(3), pieces: [bench(parts.mixture)] },
-    { id: "mixing", title: titleOf(4), pieces: [bench(parts.mixing)] },
-    { id: "residual", title: titleOf(5), pieces: [bench(parts.residual)] },
-    { id: "machines", title: titleOf(6), pieces: [bench(parts.machines)] },
-    { id: "reporting", title: titleOf(7), pieces: [bench(parts.reporting)] },
+    { id: "balance", title: titleOf(1), pieces: [bench(parts.figure), bench(parts.balance), ...used(1)] },
+    { id: "definition", title: titleOf(2), pieces: [bench(parts.definition), ...used(2)] },
+    { id: "ideal-mixture", title: titleOf(3), pieces: [bench(parts.mixture), ...used(3)] },
+    { id: "mixing", title: titleOf(4), pieces: [bench(parts.mixing), ...used(4)] },
+    { id: "residual", title: titleOf(5), pieces: [bench(parts.residual), ...used(5)] },
+    { id: "machines", title: titleOf(6), pieces: [bench(parts.machines), ...used(6)] },
+    { id: "reporting", title: titleOf(7), pieces: [bench(parts.reporting), ...used(7)] },
   ];
 }
 
@@ -563,6 +572,7 @@ export function WhatIsEntropyTool(): JSX.Element {
           <M t="\Delta S = C\ln(T_f/T_0)" />.
         </Para>
         <BlocksTable />
+        <TwoBlocksFigure />
         <Para>
           The hot block’s entropy falls: entropy leaves it with the heat.  The
           cold block gains more than the hot one loses, because the same heat
@@ -658,7 +668,8 @@ export function WhatIsEntropyTool(): JSX.Element {
         <Mono>src/propertyOps/ExplainProperty.cpp</Mono>) publishes the three
         lines and the assembled <Mono>S_ig</Mono> of the same state, and
         stops if its own re-addition and the engine’s total differ.  The
-        figure at the head of the chapter shows them.
+        figure at the head of the chapter shows them, in a table and as steps
+        from the datum.
       </Para>
       <Example n={3} title="Compression of the gas from 2 bar to 20 bar at 400 K">
         {lgLow && lgHigh ? (
@@ -731,9 +742,8 @@ export function WhatIsEntropyTool(): JSX.Element {
         Sandler eq. 6.4-31); the liquid routines call the same function.
         PC-SAFT computes its residual at <M t="(T, \rho)" /> and converts it
         to <M t="(T, P)" /> with <M t="+R\ln Z" />, where{" "}
-        <M t="Z = P/(\rho R T)" /> is the compressibility factor; the term was
-        omitted until 2026-10-25, and the departure-convention gate now holds
-        all three equations of state to{" "}
+        <M t="Z = P/(\rho R T)" /> is the compressibility factor; all three
+        equations of state satisfy{" "}
         <M t="(\partial H^{\mathrm{R}}/\partial T)_P = T(\partial s^{\mathrm{R}}/\partial T)_P" />{" "}
         and <M t="(\partial G^{\mathrm{R}}/\partial P)_T = v - RT/P" />.
         Because every residual is the departure at the same{" "}
@@ -789,7 +799,7 @@ export function WhatIsEntropyTool(): JSX.Element {
           The machine’s KPI is <Mono>dS_gen = {MACHINE.dS_gen.toFixed(4)}</Mono>{" "}
           J/(mol·K), so the generation is{" "}
           <Mono>{MACHINE.dS_gen.toFixed(4)} × {MACHINE.feed_mol_s} = {(MACHINE.dS_gen * MACHINE.feed_mol_s).toFixed(4)}</Mono>{" "}
-          W/K.  Every part of it is work that was available and was not
+          W/K.  It stands for work that was available and was not
           recovered: the exergy destroyed is the environment temperature times
           this generation, the Gouy-Stodola relation treated in the chapter on
           exergy.

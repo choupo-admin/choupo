@@ -145,11 +145,11 @@ export function ResidualFigure({ fit, held, against, title }: {
             </g>
           );
         })}
-        <g transform={`translate(${W - 190} ${T + 4})`}>
+        <g transform={`translate(${W - 200} 10)`}>
           <circle cx={6} cy={0} r={3} fill={fitInk} fillOpacity={0.55} stroke={fitInk} />
           <text x={16} y={4} fontSize={10} fill="currentColor">fitted points</text>
-          <path d="M96 -5 L101 0 L96 5 L91 0 Z" fill="none" stroke={heldInk} strokeWidth={1.6} />
-          <text x={108} y={4} fontSize={10} fill="currentColor">held-out points</text>
+          {held.length > 0 && <path d="M96 -5 L101 0 L96 5 L91 0 Z" fill="none" stroke={heldInk} strokeWidth={1.6} />}
+          {held.length > 0 && <text x={108} y={4} fontSize={10} fill="currentColor">held-out points</text>}
         </g>
       </svg>
     </Box>
@@ -179,7 +179,7 @@ export function CoverageFigure(): JSX.Element {
         {isobars.map((p) => <circle key={p} cx={X(p)} cy={86} r={3.5} fill={fitInk} fillOpacity={0.6} stroke={fitInk} />)}
         <text x={L} y={104} fontSize={10} fill="currentColor">fitted isobars</text>
         <path d={`M${X(heldP)} 108 l6 8 l-6 8 l-6 -8 Z`} fill="none" stroke={heldInk} strokeWidth={1.8} />
-        <text x={X(heldP) - 10} y={138} fontSize={10} textAnchor="end" fill="currentColor">held-out series</text>
+        <text x={X(heldP) - 10} y={120} fontSize={10} textAnchor="end" fill="currentColor">held-out series</text>
         <line x1={L} y1={H - 2} x2={W - R} y2={H - 2} stroke={DIM} />
         {[0, 20, 40, 60, 80, 100].map((v) => (
           <text key={v} x={X(v)} y={H - 6} fontSize={10} textAnchor="middle" fill="currentColor" dy={-4}>{v}</text>
@@ -325,7 +325,7 @@ function CodeExcerpt({ text, from, to }: { text: string; from: number; to: numbe
 
 function RunNote({ busy, err }: { busy: boolean; err: string | null }): JSX.Element {
   if (busy) return <Group gap={6}><Loader size="xs" /><Text size="sm">Running the shipped case in the browser…</Text></Group>;
-  if (err) return <Alert color="red" variant="light" title="The engine could not be run here">{err}  The numbers of the golden are the engine&apos;s; only the per-point residuals need the run.</Alert>;
+  if (err) return <Alert color="red" variant="light" title="The engine could not be run here">{err}  The stored results of the case are the engine&apos;s; only the per-point residuals need the run.</Alert>;
   return <Text size="sm" c="dimmed">The per-point residuals appear when the shipped case has run in the browser.</Text>;
 }
 
@@ -346,12 +346,12 @@ export function FitExample({ tables, busy, err }: { tables: EngineTables | null;
       <Text size="sm">
         The file with <b>role fit</b> is what the parameters are adjusted to, and the file with <b>role validation</b> is compared
         afterwards.  The band is <b>{band.value} {band.unit}</b> of the measured temperature, and its rule is written beside it: the
-        stated uncertainty of the held-out set plus an error of the vapour-pressure model at the pure ends, so that a model is not
+        stated uncertainty of the held-out set plus an error of the vapor-pressure model at the pure ends, so that a model is not
         required to be closer than the measurement.  The declaration is frozen in the fingerprint{" "}
         <Text span ff="monospace" size="sm">{rec.fingerprint}</Text>.
       </Text>
       <Text size="sm" fw={600}>Result</Text>
-      <OriginMark of={["engine", "reference"]} note={`the golden (${GOLDEN_FILE}) and the catalogue record (${RECORD_FILE}) the fit became`} />
+      <OriginMark of={["engine", "reference"]} note={`the stored results of the case (${GOLDEN_FILE}) and the catalogue record (${RECORD_FILE}) the fit became`} />
       <PanTable>
         <Table.Tbody>
           <Table.Tr><Table.Td>b_ij, b_ji, K</Table.Td><Table.Td data-fit-b="">{f(rec.b_ij)} and {f(rec.b_ji)}</Table.Td></Table.Tr>
@@ -363,7 +363,7 @@ export function FitExample({ tables, busy, err }: { tables: EngineTables | null;
       </PanTable>
       <OriginMark of="page"
         arithmetic={`expected per degree of freedom for an exact model: 1/k_c² = 1/${f(kc, 2)}² = ${f(expected, 3)}; observed ${f(g("chi2_reduced"), 3)}; ratio ${f(g("chi2_reduced") / expected, 1)}`}
-        note={`k_c = ${f(kc, 2)}, the normal 95 % point (the golden's t_crit95), applied to the stated level of ${FIT_SERIES.uncertaintyLevel} %`} />
+        note={`k_c = ${f(kc, 2)}, the normal 95 % point (t_crit95 in the stored results), applied to the stated level of ${FIT_SERIES.uncertaintyLevel} %`} />
       <Text size="sm" data-chi2="">
         The engine weights by 1/U, so its sum of squares per degree of freedom is expected at {f(expected, 3)} for an exact model;
         the observed {f(g("chi2_reduced"), 2)} is {f(g("chi2_reduced") / expected, 1)} times that value.  The misfit of the fitted points
@@ -463,7 +463,7 @@ export function IndependenceExample(): JSX.Element {
           <b>{indep.level === "anotherStudy" ? "Another study." : indep.level === "splitOfOneStudy" ? "A split of one study." : "Not stated."}</b>{" "}
           The case declares {indep.words}.  The engine decides the part a machine can: it stops a run that places the same evidence in
           both roles, and announces the identity facts it reads.  Whether two laboratories are scientifically independent remains a
-          judgement of the reader.
+          judgment of the reader.
         </Text>
       </Box>
       <OriginMark of={["reference", "page"]} note="read from the evidence declaration of the case and the DOI of each file" />
@@ -533,12 +533,14 @@ export function CoverageExample({ tables }: { tables: EngineTables | null }): JS
           {inRequest.length ? ` (${inRequest.map((g) => `${f(g.P, 2)} kPa: rms ${f(rmsOf(g.pts), 2)} K`).join("; ")})` : ""}.
         </li>
         <li>
-          <b>The property tested is the temperature.</b> A column also requires the vapour composition.  The case compares it with the held-out
+          <b>The property tested is the temperature.</b> A column also requires the vapor composition.  The case compares it with the held-out
           data and publishes {f(yAad, 4)} (mole fraction, mean absolute), whose band is undeclared: a comparison and not a validation.
         </li>
         <li>
           <b>Validated is not best.</b> On the same held-out points the predictive UNIFAC model errs {f(unifacK, 3)} K and the
-          fitted pair {f(nrtlK, 3)} K.  Both statements hold.
+          fitted pair {f(nrtlK, 3)} K.  Both numbers are read by linear interpolation from curves tabulated every 0.01
+          in x, so the second differs slightly from the {f(golden("fit_nrtl", "aad_heldout_K"), 3)} K of the
+          held-out test.  Both statements hold.
         </li>
         {held && (
           <li data-worst-note="">
@@ -557,7 +559,7 @@ export function CoverageExample({ tables }: { tables: EngineTables | null }): JS
 
 const CHECKS = [
   "the test set it rests on (which points, from which article, at which pressure)",
-  "the property it was tested on (bubble temperature, not vapour composition)",
+  "the property it was tested on (bubble temperature, not vapor composition)",
   "the range the test touches, and the range of the request it does not",
   "the criterion it was held to, and that the criterion was declared before the fit",
   "how independent the test is of the fit",
@@ -573,7 +575,7 @@ export function DecisionExample({ tables }: { tables: EngineTables | null }): JS
     `Accept for ${f(heldP, 1)} kPa and the composition range ${f(rec.heldOut.x1[0], 3)} to ${f(rec.heldOut.x1[1], 3)}, for the bubble `
     + `temperature: ${rec.heldOut.points} held-out points from another study (${HELD_SERIES.doi}) gave ${f(rec.heldOut.aad_pct, 3)} % `
     + `(${f(rec.heldOut.aad_K, 2)} K) against a band of ${f(rec.maxAAD_pct, 2)} % declared before the fit. `
-    + `Below ${f(rec.validity.PmaxPa / 1000, 1)} kPa the pair rests on fitted points only, and the vapour composition lacks a declared band; `
+    + `Below ${f(rec.validity.PmaxPa / 1000, 1)} kPa the pair rests on fitted points only, and the vapor composition lacks a declared band; `
     + (bad.length ? `x of methanol near ${f(Math.min(...bad.map((p) => p.x)), 2)} to ${f(Math.max(...bad.map((p) => p.x)), 2)} is poorly represented. ` : "")
     + `The data are transcribed, not checked against the articles.`;
   return (
@@ -647,7 +649,7 @@ export function SentenceToDecisionTool({ injected }: { injected?: EngineTables }
           Methanol (1) and water (2): held-out error {f(golden("fit_nrtl", "aad_heldout_K"), 3)} K,{" "}
           {f(golden("fit_nrtl", "aad_heldout_pct"), 3)} % of the measured temperature, against a band of {f(rec.maxAAD_pct, 2)} %: {rec.verdict}.
         </Text>
-        <OriginMark of={["engine", "reference"]} note={`the golden of the case (${GOLDEN_FILE}) and the record its fit became`} />
+        <OriginMark of={["engine", "reference"]} note={`the stored results of the case (${GOLDEN_FILE}) and the record its fit became`} />
       </Group>
     ),
     steps: SD_STEPS, quiz: SD_QUIZ, limits: SD_LIMITS,

@@ -71,13 +71,13 @@ describe("the Gibbs-reactor approach chapter", () => {
 
   it("opens with a summary that names the approach and its sign rule", () => {
     const o = prose(APPROACH_OPENING);
-    expect(o).toContain("minimises the Gibbs energy");
+    expect(o).toContain("minimizes the Gibbs energy");
     expect(o).toContain("the engine assigns the sign");
     expect(o).toContain("enthalpy, the saturation pressure and the energy balance stay at the physical T");
   });
 
-  it("states the minimisation, its element-potential form and the species list", () => {
-    expect(all(1)).toContain("minimises the {@gibbs-energy|Gibbs energy}");
+  it("states the minimization, its element-potential form and the species list", () => {
+    expect(all(1)).toContain("minimizes the {@gibbs-energy|Gibbs energy}");
     expect(all(1)).toContain("The species list is the only kinetic statement");
     expect(prose(step(1).formula!)).toContain(String.raw`A\,n = b`);
     expect(prose(step(1).derivation!.map((d) => d.eq ?? "").join(" ")))
@@ -166,8 +166,8 @@ describe("the two sections of 2026-10-02 (DEV.md C29)", () => {
     const s = all(7);
     expect(s).toContain("Gibbs beds in series");
     expect(s).toContain("no volume and no path");
-    expect(s).toContain("0.191745443741");
-    expect(s).toContain("0.191745443739");
+    expect(s.match(/\b0\.1917\b/g)?.length, "one value, four digits, for the three beds and for the one reactor").toBe(2);
+    expect(s).not.toMatch(/\b0\.\d{5,}/);
     expect(s).toContain("ammoniaReactor04_kineticSizing");
     const f = prose(step(7).formula!);
     expect(f).toContain(String.raw`A\,n_k &= A\,n_\mathrm{feed} = b`);

@@ -73,10 +73,18 @@ export const primaryKW = (): [number, number] => [reboilerKW() / CITED.boilerEff
   trimKW() / CITED.boilerEfficiency + workKW() / CITED.electricityEfficiency];
 const steamFactor = (): number => 1 - CITED.T0 / CITED.steamK;
 export const exergyBoughtKW = (): [number, number] => [reboilerKW() * steamFactor(), trimKW() * steamFactor() + workKW()];
+/** PAGE: the exergy of the steam bought, before and after, split in what its drop to the reboiler temperature destroys (the README's hand figure) and what reaches the reboiler. */
+export function steamExergyKW(): { drop: number; reaches: number }[] {
+  return [reboilerKW(), trimKW()].map((q, i) => { const drop = T.readme.steamDrop_kW[i]!; return { drop, reaches: q * steamFactor() - drop }; });
+}
 export const etaIIPct = (): [number, number] => { const [b, a] = exergyBoughtKW(); return [100 * T.readme.Wsepmin_kW / b, 100 * T.readme.Wsepmin_kW / a]; };
 export const columnShareOfHeatPct = (): number => 100 * T.readme.destroyed_kW.column / reboilerKW();
 export const dTb = (): number => gold("before", "kpi", "splitter", "T_bottom") - gold("before", "kpi", "splitter", "T_top");
 export const pct = (after: number, before: number): number => 100 * (after - before) / before;
+
+/** PAGE: the exergy destroyed in the heat-pump loop, the four units added and rounded once: to the
+ *  kilowatt the sum of the printed terms and the README's own total are the same number. */
+export const loopDestroyedKW = (): number => { const d = T.readme.destroyed_kW; return Math.round(d.compressor + d.coil + d.valve + d.subcooler); };
 
 const E = (what: string, value: number, unit: string, of: string): Row => ({ what, value, unit, by: "engine", of });
 const R = (what: string, value: number, unit: string, of: string): Row => ({ what, value, unit, by: "engine-readme", of });
@@ -123,8 +131,7 @@ export function stepRows(n: number): Row[] {
     ];
     case 7: return [
       R("Column", d.column, "kW", c44), R("Compressor", d.compressor, "kW", c44), R("Reboiler coil (negative: engine defect 2)", d.coil, "kW", c44),
-      R("Valve", d.valve, "kW", c44), R("Reflux subcooler", d.subcooler, "kW", c44), R("Heat-pump loop, sum as the README states it", d.loop, "kW", c44),
-      P("The four units added by the page", d.compressor + d.coil + d.valve + d.subcooler, "kW", c44),
+      R("Valve", d.valve, "kW", c44), R("Reflux subcooler", d.subcooler, "kW", c44), P("Heat-pump loop, sum of the four units above, to the kilowatt", loopDestroyedKW(), "kW", c44),
       R("Temperature-difference loss of the coil, by hand", r.coilHand_kW, "kW", c44),
     ];
     default: return [];
@@ -135,13 +142,13 @@ export function stepRows(n: number): Row[] {
 export const DEFECTS = [
   { id: "not-published", file: "system/flowsheetDict", n: 1,
     text: "A distillationColumn publishes only its products and side draws (ColumnPublish.cpp:488-509): not its top vapour V1 = (R+1) D, not its reflux, and its reboiler duty cannot be fed by a stream (docs/ai/energy.md sec. 4: the reboiler is a heat PORT that cools a supplier, one duty, no partial supply).",
-    means: "The heat-pump loop is built beside the column, and its feed is declared at the column's own top state and checked against the column's reflux, distillate and top temperature; the steam trim is the page's subtraction, not a wired stream.  The numbers of steps 3 and 6 are therefore consistent by construction and by that check, not by the engine closing one flowsheet." },
+    means: "The heat-pump loop is built beside the column, and its feed is declared at the column's own top state and checked against the column's reflux, distillate and top temperature; the steam trim is the page's subtraction, not a wired stream.  The numbers of the heat pump and of the before-and-after are therefore consistent by construction and by that check, not by the engine closing one flowsheet." },
   { id: "negative-coil", file: "README.md", n: 2,
     text: "the coil's -92.8 kW (-311 W/K) is the package's entropy of condensing this mixture at 11 bar being 1.4 % larger than its enthalpy allows at the coil's cold end (the same value with a `heater` in the coil's place: the phase changer is not the cause).  It was -46.9 kW on the Watson estimate of the latent heats that the sourced data of 2026-12 replaced, so that estimate was not the cause either.  Open engine finding, not hidden.",
-    means: "The ledger of the loop (step 7) contains one impossible value, so its sum is not a physical total; the other three units are lower bounds that may carry the same bias, and the by-hand loss of the coil is shown beside it." },
+    means: "The ledger of the loop contains one impossible value, so its sum is not a physical total; the other three units are lower bounds that may carry the same bias, and the by-hand loss of the coil is shown beside it." },
   { id: "blind-ledger", file: "README.md", n: 3,
     text: "The PLANT row of THIS run also prints eta_II = 0.250: that is W_sep_min over the SHAFT work only, blind to the steam trim; the 14.1 % above counts both.",
-    means: "The engine's own summary efficiency of the twin cannot be used for the before-and-after; the page forms the efficiency from the exergy bought, steam and work.  The same blindness hides the steam's drop (step 2): the steam is a utility, not a unit, which the engine's ledger does not see." },
+    means: "The engine's own summary efficiency of the twin cannot be used for the before-and-after; the page forms the efficiency from the exergy bought, steam and work.  The same blindness hides the steam's drop into the reboiler: the steam is a utility, not a unit, which the engine's ledger does not see." },
 ] as const;
 
 export const KISS_REF = "Kiss, Flores Landaeta and Infante Ferreira, Energy 47 (2012) 531-542";

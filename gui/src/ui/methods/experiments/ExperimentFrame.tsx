@@ -42,7 +42,8 @@ export function ApparatusFrame({ id, caption, children }: {
     <Box px="sm" py={8} style={CARD} data-card={`apparatus-${id}`} data-figure-bench="">
       <Box style={SCROLL}>{children}</Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">{caption}</Text>
-      <OriginMark of="page" note="the schematic is drawn by the page from the numbers of the run beside it; the path between the end states is dashed because it is not a sequence of equilibrium states" />
+      <OriginMark of="page" note={"the schematic is drawn by the page from the numbers of the run beside it"
+        + (id === "piston" ? "; the path between the end states is dashed because it is not a sequence of equilibrium states" : "")} />
     </Box>
   );
 }

@@ -47,11 +47,11 @@ export type { LessonStep, SymbolGloss };
 
 /** The chapter's opening paragraph: its summary. */
 export const COLUMN_DESIGN_OPENING = "A distillation column is designed in a fixed order.  The "
-  + "material balance and the vapour-liquid equilibrium decide which two products a feed can "
+  + "material balance and the vapor-liquid equilibrium decide which two products a feed can "
   + "give.  At fixed product purities the reflux ratio \\(R\\) and the number of equilibrium "
   + "stages \\(N\\) are then tied by one curve \\(R(N)\\), bounded by the minimum reflux "
   + "\\(R_\\mathrm{min}\\) and the minimum number of stages \\(N_\\mathrm{min}\\).  The "
-  + "condenser coolant sets the pressure; the vapour rate at a fraction of the flooding "
+  + "condenser coolant sets the pressure; the vapor rate at a fraction of the flooding "
   + "velocity sets the diameter; the stages, a tray efficiency and a tray spacing set the "
   + "height; the two duties set the condenser and the reboiler.  The point of the curve that "
   + "is built is the one of least annual cost, the sum of a charge on the installed cost and "
@@ -70,13 +70,13 @@ export const COLUMN_DESIGN_STEPS: readonly LessonStep[] = [
       + "each product: feed, distillate and bottoms lie on one straight line in composition, "
       + "and the amounts follow the {@lever-rule|lever rule}. Whether the two products are reachable is a "
       + "property of the mixture. For two components the only barrier is an {@azeotrope|azeotrope}, a "
-      + "composition at which the equilibrium vapour has the composition of the liquid "
+      + "composition at which the equilibrium vapor has the composition of the liquid "
       + "({@relative-volatility|relative volatility} of one), so a further stage changes nothing: at fixed pressure "
       + "the distillate of a minimum-boiling azeotropic pair is bounded by the azeotrope for "
       + "any number of stages and any reflux. A zeotropic pair is free of that bound, and "
       + "every {@purity|purity} is reachable at a price in stages and reflux. The figure draws the "
       + "engine's bubble curve (the temperature at which a liquid of composition x starts "
-      + "to boil) and dew curve (the temperature at which a vapour of composition y starts "
+      + "to boil) and dew curve (the temperature at which a vapor of composition y starts "
       + "to condense) at one atmosphere; the azeotrope is where the two curves touch, and "
       + "it is read on the engine's own scan.",
     formula: String.raw`\begin{aligned}
@@ -110,7 +110,7 @@ F\,z &= D\,x_D + B\,x_B\\
   {
     n: 2,
     title: "Reflux ratio and number of stages",
-    body: "An {@equilibrium-stage|equilibrium stage} is a tray from which vapour and liquid leave in equilibrium; "
+    body: "An {@equilibrium-stage|equilibrium stage} is a tray from which vapor and liquid leave in equilibrium; "
       + "the reflux ratio is the liquid returned to the top divided by the distillate drawn "
       + "off. With both key purities fixed, each integer stage count N has one reflux ratio "
       + "R at which the column meets them. Two quantities are unknown (R and the distillate "
@@ -127,7 +127,7 @@ F\,z &= D\,x_D + B\,x_B\\
       + "reflux the stage count falls to the minimum number of stages N_min, the column at "
       + "total reflux, which makes a vanishing product. The column of the record is the "
       + "engine's simultaneous solution of the stage equations, with the activity model in "
-      + "the liquid, an ideal-gas vapour and constant molar overflow; the textbook "
+      + "the liquid, an ideal-gas vapor and constant molar overflow; the textbook "
       + "McCabe-Thiele construction makes the same assumptions for a binary pair and steps "
       + "the stages on a diagram instead.",
     formula: String.raw`\begin{aligned}
@@ -174,7 +174,7 @@ R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrigh
       + "ideal benzene/toluene pair, whose volatility changes little down the column, the "
       + "shortcut reproduces the limits of the rigorous curve. On ethanol/water the "
       + "volatility at the feed is large while the volatility near the distillate falls "
-      + "towards one at the azeotrope, so the shortcut describes a far easier column than "
+      + "toward one at the azeotrope, so the shortcut describes a far easier column than "
       + "the rigorous one. The two ratios defined below, rigorous over shortcut, measure "
       + "the error: close to one for the ideal pair, far from one for the azeotropic pair, "
       + "and growing as the distillate specification approaches the azeotrope.",
@@ -233,7 +233,7 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
   {
     n: 4,
     title: "Column pressure and the condenser coolant",
-    body: "The pressure of a column is chosen at the condenser. The overhead vapour must "
+    body: "The pressure of a column is chosen at the condenser. The overhead vapor must "
       + "condense against the coolant, so the bubble temperature of the distillate at the "
       + "column pressure has to exceed the coolant's outlet temperature by the approach the "
       + "exchanger is given; the lowest pressure that satisfies this with the cheapest "
@@ -285,7 +285,7 @@ A_\mathrm{r} = \frac{Q_\mathrm{reb}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
     n: 5,
     title: "Trays or packing",
     body: "The contacting device is chosen before the diameter, because each has its own "
-      + "capacity relation. Trays hold the liquid on a plate and pass the vapour through it; "
+      + "capacity relation. Trays hold the liquid on a plate and pass the vapor through it; "
       + "a stage is then a tray corrected by an efficiency. Packing spreads the liquid over "
       + "a surface; a stage is then a height of packing, the height equivalent to a "
       + "theoretical plate ({@hetp|HETP}). Handbooks give trays to large diameters, high liquid "
@@ -304,8 +304,8 @@ A_\mathrm{r} = \frac{Q_\mathrm{reb}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
   {
     n: 6,
     title: "Column diameter from flooding",
-    body: "A tray floods when the vapour carries so much liquid upwards that the liquid can "
-      + "no longer descend; the flooding velocity bounds the vapour rate a given cross-section "
+    body: "A tray floods when the vapor carries so much liquid upwards that the liquid can "
+      + "no longer descend; the flooding velocity bounds the vapor rate a given cross-section "
       + "can pass. The engine uses the Souders and Brown form with Fair's capacity "
       + "parameter, which Fair published as a chart against the flow parameter and the tray "
       + "spacing; the engine evaluates the algebraic fit of that chart by Lygeros and "
@@ -314,7 +314,7 @@ A_\mathrm{r} = \frac{Q_\mathrm{reb}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
       + "each tray is given the net area that puts it at the declared fraction of its "
       + "flooding velocity, and the widest tray sets the tower, which is built straight. "
       + "The hydraulics are a rating of the converged profile: the stage equations are "
-      + "solved first and never see the tray. Since the vapour rate above the feed is "
+      + "solved first and never see the tray. Since the vapor rate above the feed is "
       + "(R + 1) D, the cross-section grows nearly in proportion to R + 1 along the design "
       + "curve at fixed products, and the diameter with its square root. Textbook practice "
       + "reads Fair's chart directly and adds corrections for hole area and foaming; the "
@@ -329,20 +329,20 @@ A_\mathrm{t} = \frac{A_\mathrm{n}}{1 - \varphi_\mathrm{d}}, \qquad
 D_\mathrm{c} = \sqrt{\frac{4\,A_\mathrm{t}}{\pi}}
 \end{aligned}`,
     where: [
-      { sym: "u_\\mathrm{f}", means: "Flooding velocity of the vapour on the net area.",
+      { sym: "u_\\mathrm{f}", means: "Flooding velocity of the vapor on the net area.",
         unit: "m/s" },
       { sym: "C_\\mathrm{SB}", means: "Souders-Brown capacity parameter (Fair), from the fit "
           + "of Lygeros and Magoulas.", unit: "m/s" },
       { sym: "\\sigma", means: "Surface tension of the tray liquid.", unit: "dyn/cm (mN/m)" },
       { sym: "\\rho_L", means: "Mass density of the tray liquid.", unit: "kg/m3" },
-      { sym: "\\rho_V", means: "Mass density of the tray vapour.", unit: "kg/m3" },
+      { sym: "\\rho_V", means: "Mass density of the tray vapor.", unit: "kg/m3" },
       { sym: "F_{LV}", means: "Flow parameter of the tray.", unit: "-" },
       { sym: "L_m", means: "Mass flow of liquid leaving the tray.", unit: "kg/s" },
-      { sym: "V_m", means: "Mass flow of vapour leaving the tray.", unit: "kg/s" },
-      { sym: "s_\\mathrm{mm}", means: "Tray spacing, in millimetres in this fit.", unit: "mm" },
+      { sym: "V_m", means: "Mass flow of vapor leaving the tray.", unit: "kg/s" },
+      { sym: "s_\\mathrm{mm}", means: "Tray spacing, in millimeters in this fit.", unit: "mm" },
       { sym: "A_\\mathrm{n}", means: "Net area: tower cross-section less one downcomer.",
         unit: "m2" },
-      { sym: "Q_V", means: "Volumetric flow of vapour through the tray.", unit: "m3/s" },
+      { sym: "Q_V", means: "Volumetric flow of vapor through the tray.", unit: "m3/s" },
       { sym: "f", means: "Design fraction of flooding, declared in the case.",
         unit: "-" },
       { sym: "A_\\mathrm{t}", means: "Tower cross-section.", unit: "m2" },
@@ -359,11 +359,11 @@ D_\mathrm{c} = \sqrt{\frac{4\,A_\mathrm{t}}{\pi}}
   {
     n: 7,
     title: "Tray efficiency and the number of trays",
-    body: "A real tray separates less than an equilibrium stage. The Murphree vapour "
-      + "efficiency is the change of vapour composition across a tray divided by the "
+    body: "A real tray separates less than an equilibrium stage. The Murphree vapor "
+      + "efficiency is the change of vapor composition across a tray divided by the "
       + "change an equilibrium stage would give. In the engine it enters the stage "
-      + "equations themselves: the vapour leaving each tray is the vapour from below moved "
-      + "by the fraction E_MV towards the equilibrium vapour, the reboiler stays an "
+      + "equations themselves: the vapor leaving each tray is the vapor from below moved "
+      + "by the fraction E_MV toward the equilibrium vapor, the reboiler stays an "
       + "equilibrium stage (DistillationColumn.cpp), and the stage count of the case is "
       + "then a count of real trays. The efficiency is either declared, with a default of "
       + "one, or computed tray by tray from geometry, traffic and transport properties by "
@@ -382,13 +382,13 @@ N_\mathrm{t} &= N - 1 \quad (E_\mathrm{MV} = 1,\ \text{the record}), \qquad
 N_\mathrm{t} \approx \frac{N - 1}{E_\mathrm{o}} \quad (\text{textbook})
 \end{aligned}`,
     where: [
-      { sym: "E_\\mathrm{MV}", means: "Murphree vapour efficiency of a tray.",
+      { sym: "E_\\mathrm{MV}", means: "Murphree vapor efficiency of a tray.",
         unit: "-" },
-      { sym: "y_n", means: "Vapour mole fraction leaving tray n (trays numbered from the top).",
+      { sym: "y_n", means: "Vapor mole fraction leaving tray n (trays numbered from the top).",
         unit: "-" },
-      { sym: "y_{n+1}", means: "Vapour mole fraction entering tray n from the tray below.",
+      { sym: "y_{n+1}", means: "Vapor mole fraction entering tray n from the tray below.",
         unit: "-" },
-      { sym: "y_n^{*}", means: "Vapour mole fraction in equilibrium with the liquid leaving "
+      { sym: "y_n^{*}", means: "Vapor mole fraction in equilibrium with the liquid leaving "
           + "tray n.", unit: "-" },
       { sym: "N_\\mathrm{t}", means: "Number of trays in the tower.", unit: "trays" },
       { sym: "E_\\mathrm{o}", means: "Overall column efficiency: equilibrium stages divided by "
@@ -491,8 +491,8 @@ C_\mathrm{inst} = \sum_{\text{five items}} C_\mathrm{TM}
     n: 10,
     title: "Annual cost and the optimum reflux",
     body: "Every point of the design curve meets the specification, so the choice between "
-      + "them is economic. Towards more stages the shell and the tray stack grow, while the "
-      + "reflux, the vapour rate, the two duties, the diameter and the two exchangers all "
+      + "them is economic. Toward more stages the shell and the tray stack grow, while the "
+      + "reflux, the vapor rate, the two duties, the diameter and the two exchangers all "
       + "shrink. The annual cost is a charge on the installed cost plus the bill for the "
       + "reboiler's heat and the condenser's cooling water. Its minimum is where one more "
       + "stage adds as much capital charge as it saves in utilities. The installed cost and "
@@ -512,9 +512,9 @@ C_\mathrm{inst} = \sum_{\text{five items}} C_\mathrm{TM}
       + "stage is cheap in this model: the trays are equilibrium trays (efficiency of one), "
       + "the tower is carbon steel at atmospheric pressure, the module cost stops at "
       + "contingency and fee, and the capital charge is a capital-recovery factor alone. "
-      + "Each of these moves the optimum towards more stages. A tray efficiency below one, "
+      + "Each of these moves the optimum toward more stages. A tray efficiency below one, "
       + "an alloy, a charge that includes maintenance and a short {@payback-time|payback}, or cheaper heat "
-      + "move it back towards the textbook range; the two controls show the last two. The "
+      + "move it back toward the textbook range; the two controls show the last two. The "
       + "textbook range also carries a margin for the uncertainty of the equilibrium data "
       + "and for control, which a cost minimum on exact stages leaves out.",
     formula: String.raw`\begin{aligned}
@@ -522,7 +522,7 @@ C_A(N) &= f_c\, C_\mathrm{inst}(N) \;+\; h\, p_E\, Q_\mathrm{reb}(N) \;+\; C_\ma
 \text{optimum:}\quad f_c\,\frac{\Delta C_\mathrm{inst}}{\Delta N} &= -\,\frac{h\,p_E\,\Delta Q_\mathrm{reb} + \Delta C_\mathrm{cool}}{\Delta N}
 \end{aligned}`,
     where: [
-      { sym: "C_A", means: "Annualised cost of the column at N stages.", unit: "EUR/yr" },
+      { sym: "C_A", means: "Annualized cost of the column at N stages.", unit: "EUR/yr" },
       { sym: "f_c", means: "Capital charge: the fraction of the installed cost charged "
           + "each year (here a capital-recovery factor for an interest rate and a life).",
         unit: "1/yr" },
@@ -534,7 +534,7 @@ C_A(N) &= f_c\, C_\mathrm{inst}(N) \;+\; h\, p_E\, Q_\mathrm{reb}(N) \;+\; C_\ma
         unit: "kW" },
       { sym: "C_\\mathrm{cool}", means: "Yearly cost of the condenser's cooling water at the "
           + "engine's utility record.", unit: "EUR/yr" },
-      { sym: "\\Delta N", means: "Difference between two neighbouring recorded stage counts.",
+      { sym: "\\Delta N", means: "Difference between two neighboring recorded stage counts.",
         unit: "stages" },
       { sym: "\\Delta C_\\mathrm{inst}", means: "Change of the installed cost over that interval.",
         unit: "EUR" },
@@ -568,9 +568,9 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
   },
   {
     id: "constant-overflow",
-    title: "Constant molar overflow and ideal vapour",
+    title: "Constant molar overflow and ideal vapor",
     body: "The simultaneous column the recorded points come from solves the material "
-      + "and equilibrium rows with constant molar overflow and an ideal-gas vapour, "
+      + "and equilibrium rows with constant molar overflow and an ideal-gas vapor, "
       + "and closes the first law on the reboiler (DistillationColumn.cpp). "
       + "Its duties are those of that approximation.",
   },
@@ -598,8 +598,8 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
       + "at the largest recorded stage count is an upper bound of it. The engine also "
       + "computes a minimum reflux by the boundary value method under constant molar "
       + "overflow, for binary and ternary homogeneous mixtures (MinimumReflux.H, the "
-      + "minimumReflux property operation); the record of this chapter was written before "
-      + "it and carries the bracket only.",
+      + "minimumReflux property operation); the results shown here carry the "
+      + "bracket only.",
   },
   {
     id: "trays-not-packing",
@@ -637,10 +637,10 @@ export const COLUMN_DESIGN_QUIZ: readonly QuizQuestion[] = [
       "Yes, with enough stages",
       "Yes, with a high enough reflux",
       "No: the azeotrope bounds the distillate at that pressure for any number of stages and any reflux",
-      "Only if the feed is a saturated vapour",
+      "Only if the feed is a saturated vapor",
     ],
     correct: 2,
-    feedback: "At the azeotrope the vapour has the liquid's composition, so a stage "
+    feedback: "At the azeotrope the vapor has the liquid's composition, so a stage "
       + "changes nothing; a single column at one pressure stops there.",
   },
   {
@@ -674,14 +674,14 @@ export const COLUMN_DESIGN_QUIZ: readonly QuizQuestion[] = [
     q: "Why does the annual cost have a minimum along the design curve?",
     options: [
       "Capital falls and energy rises as stages are added",
-      "Towards more stages the shell and trays rise while the utilities fall, a compromise whose sum can have an interior minimum, which the enumerated candidates must show",
+      "Toward more stages the shell and trays rise while the utilities fall, a compromise whose sum can have an interior minimum, which the enumerated candidates must show",
       "The engine adds a penalty at large N",
       "Cooling water becomes dearer at large N",
     ],
     correct: 1,
     feedback: "Stages cost shell and trays; reflux costs reboiler duty. The first "
       + "rises along the curve and the second falls: that is the compromise, but opposite trends alone do not guarantee an interior "
-      + "minimum (2N + 1/N rises throughout for N >= 1). The minimum is shown by the costs of the neighbours: C(N) - C(N-1) < 0 "
+      + "minimum (2N + 1/N rises throughout for N >= 1). The minimum is shown by the costs of the neighbors: C(N) - C(N-1) < 0 "
       + "and C(N+1) - C(N) > 0 at the candidate, and the lowest cost of the feasible grid is checked not to sit on its boundary.",
   },
   {

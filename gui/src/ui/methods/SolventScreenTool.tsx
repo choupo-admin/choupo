@@ -34,9 +34,10 @@ import { inkVar } from "../../theme/inks.js";
 import { OriginMark } from "./origin.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { SOLVENT_SCREEN_LIMITS, SOLVENT_SCREEN_OPENING, SOLVENT_SCREEN_QUIZ, SOLVENT_SCREEN_STEPS } from "./solventScreenLesson.js";
-import { pureRow, readScreenCsv, rowLabel, type ScreenRow, type ScreenTable } from "./solventScreenRead.js";
+import { pureRow, readScreenCsv, rowLabel, solventName, type ScreenRow, type ScreenTable } from "./solventScreenRead.js";
 import { readHansenRecord } from "./solventMixtureRead.js";
 import { distance, mixTriple, type Triple } from "./solventMixtureHand.js";
+import { BlendPlaneFigure, DistanceMapFigure } from "./SolventScreenFigures.js";
 
 /** The bundled case the chapter runs and the CSV its propsDict declares. */
 export const SCREEN_WITNESS = "props/solvents/solvent04_screen_polystyrene";
@@ -45,6 +46,9 @@ export const SCREEN_CSV = "solvent_screen.csv";
 export const MEASURED_SOLUTE = "polystyrene";
 /** The engine reads R0 in Pa^1/2; the page's control is in MPa^1/2. */
 const PA_PER_MPA = 1000;
+
+/** The engine's words of the one-liquid column, as the table prints them. */
+const ONE_LIQUID_WORDS: Readonly<Record<string, string>> = { notChecked: "not checked", twoPhase: "two phases" };
 
 const INK = "var(--mantine-color-dimmed)";
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
@@ -97,7 +101,7 @@ function BlendTableView({ rows }: { rows: ScreenRow[] }): JSX.Element {
           <Table.Tr key={`${r.kind}${r.rank}`}>
             <Table.Td>{r.rank}</Table.Td><Table.Td>{rowLabel(r)}</Table.Td>
             <Table.Td>{fmt(r.dD)}</Table.Td><Table.Td>{fmt(r.dP)}</Table.Td><Table.Td>{fmt(r.dH)}</Table.Td>
-            <Table.Td>{fmt(r.Ra, 3)}</Table.Td><Table.Td>{fmt(r.RED, 3)}</Table.Td><Table.Td>{r.oneLiquid}</Table.Td>
+            <Table.Td>{fmt(r.Ra, 3)}</Table.Td><Table.Td>{fmt(r.RED, 3)}</Table.Td><Table.Td>{ONE_LIQUID_WORDS[r.oneLiquid] ?? r.oneLiquid}</Table.Td>
           </Table.Tr>
         ))}
       </Table.Tbody>
@@ -157,7 +161,7 @@ export function SolventScreenTool(): JSX.Element {
         assumed={measured ? undefined : "the radius of a solute whose record carries none"}
         set={["solute", "radius"]} />
       <Group align="flex-end" wrap="wrap" mt={6}>
-        <Select label="Solute" data={options} value={solute} searchable
+        <Select label="Solute" data={options.map((o) => ({ value: o, label: solventName(o) }))} value={solute} searchable
           onChange={(v) => v && setSolute(v)} style={{ minWidth: 220 }} data-solute="" />
         {measured ? (
           <Text size="sm" c="dimmed" style={{ flex: 1, minWidth: 220 }}>
@@ -181,17 +185,17 @@ export function SolventScreenTool(): JSX.Element {
   const openingNumber = ready ? (
     <Box data-opening-number="">
       <OriginMark of={["engine", "page"]} arithmetic="a count of the rows of the CSV whose RED is below 1"
-        note={`the CSV of the solventScreen run for ${solute}`} />
+        note={`the CSV of the solventScreen run for ${solventName(solute)}`} />
       <Text size="sm">
-        For {solute}, {inside} of the {table.pure.length} solvents of the catalogue lie inside the sphere
-        (RED below 1); the nearest is {table.pure[0]!.solvents[0]} at RED {fmt(table.pure[0]!.RED, 3)}.
+        For {solventName(solute)}, {inside} of the {table.pure.length} solvents of the catalogue lie inside the sphere
+        (RED below 1); the nearest is {solventName(table.pure[0]!.solvents[0]!)} at RED {fmt(table.pure[0]!.RED, 3)}.
       </Text>
     </Box>
   ) : <Waiting what="Running the solventScreen operation with choupoProps in the browser." />;
 
-  // ---- Example 1: the ranked list --------------------------------------------------------------
+  // ---- Example 2: the ranked list --------------------------------------------------------------
   const exList = (
-    <Example n={1} title="Every solvent of the catalogue, ranked">
+    <Example n={2} title="Every solvent of the catalogue, ranked">
       <OriginMark of={["engine"]} note="the pure rows of the CSV: the parameters, the engine's distance and RED, in the engine's order" />
       {ready ? (
         <PanTable>
@@ -205,7 +209,7 @@ export function SolventScreenTool(): JSX.Element {
           <Table.Tbody>
             {table.pure.slice(0, shown).map((r) => (
               <Table.Tr key={r.solvents[0]}>
-                <Table.Td>{r.rank}</Table.Td><Table.Td>{r.solvents[0]}</Table.Td>
+                <Table.Td>{r.rank}</Table.Td><Table.Td>{solventName(r.solvents[0]!)}</Table.Td>
                 <Table.Td>{fmt(r.dD)}</Table.Td><Table.Td>{fmt(r.dP)}</Table.Td><Table.Td>{fmt(r.dH)}</Table.Td>
                 <Table.Td>{fmt(r.Ra, 3)}</Table.Td><Table.Td>{fmt(r.RED, 3)}</Table.Td>
                 <Table.Td><RedBar red={r.RED} max={maxRed} /></Table.Td>
@@ -218,16 +222,16 @@ export function SolventScreenTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 2: one distance by hand -----------------------------------------------------------
+  // ---- Example 1: one distance by hand -----------------------------------------------------------
   const best = table.pure[0];
   const exHand = (
-    <Example n={2} title="The best solvent's distance, recomputed from its triple">
+    <Example n={1} title="The best solvent's distance, recomputed from its triple">
       <OriginMark of={["engine", "page"]}
         arithmetic="Ra² = 4 (δd − δd0)² + (δp − δp0)² + (δh − δh0)², then the square root"
         note="the triples are the engine's rows (the solute's from its record or its row of the shipped run); the engine's Ra is printed beside the hand value" />
       {ready && best && soluteTriple ? (
         <Text size="sm" data-example-hand="">
-          {best.solvents[0]} at ({fmt(best.dD)}, {fmt(best.dP)}, {fmt(best.dH)}) against {solute} at
+          {solventName(best.solvents[0]!)} at ({fmt(best.dD)}, {fmt(best.dP)}, {fmt(best.dH)}) against {solventName(solute)} at
           ({fmt(soluteTriple.dD)}, {fmt(soluteTriple.dP)}, {fmt(soluteTriple.dH)}) gives Ra =
           {" "}{fmt(distance({ dD: best.dD, dP: best.dP, dH: best.dH }, soluteTriple), 3)} MPa½ by hand; the
           engine prints {fmt(best.Ra, 3)} MPa½, and RED = {fmt(best.Ra, 3)} / {fmt(R0, 3)} = {fmt(best.RED, 3)}.
@@ -273,12 +277,20 @@ export function SolventScreenTool(): JSX.Element {
     </Example>
   );
 
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const map = ready && soluteTriple && Number.isFinite(R0) ? [bench(
+    <DistanceMapFigure rows={table.pure} solute={soluteTriple} name={solventName(solute)} R0={R0}
+      mark={<OriginMark of={["engine", "page"]} set={["solute", "radius"]} arithmetic="abscissa = 2 (δd − δd0); ordinate = square root of (δp − δp0)² + (δh − δh0)²"
+        note="the triples and the distances are the rows of the CSV" />} />)] : [];
+  const plane = b2 && handBlend && soluteTriple && Number.isFinite(R0)
+    ? [bench(<BlendPlaneFigure pair={b2} parents={[handBlend.a, handBlend.c]} solute={soluteTriple} name={solventName(solute)} R0={R0} />)] : [];
+
   const blocks: LessonBlock[] = [
     { id: "question", title: SOLVENT_SCREEN_STEPS[0]!.title,
       pieces: [{ kind: "bench", node: controls } as Piece, { kind: "step", n: 1 }] },
-    { id: "distance", title: SOLVENT_SCREEN_STEPS[1]!.title, pieces: [{ kind: "step", n: 2 }, { kind: "bench", node: exHand }] },
+    { id: "distance", title: SOLVENT_SCREEN_STEPS[1]!.title, pieces: [{ kind: "step", n: 2 }, ...map, { kind: "bench", node: exHand }] },
     { id: "ranking", title: SOLVENT_SCREEN_STEPS[2]!.title, pieces: [{ kind: "step", n: 3 }, { kind: "bench", node: exList }] },
-    { id: "blends", title: SOLVENT_SCREEN_STEPS[3]!.title, pieces: [{ kind: "step", n: 4 }, { kind: "bench", node: exBlend }] },
+    { id: "blends", title: SOLVENT_SCREEN_STEPS[3]!.title, pieces: [{ kind: "step", n: 4 }, ...plane, { kind: "bench", node: exBlend }] },
     { id: "open", title: SOLVENT_SCREEN_STEPS[4]!.title, pieces: [{ kind: "step", n: 5 }] },
   ];
   const doc: LessonDoc = {

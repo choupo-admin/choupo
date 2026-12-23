@@ -426,7 +426,11 @@ function TwoFilmFigure({ logScale, setLogScale }: { logScale: number; setLogScal
 function SlopeTable({ logScale }: { logScale: number }): JSX.Element {
   const scale = Math.pow(10, logScale);
   const d = useMemo(() => curvedDemo(scale), [scale]);
-  const err = (n: number): string => `${n >= d.N ? "+" : ""}${sig(100 * (n / d.N - 1), 2)} %`;
+  //  A difference at the rounding of the arithmetic is the exact chord, and prints as zero.
+  const err = (n: number): string => {
+    const rel = n / d.N - 1;
+    return Math.abs(rel) < 1e-12 ? "0 %" : `${rel > 0 ? "+" : ""}${sig(100 * rel, 2)} %`;
+  };
   return (
     <Panel title="overall coefficients on a curved equilibrium line" origin={["page", "reference"]}
       originNote="Seader's equilibrium fit, coefficients and bulk compositions (Example 3.18, pp. 79-80); the interface and every estimate solved by this page">
@@ -523,7 +527,7 @@ function ReactionPanel(): JSX.Element {
           )}
           <Text size="xs" c="dimmed">
             With the ratio near 100 %, B is in excess at the interface and the pseudo-first-order formula is adequate;
-            well below it, E approaches E_i, the limit set by the diffusion of B towards A.
+            well below it, E approaches E_i, the limit set by the diffusion of B toward A.
           </Text>
         </>
       )}

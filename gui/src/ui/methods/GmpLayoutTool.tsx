@@ -42,7 +42,7 @@ import {
 } from "@mantine/core";
 
 import type { GmpBuilding } from "../../adapters/buildingPayload.js";
-import { floorPlans, type FloorPlan } from "../../case/gmpBuilding.js";
+import { floorPlans, ROLE_WORD, type FloorPlan } from "../../case/gmpBuilding.js";
 import { useCaseFilesRun, type MethodRunState } from "../../case/methodRun.js";
 import { layoutScene } from "../../case/plantLayout.js";
 import { FloorPlanSvg, GmpBuildingSection } from "../GmpBuildingSection.js";
@@ -331,7 +331,7 @@ function ExRooms({ c }: { c: Ctx }): JSX.Element {
           </Text>
           <Tab head={["room", "floor", "role", "grade", "r", "area [m2]"]}
             rows={b.rooms.map((r) => [r.name, r.floor,
-              r.role === "room" ? "room" : `${r.role} (${r.regime})`, r.grade, rankOf(r.grade), r.area])} />
+              r.role === "room" ? "room" : `${ROLE_WORD[r.role] ?? r.role} (${r.regime})`, r.grade, rankOf(r.grade), r.area])} />
         </>
       )}
     </Example>
@@ -421,7 +421,7 @@ function ExAirlocks({ c }: { c: Ctx }): JSX.Element {
         <>
           <Text size="sm">
             Bubble: <Tex mode="inline" src={String.raw`p_\mathrm{AL} - \max_j p_j`} />; sink:{" "}
-            <Tex mode="inline" src={String.raw`\min_j p_j - p_\mathrm{AL}`} />; cascade: the smaller distance to either neighbour,
+            <Tex mode="inline" src={String.raw`\min_j p_j - p_\mathrm{AL}`} />; cascade: the smaller distance to either neighbor,
             which must be positive.  The step is {fx(b.minimumStep)} Pa.
           </Text>
           <Tab head={["airlock", "regime", "p [Pa]", "min p_j [Pa]", "max p_j [Pa]", "margin [Pa]", "needs [Pa]", "holds", "engine finding"]}
@@ -473,14 +473,14 @@ function ExContained({ c }: { c: Ctx }): JSX.Element {
       }
   }
   return (
-    <Example n={11} title="Contained room against each neighbour it opens on" origin={["engine", "page", "assumption"]}
+    <Example n={11} title="Contained room against each neighbor it opens on" origin={["engine", "page", "assumption"]}
       originNote="the pressures are the engine's resolved values; the differences are the chapter's arithmetic" run={c.engine}>
       {!b ? <Pending run={c.base} /> : (
         <>
           <Text size="sm">
-            The rule <Tex mode="inline" src={String.raw`p_j - p_\mathrm{c} \ge \Delta p_\mathrm{min}`} /> is asked of every neighbour that is not a sink airlock.
+            The rule <Tex mode="inline" src={String.raw`p_j - p_\mathrm{c} \ge \Delta p_\mathrm{min}`} /> is asked of every neighbor that is not a sink airlock.
           </Text>
-          <Tab head={["contained room", "neighbour", "kind", "p room [Pa]", "p neighbour [Pa]", "p_j − p_c [Pa]", "rule"]} rows={rows} />
+          <Tab head={["contained room", "neighbour", "kind", "p room [Pa]", "p neighbor [Pa]", "p_j − p_c [Pa]", "rule"]} rows={rows} />
         </>
       )}
     </Example>
@@ -596,7 +596,7 @@ export function GmpLayoutTool(): JSX.Element {
     //  The figure stands before the section's text: its top is on the first screen.
     { id: "grades", title: title(1),
       pieces: [bench(<TeachingBuilding base={base} />), { kind: "step", n: 1 },
-        bench(<ExRooms c={c} />), ex(2, "grades", "One room raised a grade, and the neighbours it then asks for")] },
+        bench(<ExRooms c={c} />), ex(2, "grades", "One room raised a grade, and the neighbors it then asks for")] },
     { id: "declaration", title: title(2), pieces: [{ kind: "step", n: 2 }] },
     { id: "pressure", title: title(3),
       pieces: [{ kind: "step", n: 3 }, bench(<ExChain c={c} />), bench(<ExCrack c={c} />),

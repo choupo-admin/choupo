@@ -67,6 +67,7 @@ import {
 import { OriginMark, type OriginKind } from "./origin.js";
 import { ISO_LIMITS, ISO_OPENING, ISO_QUIZ, ISO_STEPS } from "./adsorptionIsothermsLesson.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- colours and formatting ---------------------------------------------------------
 
@@ -97,18 +98,7 @@ interface Series {
   dash?: string;
 }
 
-const PW = 560, PH = 350, ML = 70, MR = 14, MT = 14, MB = 54;
-
-function niceTicks(lo: number, hi: number, n = 5): number[] {
-  const span = hi - lo;
-  if (!(span > 0)) return [lo];
-  const raw = span / n;
-  const p = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 5, 10].map((m) => m * p).find((s) => span / s <= n + 0.5) ?? 10 * p;
-  const out: number[] = [];
-  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9 * span; t += step) out.push(Number(t.toPrecision(12)));
-  return out;
-}
+const PW = 560, PH = 350, ML = 70, MR = 26, MT = 14, MB = 54;
 
 /** Ticks of a log axis between 10^lo and 10^hi: the decades, and 2 and 5
  *  within each decade when the axis spans less than three. */
@@ -291,12 +281,12 @@ function ParamCell({ f, cU, qU, withSe }: { f: Fit; cU: string; qU: string; with
 function ShapesFigure(): JSX.Element {
   const c = curveGrid(0, 10, false, 80);
   return (
-    <XYPlot ariaLabel="favourable, linear and unfavourable isotherm shapes"
+    <XYPlot ariaLabel="favorable, linear and unfavorable isotherm shapes"
       xLabel="c (any units)" yLabel="q (any units)"
       series={[
-        { name: "favourable: q = 10 c/(1 + c)", color: MODEL_COLOR.langmuir, line: c.map((x) => [x, (10 * x) / (1 + x)]) },
+        { name: "favorable: q = 10 c/(1 + c)", color: MODEL_COLOR.langmuir, line: c.map((x) => [x, (10 * x) / (1 + x)]) },
         { name: "linear: q = 0.8 c", color: MODEL_COLOR.linear, line: c.map((x) => [x, 0.8 * x]) },
-        { name: "unfavourable: q = 0.08 c²", color: MODEL_COLOR.freundlich, line: c.map((x) => [x, 0.08 * x * x]) },
+        { name: "unfavorable: q = 0.08 c²", color: MODEL_COLOR.freundlich, line: c.map((x) => [x, 0.08 * x * x]) },
       ]} />
   );
 }
@@ -641,7 +631,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
       </Text>
       <Text size="xs" c="dimmed">
         The two lines of each plot are two results from the same points: the straight-line fit
-        minimises the scatter of 1/q (or log q), the direct fit the scatter of q.  On the
+        minimizes the scatter of 1/q (or log q), the direct fit the scatter of q.  On the
         double-reciprocal plot the points of lowest concentration lie far to the right and
         control the line.  R² is that of the transformed points about their line.
       </Text>
@@ -722,7 +712,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
           line: pts.map((p, i): XY => [p.c, f.relResid[i]!]), dash: "2 3",
         }))} />
       <Text size="xs" c="dimmed">
-        Relative residuals, whichever residuals the fit minimised.  A relation with the right
+        Relative residuals, whichever residuals the fit minimized.  A relation with the right
         shape scatters about zero; a run of one sign followed by a run of the other is a wrong
         shape, however small the RMS.
       </Text>
@@ -820,7 +810,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
             To bring c from {fmt(c0v)} to <b>{fmt(batch.c)} {cU}</b>, the {MODEL_LABEL[bModel]} fit gives
             q* = {fmt(batch.q)} {qU} at the final concentration, and the balance gives{" "}
             <b>M = {fmt(batch.M_g)} g</b> of adsorbent for {fmt(Number(V))} L
-            ({fmt(batch.M_g / Number(V))} g per litre).  The operating line has slope −V/M = {fmt(-batch.slope)} {qU} per {cU}.
+            ({fmt(batch.M_g / Number(V))} g per liter).  The operating line has slope −V/M = {fmt(-batch.slope)} {qU} per {cU}.
           </Text>
           {(batch.c < cmin || batch.c > cmax) && (
             <Alert color="yellow" variant="light" title="Final concentration outside the measured range">
@@ -865,7 +855,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
       <Text size="sm">
         For the generated resin set (Langmuir, q_max = {o.spec.params[0]} {o.spec.qU}, K_L = {o.spec.params[1]} {o.spec.cU},{" "}
         {fmt(o.spec.sigma * 100, 2)} % noise) the direct fit gives
-        q_max = {pm(o.fit, 0)} {o.spec.qU} and K_L = {pm(o.fit, 1)} {o.spec.cU}.  One litre at {fmt(o.c0)} {o.spec.cU}{" "}
+        q_max = {pm(o.fit, 0)} {o.spec.qU} and K_L = {pm(o.fit, 1)} {o.spec.cU}.  One liter at {fmt(o.c0)} {o.spec.cU}{" "}
         brought to {fmt(o.c)} {o.spec.cU} ({fmt(100 * o.removal, 3)} % removal) in one stage has
         q* = {fmt(o.q)} {o.spec.qU} at the final concentration and takes M = {fmt(o.M, 3)} g of fresh adsorbent.
       </Text>
@@ -883,7 +873,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
     { id: "loading", title: ISO_STEPS[0]!.title,
       pieces: [...bench(figurePanel), ...bench(dataPanel), { kind: "step", n: 1 }, ...bench(exampleRange)] },
     section("isotherm", 2, ...bench(
-      <Panel title="favourable, linear and unfavourable shapes" origin="assumption"
+      <Panel title="favorable, linear and unfavorable shapes" origin="assumption"
         originNote="illustrative curves; their equations are printed in the legend">
         <ShapesFigure />
       </Panel>)),

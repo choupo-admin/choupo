@@ -192,7 +192,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
       + "from a ternary diagram, with the straight lines of this chapter holding for the dilute solute and "
       + "immiscible solvents only.  The contact is made on plates, where each plate is one stage and the "
       + "design counts stages, or in packing, where the contact is continuous and the design gives a height; "
-      + "extraction also runs in mixer-settlers, a stage being a mixer followed by a decanter.  The figure sets "
+      + "extraction also runs in mixer-settlers, a stage being a mixer followed by a decanter.  The table sets "
       + "the variants against what each changes and the chapter of the family that applies it.",
     note: "Concentrated solutions, a carrier that dissolves in the solvent, and operation with a large "
       + "temperature change require the stage-by-stage balances of the engine's absorber, which the next "
@@ -207,7 +207,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
-    title: "Example: scrubbing ammonia out of air",
+    title: "Example: scrubbing ammonia out of nitrogen",
     body: "The system of the chapter is an engine case: a gas of ammonia and nitrogen enters the bottom of a "
       + "counter-current column and water enters the top.  The engine solves six ideal stages with the energy "
       + "balance coupled.  The first table is that run: the streams, the two solute-free flows and the ratios "
@@ -252,10 +252,10 @@ export const CONTACT_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "variant-table",
-    title: "The figure of variants",
+    title: "The table of variants",
     body: "The division of the variants follows the usual division of the texts in the list below, which "
       + "were verified as editions and sections only; the placing of the engine's units and cases in the "
-      + "figure is the page's.",
+      + "table is the page's.",
   },
 ];
 

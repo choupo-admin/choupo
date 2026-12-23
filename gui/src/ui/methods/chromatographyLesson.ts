@@ -66,7 +66,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "entries.  Each solute has a linear (Henry) isotherm on a sorbent defined in the "
       + "case, \\(q^* = H\\,p\\), with \\(p\\) the {@partial-pressure|partial pressure} in bar.  Per solute the "
       + "engine integrates a balance over the bed, written on the superficial basis, and an "
-      + "uptake equation; the bed is discretised in finite volumes (200 cells here) and the "
+      + "uptake equation; the bed is discretized in finite volumes (200 cells here) and the "
       + "inlet face carries the {@flux|flux} \\(u\\,c_\\mathrm{in}\\) exactly, the outlet face no "
       + "dispersive flux (closed, Danckwerts, boundaries).",
     formula: String.raw`\varepsilon\,\frac{\partial c}{\partial t} + \rho_b\,\frac{\partial q}{\partial t} = -u\,\frac{\partial c}{\partial z} + D_\mathrm{ax}\,\frac{\partial^2 c}{\partial z^2}, \qquad \frac{\partial q}{\partial t} = k_\mathrm{LDF}\,(q^* - q), \qquad q^* = H\,p = K_c\,c, \quad K_c = \frac{H\,R\,T}{10^5}`,
@@ -117,7 +117,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "fraction \\(1/(1+k')\\) of the time, so the band of a solute moves at "
       + "\\(v/(1+k')\\) and crosses the column in the retention time \\(t_R\\).  The "
       + "relation is a mass balance: it holds for any uptake rate and any dispersion, and "
-      + "locates the centre (the first moment) of the peak, not its maximum.  Before a run "
+      + "locates the center (the first moment) of the peak, not its maximum.  Before a run "
       + "the engine prints for each solute a retention factor on the bed-volume basis, "
       + "\\(R_f = \\varepsilon + \\rho_b\\,q^*(c_\\mathrm{in})/c_\\mathrm{in}\\), and the "
       + "{@stoichiometric-time|stoichiometric time} \\(t_\\mathrm{st} = (L/u)\\,R_f\\), published as the KPI "
@@ -149,7 +149,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Moments of the peak",
-    body: "The outlet history \\(c(t)\\) of a solute is characterised by its moments.  The "
+    body: "The outlet history \\(c(t)\\) of a solute is characterized by its moments.  The "
       + "zeroth moment is the area of the peak, the amount injected over the volumetric "
       + "flow.  The first moment \\(\\mu_1\\) is the mean time of elution.  The second "
       + "central moment \\(\\sigma_t^2\\) is the variance; \\(\\sigma_t\\) is the measure of "
@@ -163,7 +163,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Definitions, applied to the sampled outlet history:",
         eq: String.raw`m_0 = \int_0^\infty c\,\mathrm{d}t, \qquad \mu_1 = \frac{1}{m_0}\int_0^\infty t\,c\,\mathrm{d}t, \qquad \sigma_t^2 = \frac{1}{m_0}\int_0^\infty (t-\mu_1)^2\,c\,\mathrm{d}t` },
-      { step: "First moment of a rectangular injection of length t_inj.  The centre of "
+      { step: "First moment of a rectangular injection of length t_inj.  The center of "
           + "the injection enters the bed at t_inj/2:",
         eq: String.raw`\mu_1 = t_R + \frac{t_\mathrm{inj}}{2}` },
     ],
@@ -284,8 +284,8 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Resolution",
     body: "The resolution \\(R_s\\) of two adjacent peaks is the distance between their "
-      + "centres over the mean of their base widths, each taken as \\(4\\sigma_t\\).  At "
-      + "\\(R_s = 1\\) the centres of two equal Gaussian peaks are four standard deviations "
+      + "centers over the mean of their base widths, each taken as \\(4\\sigma_t\\).  At "
+      + "\\(R_s = 1\\) the centers of two equal Gaussian peaks are four standard deviations "
       + "apart and about 2.3 % of each lies beyond the midpoint; at \\(R_s = 1.5\\), the usual "
       + "criterion of baseline resolution, they are six standard deviations apart and "
       + "about 0.13 % of each lies beyond the midpoint.  The selectivity \\(\\alpha\\) is the "
@@ -341,7 +341,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "n_2", means: "amount of solute 2 injected", unit: "mol" },
     ],
     note: "The page injects equal amounts of the two solutes.  The cut is placed "
-      + "initially where the two centres are the same number of standard deviations away, "
+      + "initially where the two centers are the same number of standard deviations away, "
       + "\\(t_c = (\\mu_{1,1}\\sigma_2 + \\mu_{1,2}\\sigma_1)/(\\sigma_1+\\sigma_2)\\).",
   },
   {
@@ -487,7 +487,7 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
     id: "numerical-dispersion",
     title: "Numerical schemes behind the peaks",
     body: "The case this page hands the engine declares a first-order "
-      + "upwind scheme (`convectionScheme upwind;` -- the engine's default "
+      + "upwind scheme (`convectionScheme upwind;`; the engine's default "
       + "is a second-order van Leer scheme, which adds no such term), and "
       + "that scheme spreads a band by itself: each cell behaves like one "
       + "more well-mixed plate, adding a plate height of one cell, Δz.  The "
@@ -541,7 +541,7 @@ export const CHROM_QUIZ: readonly QuizQuestion[] = [
       "It advances only while it is in the mobile phase, a fraction 1/(1 + k') of the time",
       "The stationary phase lowers the velocity of the mobile phase",
       "It is consumed and formed again along the column",
-      "Axial diffusion carries it towards the inlet",
+      "Axial diffusion carries it toward the inlet",
     ],
     correct: 0,
     feedback: "The band moves at v/(1 + k'), so t_R = t_0 (1 + k'): a mass balance, "

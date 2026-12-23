@@ -122,7 +122,7 @@ export const PATENT_SOURCES: readonly PatentSource[] = [
     url: "https://competition-policy.ec.europa.eu/sectors/pharmaceuticals-health-services/pharmaceutical-sector-inquiry_en" },
   { short: "Dossier",
     cite: "Apalutamide design-basis dossier, sections 3.3, "
-      + "3.4, 3.6 and 4.4 (this repository)",
+      + "3.4, 3.6 and 4.4 (documentation of Choupo)",
     read: "the European demand arithmetic (2121 MUSD x 0.533 x 0.92 / 75 "
       + "EUR per patient-day), the 19.13 EUR ex-factory reference price "
       + "per tablet, the exclusivity facts (US 12,303,493 B2, anticipated "

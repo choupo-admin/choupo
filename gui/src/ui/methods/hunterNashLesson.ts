@@ -119,14 +119,14 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       { sym: "K_{D,i}", means: "distribution ratio of component i between the two liquids of one "
         + "tie line, extract over raffinate, in mole fractions", unit: "-" },
     ],
-    note: "The engine solves the two-liquid equilibrium by minimising the Gibbs energy of mixing "
-      + "of the two liquids, per mole of mixture and divided by RT, "
-      + "(1 − β) Σ x_i^α (ln x_i^α + ln γ_i^α) + β Σ x_i^β (ln x_i^β + ln γ_i^β), by a simplex "
-      + "search from several starting points, and then finishes with a {@newton-method|Newton iteration} on the "
+    note: "The engine tests the mixture for stability, takes the second liquid that the test finds as the start, "
+      + "improves the two compositions by {@fixed-point-iteration|successive substitution} and "
+      + "finishes with a {@newton-method|Newton iteration} on the "
       + "equal-activity equations above, accepted only when it converges, the two liquids stay "
       + "distinct and the {@gibbs-energy|Gibbs energy} is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
-      + "A direct minimisation is used because {@fixed-point-iteration|successive substitution} on the equal-activity "
-      + "equations can converge to the trivial root in which both liquids equal the feed.  The "
+      + "The start matters because an iteration from the feed itself can converge to the trivial root in which "
+      + "both liquids equal the feed.  Only when this route fails does the engine find the two liquids by minimizing the Gibbs energy of mixing "
+      + "with a simplex search from several starting points.  The "
       + "map of the diagram is the ternary scan (PropertyScanTernary.cpp): this flash at every "
       + "interior node of a triangular grid, each node classified as one liquid or two, and the "
       + "tie line of every k-th two-liquid node written out.  The handbook procedure starts from "
@@ -148,7 +148,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "by settling.",
     note: "The engine locates no plait point: the scan classifies grid nodes and the flash solves "
       + "tie lines, and neither solves the {@critical-point|critical-point} conditions.  Close to it the Newton "
-      + "iteration of the flash returns the trivial root, which the engine recognises by a "
+      + "iteration of the flash returns the trivial root, which the engine recognizes by a "
       + "composition difference below 1e-6 between the two liquids and discards "
       + "(LiquidLiquidSplit.H).  The page reports the shortest tie line the scan published, which "
       + "bounds the plait point on one side only.",
@@ -174,10 +174,10 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       { sym: "\\eta_i", means: "recovery of component i to the extract, as the engine reports it "
         + "(recovery_<component>)", unit: "mol/mol" },
     ],
-    note: "With `stages 1` the engine's extractor is one two-liquid flash of the combined inlet "
+    note: "With one stage the engine's extractor is one two-liquid flash of the combined inlet "
       + "at the temperature and pressure of the unit (Extractor.cpp).  The flash returns an "
       + "unordered pair of liquids; the engine names as extract the one with the larger mole "
-      + "fraction of the declared solvent species (`operation.solvent`, or by default the "
+      + "fraction of the declared solvent species (the case's entry operation.solvent, or by default the "
       + "dominant component of the solvent stream).  The engine's recovery divides by all of "
       + "component i fed, in the feed and in the solvent; the usual textbook recovery divides by "
       + "the solute of the feed alone, and the two are equal when the solvent enters free of "
@@ -301,7 +301,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
     title: "Assumptions of the engine's extractor",
     body: "The extractor of the engine is a cascade of equilibrium stages: no stage efficiency "
       + "enters and no rate of mass transfer.  It is isothermal at one declared temperature "
-      + "(`operation.temperature`, by default the feed temperature) and at the feed pressure; no "
+      + "(the case's entry operation.temperature, by default the feed temperature) and at the feed pressure; no "
       + "energy balance is solved and the heat of mixing is neglected.  The two liquids are the "
       + "two liquid phases declared in the thermodynamic package of the case, here both on "
       + "UNIFAC.  Flows and compositions are molar.  A stage whose mixture is stable as one liquid "
@@ -387,7 +387,7 @@ export const HUNTER_NASH_QUIZ: readonly QuizQuestion[] = [
     q: "Where does the mixture of two streams lie on the triangular diagram?",
     options: [
       "On the straight line joining them, nearer the larger stream",
-      "At the centre of the triangle",
+      "At the center of the triangle",
       "On the plait point",
       "On the nearest side",
     ],

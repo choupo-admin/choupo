@@ -10,6 +10,7 @@
   extract01_ethanol_water_benzene -- meta-control
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "Counter-current LL extraction: recover ethanol from water with benzene";
 

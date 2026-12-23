@@ -30,6 +30,7 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import { NOT_VILLAIN_LIMITS, NOT_VILLAIN_OPENING, NOT_VILLAIN_QUIZ, NOT_VILLAIN_STEPS } from "./notVillainLesson.js";
+import { ExergyBarsFigure, HeatPumpLoopFigure } from "./notVillainFigures.js";
 import { DEFECTS, KISS_REF, NV, stepRows, type Row } from "./notVillainFacts.js";
 
 export const NOT_VILLAIN_THEORY_LABEL = "sec:not-the-villain";
@@ -48,8 +49,8 @@ function NumberCard({ n }: { n: number }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={`step${n}`}>
       <Title order={5}>{TITLES[n]}</Title>
-      <OriginMark of="engine" run={{ mode: "recorded", case: NV.heatPump, commit: "goldens of column14 and column44" }}
-        note="the rows marked engine are golden rows; engine-readme rows are the engine's exergy report as the case's README transcribes it" />
+      <OriginMark of="engine" run={{ mode: "recorded", case: NV.heatPump, commit: "stored results of column14 and column44" }}
+        note="the rows marked engine are stored results; the rows marked engine report are the engine's exergy report as the case's README transcribes it" />
       <OriginMark of="page" arithmetic="a unit conversion, a sum or difference of engine numbers, a ratio, the primary-energy and exergy arithmetic with the cited factors"
         note="the rows marked page are the page's arithmetic; cited rows are figures the case cites from the review" />
       <OriginMark of="assumption" note="the boiler efficiency, the electricity efficiency, the steam temperature and the reference temperature T0, declared by the case" />
@@ -60,7 +61,7 @@ function NumberCard({ n }: { n: number }): JSX.Element {
             {rows.map((r, i) => (
               <Table.Tr key={i} data-number-of={r.by}>
                 <Table.Td>{r.what}</Table.Td><Table.Td style={{ textAlign: "right" }}>{sig(r.value)}</Table.Td>
-                <Table.Td>{r.unit}</Table.Td><Table.Td>{r.by}</Table.Td><Table.Td>{r.of}</Table.Td>
+                <Table.Td>{r.unit}</Table.Td><Table.Td>{r.by === "engine-readme" ? "engine report" : r.by}</Table.Td><Table.Td>{r.of}</Table.Td>
               </Table.Tr>
             ))}
           </Table.Tbody>
@@ -88,12 +89,19 @@ function Defects(): JSX.Element {
   );
 }
 
+const FIGURE_OF: Record<number, React.ReactNode> = {
+  3: <HeatPumpLoopFigure mark={<><OriginMark of="engine" run={{ mode: "recorded", case: NV.heatPump, commit: "stored results of column14 and column44" }} note="the duties, the work and the temperatures" />
+    <OriginMark of="page" arithmetic="steam = reboiler duty less coil duty" /></>} />,
+  6: <ExergyBarsFigure mark={<><OriginMark of="engine" run={{ mode: "recorded", case: NV.heatPump, commit: "stored results of column14 and column44" }} note="the duties, the work, and the engine's exergy report as the case's README transcribes it" />
+    <OriginMark of="page" arithmetic="exergy of the steam = Q (1 − T0/T_steam); part that reaches the reboiler = that less the loss of the drop" /></>} />,
+};
+
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
 export function notVillainBlocks(): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   return NOT_VILLAIN_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
-    pieces: [{ kind: "step", n: s.n } as Piece, ...(s.n <= 7 ? [bench(<NumberCard n={s.n} />)] : s.n === 8 ? [bench(<Defects />)] : [])],
+    pieces: [{ kind: "step", n: s.n } as Piece, ...(FIGURE_OF[s.n] ? [bench(FIGURE_OF[s.n])] : []), ...(s.n <= 7 ? [bench(<NumberCard n={s.n} />)] : s.n === 8 ? [bench(<Defects />)] : [])],
   }));
 }
 

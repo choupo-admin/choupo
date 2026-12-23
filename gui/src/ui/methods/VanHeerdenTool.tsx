@@ -85,6 +85,7 @@ import {
 } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import recorded from "./vanHeerdenRecorded.json";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Detection: which engine surface feeds the tool -------------------------
 // The COLUMN PAIR is the contract, never a unit or a case name (the Merkel
@@ -509,6 +510,11 @@ const LEGEND_TEXT = {
   phi: "phi = R − G (engine residual)",
 } as const;
 
+/** A band of the page's own background behind a text the curves may cross. */
+const HALO = {
+  paintOrder: "stroke", stroke: "var(--mantine-color-body)", strokeWidth: 4,
+} as const;
+
 /** The legend's three baselines, top-right of the frame. */
 const LEGEND_ROWS = [FY0 + 16, FY0 + 31, FY0 + 46] as const;
 
@@ -537,7 +543,7 @@ function VanHeerdenSvg(
     FY1 - ((FY1 - FY0) * (y - yDom.lo)) / (yDom.hi - yDom.lo || 1);
 
   const ticks = (d: Domain) =>
-    [0, 0.25, 0.5, 0.75, 1].map((f) => d.lo + f * (d.hi - d.lo));
+    niceTicks(d.lo, d.hi);
   const xTicks = ticks(xDom);
   const yTicks = ticks(yDom);
 
@@ -550,6 +556,19 @@ function VanHeerdenSvg(
     }
     return pts.join(" ");
   };
+
+  /* The T_guess label is written on the side of its tick away from the nearest
+   * steady state, whose vertical line would cross it. */
+  const guessLabel = (() => {
+    if (T_guess === null) return null;
+    const near = [...states].sort((a, b) =>
+      Math.abs(a.T - T_guess) - Math.abs(b.T - T_guess))[0];
+    const x = toX(T_guess);
+    const width = estimateTextWidth(`T_guess ${fmtTick(T_guess)} K`, 10);
+    return near && near.T > T_guess && x - 4 - width > FX0
+      ? { x: x - 4, anchor: "end" as const }
+      : { x: x + 4, anchor: "start" as const };
+  })();
 
   const zeroInView = yDom.lo <= 0 && 0 <= yDom.hi;
 
@@ -606,7 +625,7 @@ function VanHeerdenSvg(
             <polyline points={line(phi)} fill="none" stroke={PHI_COLOR}
               strokeWidth={1.4} strokeDasharray="5 3" />
             <text x={FX1 - 6} y={LEGEND_ROWS[2]} textAnchor="end" fontSize={10}
-              fill={PHI_COLOR}>{LEGEND_TEXT.phi}</text>
+              style={HALO} fill={PHI_COLOR}>{LEGEND_TEXT.phi}</text>
           </>
         )}
 
@@ -616,17 +635,17 @@ function VanHeerdenSvg(
         <polyline points={line(G)} fill="none" stroke={G_COLOR}
           strokeWidth={2} />
         <text x={FX1 - 6} y={LEGEND_ROWS[0]} textAnchor="end" fontSize={10}
-          fill={G_COLOR}>{LEGEND_TEXT.G}</text>
+          style={HALO} fill={G_COLOR}>{LEGEND_TEXT.G}</text>
         <text x={FX1 - 6} y={LEGEND_ROWS[1]} textAnchor="end" fontSize={10}
-          fill={R_COLOR}>{LEGEND_TEXT.R}</text>
+          style={HALO} fill={R_COLOR}>{LEGEND_TEXT.R}</text>
 
         {/* T_guess: the engine's own KPI, and the whole reason ONE of the
             crossings below is the reported one */}
-        {T_guess !== null && T_guess >= xDom.lo && T_guess <= xDom.hi && (
+        {T_guess !== null && guessLabel && T_guess >= xDom.lo && T_guess <= xDom.hi && (
           <g>
             <line x1={toX(T_guess)} y1={FY1 - 26} x2={toX(T_guess)} y2={FY1}
               stroke={GUESS_COLOR} strokeWidth={1.2} strokeDasharray="2 2" />
-            <text x={toX(T_guess)} y={FY1 - 30} textAnchor="middle"
+            <text x={guessLabel.x} y={FY1 - 14} textAnchor={guessLabel.anchor}
               fontSize={10} fill={INK}>
               T_guess {fmtTick(T_guess)} K
             </text>

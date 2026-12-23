@@ -246,7 +246,7 @@ describe("the limits", () => {
 
   it("a target is a target: it claims no network and nothing is designed", () => {
     const l = prose(limit("targets-not-a-network").body);
-    expect(l).toContain("not a claim that the flowsheet analysed reaches them");
+    expect(l).toContain("not a claim that the flowsheet analyzed reaches them");
     expect(l).toContain("writes no match into the flowsheet");
     expect(l).toContain("changes no topology");
   });
@@ -273,7 +273,7 @@ describe("the limits", () => {
   it("the capital term of the approach is stated and not computed", () => {
     const l = prose(limit("no-area-or-cost").body);
     expect(l).toContain("computed nowhere in it");
-    expect(l).toContain("has not been authorised or built");
+    expect(l).toContain("a cost target are not evaluated");
     expect(prose(titled("Total annual cost and the choice of the approach").body))
       .toContain("reports the energy targets only");
   });

@@ -62,7 +62,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "leaves, plus what the volume generates, is what accumulates; letting the volume shrink to a point turns the "
       + "statement into one equation for each quantity.  In a solid pellet the fluid does not move and the convective term "
       + "is absent; in {@steady-state|steady state} the accumulation is absent as well, and what remains is the divergence of the molecular "
-      + "flux against the source.  That remainder is the balance that step 4 solves.",
+      + "flux against the source.  That remainder is the balance solved on the pellet in the section on the sphere with reaction.",
     formula: String.raw`\frac{\partial c}{\partial t} + \nabla\!\cdot(c\,\vec{v}) + \nabla\!\cdot\vec{J} = S`,
     where: [
       { sym: "c", means: "Amount of the conserved quantity per unit volume.", unit: "mol/m3 (or J/m3, kg m/s per m3)" },
@@ -92,7 +92,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "pair as the coefficient.  The minus sign makes each flux run down the gradient, from the high value to the low one.  "
       + "The three have one shape, a flux equal to a coefficient times a gradient, and the coefficient divided by the "
       + "right capacity (the density for momentum, the density times the heat capacity for energy, one for a species) is a "
-      + "diffusivity in square metres per second in each case, which is what the chapter on dimensionless groups "
+      + "diffusivity in square meters per second in each case, which is what the chapter on dimensionless groups "
       + "compares.  Each law is a linear approximation, valid for gradients small on the scale of the molecular free path, "
       + "and for that reason it holds to a good accuracy for gases and for liquids of small molecules; polymer solutions, slurries and pastes are non-Newtonian, and a concentrated non-ideal mixture needs a composition-dependent diffusion coefficient.",
     formula: String.raw`\tau_{yx} = -\mu\,\frac{\mathrm{d}v_x}{\mathrm{d}y} \qquad q_x = -k\,\frac{\mathrm{d}T}{\mathrm{d}x} \qquad J_{A,x} = -D_{AB}\,\frac{\mathrm{d}c_A}{\mathrm{d}x}`,
@@ -120,35 +120,35 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "pairs in which a species diffuses.  The viscosity and the conductivity of a gas are small and move little with "
       + "pressure; those of a liquid are larger, in the case of the conductivity by a factor of twenty, and the diffusion "
       + "coefficient of a liquid pair is four {@order-of-magnitude|orders of magnitude} below that of a gas pair.  The {@kinematic-viscosity|kinematic viscosity} of "
-      + "water, the viscosity divided by the density, is in square metres per second and sits beside the diffusion "
+      + "water, the viscosity divided by the density, is in square meters per second and sits beside the diffusion "
       + "coefficients, because it is the diffusivity of momentum.  What this chapter claims about the three numbers is "
       + "only their units and their ranking; the groups that compare them are in the chapter on dimensionless groups.",
-    note: "The values are golden rows of the case headNumbers01, read through the same table as the chapter on orders of "
+    note: "The values are stored results of the case headNumbers01, read through the same table as the chapter on orders of "
       + "magnitude, so one number has one value in both chapters.",
   },
   {
     n: 4,
     title: "A species balance in a sphere with reaction",
-    body: "A porous catalyst sphere is the smallest case in which the balance of step 1 is solved in full.  The reactant "
+    body: "A porous catalyst sphere is the smallest case in which the balance on a differential volume is solved in full.  The reactant "
       + "diffuses inward through the pores and is consumed by a first-order reaction, the pellet does not move, and the "
       + "state is steady, so the divergence of the flux equals the consumption.  With Fick's law written for the "
       + "effective diffusion coefficient of the pores, and the sphere's symmetry, the balance is an ordinary differential "
       + "equation in the radius.  The engine solves it by finite differences on 401 nodes and prints the closed form "
       + "beside it.  The page forms the effective coefficient from the molecular one, the porosity and the tortuosity, the "
-      + "modulus from the radius, the rate constant and that coefficient, and the concentration at the centre from the "
+      + "modulus from the radius, the rate constant and that coefficient, and the concentration at the center from the "
       + "modulus, and shows that each returns the engine's number.  Integrated over the volume, the balance says that "
       + "what the reaction consumes in the whole pellet is what enters through its surface; the engine reports the "
       + "effectiveness factor twice, from the volume integral of the field and from the flux at the surface, and the "
       + "two agree to the truncation error of the grid.",
-    formula: String.raw`\frac{1}{r^{2}}\frac{\mathrm{d}}{\mathrm{d}r}\!\left(r^{2}\,D_{\mathrm{eff}}\,\frac{\mathrm{d}c}{\mathrm{d}r}\right) = k\,c \qquad \frac{c_{\mathrm{centre}}}{c_s} = \frac{\phi}{\sinh\phi} \qquad \phi = R\sqrt{k/D_{\mathrm{eff}}}`,
+    formula: String.raw`\frac{1}{r^{2}}\frac{\mathrm{d}}{\mathrm{d}r}\!\left(r^{2}\,D_{\mathrm{eff}}\,\frac{\mathrm{d}c}{\mathrm{d}r}\right) = k\,c \qquad \frac{c_{\mathrm{center}}}{c_s} = \frac{\phi}{\sinh\phi} \qquad \phi = R\sqrt{k/D_{\mathrm{eff}}}`,
     where: [
-      { sym: "r", means: "Radial coordinate from the centre of the sphere.", unit: "m" },
+      { sym: "r", means: "Radial coordinate from the center of the sphere.", unit: "m" },
       { sym: "D_{\\mathrm{eff}}", means: "Effective diffusion coefficient in the pores, the molecular coefficient times the porosity over the tortuosity.", unit: "m2/s" },
       { sym: "c", means: "Concentration of the reactant in the pores.", unit: "mol/m3" },
       { sym: "k", means: "Rate constant of the first-order reaction, per unit volume of the pellet.", unit: "1/s" },
-      { sym: "c_{\\mathrm{centre}}", means: "Concentration at the centre of the pellet.", unit: "mol/m3" },
+      { sym: "c_{\\mathrm{center}}", means: "Concentration at the center of the pellet.", unit: "mol/m3" },
       { sym: "c_s", means: "Concentration at the surface of the pellet.", unit: "mol/m3" },
-      { sym: "\\phi", means: "{@thiele-modulus|Thiele modulus} on the radius, the ratio of the reaction rate to the diffusion rate across the pellet.", unit: "-" },
+      { sym: "\\phi", means: "{@thiele-modulus|Thiele modulus} on the radius, the square root of the ratio of the reaction rate to the diffusion rate across the pellet.", unit: "-" },
       { sym: "R", means: "Radius of the pellet.", unit: "m" },
     ],
     leadsTo: {
@@ -158,7 +158,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       body: "That chapter varies the modulus, the shape and the temperature of the same operation, and draws the effectiveness factor against the modulus.",
     },
     note: "The heat balance of the same volume has the same shape with the conductivity in place of the diffusion coefficient "
-      + "and the heat of reaction as the source; step 5 reads it on the second run.",
+      + "and the heat of reaction as the source; the section on the boundary conditions reads it on the second run.",
   },
   {
     n: 5,
@@ -169,26 +169,26 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
     ],
     body: "A boundary condition is what the solution is made to satisfy on the surface of the region, and a balance of second "
       + "order in the space coordinate needs one at each end.  Three kinds are used.  A condition of symmetry sets the flux to "
-      + "zero where the geometry makes the two sides alike, as at the centre of the pellet.  A fixed value sets the "
+      + "zero where the geometry makes the two sides alike, as at the center of the pellet.  A fixed value sets the "
       + "quantity itself, as the concentration at the surface of the pellet.  A condition on the flux sets the gradient or "
-      + "relates it to the difference with the surroundings, which is the subject of the next step.  The table shows the "
-      + "first two on the field the engine wrote: the value at the surface is the declared one, and the centre is where "
+      + "relates it to the difference with the surroundings, which is the subject of the next section.  The table shows the "
+      + "first two on the field the engine wrote: the value at the surface is the declared one, and the center is where "
       + "the field flattens.  The same volume carries a heat balance with the same boundary conditions, and the engine "
-      + "solves it on the second run: the temperature at the centre rises above the surface by an amount fixed by the heat of "
+      + "solves it on the second run: the temperature at the center rises above the surface by an amount fixed by the heat of "
       + "reaction, the diffusion coefficient, the conductivity and the surface concentration, gathered into one number that "
-      + "the engine prints.  The page forms the temperature rise from that number and the concentration at the centre, and "
+      + "the engine prints.  The page forms the temperature rise from that number and the concentration at the center, and "
       + "compares it with the temperatures of the field.",
     formula: String.raw`\left.\frac{\mathrm{d}c}{\mathrm{d}r}\right|_{r=0} = 0 \qquad c(R) = c_s \qquad -D_{\mathrm{eff}}\left.\frac{\mathrm{d}c}{\mathrm{d}r}\right|_{r=R} = h\,(c_s - c_b)`,
     where: [
       { sym: "c", means: "Concentration of the reactant in the pores.", unit: "mol/m3" },
-      { sym: "r", means: "Radial coordinate from the centre.", unit: "m" },
+      { sym: "r", means: "Radial coordinate from the center.", unit: "m" },
       { sym: "R", means: "Radius of the pellet.", unit: "m" },
       { sym: "c_s", means: "Concentration at the surface of the pellet.", unit: "mol/m3" },
       { sym: "D_{\\mathrm{eff}}", means: "Effective diffusion coefficient in the pores.", unit: "m2/s" },
       { sym: "h", means: "Coefficient that relates the flux at the surface to a concentration difference.", unit: "m/s" },
       { sym: "c_b", means: "Concentration in the surroundings of the pellet.", unit: "mol/m3" },
     ],
-    note: "The run uses the first two conditions.  The third is written to name the kind; the next step forms "
+    note: "The run uses the first two conditions.  The third is written to name the kind; the next section forms "
       + "its coefficient from the engine's flux.",
   },
   {
@@ -226,13 +226,13 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       stepTitle: "Film coefficients and their driving forces",
       body: "That chapter builds the film coefficients, the overall coefficient and the reaction in the film from this construction; the heat exchanger chapter does the same for the heat flux.",
     },
-    note: "The pellet is held at its surface concentration by the case, so no film outside it is modelled; the layer found here "
+    note: "The pellet is held at its surface concentration by the case, so no film outside it is modeled; the layer found here "
       + "belongs to the inside of the pellet.  The numbers are the page's arithmetic on the engine's.",
   },
   {
     n: 7,
     title: "Where the subject divides",
-    body: "The balance of step 1, the three laws of step 2 and the boundary conditions of step 5 are what every chapter of the "
+    body: "The balance on a differential volume, the three flux laws and the boundary conditions are what every chapter of the "
       + "branch uses.  The questions that remain are which terms matter and which coefficient is needed for the geometry at "
       + "hand.  The table names where each is treated, and marks the sub-branches of this branch that are in preparation.",
   },
@@ -278,7 +278,7 @@ export const LOCAL_LIMITS: readonly { id: string; title: string; body: string }[
     id: "momentum-not-run",
     title: "Momentum is stated, not run",
     body: "The {@component-balance|species balance} and the heat balance of the pellet are solved by the engine; the balance of momentum is "
-      + "written in the first step and its law in the second, and the chapter reads no velocity profile of the engine.  "
+      + "written in the first section and its law in the second, and the chapter reads no velocity profile of the engine.  "
       + "The viscosity enters through the table of coefficients alone.",
   },
   {
@@ -298,13 +298,13 @@ export const LOCAL_LIMITS: readonly { id: string; title: string; body: string }[
   {
     id: "ratios-elsewhere",
     title: "The ratios of the coefficients are in the next chapter",
-    body: "The table gives the three coefficients and the kinematic viscosity of water; the Prandtl, Schmidt and Lewis "
-      + "numbers need the heat capacity and the density of each fluid and are defined in the chapter on dimensionless groups.",
+    body: "The table gives the three coefficients and the diffusivities of momentum and of heat; the Prandtl, Schmidt and Lewis "
+      + "numbers are ratios of diffusivities and are defined in the chapter on dimensionless groups.",
   },
   {
     id: "page-arithmetic",
     title: "Sums, products and ratios on the page",
-    body: "The effective coefficient, the modulus, the centre concentration, the temperature rise, the surface flux, the conductance "
+    body: "The effective coefficient, the modulus, the center concentration, the temperature rise, the surface flux, the conductance "
       + "and the layer thickness are the page's arithmetic on the engine's numbers, marked so; they test the engine's "
       + "numbers against the definitions, and nothing more.",
   },
@@ -321,7 +321,7 @@ const P = LOCAL_PROBLEM_DATA;
 export const LOCAL_PROBLEMS: readonly LocalProblem[] = [
   {
     n: 1, title: "A flux through a stagnant layer",
-    statement: `Water vapour diffuses through a stagnant layer of gas ${P.film.delta_mm} mm thick, with ${P.film.c1} mol/m³ of vapour at one face and ${P.film.c2} mol/m³ at the other, and a diffusion coefficient of ${P.film.D} m²/s.  `
+    statement: `Water vapor diffuses through a stagnant layer of gas ${P.film.delta_mm} mm thick, with ${P.film.c1} mol/m³ of vapor at one face and ${P.film.c2} mol/m³ at the other, and a diffusion coefficient of ${P.film.D} m²/s.  `
       + "Calculate the molar flux, say which way it runs, and calculate the transfer coefficient and the driving force that express the same flux.",
   },
   {
@@ -332,6 +332,6 @@ export const LOCAL_PROBLEMS: readonly LocalProblem[] = [
   {
     n: 3, title: "A pellet twice as large",
     statement: `A spherical pellet of radius ${P.pellet.R_mm} mm has a first-order rate constant of ${P.pellet.k} 1/s and an effective diffusion coefficient of ${P.pellet.D} m²/s.  `
-      + `Calculate the modulus on the radius and the ratio of the concentration at the centre to that at the surface, then the same for a radius of ${P.pellet.Rbig_mm} mm, and say what the change shows about the balance.`,
+      + `Calculate the modulus on the radius and the ratio of the concentration at the center to that at the surface, then the same for a radius of ${P.pellet.Rbig_mm} mm, and say what the change shows about the balance.`,
   },
 ];

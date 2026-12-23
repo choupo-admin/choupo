@@ -45,6 +45,7 @@ import { useCaseFilesRun } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { XYPlot } from "./AdsorptionIsothermsTool.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { TexText } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import {
@@ -81,7 +82,7 @@ export function MixtureSystemFigure(): JSX.Element {
   return (
     <Box px="sm" py={8} style={CARD} data-card="mixture-system" data-figure-bench="">
       <svg viewBox="0 0 360 250" width="100%" style={{ maxWidth: 440, display: "block", margin: "0 auto" }}
-        role="img" aria-label="A closed vessel at fixed temperature and pressure: the liquid mixture of mole fractions x below, its vapour of mole fractions y above, and at the interface the fugacity of each component equal in the two phases">
+        role="img" aria-label="A closed vessel at fixed temperature and pressure: the liquid mixture of mole fractions x below, its vapor of mole fractions y above, and at the interface the fugacity of each component equal in the two phases">
         <defs>
           <marker id="mix-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
             <path d="M0,0 L7,3.5 L0,7 z" fill={ink} />
@@ -90,7 +91,7 @@ export function MixtureSystemFigure(): JSX.Element {
         <rect x={90} y={20} width={180} height={190} fill="none" stroke={ink} strokeWidth={1.5} />
         <line x1={90} y1={125} x2={270} y2={125} stroke={ink} strokeWidth={1} strokeDasharray="5 3" />
         <rect x={91} y={126} width={178} height={83} fill={ink} opacity={0.08} />
-        <text x={180} y={60} textAnchor="middle" {...t}>vapour</text>
+        <text x={180} y={60} textAnchor="middle" {...t}>vapor</text>
         <text x={180} y={76} textAnchor="middle" {...t}>y_i, φ_i^V, f_i^V = y_i φ_i^V P</text>
         <text x={180} y={165} textAnchor="middle" {...t}>liquid mixture</text>
         <text x={180} y={181} textAnchor="middle" {...t}>x_i, γ_i, f_i^L = x_i γ_i f_i⁰</text>
@@ -103,9 +104,9 @@ export function MixtureSystemFigure(): JSX.Element {
         <text x={180} y={236} textAnchor="middle" {...t}>one equation for each component</text>
       </svg>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
-        The system of the chapter: a liquid mixture in contact with its vapour, both at the same temperature
+        The system of the chapter: a liquid mixture in contact with its vapor, both at the same temperature
         and pressure, in a closed vessel.  The dashed line is the interface.  At equilibrium each component has
-        the same fugacity on the two sides, and the fugacities are written below it with the vapour's
+        the same fugacity on the two sides, and the fugacities are written below it with the vapor's
         coefficient and the liquid's activity coefficient (gamma-phi route; the phi-phi route replaces the
         liquid expression by the liquid's own coefficient).  The drawing carries no number of the engine.
       </Text>
@@ -121,12 +122,12 @@ export const MIXTURE_ROUTES = [
   { id: "phi-phi", route: "phi-phi", liquid: "f_i^L = x_i φ_i^L P (liquid root of the equation of state)",
     k: "K_i = φ_i^L / φ_i^V", asks: "one equation of state for both phases", engine: "formulation phiPhi" },
   { id: "gamma-phi", route: "gamma-phi", liquid: "f_i^L = x_i γ_i P_i^sat φ_i^sat exp[v_i^L (P − P_i^sat) / RT]",
-    k: "K_i = γ_i P_i^sat φ_i^sat Poynting_i / (φ_i^V P)", asks: "an activity model, the pure-component vapour pressures and an equation of state for the vapour",
+    k: "K_i = γ_i P_i^sat φ_i^sat Poynting_i / (φ_i^V P)", asks: "an activity model, the pure-component vapor pressures and an equation of state for the vapor",
     engine: "formulation gammaPhi" },
   { id: "modified-raoult", route: "modified Raoult", liquid: "φ_i^V = φ_i^sat = 1 and Poynting = 1",
-    k: "K_i = γ_i P_i^sat / P", asks: "an activity model and the vapour pressures", engine: "gammaPhi with an ideal-gas vapour (the example)" },
+    k: "K_i = γ_i P_i^sat / P", asks: "an activity model and the vapor pressures", engine: "gammaPhi with an ideal-gas vapor (the example)" },
   { id: "raoult", route: "Raoult", liquid: "modified Raoult with γ_i = 1",
-    k: "K_i = P_i^sat / P", asks: "the vapour pressures only", engine: "activityModel ideal" },
+    k: "K_i = P_i^sat / P", asks: "the vapor pressures only", engine: "activityModel ideal" },
 ] as const;
 
 function RoutesFigure(): JSX.Element {
@@ -155,7 +156,7 @@ function RoutesFigure(): JSX.Element {
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         The routes from the equality of fugacities to the equilibrium ratio, from the most general to the
-        simplest; each row is the one above with an assumption added.  The vapour side of every row is
+        simplest; each row is the one above with an assumption added.  The vapor side of every row is
         f_i^V = y_i φ_i^V P.  The last column names the setting of the engine that selects the row.
       </Text>
       <OriginMark of="page"
@@ -226,14 +227,14 @@ function CurvesCard({ f }: { f: MixtureFacts }): JSX.Element {
       <Title order={5}>Figure 2. Bubble and dew pressure, and activity coefficients (engine run)</Title>
       <Text size="sm" mt={4}>
         Ethanol (1) and water (2) at {MIXTURE_T_K} K.  The engine evaluates the bubble pressure and the
-        vapour composition of every liquid composition with the ideal solution (Raoult's law) and with NRTL.
+        vapor composition of every liquid composition with the ideal solution (Raoult's law) and with NRTL.
       </Text>
       <OriginMark of="engine" run={liveRun(false, `curves:${R?.P[20] ?? "-"}`)}
-        note="the bubble pressure, the vapour composition and the two activity coefficients of every row are the run's" />
+        note="the bubble pressure, the vapor composition and the two activity coefficients of every row are the run's" />
       {R && I ? (
         <Stack gap="xs" data-curves="">
           <XYPlot ariaLabel={`Pressure against the mole fraction of ethanol at ${MIXTURE_T_K} K: bubble line with the ideal solution and with NRTL, and the dew lines`}
-            xLabel="x (liquid, solid line) or y (vapour, dashed line), mole fraction of ethanol" yLabel="pressure, Pa"
+            xLabel="x (liquid, solid line) or y (vapor, dashed line), mole fraction of ethanol" yLabel="pressure, Pa"
             series={[
               { name: "ideal solution, bubble", color: "var(--mantine-color-gray-6)", line: pts(I.x, I.P) },
               { name: "ideal solution, dew", color: "var(--mantine-color-gray-6)", dash: "5 4", line: pts(I.y, I.P) },
@@ -253,10 +254,10 @@ function CurvesCard({ f }: { f: MixtureFacts }): JSX.Element {
       )}
       <Text size="xs" c="dimmed" data-figure-caption="">
         Figure 2, top: the pressure of the liquid at its bubble point against its ethanol fraction x (solid)
-        and of the vapour at its dew point against its fraction y (dashed), for the ideal solution (grey) and
+        and of the vapor at its dew point against its fraction y (dashed), for the ideal solution (gray) and
         for NRTL (blue); both lines of a model meet where the two phases have one composition.  Bottom: the
         activity coefficient of ethanol (blue, solid) and of water (orange, dashed) from NRTL against x, and the
-        ideal solution's value of one (grey).  The NRTL bubble line lies above the ideal one at every
+        ideal solution's value of one (gray).  The NRTL bubble line lies above the ideal one at every
         composition: a positive deviation.
       </Text>
     </Box>
@@ -274,12 +275,12 @@ function ExampleTables({ f, busy, err }: { f: MixtureFacts; busy: boolean; err: 
       <Text size="sm" mt={4}>
         Every fourth row of the engine's forty-one: the composition, the two activity coefficients of NRTL,
         the excess Gibbs energy computed from them, the bubble pressure of NRTL and of the ideal solution,
-        and the vapour composition of NRTL.
+        and the vapor composition of NRTL.
       </Text>
       {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">solving the scans</Text></Group>}
       {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
       <OriginMark of="engine" run={liveRun(busy, `t1:${R?.P[20] ?? "-"}`)}
-        note="x, the activity coefficients, both bubble pressures and the vapour composition are the run's" />
+        note="x, the activity coefficients, both bubble pressures and the vapor composition are the run's" />
       <OriginMark of="page" arithmetic="G^E/RT = x1 ln γ1 + x2 ln γ2"
         note="the excess Gibbs energy column is the page's arithmetic on the engine's coefficients" />
       <Box style={SCROLL}>
@@ -302,7 +303,7 @@ function ExampleTables({ f, busy, err }: { f: MixtureFacts; busy: boolean; err: 
           positive deviation.  At the dilute ends the coefficients are the largest, {g4(R.g1[0])} for ethanol
           in water and {g4(R.g2[R.g2.length - 1])} for water in ethanol, and they fall to one as each
           component becomes the solvent.  The ideal solution's bubble pressure is the straight line between the
-          two vapour pressures, {kPa(f.Psat2)} kPa for water and {kPa(f.Psat1)} kPa for ethanol.
+          two vapor pressures, {kPa(f.Psat2)} kPa for water and {kPa(f.Psat1)} kPa for ethanol.
         </Text>
       ) : (
         <Text size="sm" c="dimmed" data-deviation-pending="">The coefficients are read when the engine run has ended.</Text>
@@ -320,7 +321,7 @@ function ExampleTables({ f, busy, err }: { f: MixtureFacts; busy: boolean; err: 
               <Table.Td style={{ textAlign: "right" }}>{sci(f.maxRelGapIdeal)}</Table.Td><Table.Td>relative</Table.Td><Table.Td>page against engine</Table.Td></Table.Tr>
             <Table.Tr data-check="modified-raoult-P"><Table.Td>Modified Raoult: Σ x γ Psat against the engine's NRTL bubble pressure</Table.Td>
               <Table.Td style={{ textAlign: "right" }}>{sci(f.maxRelGapP)}</Table.Td><Table.Td>relative</Table.Td><Table.Td>page against engine</Table.Td></Table.Tr>
-            <Table.Tr data-check="modified-raoult-y"><Table.Td>Modified Raoult: x1 γ1 Psat1 / P against the engine's vapour composition</Table.Td>
+            <Table.Tr data-check="modified-raoult-y"><Table.Td>Modified Raoult: x1 γ1 Psat1 / P against the engine's vapor composition</Table.Td>
               <Table.Td style={{ textAlign: "right" }}>{sci(f.maxGapY)}</Table.Td><Table.Td>mole fraction</Table.Td><Table.Td>page against engine</Table.Td></Table.Tr>
             <Table.Tr data-check="gibbs-duhem"><Table.Td>Gibbs-Duhem: x1 dlnγ1/dx1 + x2 dlnγ2/dx1 over the interior rows</Table.Td>
               <Table.Td style={{ textAlign: "right" }}>{sci(f.maxGd)}</Table.Td><Table.Td>against a term of size {g3(f.maxGdTerm)}</Table.Td><Table.Td>page on engine</Table.Td></Table.Tr>
@@ -338,8 +339,8 @@ function ExampleTables({ f, busy, err }: { f: MixtureFacts; busy: boolean; err: 
         </Table>
       </Box>
       <Text size="sm">
-        Modified Raoult's law reproduces the engine's bubble pressure and vapour composition from its
-        coefficients and the two vapour pressures to the rounding of the output: with the vapour declared an
+        Modified Raoult's law reproduces the engine's bubble pressure and vapor composition from its
+        coefficients and the two vapor pressures to the rounding of the output: with the vapor declared an
         ideal gas, the engine's gamma-phi route is the equation of the section Low pressure.  The Gibbs-Duhem
         sum is of the order of a thousandth of the terms it balances; it is the truncation error of a central
         difference over a step of 0.05 in x, and it is smaller by the step's square where the step is smaller.
@@ -371,8 +372,8 @@ function ExampleTables({ f, busy, err }: { f: MixtureFacts; busy: boolean; err: 
       {a && mc ? (
         <Text size="sm" data-azeo-read="">
           The bubble pressure passes through a maximum of {kPa(R!.P[f.iPmax!])} kPa, above that of pure ethanol,
-          and the vapour and the liquid have one composition between x = {g3(a.xLo)} and x = {g3(a.xHi)}: a
-          minimum-boiling azeotrope, as a positive deviation large against the difference of the two vapour
+          and the vapor and the liquid have one composition between x = {g3(a.xLo)} and x = {g3(a.xHi)}: a
+          minimum-boiling azeotrope, as a positive deviation large against the difference of the two vapor
           pressures requires.  The curvature of the Gibbs energy of mixing stays positive, its smallest value
           being {g3(mc.c)}: this liquid is one stable phase at every composition at this temperature, and the
           split into two liquids of the section Deviations is not reached.
@@ -400,9 +401,9 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `p1 = ${f1(m.x1)} × ${g4(m.g1)} × ${B.P1} = ${f1(m.p1)} kPa; p2 = ${f1(m.x2)} × ${g4(m.g2)} × ${B.P2} = ${f1(m.p2)} kPa; P = ${f1(m.P)} kPa; y1 = ${g4(m.y1)}.`,
         `Ideal solution at the same x1: ${f1(m.ideal)} kPa; the positive deviation raises the pressure by ${f1(m.P - m.ideal)} kPa.`,
         `An azeotrope needs A > |ln(P1/P2)| = ${g4(Math.abs(m.ratio))}; A = ${B.A} satisfies it.  At the azeotrope γ1 P1 = γ2 P2 gives A (1 − 2 x1) = ln(P2/P1), so x1 = ${g4(m.xAz)}.`,
-        `P_az = γ1 P1 = ${f1(m.PAz)} kPa, and γ2 P2 = ${f1(m.PAz2)} kPa is the same number: a maximum-pressure azeotrope, above both pure vapour pressures.`,
+        `P_az = γ1 P1 = ${f1(m.PAz)} kPa, and γ2 P2 = ${f1(m.PAz2)} kPa is the same number: a maximum-pressure azeotrope, above both pure vapor pressures.`,
       ],
-      error: "Using the vapour pressure ratio alone, as for an ideal solution, predicts no azeotrope and a bubble pressure of "
+      error: "Using the vapor pressure ratio alone, as for an ideal solution, predicts no azeotrope and a bubble pressure of "
         + `${f1(m.ideal)} kPa.  The existence of the azeotrope depends on the size of the deviation against ln(P1/P2), `
         + "not on either alone.",
     },
@@ -424,10 +425,10 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `K (gamma-phi) = γ Psat φsat Poynting / (φV P) = ${B.gamma} × ${B.Psat} × ${B.phiSat} × ${g4(r.poy)} / (${B.phiV} × ${B.P}) = ${g4(r.K)}.`,
         `K (modified Raoult) = γ Psat / P = ${B.gamma} × ${B.Psat} / ${B.P} = ${g4(r.Kmr)}.`,
         `The factors are φsat = ${B.phiSat} (lowers K by ${f1(100 * (1 - B.phiSat))} %), 1/φV = ${g4(r.fPhiV)} (raises it by ${f1(100 * (r.fPhiV - 1))} %) and Poynting = ${g4(r.poy)} (raises it by ${f1(100 * (r.poy - 1))} %); the ratio ${g4(r.K / r.Kmr)} is their product.`,
-        "The vapour's non-ideality φV is the largest correction, the Poynting factor the smallest; the first two nearly cancel.",
+        "The vapor's non-ideality φV is the largest correction, the Poynting factor the smallest; the first two nearly cancel.",
       ],
-      error: "Using φV for the vapour but dropping φsat from the reference, which looks consistent, leaves "
-        + `K = ${g4(r.Kmr / B.phiV * r.poy)}, ${f1(100 * (r.Kmr / B.phiV * r.poy / r.K - 1))} % off: the saturated vapour is itself non-ideal, `
+      error: "Using φV for the vapor but dropping φsat from the reference, which looks consistent, leaves "
+        + `K = ${g4(r.Kmr / B.phiV * r.poy)}, ${f1(100 * (r.Kmr / B.phiV * r.poy / r.K - 1))} % off: the saturated vapor is itself non-ideal, `
         + "and the two coefficients are written together because they cancel in the limit of low pressure.",
     },
     4: {
@@ -449,13 +450,13 @@ function Problems(): JSX.Element {
   return (
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
-        assumed="the states of the four problems, the one-parameter forms of G^E and the ideal-gas vapour where a statement says so"
+        assumed="the states of the four problems, the one-parameter forms of G^E and the ideal-gas vapor where a statement says so"
         arithmetic="the equations of the sections above, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {MIXTURE_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
-          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <Text size="sm" mt={4} data-problem-statement=""><TexText text={p.statement} /></Text>
           <details data-problem-solution="" style={{ marginTop: 6 }}>
             <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
             <Stack gap={2} mt={4}>
@@ -500,7 +501,7 @@ export function MixtureEquilibriumTool({ result }: { result?: RunResult | null }
 
   const doc: LessonDoc = {
     form: "handbook",
-    title: "A liquid mixture and its vapour: fugacity, activity and the models",
+    title: "A liquid mixture and its vapor: fugacity, activity and the models",
     question: MIXTURE_OPENING,
     openingNumber: R && I ? (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">

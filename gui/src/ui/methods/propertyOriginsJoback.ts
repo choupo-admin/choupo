@@ -171,7 +171,7 @@ export const ESTIMATE_ROWS = [
   { key: "Tc_K", label: "Critical temperature", unit: "K", dp: 1 },
   { key: "Pc_bar", label: "Critical pressure", unit: "bar", dp: 2 },
   { key: "omega", label: "Acentric factor", unit: "-", dp: 3 },
-  { key: "Hvap_kJmol", label: "Heat of vaporisation at Tb", unit: "kJ/mol", dp: 2 },
+  { key: "Hvap_kJmol", label: "Heat of vaporization at Tb", unit: "kJ/mol", dp: 2 },
   { key: "dHf_kJmol", label: "Enthalpy of formation, ideal gas, 298.15 K", unit: "kJ/mol", dp: 2 },
   { key: "Cp298", label: "Ideal-gas heat capacity at 298.15 K", unit: "J/(mol K)", dp: 2 },
 ] as const;
@@ -213,6 +213,17 @@ export function recordScalars(text: string): RecordScalars {
     dHf_298_Jmol: num(/dHf_298\s+([-\d.eE+]+)\s*;/, text),
     antoine: [A[0]!, A[1]!, A[2]!], antoineRange: [R[0]!, R[1]!],
     cpPoly: [C[0]!, C[1]!, C[2]!, C[3]!],
+  };
+}
+
+/** What the saturation line of a record needs, for a record that carries no formation datum (a noble gas of the catalogue). */
+export type SaturationScalars = Pick<RecordScalars, "Tc_K" | "Pc_bar" | "omega" | "antoine" | "antoineRange">;
+export function saturationScalars(text: string): SaturationScalars {
+  const A = list(/vaporPressure\s*\{[^}]*?coefficients\s*\(([^)]*)\)/, text, 3);
+  const R = list(/vaporPressure\s*\{[^}]*?Trange\s*\(([^)]*)\)/, text, 2);
+  return {
+    Tc_K: num(/^Tc\s+([-\d.eE+]+)\s*;/m, text), Pc_bar: num(/^Pc\s+([-\d.eE+]+)\s*;/m, text), omega: num(/^omega\s+([-\d.eE+]+)\s*;/m, text),
+    antoine: [A[0]!, A[1]!, A[2]!], antoineRange: [R[0]!, R[1]!],
   };
 }
 

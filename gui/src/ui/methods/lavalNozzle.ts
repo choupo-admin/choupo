@@ -69,8 +69,8 @@ export const ENGINE_GAS_T: readonly number[] = [300, 400, 500, 600, 700, 800, 90
 /** The engine commit of the recorded run (the banner of choupoProps). */
 export const ENGINE_GAS_COMMIT = "c45cbdecd8";
 /** What the recorded run was: one `propertyPoint` per gas and temperature at 101325 Pa. */
-export const ENGINE_GAS_CASE = "scratch propertyPoint of the catalogue records (N2, O2, Ar, water, CO2), "
-  + "one state per gas and temperature at 101325 Pa";
+export const ENGINE_GAS_CASE = "heat capacities from the catalogue records of nitrogen, oxygen, argon, steam and carbon dioxide, "
+  + "at 101325 Pa";
 
 const AIR = { N2: 0.7808, O2: 0.2095, Ar: 0.0097 } as const;
 //  CH4 + 2 O2 + 7.52 N2 -> CO2 + 2 H2O + 7.52 N2 : 1 + 2 + 7.52 = 10.52 mol of products.

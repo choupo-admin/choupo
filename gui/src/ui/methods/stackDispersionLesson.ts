@@ -72,7 +72,7 @@ export const STACK_SOURCES: readonly StackSource[] = [
       + "E-F sigma-z differ: the handbook prints 0.00015, ISC3 prints 0.0015; "
       + "the chapter uses 0.0015 (0.00015 would give 506 m at 10 km, more than twelve times "
       + "the open-country class F, so the handbook figure is probably a "
-      + "misprint, which is a judgement, not a reading)." },
+      + "misprint, which is a judgment, not a reading)." },
   { id: "briggs-rise", read: "read",
     cite: "G. A. Briggs, Plume Rise, USAEC Critical Review Series TID-25075 "
       + "(1969); Plume rise predictions, in Lectures on Air Pollution and "
@@ -101,9 +101,9 @@ export const STACK_OPENING = "A stack removes no pollutant: the mass per second 
   + "volume of air through which that mass is spread when the plume reaches the ground.  For a "
   + "continuous source in a steady wind the Gaussian plume gives the concentration "
   + "\\(C(x,y,z)\\) from the wind speed \\(u\\), the effective height \\(H\\) of the plume "
-  + "centre line and the spreads \\(\\sigma_y\\), \\(\\sigma_z\\) at distance \\(x\\).  The spreads "
+  + "center line and the spreads \\(\\sigma_y\\), \\(\\sigma_z\\) at distance \\(x\\).  The spreads "
   + "follow from Pasquill's stability class, taken from Turner's key to the weather; \\(H\\) is "
-  + "the stack height plus Briggs' plume rise.  The ground-level concentration on the centre "
+  + "the stack height plus Briggs' plume rise.  The ground-level concentration on the center "
   + "line has a maximum at a distance fixed by the class and \\(H\\), and the least stack height "
   + "for a limit value is the height at which the worst such maximum over the admitted classes "
   + "equals the limit.  The dispersion, the classes, the rise and the search are this chapter's "
@@ -128,7 +128,7 @@ export const STACK_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "The mass per second that the wind carries through a plane "
           + "across the wind is Q.  With a bell curve in y and in z about the "
-          + "centre line, that fixes the factor in front.",
+          + "center line, that fixes the factor in front.",
         eq: String.raw`\iint u\,C\,\mathrm{d}y\,\mathrm{d}z=Q\;\Rightarrow\;C=\frac{Q}{2\pi\,u\,\sigma_y\,\sigma_z}\,e^{-y^{2}/2\sigma_y^{2}}\,e^{-(z-H)^{2}/2\sigma_z^{2}}` },
       { step: "At the ground there is no flow of gas: the slope of C in "
           + "z is zero at z = 0.  The single bell has slope C H over the "
@@ -139,7 +139,7 @@ export const STACK_STEPS: readonly LessonStep[] = [
           + "is zero.",
         eq: String.raw`C=\frac{Q}{2\pi\,u\,\sigma_y\,\sigma_z}\,e^{-y^{2}/2\sigma_y^{2}}\left[e^{-(z-H)^{2}/2\sigma_z^{2}}+e^{-(z+H)^{2}/2\sigma_z^{2}}\right]` },
       { step: "At z = 0 the two exponentials are equal, so the ground "
-          + "concentration on the centre line is twice the free-air value at "
+          + "concentration on the center line is twice the free-air value at "
           + "that height.",
         eq: String.raw`C(x,0,0)=\frac{Q}{\pi\,u\,\sigma_y\,\sigma_z}\,e^{-H^{2}/2\sigma_z^{2}}` },
     ],
@@ -147,13 +147,13 @@ export const STACK_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "C", means: "concentration of the emitted species in the air", unit: "g/m3" },
       { sym: "x", means: "distance downwind of the stack", unit: "m" },
-      { sym: "y", means: "distance across the wind from the plume centre line", unit: "m" },
+      { sym: "y", means: "distance across the wind from the plume center line", unit: "m" },
       { sym: "z", means: "height above the ground", unit: "m" },
       { sym: "Q", means: "emission rate of the species, mass per second", unit: "g/s" },
       { sym: "u", means: "wind speed, taken as the 10 m surface wind at every height", unit: "m/s" },
       { sym: "\\sigma_y", means: "crosswind spread of the plume at distance x, the standard deviation of the bell", unit: "m" },
       { sym: "\\sigma_z", means: "vertical spread of the plume at distance x", unit: "m" },
-      { sym: "H", means: "effective height of the plume centre line above the ground: the stack height plus the plume rise", unit: "m" },
+      { sym: "H", means: "effective height of the plume center line above the ground: the stack height plus the plume rise", unit: "m" },
       { sym: "\\pi", means: "the ratio of a circle's circumference to its diameter, 3.14159" },
       { sym: "e", means: "the base of natural logarithms, 2.71828" },
     ],
@@ -239,7 +239,7 @@ export const STACK_STEPS: readonly LessonStep[] = [
       { sym: "s", means: "stability parameter of the air", unit: "1/s2" },
       { sym: "\\Gamma", means: "potential-temperature gradient assumed for the class, 0.02 K/m for E and 0.035 K/m for F", unit: "K/m" },
       { sym: "h_s", means: "physical height of the stack", unit: "m" },
-      { sym: "H", means: "effective height of the plume centre line", unit: "m" },
+      { sym: "H", means: "effective height of the plume center line", unit: "m" },
     ],
   },
   {
@@ -264,7 +264,7 @@ export const STACK_STEPS: readonly LessonStep[] = [
       + "at a distance.  The curves of the six classes cross.",
     derivation: [
       { step: "With a constant width ratio, sigma-y equal to kappa times "
-          + "sigma-z, the ground concentration on the centre line is "
+          + "sigma-z, the ground concentration on the center line is "
           + "a function of the vertical spread alone.",
         eq: String.raw`C(x,0,0)=\frac{Q}{\pi\,u\,\kappa}\,\frac{1}{\sigma_z^{2}}\,e^{-H^{2}/2\sigma_z^{2}}` },
       { step: "With w the square of sigma-z, the derivative of "
@@ -278,7 +278,7 @@ export const STACK_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`C_{\max}=\frac{2\,Q}{\pi\,e\,u\,H^{2}}\,\frac{\sigma_z}{\sigma_y}`,
     where: [
-      { sym: "C_{\\max}", means: "largest ground-level concentration on the centre line", unit: "g/m3" },
+      { sym: "C_{\\max}", means: "largest ground-level concentration on the center line", unit: "g/m3" },
       { sym: "\\kappa", means: "ratio of sigma-y to sigma-z, taken as constant for the hand check" },
       { sym: "w", means: "the square of sigma-z, the variable of the derivative", unit: "m2" },
     ],
@@ -355,7 +355,7 @@ export const STACK_QUIZ: readonly QuizQuestion[] = [
     q: "Why does a taller stack lower the ground concentration?",
     options: [
       "The gas is cleaner when it leaves a taller stack",
-      "The plume centre is farther above the ground, so the ground is farther out in the bell curve and the plume has more distance to spread before it comes down",
+      "The plume center is farther above the ground, so the ground is farther out in the bell curve and the plume has more distance to spread before it comes down",
       "The wind is stronger higher up and carries the gas away",
       "The ground absorbs more gas from a taller stack",
     ],
@@ -379,7 +379,7 @@ export const STACK_QUIZ: readonly QuizQuestion[] = [
     q: "What is the function of the image source?",
     options: [
       "It adds a second chimney",
-      "It makes the ground reflect the plume, so the ground centre-line value is twice the free-air value at that height",
+      "It makes the ground reflect the plume, so the ground center-line value is twice the free-air value at that height",
       "It removes the gas that touches the ground",
       "It doubles the emission rate",
     ],
@@ -445,8 +445,7 @@ export const STACK_LIMITS: readonly LessonLimit[] = [
     body: "The emission rate is a declared input, or the NO flow of the flue gas stream of "
       + "a Gibbs reactor converted in its units.  In both cases the dispersion, the classes, the "
       + "rise and the search are this chapter's own arithmetic: the engine "
-      + "carries no dispersion model, and a stack as a sized item of the plant is not "
-      + "yet a unit.",
+      + "carries no dispersion model and no stack as a sized item of the plant.",
   },
   {
     id: "unread",
@@ -483,7 +482,7 @@ export const STACK_LIMITS: readonly LessonLimit[] = [
     body: "The wind at the plume height exceeds the wind at 10 m, which "
       + "would dilute more and lower the rise; the chapter applies no "
       + "wind profile.  The final rise is placed at the stack, whereas "
-      + "the plume climbs over a few hundred metres, so the very near "
+      + "the plume climbs over a few hundred meters, so the very near "
       + "field is understated in concentration.",
   },
   {

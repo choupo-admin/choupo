@@ -45,6 +45,7 @@ import { parseDesignSheet } from "../../case/designSheet.js";
 import { useMethodRun, type DictOverride, type MethodRunState } from "../../case/methodRun.js";
 import { KnobSlider } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { ChainFigure, ModuleFigure } from "./PlantCostFigures.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 import { HUE_A, HUE_B, HUE_C } from "./controlValveDrawings.js";
@@ -262,7 +263,7 @@ export function PlantCostTool(): JSX.Element {
         arithmetic="Lang: F = K ΣC_p; factored: D = C_Be (1 + Σf), F = D (1 + Σg); bare-module: F = a ΣC_BM + b ΣC_BM,0 on the list's own factors"
         assumed="the factored fractions are illustrations; Lang's factors are published values"
         note="the list, its factors and the printed fixed capital are the engine's run; the three routes are the page's arithmetic on that list" />
-      <Box mt={8} style={KNOB_GRID}>
+      <Box mt={8} style={{ ...KNOB_GRID, gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
         <NativeSelect size="xs" label="Equipment list" value={exId}
           data={[{ value: "engine", label: "Ammonia loop, the engine's list (live)" },
             ...(Object.keys(EXAMPLES) as ExampleId[]).map((k) => ({ value: k, label: EXAMPLES[k].label }))]}
@@ -271,6 +272,8 @@ export function PlantCostTool(): JSX.Element {
           data={(Object.keys(LANG_FACTORS) as ProcessType[]).map((k) => ({
             value: k, label: `${PROCESS_TYPE_LABEL[k]} (K = ${LANG_FACTORS[k].toFixed(2)})` }))}
           onChange={(e) => setType(e.currentTarget.value as ProcessType)} />
+      </Box>
+      <Box mt={8} style={KNOB_GRID}>
         <KnobSlider knob={{ id: "site", label: "site factor b", min: 0, max: 1, step: 0.05 }} value={site} onChange={setSite} />
         <KnobSlider knob={{ id: "fee", label: "contingency and fee a", min: 1, max: 1.5, step: 0.01 }} value={fee} onChange={setFee} />
       </Box>
@@ -319,7 +322,7 @@ export function PlantCostTool(): JSX.Element {
         <PanTable>
           <Table.Thead>
             <Table.Tr><Table.Th>item</Table.Th><Table.Th>size S</Table.Th><Table.Th>K1</Table.Th><Table.Th>K2</Table.Th><Table.Th>K3</Table.Th>
-              <Table.Th>C_p0 by the page, EUR</Table.Th><Table.Th>C_p0 in the sheet, EUR</Table.Th><Table.Th>local exponent n</Table.Th></Table.Tr>
+              <Table.Th>C_p0 by the page, USD of the base year</Table.Th><Table.Th>C_p0 in the sheet, USD of the base year</Table.Th><Table.Th>local exponent n</Table.Th></Table.Tr>
           </Table.Thead>
           <Table.Tbody>
             {items.map((x) => (
@@ -360,7 +363,7 @@ export function PlantCostTool(): JSX.Element {
         <>
           <PanTable>
             <Table.Thead>
-              <Table.Tr><Table.Th>item</Table.Th><Table.Th>C_p0, EUR</Table.Th><Table.Th>I</Table.Th><Table.Th>I0</Table.Th><Table.Th>φ</Table.Th>
+              <Table.Tr><Table.Th>item</Table.Th><Table.Th>C_p0, USD of the base year</Table.Th><Table.Th>I</Table.Th><Table.Th>I0</Table.Th><Table.Th>φ, EUR/USD</Table.Th>
                 <Table.Th>C_p by the page, EUR</Table.Th><Table.Th>C_p in the sheet, EUR</Table.Th></Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -403,6 +406,13 @@ export function PlantCostTool(): JSX.Element {
       </Table.Tbody>
     </PanTable>
   );
+  const sumOf = (f: (x: (typeof items)[number]) => number): number => items.reduce((s, x) => s + f(x), 0) * M;
+  const chainFigure = ready && (
+    <ChainFigure c={{ sumCp: sumOf((x) => x.cp), sumCbm: sumOf((x) => x.cbm), sumCbm0: sumOf((x) => x.cp * (x.B1 + x.B2)), a: fee, b: site, wc: wcFrac }}
+      mark={<OriginMark of={["engine", "page"]} run={runInfo} set={["site factor", "contingency and fee", "working-capital fraction"]}
+        arithmetic="sum C_p; sum C_p (B1 + B2); sum C_BM; (a - 1) sum C_BM; b sum C_BM,0; F; F times the working-capital fraction" note="the item costs and factors are the engine's design sheets" />} />
+  );
+  const moduleFigure = ready && <ModuleFigure items={items.map((x) => ({ unit: x.unit, cp: x.cp * M, cbm: x.cbm * M }))} />;
   const ex4 = (
     <Example n={4} title="Bare-module chain of the seven items and the fixed capital">
       <OriginMark of={["engine", "page"]} run={runInfo} set={["site factor", "contingency and fee"]}
@@ -492,7 +502,7 @@ export function PlantCostTool(): JSX.Element {
       <OriginMark of={["reference", "page"]}
         arithmetic="K x ΣC_p with the paper's K and its Table 3 costs"
         note="the numbers of Table 3 are re-typed as numbers; no figure is copied" />
-      <Text size="xs" c="dimmed">Source: {ap.paper!.citation}. Licence: {ap.paper!.licence}.</Text>
+      <Text size="xs" c="dimmed">Source: {ap.paper!.citation}. License: {ap.paper!.licence}.</Text>
       <Text size="sm" data-paper-lang="">
         The paper totals the list at {fx(ap.paper!.printedTotal, 3)} million EUR (the list sums to {fx(pl.sum, 5)}) and applies K = {fx(ap.paper!.langK, 1)}: {ap.paper!.where}.
         {" "}{fx(ap.paper!.langK, 1)} x {fx(pl.sum, 5)} = {fx(pl.product, 3)} million EUR, printed by the paper as {fx(ap.paper!.printedPlant, 2)} million EUR
@@ -574,7 +584,7 @@ export function PlantCostTool(): JSX.Element {
 
   // ---- Example 8: working capital ------------------------------------------------------------------------
   const ex8 = (
-    <Example n={8} title="Working capital of the loop by the engine's fraction and by the itemised rule">
+    <Example n={8} title="Working capital of the loop by the engine's fraction and by the itemized rule">
       <OriginMark of={["engine", "page", "assumption"]} run={runInfo} set={["fraction of the fixed capital", "days"]}
         arithmetic="W_i = (d_r M + d_p K + d_s S + d_k K − d_y M)/365;  W_S = α S;  W_F = β F, with M, K, S and F from the engine's appraisal"
         assumed="the day counts and α are illustrations set by the reader" />
@@ -600,7 +610,7 @@ export function PlantCostTool(): JSX.Element {
             </Table.Tbody>
           </PanTable>
           <PanTable>
-            <Table.Thead><Table.Tr><Table.Th>itemised line</Table.Th><Table.Th>million EUR</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>itemized line</Table.Th><Table.Th>million EUR</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               <Table.Tr><Table.Td>raw-material stock = M d / 365</Table.Td><Table.Td>{fx(wr.rawStock, 3)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>product stock = K d / 365 (at cost)</Table.Td><Table.Td>{fx(wr.productStock, 3)}</Table.Td></Table.Tr>
@@ -612,7 +622,7 @@ export function PlantCostTool(): JSX.Element {
           <PanTable>
             <Table.Thead><Table.Tr><Table.Th>method</Table.Th><Table.Th>working capital, million EUR</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
-              <Table.Tr data-wc="itemised"><Table.Td>(i) itemised</Table.Td><Table.Td><b>{fx(wr.itemised, 2)}</b></Table.Td></Table.Tr>
+              <Table.Tr data-wc="itemised"><Table.Td>(i) itemized</Table.Td><Table.Td><b>{fx(wr.itemised, 2)}</b></Table.Td></Table.Tr>
               <Table.Tr data-wc="sales"><Table.Td>(ii) {pct(days.sales)} of sales</Table.Td><Table.Td><b>{fx(wr.ofSales, 2)}</b></Table.Td></Table.Tr>
               <Table.Tr data-wc="fci"><Table.Td>(iii) {pct(wcFrac)} of the fixed capital, page</Table.Td><Table.Td><b>{fx(wr.ofFci, 2)}</b></Table.Td></Table.Tr>
               <Table.Tr data-wc="engine"><Table.Td>(iii) the same, printed by the engine</Table.Td><Table.Td><b>{fx(cl.wc * M, 2)}</b></Table.Td></Table.Tr>
@@ -620,7 +630,7 @@ export function PlantCostTool(): JSX.Element {
           </PanTable>
           <Text size="sm" data-wc-spread="">
             Spread of the three methods (largest over smallest): {fx(wr.spread, 2)}, from {fx(wr.min, 2)} to {fx(wr.max, 2)} million EUR. The engine&apos;s case declares the fraction model;
-            the itemised rule on the same annual flows, with these day counts, gives {fx(wr.itemised / wr.ofFci, 1)} times that value, because the flows of a feedstock-dominated loop are large against its fixed capital.
+            the itemized rule on the same annual flows, with these day counts, gives {fx(wr.itemised / wr.ofFci, 1)} times that value, because the flows of a feedstock-dominated loop are large against its fixed capital.
           </Text>
           <Group gap="md" align="flex-end">
             <Num label="share x of the total capital in a book" unit="gives β = x/(1−x)" value={tciShare} step={0.01} w={190} onChange={setTciShare} />
@@ -652,7 +662,7 @@ export function PlantCostTool(): JSX.Element {
         <>
           <PanTable>
             <Table.Thead><Table.Tr>
-              <Table.Th>year</Table.Th><Table.Th>draw, page</Table.Th><Table.Th>draw, engine</Table.Th><Table.Th>interest capitalised, page</Table.Th><Table.Th>interest capitalised, engine</Table.Th>
+              <Table.Th>year</Table.Th><Table.Th>draw, page</Table.Th><Table.Th>draw, engine</Table.Th><Table.Th>interest capitalized, page</Table.Th><Table.Th>interest capitalized, engine</Table.Th>
               <Table.Th>interest paid, page</Table.Th><Table.Th>interest paid, engine</Table.Th><Table.Th>repayment, page</Table.Th><Table.Th>repayment, engine</Table.Th>
               <Table.Th>balance, page</Table.Th><Table.Th>balance, engine</Table.Th>
             </Table.Tr></Table.Thead>
@@ -704,7 +714,7 @@ export function PlantCostTool(): JSX.Element {
       pieces: [bench(figureCard), { kind: "step", n: 1 }, bench(ex1)] },
     section("size", 2, bench(ex2)),
     section("index", 3, bench(ex3)),
-    section("bare-module", 4, bench(ex4)),
+    section("bare-module", 4, ...(chainFigure ? [bench(chainFigure), bench(moduleFigure)] : []), bench(ex4)),
     section("lang", 5, bench(ex5), bench(ex6)),
     section("factored", 6, bench(ex7)),
     section("working-capital", 7, bench(ex8)),

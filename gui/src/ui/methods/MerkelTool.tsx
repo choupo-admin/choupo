@@ -103,6 +103,7 @@ import { MERKEL_LIMITS, MERKEL_OPENING, MERKEL_QUIZ, MERKEL_STEPS } from "./merk
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import hotDay from "./merkelHotDayRecorded.json";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Detection: which units feed the tool -----------------------------------
 
@@ -224,14 +225,14 @@ export const MERKEL_KNOBS: readonly MerkelKnob[] = [
   { id: "waterFlow", label: "water flow L", file: "0/hotWater", key: "water",
     def: 100, min: 10, max: 300, step: 5, unit: "kmol/h",
     why: "L of L/G.  More water at the same air steepens the operating line "
-      + "towards the saturation curve." },
+      + "toward the saturation curve." },
   { id: "airT", label: "air in T", file: "0/air", key: "T",
     def: 298.15, min: 273.15, max: 313.15, step: 0.5, unit: "K",
     why: "The dry-bulb temperature of the entering air.  At constant moisture "
       + "the engine's wet bulb moves by less than this value does." },
   { id: "airMoisture", label: "air moisture (humidity)", file: "0/air", key: "water",
     def: 1.3, min: 0, max: 2, step: 0.1, unit: "kmol/h",
-    why: "The water vapour carried by the entering air.  More moisture at the "
+    why: "The water vapor carried by the entering air.  More moisture at the "
       + "same dry bulb raises the wet bulb." },
   { id: "dryAirFlow", label: "dry air flow G", file: "0/air", key: "N2",
     def: 65, min: 20, max: 200, step: 5, unit: "kmol/h",
@@ -496,7 +497,7 @@ export function MerkelTool(): JSX.Element {
             {" "}· cold water {cx(k?.["T_water_out"], 2)} °C
             {" "}· T_wb,in {cx(k?.["T_wb_in"], 2)} °C
             {" "}· range {fmt(k?.["range_K"])} K
-            {" "}· approach {fmt(k?.["approach_K"])} K
+            {" "}· approach {fx(k?.["approach_K"], 2)} K
             {" "}· Me {fmt(k?.["merkelNumber"])}
             {" "}· L/G {fmt(k?.["L_over_G"])}
             {" "}· evaporation {fmt(k?.["evaporation_pct_of_L"], 3)} % of L
@@ -514,7 +515,7 @@ export function MerkelTool(): JSX.Element {
       <Text size="xs" c="dimmed">
         {METHOD_HYPOTHESES}{" "}
         The °C values are the engine&apos;s kelvin less 273.15.  The evaporation is what the engine
-        reports as the make-up: drift and blowdown are not modelled, so a real circuit consumes more.
+        reports as the make-up: drift and blowdown are not modeled, so a real circuit consumes more.
       </Text>
     </Stack>
   );
@@ -552,7 +553,7 @@ export function MerkelTool(): JSX.Element {
         note="two subtractions of a value set in the controls and a value the engine reports" />
       {active ? (
         <Text size="sm" data-example-wetbulb="">
-          The entering air carries Y_in = {fx(k?.["Y_in"], 5)} kg of vapour per kg of dry gas
+          The entering air carries Y_in = {fx(k?.["Y_in"], 5)} kg of vapor per kg of dry gas
           {dryBulb_K !== undefined ? <> at a dry-bulb temperature of {cx(dryBulb_K)} °C</> : null}.  The engine&apos;s
           wet-bulb temperature, the root of the adiabatic-saturation relation above, is {cx(k?.["T_wb_in"], 2)} °C
           {depression !== null ? <>, {fx(depression, 2)} K below the dry bulb</> : null}.
@@ -755,8 +756,8 @@ function MerkelDiagram({ active, busyOverlay }: {
         .map(({ h, i }) => `${toX(Tc[i]!).toFixed(2)},${toY(h).toFixed(2)}`))
       .join(" ");
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xLo + f * (xHi - xLo));
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => yLo + f * (yHi - yLo));
+  const xTicks = niceTicks(xLo, xHi);
+  const yTicks = niceTicks(yLo, yHi);
 
   return (
     <Box style={{ minWidth: 0 }}>
@@ -836,7 +837,7 @@ function MerkelDiagram({ active, busyOverlay }: {
               strokeWidth={2} />
             <polyline points={line(hOp)} fill="none" stroke={OP_COLOR}
               strokeWidth={2} />
-            <text x={toX(Tc[n - 1]!) - 6} y={toY(hSat[n - 1]!) + 14}
+            <text x={toX(Tc[n - 1]!) - 16} y={toY(hSat[n - 1]!) + 4}
               textAnchor="end" fontSize={10} fill={SAT_COLOR}>h*(T)</text>
             <text x={toX(Tc[n - 1]!) - 6} y={toY(hOp[n - 1]!) - 8}
               textAnchor="end" fontSize={10} fill={OP_COLOR}>operating</text>

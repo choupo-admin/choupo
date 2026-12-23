@@ -56,7 +56,7 @@ export const TEMPERATURE_CITES: Readonly<Record<string, TemperatureCite>> = {
 export const TEMPERATURE_OPENING = "Temperature is the property of a system that fixes the direction of heat "
   + "exchange with another system and that is equal in two systems in thermal equilibrium.  It is "
   + "intensive.  It is defined thermodynamically by the dependence of entropy \\(S\\) on internal "
-  + "energy \\(U\\), \\(1/T = (\\partial S/\\partial U)_{V,N}\\), expressed in kelvin, and realised in "
+  + "energy \\(U\\), \\(1/T = (\\partial S/\\partial U)_{V,N}\\), expressed in kelvin, and realized in "
   + "practice on the International Temperature Scale of 1990, ITS-90.  A thermometer does not "
   + "observe \\(T\\): it observes a signal, a resistance, a voltage or a radiance, and a calibration "
   + "with its assumptions converts the signal into a number, so a reported temperature is a result "
@@ -150,7 +150,7 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
     n: 3,
     title: "Units and scales",
     body: "Three things share the word temperature: the quantity \\(T\\), its unit, and a practical "
-      + "scale on which it is realised.  Since 2019 the kelvin is defined by fixing the Boltzmann "
+      + "scale on which it is realized.  Since 2019 the kelvin is defined by fixing the Boltzmann "
       + "constant at exactly \\(k_\\mathrm{B} = 1.380649\\times10^{-23}\\ \\mathrm{J/K}\\).  What is "
       + "defined is the unit, not the quantity, and the definition of a unit is not by itself a "
       + "measurement procedure.  Measurement is disseminated through the practical scale ITS-90: "
@@ -159,8 +159,8 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       + "freezing point of silver, 1234.93 K.  The value \\(T_{90}\\) of the practical scale and the "
       + "thermodynamic \\(T\\) are different numbers: near 500 K they differ by an amount of the order "
       + "of ten millikelvin, a magnitude stated here without a value read from the scale's own "
-      + "tables.  The Celsius and Fahrenheit scales are offsets of the kelvin scale; a temperature "
-      + "difference of 1 K equals 1 °C and 9/5 °F.",
+      + "tables.  The Celsius scale is an offset of the kelvin scale, and the Fahrenheit scale has another "
+      + "offset and degrees of 5/9 K; a temperature difference of 1 K equals 1 °C and 9/5 °F.",
     formula: String.raw`t = T - T_0, \qquad t_\mathrm{F} = \tfrac{9}{5}\,t + 32, \qquad T_0 = 273.15\ \text{K}`,
     where: [
       { sym: "t", means: "Celsius temperature.", unit: "°C" },
@@ -174,18 +174,18 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
     title: "Temperature in the engine",
     body: "Every temperature held by the engine, in a stream, in a unit operation and in a property "
       + "operation, is a thermodynamic temperature in kelvin.  A dictionary scalar written in °C or "
-      + "°F is converted on reading with the offsets of the previous section, the conversions of "
+      + "°F is converted on reading with the relations of the previous section, the conversions of "
       + "src/core/Units.H; the graphical interface converts for display alone.  The engine carries "
       + "one temperature: it applies no correction between \\(T\\) and \\(T_{90}\\).  The one place the engine names "
       + "ITS-90 is the diagnostic of an over-specified stream.  A pure stream declared wet, with a "
-      + "vapour fraction between zero and one, is checked against the {@saturation|saturation curve} of the "
+      + "vapor fraction between zero and one, is checked against the {@saturation|saturation curve} of the "
       + "package in use, and the engine stops on a temperature outside the {@convergence-criterion|tolerance} of that curve and "
       + "states both temperatures.  For water at 101 325 Pa the message adds that 100 °C, 373.15 K, is "
       + "not the boiling point of water at 1 atm on ITS-90, which is 99.97 °C.  The value "
       + "100 °C is the round number of the former definition of the Celsius scale; the engine's "
       + "boiling point is the one the package's saturation-pressure model gives, and a wet pure "
       + "stream is fixed by two variables, so a stream that declares a temperature, a pressure "
-      + "and a vapour fraction is an error where the temperature departs from that curve.",
+      + "and a vapor fraction is an error where the temperature departs from that curve.",
   },
   {
     n: 5,
@@ -258,8 +258,8 @@ t = \frac{-A + \sqrt{A^2 - 4B\,(1 - R/R_0)}}{2B}`,
       + "temperature error of the relation below, whose sign is that a larger assumed emissivity "
       + "yields a lower inferred temperature.  The relation gives the magnitude.  The sensitivity "
       + "\\(\\lambda T/c_2\\) grows with wavelength and with temperature.  In a laboratory the "
-      + "assumption can be made very good, with a blackbody cavity or a characterised surface; "
-      + "pointed at an oxidised furnace tube the assumed emissivity usually dominates the "
+      + "assumption can be made very good, with a blackbody cavity or a characterized surface; "
+      + "pointed at an oxidized furnace tube the assumed emissivity usually dominates the "
       + "uncertainty.  Above the silver point, 1234.93 K, ITS-90 itself is defined by Planck's law "
       + "referred to a fixed point, so the radiation bridge is there the way the scale is carried.",
     formula: String.raw`\frac{|\Delta T|}{T} \approx \frac{\lambda T}{c_2}\,\frac{|\Delta\varepsilon|}{\varepsilon}`,
@@ -288,7 +288,7 @@ t = \frac{-A + \sqrt{A^2 - 4B\,(1 - R/R_0)}}{2B}`,
       + "the chain.  Its amount is a matter for each installation and not a universal constant: "
       + "sensor type, calibration, immersion depth, the thermowell, gradients along it, drift and "
       + "the transmitter all contribute.  A well-installed loop can be very good; a badly installed "
-      + "one can be tens of kelvin from the true value and agree with its neighbours on the "
+      + "one can be tens of kelvin from the true value and agree with its neighbors on the "
       + "control-room display.",
   },
 ];
@@ -314,7 +314,7 @@ export const TEMPERATURE_LIMITS: readonly { id: string; title: string; body: str
     title: "Callendar-Van Dusen relation",
     body: "The inverse relation used in the examples applies from 0 °C to 850 °C and to a "
       + "sensor at its calibration.  The values A and B are those of IEC 60751, stated in the "
-      + "chapter and not read back against the standard in this repository.",
+      + "chapter and not checked against the text of the standard.",
   },
   {
     id: "wien-approximation",
@@ -396,7 +396,7 @@ export const WHAT_IS_TEMPERATURE_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "emissivity", steps: [8],
-    q: "A pyrometer is pointed at an oxidised furnace tube with an emissivity that was only "
+    q: "A pyrometer is pointed at an oxidized furnace tube with an emissivity that was only "
       + "assumed.  Which statement is right?",
     options: [
       "The assumed emissivity usually dominates the uncertainty: an error of 10 % in it can move "

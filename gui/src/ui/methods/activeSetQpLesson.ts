@@ -35,8 +35,8 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
 /** The chapter's opening paragraph: its summary. */
-export const QP_OPENING = "A quadratic objective under linear constraints is a quadratic programme (QP). "
-  + "When the Hessian \\(B\\) is positive definite, the minimum is unique, and it is characterised by "
+export const QP_OPENING = "A quadratic objective under linear constraints is a quadratic program (QP). "
+  + "When the Hessian \\(B\\) is positive definite, the minimum is unique, and it is characterized by "
   + "the Karush-Kuhn-Tucker conditions. If the set of constraints that are tight at the minimum were "
   + "known, the minimum would follow from one linear system. The active-set method searches for that "
   + "set, the working set: it takes the step that the current set allows, stops at the first constraint "
@@ -49,12 +49,12 @@ export const QP_OPENING = "A quadratic objective under linear constraints is a q
 export const QP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Convex quadratic programme and its optimality conditions",
-    body: "The problem is the minimisation of a quadratic function of the vector \\(d\\) subject to linear "
+    title: "Convex quadratic program and its optimality conditions",
+    body: "The problem is the minimization of a quadratic function of the vector \\(d\\) subject to linear "
       + "equalities and inequalities. All constraints are written with the constant on the left, so that "
       + "an inequality is satisfied when its left-hand side is at most zero. With \\(B\\) symmetric and "
       + "positive definite the objective is strictly convex: the minimum is unique, and a {@local-optimum|local minimum} "
-      + "is the global one. The Lagrangian of the problem gives the {@kkt-conditions|Karush-Kuhn-Tucker (KKT) conditions} that characterise it, stated for the general problem in the chapter on optimising a flowsheet. "
+      + "is the global one. The Lagrangian of the problem gives the {@kkt-conditions|Karush-Kuhn-Tucker (KKT) conditions} that characterize it, stated for the general problem in the chapter on optimizing a flowsheet. "
       + "Because the problem is convex, the conditions are necessary and sufficient, and the active-set "
       + "method is a procedure for finding a point that satisfies them (Nocedal and Wright, Chapter 16, "
       + "section 16.1 for the problem and Chapter 12 for the conditions). A floating-point "
@@ -132,7 +132,7 @@ export const QP_STEPS: readonly LessonStep[] = [
       + "wherever x is. A primal active-set method needs a start that is feasible for the inequalities, "
       + "and the origin need not be one. Before each solve the most violated inequality joins the working "
       + "set, so that the KKT solve drives it onto its bound as it does an equality; the table shows this "
-      + "as an admit step. Without this check the solver once certified the minimum of x^2/2 with x >= 1 "
+      + "as an admit step. Without this check the loop would certify the minimum of x^2/2 with x >= 1 "
       + "at x = 0.",
   },
   {
@@ -171,7 +171,7 @@ export const QP_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Multipliers and release of a constraint",
-    body: "A zero step means that the current point minimises the objective over the working set. The point "
+    body: "A zero step means that the current point minimizes the objective over the working set. The point "
       + "is the answer only if every inequality of the working set has a non-negative multiplier. The "
       + "multiplier of an inequality is its price: the derivative of the optimal objective with respect to "
       + "the constant of the row. A negative multiplier shows that the objective decreases when the point "
@@ -179,14 +179,14 @@ export const QP_STEPS: readonly LessonStep[] = [
       + "holding it, and the row with the most negative multiplier is released from the working set. "
       + "Equality multipliers have either sign and are never released.",
     derivation: [
-      { step: "At a zero step the stationarity of step 2 reads grad + the sum of the multipliers times their rows = 0.",
+      { step: "At a zero step the first block row of the KKT system reads grad + the sum of the multipliers times their rows = 0.",
         eq: String.raw`\mathrm{grad} + \sum_{i \in W} \lambda_i\, a_i = 0` },
       { step: "Let \\(s\\) be a direction that leaves the other working-set rows at their bounds and moves row "
           + "\\(k\\) into the interior: \\(a_i \\cdot s = 0\\) for \\(i \\ne k\\) and \\(a_k \\cdot s = -1\\). "
           + "The slope of the objective along \\(s\\) is then the multiplier of row \\(k\\).",
         eq: String.raw`\mathrm{grad} \cdot s = -\sum_{i \in W} \lambda_i\, a_i \cdot s = \lambda_k` },
       { step: "A negative \\(\\lambda_k\\) therefore lowers the objective when the constraint is left; "
-          + "if every inequality multiplier is non-negative, the conditions of step 1 hold.",
+          + "if every inequality multiplier is non-negative, the optimality conditions of the problem hold.",
         eq: String.raw`\text{all } \lambda_k \ge 0 \;\Rightarrow\; \text{optimal}; \qquad \lambda_k < 0 \;\Rightarrow\; \text{release row } k` },
     ],
     formula: String.raw`\begin{aligned}
@@ -219,19 +219,19 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       + "and on the unique minimum of each sub-problem.",
     note: "In the engine: two nearly parallel active rows make the KKT matrix singular (loss of linear "
       + "independence of the constraint gradients, LICQ). The solver detects this before the solve by "
-      + "orthogonalising the working-set rows, drops the dependent inequality and forbids it from "
+      + "orthogonalizing the working-set rows, drops the dependent inequality and forbids it from "
       + "re-entering, which breaks the add and drop cycle; a forbidden row is still checked at the end, "
       + "and the QP is reported infeasible if it is violated. A cap on working-set changes stops a "
       + "cycle with an error. The engine also asserts, to 1e-9, the answer to the check problem of "
-      + "this chapter before every constrained optimisation, and stops with the words \"ActiveSetQP is "
+      + "this chapter before every constrained optimization, and stops with the words \"ActiveSetQP is "
       + "BROKEN -- nothing downstream is trustworthy\" if it differs.",
   },
   {
     n: 6,
-    title: "Reconciliation of a laboratory analysis as a quadratic programme",
+    title: "Reconciliation of a laboratory analysis as a quadratic program",
     body: "A laboratory water analysis lists calcium, chloride, alkalinity and total hardness, each from "
       + "its own instrument with its own uncertainty. The listed values do not balance on charge; in the "
-      + "case of this chapter the cations exceed the anions by 1.58 %, a charge-balance error of 0.78 % "
+      + "case of this chapter the cations exceed the anions by 1.57 %, a charge-balance error of 0.78 % "
       + "of their sum, and no solution carries a net charge. The measurements are moved by the least "
       + "amount, in units of their declared uncertainties, that satisfies the laws the case declares and "
       + "keeps every concentration non-negative. The objective is a weighted sum of squares, so a "
@@ -272,15 +272,15 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       + "law's coefficient in that row, plus the multiplier of the row's non-negativity bound. The parts "
       + "add to the correction exactly: the decomposition is the stationarity condition itself, an "
       + "identity, not an attribution scheme. The multiplier of a law is its price in standard deviations. "
-      + "The law's coefficients are first scaled by \\(\\sigma\\) and normalised to unit length, and the "
-      + "multipliers the report publishes belong to these normalised rows, not to the raw \\(C\\).",
+      + "The law's coefficients are first scaled by \\(\\sigma\\) and normalized to unit length, and the "
+      + "multipliers the report publishes belong to these normalized rows, not to the raw \\(C\\).",
     derivation: [
       { step: "The scaled variable gives the identity as Hessian.",
         eq: String.raw`u_r = \frac{x_r - m_r}{\sigma_r}` },
-      { step: "Each law is written in the scaled variable and normalised to unit length: its coefficient "
+      { step: "Each law is written in the scaled variable and normalized to unit length: its coefficient "
           + "in row \\(r\\) is multiplied by \\(\\sigma_r\\) and the row is divided by the length of the result.",
         eq: String.raw`\tilde{C}_{kr} = \frac{C_{kr}\, \sigma_r}{\lVert C_{k\cdot}\, \sigma \rVert}` },
-      { step: "Stationarity of the Lagrangian, as in step 1, with the identity as Hessian and no linear term.",
+      { step: "Stationarity of the Lagrangian of the scaled problem, with the identity as Hessian and no linear term.",
         eq: String.raw`u + \tilde{C}' \lambda + A_\mathrm{in}' \mu = 0` },
       { step: "One row of it gives the decomposition.",
         eq: String.raw`u_r = -\sum_k \lambda_k\, \tilde{C}_{kr} + \mu_r` },
@@ -291,9 +291,9 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       { sym: "u_r", means: "the correction to row r in units of its own standard uncertainty, the number the report publishes" },
       { sym: "\\sum_k", means: "a sum over the enforced laws" },
       { sym: "C_{kr}", means: "the coefficient of measured quantity r in law k, as the case declares it" },
-      { sym: "\\tilde{C}_{kr} \\,/\\, \\tilde{C}", means: "the same coefficient after multiplication by sigma and normalisation of the law to unit length, and the matrix of them" },
+      { sym: "\\tilde{C}_{kr} \\,/\\, \\tilde{C}", means: "the same coefficient after multiplication by sigma and normalization of the law to unit length, and the matrix of them" },
       { sym: "\\lVert C_{k\\cdot}\\, \\sigma \\rVert", means: "the length of law k's row after each coefficient is multiplied by its sigma" },
-      { sym: "\\lambda \\,/\\, \\lambda_k", means: "the multipliers of the normalised laws, and law k's" },
+      { sym: "\\lambda \\,/\\, \\lambda_k", means: "the multipliers of the normalized laws, and law k's" },
       { sym: "A_\\mathrm{in}", means: "the non-negativity rows, one per measurement" },
       { sym: "\\mu \\,/\\, \\mu_r", means: "the multiplier of a non-negativity bound, row r's; zero unless that measurement is pinned at zero" },
     ],
@@ -318,7 +318,7 @@ export const QP_LIMITS: readonly LessonLimit[] = [
     body: "The engine returns the solution and the final active set, and the sequence of working sets is "
       + "recomputed here by a transcription of its loop, with the running point, the two tolerances and "
       + "the recovery from dependent rows. The anchor is the answer to the check problem, which the engine "
-      + "asserts to 1e-9 before every constrained optimisation; the chapter prints the comparison with "
+      + "asserts to 1e-9 before every constrained optimization; the chapter prints the comparison with "
       + "the transcription's answer.",
   },
   {
@@ -357,7 +357,7 @@ export const QP_LIMITS: readonly LessonLimit[] = [
 export const QP_QUIZ: readonly QuizQuestion[] = [
   {
     id: "working-set", steps: [2],
-    q: "Why is an inequality constraint harder to treat than an equality constraint in a quadratic programme?",
+    q: "Why is an inequality constraint harder to treat than an equality constraint in a quadratic program?",
     options: [
       "Its coefficients are not linear",
       "Which inequalities are tight at the answer is unknown in advance",
@@ -367,7 +367,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Equalities are always tight and enter one linear system. An inequality is tight or slack, "
       + "and the answer decides which; once the tight ones are known they act as equalities and the slack "
-      + "ones are ignored. The active-set method searches for that list (section 2).",
+      + "ones are ignored. The active-set method searches for that list.",
   },
   {
     id: "drop-sign", steps: [4],
@@ -381,7 +381,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "A zero step shows that the point is optimal for the working set only. A negative multiplier "
       + "shows that the objective decreases when the point moves off that bound, so the row obstructs the "
-      + "minimum; the row with the most negative multiplier is released (section 4).",
+      + "minimum; the row with the most negative multiplier is released.",
   },
   {
     id: "blocking", steps: [3],
@@ -394,7 +394,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "The fraction at which each row would be reached is computed, the smallest is taken, the "
-      + "point moves that far, and the row joins the working set (section 3).",
+      + "point moves that far, and the row joins the working set.",
   },
   {
     id: "multiplier-meaning", steps: [6, 7],
@@ -408,8 +408,8 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     correct: 3,
     feedback: "In scaled variables the stationarity condition makes the correction of each row a sum of "
       + "per-law parts, each a multiplier times a coefficient, and the parts add to the correction with no "
-      + "residue: an identity, not an attribution scheme (section 7). The multiplier is the price of the "
-      + "constraint (section 4).",
+      + "residue: an identity, not an attribution scheme. The multiplier is the price of the "
+      + "constraint.",
   },
   {
     id: "step-length", steps: [3],
@@ -418,7 +418,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     options: ["1", "1/3", "1/5", "1/2"],
     correct: 2,
     feedback: "The slope of the row along p is 1 + 2 * 2 = 5 and its value at x is -1, so alpha = "
-      + "-(-1)/5 = 0.2. The row joins the working set at (0.2, 0.4) (section 3).",
+      + "-(-1)/5 = 0.2. The row joins the working set at (0.2, 0.4).",
   },
   {
     id: "price-of-budget", steps: [1, 4],
@@ -427,7 +427,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     options: ["1.5", "0.25", "1.25", "0.75"],
     correct: 3,
     feedback: "With the budget row active, stationarity gives d = (1 - mu, 2 - mu) and the row gives "
-      + "3 - 2 mu = 1.5, so mu = 0.75 and d = (0.25, 1.25). Both bounds are slack (section 4).",
+      + "3 - 2 mu = 1.5, so mu = 0.75 and d = (0.25, 1.25). Both bounds are slack.",
   },
   {
     id: "no-binding", steps: [2, 5],
@@ -436,23 +436,23 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     options: ["0", "1", "2", "3"],
     correct: 0,
     feedback: "The unconstrained minimum (0.2, 0.3) satisfies every row, so the first step reaches it with "
-      + "no blocking row and the next iteration finds nothing to release (sections 2 and 5)."
+      + "no blocking row and the next iteration finds nothing to release."
   },
   {
     id: "normalised-row", steps: [7],
     q: "A law has the coefficients C = (1, -1) on two measurements with sigma = (2, 3). What is the "
-      + "coefficient of the first measurement in the normalised row?",
+      + "coefficient of the first measurement in the normalized row?",
     options: ["0.7071", "0.4000", "0.8321", "0.5547"],
     correct: 3,
-    feedback: "The row multiplied by sigma is (2, -3), of length sqrt(13) = 3.606, so the normalised row "
-      + "is (0.5547, -0.8321) (section 7).",
+    feedback: "The row multiplied by sigma is (2, -3), of length sqrt(13) = 3.606, so the normalized row "
+      + "is (0.5547, -0.8321).",
   },
   {
     id: "decomposition-sum", steps: [7],
-    q: "Two laws with multipliers lambda = (1.2, -0.5) have the normalised coefficients (0.6, 0.8) in a "
+    q: "Two laws with multipliers lambda = (1.2, -0.5) have the normalized coefficients (0.6, 0.8) in a "
       + "row whose bound is slack. What is the correction of that row in standard deviations?",
     options: ["0.32", "-1.12", "-0.32", "1.12"],
     correct: 2,
-    feedback: "u = -(1.2 * 0.6 + (-0.5) * 0.8) = -(0.72 - 0.40) = -0.32; the multiplier of a slack bound is zero (section 7).",
+    feedback: "u = -(1.2 * 0.6 + (-0.5) * 0.8) = -(0.72 - 0.40) = -0.32; the multiplier of a slack bound is zero.",
   },
 ];

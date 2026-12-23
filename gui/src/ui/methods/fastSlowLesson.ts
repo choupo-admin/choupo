@@ -66,7 +66,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
     body: "A model with a slow variable x and a fast variable y can be written with the fast equation "
       + "multiplied by a small number \\(\\varepsilon\\), the ratio of the fast time scale to the slow one.  "
       + "On the time scale of x the variable y relaxes in a layer of duration of order \\(\\varepsilon\\) "
-      + "towards a root of g, \\(y = h(x)\\), provided that root is stable, \\(\\partial g/\\partial y < 0\\).  "
+      + "toward a root of g, \\(y = h(x)\\), provided that root is stable, \\(\\partial g/\\partial y < 0\\).  "
       + "Beyond the layer y follows x, so y is eliminated and x is integrated alone with \\(h(x)\\) in place of "
       + "y.  The reduced model neglects the layer, which is the source of its error; the error of the slow variable "
       + "is of order \\(\\varepsilon\\) (Tikhonov's theorem; Segel and Slemrod, the quasi-steady-state "
@@ -395,7 +395,7 @@ export const FAST_SLOW_LIMITS: readonly LessonLimit[] = [
   {
     id: "synthetic",
     title: "Author-set species and constants",
-    body: "A, B and C are the corpus's synthetic stand-ins, and every rate constant and holdup is chosen for the "
+    body: "A, B and C are synthetic species, and every rate constant and holdup is chosen for the "
       + "chapter; each number is an assumption of the case.  The reactors are isothermal, so no heat of "
       + "reaction enters.",
   },

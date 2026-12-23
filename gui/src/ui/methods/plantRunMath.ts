@@ -96,7 +96,7 @@ export const ENGINE_FACTS = {
   appraise: {
     file: "src/postProcessing/EconomicsPass.cpp", line: 1828,
     needle: "AppraisalOutcome appraise(const AppraisalInputs& in,",
-    says: "`appraise` is the one home of the cash flow; the base case and every sensitivity bar call it.",
+    says: "the cash flow is computed by one function, `appraise`, for the base case and for every sensitivity bar.",
   },
   paybackDisc: {
     file: "src/postProcessing/EconomicsPass.cpp", line: 2195,
@@ -121,14 +121,14 @@ export const ENGINE_FACTS = {
   sensitivity: {
     file: "src/postProcessing/EconomicsPass.cpp", line: 2758,
     needle: "Economic sensitivity (one input at a time)",
-    says: "the `sensitivity {}` block (C68) moves one declared input at a time and prices the base appraisal again; it is not an uncertainty analysis.",
+    says: "the `sensitivity {}` block moves one declared input at a time and prices the base appraisal again; it is not an uncertainty analysis.",
   },
 } as const satisfies Record<string, EngineFact>;
 
 /** Things the engine does NOT have, each stated with the search that showed it. */
 export const ENGINE_ABSENCES: readonly { id: string; says: string }[] = [
   { id: "itemised",
-    says: "The engine's cost of manufacture is Turton's three-term form COM_d; the itemised lines (supervision, maintenance, overhead, administration, selling, research) are the chapter's own arithmetic." },
+    says: "The engine's cost of manufacture is Turton's three-term form COM_d; the itemized lines (supervision, maintenance, overhead, administration, selling, research) are the chapter's own arithmetic." },
   { id: "classes",
     says: "Depreciation by asset class is the chapter's own arithmetic; the engine's method is straight line over one life." },
 ];
@@ -157,23 +157,23 @@ const NONE = "declare it with its own source";
 //  is read from the book; today they are null for every factor, and `start` is
 //  an illustration.
 export const RANGES: readonly FactorRange[] = [
-  { key: "supervision", label: "Supervision and clerical", basis: "operating labour",
+  { key: "supervision", label: "Supervision and clerical", basis: "operating labor",
     lo: null, hi: null, start: 0.15, source: PTW },
   { key: "maintenance", label: "Maintenance and repairs", basis: "fixed capital",
     lo: null, hi: null, start: 0.05, source: PTW },
   { key: "supplies", label: "Operating supplies", basis: "maintenance",
     lo: null, hi: null, start: 0.15, source: PTW },
-  { key: "laboratory", label: "Laboratory charges", basis: "operating labour",
+  { key: "laboratory", label: "Laboratory charges", basis: "operating labor",
     lo: null, hi: null, start: 0.15, source: PTW },
-  { key: "overhead", label: "Plant overhead", basis: "labour + supervision + maintenance",
+  { key: "overhead", label: "Plant overhead", basis: "labor + supervision + maintenance",
     lo: null, hi: null, start: 0.60, source: PTW },
   { key: "taxes", label: "Local taxes", basis: "fixed capital",
     lo: null, hi: null, start: 0.02, source: PTW },
   { key: "insurance", label: "Insurance", basis: "fixed capital",
     lo: null, hi: null, start: 0.007, source: PTW },
   { key: "royalty", label: "Royalties", basis: "sales (this page; the book states it on the cost of production)",
-    lo: null, hi: null, start: 0, source: "the licence held; " + NONE },
-  { key: "admin", label: "Administration", basis: "labour + supervision + maintenance",
+    lo: null, hi: null, start: 0, source: "the license held; " + NONE },
+  { key: "admin", label: "Administration", basis: "labor + supervision + maintenance",
     lo: null, hi: null, start: 0.15, source: PTW },
   { key: "selling", label: "Distribution and selling", basis: "cost of production",
     lo: null, hi: null, start: 0.05, source: PTW },

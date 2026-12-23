@@ -452,9 +452,9 @@ export function ApproachToEquilibriumTool(): JSX.Element {
   const figureBench = (
     <Stack gap="xs" data-card="approach-figure">
       <Text size="xs" c={INK}>
-        {w.label}: {w.reaction}.  {w.metricLabel} at the physical temperature T and at the temperature of the
-        chemistry T ± |ΔT|, one engine run each.  The drawing carries the two computed points and no line
-        between them: two runs give two points.
+        {w.label}: {w.reaction}.  The {w.metricLabel} at the physical temperature T and at the temperature of the
+        chemistry T ± |ΔT|, one engine run each.  The drawing carries the two computed points; the
+        dashed line joins them and is not the equilibrium curve.
       </Text>
       <SegmentedControl fullWidth value={witnessId} onChange={onWitness}
         data={APPROACH_WITNESSES.map((x) => ({ value: x.id, label: x.label }))} />
@@ -471,7 +471,7 @@ export function ApproachToEquilibriumTool(): JSX.Element {
           {busy && (
             <Group gap="sm" wrap="nowrap" align="center" mb={6}>
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">two Gibbs minimisations in progress</Text>
+              <Text size="xs" c="dimmed">two Gibbs minimizations in progress</Text>
             </Group>
           )}
           {chart}
@@ -550,8 +550,8 @@ export function ApproachToEquilibriumTool(): JSX.Element {
             </Table>
           </Table.ScrollContainer>
           <Text size="sm">
-            The outlet of a declared approach of {dTmag.toFixed(0)} K has the composition of the second column
-            of the shifted run; its enthalpy is that of this composition at {Tbase.toFixed(0)} K.  At ΔT = 0
+            The outlet of a declared approach of {dTmag.toFixed(0)} K has the composition of the column
+            at {Tshift.toFixed(0)} K; its enthalpy is that of this composition at {Tbase.toFixed(0)} K.  At ΔT = 0
             the two columns are the same run.
           </Text>
         </>
@@ -599,7 +599,7 @@ export function ApproachToEquilibriumTool(): JSX.Element {
             {" "}{fmt(metricBase !== 0 ? metricShift / metricBase : null, 4)}.  The slope is the factor with
             which a temperature approach converts to a shortfall in composition, |δ| ≈ |dX_eq/dT| ΔT; it
             belongs to the reaction, the pressure and the composition of the case, and the ratio of mole
-            fractions is a monotone stand-in for the fractional approach of step 6, not the fractional
+            fractions is a monotone stand-in for the fractional approach, not the fractional
             approach of the conversion.
           </Text>
         )

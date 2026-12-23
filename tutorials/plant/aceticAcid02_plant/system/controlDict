@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "ACETIC ACID FROM CO + METHANOL, rung 2 -- the plant around the Gibbs reactor of aceticAcid01: UNIFAC liquid instead of ideal, the reactor gas condensed, the CO recycled against a purge, a degasser, a lights column taking the light by-products (methyl acetate / water / methanol / dimethyl ether) overhead as a declared plant outlet, acetic acid as the bottoms product. One recycle (CO). Still a thermodynamic ceiling: no catalyst, no rate law.";
 verbosity     2;

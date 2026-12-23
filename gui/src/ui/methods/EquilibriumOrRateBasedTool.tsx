@@ -193,7 +193,7 @@ function TrayCountBlock(): JSX.Element {
         )}
       <Text size="sm">
         Each efficiency set on the control adds a row. The last column is the product of the real
-        trays and the efficiency: if the overall efficiency equalled the Murphree efficiency it
+        trays and the efficiency: if the overall efficiency equaled the Murphree efficiency it
         would be the same in every row. The grid steps by two stages, so each count is good to two.
       </Text>
     </Example>
@@ -225,9 +225,9 @@ function TrayEfficiencyBlock(): JSX.Element {
     <Example n={3} title="Three correlations on one sieve tray">
       <Group gap={6} wrap="wrap">
         <OriginMark of="engine" run={run}
-          note={`each line is the file ${SWEEP_CSV} its case writes: the tray column at total reflux at 21 vapour loads`} />
+          note={`each line is the file ${SWEEP_CSV} its case writes: the tray column at total reflux at 21 vapor loads`} />
         <OriginMark of="reference"
-          note="the points are the measurements of Yanagi and Sakata (1982) as the tree transcribes them" />
+          note="the points are the measurements of Yanagi and Sakata (1982)" />
         <OriginMark of="page" arithmetic="spread = largest − smallest E_O of the three correlations at one load" />
       </Group>
       <Text size="sm">
@@ -280,7 +280,7 @@ function TrayEfficiencyBlock(): JSX.Element {
           </Wide>
           <Text {...MONO} data-example-arithmetic="">
             spread of E_O at F_s = {COMPARE_FS}: {fmt(Math.max(...vals), 3)} − {fmt(Math.min(...vals), 3)} ={" "}
-            {fmt(spread, 3)};  measured range for F_s from 1 to 2: {fmt(Math.min(...inRange), 3)} to{" "}
+            {fmt(spread, 2)};  measured range for F_s from 1 to 2: {fmt(Math.min(...inRange), 3)} to{" "}
             {fmt(Math.max(...inRange), 3)}.
           </Text>
           <Text size="sm">
@@ -321,7 +321,7 @@ function LambdaBlock(): JSX.Element {
           <Text size="xs" c="dimmed">stripping factor λ = m V / L</Text>
           <Text size="xs" ff="monospace">λ = {fmt(lambda, 3)}</Text>
         </Group>
-        <Slider size="xs" mt={4} value={e} min={-1} max={1} step={0.01} label={null} onChange={setE}
+        <Slider size="xs" mt={4} mb="lg" value={e} min={-1} max={1} step={0.01} label={null} onChange={setE}
           marks={[{ value: -1, label: "0.1" }, { value: 0, label: "1" }, { value: 1, label: "10" }]} />
       </Box>
       <XYPlot ariaLabel="HETP over H_OG against lambda, logarithmic in lambda" xlog
@@ -398,7 +398,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
         <Box style={{ flex: "3 1 320px", minWidth: 0 }}>
           {lineOf(xb).length > 1 || lineOf(xt).length > 1 ? (
             <XYPlot ariaLabel="toluene in the distillate against the Murphree efficiency, logarithmic, two columns"
-              xLabel="Murphree vapour efficiency E_MV [-]" yLabel="toluene in the distillate [mole fraction]" ylog
+              xLabel="Murphree vapor efficiency E_MV [-]" yLabel="toluene in the distillate [mole fraction]" ylog
               series={[
                 { name: "per-cent column (engine)", color: "#2a78d6", line: lineOf(xb), points: lineOf(xb) },
                 { name: "ppm column (engine)", color: "#d4572a", line: lineOf(xt), points: lineOf(xt) },
@@ -473,9 +473,9 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
           <Wide>
             <Table withTableBorder fz="xs" style={{ width: "auto" }}>
               <Table.Thead><Table.Tr><Table.Th>at z = {fmt(seg.z, 3)} m from the top</Table.Th>
-                <Table.Th>vapour</Table.Th><Table.Th>interface</Table.Th><Table.Th>liquid</Table.Th></Table.Tr></Table.Thead>
+                <Table.Th>vapor</Table.Th><Table.Th>interface</Table.Th><Table.Th>liquid</Table.Th></Table.Tr></Table.Thead>
               <Table.Tbody>
-                <Table.Tr><Table.Td>mole fraction of {seg.light}, vapour side</Table.Td>
+                <Table.Tr><Table.Td>mole fraction of {seg.light}, vapor side</Table.Td>
                   <Table.Td ff="monospace">{fmt(seg.y, 4)}</Table.Td><Table.Td ff="monospace">{fmt(seg.yI, 4)}</Table.Td><Table.Td /></Table.Tr>
                 <Table.Tr><Table.Td>mole fraction of {seg.light}, liquid side</Table.Td>
                   <Table.Td /><Table.Td ff="monospace">{fmt(seg.xI, 4)}</Table.Td><Table.Td ff="monospace">{fmt(seg.x, 4)}</Table.Td></Table.Tr>
@@ -486,7 +486,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
             </Table>
           </Wide>
           <Text {...MONO} data-example-arithmetic="">
-            vapour-film driving force y_I − y = {fmt(seg.yI - seg.y, 3)};  liquid-film driving force
+            vapor-film driving force y_I − y = {fmt(seg.yI - seg.y, 3)};  liquid-film driving force
             {" "}x − x_I = {fmt(seg.x - seg.xI, 3)};  m = {fmt(seg.m, 4)};  H_G = {fmt(seg.HG, 4)} m;
             {" "}H_L = {fmt(seg.HL, 4)} m;  H_OG = {fmt(seg.HOG, 4)} m;  liquid-film share
             {" "}λ H_L/H_OG = {fmt(seg.share, 3)}.
@@ -494,7 +494,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
           <Text size="sm">
             The liquid film carries {fmt(100 * seg.share, 3)} % of the resistance in this segment
             {shareMin !== null && shareMax !== null && <> ({fmt(100 * shareMin, 3)} to {fmt(100 * shareMax, 3)} % along the bed)</>}:
-            the separation is controlled by the vapour film.
+            the separation is controlled by the vapor film.
             {fluxMin !== null && fluxMax !== null && (
               <> The ratio of the two molar fluxes, −N(heavy)/N(light), runs from {fmt(fluxMin, 4)} to{" "}
                 {fmt(fluxMax, 4)}: the interface energy balance gives a transfer close to, and different
@@ -556,7 +556,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
   // ---- the published comparisons and the choice of model -----------------------------
   const findings = (
     <Panel title="published comparisons" origin="reference"
-      originNote="each entry was read in the paper it names, listed under References; the Pelkonen entry was read by the project's coordinating session and not opened for this page">
+      originNote="each entry was read in the paper it names, listed under References; the Pelkonen paper was not opened for this page and is cited from reading notes">
       <Stack gap={8}>
         {REFERENCE_FINDINGS.map((f) => (
           <Box key={f.source} px="sm" py={6}
@@ -572,7 +572,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
   );
   const selection = (
     <Panel title="selection table" origin={["engine", "reference"]}
-      originNote="every row names its origin: an example of this chapter or a paper; papers read by the project's coordinating session are marked so">
+      originNote="every row names its origin: an example of this chapter or a paper; papers cited from reading notes are marked so">
       <Stack gap={8}>
         {DECISION_ROWS.map((r) => (
           <Box key={r.situation} px="sm" py={6}
@@ -588,7 +588,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
   );
   const costs = (
     <Panel title="requirements and cost of each model" origin={["engine", "reference"]}
-      originNote="each sentence names its origin; papers read by the project's coordinating session, not opened for this page, are marked so">
+      originNote="each sentence names its origin; papers cited from reading notes, not opened for this page, are marked so">
       <Stack gap={6}>
         {EQ_RB_COSTS.map((c) => (
           <Text key={c.text} size="sm">

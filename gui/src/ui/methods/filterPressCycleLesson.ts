@@ -93,7 +93,8 @@ export const PRESS_STEPS: readonly LessonStep[] = [
       + "yields both from that line.  The filtrate flows fastest at the start and slows as the cake "
       + "thickens.  Here \\(V\\) is the filtrate of the whole press, so \\(K_p\\) carries \\(1/A^2\\) and "
       + "\\(B\\) carries \\(1/A\\); the textbook form per unit area is the same law written in "
-      + "\\(V/A\\).  Validity: a cake of constant specific resistance, a cloth of constant resistance and "
+      + "\\(V/A\\).  The finer the crystals of a cake, by their {@mean-crystal-size|surface mean size}, the larger its "
+      + "specific resistance.  Validity: a cake of constant specific resistance, a cloth of constant resistance and "
       + "a constant pressure drop.",
     formula: String.raw`K_p = \frac{\mu\,\alpha\,c_S}{A^2\,\Delta p} \qquad B = \frac{\mu\,R_m}{A\,\Delta p} \qquad \frac{t_f}{V} = \frac{K_p}{2}\,V + B \qquad t_f = \frac{K_p}{2}\,V^2 + B\,V`,
     where: [
@@ -145,7 +146,7 @@ export const PRESS_STEPS: readonly LessonStep[] = [
     formula: String.raw`t_c = t_f + t_w + t_d \qquad t_w = \frac{V_w}{(\mathrm{d}V/\mathrm{d}t)_w} = \frac{w}{f}\,V\,(K_p V + B) \qquad R = \frac{V}{t_c}`,
     where: [
       { sym: "t_c", means: "Whole cycle, from one closing of the press to the next.", unit: "s" },
-      { sym: "t_f", means: "Filtration time of step 1.", unit: "s" },
+      { sym: "t_f", means: "Filtration time, from Ruth's law.", unit: "s" },
       { sym: "t_w", means: "Washing time.", unit: "s" },
       { sym: "t_d", means: "Dead time: discharge and cleaning, the case's cleaningTime.", unit: "s" },
       { sym: "V_w", means: "Wash volume of one cycle, w V.", unit: "m3" },
@@ -154,8 +155,8 @@ export const PRESS_STEPS: readonly LessonStep[] = [
         + "as a fraction of its filtrate.", unit: "-" },
       { sym: "f", means: "Path factor of the wash: its rate as a fraction of the final filtration rate, "
         + "1 for a leaf filter and 1/4 for through-washing in a plate-and-frame press.", unit: "-" },
-      { sym: "K_p", means: "Cake constant of step 1.", unit: "s/m6" },
-      { sym: "B", means: "Cloth constant of step 1.", unit: "s/m3" },
+      { sym: "K_p", means: "Cake constant of the press.", unit: "s/m6" },
+      { sym: "B", means: "Cloth constant of the press.", unit: "s/m3" },
       { sym: "V", means: "Filtrate per cycle.", unit: "m3" },
       { sym: "R", means: "Average filtrate rate over the whole cycle.", unit: "m3/s" },
     ],
@@ -180,7 +181,7 @@ export const PRESS_STEPS: readonly LessonStep[] = [
       + "volume twice as large.",
     formula: String.raw`t_c = a\,V^2 + b\,V + t_d \qquad a\,V_*^2 = t_d \qquad R_* = \frac{1}{2\,a\,V_* + b} \qquad a = \left(\frac12 + \frac{w}{f}\right)K_p \qquad b = \left(1 + \frac{w}{f}\right)B`,
     where: [
-      { sym: "t_c", means: "Whole cycle of step 2.", unit: "s" },
+      { sym: "t_c", means: "Whole cycle, from one closing of the press to the next.", unit: "s" },
       { sym: "a", means: "Coefficient of V squared in the cycle: filtration and wash together.", unit: "s/m6" },
       { sym: "V", means: "Filtrate per cycle.", unit: "m3" },
       { sym: "b", means: "Coefficient of V in the cycle: filtration and wash together.", unit: "s/m3" },
@@ -193,18 +194,18 @@ export const PRESS_STEPS: readonly LessonStep[] = [
       { sym: "B", means: "Cloth constant.", unit: "s/m3" },
     ],
     derivation: [
-      { step: "Add the filtration and wash times of steps 1 and 2 and the dead time, and collect the powers of V.",
+      { step: "Add the filtration time, the wash time and the dead time, and collect the powers of V.",
         eq: String.raw`t_c = a\,V^2 + b\,V + t_d` },
       { step: "The rate R = V/t_c is stationary where its derivative vanishes, that is where t_c equals V times its own slope.",
         eq: String.raw`\frac{\mathrm{d}R}{\mathrm{d}V} = 0 \;\Rightarrow\; t_c = V\,\frac{\mathrm{d}t_c}{\mathrm{d}V} = 2\,a\,V^2 + b\,V` },
       { step: "The terms in V cancel on both sides, which leaves the condition of the best volume.",
         eq: String.raw`a\,V_*^2 = t_d` },
-      { step: "Substituting V_* in R = V/t_c gives the largest rate.",
+      { step: "Substituting \\(V_*\\) in \\(R = V/t_c\\) gives the largest rate.",
         eq: String.raw`R_* = \frac{V_*}{2\,t_d + b\,V_*} = \frac{1}{2\,a\,V_* + b}` },
     ],
     note: "In the engine: the engine evaluates the cycle at the declared volume and publishes no "
-      + "optimum.  V_* and R_* are the chapter's closed form on the engine's K_p, B and wash time "
-      + "(filterCycle.ts), checked against engine runs at other volumes and at V_* itself.",
+      + "optimum.  \\(V_*\\) and \\(R_*\\) are the chapter's closed form on the engine's K_p, B and wash time, "
+      + "checked against engine runs at other volumes and at \\(V_*\\) itself.",
   },
   {
     n: 4,
@@ -227,13 +228,13 @@ export const PRESS_STEPS: readonly LessonStep[] = [
       { sym: "x", means: "Volume per cycle as a multiple of the best one (1 is the best).", unit: "-" },
       { sym: "V", means: "Filtrate per cycle.", unit: "m3" },
       { sym: "V_*", means: "Best volume per cycle.", unit: "m3" },
-      { sym: "b", means: "Coefficient of V in the cycle (step 3).", unit: "s/m3" },
-      { sym: "a", means: "Coefficient of V squared in the cycle (step 3).", unit: "s/m6" },
+      { sym: "b", means: "Coefficient of V in the cycle: filtration and wash together.", unit: "s/m3" },
+      { sym: "a", means: "Coefficient of V squared in the cycle: filtration and wash together.", unit: "s/m6" },
     ],
     derivation: [
-      { step: "Using a V_*^2 = t_d, write the cycle and the rate in units of V_*.",
+      { step: "Using \\(a V_*^2 = t_d\\), write the cycle and the rate in units of \\(V_*\\).",
         eq: String.raw`R = \frac{x\,V_*}{a\,V_*^2\,(x^2+1) + b\,x\,V_*}` },
-      { step: "Divide by R_* = 1/(a V_* (2 + β)).",
+      { step: "Divide by \\(R_* = 1/(a V_* (2 + \\beta))\\).",
         eq: String.raw`\frac{R}{R_*} = \frac{(2+\beta)\,x}{x^2 + 1 + \beta\,x}` },
       { step: "Replacing x by 1/x divides the numerator and the denominator each by x, so the ratio is unchanged.",
         eq: String.raw`\frac{R(1/x)}{R_*} = \frac{R(x)}{R_*}` },
@@ -307,14 +308,14 @@ export const PRESS_LIMITS: readonly { id: string; title: string; body: string }[
     id: "optimum-is-algebra",
     title: "The optimum as closed form",
     body: "The engine runs the case at its own cycle, at five other volumes of the figure and at the "
-      + "best volume of the closed form; the maximum itself is the closed form of step 3 on the "
+      + "best volume of the closed form; the maximum itself is the closed form on the "
       + "engine's K_p, B and wash time.  The agreement of the engine's runs with the curve is the "
       + "check of that closed form.",
   },
   {
     id: "one-press",
     title: "One press with cycle-averaged streams",
-    body: "The steady flowsheet represents the press by cycle averages; the chapter maximises the "
+    body: "The steady flowsheet represents the press by cycle averages; the chapter maximizes the "
       + "average rate of one press and treats neither the filtrate buffer, the feed pump nor the "
       + "downstream units that a stop-start cycle loads differently.",
   },
@@ -323,7 +324,7 @@ export const PRESS_LIMITS: readonly { id: string; title: string; body: string }[
     title: "Source of the book values",
     body: "The book values of K_p, B and the times are those of Geankoplis, Hersel and Lepek "
       + "(5th ed., Examples 24.2-1 to 24.2-3, pp. 1083-1088) as recorded in the anchor rows of the "
-      + "case's golden file; the equation and example numbers are those of the engine's source.",
+      + "case's stored results; the equation and example numbers are those of the engine's source.",
   },
 ];
 
@@ -390,7 +391,7 @@ export const PRESS_QUIZ: readonly QuizQuestion[] = [
     feedback: "R/R* = (2 + β) x/(x² + 1 + β x) with x = 0.5: 3 × 0.5/(0.25 + 1 + 0.5) = 1.5/1.75 = 0.857.  At "
       + "x = 2 the value is 6/7, the same.  80.0 % is the value for β = 0 (section Sensitivity of the rate "
       + "to the volume per cycle).",
-    hint: "The ratio of step 4 at x = 0.5 and β = 1.0 gives the share.", hintStep: 4,
+    hint: "The ratio of the section Sensitivity of the rate to the volume per cycle, at x = 0.5 and β = 1.0 gives the share.", hintStep: 4,
   },
   {
     id: "presses", steps: [5],

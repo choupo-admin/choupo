@@ -53,7 +53,7 @@ export type { LessonStep, SymbolGloss };
 /** The chapter's first paragraph: its summary. */
 export const THERMOMETER_OPENING = "A thermometer is validated against a temperature that is itself known only "
   + "through thermometers.  Thermodynamic temperature \\(T\\) is defined without an instrument, by the "
-  + "dependence of entropy on internal energy, and is realised on the International Temperature Scale "
+  + "dependence of entropy on internal energy, and is realized on the International Temperature Scale "
   + "of 1990 (ITS-90) by fixed points and by defining instruments whose ranges overlap.  The "
   + "constant-volume gas thermometer reads \\(P v/R\\), which equals \\(T\\) only in the limit of zero "
   + "pressure, so a reading at finite pressure carries the factor \\(Z\\), and the reading is "
@@ -74,23 +74,23 @@ export const THERMOMETER_STEPS: readonly LessonStep[] = [
         terms: ["compressibility factor", "compressibility factors"] },
     ],
     body: "A constant-volume gas thermometer determines temperature from the pressure of a fixed "
-      + "amount of gas.  Its simplest, idealised form reads the temperature from the gas law, "
+      + "amount of gas.  Its simplest, idealized form reads the temperature from the gas law, "
       + "\\(T = P v/R\\), which is exact only in the limit \\(P \\to 0\\).  At a finite pressure "
-      + "\\(P v = Z R T\\), with \\(Z\\) the compressibility factor, so an idealised thermometer that evaluated \\(P v/R\\) directly would read "
+      + "\\(P v = Z R T\\), with \\(Z\\) the compressibility factor, so an idealized thermometer that evaluated \\(P v/R\\) directly would read "
       + "\\(Z T\\) and err by \\((Z - 1)\\,T\\).  The error is signed: it is positive where \\(Z > 1\\) and "
-      + "negative where \\(Z < 1\\).  A real gas thermometer is not this idealised one; it works from "
+      + "negative where \\(Z < 1\\).  A real gas thermometer is not this idealized one; it works from "
       + "pressure ratios against a reference state, with corrections for the dead volume, the thermal "
       + "expansion of the bulb and the pressure head in the connecting tube, and it extrapolates to "
       + "zero pressure.  The ideal gas is a limit and not a substance.  A real gas can show "
       + "\\(Z = 1\\) at one finite pressure where its deviations compensate, which does not make it "
-      + "ideal at that state.  In the engine \\(Z\\) is the vapour root of the Soave-Redlich-Kwong "
+      + "ideal at that state.  In the engine \\(Z\\) is the vapor root of the Soave-Redlich-Kwong "
       + "cubic for pure nitrogen at the case's temperature, with the slope parameter of Graboski and "
       + "Daubert (src/thermo/equationOfState/SRK.cpp).  Expanding that cubic to first order in "
       + "pressure gives the last relation of the formula: the slope of \\(Z\\) at zero pressure is "
       + "the model's second virial coefficient divided by \\(R T\\).  A measured second virial "
       + "coefficient belongs to the real gas thermometer; the engine's is a model value, not a "
       + "measurement, and fixes the size of the departure rather than its third decimal.  Validity: "
-      + "a single gas phase of nitrogen, the vapour root of a cubic {@equation-of-state|equation of state}.",
+      + "a single gas phase of nitrogen, the vapor root of a cubic {@equation-of-state|equation of state}.",
     formula: String.raw`\begin{aligned}
 T &= \frac{P\,v}{R} \quad (P \to 0), \qquad P\,v = Z\,R\,T\\[4pt]
 T_{\mathrm{reading}} &= \frac{P\,v}{R} = Z\,T, \qquad \Delta T = T_{\mathrm{reading}} - T = (Z - 1)\,T\\[4pt]
@@ -102,8 +102,8 @@ Z - 1 &= \left(b - \frac{a}{R\,T}\right)\frac{P}{R\,T} \quad (P \to 0)
       { sym: "v", means: "Molar volume of the gas.", unit: "m3/mol" },
       { sym: "R", means: "Universal gas constant, 8.314462618 J/(mol·K) in src/core/Constants.H.", unit: "J/(mol K)" },
       { sym: "Z", means: "Compressibility factor, \\(P v/(R T)\\); equal to 1 for the ideal gas.", unit: "-" },
-      { sym: "T_{\\mathrm{reading}}", means: "Temperature read by the idealised gas thermometer from \\(P v/R\\).", unit: "K" },
-      { sym: "\\Delta T", means: "Error of the idealised reading.", unit: "K" },
+      { sym: "T_{\\mathrm{reading}}", means: "Temperature read by the idealized gas thermometer from \\(P v/R\\).", unit: "K" },
+      { sym: "\\Delta T", means: "Error of the idealized reading.", unit: "K" },
       { sym: "a", means: "Attraction parameter of the Soave-Redlich-Kwong equation at the temperature \\(T\\).", unit: "Pa m6/mol2" },
       { sym: "b", means: "Covolume of the Soave-Redlich-Kwong equation.", unit: "m3/mol" },
       { sym: "A", means: "Dimensionless attraction group of the cubic, \\(a P/(R T)^2\\).", unit: "-" },
@@ -121,7 +121,7 @@ Z - 1 &= \left(b - \frac{a}{R\,T}\right)\frac{P}{R\,T} \quad (P \to 0)
   {
     n: 2,
     title: "Extrapolation to zero pressure",
-    body: "Since \\(Z\\) tends to 1 as \\(P \\to 0\\), the reading \\(T_\\mathrm{reading}\\) of the idealised "
+    body: "Since \\(Z\\) tends to 1 as \\(P \\to 0\\), the reading \\(T_\\mathrm{reading}\\) of the idealized "
       + "thermometer tends to \\(T\\), and the practical procedure is to take readings at several "
       + "pressures and extrapolate to \\(P = 0\\).  Near zero pressure the reading is a straight line "
       + "in \\(P\\), \\(T_\\mathrm{reading} \\approx T\\,(1 + \\beta P)\\), whose intercept is \\(T\\) and "
@@ -136,7 +136,7 @@ y_i &= Z_i\,T, \qquad m = \frac{\sum_i (P_i - \bar P)(y_i - \bar y)}{\sum_i (P_i
 T_{\mathrm{fit}} &= \bar y - m\,\bar P
 \end{aligned}`,
     where: [
-      { sym: "y_i", means: "Idealised reading at the pressure \\(P_i\\): the compressibility factor of the scan row times \\(T\\).", unit: "K" },
+      { sym: "y_i", means: "Idealized reading at the pressure \\(P_i\\): the compressibility factor of the scan row times \\(T\\).", unit: "K" },
       { sym: "Z_i", means: "Compressibility factor of row \\(i\\) of the engine's scan.", unit: "-" },
       { sym: "P_i", means: "Pressure of row \\(i\\).", unit: "Pa" },
       { sym: "m", means: "Slope of the fitted line of the reading against pressure.", unit: "K/Pa" },
@@ -147,10 +147,10 @@ T_{\mathrm{fit}} &= \bar y - m\,\bar P
   },
   {
     n: 3,
-    title: "Realisation of ITS-90",
+    title: "Realization of ITS-90",
     body: "The practical scale ITS-90 covers essentially all of practical thermometry from 0.65 K "
       + "upwards, and is not defined by one instrument.  Four instruments define it, each "
-      + "interpolating between fixed points, and their ranges overlap: helium {@vapour-pressure|vapour pressure}, "
+      + "interpolating between fixed points, and their ranges overlap: helium {@vapour-pressure|vapor pressure}, "
       + "0.65 K to 5 K; an interpolating constant-volume gas thermometer, 3 K to 24.5561 K, the "
       + "same physics as the previous sections used as a defining interpolating instrument over a "
       + "narrow cryogenic band; the platinum resistance thermometer, from 13.8033 K (the triple "
@@ -161,7 +161,7 @@ T_{\mathrm{fit}} &= \bar y - m\,\bar P
       + "allow two instruments to be compared where both apply, and a scale that handed over at "
       + "single points would offer no check at the joins.  Above the {@triple-point|triple point} of water the "
       + "defining fixed points are the melting and freezing points of metals, phase transitions of "
-      + "pure substances that a laboratory in another country can realise.  The table lists them "
+      + "pure substances that a laboratory in another country can realize.  The table lists them "
       + "and stops at copper, 1357.77 K: ITS-90 defines no fixed point above it.  The values are "
       + "declared in the chapter as they are universally quoted and have not been read back here "
       + "against the BIPM text.",
@@ -183,12 +183,12 @@ T_{\mathrm{fit}} &= \bar y - m\,\bar P
   {
     n: 5,
     title: "Quantities above the highest fixed point",
-    body: "A quantity measured above the copper point, 1357.77 K, is realised by radiation "
+    body: "A quantity measured above the copper point, 1357.77 K, is realized by radiation "
       + "thermometry referred to the silver, gold or copper point.  The melting point of platinum, "
       + "quoted as 1768.3 °C, lies in that region.  It is not an ITS-90 fixed point: it is a "
       + "measurement made on the scale, in the extrapolated radiation region, and that status "
       + "states nothing, by itself, about how good the measurement is.  Its uncertainty is "
-      + "what the measurement earned: the realisation of the scale at that temperature, the "
+      + "what the measurement earned: the realization of the scale at that temperature, the "
       + "assumed emissivity or the calibration of the sensor, and the sample, since a melting point "
       + "is sensitive to impurity and parts per million move it measurably.  A reading of radiance "
       + "carries Planck's law, an assumed emissivity, the transmission of any window and the "
@@ -253,8 +253,8 @@ T_{\mathrm{fit}} &= \bar y - m\,\bar P
 export const THERMOMETER_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "idealised-thermometer",
-    title: "Idealised gas thermometer",
-    body: "The reading \\(Z T\\) is the idealised thermometer's.  A real constant-volume gas "
+    title: "Idealized gas thermometer",
+    body: "The reading \\(Z T\\) is the idealized thermometer's.  A real constant-volume gas "
       + "thermometer works from pressure ratios, with corrections for dead volume, bulb expansion "
       + "and the pressure head of the connecting tube, and extrapolates to zero pressure.",
   },
@@ -262,15 +262,15 @@ export const THERMOMETER_LIMITS: readonly { id: string; title: string; body: str
     id: "srk-z",
     title: "Soave-Redlich-Kwong compressibility factor",
     body: "The engine's \\(Z\\) of nitrogen is a cubic-equation value; it fixes the size of the "
-      + "departure from 1 and not its third decimal.  The corpus holds no measured \\(Z\\) of "
-      + "nitrogen, so the figure is a structural witness and is compared with no measurement.",
+      + "departure from 1 and not its third decimal.  No measured \\(Z\\) of nitrogen "
+      + "stands beside it, so the figure is compared with no measurement.",
   },
   {
     id: "declared-fixed-points",
     title: "Declared fixed points",
     body: "The fixed points of ITS-90 and the ranges of its instruments are quoted as the scale's "
       + "text is universally cited (Preston-Thomas 1990) and have not been read back against the "
-      + "BIPM text in this repository.",
+      + "BIPM text.",
   },
   {
     id: "platinum-melting-point",
@@ -314,7 +314,7 @@ export const THERMOMETER_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The ideal gas is a limit, not a substance, so every real reading is an extrapolation "
-      + "towards P = 0.  Z can equal 1 at one finite state by compensation, but that coincidence "
+      + "toward P = 0.  Z can equal 1 at one finite state by compensation, but that coincidence "
       + "does not make the gas ideal.",
   },
   {

@@ -131,7 +131,7 @@ vi.mock("react", async (orig) => {
   };
 });
 vi.mock("@mantine/core", () => ({ useComputedColorScheme: () => "light" }));
-vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
+vi.mock("plotly.js-cartesian-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({ default: () => "RawPlot" }));
 
 describe("<Plot> carries the toggle", () => {

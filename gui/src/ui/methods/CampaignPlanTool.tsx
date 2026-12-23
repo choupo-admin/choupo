@@ -116,7 +116,7 @@ export function ToyA({ k, setK }: { k: ToyAKnobs; setK: (k: ToyAKnobs) => void }
         code that draws the engine&apos;s plan, with the limiting stage outlined.
       </HalfBanner>
       <OriginMark of={["page", "assumption", "reference"]}
-        note="a second implementation of BatchPlanPass.H in this chapter, held by a test to what the engine published for two cases" />
+        note="the engine's method (BatchPlanPass.H) evaluated in this chapter; it reproduces the plans the engine published for two cases" />
       <Box mt="sm" style={{ display: "grid", gap: 12,
                             gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}>
         <KnobSlider knob={KNOB_LOT} value={k.lot} onChange={(v) => setK({ ...k, lot: v })} />
@@ -161,7 +161,7 @@ export function ToyA({ k, setK }: { k: ToyAKnobs; setK: (k: ToyAKnobs) => void }
         <Table.Thead><Table.Tr>
           <Table.Th>stage</Table.Th><Table.Th>type</Table.Th>
           <Table.Th>cycle t, h</Table.Th><Table.Th>t / N_op, h</Table.Th>
-          <Table.Th>utilisation u</Table.Th><Table.Th>busy h/yr</Table.Th>
+          <Table.Th>utilization u</Table.Th><Table.Th>busy h/yr</Table.Th>
           <Table.Th>occupancy</Table.Th><Table.Th>size</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
@@ -242,7 +242,7 @@ export function ToyB({ k, setK }: { k: ToyBKnobs; setK: (k: ToyBKnobs) => void }
     <Box data-toy="b">
       <HalfBanner half="toy">
         Three stages and up to three products, invented for the chapter.  The coating pan has a
-        clean that depends on the direction of the change (a colour carried over); every other
+        clean that depends on the direction of the change (a color carried over); every other
         clean depends on the stage alone.  Every number is an illustration.
       </HalfBanner>
       <OriginMark of={["page", "assumption", "reference"]}
@@ -366,7 +366,7 @@ export function PublishedPlan({ plan, caseName, tables = true }: {
           <Table.Thead><Table.Tr>
             <Table.Th>stage</Table.Th><Table.Th>train</Table.Th>
             {!plan.multiProduct && <Table.Th>cycle, h</Table.Th>}
-            <Table.Th>{plan.multiProduct ? "largest utilisation" : "utilisation"}</Table.Th>
+            <Table.Th>{plan.multiProduct ? "largest utilization" : "utilisation"}</Table.Th>
             <Table.Th>busy h/yr</Table.Th><Table.Th>occupancy</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -598,7 +598,7 @@ export function CampaignPlanTool(): JSX.Element {
       <PanTable>
         <Table.Thead><Table.Tr>
           <Th>solution-tank units</Th><Th>tank t / N_op, h</Th><Th>dryer t / N_op, h</Th>
-          <Th>T_L, h</Th><Th>limiting stage</Th><Th>dryer utilisation</Th><Th>year needs, h</Th>
+          <Th>T_L, h</Th><Th>limiting stage</Th><Th>dryer utilization</Th><Th>year needs, h</Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
           {tankPair.map((p, i) => {
@@ -670,7 +670,7 @@ export function CampaignPlanTool(): JSX.Element {
           <PanTable>
             <Table.Thead><Table.Tr>
               <Th>stage</Th><Th>charge, h</Th><Th>process, h</Th><Th>discharge, h</Th><Th>clean, h</Th>
-              <Th>cycle, h</Th><Th>utilisation</Th>
+              <Th>cycle, h</Th><Th>utilization</Th>
             </Table.Tr></Table.Thead>
             <Table.Tbody>
               {[pair.tank, pair.dryer].map((s) => (
@@ -703,7 +703,7 @@ export function CampaignPlanTool(): JSX.Element {
   const train2 = plan2?.trains[0] ?? null;
   const sumProducts = plan2 ? plan2.productTrains.reduce((s, p) => s + p.requiredTime, 0) : NaN;
   const Ex7 = (
-    <Example n={7} title="Two strengths on one train: the donepezil plant">
+    <Example n={8} title="Two strengths on one train: the donepezil plant">
       {status(run2, plan2, NAME2)}
       {plan2 && train2 && (
         <>
@@ -745,7 +745,7 @@ export function CampaignPlanTool(): JSX.Element {
   );
 
   const Ex8 = (
-    <Example n={8} title="Cyclic orders of three products in the illustrative plant">
+    <Example n={7} title="Cyclic orders of three products in the illustrative plant">
       <PanTable>
         <Table.Thead><Table.Tr>
           <Th>cyclic order</Th><Th>coating cleans paid, h</Th><Th>year needs, h</Th>
@@ -796,7 +796,7 @@ export function CampaignPlanTool(): JSX.Element {
 
   const doc: LessonDoc = {
     form: "handbook",
-    title: "Batch plant organisation: lots, campaigns and the Gantt chart",
+    title: "Batch plant organization: lots, campaigns and the Gantt chart",
     question: CAMPAIGN_PLAN_OPENING,
     steps: CAMPAIGN_PLAN_STEPS, quiz: CAMPAIGN_PLAN_QUIZ, limits: CAMPAIGN_PLAN_LIMITS,
     blocks,

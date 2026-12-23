@@ -133,14 +133,14 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
       + "parameter space.  Hansen (1967) found the region to be a sphere when the dispersion axis is drawn at "
       + "twice the scale of the other two, which puts the factor 4 on the first term of the squared distance "
       + "(Eq. 8.2 of the thesis, an empirical statement about the shape of the solubility volumes and not a "
-      + "derivation).  The Hansen distance \\(R_a\\) from the centre of the sphere, divided by its radius \\(R_0\\), "
+      + "derivation).  The Hansen distance \\(R_a\\) from the center of the sphere, divided by its radius \\(R_0\\), "
       + "is the relative energy difference: below 1 the solvent lies inside the sphere, above 1 outside.  "
       + "The engine publishes RED only where the target record declares \\(R_0\\); a record without a radius "
       + "receives the distance alone, because a cut-off the record did not measure would be an invented one.",
     formula: String.raw`R_a^2 = 4\,(\delta_d - \delta_{d0})^2 + (\delta_p - \delta_{p0})^2 + (\delta_h - \delta_{h0})^2, \qquad \mathrm{RED} = \frac{R_a}{R_0}`,
     where: [
-      { sym: "R_a", means: "the Hansen distance from the solvent or blend to the centre of the solute's sphere", unit: "MPa½" },
-      { sym: "\\delta_{d0}", means: "the dispersion parameter of the solute, the centre of its sphere", unit: "MPa½" },
+      { sym: "R_a", means: "the Hansen distance from the solvent or blend to the center of the solute's sphere", unit: "MPa½" },
+      { sym: "\\delta_{d0}", means: "the dispersion parameter of the solute, the center of its sphere", unit: "MPa½" },
       { sym: "\\delta_{p0}", means: "the polar parameter of the solute", unit: "MPa½" },
       { sym: "\\delta_{h0}", means: "the hydrogen-bonding parameter of the solute", unit: "MPa½" },
       { sym: "\\mathrm{RED}", means: "the relative energy difference, below 1 inside the sphere", unit: "-" },
@@ -220,7 +220,7 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
       { sym: "w_i", means: "the mass fraction of solvent i as declared", unit: "-" },
       { sym: "M_i", means: "the molar mass of solvent i", unit: "g/mol" },
     ],
-    note: "In the engine: HansenMixture.cpp forms the volumes n_i V_i for a mole or mass basis and normalises them; "
+    note: "In the engine: HansenMixture.cpp forms the volumes n_i V_i for a mole or mass basis and normalizes them; "
       + "the mole fractions of the phase check of section 6 are obtained back from the volume fractions through the "
       + "same molar volumes.",
   },
@@ -229,9 +229,9 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
     title: "Teas fractions",
     body: "The Teas triangle plots the three fractions of the parameters of a point.  The fractions sum to 1, "
       + "so a solvent or a blend is a point of a ternary diagram, with the dispersion, polar and hydrogen-bonding "
-      + "corners.  Normalisation removes the magnitude of the cohesive energy: two liquids of the same balance of "
+      + "corners.  Normalization removes the magnitude of the cohesive energy: two liquids of the same balance of "
       + "forces and very different cohesive strength plot at one point.  The triangle therefore shows the character "
-      + "of the interaction and is read beside the distance, whose magnitude it omits.  A blend path is a straight line in the triangle, because the normalisation is a central projection; equal steps of composition do not give equal steps along it.",
+      + "of the interaction and is read beside the distance, whose magnitude it omits.  A blend path is a straight line in the triangle, because the normalization is a central projection; equal steps of composition do not give equal steps along it.",
     formula: String.raw`f_d = \frac{\delta_d}{\delta_d + \delta_p + \delta_h}, \qquad f_p = \frac{\delta_p}{\delta_d + \delta_p + \delta_h}, \qquad f_h = \frac{\delta_h}{\delta_d + \delta_p + \delta_h}`,
     where: [
       { sym: "f_d", means: "the Teas dispersion fraction", unit: "-" },
@@ -257,8 +257,8 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\mathrm{tm}", means: "the tangent-plane distance of a trial composition from the plane drawn at the composition of the blend", unit: "-" },
       { sym: "y", means: "a trial composition the test probes, y = Y / sum of Y", unit: "-" },
-      { sym: "Y", means: "the trial as a vector of unnormalised mole numbers, the variable tm is minimised over", unit: "-" },
-      { sym: "Y_i", means: "the unnormalised mole number of the trial, component i", unit: "-" },
+      { sym: "Y", means: "the trial as a vector of unnormalized mole numbers, the variable tm is minimized over", unit: "-" },
+      { sym: "Y_i", means: "the unnormalized mole number of the trial, component i", unit: "-" },
       { sym: "\\gamma_i(y)", means: "the {@activity-coefficient|activity coefficient} of component i at the trial composition y, the term that lets a non-ideal liquid fail the test", unit: "-" },
       { sym: "h_i", means: "the logarithm of the activity of component i at the composition of the blend, the reference from which the plane is drawn", unit: "-" },
       { sym: "\\mathrm{tm}_{\\min}", means: "the smallest tangent-plane distance found over the probes", unit: "-" },
@@ -290,7 +290,7 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
     title: "Affinity and solubility",
     body: "The distance lies in a space fitted to observations of dissolution and non-dissolution.  A small "
       + "distance, or a RED below 1, states that the solvent lies where the substance was observed to dissolve or "
-      + "swell: a compatibility indicator.  A saturation concentration in grams per litre does not follow from it, "
+      + "swell: a compatibility indicator.  A saturation concentration in grams per liter does not follow from it, "
       + "and the engine prints that statement on every run.  The rate of dissolution, the viscosity of the "
       + "solution, the evaporation rate of the solvent and its cost lie outside the distance too, and the thesis "
       + "lists them as the reasons a formulator rejects most of the blends the geometry allows.",
@@ -382,7 +382,7 @@ export const SOLVENT_QUIZ: readonly QuizQuestion[] = [
       + "blend show?",
     options: [
       "A blend is never better than its best pure component",
-      "Mixing always moves a point toward the centre of the sphere",
+      "Mixing always moves a point toward the center of the sphere",
       "Only the average of the two RED values matters",
       "A blend can lie well inside the sphere although one end lies outside, if the pair stays one liquid",
     ],
@@ -395,7 +395,7 @@ export const SOLVENT_QUIZ: readonly QuizQuestion[] = [
     q: "A solvent has a small Hansen distance to a solute.  Which quantity does that leave undetermined?",
     options: [
       "Whether the solvent lies in the region where the solute was seen to dissolve or swell",
-      "The grams per litre that dissolve, how fast, and at what viscosity and cost",
+      "The grams per liter that dissolve, how fast, and at what viscosity and cost",
       "Whether the arithmetic of the distance reproduces the placement of the sphere",
       "Whether a pure solvent lies inside or outside the sphere",
     ],
@@ -405,7 +405,7 @@ export const SOLVENT_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "ra-by-hand", steps: [2],
-    q: "A solvent has the parameters (15, 8, 6) MPa½ and the solute the centre (17, 6, 8) MPa½ with the "
+    q: "A solvent has the parameters (15, 8, 6) MPa½ and the solute the center (17, 6, 8) MPa½ with the "
       + "radius 5 MPa½.  What are Ra and the position of the solvent?",
     options: [
       "Ra = 3.46 MPa½, RED = 0.69, well inside the sphere",

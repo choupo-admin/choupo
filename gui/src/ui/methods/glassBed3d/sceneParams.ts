@@ -63,7 +63,7 @@ export interface InstrumentTexts {
   dP: string; dPNote: string; pIn: string; pOut: string; analyser: string; rotameter: string; time: string; loaded: string;
 }
 
-export const DP_NOTE = "measured from the first cell centre, half a cell short";
+export const DP_NOTE = "measured from the first cell center, half a cell short";
 
 export function instrumentTexts(s: BedState): InstrumentTexts {
   return {
@@ -123,7 +123,7 @@ export function packingColour(p: PackingPreset): number {
 }
 
 export const BANNER = "The engine integrated this bed in time.  The picture replays its 120 instants and interpolates between two of them.";
-export const REAL_GLASS_NOTE = "This adsorbent does not change colour as it loads.  What moves in the picture is the instruments.";
+export const REAL_GLASS_NOTE = "This adsorbent does not change color as it loads.  What moves in the picture is the instruments.";
 /** Narrow viewport: the card goes below the canvas under this width, px. */
 export const NARROW_PX = 600;
 export const NOT_YET_NOTE = "Augmented and schematic views of the bed wait for the profile along the bed at every instant; this picture is the real glass in every mode.";

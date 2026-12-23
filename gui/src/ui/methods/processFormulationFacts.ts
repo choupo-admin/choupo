@@ -156,7 +156,7 @@ export function solveMix(): { F: number; light: number; x: number; scale: number
 export function solveCount(): { count: Count; proposal: number; verdict: string } {
   const c = countFor(P.tank.S, P.tank.Nc);
   return { count: c, proposal: c.feedNumbers + 1,
-    verdict: "the outlet flow is already fixed by the total balance of the three feeds: the extra number is redundant if it equals their sum and contradicts the balance if it does not" };
+    verdict: "The outlet flow is already fixed by the total balance of the three feeds: the extra number is redundant if it equals their sum and contradicts the balance if it does not" };
 }
 
 /** Problem 3: the closure of a report, total and per component, and the composition that would close. */

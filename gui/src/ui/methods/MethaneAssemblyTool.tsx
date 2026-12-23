@@ -174,7 +174,7 @@ function SensitivityExample({ n }: { n: number }): JSX.Element {
         <>
           <Text size="sm">
             Base ignition delay {tau !== null ? `${fmt(tau * 1e6, 3)} µs` : "—"} (the log line of the run).  The
-            eight reactions of largest |S| among all those of the case; the bar is the size and the colour the
+            eight reactions of largest |S| among all those of the case; the bar is the size and the color the
             sign (blue: a faster reaction brings the ignition forward).
           </Text>
           <Wide>
@@ -281,7 +281,7 @@ function ComparisonExample({ n }: { n: number }): JSX.Element {
                 <Table.Td ff="monospace">{p.P_atm}</Table.Td>
                 <Table.Td ff="monospace">{p.T_K}</Table.Td>
                 <Table.Td ff="monospace">{p.measured_us}</Table.Td>
-                {MODELS.map((m) => <Table.Td key={m.key} ff="monospace">{fmt(p[m.key], 3)}</Table.Td>)}
+                {MODELS.map((m) => <Table.Td key={m.key} ff="monospace">{fmt(p[m.key], p[m.key] >= 1000 ? 4 : 3)}</Table.Td>)}
               </Table.Tr>
             ))}
           </Table.Tbody>
@@ -508,7 +508,7 @@ export function MethaneAssemblyTool(): JSX.Element {
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          Assembled set at {PETERSEN.T_K} K and {PETERSEN.P_atm} atm: ignition delay {asm?.tau != null ? `${fmt(asm.tau * 1e6, 3)} µs` : "…"}
+          Assembled set at {PETERSEN.T_K} K and {PETERSEN.P_atm} atm: ignition delay {asm?.tau != null ? `${fmt(asm.tau * 1e6, 3)} µs` : "…"}{" "}
           from the engine, against {PETERSEN.measured_us} µs measured by the shock tube
           {asm?.tau != null ? ` (ratio ${fmt(asm.tau / measured, 3)})` : ""}.
         </Text>

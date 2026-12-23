@@ -53,7 +53,7 @@ export const LADDER_OPENING = "A reaction of known stoichiometry can be represen
   + "models, ordered by the data each requires.  The conversion reactor takes the stoichiometry and a declared "
   + "conversion \\(X\\) of the {@limiting-reactant|limiting reactant}.  The equilibrium reactor takes the stoichiometry and computes the "
   + "equilibrium constant \\(K(T)\\) from the standard Gibbs energies of formation held in the catalogue.  The Gibbs "
-  + "reactor takes only the elements and a list of species and minimises the Gibbs energy of the outlet.  The "
+  + "reactor takes only the elements and a list of species and minimizes the Gibbs energy of the outlet.  The "
   + "temperature approach \\(\\Delta T\\) places the equilibrium reactor short of equilibrium by one calibrated "
   + "number.  The plug-flow reactor takes the stoichiometry and a measured rate law and integrates it along the "
   + "bed.  Each model requires more data than the one before it, and the last requires data that has to be "
@@ -157,7 +157,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Gibbs reactor over the same species",
     body: "The Gibbs reactor is given the elements, a list of species with their atom counts, and no reaction.  "
-      + "Its outlet minimises the {@gibbs-energy|Gibbs energy} of the mixture subject to conservation of every element of the "
+      + "Its outlet minimizes the {@gibbs-energy|Gibbs energy} of the mixture subject to conservation of every element of the "
       + "feed, solved in the engine through one element potential per element (GibbsReactor.cpp, solve; "
       + "gibbsMethod/ElementPotential.cpp).  The reactions the model can express are those that the species list "
       + "allows: the number of independent reactions is the number of species minus the rank of the atom matrix, "
@@ -170,7 +170,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     formula: String.raw`\min_{n \ge 0}\; G(T,P,n) \quad \text{subject to} \quad A\,n = b
 \qquad N_\mathrm{rxn} = N_\mathrm{sp} - \operatorname{rank} A`,
     where: [
-      { sym: "G", means: "Gibbs energy of the outlet mixture, the quantity minimised", unit: "J" },
+      { sym: "G", means: "Gibbs energy of the outlet mixture, the quantity minimized", unit: "J" },
       { sym: "T", means: "reactor temperature", unit: "K" },
       { sym: "P", means: "reactor pressure", unit: "Pa" },
       { sym: "n", means: "vector of outlet molar flows of the listed species, the unknown", unit: "mol/s" },
@@ -223,8 +223,8 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       + "(PFR.cpp, solve) holds the temperature and the pressure of the feed along the bed, takes the forward rate "
       + "from the orders declared in the reaction and an {@arrhenius-law|Arrhenius} constant, and marches the molar flows of the "
       + "species with a fourth-order Runge-Kutta method in a fixed number of equal volume steps.  A concentration "
-      + "is a molar flow divided by the local volumetric flow.  For a vapour feed the local volumetric flow is "
-      + "recomputed at every stage from the outlet composition of that stage and the vapour density of the case's "
+      + "is a molar flow divided by the local volumetric flow.  For a vapor feed the local volumetric flow is "
+      + "recomputed at every stage from the outlet composition of that stage and the vapor density of the case's "
       + "{@equation-of-state|equation of state}, \\(Q = F_t \\bar{M}/\\rho_v\\); a liquid feed keeps its feed flow.  The textbook "
       + "ideal-gas form instead fixes the flow from the expansion factor of the reaction; for the shift, "
       + "\\(\\Delta\\nu = 0\\), the two agree.  The reverse term is built from the equilibrium constant of the "
@@ -237,7 +237,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       + "named, because the concentration basis of \\(K_c\\) would differ from the one it was written on.  The "
       + "published \\(k\\tau\\), with \\(\\tau = V_R/Q\\), is the product of the forward constant and the "
       + "residence time as numbers; it is dimensionless only for a first-order law, and for the second-order law "
-      + "of this witness it is a number that carries the units of \\(k\\).  The rate constant of the witness is "
+      + "of this case it is a number that carries the units of \\(k\\).  The rate constant of the case is "
       + "illustrative, set so that the explicit march is stable, and fixes how fast the profile approaches its "
       + "ceiling, never where the ceiling is.",
     formula: String.raw`\frac{\mathrm{d}F_i}{\mathrm{d}V} = \nu_i\,r \qquad
@@ -286,8 +286,8 @@ export const LADDER_LIMITS: readonly LessonLimit[] = [
       + "from the case's equation of state (not on the components\' 25 C "
       + "liquid volumes).  The rate constant is the illustrative one of the pfr02 case, chosen so that the "
       + "explicit marching stays stable; it is not a measured catalyst's.  The profile shows the approach to "
-      + "its ceiling; the bed volume at which it arrives is not a design number.  On the recorded measurements "
-      + "of 2026-11-19 the end of the bed meets the equilibrium conversion to better than 1e-6 over the whole "
+      + "its ceiling; the bed volume at which it arrives is not a design number.  In stored runs of "
+      + "the case the end of the bed meets the equilibrium conversion to better than 1e-6 over the whole "
       + "temperature range of the control, so equilibrium is what limits the bed throughout; a shorter bed or a "
       + "less active catalyst would end below it first at the cool end.",
   },

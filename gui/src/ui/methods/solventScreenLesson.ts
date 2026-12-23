@@ -83,9 +83,9 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
       + "the engine's printed distance.",
     formula: String.raw`R_a^2 = 4\,(\delta_d - \delta_{d0})^2 + (\delta_p - \delta_{p0})^2 + (\delta_h - \delta_{h0})^2, \qquad \mathrm{RED} = \frac{R_a}{R_0}`,
     where: [
-      { sym: "R_a", means: "the Hansen distance from the candidate to the centre of the solute's sphere", unit: "MPa½" },
+      { sym: "R_a", means: "the Hansen distance from the candidate to the center of the solute's sphere", unit: "MPa½" },
       { sym: "\\delta_d", means: "the dispersion parameter of the candidate", unit: "MPa½" },
-      { sym: "\\delta_{d0}", means: "the dispersion parameter of the solute, the centre of its sphere", unit: "MPa½" },
+      { sym: "\\delta_{d0}", means: "the dispersion parameter of the solute, the center of its sphere", unit: "MPa½" },
       { sym: "\\delta_p", means: "the polar parameter of the candidate", unit: "MPa½" },
       { sym: "\\delta_{p0}", means: "the polar parameter of the solute", unit: "MPa½" },
       { sym: "\\delta_h", means: "the hydrogen-bonding parameter of the candidate", unit: "MPa½" },
@@ -104,7 +104,7 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
       + "the bench, the count inside the sphere says how forgiving the solute is, and the rows far outside "
       + "are the non-solvents that a precipitation step may use.  Changing the radius moves only the cut at "
       + "RED equal to 1; changing the solute moves every row.  A solvent taken as the solute leaves the list, "
-      + "and its neighbours in the space of triples rise to the top.",
+      + "and its neighbors in the space of triples rise to the top.",
     note: "In the engine: SolventScreen.cpp sorts the pool by RED with a stable sort and counts the solvents "
       + "below 1.",
   },
@@ -114,7 +114,7 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
     body: "A blend is placed by the {@hansen-blend-average|volume-fraction average} of each parameter, the rule of the sibling chapter, "
       + "and its distance is taken to the same solute.  The engine scans every pair and every triple of the "
       + "pool over a grid of volume fractions and keeps, for each set of solvents, the point of lowest RED, then "
-      + "lists the best of each kind.  The best blends are often two or three solvents that lie outside the "
+      + "lists the best of each kind.  The best blends can be two or three solvents that lie outside the "
       + "sphere on different sides of it: the average falls inside.  A triple whose averaging triangle "
       + "contains the solute reaches a RED near zero on a fine grid, so the list is a shortlist of "
       + "recipes to try, and says nothing about whether the blend is one liquid.",
@@ -130,7 +130,7 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
       { sym: "i", means: "a solvent of the blend", unit: "-" },
     ],
     note: "In the engine: SolventScreen.cpp averages each parameter by the volume fractions of the grid and "
-      + "keeps the lowest RED of each set; the one-liquid word of a blend is notChecked unless every solvent is "
+      + "keeps the lowest RED of each set; the one-liquid word of a blend is not checked unless every solvent is "
       + "a component of the case's package.",
   },
   {
@@ -149,7 +149,7 @@ export const SOLVENT_SCREEN_LIMITS: readonly LessonLimit[] = [
     id: "one-liquid-not-checked",
     title: "Blends are not tested for one liquid",
     body: "The catalogue is not in the package of the case and its liquid model is ideal, so no tangent-plane test "
-      + "can decide; every blend carries the word notChecked.  The sibling chapter shows what the test does to "
+      + "can decide; every blend carries the word not checked.  The sibling chapter shows what the test does to "
       + "a pair that is two-phase.  Listing the solvents as components of the case under a non-ideal model "
       + "would answer it for those solvents.",
   },
@@ -202,12 +202,12 @@ export const SOLVENT_SCREEN_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The blend sits on the straight line between the two points of the parameter space, so the "
-      + "line crosses the sphere when the segment passes within \\(R_0\\) of its centre, as for two points on opposite sides.  The average of the two distances is not "
+      + "line crosses the sphere when the segment passes within \\(R_0\\) of its center, as for two points on opposite sides.  The average of the two distances is not "
       + "the distance of the average.",
   },
   {
     id: "not-checked", steps: [4, 5],
-    q: "A blend at the head of the list carries the word notChecked.  What does it state?",
+    q: "A blend at the head of the list carries the word not checked.  What does it state?",
     options: [
       "The blend is two liquids and is excluded from the list",
       "No test decided whether the blend is one liquid, so it may be two",
@@ -216,7 +216,7 @@ export const SOLVENT_SCREEN_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The engine runs the tangent-plane test only for solvents that are components of the case under a "
-      + "non-ideal model.  Otherwise the word is notChecked and the blend is a candidate to be tested, not a recipe.",
+      + "non-ideal model.  Otherwise the word is not checked and the blend is a candidate to be tested, not a recipe.",
   },
   {
     id: "affinity", steps: [3, 5],

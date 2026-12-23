@@ -187,11 +187,11 @@ export interface IgnitionRow {
 
 export const IGNITION_ROWS: readonly IgnitionRow[] = [
   { id: "rosenbrock23", integrator: "Rosenbrock23", case: "ignition01_h2o2",
-    outcome: "finishes", tFinal: "3037 K", tauIgn: "8 us", engineTime: "not timed here" },
+    outcome: "finishes", tFinal: "3037 K", tauIgn: "8 µs", engineTime: "not timed here" },
   { id: "rodas4", integrator: "Rodas4", case: "ignition01_h2o2 with integrator Rodas4",
-    outcome: "finishes, same answer", tFinal: "3037 K", tauIgn: "8 us", engineTime: "0.018 s integrating" },
+    outcome: "finishes, same answer", tFinal: "3037 K", tauIgn: "8 µs", engineTime: "0.018 s integrating" },
   { id: "seulex", integrator: "seulex", case: "ignition01_h2o2_seulex",
-    outcome: "finishes, same answer", tFinal: "3037 K", tauIgn: "8 us", engineTime: "0.011 s integrating" },
+    outcome: "finishes, same answer", tFinal: "3037 K", tauIgn: "8 µs", engineTime: "0.011 s integrating" },
   { id: "rk4", integrator: "RK4 (explicit)", case: "ignition01_h2o2_rk4",
     outcome: "stops with an error at t = 2 us: the step drove n_HO2 to -2.96e-5 kmol (clipped, with a warning), T became non-physical and NASA9Cp was asked for H at T <= 0 K",
     tFinal: "none", tauIgn: "none", engineTime: "stops within 0.03 s" },
@@ -205,14 +205,14 @@ export interface JacobianRow { id: string; name: string; how: string; cost: stri
 export const JACOBIAN_ROWS: readonly JacobianRow[] = [
   { id: "fd", name: "Finite differences",
     how: "perturb one unknown at a time and difference f, with a step of about the square root of machine epsilon times the size of y_j",
-    cost: "about one right-hand side per column (fewer when columns that share no row are coloured together)",
+    cost: "about one right-hand side per column (fewer when columns that share no row are colored together)",
     risk: "round-off noise on the fast radicals, and a cost that grows with the number of species" },
   { id: "analytic", name: "Choupo's analytic Jacobian",
     how: "the derivative of every rate law written out: mass action, third body, Lindemann, Troe, PLOG, the temperature column and the equilibrium constant",
-    cost: "one sparse build per Jacobian, the pattern analysed once",
+    cost: "one sparse build per Jacobian, the pattern analyzed once",
     risk: "a wrong column; so the engine audits it against a central difference at the 1st, 2nd, 4th, ... Jacobian and stops by name on disagreement. It is the default where every law has a derivative" },
   { id: "openfoam", name: "OpenFOAM's fast Jacobian",
-    how: "always analytic, but the default keeps only the diagonal of dc/dY and the fall-off temperature and concentration terms are compiled out (as read in a Choupo review of its source)",
+    how: "always analytic, but the default keeps only the diagonal of dc/dY and the fall-off temperature and concentration terms are compiled out (as read in its source)",
     cost: "cheap to build",
     risk: "approximate on fall-off and unchecked: a wrong Jacobian costs steps before the answer (Robertson: 8724 steps against 117, same y1 to 5e-9), but at about 50 % wrong the damping is lost and the run stops" },
 ];
@@ -279,8 +279,8 @@ export const TIMING_ROWS: readonly TimingRow[] = [
 export interface JourneyRow { id: string; when: string; lesson: string }
 
 export const JOURNEY_ROWS: readonly JourneyRow[] = [
-  { id: "measure", when: "morning", lesson: "Choupo was far slower than Cantera (the first tables, quoted from the project log, gave about 300 times on the large case). No code was changed before a profile had located the time." },
-  { id: "profile", when: "midday", lesson: "A profile of one run: the right-hand side, the Jacobian and the linear algebra each took a share. The matrix was 79 % full, so a sparse factorisation gained little on that case; the measurement set the order of the work." },
+  { id: "measure", when: "morning", lesson: "Choupo was far slower than Cantera (the first timing, whose table was not kept, gave about 300 times on the large case). No code was changed before a profile had located the time." },
+  { id: "profile", when: "midday", lesson: "A profile of one run: the right-hand side, the Jacobian and the linear algebra each took a share. The matrix was 79 % full, so a sparse factorization gained little on that case; the measurement set the order of the work." },
   { id: "identity", when: "every speedup", lesson: "Before and after each change, every shipped case was run and every output byte compared: 666 cases, 44 091 files, 0 moved. A change that moves a result is excluded from the speed-up." },
   { id: "like", when: "evening", lesson: "The comparison itself was corrected: integration only, then end to end. Python's import cantera alone costs 0.15 s. Integration is 2.25 times Cantera on nox03; end to end it is level." },
 ];
@@ -322,7 +322,7 @@ export const SC_OPENING = "A system \\(\\mathrm{d}y/\\mathrm{d}t = f(y)\\) is st
   + "limit (2.785 for classical Runge-Kutta of order four) long after the fast modes have decayed, so the step follows the fastest "
   + "mode and not the accuracy.  Combustion kinetics is the standard case: radicals relax in nanoseconds while the temperature "
   + "moves in milliseconds.  A linearly implicit method (Rosenbrock23, Rodas4) or an extrapolation method (seulex) is stable at "
-  + "any \\(h|\\lambda|\\); its run time is then the number of right-hand sides, Jacobians and factorisations, each multiplied by "
+  + "any \\(h|\\lambda|\\); its run time is then the number of right-hand sides, Jacobians and factorizations, each multiplied by "
   + "its price.  The chapter derives the stability limit, the linear system of an implicit step, the step-size law of an embedded "
   + "method and the interpolation error of the written output, and sets each beside the engine's counts: a live ignition run in "
   + "this browser and recorded runs of the 52-species NOx mechanism.";
@@ -374,19 +374,19 @@ export const SC_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Linear system of an implicit step",
-    body: "Linearising implicit Euler, \\(y_{n+1} = y_n + h f(y_{n+1})\\), about \\(y_n\\) gives \\((I - hJ)\\Delta = h f(y_n)\\); the Rosenbrock methods replace \\(h\\) by \\(h\\gamma\\) with a method constant. Dense LU costs \\(n^3/3\\) multiply-adds, because step \\(k\\) updates an \\((n-k)\\times(n-k)\\) block and \\(\\sum_k (n-k)^2 \\approx n^3/3\\); sparse LU skips the zeros and gains in proportion to them.",
+    body: "Linearizing implicit Euler, \\(y_{n+1} = y_n + h f(y_{n+1})\\), about \\(y_n\\) gives \\((I - hJ)\\Delta = h f(y_n)\\); the Rosenbrock methods replace \\(h\\) by \\(h\\gamma\\) with a method constant. Dense LU costs \\(n^3/3\\) multiply-adds, because step \\(k\\) updates an \\((n-k)\\times(n-k)\\) block and \\(\\sum_k (n-k)^2 \\approx n^3/3\\); sparse LU skips the zeros and gains in proportion to them.",
     formula: String.raw`(I - h\,\gamma\,J)\,x = b, \qquad C_{\mathrm{LU}} \approx \frac{n^{3}}{3}`,
     where: [
       { sym: "I", means: "identity matrix" },
       { sym: "h", means: "step size", unit: "s" },
       { sym: "\\gamma", means: "method constant: 1/4 for Rodas4, 1 divided by (2 + square root of 2) for Rosenbrock23" },
-      { sym: "J", means: "the Jacobian of step 2", unit: "1/s" },
+      { sym: "J", means: "the Jacobian of the rate equations", unit: "1/s" },
       { sym: "x", means: "the unknown increment of the state" },
       { sym: "b", means: "right-hand side built from f" },
-      { sym: "C_{\\mathrm{LU}}", means: "multiply-adds of one dense LU factorisation" },
+      { sym: "C_{\\mathrm{LU}}", means: "multiply-adds of one dense LU factorization" },
       { sym: "n", means: "number of unknowns, the rows of J" },
     ],
-    note: "In the engine: Rosenbrock23.cpp (d = 1/4 or 1/(2 + sqrt 2)), SparseLU, BatchReactor.H (sparse from 100 rows, kSparseAutoRows). A factorisation is reused for the solves of its step.",
+    note: "In the engine: Rosenbrock23.cpp (d = 1/4 or 1/(2 + sqrt 2)), SparseLU, BatchReactor.H (sparse from 100 rows, kSparseAutoRows). A factorization is reused for the solves of its step.",
   },
   {
     n: 4,
@@ -401,7 +401,7 @@ export const SC_STEPS: readonly LessonStep[] = [
       { sym: "N", means: "accepted steps over the run" },
       { sym: "\\mathrm{tol}", means: "relative tolerance of the integrator" },
     ],
-    note: "In the engine: Rosenbrock23.cpp (pw = 1/4 for Rodas4, 1/3 for Rosenbrock23). The log of each interval prints accepted and rejected steps; seulex adds Jacobians, factorisations and right-hand sides.",
+    note: "In the engine: Rosenbrock23.cpp (pw = 1/4 for Rodas4, 1/3 for Rosenbrock23). The log of each interval prints accepted and rejected steps; seulex adds Jacobians, factorizations and right-hand sides.",
   },
   {
     n: 5,
@@ -414,8 +414,8 @@ export const SC_STEPS: readonly LessonStep[] = [
       { sym: "c_{f}", means: "cost of one right-hand side evaluation", unit: "s" },
       { sym: "N_{J}", means: "number of Jacobian builds" },
       { sym: "c_{J}", means: "cost of one Jacobian build", unit: "s" },
-      { sym: "N_{\\mathrm{LU}}", means: "number of factorisations" },
-      { sym: "c_{\\mathrm{LU}}", means: "cost of one factorisation with its solves", unit: "s" },
+      { sym: "N_{\\mathrm{LU}}", means: "number of factorizations" },
+      { sym: "c_{\\mathrm{LU}}", means: "cost of one factorization with its solves", unit: "s" },
       { sym: "t_{\\mathrm{start}}", means: "start-up: reading and hashing the data files", unit: "s" },
     ],
     note: "In the engine: the work counters print when CHOUPO_ODE_STATS is set (AdaptiveTimeStep.H); a browser run cannot set it, so these tables are recorded.",
@@ -470,17 +470,17 @@ export const SC_STEPS: readonly LessonStep[] = [
 
 export const SC_LIMITS: readonly LessonLimit[] = [
   { id: "recorded", title: "Live run and recorded runs",
-    body: "Example 1 runs ignition01_h2o2 in this browser. The tables of the 52-row mechanism (nox03) and of nox02 are recorded native runs of 2026-11-22, because the engine's work counters need the environment variable CHOUPO_ODE_STATS, which a browser run cannot set. Each recorded table carries its case and engine commit." },
+    body: "Example 1 runs ignition01_h2o2 in this browser. The tables of the 52-row mechanism (nox03) and of nox02 are recorded native runs of 2026-11-22, because the engine's work counters need the environment variable CHOUPO_ODE_STATS, which a browser run cannot set. Each recorded table carries its case and its engine commit or date." },
   { id: "live-log", title: "Counters read from the log",
-    body: "The live counters are the sums of the lines the integrators print at verbosity 3, one verdict per write interval. The Rosenbrock methods print steps and rejections only; seulex adds Jacobians, factorisations and right-hand sides." },
+    body: "The live counters are the sums of the lines the integrators print at verbosity 3, one verdict per write interval. The Rosenbrock methods print steps and rejections only; seulex adds Jacobians, factorizations and right-hand sides." },
   { id: "lambda-bound", title: "Gershgorin bound on the eigenvalues",
-    body: "The printed |lambda|max is the largest absolute row sum of J, which bounds the spectral radius from above; the explicit-stable step derived from it uses 2.8 for 2.785, which rounds the constant up: for a real negative mode it is therefore an approximate figure just above the true limit, not a lower bound (use 2.785 with a margin)." },
+    body: "The printed |lambda|max is the largest absolute row sum of J, which bounds the spectral radius from above; the explicit-stable step derived from it uses 2.8 for 2.785, which rounds the constant up: for a real negative mode it is therefore an approximate figure just above the true limit, not a lower bound (use 2.785 with a margin). The unknowns are amounts in kmol and a temperature in K, so the temperature row mixes units and the bound can lie many decades above the true spectral radius." },
   { id: "one-mechanism", title: "One large mechanism",
     body: "The counts are for one 52-row mechanism at one temperature history (nox03). Another mechanism, with a sparser matrix, can move the dense and sparse comparison and the best integrator." },
   { id: "load", title: "Timings on a shared machine",
     body: "Instruction counts are exact; seconds carry 10 to 20 % of noise from other work on the machine. Ratios are the quantity to compare." },
   { id: "morning", title: "Quoted figure of the first measurement",
-    body: "The 300-fold figure of the first day comes from the project log, before the tables were kept; it is quoted from the project log and cannot be reproduced from this tree." },
+    body: "The 300-fold figure is the first timing of the day; its table was not kept, so it cannot be reproduced." },
   { id: "per-vessel", title: "Accuracy at equal tolerance",
     body: "With every vessel on its own step, the cold vessels are less accurate at the same rtol than when coupled; accuracy is compared at the case's own atol, not the tolerance alone." },
 ];
@@ -563,7 +563,7 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
     q: "A radical mode of the Jacobian has a real negative eigenvalue of modulus |λ| = 4e8 1/s. What is the largest step at which classical RK4 is stable on it?",
     options: ["1.4e-9 s", "1.0e-8 s", "7.0e-9 s", "2.5e-9 s"],
     correct: 2,
-    feedback: "h ≤ 2.785/|λ| = 2.785/4e8 = 6.96e-9 s. Crossing a window of 3 ms at that step takes 3e-3/6.96e-9 = 4.3e5 steps, set by this mode alone; the factor of one implicit Euler step, 1/(1 + z), stays below one at any step (section 1).",
+    feedback: "h ≤ 2.785/|λ| = 2.785/4e8 = 6.96e-9 s. Crossing a window of 3 ms at that step takes 3e-3/6.96e-9 = 4.3e5 steps, set by this mode alone; the factor of one implicit Euler step, 1/(1 + z), stays below one at any step (Stiffness and the stability function).",
     origins: ["page"],
   },
   {
@@ -571,15 +571,15 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
     q: "On Robertson's problem an approximate Jacobian leaves y1 unchanged to 5e-9 but the run takes 8724 steps against 117 with the exact one. By what factor do the steps grow?",
     options: ["7.5", "75", "750", "1.3"],
     correct: 1,
-    feedback: "8724/117 = 74.6, about 75. The error control looks at the solution, not at the matrix, so a poor Jacobian slows the convergence of each step and the controller pays in smaller steps. Only when the matrix is about 50 % wrong is the damping lost and the run stops. The engine audits its analytic Jacobian against a central difference at the 1st, 2nd, 4th, ... build (section 2).",
+    feedback: "8724/117 = 74.6, about 75. The error control looks at the solution, not at the matrix, so a poor Jacobian slows the convergence of each step and the controller pays in smaller steps. Only when the matrix is about 50 % wrong is the damping lost and the run stops. The engine audits its analytic Jacobian against a central difference at the 1st, 2nd, 4th, ... build (Jacobian of the rate equations).",
     origins: ["engine"],
   },
   {
     id: "sparse-gain", steps: [3],
-    q: "A dense LU of the 52-row nox03 matrix costs n³/3 multiply-adds; the recorded sparse factorisation used 38 101. What is the ratio dense to sparse?",
+    q: "A dense LU of the 52-row nox03 matrix costs n³/3 multiply-adds; the recorded sparse factorization used 38 101. What is the ratio dense to sparse?",
     options: ["1.07", "9.9", "0.81", "1.23"],
     correct: 3,
-    feedback: "n³/3 = 52³/3 = 46 869, and 46 869/38 101 = 1.23. The whole-run gain is 1.07 because the factorisation is only part of the time. The same comparison on nox02, whose 17 independent vessels make a block-diagonal matrix, gives 9.9 (section 3).",
+    feedback: "n³/3 = 52³/3 = 46 869, and 46 869/38 101 = 1.23. The whole-run gain is 1.07 because the factorization is only part of the time. The same comparison on nox02, whose 17 independent vessels make a block-diagonal matrix, gives 9.9 (Linear system of an implicit step).",
     origins: ["engine", "page"],
   },
   {
@@ -587,7 +587,7 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
     q: "For Rodas4 on nox03 the tolerance falls from 1e-8 to 1e-10 and the accepted steps go from 728 to 3568. The law N ∝ tol^(-1/4) predicts which factor, and which factor was recorded?",
     options: ["10 and 4.9", "1.8 and 4.9", "3.2 and 3.2", "3.2 and 4.9"],
     correct: 3,
-    feedback: "100^(1/4) = 3.16 is predicted and 3568/728 = 4.9 recorded. The recorded growth exceeds the asymptotic law by 1.5, and the law gives the order of magnitude. seulex raises its order instead: 95 steps at 1e-8 and 113 at 1e-10 (section 4).",
+    feedback: "100^(1/4) = 3.16 is predicted and 3568/728 = 4.9 recorded. The recorded growth exceeds the asymptotic law by 1.5, and the law gives the order of magnitude. seulex raises its order instead: 95 steps at 1e-8 and 113 at 1e-10 (Step-size control and the work counts).",
     origins: ["engine", "page"],
   },
   {
@@ -595,7 +595,7 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
     q: "The nox03 run of Choupo (seulex, rtol 1e-8) takes 0.212 s end to end and 0.103 s in integration. How much of the end-to-end time lies outside the integration?",
     options: ["0.315 s", "0.109 s", "0.046 s", "0.251 s"],
     correct: 1,
-    feedback: "0.212 − 0.103 = 0.109 s: start-up, mainly reading and hashing the data files. For Cantera, 0.251 − 0.046 = 0.205 s, of which Python's import alone costs 0.15 s. Integration alone is 2.25 times Cantera's; end to end the ratio is 0.84, so a comparison states which of the two it makes (sections 5 and 8).",
+    feedback: "0.212 − 0.103 = 0.109 s: start-up, mainly reading and hashing the data files. For Cantera, 0.251 − 0.046 = 0.205 s, of which Python's import alone costs 0.15 s. Integration alone is 2.25 times Cantera's; end to end the ratio is 0.84, so a comparison states which of the two it makes (Cost of one evaluation, and Profiling and verification of a speed-up).",
     origins: ["engine", "page"],
   },
   {
@@ -603,7 +603,7 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
     q: "For nox02 (seulex, rtol 1e-8) the vessels take 3.3 times Cantera's time on one thread and 1.1 times on four. What is the speed-up of four threads over one?",
     options: ["4.0", "1.8", "3.0", "0.33"],
     correct: 2,
-    feedback: "3.3/1.1 = 3.0, an efficiency of 75 % on four threads. Rodas4 at 1e-8 gives 5.8/3.2 = 1.8. The gain from one shared step to a step per vessel is larger: 20.1 against 3.3 (section 6).",
+    feedback: "3.3/1.1 = 3.0, an efficiency of 75 % on four threads. Rodas4 at 1e-8 gives 5.8/3.2 = 1.8. The gain from one shared step to a step per vessel is larger: 20.1 against 3.3 (Many vessels in one run).",
     origins: ["engine", "page"],
   },
   {
@@ -611,7 +611,7 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
     q: "A mode with |λ| = 2e4 1/s is crossed by a step of 5e-5 s. What leading-order estimate of the relative mid-step error of the cubic Hermite interpolant does this step give?",
     options: ["2.6e-3", "1.6e-4", "1.0e-2", "6.5e-4"],
     correct: 0,
-    feedback: "z = λh = 1, so the leading-order estimate of the defect is z⁴/384 = 1/384 = 2.6e-3 (for y = exp(-t) over one unit step the exact mid-step interpolation error is 2.648e-3, against 2.604e-3 from the estimate). With 1e4 1/s the same step gives z = 0.5 and 1.6e-4. The factor z⁴ is why the cubic is harmless on slow modes and large on a stiff step (section 7).",
+    feedback: "z = λh = 1, so the leading-order estimate of the defect is z⁴/384 = 1/384 = 2.6e-3 (for y = exp(-t) over one unit step the exact mid-step interpolation error is 2.648e-3, against 2.604e-3 from the estimate). With 1e4 1/s the same step gives z = 0.5 and 1.6e-4. The factor z⁴ is why the cubic is harmless on slow modes and large on a stiff step (Dense output between steps).",
     origins: ["page"],
   },
 ];

@@ -34,13 +34,14 @@ import { filesToCaseFiles, tutorialByName } from "../../cases/tutorials.js";
 import { applyBreak, refusalOf, type CaseBreak } from "./caseAssembly.js";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { CirculationFigure, SensorFigure } from "./ColumnCaseStudyFigures.js";
 import { OriginMark } from "./origin.js";
 import { CASE_STUDY_LIMITS, CASE_STUDY_OPENING, CASE_STUDY_PROBLEMS, CASE_STUDY_QUIZ, CASE_STUDY_STEPS } from "./columnCaseStudyLesson.js";
 import { CS, SHORTCUT_REFUSAL, MODEL_ACTIVITY, MODEL_VAPOUR, caseStudyProblemSolutions, stepRows, type Row } from "./columnCaseStudyFacts.js";
 
 export const CASE_STUDY_THEORY_LABEL = "sec:column-case-study";
 
-const sig = (v: number | null): string => (typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(6))) : "—");
+const sig = (v: number | null, digits = 6): string => (typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(digits))) : "—");
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
@@ -49,7 +50,7 @@ function NumberCard({ n, title, extra }: { n: number; title: string; extra?: Rea
   return (
     <Box p="xs" style={CARD} data-card={`step${n}`}>
       <Title order={5}>{title}</Title>
-      <OriginMark of="engine" run={{ mode: "recorded", case: CS.measured, commit: "goldens of the five cases" }} note="the rows marked engine are golden rows of the cases named in the last column" />
+      <OriginMark of="engine" run={{ mode: "recorded", case: CS.measured, commit: "stored results of the five cases" }} note="the rows marked engine are stored results of the cases named in the last column" />
       <OriginMark of="page" arithmetic="a unit conversion, a sum or difference of two engine numbers, a ratio, a relative difference" note="the rows marked page are the page's arithmetic" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
@@ -57,7 +58,7 @@ function NumberCard({ n, title, extra }: { n: number; title: string; extra?: Rea
           <Table.Tbody>
             {rows.map((r, i) => (
               <Table.Tr key={i} data-number-of={r.by}>
-                <Table.Td>{r.what}</Table.Td><Table.Td style={{ textAlign: "right" }}>{sig(r.value)}</Table.Td>
+                <Table.Td>{r.what}</Table.Td><Table.Td style={{ textAlign: "right" }}>{r.by === "page" ? sig(r.value, 4) : sig(r.value)}</Table.Td>
                 <Table.Td>{r.unit}</Table.Td><Table.Td>{r.by}</Table.Td><Table.Td>{r.of}</Table.Td>
               </Table.Tr>
             ))}
@@ -76,7 +77,7 @@ const stopSentence = (
   </Box>
 );
 const models = (
-  <Text size="xs" mt="xs" data-models="">Declared by the case: liquid {MODEL_ACTIVITY}, vapour {MODEL_VAPOUR}.</Text>
+  <Text size="xs" mt="xs" data-models="">Declared by the case: liquid {MODEL_ACTIVITY}, vapor {MODEL_VAPOUR}.</Text>
 );
 const costNote = (
   <Text size="xs" mt="xs" data-extrapolated="">
@@ -138,7 +139,7 @@ function Problems(): JSX.Element {
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed={<>the numbers of each statement; no property is looked up</>}
-        arithmetic="the arithmetic of the steps above, evaluated on the numbers of each statement"
+        arithmetic="the arithmetic of the sections above, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {CASE_STUDY_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
@@ -161,9 +162,13 @@ function Problems(): JSX.Element {
 export function caseStudyBlocks(): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const extras: Record<number, React.ReactNode> = { 2: models, 4: stopSentence, 6: costNote, 12: <DamagedRuns /> };
+  const figures: Record<number, React.ReactNode> = {
+    5: <CirculationFigure mark={<OriginMark of={["engine", "page"]} run={{ mode: "recorded", case: CS.sized, commit: "stored results of the five cases" }} arithmetic="vapor D (1 + R); reflux R D; boil-up = its ratio times the bottoms; liquid to the reboiler = boil-up + bottoms" />} />,
+    10: <SensorFigure />,
+  };
   const steps: LessonBlock[] = CASE_STUDY_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
-    pieces: [{ kind: "step", n: s.n } as Piece, bench(<NumberCard n={s.n} title={TITLES[s.n]!} extra={extras[s.n]} />)],
+    pieces: [{ kind: "step", n: s.n } as Piece, ...(figures[s.n] ? [bench(figures[s.n])] : []), bench(<NumberCard n={s.n} title={TITLES[s.n]!} extra={extras[s.n]} />)],
   }));
   return [...steps, { id: "problems", title: "Open problems with worked solutions", pieces: [bench(<Problems />)] }];
 }

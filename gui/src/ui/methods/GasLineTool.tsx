@@ -117,7 +117,7 @@ const marks = (arithmetic: string, assumed?: string): JSX.Element => (
   <OriginMark of={["page", "assumption"]} arithmetic={arithmetic} set={SET}
     {...(assumed ? { assumed } : {})}
     note={assumed
-      ? `the page's arithmetic at the flow and length set above; assumed: ${assumed}`
+      ? "the page's arithmetic at the flow and length set above"
       : "the page's arithmetic (the engine's equations) at the flow and length set above"} />
 );
 
@@ -141,7 +141,7 @@ export function GasLineTool(): JSX.Element {
   const view = useMemo(() => {
     if (st.inletChoked) return null;
     const xLine = Math.min(len, st.Lmax * 0.999999);
-    const xDom = st.Lmax > 3 * len ? len : Math.max(len, st.Lmax);
+    const xDom = st.Lmax > 3 * len ? len : Math.max(len, 1.1 * st.Lmax);
     const pr = profile(PIPE09, flow, xLine, 120);
     const toPts = (v: number[]): (readonly [number, number])[] =>
       v.map((P, i) => [pr.x[i]!, P * BAR] as const);
@@ -305,7 +305,7 @@ export function GasLineTool(): JSX.Element {
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-flag-note="">
         Relative error of the outlet pressure of the mean-density formula against the length, at the flow
-        of the control, up to 98 % of L_max.  The grey line is where the pressure has fallen by 40 % of the
+        of the control, up to 98 % of L_max.  The gray line is where the pressure has fallen by 40 % of the
         inlet pressure{L40 !== null ? ` (L = ${g4(L40)} m at this flow)` : ""}: the level at which the
         engine issues its advisory, a convention of the engine and not a bound derived from the equations.
       </Text>
@@ -488,7 +488,7 @@ export function GasLineTool(): JSX.Element {
   ];
   const validityCard = (
     <Box px="sm" py={8} style={BOX} data-card="validity">
-      <OriginMark of="engine" note="statements of the engine's source, src/unitOperations/hydraulics/Pipe.cpp; each fragment is held to the file by the page's test" />
+      <OriginMark of="engine" note="statements of the engine's source, src/unitOperations/hydraulics/Pipe.cpp" />
       <Box style={SCROLL} mt={4}>
         <Table withTableBorder withColumnBorders fz="xs" data-left-out="">
           <Table.Thead><Table.Tr>

@@ -114,9 +114,9 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
         + "leaving above it, and under it the pressure along that path: "
         + `flat at P1 = ${bar(P1)} bar, falling to its lowest at the vena `
         + `contracta just past the seat (${below ? "below zero, which a liquid cannot follow"
-          : choked ? `held near ${bar(Pvc)} bar by vaporisation: the flow is choked`
+          : choked ? `held near ${bar(Pvc)} bar by vaporization: the flow is choked`
           : `${bar(Pvc)} bar`}), `
-        + `then recovering to P2 = ${bar(P2)} bar, drawn against the vapour `
+        + `then recovering to P2 = ${bar(P2)} bar, drawn against the vapor `
         + `pressure Pv = ${bar(Pv)} bar.  ${flashing ? "The outlet is below Pv: flashing."
           : cavitating ? "Only the vena contracta is below Pv: cavitation." : "Nothing falls below Pv."}`}>
       {/* -- the valve body (cutaway) -- */}
@@ -165,7 +165,7 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
       <Label x={x0 + 4} y={yPv - 4} anchor="start" size={11} fill={HUE_B} weight={600}>Pv</Label>
       <path d={path} fill="none" stroke={HUE_A} strokeWidth={2.5} />
       <Label x={x0 + 4} y={y(P1) - 5} anchor="start" size={11}>P1</Label>
-      <Label x={x1 - 4} y={Math.abs(y(P2) - yPv) < 14 && y(P2) + 14 < bot ? y(P2) + 13 : y(P2) - 5}
+      <Label x={x1 - 4} y={Math.abs(y(P2) - yPv) < 14 ? (y(P2) + 14 < bot ? y(P2) + 13 : Math.min(y(P2), yPv) - 5) : y(P2) - 5}
         anchor="end" size={11}>P2</Label>
       {/* the vena-contracta value sits UNDER the axis, where no curve runs */}
       <Label x={xs.vc} y={bot + 13} size={11}>{below ? "Pvc < 0" : choked ? "Pvc ≈ F_F·Pv" : "Pvc"}</Label>
@@ -178,7 +178,7 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
               r={2.5 + i * 0.8} fill="none" stroke={HUE_B} strokeWidth={1.2} />
           ))}
           {flashing && [0, 1, 2, 3].map((i) => (
-            <circle key={`f${i}`} cx={xs.out - 6 + i * 13} cy={y(P2) - 12 - (i % 2) * 4}
+            <circle key={`f${i}`} cx={xs.out - 16 + i * 11} cy={y(P2) - 12 - (i % 2) * 4}
               r={3 + i * 0.7} fill="none" stroke={HUE_B} strokeWidth={1.2} />
           ))}
           {cavitating && (
@@ -196,7 +196,7 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
             </g>
           )}
           {flashing && (
-            <Label x={xs.out + 14} y={Math.min(y(P2), yPv) - 26} size={10} fill={HUE_B}>vapour stays</Label>
+            <Label x={xs.out + 14} y={Math.min(y(P2), yPv) - 26} size={10} fill={HUE_B}>vapor stays</Label>
           )}
         </g>
       )}
@@ -299,7 +299,7 @@ export function StagesDrawing({ stages, Pv }: { stages: readonly Stage[]; Pv: nu
     <svg viewBox={`0 0 ${W} ${H}`} style={SVG_STYLE} role="img"
       aria-label={`A trim of ${n} stage${n > 1 ? "s" : ""} drawn as ${n} restrictions in a pipe, `
         + "and under them the pressure stepping down through each, with a dip "
-        + `at each vena contracta.  ${bad} of the ${n} dips reach the vapour pressure.`}>
+        + `at each vena contracta.  ${bad} of the ${n} dips reach the vapor pressure.`}>
       {/* the pipe and its restrictions */}
       <line x1={x0} x2={x1} y1={18} y2={18} stroke={INK} strokeWidth={1.5} />
       <line x1={x0} x2={x1} y1={56} y2={56} stroke={INK} strokeWidth={1.5} />
@@ -514,7 +514,7 @@ export function BubbleCollapseDrawing(): JSX.Element {
   return (
     <svg viewBox="0 0 360 190" style={SVG_STYLE} role="img"
       aria-label={"The life of a cavitation bubble near a wall, left to "
-        + "right along the flow.  Where the pressure is below the vapour "
+        + "right along the flow.  Where the pressure is below the vapor "
         + "pressure the bubble grows; carried to where the pressure has "
         + "recovered, it collapses unevenly, its far side folding in to "
         + "drive a thin jet of liquid at the wall; repeated millions of times "

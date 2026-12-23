@@ -56,6 +56,7 @@ import {
   agreesWithSphere, distance, distanceSquared, distanceTerms, hildebrand, mixTriple, rowAt, teas, tripleLength,
   volumeFractionOfSecond, type Triple,
 } from "./solventMixtureHand.js";
+import { niceTicks } from "./axisTicks.js";
 
 /** The bundled witnesses the chapter runs in the browser, and the CSVs their
  *  propsDicts declare.  The names here must match the dicts' `output { file }`
@@ -132,7 +133,7 @@ function RaPlot({ table, xLabel, r0, selected }: RaPlotProps): JSX.Element {
     }
   }
   const sel = selected !== undefined ? rows[selected] : undefined;
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yMax);
+  const yTicks = niceTicks(0, yMax);
   let path = "";
   let pen = false;
   for (const r of rows) {
@@ -189,7 +190,8 @@ function RaPlot({ table, xLabel, r0, selected }: RaPlotProps): JSX.Element {
         {best && (
           <g>
             <circle cx={sx(best.s)} cy={sy(best.Ra)} r={9} fill="none" stroke={TARGET} strokeWidth={2} />
-            <text x={sx(best.s)} y={sy(best.Ra) - 14} fontSize={11} fill={TARGET} textAnchor="middle">
+            <text x={sx(best.s) + (best.s < 0.5 ? 12 : -12)} y={sy(best.Ra) + 24} fontSize={11} fill={TARGET}
+              textAnchor={best.s < 0.5 ? "start" : "end"}>
               minimum Ra {fmt(best.Ra, 3)} at {fmt(best.s, 2)}
             </text>
           </g>
@@ -264,7 +266,7 @@ function TeasTriangle({ table }: { table: BlendTable }): JSX.Element {
       {tgt && (
         <g>
           <circle cx={tgt[0]} cy={tgt[1]} r={6} fill="none" stroke={TARGET} strokeWidth={2} />
-          <text x={tgt[0] + 9} y={tgt[1] + 4} fontSize={11} fill={TARGET}>target</text>
+          <text x={tgt[0] + 9} y={tgt[1] + 16} fontSize={11} fill={TARGET}>target</text>
         </g>
       )}
     </svg>
@@ -491,13 +493,13 @@ export function SolventMixtureTool(): JSX.Element {
       <Example n={2} title="Distance of pure acetone from polystyrene">
         <OriginMark of={["engine", "page", "reference"]}
           arithmetic="Ra^2 = 4 (dD - dD0)^2 + (dP - dP0)^2 + (dH - dH0)^2; RED = Ra / R0"
-          note="the centre and radius of polystyrene are Hansen's (1967, Table 4.1) as the case's record carries them; the engine's Ra is the hansenMixture row of the pure end" />
+          note="the center and radius of polystyrene are Hansen's (1967, Table 4.1) as the case's record carries them; the engine's Ra is the hansenMixture row of the pure end" />
         {acet && targetTriple && tgtReal && lastRow ? (
           <Text size="sm" data-example-distance="">
-            Acetone ({fmt(acet.dD, 3)}, {fmt(acet.dP, 3)}, {fmt(acet.dH, 3)}) MPa½ against the centre
+            Acetone ({fmt(acet.dD, 3)}, {fmt(acet.dP, 3)}, {fmt(acet.dH, 3)}) MPa½ against the center
             ({fmt(targetTriple.dD, 3)}, {fmt(targetTriple.dP, 3)}, {fmt(targetTriple.dH, 3)}) MPa½:
             Ra² = 4 × ({fmt(acet.dD - targetTriple.dD, 3)})² + ({fmt(acet.dP - targetTriple.dP, 3)})² + ({fmt(acet.dH - targetTriple.dH, 3)})²
-            = {fmt(distanceTerms(acet, targetTriple).d, 3)} + {fmt(distanceTerms(acet, targetTriple).p, 3)} + {fmt(distanceTerms(acet, targetTriple).h, 3)}
+            = {fmt(distanceTerms(acet, targetTriple).d, 3)} + {fmt(distanceTerms(acet, targetTriple).p, 3)} + {fmt(distanceTerms(acet, targetTriple).h, 3)}{" "}
             = {fmt(distanceSquared(acet, targetTriple), 3)} MPa, so Ra = {fmt(distance(acet, targetTriple), 3)} MPa½
             and RED = {fmt(distance(acet, targetTriple), 3)} / {fmt(tgtReal.R0, 4)} = {fmt(distance(acet, targetTriple) / tgtReal.R0, 3)}.
             The engine's row gives Ra = {fmt(lastRow.Ra, 3)} MPa½ and RED = {fmt(lastRow.RED, 3)}: inside the sphere,

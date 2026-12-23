@@ -128,7 +128,7 @@ export function SecondLawPlot({ surface, duty }: { surface: SecondLawSurface; du
     : "<br>Not drawn (not judged by the engine): "
       + unjudged.map((r) => `${r.unit}${r.reason ? " — " + r.reason : ""}`).join("; ") + ".";
   const note = "The top bar is where the plant wastes the most useful energy: start there.  "
-    + "S_gen = Σ(F s)out − Σ(F s)in − Σ Q/T is a LOWER bound (each heat at the temperature that favours the unit), "
+    + "S_gen = Σ(F s)out − Σ(F s)in − Σ Q/T is a LOWER bound (each heat at the temperature that favors the unit), "
     + "so a negative S_gen is a definite violation.  Shares are of the drawn units' total.  Same rows: Reports > Second law and exergy."
     + unjudgedNote + lwNote;
 

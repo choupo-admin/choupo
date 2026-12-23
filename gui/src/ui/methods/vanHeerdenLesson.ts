@@ -200,7 +200,7 @@ B &= \frac{E_a\, \Delta T_\mathrm{ad}}{R_\mathrm{g}\, T_\mathrm{in}^2} > \frac{4
     ],
     note: "The chapter case is adiabatic, with the rate law of Furusawa, Nishimura and Miyauchi (1969, Eq. 11), so the "
       + "handles available are the feed temperature, the feed flows and the reactor volume.  The esterification "
-      + "that the other CSTR cases of the corpus run is nearly thermoneutral and has one steady state at every "
+      + "that the other CSTR tutorials run is nearly thermoneutral and has one steady state at every "
       + "setting.  The jacketed case tutorials/steady/reactors/cstr06_jacketed declares thermalMode heatExchange "
       + "with UA and T_coolant and shows a removal line with an exchanger in it.",
   },
@@ -248,7 +248,7 @@ export const VAN_HEERDEN_LIMITS: readonly LessonLimit[] = [
   {
     id: "one-reaction-here",
     title: "Single reaction and heat of reaction",
-    body: "The construction generalises (G sums over the extents when several reactions run, and the engine scans "
+    body: "The construction generalizes (G sums over the extents when several reactions run, and the engine scans "
       + "the same way), but the chapter case carries one reaction, propylene oxide hydration, on the rate law "
       + "measured by Furusawa, Nishimura and Miyauchi (1969).  Its heat is the engine's, priced from pure-liquid "
       + "formation enthalpies on an ideal liquid: an adiabatic rise of 57.9 K where the paper measured 45.5 to "
@@ -261,14 +261,14 @@ export const VAN_HEERDEN_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-a-safety-analysis",
     title: "Hazard assessment",
-    body: "Loss of coolant, loss of agitation, a blocked vent, external fire, the {@vapour-pressure|vapour pressure} at the hot "
+    body: "Loss of coolant, loss of agitation, a blocked vent, external fire, the {@vapour-pressure|vapor pressure} at the hot "
       + "intersection, relief sizing and the path of the reactor between states are outside these axes and are "
       + "computed nowhere in this chapter.  The diagram motivates those analyses and does not replace any of them.",
   },
   {
     id: "property-windows",
     title: "Property correlation ranges",
-    body: "An ignited intersection often lies above the temperatures over which the vapour-pressure and "
+    body: "An ignited intersection often lies above the temperatures over which the vapor-pressure and "
       + "heat-capacity fits were declared.  The engine announces each component and each excursion as an "
       + "advisory in the run's own output, which this chapter does not repeat; a hot result is read together with "
       + "the run's log.",

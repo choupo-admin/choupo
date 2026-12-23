@@ -44,7 +44,7 @@ export const SYNGAS_OPENING = "Synthesis gas is a mixture of carbon monoxide and
   + "stoichiometric module M, both computed from the molar flows of the gas.  The gas is made by steam reforming, "
   + "partial oxidation, autothermal reforming or the reforming of methane with carbon dioxide, and the engine "
   + "evaluates each as an equilibrium of the species allowed at the reactor's temperature and pressure.  Reforming "
-  + "is favoured by high temperature and low pressure; carbon deposits when the steam-to-carbon ratio is low; the "
+  + "is favored by high temperature and low pressure; carbon deposits when the steam-to-carbon ratio is low; the "
   + "water-gas shift sets r but leaves M unchanged; the atoms of the feed fix M.  The figure is the engine's "
   + "equilibrium steam reformer at a temperature, a pressure and a steam-to-carbon ratio, with the flows, r, M and "
   + "the duty it publishes.";
@@ -108,7 +108,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "to exist, and returns the composition of lowest {@gibbs-energy|Gibbs energy} that conserves the atoms of the feed; "
       + "no reaction list and no rate enter.  This is the model of a reformer whose catalyst brings the gas "
       + "close to equilibrium at the tube exit; the departure of a real outlet from equilibrium is the temperature "
-      + "approach of the chapter on the Gibbs reactor, and the minimisation itself is the subject of the "
+      + "approach of the chapter on the Gibbs reactor, and the minimization itself is the subject of the "
       + "chapter on element potentials.  The duty \\(\\dot Q\\) the reactor publishes is the enthalpy flow of the outlet "
       + "minus that of the feed, both on the elements datum, so a positive \\(\\dot Q\\) is heat supplied to the gas.  The "
       + "steam-to-carbon ratio S/C of the feed is the molar flow of steam per mole of methane.",
@@ -170,7 +170,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "methane.  It turns two moles of gas into four, so pressure works against it: at a fixed constant, "
       + "raising the pressure P multiplies the pressure factor by P squared, and the mole fractions of the "
       + "products must fall to keep the equality.  Both statements read from the equilibrium condition in mole "
-      + "fractions, derived below.  The Gibbs reactor does not write this equation: it minimises the Gibbs "
+      + "fractions, derived below.  The Gibbs reactor does not write this equation: it minimizes the Gibbs "
       + "energy, and at the minimum every reaction among the declared species satisfies it.  Example 2 gives "
       + "the methane conversion at 5 and 25 bar and at 25 bar and 1200 K.",
     derivation: [
@@ -205,15 +205,15 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     ],
     note: "The equilibrium reactor writes this condition literally, in logarithms, with the pressure term "
       + "ln P/P0 (EquilibriumReactor.cpp, the residual of each reaction); the Gibbs reactor reaches the same "
-      + "composition by minimisation, as the chapter on element potentials shows.",
+      + "composition by minimization, as the chapter on element potentials shows.",
   },
   {
     n: 6,
     title: "Reformer pressure in practice",
     body: "If equilibrium were the only consideration a reformer would run at atmospheric pressure.  Industrial "
       + "steam reformers run well above it, for a reason downstream.  Every user of syngas wants it under "
-      + "pressure (in this corpus the methanol route screen feeds its synthesis gas at 50 bar and the ammonia "
-      + "route screen feeds its synthesis at 150 bar), and the reforming reaction doubles the number of moles.  "
+      + "pressure (the case that screens methanol routes feeds its synthesis gas at 50 bar and the case that screens "
+      + "ammonia routes feeds its synthesis at 150 bar), and the reforming reaction doubles the number of moles.  "
       + "Compression work grows with the moles compressed, so compressing the methane before the reformer is "
       + "cheaper than compressing four moles of syngas after it, the steam being raised from water already "
       + "pumped as a liquid.  The cost is the methane slip of Example 2, recovered by a higher temperature, more "
@@ -402,7 +402,7 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       { sym: "\\Delta q_i", means: "the {@working-capacity|working capacity} of the adsorbent for "
         + "species i: what a bed holds at the high pressure and gives up at "
         + "the low", unit: "mol/kg" },
-      { sym: "\\eta", means: "the utilisation of the equilibrium capacity (the "
+      { sym: "\\eta", means: "the utilization of the equilibrium capacity (the "
         + "case declares 0.80)" },
       { sym: "q_i", means: "the competitive {@langmuir-isotherm|Langmuir} loading of species i at "
         + "the feed composition", unit: "mol/kg" },
@@ -417,8 +417,8 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       { sym: "z_i", means: "the feed mole fraction of species i" },
     ],
     note: "The working capacity and the capture, limited by what the feed brings, are evaluated in PSA.cpp "
-      + "(solve).  CO2 removal by a solvent and sulfur removal are described and not run: no case in the "
-      + "corpus carries either.",
+      + "(solve).  CO2 removal by a solvent and sulfur removal are described and not run in this "
+      + "chapter.",
   },
   {
     n: 13,
@@ -491,8 +491,8 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
   {
     n: 16,
     title: "Synthesis gas inside a recycle loop",
-    body: "Each reactor of this chapter stands alone.  The corpus also carries the step in which syngas "
-      + "becomes a product inside a loop: the chapter on the {@limiting-reactant|limiting reactant} follows hydrogen and nitrogen "
+    body: "Each reactor of this chapter stands alone.  The step in which syngas "
+      + "becomes a product inside a loop is treated elsewhere: the chapter on the {@limiting-reactant|limiting reactant} follows hydrogen and nitrogen "
       + "around an ammonia synthesis loop with its purge, where the ratio requirements of the section on "
       + "products are paid for when they are not met.  The four host cases of the examples are bundled "
       + "tutorials and can be opened in their own tabs from the list of benches.",
@@ -514,14 +514,14 @@ export const SYNGAS_LIMITS: readonly LessonLimit[] = [
       + "answered in words; the engine computes no rate in these benches." },
   { id: "deactivation", title: "Catalyst activity and carbon form",
     body: "Sulfur poisoning, sintering and the slow loss of activity of a real catalyst are outside the "
-      + "model.  Carbon is predicted as equilibrium graphite, which states whether the gas favours deposition; "
-      + "the filamentary carbon that grows on nickel, and its rate of growth, are not modelled." },
+      + "model.  Carbon is predicted as equilibrium graphite, which states whether the gas favors deposition; "
+      + "the filamentary carbon that grows on nickel, and its rate of growth, are not modeled." },
   { id: "tubes", title: "Reformer tubes and furnace",
     body: "The duty \\(\\dot Q\\) is a number at the reactor boundary.  Heat transfer through the tube wall, the tube-wall "
       + "temperature that limits a real reformer, the furnace firing and the pressure drop are not computed." },
   { id: "gasifier", title: "Solid feeds",
     body: "A coal or biomass feed is a solid, and no reactor in Choupo carries a solid feed into its "
-      + "equilibrium.  Char, tar, ash and slag, the devolatilisation of the fuel and the behaviour of a real "
+      + "equilibrium.  Char, tar, ash and slag, the devolatilization of the fuel and the behavior of a real "
       + "gasifier are outside the model." },
   { id: "ideal", title: "Ideal-gas thermodynamics",
     body: "The benches use ideal-gas thermodynamics at every pressure, and no {@fugacity|fugacity} correction is applied.  "
@@ -541,7 +541,7 @@ export const SYNGAS_LIMITS: readonly LessonLimit[] = [
 export const SYNGAS_QUIZ: readonly QuizQuestion[] = [
   {
     id: "hot-low-pressure", steps: [5, 6],
-    q: "Steam reforming turns two moles of gas into four and absorbs heat, so equilibrium alone favours a "
+    q: "Steam reforming turns two moles of gas into four and absorbs heat, so equilibrium alone favors a "
       + "high temperature and a low pressure.  What is the reason that industrial reformers nevertheless "
       + "run well above atmospheric pressure?",
     options: [

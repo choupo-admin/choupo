@@ -614,6 +614,9 @@ export function readReconciliation(
     };
   });
 
+  //  The declared uncertainty is written in the `measured` table, keyed by the
+  //  same label, and not in the row of the adjustment.
+  const measured = (blk["measured"] ?? {}) as { [k: string]: { [k: string]: unknown } | undefined };
   const rowsBlk = (blk["adjustments"] ?? {}) as { [k: string]: unknown };
   const rows: ReconciledRow[] = Object.entries(rowsBlk).map(([label, v]) => {
     const o = v as { [k: string]: unknown };
@@ -623,7 +626,7 @@ export function readReconciliation(
       reported: asNumber(o["reportedValue"]),
       adjusted: asNumber(o["adjustedValue"]),
       correctionSigma: asNumber(o["correctionSigma"]),
-      sigmaPct: asNumber(o["uncertaintyPct"]),
+      sigmaPct: asNumber(measured[label]?.["uncertainty"]),
       responsible: String(o["constraintResponsible"] ?? ""),
       causedBy: Object.entries(caused)
         .map(([law, d]) => ({ law, deltaSigma: asNumber(d) })),

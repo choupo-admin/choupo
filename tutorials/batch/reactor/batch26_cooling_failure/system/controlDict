@@ -31,6 +31,7 @@
   do.  Narrative: system/flowsheetDict header.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoBatch;
 description   "Cooling failure on a batch (fictitious A + B -> P in solvent S): isothermal at 330 K, the jacket stops at t_f, the accumulated B drives T to T_cf";
 

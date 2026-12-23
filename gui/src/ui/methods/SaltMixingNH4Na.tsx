@@ -89,9 +89,9 @@ export function NH4NaFieldsCard(): JSX.Element {
           layout={lay("Solubility of the saturating salt along its field", "T  [K]", "molality of the saturating salt  [mol/kg water]")} />
       </Box>
       <Text size="xs" c="dimmed">
-        Each dot is a saturation temperature at one fixed level of the co-salt: NaCl falls and NH4Cl
-        rises with temperature.  The fit saw only {CASE_FIT.nFit} of these rows, those inside
-        {" "}{g(CASE_FIT.tMin)}-{g(CASE_FIT.tMax)} K; the crosses mark where the engine re-solves
+        Each dot is a saturation temperature at one fixed level of the co-salt: both solubilities rise
+        with temperature, that of NaCl slightly.  The fit saw only {CASE_FIT.nFit} of these rows, between
+        {" "}{g(CASE_FIT.tMin)} and {g(CASE_FIT.tMax)} K; the crosses mark where the engine re-solves
         the fitted rows and the {CASE_FIT.nHeldOut} it was never shown.
       </Text>
     </Card>
@@ -176,16 +176,16 @@ export function NH4NaDiagnosisCard(): JSX.Element {
         (1) Pure salts. The same laboratory also measured each salt alone.
         With the catalogue's K(T) the engine mispredicts those end-points: sal-ammoniac reaches
         SI {g(worst.rFit / LN10)} at {worst.T} K, a solubility error of {worst.errPct} %.  A mixing
-        signal is about a percent, so theta and psi would absorb that error.
+        signal is a few percent (Example 8), so theta and psi would absorb that error.
       </Text>
       <Box data-figure="nh4na-binary" style={{ width: "100%", height: 320 }}>
         <Plot data={traces} useResizeHandler style={{ width: "100%", height: "100%" }}
-          layout={lay("The pure-salt end-points, before and after the case's own K(T)", "T  [K]", "predicted minus measured solubility  [%]")} />
+          layout={lay("The pure-salt end-points, before and after the case's own K(T)", "T  [K]", "predicted − measured  [%]")} />
       </Box>
       <Text size="xs" c="dimmed" mb={6}>Catalogue K(T), every end-point of the laboratory:</Text>
       {binaryTable(BINARY_CATALOGUE)}
       <Text size="sm" mt={10} mb={6}>
-        (2) Fit with each K(T), then each crystallisation field alone. If the model is right the NaCl
+        (2) Fit with each K(T), then each crystallization field alone. If the model is right the NaCl
         field and the NH4Cl field give the same theta and psi.  With the catalogue's K(T) they do not:
         the grade is rejected.  With the case's own K(T), drawn from the binary rows, they agree.
       </Text>

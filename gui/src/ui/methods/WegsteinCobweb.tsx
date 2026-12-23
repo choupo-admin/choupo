@@ -247,7 +247,7 @@ const Figure = lazy(async () => {
           yaxis: { ...darkLayout.yaxis, range: [a0, a1], scaleanchor: "x",
             scaleratio: 1, constrain: "domain",
             title: { text: `g(${name}) out of the sweep  [${unit}]` } },
-          legend: { ...darkLayout.legend, x: 0.02, y: 0.98 },
+          legend: { ...darkLayout.legend, orientation: "h", x: 0, y: -0.2 },
           showlegend: true,
         }}
         config={PLOT_CONFIG}

@@ -353,7 +353,7 @@ export function ThreeVerdicts(): JSX.Element {
   const LINE = 112;
   return (
     <Fig id="three-verdicts" w={600} h={250}
-      caption="The three judgements of one landscape of tm (lower on the page is lower ground). Left: starts, all in the left half, find the shallow dip and never reach the deep one. Middle: second-order steps land on the bottom of the dip they descend and the ground rises round it. Right: boxes cover everything; the floor under each box lies above the water line except where the deep dip crosses it."
+      caption="The three judgments of one landscape of tm (lower on the page is lower ground). Left: starts, all in the left half, find the shallow dip and never reach the deep one. Middle: second-order steps land on the bottom of the dip they descend and the ground rises round it. Right: boxes cover everything; the floor under each box lies above the water line except where the deep dip crosses it."
     >
       {[15, 215, 415].map((px) => <path key={px} d={path(panel(px))} fill="none" stroke={BLUE} strokeWidth={2.4} />)}
       <Label x={100} y={18} t="Found by starts" weight={700} />
@@ -500,7 +500,7 @@ export interface CertificateRuns {
 const cell = (children: ReactNode, bold = false): JSX.Element =>
   <Table.Td style={{ verticalAlign: "top", fontWeight: bold ? 700 : undefined }}>{children}</Table.Td>;
 
-/** Example 8: the verdicts of the certificate, and one feed judged three ways. */
+/** Example 7: the verdicts of the certificate, and one feed judged three ways. */
 export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): JSX.Element {
   const bin = parseCertificates(runs.binary);
   const ter = parseCertificates(runs.ternary);
@@ -518,8 +518,8 @@ export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): J
     ...(marg ? [marg.sentence] : []),
   ];
   return (
-    <Box px="sm" py={8} data-example={8} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
-      <Title order={5}>Example 8. One feed judged three ways</Title>
+    <Box px="sm" py={8} data-example={7} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
+      <Title order={5}>Example 7. One feed judged three ways</Title>
       <Box mt={4} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <OriginMark of="engine" run={{ mode: "live", case: "props/thermo/stability02_water_ethanol_benzene", busy: false }}
           note="the logs of the engine's runs of stability01_ethanol_water, stability02_water_ethanol_benzene and vlle08_ll_local_minimum_witness, read line by line; no number on this card is typed" />
@@ -556,7 +556,7 @@ export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): J
             <Box style={{ overflowX: "auto" }}>
               <Table withTableBorder withColumnBorders fz="xs" data-three-ways="">
                 <Table.Thead><Table.Tr>
-                  <Table.Th>judgement</Table.Th><Table.Th>what it did</Table.Th><Table.Th>what it returned</Table.Th>
+                  <Table.Th>judgment</Table.Th><Table.Th>what it did</Table.Th><Table.Th>what it returned</Table.Th>
                 </Table.Tr></Table.Thead>
                 <Table.Tbody>
                   <Table.Tr data-way="starts">
@@ -574,7 +574,7 @@ export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): J
                   </Table.Tr>
                   <Table.Tr data-way="certificate">
                     {cell("proven by boxes", true)}
-                    {cell(<>{unstable.boxes} boxes bounded; the first box whose centre lies below the threshold ends the search</>)}
+                    {cell(<>{unstable.boxes} boxes bounded; the first box whose center lies below the threshold ends the search</>)}
                     {cell(<>{unstable.verdict}: tm at most {unstable.tmUpper} at ({unstable.point})</>)}
                   </Table.Tr>
                 </Table.Tbody>
@@ -582,7 +582,7 @@ export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): J
             </Box>
             <P>
               All three agree that the feed is unstable, and they return different compositions: the certificate
-              stops at the centre of the first box that proves it, and the lowest tm of the converged search is a
+              stops at the center of the first box that proves it, and the lowest tm of the converged search is a
               deeper point of the same surface. What differs is what each returned can be used for: the search names the
               phase that forms, the certificate gives a proof that holds at every composition for the model as stored.
             </P>
@@ -664,17 +664,17 @@ export function TwoRoutes(): JSX.Element {
       caption="Two routes to the same two liquids. Above: the test has already found where a second liquid starts, and the flash goes from there to the answer. Below: the same answer sought again from several starts by comparing values of G."
     >
       <Label x={10} y={20} t="Stability-driven route (the default)" anchor="start" weight={700} size={13} />
-      <Step x={10} y={30} w={150} t="test finds the incipient liquid" c={BLUE} />
-      <Arr x1={162} x2={196} y={47} />
-      <Step x={198} y={30} w={150} t="split from that liquid" c={GREEN} />
-      <Arr x1={350} x2={384} y={47} />
-      <Step x={386} y={30} w={190} t="Newton on equal activities" c={ORANGE} />
-      <Label x={10} y={102} t="Minimisation first (model gibbsMinimisation)" anchor="start" weight={700} size={13} />
-      <Step x={10} y={112} w={150} t="start again, from six places" c={BLUE} />
-      <Arr x1={162} x2={196} y={129} />
-      <Step x={198} y={112} w={150} t="compare G, hundreds of times" c={RED} />
-      <Arr x1={350} x2={384} y={129} />
-      <Step x={386} y={112} w={190} t="Newton on equal activities" c={ORANGE} />
+      <Step x={6} y={30} w={178} t="test finds the incipient liquid" c={BLUE} />
+      <Arr x1={186} x2={208} y={47} />
+      <Step x={210} y={30} w={178} t="split from that liquid" c={GREEN} />
+      <Arr x1={390} x2={412} y={47} />
+      <Step x={414} y={30} w={180} t="Newton on equal activities" c={ORANGE} />
+      <Label x={10} y={102} t="Minimization first (model gibbsMinimisation)" anchor="start" weight={700} size={13} />
+      <Step x={6} y={112} w={178} t="start again, from six places" c={BLUE} />
+      <Arr x1={186} x2={208} y={129} />
+      <Step x={210} y={112} w={178} t="compare G, hundreds of times" c={RED} />
+      <Arr x1={390} x2={412} y={129} />
+      <Step x={414} y={112} w={180} t="Newton on equal activities" c={ORANGE} />
     </Fig>
   );
 }
@@ -694,9 +694,9 @@ export function FlashRoutesTable({ live }: { live: ReturnType<typeof parseStabil
   return (
     <Box data-flash-routes="" style={{ overflowX: "auto" }}>
       <OriginMark of="engine" run={{ mode: "recorded", case: FLASH_ROUTES.case, commit: FLASH_ROUTES.commit }}
-        note="the logs of choupoSolve on vlle01_waterButanol as shipped and with the line `model gibbsMinimisation;` added to the unit (stored; the props case of the figures above cannot carry the word); the run time is the whole process, mostly the reading of the catalogue" />
+        note="the logs of choupoSolve on vlle01_waterButanol as shipped and with the line model gibbsMinimisation; added to the unit (stored; the props case of the figures above cannot carry the word); the run time is the whole process, mostly the reading of the catalogue" />
       <table style={{ borderCollapse: "collapse", fontSize: 13, minWidth: 560 }}>
-        <thead><tr>{["", "stability-driven (default)", "minimisation first"].map((h) => <th key={h} style={th}>{h}</th>)}</tr></thead>
+        <thead><tr>{["", "stability-driven (default)", "minimization first"].map((h) => <th key={h} style={th}>{h}</th>)}</tr></thead>
         <tbody>{rows.map(([k, x, y]) => (
           <tr key={k}><td style={{ ...td, fontWeight: 700 }}>{k}</td><td style={td}>{x}</td><td style={td}>{y}</td></tr>))}</tbody>
       </table>
@@ -714,10 +714,10 @@ export function FlashRoutesTable({ live }: { live: ReturnType<typeof parseStabil
 /** The part "Why this route and not the minimisation", for the end of the flash section. */
 export function flashWhyPieces(live: ReturnType<typeof parseStabilityRoute>): Piece[] {
   return [
-    { kind: "heading", title: "Why this route and not the minimisation" },
+    { kind: "heading", title: "Why this route and not the minimization" },
     bench(<P>
       The test of the feed has already done the hard part: it has found a composition below the tangent plane, the
-      direction in which a second liquid starts. The earlier route threw that away and searched again, from six places,
+      direction in which a second liquid starts. The minimization throws that away and searches again, from six places,
       by comparing values of the Gibbs energy. The default route keeps it: from that composition the phase fraction,
       the two compositions and the equal-activity equations follow in a few steps.
     </P>),
@@ -733,9 +733,9 @@ export function flashWhyPieces(live: ReturnType<typeof parseStabilityRoute>): Pi
     bench(<FlashRoutesTable live={live} />),
     bench(<P>
       What the route can hide: where it finds no pair below the feed&apos;s Gibbs energy, the flash falls back to the
-      minimisation and prints a NOTE line, &quot;the route from the incipient phase gave no split (...); falling back
-      to the Gibbs minimisation (Nelder-Mead)&quot; (IsothermalFlash.cpp:1146-1149), so the cheaper route never
-      replaces the other silently. The line `model gibbsMinimisation;` selects the minimisation first, for teaching
+      minimization and prints a NOTE line, &quot;the route from the incipient phase gave no split (...); falling back
+      to the Gibbs minimization (Nelder-Mead)&quot; (IsothermalFlash.cpp:1146-1149), so the cheaper route never
+      replaces the other silently. The line model gibbsMinimisation; selects the minimization first, for teaching
       and for a comparison like the one above.
     </P>),
   ];
@@ -764,9 +764,9 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     hides: "A feed with tm between -1e-3 and 0 is called one liquid unless the marginal band catches it.",
     log: "\"unstable = MARGINAL (a split is attempted; it decides)\" (IsothermalFlash.cpp:831-832) and \"a published liquid is marginal: ...\" (IsothermalFlash.cpp:518-525); constants StabilityTest.H:264-275 and the rule StabilityTest.cpp:585-590." },
   { name: "What a substitution counts as converged",
-    what: "A start stops after 100 passes or when the sum of the changes of the mole numbers falls below 1e-6.",
-    why: "The iteration carries no gradient to test, so the size of the step stands in for it.",
-    hides: "A small step is not a flat ground: a slow descent can stop on a slope.",
+    what: "A start stops after 100 passes or when the sum of the changes of the mole numbers falls below 1e-6 and no stationarity residual |ln Y_i + ln gamma_i - h_i| is above 1e-4.",
+    why: "A small step alone is not a flat ground, so the slope at the composition returned is tested as well.",
+    hides: "Close to a critical solution point the step and the slope are both small while the minimum is still some way off; the second-order finish closes that distance.",
     log: "The passes appear as \"substitution steps\" in the work line (StabilityTest.cpp:809-811); the call passes 100 and 1e-6 (IsothermalFlash.cpp:820-821; StabilityTest.cpp:235-243)." },
   { name: "Newton with a shifted Hessian",
     what: "The finish takes Newton steps on tm; when the Hessian is not positive definite, a constant is added to its diagonal (raised tenfold from 1e-3) until the step goes down by a set fraction of the predicted fall (1e-4).",
@@ -789,7 +789,7 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     hides: "A further liquid with a distance between -ε and 0 is certified stable.",
     log: "\"declared: eps = 0.0001, box budget = 200000\" (StabilityCertificateOp.cpp:97-98) and \"tm >= -1e-04 for every trial composition\" in the verdict (StabilityCertificate.cpp:326-357); the threshold StabilityCertificate.cpp:393-397, the default StabilityCertificate.H:114." },
   { name: "The best scale",
-    what: "The engine's distance on mole numbers is minimised over the scale of the trial phase first, which leaves a function of the composition y only.",
+    what: "The engine's distance on mole numbers is minimized over the scale of the trial phase first, which leaves a function of the composition y only.",
     why: "It reduces the search from n unknowns to the n - 1 of the simplex, and the box covers a compact set (StabilityCertificate.H:42-52).",
     hides: "The tm printed with a verdict is the engine's modified distance at that scale, 1 - exp(-tm(y)), not the plain tm of the sections before.",
     log: "Announced in no log line today: the verdict sentence prints the modified value (StabilityCertificate.cpp:326-357)." },
@@ -804,7 +804,7 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     hides: "The floor is lower than the truth, so boxes are cut that did not need to be, and a ternary can exhaust the budget.",
     log: "Announced in no log line today (StabilityCertificate.cpp:170-183); its cost shows in the box counts." },
   { name: "Two floors, the larger kept",
-    what: "A second floor, the mean-value form about the box centre, is bounded as well and the larger of the two is used; a box whose centre is not inside the simplex keeps the first floor alone, and a box that touches a face takes the form in its other coordinates only.",
+    what: "A second floor, the mean-value form about the box center, is bounded as well and the larger of the two is used; a box whose center is not inside the simplex keeps the first floor alone, and a box that touches a face takes the form in its other coordinates only.",
     why: "Near the feed the first floor stalls (the example by hand); the Theory Guide table measures 1411 boxes by the first floor alone against 57 by both for ethanol and water at 1e-4, and the ternary of this section undecided at the budget by the first floor alone.",
     hides: "A box touching a face gets the weaker partial form, and a box whose dependent fraction reaches zero keeps the first floor alone, so a feed close to a pure component costs more boxes.",
     log: "Announced in no log line today; only the total of boxes is printed (StabilityCertificate.cpp:111-123, the branch to the face form on line 114)." },
@@ -813,8 +813,8 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     why: "The dependent fraction carries the sum of every edge's width, so a minor one makes the mean-value form pay for all of them; the source records the radius of its gradient term at 1.1 with butanol at 0.008 last and 0.01 with water at 0.97 last.",
     hides: "The boxes are cut in another order than the model's, so a count differs from one taken before the change; the proof is the same, since the order alters no bound's soundness.",
     log: "Announced in no log line today (StabilityCertificate.cpp:264-273); only the total of boxes is printed." },
-  { name: "The centred form on a face",
-    what: "A box that touches a face y_i = 0 runs the mean-value form in its other free coordinates, about their centres, with the face coordinates left as intervals.",
+  { name: "The centered form on a face",
+    what: "A box that touches a face y_i = 0 runs the mean-value form in its other free coordinates, about their centers, with the face coordinates left as intervals.",
     why: "On a face ln y_i is minus infinity, so the full form cannot run there; without this form every box on a face fell to the first floor, and the boxes of a liquid with minor components crowd the faces.",
     hides: "The form needs the dependent fraction above zero over the whole box; where it is not, nothing is added and the first floor stands.",
     log: "Announced in no log line today (StabilityCertificate.cpp:140-168); only the total of boxes is printed." },
@@ -828,15 +828,15 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     why: "Breadth first reaches an instability early; depth first keeps the memory bounded; the budget and the width stop a search that could not end.",
     hides: "A run that ends UNDECIDED proves nothing either way, and the order does not change the count of a proven run.",
     log: "\"UNDECIDED: N boxes used (budget B), P pending, U unresolved\" (StabilityCertificate.cpp:326-357; the order StabilityCertificate.cpp:407-408, the width rule StabilityCertificate.cpp:433; options StabilityCertificate.H:114-124)." },
-  { name: "UNSTABLE is decided at a centre",
-    what: "The verdict is UNSTABLE as soon as the enclosure of tm at the centre of some box lies entirely below the threshold; the centre is returned.",
+  { name: "UNSTABLE is decided at a center",
+    what: "The verdict is UNSTABLE as soon as the enclosure of tm at the center of some box lies entirely below the threshold; the center is returned.",
     why: "One composition below the tangent plane proves that the feed splits.",
     hides: "The composition returned is the first one found and not the deepest; the converged search of the engine finds the lower value.",
     log: "\"exhibited composition: ...\" and \"tm <= ...\" (StabilityCertificateOp.cpp:103-106; StabilityCertificate.cpp:413-422)." },
   { name: "A stop by name",
-    what: "A model without an interval enclosure of ln gamma (every model but plain NRTL), a feed with a zero mole fraction or an unnormalised feed ends the operation as an error.",
+    what: "A model without an interval enclosure of ln gamma (every model but plain NRTL and UNIQUAC), a feed with a zero mole fraction or an unnormalized feed ends the operation as an error.",
     why: "A made-up verdict would be worse than none.",
-    hides: "Nothing is hidden, but the certificate covers one model family today.",
+    hides: "Nothing is hidden, but the certificate covers two activity models only.",
     log: "\"stabilityCertificate: NOT CERTIFIABLE: <reason>\" with a non-zero exit (StabilityCertificateOp.cpp:88-90; reasons StabilityCertificate.cpp:282-300 and NRTL.cpp:650-655)." },
   { name: "Proven for the model as stored",
     what: "The parameters, the temperature and the feed are taken as the doubles the run holds; the pressure is carried and unused, since an activity model does not depend on it.",
@@ -898,7 +898,7 @@ export function certificatePieces(runs: CertificateRuns): {
         that the ground inside the square cannot go below, however deep a hole might be. If the floor is above the
         water line, the square is cleared, and no hole can be inside it. If the floor is below the line, the square
         cannot be cleared yet, and it is cut into smaller squares, whose floors lie closer to the true ground. When
-        every square is cleared, the field holds no hole, and that is a proof, not a search. If the centre of some
+        every square is cleared, the field holds no hole, and that is a proof, not a search. If the center of some
         square is itself below the line, that spot is a hole, and it is shown. The squares are the boxes of the
         composition simplex, the ground is the tangent-plane distance tm, and the water line is −ln(1 + ε).
       </P>),
@@ -921,7 +921,7 @@ export function certificatePieces(runs: CertificateRuns): {
       bench(<FourSentences id="three-ways-end" lines={BOX_THREE_WAYS} />),
       { kind: "heading", title: "The tricks nobody mentions: the search, the finish and the proof" },
       bench(<P>
-        The three judgements are not the textbook formulas alone. The table names each device the methods add, with its
+        The three judgments are not the textbook formulas alone. The table names each device the methods add, with its
         reason, what it can hide and the log line that announces it, or the statement that none does.
       </P>),
       bench(<TricksTable id="three-ways" rows={TRICKS_THREE_WAYS} />),

@@ -230,7 +230,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   if (err) alerts.push(<Alert key="err" color="red" variant="light">{err}</Alert>);
   if (!pairOk) alerts.push(
     <Alert key="pair" color="yellow" variant="light" title="Pick a humid-gas pair">
-      The chart needs a carrier gas plus a different condensable with a vapour-pressure model.
+      The chart needs a carrier gas plus a different condensable with a vapor-pressure model.
     </Alert>);
   if (advisories.length > 0) alerts.push(
     <Alert key="adv" color="yellow" variant="light" title="Solver advisory">
@@ -391,7 +391,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
       <Box w="100%" style={{ flex: "1 1 auto", minWidth: 0 }}>
         <Text size="sm" data-chart-caption="">
           System: {carrier} and {condensable}.  Total pressure: {paToDisplay(P, Pu)} {pressureLabel(Pu)}.
-          {" "}Abscissa: dry-bulb temperature, °C.  Ordinate: humidity ratio Y, kg of vapour per kg of dry gas.
+          {" "}Abscissa: dry-bulb temperature, °C.  Ordinate: humidity ratio Y, kg of vapor per kg of dry gas.
         </Text>
         {plotPane}
         <OriginMark of={["engine", "assumption"]} run={run}
@@ -461,15 +461,15 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
       {richer !== null && yA !== null && yB !== null && (
         <Text size="sm" data-two-states-result="">
           {richer === 2
-            ? "Per kilogram of dry air the two airs hold the same mass of vapour, to within 5 %."
+            ? "Per kilogram of dry air the two airs hold the same mass of vapor, to within 5 %."
             : (() => {
               const W = EXAMPLE_STATES[richer]!, L = EXAMPLE_STATES[1 - richer]!;
               const times = richer === 0 ? yA / yB : yB / yA;
               return `Per kilogram of dry air, the air at ${W.TC} °C and ${W.RHpct} % holds ${times.toFixed(2)} times the `
-                + `vapour of the air at ${L.TC} °C and ${L.RHpct} %${W.RHpct < L.RHpct ? ", although its relative humidity is the lower" : ""}.`;
+                + `vapor of the air at ${L.TC} °C and ${L.RHpct} %${W.RHpct < L.RHpct ? ", although its relative humidity is the lower" : ""}.`;
             })()}
           {" "}Relative humidity compares a state with saturation at its own temperature; the humidity ratio
-          measures the vapour content.
+          measures the vapor content.
         </Text>
       )}
     </Example>
@@ -551,7 +551,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
         <>
           <Text size="sm">
             A heater takes its intake from one of two air streams and brings it
-            to {g4(ex4.dryerT_C)} °C, adding no vapour.  The states below are the engine's, for air and water
+            to {g4(ex4.dryerT_C)} °C, adding no vapor.  The states below are the engine's, for air and water
             at {pa(EXAMPLE_P)} Pa.
           </Text>
           <OriginMark of={["engine", "assumption"]}

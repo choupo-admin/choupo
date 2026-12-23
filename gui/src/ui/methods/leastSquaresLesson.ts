@@ -40,7 +40,7 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 
 /** The chapter's summary: the definition, the relations, the acceptance rule. */
 export const LS_OPENING = "Parameter estimation by least squares fixes the adjustable coefficients "
-  + "\\(p\\) of a model from measurements: the estimate \\(\\hat p\\) minimises the sum of squared "
+  + "\\(p\\) of a model from measurements: the estimate \\(\\hat p\\) minimizes the sum of squared "
   + "residuals \\(\\chi^2(p) = \\sum_i r_i(p)^2\\), \\(r_i\\) being the value the model gives minus the "
   + "value measured at point \\(i\\).  The search is the Levenberg-Marquardt iteration, a damped "
   + "Gauss-Newton step.  A fitted parameter is worth quoting with the evidence it rests on: its "
@@ -67,7 +67,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "smallest.  The measurements outnumber the coefficients, so no \\(p\\) reduces every "
       + "residual to zero, and the minimum is a property of one model, one dataset and one range of "
       + "conditions.  A point whose bubble temperature fails to converge enters with a residual of "
-      + "1000 K and is counted as penalised.",
+      + "1000 K and is counted as penalized.",
     derivation: [
       { step: "The residual of point i at coefficients p, in the unit of the measured quantity.",
         eq: String.raw`r_i(p) = T_i^{\mathrm{model}}(p) - T_i^{\mathrm{exp}}` },
@@ -82,10 +82,10 @@ export const LS_STEPS: readonly LessonStep[] = [
       { sym: "T_i", means: "the bubble temperature at measurement i, as the model computes it or as the laboratory reported it", unit: "K" },
       { sym: "i", means: "the index over the measurements handed to the fit, from 1 to N" },
       { sym: "N", means: "the number of measurements handed to the fit; the withheld ones are not counted" },
-      { sym: "\\chi", means: "the sum of squared residuals, the single number the search minimises", unit: "K2 here" },
+      { sym: "\\chi", means: "the sum of squared residuals, the single number the search minimizes", unit: "K2 here" },
     ],
     note: "The engine prints this sum as chi2 without a factor.  The Theory Guide writes the "
-      + "objective with a factor of one half; the minimiser is the same and the printed number "
+      + "objective with a factor of one half; the minimizer is the same and the printed number "
       + "differs by 2.  The name is that of the statistic only in form: with equal weights the sum "
       + "carries the unit K², and only the weighted sum of the next section is dimensionless.  "
       + "In the engine: src/propertyOps/FitParameters.cpp (the residual routine).",
@@ -97,7 +97,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "are independent, normally distributed, of zero mean and of known standard deviation "
       + "\\(\\sigma_i\\).  The likelihood of the data is then proportional to "
       + "\\(\\exp(-\\tfrac12 \\sum_i (r_i/\\sigma_i)^2)\\), so that \\(-2\\ln L\\) equals the weighted sum "
-      + "below plus a constant, and maximising \\(L\\) is minimising that sum.  Equal variances reduce "
+      + "below plus a constant, and maximizing \\(L\\) is minimizing that sum.  Equal variances reduce "
       + "it to the plain sum of the preceding section; unequal ones weight each point by its own "
       + "\\(1/\\sigma_i\\).  These are statements about the laboratory, and a fit does not test them.  "
       + "A single bad point costs the squared size of its deviation, which is why an outlier moves a "
@@ -105,7 +105,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "`weighting equal` gives every point the weight 1, and `weighting uncertainty` multiplies "
       + "each residual by \\(1/U_k\\), the expanded uncertainty stated for point k.  The textbook "
       + "weight is \\(1/\\sigma\\) with \\(\\sigma\\) the standard uncertainty; an expanded "
-      + "uncertainty at the 95 % level is \\(U = k\\sigma\\) with \\(k\\) near 2, so the two minimisers "
+      + "uncertainty at the 95 % level is \\(U = k\\sigma\\) with \\(k\\) near 2, so the two minimizers "
       + "coincide and the printed sums differ by \\(k^2\\).  The case of this chapter declares `weighting equal`.",
     derivation: [
       { step: "The weighted objective, with the standard uncertainty of each point.",
@@ -127,15 +127,15 @@ export const LS_STEPS: readonly LessonStep[] = [
     title: "Normal equations of the Gauss-Newton step",
     body: "The residuals depend on the coefficients through a bubble-point calculation, so "
       + "\\(\\chi^2\\) is not quadratic in \\(p\\) and lacks a closed-form minimum.  About the current "
-      + "coefficients each residual is replaced by its linearisation, with the {@jacobian|Jacobian} \\(J\\) of "
-      + "first derivatives; the sum of squares of the linearised residuals is quadratic in the step "
+      + "coefficients each residual is replaced by its linearization, with the {@jacobian|Jacobian} \\(J\\) of "
+      + "first derivatives; the sum of squares of the linearized residuals is quadratic in the step "
       + "\\(\\delta\\), has one minimum when \\(J\\) has full column rank, and that minimum is the "
       + "solution of one linear system.  The matrix \\(J'J\\) is the Hessian of \\(\\tfrac12\\chi^2\\) "
       + "with its second term dropped; the term is a sum of residuals times second derivatives and is "
       + "small when the fit is good or the model is nearly linear in \\(p\\).  Far from the minimum "
       + "or on a badly fitting model the approximation fails, which the next section addresses.",
     derivation: [
-      { step: "Linearise each residual about p, to first order in the step.",
+      { step: "Linearize each residual about p, to first order in the step.",
         eq: String.raw`r(p + \delta) \approx r(p) + J\,\delta
 \qquad J_{ij} = \frac{\partial r_i}{\partial p_j}` },
       { step: "The gradient of one half the sum of squares, exact.",
@@ -143,7 +143,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       { step: "The Hessian has two terms; the second carries the residuals and is the one Gauss-Newton drops.",
         eq: String.raw`\nabla^2 \left( \tfrac{1}{2}\chi^2 \right)
 = J' J + \sum_{i=1}^{N} r_i \nabla^2 r_i \ \approx \ J' J` },
-      { step: "Setting to zero the gradient of the linearised objective gives the normal equations.",
+      { step: "Setting to zero the gradient of the linearized objective gives the normal equations.",
         eq: String.raw`J' J \,\delta = -J' r` },
     ],
     formula: String.raw`J' J \,\delta = -J' r`,
@@ -160,7 +160,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Levenberg-Marquardt damping",
     body: "Gauss-Newton converges fast near the minimum and can diverge far from it: the "
-      + "linearisation is local, a full step may land where \\(\\chi^2\\) is larger, and if two "
+      + "linearization is local, a full step may land where \\(\\chi^2\\) is larger, and if two "
       + "coefficients trade off almost exactly, \\(J'J\\) is nearly singular and the step is very long.  "
       + "Levenberg added a positive multiple of the identity to \\(J'J\\).  A damping \\(\\lambda\\) "
       + "tending to zero gives Gauss-Newton; a large one makes the matrix diagonal, shortens the step "
@@ -236,7 +236,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "residual: one iteration costs one sweep of the residuals per coefficient, plus one for the "
       + "trial step, each sweep being a bubble-point calculation at every measured composition over a "
       + "package rebuilt for the perturbed coefficients.  An analytic Jacobian would require the "
-      + "activity model, the {@vapour-pressure|vapour pressure} and the bubble-point iteration to be differentiated "
+      + "activity model, the {@vapour-pressure|vapor pressure} and the bubble-point iteration to be differentiated "
       + "with respect to every fitted coefficient, a second implementation of the thermodynamics to "
       + "keep consistent with the first.  The engine takes the forward difference below, with a step "
       + "relative to the coefficient where it is large and absolute where it is small, so that one "
@@ -265,7 +265,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       { sym: "E", means: "the bound on the error of one entry of the Jacobian" },
       { sym: "r''", means: "the second derivative of the residual with respect to the parameter" },
       { sym: "\\epsilon", means: "the repeatability of the forward model: here the convergence tolerance of the bubble-point solver, not machine precision" },
-      { sym: "h_{\\mathrm{best}}", means: "the step that minimises the bound E" },
+      { sym: "h_{\\mathrm{best}}", means: "the step that minimizes the bound E" },
       { sym: "\\varepsilon_{\\mathrm{mach}}", means: "double-precision machine epsilon, 2.2e-16" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the Jacobian of the iteration loop).",
@@ -280,7 +280,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "model with enough adjustable coefficients passes through any points, noise included, and a "
       + "fit with as many coefficients as points leaves no degree of freedom and reproduces the data "
       + "exactly.  The engine therefore labels the statistic in-sample.  The statistics are taken over "
-      + "the rows whose bubble point converged; a penalised row is excluded, so that its 1000 K "
+      + "the rows whose bubble point converged; a penalized row is excluded, so that its 1000 K "
       + "residual does not enter the variance estimate.  A measure that says something about the "
       + "model is computed on measurements the fit was not handed (the section on the held-out deviation).",
     derivation: [
@@ -312,7 +312,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "unknown and is replaced by its in-sample estimate \\(s^2\\) of the preceding section, whence the "
       + "covariance \\(C\\) below.  The variable \\((\\hat p_j - p_j)/\\sqrt{C_{jj}}\\) then follows "
       + "Student's distribution with \\(\\nu\\) degrees of freedom, so that the two-sided interval of 95 % "
-      + "confidence uses \\(t_{95}(\\nu)\\) and not the normal value 1.96.  The result is the linearised "
+      + "confidence uses \\(t_{95}(\\nu)\\) and not the normal value 1.96.  The result is the linearized "
       + "(asymptotic) interval, and its coverage is exact only for a model linear in \\(p\\) and errors "
       + "as assumed.  The engine takes \\(t_{95}\\) from a table up to 30 degrees of freedom and uses "
       + "1.960 above, so that between 30 and about 100 degrees of freedom its interval is narrower "
@@ -411,8 +411,8 @@ export const LS_STEPS: readonly LessonStep[] = [
       { step: "The held-out deviation over the M withheld points, with the residuals of the finished coefficients.",
         eq: String.raw`\mathrm{AAD} = \frac{100}{M} \sum_{k=1}^{M}
 \frac{\lvert r_k \rvert}{T_k^{\mathrm{exp}}}` },
-      { step: "The same quantity in kelvin, with the mean of the measured temperatures of the held-out set.",
-        eq: String.raw`\mathrm{AAD}_K = \frac{\mathrm{AAD}}{100}\,\overline{T^{\mathrm{exp}}}` },
+      { step: "The mean of the same residuals without the division by the temperature, in kelvin.",
+        eq: String.raw`\mathrm{AAD}_K = \frac{1}{M} \sum_{k=1}^{M} \lvert r_k \rvert` },
     ],
     formula: String.raw`\mathrm{AAD} = \frac{100}{M} \sum_{k=1}^{M}
 \frac{\lvert r_k \rvert}{T_k^{\mathrm{exp}}}
@@ -423,8 +423,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       { sym: "r_k", means: "the residual at held-out point k, computed with the finished coefficients", unit: "K" },
       { sym: "T_k", means: "the measured bubble temperature at held-out point k", unit: "K" },
       { sym: "k", means: "the index over the held-out measurements, from 1 to M" },
-      { sym: "\\mathrm{AAD}_K", means: "the same deviation in kelvin", unit: "K" },
-      { sym: "\\overline{T^{\\mathrm{exp}}}", means: "the mean of the measured temperatures of the held-out set", unit: "K" },
+      { sym: "\\mathrm{AAD}_K", means: "the average absolute residual over the held-out points, in kelvin", unit: "K" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the partition is read first) and "
       + "src/propertyOps/EvidencePartition.H (the fit and validation containers and the fingerprint).",
@@ -437,9 +436,9 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "the result read by the browser all take, so that none decides for itself.  There are five.  "
       + "notClaimed: no partition was declared, the legacy single-dataset form, which claims nothing.  "
       + "validationRefused: a partition was declared and nothing was held out; the statistic is "
-      + "then labelled in-sample and cannot be presented as validation.  heldOutPerformed: evidence "
+      + "then labeled in-sample and cannot be presented as validation.  heldOutPerformed: evidence "
       + "was held out and no band was declared, a completed test with no criterion; the engine does "
-      + "not choose a threshold, because deciding that a residual is small enough is a judgement and "
+      + "not choose a threshold, because deciding that a residual is small enough is a judgment and "
       + "not a measurement.  notValidated and validated: a band was declared before the fit and the "
       + "deviation exceeded it or met it.  A negative outcome is a result.  The word changes with the "
       + "band while the residual does not move, which is the reason the band is declared first.  "
@@ -509,7 +508,7 @@ export const LS_LIMITS: readonly LessonLimit[] = [
     title: "Scope of the verdict",
     body: "The word validated means that the NRTL pair reproduced bubble temperatures it had not "
       + "seen, at one pressure, within a band declared in advance.  It carries no statement on a "
-      + "vapour composition, an enthalpy of mixing, a liquid-liquid split or another pressure.  The "
+      + "vapor composition, an enthalpy of mixing, a liquid-liquid split or another pressure.  The "
       + "curation dossier scopes the verdict to binaryVLE.T_bubble and records the identifiability "
       + "finding beside it.",
   },
@@ -525,8 +524,8 @@ export const LS_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "linearised-intervals",
-    title: "Linearised intervals",
-    body: "The covariance of the section on intervals is that of the linearised model.  For a model "
+    title: "Linearized intervals",
+    body: "The covariance of the section on intervals is that of the linearized model.  For a model "
       + "strongly nonlinear in its coefficients, or a small number of points, the true region of "
       + "confidence is not an ellipsoid and the interval is approximate.  The tabulated Student value "
       + "ends at 30 degrees of freedom in the engine.",
@@ -582,7 +581,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "why-squares", steps: [2],
-    q: "Minimising the sum of squared residuals gives the maximum-likelihood estimator under which assumption?",
+    q: "Minimizing the sum of squared residuals gives the maximum-likelihood estimator under which assumption?",
     options: [
       "Errors that are independent, normal, of zero mean and of equal variance",
       "Errors that are always positive",
@@ -590,7 +589,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
       "Errors that are all identical",
     ],
     correct: 0,
-    feedback: "The estimator is the argument that minimises the sum of squares (the sum is the criterion); it maximises the likelihood when the errors are "
+    feedback: "The estimator is the argument that minimizes the sum of squares (the sum is the criterion); it maximizes the likelihood when the errors are "
       + "independent, normal and of equal variance: a statement about the laboratory.",
   },
   {
@@ -647,7 +646,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "problem-reduced-sum", steps: [7],
-    q: "A fit of m = 2 parameters to N = 5 points leaves the residuals +0.10, -0.20, 0.00, +0.10 and -0.10 K.  What is the reduced sum of squares s² of step 7?",
+    q: "A fit of m = 2 parameters to N = 5 points leaves the residuals +0.10, -0.20, 0.00, +0.10 and -0.10 K.  What is the reduced sum of squares s²?",
     options: [
       "0.0140 K²",
       "0.0233 K²",
@@ -676,7 +675,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "problem-deviation", steps: [10, 11],
-    q: "Four held-out points have residuals +0.10, -0.20, +0.15 and -0.05 K at measured temperatures 354, 353, 355 and 352 K.  The band is declared as 0.030 %.  What are the AAD of step 10 and the verdict?",
+    q: "Four held-out points have residuals +0.10, -0.20, +0.15 and -0.05 K at measured temperatures 354, 353, 355 and 352 K.  The band is declared as 0.030 %.  What are the held-out AAD and the verdict?",
     options: [
       "0.141 %, notValidated",
       "0.035 %, validated",
@@ -720,7 +719,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "problem-steps", steps: [3, 4],
-    q: "The model r_i = p x_i - y_i has x = (1, 2, 3) and y = (1.1, 1.9, 3.2), and the search starts at p = 0.  What is the Marquardt step δ of step 4 for damping λ = 1?",
+    q: "The model r_i = p x_i - y_i has x = (1, 2, 3) and y = (1.1, 1.9, 3.2), and the search starts at p = 0.  What is the Marquardt step δ for damping λ = 1?",
     options: [
       "1.036",
       "2.071",

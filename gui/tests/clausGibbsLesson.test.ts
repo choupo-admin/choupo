@@ -56,7 +56,7 @@ const BENCH = readFileSync(join(__dirname, "..", "src", "ui", "methods", "clausG
 
 const TITLES = [
   "Sulfur recovery: the Claus reactions",
-  "Gibbs-energy minimisation with element balances",
+  "Gibbs-energy minimization with element balances",
   "Element potentials",
   "Standard-state Gibbs energy of a species",
   "Adiabatic furnace temperature",
@@ -75,7 +75,7 @@ describe("the chapter's form", () => {
     expect(TOOL).not.toMatch(/gate\(|data-waits-for-prediction|lead:|<LessonPredict|predictions:/);
   });
 
-  it("opens on a summary that defines the minimisation and the potentials", () => {
+  it("opens on a summary that defines the minimization and the potentials", () => {
     expect(CLAUS_OPENING).toContain("minimum Gibbs energy");
     expect(CLAUS_OPENING).toContain("element potentials");
   });
@@ -142,7 +142,7 @@ describe("the page's arithmetic", () => {
     expect(b.S).toBeCloseTo(90, 9);
   });
 
-  it("derives the dimerisation Gibbs energy by the relation of the chapter, and inverts it", () => {
+  it("derives the dimerization Gibbs energy by the relation of the chapter, and inverts it", () => {
     const T = 600, P = 1.4e5, dg = -125000;
     const y2 = 1e-3;
     const y8 = y2 ** 4 * (P / P_STD) ** 3 * Math.exp(-dg / (R_GAS * T));

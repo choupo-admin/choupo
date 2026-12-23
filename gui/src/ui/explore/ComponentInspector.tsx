@@ -312,7 +312,7 @@ export function ComponentInspector({ record, onClose }: {
             )}
           </Section>
 
-          <Section title="MEASUREMENTS (vapour pressure)">
+          <Section title="MEASUREMENTS (vapor pressure)">
             <Button size="compact-xs" variant="subtle" onClick={() => setOwnOpen((v) => !v)}>
               {ownOpen ? "hide" : "load measured (T, Psat) points"}
             </Button>

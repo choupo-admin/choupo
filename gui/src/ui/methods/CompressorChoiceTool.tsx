@@ -271,7 +271,7 @@ export function CompressorChoiceTool(): JSX.Element {
       )}
       <PanelNote>
         The chart is read from the design sheet of {COMPRESSION_WITNESS} (`compressor {"{ chart ( … ) }"}`); the point-in-region rule and
-        the fall-backs are the page&apos;s copy of the engine&apos;s rule, and a test holds them to the engine&apos;s own selection.
+        the fall-backs are the page&apos;s copy of the engine&apos;s rule.
       </PanelNote>
     </Box>
   );
@@ -386,7 +386,7 @@ export function CompressorChoiceTool(): JSX.Element {
   const typesTable = (
     <Box data-cc-card="types">
       <OriginMark of={["engine", "reference"]}
-        note="the constants of the engine's compressor design (src/postProcessing/sizing/CompressorDesign.cpp), each with the page of Brown (2005) the engine cites for it; a test holds this table to the C++" />
+        note="the constants of the engine's compressor design (src/postProcessing/sizing/CompressorDesign.cpp), each with the page of Brown (2005) the engine cites for it" />
       <PanTable>
         <Table.Thead>
           <Table.Tr><Table.Th>type</Table.Th><Table.Th>principle</Table.Th><Table.Th>efficiency taken</Table.Th><Table.Th>mechanical loss</Table.Th>
@@ -459,7 +459,7 @@ export function CompressorChoiceTool(): JSX.Element {
           <Text size="sm">
             <b>{r.label}</b> ({r.machine ?? "—"}; molar mass {fx(r.MW, 2)} kg/kmol)
             {r.Hi !== undefined
-              ? <>: head per impeller {fx(r.Hi / 1000, 2)} kJ/kg; {fx(r.total, 0)} impellers in {fx(r.casings, 0)} casing(s).</>
+              ? <>: head per impeller {fx(r.Hi / 1000, 2)} kJ/kg; {fx(r.total, 0)} impellers in {fx(r.casings, 0)} {r.casings === 1 ? "casing" : "casings"}.</>
               : <>: the sheet prints a head per impeller for the centrifugal type only.</>}
           </Text>
           {r.Hi !== undefined && (
@@ -739,7 +739,7 @@ export function CompressorChoiceTool(): JSX.Element {
               <Table.Tr><Table.Td>impellers; casings</Table.Td><Table.Td>{fx(impA.total, 0)}; {fx(impA.casings, 0)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>gas power; shaft power [kW]</Table.Td><Table.Td>{fx(sheetA.powerGas, 1)}; {fx(sheetA.powerShaft, 1)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>duty of the intercoolers [kW]</Table.Td><Table.Td>{fx(sheetA.Qintercoolers, 1)}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>driver ({cA.driver}): rating [kW]</Table.Td><Table.Td>{fx(A.driverKW, 1)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>driver ({cA.driver.replace(/([A-Z])/g, " $1").toLowerCase()}): rating [kW]</Table.Td><Table.Td>{fx(A.driverKW, 1)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>flowsheet unit, single adiabatic pass [kW]</Table.Td><Table.Td>{fx(sheetA.singlePassPower, 1)}</Table.Td></Table.Tr>
             </Table.Tbody>
           </PanTable>

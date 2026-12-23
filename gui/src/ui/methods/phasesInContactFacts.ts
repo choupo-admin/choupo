@@ -47,7 +47,7 @@ export type StateOp = (typeof STATE_OPS)[number];
 /** The vapour fraction each operation of the case asks for (held to the dictionary by a test). */
 export const STATE_ASKED: Readonly<Record<StateOp, number>> = { bubble: 0, dew: 1, between: 0.5 };
 export const STATE_LABEL: Readonly<Record<StateOp, string>> = {
-  bubble: "first bubble (vapour fraction 0)", dew: "last drop (vapour fraction 1)", between: "half vaporised (vapour fraction 1/2)",
+  bubble: "first bubble (vapor fraction 0)", dew: "last drop (vapor fraction 1)", between: "half vaporized (vapor fraction 1/2)",
 };
 /** The declared feed of the case: mole fractions of benzene and toluene (system/propsDict). */
 export const FEED_BENZENE = 0.5;
@@ -89,9 +89,9 @@ export const freeVariables = (C: number, Pi: number): number => C - Pi + 2;
 
 /** The systems the rule is counted on in the chapter (each is a declaration of the page, not a run). */
 export const RULE_ROWS: readonly { id: string; what: string; C: number; Pi: number; free: string }[] = [
-  { id: "water", what: "water, liquid and vapour", C: 1, Pi: 2, free: "the temperature; the pressure is then the saturation pressure" },
-  { id: "binary", what: "benzene and toluene, liquid and vapour", C: 2, Pi: 2, free: "the pressure and one more: the vapour fraction names the state" },
-  { id: "triple", what: "water, ice, liquid and vapour", C: 1, Pi: 3, free: "none: the triple point is one state" },
+  { id: "water", what: "water, liquid and vapor", C: 1, Pi: 2, free: "the temperature; the pressure is then the saturation pressure" },
+  { id: "binary", what: "benzene and toluene, liquid and vapor", C: 2, Pi: 2, free: "the pressure and one more: the vapor fraction names the state" },
+  { id: "triple", what: "water, ice, liquid and vapor", C: 1, Pi: 3, free: "none: the triple point is one state" },
   { id: "single", what: "benzene and toluene, one liquid phase", C: 2, Pi: 1, free: "the temperature, the pressure and one composition" },
 ];
 

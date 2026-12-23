@@ -63,6 +63,7 @@
 
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import type { DictOverride } from "../../case/methodRun.js";
+import { caseComponentScalar } from "../../case/caseRecordRead.js";
 import { criticalPressureRatio } from "./overpressure.js";
 
 // ---- The witnesses ----------------------------------------------------------
@@ -164,14 +165,11 @@ export function readProps(r: RunResult | null | undefined, op: string):
   return { T, P, k, Z, Cp_ig: Cp, Psat_NH3: num("Psat_NH3") };
 }
 
-/** One top-level scalar of a component record a witness carries. */
+/** One top-level scalar of a component record a case carries or references. */
 export function recordScalar(
   raw: { [rel: string]: string } | undefined, comp: string, key: string,
 ): number | undefined {
-  const body = raw?.[`constant/components/${comp}.dat`];
-  if (!body) return undefined;
-  const m = new RegExp(`^${key}\\s+([0-9.eE+-]+)\\s*;`, "m").exec(body);
-  return m ? Number(m[1]) : undefined;
+  return caseComponentScalar(raw, comp, key);   // the case's own record, else the catalogue's
 }
 
 // ---- Part 1: the volume and the line ---------------------------------------

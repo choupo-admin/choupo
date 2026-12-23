@@ -40,6 +40,7 @@
       No book in the folder prints a washing-efficiency law with constants
       (design record 8.6).
 \*---------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "A plate-and-frame filter press with through-washing on Geankoplis's CaCO3 slurry (Examples 24.2-1 to 24.2-3): filtration time, washing time and cycle time on the cycle-averaged steady balance.";
 verbosity     3;

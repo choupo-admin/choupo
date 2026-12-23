@@ -71,6 +71,7 @@ import {
   type BalanceRow, type Covariance, type DrOp, type StreamRow, type StreamTable,
   type ThreeAnswers,
 } from "./dataReconciliationRun.js";
+import { niceTicks } from "./axisTicks.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
 const BORDER = "var(--mantine-color-default-border)";
@@ -285,14 +286,15 @@ function GaussianPlot({ curves, marks = [], axis, aria, range, peak, W = 640, H 
     const v = lo + (i / 160) * (hi - lo);
     return `${X(v).toFixed(1)},${Y(Math.exp(-0.5 * ((v - mu) / s) ** 2) / s).toFixed(1)}`;
   }).join(" ");
-  const ticks = Array.from({ length: 5 }, (_, i) => lo + (i / 4) * (hi - lo));
+  const ticks = niceTicks(lo, hi, 7);
+  const tickDigits = ticks.every((t) => Number.isInteger(t)) ? 0 : 1;
   return (
     <Box>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: 700, display: "block" }}
         role="img" aria-label={aria}>
         <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={BORDER} />
         {ticks.map((t) => (
-          <text key={t} x={X(t)} y={H - B + 14} fontSize={10} textAnchor="middle" fill={INK}>{t.toFixed(1)}</text>
+          <text key={t} x={X(t)} y={H - B + 14} fontSize={10} textAnchor="middle" fill={INK}>{t.toFixed(tickDigits)}</text>
         ))}
         <text x={(W + L) / 2} y={H - 2} fontSize={10} textAnchor="middle" fill={INK}>{axis}</text>
         {marks.map((m) => (
@@ -308,7 +310,9 @@ function GaussianPlot({ curves, marks = [], axis, aria, range, peak, W = 640, H 
         {[...curves, ...marks].map((c) => (
           <Text key={c.label} size="xs">
             <Box component="span" display="inline-block" w={18} h={3} mr={6}
-              style={{ background: c.color, verticalAlign: "middle" }} />
+              style={{ background: c.dash
+                ? `repeating-linear-gradient(90deg, ${c.color} 0 4px, transparent 4px 7px)` : c.color,
+                verticalAlign: "middle" }} />
             {c.label}
           </Text>
         ))}
@@ -342,7 +346,8 @@ function IntervalPlot<T extends Row>({ rows, series, aria }: {
   }
   const ext = Math.max(1, ...spans) * 1.1;
   const X = (v: number) => L + ((v + ext) / (2 * ext)) * (W - L - R);
-  const ticks = Array.from({ length: 5 }, (_, i) => -ext + (i / 4) * 2 * ext);
+  const ticks = niceTicks(-ext, ext, 7);
+  const tickDigits = ticks.every((t) => Number.isInteger(t)) ? 0 : 1;
   return (
     <Box>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: 700, display: "block" }}
@@ -351,11 +356,11 @@ function IntervalPlot<T extends Row>({ rows, series, aria }: {
         <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={BORDER} />
         {ticks.map((t) => (
           <text key={t} x={X(t)} y={H - B + 14} fontSize={10} textAnchor="middle" fill={INK}>
-            {fmtSigned(t, 1)}
+            {t === 0 ? "0" : fmtSigned(t, tickDigits)}
           </text>
         ))}
         <text x={(W + L) / 2} y={H - 4} fontSize={10} textAnchor="middle" fill={INK}>
-          minus the true flow (synthetic) [{DR_UNIT}] — the dotted line is the truth
+          value minus the true flow (synthetic) [{DR_UNIT}] — the dotted line is the truth
         </text>
         {rows.map((r, i) => {
           const y0 = T + i * band;
@@ -573,8 +578,8 @@ export function NarrowingFigure({ honest }: { honest: OpResult }): JSX.Element {
         aria="every stream: the reading with its meter's sigma, and the posterior with its own" />
       <Text size="xs" c="dimmed">
         Each pair of bars is one stream, drawn against its true flow (the plant is synthetic, so the
-        truth is known): grey is the meter alone, teal the posterior after the balances.  Every teal
-        bar is the shorter of its pair.
+        truth is known): the upper bar is the meter alone, the lower one the posterior after the
+        balances.  Every lower bar is the shorter of its pair.
       </Text>
     </Stack>
   );
@@ -878,7 +883,7 @@ export function ThreeAnswersFigure({ honest, prior }: { honest: OpResult; prior:
       </Box>
       <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="sm">
         <AnswerPanel title="1 · Classical reconciliation" stream={r.stream} range={range} peak={peak}
-          sub={`x̂ = ${fmt(r.classical, 2)} ${DR_UNIT}: the flows that minimise the weighted squares`}
+          sub={`x̂ = ${fmt(r.classical, 2)} ${DR_UNIT}: the flows that minimize the weighted squares`}
           curves={reading}
           marks={[{ label: `x̂ ${fmt(r.classical, 2)}`, at: r.classical, color: TEXT }, ...truth]} />
         <AnswerPanel title="2 · Bayes, flat prior" stream={r.stream} range={range} peak={peak}
@@ -1026,7 +1031,7 @@ export function DataReconciliationTool(): JSX.Element {
   const exNarrowing = bench(
     <Example n={3} title="Posterior width of each stream">
       {ready(honest, () => <NarrowingFigure honest={honest} />)}
-      <OriginMark of={["engine", "assumption"]} run={live} note="centres and widths are the engine's; each bell curve is the Gaussian density through them; the true flows are synthetic" />
+      <OriginMark of={["engine", "assumption"]} run={live} note="centers and widths are the engine's; each bell curve is the Gaussian density through them; the true flows are synthetic" />
     </Example>,
   );
   const exMultipliers = bench(
@@ -1080,7 +1085,7 @@ export function DataReconciliationTool(): JSX.Element {
   const exBells = bench(
     <Example n={11} title="Reading, prior and their combination for one flow">
       {ready(prior, () => <PriorBells prior={prior} />)}
-      <OriginMark of={["engine", "assumption"]} run={live} note="centres and widths are the engine's; the prior is the case's synthetic yesterday" />
+      <OriginMark of={["engine", "assumption"]} run={live} note="centers and widths are the engine's; the prior is the case's synthetic yesterday" />
     </Example>,
   );
   const exYesterday = bench(

@@ -118,7 +118,7 @@ export interface HeatSource {
 }
 export const HEAT_SOURCES: readonly HeatSource[] = [
   { id: "solar", label: "concentrated solar", knobs: { boilerPressure: 100, steamTemperature: 813.15 } },
-  { id: "nuclear", label: "nuclear (pressurised water), saturated steam", knobs: { boilerPressure: 65, steamTemperature: 554.1 } },
+  { id: "nuclear", label: "nuclear (pressurized water), saturated steam", knobs: { boilerPressure: 65, steamTemperature: 554.1 } },
   { id: "geothermal", label: "geothermal, saturated steam", knobs: { boilerPressure: 10, steamTemperature: 453.15 } },
 ];
 

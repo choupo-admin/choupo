@@ -199,7 +199,7 @@ export const CC_STEPS: readonly LessonStep[] = [
     ],
     note: "Validity. The edges were measured on a figure and are good to about 3 % of an edge; a duty near an edge is not decided by the chart. The chart is a "
       + "convention of one book, not a law: a maker's envelope for a frame will not follow these boxes. Implemented in src/postProcessing/sizing/CompressorDesign.cpp "
-      + "(the table `regions` and the block \"1. THE MACHINE\"); the page's copy of the rule is held to the engine's own selection by a test.",
+      + "(the table `regions` and the block \"1. THE MACHINE\"); the page repeats the rule to follow the controls.",
   },
   {
     n: 2,
@@ -295,8 +295,8 @@ export const CC_STEPS: readonly LessonStep[] = [
       + "for the pressure drop of each intercooler: 2 % of the absolute pressure at its entrance, and not less than 2 psi (p.200). It then selects the FEWEST "
       + "sections, from 1 to 12, for which the hottest discharge is within the type's limit and the section ratio within the type's limit where it has one; the "
       + "intercoolers return the gas to the machine's inlet temperature unless the case declares `intercoolTemperature`. The textbook division for minimum work, "
-      + "\\(r_i=r^{1/N}\\) with no cooler drop, is the limit of the engine's for a cooler without pressure drop. More sections than the fewest lower the power "
-      + "(the work tends to the isothermal as N grows); the engine does not trade that against the cost of the coolers.",
+      + "\\(r_i=r^{1/N}\\) with no cooler drop, is the limit of the engine's for a cooler without pressure drop. The first sections added beyond the fewest lower the power "
+      + "further, until the pressure lost in the added intercoolers outweighs the gain; the engine does not trade that against the cost of the coolers.",
     formula: String.raw`T_2=T_1\,r_i^{m}\le T_{\max},\qquad r_i\le\left(\frac{T_{\max}}{T_1}\right)^{1/m}`,
     where: [
       { sym: "T_2", means: "the discharge temperature of a section", unit: "K" },
@@ -305,7 +305,7 @@ export const CC_STEPS: readonly LessonStep[] = [
       { sym: "m", means: "the path exponent of the section, a/η_p", unit: "-" },
       { sym: "T_{\\max}", means: "the discharge-temperature limit of the type, or the declared one", unit: "K" },
     ],
-    note: "Validity. The gas is treated as a vapour at every section and intercooler outlet: condensation between sections is not tested. The flowsheet's own "
+    note: "Validity. The gas is treated as a vapor at every section and intercooler outlet: condensation between sections is not tested. The flowsheet's own "
       + "compressor unit remains ONE adiabatic pass at the isentropic efficiency the case declares; the staged, intercooled machine exists in the design sheet "
       + "only, so the unit's power (`powerUnitSinglePass`, which the costing reads) and the staged shaft power (`powerShaft`) are different numbers by construction.",
   },
@@ -421,7 +421,7 @@ export const CC_STEPS: readonly LessonStep[] = [
       { sym: "\\eta_p", means: "the polytropic efficiency of the section (`stageN_etaPoly`)", unit: "-" },
     ],
     note: "The intercoolers are listed in the sheet with their duties; they are not placed as exchangers of the flowsheet. The sheet is an estimate to "
-      + "open an enquiry with, in the manner of the source; the maker's datasheet replaces it.",
+      + "open an inquiry with, in the manner of the source; the maker's datasheet replaces it.",
   },
 ];
 
@@ -443,7 +443,7 @@ export const CC_LIMITS: readonly LessonLimit[] = [
   { id: "recycle-one-step",
     title: "The hot recycle is one step of an iteration",
     body: "The suction temperature of the hot-recycle run is the mixture of the fresh gas and the discharge of the cooled run, with a constant heat capacity. "
-      + "The run's own discharge is a little higher, and the example prints by how much." },
+      + "The run's own discharge is higher, and the example prints by how much." },
   { id: "peq-recorded",
     title: "The plant's four compressors are a recorded run",
     body: "They were read from a run of the engine on the reference plant, which takes too long for a page to wait on. The numbers do not follow the controls; "
@@ -533,7 +533,7 @@ export const CC_QUIZ: readonly QuizQuestion[] = [
       "The pressure ratio divided by a fixed ratio per section",
     ],
     correct: 1,
-    feedback: "The engine takes the fewest sections, with equal ratios and the cooler drops, for which the hottest discharge is within the limit; it does not minimise the power.",
+    feedback: "The engine takes the fewest sections, with equal ratios and the cooler drops, for which the hottest discharge is within the limit; it does not minimize the power.",
     origins: ["page"],
   },
 ];
