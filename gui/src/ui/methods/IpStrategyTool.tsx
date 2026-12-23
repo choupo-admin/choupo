@@ -32,6 +32,7 @@ import {
   Alert, Anchor, Badge, Box, Group, Stack, Table, Text, TextInput, Title,
 } from "@mantine/core";
 
+import { ClaimsFigure, ClockFigure } from "./IpStrategyFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   ASSUMED_LIFE_MONTHS, ASSUMED_PENDENCY_MONTHS, CONTRAST, DEADLINES,
@@ -431,7 +432,9 @@ export function IpStrategyTool(): JSX.Element {
     //  The figure and its controls stand before the first section's text.
     { id: "filing-dates", title: titleOf(6),
       pieces: [bench(<DeadlineCalculator first={first} setFirst={setFirst} />),
-        { kind: "step", n: 6 }, bench(<ExampleExclusion first={first} />)] },
+        { kind: "step", n: 6 },
+        bench(<ClockFigure first={first} mark={<OriginMark of={["page", "reference", "assumption"]} note="the cited periods laid on one axis; the pendency and the commercial life are the assumptions of Example 1" />} />),
+        bench(<ExampleExclusion first={first} />)] },
     sect("information", 1),
     sect("patent", 2),
     sect("trade-secret", 3),
@@ -447,7 +450,7 @@ export function IpStrategyTool(): JSX.Element {
     sect("employees", 14),
     sect("unlawful", 15),
     sect("insufficiency", 16),
-    sect("dependent", 17),
+    sect("dependent", 17, bench(<ClaimsFigure mark={<OriginMark of="page" arithmetic="a claim covers a machine that has all its features; the consents are those of the claims that cover it, the maker's own left out" />} />)),
     sect("whittle", 18),
     sect("history", 19),
     sect("ro-first", 20, bench(<MembraneRecordTable />), bench(<ExampleSalt />)),
