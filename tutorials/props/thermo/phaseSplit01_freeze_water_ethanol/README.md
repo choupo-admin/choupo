@@ -1,8 +1,12 @@
 # phaseSplit01_freeze_water_ethanol — the phase split of one liquor, cooled from 0 to −20 °C
 
+## Run it
+
 ```
 runCase tutorials/props/thermo/phaseSplit01_freeze_water_ethanol
 ```
+
+## What the case shows
 
 **What this witnesses (DEV.md 4c C118 stage 1, 2026-10-20):** the
 `phaseSplitScan` props operation.  At a FIXED overall composition (90/10
@@ -17,6 +21,8 @@ re-derived, which is why the point at 258.15 K **is** flash21's answer
 (`check_phase_split_scan` arm (a) holds it to flash21's golden; its arms also
 hold single points on copies of flash16 and flash19 to those units' pH and
 V/F).
+
+## What to look at
 
 **What a student watches.**  One isothermal flash per kelvin, 273.15 → 253.15 K:
 
@@ -46,6 +52,8 @@ as `a_water` beside `aEq_water`, equal to 1e-10 wherever ice is present, and
 recomputed independently by the gate from the record.  By −20 °C 50 % of the
 feed is ice and the liquor is 20 mol% ethanol.
 
+## What is published
+
 **What is published.**  `freeze.csv` (T first, then `solved`, `nPhases`, the
 amount of each phase — `L1`, `ice` — their compositions, the flash's own
 `a_water` / `aEq_water` / `solidFraction`) and the top-level result block
@@ -54,6 +62,8 @@ first point that raised each, what is not modelled).  Every number in the
 block is a CSV cell or a diagnostic, so the `csv` and `diag` golden kinds pin
 all of it: the golden carries the diagnostics and ten authored CSV cells
 (rows 9, 15, 20).
+
+## Limits
 
 **Honest gaps, stated (the run says them too):**
 * No nucleation, no supercooling — every point is the equilibrium ceiling.
