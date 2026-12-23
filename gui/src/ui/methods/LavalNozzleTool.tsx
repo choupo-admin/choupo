@@ -393,7 +393,7 @@ export function LavalNozzleTool(): JSX.Element {
   const liveTab = useMemo(() => (live.csv ? parseCpCsv(live.csv) : null), [live.csv]);
   const tab: CpTable = liveTab ?? recordedCp(gas);
   const engineRun: EngineRun = liveTab
-    ? { mode: "live", case: `scratch propertyScan1D in T of Cp_ig, ${rec.label}`, responds: ["gas"], busy: live.busy, runKey: gas }
+    ? { mode: "live", case: `propertyScan1D in T of Cp_ig, ${rec.label}`, responds: ["gas"], busy: live.busy, runKey: gas }
     : { mode: "recorded", case: ENGINE_GAS_CASE, commit: ENGINE_GAS_COMMIT };
   const kOf = (g: GasId, T: number): number => gammaOfCp(cpAt(g === gas ? tab : recordedCp(g), T));
 

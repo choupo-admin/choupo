@@ -18,7 +18,7 @@
 
   Every engine number comes from particleSizeMillingTable.json, written by
   bin/curate/c1033_milling_runs.py from native runs of the solids cases and of
-  scratch copies of three of them; the live figure reads the run of
+  copies of three of them; the live figure reads the run of
   mill02_bond_crosscheck.  The functions marked `page` are sums, ratios and
   the geometry of a rectangular block.
 \*---------------------------------------------------------------------------*/

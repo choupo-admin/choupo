@@ -79,7 +79,7 @@ const DEFAULT_T = 320;
 
 /** The scan the engine runs in the browser: the range and grid of the recorded run. */
 const SCAN = { from: 1e5, to: 60e5, n: 119 } as const;
-const LIVE_CASE = `scratch propertyScan1D in P, pure ${FLUID.name}, vapour model PengRobinson`;
+const LIVE_CASE = `propertyScan1D in P, pure ${FLUID.name}, vapour model PengRobinson`;
 const RECORDED: EngineRun = { mode: "recorded", case: RECORD.case, commit: RECORD.engineCommit };
 
 // ---- small layout helpers -----------------------------------------------------------

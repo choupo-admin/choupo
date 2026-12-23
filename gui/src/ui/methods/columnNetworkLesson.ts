@@ -461,7 +461,7 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
   {
     id: "recorded-run",
     title: "Recorded runs.",
-    body: "Every plant number is a recorded run of a scratch copy of one of the two shipped "
+    body: "Every plant number is a recorded run of a copy of one of the two shipped "
       + "cases (one dictionary value moves at a time "
       + "and the printed results are copied), at the engine commit each example "
       + "names. The cases reproduce each point: the same scalar changed in a copy, and "

@@ -4654,7 +4654,7 @@
           "note": "The pressure rise test with the valve closed for 25 s, and the purpose of the nitrogen bleed: to hold the chamber pressure at its set point.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1208/s12249-009-9362-7: authors, title, journal, volume, issue, pages and year matched; the record only: the full text was not reached on this date, and the two statements used come from the reading notes of the request for this chapter",
+            "evidence": "api.crossref.org/works/10.1208/s12249-009-9362-7: authors, title, journal, volume, issue, pages and year matched; the full text was read: the valve is closed for 25 s, and \"the purpose of the nitrogen bleed is to control the chamber pressure at the desired set point\"",
             "date": "2026-12-23"
           }
         },
@@ -4664,7 +4664,7 @@
           "note": "The usual range of the chamber pressure, 50 to 200 mTorr.",
           "verified": {
             "method": "web",
-            "evidence": "Europe PMC record of doi 10.1208/s12249-011-9599-9 (PMC3066344): authors, title, journal, volume, issue, pages and year matched; the record only: the full text was not reached on this date, and the range used comes from the reading notes of the request for this chapter",
+            "evidence": "Europe PMC record of doi 10.1208/s12249-011-9599-9 (PMC3066344): authors, title, journal, volume, issue, pages and year matched; the full text was read, Introduction: \"usually the chamber pressure is maintained between 50 and 200 mTorr\"",
             "date": "2026-12-23"
           }
         },

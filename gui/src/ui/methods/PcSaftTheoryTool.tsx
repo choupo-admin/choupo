@@ -77,7 +77,7 @@ const K_BOLTZMANN = 1.380649e-23;
 
 const SCAN = { fromBar: RECORDED_RUN.scanBar[0]!, toBar: RECORDED_RUN.scanBar[1]!, n: RECORDED_RUN.scanBar[2]! };
 const TEMPERATURES: readonly number[] = RECORDED_RUN.temperatures_K;
-const LIVE_CASE = "scratch propertyScan1D in P, pure fluid, vapour model PCSAFT";
+const LIVE_CASE = "propertyScan1D in P, pure fluid, vapour model PCSAFT";
 const RECORDED: EngineRun = { mode: "recorded", case: RECORDED_RUN.case, commit: RECORDED_RUN.engineCommit };
 
 const KIJ_KNOB: PanelKnob = {

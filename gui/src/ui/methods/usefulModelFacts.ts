@@ -20,7 +20,7 @@
 
   ENGINE: gui/src/case/usefulModelTable.json, written by
   bin/curate/c1031_useful_model_runs.py from native runs of pipe01_water_line
-  and pump03_generic_selection (scratch copies), or the same two cases run in
+  and pump03_generic_selection (copies), or the same two cases run in
   the browser when the flow is moved.  PAGE: `estimate` below, the one place
   where a power is the product of a volumetric flow and a pressure difference
   over an efficiency, and the small ratios after it.  DECLARED, each with its

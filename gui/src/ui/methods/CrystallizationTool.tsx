@@ -178,7 +178,7 @@ const SPREAD: readonly { id: CaseId; what: string }[] = [
 function MeansCard(): JSX.Element {
   const m = momentsOf(goldenSource("msmpr")), kv = Math.PI / 6, rho = golden("msmpr", "magmaDensity") / (kv * m[3]), area = Math.PI * m[2];
   return (
-    <Card id="means" title="Example 6. Mean sizes and spread of four products" marks={<>{engineMark("msmpr", "stored results")}{engineMark("fvm", "stored results")}{engineMark("sizeDependent", "stored results")}{engineMark("antisolventMsmpr", "stored results")}{pageMark("L₃,₂ = m₃/m₂; 6/(ρ L₃,₂) for spheres")}</>}>
+    <Card id="means" title="Example 6. Mean sizes and spread of four products" marks={<>{engineMark("msmpr", "sugar, one mixed vessel")}{engineMark("fvm", "the same vessel, solved by classes")}{engineMark("sizeDependent", "growth rate that rises with size")}{engineMark("antisolventMsmpr", "salt, with an antisolvent")}{pageMark("L₃,₂ = m₃/m₂; 6/(ρ L₃,₂) for spheres")}</>}>
       <Grid id="means" head={["product", "L₁,₀, µm", "L₃,₂, µm", "L₄,₃, µm", "CV by number"]}
         rows={SPREAD.map(({ id, what }) => { const s = meanSizes(momentsOf(goldenSource(id))); return [what, g(s.L10 * UM), g(s.L32 * UM), g(s.L43 * UM), g(golden(id, "CV"))]; })} />
       <Text size="sm">The surface of the sugar crystals is π m₂ = {g(area)} m² per m³ of suspension for spheres.  Per kilogram of crystals it is {g(area / golden("msmpr", "magmaDensity"))} m²/kg,

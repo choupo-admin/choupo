@@ -264,7 +264,7 @@ export function BowlFigure(): JSX.Element {
   return (
     <Figure id="bowl"
       legend={[{ text: "particle of the cut size", colour: ORANGE }, { text: "particle of half that size", colour: BLUE, dash: "6 4" }]}
-      caption={`Left: the bowl with its liquid layer, the radius drawn about four times larger than the length. Both particles start at ${g3(middleRadius() * 1000)} mm, the radius that splits the layer into equal volumes. Right: the collected fraction of each size class of the run, with the cut size.`}>
+      caption={`Left: the bowl with its liquid layer, the radius stretched about four times against the length. Both particles start at ${g3(middleRadius() * 1000)} mm, the radius that splits the layer into equal volumes. Right: the collected fraction of each size class of the run, with the cut size.`}>
       <Panel w={366} h={330} label="Section of a tubular bowl: a particle of the cut size reaches the wall as the liquid leaves, a particle of half the size leaves with the liquid">
         <Heads id="sls-b" colours={{ b: BLUE, o: ORANGE, k: "currentColor" }} />
         {[-1, 1].map((q) => <rect key={q} x={q < 0 ? X(-g.bowlRadius) : X(g.liquidRadius)} y={top} width={(g.bowlRadius - g.liquidRadius) * s} height={bottom - top} fill={BLUE} fillOpacity={0.12} />)}

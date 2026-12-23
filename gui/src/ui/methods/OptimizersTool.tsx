@@ -559,7 +559,7 @@ function RunCard(): JSX.Element {
       </Text>
       <Box px="sm" py={6} style={{ border: BORDER, borderRadius: 4 }} data-opt-shadow-check="">
         <Text size="xs" fw={700} c="dimmed">The multiplier checked against the engine</Text>
-        <OriginMark of="engine" run={OPTIM06_RUN} note="recorded by hand on 2026-11-24: optim06 cut to 13 and 14 stages in a scratch copy, the limit moved" />
+        <OriginMark of="engine" run={OPTIM06_RUN} note="recorded by hand on 2026-11-24: optim06 cut to 13 and 14 stages in a copy, the limit moved" />
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3}>
             <Table.Thead><Table.Tr><Table.Th>limit on x_D_LK</Table.Th><Table.Th>V_strip at 14 stages (kmol/s)</Table.Th></Table.Tr></Table.Thead>

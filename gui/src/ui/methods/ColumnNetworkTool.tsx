@@ -28,7 +28,7 @@
 
   WHERE EVERY NUMBER COMES FROM.  Two shipped cases (column23, the extractive
   plant with a solvent recycle; column24, the pressure-swing pair) were run by
-  the engine on scratch copies, one dict scalar moved at a time: the table the
+  the engine on copies, one dict scalar moved at a time: the table the
   page reads is `gui/src/case/columnNetworkRecorded.json`, written by
   `bin/curate/c560_column_network_table.py`.  A whole-plant run takes seconds
   to tens of seconds, so a live sweep would cost minutes per knob turn; the
@@ -120,7 +120,7 @@ function Example({ n, title, origin, originNote, run, children }: {
 function RecordedLine({ run }: { run: EngineRun }): JSX.Element {
   return (
     <Text size="xs" c="dimmed" data-column-network-recorded="">
-      Recorded engine runs of a scratch copy of {run.case}, engine commit {run.mode === "recorded" ? run.commit : ""}.
+      Recorded engine runs of a copy of {run.case}, engine commit {run.mode === "recorded" ? run.commit : ""}.
     </Text>
   );
 }
@@ -925,7 +925,7 @@ export function ColumnNetworkTool(): JSX.Element {
       + "The chapter gives the count, the heuristics and the two measures, and then fixes two "
       + "recorded plants from the products inwards: an extractive plant (ethanol and water with "
       + "ethylene glycol, a solvent recycle) and a pressure-swing pair (acetone and methanol at "
-      + "two pressures). Every plant number is a recorded engine run of a scratch copy of the "
+      + "two pressures). Every plant number is a recorded engine run of a copy of the "
       + "shipped case, one dictionary scalar changed per run.",
     openingNumber: (
       <Group gap={8} wrap="wrap" data-column-network-opening="">

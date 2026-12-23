@@ -19,7 +19,7 @@
   architect's decisions R1-R11 of its section 10).
 
   Every number below is read through optimizersKktFacts.ts: SQP runs of
-  scratch copies of optim04 parsed from what the engine prints, and plain runs
+  copies of optim04 parsed from what the engine prints, and plain runs
   of the same copy (origin: engine), with the sums, quotients and means of
   them (origin: page).  Step 29 is a NAMED SLOT: the objective gradient and the
   bound multipliers are not printed yet (requests E1 and E2a of the design),
@@ -191,7 +191,7 @@ export const OPT_KKT_LIMITS: readonly LessonLimit[] = [
   { id: "kkt-first-order", title: "The certificate is first order and local",
     body: "The five lines hold at a stationary point of any kind.  A run states a feasible point with its multipliers of the right sign and complementary; it never states that no better point exists, and it never reads the curvature." },
   { id: "kkt-one-case", title: "One case, recorded",
-    body: `Every row of the group is a native run of a scratch copy of ${T.case}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
+    body: `Every row of the group is a native run of a copy of ${T.case}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
   { id: "kkt-slot", title: "The parts of the stationarity sum are not printed",
     body: "The section on stationarity as a vector sum shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are not printed by the engine, so their sum is not shown." },
   { id: "kkt-equality", title: "An equality's multiplier is per unit of the response",

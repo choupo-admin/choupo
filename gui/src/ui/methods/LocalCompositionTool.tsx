@@ -168,7 +168,7 @@ export function LocalCompositionTool(): JSX.Element {
         </Stack>
         <Box style={{ minWidth: 0 }}>
           <OriginMark of="engine" run={live}
-            note="three propertyScan1D operations, one per model, in a scratch copy of the named case with the components and the operations replaced; the pair parameters are the catalogue's records" />
+            note="three propertyScan1D operations, one per model, in a copy of the named case with the components and the operations replaced; the pair parameters are the catalogue's records" />
           {ready ? (
             <XYPlot series={series} tight
               xLabel={`x1, liquid mole fraction of ${c1}, mol/mol`}

@@ -93,7 +93,7 @@ export function cosmoConstantsFrom(cpp: string): CosmoConstantSets {
 export interface CosmoVariant {
   id: "2002" | "lvpp";
   label: string;
-  /** The bundled case the scratch copy is made from. */
+  /** The bundled case the copy is made from. */
   host: string;
   /** The parameter set the host's thermodynamic package names. */
   set: string;

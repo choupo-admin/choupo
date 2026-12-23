@@ -110,7 +110,7 @@ export function HalfTrayCard(): JSX.Element {
         </Table>
       </Box>
       <Box data-minlp-half-tray="">
-        <OriginMark of="engine" run={recorded(T.halfTray.case)} note={`recorded native run of a scratch copy of ${T.halfTray.case} (${T.halfTray.edit}), by ${MINLP_GENERATOR}; --check runs it again`} />
+        <OriginMark of="engine" run={recorded(T.halfTray.case)} note={`recorded native run of a copy of ${T.halfTray.case} (${T.halfTray.edit}), by ${MINLP_GENERATOR}; --check runs it again`} />
         <Text size="sm">
           Written: nStages {h.written}.  Result of the run: nStages {h.nStages}, feedStage {h.feedStage}, exit code {h.exitCode}; lines of the output that name the fraction: {h.linesNamingTheCount}.
           The engine reads the whole part of the count and simulates the column of {h.nStages} stages.
@@ -193,7 +193,7 @@ export function IntegerSearchCard(): JSX.Element {
   };
   return (
     <Frame id="integer-search" title="optim17: two integers, searched by neighbourhood and exhaustively">
-      <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a scratch copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is the one in the case's stored results`} />
+      <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is the one in the case's stored results`} />
       <Text size="sm">
         Objective: the stage count plus {q.weightVstrip} times the stripping vapour in kmol/s, with at least {q.purity} of the light component in the distillate.
         The {q.stagesValues} stage counts and {q.feedValues} feed stages make {q.combinations} combinations.

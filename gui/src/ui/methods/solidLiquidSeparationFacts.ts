@@ -19,7 +19,7 @@
 
   Every engine number comes from solidLiquidSeparationTable.json, written by
   bin/curate/c1033_separation_runs.py from native runs of thickener01,
-  centrifuge01, centrifuge02 and hydrocyclone01 and of scratch copies of the
+  centrifuge01, centrifuge02 and hydrocyclone01 and of copies of the
   first three; the live figure reads the run of thickener01.  The functions
   marked `page` are ratios, sums and scalings of those numbers.
 \*---------------------------------------------------------------------------*/
