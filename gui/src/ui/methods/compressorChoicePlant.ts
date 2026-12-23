@@ -61,7 +61,6 @@ export const PLANT_RUN = { case: "plant/ammoniaPEQ_baseCase", engineCommit: "e59
 
 /** The sentence the page prints under the chart. */
 export const PLANT_RECORD =
-  "the four compressors of ammoniaPEQ_baseCase, from a run of this tree's engine taken on 2026-11-25 "
-  + "(a scratch copy with an empty `design { }` added to each, so the engine publishes their duties; the "
-  + "shipped case is unchanged). RecycleComp's ratio, 1.08, is below the chart's lowest edge: the engine takes "
+  "the four compressors of ammoniaPEQ_baseCase, each with a compressor design requested so that the engine publishes its duty "
+  + "(the case as shipped requests none). RecycleComp's ratio, 1.08, is below the chart's lowest edge: the engine takes "
   + "the first machine whose flow range holds its flow.";

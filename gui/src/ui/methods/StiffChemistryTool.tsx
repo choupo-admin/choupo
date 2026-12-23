@@ -109,8 +109,8 @@ function IgnitionCard({ name, setName, run }: { name: IntegratorName; setName: (
         `${int(counters.jacobians)}, ${int(counters.factorisations ?? 0)}, ${int(counters.rhs ?? 0)}`]);
     if (lam !== null) {
       rows.push(["largest |λ| of the run (Gershgorin bound)", `${sci(lam)} 1/s`]);
-      rows.push(["largest stable step of RK4, 2.785/|λ|max", `${sci(rk4StableStep(lam))} s`]);
-      rows.push([`RK4 steps needed for one interval of ${sci(IGNITION_DELTA_T)} s`, int(rk4StepsPerInterval(lam, IGNITION_DELTA_T))]);
+      rows.push(["step at which RK4 is certain to be stable, 2.785 over that bound", `${sci(rk4StableStep(lam))} s`]);
+      rows.push([`RK4 steps for one interval of ${sci(IGNITION_DELTA_T)} s at that step`, int(rk4StepsPerInterval(lam, IGNITION_DELTA_T))]);
     }
   }
   const tail = (log ?? "").split("\n").map((l) => l.trim()).filter(Boolean).slice(-5).join("\n");
@@ -153,21 +153,21 @@ function Calculator(): JSX.Element {
   return (
     <Box data-sc-calculator="">
       <OriginMark of={["assumption", "page"]} set={["fastest rate", "step"]}
-        note={`the two sliders are inputs; the amplification factors, the step count over a window of ${sci(CALC_WINDOW)} s and the Hermite defect scale are the chapter's arithmetic on the stability functions of section 1`} />
+        note={`the two sliders are inputs; the amplification factors, the step count over a window of ${sci(CALC_WINDOW)} s and the Hermite defect scale are the chapter's arithmetic on the stability functions of this section`} />
       <Text size="xs" mt={6}>log10 of the fastest rate |λ|, 1/s: <b>{logLam}</b></Text>
       <Slider min={3} max={10} step={1} value={logLam} onChange={setLogLam} aria-label="log10 of the fastest rate" />
       <Text size="xs" mt={8}>log10 of the step h, s: <b>{logH}</b></Text>
       <Slider min={-10} max={-2} step={1} value={logH} onChange={setLogH} aria-label="log10 of the step" />
       <Stack gap={2} mt={8}>
-        <Text size="xs">h|λ| = <b>{sci(r.z)}</b>; classical RK4 is stable only below {rk4StabilityLimit().toFixed(3)}.</Text>
+        <Text size="xs">h|λ| = <b>{fmt(r.z, 3)}</b>; classical RK4 is stable only below {rk4StabilityLimit().toFixed(3)}.</Text>
         <Text size="xs" data-sc-rk4={r.rk4Stable ? "stable" : "unstable"}>
-          One RK4 step multiplies the mode by <b>{sci(r.rk4)}</b>: {r.rk4Stable ? "the mode decays" : "the mode grows and the run diverges"}.
+          One RK4 step multiplies the mode by <b>{fmt(r.rk4, 3)}</b>: {r.rk4Stable ? "the mode decays" : "the mode grows and the run diverges"}.
         </Text>
-        <Text size="xs">One implicit Euler step multiplies it by <b>{sci(r.implicit)}</b> at any step.</Text>
+        <Text size="xs">One implicit Euler step multiplies it by <b>{fmt(r.implicit, 3)}</b> at any step.</Text>
         <Text size="xs">
           At its stability limit RK4 needs <b>{sci(r.rk4Steps)}</b> steps to cross a window of {sci(CALC_WINDOW)} s, set by this mode alone.
         </Text>
-        <Text size="xs">Cubic-Hermite defect scale (λh)⁴/384: <b>{sci(r.hermite)}</b>.</Text>
+        <Text size="xs">Cubic-Hermite defect scale (λh)⁴/384: <b>{fmt(r.hermite, 3)}</b>.</Text>
       </Stack>
     </Box>
   );
@@ -190,7 +190,7 @@ function JacobianCard({ name, run }: { name: IntegratorName; run: MethodRunState
             : "The audit line arrives with the live run of Example 1."}
       </Text>
       <Text size="sm">
-        Finite-difference step at machine precision: the optimum of the model of section 2 is δ/|y<sub>j</sub>| = {sci(Math.sqrt(2.220446049250313e-16))},
+        Finite-difference step at machine precision: the optimum of the model above is δ/|y<sub>j</sub>| = {sci(Math.sqrt(2.220446049250313e-16))},
         so an unknown of 1e-10 kmol is perturbed by {sci(1e-10 * Math.sqrt(2.220446049250313e-16))} kmol.
       </Text>
     </Stack>
@@ -230,9 +230,9 @@ function CountsCard({ run }: { run: MethodRunState }): JSX.Element {
       <Grid id="counts"
         head={["integrator", "rtol", "CPU", "accepted steps", "Jacobians", "factorisations", "rhs calls", "step-end deviation"]}
         rows={COUNT_ROWS.map((r) => [r.integrator, r.rtol, r.cpu, r.accepted, r.jacobians, r.factors, r.rhs, r.stepEnd])} />
-      <OriginMark of="page" note="ratios of the recorded counts, and the step law of section 4" />
+      <OriginMark of="page" note="ratios of the recorded counts, and the step law of this section" />
       <Text size="sm" data-sc-count-ratio="">
-        Rodas4, rtol 1e-8 to 1e-10: the law N ∝ tol^(−1/4) predicts a factor {asked.toFixed(2)}; the recorded steps grow by {got.toFixed(2)}
+        Rodas4, rtol 1e-8 to 1e-10: the law N ∝ tol^(−1/4) predicts a factor {asked.toFixed(2)}; the recorded steps grow by {got.toFixed(2)}{" "}
         (728 to 3568). seulex, over the same two decades, grows by {sx.toFixed(2)} (95 to 113): the extrapolation raises its order.
         At rtol 1e-6 Rodas4 takes 201 steps and seulex 88, but seulex is 1.9e-2 against 6.5e-5 at the step ends; at 1e-10 both reach
         4e-7 and seulex takes 0.268 s against 1.196 s.
@@ -252,7 +252,7 @@ function CostCard(): JSX.Element {
   const rhsIr = 3065 * 167.6e3;
   return (
     <Stack gap={8} data-sc-cost="">
-      <OriginMark of="engine" run={recorded(RECORDED.nox03Rhs)} note="recorded; the right-hand side before and after the code changes of the day" />
+      <OriginMark of="engine" run={recorded(RECORDED.nox03Rhs)} note="recorded; the right-hand side before and after the code changes" />
       <Grid id="cost" head={["quantity", "before", "after"]} rows={COST_ROWS.map((r) => [r.what, r.before, r.after])} />
       <OriginMark of="engine" run={recorded(RECORDED.nox03Fair)} note="recorded callgrind of the seulex run on nox03, rtol 1e-8" />
       <Grid id="split" head={["part", "share"]} rows={SPLIT_ROWS.map((r) => [r.part, r.share])} />
@@ -306,10 +306,10 @@ function DenseCard(): JSX.Element {
           ? "These interpolants are in the engine: solver { denseOutput integrator; } is the default and hermite selects the old cubic. They are not error-controlled: the step size does not see them (controlling it took 695 steps instead of 95), so interior rows carry the accuracy of the construction, not the tolerance."
           : "The integrators' own dense output is prepared on branch dense-output and arrives later."}
       </Text>
-      <OriginMark of="page" note="the defect scale of section 7 for a stated rate and step" />
+      <OriginMark of="page" note="the defect scale of this section for a stated rate and step" />
       <Text size="sm" data-sc-hermite="">
-        A mode of 1e4 1/s crossed by a step of 5e-5 s has z = 0.5 and a defect scale of {sci(hermiteDefect(0.5))} of the solution; a step ten times
-        longer has z = 5 and {sci(hermiteDefect(5))}, a factor 10⁴ larger.
+        A mode of 1e4 1/s crossed by a step of 5e-5 s has z = 0.5 and a defect scale of {fmt(hermiteDefect(0.5), 3)} of the solution; a step ten times
+        longer has z = 5 and {fmt(hermiteDefect(5), 3)}, a factor 10⁴ larger.
       </Text>
     </Stack>
   );

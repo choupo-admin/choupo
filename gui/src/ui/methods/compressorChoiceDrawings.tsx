@@ -114,7 +114,10 @@ export function MachineChart({ regions, duty, picked, eligible, onMove, points }
         const pts = `${lx(r.QminCfm)},${ly(r.rMin)} ${lx(r.QmaxCfm)},${ly(r.rMin)} `
           + `${lx(r.QmaxCfm)},${ly(r.rMaxAtQmax)} ${lx(r.QminCfm)},${ly(r.rMaxAtQmin)}`;
         const cx = (lx(r.QminCfm) + lx(r.QmaxCfm)) / 2;
-        const cy = (ly(r.rMaxAtQmin) + ly(r.rMaxAtQmax)) / 2 + 12;
+        const cy0 = (ly(r.rMaxAtQmin) + ly(r.rMaxAtQmax)) / 2 + 12;
+        //  the name steps down when the duty's circle would cover it
+        const covered = Math.abs(lx(duty.cfm) - cx) < 38 && Math.abs(ly(duty.ratio) - (cy0 - 3)) < 12;
+        const cy = covered ? ly(duty.ratio) + 18 : cy0;
         return (
           <g key={r.machine} data-cc-region={r.machine} data-cc-on={on ? "1" : "0"}>
             <polygon points={pts} fill={s.color} fillOpacity={on ? 0.28 : 0.08}

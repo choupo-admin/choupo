@@ -114,12 +114,12 @@ export function PrincipleFigure({ f }: { f: MethodFacts | null }): JSX.Element {
       <text x={24} y={80} {...tv}>F = {g4(f?.feed.F)} kmol/h</text>
       <text x={24} y={95} {...tv}>T = {g4(f?.feed.T)} K, P = {g6(f?.feed.P)} Pa</text>
       <text x={24} y={110} {...tv}>z = {g3(f?.feed.z_light)} {LIGHT}, {g3(f?.feed.z_heavy)} {HEAVY}</text>
-      <line x1={400} y1={68} x2={738} y2={40} stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
-      <text x={560} y={28} {...t} fontWeight={700}>Top product</text>
-      <text x={560} y={58} {...tv}>rich in {LIGHT}, the more volatile</text>
-      <line x1={400} y1={182} x2={738} y2={214} stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
-      <text x={560} y={206} {...t} fontWeight={700}>Bottom product</text>
-      <text x={560} y={236} {...tv}>rich in {HEAVY}</text>
+      <path d="M 400 70 V 44 H 738" fill="none" stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
+      <text x={560} y={36} {...t} fontWeight={700}>Top product</text>
+      <text x={560} y={60} {...tv}>rich in {LIGHT}, the more volatile</text>
+      <path d="M 400 180 V 206 H 738" fill="none" stroke={ink} strokeWidth={1.4} markerEnd="url(#up-arrow)" />
+      <text x={560} y={198} {...t} fontWeight={700}>Bottom product</text>
+      <text x={560} y={222} {...tv}>rich in {HEAVY}</text>
       <text x={208} y={226} {...tv}>separating agent: energy, or a material added to the system</text>
     </svg>
   );

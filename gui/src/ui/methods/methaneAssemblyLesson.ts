@@ -131,8 +131,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       { sym: "R", means: "the gas constant", unit: "cal/(mol K)" },
       { sym: "\\exp", means: "the exponential function" },
     ],
-    note: "Each record's A, b and Ea are the printed ones, held to the table the review read from the "
-      + "page images; a check holds them equal.  The textbook form of an "
+    note: "Each record's A, b and Ea are the printed ones.  The textbook form of an "
       + "elementary rate constant is the same law; the engine adds the unit conversion on load and "
       + "the detailed-balance reverse leg.",
   },
@@ -264,9 +263,9 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}\\ln k_j", means: "differential of the logarithm of the rate constant" },
       { sym: "\\ln", means: "the natural logarithm" },
     ],
-    note: "The engine computes and pins the coefficients (the sens_S_ rows of the case's golden); the "
+    note: "The engine computes the coefficients (sens_S_ in the case's results); the "
       + "chapter sorts and draws them.  The base delay of the sensitivity is the threshold-crossing "
-      + "definition of the first section, which differs slightly from the delay of the ladder.",
+      + "definition of the first section, which differs slightly from the delay of the table of stages.",
   },
   {
     n: 8,
@@ -277,8 +276,8 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "mixtures of the shock-tube paper, beside the measured delay.  The agreement of a model "
       + "with a quantity that spans decades is quoted as the geometric mean of the ratio of the "
       + "model's delay to the reference delay, with the multiplicative scatter, the exponential "
-      + "of the standard deviation of the logarithms.  The C1 chain alone is about a factor of "
-      + "ten too fast at every point.  With the ethane route the assembled set follows the whole "
+      + "of the standard deviation of the logarithms.  The C1 chain alone is too fast at every "
+      + "point, by about a factor of ten on average.  With the ethane route the assembled set follows the whole "
       + "appendix at every point to within a few tens of percent, and it departs from the "
       + "measurement where the appendix departs: at the lowest temperatures and the highest "
       + "pressures, where both are too slow.  The large modern mechanism follows the measurement "
@@ -305,7 +304,7 @@ export const METHANE_LIMITS: readonly LessonLimit[] = [
     body: "Every carbon record of the chapter is a row of one published mechanism, Appendix A of "
       + "Miller and Bowman, read from the page images and used as printed.  Evaluated data "
       + "(Baulch and co-workers, Tsang and Hampson) are the better source of each constant and "
-      + "are outside the tree at present.  The assembled set is as accurate as that mechanism, "
+      + "are not used here.  The assembled set is as accurate as that mechanism, "
       + "which was made for nitrogen oxides in flames at about one atmosphere.  The source's "
       + "Troe footnote is read in the three-number form of CHEMKIN-II.",
   },
@@ -406,7 +405,7 @@ export const METHANE_QUIZ: readonly QuizQuestion[] = [
       "They change neither, because CO2 is inert",
     ],
     correct: 0,
-    feedback: "The delay was decided earlier, by the branching; the later reactions decide the heat the vessel finally holds, and the step from CO to CO2 releases the largest part of it (Oxidation of formaldehyde to carbon monoxide and dioxide).",
+    feedback: "The delay was decided earlier, by the branching; the later reactions decide the heat the vessel finally holds, and in this oxygen-poor mixture little CO reaches CO2, so that last step adds only a few kelvin (Oxidation of formaldehyde to carbon monoxide and dioxide).",
     origins: ["engine"],
   },
   {

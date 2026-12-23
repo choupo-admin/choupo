@@ -118,8 +118,8 @@ export const LETDOWN_SOURCES: readonly LetdownSource[] = [
       + "found." },
   { id: "plant",
     cite: "Choupo tutorial plant/ammoniaPEQ03_basicDesign",
-    used: "the separator liquid and the loop purge, copied to the digit into "
-      + "the letdown01 witness, and the two drum pressures (20 bar and "
+    used: "the separator liquid and the loop purge, repeated as the inlets of "
+      + "the case letdown01_ammonia_flashing, and the two drum pressures (20 bar and "
       + "1 atm) the plant lets its ammonia down to." },
 ];
 

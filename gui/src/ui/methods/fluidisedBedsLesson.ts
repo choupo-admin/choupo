@@ -120,8 +120,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       + "voidage, and its C_1 then matches no sphere, because the fit absorbed a shape factor.  "
       + "The difference between the two values of u_mf therefore depends mainly on the declared "
       + "voidage, since ε³ stands in both of Ergun's terms.  Wen and Yu's own statement of the "
-      + "accuracy is not reproduced here: it has not been checked against their paper (design "
-      + "record).",
+      + "accuracy is not reproduced here: it has not been checked against their paper.",
   },
   {
     n: 2,
@@ -140,8 +139,8 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta\\rho", means: "density difference ρ_p − ρ_g, in g/cm³ for these lines", unit: "g/cm3" },
       { sym: "d", means: "mean particle diameter, in micrometres for these lines", unit: "µm" },
     ],
-    note: "The three numbers are the chapter's approximation and are marked unchecked in the "
-      + "design record.  They are tested in order, C first.  A point near a line belongs to a "
+    note: "The three numbers are the chapter's approximation and have not been checked against "
+      + "the paper.  They are tested in order, C first.  A point near a line belongs to a "
       + "powder whose behaviour a laboratory test decides.",
   },
   {
@@ -200,12 +199,12 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Re}_c", means: "Reynolds number at the onset of turbulent fluidisation, ρ_g u_c d_p/μ" },
       { sym: "\\mathrm{Re}_\\mathrm{se}", means: "Reynolds number at the onset of significant entrainment, ρ_g u_se d_p/μ" },
       { sym: "u", means: "the operating superficial velocity", unit: "m/s" },
-      { sym: "u_\\mathrm{mf}", means: "minimum fluidisation velocity, from section 1", unit: "m/s" },
+      { sym: "u_\\mathrm{mf}", means: "minimum fluidisation velocity, from the first section", unit: "m/s" },
     ],
     note: "A bed is usually operated at a few times u_mf and well below the u_t of the particles "
       + "it is meant to retain.  Every constant of this section (Schiller-Naumann's, Abrahamsen "
-      + "and Geldart's, Bi and Grace's, and the Stokes and Newton limits of the drag regimes) is "
-      + "marked unchecked in the design record.  An Ar outside the range taken for Bi and Grace "
+      + "and Geldart's, Bi and Grace's, and the Stokes and Newton limits of the drag regimes) has "
+      + "yet to be checked against its paper.  An Ar outside the range taken for Bi and Grace "
       + "is flagged in the chapter and not clipped.  At Re = 1000 the drag coefficient steps by "
       + "about 0.4 % from 0.438 to 0.44, so a particle whose u_t lies at that Reynolds number "
       + "has a discontinuity in the balance; the chapter's bisection closes on it, whereas the "
@@ -276,7 +275,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       + "negligible; large bubbles in a deep bed renew it a few times and a noticeable share "
       + "of the gas does not meet the solid.  Counting the cloud as contact with the emulsion is "
       + "an approximation of the chapter; the constants 0.711, 0.652, 0.347, 0.3, 4.5 and 5.85 "
-      + "are marked unchecked in the design record.",
+      + "have not been checked against the papers.",
     leadsTo: {
       tool: "levenspiel", toolLabel: "Reactor sizing: the Levenspiel plot",
       stepTitle: "Reactor volume as an area",
@@ -290,7 +289,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
     body: "A real powder is a distribution of sizes.  Every size class has its own terminal "
       + "velocity, and at a given gas velocity the classes whose u_t lies below it can be "
       + "carried out of the top of the bed: they are elutriated.  The chapter tabulates the "
-      + "classes of a declared size distribution with the u_t of section 3, marks those the gas "
+      + "classes of a declared size distribution with the terminal velocity u_t of the drag balance, marks those the gas "
       + "can carry, and finds the cut diameter at which u_t = u.  Material carried out does not "
       + "return unaided; it goes to a cyclone, which returns the particles it catches to the "
       + "bed.  The engine has the cyclone (unit `cyclone`, with several published efficiency "
@@ -312,7 +311,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Fixed beds below minimum fluidisation",
     body: "Below u_mf the same particles form a fixed bed, whose pressure drop follows Ergun's "
-      + "equation of section 1 and whose operation is unsteady: an adsorbent bed held still "
+      + "equation and whose operation is unsteady: an adsorbent bed held still "
       + "saturates progressively from the inlet.  The behaviour of such a bed in time is the "
       + "subject of the breakthrough chapter.",
     leadsTo: {
@@ -340,8 +339,8 @@ export const FLUID_LIMITS: readonly LessonLimit[] = [
   {
     id: "narrow-psd",
     title: "Narrow size distribution",
-    body: "Sections 1 to 4 use one particle diameter.  A wide distribution fluidises "
-      + "differently (the fines lubricate, the coarse settle); only section 5 uses sizes.",
+    body: "Every section but the one on elutriation uses one particle diameter.  A wide distribution fluidises "
+      + "differently (the fines lubricate, the coarse settle).",
   },
   {
     id: "no-wall",
@@ -383,7 +382,7 @@ export const FLUID_QUIZ: readonly QuizQuestion[] = [
     feedback: "Up to then the bed is held down by its own weight less "
       + "buoyancy and the gas loses pressure by Ergun's law; when the "
       + "pressure drop equals the weight the particles lift apart "
-      + "(section 1).",
+      + "(Minimum fluidisation velocity).",
   },
   {
     id: "geldart", steps: [2],
@@ -398,7 +397,7 @@ export const FLUID_QUIZ: readonly QuizQuestion[] = [
     feedback: "Fine light powders (C) are cohesive and channel; group A expands "
       + "smoothly before bubbling; sand-like powders (B) bubble at once; "
       + "group D is coarse.  A point near a line needs a laboratory test "
-      + "(section 2).",
+      + "(Geldart's powder groups).",
   },
   {
     id: "regimes", steps: [3],
@@ -412,7 +411,7 @@ export const FLUID_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The sequence runs fixed bed, bubbling, turbulent and finally "
       + "transport as the velocity rises; the working bed operates in the "
-      + "bubbling range (section 3).",
+      + "bubbling range (Terminal velocity and the regime boundaries).",
   },
   {
     id: "bypass", steps: [4],
@@ -426,7 +425,7 @@ export const FLUID_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "A bubble is nearly free of particles; large bubbles in a deep "
       + "bed renew their gas only a few times on the way up, so a sizeable "
-      + "fraction bypasses (section 4).",
+      + "fraction bypasses (Bubbles, bed expansion and gas bypass).",
   },
   {
     id: "elutriation", steps: [5],
@@ -440,6 +439,6 @@ export const FLUID_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The cut diameter is where u_t equals the gas velocity; it identifies "
       + "which classes the gas can carry, not which actually leave "
-      + "(section 5).",
+      + "(Elutriation and the cut diameter).",
   },
 ];

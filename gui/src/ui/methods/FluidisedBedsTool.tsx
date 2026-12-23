@@ -406,8 +406,8 @@ export function FluidisedBedsTool(): JSX.Element {
       <Text size="sm">
         Ar = {fmt(Ar)}.  Ergun&apos;s gradient meets the weight line at <b>u_mf = {fmtU(mf.u)}</b>{" "}
         (Re_mf = {fmt(mf.re, 3)}), found by bisection in {mf.iterations} halvings of the bracket
-        [0, {fmt(mf.bracket[1])}] m/s.  The quadratic formula gives {fmt(mf.uClosed, 10)} m/s against
-        {" "}{fmt(mf.u, 10)} m/s, and at the root Ergun&apos;s gradient equals the weight line to a relative
+        [0, {fmt(mf.bracket[1])}] m/s.  The quadratic formula gives {fmt(mf.uClosed, 5)} m/s against
+        {" "}{fmt(mf.u, 5)} m/s, and at the root Ergun&apos;s gradient equals the weight line to a relative
         {" "}{fmt(ergunResidual, 2)}.  The bed then carries ΔP = (1 − ε_mf)(ρ_p − ρ_g) g L_mf
         = <b>{fmt((mf.weight * Lmf) / 1000)} kPa</b>, whatever the velocity.
       </Text>
@@ -424,7 +424,7 @@ export function FluidisedBedsTool(): JSX.Element {
     <Example n={2} title="Dependence of u_mf and of the bed's pressure drop on diameter, velocity and gas density"
       origin="page" originNote="the chapter's own arithmetic at the declared gas, particle density and voidage">
       <Text size="sm">
-        Particle diameter.  u_mf(2d)/u_mf(d): {ex.doubling.map((x) => `${fmt(x.d * 1e6, 3)} µm → ×${fmt(x.ratio, 3)}`).join("; ")}.
+        Particle diameter.  u_mf(2d)/u_mf(d): {ex.doubling.map((x) => `${Number((x.d * 1e6).toPrecision(3))} µm → ×${fmt(x.ratio, 3)}`).join("; ")}.
         Doubling the diameter raises u_mf: by a factor near 4 for fine particles, where the viscous term of
         Ergun&apos;s equation dominates (u_mf grows as d²), towards √2 = 1.41 for coarse ones, where the
         inertial term dominates (u_mf grows as d^½).
@@ -436,7 +436,7 @@ export function FluidisedBedsTool(): JSX.Element {
         chapter does not model.
       </Text>
       <Text size="sm">
-        Gas density.  u_mf at ten times the gas density over u_mf at the declared density: {ex.pressure.map((x) => `${fmt(x.d * 1e6, 3)} µm → ×${fmt(x.ratio, 3)}`).join("; ")}.
+        Gas density.  u_mf at ten times the gas density over u_mf at the declared density: {ex.pressure.map((x) => `${Number((x.d * 1e6).toPrecision(3))} µm → ×${fmt(x.ratio, 3)}`).join("; ")}.
         For fine powders u_mf is nearly independent of pressure (the viscous term does not contain the gas
         density, and the viscosity of a gas barely changes with pressure); for coarse ones u_mf falls
         roughly as 1/√ρ_g.
@@ -467,7 +467,7 @@ export function FluidisedBedsTool(): JSX.Element {
         <Table fz="xs" striped withTableBorder style={{ minWidth: 340 }}>
           <Table.Thead><Table.Tr><Table.Th>velocity</Table.Th><Table.Th>value</Table.Th><Table.Th>how</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
-            <Table.Tr><Table.Td>u_mf</Table.Td><Table.Td>{fmtU(regimes.umf)}</Table.Td><Table.Td>Ergun = weight (section 1)</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>u_mf</Table.Td><Table.Td>{fmtU(regimes.umf)}</Table.Td><Table.Td>Ergun = weight</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>u_mb</Table.Td><Table.Td>{fmtU(regimes.umb)}</Table.Td>
               <Table.Td>{group === "A" ? `Abrahamsen-Geldart, F = ${fmt(F, 3)} (empirical)` : group === "C" ? "cohesive group C powder: it does not fluidise properly (the value shown is u_mf, not an onset of bubbling)" : `= u_mf: a group ${group} powder bubbles as it fluidises`}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>u_c</Table.Td><Table.Td>{fmtU(regimes.uc)}</Table.Td><Table.Td>Bi-Grace, Re_c = 1.24 Ar^0.45</Table.Td></Table.Tr>
@@ -531,7 +531,7 @@ export function FluidisedBedsTool(): JSX.Element {
           {group === "C" && (
             <Alert color="orange" variant="light" title="Group C: not a bubbling bed">
               <Text size="sm">
-                A cohesive powder of this size does not fluidise properly (section 2): the figures below
+                A cohesive powder of this size does not fluidise properly (Geldart&apos;s powder groups): the figures below
                 are the bubbling-bed model applied to it, not a prediction of its behaviour.
               </Text>
             </Alert>
@@ -564,7 +564,7 @@ export function FluidisedBedsTool(): JSX.Element {
           <Text size="sm">
             Growing bubbles renew their gas {fmt(-Math.log(bub.grow.unexchanged), 3)} times on the way
             up, against {fmt(-Math.log(bub.frozen.unexchanged), 3)} times if they stayed at their initial
-            size.  The share of all the gas that crosses the bed unexchanged is <b>{fmt(100 * bub.grow.bypass, 3)} %</b>
+            size.  The share of all the gas that crosses the bed unexchanged is <b>{fmt(100 * bub.grow.bypass, 3)} %</b>{" "}
             with growth and {fmt(100 * bub.frozen.bypass, 3)} % without.  A catalyst in this bed converts
             less than the same catalyst in a plug-flow packed bed, because that share of the gas does not
             meet it.
@@ -594,8 +594,8 @@ export function FluidisedBedsTool(): JSX.Element {
           </Text>
           <Text size="xs" c="dimmed">
             The cloud is counted as contact with the emulsion, the emulsion is held at minimum
-            fluidisation, and every constant of the bubble correlations is unchecked against its source
-            (design record).  At this velocity the cloud around the top bubble is
+            fluidisation, and every constant of the bubble correlations is unchecked against its source.
+            At this velocity the cloud around the top bubble is
             {lastPoint.cloudRatio === Infinity
               ? " absent: the bubble rises more slowly than the emulsion gas, which flows through it."
               : ` ${fmt(lastPoint.cloudRatio, 3)} times the bubble's volume (Davidson's ratio).`}
@@ -608,7 +608,7 @@ export function FluidisedBedsTool(): JSX.Element {
 
   const example6 = ok ? (
     <Example n={6} title="Size classes the gas can carry out, and the cut diameter" origin={["page", "assumption"]}
-      originNote="the terminal velocity of each class by this chapter (the drag balance of section 3); the size distribution is a declared input">
+      originNote="the terminal velocity of each class by this chapter (the drag balance); the size distribution is a declared input">
       <Textarea label="size classes: diameter in µm and mass %, one per line" value={classText}
         onChange={(e) => setClassText(e.currentTarget.value)} minRows={5} autosize maxRows={12} />
       {parsed.refused ? (
