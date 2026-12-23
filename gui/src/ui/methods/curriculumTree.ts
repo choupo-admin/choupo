@@ -538,6 +538,12 @@ export const CURRICULUM_TREE: TreeNode =
               ],
             },
             {
+              id: "crystals-from-solution", title: "Crystals from solution",
+              children: [
+                { tool: "crystallization", label: "Crystallization", why: "How much solid forms and how large its crystals are: solubility, population balance and moments." },
+              ],
+            },
+            {
               id: "size-reduction", title: "Particle size and size reduction",
               children: [
                 { tool: "particle-size-milling", label: "Milling and screening", why: "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit." },

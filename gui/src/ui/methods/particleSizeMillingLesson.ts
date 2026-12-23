@@ -89,7 +89,7 @@ export const MILLING_STEPS: readonly LessonStep[] = [
     body: "A passing size is the size below which a stated percentage of the mass lies: d50 is the median and d80 is the size that lets 80 % through. "
       + "Grinding is specified by d80, because the few coarse particles left are what the next step cannot accept. "
       + "The mean surface size d32 is the diameter of the spheres that, all equal, would have the same surface per volume as the powder. "
-      + "It is also called the Sauter mean diameter, and it is a ratio of two moments of the distribution. The moment of order n is the sum, over all particles, of the size raised to the power n. "
+      + "It is also called the Sauter mean diameter, and it is a ratio of two {@distribution-moments|moments of the distribution}. The moment of order n is the sum, over all particles, of the size raised to the power n. "
       + "Order 0 counts the particles, order 1 adds their sizes, order 2 is proportional to their area and order 3 to their mass. "
       + "Dividing order 3 by order 2 gives d32, and written with mass fractions it is a harmonic mean. "
       + `Fine particles weigh heavily in it: the blend has d50 = ${g3(BLEND.d50_um)} µm and d32 = ${g3(BLEND.d32_um)} µm.`,

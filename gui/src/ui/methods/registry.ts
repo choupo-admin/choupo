@@ -92,6 +92,7 @@ export type MethodToolId =
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
+  | "filter-press-cycle" | "crystallization"
   | "filter-press-cycle"
   | "particle-size-milling"
   | "gas-line"
@@ -2885,6 +2886,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Constant-pressure cake filtration: Ruth's law derived, K_p and B from the engine's own properties and set beside the printed answers of the textbook example, the cycle as filtration, washing and a dead time, and the average rate over the whole cycle, whose maximum lies where the time that grows as V squared equals the dead time. Seven worked examples on the engine's run of filter02_caco3_pressWashing, one more engine run at the best volume, the loss of rate by opening early or late, and the number of presses.",
     theory: "sec:cakeFilter-batchPress",
+  },
+  //  C1033 part 1 (2026-12-23, Vítor: the chapter must treat the MOMENTS of the size
+  //  distribution): solubility, yield, rates, population balance, moments and their closure,
+  //  on the crystalliser cases that ship; one live run (crystalliser02_msmpr, vessel volume).
+  {
+    id: "crystallization", level: "core", blurb: "Yield, population balance and moments of the crystal size distribution.",
+    label: "Crystallization",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Crystallization from solution: solubility, supersaturation and the metastable zone; the yield as a solute balance and the choice between cooling, evaporation and an antisolvent from the slope of the solubility curve; nucleation and growth rates; the population balance of the stirred continuous crystallizer, derived, and its exponential solution read as a straight line of ln n; the moments of the size distribution (number, length, surface, volume), the mean sizes and the coefficient of variation as ratios of moments; the moment equations, why they close when growth is independent of size, which growth laws leave them open, and the solution by classes; the supersaturation from the solute balance; the residence time against mean size, yield and nucleation, with a live run of crystalliser02_msmpr. Ten worked examples, five problems with solutions and a quiz of seven.",
+    theory: "ch:crystalliser",
+    fedBy: "gui/src/ui/methods/crystallizationTable.json (bin/curate/c1033_crystallization_rows.py: golden rows and recorded native runs of crystalliser01 to 08 and batch05), and one live run of crystalliser02_msmpr",
   },
   //  C1033 part 3 (2026-12-23): the size distribution, the mill as a balance over the size classes, the screen's partition
   //  curve and the closed circuit, on native runs of the solids cases (bin/curate/c1033_milling_runs.py).

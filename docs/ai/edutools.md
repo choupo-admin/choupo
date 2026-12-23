@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 172 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 173 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -153,6 +153,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Batch membrane filtration (UF/NF) (`batch-membrane`, C): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
 - Fluidised beds: minimum fluidisation, regimes and bubbles (`fluidised-beds`, C): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
 - Cake filtration: the filter-press cycle (`filter-press-cycle`, C): Best volume per cycle of a filter press and its flat maximum.
+- Crystallization (`crystallization`, C): Yield, population balance and moments of the crystal size distribution.
 - Particle size, milling and screening (`particle-size-milling`, C): Size distributions, breakage in a mill, screens and the closed circuit.
 
 ### 6. Synthesis, design and economics of processes

@@ -141,6 +141,9 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "crystallizationFacts.ts", "volume", 0.0, None,
+     "the volume of the vessel is a declared size with no upper physical bound; the solute balance of crystalliser02_msmpr has one root between "
+     "S = 1 and the supersaturation of the feed at every volume above zero (recorded natively at 1 to 20 m3 in crystallizationTable.json); the knob runs 1 to 20 m3 (C1033)", False),
     (M + "particleSizeMillingFacts.ts", "specificEnergy", 0.5, 8.0,
      "the specific energy of the two mills of mill02_bond_crosscheck runs over the range of the recorded sweep (0.5 to 8 kWh/t, five "
      "native runs in particleSizeMillingTable.json): the solid leaves at most 34 K warmer, inside the 298 to 600 K window of the heat "

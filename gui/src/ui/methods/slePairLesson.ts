@@ -102,7 +102,8 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "becomes one line: the activity of the solute equals the ratio of the crystal's {@fugacity|fugacity} "
       + "to that of the pure liquid.  The solvent does not appear on the right-hand side; "
       + "whatever it does to the solubility passes through \\(\\gamma_1\\), which is why a "
-      + "solubility measures an {@activity-coefficient|activity coefficient}.  The treatment is that of the solubility of "
+      + "solubility measures an {@activity-coefficient|activity coefficient}.  A solution that holds more solute than this "
+      + "condition allows is {@supersaturation|supersaturated}, and crystals can form.  The treatment is that of the solubility of "
       + "solids in liquids in Prausnitz, Lichtenthaler and Gomes de Azevedo, Molecular "
       + "Thermodynamics of Fluid-Phase Equilibria (3rd ed.).",
     formula: String.raw`x_1\,\gamma_1 \;=\; \frac{f_1^\mathrm{S}(T)}{f_1^\mathrm{L}(T)} \;=\; \exp\!\left(-\frac{\Delta G_\mathrm{fus}(T)}{R\,T}\right)`,

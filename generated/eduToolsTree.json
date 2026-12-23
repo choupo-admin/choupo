@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 172,
+      "chapterCount": 173,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -711,6 +711,12 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
           "tool": "particle-size-milling",
@@ -2542,7 +2548,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 54,
+      "chapterCount": 55,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2861,6 +2867,12 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
           "tool": "particle-size-milling",
@@ -3683,7 +3695,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "fluidised-beds",
@@ -3696,6 +3708,12 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
           "tool": "particle-size-milling",
@@ -3756,6 +3774,33 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "crystals-from-solution",
+      "title": "Crystals from solution",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "solids-operations",
+        "crystals-from-solution"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         }
       ],
       "toWrite": [],
@@ -6203,6 +6248,12 @@
       "referencedFrom": [
         "drying"
       ]
+    },
+    {
+      "id": "crystallization",
+      "home": "crystals-from-solution",
+      "family": null,
+      "referencedFrom": []
     },
     {
       "id": "particle-size-milling",
