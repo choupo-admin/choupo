@@ -393,6 +393,11 @@ ENTRIES = [
        [PY, "bin/curate/c1040_calorimetry_rows.py", "--check"], "build",
        note="C1040: heat capacities, reaction enthalpies, heats of vaporization, activity coefficients and heats of neutralization "
             "read by the chapter calorimetry; needs the built engine"),
+    _e("isopiesticTable", ["gui/src/ui/methods/isopiesticTable.json"],
+       [PY, "bin/curate/c1046_isopiestic_rows.py"],
+       [PY, "bin/curate/c1046_isopiestic_rows.py", "--check"], "build",
+       note="C1046: water activities, osmotic and activity coefficients of NaCl, KCl and CaCl2, their isopiestic molalities, freezing points "
+            "and a Pitzer fit read by the chapter isopiestic-method; needs the built engine"),
     _e("freezeDryingTable", ["gui/src/ui/methods/freezeDryingTable.json"],
        [PY, "bin/curate/c1034_freeze_drying_rows.py"],
        [PY, "bin/curate/c1034_freeze_drying_rows.py", "--check"], "build",

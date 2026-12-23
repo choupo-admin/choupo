@@ -49,7 +49,7 @@ const cell = (h: string, attr: string): string => {
 };
 
 describe("electrolyte-parameter-sets: its place in the tree", () => {
-  it("is the third chapter of the node, in the node's one chapter bar", () => {
+  it("is the fourth chapter of the node, in the node's one chapter bar", () => {
     const fam = familyOf("electrolyte-parameter-sets")!;
     expect(fam.id).toBe("electrolyte-model-choice");
     const tools = fam.steps.map((x) => x.tool);

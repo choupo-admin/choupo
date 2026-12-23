@@ -50,7 +50,7 @@ const rowsOf = (html: string, attr: string): string[][] =>
     .map((m) => [...m[1]!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1]!.replace(/<[^>]+>/g, "").trim()));
 
 describe("electrolyte-temperature: its place in the tree", () => {
-  it("is the fourth chapter of the node, in the node's one chapter bar, after the parameter sets", () => {
+  it("is the fifth chapter of the node, in the node's one chapter bar, after the parameter sets", () => {
     const f = familyOf("electrolyte-temperature")!;
     expect(f.id).toBe("electrolyte-model-choice");
     const tools = f.steps.map((x) => x.tool);

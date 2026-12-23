@@ -7388,6 +7388,90 @@
           }
         }
       ]
+    },
+    "isopiestic-method": {
+      "references": [
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "Section 3: the methods of measurement and which of them see the water; section 3.2: the isopiestic ratio and its standards; section 4: how cells and isopiestic ratios are joined; pp. 1066 and 1067: the ranges of the series on NaCl; Table 16: the evaluated coefficients.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, journal, volume, pages and year matched; the article was read (srd.nist.gov), pp. 1066 and 1067 on the page image",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Staples, B. R.; Nuttall, R. L. (1977). The activity and osmotic coefficients of aqueous calcium chloride at 298.15 K. J. Phys. Chem. Ref. Data 6(2), 385–408.",
+          "doi": "10.1063/1.555551",
+          "note": "Table 2, p. 395: the isopiestic molalities of Stokes for CaCl₂ against NaCl, with the osmotic coefficients of both.  Also the vapor pressure of water used and the correction for the non-ideal vapor.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555551: authors, title, journal, volume, pages and year matched; the article was read (srd.nist.gov), Table 2 on the page image",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Stokes, R. H. (1945). A thermodynamic study of bivalent metal halides in aqueous solution. Part XIII. Properties of calcium chloride solutions up to high concentrations at 25°. Trans. Faraday Soc. 41, 637–641.",
+          "doi": "10.1039/tf9454100637",
+          "note": "The weighings of Example 4.  Checked by catalogue; its values are taken as tabulated by Staples and Nuttall.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1039/tf9454100637: author, title, journal, volume, pages and year; the article was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Meng, L.; Gruszkiewicz, M. S.; Deng, T.; Guo, Y.; Li, D. (2019). Isopiestic measurements of thermodynamic properties for the aqueous system LiBr–CaBr₂–H₂O at 373.15 K. J. Chem. Thermodyn. 129, 83–91.",
+          "doi": "10.1016/j.jct.2018.09.018",
+          "note": "A modern apparatus with the balance inside the vessel: evacuation, transfer of water, and the time to equilibrium in concentrated and in dilute solutions.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.jct.2018.09.018: authors, title, journal, volume, pages and year matched; the accepted manuscript was read (osti.gov, 1490618)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Archer, D. G. (1992). Thermodynamic Properties of the NaCl+H₂O System. II. Thermodynamic Properties of NaCl(aq), NaCl⋅2H₂O(cr), and Phase Equilibria. J. Phys. Chem. Ref. Data 21(4), 793–829.",
+          "doi": "10.1063/1.555915",
+          "note": "Section 4.2.2: why sodium chloride can be fitted from absolute measurements alone and serve as an isopiestic standard.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555915: authors, title, journal, volume, pages and year matched; the section was read (srd.nist.gov)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Robinson, R. A.; Sinclair, D. A. (1934). The Activity Coefficients of the Alkali Chlorides and of Lithium Iodide in Aqueous Solution from Vapor Pressure Measurements. J. Am. Chem. Soc. 56(9), 1830–1835.",
+          "doi": "10.1021/ja01324a003",
+          "note": "An early series by the method, one of those listed for NaCl by Hamer and Wu.  Checked by catalogue.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1021/ja01324a003: authors, title, journal, volume, pages and year; the article was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Bousfield, W. R. (1918). Iso-piestic solutions. Trans. Faraday Soc. 13, 401.",
+          "doi": "10.1039/tf9181300401",
+          "note": "An early use of the word isopiestic for solutions of equal vapor pressure.  Checked by catalogue.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1039/tf9181300401: author, title, journal, volume, first page and year; the article was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Hall, D. L.; Sterner, S. M.; Bodnar, R. J. (1988). Freezing point depression of NaCl-KCl-H₂O solutions. Econ. Geol. 83(1), 197–202.",
+          "doi": "10.2113/gsecongeo.83.1.197",
+          "note": "Eq. (2): the curve through the measured freezing points, which the case fpd01_nacl_freezing carries.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2113/gsecongeo.83.1.197: authors, title, journal, volume, pages and year matched; the values are those shipped with the case",
+            "date": "2026-12-23"
+          }
+        }
+      ]
     }
   }
 }

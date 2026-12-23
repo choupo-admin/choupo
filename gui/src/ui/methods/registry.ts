@@ -85,7 +85,7 @@ export type MethodToolId =
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "isopiestic-method" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
@@ -1339,6 +1339,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Why a second salt with a common ion changes a salt's solubility (common ion against ionic strength); what the single-salt Pitzer parameters predict for NaCl + KCl + water; how θ and ψ follow from a measured solubility curve by linear least squares, in-sample at the fitted temperature and held out at the others; the solubility product from a record or from the measured binary; the eutonic point; other second salts; a cooling crystallization.",
     theory: "ch:pitzer-hmw",
+  },
+  //  C1046 (2026-12-23, Vítor: should the isopiestic method appear?): where a measured activity coefficient
+  //  of a salt comes from; rows recorded by bin/curate/c1046_isopiestic_rows.py, weighings of Stokes quoted.
+  {
+    id: "isopiestic-method", level: "advanced", blurb: "Weighed dishes that share one vapor give a salt's activity coefficient.",
+    label: "The isopiestic method: where electrolyte data come from",
+    discipline: "Property data & parameters", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How the activity coefficient of a salt is measured: the water activity as the quantity an experiment reaches; the isopiestic chamber, in which dishes of several salts exchange water through the vapor until their vapor pressures agree and are then weighed; the osmotic coefficient from the ratio of two molalities, on Stokes's weighings of CaCl2 against NaCl; the Gibbs-Duhem integral in the square root of the molality, and why its lower end needs the limiting law; the reference salts and the absolute measurements under them; freezing points, vapor pressures and cell voltages with the range of each; the fit of Pitzer parameters to the resulting table. Seven worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:isopiestic-method",
+    fedBy: "gui/src/ui/methods/isopiesticTable.json (bin/curate/c1046_isopiestic_rows.py: ionActivity runs on the catalogue's pairs, fpd01_nacl_freezing and electrolyteFit01_nacl)",
   },
   //  CHOOSING AN ELECTROLYTE MODEL (scope approved by Vitor, relayed by the
   //  coordinator, 2026-11-12).  ENGINE: Pitzer and eNRTL through the package a

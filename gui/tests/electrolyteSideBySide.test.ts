@@ -51,7 +51,7 @@ const rowsOf = (html: string, attr: string): string[][] =>
     .map((m) => [...m[1]!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1]!.replace(/<[^>]+>/g, "").trim()));
 
 describe("electrolyte-side-by-side: its place in the tree", () => {
-  it("is the fifth chapter of the node, after the temperature chapter", () => {
+  it("is the sixth chapter of the node, after the temperature chapter", () => {
     const f = familyOf("electrolyte-side-by-side")!;
     expect(f.id).toBe("electrolyte-model-choice");
     const tools = f.steps.map((x) => x.tool);
