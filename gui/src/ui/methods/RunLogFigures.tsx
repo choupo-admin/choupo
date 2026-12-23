@@ -121,7 +121,7 @@ export function StripFigure({ runs, mark }: { runs: readonly Strip[]; mark?: Rea
   const used = ([...KIND_ORDER, "unclassified"] as StripKind[]).filter((q) => rows.some((r) => r.seg.some((s) => s.kind === q)));
   return (
     <Frame id="log-strips" mark={mark} caption={"Four whole logs, first line at the left, every engine line one step long and all to one scale.  A run that converged passes through all of it: header, traces, verdicts, then the balances and the files, among them the solved state (black tick), and the end blocks.  "
-      + "The run stopped after one iteration prints nearly as much, traces and stream table included, and then passes straight to the end blocks: the balances and the files, black tick included, are what an answer has in addition.  The refused run is a header and a message.  Rows two and three look alike in length and in the numbers they show, and the exit code tells them apart."}>
+      + "The run stopped after one iteration prints nearly as much, traces and stream table included, and then passes straight to the end blocks: the balances and the files, black tick included, are what an answer has in addition.  The run with the misspelt model is a header and a message.  Rows two and three look alike in length and in the numbers they show, and the exit code tells them apart."}>
       <svg viewBox={`0 0 400 ${rowH * rows.length + 4}`} style={wide(680)} role="img" aria-label={rows.map((r) => `${r.label}: ${len(r)} lines, exit ${r.exit}`).join("; ")}>
         {rows.map((r, i) => {
           const y = i * rowH + 20;
