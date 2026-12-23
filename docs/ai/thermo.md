@@ -767,6 +767,25 @@ enthalpy, Gibbs-Helmholtz gap); evaporator:
 `tutorials/steady/evaporation/evaporator11_naoh_olsson_50wt`.  Theory Guide
 `sec:olsson-naoh`.
 
+**Lithium bromide-water, props level: `PatekLiBr` (C776 M3, 2026-12-23).**
+The working pair of an absorption chiller is on the formulation of Patek &
+Klomfar, Int. J. Refrig. 29 (2006) 566: vapour pressure, density, cp, h and s
+of LiBr(aq) from 273 to 500 K and 0 to 75 wt %, with the paper's own water
+equations, record `data/standards/parameters/PatekLiBr/LiBr-water.dat`; the
+paper's Table 9 is reproduced at every load (a record or code change that
+moves it is refused there).  The crystallisation line is Boryta, J. Chem. Eng.
+Data 15 (1970) 142 (30 measured points to 70.08 wt %); a state below it, or
+above 70.08 wt %, is refused by name with the margin in K.  It is reached
+ONLY through the props operation `saltSolutionTables` (isosteres, the
+crystallisation line, single states); no flowsheet package can select it yet
+(what that needs: `docs/design/libr-water-patek2006.md` Sec. 6).  Tell a user
+two things: h and s are on the paper's datum (solution h = s = 0 at w 0.50,
+273.15 K), not the engine's element datum; and the paper's water h' and s'
+exceed its stated deviation from IAPWS-95 in places (0.41 kJ/kg at 422 K),
+shipped as printed.  Bench:
+`tutorials/props/electrolyte/libr01_patek_absorption`.  Theory Guide
+`sec:patek-libr`.
+
 **The evaporator's boiling-point rise is exact (C377 b).**  With an
 electrolyte package the evaporator solves a_w(m,T_b) Psat_w(T_b) =
 Psat_w(T_b - BPE) by Newton on the package's own Psat (it used the
