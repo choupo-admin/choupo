@@ -94,7 +94,7 @@ export function tankBalanceLines(fill: number, start: TankState, s: TankState): 
     {
       id: "energy", general: "Q + W = m (u2 − u1)", origin: "engine",
       struck: [{ term: "W", why: "the wall is rigid: the volume does not change" }],
-      surviving: `Q/m = u2 − u1 = ${g5(s.u / 1000)} − ${g5(start.u / 1000)} = ${g5(heatSince(start, s) / 1000)} kJ/kg`,
+      surviving: `Q/m = u2 − u1 = ${g5(s.u / 1000)} − ${start.u < 0 ? `(${g5(start.u / 1000)})` : g5(start.u / 1000)} = ${g5(heatSince(start, s) / 1000)} kJ/kg`,
     },
   ];
 }
@@ -107,7 +107,7 @@ function TankDrawing({ s, curve, fill, join }: {
   const Tmin = curve.length ? curve[0]!.T : TANK_T_START, Tmax = Math.max(...curve.map((c) => c.T), s.T);
   const cx = (T: number): number => 190 + ((T - Tmin) / Math.max(1, Tmax - Tmin)) * 130, cy = (l: number): number => top + H - l * H;
   return (
-    <svg viewBox="0 0 350 215" width="100%" style={{ minWidth: 300, maxWidth: 380, display: "block" }} role="img"
+    <svg viewBox="-16 0 366 215" width="100%" style={{ minWidth: 300, maxWidth: 380, display: "block" }} role="img"
       aria-label="The sealed tank with its liquid level, and the level against temperature for the chosen fill" data-tank-figure="">
       <rect x={x} y={top} width={w} height={H} fill="none" stroke={ink} strokeWidth={1.6} />
       <rect x={x + 1} y={top + H - h} width={w - 2} height={h} fill={ink} fillOpacity={s.level === null ? 0.06 : 0.16} />
@@ -204,24 +204,24 @@ export function TankBench({ preset, initialFill = TANK_KNOBS.defaultFill, initia
           <Box style={SCROLL}>
             <Table withTableBorder withColumnBorders fz="xs" data-tank-table="">
               <Table.Thead><Table.Tr>
-                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
               </Table.Tr></Table.Thead>
               <Table.Tbody>
-                <tr data-number-of="engine"><td>temperature</td><td style={{ textAlign: "right" }}>{g5(s.T)}</td><td>K</td><td>engine</td></tr>
-                <tr data-number-of="engine"><td>pressure</td><td style={{ textAlign: "right" }}>{g5(s.p / 1e6)}</td><td>MPa</td><td>engine</td></tr>
-                <tr data-number-of="page"><td>vapour quality</td><td style={{ textAlign: "right" }}>{x === null ? "—" : g4(x)}</td><td>–</td><td>page</td></tr>
-                <tr data-number-of="page"><td>liquid level, volume fraction</td><td style={{ textAlign: "right" }}>{s.level === null ? "—" : g4(s.level)}</td><td>–</td><td>page</td></tr>
-                <tr data-number-of="page"><td>heat added since {TANK_T_START - 273.15} °C, Q/m</td><td style={{ textAlign: "right" }}>{g5(heatSince(start, s) / 1000)}</td><td>kJ/kg</td><td>page</td></tr>
-                <tr data-number-of="page"><td>temperature at which one phase is left</td><td style={{ textAlign: "right" }}>{join ? g5(join.T) : "—"}</td><td>K</td><td>page</td></tr>
-                <tr data-number-of="page"><td>the phase that remains</td><td style={{ textAlign: "right" }}>{join ? join.phase : "critical region"}</td><td>–</td><td>page</td></tr>
+                <Table.Tr data-number-of="engine"><Table.Td>temperature</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(s.T)}</Table.Td><Table.Td>K</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="engine"><Table.Td>pressure</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(s.p / 1e6)}</Table.Td><Table.Td>MPa</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>vapour quality</Table.Td><Table.Td style={{ textAlign: "right" }}>{x === null ? "—" : g4(x)}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>liquid level, volume fraction</Table.Td><Table.Td style={{ textAlign: "right" }}>{s.level === null ? "—" : g4(s.level)}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>heat added since {TANK_T_START - 273.15} °C, Q/m</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(heatSince(start, s) / 1000)}</Table.Td><Table.Td>kJ/kg</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>temperature at which one phase is left</Table.Td><Table.Td style={{ textAlign: "right" }}>{join ? g5(join.T) : "—"}</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>the phase that remains</Table.Td><Table.Td style={{ textAlign: "right" }}>{join ? join.phase : "critical region"}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                 {j97 && j95 && (
                   <>
-                    <tr data-number-of="engine"><td>saturation pressure at {g5(j97.T)} K, IAPWS-IF97</td><td style={{ textAlign: "right" }}>{g5(j97.psat / 1e6)}</td><td>MPa</td><td>engine</td></tr>
-                    <tr data-number-of="engine"><td>saturation pressure at {g5(j95.T)} K, IAPWS-95</td><td style={{ textAlign: "right" }}>{g5(j95.psat / 1e6)}</td><td>MPa</td><td>engine</td></tr>
-                    <tr data-number-of="page"><td>the two formulations, relative difference</td><td style={{ textAlign: "right" }}>{g4(((j97.psat - j95.psat) / j95.psat) * 1e5)}</td><td>1e−5</td><td>page</td></tr>
+                    <Table.Tr data-number-of="engine"><Table.Td>saturation pressure at {g5(j97.T)} K, IAPWS-IF97</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(j97.psat / 1e6)}</Table.Td><Table.Td>MPa</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                    <Table.Tr data-number-of="engine"><Table.Td>saturation pressure at {g5(j95.T)} K, IAPWS-95</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(j95.psat / 1e6)}</Table.Td><Table.Td>MPa</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                    <Table.Tr data-number-of="page"><Table.Td>the two formulations, relative difference</Table.Td><Table.Td style={{ textAlign: "right" }}>{((j97.psat - j95.psat) / j95.psat).toExponential(3)}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                   </>
                 )}
-                {satAt(data.dome, s.T) === null && <tr data-number-of="engine"><td>formulation at this temperature</td><td style={{ textAlign: "right" }}>IAPWS-95</td><td>–</td><td>engine</td></tr>}
+                {satAt(data.dome, s.T) === null && <Table.Tr data-number-of="engine"><Table.Td>formulation at this temperature</Table.Td><Table.Td style={{ textAlign: "right" }}>IAPWS-95</Table.Td><Table.Td>–</Table.Td><Table.Td>engine</Table.Td></Table.Tr>}
               </Table.Tbody>
             </Table>
           </Box>

@@ -159,8 +159,8 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       + "freezing point of silver, 1234.93 K.  The value \\(T_{90}\\) of the practical scale and the "
       + "thermodynamic \\(T\\) are different numbers: near 500 K they differ by an amount of the order "
       + "of ten millikelvin, a magnitude stated here without a value read from the scale's own "
-      + "tables.  The Celsius and Fahrenheit scales are offsets of the kelvin scale; a temperature "
-      + "difference of 1 K equals 1 °C and 9/5 °F.",
+      + "tables.  The Celsius scale is an offset of the kelvin scale, and the Fahrenheit scale has another "
+      + "offset and degrees of 5/9 K; a temperature difference of 1 K equals 1 °C and 9/5 °F.",
     formula: String.raw`t = T - T_0, \qquad t_\mathrm{F} = \tfrac{9}{5}\,t + 32, \qquad T_0 = 273.15\ \text{K}`,
     where: [
       { sym: "t", means: "Celsius temperature.", unit: "°C" },
@@ -174,7 +174,7 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
     title: "Temperature in the engine",
     body: "Every temperature held by the engine, in a stream, in a unit operation and in a property "
       + "operation, is a thermodynamic temperature in kelvin.  A dictionary scalar written in °C or "
-      + "°F is converted on reading with the offsets of the previous section, the conversions of "
+      + "°F is converted on reading with the relations of the previous section, the conversions of "
       + "src/core/Units.H; the graphical interface converts for display alone.  The engine carries "
       + "one temperature: it applies no correction between \\(T\\) and \\(T_{90}\\).  The one place the engine names "
       + "ITS-90 is the diagnostic of an over-specified stream.  A pure stream declared wet, with a "
@@ -314,7 +314,7 @@ export const TEMPERATURE_LIMITS: readonly { id: string; title: string; body: str
     title: "Callendar-Van Dusen relation",
     body: "The inverse relation used in the examples applies from 0 °C to 850 °C and to a "
       + "sensor at its calibration.  The values A and B are those of IEC 60751, stated in the "
-      + "chapter and not read back against the standard in this repository.",
+      + "chapter and not checked against the text of the standard.",
   },
   {
     id: "wien-approximation",

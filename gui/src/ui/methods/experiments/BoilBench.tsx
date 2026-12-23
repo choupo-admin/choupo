@@ -72,8 +72,8 @@ export function boilBalanceLines(start: BoilRow, r: BoilRow): BalanceLine[] {
   return [
     { id: "mass", general: "n_B = n z = (n_L x) + (n_V y)", origin: "engine", struck: [{ term: "inflow and outflow", why: "the charge is closed" }],
       surviving: r.x === null || r.y === null ? `one phase: x = y = z = ${g4(r.z)}` : `z = (1 − ${g4(r.V)}) ${g4(r.x)} + ${g4(r.V)} ${g4(r.y)}; residual ${g4(lev)}` },
-    { id: "energy", general: "Q + W = n (h_2 − h_1) + P (V_2 − V_1)", origin: "engine", struck: [{ term: "W_other", why: "only the piston's boundary work, which h already carries at constant pressure" }],
-      surviving: `Q/n = H − H_start = ${g5(r.H / 1000)} − ${g5(start.H / 1000)} = ${g5(heatSince(start, r) / 1000)} kJ/mol` },
+    { id: "energy", general: "Q + W_other = n (h_2 − h_1)", origin: "engine", struck: [{ term: "W_other", why: "the only work is the piston's boundary work, which h already carries at constant pressure" }],
+      surviving: `Q/n = H − H_start = ${g5(r.H / 1000)} − ${start.H < 0 ? `(${g5(start.H / 1000)})` : g5(start.H / 1000)} = ${g5(heatSince(start, r) / 1000)} kJ/mol` },
   ];
 }
 
@@ -105,7 +105,7 @@ function BoilDrawing({ lens, row, z }: { lens: readonly LensPoint[]; row: BoilRo
       <line x1={cx(z)} y1={20} x2={cx(z)} y2={150} stroke={ink} strokeWidth={1} strokeDasharray="1 3" />
       {row.x !== null && row.y !== null && <line x1={cx(row.x)} y1={cy(row.T)} x2={cx(row.y)} y2={cy(row.T)} stroke={ink} strokeWidth={1.2} />}
       <circle cx={cx(z)} cy={cy(row.T)} r={4} fill={ink} />
-      <text x={345} y={32} textAnchor="end" fontSize={10} fill={ink}>solid: first bubble · dashed: last drop</text>
+      <text x={355} y={184} textAnchor="end" fontSize={10} fill={ink}>solid: first bubble · dashed: last drop</text>
     </svg>
   );
 }
@@ -184,20 +184,20 @@ export function BoilBench({ preset, initialCharge = 0.5, initialIndex = 1 }: {
           <Box style={SCROLL}>
             <Table withTableBorder withColumnBorders fz="xs" data-boil-table="">
               <Table.Thead><Table.Tr>
-                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+                <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
               </Table.Tr></Table.Thead>
               <Table.Tbody>
-                <tr data-number-of="engine"><td>state</td><td style={{ textAlign: "right" }}>{STATE_LABEL[row.state]}</td><td>–</td><td>engine</td></tr>
-                <tr data-number-of="engine"><td>temperature</td><td style={{ textAlign: "right" }}>{g5(row.T)}</td><td>K</td><td>engine</td></tr>
-                <tr data-number-of="engine"><td>enthalpy of the charge</td><td style={{ textAlign: "right" }}>{g5(row.H)}</td><td>J/mol</td><td>engine</td></tr>
-                <tr data-number-of="engine"><td>vapour fraction</td><td style={{ textAlign: "right" }}>{g4(row.V)}</td><td>mol/mol</td><td>engine</td></tr>
-                <tr data-number-of="engine"><td>benzene in the liquid, x</td><td style={{ textAlign: "right" }}>{row.x === null ? "—" : g4(row.x)}</td><td>–</td><td>engine</td></tr>
-                <tr data-number-of="engine"><td>benzene in the vapour, y</td><td style={{ textAlign: "right" }}>{row.y === null ? "—" : g4(row.y)}</td><td>–</td><td>engine</td></tr>
-                <tr data-number-of="page"><td>heat added since the first state</td><td style={{ textAlign: "right" }}>{g5(heatSince(rows[0], row) / 1000)}</td><td>kJ/mol</td><td>page</td></tr>
-                <tr data-number-of="page"><td>residual of the lever rule</td><td style={{ textAlign: "right" }}>{leverResidual(row) === null ? "—" : g4(leverResidual(row))}</td><td>–</td><td>page</td></tr>
-                <tr data-number-of="page"><td>relative volatility, benzene to toluene</td><td style={{ textAlign: "right" }}>{relativeVolatility(row) === null ? "—" : g4(relativeVolatility(row))}</td><td>–</td><td>page</td></tr>
-                <tr data-number-of="page"><td>boiling range of the charge</td><td style={{ textAlign: "right" }}>{g4(boilingRange(bub, dew))}</td><td>K</td><td>page</td></tr>
-                <tr data-number-of="page"><td>heat from the first bubble to the last drop</td><td style={{ textAlign: "right" }}>{g5(heatOfBoiling(bub, dew) / 1000)}</td><td>kJ/mol</td><td>page</td></tr>
+                <Table.Tr data-number-of="engine"><Table.Td>state</Table.Td><Table.Td style={{ textAlign: "right" }}>{STATE_LABEL[row.state]}</Table.Td><Table.Td>–</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="engine"><Table.Td>temperature</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(row.T)}</Table.Td><Table.Td>K</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="engine"><Table.Td>enthalpy of the charge</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(row.H)}</Table.Td><Table.Td>J/mol</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="engine"><Table.Td>vapour fraction</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(row.V)}</Table.Td><Table.Td>mol/mol</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="engine"><Table.Td>benzene in the liquid, x</Table.Td><Table.Td style={{ textAlign: "right" }}>{row.x === null ? "—" : g4(row.x)}</Table.Td><Table.Td>–</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="engine"><Table.Td>benzene in the vapour, y</Table.Td><Table.Td style={{ textAlign: "right" }}>{row.y === null ? "—" : g4(row.y)}</Table.Td><Table.Td>–</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>heat added since the first state</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(heatSince(rows[0], row) / 1000)}</Table.Td><Table.Td>kJ/mol</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>residual of the lever rule</Table.Td><Table.Td style={{ textAlign: "right" }}>{leverResidual(row) === null ? "—" : g4(leverResidual(row))}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>relative volatility, benzene to toluene</Table.Td><Table.Td style={{ textAlign: "right" }}>{relativeVolatility(row) === null ? "—" : g4(relativeVolatility(row))}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>boiling range of the charge</Table.Td><Table.Td style={{ textAlign: "right" }}>{g4(boilingRange(bub, dew))}</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>heat from the first bubble to the last drop</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(heatOfBoiling(bub, dew) / 1000)}</Table.Td><Table.Td>kJ/mol</Table.Td><Table.Td>page</Table.Td></Table.Tr>
               </Table.Tbody>
             </Table>
           </Box>

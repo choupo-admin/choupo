@@ -262,15 +262,15 @@ export const THERMOMETER_LIMITS: readonly { id: string; title: string; body: str
     id: "srk-z",
     title: "Soave-Redlich-Kwong compressibility factor",
     body: "The engine's \\(Z\\) of nitrogen is a cubic-equation value; it fixes the size of the "
-      + "departure from 1 and not its third decimal.  The corpus holds no measured \\(Z\\) of "
-      + "nitrogen, so the figure is a structural witness and is compared with no measurement.",
+      + "departure from 1 and not its third decimal.  No measured \\(Z\\) of nitrogen "
+      + "stands beside it, so the figure is compared with no measurement.",
   },
   {
     id: "declared-fixed-points",
     title: "Declared fixed points",
     body: "The fixed points of ITS-90 and the ranges of its instruments are quoted as the scale's "
       + "text is universally cited (Preston-Thomas 1990) and have not been read back against the "
-      + "BIPM text in this repository.",
+      + "BIPM text.",
   },
   {
     id: "platinum-melting-point",

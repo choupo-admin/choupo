@@ -104,7 +104,7 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "its first law closes in the same way.  Water is the {@refrigerant|refrigerant} of this machine, a "
       + "{@natural-refrigerant|natural refrigerant} that is not a fluorinated gas, so the European rules on the "
       + "{@global-warming-potential|global warming potential} of fluorinated gases do not restrict it; the absorption pairs of the next step "
-      + "use fluids of the same kind.  The dated reading of those rules is in the steps \"Which fluid may be used\" of the heat-pump chapter.",
+      + "use fluids of the same kind.  The dated reading of those rules is in the section \"Which fluid may be used\" of the heat-pump chapter.",
     formula: String.raw`\dot W_\mathrm{pump} = \dot V\,\Delta P / \eta, \qquad \dot W_\mathrm{comp} = \dot m\,(h_\mathrm{out} - h_\mathrm{in})`,
     where: [
       { sym: "\\dot W_\\mathrm{pump}", means: "Shaft power of the liquid pump (engine kpi of the pump).", unit: "W" },
@@ -136,7 +136,7 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "and needs a rectifier because water also evaporates in the generator.  The half of the machine with the "
       + "condenser, the valve and the evaporator is the loop of the run above, live.  The solution half is a drawing, and "
       + "the box under it says why it carries no number.",
-    note: "The lithium bromide model and the ammonia-water model are requests to the engine session, named in the limits.",
+    note: "No number of a chiller is shown; the limits say which property models it would need.",
   },
   {
     n: 4,
@@ -154,7 +154,7 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "performance of the run beside it, each marked with its origin.  A heat ratio measured or published for a real "
       + "absorption machine enters this chapter only as a quotation of a verified reference, in the reference's words and "
       + "conditions; with no such quotation the page states that a real machine reaches a fraction of the bound and that the "
-      + "engine cannot yet say which fraction.",
+      + "engine does not say which fraction.",
     formula: String.raw`\zeta = \frac{\dot Q_\mathrm{e}}{\dot Q_\mathrm{g}}, \qquad \zeta \le \zeta_\mathrm{rev}`,
     where: [
       { sym: "\\zeta", means: "Heat ratio of a heat-driven refrigerator.", unit: "-" },
@@ -203,8 +203,8 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "service on water; its price is the motive steam and its limit is the lowest temperature at which water is a "
       + "refrigerant.  Each machine rejects to the cooling tower the cold it moved plus what it was paid, by the first law, and "
       + "the machines paid in heat reject more per unit of cold because the heat paid is larger than the work of a "
-      + "compressor.  The table sets, for each machine, what drives it and what the engine can show today.",
-    note: "Each cell of the table is an engine row, a page ratio or a statement of what the engine cannot yet show; an empty cell is not filled with a typical value.",
+      + "compressor.  The table sets, for each machine, what drives it and what the engine can show.",
+    note: "Each cell of the table is an engine row, a page ratio or a statement of what the engine cannot show; an empty cell is not filled with a typical value.",
   },
 ];
 
@@ -213,17 +213,16 @@ export const COLD_LIMITS: readonly { id: string; title: string; body: string }[]
     id: "absorption-drawn",
     title: "Absorption is drawn, and no number is shown",
     body: "The records of the catalogue carry lithium bromide in water as a {@pitzer-equations|Pitzer} pair at one temperature and ammonia in "
-      + "water as a dilute {@henry-law|Henry constant}.  A chiller works far outside both.  Showing a number of an absorption machine would "
-      + "be planting one.  The model of the pair over the working range (request M3) and of the ammonia pair (request M4) "
-      + "are the engine session's.",
+      + "water as a dilute {@henry-law|Henry constant}.  A chiller works far outside both.  A number of an absorption machine would "
+      + "need a model of the lithium bromide pair over the working range, and one of the ammonia pair.",
   },
   {
     id: "jet-model",
     title: "The jet is a dry perfect-gas model with assumed efficiencies",
     body: "The entrainment ratio is that of the Laval chapter's one-dimensional model: steam as a dry perfect gas, three assumed "
       + "efficiencies, constant-pressure mixing.  Real motive steam expands wet and the model overstates the energy of the jet, so "
-      + "the heat ratio of the page is an order of magnitude with a bias in one direction.  An ejector unit on the real "
-      + "fluid (request M5) replaces it.",
+      + "the heat ratio of the page is an order of magnitude with a bias in one direction.  A calculation "
+      + "of the ejector on the real fluid would remove that bias.",
   },
   {
     id: "water-floor",
@@ -284,12 +283,12 @@ export const COLD_QUIZ: readonly QuizQuestion[] = [
     q: "Why does an absorption machine take so little electricity for its pump compared with a compressor?",
     options: ["The pump lifts a liquid, which is nearly incompressible", "The pump runs at lower speed", "The generator does the lifting", "The pump lifts less mass than the compressor"],
     correct: 0,
-    feedback: "A liquid has a small volume per unit mass, so lifting it across a pressure difference takes work in proportion to that small volume; the table of step 2 puts the pump's watts beside the compressor's kilowatts for the same mass and the same two pressures.",
+    feedback: "A liquid has a small volume per unit mass, so lifting it across a pressure difference takes work in proportion to that small volume; the table of Example 2 puts the pump's watts beside the compressor's kilowatts for the same mass and the same two pressures.",
     steps: [2],
   },
   {
     id: "cold-bound",
-    q: "What does the reversible heat ratio of step 1 depend on?",
+    q: "What does the reversible heat ratio of a heat-driven refrigerator depend on?",
     options: ["Three temperatures: the heat source, the surroundings and the cold level", "The refrigerant chosen", "The pressure of the generator", "The efficiency of the pump"],
     correct: 0,
     feedback: "The second law bounds the machine with no knowledge of the fluid or of the devices: a reversible engine driving a reversible refrigerator needs the three temperatures only.",

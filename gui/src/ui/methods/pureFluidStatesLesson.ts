@@ -98,9 +98,9 @@ export const PURE_STEPS: readonly LessonStep[] = [
       + "is also the reference state of the steam tables (internal energy and {@entropy|entropy} of the saturated liquid set to "
       + "zero there) and, until 2019, the defining fixed point of the kelvin.  At its high end it stops at the critical "
       + "point, where the liquid and the vapour become the same phase: the difference of their densities, and "
-      + "with it the {@latent-heat|latent heat} of Section 4, falls to zero.  Above the critical temperature no pressure "
+      + "with it the {@latent-heat|latent heat}, falls to zero.  Above the critical temperature no pressure "
       + "separates a liquid from a vapour, and the substance is a single fluid.  The table reads the line from the "
-      + "run of the steam dome, one row near each of six temperatures, with the row's own temperature; the diagram "
+      + "run of the steam dome, one row near each of six temperatures and the last row, with the row's own temperature; the diagram "
       + "marks the triple and the critical point of its own run.  Where the two runs describe the same point the "
       + "numbers agree, and where they differ the limits below say why.",
     formula: String.raw`P = P^{\mathrm{sat}}(T)`,
@@ -181,8 +181,8 @@ export const PURE_STEPS: readonly LessonStep[] = [
       + "the same number.  On the dome run the page differences the engine's saturation pressure over the "
       + "two neighbouring rows of the table and compares the slope with the right side, computed from the same row; "
       + "they agree to the accuracy of the central difference on a grid of about three kelvin.  The latent heat "
-      + "falls as the critical point is approached and is zero at it; the table of Section 2 and the last row of "
-      + "the plateau show it.",
+      + "falls as the critical point is approached and is zero at it; the last row of the "
+      + "dome run in Example 2 shows it.",
     formula: String.raw`h_\mathrm{fg} = h_\mathrm{g} - h_\mathrm{f} = T\,(s_\mathrm{g} - s_\mathrm{f}), \qquad \frac{\mathrm{d}P^{\mathrm{sat}}}{\mathrm{d}T} = \frac{h_\mathrm{fg}}{T\,(v_\mathrm{g} - v_\mathrm{f})}`,
     derivation: [
       { step: "On the saturation line the two phases have the same Gibbs energy per unit mass, \\(g = h - T s\\); equal \\(g\\) at the same \\(T\\) gives the latent heat from the entropy.",
@@ -207,7 +207,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
       { sym: "v_\\mathrm{f}", means: "Specific volume of the saturated liquid.", unit: "m3/kg" },
     ],
     note: "A form of the same equation that treats the vapour as an ideal gas and neglects the liquid volume, "
-      + "integrated with a constant latent heat, is the straight line of \\(\\ln P\\) against \\(1/T\\) of Step 2; "
+      + "integrated with a constant latent heat, is the straight line of \\(\\ln P\\) against \\(1/T\\); "
       + "the engine does not use it for water.",
     leadsTo: {
       tool: "gibbs-chemical-potential",
@@ -249,8 +249,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Where the subject divides",
-    body: "The states of one substance are read here at rest.  The table names where each next question is treated; "
-      + "a case that no chapter treats yet is named as such.",
+    body: "The states of one substance are read here at rest.  The table names where each next question is treated.",
   },
 ];
 
@@ -276,8 +275,8 @@ export const PURE_LIMITS: readonly { id: string; title: string; body: string }[]
   {
     id: "two-critical-temperatures",
     title: "The engine carries two critical temperatures of water",
-    body: "The pressure-temperature diagram of Step 2 marks the critical point of the engine's component record of "
-      + "water.  The steam dome of the same step ends just below the critical temperature of the IAPWS-IF97 "
+    body: "The pressure-temperature diagram marks the critical point of the engine's component record of "
+      + "water.  The steam dome ends just below the critical temperature of the IAPWS-IF97 "
       + "window of the engine's steam tables, which is a different number by a few hundredths of a kelvin.  The "
       + "page prints both, each from its own run, and does not reconcile them.",
   },

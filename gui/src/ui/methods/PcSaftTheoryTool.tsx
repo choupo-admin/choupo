@@ -399,7 +399,7 @@ export function PcSaftTheoryTool(): JSX.Element {
   const example6 = (
     <Example n={6} title="A predictive mixture flash against a fitted one"
       origin={["engine", "reference"]} run={{ mode: "recorded", case: fl.case, commit: RECORDED_RUN.engineCommit }}
-      originNote="the recorded K-values and vapour fraction of the case's golden, as the engine printed them; the 0.0044 is quoted from the repository's record of the 4C curation and not re-run">
+      originNote="the K-values and the vapour fraction are the stored results of the case, as the engine printed them; the 0.0044 is a quoted earlier result, not run again for this page">
       <Wide>
         <Table withTableBorder withColumnBorders fz="sm" data-example-table="6">
           <Table.Thead><Table.Tr>
@@ -416,9 +416,9 @@ export function PcSaftTheoryTool(): JSX.Element {
       </Wide>
       <Text size="sm">
         The prediction and the fit differ by a factor of {f(fl.PCSAFT.K_ethanol / fl.NRTL.K_ethanol, 1)} in the
-        ethanol K-value and {pct(fl.PCSAFT.K_water / fl.NRTL.K_water - 1)} in the water K-value; the fitted
+        ethanol K-value and by {pct(Math.abs(fl.PCSAFT.K_water / fl.NRTL.K_water - 1))} in the water K-value; the fitted
         model is itself a regression of ethanol-water data and not a measurement at this state, so the table
-        measures the distance between a prediction and a fit. The same case, run with water curated as 4C, returned
+        measures the distance between a prediction and a fit. The same case, run with water entered as 4C, returned
         a water K-value of 0.0044 while the pure-water density passed.
       </Text>
     </Example>

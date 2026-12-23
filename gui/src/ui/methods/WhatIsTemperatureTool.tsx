@@ -198,7 +198,10 @@ const W = 540, H = 300, PL = 54, PR = 16, PT = 14, PB = 40, THETA_MAX = 5;
 function ContactPlot({ c }: { c: Contact }): JSX.Element {
   const Tf = contactFinal(c);
   const lo = Math.min(c.T1, c.T2), hi = Math.max(c.T1, c.T2);
-  const pad = Math.max(1, 0.06 * (hi - lo));
+  const pad = Math.max(1, 0.1 * (hi - lo));
+  // The label of the final temperature stands on the side of the line where the bodies depart from it less.
+  const { C1, C2 } = contactCapacities(c);
+  const labelBelow = (c.T1 >= c.T2 ? C2 : C1) > (c.T1 >= c.T2 ? C1 : C2);
   const y0 = lo - pad, y1 = hi + pad;
   const X = (th: number) => PL + (th / THETA_MAX) * (W - PL - PR);
   const Y = (T: number) => PT + (1 - (T - y0) / (y1 - y0)) * (H - PT - PB);
@@ -228,7 +231,7 @@ function ContactPlot({ c }: { c: Contact }): JSX.Element {
       <text x={14} y={(PT + H - PB) / 2} fontSize={12} textAnchor="middle" fill="currentColor"
         transform={`rotate(-90 14 ${(PT + H - PB) / 2})`}>temperature, °C</text>
       <line x1={PL} x2={W - PR} y1={Y(Tf)} y2={Y(Tf)} stroke={INK} strokeDasharray="6 4" />
-      <text x={W - PR - 4} y={Y(Tf) - 5} fontSize={11} textAnchor="end" fill="currentColor">
+      <text x={W - PR - 4} y={Y(Tf) + (labelBelow ? 14 : -5)} fontSize={11} textAnchor="end" fill="currentColor">
         final temperature {Tf.toFixed(2)} °C
       </text>
       <path d={path("T1")} fill="none" stroke={ACCENT} strokeWidth={2} />
@@ -252,7 +255,7 @@ function ContactBench({ c, set }: { c: Contact; set: (c: Contact) => void }): JS
         <ContactPlot c={c} />
         <OriginMark of={["page", "assumption"]}
           arithmetic="T_f = (C1·T1,0 + C2·T2,0)/(C1 + C2);  T1,2(θ) = T_f ± C2,1/(C1 + C2)·(T1,0 − T2,0)·e^(−θ)"
-          note="the closed form of the previous section, evaluated on this page with the heat capacities of liquid water at constant specific heat" />
+          note="the closed form of this section, evaluated on this page with the heat capacities of liquid water at constant specific heat" />
       </Box>
       <Stack gap={8} w={{ base: "100%", sm: 240 }} style={{ flexShrink: 0 }}>
         <KnobNumber label="body 1: initial temperature (°C)" value={c.T1} step={5} onChange={upd("T1")} />

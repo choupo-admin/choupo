@@ -318,7 +318,7 @@ export const RANKINE_PROBLEMS: readonly RankineProblem[] = [
     n: 4, title: "Higher pressure, wetter exhaust",
     statement: "A designer raises the boiler pressure at the same steam temperature.  The thermal efficiency "
       + "rises and the exhaust becomes wetter.  State what the designer does next and what the engine can "
-      + "and cannot compute of it today.",
+      + "and cannot compute of it.",
   },
 ];
 

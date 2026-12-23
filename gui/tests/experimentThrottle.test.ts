@@ -198,7 +198,7 @@ describe("(g) the page", () => {
     expect(lines[2]!.surviving).toContain("J/(mol K)");
   });
   it("the Joule-Thomson coefficient is marked as the page's difference of two engine rows", () => {
-    expect(raw).toMatch(/mean coefficient[^<]*<\/td><td[^>]*>[^<]*<\/td><td>K\/bar<\/td><td>page/);
+    expect(raw).toMatch(/mean coefficient[^<]*<\/td><td[^>]*>[^<]*<\/td><td[^>]*>K\/bar<\/td><td[^>]*>page/);
   });
   it("without the run it says the engine is computing", () => {
     const e = text(wrap(createElement(ThermoExperimentsTool as FC<{ runs?: ExperimentRuns }>,

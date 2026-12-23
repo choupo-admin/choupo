@@ -123,7 +123,7 @@ g_{ii}^{\mathrm{hs}} &= \frac{1}{1-\zeta_{3}} + \frac{d_{i}}{2}\,\frac{3\,\zeta_
       { sym: "\\zeta_{2}", means: "Second moment of the segment distribution.", unit: "1/m" },
       { sym: "\\zeta_{3}", means: "Third moment, equal to the packing fraction.", unit: "-" },
       { sym: "g_{ii}^{\\mathrm{hs}}", means: "Radial distribution function of hard spheres at contact.", unit: "-" },
-      { sym: "\\bar{m}", means: "Mean chain length, the mole-fraction average of m_{i}.", unit: "-" },
+      { sym: "\\bar{m}", means: "Mean chain length, the mole-fraction average of \\(m_{i}\\).", unit: "-" },
       { sym: "\\tilde{a}^{\\mathrm{hs}}", means: "Reduced hard-sphere term in the four moments.", unit: "-" },
     ],
     note: "Source: Gross and Sadowski (2001), Eqs. 3, 4, 8-10. Engine: PCSAFT.cpp, aRes.",
@@ -157,7 +157,7 @@ I_{1} &= \sum_{n=0}^{6} a_{n}(\bar{m})\,\eta^{n},\qquad I_{2} = \sum_{n=0}^{6} b
       { sym: "a_{n}", means: "Coefficient n of the first series, a function of the mean chain length.", unit: "-" },
       { sym: "b_{n}", means: "Coefficient n of the second series.", unit: "-" },
       { sym: "\\bar{m}", means: "Mean chain length.", unit: "-" },
-      { sym: "\\eta", means: "Packing fraction of step 2.", unit: "-" },
+      { sym: "\\eta", means: "Packing fraction, defined with the hard chain.", unit: "-" },
       { sym: "\\rho", means: "Number density.", unit: "1/m3" },
       { sym: "C_{1}", means: "Compressibility term of the hard chain, in the packing fraction and the mean chain length.", unit: "-" },
       { sym: "\\overline{m^{2}\\varepsilon\\sigma^{3}}", means: "Mixture average of the first energy moment.", unit: "m3" },
@@ -206,7 +206,7 @@ X^{A}_{i} &= \frac{1}{1 + \rho\sum_{j} x_{j}\sum_{B} X^{B}_{j}\,\Delta_{ij}}\\[6
 \end{aligned}`,
     where: [
       { sym: "\\Delta_{ij}", means: "Association strength between a site on molecule i and a site on molecule j.", unit: "m3" },
-      { sym: "g_{ij}^{\\mathrm{hs}}", means: "Hard-sphere contact value of step 2, for the pair.", unit: "-" },
+      { sym: "g_{ij}^{\\mathrm{hs}}", means: "Hard-sphere contact value of the hard-chain section, for the pair.", unit: "-" },
       { sym: "\\sigma_{ij}", means: "Cross segment diameter.", unit: "m" },
       { sym: "\\kappa^{AB}_{ij}", means: "Bonding volume of the pair.", unit: "-" },
       { sym: "\\varepsilon^{AB}_{ij}", means: "Bond energy of the pair.", unit: "J" },
@@ -273,7 +273,7 @@ Z &= 1 + \rho\left(\frac{\partial\tilde{a}}{\partial\rho}\right)_{T,x},\qquad P 
       + "same numbers under a 4C scheme are a different function of the same parameters. The "
       + "engine stops on an unknown scheme and on a partial parameter trio, and a record does "
       + "not say under which scheme its numbers were regressed, so a known scheme paired with "
-      + "the wrong numbers runs. The repository's own history holds the case: water curated as "
+      + "the wrong numbers runs. An example: water entered as "
       + "4C reproduced a pure-fluid density, because a pure fluid can absorb the error into "
       + "its other parameters, while the ethanol-water flash returned a water {@k-value|K-value} of "
       + "0.0044. A mixture witness, here the flash20 case, is the test that reaches the "
@@ -313,7 +313,7 @@ export const PCSAFT_LIMITS: readonly { id: string; title: string; body: string }
     title: "Numerical derivatives",
     body: "Z and the fugacity coefficient come from central differences of the analytic residual "
       + "energy. The engine's construction-time check bounds the step error, which the "
-      + "verification prints; analytic derivatives are a named follow-up of the engine.",
+      + "verification prints.",
   },
   {
     id: "pure-fluid-anchors",
@@ -325,7 +325,7 @@ export const PCSAFT_LIMITS: readonly { id: string; title: string; body: string }
     id: "recorded-runs",
     title: "Recorded runs",
     body: "The liquid-root values, the site fractions and the ethanol-water flash are the "
-      + "engine's recorded runs, held with their case and commit; the figure runs the engine "
+      + "engine's stored results; the figure runs the engine "
       + "in the browser for the vapour root. The page's arithmetic covers pure fluids and "
       + "the 2B scheme.",
   },
@@ -426,7 +426,7 @@ export const PCSAFT_QUIZ: readonly QuizQuestion[] = [
       "Density plays no part in the equilibrium, so the check is void",
     ],
     correct: 1,
-    feedback: "Water curated as 4C passed a pure-density check while the ethanol-water flash "
+    feedback: "Water entered as 4C passed a pure-density check while the ethanol-water flash "
       + "returned a water K-value of 0.0044 (Parameter sets and the association scheme).",
   },
 ];

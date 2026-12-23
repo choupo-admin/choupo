@@ -247,8 +247,7 @@ export const WHAT_IS_ENTROPY_LIMITS: readonly LessonLimit[] = [
       + "entropy, since no temperature derivative of the {@activity-coefficient|activity "
       + "coefficient} is taken.  Wet-steam entropy and an entropy column on "
       + "streams lie outside the engine's tables: the entropy of a state is "
-      + "read through the property operations and the unit KPI dS_gen "
-      + "(docs/design/entropy-glass-box-trace.md).",
+      + "read through the property operations and the unit KPI dS_gen.",
   },
   {
     id: "datum-availability",
@@ -269,8 +268,8 @@ export const WHAT_IS_ENTROPY_LIMITS: readonly LessonLimit[] = [
   {
     id: "recorded-machine",
     title: "Recorded compressor run",
-    body: "Example 6 quotes compressor01_air from the case's golden record "
-      + "and a run of the engine at the commit named beside it.  It does not "
+    body: "Example 6 quotes compressor01_air from the stored results "
+      + "of the case.  It does not "
       + "follow the controls of the figure, and the compressor case uses its "
       + "own property package.",
   },

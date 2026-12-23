@@ -271,7 +271,7 @@ function engineSpec(T: number, view: TwoRootsView, engine: readonly IsoPoint[], 
       { type: "scatter", mode: "markers", name: engineName,
         x: Ps.map((p) => p / 1e5), y: engine.map((p) => p.Z),
         marker: { color: COL.eng, size: 7, symbol: "circle-open" } },
-    ], shapes, annotations, yRange: [0, 1.05] };
+    ], shapes, annotations, yRange: [0, 1.05 * Math.max(1, ...vap.map((r) => r.Z))] };
 }
 
 // ---- the tool -------------------------------------------------------------------------

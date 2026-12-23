@@ -35,6 +35,7 @@ import { useMethodRun } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { TexText } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { METHOD_TOOLS } from "./registry.js";
@@ -120,10 +121,10 @@ export function PhaseFigure({ d }: { d: PhaseDiagram | null }): JSX.Element {
           <polyline points={line(d.fusion)} fill="none" stroke={ink} strokeWidth={1.2} strokeDasharray="2 3" />
           <circle cx={x(d.triple.T)} cy={y(d.triple.P)} r={4} fill={ink} />
           <circle cx={x(d.critical.T)} cy={y(d.critical.P)} r={4} fill="none" stroke={ink} strokeWidth={1.6} />
-          <text x={x(d.triple.T) + 8} y={y(d.triple.P) - 8} {...t}>triple point: {g4(d.triple.T)} K, {g6(d.triple.P)} Pa</text>
+          <text x={x(d.triple.T) + 8} y={y(d.triple.P) + 14} {...t}>triple point: {g6(d.triple.T)} K, {g6(d.triple.P)} Pa</text>
           <text x={x(d.critical.T) - 8} y={y(d.critical.P) - 8} textAnchor="end" {...t}>critical point: {g6(d.critical.T)} K, {g6(d.critical.P)} Pa</text>
           <text x={x(430)} y={y(3e4)} {...t}>liquid-vapour</text>
-          <text x={x(222)} y={y(15)} {...t}>solid-vapour</text>
+          <text x={x(246)} y={y(15)} {...t}>solid-vapour</text>
           <text x={x(278)} y={y(3e6)} {...t}>solid-liquid</text>
         </g>
       )}
@@ -257,7 +258,7 @@ function VariantsTable(): JSX.Element {
             {PURE_VARIANTS.map((v) => (
               <Table.Tr key={v.id} data-variant={v.id}>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.question}</Table.Td>
-                <Table.Td style={{ verticalAlign: "top" }}>{v.answer}</Table.Td>
+                <Table.Td style={{ verticalAlign: "top" }}><TexText text={v.answer} /></Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.chapters.length > 0 ? v.chapters.map((c) => label(c)).join(", ") : v.where}</Table.Td>
               </Table.Tr>
             ))}
@@ -285,8 +286,8 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `One kilogram holds ${f4(q.x)} kg of vapour and ${f4(1 - q.x)} kg of liquid.`,
         `Check: (1 − x) v_f + x v_g = ${f4(q.vf)} + ${f4(q.vg)} = ${f4(q.vf + q.vg)} m3/kg, the given volume.`,
       ],
-      error: "Taking the quality as the volume fraction of the vapour gives about 0.5 here; the quality is a mass fraction, "
-        + "and the vapour is much lighter than the liquid, so the two differ by a factor of the density ratio.",
+      error: `Taking the volume fraction of the vapour for the quality gives x v_g/v = ${f4(q.vg / Q.quality.v)} here; the quality is a mass fraction, `
+        + "and the vapour is much lighter than the liquid.",
     },
     2: {
       lines: [
@@ -315,7 +316,7 @@ function Problems(): JSX.Element {
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed={<>a pure substance at equilibrium; the saturated volumes and the latent heat of each statement held constant</>}
-        arithmetic="the lever rule, the Clapeyron equation and the definitions of superheat and subcooling of Steps 3 to 5, evaluated on the numbers of each statement"
+        arithmetic="the lever rule, the Clapeyron equation and the definitions of superheat and subcooling, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {PURE_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>

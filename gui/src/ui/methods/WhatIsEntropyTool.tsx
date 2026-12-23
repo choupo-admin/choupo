@@ -246,9 +246,8 @@ export const LEDGER_META = [
       + "mislabelling the derivation.  Each residual is the departure at the "
       + "same $(T, P)$ as the ideal-gas lines, which is what lets the lines "
       + "be added: PC-SAFT computes its residual at $(T, \\rho)$ and converts "
-      + "it with $+R\\ln Z$ ($P = Z\\rho R T$), a term omitted until "
-      + "2026-10-25; "
-      + "check_departure_convention holds all three equations of state to "
+      + "it with $+R\\ln Z$ ($P = Z\\rho R T$); "
+      + "all three equations of state satisfy "
       + "$(\\partial H^{\\mathrm{R}}/\\partial T)_P = T(\\partial s^{\\mathrm{R}}/\\partial T)_P$ and "
       + "$(\\partial G^{\\mathrm{R}}/\\partial P)_T = v - RT/P$.",
   },
@@ -731,9 +730,8 @@ export function WhatIsEntropyTool(): JSX.Element {
         Sandler eq. 6.4-31); the liquid routines call the same function.
         PC-SAFT computes its residual at <M t="(T, \rho)" /> and converts it
         to <M t="(T, P)" /> with <M t="+R\ln Z" />, where{" "}
-        <M t="Z = P/(\rho R T)" /> is the compressibility factor; the term was
-        omitted until 2026-10-25, and the departure-convention gate now holds
-        all three equations of state to{" "}
+        <M t="Z = P/(\rho R T)" /> is the compressibility factor; all three
+        equations of state satisfy{" "}
         <M t="(\partial H^{\mathrm{R}}/\partial T)_P = T(\partial s^{\mathrm{R}}/\partial T)_P" />{" "}
         and <M t="(\partial G^{\mathrm{R}}/\partial P)_T = v - RT/P" />.
         Because every residual is the departure at the same{" "}
@@ -789,7 +787,7 @@ export function WhatIsEntropyTool(): JSX.Element {
           The machine’s KPI is <Mono>dS_gen = {MACHINE.dS_gen.toFixed(4)}</Mono>{" "}
           J/(mol·K), so the generation is{" "}
           <Mono>{MACHINE.dS_gen.toFixed(4)} × {MACHINE.feed_mol_s} = {(MACHINE.dS_gen * MACHINE.feed_mol_s).toFixed(4)}</Mono>{" "}
-          W/K.  Every part of it is work that was available and was not
+          W/K.  It stands for work that was available and was not
           recovered: the exergy destroyed is the environment temperature times
           this generation, the Gouy-Stodola relation treated in the chapter on
           exergy.

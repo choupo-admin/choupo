@@ -390,8 +390,9 @@ describe("claims kept from the earlier reviews", () => {
   it("the PC-SAFT convention is stated with the conversion that closed it", () => {
     expect(prose(CODE)).toContain("PC-SAFT computes its residual at");
     expect(CODE).toContain("+R\\\\ln Z");
-    expect(prose(CODE)).toContain("until 2026-10-25");
-    expect(CODE).toContain("check_departure_convention");
+    // the reader is told the identity the three equations of state satisfy, not the history of the fix
+    expect(prose(CODE)).toMatch(/all three equations of state satisfy/);
+    expect(prose(CODE)).not.toContain("2026-10-25");
   });
 
   it("no Carnot, no exergy formula, no statistical-mechanics formula", () => {

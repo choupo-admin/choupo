@@ -140,21 +140,23 @@ export function AbsorptionFigure(): JSX.Element {
       <svg viewBox="0 0 640 250" width="100%" role="img" aria-label="An absorption machine: condenser, valve and evaporator as in the compressor machine; absorber, solution pump and steam-heated generator in place of the compressor">
         {box(40, 20, 120, 44, "condenser")}
         {box(40, 170, 120, 44, "evaporator")}
-        {box(250, 100, 84, 36, "valve")}
-        {box(250, 20, 150, 44, "compressor", true)}
+        {box(58, 100, 84, 36, "valve")}
+        {box(225, 90, 150, 44, "compressor, not used", true)}
         {box(470, 20, 130, 44, "generator")}
         {box(470, 170, 130, 44, "absorber")}
-        {box(300, 168, 100, 36, "solution pump")}
-        {line("M 160 42 L 250 118")}
-        {line("M 250 118 L 100 118 L 100 170")}
+        {box(410, 99, 100, 36, "solution pump")}
+        {line("M 100 64 L 100 100")}
+        {line("M 100 136 L 100 170")}
         {line("M 160 192 L 470 192", ACCENT)}
-        {line("M 470 192 L 400 186", ACCENT)}
-        {line("M 400 186 L 535 186 L 535 64", ACCENT)}
+        {line("M 490 170 L 490 135", ACCENT)}
+        {line("M 490 99 L 490 64", ACCENT)}
+        {line("M 570 64 L 570 170", ACCENT)}
         {line("M 470 42 L 160 42", ACCENT)}
-        <text x={320} y={92} textAnchor="middle" {...t} fill={FAINT}>replaced by the three devices at the right</text>
+        <text x={300} y={152} textAnchor="middle" {...t} fill={FAINT}>replaced by the three devices at the right</text>
         <text x={535} y={14} textAnchor="middle" {...t}>steam in</text>
         <text x={535} y={236} textAnchor="middle" {...t}>cooling water out</text>
-        <text x={320} y={34} textAnchor="middle" {...t} fill={FAINT}>vapour compressor, not used</text>
+        <text x={576} y={114} {...t}>solution</text>
+        <text x={576} y={128} {...t}>returns</text>
       </svg>
     </Box>
   );
@@ -179,8 +181,8 @@ function AbsorptionBox(): JSX.Element {
       <Text size="sm" mt={4}>
         A chiller holds lithium bromide at about half the mass of the solution between about thirty and a hundred degrees Celsius, and a
         generator holds ammonia in water at a large fraction of ammonia at high pressure.  A number from either record at those
-        conditions would be a number planted outside the range of its fit.  The model of lithium bromide and water over the range of a
-        chiller is request M3 and the model of ammonia and water at generator conditions is request M4, both named to the engine session.
+        conditions would lie outside the range of its fit.  A number of an absorption machine would need a
+        model of lithium bromide and water over the range of a chiller, or one of ammonia and water at generator conditions.
       </Text>
     </Box>
   );
@@ -193,7 +195,7 @@ function HeatRatioCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX
   return (
     <Frame id="heat-ratio" title="Example 3. What the heat buys, against what the work buys"
       marks={<><OriginMark of="engine" run={live(busy, "heatRatio")} note="the duties of the compressor machine of the run" />
-        {pageMark("the reversible heat ratio of step 1; the coefficient of performance as heat over work")}</>}>
+        {pageMark("the reversible heat ratio of the first section; the coefficient of performance as heat over work")}</>}>
       <Row what="reversible heat ratio of a heat-driven refrigerator, the bound" value={g4(reversibleHeatRatio(t))} unit="-" by="page" />
       <Row what="coefficient of performance of cooling of the compressor machine of the run (paid in work)" value={g4(compressorCop(r))} unit="-" by="page" />
       <Row what="heat ratio of a real absorption machine" value="not run" unit="" by="reference" />
@@ -238,7 +240,7 @@ function CompareCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX.E
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="compare">
           <Table.Thead><Table.Tr>
-            <Table.Th>machine</Table.Th><Table.Th>paid in</Table.Th><Table.Th>ratio the engine shows</Table.Th><Table.Th>value</Table.Th><Table.Th>what the engine shows today</Table.Th>
+            <Table.Th>machine</Table.Th><Table.Th>paid in</Table.Th><Table.Th>ratio the engine shows</Table.Th><Table.Th>value</Table.Th><Table.Th>what the engine shows</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr data-machine="compressor">{cell("compressor")}{cell("shaft work")}{cell("coefficient of performance")}{cell(g4(compressorCop(r)))}{cell("the loop, live")}</Table.Tr>

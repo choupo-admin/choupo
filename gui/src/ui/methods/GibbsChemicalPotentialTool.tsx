@@ -173,7 +173,7 @@ function PairCard({ p, busy }: { p: PairFacts | null; busy: boolean }): JSX.Elem
   return (
     <Frame id="pair" title="Example 4. Two liquids of water and 1-butanol in equilibrium (engine run)" run={GIBBS_PAIR_CASE} busy={busy}
       arithmetic="the difference of the activities of one component in the two liquids; R T ln a, the chemical potential less its pure-liquid value; the central difference of the engine's activity table for the Gibbs-Duhem terms">
-      <Row what="temperature" value={g4(p?.T)} unit="K" by="engine" />
+      <Row what="temperature" value={g6(p?.T)} unit="K" by="engine" />
       <Row what="composition of the butanol-rich liquid, x′ (water)" value={g4(p?.lo.x)} unit="-" by="engine" />
       <Row what="composition of the water-rich liquid, x″ (water)" value={g4(p?.hi.x)} unit="-" by="engine" />
       <Row what="activity of water in x′" value={g4(p?.lo.a1)} unit="-" by="engine" />

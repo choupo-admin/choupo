@@ -525,7 +525,7 @@ export function problemSolutions(runs: RankineRuns): Record<number, { lines: str
       lines: [
         `At the case's conditions the exhaust vapour fraction is ${g4(quality(base))}; a higher boiler pressure at the same steam temperature moves state 3 to the left on the T-s diagram and the expansion ends in a wetter state.`,
         "The designer raises the steam temperature as far as the tube metal allows, or expands in two stages with the steam reheated between them, so that the exhaust stays dry enough for the last blade rows.",
-        "The engine runs the simple cycle of this chapter; reheat is reached by chaining a second boiler and two turbines by hand, the bleed-steam cycle is a later case, and the moisture of the exhaust leaves the turbine efficiency as declared.",
+        "The engine runs the simple cycle of this chapter; reheat is reached by chaining a second boiler and two turbines, steam cannot be bled from the turbine, and the moisture of the exhaust leaves the turbine efficiency as declared.",
       ],
       error: "Reading the efficiency gain of the higher pressure as free: the wetter exhaust is the cost, and the engine "
         + "advises about it and leaves the declared turbine efficiency as it is.",

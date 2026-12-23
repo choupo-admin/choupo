@@ -109,7 +109,7 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
     n: 3,
     title: "N steps and the reversible limit",
     body: "The weights are put on in \\(N\\) lots of equal pressure ratio.  After each lot the gas settles and "
-      + "the next lot is added to the state just reached, so the relation of section 2 is applied \\(N\\) times, "
+      + "the next lot is added to the state just reached, so the relation of the sudden step is applied \\(N\\) times, "
       + "each time with the enthalpy and the volume of the state before.  Every finite \\(N\\) generates "
       + "entropy; the generation, the end temperature and the work fall as \\(N\\) grows and tend to the "
       + "reversible values, which are those of the flash by pressure and entropy.  Of all adiabatic paths from "

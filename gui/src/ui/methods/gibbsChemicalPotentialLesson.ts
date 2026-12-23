@@ -118,7 +118,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "chemical potentials weighted by the amounts that move.  A chemical potential is an intensive quantity "
       + "like a temperature: a component tends to move from where its chemical potential is higher to where it is "
       + "lower, as heat moves from higher to lower temperature, and the movement stops when the two are equal.  "
-      + "The engine's Gibbs reactor, which is read in Step 5, finds the composition of a reacting gas that minimises "
+      + "The engine's Gibbs reactor, which is read in Example 3, finds the composition of a reacting gas that minimises "
       + "\\(G\\) and publishes one potential \\(\\lambda_e\\) for each chemical element \\(e\\); the chemical "
       + "potential of each species is then the sum over its atoms, the page's declared arithmetic on the "
       + "engine's numbers.  The datum of these numbers is the engine's element datum, so the potentials are "
@@ -170,8 +170,8 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       { sym: "n_1", means: "Amount of component 1, the first of the list.", unit: "mol" },
       { sym: "\\lambda", means: "Factor by which every amount is scaled in the derivation of the sum rule.", unit: "-" },
       { sym: "n_i", means: "Amount of component \\(i\\).", unit: "mol" },
-      { sym: "M", means: "Any extensive property of the mixture: volume, enthalpy, entropy, Gibbs energy.", unit: "-" },
-      { sym: "\\bar{M}_i", means: "Partial molar value of \\(M\\) for component \\(i\\); for \\(G\\) it is \\(\\mu_i\\).", unit: "-" },
+      { sym: "M", means: "Any extensive property of the mixture: volume, enthalpy, entropy, Gibbs energy.", unit: "m3, J or J/K" },
+      { sym: "\\bar{M}_i", means: "Partial molar value of \\(M\\) for component \\(i\\); for \\(G\\) it is \\(\\mu_i\\).", unit: "m3/mol, J/mol or J/(mol K)" },
     ],
     note: "A partial molar property of a component is not the property of the pure component: the volume of a "
       + "mole of ethanol dissolved in water is not the molar volume of the pure liquid.  The two coincide for the "
@@ -189,7 +189,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
     body: "The Gibbs-Duhem relation states that at constant temperature "
       + "and pressure the changes of the chemical potentials of the components of one phase are tied by one "
       + "equation, weighted by the mole fractions.  It is the difference between the sum rule of the previous "
-      + "section, differentiated by the product rule, and the total differential of Step 2.  A binary has two chemical potentials and one relation, so "
+      + "section, differentiated by the product rule, and the total differential of the section on open systems.  A binary has two chemical potentials and one relation, so "
       + "only one of them can be chosen; given the chemical potential of one component as a function of the "
       + "composition, the other follows by integration.  The relation is the test of a set of data or of a model "
       + "of a mixture: an activity of one component that is not matched by the activity of the other fails it.  "
@@ -199,7 +199,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Differentiate the sum rule \\(G = \\sum n_i\\mu_i\\) by the product rule.",
         eq: String.raw`\mathrm{d}G = \sum_i \mu_i\,\mathrm{d}n_i + \sum_i n_i\,\mathrm{d}\mu_i` },
-      { step: "Compare with the total differential of Step 2 at fixed \\(T\\) and \\(P\\); the first sums are the same, and the second must vanish.",
+      { step: "Compare with the total differential of the section on open systems at fixed \\(T\\) and \\(P\\); the first sums are the same, and the second must vanish.",
         eq: String.raw`\sum_i n_i\,\mathrm{d}\mu_i = 0 \;\Rightarrow\; \sum_i x_i\,\mathrm{d}\mu_i = 0` },
       { step: "For a liquid the chemical potential less its pure-liquid value is \\(RT \\ln a_i\\); in a binary the relation reads as follows.",
         eq: String.raw`x_1\,\mathrm{d}\ln a_1 + x_2\,\mathrm{d}\ln a_2 = 0` },
@@ -280,8 +280,8 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "times a logarithm of a ratio of fugacities; the fugacity coefficient \\(\\varphi_i = f_i/(x_i P)\\) is "
       + "its deviation from the ideal gas and is one for an ideal gas.  For a liquid the corresponding ratio is "
       + "the activity, the mole fraction times the {@activity-coefficient|activity coefficient}.  Both scales "
-      + "turn the criterion of Step 5 into an equation between ratios: equal chemical potentials at the same "
-      + "\\(T\\) and the same standard state are equal fugacities, or equal activities.  The first example "
+      + "turn the criterion of the previous section into an equation between ratios: equal chemical potentials at the same "
+      + "\\(T\\) and the same standard state are equal fugacities, or equal activities.  The example "
       + "below shows the fugacity coefficient of water in the two phases of the saturation line and the "
       + "fugacity, the page's product of the engine's \\(\\varphi\\) and \\(P\\).",
     formula: String.raw`\mu_i - \mu_i^{\circ} = RT \ln \frac{f_i}{f_i^{\circ}}, \qquad f_i = \varphi_i\,x_i\,P, \qquad a_i = x_i\,\gamma_i`,
@@ -303,9 +303,9 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Where the subject divides",
-    body: "The criterion of Step 5 is written for phases in contact and for a reaction, and a third case, the "
+    body: "The criterion of equilibrium is written for phases in contact and for a reaction, and a third case, the "
       + "charged species of a solution, adds the electric potential to the chemical potential.  The table "
-      + "names where each case is treated; a case that no chapter treats yet is named as such.",
+      + "names where each case is treated.",
   },
 ];
 
@@ -351,9 +351,9 @@ export const GIBBS_LIMITS: readonly { id: string; title: string; body: string }[
     id: "no-mixture-fugacity",
     title: "The engine does not print the fugacity of a component of a mixture",
     body: "The fugacity and the fugacity coefficient are printed here for a pure fluid, from the state of the "
-      + "{@equation-of-state|equation of state}.  The report of the flash does not yet publish the fugacity of each component in "
+      + "{@equation-of-state|equation of state}.  The report of the flash does not publish the fugacity of each component in "
       + "each phase of a mixture, nor does the property point, so the equality of fugacities "
-      + "of Step 5 is shown for water on its saturation line and for the equal activities of the liquid pair, "
+      + "is shown for water on its saturation line and for the equal activities of the liquid pair, "
       + "not for a vapour-liquid mixture.",
   },
   {
@@ -370,7 +370,7 @@ export const GIBBS_LIMITS: readonly { id: string; title: string; body: string }[
     title: "The reacting gas is ideal",
     body: "The water-gas shift of the example is run at 1 bar with an ideal-gas fugacity model, so the chemical "
       + "potentials are those of an ideal-gas mixture.  A non-ideal gas or liquid would add the fugacity "
-      + "coefficient of Step 6 to each potential.",
+      + "coefficient to each potential.",
   },
   {
     id: "stable-not-lowest",
