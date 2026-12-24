@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 411,
-  "linkCount": 1784,
+  "linkCount": 1785,
   "chapterCount": 189,
   "concepts": [
     {
@@ -6900,6 +6900,10 @@
       "linkedFrom": [
         {
           "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "diffusion-and-films",
           "marks": 1
         },
         {
@@ -15942,6 +15946,10 @@
         {
           "concept": "concentration-polarisation",
           "in": "When the fluid itself moves to the wall"
+        },
+        {
+          "concept": "velocity-profile",
+          "in": "The film follows from k"
         }
       ]
     },

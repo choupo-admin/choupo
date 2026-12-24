@@ -242,7 +242,7 @@ export const DIFFUSION_LIMITS: readonly LessonLimit[] = [
   { id: "assumed-exponents", title: "Exponents are assumed",
     body: "The exponents of section 8 come from the form of the correlations.  A measurement would vary the solute in one apparatus and find the exponent from the data." },
   { id: "film-by-k", title: "The film follows from k",
-    body: "No velocity profile and no turbulence is computed.  Each film thickness is the diffusivity over a coefficient that a correlation gave, at one flow." },
+    body: "No {@velocity-profile|velocity profile} and no turbulence is computed.  Each film thickness is the diffusivity over a coefficient that a correlation gave, at one flow." },
   { id: "low-pressure", title: "Gases at low pressure",
     body: "The gas is ideal, and the correlation for its diffusivity was made for low pressure.  At 100 bar both statements fail." },
   { id: "solids", title: "Pores filled with liquid",

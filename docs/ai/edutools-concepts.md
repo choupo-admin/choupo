@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 411 concepts, each with one home section, and 1784 links to them from the prose of 189 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 411 concepts, each with one home section, and 1785 links to them from the prose of 189 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -192,7 +192,7 @@ There are 411 concepts, each with one home section, and 1784 links to them from 
 | Shear rate (`shear-rate`) | shear rates | `velocity-profile`: The flow curve: each fluid's own law (`step=the-flow-curve-each-fluid-s-own-law`) | 0 chapters |
 | Flow curve (`flow-curve`) | flow curves | `velocity-profile`: The flow curve: each fluid's own law (`step=the-flow-curve-each-fluid-s-own-law`) | 0 chapters |
 | Apparent viscosity (`apparent-viscosity`) | apparent viscosities | `velocity-profile`: The flow curve: each fluid's own law (`step=the-flow-curve-each-fluid-s-own-law`) | 0 chapters |
-| Velocity profile (`velocity-profile`) | velocity profiles | `velocity-profile`: From rings to the velocity profile (`step=from-rings-to-the-velocity-profile`) | 4 chapters |
+| Velocity profile (`velocity-profile`) | velocity profiles | `velocity-profile`: From rings to the velocity profile (`step=from-rings-to-the-velocity-profile`) | 5 chapters |
 | Shear-thinning fluid (`shear-thinning`) | shear-thinning | `velocity-profile`: A liquid that gets thinner (`step=a-liquid-that-gets-thinner`) | 0 chapters |
 | Yield stress (`yield-stress`) | yield stresses | `velocity-profile`: A liquid that waits for a push (`step=a-liquid-that-waits-for-a-push`) | 0 chapters |
 | Effective viscosity (`effective-viscosity`) | - | `velocity-profile`: Which viscosity goes in the Reynolds number? (`step=which-viscosity-goes-in-the-reynolds-number`) | 0 chapters |
