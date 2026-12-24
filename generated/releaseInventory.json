@@ -3,7 +3,7 @@
   "latestRelease": "Choupo-2612",
   "latestReleasedAt": "2026-12-02",
   "catalogue": {
-    "components": 661,
+    "components": 669,
     "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
@@ -30,12 +30,12 @@
     }
   },
   "curationTraces": {
-    "cases": 1034,
-    "regressionChecks": 1029,
+    "cases": 1035,
+    "regressionChecks": 1030,
     "byOrigin": {
       "pairs": 854,
       "components": 103,
-      "batches": 6,
+      "batches": 7,
       "electrolytes": 68,
       "mixing": 3
     }

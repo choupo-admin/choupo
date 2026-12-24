@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2211,
+  "cases": 2212,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 54
@@ -29,6 +29,23 @@
    "hasGolden": true
   },
   "data/curation/batches/new_components": {
+   "application": "choupoProps",
+   "ops": [
+    "estimateComponent",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/batches/new_components_aw": {
    "application": "choupoProps",
    "ops": [
     "estimateComponent",
@@ -36240,6 +36257,7 @@
    "choupoProps": [
     "data/curation/batches/henry_sander",
     "data/curation/batches/new_components",
+    "data/curation/batches/new_components_aw",
     "data/curation/batches/new_components_c309",
     "data/curation/batches/new_components_estimated",
     "data/curation/batches/species_c320",
@@ -40681,6 +40699,7 @@
    "ideal": [
     "data/curation/batches/henry_sander",
     "data/curation/batches/new_components",
+    "data/curation/batches/new_components_aw",
     "data/curation/batches/new_components_c309",
     "data/curation/batches/new_components_estimated",
     "data/curation/batches/species_c320",
@@ -42622,6 +42641,7 @@
    ],
    "estimateComponent": [
     "data/curation/batches/new_components",
+    "data/curation/batches/new_components_aw",
     "data/curation/batches/new_components_c309",
     "data/curation/batches/new_components_estimated",
     "tutorials/plant/polycaprolactonePlant/properties",
@@ -43969,6 +43989,7 @@
    ],
    "propertyScan1D": [
     "data/curation/batches/new_components",
+    "data/curation/batches/new_components_aw",
     "data/curation/batches/new_components_c309",
     "data/curation/batches/new_components_estimated",
     "data/curation/batches/transport_c327",
