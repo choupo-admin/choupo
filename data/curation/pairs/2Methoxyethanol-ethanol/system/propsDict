@@ -88,14 +88,14 @@
   kept points. fit_uniquac: a_ij = -190.6, a_ji = 289.6 K over 19 kept
   points: max |dT| 0.960 K, mean 0.377 K, graded clean -> accepted;
   fit_uniquac_start2 lands on A DIFFERENT pair (-199.1, 309.5). PROMOTED
-  on 2026-11-11 into
+  on 2026-12-24 into
   data/standards/parameters/UNIQUAC/2Methoxyethanol-ethanol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.960 K over the 19 kept points, one liquid across the
-  validity span. fit_wilson: A_ij = 1478.0, A_ji = -1403.4 J/mol over 19
-  kept points: max |dT| 0.669 K, mean 0.374 K, graded clean -> accepted;
-  fit_wilson_start2 lands on A DIFFERENT pair (1422.0, -1357.2). PROMOTED
-  on 2026-11-11 into
+  validity span. fit_wilson: A_ij = 1628.4, A_ji = -1539.2 J/mol over 19
+  kept points: max |dT| 0.669 K, mean 0.372 K, graded clean -> accepted;
+  fit_wilson_start2 lands on A DIFFERENT pair (2052.7, -1856.0). PROMOTED
+  on 2026-12-24 into
   data/standards/parameters/Wilson/2Methoxyethanol-ethanol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.669 K over the 19 kept points, one liquid across the

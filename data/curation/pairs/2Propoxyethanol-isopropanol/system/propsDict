@@ -89,10 +89,17 @@
   kept points. fit_uniquac: a_ij = 212.4, a_ji = -163.3 K over 39 kept
   points: max |dT| 0.989 K, mean 0.352 K, graded clean -> accepted;
   fit_uniquac_start2 lands on the same pair (212.4, -163.3). PROMOTED on
-  2026-11-11 into
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/2Propoxyethanol-isopropanol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.989 K over the 39 kept points, one liquid across the
+  validity span. fit_wilson: A_ij = -643.3, A_ji = 1765.6 J/mol over 39
+  kept points: max |dT| 0.703 K, mean 0.288 K, graded clean -> accepted;
+  fit_wilson_start2 lands on the same pair (-643.3, 1765.6). PROMOTED on
+  2026-12-24 into
+  data/standards/parameters/Wilson/2Propoxyethanol-isopropanol.dat as
+  reviewStatus autoPromoted, review by none, because: fit grade clean --
+  max |dT| 0.703 K over the 39 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 
@@ -470,18 +477,6 @@ operations
     // @@C294-OPS-END@@
     // @@C294-READBACK-BEGIN@@ -- each model's record, read as the catalogue reads it
     {
-        name        txy_wilson;
-        type        propertyScan1D;
-        vary        { variable x[isopropanol];  from 0.0;  to 1.0;  n 101; }
-        state       { P 100 kPa;  composition { isopropanol 0.5;  2Propoxyethanol 0.5; } }
-        thermo
-        {
-            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
-        }
-        properties  ( T_bubble  y_eq_isopropanol );
-        output      { file txy_wilson.csv; }
-    }
-    {
         name        txy_uniquac;
         type        propertyScan1D;
         vary        { variable x[isopropanol];  from 0.0;  to 1.0;  n 101; }
@@ -492,6 +487,18 @@ operations
         }
         properties  ( T_bubble  y_eq_isopropanol );
         output      { file txy_uniquac.csv; }
+    }
+    {
+        name        txy_wilson;
+        type        propertyScan1D;
+        vary        { variable x[isopropanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 100 kPa;  composition { isopropanol 0.5;  2Propoxyethanol 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
+        }
+        properties  ( T_bubble  y_eq_isopropanol );
+        output      { file txy_wilson.csv; }
     }
     // @@C294-READBACK-END@@
 );

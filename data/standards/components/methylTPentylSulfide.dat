@@ -164,7 +164,7 @@ provenance
         method        "the one omega for which the Ambrose-Walton equations give 101 325 Pa at the record's Tb 401.15 K with its Tc 632 K and Pc 31.3 bar";
         citation      "Ambrose, D.; Walton, J. Pure Appl. Chem. 61 (1989) 1395-1403";
         derivedBy     "bin/curate/omega_from_boiling_point.py";
-        uncertainty   "that of Tb, Tc and Pc, which their source does not quantify; read it as the omega of this estimate, not as a measured acentric factor";
+        uncertainty   "WEAK: Tc and Pc look like those of the n-pentyl isomer, and this omega inherits them; their source quantifies neither them nor Tb; read it as the omega of this estimate, not as a measured acentric factor";
         replaces      "omega 0.283554, ChemSep v8.3, with which the same equations miss 1 atm at Tb by -43.8 %";
         reviewStatus  autoPromoted;
         review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it

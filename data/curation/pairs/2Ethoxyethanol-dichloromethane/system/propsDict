@@ -82,12 +82,18 @@
   kept points. fit_uniquac: a_ij = -147.8, a_ji = 147.8 K over 21 kept
   points: max |dP|/P 16.353 %, mean 10.232 %, graded severe -> accepted;
   fit_uniquac_start2 lands on A DIFFERENT pair (3000.0, -349.4). PROMOTED
-  on 2026-11-12 into
+  on 2026-12-24 into
   data/standards/parameters/UNIQUAC/2Ethoxyethanol-dichloromethane.dat as
   reviewStatus autoPromoted, review by none, because: fit grade severe --
   max |dP|/P 16.353 % over the 21 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 16.3534 % against ideal
-  48.9174 %.
+  validity span. fit_wilson: A_ij = 3207.7, A_ji = -3207.7 J/mol over 21
+  kept points: max |dP|/P 11.839 %, mean 7.585 %, graded severe ->
+  accepted; fit_wilson_start2 lands on the same pair (3207.6, -3207.7).
+  PROMOTED on 2026-12-24 into
+  data/standards/parameters/Wilson/2Ethoxyethanol-dichloromethane.dat as
+  reviewStatus autoPromoted, review by none, because: fit grade severe --
+  max |dP|/P 11.839 % over the 21 kept points, one liquid across the
+  validity span.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@

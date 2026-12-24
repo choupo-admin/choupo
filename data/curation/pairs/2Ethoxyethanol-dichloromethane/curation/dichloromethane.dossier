@@ -211,8 +211,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ij  0;   // +/- 12000000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ji  0;   // +/- 4900000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ij  0;   // +/- 15000000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ji  0;   // +/- 6300000 (1 sigma, from the fit)
     }
 
     evidence
@@ -256,8 +256,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ij  0;   // +/- 7800000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ji  0;   // +/- 3300000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ij  0;   // +/- 18000000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-2Ethoxyethanol.A_ji  0;   // +/- 7500000 (1 sigma, from the fit)
     }
 
     evidence

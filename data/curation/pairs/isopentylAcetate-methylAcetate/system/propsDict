@@ -88,17 +88,17 @@
   kept points. fit_uniquac: a_ij = 65.9, a_ji = 80.7 K over 16 kept
   points: max |dT| 0.804 K, mean 0.353 K, graded clean -> accepted;
   fit_uniquac_start2 lands on the same pair (65.9, 80.7). PROMOTED on
-  2026-11-11 into
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/isopentylAcetate-methylAcetate.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.804 K over the 16 kept points, one liquid across the
-  validity span. fit_wilson: A_ij = 2060.5, A_ji = 3145.6 J/mol over 16
-  kept points: max |dT| 0.417 K, mean 0.122 K, graded clean -> accepted;
-  fit_wilson_start2 lands on the same pair (2060.5, 3145.6). PROMOTED on
-  2026-11-11 into
+  validity span. fit_wilson: A_ij = 2099.5, A_ji = 3105.6 J/mol over 16
+  kept points: max |dT| 0.414 K, mean 0.122 K, graded clean -> accepted;
+  fit_wilson_start2 lands on the same pair (2099.5, 3105.6). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/Wilson/isopentylAcetate-methylAcetate.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
-  max |dT| 0.417 K over the 16 kept points, one liquid across the
+  max |dT| 0.414 K over the 16 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 

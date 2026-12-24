@@ -121,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ij  0;   // +/- 12000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ji  0;   // +/- 20000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ij  0;   // +/- 13000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ji  0;   // +/- 23000 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ij  5910;   // +/- 280 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ji  -4203;   // +/- 88 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ij  5940;   // +/- 280 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Propanol-2Propoxyethanol.A_ji  -4238;   // +/- 88 (1 sigma, from the fit)
     }
 
     evidence

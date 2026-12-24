@@ -7,7 +7,7 @@
     "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
-    "uniquacPairs": 374,
+    "uniquacPairs": 375,
     "henryPairs": 488,
     "pitzerPairs": 177,
     "enrtlPairs": 48,
@@ -41,6 +41,6 @@
     }
   },
   "totals": {
-    "mixtureParameterRecords": 2671
+    "mixtureParameterRecords": 2672
   }
 }

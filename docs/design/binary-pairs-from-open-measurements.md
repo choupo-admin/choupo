@@ -875,6 +875,26 @@ laboratories agree against it: diisopropanolamine (two series and a third labora
 Declarations and fits of this section were written together, after exploratory fits, not
 the declaration first.
 
+### 10.3 The liquid volume: the median of the laboratories (2026-12-24)
+
+The anchored Rackett form, V(T) = Vliq R(T)/R(298.15 K), follows every measured liquid
+of the catalogue to about 1 % below 0.9 Tc.  What was wrong was the constant.
+
+- **The fit minimised the largest error**, so one article could set it: hexafluorobenzene
+  was 11 % light because of points at 0.98 Tc, dichloromethane 6 % dense because of one
+  article at 1489 +- 100 kg/m3 where seven others agree on 1326.  Vliq is now the median of the
+  laboratories' medians; points above 0.9 Tc, or more than 3 % from it, are dropped by name
+  (`bin/curate/c287_new_components.py vliq <record>...`).  Nine records were off by more
+  than 1 % and are refitted; the other seventy keep theirs.
+- **Five records had no Vliq** and ran on bare Rackett, 3 to 34 % off: methylPalmitate,
+  methylStearate and three carbonates.  They are fitted the same way.  The import now
+  writes a GAP line when its source gives no density correlation.
+- **A Wilson pair carries both volumes in its equation**, so the 33 pairs of those records
+  were refitted with them.  No grade moved.  NRTL and UNIQUAC do not read Vliq.
+
+The pair diisopropanolamine-mCresol, refitted on the vapour pressure of section 10.2: NRTL
+2.54 to 0.88 K, Wilson 2.49 to 0.88 K, and the two points once discarded are kept again.
+
 ## 11. Pairs in bulk, on every laboratory (2026-11-10, DEV.md 4c C283 amended, C284)
 
 ### 11.1 The rule, as built

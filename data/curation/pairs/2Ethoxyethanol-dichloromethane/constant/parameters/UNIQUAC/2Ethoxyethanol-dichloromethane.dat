@@ -45,10 +45,10 @@ parameters
 {
     i           dichloromethane;
     j           2Ethoxyethanol;
-    a_ij        -147.78353084;
+    a_ij        -147.77851440;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        147.77953658;
+    a_ji        147.77136881;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -66,10 +66,10 @@ provenance
     fitGradeMaxRelativeError_pct 16.3534;
     fitGradeIdealMaxRelativeError_pct 48.9174;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 16.3534 % < 48.9174 %
     promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-12";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -92,7 +92,7 @@ provenance
     rms_rel       0.11618609;
     nDataPoints   21;
     identifiable  false;
-    maxAbsCorr    1.00000000;
+    maxAbsCorr    undeclared;   // J^T J singular -- not computed
 
     validity
     {

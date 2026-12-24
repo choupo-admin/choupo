@@ -45,7 +45,7 @@ vaporPressure
     Trange        (298.15  623.1);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
-Vliq        1.621239e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
+Vliq        1.677251e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
 
 idealGasHeatCapacity
 {
@@ -127,30 +127,30 @@ provenance
     Vliq
     {
         origin        fitted;
-        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to every measured liquid mass density at or below 200 kPa; least squares in the relative density error, then its largest value minimised";
+        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to the measured liquid mass densities at or below 200 kPa and 0.9 Tc; the median of the laboratories' medians";
         fittedBy      "bin/curate/c287_new_components.py";
         reviewStatus  autoPromoted;
         review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
-        fitGrade      severe;   // DEV.md 4c C285 limits 5 / 10 / 20 %
+        fitGrade      clean;   // DEV.md 4c C285 limits 5 / 10 / 20 %
         fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-        fitGradeMaxRelativeError_pct 10.547999;
+        fitGradeMaxRelativeError_pct 0.096486;
         reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
         reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
         evidence
         (
-            { doi "10.1021/je050034s"; articleSha256 "dd36c06abb5ff68daba0ea047224ca6e323e3560fa681420a0ca4294ecc2d5c9"; pointsKept 13; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je050034s"; articleSha256 "dd36c06abb5ff68daba0ea047224ca6e323e3560fa681420a0ca4294ecc2d5c9"; pointsKept 10; pointsDropped 3; provenance measured; }
         );
         acceptance
         {
-            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory fitted, points beyond 15 % after the least-squares stage discarded by name (C283 amended)";
+            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory read, points above 0.9 Tc or more than 3 % from the laboratories' median discarded by name";
             verdict     accepted;
             studies     1;
-            pointsKept  13;
-            pointsDropped 0;
-            dropped     "none";
-            aad_pct     4.362918;
-            max_pct     10.547999;
-            Trange      (308.14 769.8);   // K, the kept points
+            pointsKept  10;
+            pointsDropped 3;
+            dropped     "10.1021/je050034s T=760.6 K rho=417.7 err +6.9 %; 10.1021/je050034s T=767.1 K rho=417.5 err -4.4 %; 10.1021/je050034s T=769.8 K rho=397.2 err -13.5 %";
+            aad_pct     0.063876;
+            max_pct     0.096486;
+            Trange      (308.14 523.11);   // K, the kept points
         }
     }
     liquidHeatCapacity

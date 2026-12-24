@@ -123,8 +123,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ij  969;   // +/- 47 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ji  4578;   // +/- 38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ij  1040;   // +/- 47 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ji  4507;   // +/- 38 (1 sigma, from the fit)
     }
 
     evidence
@@ -169,8 +169,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ij  969;   // +/- 47 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ji  4578;   // +/- 38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ij  1040;   // +/- 47 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Methoxyethanol.A_ji  4507;   // +/- 38 (1 sigma, from the fit)
     }
 
     evidence

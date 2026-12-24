@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/isopentylAcetate.dat"
         {
             type          imported;
-            sha256        "ffc39b5640deced42d62133dd87ba4486d8993a5d45c43f9a5816ac23e225a21";
-            computationalSha256 "9172e8aae43c3489d38d8e7563fef2c4c9e456bc2fadcf270c9c3e59967ea2cb";
+            sha256        "0460ceaae283677d4f0997ef76eb102caf4a883e8cff3e4b91087ee7db94042b";
+            computationalSha256 "80cd5549da386349d194e0b06020e257e4c2de43083138cb57174a3a58f7e4f1";
             origin        "data/standards/components/isopentylAcetate.dat";
-            originSha256  "0714539bdb62e9818604ebf7d43a258bd9b428859b55ee2e7e6660076207baca";
+            originSha256  "7755860dc206431fceb008ff12615c0d6336fd1375940c6995b66f329235307c";
             release       Choupo-2608;
         }
         "components/methylAcetate.dat"
         {
             type          imported;
-            sha256        "8fd7e9ac0a66c9ace23e7112a6ceb5f131545a1ca8e7d81488cfe77614ad3954";
-            computationalSha256 "8daaabfc00987a030a4324c496d7e25e5915a77d7c036da66c2f4f4b7346cb15";
+            sha256        "d0eaf660128374d36da8c0430ce78bf426abf8c452297fe533856b07bd0bdc93";
+            computationalSha256 "dcc8c7d515870eaeaa57636c3c264f2e41c6668723e73dc1ec15682986215700";
             origin        "data/standards/components/methylAcetate.dat";
-            originSha256  "6fec117f381040a52b8564f664430f482315703da51f662403a70e8c323326d5";
+            originSha256  "768d74668226c49f8f6fd134d8a7f08b526b31eabc727b1229c32f5914c36fae";
             release       Choupo-2608;
         }
         "parameters/NRTL/isopentylAcetate-methylAcetate.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/isopentylAcetate-methylAcetate.dat"
         {
             type          imported;
-            sha256        "f7b92fa7e8c35df384d72c7d5766ad8c8823a154657c12227b47c2298786f045";
-            computationalSha256 "664881df6a0b7b49ee0084219e0ba8da7e5cc7979e2fb9365b54adfd06cb66ad";
+            sha256        "737720f3c8753bbf648932187f117f6a0dfa780734c5aad1cce034461bcd7c37";
+            computationalSha256 "c42922886805f5984c7693c814b0e3fd22ca24774209ab1ddf1730a9c4485b39";
             origin        "data/standards/parameters/UNIQUAC/isopentylAcetate-methylAcetate.dat";
-            originSha256  "33099561f0f6d213326ec695161803052019c413f79d6574ee34d18aa6d52b9f";
+            originSha256  "bdc2faab1138aa3f587d1306e713c1b420ef2972f0c6350fd15bb0e7f67000f1";
             release       Choupo-2608;
         }
         "parameters/Wilson/isopentylAcetate-methylAcetate.dat"
         {
             type          imported;
-            sha256        "1972c073299b0940c3a2c3e0a7861010d6615c8e8f110548cd49dce0393f50aa";
-            computationalSha256 "f341848a7a03a0bafdb5f11aa710ffd20b75a27adc1a5cef57ce31a11e2e22e7";
+            sha256        "1148bd7117ed74e782b88a6ac761bc0084a4fb444a1f9a457e46a9f6ea8e8fa6";
+            computationalSha256 "e6e7fafcea2a216772bf651a1593965ff18d672d952be783150785aab7850d2b";
             origin        "data/standards/parameters/Wilson/isopentylAcetate-methylAcetate.dat";
-            originSha256  "bf1e3f36d90ef6e7a3e344207ba259148fc5fefce99d2f06a8ad647aac5e969d";
+            originSha256  "03f316a944db87539701c79632caca8c1e295801cf4593ab2e089a7a45b2c2fc";
             release       Choupo-2608;
         }
     }

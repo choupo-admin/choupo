@@ -45,8 +45,8 @@ parameters
 {
     i           2Methoxyethanol;
     j           ethylBenzene;
-    A_ij        4852.70844791;   // J/mol
-    A_ji        1219.63509860;   // J/mol
+    A_ij        4771.65027361;   // J/mol
+    A_ji        1300.23137907;   // J/mol
 }
 
 provenance
@@ -62,10 +62,10 @@ provenance
     fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
     fitGradeMaxTemperatureError_K 0.2307;
     promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-11";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -85,11 +85,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          0.08783131;
-    rms_K         0.14839439;
+    chi2          0.08806368;
+    rms_K         0.14859071;
     nDataPoints   16;
     identifiable  true;
-    maxAbsCorr    0.91601655;
+    maxAbsCorr    0.91610695;
 
     validity
     {
@@ -121,7 +121,7 @@ curation
     pointsKept      16;
     noBubblePoint   0;
     maxAbsError     0.2307 K;
-    meanAbsError    0.1287 K;
+    meanAbsError    0.1290 K;
     acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
     gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
     grade           clean;

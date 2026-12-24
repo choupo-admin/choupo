@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-12";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "99fd91a46b495c11b00780972e78c09eb6d06c3a1f81d588fd3f85eb81af6bce";
+            computationalSha256 "3b46ff4fa43ac5511be54bc51f92846aa9c14bd06e4ac5dc9278d6fb1d1adb6f";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "83ad1e6553795be70b99a82c8b4a92785483b752bc007cc9597f888facc645e4";
             release       Choupo-2608;
         }
         "components/dichloromethane.dat"
         {
             type          imported;
-            sha256        "b8783ee2fc6a551d7289f9204aac5d1978edff6eec61b9c03677abda4da2a679";
-            computationalSha256 "db652ed78ab67a1c63e3745f372cd7e9f47e081d6a3caf3fdfc8dd08f7034c50";
+            sha256        "1131fb225b221dba99be3c22facc289632e1911b1d0f2d1c3d99b2fd03065486";
+            computationalSha256 "35d25be02ef2aa6a0d60f416b0bad5cbc4b4b1ec522f186b901dd05fbc9c6182";
             origin        "data/standards/components/dichloromethane.dat";
-            originSha256  "0f35222ac2105f02df21450bb857e60cc5d15bdcbbe5b981a491e24f2261dcbc";
+            originSha256  "a9346b80389fe1f621f3051b9f28a9403e145969d3f89145bdcbfd064aab6ed7";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Ethoxyethanol-dichloromethane.dat"
@@ -55,19 +55,19 @@ propertyManifest
         "parameters/UNIQUAC/2Ethoxyethanol-dichloromethane.dat"
         {
             type          imported;
-            sha256        "9720d0ee422ecfbeed3650c75c99dc329525d022646beb4b859fdd0f513fd422";
-            computationalSha256 "49209a7a8f249e2ed53e16cc4b9e1598fb49ea92c6d5fc686e4e5d6e9519c03d";
+            sha256        "a9b439c5ca15efb9b822299783a9903f1f584e0d9bf2cc7fedf9b4b423d893cb";
+            computationalSha256 "fe9014857ab5ce27a1677ca8c1e1208246522bcb084a6b61687888974db176cf";
             origin        "data/standards/parameters/UNIQUAC/2Ethoxyethanol-dichloromethane.dat";
-            originSha256  "0be727881c0435d973bc457ecc9f4f37eca367ebb123294732e46fd4d56abd3f";
+            originSha256  "d69d2f8904ce14168ba93effb4569c4753ee608ade7080f8fb9a5238f26ae800";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Ethoxyethanol-dichloromethane.dat"
         {
             type          imported;
-            sha256        "1a672db82ee858aff27cbc2358876df86e583ad27adec053fac82c126bec5fa9";
-            computationalSha256 "e6f908ed886941770daec77a119b4cdf6fb214b895b2ed0554322ab1cfa1a4fb";
+            sha256        "e0ea802dda1780c1082d3cf4c39375411cc8d40e574f5dd9b365c632f0deb922";
+            computationalSha256 "d084270dd333e8c715ed41e27f956258ab08bb5bade5132efcbdf89ede39ec57";
             origin        "data/standards/parameters/Wilson/2Ethoxyethanol-dichloromethane.dat";
-            originSha256  "10e7e14a0fd444ed6541c2e2fc2736db4312290ef6580243aececafdb593556b";
+            originSha256  "f9f7b80a5b69ff85918fbedd36196b7c832a0ab3d77d8191e1a2601bdf6356fa";
             release       Choupo-2608;
         }
     }

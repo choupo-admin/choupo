@@ -88,17 +88,17 @@
   kept points. fit_uniquac: a_ij = -349.3, a_ji = 678.9 K over 18 kept
   points: max |dT| 0.865 K, mean 0.340 K, graded clean -> accepted;
   fit_uniquac_start2 lands on the same pair (-349.3, 678.9). PROMOTED on
-  2026-11-11 into
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/12Propanediol-13Butanediol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.865 K over the 18 kept points, one liquid across the
-  validity span. fit_wilson: A_ij = 16316.9, A_ji = -4374.5 J/mol over 18
-  kept points: max |dT| 1.162 K, mean 0.435 K, graded warning ->
-  accepted; fit_wilson_start2 lands on the same pair (16317.2, -4374.6).
-  PROMOTED on 2026-11-11 into
+  validity span. fit_wilson: A_ij = 16198.6, A_ji = -4232.6 J/mol over 18
+  kept points: max |dT| 1.164 K, mean 0.436 K, graded warning ->
+  accepted; fit_wilson_start2 lands on the same pair (16198.6, -4232.6).
+  PROMOTED on 2026-12-24 into
   data/standards/parameters/Wilson/12Propanediol-13Butanediol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dT| 1.162 K over the 18 kept points, one liquid across the
+  -- max |dT| 1.164 K over the 18 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 
