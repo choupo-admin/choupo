@@ -29,6 +29,10 @@ vaporPressure
     // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
     coefficients  (4.854141794  2431.658234  -19.097);
     Trange        (492.45  701.48);
+    // OUTSIDE Trange this curve is wrong: below it, +164 % near 290 K, +103 % near 330 K, +77 %
+    // near 370 K against 3 laboratories (10.1016/j.fluid.2008.03.013,
+    // 10.1016/j.jct.2014.07.004, 10.1021/acs.jced.7b00578). The numbers are unchanged (compared
+    // 2026-12-24).
 }
 
 Vliq        6.60057e-05;      // m3/mol at 25 C  [ChemSep eqno 105]

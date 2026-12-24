@@ -3,8 +3,8 @@
   Component: diisopropylEther  (CAS 108-20-3)
   PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
   pure-component data under Artistic License 2.0.
-  Critical constants are source data; Psat is an explicitly
-  estimated Ambrose-Walton corresponding-states closure.
+  Critical constants and Psat (Antoine, eqno 10) are source data.
+  The vapour pressure is the database's own, not an estimate.
 \*---------------------------------------------------------------------------*/
 
 name        diisopropylEther;
@@ -21,6 +21,28 @@ standardThermochemistry
 {
     dHf_298   -318988;        // J/mol   [ChemSep v8.3, ideal gas]
     s_298     382;        // J/(mol.K)  third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  31.94 kJ/mol = 31.76 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 187.65-483.61 K)
+    //  + 0.18 from it to the ideal gas, Psat (T dB/dT - B), Psat 2.063e+04 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1016/j.fluid.2007.03.017,
+    //  doi:10.1016/j.fluid.2008.03.015,
+    //  doi:10.1016/j.fluid.2008.06.006,
+    //  doi:10.1021/je300994y
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   31940;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value -351303; tolerance 958; }       // J/mol
+        }
+    }
 }
 
 vaporPressure
@@ -93,8 +115,45 @@ source
     review        { state pending; reviewer unassigned; }
 }
 
+surfaceTension
+{
+    A     0.05255066602;
+    B     0;
+    Tc    500.05;
+    n     1.237740186;
+    Tmin  248.07;
+    Tmax  373.17;
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (1 CH + 1 CH-O + 4 CH3), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   4.7421;
+    q   4.0880;
+}
+
+groups
+{
+    unifac ( { group CH; count 1; } { group CH-O; count 1; } { group CH3; count 4; } );   // derived from structure CC(C)OC(C)C by bin/curate/unifac_groups.py
+}
+
 provenance
 {
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 4.7421, q = sum nu_k Q_k = 4.0880 over the record's unifac groups (1 CH + 1 CH-O + 4 CH3)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    unifacGroups
+    {
+        origin        definition;
+        method        "cut from the molecular structure CC(C)OC(C)C (atom count reproduces the record's formula) into 1 CH + 1 CH-O + 4 CH3 by the rules of bin/curate/unifac_groups.py; no table of decompositions was consulted";
+        citation      "Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352 (the subgroup definitions, data/standards/parameters/UNIFAC/groups.dat)";
+        reviewStatus  interim;
+    }
     MW
     {
         origin        literature;
@@ -137,11 +196,50 @@ provenance
     }
     vaporPressure
     {
-        origin        predictive;
-        method        "Ambrose-Walton corresponding states";
-        methodVersion "choupo-aw-1989";
-        uncertainty   "not quantified; validate against saturation data";
-        notes         "computed from ChemSep Tc/Pc/omega";
+        origin        literature;
+        method        "ChemSep database import (Antoine, eqno 10)";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    surfaceTension
+    {
+        origin        fitted;
+        method        "least squares on ln sigma of sigma/(N/m) = A tau^n, tau = 1 - T/Tc (A, n; B = 0; Tc the record's own), then the largest relative error minimised; every laboratory the archive holds for the pure liquid at <= 200 kPa; points beyond 15 % after the first stage discarded by name";
+        fittedBy      "bin/curate/transport_fit.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
+        fitGradeMaxRelativeError_pct 1.198480;
+        Trange        (248.07 373.17);   // K, the kept points -- outside it the engine announces an extrapolation
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree (DEV.md 4c C328)";
+        evidence
+        (
+                { doi "10.1016/j.fluid.2008.06.006"; articleSha256 "52dbf010232bc160ad7a38c6261f759b10374ce373a3e69a9d27ddf6a8856f6f"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.fluid.2013.02.005"; articleSha256 "3f87986f38ae625010485226536e192d27dd6828a5e3a4002c4129b9cc6e1795"; pointsKept 3; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.fluid.2015.03.040"; articleSha256 "aafcac987d98a7c0e274e7a80af0ecf7df9acf02c029667b9c2bf741004271ea"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je034279l"; articleSha256 "7e8255443b9dcc10d135656d77bb98acc195dfe518da3e6d4d548c5e1e76b017"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je900665a"; articleSha256 "a05759b635ed91aa8e46c4cc4e151380b84b7d30054f024d8dd27f8a7e1a5c85"; pointsKept 26; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            verdict     accepted;
+            studies     5;
+            pointsKept  32;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     0.741612;
+            max_pct     1.198480;
+        }
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (31.76 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.18 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
     }
 }
 

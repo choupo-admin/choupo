@@ -2,8 +2,9 @@
   Component: oNitrotoluene  (CAS 88-72-2)
   PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
   pure-component data under Artistic License 2.0.
-  Critical constants and Psat (Antoine, eqno 10) are source data.
-  The vapour pressure is the database's own, not an estimate.
+  Critical constants are source data.  Psat is an Antoine FITTED by
+  bin/choupo-curate vp to measured vapour pressures (DEV.md 4c C281;
+  provenance.vaporPressure): reviewStatus autoPromoted, NOT human-reviewed.
 \*---------------------------------------------------------------------------*/
 
 name        oNitrotoluene;
@@ -44,10 +45,10 @@ standardThermochemistry
 vaporPressure
 {
     model         Antoine;
-    // log10(Psat [bar]) = A - B / (T[K] + C)
-    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
-    coefficients  (4.432007558  1923.099395  -60.639);
-    Trange        (435.78  645);
+    // log10(Psat [bar]) = A - B / (T[K] + C), FITTED by bin/choupo-curate vp to
+    // measured vapour pressures -- see provenance.vaporPressure
+    coefficients  (4.657995007  2036.602918  -55.77964382);
+    Trange        (278.3  494.85);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
 Vliq        0.00011845;      // m3/mol at 25 C  [ChemSep eqno 105]
@@ -182,11 +183,56 @@ provenance
     }
     vaporPressure
     {
-        origin        literature;
-        method        "ChemSep database import (Antoine, eqno 10)";
-        methodVersion "chemsep-pcd-8.3";
-        uncertainty   "not quantified by source";
-        notes         "ChemSep v8.3 record; Artistic-2.0";
+        origin        fitted;
+        method        "vaporPressureFit (three-parameter Antoine; objective twoStage: least squares in log10 P, then the largest relative error in P minimised from it; every usable study fitted, with the record's Tb as one point at 101.325 kPa, outliers above 15 % discarded by name)";
+        methodVersion "choupoProps Choupo-dev";
+        fittedInCase  "data/curation/components/oNitrotoluene";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C285: the worse of the grades below
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 3.236969;   // grade clean
+        promotedBy    "bin/choupo-curate vp --promote";
+        promotedDate  "2026-12-24";
+        reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+        uncertainty   "the fit's maximum relative error over every kept measurement, below";
+        notes         "Refitted 2026-12-24: the imported curve, declared from 436 K, was 17 to 23 % high at 280-320 K. Measured points at 278-323 K and the record's Tb: NOTHING was fitted between 323 and 495 K. A second laboratory, 10.1021/je900293j (4 points, 14 % stated uncertainty, not fitted), lies 9 % above the first and as far below the imported curve. Heat of vaporisation 59.0 kJ/mol at 299 K and 52.5 at 403 K, against 59.0 and 52.0 the NIST WebBook lists from two further studies (listing read, not the sources), which supports the curve across the gap";
+        replaces      "the Antoine imported from ChemSep v8.3 (model Antoine; coefficients (4.432007558 1923.099395 -60.639); Trange (435.78 645);)";
+        evidence
+        (
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/oNitrotoluene-vapourPressure-j.jct.2017.03.029.dat";
+                doi       "10.1016/j.jct.2017.03.029";
+                sha256    "461dbc2d7043c7b2bb6a51db81b0fbc8085671c61c8e243758ec59d284284f35";
+                articleSha256 "99234f145a90ea93b06435e7e1e75588225d1242ca2bdc8c99f804ebeef86a0c";
+                pointsKept    19;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/normalBoilingPoint.dat";   // (Tb, 101.325 kPa); its source is provenance.Tb
+                pointsKept    1;
+                pointsDropped 0;
+                provenance literature;
+            }
+        );
+        acceptance
+        {
+            rule        "the default of DEV.md 4c C285 (graded): max relative error in P over the kept points 5 / 10 / 20 %, and |Tnb - Tb| 1 / 2 / 4 K where Tb lies outside their range, are the upper limits of clean / warning / severe; above, refused; the grade is the worse of the two";
+            verdict     accepted;
+            studies     1;
+            pointsKept  20;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     1.785811;   // the fitted Antoine, every kept point
+            max_pct     3.236969;
+            awAad_pct   44.172736;   // the AmbroseWalton estimate from Tc, Pc, omega, the same points
+            awMax_pct   54.745358;
+            Tnb_fit     493.5443;   // K, the fitted curve at 101.325 kPa
+        }
     }
     vaporisation
     {

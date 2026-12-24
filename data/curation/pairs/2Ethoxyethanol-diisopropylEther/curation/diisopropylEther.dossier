@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ij  78;   // +/- 45 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ji  164;   // +/- 50 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ij  55;   // +/- 56 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ji  196;   // +/- 64 (1 sigma, from the fit)
     }
 
     evidence
@@ -77,8 +77,100 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ij  78;   // +/- 45 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ji  164;   // +/- 50 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ij  55;   // +/- 56 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.b_ji  196;   // +/- 64 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b9acbd7ce6a6ad82";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-2Ethoxyethanol-bubble-j.jct.2018.11.013.dat";
+            doi       "10.1016/j.jct.2018.11.013";
+            sha256    "41b94834e8edd281aecb470938028a5bb98300047fb3a2b701378f79c20f955c";
+            provenance measured;
+            archiveFile "j.jct.2018.11.013.xml";
+            system    "diisopropylEther + 2Ethoxyethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0092; max 0.8648; n 14; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.a_ij  70;   // +/- 39 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.a_ji  -1;   // +/- 36 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b9acbd7ce6a6ad82";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-2Ethoxyethanol-bubble-j.jct.2018.11.013.dat";
+            doi       "10.1016/j.jct.2018.11.013";
+            sha256    "41b94834e8edd281aecb470938028a5bb98300047fb3a2b701378f79c20f955c";
+            provenance measured;
+            archiveFile "j.jct.2018.11.013.xml";
+            system    "diisopropylEther + 2Ethoxyethanol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0092; max 0.8648; n 14; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.a_ij  70;   // +/- 39 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.a_ji  -1;   // +/- 36 (1 sigma, from the fit)
     }
 
     evidence
@@ -123,8 +215,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ij  150;   // +/- 270 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ji  1940;   // +/- 240 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ij  330;   // +/- 360 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ji  1830;   // +/- 300 (1 sigma, from the fit)
     }
 
     evidence
@@ -169,8 +261,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ij  150;   // +/- 270 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ji  1940;   // +/- 240 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ij  330;   // +/- 360 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diisopropylEther-2Ethoxyethanol.A_ji  1830;   // +/- 300 (1 sigma, from the fit)
     }
 
     evidence

@@ -21,44 +21,53 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-12";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "4a055dc4d3c6d2f2cf73a233df203b85f98b490ca41c1f47fe81e123fb5b7652";
+            computationalSha256 "b8f457f97d9b4a2419020c0db919081a03fd181da367be4a6d9fd6b27fbfda38";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "402146c43328b64023a35a319d2a21c9e138134ea918393a643b0552fa8fdf7a";
             release       Choupo-2608;
         }
         "components/chloroform.dat"
         {
             type          imported;
-            sha256        "48ea2dd5d5aad8dc9d7eb3179ee28f8d1dd55182b307709458b96d6d90add033";
-            computationalSha256 "7cb8f2b79cad0b5ea72c7ec906f2a65d0d8c39478f5acbc40a1309b5e3ea4935";
+            sha256        "33d06c544821a81c71281076042954b18a1af9bfffab19869c9064861bb8ec87";
+            computationalSha256 "362f4951319285a2de35f3ad7dc7f96819c8fb97072bd406397ed7d74105a604";
             origin        "data/standards/components/chloroform.dat";
-            originSha256  "d25766671415e3bc42a8a3af455d28827ed85f11e413ebfb1a7220ffae8747b2";
+            originSha256  "2440757cbe26d6aa6fb8798d82fd57ae47bacbfd61175d225640a341809c5cb1";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Ethoxyethanol-chloroform.dat"
         {
             type          imported;
-            sha256        "132be88bb2ca2ce8741a496bb67808453d9bf454aa346c7e94ba832742eb7e07";
-            computationalSha256 "068a9d4e8e94340299808826d7a6ab1a71f0a74d0e3def2d703c9c615db2ab96";
+            sha256        "a6870ad91cd1938b2affd7b08eeb7879cee6dae483dc4e06843f3b52e36e3336";
+            computationalSha256 "f820d2c73c907268540af5829bd279db486a12f771a34eab739a5483610b4460";
             origin        "data/standards/parameters/NRTL/2Ethoxyethanol-chloroform.dat";
-            originSha256  "993055798c365f418a9a0882bb54733048590b183c44b95b25c6341d3263df37";
+            originSha256  "254ef5d9ffa3abbd208b4b32a2d84a158bf004f4c4cb2f4964de110c263b7c99";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/2Ethoxyethanol-chloroform.dat"
+        {
+            type          imported;
+            sha256        "a60dbfdbc287dceb582f3acd58be397909800c8bd233cf7869002307cc6e5626";
+            computationalSha256 "18ba6ced6cfb8dc2b8b1d717eea9acfede61b8b939c088d1b4d1f0d7214e7386";
+            origin        "data/standards/parameters/UNIQUAC/2Ethoxyethanol-chloroform.dat";
+            originSha256  "44f0467ab12ff633ad339fcdf4b1aa32c0c965a76c281a8a9aec91b87f90f214";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Ethoxyethanol-chloroform.dat"
         {
             type          imported;
-            sha256        "346314358379a40d8140036d3a6d749cda7033fba3f287dbd905a1aba39fdf46";
-            computationalSha256 "9d4f1f3020a1f1ed15fdc9dbc92241f8b4ba5906c8c03ad06a02c5df0ed1fa60";
+            sha256        "33132fcfe90f11b66a72a4787c4df395fae24bc84434597ff7186f7fcec6dc4b";
+            computationalSha256 "1a8b626c914172dfca76ab61db6a9631c17f30f92f0a8e251fd2cb390bb2aa06";
             origin        "data/standards/parameters/Wilson/2Ethoxyethanol-chloroform.dat";
-            originSha256  "4c0678c4190ee340894809cf961f1a7d3bfea4a04181e09846ea893cd0ea6e9a";
+            originSha256  "577f612ba15b1984bc3f3e311d07aee85d4fb60e29e1de199dc9dc8dd291c683";
             release       Choupo-2608;
         }
     }

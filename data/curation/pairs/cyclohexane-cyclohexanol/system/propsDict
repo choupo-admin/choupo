@@ -59,8 +59,8 @@
   OUTLIERS DISCARDED AFTER THE LEAST-SQUARES STAGE:
   @@OUTLIERS-BEGIN@@
       2 point(s) of 22: doi 10.1021/je049902w row 7: x 0.2300, P 100.600
-      kPa, T 382.00 K, dT +3.27 K; doi 10.1021/je049902w row 8: x 0.3310,
-      P 100.600 kPa, T 380.70 K, dT -5.91 K
+      kPa, T 382.00 K, dT +3.36 K; doi 10.1021/je049902w row 8: x 0.3310,
+      P 100.600 kPa, T 380.70 K, dT -5.86 K
   @@OUTLIERS-END@@
 
   @@MODELS-BEGIN@@
@@ -77,44 +77,43 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 1 / 2 / 4 K (max
   |T_model - T|), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: FITTED. Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: FITTED. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dT| 1.904 K (warning) on the same
-  kept points. fit_uniquac: a_ij = 457.8, a_ji = -203.0 K over 20 kept
-  points: max |dT| 2.007 K, mean 0.833 K, graded severe -> accepted;
-  fit_uniquac_start2 lands on the same pair (457.8, -203.0). PROMOTED on
-  2026-11-12 into
+  not argued). Beside fit_nrtl's max |dT| 1.902 K (warning) on the same
+  kept points. fit_uniquac: a_ij = 459.9, a_ji = -203.2 K over 20 kept
+  points: max |dT| 2.004 K, mean 0.893 K, graded severe -> accepted;
+  fit_uniquac_start2 lands on the same pair (459.9, -203.2). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/cyclohexane-cyclohexanol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dT| 2.007 K over the 20 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 2.0070 K against ideal
-  14.1075 K. fit_wilson: A_ij = -1169.1, A_ji = 9629.3 J/mol over 20 kept
-  points: max |dT| 2.152 K, mean 0.952 K, graded severe -> accepted;
-  fit_wilson_start2 lands on the same pair (-1169.1, 9629.3). PROMOTED on
-  2026-11-12 into
+  max |dT| 2.004 K over the 20 kept points, one liquid across the
+  validity span. fit_wilson: A_ij = -1149.6, A_ji = 9710.1 J/mol over 20
+  kept points: max |dT| 2.146 K, mean 1.025 K, graded severe -> accepted;
+  fit_wilson_start2 lands on the same pair (-1149.6, 9710.1). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/Wilson/cyclohexane-cyclohexanol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dT| 2.152 K over the 20 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 2.1519 K against ideal
-  14.1075 K.
+  max |dT| 2.146 K over the 20 kept points, one liquid across the
+  validity span.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = 1096.5 K, b_ji = -299.6 K over 20 kept points of 1
-  laboratories (2 discarded): max |dT| 1.904 K, mean 0.872 K, graded
+  fit_nrtl: b_ij = 1101.9 K, b_ji = -298.7 K over 20 kept points of 1
+  laboratories (2 discarded): max |dT| 1.902 K, mean 0.854 K, graded
   warning (limits 1 / 2 / 4 K) -> accepted. fit_nrtl_start2 lands on the
-  same pair (1096.5, -299.6). PROMOTED on 2026-11-11 into
+  same pair (1101.9, -298.7). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/cyclohexane-cyclohexanol.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dT| 1.904 K over the 20 kept points (limits 1 / 2 / 4 K), one
-  liquid across the validity span
+  reviewStatus autoPromoted, humanReviewed false, regraded in place by
+  the C286 re-run, because: fit grade warning -- max |dT| 1.902 K over
+  the 20 kept points (limits 1 / 2 / 4 K), one liquid across the validity
+  span
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this

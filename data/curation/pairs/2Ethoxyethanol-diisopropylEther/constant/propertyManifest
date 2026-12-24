@@ -21,44 +21,53 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "4a055dc4d3c6d2f2cf73a233df203b85f98b490ca41c1f47fe81e123fb5b7652";
+            computationalSha256 "b8f457f97d9b4a2419020c0db919081a03fd181da367be4a6d9fd6b27fbfda38";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "402146c43328b64023a35a319d2a21c9e138134ea918393a643b0552fa8fdf7a";
             release       Choupo-2608;
         }
         "components/diisopropylEther.dat"
         {
             type          imported;
-            sha256        "eb464514c3bf8e1b9baac24c2cabbf87f3f73f18bf9fd3c0b64e216d525dec05";
-            computationalSha256 "a3c5d889d9351449dce1b964eb003484821018b9ea3f471dba2385725320424c";
+            sha256        "990267d1736bf10e44b2487ebe8a766c3de39bf432db5e705c65ae7ccd21aa89";
+            computationalSha256 "3cbab968623f60cfa94a97f126e3460c2daa36e963a64bc6004641828edc3e40";
             origin        "data/standards/components/diisopropylEther.dat";
-            originSha256  "bc41d3436aa97292e543cf51233c320aada5b1e30ce009e49fd64244f021e65b";
+            originSha256  "f4f72c4e4844d7a8a2fdf258961af66d9f7aa8737ee25d600f3ed35239394296";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Ethoxyethanol-diisopropylEther.dat"
         {
             type          imported;
-            sha256        "4ad90842e74cf204457979ad36cf9750c38998edb9b5bf2967e9323b21eebe4f";
-            computationalSha256 "783cccd1a73be293c35c9d1c328b5d369b0d8a878b29ba9073f966e32decb9db";
+            sha256        "c60c1078d33a45fd2ff88c7610f810bdd508c17d5127dd5af81e11255876523b";
+            computationalSha256 "fed3fdfb95188359649090cb4c4480ae10941d8dcc84eed6ee1c645b0ec0554c";
             origin        "data/standards/parameters/NRTL/2Ethoxyethanol-diisopropylEther.dat";
-            originSha256  "22b85e7bc8c493be7c411573f071bce6310224da093bcbb5750971673861e070";
+            originSha256  "8540818134d7c1680d72e954177e987a5ea5e309ea6ee029648af8302408c836";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/2Ethoxyethanol-diisopropylEther.dat"
+        {
+            type          imported;
+            sha256        "6cb55863729fc9cc037b5668d0717f0393ea500b6a7b56ba031554d8cbf97a0c";
+            computationalSha256 "1f3fdae5e54a8baae66b848bd60f4770c5bcf439f64d6b8b3a9ec11fd076c29b";
+            origin        "data/standards/parameters/UNIQUAC/2Ethoxyethanol-diisopropylEther.dat";
+            originSha256  "6cc5d59f8009e2f4f5b58073bf4d1f0fa5ef7dfba6353c1a96a72a245a53358c";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Ethoxyethanol-diisopropylEther.dat"
         {
             type          imported;
-            sha256        "260ba101decd453ab309976096709d83eca1b529627ffc6c95eb45fa050b0371";
-            computationalSha256 "9510e059360a855cae4288ce48f3ad07f47023101bd5dcfc6eb2032edc1c2096";
+            sha256        "42d882a9fb6fed66f65e550cd3eb2c930d58cab3821b272e3e379cce1e5b3588";
+            computationalSha256 "a824524188a8630de44fc7c0aac8ec688b3679989d7cbb50f432c53f1275867f";
             origin        "data/standards/parameters/Wilson/2Ethoxyethanol-diisopropylEther.dat";
-            originSha256  "efd49b882e95631836dd7920b4ce5cf88a8b4670aad125f92949111d7c3476ec";
+            originSha256  "efcd077e625ffa305575992a99d1eb5806633b6db7eb79fe54724ee47f67c30d";
             release       Choupo-2608;
         }
     }

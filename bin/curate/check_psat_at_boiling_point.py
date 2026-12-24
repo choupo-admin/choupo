@@ -33,7 +33,6 @@ TOL = 0.05
 #  name: (largest |miss| allowed, reason)
 KNOWN = {
     "1Phenylnaphthalene": (0.055, "curve fitted to measurements, Tb from the ChemSep import; they differ by 2.5 K"),
-    "2Ethoxyethanol": (0.075, "curve and Tb both measured, by different laboratories; they differ by 1.9 K"),
     "NO2": (0.355, "Antoine with no stated source, 11.5 K from Tb: to be replaced"),
     "adipicAcid": (0.06, "Ambrose-Walton estimate from Tc, Pc and omega, no measured curve; 2.2 K from Tb"),
     "compA": (0.99, "teaching compound with invented constants"),

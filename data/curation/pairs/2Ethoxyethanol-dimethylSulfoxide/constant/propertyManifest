@@ -21,44 +21,53 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "4a055dc4d3c6d2f2cf73a233df203b85f98b490ca41c1f47fe81e123fb5b7652";
+            computationalSha256 "b8f457f97d9b4a2419020c0db919081a03fd181da367be4a6d9fd6b27fbfda38";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "402146c43328b64023a35a319d2a21c9e138134ea918393a643b0552fa8fdf7a";
             release       Choupo-2608;
         }
         "components/dimethylSulfoxide.dat"
         {
             type          imported;
-            sha256        "17f9b99ac0c913e567614c63c159770bbc0a1913df97026d01fffbe3b04cf774";
-            computationalSha256 "d843f0b7b938772a1d29d5515b33b2c59fadc96f846788d5aded7916bf16c994";
+            sha256        "5032d2eff84242c9092486d10ab5743afebdf17e7d1768d2beae560aa16bae3e";
+            computationalSha256 "5ea27edececabb46a2f7233890f97e47ad87e65ada5c0a895f887f7c074b1804";
             origin        "data/standards/components/dimethylSulfoxide.dat";
-            originSha256  "a9b5f0fee39f8c1914eedda69137802495adf06e015450e16ae426392208ba86";
+            originSha256  "6eb67914ffc07bc7009cf731667b368fade697ac51fc42c32f643a4c3c2b175a";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Ethoxyethanol-dimethylSulfoxide.dat"
         {
             type          imported;
-            sha256        "c13157a06fbb7573528e818256095fbb9bca28ef705ac875d1b83247c750a063";
-            computationalSha256 "203ef9e231645ffde55f3898fcab25126e1a03ad903fa6c23ef45ddc1ea2305f";
+            sha256        "6ae9233ac3249afdd331097223866722cb74790324f9e4baad7168802a7a71d0";
+            computationalSha256 "4eb61344438c68859fc3e2df858a8e9716254885ae677bdcd07724d8438c3f08";
             origin        "data/standards/parameters/NRTL/2Ethoxyethanol-dimethylSulfoxide.dat";
-            originSha256  "955053635d1be9aad6ab33ea8a519b4c8f4d31a002d6f68f8ae11803e09b5509";
+            originSha256  "fa7db5fd1b0f5a696833018847a843037356300de225eaf5858648d4260d46f2";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/2Ethoxyethanol-dimethylSulfoxide.dat"
+        {
+            type          imported;
+            sha256        "a12ac28dd9146df4a6953649208072456570eea0162e7a67fb6cc1a9c726c37f";
+            computationalSha256 "51d26805a71c9011abfb4ea2f1d27213f42d69994be25b3e3e299bb57619b1ed";
+            origin        "data/standards/parameters/UNIQUAC/2Ethoxyethanol-dimethylSulfoxide.dat";
+            originSha256  "942d9ed849b0ff8d93d3497705b54e715aaad9690d77281edd651193b59ef043";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Ethoxyethanol-dimethylSulfoxide.dat"
         {
             type          imported;
-            sha256        "12a8d720adfec7a0042592078b233f2642453d9bd91c52e19ef9060cf259a9c2";
-            computationalSha256 "3cb9c53ca355c4d97350f951372ea9b989c3d8503fb39e1808666a58742caac3";
+            sha256        "20ea0287e4ee1f163d9d312103d8ed99ee8fd2e350f9769a897fea96e5ad3847";
+            computationalSha256 "c8f8fb281560a514c7796aa39674af41ce348f992e92c70204c88f6ae46da94c";
             origin        "data/standards/parameters/Wilson/2Ethoxyethanol-dimethylSulfoxide.dat";
-            originSha256  "2e4d82735eeea1f4db50d9c62c256c58919d5d9c627cc93c0ec0d466a52677a8";
+            originSha256  "5dc2b33c11b29098ae792b033ce4836be16975a8f670aef9a38a386fe18d9ec5";
             release       Choupo-2608;
         }
     }

@@ -1601,6 +1601,7 @@ def vp_plan(name, work, tb_datum=False, over_import=False):
                    if any(c.get("inchikey") == key for c in e.get("compounds", []))}.values(),
                   key=lambda e: e["doi"])
     studies, aside = [], []
+    decl_ev = vp_evidence(vp_case_dir(comp))
     for e in arts:
         xml = cache_root() / (e["doi"] + ".xml")
         if not xml.exists():
@@ -1612,15 +1613,18 @@ def vp_plan(name, work, tb_datum=False, over_import=False):
                 aside.append((e["doi"], why))
             continue
         ds = read_vp_dataset(out)
-        if ds["n"] < MIN_INTERIOR:
-            aside.append((e["doi"], f"{ds['n']} pressure point(s), fewer than {MIN_INTERIOR}"))
+        if e["doi"] in decl_ev["aside"]:
+            aside.append((e["doi"], f"{ds['n']} pressure points, set aside in {VP_CURATION_DICT}"))
+            continue
+        if ds["n"] < decl_ev["min"]:
+            aside.append((e["doi"], f"{ds['n']} pressure point(s), fewer than {decl_ev['min']}"))
             continue
         studies.append(dict(ds, doi=e["doi"], path=out, xml=xml,
                             authors=e.get("authors", []),
                             Tmin=min(ds["T"]), Tmax=max(ds["T"])))
     studies.sort(key=lambda s: (-s["n"], s["doi"]))
     pl = {"comp": comp, "cas": cas, "key": key, "studies": studies, "aside": aside,
-          "Tb": record_Tb(text)}
+          "Tb": record_Tb(text), "evidence": decl_ev}
     if not studies:
         pl["why"] = "no usable study"
         return pl
@@ -1726,6 +1730,14 @@ def vp_props_text(pl, case_name, earlier=None, window=None):
                         "The grade is computed on the fitted points; the record's Trange is "
                         "the window actually fitted, so the engine announces an extrapolation "
                         "beyond it.  Reason: " + window["reason"]) + "\n")
+    ev_decl = pl.get("evidence") or {}
+    if ev_decl.get("reason"):
+        accept_sent = f"case's `{VP_CURATION_DICT}` declares the acceptance (these same limits)"
+        window_par += "\n" + wrap(
+            f"EVIDENCE DECLARED in {VP_CURATION_DICT}: a study has at least {ev_decl['min']} "
+            f"point(s) (the default is {MIN_INTERIOR})"
+            + (f"; set aside by name: {', '.join(ev_decl['aside'])}" if ev_decl["aside"] else "")
+            + ".  Reason: " + ev_decl["reason"]) + "\n"
     earlier_par = ("" if not earlier else
                    "\n  EARLIER FITS, SUPERSEDED BY THIS DECLARATION\n  @@EARLIER-BEGIN@@\n"
                    + wrap(earlier) + "\n  @@EARLIER-END@@\n")
@@ -1974,6 +1986,25 @@ def vp_dropped(txt):
 VP_P_UNITS_kPa = {"Pa": 1e-3, "kPa": 1.0, "MPa": 1e3, "bar": 100.0, "mbar": 0.1, "atm": 101.325}
 
 
+def vp_evidence(case):
+    """What the case declares about its studies in system/curationDict, `evidence {
+    minPoints <n>; setAside ( "<doi>" ... ); reason "..."; }`: the fewest points a
+    study may have (MIN_INTERIOR when absent) and the studies set aside by name,
+    with the reason -- {"min", "aside", "reason"}."""
+    p = case / VP_CURATION_DICT if case else None
+    b = crp.block(crp.strip_comments(p.read_text()), "evidence") if p and p.exists() else None
+    if b is None:
+        return {"min": MIN_INTERIOR, "aside": [], "reason": None}
+    n = re.search(r"\bminPoints\s+(\d+)\s*;", b)
+    a = re.search(r"\bsetAside\s*\(([^)]*)\)\s*;", b)
+    rs = re.search(r'reason\s+"([^"]+)"\s*;', b)
+    if not (n or a) or not rs:
+        refuse(f"{p.relative_to(ROOT)}: `evidence` declares `minPoints <n>;` and/or `setAside "
+               "( \"<doi>\" );`, and its `reason \"...\";`")
+    return {"min": int(n.group(1)) if n else MIN_INTERIOR,
+            "aside": re.findall(r'"([^"]+)"', a.group(1)) if a else [], "reason": rs.group(1)}
+
+
 def vp_window(case):
     """The fit window the case DECLARES (system/curationDict `fitWindow {}`, DEV.md
     4c C367), else None: {"max_kPa", "min_kPa", "reason", "op"}, `op` being the
@@ -2206,6 +2237,26 @@ def vp_redeclare(pl, no_commit):
         pd.write_text(vp_props_text(pl, label(case),
             (before.rstrip(". ") + ".  THEN " if before else "")
             + "C285, the laboratories alone, without the record's Tb: " + prev, win))
+        return case
+    if VP_RULE_MARK in old and pl["evidence"]["reason"] and "EVIDENCE DECLARED in" not in old:
+        have = {(d["doi"], d["sha256"]) for d in (parse_decl(case) or [])}
+        now = {(st["doi"], sha_file(st["path"])) for st in pl["studies"]}
+        lost = {d for d, _ in have - now} - set(pl["evidence"]["aside"])
+        if lost:
+            refuse(f"--redeclare: {label(case)} loses {sorted(lost)}, which its `evidence` "
+                   "does not set aside by name")
+        m = re.search(r"@@RESULT-BEGIN@@(.*?)@@RESULT-END@@", old, re.S)
+        prev = " ".join(m.group(1).split()) if m else "(no result recorded)"
+        before = earlier_of(case)
+        pd.write_text(vp_props_text(pl, label(case),
+            (before.rstrip(". ") + ".  THEN " if before else "")
+            + f"C285, every study of {MIN_INTERIOR} points or more: " + prev, win))
+        (case / DECL).write_text(vp_decl_text(pl, case.relative_to(ROOT).as_posix()))
+        (case / EXTRACTS).mkdir(parents=True, exist_ok=True)
+        for old_x in (case / EXTRACTS).glob("*.dat"):
+            old_x.unlink()
+        for st in pl["studies"]:
+            shutil.copy(st["path"], case / EXTRACTS / st["path"].name)
         return case
     if VP_RULE_MARK in old:
         if win is None or win["op"] in old:

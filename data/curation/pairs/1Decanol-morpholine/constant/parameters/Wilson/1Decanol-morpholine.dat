@@ -20,7 +20,7 @@
   Fitted on EVERY laboratory with the NRTL fit's own kept points (C294), so
   the `validation {}` block says, truthfully, that nothing was held out;
   the acceptance is the `curation {}` block.
-  NOT PROMOTABLE: fit grade refused -- max |dT| 4.460 K over the 56 kept
+  NOT PROMOTABLE: fit grade refused -- max |dT| 4.032 K over the 56 kept
   points
 
   REPRODUCE: run data/curation/pairs/1Decanol-morpholine (after `bin/choupo-curate fetch` on it); its fit_wilson
@@ -40,8 +40,8 @@ parameters
 {
     i           morpholine;
     j           1Decanol;
-    A_ij        5957.57606702;   // J/mol
-    A_ji        -7204.05317823;   // J/mol
+    A_ij        6723.66625253;   // J/mol
+    A_ji        -7530.37081432;   // J/mol
 }
 
 provenance
@@ -53,7 +53,7 @@ provenance
     reviewStatus  interim;
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -72,11 +72,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          57.70770655;
-    rms_K         1.25615604;
+    chi2          58.60004007;
+    rms_K         1.26582878;
     nDataPoints   56;
     identifiable  true;
-    maxAbsCorr    0.99816393;
+    maxAbsCorr    0.99897244;
 
     validity
     {
@@ -107,8 +107,8 @@ curation
     outliersDropped 4;
     pointsKept      56;
     noBubblePoint   0;
-    maxAbsError     4.4598 K;
-    meanAbsError    0.7819 K;
+    maxAbsError     4.0321 K;
+    meanAbsError    0.7899 K;
     acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
     gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
     grade           refused;

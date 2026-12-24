@@ -23,12 +23,12 @@
       10.1016/j.fluid.2007.03.030      25 pts  345.63-407.95 K  Lladosa; Monton; Burguet; Munoz
       10.1016/j.fluid.2012.08.030      11 pts  373.48-406.33 K  Reddy; Kumar; Rao; Sri et al.
       10.1021/je300202z                 8 pts  388.6-407.8 K  Rana; Bhate; Mahajani; Dabke
+      10.1021/je0255628                 4 pts  308.15-313.15 K  Alderson; Bhethanabotla; Campbell
+      10.1021/je025566c                 3 pts  333.15-353.15 K  Chylinski; Fras; Malanowski
+      10.1021/je034153o                 3 pts  303.15-303.15 K  Pathare; Bhethanabotla; Campbell
+      10.1021/je200565u                 3 pts  406.2-407.8 K  Cortinovis; Salvagnini; Tavares; Taqueda
   SET ASIDE BY NAME:
       : the article file is not in the local cache
-      10.1021/je0255628: 4 pressure point(s), fewer than 5
-      10.1021/je025566c: 3 pressure point(s), fewer than 5
-      10.1021/je034153o: 3 pressure point(s), fewer than 5
-      10.1021/je200565u: 3 pressure point(s), fewer than 5
 
   FIT AND GRADED ACCEPTANCE (DEV.md 4c C285, Vitor 2026-11-10; the evidence,
   objective and outliers of C283; declared before the fit).
@@ -53,12 +53,41 @@
   humanReviewed false) with `fitGrade <grade>;` and the deciding numbers in
   its provenance entry, which the component loader voices on every run that
   uses it (a warning or a severe grade); a refused one is not promoted.  This
-  case declares no `system/curationDict`, so the default applies; a case
+  case's `system/curationDict` declares the acceptance (these same limits); a case
   that needs another acceptance declares it there, with its reason.  The
   AmbroseWalton curve's errors on the same points are reported beside the
   fit's, as information.
 
-  NORMAL BOILING POINT: the record's Tb 408.405 K is judged against the range of the KEPT points (all studies span 345.63-407.95 K before any outlier is discarded): if Tb lies OUTSIDE that range, the fitted Antoine's own normal boiling point (P = 101.325 kPa) is GRADED by its absolute gap to it (the temperature limits of the acceptance below); inside it, the gap is reported and is not a condition.
+  EVIDENCE DECLARED in system/curationDict: a study has at least 3
+  point(s) (the default is 5). Reason: below 345 K the only measurements
+  are studies of three and four points, from laboratories independent of
+  each other, which agree within 3 % where they meet (303-308 K). Without
+  them the Antoine followed the scatter of 345-408 K: C ran to 2973 K,
+  and the curve was 62 to 87 % high at 290-330 K
+
+  NORMAL BOILING POINT: the record's Tb 408.405 K is judged against the range of the KEPT points (all studies span 303.15-407.95 K before any outlier is discarded): if Tb lies OUTSIDE that range, the fitted Antoine's own normal boiling point (P = 101.325 kPa) is GRADED by its absolute gap to it (the temperature limits of the acceptance below); inside it, the gap is reported and is not a condition.
+
+  EARLIER FITS, SUPERSEDED BY THIS DECLARATION
+  @@EARLIER-BEGIN@@
+  C285, every study of 5 points or more: WHAT THE RUN FOUND (pinned in
+  `expected`; measured, not argued). Objective twoStage. Antoine
+  log10(Psat/bar) = 54.031976 - 182574.8370/(T + 2972.8847), in-sample R2
+  0.996203 over 44 kept points, 345.63-407.95 K
+  (10.1016/j.fluid.2007.03.030 25/25 kept; 10.1016/j.fluid.2012.08.030
+  11/11 kept; 10.1021/je300202z 8/8 kept). Relative error in P over the
+  kept points: mean 3.5407 %, max 5.7089 %; AmbroseWalton on the same
+  points: mean 23.3634 %, max 39.9725 %. Outliers discarded: none. Its
+  own normal boiling point (101.325 kPa): 406.49 K. PROMOTED on
+  2026-11-10 into data/standards/components/2Ethoxyethanol.dat as
+  reviewStatus autoPromoted, humanReviewed false, because: fit grade
+  warning under the DEFAULT graded acceptance of DEV.md 4c C285 (no
+  system/curationDict), 3 studies, 44 points kept, 0 discarded as
+  outliers; max relative error 5.709 % (mean 3.541 %), grade warning
+  (limits 5 / 10 / 20 %); Tb outside the kept points' range, normal
+  boiling point 406.49 K, -1.92 K from the record's Tb 408.405 K, grade
+  warning (limits 1 / 2 / 4 K); AmbroseWalton on the same points mean
+  23.36 % / max 39.97 %
+  @@EARLIER-END@@
 
   NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
   series by DOI, NIST URL and sha256; `bin/choupo-curate fetch` regenerates
@@ -67,22 +96,24 @@
   RESULT
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  Objective twoStage. Antoine log10(Psat/bar) = 54.031976 -
-  182574.8370/(T + 2972.8847), in-sample R2 0.996203 over 44 kept points,
-  345.63-407.95 K (10.1016/j.fluid.2007.03.030 25/25 kept;
-  10.1016/j.fluid.2012.08.030 11/11 kept; 10.1021/je300202z 8/8 kept).
-  Relative error in P over the kept points: mean 3.5407 %, max 5.7089 %;
-  AmbroseWalton on the same points: mean 23.3634 %, max 39.9725 %.
-  Outliers discarded: none. Its own normal boiling point (101.325 kPa):
-  406.49 K. PROMOTED on 2026-11-10 into
+  Objective twoStage. Antoine log10(Psat/bar) = 4.915441 - 1806.4600/(T +
+  -41.5650), in-sample R2 0.998838 over 57 kept points, 303.15-407.95 K
+  (10.1016/j.fluid.2007.03.030 25/25 kept; 10.1016/j.fluid.2012.08.030
+  11/11 kept; 10.1021/je300202z 8/8 kept; 10.1021/je0255628 4/4 kept;
+  10.1021/je025566c 3/3 kept; 10.1021/je034153o 3/3 kept;
+  10.1021/je200565u 3/3 kept). Relative error in P over the kept points:
+  mean 4.1951 %, max 5.7297 %; AmbroseWalton on the same points: mean
+  27.9638 %, max 60.1253 %. Outliers discarded: none. Its own normal
+  boiling point (101.325 kPa): 409.50 K. PROMOTED on 2026-12-24 into
   data/standards/components/2Ethoxyethanol.dat as reviewStatus
-  autoPromoted, humanReviewed false, because: fit grade warning under the
-  DEFAULT graded acceptance of DEV.md 4c C285 (no system/curationDict), 3
-  studies, 44 points kept, 0 discarded as outliers; max relative error
-  5.709 % (mean 3.541 %), grade warning (limits 5 / 10 / 20 %); Tb
-  outside the kept points' range, normal boiling point 406.49 K, -1.92 K
-  from the record's Tb 408.405 K, grade warning (limits 1 / 2 / 4 K);
-  AmbroseWalton on the same points mean 23.36 % / max 39.97 %
+  autoPromoted, review by none, because: fit grade warning under the
+  graded acceptance declared in system/curationDict (the default limits
+  of DEV.md 4c C285, unchanged), 7 studies, 57 points kept, 0 discarded
+  as outliers; max relative error 5.73 % (mean 4.195 %), grade warning
+  (limits 5 / 10 / 20 %); Tb outside the kept points' range, normal
+  boiling point 409.50 K, +1.10 K from the record's Tb 408.405 K, grade
+  warning (limits 1 / 2 / 4 K); AmbroseWalton on the same points mean
+  27.96 % / max 60.13 %
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -108,6 +139,26 @@ operations
             {
                 dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je300202z.dat";
                 identity  { doi "10.1021/je300202z"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je0255628.dat";
+                identity  { doi "10.1021/je0255628"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je025566c.dat";
+                identity  { doi "10.1021/je025566c"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je034153o.dat";
+                identity  { doi "10.1021/je034153o"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je200565u.dat";
+                identity  { doi "10.1021/je200565u"; }
                 role      fit;
             }
         );

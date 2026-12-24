@@ -21,35 +21,35 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/1Propanol.dat"
         {
             type          imported;
-            sha256        "13f21aa546fa0847052f0158a65b23979145b7033a791e9508d9410ef9684e8b";
-            computationalSha256 "95cecd58a68b3db6dc9e540a083c8a167127cf8781e836662598dcc0ebbe0b7d";
+            sha256        "0dd41223834865b299e7df0afa52769404550187daaf4b5ae02be940835794ab";
+            computationalSha256 "ec186d48b880d6a1ffb2c7e96643eda859840d320449aa7334520cdc393a6c3c";
             origin        "data/standards/components/1Propanol.dat";
-            originSha256  "c195e55f4a94e4a58aca3703d644f362c546f295ca510a80bf926ae0c53ecff7";
+            originSha256  "39b4e5288010bf582e7cb178b2a419d2249c28850cf130ac06baa68e451ad279";
             release       Choupo-2608;
         }
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "4a055dc4d3c6d2f2cf73a233df203b85f98b490ca41c1f47fe81e123fb5b7652";
+            computationalSha256 "b8f457f97d9b4a2419020c0db919081a03fd181da367be4a6d9fd6b27fbfda38";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "402146c43328b64023a35a319d2a21c9e138134ea918393a643b0552fa8fdf7a";
             release       Choupo-2608;
         }
         "parameters/NRTL/1Propanol-2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "6b00e85115be7e17a139d6d94556c068279d6b322dd912f63c4402464a548eb8";
-            computationalSha256 "387ddac0759910c7f6fb0eca5ae8c063fe932e6a965e29827eed27b8d1f7f019";
+            sha256        "8b94ea645cea463e4ceb1533275057c842e27487d900d9d9b2212bde0fbc364c";
+            computationalSha256 "3574bb459c3113edc9114dcb0d83d32f54cdb1828d2908f98b252a45059d9946";
             origin        "data/standards/parameters/NRTL/1Propanol-2Ethoxyethanol.dat";
-            originSha256  "ed30e34a2451216b13992de48271f9e85efcc23ac9e2bb6d1b2c030b082c9af8";
+            originSha256  "b08ac57857217b975acc8e4df2b5a062b046967a28f467d4d05ba25914c61963";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/1Propanol-2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "9be4b482a98b0a55211c6af65ec7670f6253a862284d31890cf9b55c4dd35014";
-            computationalSha256 "e5e8447030907659e16d87b756bc4110b63d5d2de679822ac137ba0ff798fdc3";
+            sha256        "792e03e8500e4c89d4ea057b7605e76086e01e76c743285ece7f87951d2f82e0";
+            computationalSha256 "87033c55441cdb8c142b8877af32b4a8a7c09e49b1128664534ffcc9e9952dda";
             origin        "data/standards/parameters/UNIQUAC/1Propanol-2Ethoxyethanol.dat";
-            originSha256  "b23ede249f87dffa55ef5f3f32bf45f3d23278c38e5d6611052257026c06630f";
+            originSha256  "adad1ee3eb1a00dac305c414a33906c1997a72345d5cf735524c6706dcaa871d";
             release       Choupo-2608;
         }
         "parameters/Wilson/1Propanol-2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "ab7ef6ba15d270c88a603888d5a0f0384edc3c0a2743acd477b4b574fdd39a46";
-            computationalSha256 "9884074cf66e08e4f2e2e3efb14ae9a816d39572b5205edee952e34ef2e0bf4d";
+            sha256        "15aa54660921a17aef1627c2cb0102f68d7362fd752ac89bae49d582084619fc";
+            computationalSha256 "b3717be1fda8c243ac4ae60596dff2bbd7ece5f351c7f56763ec83e34f474db3";
             origin        "data/standards/parameters/Wilson/1Propanol-2Ethoxyethanol.dat";
-            originSha256  "9d23a50d5d9d5f08d51be9d47d97c8d90ac2922d4b661d052f17dfaf0a9c4bdf";
+            originSha256  "5e9326e3bf4e67a32cce6f2ec5c9bb680c60a02fd74ef36f0e6eccbaccd15621";
             release       Choupo-2608;
         }
     }

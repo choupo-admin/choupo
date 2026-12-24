@@ -76,26 +76,26 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 1 / 2 / 4 K (max
   |T_model - T|), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: NOT FITTED -- propyleneCarbonate carries no UNIQUAC r and q
-  (no tabulated value, and no UNIFAC groups to sum them from,
-  bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted; nothing
-  is estimated silently. Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: NOT FITTED -- propyleneCarbonate carries no
+  UNIQUAC r and q (no tabulated value, and no UNIFAC groups to sum them
+  from, bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted;
+  nothing is estimated silently. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dT| 1.038 K (warning) on the same
-  kept points. fit_wilson: A_ij = 3544.9, A_ji = 1508.2 J/mol over 18
-  kept points: max |dT| 1.009 K, mean 0.486 K, graded warning ->
-  accepted; fit_wilson_start2 lands on the same pair (3544.9, 1508.2).
-  PROMOTED on 2026-12-24 into
+  not argued). Beside fit_nrtl's max |dT| 0.624 K (clean) on the same
+  kept points. fit_wilson: A_ij = 2581.5, A_ji = 2203.8 J/mol over 18
+  kept points: max |dT| 0.640 K, mean 0.285 K, graded clean -> accepted;
+  fit_wilson_start2 lands on the same pair (2581.5, 2203.8). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/Wilson/12Propanediol-propyleneCarbonate.dat
-  as reviewStatus autoPromoted, review by none, because: fit grade
-  warning -- max |dT| 1.009 K over the 18 kept points, one liquid across
-  the validity span. UNIQUAC: not fitted -- propyleneCarbonate carries no
+  as reviewStatus autoPromoted, review by none, because: fit grade clean
+  -- max |dT| 0.640 K over the 18 kept points, one liquid across the
+  validity span. UNIQUAC: not fitted -- propyleneCarbonate carries no
   UNIQUAC r and q (no tabulated value, and no UNIFAC groups to sum them
   from, bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted;
   nothing is estimated silently.
@@ -103,14 +103,15 @@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = 163.5 K, b_ji = 399.8 K over 18 kept points of 1
-  laboratories (0 discarded): max |dT| 1.038 K, mean 0.553 K, graded
-  warning (limits 1 / 2 / 4 K) -> accepted. fit_nrtl_start2 lands on the
-  same pair (163.5, 399.8). PROMOTED on 2026-11-11 into
+  fit_nrtl: b_ij = 296.4 K, b_ji = 232.1 K over 18 kept points of 1
+  laboratories (0 discarded): max |dT| 0.624 K, mean 0.279 K, graded
+  clean (limits 1 / 2 / 4 K) -> accepted. fit_nrtl_start2 lands on the
+  same pair (296.4, 232.1). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/12Propanediol-propyleneCarbonate.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dT| 1.038 K over the 18 kept points (limits 1 / 2 / 4 K), one
-  liquid across the validity span
+  reviewStatus autoPromoted, humanReviewed false, regraded in place by
+  the C286 re-run, because: fit grade clean -- max |dT| 0.624 K over the
+  18 kept points (limits 1 / 2 / 4 K), one liquid across the validity
+  span
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this

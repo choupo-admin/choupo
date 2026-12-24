@@ -21,7 +21,7 @@ humanReviewed false;
 MW          90.1220;      // kg/kmol, from the formula (IUPAC standard atomic weights)
 Tc          598.9;      // K, measured (provenance.Tc)
 Pc          42;      // bar, measured (provenance.Pc)
-omega       0.414582;      // [-] (provenance.omega)
+omega       0.491042;      // [-] (provenance.omega)
 Tb          408.405;      // K, measured (provenance.Tb)
 
 standardThermochemistry
@@ -35,8 +35,8 @@ vaporPressure
     model         Antoine;
     // log10(Psat [bar]) = A - B / (T[K] + C), FITTED by bin/choupo-curate vp to
     // measured vapour pressures -- see provenance.vaporPressure
-    coefficients  (54.03197569  182574.837  2972.884655);
-    Trange        (345.63  407.95);   // the fit's own span; outside it the engine announces the extrapolation
+    coefficients  (4.915440647  1806.459952  -41.56496721);
+    Trange        (303.15  407.95);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
 Vliq        9.693207e-05;      // m3/mol at 25 C, FITTED (provenance.Vliq)
@@ -160,7 +160,7 @@ provenance
     omega
     {
         origin        regressed;
-        method        "DERIVED from a fit: omega = -log10(Psat(0.7 Tc)/Pc) - 1 from the Antoine the vapour-pressure pipeline fitted (data/curation/components/2Ethoxyethanol) and the measured Tc, Pc; 0.7 Tc = 419.23 K, EXTRAPOLATED +11.3 K beyond the fitted range (345.63-407.95 K)";
+        method        "DERIVED from a fit: omega = -log10(Psat(0.7 Tc)/Pc) - 1 from the Antoine the vapour-pressure pipeline fitted (data/curation/components/2Ethoxyethanol) and the measured Tc, Pc; 0.7 Tc = 419.23 K, EXTRAPOLATED +11.3 K beyond the fitted range (303.15-407.95 K)";
         derivedBy     "bin/curate/c287_new_components.py";
         reviewStatus  autoPromoted;
         humanReviewed false;
@@ -291,16 +291,17 @@ provenance
         methodVersion "choupoProps Choupo-dev";
         fittedInCase  "data/curation/components/2Ethoxyethanol";
         reviewStatus  autoPromoted;
-        humanReviewed false;
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
         fitGrade      warning;   // DEV.md 4c C285: the worse of the grades below
         fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-        fitGradeMaxRelativeError_pct 5.708921;   // grade warning
-        fitGradeBoilingPointGap_K    -1.9175;   // grade warning (Tb outside the kept points' range)
+        fitGradeMaxRelativeError_pct 5.729703;   // grade warning
+        fitGradeBoilingPointGap_K    1.0951;   // grade warning (Tb outside the kept points' range)
         promotedBy    "bin/choupo-curate vp --promote";
-        promotedDate  "2026-11-10";
+        promotedDate  "2026-12-24";
         reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
         reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
         uncertainty   "the fit's maximum relative error over every kept measurement, below";
+        notes         "Refitted 2026-12-24: the fit to 346-408 K alone had C = 2973 K and was 62 to 87 % high at 290-330 K. Added: the short studies 10.1021/je034153o and 10.1021/je0255628 (303-313 K, independent, 3 % apart) and 10.1021/je025566c (333-353 K). C is free and came to a physical value; heat of vaporisation at 325 K 45.6 kJ/mol against the 47.4 the NIST WebBook lists for the study of 10.1021/je025566c's authors (listing read, not the source)";
         replaces      "model AmbroseWalton (a corresponding-states estimate from Tc, Pc, omega); `bin/choupo-curate revert <component>` restores it";
         evidence
         (
@@ -334,20 +335,60 @@ provenance
                 pointsDropped 0;
                 provenance measured;
             }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je0255628.dat";
+                doi       "10.1021/je0255628";
+                sha256    "a8a4fe1f4f2f00a0db280f64a6bcc5675659b3867b1b2284cd828f1d4e4d3334";
+                articleSha256 "7dc1d629e300ed5bc0e18e0a6d17d36bb886995b830117cc20aba081b96ac0e0";
+                pointsKept    4;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je025566c.dat";
+                doi       "10.1021/je025566c";
+                sha256    "af65a8f0c1ab00fae79a86591c2bb839b59e1b2f5933dc394a4f3b8c0e175175";
+                articleSha256 "d4d208e9b33eeba94acafc540387dbf4487aeebc45e174786e4cfb5cffe91e1e";
+                pointsKept    3;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je034153o.dat";
+                doi       "10.1021/je034153o";
+                sha256    "bd471a1f9014b80522dde9042537fd2198111ac25c83bb21003d22341c0408eb";
+                articleSha256 "2dde3b1eb81cd9f47cb0dca71f1248384d32ee8552ea15e3976666b30f7cc576";
+                pointsKept    3;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je200565u.dat";
+                doi       "10.1021/je200565u";
+                sha256    "9cbdcb774c109c6304152a3da6a251744b475e51519fd0fe9126742fe6f82181";
+                articleSha256 "066ff6e6856860a89b9b585fda582536b662bc5759fd2e4f7f882c598ad6c61f";
+                pointsKept    3;
+                pointsDropped 0;
+                provenance measured;
+            }
         );
         acceptance
         {
-            rule        "the default of DEV.md 4c C285 (graded): max relative error in P over the kept points 5 / 10 / 20 %, and |Tnb - Tb| 1 / 2 / 4 K where Tb lies outside their range, are the upper limits of clean / warning / severe; above, refused; the grade is the worse of the two";
+            rule        "declared in system/curationDict (reason: the default limits of DEV.md 4c C285, unchanged): max relative error in P over the kept points 5 / 10 / 20 %, and |Tnb - Tb| 1 / 2 / 4 K where Tb lies outside their range, are the upper limits of clean / warning / severe; above, refused; the grade is the worse of the two";
             verdict     accepted;
-            studies     3;
-            pointsKept  44;
+            studies     7;
+            pointsKept  57;
             pointsDropped 0;
             dropped     "none";
-            aad_pct     3.540700;   // the fitted Antoine, every kept point
-            max_pct     5.708921;
-            awAad_pct   23.363397;   // the AmbroseWalton curve it replaces, the same points
-            awMax_pct   39.972515;
-            Tnb_fit     406.4875;   // K, the fitted curve at 101.325 kPa
+            aad_pct     4.195084;   // the fitted Antoine, every kept point
+            max_pct     5.729703;
+            awAad_pct   27.963848;   // the AmbroseWalton curve it replaces, the same points
+            awMax_pct   60.125253;
+            Tnb_fit     409.5001;   // K, the fitted curve at 101.325 kPa
         }
     }
     liquidViscosity

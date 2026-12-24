@@ -37,28 +37,28 @@ propertyManifest
         "components/propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "a6eb08ac70ec6851ab21bcb50a3b9d421e5d17adb512f2c03c5a4b2bbceba95a";
-            computationalSha256 "dda4b65df2e8cf6f5bd776b6ca80e7c551fe4cc4afdf94c8b89ebc0c785afc18";
+            sha256        "34495f370ea9a84961bf3ab47196b96bcc8d73b6f1cdf5d98b3caad49a0527f1";
+            computationalSha256 "8bdf884f0735c5721b799e9f70f5828635853d426513b0defb01b499eaa61262";
             origin        "data/standards/components/propyleneCarbonate.dat";
-            originSha256  "db3d9d77a047215c5e54649f364529e50ea9967ae785d7ec723cb0a34c6dcec5";
+            originSha256  "1c4b52ee6a26759c568e941aca71eede340106fc552390bd6526b3a3c0d725d9";
             release       Choupo-2608;
         }
         "parameters/NRTL/12Propanediol-propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "4bb24853e2160cb0722cb10254ad59f34e65411c0651ee11041a756b9ccacf62";
-            computationalSha256 "de8a47ba9cfd142d4bc74d7007fe382ffa5535a1dc0093bead9ed271baface6b";
+            sha256        "d567b3efb4f7a69131e1fb8ef44fa0054703c76b426bd7b74edf292dd2d17f14";
+            computationalSha256 "2ebcf89cbe450265bf87aa0c2375c81b38ce6cbbbadb05145c9f2d6f4d4dd7e4";
             origin        "data/standards/parameters/NRTL/12Propanediol-propyleneCarbonate.dat";
-            originSha256  "e08cca62194d63694d3484cd39b475705935621721a8deff2de4182192b668b0";
+            originSha256  "e3a1740c3771e5eebd50dcfc922bd8ebbd1cfe1ba6f80b8063a0d3c3b399de3a";
             release       Choupo-2608;
         }
         "parameters/Wilson/12Propanediol-propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "0a8bea3877b6e731b60173217065f9baaf9302ca1f49ef3ddb5f5557a8493966";
-            computationalSha256 "cb568a2f70ff95db2f8aa95ccf29156f6bb401e11225f3de87ccd4b1d52666b1";
+            sha256        "01cdcb58d9d267a7a6110167895f1fba7869c9d777bcf8ca5a65e70e97c6facf";
+            computationalSha256 "1ec40988f11dfc0fa6292002c419f2b65026bbef55227fddfb2913cfc102f6ef";
             origin        "data/standards/parameters/Wilson/12Propanediol-propyleneCarbonate.dat";
-            originSha256  "f02ee41645ffb2b1da5c6136930c3800e6d4d266b0acc8a12fd20b924561cc80";
+            originSha256  "fe94bef1847d25725d3f7db4c942b984568af62ebe7eaf29d1e23d2a154c0561";
             release       Choupo-2608;
         }
     }

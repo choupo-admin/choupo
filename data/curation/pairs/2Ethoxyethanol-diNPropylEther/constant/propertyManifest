@@ -21,17 +21,17 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "4a055dc4d3c6d2f2cf73a233df203b85f98b490ca41c1f47fe81e123fb5b7652";
+            computationalSha256 "b8f457f97d9b4a2419020c0db919081a03fd181da367be4a6d9fd6b27fbfda38";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "402146c43328b64023a35a319d2a21c9e138134ea918393a643b0552fa8fdf7a";
             release       Choupo-2608;
         }
         "components/diNPropylEther.dat"
@@ -46,10 +46,10 @@ propertyManifest
         "parameters/NRTL/2Ethoxyethanol-diNPropylEther.dat"
         {
             type          imported;
-            sha256        "805decb5993392aa3eae6c5ebb655a37954e6ae3d4beee7b720170b44ba8c106";
-            computationalSha256 "b5823500b47f2322ba7624c16454c1cf0603de491d51e7c8be6c188d7d92bfa0";
+            sha256        "0b80f793182578fe44cba0353f28d8197cda43a14a4b4d5c2f8f76678b0ce70c";
+            computationalSha256 "830d89307cc9250481ea7be30205d401fa586623ab55aef2e0aa5c4d00977444";
             origin        "data/standards/parameters/NRTL/2Ethoxyethanol-diNPropylEther.dat";
-            originSha256  "5370167ca4d44ff27b7ee086b370bcd70e712fd1f169c9612088d9e4b1757184";
+            originSha256  "2b4bb2a598fea45ff4bafc822b8d28fe12e0aa0ad27522cc6bfbf3e1cd9f337a";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/2Ethoxyethanol-diNPropylEther.dat"
         {
             type          imported;
-            sha256        "555072eac950e5422917b2f2c929f588ba4d2c74af2a1d21d634b10209c36654";
-            computationalSha256 "7879c4535ebfd9af88c3494aee2306fa5c66cf298315056d34ccc2b0ecefe61f";
+            sha256        "dbd41e88bd3bd0260ab1ec1618c9c8f28efc7fcb5842aae5e3104556a2bf3acb";
+            computationalSha256 "4aeb74f587b8ec4df497ea09b35b9e300f692fceb0232eb6901896527f1b6f2a";
             origin        "data/standards/parameters/UNIQUAC/2Ethoxyethanol-diNPropylEther.dat";
-            originSha256  "2c4e9adfc8bd3b739a3ada2d32890d32554becc6b3033d20ed3804e00a6340cb";
+            originSha256  "d9315a688ee4ebfd51120769b4b40efa516e069cf27ef6e3a18ce30afabea2c2";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Ethoxyethanol-diNPropylEther.dat"
         {
             type          imported;
-            sha256        "c9185acd771390431313cfb094d0f33fb74c10dd87101ec349249fcbde92b23b";
-            computationalSha256 "a7162cc13360e42626c775e54b54df30b12143731c1dbaf6d59f71cc3637dbd1";
+            sha256        "48618126233049e0cca011ae98ab18cd9f2f442f6de88263c67dfe538b404b02";
+            computationalSha256 "9e8ba15b2a6bf160a13a59402f912b4804b081a68e6f23410ddf097cfd744e59";
             origin        "data/standards/parameters/Wilson/2Ethoxyethanol-diNPropylEther.dat";
-            originSha256  "b3c2c0c434a83bdb040985de0b773ceab0e50647e3fb74425c3e9a6c560d17ce";
+            originSha256  "51a04a6fa756fd7fb32636bed1f4f372ba74f56903f5c2b7d5cc74a63f2a1095";
             release       Choupo-2608;
         }
     }

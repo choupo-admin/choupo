@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ij  1000;   // +/- 21000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ji  -1000;   // +/- 10000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ij  0;   // +/- 22000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ji  0;   // +/- 21000 (1 sigma, from the fit)
     }
 
     evidence
@@ -76,8 +76,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ij  1000;   // +/- 21000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ji  -1000;   // +/- 10000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ij  0;   // +/- 20000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.b_ji  0;   // +/- 18000 (1 sigma, from the fit)
     }
 
     evidence
@@ -121,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ij  300;   // +/- 5300 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ji  -300;   // +/- 2900 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ij  0;   // +/- 1400 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ji  0;   // +/- 1300 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ij  300;   // +/- 5300 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ji  -300;   // +/- 2900 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ij  0;   // +/- 1400 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.a_ji  0;   // +/- 1300 (1 sigma, from the fit)
     }
 
     evidence
@@ -211,8 +211,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ij  -3000;   // +/- 41000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ji  0;   // +/- 130000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ij  -500;   // +/- 2900 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ji  1100;   // +/- 5000 (1 sigma, from the fit)
     }
 
     evidence
@@ -256,8 +256,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ij  0;   // +/- 1800000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ji  -6310;   // +/- 660 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ij  -600;   // +/- 2700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-2Butoxyethanol.A_ji  1100;   // +/- 4800 (1 sigma, from the fit)
     }
 
     evidence

@@ -21,35 +21,35 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/1Decanol.dat"
         {
             type          imported;
-            sha256        "31f2967a47f9f8f26fcf3ae23069b07aee71f43411e108e90b14d1625f9c9c46";
-            computationalSha256 "0dc401582572c8baed306c2681a85fbb45639c22e8d9d7efa895fdca5c095c67";
+            sha256        "3a79b634c89c1054435821ee8ce9bba1f2600c10f847f15578398b35ca83ef03";
+            computationalSha256 "bada238574c05bc91db8e4e53c880090fb732f70c372c26cfd64c74a158dd278";
             origin        "data/standards/components/1Decanol.dat";
-            originSha256  "636053a5f091841b0b20c95cb2d96b2eeaa9597003467829b77448a348f79d61";
+            originSha256  "57f8ea2d54a6a163e36c6f95d0c4a8c1bae3c49117d83b7d38165032de79bf5e";
             release       Choupo-2608;
         }
         "components/nTetradecane.dat"
         {
             type          imported;
-            sha256        "1b98d9924bb3d16050d431c953be11cb472a7e27aeaf55d4956f8785ab64d5ed";
-            computationalSha256 "8077b697f7643893c559ce86bc00f27254d417db1cfd8699bb211cb2d13a553d";
+            sha256        "99ceaf0276c56275d0e55b6e041fcc46eae9c90c078bfc59c9056c53cd80a84f";
+            computationalSha256 "8c59bf94a44525e5ca62f97edc587c8888af87fc7f50cfe6a08c15c64882ceeb";
             origin        "data/standards/components/nTetradecane.dat";
-            originSha256  "0fda4ff647bbb7cb5c42f20dd63477493be3eb9801fa86893927c0a8c7fd1137";
+            originSha256  "4ca3d9aa6f0723309a69732238e581695d70a39fe87f8ac6fc8db98e5e90e088";
             release       Choupo-2608;
         }
         "parameters/NRTL/1Decanol-nTetradecane.dat"
         {
             type          imported;
-            sha256        "5bcb704b1159c0ca82a2f0d386cf67149e583094494029427584df922a72bd94";
-            computationalSha256 "f02876d02b85da7f67eb4eefb21d77b2e27abc86bc8e6c34b2959aec8ba67775";
+            sha256        "f5f16fac677bdabab5cc979e80fcbb560e0644563d5dc1d521dea6b46fb42df1";
+            computationalSha256 "5e6533eff1b1172933977ef687cdf4954a2998de392cbd30d0dcfd0cdf51ba20";
             origin        "data/standards/parameters/NRTL/1Decanol-nTetradecane.dat";
-            originSha256  "0a2d3dbffb346bb03861bc6c1a5e3d594d50239da351d9e26a2b540033df2504";
+            originSha256  "cb76584fc322a59d85710ec594c28e6a34b2bfc2a8ea08b13cd095d69e396bc3";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"
@@ -73,10 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/1Decanol-nTetradecane.dat"
         {
             type          imported;
-            sha256        "3533524421e139fa3d754ac3267a8cf0cf6597114e18a9152daa521a42473863";
-            computationalSha256 "30043f3d5ec03fb55a263e6e642464a33f90b979b94ea2205a6088a61d18dd93";
+            sha256        "f7897df6745a1949e84e0c5d3d91131444c9c06dec2be00240475de4762beb54";
+            computationalSha256 "a333682b35c35d8d9b850eb0c6060314ddc694944ec88308bdbe9ac598677801";
             origin        "data/standards/parameters/UNIQUAC/1Decanol-nTetradecane.dat";
-            originSha256  "b202a257a046238a5df52c4d6e05a2f7dc6bea2d6d8614e0bc466b6613199053";
+            originSha256  "c9778b5ef94c15e71ce64f256b849502e0480a6315f33ea5ec141cdfa8faddf2";
+            release       Choupo-2608;
+        }
+        "parameters/Wilson/1Decanol-nTetradecane.dat"
+        {
+            type          imported;
+            sha256        "359eb43c8641064daa148b694564a3d53dca91f21c7f1540aa53c850af679f13";
+            computationalSha256 "db8693299b036a0c0f613f85f27fa7a792e591695e30863351f3b4bc12f6f0c2";
+            origin        "data/standards/parameters/Wilson/1Decanol-nTetradecane.dat";
+            originSha256  "a3b7d5cc44922b0ab0c00d48e5017cbd96b2c694db0a19aa02ed52d8b44adde8";
             release       Choupo-2608;
         }
     }

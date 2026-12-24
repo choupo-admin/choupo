@@ -21,44 +21,53 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "2b520ea3ec694be6226a910534f306def4ab82a6574202374d0a340c37acad40";
-            computationalSha256 "1d44df950672d5174ef993726cdc10f7a06dfcbff5c35d141714da4988bd7487";
+            sha256        "4a055dc4d3c6d2f2cf73a233df203b85f98b490ca41c1f47fe81e123fb5b7652";
+            computationalSha256 "b8f457f97d9b4a2419020c0db919081a03fd181da367be4a6d9fd6b27fbfda38";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "967c792d6872c0f8b1f5d84a3078ddb3805feddcd451dcf4b7920271226afb4f";
+            originSha256  "402146c43328b64023a35a319d2a21c9e138134ea918393a643b0552fa8fdf7a";
             release       Choupo-2608;
         }
         "components/carbonTetrachloride.dat"
         {
             type          imported;
-            sha256        "849304c597f9629e78529f1070394e57ef3edc876a0dfb5b4438aba3520a18b1";
-            computationalSha256 "d54c47c0843de73ce61bea572a1ee65fb4db433626d6080f424d94235c58fda9";
+            sha256        "76483dbdc2d3fd23f8bab4916cbf380e4565c01ff2a9dff923519f12ad9e9032";
+            computationalSha256 "f7b8e25c56dd898a8ddc72d7ddb2ad8747cefa8a52511582dd5dd6a188c373cd";
             origin        "data/standards/components/carbonTetrachloride.dat";
-            originSha256  "59e36c57323a7bcb01eaa635da77585eaf7ff4fb0780f5128abcae97324a332c";
+            originSha256  "6cb61446aff24593ae053c06cb3117ed83f37f40a176e74ff8b626e79da815db";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Ethoxyethanol-carbonTetrachloride.dat"
         {
             type          imported;
-            sha256        "4244d1f7d3fd7f42d84362a1a32e48cb07f15a5d288418e1e8a51f29e7836be3";
-            computationalSha256 "492ba107945c15f9f9ae84d749fbf82940ca1738d9aa88389885861b2ffd645a";
+            sha256        "70e7e560eccfea7498a6e64664830216fe36fa4a672f9ae762c37b021f960410";
+            computationalSha256 "dca7d7ae763df5881f3582d9e7f6b5c0a72ca49b7cf7953941c0cefd98735c40";
             origin        "data/standards/parameters/NRTL/2Ethoxyethanol-carbonTetrachloride.dat";
-            originSha256  "081f97c678567d5a53bb26f7d40e4bb4b6839153ad9e74682bd5adddad9b4b46";
+            originSha256  "efb92d608a6dbb6ae3f5bfcb59ae566de95f87ef48a3a4b107d44f3bb6a8b2b6";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/2Ethoxyethanol-carbonTetrachloride.dat"
+        {
+            type          imported;
+            sha256        "bb2ad40034e5fd40e276fcba94f7c7897c31c03d71e44f7cb1adfc97ae8db64a";
+            computationalSha256 "ded415e3236f2c393614980619b63cbb573dde1fd7b9fa06bbe28bccf78b9a33";
+            origin        "data/standards/parameters/UNIQUAC/2Ethoxyethanol-carbonTetrachloride.dat";
+            originSha256  "9552979c14dc1e58f0c432803682d3e4def82d51119796dbabb111a0e39a54b9";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Ethoxyethanol-carbonTetrachloride.dat"
         {
             type          imported;
-            sha256        "e45e1a8b1ca4b8d1b1d8b73579de5de09b941a21a748629d7e6bc46a34e79d12";
-            computationalSha256 "422de804b85df12e87fc8e79145453c3fcc585c11b42348c0979e28d75211469";
+            sha256        "06f00938cf9a1e7b4d6d10e1ce8c2ac9c2b09be72acd6f4c54e5009ab31c5534";
+            computationalSha256 "d5f2807662c2935b963523b10be64ddb0fdafeb925da88171893698cc47f358d";
             origin        "data/standards/parameters/Wilson/2Ethoxyethanol-carbonTetrachloride.dat";
-            originSha256  "8f58858ee62985a8ea9064e8d5f7bd413a3f13527bb0e4916cb06f264e341414";
+            originSha256  "ec24bb10828cca01f324065b937195dca1eba6eb201f39cdb2a33d7cd7b220b2";
             release       Choupo-2608;
         }
     }

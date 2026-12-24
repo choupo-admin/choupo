@@ -54,17 +54,14 @@
   AmbroseWalton curve's errors on the same points are reported beside the
   fit's, as information.
 
-  NORMAL BOILING POINT: the record's Tb 502.95 K is judged against the range of the KEPT points (all studies span 469.23-496.88 K before any outlier is discarded): if Tb lies OUTSIDE that range, the fitted Antoine's own normal boiling point (P = 101.325 kPa) is GRADED by its absolute gap to it (the temperature limits of the acceptance below); inside it, the gap is reported and is not a condition.
+  NORMAL BOILING POINT: the record's Tb 502.95 K is one of the points fitted (constant/normalBoilingPoint.dat: Tb, 101.325 kPa), because the laboratories stop short of it and an Antoine fitted to them alone is free there.  The curve's error at Tb is therefore graded with the others, as a pressure, and the temperature criterion does not apply.
 
-  NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
-  series by DOI, NIST URL and sha256; `bin/choupo-curate fetch` regenerates
-  them into constant/archiveExtracts/ (gitignored).
-
-  RESULT
-  @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  Objective twoStage. Antoine log10(Psat/bar) = 2.621321 - 679.0945/(T +
-  -244.5980), in-sample R2 0.999480 over 13 kept points, 469.23-496.88 K
+  EARLIER FITS, SUPERSEDED BY THIS DECLARATION
+  @@EARLIER-BEGIN@@
+  C285, the laboratories alone, without the record's Tb: WHAT THE RUN
+  FOUND (pinned in `expected`; measured, not argued). Objective twoStage.
+  Antoine log10(Psat/bar) = 2.621321 - 679.0945/(T + -244.5980),
+  in-sample R2 0.999480 over 13 kept points, 469.23-496.88 K
   (10.1021/acs.jced.8b00680 13/13 kept). Relative error in P over the
   kept points: mean 0.4773 %, max 0.8897 %; AmbroseWalton on the same
   points: mean 48.8236 %, max 57.3613 %. Outliers discarded: none. Its
@@ -78,6 +75,29 @@
   outside the kept points' range, normal boiling point 504.23 K, +1.28 K
   from the record's Tb 502.95 K, grade warning (limits 1 / 2 / 4 K);
   AmbroseWalton on the same points mean 48.82 % / max 57.36 %
+  @@EARLIER-END@@
+
+  NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
+  series by DOI, NIST URL and sha256; `bin/choupo-curate fetch` regenerates
+  them into constant/archiveExtracts/ (gitignored).
+
+  RESULT
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
+  Objective twoStage. Antoine log10(Psat/bar) = 3.990910 - 1468.5986/(T +
+  -134.8480), in-sample R2 0.999208 over 14 kept points, 469.23-502.95 K
+  (10.1021/acs.jced.8b00680 13/13 kept). Relative error in P over the
+  kept points: mean 0.7431 %, max 1.0212 %; AmbroseWalton on the same
+  points: mean 0.7099 %, max 1.3028 %. Outliers discarded: none. Its own
+  normal boiling point (101.325 kPa): 503.36 K. PROMOTED on 2026-12-24
+  into data/standards/components/1Decanol.dat as reviewStatus
+  autoPromoted, review by none, because: fit grade clean under the
+  DEFAULT graded acceptance of DEV.md 4c C285 (no system/curationDict), 1
+  studies, 14 points kept, 0 discarded as outliers; max relative error
+  1.021 % (mean 0.7431 %), grade clean (limits 5 / 10 / 20 %); Tb inside
+  the kept points' range, normal boiling point 503.36 K, +0.41 K from the
+  record's Tb 502.95 K (reported, not a condition); AmbroseWalton on the
+  same points mean 0.7099 % / max 1.303 %
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -93,6 +113,10 @@ operations
             {
                 dataset   "constant/archiveExtracts/1Decanol-vapourPressure-acs.jced.8b00680.dat";
                 identity  { doi "10.1021/acs.jced.8b00680"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/normalBoilingPoint.dat";
                 role      fit;
             }
         );

@@ -19,7 +19,7 @@
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
   its fitting pipeline (the NRTL case's own evidence and kept points, the
   max |P_model - P|/P over the kept points, graded 5 / 10 / 20 % -- DEV.md 4c C285, C294;
-  THIS fit: severe in-sample, 16.3534 %; one liquid across its
+  THIS fit: severe in-sample, 16.2949 %; one liquid across its
   validity span), and NO HUMAN HAS REVIEWED IT.  The engine says so on every
   run that reads it, and voices a warning or a severe grade beside it.
   Nothing was held out: the `validation {}` block says so, and the
@@ -44,10 +44,10 @@ parameters
 {
     i           dichloromethane;
     j           2Ethoxyethanol;
-    a_ij        -147.77851440;
+    a_ij        -138.28029638;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        147.77136881;
+    a_ji        138.28133729;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -62,8 +62,8 @@ provenance
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
     fitGrade      severe;   // DEV.md 4c C285 (C294): max |P_model - P|/P over the kept points, graded 5 / 10 / 20 %
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxRelativeError_pct 16.3534;
-    fitGradeIdealMaxRelativeError_pct 48.9174;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 16.3534 % < 48.9174 %
+    fitGradeMaxRelativeError_pct 16.2949;
+    fitGradeIdealMaxRelativeError_pct 45.3637;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 16.2949 % < 45.3637 %
     promotedBy    "bin/choupo-curate pairs --models --promote";
     promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
@@ -82,21 +82,21 @@ provenance
             system    "dichloromethane + 2Ethoxyethanol";
         }
     );
-    fingerprint "9e9ddb6c2aa6c83f";   // of the declaration, frozen before the fit
+    fingerprint "98a46cf23ce079d3";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.28348336;
-    rms_rel       0.11618609;
-    nDataPoints   21;
+    chi2          0.29216816;
+    rms_rel       0.11524049;
+    nDataPoints   22;
     identifiable  false;
-    maxAbsCorr    undeclared;   // J^T J singular -- not computed
+    maxAbsCorr    1.00000000;
 
     validity
     {
         temperature { min 303.15 K; max 303.15 K; }
-        pressure    { min 4110 Pa; max 68720 Pa; }
+        pressure    { min 2403 Pa; max 68720 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
 }
@@ -121,11 +121,11 @@ curation
     residual        P_bubble;
     residualScale   relative;   // (P_model - P)/P at each point's stated T
     outlierLimit_pct 20;   // the NRTL least-squares stage's, reused
-    outliersDropped 1;
-    pointsKept      21;
+    outliersDropped 0;
+    pointsKept      22;
     noBubblePoint   0;
-    maxRelError_pct 16.3534;
-    meanRelError_pct 10.2321;
+    maxRelError_pct 16.2949;
+    meanRelError_pct 10.1624;
     acceptance      graded;   // max relative pressure error over the kept points, DEV.md 4c C285 (C291)
     gradeLimits_pct (5 10 20);   // upper limits of clean / warning / severe; above, refused
     grade           severe;
