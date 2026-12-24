@@ -338,7 +338,7 @@ export const MINLP_STEPS: readonly LessonStep[] = [
       + "A floor can say more, because it speaks for points that nobody visited.  For the reactors, the recovery unit and the evaporator the relaxed problems were linear or convex, so the floors were true and the answers are proved.  "
       + `The column of 1993 has two such numbers, ${f3(M1.relaxed.objective)} relaxed and ${f3(M1.objectiveEngine)} for the best column.  They look like a floor and a ceiling, but the relaxed column was solved to a local optimum, and a lower one may exist.  The engine prints this itself: the relaxed value bounds nothing unless the relaxation found its global minimum.\n\n`
       + "Choupo searches whole numbers in five ways: all values of one, all points or a walk for several, a direct search on whole steps, a relaxed column followed by its neighbors, and rounding inside a fitted model.  The search tree and the tangents of the hand problems are worked by this page's own arithmetic.",
-    formula: String.raw`z_R \le z^{*}\qquad \text{only if } z_R \text{ is the global minimum of the relaxed problem}`,
+    formula: String.raw`z_R \le z^{*}\qquad \text{is guaranteed when } z_R \text{ is the global minimum of the relaxed problem}`,
     where: [
       { sym: "z_R", means: "the cost of the relaxed answer" },
       { sym: "z^{*}", means: "the least cost over the whole-number designs" },
@@ -560,7 +560,7 @@ export const MINLP_QUIZ: readonly QuizQuestion[] = [
     q: `The relaxed objective of the MT1 run is ${f3(M1.relaxed.objective)} and the best ordinary column found has ${f3(M1.objectiveEngine)}.  What follows?`,
     options: [
       "The best column is within the gap of the global optimum",
-      "The relaxed value has the sign of a lower bound, but it is one only if the relaxed problem was solved to its global optimum, which the run does not prove",
+      "The relaxed value has the sign of a lower bound, but it is known to be one only if the relaxed problem was solved to its global optimum, which the run does not prove",
       "The best column is infeasible",
       "The relaxation is always above the integer optimum",
     ],
