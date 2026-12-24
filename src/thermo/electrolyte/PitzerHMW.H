@@ -176,6 +176,7 @@ public:
     //  AqueousActivity::pairComplexes.
     PairComplexes pairComplexes(const std::string& cation,
                                 const std::string& anion) const override;
+    bool needsPairRecord() const override { return true; }
 
     // TIER-1 self-test (the skeptic's gate): for EVERY binary in the Pitzer
     // pairs catalogue, assert this multi-ion model's single-salt-solution mean

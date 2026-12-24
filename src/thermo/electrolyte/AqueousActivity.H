@@ -270,6 +270,13 @@ public:
                                         const std::string& /*anion*/) const
     { return {}; }
 
+    //  Whether this model NEEDS a record per cation-anion pair: with none, the
+    //  pair's coefficients count as zero and what is left is the long-range
+    //  term alone.  In a mixture that is an approximation; for the one salt a
+    //  caller asks about it is no answer, and the caller refuses.  Default
+    //  false: a charge-only model (Davies) has no pair records to miss.
+    virtual bool needsPairRecord() const { return false; }
+
     //  THE SOLIDS OF THE MODEL'S PARAMETER SET (SetSolids.H): the constants
     //  that go with these activity coefficients.  Null (the default): the
     //  model reads the catalogue tree and the catalogue's constants serve.
