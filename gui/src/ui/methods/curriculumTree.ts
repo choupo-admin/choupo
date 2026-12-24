@@ -205,12 +205,13 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "mixtures", title: "Liquid-mixture models",
-              intro: "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+              intro: "Ten chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, the excess properties that one Gibbs function gives, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
               entry: "mixture-equilibrium",
               children: [
                 { tool: "mixture-equilibrium", label: "System", why: "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models." },
                 { tool: "four-ways-mixture", label: "Models", why: "Six liquid-mixture models by the information each requires; four evaluated against measured data." },
                 { tool: "local-composition", label: "Local composition", why: "Three excess Gibbs energy models built on one local-composition relation." },
+                { tool: "excess-properties", label: "Excess properties", why: "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each." },
                 { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
                 { tool: "cosmo-sac-theory", label: "COSMO-SAC", why: "Activity coefficients from the screening charge of the molecules alone: sigma profiles and the segment interactions, with no pair data." },
                 { tool: "solvent-mixture", label: "Solvent choice", why: "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs." },

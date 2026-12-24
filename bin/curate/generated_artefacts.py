@@ -398,6 +398,11 @@ ENTRIES = [
        [PY, "bin/curate/c1040_calorimetry_rows.py", "--check"], "build",
        note="C1040: heat capacities, reaction enthalpies, heats of vaporization, activity coefficients and heats of neutralization "
             "read by the chapter calorimetry; needs the built engine"),
+    _e("excessPropertiesTable", ["gui/src/ui/methods/excessPropertiesTable.json"],
+       [PY, "bin/curate/c1050_excess_rows.py"],
+       [PY, "bin/curate/c1050_excess_rows.py", "--check"], "build",
+       note="C1050: activity coefficients of ethanol + water with the excess functions taken from them, the pure liquids and two adiabatic mixers "
+            "read by the chapter excess-properties; needs the built engine"),
     _e("isopiesticTable", ["gui/src/ui/methods/isopiesticTable.json"],
        [PY, "bin/curate/c1046_isopiestic_rows.py"],
        [PY, "bin/curate/c1046_isopiestic_rows.py", "--check"], "build",

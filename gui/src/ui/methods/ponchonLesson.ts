@@ -92,7 +92,7 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "fraction of 1; with the ideal-gas vapor this case declares it is the mole-fraction sum of the "
       + "ideal-gas enthalpies.  The liquid enthalpy is ThermoPackage::H_liquid_formation: for each "
       + "component the ideal-gas enthalpy at the saturation temperature less its {@latent-heat|heat of vaporization} at "
-      + "that temperature, summed by mole fraction, plus an excess enthalpy \\(h^E\\) only where the pair "
+      + "that temperature, summed by mole fraction, plus an {@excess-enthalpy|excess enthalpy} \\(h^E\\) only where the pair "
       + "declares a calorimetric fit.  The pair of this case declares none, and the operation writes "
       + "excess_enthalpy_included 0 in its metadata: the liquid curve is ideal mixing of the pure "
       + "liquids.  The textbook diagram is built from liquid heat capacities above a reference "

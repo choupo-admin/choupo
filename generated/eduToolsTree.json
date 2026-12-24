@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 178,
+      "chapterCount": 179,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -177,6 +177,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -1269,7 +1275,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 45,
+      "chapterCount": 46,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1396,6 +1402,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -1677,7 +1689,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 14,
+      "chapterCount": 15,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1726,6 +1738,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -1867,12 +1885,12 @@
         "mixtures"
       ],
       "line": null,
-      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Ten chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, the excess properties that one Gibbs function gives, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "entry": "mixture-equilibrium",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "mixture-equilibrium",
@@ -1891,6 +1909,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -5433,6 +5457,12 @@
     },
     {
       "id": "local-composition",
+      "home": "mixtures",
+      "family": "mixtures",
+      "referencedFrom": []
+    },
+    {
+      "id": "excess-properties",
       "home": "mixtures",
       "family": "mixtures",
       "referencedFrom": []

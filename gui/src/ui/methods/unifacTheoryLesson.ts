@@ -295,7 +295,7 @@ export const UNIFAC_LIMITS: readonly LessonLimit[] = [
     id: "temperature",
     title: "Temperature dependence",
     body: "The interaction parameters are constants, so the temperature dependence of the activity "
-      + "coefficient is that of one exponential.  The excess enthalpy, which is the temperature "
+      + "coefficient is that of one exponential.  The {@excess-enthalpy|excess enthalpy}, which is the temperature "
       + "derivative, is represented poorly, and an extrapolation far from the temperatures of the data "
       + "behind the table carries that error.",
   },

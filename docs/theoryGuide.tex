@@ -7712,6 +7712,55 @@ Pick a model for $\Gex$, do the derivative, and you have an activity
 model. That is what NRTL, Wilson, UNIQUAC and friends are: each is one
 choice of $\Gex(\xv, T)$.
 
+\subsection{The excess properties that follow from \texorpdfstring{$\Gex$}{GE}}\label{sec:excess-properties-from-gamma}
+The EduTool \emph{Excess properties: what one Gibbs function gives an energy balance} takes one state, equal moles of ethanol and water at
+298.15~K and 1~atm, and draws one property after another from the same function.  This section states the relations, what the engine evaluates and
+what a flowsheet counts today.
+
+\paragraph{The relations.}  An excess property is the property of the mixture less that of the ideal solution of the same liquids at the same
+temperature, pressure and composition.  With $g^E$ the excess Gibbs energy of one mole and $x$ the composition,
+\begin{equation}
+  \frac{g^E}{\Rgas T}=\sum_i x_i\ln\gamma_i ,\qquad
+  \ln\gamma_1=\frac{g^E}{\Rgas T}+(1-x_1)\,\frac{\partial (g^E/\Rgas T)}{\partial x_1},\qquad
+  \ln\gamma_2=\frac{g^E}{\Rgas T}-x_1\,\frac{\partial (g^E/\Rgas T)}{\partial x_1},
+  \label{eq:excess-tangent}
+\end{equation}
+so the two activity coefficients of a binary mixture are the heights of the tangent to $g^E/\Rgas T$ at $x_1=1$ and $x_1=0$.  With temperature and pressure,
+\begin{equation}
+  h^E=\left[\frac{\partial(g^E/T)}{\partial(1/T)}\right]_{P,x},\quad
+  s^E=-\left(\frac{\partial g^E}{\partial T}\right)_{P,x}=\frac{h^E-g^E}{T},\quad
+  c_P^E=\left(\frac{\partial h^E}{\partial T}\right)_{P,x},\quad
+  v^E=\left(\frac{\partial g^E}{\partial P}\right)_{T,x}.
+  \label{eq:excess-slopes}
+\end{equation}
+The heat is the slope of $g^E/T$ and not of $g^E$: the slope of $g^E$ against $T$ is $-s^E$.
+
+\paragraph{As implemented.}  Every activity model inherits
+\[ h^E=-\Rgas T^2\,\frac{(g^E/\Rgas T)_{T+\delta}-(g^E/\Rgas T)_{T-\delta}}{2\delta},\qquad \delta=0.05~\mathrm{K}, \]
+from \code{ActivityModel::excessEnthalpy} (\file{src/thermo/activityCoefficient/ActivityModel.H}:95).  The enthalpy of a liquid adds it only when every
+pair of the model carries \code{calorimetricFit true;} (\file{src/thermo/ThermoPackage.cpp}:2520); the entropy adds $h^E/T-\Rgas\sum_i x_i\ln\gamma_i$ with
+the same condition on $h^E$ (\file{src/thermo/ThermoPackage.cpp}:3200).  Without the flag the run prints that $h^E$ is omitted
+(\file{src/thermo/ResolvedView.cpp}:690), the enthalpy is that of ideal mixing, and the entropy carries $-g^E/T$, so that $g=h-Ts$ stays the function of
+the phase equilibrium.  No NRTL, Wilson or UNIQUAC record carries the flag today.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
+$v^E=0$ for every pair because the model is silent on pressure; the liquid volume is the sum by mole fraction
+(\file{src/thermo/ResolvedView.cpp}:591).
+
+\paragraph{The state of the chapter.}  On the pair record \file{NRTL/ethanol-water.dat} (Renon and Prausnitz~\cite{Renon}) the engine gives
+$\gamma=1.3070$ for ethanol and $1.3645$ for water, hence $g^E=+717.0$~J/mol, $h^E=-425.7$~J/mol, $Ts^E=-1142.7$~J/mol, $s^E=-3.83$~J/(mol\,K) and a mean
+$c_P^E$ of $+13.9$~J/(mol\,K) between 25 and 50~\textdegree C.  The calorimeter gives $-391\pm11$~J/mol at 25~\textdegree C
+\cite{NagamachiFrancesconi2006}, and with the value at 50~\textdegree C a mean $c_P^E$ of $11.3$~J/(mol\,K).  The densities of the alcoholometric tables
+\cite{OIMLR22} give $v^E=-1.07$~cm$^3$/mol, 2.8~\% of the volume.  Near equal moles the entropy term $-Ts^E$, taken with the measured heats
+\cite{NagamachiFrancesconi2006,BrandtEtAl2014}, is 155~\% of $g^E$ at 25~\textdegree C, 60~\% at 90~\textdegree C and 33~\% at 110~\textdegree C.
+
+\paragraph{In a flowsheet.}  An adiabatic mixer fed with equal moles of the two liquids at 298.15~K returns 298.15~K, with the omission printed; the
+balance with $h^E$ and $c_P^E$, done on the page, gives a rise of 4.0~K from the model and 3.7~K from the measured heats.
+
+\paragraph{Validity.}  Each derivative asks more of the fit.  The pair was fitted to 256 bubble temperatures between 307 and 373~K and to 83 measured
+heats: at 298.15~K its $g^E$ is an extrapolation of 9~K, and its agreement in $h^E$ is not an independent test.  Its header records that a fit to the bubble
+temperatures alone gave $h^E=+298$~J/mol at this state with a smaller mean error in temperature (0.317 against 0.353~K).  At a mole fraction of ethanol of 0.15 the
+model gives $-512$~J/mol where $-770$ was measured.  The rows are recorded by \file{bin/curate/c1050\_excess\_rows.py}; halving its step of 1~K moves
+$h^E$ by less than 0.1~J/mol.
+
 \subsection{Ideal solution}
 
 If $\Gex = 0$, then $\gamma_i = 1$ for every component. Raoult's law:
@@ -53781,6 +53830,9 @@ are regressed and the \code{calorimetricFit} gate is evaluated.
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.
+
+\bibitem{OIMLR22} International Organization of Legal Metrology, \emph{International Alcoholometric Tables}, International Recommendation R~22, Paris
+(1973). Table~I: density of ethanol--water mixtures by mass fraction and temperature; the row of 25~\textdegree C read on pp.~24 and 25.
 
 \bibitem{Abrams1975} Abrams, D. S., \& Prausnitz, J. M., ``Statistical
 Thermodynamics of Liquid Mixtures: A New Expression for the Excess Gibbs

@@ -45,7 +45,7 @@ export const ET_CITATIONS: readonly { file: string; line: number; contains: stri
 export const ET_OPENING =
   "A model of an electrolyte solution is fitted at one temperature, almost always 25 °C, and "
   + "its reach in temperature is whatever someone measured besides. The activity coefficient reaches "
-  + "a temperature through an integral of an excess enthalpy; a solubility constant through an "
+  + "a temperature through an integral of an {@excess-enthalpy|excess enthalpy}; a solubility constant through an "
   + "integral of a heat of solution. This chapter follows both routes in the engine: what the "
   + "catalogue of Pitzer records carries, how far the Pitzer record of KCl stands from measured activity coefficients "
   + "at 40, 60 and 80 °C, what the engine says when a pair of ions is used outside the window "

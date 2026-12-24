@@ -68,7 +68,7 @@ export type MethodToolId =
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
-  | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
+  | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
   | "sle-pair"
   | "product-to-investment"
@@ -846,6 +846,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The activity coefficient and the excess Gibbs energy; the local-composition relation; the Wilson, NRTL and UNIQUAC equations as the engine evaluates them, each beside its textbook form, worked on acetone + methanol with the catalogue's records; why the Wilson equation gives one liquid phase only; what the engine substitutes for a pair without parameters, and where a case authorizes it; the choice among the three.",
     theory: "ch:activity",
+  },
+  {
+    //  C1050 part 1 (2026-12-24, Vítor: how do the excess properties come out of the activity model?): one state,
+    //  one slope of gE per section, one ledger; rows recorded by bin/curate/c1050_excess_rows.py, measured values quoted.
+    id: "excess-properties", level: "intro",
+    blurb: "From one Gibbs function to heat, entropy, heat capacity and volume.",
+    label: "Excess properties: what one Gibbs function gives an energy balance",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How every excess property of a liquid mixture comes out of the excess Gibbs energy of an activity model, one slope at a time, on equal moles of ethanol and water at 25 °C: the activity coefficients as the ends of a tangent, with the composition as a control; the excess enthalpy as the slope of gE/T against 1/T, beside measured heats; the excess entropy as what is left, and its share of the deviation from 25 to 110 °C; the excess heat capacity as the slope of the slope; the excess volume, on which a model without pressure is silent, beside measured densities; why parameters fitted to boiling points alone can give a heat of the wrong sign; the ledger of what comes from the model, what comes from the component records and which equipment reads each row; and what a mixer of the engine counts today. Eight worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:excess-properties-from-gamma",
+    fedBy: "gui/src/ui/methods/excessPropertiesTable.json (bin/curate/c1050_excess_rows.py: props runs on the ethanol-water pair and two runs of tank01_two_feeds) and the temperature curve of calorimetryTable.json",
   },
   {
     //  READ AFTER `local-composition`, and the page says so in its first
