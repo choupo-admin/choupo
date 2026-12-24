@@ -11251,7 +11251,7 @@ The two models were kept for different work and overlap in one place: a single s
 Pitzer (\S\ref{ch:electrolytes} for one salt, \S\ref{ch:pitzer-hmw} for a mixture), with Davies for dilute waters, serves speciation, scaling and osmotic pressure: water only, to about
 6~mol/kg, and near 25~\textdegree C unless the pair carries temperature terms (that of NaCl is held to measurements from 0 to 100~\textdegree C by \code{archer01\_nacl\_cold\_to\_hot}).  The set of pair and mixing parameters is kept as it is.  eNRTL (\S\ref{ch:enrtl}) serves mixed solvents (\S\ref{sec:enrtl-mixed}) and amine gas treating.  The Edwards truncation (\S\ref{ch:edwards}) serves NH$_3$, CO$_2$ and H$_2$S dissolved in
 water without an amine.  Two very concentrated mixtures have a formulation of their own: that of LiBr--water is found by the engine from the exact set of components (\S\ref{sec:dedicated-formulation}), and that of NaOH--water is named by the case
-(\code{OlssonNaOH}, \S\ref{sec:olsson-naoh}).
+(\code{OlssonNaOH}, \S\ref{sec:olsson-naoh}).  Extended UNIQUAC joins them for mixtures of common ions over temperature; \S\ref{sec:two-electrolyte-rulers} sets all of them side by side and orders the choice.
 
 \paragraph{Doors.}
 For one salt on a grid of molalities Pitzer is evaluated by \code{ionActivity} with \code{model pitzerHMW} (\file{src/propertyOps/AqueousIonActivity.H}), and eNRTL by \code{electrolyteActivity} on a package that declares
@@ -11275,12 +11275,78 @@ The catalogue aims at breadth with reasonable starting values.  A case refits ei
 $\ln\gamma_\pm$ and $\phi$ with equal weight, at one temperature, and \code{heldOut \{ every 4; offset 3; \}} keeps rows aside.  These rows come from the same source: they test the interpolation and validate nothing else.
 
 \paragraph{Enthalpy.}
-The heat of dilution is the temperature slope of the same activity coefficient, $(\partial\ln\gamma_\pm/\partial T)_{P,m}=-\bar L_2/(\nu R T^2)$.  The enthalpy of a \emph{speciated} package omits it today; the run prints the omitted
-amount and does not add it (\S\ref{sec:aqueous-caloric-speciated}).  A single-salt package whose pair record carries a calorimetric fit includes it (\S\ref{sec:aqueous-caloric}).  An eNRTL package has no such fit: its records
+The heat of dilution is the temperature slope of the same activity coefficient, $(\partial\ln\gamma_\pm/\partial T)_{P,m}=-\bar L_2/(\nu R T^2)$.  The enthalpy of a \emph{speciated} package on Pitzer omits it; the run prints the omitted
+amount and does not add it (\S\ref{sec:aqueous-caloric-speciated}).  On a set of extended UNIQUAC the same package includes it (\S\ref{sec:extended-uniquac-package}).  A single-salt package whose pair record carries a calorimetric fit includes it (\S\ref{sec:aqueous-caloric}).  An eNRTL package has no such fit: its records
 hold one temperature.
 
 \paragraph{Source and page.}
 The EduTool \emph{Pitzer and eNRTL on one solution} (\code{tool=electrolyte-side-by-side}) runs four salts with both models and prints the deviations.
+
+\subsection{Choosing an electrolyte model: the two rulers}\label{sec:two-electrolyte-rulers}
+Two properties separate the electrolyte models of the engine: the distance from the measured table of one salt, and the number of salts, mixtures and temperatures that one collection of numbers serves.
+
+\paragraph{What each model stores.}
+Pitzer (\S\ref{ch:pitzer-hmw}) keeps one record per cation--anion pair ($\beta^{(0)}$, $\beta^{(1)}$, $\beta^{(2)}$, $C^\phi$, some with functions of temperature), fitted to that salt, and mixing terms between ions of one sign.  A pair without a record stops a run of one
+salt by name (\file{src/thermo/electrolyte/SaltFromCatalogue.H}:675); in the multi-ion kernel its coefficients stay at zero (\file{src/thermo/electrolyte/PitzerHMW.cpp}:151).
+Extended UNIQUAC (\S\ref{sec:extended-uniquac}) keeps $r_i$ and $q_i$ per species and two numbers per \emph{pair} of species,
+\begin{equation}
+  u_{ij}(T) = u^0_{ij} + u^t_{ij}\,(T - 298.15~\mathrm{K})
+  \label{eq:rulers-uij}
+\end{equation}
+(\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:236).  A set of $N$ species is \emph{closed}: all $N(N+1)/2$ pairs are printed, or the set is refused as it is read (line 184).  Every cation--anion pair of a set was fitted to data on that salt; a mixture of ions inside the set asks for no further number,
+and an ion outside it stops the run by name (line 220).  eNRTL (\S\ref{ch:enrtl}) keeps two $\tau$ per salt and solvent, and a missing pair stops the run (\file{SaltFromCatalogue.H}:999).
+
+\begin{center}\small
+\begin{tabular}{lrrrl}
+\toprule
+Set & Species & Pairs & Window, K & Source \\
+\midrule
+\code{Thomsen1996} & 8 & 36 & 273.15--383.15 & \cite{Thomsen1996EUQ} \\
+\code{Thomsen1999} & 15 & 120 & 273.15--383.15 & \cite{Thomsen1999EUQ} \\
+\code{Garcia2006} & 13 & 91 & 273.15--383.15 & \cite{Garcia2006EUQ} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The species include water.  The pairs of \code{Thomsen1996} are of four kinds: eleven fixed by convention, six of an ion with water, eight of opposite sign and eleven of one sign.  Every one of them carries the same digits in \code{Thomsen1999}.  \code{Thomsen1999} and \code{Garcia2006} have 45 in common, and 21 of these differ.
+Each set is one solution of one regression, so no pair is carried from one to another.
+
+\paragraph{Comparison on measured rows.}
+Each entry is the mean of $|\delta|$, with $\delta$ of Eq.~(\ref{eq:pitzer-enrtl-deviation}), of the mean ionic activity coefficient, in per cent.  Both models are evaluated by \code{ionActivity} on the same rows.
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+Salt and source & $t$, \textdegree C & Rows & Pitzer & \code{Thomsen1996} \\
+\midrule
+NaCl, Hamer and Wu \cite{HamerWu1972} & 25 & 23 & 0.07 & 2.65 \\
+KCl, Hamer and Wu \cite{HamerWu1972} & 25 & 20 & 0.13 & 1.94 \\
+NaCl, Archer \cite{Archer1992} & 0 & 5 & 1.1 & 2.3 \\
+ & 25 & 5 & 0.2 & 1.9 \\
+ & 50 & 5 & 0.2 & 1.9 \\
+ & 100 & 5 & 0.3 & 2.3 \\
+KCl, Snipes et al.\ \cite{Snipes1975} & 40 & 3 & 0.6 & 2.2 \\
+ & 60 & 3 & 2.7 & 2.1 \\
+ & 80 & 3 & 5.6 & 2.1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For NaCl Pitzer is the closer at every temperature.  For KCl the order changes between 40 and 60~\textdegree C.  The equations are the same for both salts; the Na--Cl record was fitted over temperature, and that of K--Cl takes its temperature slopes from heats of dilution measured at 25~\textdegree C.  The window belongs to the
+record of the pair.  Tables of one salt are smoothed, and some of these data entered the fits, so the entries measure closeness and are no blind test.
+
+\paragraph{Where a run speaks.}
+A temperature outside the window of a set is announced and the model still answers (\file{ExtendedUNIQUAC.cpp}:443); a Pitzer record that declares \code{TvalidLo} and \code{TvalidHi} announces likewise, and a record that declares none is silent.  The limits of molality of \code{Thomsen1996} (OH$^-$: 6~mol/kg) are
+read by the reactive package and by the membrane module (\code{domainNote}, line 517); \code{ionActivity} does not print them.  Against the heats of dilution of NaOH \cite{Parker1965} the mean deviation is 65~J/mol from 1 to 6~mol/kg and 3256~J/mol above.  The formulation of NaOH--water (\S\ref{sec:olsson-naoh}) serves that range.
+A package on a set takes water as its only solvent, one liquid and no solid (\file{src/thermo/ThermoPackageBuilder.cpp}:1184).
+
+\paragraph{Heat of mixing.}
+The derivative of the same function gives the enthalpy (\S\ref{sec:extended-uniquac-package}), so a speciated package on a set carries the heat of mixing in its liquid.  In \code{euniquac03\_nacl\_kcl\_heater} it takes 5.3 of the 102.6~kW.
+
+\paragraph{The order of the questions.}
+The choice is a path, and the first ``yes'' leaves it: an amine that absorbs CO$_2$, eNRTL; a second solvent, eNRTL (\S\ref{sec:enrtl-mixed}); dissolved NH$_3$, CO$_2$ or H$_2$S in water, the Edwards truncation (\S\ref{ch:edwards}); water with LiBr or NaOH alone at high concentration, the formulation of that mixture
+(\S\ref{sec:dedicated-formulation}, \S\ref{sec:olsson-naoh}); a temperature away from 25~\textdegree C or a heat, with every ion in one set, extended UNIQUAC; the same with an ion outside the sets, or one concentrated salt, the record of the salt decides; every other water, Pitzer, with Davies below
+0.1~mol/kg.
+
+\paragraph{Source and page.}
+The EduTool \emph{Choosing an electrolyte model: the two rulers} (\code{tool=two-electrolyte-rulers}) draws these rows; \file{bin/curate/c1049\_ruler\_rows.py} records them.
 
 
 % =====================================================================
@@ -54195,6 +54261,27 @@ monoethanolamine solution (Table~2), the measurement of
 monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions
 (Table~1, uncertainty $\pm2.2$\,\% of the molar heat, p.~5806).
 
+\bibitem{Thomsen1996EUQ} Thomsen, K., Rasmussen, P., Gani, R., Correlation
+  and prediction of thermal properties and phase behaviour for a class of
+  aqueous electrolyte systems, \emph{Chem.\ Eng.\ Sci.} \textbf{51} (1996)
+  3675--3683.
+
+\bibitem{Thomsen1999EUQ} Thomsen, K., Rasmussen, P., Modeling of
+  vapor--liquid--solid equilibrium in gas--aqueous electrolyte systems,
+  \emph{Chem.\ Eng.\ Sci.} \textbf{54} (1999) 1787--1802.
+  doi:10.1016/S0009-2509(99)00019-6.
+
+\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
+  of mineral scale formation in geothermal and oilfield operations using the
+  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
+  \emph{Geothermics} \textbf{35} (2006) 239--284.
+  doi:10.1016/j.geothermics.2006.03.001.
+
+\bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
+Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
+MgCl$_2$ and Na$_2$SO$_4$ at 40 and 60\,\textdegree C, the independent
+calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
+
 \bibitem{Teas1968} Teas, J. P., ``Graphic Analysis of Resin Solubilities'',
 \emph{J. Paint Technol.}, 40 (516), 19--25 (1968).  The origin of the
 fractional-parameter ternary plot of Eq.~\eqref{eq:teas}.  Cited for the
@@ -54266,11 +54353,6 @@ electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
 
 \bibitem{Meissner1980} Meissner, H. P., ``Prediction of activity coefficients of strong electrolytes in aqueous systems'', in \emph{Thermodynamics of Aqueous Systems with Industrial Applications}, ACS Symp.\ Ser.\ \textbf{133} (1980), ch.~25, p.~495ff.
 
-\bibitem{Thomsen1996EUQ} Thomsen, K., Rasmussen, P., Gani, R., Correlation
-  and prediction of thermal properties and phase behaviour for a class of
-  aqueous electrolyte systems, \emph{Chem.\ Eng.\ Sci.} \textbf{51} (1996)
-  3675--3683.
-
 \bibitem{Thomsen2005EUQ} Thomsen, K., Modeling electrolyte solutions with the
   extended universal quasichemical (UNIQUAC) model, \emph{Pure Appl.\ Chem.}
   \textbf{77} (2005) 531--542.
@@ -54278,17 +54360,6 @@ electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
 \bibitem{Thomsen1997Thesis} Thomsen, K., \emph{Aqueous electrolytes: model
   parameters and process simulation}, Ph.D.\ thesis, Department of Chemical
   Engineering, Technical University of Denmark, 1997.
-
-\bibitem{Thomsen1999EUQ} Thomsen, K., Rasmussen, P., Modeling of
-  vapor--liquid--solid equilibrium in gas--aqueous electrolyte systems,
-  \emph{Chem.\ Eng.\ Sci.} \textbf{54} (1999) 1787--1802.
-  doi:10.1016/S0009-2509(99)00019-6.
-
-\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
-  of mineral scale formation in geothermal and oilfield operations using the
-  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
-  \emph{Geothermics} \textbf{35} (2006) 239--284.
-  doi:10.1016/j.geothermics.2006.03.001.
 
 \bibitem{Thomsen2009Compendium} Thomsen, K., \emph{Electrolyte Solutions:
   Thermodynamics, Crystallization, Separation methods}, DTU Chemical
@@ -54979,11 +55050,6 @@ eqs.~1--3 and steps 1--7 (p.~4580).
 327--337 (1978). Temperature slopes of $\beta^{(0)}$, $\beta^{(1)}$,
 $\beta^{(2)}$ and $C^\phi$ from calorimetry near 25\,\textdegree C, Tables~I--III
 (\S\ref{par:pitzer-linear-slopes-1978}).
-
-\bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
-Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
-MgCl$_2$ and Na$_2$SO$_4$ at 40 and 60\,\textdegree C, the independent
-calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
 
 \bibitem{HolmesMesmer1983} Holmes, H. F., \& Mesmer, R. E.,
 ``Thermodynamic Properties of Aqueous Solutions of the Alkali Metal Chlorides

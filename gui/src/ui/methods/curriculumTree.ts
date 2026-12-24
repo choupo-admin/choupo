@@ -256,14 +256,15 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
             {
               id: "electrolyte-model-choice", title: "Electrolyte activity models",
-              intro: "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
+              intro: "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, and last the choice for a given task.",
               entry: "electrolyte-models",
               children: [
                 { tool: "isopiestic-method", label: "The isopiestic method", why: "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure." },
                 { tool: "electrolyte-models", label: "Equations and the 25 °C tables", why: "Davies, Pitzer and eNRTL against measured activities" },
-                { tool: "electrolyte-side-by-side", label: "Pitzer and eNRTL side by side", why: "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes." },
+                { tool: "electrolyte-side-by-side", label: "Pitzer and eNRTL side by side", why: "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes." },
                 { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
                 { tool: "electrolyte-temperature", label: "Temperature", why: "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid." },
+                { tool: "two-electrolyte-rulers", label: "Which model to choose", why: "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose." },
               ],
             },
             { tool: "salt-mixing", label: "Salt solubility", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },

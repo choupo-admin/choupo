@@ -329,31 +329,22 @@ C^\gamma &= \tfrac{3}{2}C^\phi
   {
     n: 7,
     title: "Choice of a model by what the solution is for",
-    body: "For the salts that have tables the measurements decide. For any other solution the use of the solution decides.\n\n"
-      + "Natural and process waters near 25 °C ask for the osmotic pressure, the solids that can form and the {@ph|pH}, with several "
-      + "salts at once. The model is Pitzer with mixing terms (pitzerHMW), the most precise of the engine where it has data: water only, near 25 °C and up "
-      + "to about 6 mol/kg. Its ion coefficients and solubility constants form one set, and that set is kept as it is. Its dilute end is "
-      + "Davies, which serves while the ionic strength stays below about 0.1 mol/kg. "
-      + "The threshold is the deviation of Davies on the measured tables, shown beside the selection.\n\n"
-      + "A second solvent and the amine solutions of gas treating call for eNRTL. For an amine the case names a set of parameters fitted "
-      + "together. Dissolved NH\\(_3\\), CO\\(_2\\) and H\\(_2\\)S without an amine call for the Edwards-Pitzer model, because a neutral "
-      + "solute is salted out by the ions and Davies gives it a coefficient of exactly 1.\n\n"
-      + "Two very concentrated mixtures have a formulation of their own. For LiBr-water the engine finds it from the set of components "
-      + "and refuses a state outside its window. For NaOH-water the case names it, as OlssonNaOH.\n\n"
-      + "What remains is a salt in water at another temperature or at high concentration. There the record decides. A Pitzer pair serves when it "
-      + "carries temperature terms, inside the window they were fitted in. An eNRTL record of a single salt serves at 25 °C, where one exists. The run "
-      + "announces a temperature outside the span of a record. The standards give starting values, and a case refits the parameters to its own data.\n\n"
-      + "How far the two models stand from measurement and from each other on one salt is the next chapter of this section, \"Pitzer and eNRTL on one solution\".",
+    body: "For a salt with a table the table decides. For any other solution the use of the solution decides.\n\n"
+      + "One threshold belongs to this chapter. In a water near 25 °C the charge of the ions explains almost everything while the ionic strength stays below about 0.1 mol/kg, and "
+      + "Davies serves. Above it the short-range terms count, and the model is Pitzer with mixing terms (pitzerHMW). The threshold is the deviation of Davies on the measured tables, "
+      + "shown beside the selection.\n\n"
+      + "The selection asks a few questions in a fixed order and gives the declaration that a case writes. The reasons behind the questions are the subject of the last chapter of this section.",
     note: "In the engine: the declarations are activityModel pitzerHMW, davies or edwardsPitzer on a speciated solution, and "
-      + "Pitzer, eNRTL or OlssonNaOH in the aqueous block of a package; the formulation of LiBr-water is looked up in "
-      + "src/thermo/DedicatedFormulation.cpp. The salt mixture is treated in the chapter "
+      + "Pitzer, eNRTL, OlssonNaOH or extended {@uniquac|UNIQUAC} with its set in the aqueous block of a package. The salt mixture is treated in the chapter "
       + "\"Salt mixtures\", the acid gases in the sour-water chapter, a refit in the operation electrolyteFit.",
+    leadsTo: { tool: "two-electrolyte-rulers", toolLabel: "Choosing an electrolyte model: the two rulers", stepTitle: "How is the choice made?",
+      body: "That section draws the same questions as a path and says what stands behind each answer." },
   },
   {
     n: 8,
     title: "Pair records",
     body: "Pitzer and eNRTL are as wide as their records: one file per "
-      + "cation-anion pair. When a case asks for a pair that no record "
+      + "cation-anion pair. When a package of one salt asks for a pair that no record "
       + "holds, the engine stops and names the files it searched; it "
       + "substitutes no neighbor and falls back to no other model. MgSO\\(_4\\) "
       + "shows both answers. Under Pitzer the engine finds the record and returns a coefficient. Under eNRTL "

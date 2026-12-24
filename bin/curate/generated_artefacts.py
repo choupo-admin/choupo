@@ -403,6 +403,11 @@ ENTRIES = [
        [PY, "bin/curate/c1050_excess_rows.py", "--check"], "build",
        note="C1050: activity coefficients of ethanol + water with the excess functions taken from them, the pure liquids and two adiabatic mixers "
             "read by the chapter excess-properties; needs the built engine"),
+    _e("twoElectrolyteRulersTable", ["gui/src/ui/methods/twoElectrolyteRulersTable.json"],
+       [PY, "bin/curate/c1049_ruler_rows.py"],
+       [PY, "bin/curate/c1049_ruler_rows.py", "--check"], "build",
+       note="C1049: NaCl, KCl, NaOH and LiCl on Pitzer and on extended UNIQUAC beside measured rows, the pairs of the three sets, and the lines "
+            "with which runs announce or stop, read by the chapter two-electrolyte-rulers; needs the built engine"),
     _e("isopiesticTable", ["gui/src/ui/methods/isopiesticTable.json"],
        [PY, "bin/curate/c1046_isopiestic_rows.py"],
        [PY, "bin/curate/c1046_isopiestic_rows.py", "--check"], "build",

@@ -230,10 +230,10 @@ export function Status({ busy, err, what }: { busy: boolean; err: string | null;
 
 const USE_LABEL: Record<ChoiceUse, string> = {
   waters: "a water near 25 °C", mixedSolvent: "a mixed solvent", amine: "amine gas treating", volatile: "volatile weak electrolytes",
-  dedicated: "a mixture with its own formulation", record: "a salt in water outside the uses above",
+  dedicated: "a mixture with its own formulation", oneSet: "ions of one closed set, with temperature or heats", record: "a salt in water outside the uses above",
 };
 const MODEL_LABEL: Record<ChoiceModel, string> = {
-  davies: "Davies", pitzerHMW: "Pitzer (pitzerHMW)", eNRTL: "eNRTL", edwardsPitzer: "Edwards-Pitzer", dedicated: "the formulation of the mixture", byRecord: "Pitzer or eNRTL, by the record of the salt",
+  davies: "Davies", pitzerHMW: "Pitzer (pitzerHMW)", eNRTL: "eNRTL", edwardsPitzer: "Edwards-Pitzer", dedicated: "the formulation of the mixture", extendedUNIQUAC: "extended UNIQUAC", byRecord: "Pitzer or eNRTL, by the record of the salt",
 };
 
 const SALT_SHORT: Record<string, string> = { NaCl: "NaCl", KCl: "KCl", CaCl2: "CaCl₂", Na2SO4: "Na₂SO₄" };
@@ -337,7 +337,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
 
   // ---- selection --------------------------------------------------------------------------
   const [ans, setAns] = useState<ChoiceAnswers>({
-    amine: false, acidGases: false, dedicatedMixture: false, otherSolvent: false, temperatureOrHeat: false, question: "water", ionicStrength: "above0.1",
+    amine: false, acidGases: false, dedicatedMixture: false, otherSolvent: false, temperatureOrHeat: false, insideOneSet: false, question: "water", ionicStrength: "above0.1",
   });
   const verdict = chooseModel(ans);
   const dav01 = deviationNearI(davies, table, s, 0.1), dav05 = deviationNearI(davies, table, s, 0.5);
@@ -638,10 +638,11 @@ export function ElectrolyteModelsTool(): JSX.Element {
       <Stack gap={8}>
         {([
           ["amine", "Amine solution that absorbs CO₂"],
-          ["acidGases", "NH₃, CO₂ or H₂S dissolved in water, without an amine"],
-          ["dedicatedMixture", "Concentrated LiBr-water or NaOH-water"],
           ["otherSolvent", "Solvent besides water present (an alcohol, a glycol)"],
+          ["acidGases", "NH₃, CO₂ or H₂S dissolved in water, without an amine"],
+          ["dedicatedMixture", "Concentrated LiBr-water or NaOH-water, with nothing else dissolved"],
           ["temperatureOrHeat", "Temperature away from 25 °C, or heats asked for"],
+          ["insideOneSet", "Every ion among H⁺, Na⁺, K⁺, Cl⁻, SO₄²⁻, NO₃⁻ and OH⁻ (one set of extended UNIQUAC)"],
         ] as const).map(([key, label]) => (
           <Box key={key}>
             <Text size="sm" fw={500} mb={4}>{label}</Text>
