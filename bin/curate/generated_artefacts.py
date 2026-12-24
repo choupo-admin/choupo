@@ -403,6 +403,11 @@ ENTRIES = [
        [PY, "bin/curate/c1050_excess_rows.py", "--check"], "build",
        note="C1050: activity coefficients of ethanol + water with the excess functions taken from them, the pure liquids and two adiabatic mixers "
             "read by the chapter excess-properties; needs the built engine"),
+    _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
+       [PY, "bin/curate/c1050_ledger_rows.py"],
+       [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",
+       note="C1050: activities, heats and small flowsheets of NaCl + water on extendedUNIQUAC/Thomsen1996, with the records they are read beside, "
+            "read by the chapter electrolyte-property-ledger; needs the built engine"),
     _e("isopiesticTable", ["gui/src/ui/methods/isopiesticTable.json"],
        [PY, "bin/curate/c1046_isopiestic_rows.py"],
        [PY, "bin/curate/c1046_isopiestic_rows.py", "--check"], "build",

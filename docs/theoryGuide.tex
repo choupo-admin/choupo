@@ -12937,6 +12937,50 @@ with 102.6\,kW to 75\,$^\circ$C; $L=-5116$\,J per kg of water at the inlet,
 the heater closes at 100.00\,\%, and the same duty on Pitzer-HMW (no $L$)
 leaves the brine 2.7\,K hotter.
 
+\subsection{From one excess function to the properties of an equipment}\label{sec:electrolyte-property-ledger}
+The EduTool \emph{From one function to an equipment: the property ledger of a brine} takes one state, 1~mol of NaCl per kg of water at 298.15~K, on the set
+\code{extendedUNIQUAC/Thomsen1996}~\cite{Thomsen1996EUQ,Thomsen2005EUQ}, and writes each property that a unit operation reads beside its origin.  This section states the relations as evaluated, per kg of
+water, and the numbers of the page.
+
+\paragraph{What the function gives.}  On the molality scale, with the ideal dilute solution ($\gamma_j=1$, $\phi=1$) as the ideal, the excess Gibbs energy of a salt of
+$\nu$ ions at molality $m$ is
+\begin{equation}
+  G^E=\Rgas T\,\nu m\left[\ln\gamma_\pm+1-\phi\right],\qquad \ln a_w=-\phi\,\nu m M_w ,
+  \label{eq:ledger-ge}
+\end{equation}
+the term \code{excessG} of the caloric door (\file{src/thermo/AqueousCaloric.cpp}:395).  Its slopes are
+\begin{equation}
+  L=\left[\frac{\partial(G^E/T)}{\partial(1/T)}\right]_{P,m}=mL_\phi,\qquad
+  S^E=\frac{L-G^E}{T},\qquad
+  C_P^E=\left(\frac{\partial L}{\partial T}\right)_{P,m},\qquad
+  V^E=\left(\frac{\partial G^E}{\partial P}\right)_{T,m}=0 .
+  \label{eq:ledger-slopes}
+\end{equation}
+$L$ is \code{ExtendedUNIQUAC::relativeEnthalpy} (\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:409), an analytic derivative.  No operation prints $C_P^E$: the chapter takes it as the difference of two rows of $L$, and a heater
+carries it through $L(T_2)-L(T_1)$.  $V^E$ is zero because the function holds no pressure.  The part of $\ln\gamma_\pm$ that belongs to the charges is $-A\sqrt{I}/(1+b\sqrt{I})$ (eq.~\ref{eq:euq-ion}); the page draws it from the constants of the set and
+draws the rest, the UNIQUAC terms with $\ln x_w$, by difference.
+
+\paragraph{What it does not give.}  The properties of the liquid add the pure water, the standard state of each ion and ideal dilution,
+\begin{align}
+  H&=n_wh_w+\sum_j n_jh_j^\circ+L, \label{eq:ledger-h}\\
+  S&=n_ws_w+\sum_j n_js_j^\circ+\Rgas\sum_j n_j\left(1-\ln m_j\right)+S^E,\qquad
+  V=n_wv_w+\sum_j n_jv_j^\circ+V^E,
+  \label{eq:ledger-sv}
+\end{align}
+with $h_j^\circ(T)=h_j^\circ(298.15)+c_{P,j}^\circ(T-298.15)$ from the record of the ion, one heat capacity at every temperature.  The engine builds $H$ and $G$ and takes $S=(H-G)/T$
+(\file{src/thermo/AqueousCaloric.cpp}:379); the sum in eq.~(\ref{eq:ledger-sv}) is the same number written by origin.
+
+\paragraph{The brine of the chapter.}  $\gamma_\pm=0.6290$, $\phi=0.9232$, $a_w=0.9673$, $G^E=-1917.8$~J, $L=-196.9$~J, $S^E=+5.77$~J/K and a mean $C_P^E$ of $+42.1$~J/K between 25 and 50~\textdegree C, all per kg of water.  The tables
+of~\cite{Thomsen2009Compendium} give $\gamma_\pm=0.657$ and $\phi=0.9355$, and Parker~\cite{Parker1965} gives $L_\phi=-96$~J/mol.  A flowsheet on the set gives a difference of entropy between this brine and pure water of 137.9~J/K,
+which is $115.5+16.6+5.8$ from ions, dilution and $S^E$.
+
+\paragraph{Four equipments.}  A heater from 25 to 50~\textdegree C asks for 103.29~kJ, of which $+104.49$ is water, $-2.25$ the heat capacity of the ions and $+1.05$ the change of $L$.  A flash at 1~atm to 3~mol/kg boils at 376.40~K, 3.28~K above
+pure water, where $a_wP^{\mathrm{sat}}=0.8907\times113.77$~kPa.  The osmotic pressure $\Pi=-(\Rgas T/v_w)\ln a_w$ is 45.6~bar at 1~mol/kg, against 49.4~bar with $\phi=1$.  At the measured solubility, 6.144~mol/kg, the set gives
+$(m\gamma_\pm)^2=37.6$ beside $K_\mathrm{sp}=10^{1.57}=37.2$ of the record of the solid.  A mixer held at 298.15~K that blends 5 and 0.1~mol/kg takes in 3836~J per kg of water of one feed, which is the change of $L$ alone.
+
+\paragraph{Validity.}  The set holds from 273.15 to 383.15~K.  Its $\gamma_\pm$ is 4~\% low at 1~mol/kg and 25~\textdegree C, and its $L$ there is 101~J per kg of water below the measured one.  On this set a spiral-wound module, an admitted solid and
+a mixer without a given temperature stop with a message, so the osmotic pressure and the saturation above are arithmetic on the activities of the set.  The rows are recorded by \file{bin/curate/c1050\_ledger\_rows.py}.
+
 % ---------------------------------------------------------------------
 \section{Molecular solutes in a Pitzer expansion: the Edwards
 truncation}\label{ch:edwards}

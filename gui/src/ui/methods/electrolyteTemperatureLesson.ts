@@ -156,6 +156,8 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "anchored on the 25 °C constant is line 1608. The Theory Guide section sec:ksp-two-layer "
       + "carries the Gibbs-Helmholtz argument, and the tutorial ksp_temperature runs the calcite, "
       + "gypsum and halite indices from 10 to 80 °C.",
+    leadsTo: { tool: "electrolyte-property-ledger", toolLabel: "Properties for a unit", stepTitle: "Four equipments come to the ledger",
+      body: "That section puts the constant of the solid beside the coefficient of the salt, and does the same for a heater, an evaporator and a membrane." },
   },
 ];
 

@@ -7519,6 +7519,49 @@
           }
         }
       ]
+    },
+    "electrolyte-property-ledger": {
+      "references": [
+        {
+          "text": "Thomsen, K.; Rasmussen, P.; Gani, R. (1996). Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems. Chem. Eng. Sci. 51(14), 3675–3683.",
+          "doi": "10.1016/0009-2509(95)00418-1",
+          "note": "The extended UNIQUAC function and the parameter set of the chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(95)00418-1 answers: issue 14, July 1996; authors, title and pages as in the source line of the set's record",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Thomsen, K. (2005). Modeling electrolyte solutions with the extended universal quasichemical (UNIQUAC) model. Pure Appl. Chem. 77(3), 531–542.",
+          "doi": "10.1351/pac200577030531",
+          "note": "The change of the zero of an ion to infinite dilution and the change from mole fraction to molality.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1351/pac200577030531: author, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Thomsen, K. (2009). Electrolyte Solutions: Thermodynamics, Crystallization, Separation methods. Technical University of Denmark.",
+          "doi": "10.11581/dtu:00000073",
+          "note": "Table 5.3: water activity, osmotic coefficient and mean activity coefficient of NaCl at 25 °C, the tabulated points of the chapter.",
+          "verified": {
+            "method": "web",
+            "evidence": "doi.org record of 10.11581/dtu:00000073: author, title, year and publisher matched; the rows are those of the dataset thomsen2009_table5_3.dat of euniquac01_nacl_thomsen1996",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Relative enthalpy of NaCl at 25 °C from heats of dilution, the measured points of Example 4.",
+          "verified": {
+            "method": "web",
+            "evidence": "the rows are those of the dataset parker1965_phiL_nacl.dat of euniquac01_nacl_thomsen1996, which quotes the table and the page",
+            "date": "2026-12-24"
+          }
+        }
+      ]
     }
   }
 }

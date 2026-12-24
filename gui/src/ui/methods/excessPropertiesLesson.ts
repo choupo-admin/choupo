@@ -228,6 +228,8 @@ export const EXC_STEPS: readonly LessonStep[] = [
       { sym: "s^\\mathrm{E}", means: "Excess entropy.", unit: "J/(mol K)" },
       { sym: "i", means: "Index over the components." },
     ],
+    leadsTo: { tool: "electrolyte-property-ledger", toolLabel: "Properties for a unit", stepTitle: "Four equipments come to the ledger",
+      body: "That chapter fills the same ledger for a brine on an electrolyte model and hands it to a heater, an evaporator, a membrane and a crystallizer." },
   },
 ];
 

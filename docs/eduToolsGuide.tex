@@ -2484,13 +2484,13 @@ eutonic point, other second salts (Farelo et al.\ 2005), and a cooling crystalli
 $K_\mathrm{sp}(T)$ is anchored on the measured binary instead of the catalogue's.  Nine worked examples and eight problems with answers.
 \declaredanchor{ch:pitzer-hmw}
 
-\subsection*{Electrolyte activity models: the node of five chapters \quad(node \code{electrolyte-model-choice})}\label{sec:edu-electrolyte-model-choice}
+\subsection*{Electrolyte activity models: the node of six chapters \quad(node \code{electrolyte-model-choice})}\label{sec:edu-electrolyte-model-choice}
 The node answers one question in five chapters read in order: which activity model a solution needs, where each model holds, and how wrong
-it is outside its data.  Chapter~1, \emph{The isopiestic method} (\code{tool=isopiestic-method}), asks where a measured activity coefficient comes from.  Chapter~2, \emph{Equations and the 25~\textdegree C tables} (\code{tool=electrolyte-models}), asks what each model
+it is outside its data.  A sixth asks what an equipment takes from the model once it is chosen.  Chapter~1, \emph{The isopiestic method} (\code{tool=isopiestic-method}), asks where a measured activity coefficient comes from.  Chapter~2, \emph{Equations and the 25~\textdegree C tables} (\code{tool=electrolyte-models}), asks what each model
 adds to the limiting law.  Chapter~3, \emph{Pitzer and eNRTL on one solution} (\code{tool=electrolyte-side-by-side}), states what each model of the engine is for, sets two of them
 beside measurement and shows where they part.  Chapter~4, \emph{Parameter sets and solubility} (\code{tool=electrolyte-parameter-sets}), asks why the activity coefficients, the ion
 pairs and the solubility constant are one set.  Chapter~5, \emph{Temperature} (\code{tool=electrolyte-temperature}), asks where a model's
-temperature dependence comes from, and shows that a model is precise where its data are.  A number shown in
+temperature dependence comes from, and shows that a model is precise where its data are.  Chapter~6, \emph{Properties for a unit} (\code{tool=electrolyte-property-ledger}), follows one brine on one model to a heater, an evaporator, a membrane and a crystallizer.  A number shown in
 more than one chapter (the Pitzer coefficient, the differences between families, the solubility of the shipped gypsum set, the pair counts of
 the catalogue, the mean deviations of Pitzer and eNRTL) comes from one source and is held equal by a test.  Helgeson's B-dot model
 for high temperature is named in chapter~5 and not built.
@@ -2552,6 +2552,16 @@ each on a state that appears nowhere else on the page, the worked solution apart
 the recorded native runs.  The limits are stated: three molalities per temperature anchor one 1-1 salt only, no measured solubility curve is in the
 tree, the figures of the activity coefficient stop at 100~\textdegree C (Helgeson's extended Debye--H\"uckel equation is the usual choice above), and the gypsum result is an equilibrium ceiling.
 \declaredanchor{sec:pitzer-temperature-forms}
+
+\subsection*{From one function to an equipment: the property ledger of a brine \quad(\code{tool=electrolyte-property-ledger})}\label{sec:edu-electrolyte-property-ledger}
+The sixth chapter of the node \emph{Electrolyte activity models}, a handbook chapter in eight sections, takes one brine, 1~mol of NaCl per kg of water at 25~\textdegree C on the extended UNIQUAC set of 1996, and writes one
+row of a ledger per section: the activities on the three rulers of an electrolyte, the excess Gibbs energy with its charge part and its part of size and neighbors, the relative enthalpy and the excess heat capacity, the excess entropy, and
+the volume on which the model is silent.  A second ledger holds what the model does not: the properties of water, of each ion alone in water and of the solid.  The two meet in four equipments.  The duty of a heater from 25 to 50~\textdegree C is
+cut into water, ions and relative enthalpy; the boiling point of an evaporator, the osmotic pressure at a membrane and the saturation of a crystallizer each take one row of the model and one of the records.  The one control is the molality and chooses a
+stored row.  Seven figures, eight examples, four problems with solutions and a quiz of seven.  The engine's rows come from \file{bin/curate/c1050\_ledger\_rows.py}, which runs \code{ionActivity} and small flowsheets on the set and reads the golden rows
+of \code{euniquac03\_nacl\_kcl\_heater}.  Limits stated on the page: one salt and one set, a relative enthalpy about 100~J per kg of water below the measured one at 1~mol/kg, one heat capacity per ion at every temperature, and the units that stop on this
+set today, with the sentence of the engine.  Theory: Theory Guide, \emph{From one excess function to the properties of an equipment} (\theorydest{sec:electrolyte-property-ledger}).
+\declaredanchor{sec:electrolyte-property-ledger}
 
 \subsection*{Pitzer and eNRTL on one solution \quad(\code{tool=electrolyte-side-by-side})}\label{sec:edu-electrolyte-side-by-side}
 The third chapter of the node \emph{Electrolyte activity models}, a handbook chapter in five sections with a live engine, states what each electrolyte model is for and sets Pitzer and eNRTL beside each other at 25~\textdegree C, on
