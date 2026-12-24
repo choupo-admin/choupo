@@ -418,6 +418,11 @@ ENTRIES = [
        [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",
        note="C1061: the single-effect water and lithium bromide chiller libr04, its states, heats and entropies, and its families over the "
             "generator temperature and the solution exchanger with the runs that stop, read by the chapter absorption-chiller; needs the built engine"),
+    _e("operatingWindowTable", ["gui/src/ui/methods/operatingWindowTable.json"],
+       [PY, "bin/curate/c417_window_rows.py"],
+       [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
+       note="C417: equilibria, rates, adiabatic beds, a self-heated gauze and the quench of NO for six routes, copies of shipped cases, "
+            "read by the chapter operating-window; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

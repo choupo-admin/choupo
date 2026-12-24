@@ -226,7 +226,6 @@ KNOWN_UNCITED = {
     "ch:dyn-tank",
     "ch:extractor",
     "ch:gentle",
-    "ch:gibbs-reactor",
     "ch:heat",
     "ch:hx-entu",
     "ch:ideal-mixing",

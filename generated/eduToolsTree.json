@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 183,
+      "chapterCount": 184,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -417,6 +417,12 @@
           "label": "Stability",
           "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
           "href": "/app/?workspace=methods&tool=vanheerden"
+        },
+        {
+          "tool": "operating-window",
+          "label": "Operating windows",
+          "why": "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each.",
+          "href": "/app/?workspace=methods&tool=operating-window"
         },
         {
           "tool": "thiele",
@@ -2083,6 +2089,10 @@
         {
           "tool": "route-screening",
           "why": "Screening routes to a product, cheapest filter first."
+        },
+        {
+          "tool": "operating-window",
+          "why": "What equilibrium, rate, rivals and heat leave open for the temperature and pressure of a route."
         }
       ]
     },
@@ -2468,7 +2478,7 @@
       "sequence": true,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "reactor-balances",
@@ -2511,6 +2521,12 @@
           "label": "Stability",
           "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
           "href": "/app/?workspace=methods&tool=vanheerden"
+        },
+        {
+          "tool": "operating-window",
+          "label": "Operating windows",
+          "why": "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each.",
+          "href": "/app/?workspace=methods&tool=operating-window"
         },
         {
           "tool": "thiele",
@@ -2568,7 +2584,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "levenspiel",
@@ -2599,6 +2615,12 @@
           "label": "Stability",
           "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
           "href": "/app/?workspace=methods&tool=vanheerden"
+        },
+        {
+          "tool": "operating-window",
+          "label": "Operating windows",
+          "why": "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each.",
+          "href": "/app/?workspace=methods&tool=operating-window"
         }
       ],
       "toWrite": [],
@@ -4263,6 +4285,10 @@
         {
           "tool": "tree-of-chemistry",
           "why": "Commodity chemicals as one graph of routes from eleven roots."
+        },
+        {
+          "tool": "operating-window",
+          "why": "Once the route is chosen: at which temperature and pressure it can run."
         }
       ]
     },
@@ -5436,6 +5462,15 @@
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
       "referencedFrom": []
+    },
+    {
+      "id": "operating-window",
+      "home": "ideal-reactors",
+      "family": "reactors",
+      "referencedFrom": [
+        "chemical-equilibrium",
+        "process-synthesis"
+      ]
     },
     {
       "id": "thermo-experiments",

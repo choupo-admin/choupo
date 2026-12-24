@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 382,
-  "linkCount": 1721,
-  "chapterCount": 181,
+  "conceptCount": 383,
+  "linkCount": 1731,
+  "chapterCount": 182,
   "concepts": [
     {
       "id": "exact-differential",
@@ -852,6 +852,37 @@
       "key": "how-much-solution-for-a-kilogram-of-vapor",
       "title": "How much solution for a kilogram of vapor?",
       "linkedFrom": []
+    },
+    {
+      "id": "operating-window",
+      "name": "Operating window",
+      "terms": [
+        "operating window",
+        "operating windows"
+      ],
+      "not": [],
+      "tool": "operating-window",
+      "toolLabel": "Operating windows",
+      "key": "four-questions-for-any-reaction",
+      "title": "Four questions for any reaction",
+      "linkedFrom": [
+        {
+          "tool": "recycle-and-purge",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "tree-of-chemistry",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "equipartition",
@@ -3644,6 +3675,10 @@
       "title": "The chemical potential on a pressure scale and on a composition scale",
       "linkedFrom": [
         {
+          "tool": "operating-window",
+          "marks": 1
+        },
+        {
           "tool": "property-trust",
           "marks": 1
         },
@@ -5462,6 +5497,10 @@
       "title": "The Gibbs energy along the extent",
       "linkedFrom": [
         {
+          "tool": "operating-window",
+          "marks": 1
+        },
+        {
           "tool": "reactor-ladder",
           "marks": 1
         },
@@ -5492,6 +5531,10 @@
       "key": "the-equilibrium-constant-from-the-chemical-potentials",
       "title": "The equilibrium constant from the chemical potentials",
       "linkedFrom": [
+        {
+          "tool": "operating-window",
+          "marks": 1
+        },
         {
           "tool": "calorimetry",
           "marks": 1
@@ -5563,6 +5606,10 @@
       "key": "the-quotient-and-the-direction-of-change",
       "title": "The quotient and the direction of change",
       "linkedFrom": [
+        {
+          "tool": "operating-window",
+          "marks": 1
+        },
         {
           "tool": "reactor-ladder",
           "marks": 1
@@ -9475,6 +9522,10 @@
       "title": "Stoichiometry, extent of reaction and conversion",
       "linkedFrom": [
         {
+          "tool": "operating-window",
+          "marks": 1
+        },
+        {
           "tool": "recycle-and-purge",
           "marks": 1
         },
@@ -9550,6 +9601,10 @@
       "key": "excess-yield-and-selectivity",
       "title": "Excess, yield and selectivity",
       "linkedFrom": [
+        {
+          "tool": "operating-window",
+          "marks": 1
+        },
         {
           "tool": "declared-pathways",
           "marks": 1
@@ -12839,6 +12894,37 @@
       ]
     },
     {
+      "tool": "operating-window",
+      "label": "Operating windows",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "equilibrium-constant",
+          "in": "Four questions for any reaction"
+        },
+        {
+          "concept": "conversion",
+          "in": "Four questions for any reaction"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
+          "in": "How far: the main reactions on one sheet"
+        },
+        {
+          "concept": "fugacity",
+          "in": "Pressure and feed pay for what temperature costs"
+        },
+        {
+          "concept": "reaction-quotient",
+          "in": "How fast: the hill"
+        },
+        {
+          "concept": "selectivity",
+          "in": "What else the feed can become"
+        }
+      ]
+    },
+    {
       "tool": "thermo-experiments",
       "label": "thermo-experiments",
       "homes": 0,
@@ -14615,6 +14701,10 @@
         },
         {
           "concept": "limiting-reactant",
+          "in": "Conversion per pass and overall conversion"
+        },
+        {
+          "concept": "operating-window",
           "in": "Conversion per pass and overall conversion"
         },
         {
@@ -18242,6 +18332,10 @@
           "in": "Effect of temperature and pressure on the equilibrium"
         },
         {
+          "concept": "operating-window",
+          "in": "Effect of temperature and pressure on the equilibrium"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Effect of temperature and pressure on the equilibrium"
         },
@@ -18311,6 +18405,10 @@
         {
           "concept": "selectivity",
           "in": "Declared lists and the Gibbs bound"
+        },
+        {
+          "concept": "operating-window",
+          "in": "Ammonia oxidation"
         },
         {
           "concept": "chemical-potential",
@@ -20058,6 +20156,10 @@
       "label": "tree-of-chemistry",
       "homes": 0,
       "marks": [
+        {
+          "concept": "operating-window",
+          "in": "Roots and routes"
+        },
         {
           "concept": "stoichiometric-coefficient",
           "in": "Atom balance of a route"

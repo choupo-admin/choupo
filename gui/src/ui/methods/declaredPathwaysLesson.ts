@@ -233,7 +233,7 @@ export const PATHWAYS_LIMITS: readonly LessonLimit[] = [
       + "4 ln y_NH₃ = 4 ln y_NO + 6 ln y_H₂O − 5 ln y_O₂ + ln(P/P°) − ln K.  The equilibrium reactor "
       + "solves for the logarithms of the amounts "
       + "(EquilibriumReactor.cpp), where 10⁻¹⁴, or 10⁻³⁰⁰, is an ordinary number; a formulation in the "
-      + "extents themselves loses such an amount to a subtraction.",
+      + "extents themselves loses such an amount to a subtraction.  The chapter on {@operating-window|operating windows} sets this pair beside those of methanol and ethylene oxide.",
   },
   {
     id: "carbon-formation",

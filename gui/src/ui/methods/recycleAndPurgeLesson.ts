@@ -96,7 +96,7 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
       + "the same consumption by the reactant of the fresh feed only: it is what the plant does.  The reactor "
       + "is fed more than the plant, so the overall conversion is the larger of the two, and the gap is the "
       + "reactant that the loop brings back.  In the figure the same reacted length is set against the two feeds.  A separation that returned every mole of unconverted reactant "
-      + "would bring the overall conversion to one at any conversion per pass.",
+      + "would bring the overall conversion to one at any conversion per pass.  The chapter on {@operating-window|operating windows} shows why some routes keep the conversion per pass low.",
     formula: String.raw`X_\mathrm{pass} = \frac{\xi}{n_{A,\mathrm{fresh}} + n_{A,R}}, \qquad X_\mathrm{overall} = \frac{\xi}{n_{A,\mathrm{fresh}}}`,
     where: [
       { sym: "\\xi", means: "Extent of reaction, counted on a reactant consumed mole for mole.", unit: "kmol/h" },
