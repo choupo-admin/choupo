@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 314 records already exist
+## 1. Why an index, when 315 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 314 design records, **229 state a rejected alternative and 85 do not** —
+- Of 315 design records, **230 state a rejected alternative and 85 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -414,6 +414,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1012-optimisation-kkt-global-networks.md`](../design/c1012-optimisation-kkt-global-networks.md) | DESIGN | yes | **2026-12-20, C1012 DESIGNED and REVIEWED, not built** -- the KKT conditions shown on the engine's own certificate, a pooling problem with named carrier streams whose two optima the engine certifies today, McCormick relaxation and branch-and-bound as labelled page arithmetic under six conditions, heat-exchanger networks by the sequential route on three cases and a water-use network; engine requests ordered E9, E12, E3, E2a, E2b, E1, E10, E6, E8, E5, E4 (decisions R1-R11 in section 10) |
 | [`c1049-two-rulers.md`](../design/c1049-two-rulers.md) | DESIGN | yes | **2026-12-24, C1049 DESIGNED and BUILT the same day** (`two-electrolyte-rulers`) -- the EduTool chapter on choosing an electrolyte model (Pitzer the fine ruler, extended UNIQUAC the coarse one, eNRTL for other solvents and amines, dedicated formulations): eight sections, seven figures possible from the branch build/extended-uniquac, three waiting for the engine, and five facts of the order that the branch qualifies |
 | [`c1050-properties-from-one-function.md`](../design/c1050-properties-from-one-function.md) | DESIGN | yes | **2026-12-24, C1050 DESIGNED, ACCEPTED and BUILT the same day** (`excess-properties`, `electrolyte-property-ledger`) -- how every property a unit operation needs comes out of one excess Gibbs function: a general chapter on ethanol-water (engine of main), then a chapter on one brine with extended UNIQUAC; rejected: one chapter on extended UNIQUAC alone, and an interactive page that follows one number |
+| [`c1059-minlp-chapter.md`](../design/c1059-minlp-chapter.md) | DESIGN | yes | **2026-12-24, C1059 DESIGNED and ACCEPTED with the corrections of its section 13; under construction** -- a chapter `minlp` of its own: an integer program solved by hand by branch and bound, yes-or-no decisions with a big-M limit, outer approximation on a convex problem, then the engine's recorded integer runs and what each ending proves. |
 | [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
 
@@ -468,7 +469,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**85 of 314 records state no rejected alternative.**  For a FORUM or a STUDY
+**85 of 315 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
