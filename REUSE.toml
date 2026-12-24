@@ -73,6 +73,7 @@ path = [
   "gui/src/ui/methods/crystallizationTable.json",
   "gui/src/ui/methods/calorimetryTable.json",
   "gui/src/ui/methods/absorptionChillerTable.json",
+  "gui/src/ui/methods/electrolyteSolubilityTable.json",
   "gui/src/ui/methods/excessPropertiesTable.json",
   "gui/src/ui/methods/twoElectrolyteRulersTable.json",
   "gui/src/ui/methods/electrolytePropertyLedgerTable.json",
