@@ -1,0 +1,27 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- the SOLVENT basis (water, ideal gamma-phi).  The
+  electrolyte model is selected in each propsDict OPERATION (speciate,
+  `activityModel extendedUNIQUAC/Leal2025;`), which overrides this ideal basis
+  with the set's activity coefficients and the set's own solids.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

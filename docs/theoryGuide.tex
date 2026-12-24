@@ -12754,11 +12754,12 @@ Table~1 (not read: the model gives excess properties only).  Window: 0--110\,$^\
 (p.~3680); HCl, HNO$_3$ and OH$^-$ are regarded fully dissociated below 6, 2
 and 6\,mol/kg (p.~3675), announced beyond.
 
-\paragraph{Three closed sets, never mixed.}  The records live in
+\paragraph{Closed sets, never mixed.}  The records live in
 \code{data/standards/parameters/ExtendedUNIQUAC/<set>/} (\code{set.dat},
 \code{species.dat}, \code{interactions.dat}) and the model key names the set:
 \code{extendedUNIQUAC/Thomsen1996}, \code{extendedUNIQUAC/Thomsen1999},
-\code{extendedUNIQUAC/Garcia2006}.  A set is CLOSED: it is the species, the
+\code{extendedUNIQUAC/Garcia2006}, \code{extendedUNIQUAC/Leal2025}.  A set is
+CLOSED: it is the species, the
 $r$, $q$ and the pair energies $u^0_{kl}$, $u^t_{kl}$ of ONE paper, read
 together, and a species or a pair the set does not print is refused by name,
 never borrowed from another set.  The reason is that the papers re-fit one
@@ -12796,6 +12797,11 @@ the set says so in its \code{set.dat}.
   served on that window and announced as extrapolated above it.  The pressure
   parameters of its Table~5 (they correct the solubility products, not the
   activities) are not carried.
+\item[Leal2025~\cite{Leal2025EUQ}] water, CO$_2$(aq) and the ions of Garcia2006
+  plus HSO$_4^-$, every pair (Tables 1--2, pp.~19--20), and the formation
+  properties of all of them and of the solids (\S\ref{sec:set-solids}).  The
+  Mg$^{2+}$--Ca$^{2+}$ interaction is printed 1 and 1, a placeholder (155.2324
+  and 5.1921 in Garcia2006): solutions with both ions are not covered.
 \end{description}
 
 \paragraph{What is refused, and why.}  A species with no engine species record
@@ -12804,8 +12810,57 @@ carbamate NH$_2$COO$^-$ keep their $r$, $q$ and every interaction in
 \code{Thomsen1999} as printed and are refused by name when an operation asks
 for them.  CO$_2$(aq) (charge 0) is served, as an unsymmetric solute without
 its own Debye--H\"uckel term, as the papers treat it~\cite[p.~1788]{Thomsen1999EUQ}.
-Every species outside a set is refused for that set.  Nor is the vapour phase, the solids, the standard-state
-heat capacities or any pressure dependence part of a set.
+Every species outside a set is refused for that set.  Neither the vapour phase nor
+any pressure dependence is served by a set.  A complex of two set ions
+that the set does not carry (CaOH$^+$, CaSO$_4$(aq)) is not formed: the
+association is in the pair energies, and the log names it.
+
+\paragraph{The solids of a parameter set.}\label{sec:set-solids}
+A solubility constant is valid only with the activity coefficients it was
+derived with.  So a set of parameters brings its own, and there is one rule for
+every activity model.  The component record keeps a solid's identity and the
+stoichiometry of its dissolution; the set's \file{solids.dat} keeps the
+constant.  A model that reads the catalogue tree (Davies, Pitzer--HMW with no
+set) uses the catalogue's constants.  An open set replaces those it carries.  A
+CLOSED set prices its own solids and no other: a solid it does not carry gets no
+saturation index, is named in the log, and is refused by name when the case asks
+for it.  A closed set with no \file{solids.dat} prices none; Thomsen1996,
+Thomsen1999 and Garcia2006 are in that state.
+
+Leal2025~\cite{Leal2025EUQ} prints formation properties (Table~3,
+pp.~21--22), from which the constant is formed.  With
+$\Delta M=\sum_i\nu_i M_i-M_{\mathrm{solid}}$ over the ions and the water of the
+reaction, for $M=G,H,a,b,c$, and $C_p=a+bT+c/(T-\Theta)$,
+$\Theta=200$\,K, $T_r=298.15$\,K:
+\begin{multline*}
+\ln K(T)=-\frac{\Delta G}{RT_r}+\frac1R\Bigl[\bigl(\Delta H-\Delta a\,T_r
+-\tfrac{\Delta b}{2}T_r^2\bigr)\Bigl(\frac1{T_r}-\frac1T\Bigr)
++\Delta a\ln\frac{T}{T_r}+\frac{\Delta b}{2}(T-T_r)\\
++\Delta c\Bigl(\frac{L}{\Theta}-\frac{L}{T}
+-\frac1\Theta\ln\frac{T}{T_r}\Bigr)\Bigr],\qquad
+L=\ln\frac{T-\Theta}{T_r-\Theta}.
+\end{multline*}
+This is the exact integral of $\partial\ln K/\partial T=\Delta H(T)/RT^2$, so the
+constant and its heat come from the same numbers.  At 25\,$^\circ$C, $\log_{10}K$
+is 1.578 for halite, $-4.387$ for gypsum, $-4.150$ for anhydrite, $-9.910$ for
+barite and $-6.575$ for celestite.  The loader recomputes each and refuses a
+record that does not return it, one whose $a,b,c$ do not return the printed
+$C_p$ at 25\,$^\circ$C, and a solid whose ion has no standard state.  The other
+solids of the table are withheld with a reason each: some rows are placeholders or
+misprints, the rest have not been compared with a measurement.
+
+The paper adds a pressure term, $\alpha(P-P_r)+\beta(P-P_r)^2$ in $\ln K$, with
+$P$ in bar and $P_r=1$\,bar.  $\alpha$ and $\beta$ are carried and NOT applied,
+because the speciation has no pressure; the log says so.  Nor is the heat of
+crystallisation built from the set's numbers: a flowsheet package on an extended
+UNIQUAC set refuses an admitted solid.
+
+The witness \code{euniquac05\_halite\_gypsum\_leal2025} dissolves halite and gypsum
+in pure water with nothing fitted.  Halite against Farelo et al.\ (1993,
+293--362\,K): mean deviation 0.27\,\%, worst 0.52\,\% at 362\,K.  Gypsum against
+the compilation of the CRC Handbook (0--100\,$^\circ$C): mean 1.6\,\%, worst
+$-4.4$\,\% at 100\,$^\circ$C.  Anhydrite, barite and celestite are not compared
+with a measurement there.
 
 \paragraph{A salt is not predicted from its ions.}
 The model has $r$ and $q$ PER SPECIES plus two numbers, $u^0$ and $u^t$, PER
@@ -54237,6 +54292,11 @@ electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
   Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
   \emph{Geothermics} \textbf{35} (2006) 239--284.
   doi:10.1016/j.geothermics.2006.03.001.
+
+\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
+  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
+  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
+  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
 
 \bibitem{Thomsen2009Compendium} Thomsen, K., \emph{Electrolyte Solutions:
   Thermodynamics, Crystallization, Separation methods}, DTU Chemical

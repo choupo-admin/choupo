@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Halite and gypsum dissolving in water, 0-100 C, on the extended UNIQUAC set Leal2025, whose own Gibbs energies, enthalpies and heat capacities give the solubility constants; against Farelo et al. 1993 (NaCl) and the CRC Handbook (CaSO4), nothing fitted";
+tier          witness;
+verbosity     2;
