@@ -77,6 +77,7 @@ path = [
   "gui/src/ui/methods/columnConvergenceTable.json",
   "gui/src/ui/methods/qualityControlTable.json",
   "gui/src/ui/methods/diffusionFilmsTable.json",
+  "gui/src/ui/methods/condensingThroughAirTable.json",
   "gui/src/ui/methods/optimalTemperatureTable.json",
   "gui/src/ui/methods/layersOfProtectionTable.json",
   "gui/src/ui/methods/plantTestTable.json",

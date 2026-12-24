@@ -230,7 +230,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       + "volume \\(\\mathrm{d}V\\) of packing is the relation below: the heat lost by the water, the "
       + "enthalpy gained by the air and the heat transferred are equal.  The saturation enthalpy is "
       + "read at the bulk water temperature, so \\(K\\) is an overall coefficient: the resistance of "
-      + "the water side is included in it and no interface temperature is computed.  The water flow "
+      + "the water side is included in it and no {@interface-temperature|interface temperature} is computed.  The water flow "
       + "\\(L\\) is held constant in the balance, although part of the water evaporates (the section "
       + "on the air outlet states what that leaves).  The lumping is an assumption and not a "
       + "derivation: the unit's own header gives the Lewis factor of air and water as about 0.87 to "

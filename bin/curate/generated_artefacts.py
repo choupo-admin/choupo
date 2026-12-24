@@ -455,6 +455,11 @@ ENTRIES = [
        note="C1062: gas and liquid diffusivities, mixing rules and film coefficients of two packings and a stirred cell, on copies of "
             "shipped cases, with the recommended gas values of Marrero and Mason (1972), read by the chapter diffusion-and-films; "
             "needs the built engine"),
+    _e("condensingThroughAirTable", ["gui/src/ui/methods/condensingThroughAirTable.json"],
+       [PY, "bin/curate/c1062_condensing_rows.py"],
+       [PY, "bin/curate/c1062_condensing_rows.py", "--check"], "build",
+       note="C1062: steam that condenses through air: condensation curves, two condensers with pure steam and a wet bulb on copies of "
+            "shipped cases, and the balance at the surface of the condensate, solved by the script; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

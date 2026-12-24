@@ -662,7 +662,8 @@
         "correlation-simplicity",
         "fast-and-slow",
         "orders-of-magnitude",
-        "diffusion-and-films"
+        "diffusion-and-films",
+        "condensing-through-air"
       ],
       "groups": [
         {
@@ -690,6 +691,14 @@
           "entry": "diffusion-and-films",
           "tools": [
             "diffusion-and-films"
+          ]
+        },
+        {
+          "id": "simultaneous-transport",
+          "title": "Simultaneous transport",
+          "entry": "condensing-through-air",
+          "tools": [
+            "condensing-through-air"
           ]
         }
       ]
@@ -2570,8 +2579,8 @@
       ]
     }
   ],
-  "liveTools": 190,
-  "registryTools": 190,
+  "liveTools": 191,
+  "registryTools": 191,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3452,6 +3461,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=diffusion-and-films"
+    },
+    {
+      "id": "condensing-through-air",
+      "label": "Condensing through air",
+      "blurb": "Why a little air spoils a condenser, and when it hardly matters.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Heat and mass through one gas film: pure steam on a tube, where nothing stands before the surface; the condensation curve of steam with air at 0.1 and 1 bar and the air that collects as the steam leaves; the richer layer of air at the surface and its logarithm; the balance of two fluxes that fixes the interface temperature, solved by the page; what 1 % of air costs behind four gas films, from 1.4 % of the flux to 78 % at 0.1 bar, with the uncertainty of the diffusivity; film thicknesses read from measured heat fluxes in a closed vessel and along a plate; the local flux down a bundle; the wet bulb as the same balance turned round, where the film cancels; and the vent, the cold corner and the ejector.  Nine worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=condensing-through-air"
     },
     {
       "id": "product-to-investment",

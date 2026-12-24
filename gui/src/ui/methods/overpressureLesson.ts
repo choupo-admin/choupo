@@ -304,7 +304,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "reaches its boiling point at the relieving pressure, and the vent "
       + "must remove the reaction's heat -- often as a two-phase mixture, "
       + "which the section on two-phase venting treats, and for a gassy or hybrid system also as "
-      + "the non-condensable gas the reaction makes.  An exchanger tube "
+      + "the {@non-condensable-gas|non-condensable gas} the reaction makes.  An exchanger tube "
       + "rupture lets the high-pressure side flow into the low-pressure "
       + "side through the two open ends of one broken tube; the rate is two "
       + "orifice flows, and the standard gives a criterion for when the "

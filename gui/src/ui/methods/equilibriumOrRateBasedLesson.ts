@@ -318,7 +318,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "x^{I}_1", means: "mole fraction of component 1 in the liquid at the interface" },
       { sym: "y^{I}_i", means: "interface vapor mole fraction of component i" },
       { sym: "K_i", means: "equilibrium ratio of component i from the property package, at the interface state" },
-      { sym: "T_I", means: "interface temperature", unit: "K" },
+      { sym: "T_I", means: "{@interface-temperature|interface temperature}", unit: "K" },
       { sym: "P", means: "pressure of the segment", unit: "Pa" },
       { sym: "x^{I}", means: "interface liquid composition" },
       { sym: "y^{I}", means: "interface vapor composition" },

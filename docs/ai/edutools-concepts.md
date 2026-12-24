@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 402 concepts, each with one home section, and 1773 links to them from the prose of 188 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 405 concepts, each with one home section, and 1792 links to them from the prose of 189 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -17,7 +17,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Evaporator section (`evaporator-section`) | boiling section | `steam-cycle-equipment`: The three sections of a boiler (`step=the-three-sections-of-a-boiler`) | 0 chapters |
 | Superheater (`superheater`) | - | `steam-cycle-equipment`: The three sections of a boiler (`step=the-three-sections-of-a-boiler`) | 0 chapters |
 | Surface condenser (`surface-condenser`) | - | `steam-cycle-equipment`: The surface condenser and its three resistances (`step=the-surface-condenser-and-its-three-resistances`) | 0 chapters |
-| Air blanketing (`air-blanketing`) | - | `steam-cycle-equipment`: Air in the steam and the air-cooling zone (`step=air-in-the-steam-and-the-air-cooling-zone`) | 1 chapters |
+| Air blanketing (`air-blanketing`) | - | `steam-cycle-equipment`: Air in the steam and the air-cooling zone (`step=air-in-the-steam-and-the-air-cooling-zone`) | 2 chapters |
 | Hotwell (`hotwell`) | - | `steam-cycle-equipment`: The oxygen the condensate takes with it (`step=the-oxygen-the-condensate-takes-with-it`) | 0 chapters |
 | Deaerator (`deaerator`) | deaeration | `steam-cycle-equipment`: Why oxygen must leave, and Henry's law in the deaerator (`step=why-oxygen-must-leave-and-henry-s-law-in-the-deaerator`) | 1 chapters |
 | Deaerator vent (`deaerator-vent`) | - | `steam-cycle-equipment`: The flash and the vent: what the vent buys (`step=the-flash-and-the-vent-what-the-vent-buys`) | 0 chapters |
@@ -84,7 +84,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 5 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 2 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
-| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 32 chapters |
+| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 33 chapters |
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 15 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 16 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 9 chapters |
@@ -120,21 +120,21 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 23 chapters |
-| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 40 chapters |
-| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 37 chapters |
+| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 41 chapters |
+| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 38 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
 | Vapor quality (`vapour-quality`) | steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 4 chapters |
 | Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 13 chapters |
-| Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 30 chapters |
+| Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 31 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 2 chapters |
 | Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 7 chapters |
 | Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 12 chapters |
 | Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 6 chapters |
-| Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 26 chapters |
+| Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 27 chapters |
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 16 chapters |
 | Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 31 chapters |
-| Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 11 chapters |
+| Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 12 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 9 chapters |
 | Recycle ratio (`recycle-ratio`) | recycle ratios | `recycle-and-purge`: Two boundaries around one loop (`step=two-boundaries-around-one-loop`) | 0 chapters |
@@ -149,7 +149,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Nucleate boiling (`nucleate-boiling`) | pool boiling | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 3 chapters |
 | Critical heat flux (`critical-heat-flux`) | - | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 0 chapters |
 | Thermosiphon circulation (`thermosiphon-circulation`) | thermosiphon, circulation rate | `reboiler-condenser-choice`: The thermosiphon: a loop driven by a density difference (`step=the-thermosiphon-a-loop-driven-by-a-density-difference`) | 3 chapters |
-| Film condensation (`film-condensation`) | condensate film | `reboiler-condenser-choice`: The condenser: where the vapor condenses and how much of it (`step=the-condenser-where-the-vapor-condenses-and-how-much-of-it`) | 4 chapters |
+| Film condensation (`film-condensation`) | condensate film | `reboiler-condenser-choice`: The condenser: where the vapor condenses and how much of it (`step=the-condenser-where-the-vapor-condenses-and-how-much-of-it`) | 5 chapters |
 | Effective interfacial area of a packing (`effective-interfacial-area`) | effective interfacial area, effective area of a packing | `packing-correlations`: What a packed bed asks of a correlation (`step=what-a-packed-bed-asks-of-a-correlation`) | 4 chapters |
 | Loading point and flood point of a packing (`loading-and-flooding`) | loading point, flood point of a packing | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
@@ -177,7 +177,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
 | Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 21 chapters |
 | Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 2 chapters |
-| Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 24 chapters |
+| Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 25 chapters |
 | Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 1 chapters |
 | Fourier's law (`fouriers-law`) | Fourier's law of conduction | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 1 chapters |
 | Fick's law (`ficks-law`) | Fick's law of diffusion | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
@@ -186,8 +186,11 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Boundary layer (`boundary-layer`) | boundary layers | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 6 chapters |
 | Random walk (`random-walk`) | random walks | `diffusion-and-films`: How far in a second (`step=how-far-in-a-second`) | 1 chapters |
 | Stokes-Einstein relation (`stokes-einstein-relation`) | - | `diffusion-and-films`: Why 10⁻⁹ in a liquid (`step=why-10-⁹-in-a-liquid`) | 0 chapters |
-| Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 1 chapters |
+| Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 2 chapters |
 | Penetration model (`penetration-model`) | penetration picture | `diffusion-and-films`: Three pictures, one exponent each (`step=three-pictures-one-exponent-each`) | 0 chapters |
+| Condensation curve (`condensation-curve`) | condensation curves | `condensing-through-air`: The steam leaves, the air stays (`step=the-steam-leaves-the-air-stays`) | 0 chapters |
+| Non-condensable gas (`non-condensable-gas`) | non-condensable gases | `condensing-through-air`: The steam leaves, the air stays (`step=the-steam-leaves-the-air-stays`) | 3 chapters |
+| Interface temperature (`interface-temperature`) | interface temperatures | `condensing-through-air`: Two fluxes that must agree (`step=two-fluxes-that-must-agree`) | 2 chapters |
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
@@ -218,7 +221,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Pseudo-transient march (`pseudo-transient-march`) | pseudo-transient continuation | `column-convergence`: The four attempts (`step=the-four-attempts`) | 0 chapters |
 | Moisture content (`moisture-content`) | moisture contents | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
 | Dry basis (`dry-basis`) | dry-basis | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
-| Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 7 chapters |
+| Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 8 chapters |
 | Mole ratio (`mole-ratio`) | mole ratios, solute mole ratio | `phase-contact`: The system and the solute balance (`step=the-system-and-the-solute-balance`) | 3 chapters |
 | Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 16 chapters |
 | Adsorption isotherm (`adsorption-isotherm`) | adsorption isotherms | `adsorption-operation`: Capacity: the isotherm (`step=capacity-the-isotherm`) | 2 chapters |
@@ -234,7 +237,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 3 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 2 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 2 chapters |
-| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 14 chapters |
+| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 15 chapters |
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
 | Isentropic temperature exponent (`isentropic-temperature-exponent`) | - | `compression`: Isentropic work and head (`step=isentropic-work-and-head`) | 1 chapters |
@@ -256,7 +259,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 15 chapters |
 | Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
-| Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 8 chapters |
+| Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 9 chapters |
 | Péclet number (`peclet-number`) | Peclet number | `dimensionless-groups`: Péclet number: convection against diffusion (`step=peclet-number-convection-against-diffusion`) | 6 chapters |
 | Nusselt number (`nusselt-number`) | Nusselt numbers | `dimensionless-groups`: Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless (`step=nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless`) | 5 chapters |
 | Sherwood number (`sherwood-number`) | - | `dimensionless-groups`: Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless (`step=nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless`) | 3 chapters |
@@ -294,7 +297,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Stage cut (`stage-cut`) | - | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 0 chapters |
 | Rejection (`rejection`) | observed rejection, intrinsic rejection, salt rejection | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 3 chapters |
 | Permeance (`permeance`) | permeances | `membrane-separation`: Flux, permeance and driving force (`step=flux-permeance-and-driving-force`) | 2 chapters |
-| Concentration polarization (`concentration-polarisation`) | - | `membrane-separation`: Concentration polarization: the wall is not the bulk (`step=concentration-polarization-the-wall-is-not-the-bulk`) | 1 chapters |
+| Concentration polarization (`concentration-polarisation`) | - | `membrane-separation`: Concentration polarization: the wall is not the bulk (`step=concentration-polarization-the-wall-is-not-the-bulk`) | 2 chapters |
 | Thiele modulus (`thiele-modulus`) | Thiele moduli | `thiele`: Thiele modulus (`step=thiele-modulus`) | 3 chapters |
 | Weisz modulus (`weisz-modulus`) | Weisz-Prater | `thiele`: Weisz modulus (`step=weisz-modulus`) | 1 chapters |
 | Frequency response (`frequency-response`) | - | `bode`: Frequency response of a linear system (`step=frequency-response-of-a-linear-system`) | 2 chapters |
