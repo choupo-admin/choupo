@@ -292,7 +292,7 @@ S_{aa}\,\theta + S_{ab}\,\psi &= S_{ar}\\
 S_{ab}\,\theta + S_{bb}\,\psi &= S_{br}
 \end{aligned}` },
       { step: "The covariance of the two estimates is proportional to the "
-          + "inverse of the normal matrix; their correlation coefficient is "
+          + "inverse of the normal matrix; their {@correlation-coefficient|correlation coefficient} is "
           + "therefore fixed by the design alone.",
         eq: String.raw`\rho = \frac{-S_{ab}}{\sqrt{S_{aa}\,S_{bb}}}` },
     ],

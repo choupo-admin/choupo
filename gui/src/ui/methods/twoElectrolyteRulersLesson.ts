@@ -108,8 +108,8 @@ export const TER_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Why is a set never mixed with another?",
     body: "If a set lacks an ion, why not borrow its row from another paper?\n\nBecause the numbers of a set were found together.  An error left by one pair was taken up by the others until the whole family fitted.  Take one number out, and its partners compensate for something that has gone.\n\nThe published sets show this.  The set of 1999 "
-      + "added ammonia, ammonium and the ions of carbon dioxide to that of 1996 and kept the older pairs as they were; on sodium chloride the two give the same numbers.  The set of 2006 was made for the minerals of brines.  It changed many of the pairs that it shares with the set of 1999, and still gives almost the same sodium chloride.  Two collections of different numbers "
-      + "can describe one salt equally well.  A mixture of the two collections describes nothing that anyone fitted.\n\nFor this reason a set has a name, a case declares it by that name, and it is used whole.  The rule is the same for Pitzer parameters and the solubility constants that go with them.",
+      + "added ammonia, ammonium and the ions of carbon dioxide to that of 1996 and kept the older pairs as they were; on sodium chloride the two give the same numbers.  The set of 2025 was made for minerals and for carbon dioxide.  It kept the fitted pairs of the older ions and fitted dissolved carbon dioxide again, almost pair by pair.\n\nThe two rows for carbon dioxide are far apart, and each was right among its own partners.  "
+      + "A mixture of the two describes nothing that anyone fitted.\n\nFor this reason a set has a name, a case declares it by that name, and it is used whole.  The rule is the same for Pitzer parameters and the solubility constants that go with them.",
     leadsTo: { tool: "electrolyte-parameter-sets", toolLabel: "Parameter sets and solubility", stepTitle: "Gypsum in water: three states",
       body: "That chapter shows, on gypsum, what happens when one piece of a set is replaced." },
   },

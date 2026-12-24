@@ -386,7 +386,7 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
       + "fit carries a lag of \\(\\omega\\Delta t/2\\) radians.  Here \\(\\Delta t\\) is the drive "
       + "period divided by 1000, so that the bias is \\(\\pi/1000\\) = 3.1416e-3 rad = 0.18 "
       + "degrees at every point of the sweep.  It is printed beside the residual and left "
-      + "uncorrected, being part of the measurement.",
+      + "uncorrected, being part of the measurement.  The chapter Loop instruments shows what a long {@sample-time|sample time} does to a closed loop.",
   },
   {
     id: "no-closed-loop-run",
@@ -397,7 +397,8 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
       + "\\(\\tau\\) and \\(\\theta\\) are identified by the engine from a step response in the "
       + "`reactionCurve` property operation (src/propertyOps/ReactionCurve.H), which also "
       + "publishes three cited tuning rules (src/propertyOps/ReactionCurve.H:137) and their "
-      + "disagreement.",
+      + "disagreement.  The chapter Test and tune records such a {@process-reaction-curve|reaction curve} and closes the loop with "
+      + "each rule.",
   },
   {
     id: "theory-guide-gap",

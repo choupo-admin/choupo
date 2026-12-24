@@ -94,7 +94,9 @@ export const readBy = (a: string, b: string): 1 | 2 | 0 => {
   return NACL_CELLS.has(key) ? 1 : cellsOf(["Na", "Cl", "K"]).includes(key) ? 2 : 0;
 };
 export const SHARED = table.shared;
-export const THREE_SETS = table.threeSets.rows, SPREAD_2006 = table.threeSets.spread2006;
+export const THREE_SETS = table.threeSets.rows, SPREAD_2025 = table.threeSets.spread2025;
+/** The fitted pairs of dissolved CO2 that the set of 2025 fitted again, beside those of 1999. */
+export const REFITTED = table.refitted.rows;
 
 // ---- 4. temperature ------------------------------------------------------------------------------------------
 

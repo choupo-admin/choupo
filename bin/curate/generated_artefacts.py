@@ -408,6 +408,79 @@ ENTRIES = [
        [PY, "bin/curate/c1049_ruler_rows.py", "--check"], "build",
        note="C1049: NaCl, KCl, NaOH and LiCl on Pitzer and on extended UNIQUAC beside measured rows, the pairs of the three sets, and the lines "
             "with which runs announce or stop, read by the chapter two-electrolyte-rulers; needs the built engine"),
+    _e("electrolyteSolubilityTable", ["gui/src/ui/methods/electrolyteSolubilityTable.json"],
+       [PY, "bin/curate/c1060_solubility_rows.py"],
+       [PY, "bin/curate/c1060_solubility_rows.py", "--check"], "build",
+       note="C1060: gypsum and halite in water against temperature and gypsum in NaCl, measured rows beside Pitzer and extended UNIQUAC, "
+            "read by the chapters electrolyte-parameter-sets and electrolyte-temperature; needs the built engine"),
+    _e("columnConvergenceTable", ["gui/src/ui/methods/columnConvergenceTable.json"],
+       [PY, "bin/curate/c546_convergence_rows.py"],
+       [PY, "bin/curate/c546_convergence_rows.py", "--check"], "build",
+       note="C546: the iterates, attempts and verdicts of rigorous columns (column02, 03, 22, 25, 29, 29b, 30 with a word or a rate changed), read by "
+            "the chapter column-convergence; --check compares within bands (counts 2, march steps 5 %); needs the built engine and the hook CHOUPO_COLUMN_FREEZE"),
+    _e("absorptionChillerTable", ["gui/src/ui/methods/absorptionChillerTable.json"],
+       [PY, "bin/curate/c1061_chiller_rows.py"],
+       [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",
+       note="C1061: the single-effect water and lithium bromide chiller libr04, its states, heats and entropies, and its families over the "
+            "generator temperature and the solution exchanger with the runs that stop, read by the chapter absorption-chiller; needs the built engine"),
+    _e("operatingWindowTable", ["gui/src/ui/methods/operatingWindowTable.json"],
+       [PY, "bin/curate/c417_window_rows.py"],
+       [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
+       note="C417: equilibria, rates, adiabatic beds, a self-heated gauze and the quench of NO for six routes, copies of shipped cases, "
+            "read by the chapter operating-window; needs the built engine"),
+    _e("layersOfProtectionTable", ["gui/src/ui/methods/layersOfProtectionTable.json"],
+       [PY, "bin/curate/c1062_layers_rows.py"],
+       [PY, "bin/curate/c1062_layers_rows.py", "--check"], "build",
+       note="C1062: times and temperatures of batch26 and batch27 after a loss of cooling, the feed stopped after every number of portions, the "
+            "quench, the boiling points and one tank overflow, read by the chapter layers-of-protection; needs the built engine"),
+    _e("qualityControlTable", ["gui/src/ui/methods/qualityControlTable.json"],
+       [PY, "bin/curate/c416_quality_rows.py"],
+       [PY, "bin/curate/c416_quality_rows.py", "--check"], "build",
+       note="C416: some 22 000 lots of the shift reactor pfr02_reversible_wgs with four declared random inputs, one run each, read by the "
+            "chapter quality-control; --check runs a sample of the lots and every curve again and says how many; needs the built engine"),
+    _e("optimalTemperatureTable", ["gui/src/ui/methods/optimalTemperatureTable.json"],
+       [PY, "bin/curate/c523_temperature_rows.py"],
+       [PY, "bin/curate/c523_temperature_rows.py", "--check"], "build",
+       note="C523: the best temperature program of A -> B -> C in a tube of n pieces, by three optimizers, with the runs that end in a "
+            "wrong place and the comparisons that show it, read by the chapter optimal-temperature; the check runs a declared subset; "
+            "needs the built engine"),
+    _e("plantTestTable", ["gui/src/ui/methods/plantTestTable.json"],
+       [PY, "bin/curate/c1062_identification_rows.py"],
+       [PY, "bin/curate/c1062_identification_rows.py", "--check"], "build",
+       note="C1062: step tests, tuning rules, closed loops, a pulse test and spoiled tests on copies of ctrl17_step_reaction_curve, "
+            "read by the chapter plant-test; needs the built engine"),
+    _e("loopInstrumentsTable", ["gui/src/ui/methods/loopInstrumentsTable.json"],
+       [PY, "bin/curate/c1062_instrument_rows.py"],
+       [PY, "bin/curate/c1062_instrument_rows.py", "--check"], "build",
+       note="C1062: one temperature loop with small vessels, noise, a filter, sample times and a jacket limit between reactor and "
+            "controller, on copies of ctrl17_step_reaction_curve, read by the chapter loop-instruments; needs the built engine"),
+    _e("reactiveAbsorptionTable", ["gui/src/ui/methods/reactiveAbsorptionTable.json"],
+       [PY, "bin/curate/c1065_reactive_rows.py"],
+       [PY, "bin/curate/c1065_reactive_rows.py", "--check"], "build",
+       note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
+            "bounds on four of them, and one amine tower, read by the chapter reactive-absorption; the check re-runs ten of the 57 runs; "
+            "needs the built engine"),
+    _e("diffusionFilmsTable", ["gui/src/ui/methods/diffusionFilmsTable.json"],
+       [PY, "bin/curate/c1062_diffusion_rows.py"],
+       [PY, "bin/curate/c1062_diffusion_rows.py", "--check"], "build",
+       note="C1062: gas and liquid diffusivities, mixing rules and film coefficients of two packings and a stirred cell, on copies of "
+            "shipped cases, with the recommended gas values of Marrero and Mason (1972), read by the chapter diffusion-and-films; "
+            "needs the built engine"),
+    _e("velocityProfileTable", ["gui/src/ui/methods/velocityProfileTable.json"],
+       [PY, "bin/curate/c1062_profile_rows.py"],
+       [PY, "bin/curate/c1062_profile_rows.py", "--check"], "build",
+       note="C1062: four liquids in one tube (copies of pipe01, pipe04 and pipe05), the wall quantities of each run and the velocity profiles "
+            "integrated from them and closed on the engine's mean and plug velocities, read by the chapter velocity-profile; needs the built engine"),
+    _e("condensingThroughAirTable", ["gui/src/ui/methods/condensingThroughAirTable.json"],
+       [PY, "bin/curate/c1062_condensing_rows.py"],
+       [PY, "bin/curate/c1062_condensing_rows.py", "--check"], "build",
+       note="C1062: steam that condenses through air: condensation curves, two condensers with pure steam and a wet bulb on copies of "
+            "shipped cases, and the balance at the surface of the condensate, solved by the script; needs the built engine"),
+    _e("filmCoefficientTable", ["gui/src/ui/methods/filmCoefficientTable.json"],
+       [PY, "bin/curate/c1062_film_rows.py"],
+       [PY, "bin/curate/c1062_film_rows.py", "--check"], "build",
+       note="C1062: two exchangers at several flows and wall materials, a condenser and a boiler at several temperatures, two correlations on one "
+            "exchanger, and a pipe and a wire in a room by the recorder's hand arithmetic, read by the chapter film-coefficient; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

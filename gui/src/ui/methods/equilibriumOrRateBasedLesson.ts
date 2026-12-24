@@ -254,7 +254,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "test system, usually at total reflux, so using it for another system is an assumption. "
       + "Distributors, redistributors, the bottom sump and the disengagement space add height "
       + "that N_t times the HETP does not contain. Where the equilibrium line is curved, or the "
-      + "liquid reacts (reactive absorption), a theoretical stage loses a clean meaning, and the "
+      + "liquid reacts ({@reactive-absorption|reactive absorption}), a theoretical stage loses a clean meaning, and the "
       + "rate-based model of the next section (RateBasedSegment.cpp), with its transfer units, is the route.",
     formula: String.raw`\begin{aligned} \mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda - 1} \\ H_{OG} &= H_G + \lambda\,H_L \\ \mathrm{HETP} &= \frac{Z_b}{N_t}, \qquad N_t = \frac{\ln\left[\dfrac{x_T/(1 - x_T)}{x_B/(1 - x_B)}\right]}{\ln\bar{\alpha}} \end{aligned}`,
     where: [
@@ -318,7 +318,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "x^{I}_1", means: "mole fraction of component 1 in the liquid at the interface" },
       { sym: "y^{I}_i", means: "interface vapor mole fraction of component i" },
       { sym: "K_i", means: "equilibrium ratio of component i from the property package, at the interface state" },
-      { sym: "T_I", means: "interface temperature", unit: "K" },
+      { sym: "T_I", means: "{@interface-temperature|interface temperature}", unit: "K" },
       { sym: "P", means: "pressure of the segment", unit: "Pa" },
       { sym: "x^{I}", means: "interface liquid composition" },
       { sym: "y^{I}", means: "interface vapor composition" },

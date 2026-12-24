@@ -101,3 +101,4 @@ steam-cycle-equipment	mass-transfer-coefficient	other-sense	the heat-transfer fi
 steam-cycle-equipment	residual	other-sense	the residual oxygen left in the deaerated water, not the residual of an equation
 thermodynamic-system	supersaturation	other-sense	the supersaturation of steam in a real expansion (a vapour below its saturation temperature), not that of a solution before crystals form
 claus-gibbs	supersaturation	other-sense	a gas tested for supersaturation with a pure liquid (condensation), not a solution above the solubility of its crystals
+film-coefficient	mass-transfer-coefficient	other-sense	the film coefficient of heat transfer (h), the subject of the chapter, not a mass-transfer coefficient

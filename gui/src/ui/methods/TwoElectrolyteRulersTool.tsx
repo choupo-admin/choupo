@@ -46,7 +46,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import {
   AAD25, APART, BEYOND, CAUSTIC, CELLS, ESTESO, ETHANOL, EXITS, FITTED, FOUR, HEATER, HOT_NACL, KCL_80, KCL_T, LABEL, LIBR, LITHIUM, MIXING_SHARE, NACL_HEAT, NAOH, OLSSON, ONE_MOLAL, OSMOTIC, SETS, SHARED,
-  SPREAD_2006, STOPS, THREE_SETS, cellsOf, countOf, SELF_PAIRS, f, kJ, naohAt, naohMolality, olssonAt, onProduct, perKg, signed,
+  SPREAD_2025, REFITTED, STOPS, THREE_SETS, cellsOf, countOf, SELF_PAIRS, f, kJ, naohAt, naohMolality, olssonAt, onProduct, perKg, signed,
 } from "./twoElectrolyteRulersFacts.js";
 import { CausticFigure, DeviationFigure, PathFigure, ReachFigure, SaltHeatFigure, TemperatureFigure, TriangleFigure } from "./twoElectrolyteRulersFigures.js";
 import { TER_LIMITS, TER_OPENING, TER_STEPS, TER_TITLE } from "./twoElectrolyteRulersLesson.js";
@@ -120,11 +120,13 @@ function ThreeSetsCard(): JSX.Element {
   const [a, b] = SHARED as [(typeof SHARED)[number], (typeof SHARED)[number]];
   return (
     <Card id="three-sets" title="Example 3. Three sets on one salt"
-      marks={<>{recorded("ionActivity on NaCl at 298.15 K with each of the three sets; counts from the records")}{table25}{refMark("the sets: Thomsen, Rasmussen and Gani (1996); Thomsen and Rasmussen (1999); García, Thomsen and Stenby (2006)")}</>}>
+      marks={<>{recorded("ionActivity on NaCl at 298.15 K with each of the three sets; counts from the records")}{table25}{refMark("the sets: Thomsen, Rasmussen and Gani (1996); Thomsen and Rasmussen (1999); Leal and co-workers (2025)")}</>}>
       <Grid id="three-sets" head={["set", "ions and molecules besides water", "pairs", "γ± of NaCl at 1 mol/kg", "mean deviation of γ±, %"]}
         rows={SETS.map((s, i) => [s.name, s.ions.map((x) => LABEL[x]!).join(", "), String(s.pairs), f(THREE_SETS[i]!.gamma_pm_1m, 4), f(THREE_SETS[i]!.gamma_AAD_pct, 2)])} />
-      <Text size="sm">The sets of 1996 and 1999 share {a.shared} pairs and {a.differ === 0 ? "every shared number is the same" : `${a.differ} differ`}.  Those of 1999 and 2006 share {b.shared}, and {b.differ} of them differ.  The coefficient of sodium chloride still moves by no more than {f(SPREAD_2006, 1)} % between them, ten times less than either stands from the measured table.
-        Different numbers, one salt: each collection is balanced in itself.</Text>
+      <Text size="sm">The sets of 1996 and 1999 share {a.fitted} fitted pairs, and {a.moved === 0 ? "every one is the same" : `${a.moved} differ`}.  Those of 1999 and 2025 share {b.fitted}.  Of these {b.moved} differ by more than the rounding of the print, and {REFITTED.length} of the {b.moved} belong to dissolved CO₂.  Sodium chloride does not notice: its coefficient moves by less than {SPREAD_2025 < 0.01 ? "0.01" : f(SPREAD_2025, 2)} %.</Text>
+      <Grid id="refitted" head={["CO₂ with", "u₀ and uₜ, set of 1999", "u₀ and uₜ, set of 2025"]}
+        rows={REFITTED.map((r) => [r.with === "CO2aq" ? "itself" : LABEL[r.with]!, `${f(r.a[0]!, 1)}; ${f(r.a[1]!, 2)}`, `${f(r.b[0]!, 1)}; ${f(r.b[1]!, 2)}`])} />
+      <Text size="sm">The energy of a pair is u₀ + uₜ (T − 298.15 K), in kelvin.  The number for carbon dioxide with water fell to a fifth, and the one with Na⁺ to a tenth.  Take one of the new numbers into the old set, and its partners still hold the old values.</Text>
     </Card>
   );
 }
@@ -223,7 +225,7 @@ function Problems(): JSX.Element {
   const list: { id: string; q: string; a: React.ReactNode }[] = [
     { id: "p1", q: `A membrane concentrate at 25 °C is close to 1 mol/kg of sodium chloride, with calcium and sulfate beside it.  The water activity of the chloride alone is ${f(o.aw.pitzer, 5)} with Pitzer and ${f(o.aw.set, 5)} with extended UNIQUAC.  The feed pump has a margin of ${margin} bar.  Do the two models change the choice of the pump?  Which one belongs in this study?`,
       a: <>The osmotic pressure is Π = −(RT/V) ln a, with V the molar volume of water.  Pitzer gives {f(o.pitzer, 1)} bar and the set {f(o.set, 1)}; the measured osmotic coefficient gives {f(o.measured, 1)}.  The two models differ by less than 1 bar, inside the margin of {margin}, so the pump does not decide.  The solids do.
-        The study must say when gypsum forms, and a package on a set takes no solid, while Pitzer comes with solubility constants of the same source.  Pitzer belongs here.</> },
+        The study must say when gypsum forms, and a package on a set takes no solid, while Pitzer comes with solubility constants of the same source.  The one set that carries gypsum, Leal2025, answers in a single operation, and in sodium chloride it puts the solubility about half above the measurements.  Pitzer belongs here.</> },
     { id: "p2", q: `The brine of Example 7 is heated by ${f(dT, 0)} °C with ${f(HEATER.Q, 1)} kW.  The energy balance of the plant must close within 2 %.  May the heat of mixing be left out?`,
       a: <>The change of the heat of mixing takes {f(HEATER.mixing, 2)} of {f(HEATER.Q, 1)} kW, or {f(100 * MIXING_SHARE, 1)} %.  That is more than the 2 % allowed, so it must be in the enthalpy.  With several salts the choice falls on a set that holds Na⁺, K⁺ and Cl⁻: extended UNIQUAC.  Pitzer on many ions prints the heat it leaves out, and that line is the place to check
         whether the omission matters in another brine.</> },

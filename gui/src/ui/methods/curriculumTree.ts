@@ -176,6 +176,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "steam-cycle-equipment", label: "Boiler, condenser, deaerator", why: "Three machines of the steam cycle as flowsheets: the sections of a heat-recovery boiler, the resistances of a surface condenser and the air in it, and the steam that strips oxygen from the feedwater." },
             { tool: "heat-pump-cycle", label: "Heat pump", why: "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes." },
             { tool: "cold-from-heat", label: "Cold from heat", why: "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model." },
+            { tool: "absorption-chiller", label: "Absorption chiller", why: "One water and lithium bromide machine closed state by state: its four heats, its solution exchanger, and the two temperatures between which the generator can run." },
           ],
         },
         {
@@ -245,6 +246,7 @@ export const CURRICULUM_TREE: TreeNode =
           seeAlso: [
             { tool: "approach-to-equilibrium", why: "The Gibbs reactor, the temperature approach and its sign." },
             { tool: "route-screening", why: "Screening routes to a product, cheapest filter first." },
+            { tool: "operating-window", why: "What equilibrium, rate, rivals and heat leave open for the temperature and pressure of a route." },
           ],
         },
         {
@@ -311,25 +313,59 @@ export const CURRICULUM_TREE: TreeNode =
         {
           id: "momentum-transport", title: "Momentum",
           intro: "Shear stress and the velocity profile of a fluid in a tube, and the friction factor that follows from them.  The balance of a whole line is in Fluid movement.",
+          entry: "velocity-profile",
           children: [
+            { tool: "velocity-profile", label: "Velocity profiles", why: "The linear shear stress of any fluid in a tube and the profile each fluid's flow curve makes of it: parabola, flattened profile, plug." },
+          ],
+          seeAlso: [
+            { tool: "flow-in-a-line", why: "Mechanical-energy balance of a line, friction factor, fittings, gravity flow." },
+            { tool: "correlation-simplicity", why: "The laminar law, the smooth and the rough wall, and the transition band of the friction factor." },
+            { tool: "pump-system", why: "The pump that has to give the pressure drop, on the curve of its line." },
+            { tool: "gas-line", why: "A gas whose density changes along the pipe." },
           ],
         },
         {
           id: "heat-transfer", title: "Heat transfer",
-          intro: "Conduction through a wall, convection at a film and radiation, and the resistances in series that give an overall coefficient.  The exchanger built on them is in Heating and cooling.",
+          intro: "What the fluid next to a wall does to the heat that crosses it, in forced flow, with a change of phase and in still air with radiation.  The exchanger built on it is in Heating and cooling.",
+          entry: "film-coefficient",
           children: [
+            { tool: "film-coefficient", label: "Film coefficients", why: "What a film coefficient is, why a gas film is poor and a boiling film good, what raising one costs in pressure drop, and which film is worth changing." },
+          ],
+          seeAlso: [
+            { tool: "heat-between-two-streams", why: "The resistances in series, the temperatures along an exchanger and its size." },
+            { tool: "entu", why: "How much of the heat an exchanger of a given size can take." },
+            { tool: "reboiler-condenser-choice", why: "Boiling and condensing in the equipment of a column." },
+            { tool: "pool-fire", why: "Radiation from a flame to a target at a distance." },
+            { tool: "merkel", why: "Heat that leaves through a film together with evaporating water." },
           ],
         },
         {
           id: "mass-transfer", title: "Mass transfer",
-          intro: "Diffusion, the film coefficient of each phase and the overall coefficient between two phases.  The coefficients are developed where the packed column uses them, in Absorption and extraction.",
+          intro: "How far diffusion carries a molecule, and how thin a flow makes the layer that diffusion has to cross.",
+          seeAlso: [
+            { tool: "one-flux-many-units", why: "The two films of a gas and a liquid, and the overall coefficient between them." },
+            { tool: "transfer-unit", why: "The height of a packed column from its coefficients." },
+            { tool: "packing-correlations", why: "The laws for the coefficients of packings, held to measurements." },
+            { tool: "thiele", why: "Diffusion with reaction in the pores of a catalyst." },
+            { tool: "membrane-separation", why: "The layer in front of a membrane and what it costs." },
+          ],
           children: [
+            { tool: "diffusion-and-films", label: "Diffusion and films", why: "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is." },
           ],
         },
         {
           id: "simultaneous-transport", title: "Simultaneous transport",
-          intro: "Heat and mass crossing one film at once: the wet-bulb temperature, the Lewis relation and the enthalpy driving force of a cooling tower.",
+          intro: "Heat and mass crossing one film at once: steam that has to reach a cold tube through the air it brought along, and the wet bulb as the same balance turned round.",
+          seeAlso: [
+            { tool: "psychro", why: "The wet-bulb temperature on the chart of moist air." },
+            { tool: "merkel", why: "A cooling tower, where one driving force stands for heat and mass." },
+            { tool: "drying", why: "A wet solid that dries at the wet-bulb temperature." },
+            { tool: "freeze-drying", why: "Vapor that leaves ice through a thin gas." },
+            { tool: "steam-cycle-equipment", why: "The condenser of a turbine and its air-cooling zone." },
+            { tool: "laval-nozzle", why: "The ejector that pumps the air out." },
+          ],
           children: [
+            { tool: "condensing-through-air", label: "Condensing through air", why: "Why a little air spoils a condenser, how thick the gas film must be for it, and why the wet bulb is the same balance." },
           ],
         },
       ],
@@ -355,8 +391,10 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "levenspiel", label: "Sizing", why: "Reactor volume as an area: the plug-flow integral against the stirred-tank rectangle." },
             { tool: "reactor-ladder", label: "Models", why: "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires." },
             { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
+            { tool: "optimal-temperature", label: "Temperature program", why: "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested." },
             { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
             { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
+            { tool: "operating-window", label: "Operating windows", why: "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each." },
           ],
           seeAlso: [
             { tool: "reaction-enthalpy", why: "Standard reaction enthalpy at any temperature: Kirchhoff and the engine." },
@@ -447,6 +485,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
                 { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs." },
                 { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
+                { tool: "column-convergence", label: "Convergence", why: "What the solver of a stage model does: residuals, sweeps and Newton, a temperature front that stalls it, and the start or specification to declare." },
                 { tool: "stages-to-hardware", label: "Hardware", why: "The decisions between a stage model and a real column: stages, diameter, efficiency, trays or packing, and the solvent of an absorber." },
                 { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
                 { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
@@ -470,6 +509,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
                 { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
                 { tool: "packing-correlations", label: "Packings", why: "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height." },
+                { tool: "reactive-absorption", label: "Reactive absorption", why: "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model." },
                 { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
               ],
               seeAlso: [
@@ -586,6 +626,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "tree-of-chemistry", why: "Commodity chemicals as one graph of routes from eleven roots." },
+            { tool: "operating-window", why: "Once the route is chosen: at which temperature and pressure it can run." },
           ],
         },
         {
@@ -673,12 +714,17 @@ export const CURRICULUM_TREE: TreeNode =
           id: "identification", title: "Identification",
           intro: "A process model read from a test on the plant: the reaction curve of a step, a gain, a time constant and a dead time, and a sequence of pulses when a step is too costly.",
           children: [
+            { tool: "plant-test", label: "Test and tune", why: "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each." },
           ],
         },
         {
           id: "instrumentation", title: "Instrumentation",
           intro: "What a loop sees and what it moves: the sensor with its range, accuracy and lag, the transmitter and the final control element.",
           children: [
+            { tool: "loop-instruments", label: "Loop instruments", why: "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does." },
+          ],
+          seeAlso: [
+            { tool: "control-valve", why: "The other end of the loop: a valve's characteristic, authority, gain and fail position." },
           ],
         },
         {
@@ -704,10 +750,11 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "alarms-diagnosis", title: "Alarms and diagnosis",
-          intro: "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, and the reconciliation of redundant measurements with the balances.",
+          intro: "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, the quality of a product lot by lot, and the reconciliation of redundant measurements with the balances.",
           children: [
             { tool: "operator-panels", label: "Panels and alarms", why: "Panel elements, display forms and alarm limits on an engine-run batch rig." },
             { tool: "fault-diagnosis", label: "Faults", why: "Limits, residuals, redundancy, reconciliation and control charts for plant faults." },
+            { tool: "quality-control", label: "Capability and charts", why: "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see." },
             { tool: "data-reconciliation", label: "Reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
           ],
         },
@@ -735,7 +782,13 @@ export const CURRICULUM_TREE: TreeNode =
         {
           id: "scenarios-layers", title: "Scenarios and layers of protection",
           intro: "From a deviation to its consequence: the scenarios of a plant section and the independent layers, from the control loop and the alarm to the relief device and the bund, that stand between them.",
+          entry: "layers-of-protection",
           children: [
+            { tool: "layers-of-protection", label: "Layers of protection", why: "Deviations, the time each layer has, and the arithmetic of independent layers." },
+          ],
+          seeAlso: [
+            { tool: "operator-panels", why: "Panel elements, display forms and alarm limits on an engine-run batch rig." },
+            { tool: "fault-diagnosis", why: "Limits, residuals, redundancy, reconciliation and control charts for plant faults." },
           ],
         },
         {
@@ -799,6 +852,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "sle-pair", why: "NRTL pair fitted to the solubility of a solid." },
             { tool: "database-to-parameters", why: "Regress an NRTL pair on measured bubble points, and grade it." },
             { tool: "salt-mixing", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },
+            { tool: "quality-control", why: "What a sample of a few lots says, and random inputs sent through a model against slopes." },
             { tool: "data-reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
           ],
         },
@@ -822,6 +876,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "tear-streams", label: "Tears", why: "Where to cut a recycle" },
           ],
           seeAlso: [
+            { tool: "column-convergence", why: "Newton and sweeps inside one unit: a distillation column that converges, and one that stalls." },
             { tool: "limiting-reactant", why: "Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant." },
           ],
         },
@@ -831,9 +886,13 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "active-set-qp", label: "Quadratic program", why: "The working set of a constrained quadratic program, and its multipliers." },
             { tool: "quasi-newton", label: "Quasi-Newton", why: "How an optimizer learns curvature from its steps" },
-            { tool: "optimizers", label: "Optimization", why: "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables." },
+            { tool: "optimizers", label: "Optimizers", why: "Nelder-Mead, SQP, MADS and Bayesian optimization, and shadow prices." },
+            { tool: "minlp", label: "Integer decisions (MINLP)", why: "Whole-number and yes-or-no decisions: why rounding fails, bounds, the search tree, binary variables, and what a run proves." },
             { tool: "global-optimisation", label: "Local optima", why: "A blend with several local optima, two certified answers to one problem, and the bound that closes the gap." },
             { tool: "interior-point", label: "Interior point", why: "Interior-point optimizer" },
+          ],
+          seeAlso: [
+            { tool: "optimal-temperature", why: "One reactor problem under three optimizers, and a rule that shows a wrong answer without knowing the right one." },
           ],
         },
       ],

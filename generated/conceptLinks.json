@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 375,
-  "linkCount": 1689,
-  "chapterCount": 179,
+  "conceptCount": 423,
+  "linkCount": 1843,
+  "chapterCount": 193,
   "concepts": [
     {
       "id": "exact-differential",
@@ -206,6 +206,10 @@
       "title": "Air in the steam and the air-cooling zone",
       "linkedFrom": [
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "freeze-drying",
           "marks": 1
         }
@@ -330,6 +334,74 @@
       ]
     },
     {
+      "id": "global-optimum",
+      "name": "Global optimum",
+      "terms": [
+        "global optimum",
+        "global minimum",
+        "globally optimal"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "why-a-blend-has-several-local-optima",
+      "title": "Why a blend has several local optima",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "local-optimum",
+      "name": "Local optimum",
+      "terms": [
+        "local optimum",
+        "local minimum",
+        "local optima"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "why-a-blend-has-several-local-optima",
+      "title": "Why a blend has several local optima",
+      "linkedFrom": [
+        {
+          "tool": "water-network",
+          "marks": 1
+        },
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
+        {
+          "tool": "optimal-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
+          "tool": "minlp",
+          "marks": 2
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "multi-start",
       "name": "Multi-start",
       "terms": [
@@ -374,7 +446,12 @@
       "toolLabel": "Local optima and a bound",
       "key": "the-envelope-of-one-product",
       "title": "The envelope of one product",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "optimality-gap",
@@ -389,7 +466,12 @@
       "toolLabel": "Local optima and a bound",
       "key": "the-relaxation-of-the-whole-instance-bounds-the-profit-from-above",
       "title": "The relaxation of the whole instance bounds the profit from above",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "branch-and-bound",
@@ -405,7 +487,7 @@
       "title": "Branch and bound on the pool quality",
       "linkedFrom": [
         {
-          "tool": "optimizers",
+          "tool": "minlp",
           "marks": 1
         }
       ]
@@ -457,6 +539,10 @@
       "linkedFrom": [
         {
           "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
+          "tool": "absorption-chiller",
           "marks": 1
         },
         {
@@ -575,6 +661,10 @@
       "linkedFrom": [
         {
           "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
+          "tool": "absorption-chiller",
           "marks": 1
         },
         {
@@ -709,6 +799,10 @@
       "title": "Absorption: dissolve, pump, boil out",
       "linkedFrom": [
         {
+          "tool": "absorption-chiller",
+          "marks": 1
+        },
+        {
           "tool": "two-electrolyte-rulers",
           "marks": 1
         },
@@ -732,7 +826,12 @@
       "toolLabel": "Cold from heat",
       "key": "what-the-heat-costs-the-heat-ratio",
       "title": "What the heat costs: the heat ratio",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "absorption-chiller",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "steam-jet-refrigeration",
@@ -748,6 +847,50 @@
       "key": "the-steam-jet-an-ejector-for-a-compressor",
       "title": "The steam jet: an ejector for a compressor",
       "linkedFrom": []
+    },
+    {
+      "id": "circulation-ratio",
+      "name": "Circulation ratio",
+      "terms": [
+        "circulation ratio"
+      ],
+      "not": [],
+      "tool": "absorption-chiller",
+      "toolLabel": "Absorption chiller",
+      "key": "how-much-solution-for-a-kilogram-of-vapor",
+      "title": "How much solution for a kilogram of vapor?",
+      "linkedFrom": []
+    },
+    {
+      "id": "operating-window",
+      "name": "Operating window",
+      "terms": [
+        "operating window",
+        "operating windows"
+      ],
+      "not": [],
+      "tool": "operating-window",
+      "toolLabel": "Operating windows",
+      "key": "four-questions-for-any-reaction",
+      "title": "Four questions for any reaction",
+      "linkedFrom": [
+        {
+          "tool": "recycle-and-purge",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        },
+        {
+          "tool": "tree-of-chemistry",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "equipartition",
@@ -818,6 +961,10 @@
           "marks": 1
         },
         {
+          "tool": "absorption-chiller",
+          "marks": 1
+        },
+        {
           "tool": "thermo-experiments",
           "marks": 1
         },
@@ -874,6 +1021,10 @@
         {
           "tool": "heat-pump-cycle",
           "marks": 2
+        },
+        {
+          "tool": "absorption-chiller",
+          "marks": 1
         },
         {
           "tool": "thermo-experiments",
@@ -1380,6 +1531,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        },
+        {
           "tool": "steam-distillation",
           "marks": 1
         },
@@ -1749,6 +1904,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
           "tool": "two-electrolyte-rulers",
           "marks": 1
         },
@@ -1758,6 +1917,10 @@
         },
         {
           "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
           "marks": 1
         },
         {
@@ -2206,6 +2369,10 @@
         },
         {
           "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -2997,6 +3164,10 @@
           "marks": 1
         },
         {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
           "tool": "sle-pair",
           "marks": 1
         },
@@ -3055,6 +3226,10 @@
       "key": "one-ruler-for-three-transports",
       "title": "One ruler for three transports",
       "linkedFrom": [
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -3195,6 +3370,10 @@
         },
         {
           "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -3520,6 +3699,10 @@
       "title": "The chemical potential on a pressure scale and on a composition scale",
       "linkedFrom": [
         {
+          "tool": "operating-window",
+          "marks": 1
+        },
+        {
           "tool": "property-trust",
           "marks": 1
         },
@@ -3627,6 +3810,10 @@
           "marks": 1
         },
         {
+          "tool": "absorption-chiller",
+          "marks": 1
+        },
+        {
           "tool": "thermometer-trust",
           "marks": 1
         },
@@ -3680,6 +3867,10 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -3864,6 +4055,10 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -4187,6 +4382,10 @@
           "marks": 1
         },
         {
+          "tool": "absorption-chiller",
+          "marks": 1
+        },
+        {
           "tool": "calorimetry",
           "marks": 1
         },
@@ -4212,6 +4411,10 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -4343,6 +4546,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -4500,6 +4707,14 @@
           "marks": 1
         },
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-moisture",
           "marks": 1
         },
@@ -4635,6 +4850,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "one-flux-many-units",
           "marks": 1
         },
@@ -4742,6 +4961,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "transfer-unit",
           "marks": 1
         },
@@ -4784,6 +5007,10 @@
         {
           "tool": "process-safety",
           "marks": 1
+        },
+        {
+          "tool": "layers-of-protection",
+          "marks": 1
         }
       ]
     },
@@ -4817,11 +5044,19 @@
           "marks": 1
         },
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "mccabe",
           "marks": 1
         },
         {
           "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -4912,6 +5147,14 @@
         },
         {
           "tool": "equilibrium-moisture",
+          "marks": 1
+        },
+        {
+          "tool": "plant-test",
+          "marks": 1
+        },
+        {
+          "tool": "loop-instruments",
           "marks": 1
         },
         {
@@ -5121,7 +5364,12 @@
       "toolLabel": "Reboiler and condenser",
       "key": "the-kettle-a-pool-around-a-bundle",
       "title": "The kettle: a pool around a bundle",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "film-coefficient",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "thermosiphon-circulation",
@@ -5168,6 +5416,10 @@
           "marks": 1
         },
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -5196,6 +5448,10 @@
       "linkedFrom": [
         {
           "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -5237,6 +5493,45 @@
       "toolLabel": "Packings",
       "key": "pressure-drop-holdup-and-the-flood-point",
       "title": "Pressure drop, holdup and the flood point",
+      "linkedFrom": []
+    },
+    {
+      "id": "reactive-absorption",
+      "name": "Reactive absorption",
+      "terms": [
+        "reactive absorption"
+      ],
+      "not": [],
+      "tool": "reactive-absorption",
+      "toolLabel": "Reactive absorption",
+      "key": "one-tower-two-liquids",
+      "title": "One tower, two liquids",
+      "linkedFrom": [
+        {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reaction-depth",
+      "name": "Reaction depth",
+      "terms": [
+        "reaction depth"
+      ],
+      "not": [],
+      "tool": "reactive-absorption",
+      "toolLabel": "Reactive absorption",
+      "key": "inside-8-micrometers",
+      "title": "Inside 8 micrometers",
       "linkedFrom": []
     },
     {
@@ -5330,6 +5625,10 @@
       "title": "The Gibbs energy along the extent",
       "linkedFrom": [
         {
+          "tool": "operating-window",
+          "marks": 1
+        },
+        {
           "tool": "reactor-ladder",
           "marks": 1
         },
@@ -5361,6 +5660,10 @@
       "title": "The equilibrium constant from the chemical potentials",
       "linkedFrom": [
         {
+          "tool": "operating-window",
+          "marks": 1
+        },
+        {
           "tool": "calorimetry",
           "marks": 1
         },
@@ -5377,6 +5680,10 @@
           "marks": 1
         },
         {
+          "tool": "quality-control",
+          "marks": 1
+        },
+        {
           "tool": "fast-and-slow",
           "marks": 1
         },
@@ -5386,6 +5693,10 @@
         },
         {
           "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "optimal-temperature",
           "marks": 1
         },
         {
@@ -5431,6 +5742,10 @@
       "key": "the-quotient-and-the-direction-of-change",
       "title": "The quotient and the direction of change",
       "linkedFrom": [
+        {
+          "tool": "operating-window",
+          "marks": 1
+        },
         {
           "tool": "reactor-ladder",
           "marks": 1
@@ -5680,6 +5995,10 @@
         {
           "tool": "electrolyte-side-by-side",
           "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
         }
       ]
     },
@@ -5885,6 +6204,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -5917,6 +6240,10 @@
           "marks": 1
         },
         {
+          "tool": "minlp",
+          "marks": 1
+        },
+        {
           "tool": "ip-strategy",
           "marks": 1
         }
@@ -5941,6 +6268,7 @@
         "work recovery",
         "exergy recovery",
         "recovery boiler",
+        "recovery unit",
         "recovery factor",
         "recovery toy",
         "recovery ratio of the membrane",
@@ -5965,6 +6293,10 @@
         },
         {
           "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -6144,7 +6476,7 @@
           "marks": 1
         },
         {
-          "tool": "optimizers",
+          "tool": "minlp",
           "marks": 1
         }
       ]
@@ -6198,6 +6530,22 @@
         },
         {
           "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -6299,6 +6647,10 @@
       "title": "Three flux laws with one form",
       "linkedFrom": [
         {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         }
@@ -6318,6 +6670,10 @@
       "title": "Three flux laws with one form",
       "linkedFrom": [
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         }
@@ -6336,6 +6692,10 @@
       "key": "three-flux-laws-with-one-form",
       "title": "Three flux laws with one form",
       "linkedFrom": [
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -6384,6 +6744,10 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -6482,6 +6846,10 @@
       "title": "From the gradient at a wall to a transfer coefficient",
       "linkedFrom": [
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -6502,6 +6870,384 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "random-walk",
+      "name": "Random walk",
+      "terms": [
+        "random walk",
+        "random walks"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "how-far-in-a-second",
+      "title": "How far in a second",
+      "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "stokes-einstein-relation",
+      "name": "Stokes-Einstein relation",
+      "terms": [
+        "Stokes-Einstein relation"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "why-10-⁹-in-a-liquid",
+      "title": "Why 10⁻⁹ in a liquid",
+      "linkedFrom": []
+    },
+    {
+      "id": "film-thickness",
+      "name": "Film thickness",
+      "terms": [
+        "film thickness",
+        "film thicknesses"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "how-thin-is-the-layer-a-flow-leaves",
+      "title": "How thin is the layer a flow leaves?",
+      "linkedFrom": [
+        {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "penetration-model",
+      "name": "Penetration model",
+      "terms": [
+        "penetration model",
+        "penetration picture"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "three-pictures-one-exponent-each",
+      "title": "Three pictures, one exponent each",
+      "linkedFrom": []
+    },
+    {
+      "id": "shear-stress",
+      "name": "Shear stress",
+      "terms": [
+        "shear stress",
+        "shear stresses"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-stress-is-a-straight-line-whatever-the-fluid",
+      "title": "The stress is a straight line, whatever the fluid",
+      "linkedFrom": [
+        {
+          "tool": "local-balance",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "shear-rate",
+      "name": "Shear rate",
+      "terms": [
+        "shear rate",
+        "shear rates"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-flow-curve-each-fluid-s-own-law",
+      "title": "The flow curve: each fluid's own law",
+      "linkedFrom": []
+    },
+    {
+      "id": "flow-curve",
+      "name": "Flow curve",
+      "terms": [
+        "flow curve",
+        "flow curves"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-flow-curve-each-fluid-s-own-law",
+      "title": "The flow curve: each fluid's own law",
+      "linkedFrom": []
+    },
+    {
+      "id": "apparent-viscosity",
+      "name": "Apparent viscosity",
+      "terms": [
+        "apparent viscosity",
+        "apparent viscosities"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-flow-curve-each-fluid-s-own-law",
+      "title": "The flow curve: each fluid's own law",
+      "linkedFrom": []
+    },
+    {
+      "id": "velocity-profile",
+      "name": "Velocity profile",
+      "terms": [
+        "velocity profile",
+        "velocity profiles"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "from-rings-to-the-velocity-profile",
+      "title": "From rings to the velocity profile",
+      "linkedFrom": [
+        {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-balances",
+          "marks": 1
+        },
+        {
+          "tool": "flow-in-a-line",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "shear-thinning",
+      "name": "Shear-thinning fluid",
+      "terms": [
+        "shear-thinning"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "a-liquid-that-gets-thinner",
+      "title": "A liquid that gets thinner",
+      "linkedFrom": []
+    },
+    {
+      "id": "yield-stress",
+      "name": "Yield stress",
+      "terms": [
+        "yield stress",
+        "yield stresses"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "a-liquid-that-waits-for-a-push",
+      "title": "A liquid that waits for a push",
+      "linkedFrom": []
+    },
+    {
+      "id": "effective-viscosity",
+      "name": "Effective viscosity",
+      "terms": [
+        "effective viscosity"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "which-viscosity-goes-in-the-reynolds-number",
+      "title": "Which viscosity goes in the Reynolds number?",
+      "linkedFrom": []
+    },
+    {
+      "id": "viscous-sublayer",
+      "name": "Viscous sublayer",
+      "terms": [
+        "viscous sublayer"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "when-the-flow-turns-turbulent",
+      "title": "When the flow turns turbulent",
+      "linkedFrom": [
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "condensation-curve",
+      "name": "Condensation curve",
+      "terms": [
+        "condensation curve",
+        "condensation curves"
+      ],
+      "not": [],
+      "tool": "condensing-through-air",
+      "toolLabel": "Condensing through air",
+      "key": "the-steam-leaves-the-air-stays",
+      "title": "The steam leaves, the air stays",
+      "linkedFrom": []
+    },
+    {
+      "id": "non-condensable-gas",
+      "name": "Non-condensable gas",
+      "terms": [
+        "non-condensable gas",
+        "non-condensable gases"
+      ],
+      "not": [],
+      "tool": "condensing-through-air",
+      "toolLabel": "Condensing through air",
+      "key": "the-steam-leaves-the-air-stays",
+      "title": "The steam leaves, the air stays",
+      "linkedFrom": [
+        {
+          "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
+        {
+          "tool": "freeze-drying",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "interface-temperature",
+      "name": "Interface temperature",
+      "terms": [
+        "interface temperature",
+        "interface temperatures"
+      ],
+      "not": [],
+      "tool": "condensing-through-air",
+      "toolLabel": "Condensing through air",
+      "key": "two-fluxes-that-must-agree",
+      "title": "Two fluxes that must agree",
+      "linkedFrom": [
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "film-coefficient",
+      "name": "Film coefficient (heat)",
+      "terms": [
+        "film coefficient of heat transfer",
+        "heat-transfer film coefficient"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "two-exchangers-one-kind-of-tube",
+      "title": "Two exchangers, one kind of tube",
+      "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "free-convection",
+      "name": "Free convection",
+      "terms": [
+        "free convection",
+        "natural convection"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "a-pipe-in-a-room-still-air-and-radiation",
+      "title": "A pipe in a room: still air and radiation",
+      "linkedFrom": [
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "emissivity",
+      "name": "Emissivity",
+      "terms": [
+        "emissivity",
+        "emissivities"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "a-pipe-in-a-room-still-air-and-radiation",
+      "title": "A pipe in a room: still air and radiation",
+      "linkedFrom": [
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "thermometer-trust",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "critical-insulation-radius",
+      "name": "Critical radius of insulation",
+      "terms": [
+        "critical radius of insulation",
+        "critical radius"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "a-pipe-in-a-room-still-air-and-radiation",
+      "title": "A pipe in a room: still air and radiation",
+      "linkedFrom": []
     },
     {
       "id": "production-capacity",
@@ -6653,6 +7399,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "fault-diagnosis",
           "marks": 1
         },
@@ -6791,6 +7541,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "adsorption-operation",
           "marks": 1
         },
@@ -6898,6 +7652,10 @@
         },
         {
           "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -7056,6 +7814,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "fast-and-slow",
           "marks": 1
         },
@@ -7065,6 +7827,10 @@
         },
         {
           "tool": "feed-stage",
+          "marks": 1
+        },
+        {
+          "tool": "optimal-temperature",
           "marks": 1
         },
         {
@@ -7339,6 +8105,10 @@
         {
           "tool": "electrolyte-property-ledger",
           "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
         }
       ]
     },
@@ -7569,6 +8339,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "transfer-unit",
           "marks": 1
         },
@@ -7738,6 +8512,33 @@
       ]
     },
     {
+      "id": "temperature-front",
+      "name": "Temperature front of a column",
+      "terms": [
+        "temperature front"
+      ],
+      "not": [],
+      "tool": "column-convergence",
+      "toolLabel": "Column convergence: watching the solver work",
+      "key": "a-front-that-stands-somewhere",
+      "title": "A front that stands somewhere",
+      "linkedFrom": []
+    },
+    {
+      "id": "pseudo-transient-march",
+      "name": "Pseudo-transient march",
+      "terms": [
+        "pseudo-transient march",
+        "pseudo-transient continuation"
+      ],
+      "not": [],
+      "tool": "column-convergence",
+      "toolLabel": "Column convergence: watching the solver work",
+      "key": "the-four-attempts",
+      "title": "The four attempts",
+      "linkedFrom": []
+    },
+    {
       "id": "moisture-content",
       "name": "Moisture content",
       "terms": [
@@ -7813,6 +8614,10 @@
       "key": "wet-bulb-temperature",
       "title": "Wet-bulb temperature",
       "linkedFrom": [
+        {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
         {
           "tool": "drying-balance",
           "marks": 1
@@ -8099,6 +8904,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -8131,6 +8940,10 @@
         },
         {
           "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -8179,7 +8992,15 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "diffusion-and-films",
           "marks": 1
         },
         {
@@ -8279,6 +9100,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "phase-contact",
           "marks": 1
         },
@@ -8334,6 +9159,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "one-flux-many-units",
           "marks": 1
         },
@@ -8357,6 +9186,10 @@
       "linkedFrom": [
         {
           "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -8411,6 +9244,10 @@
           "marks": 1
         },
         {
+          "tool": "absorption-chiller",
+          "marks": 1
+        },
+        {
           "tool": "what-is-temperature",
           "marks": 1
         },
@@ -8424,6 +9261,14 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -8600,6 +9445,189 @@
       "linkedFrom": []
     },
     {
+      "id": "specification-limit",
+      "name": "Specification limit",
+      "terms": [
+        "specification limit",
+        "specification limits"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "two-kinds-of-limits",
+      "title": "Two kinds of limits",
+      "linkedFrom": []
+    },
+    {
+      "id": "process-capability-index",
+      "name": "Process capability index",
+      "terms": [
+        "process capability",
+        "capability index",
+        "capability indices"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "capability-in-one-number",
+      "title": "Capability in one number",
+      "linkedFrom": []
+    },
+    {
+      "id": "monte-carlo-sampling",
+      "name": "Monte Carlo sampling",
+      "terms": [
+        "Monte Carlo sampling"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "scatter-goes-through-the-process",
+      "title": "Scatter goes through the process",
+      "linkedFrom": []
+    },
+    {
+      "id": "correlation-coefficient",
+      "name": "Correlation coefficient",
+      "terms": [
+        "correlation coefficient",
+        "correlation coefficients"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "which-input-makes-the-failures",
+      "title": "Which input makes the failures?",
+      "linkedFrom": [
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "process-reaction-curve",
+      "name": "Process reaction curve",
+      "terms": [
+        "reaction curve",
+        "reaction curves"
+      ],
+      "not": [],
+      "tool": "plant-test",
+      "toolLabel": "Test and tune",
+      "key": "one-step-and-a-ruler",
+      "title": "One step, and a ruler",
+      "linkedFrom": [
+        {
+          "tool": "loop-placement",
+          "marks": 1
+        },
+        {
+          "tool": "bode",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "apparent-dead-time",
+      "name": "Apparent dead time",
+      "terms": [
+        "apparent dead time"
+      ],
+      "not": [],
+      "tool": "plant-test",
+      "toolLabel": "Test and tune",
+      "key": "two-crossings-instead-of-a-guess",
+      "title": "Two crossings instead of a guess",
+      "linkedFrom": []
+    },
+    {
+      "id": "quarter-decay",
+      "name": "Quarter decay",
+      "terms": [
+        "quarter decay"
+      ],
+      "not": [],
+      "tool": "plant-test",
+      "toolLabel": "Test and tune",
+      "key": "the-closed-loop-answers",
+      "title": "The closed loop answers",
+      "linkedFrom": []
+    },
+    {
+      "id": "pseudorandom-binary-sequence",
+      "name": "Pseudorandom binary sequence",
+      "terms": [
+        "pseudorandom binary sequence",
+        "pseudorandom sequence"
+      ],
+      "not": [],
+      "tool": "plant-test",
+      "toolLabel": "Test and tune",
+      "key": "many-small-pulses-instead-of-one-step",
+      "title": "Many small pulses instead of one step",
+      "linkedFrom": [
+        {
+          "tool": "loop-instruments",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "measurement-lag",
+      "name": "Measurement lag",
+      "terms": [
+        "measurement lag"
+      ],
+      "not": [],
+      "tool": "loop-instruments",
+      "toolLabel": "Loop instruments",
+      "key": "a-sensor-is-a-small-tank",
+      "title": "A sensor is a small tank",
+      "linkedFrom": [
+        {
+          "tool": "plant-test",
+          "marks": 1
+        },
+        {
+          "tool": "control-valve",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "sample-time",
+      "name": "Sample time of a controller",
+      "terms": [
+        "sample time of a controller",
+        "sample time"
+      ],
+      "not": [],
+      "tool": "loop-instruments",
+      "toolLabel": "Loop instruments",
+      "key": "a-controller-that-looks-now-and-then",
+      "title": "A controller that looks now and then",
+      "linkedFrom": [
+        {
+          "tool": "bode",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "integral-windup",
+      "name": "Integral windup",
+      "terms": [
+        "integral windup"
+      ],
+      "not": [],
+      "tool": "loop-instruments",
+      "toolLabel": "Loop instruments",
+      "key": "when-the-jacket-can-give-no-more",
+      "title": "When the jacket can give no more",
+      "linkedFrom": []
+    },
+    {
       "id": "relative-gain-array",
       "name": "Relative gain array",
       "terms": [
@@ -8642,6 +9670,18 @@
           "marks": 1
         },
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -8665,6 +9705,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -8704,6 +9748,18 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -8769,6 +9825,10 @@
           "marks": 1
         },
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -8795,6 +9855,10 @@
           "marks": 1
         },
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         }
@@ -8814,6 +9878,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -8908,6 +9976,10 @@
         },
         {
           "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -9036,6 +10108,10 @@
       "title": "Damköhler number: reaction against transport",
       "linkedFrom": [
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -9089,6 +10165,10 @@
           "marks": 1
         },
         {
+          "tool": "plant-test",
+          "marks": 1
+        },
+        {
           "tool": "methane-assembly",
           "marks": 1
         },
@@ -9102,6 +10182,10 @@
         },
         {
           "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "optimal-temperature",
           "marks": 1
         },
         {
@@ -9326,6 +10410,10 @@
       "title": "Stoichiometry, extent of reaction and conversion",
       "linkedFrom": [
         {
+          "tool": "operating-window",
+          "marks": 1
+        },
+        {
           "tool": "recycle-and-purge",
           "marks": 1
         },
@@ -9383,6 +10471,10 @@
         {
           "tool": "levenspiel",
           "marks": 1
+        },
+        {
+          "tool": "optimal-temperature",
+          "marks": 1
         }
       ]
     },
@@ -9401,6 +10493,10 @@
       "key": "excess-yield-and-selectivity",
       "title": "Excess, yield and selectivity",
       "linkedFrom": [
+        {
+          "tool": "operating-window",
+          "marks": 1
+        },
         {
           "tool": "declared-pathways",
           "marks": 1
@@ -9421,6 +10517,10 @@
       "title": "Plug-flow reactor",
       "linkedFrom": [
         {
+          "tool": "quality-control",
+          "marks": 1
+        },
+        {
           "tool": "levenspiel",
           "marks": 1
         },
@@ -9433,10 +10533,28 @@
           "marks": 1
         },
         {
+          "tool": "optimal-temperature",
+          "marks": 1
+        },
+        {
           "tool": "fluidised-beds",
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "temperature-program",
+      "name": "Temperature program",
+      "terms": [
+        "temperature program",
+        "temperature programs"
+      ],
+      "not": [],
+      "tool": "optimal-temperature",
+      "toolLabel": "Temperature program",
+      "key": "one-temperature-per-piece",
+      "title": "One temperature per piece",
+      "linkedFrom": []
     },
     {
       "id": "kirchhoff-relation",
@@ -9504,6 +10622,10 @@
         },
         {
           "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "optimal-temperature",
           "marks": 1
         },
         {
@@ -9847,7 +10969,16 @@
       "toolLabel": "The membrane as a separator",
       "key": "concentration-polarization-the-wall-is-not-the-bulk",
       "title": "Concentration polarization: the wall is not the bulk",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "thiele-modulus",
@@ -9961,7 +11092,12 @@
       "toolLabel": "Frequency response (Bode diagram)",
       "key": "the-open-loop-and-the-two-crossover-frequencies",
       "title": "The open loop, and the two crossover frequencies",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "loop-instruments",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "gain-margin",
@@ -10080,6 +11216,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "residue-curves",
           "marks": 1
         },
@@ -10190,143 +11330,11 @@
           "marks": 1
         },
         {
-          "tool": "optimizers",
+          "tool": "minlp",
           "marks": 1
         },
         {
           "tool": "element-potential",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "mixed-integer-program",
-      "name": "Mixed-integer nonlinear program",
-      "terms": [
-        "mixed-integer nonlinear program",
-        "mixed-integer nonlinear program",
-        "mixed-integer program",
-        "MINLP"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-a-mixed-integer-nonlinear-program-is",
-      "title": "What a mixed-integer nonlinear program is",
-      "linkedFrom": [
-        {
-          "tool": "column-network",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "integer-variable",
-      "name": "Integer variable",
-      "terms": [
-        "integer variable",
-        "integer variables",
-        "integer decision",
-        "integer decisions"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-a-mixed-integer-nonlinear-program-is",
-      "title": "What a mixed-integer nonlinear program is",
-      "linkedFrom": [
-        {
-          "tool": "column-network",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "continuous-relaxation",
-      "name": "Continuous relaxation",
-      "terms": [
-        "continuous relaxation",
-        "relaxed problem"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "a-continuous-stand-in-the-relaxation",
-      "title": "A continuous stand-in: the relaxation",
-      "linkedFrom": []
-    },
-    {
-      "id": "integer-enumeration",
-      "name": "Exhaustive enumeration",
-      "terms": [
-        "exhaustive enumeration",
-        "integer enumeration"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "searching-several-integer-variables",
-      "title": "Searching several integer variables",
-      "linkedFrom": []
-    },
-    {
-      "id": "integer-neighbourhood",
-      "name": "Integer neighborhood",
-      "terms": [
-        "integer neighborhood",
-        "integer neighborhoods",
-        "neighborhood of ordinary columns"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "searching-several-integer-variables",
-      "title": "Searching several integer variables",
-      "linkedFrom": []
-    },
-    {
-      "id": "global-optimum",
-      "name": "Global optimum",
-      "terms": [
-        "global optimum",
-        "global minimum",
-        "globally optimal"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-the-end-of-a-run-certifies",
-      "title": "What the end of a run certifies",
-      "linkedFrom": []
-    },
-    {
-      "id": "local-optimum",
-      "name": "Local optimum",
-      "terms": [
-        "local optimum",
-        "local minimum",
-        "local optima"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-the-end-of-a-run-certifies",
-      "title": "What the end of a run certifies",
-      "linkedFrom": [
-        {
-          "tool": "water-network",
-          "marks": 1
-        },
-        {
-          "tool": "global-optimisation",
-          "marks": 1
-        },
-        {
-          "tool": "active-set-qp",
-          "marks": 1
-        },
-        {
-          "tool": "how-many-phases",
           "marks": 1
         }
       ]
@@ -10363,7 +11371,11 @@
         },
         {
           "tool": "optimizers",
-          "marks": 2
+          "marks": 1
+        },
+        {
+          "tool": "minlp",
+          "marks": 1
         }
       ]
     },
@@ -10437,6 +11449,214 @@
         {
           "tool": "element-potential",
           "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "mixed-integer-program",
+      "name": "Mixed-integer nonlinear program",
+      "terms": [
+        "mixed-integer nonlinear program",
+        "mixed-integer nonlinear program",
+        "mixed-integer program",
+        "MINLP"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "mixed-integer-nonlinear-program-the-kinds-of-decision",
+      "title": "Mixed-integer nonlinear program: the kinds of decision",
+      "linkedFrom": [
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "integer-variable",
+      "name": "Integer variable",
+      "terms": [
+        "integer variable",
+        "integer variables",
+        "integer decision",
+        "integer decisions"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "mixed-integer-nonlinear-program-the-kinds-of-decision",
+      "title": "Mixed-integer nonlinear program: the kinds of decision",
+      "linkedFrom": [
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "continuous-relaxation",
+      "name": "Continuous relaxation",
+      "terms": [
+        "continuous relaxation",
+        "relaxed problem"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-relaxed-problem-gives-a-bound",
+      "title": "The relaxed problem gives a bound",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "incumbent",
+      "name": "Incumbent",
+      "terms": [
+        "incumbent design",
+        "best design in hand"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "branch-and-bound-by-hand",
+      "title": "Branch and bound by hand",
+      "linkedFrom": [
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "binary-variable",
+      "name": "Binary variable",
+      "terms": [
+        "binary variable",
+        "binary variables",
+        "0-1 variable"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": [
+        {
+          "tool": "column-network",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "fixed-charge",
+      "name": "Fixed charge",
+      "terms": [
+        "fixed charge",
+        "fixed charges"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": []
+    },
+    {
+      "id": "big-m-constraint",
+      "name": "Big-M limit",
+      "terms": [
+        "big-M limit",
+        "big-M constraint",
+        "big-M"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": []
+    },
+    {
+      "id": "outer-approximation",
+      "name": "Outer approximation",
+      "terms": [
+        "outer approximation",
+        "outer-approximation"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "a-nonlinear-case-evaporator-effects-by-a-tree-and-by-outer-approximation",
+      "title": "A nonlinear case: evaporator effects, by a tree and by outer approximation",
+      "linkedFrom": []
+    },
+    {
+      "id": "integer-enumeration",
+      "name": "Exhaustive enumeration",
+      "terms": [
+        "exhaustive enumeration",
+        "integer enumeration"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-integer-space-of-a-column-every-pair-and-a-walk-over-the-pairs",
+      "title": "The integer space of a column: every pair, and a walk over the pairs",
+      "linkedFrom": []
+    },
+    {
+      "id": "integer-neighbourhood",
+      "name": "Integer neighborhood",
+      "terms": [
+        "integer neighborhood",
+        "integer neighborhoods",
+        "neighborhood of ordinary columns"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-integer-space-of-a-column-every-pair-and-a-walk-over-the-pairs",
+      "title": "The integer space of a column: every pair, and a walk over the pairs",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "superstructure",
+      "name": "Superstructure",
+      "terms": [
+        "superstructure",
+        "superstructures"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-column-of-1993-a-superstructure-and-its-relaxation",
+      "title": "The column of 1993: a superstructure and its relaxation",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
         }
       ]
     },
@@ -10570,7 +11790,12 @@
       "toolLabel": "Process safety: inherent safety and layers of protection",
       "key": "failure-of-protective-layers-gall-and-kletz",
       "title": "Failure of protective layers: Gall and Kletz",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "layers-of-protection",
+          "marks": 2
+        }
+      ]
     },
     {
       "id": "inherently-safer-design",
@@ -10623,6 +11848,68 @@
       "toolLabel": "Process safety: inherent safety and layers of protection",
       "key": "the-five-criticality-classes",
       "title": "The five criticality classes",
+      "linkedFrom": []
+    },
+    {
+      "id": "hazop-deviation",
+      "name": "Deviation and guide word",
+      "terms": [
+        "guide word",
+        "guide words",
+        "HAZOP"
+      ],
+      "not": [],
+      "tool": "layers-of-protection",
+      "toolLabel": "Layers of protection",
+      "key": "from-a-line-to-a-deviation",
+      "title": "From a line to a deviation",
+      "linkedFrom": []
+    },
+    {
+      "id": "independent-protection-layer",
+      "name": "Independent protection layer",
+      "terms": [
+        "independent protection layer",
+        "independent protection layers"
+      ],
+      "not": [],
+      "tool": "layers-of-protection",
+      "toolLabel": "Layers of protection",
+      "key": "is-the-layer-independent",
+      "title": "Is the layer independent?",
+      "linkedFrom": [
+        {
+          "tool": "process-safety",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "probability-of-failure-on-demand",
+      "name": "Probability of failure on demand",
+      "terms": [
+        "probability of failure on demand",
+        "failure on demand"
+      ],
+      "not": [],
+      "tool": "layers-of-protection",
+      "toolLabel": "Layers of protection",
+      "key": "the-arithmetic-of-layers",
+      "title": "The arithmetic of layers",
+      "linkedFrom": []
+    },
+    {
+      "id": "proof-test",
+      "name": "Proof test",
+      "terms": [
+        "proof test",
+        "proof tests"
+      ],
+      "not": [],
+      "tool": "layers-of-protection",
+      "toolLabel": "Layers of protection",
+      "key": "a-trip-sleeps",
+      "title": "A trip sleeps",
       "linkedFrom": []
     },
     {
@@ -11955,6 +13242,14 @@
           "marks": 1
         },
         {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "pump-system",
           "marks": 2
         },
@@ -12018,6 +13313,10 @@
         },
         {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -12336,6 +13635,10 @@
         {
           "concept": "exergy",
           "in": "What is checked in each of the four cases"
+        },
+        {
+          "concept": "non-condensable-gas",
+          "in": "No film coefficient with air"
         }
       ]
     },
@@ -12373,7 +13676,7 @@
     {
       "tool": "global-optimisation",
       "label": "Local optima and a bound",
-      "homes": 7,
+      "homes": 9,
       "marks": [
         {
           "concept": "kkt-conditions",
@@ -12384,11 +13687,19 @@
           "in": "Two starts, two certified answers"
         },
         {
+          "concept": "incumbent",
+          "in": "The relaxation of the whole instance bounds the profit from above"
+        },
+        {
           "concept": "convergence-criterion",
           "in": "Branch and bound on the pool quality"
         },
         {
           "concept": "local-optimum",
+          "in": "What is certified, and by whom"
+        },
+        {
+          "concept": "integer-variable",
           "in": "What is certified, and by whom"
         }
       ]
@@ -12559,6 +13870,80 @@
       ]
     },
     {
+      "tool": "absorption-chiller",
+      "label": "Absorption chiller",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "A liquid that is thirsty"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "A liquid that is thirsty"
+        },
+        {
+          "concept": "absorption-refrigeration",
+          "in": "A liquid that is thirsty"
+        },
+        {
+          "concept": "refrigerant",
+          "in": "Once around the loop"
+        },
+        {
+          "concept": "throttling",
+          "in": "Once around the loop"
+        },
+        {
+          "concept": "heat-ratio",
+          "in": "Four heats and one ratio"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "The solution exchanger"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "Where the cold is lost"
+        },
+        {
+          "concept": "entropy",
+          "in": "Where the cold is lost"
+        }
+      ]
+    },
+    {
+      "tool": "operating-window",
+      "label": "Operating windows",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "equilibrium-constant",
+          "in": "Four questions for any reaction"
+        },
+        {
+          "concept": "conversion",
+          "in": "Four questions for any reaction"
+        },
+        {
+          "concept": "reaction-gibbs-energy",
+          "in": "How far: the main reactions on one sheet"
+        },
+        {
+          "concept": "fugacity",
+          "in": "Pressure and feed pay for what temperature costs"
+        },
+        {
+          "concept": "reaction-quotient",
+          "in": "How fast: the hill"
+        },
+        {
+          "concept": "selectivity",
+          "in": "What else the feed can become"
+        }
+      ]
+    },
+    {
       "tool": "thermo-experiments",
       "label": "thermo-experiments",
       "homes": 0,
@@ -12710,6 +14095,10 @@
           "in": "Temperature in the engine"
         },
         {
+          "concept": "emissivity",
+          "in": "Radiation thermometry"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "Difference between T and T90"
         }
@@ -12777,6 +14166,10 @@
         {
           "concept": "triple-point",
           "in": "Realization of ITS-90"
+        },
+        {
+          "concept": "emissivity",
+          "in": "Quantities above the highest fixed point"
         }
       ]
     },
@@ -13870,6 +15263,10 @@
           "in": "Fast reaction or slow: area or liquid volume"
         },
         {
+          "concept": "reactive-absorption",
+          "in": "Fast reaction or slow: area or liquid volume"
+        },
+        {
           "concept": "recovery",
           "in": "The absorber and its solvent"
         },
@@ -14099,6 +15496,10 @@
           "in": "One ruler for three transports"
         },
         {
+          "concept": "random-walk",
+          "in": "One ruler for three transports"
+        },
+        {
           "concept": "peclet-number",
           "in": "One ruler for three transports"
         },
@@ -14137,6 +15538,10 @@
         {
           "concept": "arrhenius-law",
           "in": "Rate and temperature"
+        },
+        {
+          "concept": "film-coefficient",
+          "in": "Film coefficients and the resistance that governs"
         },
         {
           "concept": "nusselt-number",
@@ -14335,6 +15740,10 @@
         },
         {
           "concept": "limiting-reactant",
+          "in": "Conversion per pass and overall conversion"
+        },
+        {
+          "concept": "operating-window",
           "in": "Conversion per pass and overall conversion"
         },
         {
@@ -14641,6 +16050,10 @@
           "in": "The kettle: a pool around a bundle"
         },
         {
+          "concept": "free-convection",
+          "in": "The kettle: a pool around a bundle"
+        },
+        {
           "concept": "vapour-quality",
           "in": "The thermosiphon: a loop driven by a density difference"
         },
@@ -14714,6 +16127,61 @@
         {
           "concept": "recovery",
           "in": "What the choice of law costs in bed height"
+        }
+      ]
+    },
+    {
+      "tool": "reactive-absorption",
+      "label": "Reactive absorption",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "henry-law",
+          "in": "One tower, two liquids"
+        },
+        {
+          "concept": "recovery",
+          "in": "One tower, two liquids"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "Where the resistance sits"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Where the resistance sits"
+        },
+        {
+          "concept": "enhancement-factor",
+          "in": "Where the resistance sits"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "Inside 8 micrometers"
+        },
+        {
+          "concept": "film-thickness",
+          "in": "Inside 8 micrometers"
+        },
+        {
+          "concept": "flux",
+          "in": "Inside 8 micrometers"
+        },
+        {
+          "concept": "hatta-number",
+          "in": "One number for the race"
+        },
+        {
+          "concept": "effective-interfacial-area",
+          "in": "One number for the race"
+        },
+        {
+          "concept": "transfer-unit",
+          "in": "What 90 % costs"
+        },
+        {
+          "concept": "damkohler-number",
+          "in": "When the reaction does not help"
         }
       ]
     },
@@ -14887,6 +16355,10 @@
           "in": "The balance on a differential volume"
         },
         {
+          "concept": "shear-stress",
+          "in": "Three flux laws with one form"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "The three coefficients and their units"
         },
@@ -14909,6 +16381,206 @@
         {
           "concept": "component-balance",
           "in": "Momentum is stated, not run"
+        },
+        {
+          "concept": "velocity-profile",
+          "in": "Momentum is stated, not run"
+        }
+      ]
+    },
+    {
+      "tool": "diffusion-and-films",
+      "label": "Diffusion and films",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "ficks-law",
+          "in": "How far in a second"
+        },
+        {
+          "concept": "diffusion-time",
+          "in": "How far in a second"
+        },
+        {
+          "concept": "flux",
+          "in": "Pressure changes D and not the flux"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "Pressure changes D and not the flux"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "How thin is the layer a flow leaves?"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "Three pictures, one exponent each"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Three pictures, one exponent each"
+        },
+        {
+          "concept": "schmidt-number",
+          "in": "Three pictures, one exponent each"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "Three pictures, one exponent each"
+        },
+        {
+          "concept": "concentration-polarisation",
+          "in": "When the fluid itself moves to the wall"
+        },
+        {
+          "concept": "velocity-profile",
+          "in": "The film follows from k"
+        }
+      ]
+    },
+    {
+      "tool": "velocity-profile",
+      "label": "Velocity profiles",
+      "homes": 9,
+      "marks": [
+        {
+          "concept": "newtons-law-of-viscosity",
+          "in": "The flow curve: each fluid's own law"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Which viscosity goes in the Reynolds number?"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "Which viscosity goes in the Reynolds number?"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "When the flow turns turbulent"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "When the flow turns turbulent"
+        }
+      ]
+    },
+    {
+      "tool": "condensing-through-air",
+      "label": "Condensing through air",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "saturation",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "film-condensation",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "flux",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "The steam leaves, the air stays"
+        },
+        {
+          "concept": "dew-point",
+          "in": "The steam leaves, the air stays"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "The steam leaves, the air stays"
+        },
+        {
+          "concept": "steady-state",
+          "in": "At the tube the air is richer still"
+        },
+        {
+          "concept": "concentration-polarisation",
+          "in": "At the tube the air is richer still"
+        },
+        {
+          "concept": "film-thickness",
+          "in": "At the tube the air is richer still"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Two fluxes that must agree"
+        },
+        {
+          "concept": "air-blanketing",
+          "in": "Down the bundle it gets worse twice"
+        },
+        {
+          "concept": "wet-bulb-temperature",
+          "in": "The wet bulb is the same film read backward"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "The wet bulb is the same film read backward"
+        }
+      ]
+    },
+    {
+      "tool": "film-coefficient",
+      "label": "Film coefficients",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "Two exchangers, one kind of tube"
+        },
+        {
+          "concept": "flux",
+          "in": "Two exchangers, one kind of tube"
+        },
+        {
+          "concept": "film-thickness",
+          "in": "A film coefficient is a conductivity over a thickness"
+        },
+        {
+          "concept": "fouriers-law",
+          "in": "A film coefficient is a conductivity over a thickness"
+        },
+        {
+          "concept": "nusselt-number",
+          "in": "A film coefficient is a conductivity over a thickness"
+        },
+        {
+          "concept": "prandtl-number",
+          "in": "Why gas films are poor"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Thinning the film costs pressure"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "Thinning the film costs pressure"
+        },
+        {
+          "concept": "superheat",
+          "in": "Films made by a phase change"
+        },
+        {
+          "concept": "critical-heat-flux",
+          "in": "Films made by a phase change"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "A pipe in a room: still air and radiation"
+        },
+        {
+          "concept": "thermal-diffusivity",
+          "in": "A pipe in a room: still air and radiation"
         }
       ]
     },
@@ -15338,6 +17010,10 @@
           "in": "Estimation of θ and ψ from a measured branch"
         },
         {
+          "concept": "correlation-coefficient",
+          "in": "Estimation of θ and ψ from a measured branch"
+        },
+        {
           "concept": "ph",
           "in": "AlCl₃"
         }
@@ -15461,6 +17137,10 @@
         {
           "concept": "vant-hoff-equation",
           "in": "The solid carries the rest"
+        },
+        {
+          "concept": "uniquac",
+          "in": "Two solids against measurement, from 0 to 100 °C"
         }
       ]
     },
@@ -15635,6 +17315,10 @@
           "in": "Two ways to write one attraction"
         },
         {
+          "concept": "activity-coefficient",
+          "in": "Gypsum in NaCl"
+        },
+        {
           "concept": "debye-huckel-limiting-law",
           "in": "Gypsum in NaCl"
         },
@@ -15645,6 +17329,18 @@
         {
           "concept": "molality",
           "in": "Gypsum in NaCl"
+        },
+        {
+          "concept": "uniquac",
+          "in": "Measured solubility"
+        },
+        {
+          "concept": "solubility-product",
+          "in": "Measured solubility"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "Measured solubility"
         }
       ]
     },
@@ -15876,6 +17572,10 @@
           "in": "Point efficiency of a tray from the two film resistances"
         },
         {
+          "concept": "reactive-absorption",
+          "in": "HETP of a packed bed"
+        },
+        {
           "concept": "two-film-model",
           "in": "Rate-based model of a packed segment"
         },
@@ -15896,6 +17596,10 @@
           "in": "Rate-based model of a packed segment"
         },
         {
+          "concept": "interface-temperature",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
           "concept": "effective-interfacial-area",
           "in": "Rate-based model of a packed segment"
         },
@@ -15906,6 +17610,61 @@
         {
           "concept": "vapour-pressure",
           "in": "Column of Examples 1 and 2."
+        }
+      ]
+    },
+    {
+      "tool": "column-convergence",
+      "label": "Column convergence: watching the solver work",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "k-value",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "bubble-point",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "residual",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "initial-estimate",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "newton-method",
+          "in": "In sweeps, or all at once"
+        },
+        {
+          "concept": "jacobian",
+          "in": "In sweeps, or all at once"
+        },
+        {
+          "concept": "purity",
+          "in": "When the flows join in"
+        },
+        {
+          "concept": "dew-point",
+          "in": "The four attempts"
+        },
+        {
+          "concept": "relative-volatility",
+          "in": "The four attempts"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Reading a run that failed"
+        },
+        {
+          "concept": "tangent-plane-distance",
+          "in": "Zero residual, wrong column"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Zero residual, wrong column"
         }
       ]
     },
@@ -16288,6 +18047,14 @@
           "in": "Reaction in the liquid film"
         },
         {
+          "concept": "reactive-absorption",
+          "in": "Reaction in the liquid film"
+        },
+        {
+          "concept": "film-thickness",
+          "in": "Reaction in the liquid film"
+        },
+        {
           "concept": "hatta-number",
           "in": "The reacting film with a finite bulk concentration"
         },
@@ -16489,6 +18256,10 @@
           "in": "Overall coefficient: resistances in series"
         },
         {
+          "concept": "film-coefficient",
+          "in": "Overall coefficient: resistances in series"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "Overall coefficient: resistances in series"
         },
@@ -16676,6 +18447,10 @@
       "homes": 4,
       "marks": [
         {
+          "concept": "non-condensable-gas",
+          "in": "Pressures from the product to the pump"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Vapor pressure of ice at two temperatures"
         },
@@ -16729,6 +18504,59 @@
       ]
     },
     {
+      "tool": "quality-control",
+      "label": "Quality control",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "plug-flow-reactor",
+          "in": "Two lots are never equal"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "Scatter goes through the process"
+        }
+      ]
+    },
+    {
+      "tool": "plant-test",
+      "label": "Test and tune",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "time-constant",
+          "in": "Two crossings instead of a guess"
+        },
+        {
+          "concept": "arrhenius-law",
+          "in": "How long the model holds"
+        },
+        {
+          "concept": "measurement-lag",
+          "in": "No noise of the instrument"
+        }
+      ]
+    },
+    {
+      "tool": "loop-instruments",
+      "label": "Loop instruments",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "time-constant",
+          "in": "A loop that reads the reactor itself"
+        },
+        {
+          "concept": "phase-margin",
+          "in": "Slow down, or look ahead"
+        },
+        {
+          "concept": "pseudorandom-binary-sequence",
+          "in": "Noise goes through the controller"
+        }
+      ]
+    },
+    {
       "tool": "loop-placement",
       "label": "Where to put a control loop",
       "homes": 1,
@@ -16740,6 +18568,10 @@
         {
           "concept": "steady-state",
           "in": "Steady-state gain matrix"
+        },
+        {
+          "concept": "process-reaction-curve",
+          "in": "Reactor model and tuning recipe"
         }
       ]
     },
@@ -16794,6 +18626,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Choked flow and cavitation"
+        },
+        {
+          "concept": "measurement-lag",
+          "in": "Stiction and hysteresis"
         }
       ]
     },
@@ -16915,6 +18751,10 @@
           "in": "The family on one page"
         },
         {
+          "concept": "free-convection",
+          "in": "The family on one page"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "Ratios of estimates"
         }
@@ -16950,11 +18790,19 @@
           "in": "Laminar flow: a group drops out, the other enters as a power"
         },
         {
+          "concept": "viscous-sublayer",
+          "in": "Fully rough flow: complete similarity in Re"
+        },
+        {
           "concept": "boundary-layer",
           "in": "The boundary layer slaved to the outer flow"
         },
         {
           "concept": "nusselt-number",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
+          "concept": "velocity-profile",
           "in": "The boundary layer slaved to the outer flow"
         },
         {
@@ -17118,6 +18966,10 @@
         {
           "concept": "partial-molar-property",
           "in": "Wet-bulb temperature of the inlet air"
+        },
+        {
+          "concept": "interface-temperature",
+          "in": "Enthalpy driving force"
         },
         {
           "concept": "overall-mass-transfer-coefficient",
@@ -17558,6 +19410,10 @@
           "in": "Recycle convergence"
         },
         {
+          "concept": "binary-variable",
+          "in": "Recycle convergence"
+        },
+        {
           "concept": "integer-variable",
           "in": "Recycle convergence"
         }
@@ -17587,6 +19443,10 @@
         {
           "concept": "arrhenius-law",
           "in": "Example: one reaction in a stirred tank and in a tube"
+        },
+        {
+          "concept": "velocity-profile",
+          "in": "Ideal flow patterns"
         }
       ]
     },
@@ -17776,6 +19636,41 @@
       ]
     },
     {
+      "tool": "optimal-temperature",
+      "label": "Temperature program",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "plug-flow-reactor",
+          "in": "One temperature for the whole tube"
+        },
+        {
+          "concept": "yield",
+          "in": "One temperature for the whole tube"
+        },
+        {
+          "concept": "arrhenius-law",
+          "in": "Fast or clean"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Can the answer be trusted?"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "Can the answer be trusted?"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "The same shape for another reason"
+        },
+        {
+          "concept": "vant-hoff-equation",
+          "in": "The same shape for another reason"
+        }
+      ]
+    },
+    {
       "tool": "reaction-enthalpy",
       "label": "Reaction enthalpy and temperature",
       "homes": 1,
@@ -17938,6 +19833,10 @@
           "in": "Effect of temperature and pressure on the equilibrium"
         },
         {
+          "concept": "operating-window",
+          "in": "Effect of temperature and pressure on the equilibrium"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Effect of temperature and pressure on the equilibrium"
         },
@@ -18007,6 +19906,10 @@
         {
           "concept": "selectivity",
           "in": "Declared lists and the Gibbs bound"
+        },
+        {
+          "concept": "operating-window",
+          "in": "Ammonia oxidation"
         },
         {
           "concept": "chemical-potential",
@@ -18885,6 +20788,14 @@
         {
           "concept": "steady-state",
           "in": "Gain, integrator and dead time"
+        },
+        {
+          "concept": "sample-time",
+          "in": "Phase bias of the measurement"
+        },
+        {
+          "concept": "process-reaction-curve",
+          "in": "Closed-loop behavior"
         }
       ]
     },
@@ -19091,10 +21002,14 @@
     {
       "tool": "optimizers",
       "label": "Optimization of a flowsheet",
-      "homes": 12,
+      "homes": 5,
       "marks": [
         {
           "concept": "purity",
+          "in": "Problem statement and test landscapes"
+        },
+        {
+          "concept": "integer-variable",
           "in": "Problem statement and test landscapes"
         },
         {
@@ -19106,20 +21021,32 @@
           "in": "Sequential quadratic programming and the Lagrange multiplier"
         },
         {
-          "concept": "equilibrium-stage",
-          "in": "Why half a tray cannot be simulated"
+          "concept": "mixed-integer-program",
+          "in": "Integer variables: the enumeration of optim06"
         },
         {
-          "concept": "branch-and-bound",
-          "in": "Searching several integer variables"
+          "concept": "continuous-relaxation",
+          "in": "Column design by relaxation: stages as a continuous variable"
         },
         {
-          "concept": "kkt-conditions",
-          "in": "What the end of a run certifies"
+          "concept": "superstructure",
+          "in": "Column design by relaxation: stages as a continuous variable"
         },
         {
-          "concept": "lagrange-multiplier",
-          "in": "What the end of a run certifies"
+          "concept": "global-optimum",
+          "in": "Column design by relaxation: stages as a continuous variable"
+        },
+        {
+          "concept": "integer-variable",
+          "in": "Integer decisions: a chapter of their own"
+        },
+        {
+          "concept": "mixed-integer-program",
+          "in": "Integer decisions: a chapter of their own"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "The Lagrangian and the four conditions"
         },
         {
           "concept": "convergence-criterion",
@@ -19132,6 +21059,57 @@
         {
           "concept": "residual",
           "in": "Stationarity as a vector sum"
+        },
+        {
+          "concept": "integer-neighbourhood",
+          "in": "The relaxed optimum is local"
+        }
+      ]
+    },
+    {
+      "tool": "minlp",
+      "label": "Integer decisions (MINLP)",
+      "homes": 11,
+      "marks": [
+        {
+          "concept": "equilibrium-stage",
+          "in": "Mixed-integer nonlinear program: the kinds of decision"
+        },
+        {
+          "concept": "optimality-gap",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "global-optimum",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "convex-relaxation",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "branch-and-bound",
+          "in": "Branch and bound by hand"
+        },
+        {
+          "concept": "purity",
+          "in": "The integer space of a column: every pair, and a walk over the pairs"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "What the end of a run certifies"
+        },
+        {
+          "concept": "kkt-conditions",
+          "in": "What the end of a run certifies"
+        },
+        {
+          "concept": "lagrange-multiplier",
+          "in": "What the end of a run certifies"
         }
       ]
     },
@@ -19402,6 +21380,10 @@
       "homes": 4,
       "marks": [
         {
+          "concept": "independent-protection-layer",
+          "in": "Failure of protective layers: Gall and Kletz"
+        },
+        {
           "concept": "limiting-reactant",
           "in": "Cooling failure, accumulation and the MTSR"
         },
@@ -19444,6 +21426,25 @@
       ]
     },
     {
+      "tool": "layers-of-protection",
+      "label": "Layers of protection",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "protective-layer",
+          "in": "Four protections and ten minutes"
+        },
+        {
+          "concept": "bubble-point",
+          "in": "The scenario is a clock"
+        },
+        {
+          "concept": "protective-layer",
+          "in": "Why the relief valve is last, and what comes first"
+        }
+      ]
+    },
+    {
       "tool": "overpressure",
       "label": "Designing for overpressure: scenarios, devices and relief sizing",
       "homes": 2,
@@ -19463,6 +21464,10 @@
         {
           "concept": "latent-heat",
           "in": "External fire"
+        },
+        {
+          "concept": "non-condensable-gas",
+          "in": "Runaway reaction, tube rupture and thermal expansion"
         },
         {
           "concept": "design-heuristic",
@@ -19687,6 +21692,10 @@
       "label": "tree-of-chemistry",
       "homes": 0,
       "marks": [
+        {
+          "concept": "operating-window",
+          "in": "Roots and routes"
+        },
         {
           "concept": "stoichiometric-coefficient",
           "in": "Atom balance of a route"
@@ -20065,6 +22074,10 @@
       "label": "Flow of a fluid in a line",
       "homes": 1,
       "marks": [
+        {
+          "concept": "velocity-profile",
+          "in": "Mechanical-energy balance between two points of a line"
+        },
         {
           "concept": "reynolds-number",
           "in": "Friction loss in a straight pipe"

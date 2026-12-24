@@ -373,11 +373,12 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "second-order reaction, van Krevelen and Hoftijzer's approximation is an implicit equation for E "
       + "(Eqs. 9.2-51 and 9.2-52), drawn by Missen as his Figure 9.8 and by Seader as his Figure 6.45 (p. "
       + "182); the page solves it by bisection and plots it. Seader adds the reaction to the resistances in "
-      + "series by dividing the resistance of the liquid film by E (Eq. 6-130, p. 181).",
+      + "series by dividing the resistance of the liquid film by E (Eq. 6-130, p. 181). The chapter on {@reactive-absorption|reactive "
+      + "absorption} follows this film through a whole packed tower.",
     derivation: [
       { step: "A balance on a slice of the liquid film, first-order reaction, in Missen's dimensionless form (Eq. "
           + "9.2-39), with λ the concentration of A over its interface value and z the distance from the interface "
-          + "over the film thickness:",
+          + "over the {@film-thickness|film thickness}:",
         eq: String.raw`\frac{\mathrm{d}^2\lambda}{\mathrm{d}z^2} = \mathrm{Ha}^2\,\lambda, \qquad \mathrm{Ha} = \delta_L\,\sqrt{\frac{k_1}{D_\mathrm{A}}} = \frac{\sqrt{D_\mathrm{A}\,k_1}}{k_L}, \qquad k_L = \frac{D_\mathrm{A}}{\delta_L}` },
       { step: "A consumed within the film (λ = 1 at the interface, 0 at the film's far side), Missen's Eq. 9.2-46:",
         eq: String.raw`\lambda = \frac{\sinh\left[\mathrm{Ha}\,(1 - z)\right]}{\sinh \mathrm{Ha}}` },

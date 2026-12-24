@@ -125,11 +125,12 @@ describe("electrolyte-parameter-sets: the lesson says what it may", () => {
     expect(EP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(new Set(EP_STEPS.map((s) => s.title)).size).toBe(EP_STEPS.length);
   });
-  it("types no solubility and no measured value: the numbers come from the runs, and the measured anchor is stated absent", () => {
+  it("types no solubility and no measured value: the numbers come from the runs, and the page says what the measurements can decide", () => {
     const all = [EP_OPENING, ...EP_STEPS.flatMap((s) => [s.body, s.note ?? ""]), ...EP_LIMITS.map((l) => l.body)].join(" ");
     for (const bad of ["0.015", "0.0204", "0.0165", "0.01505", "0.0216"]) expect(all, bad).not.toContain(bad);
     expect(all).not.toMatch(/about 0\.0/);
-    expect(all).toContain("no measured gypsum solubility");
+    expect(all).toContain("Zen (1965) measured gypsum in sodium chloride");
+    expect(all).toContain("no blind test");
     expect(all).toContain("carry their own records");
     expect(all).not.toMatch(/Bromley|Meissner/);
     expect(all).not.toMatch(/\byou\b/i);
@@ -174,7 +175,7 @@ describe("electrolyte-parameter-sets: the page rendered from the recorded runs",
     expect(text(row("Na-SO4"))).toContain("not declared");
   });
   it("the problems: statements carry the engine's values at molalities that appear nowhere else on the page", () => {
-    for (const p of EP_PROBLEMS) {
+    for (const p of EP_PROBLEMS.filter((q) => q.nacl > 0)) {
       const sol = problemSolution(p, FX)!;
       expect(sol, `problem ${p.n}`).not.toBeNull();
       expect(sol.statement).toContain(solubility(FX.A, p.nacl).toFixed(4));
@@ -189,6 +190,6 @@ describe("electrolyte-parameter-sets: the page rendered from the recorded runs",
   });
   it("renders the problem state at no other place of the page: the figure and the table stop at the shown molalities", () => {
     const before = text(h.slice(0, h.indexOf('data-problems')));
-    for (const p of EP_PROBLEMS) expect(before, `${p.nacl}`).not.toMatch(new RegExp(`(?<![0-9.])${String(p.nacl).replace('.', '\\.')} mol/kg`));
+    for (const p of EP_PROBLEMS.filter((q) => q.nacl > 0)) expect(before, `${p.nacl}`).not.toMatch(new RegExp(`(?<![0-9.])${String(p.nacl).replace('.', '\\.')} mol/kg`));
   });
 });

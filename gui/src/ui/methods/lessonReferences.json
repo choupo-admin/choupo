@@ -3488,6 +3488,49 @@
         }
       ]
     },
+    "column-convergence": {
+      "references": [
+        {
+          "text": "Naphtali, L. M.; Sandholm, D. P. (1971). Multicomponent separation calculations by linearization. AIChE Journal 17(1), 148–153.",
+          "doi": "10.1002/aic.690170130",
+          "note": "The simultaneous Newton solution of the stage equations with their energy balances, the method of section 3.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690170130: authors, title, journal, volume, issue, pages and year matched; the text was not read for this chapter",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Kelley, C. T.; Keyes, D. E. (1998). Convergence Analysis of Pseudo-Transient Continuation. SIAM Journal on Numerical Analysis 35(2), 508–523.",
+          "doi": "10.1137/S0036142996304796",
+          "note": "When a march through an invented time reaches the steady state, and how its steps should grow (section 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/S0036142996304796: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "The line search that shortens a Newton step (section 5).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, series and year 2006 matched (the DOI is of the online edition of the same book)",
+            "date": "2026-11-24"
+          }
+        },
+        {
+          "text": "Henley, E. J.; Seader, J. D. (1981). Equilibrium-Stage Separation Operations in Chemical Engineering. Wiley. ISBN 978-0-471-37108-3.",
+          "note": "Textbook on stage calculations, with the bubble-point method and the simultaneous methods; a place to read further, not the source of any number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780471371083: title, Wiley, 1981, by-statement 'Ernest J. Henley and J. D. Seader' (C259 separations/heat/control audit; co-author re-read 2026-11-09)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "one-flux-many-units": {
       "references": [
         {
@@ -4293,6 +4336,89 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
             "date": "2026-11-30"
+          }
+        }
+      ]
+    },
+    "minlp": {
+      "references": [
+        {
+          "text": "Land, A. H.; Doig, A. G. (1960). An automatic method of solving discrete programming problems. Econometrica 28(3), 497.",
+          "doi": "10.2307/1910129",
+          "note": "The origin of branch and bound for integer programs, the search tree. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/1910129: authors, title, journal, volume, issue, first page and year matched; the record gives no last page (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dakin, R. J. (1965). A tree-search algorithm for mixed integer programming problems. The Computer Journal 8(3), 250–255.",
+          "doi": "10.1093/comjnl/8.3.250",
+          "note": "The branching on a fractional variable by two inequalities, as in the tree of the reactors. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/comjnl/8.3.250: author, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Duran, M. A.; Grossmann, I. E. (1986). An outer-approximation algorithm for a class of mixed-integer nonlinear programs. Mathematical Programming 36(3), 307–339.",
+          "doi": "10.1007/BF02592064",
+          "note": "The origin of outer approximation, the tangents of the evaporator. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/BF02592064: authors, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Trespalacios, F.; Grossmann, I. E. (2014). Review of mixed-integer nonlinear and generalized disjunctive programming methods. Chemie Ingenieur Technik 86(7), 991–1012.",
+          "doi": "10.1002/cite.201400037",
+          "note": "A review of the methods, the big-M limit included. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/cite.201400037: authors, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Biegler, L. T.; Grossmann, I. E.; Westerberg, A. W. (1997). Systematic Methods of Chemical Process Design. Prentice Hall PTR. ISBN 0-13-492422-3.",
+          "note": "Chapters on mixed-integer programming and process synthesis. Cited as further reading; the book was not read for this page.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0134924223: Prentice Hall PTR, 1997, 796 pp. (C259 design-and-economics audit; C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1993). Optimal feed locations and number of trays for distillation columns with multiple feeds. Industrial & Engineering Chemistry Research 32(11), 2942–2949.",
+          "doi": "10.1021/ie00023a069",
+          "note": "The MT1 problem, optim14 (Tables VIII, XV and XVI), and its solution with outer approximation. Cited by title and by the numbers its case header and the Theory Guide quote; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Kraemer, K.; Kossack, S.; Marquardt, W. (2009). Efficient Optimization-Based Design of Distillation Processes for Homogeneous Azeotropic Mixtures. Industrial & Engineering Chemistry Research 48(14), 6749–6764.",
+          "doi": "10.1021/ie900143e",
+          "note": "The relaxation of the stage count and the feed stages by continuous shares (superstructure (a)). Cited through the case headers and the Theory Guide; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic (Kraemer, Kossack, Marquardt 2009): DOI 10.1021/ie900143e, title, container Industrial & Engineering Chemistry Research, volume 48, issue 14, pages 6749-6764 and year 2009 matched; bibliographic record only",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Audet, C.; Dennis, J. E., Jr. (2006). Mesh adaptive direct search algorithms for constrained optimization. SIAM J. Optim. 17(1), 188–217.",
+          "doi": "10.1137/040603371",
+          "note": "The direct search that optim07 runs on the integer lattice. The paper itself was not available to the page's author.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/040603371: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-11-24"
           }
         }
       ]
@@ -5905,6 +6031,26 @@
             "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2014.11.007: author, title, container, volume, pages and year matched (electrolyte-parameter-sets EduTool)",
             "date": "2026-12-14"
           }
+        },
+        {
+          "text": "Zen, E-an (1965). Solubility measurements in the system CaSO4-NaCl-H2O at 35°, 50°, and 70° C and one atmosphere pressure. Journal of Petrology 6(1), 124–164.",
+          "doi": "10.1093/petrology/6.1.124",
+          "note": "Table 8, pp. 154 and 155: gypsum in sodium chloride solutions at 35 °C, in g per kg of water; p. 124: 46 ± 25 °C computed for the exchange of gypsum and anhydrite.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/petrology/6.1.124: authors, title, journal, volume, pages and year matched; the article was read on the page images of a scan in the public docket of the US EPA Environmental Appeals Board",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Leal, A. M. M.; Tambach, T.; Volpatto, D.; Liang, X.; Fosbøl, P. L.; Thomsen, K. (2025). Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model. Applied Geochemistry 180, 106274.",
+          "doi": "10.1016/j.apgeochem.2024.106274",
+          "note": "The parameter set Leal2025: pairs and the formation properties of the ions and solids (Tables 1 to 3), as transcribed in the catalogue.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2024.106274: authors, title, journal, volume, pages and year matched; the tables are read in the catalogue record data/standards/parameters/ExtendedUNIQUAC/Leal2025",
+            "date": "2026-12-24"
+          }
         }
       ]
     },
@@ -5918,6 +6064,36 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/je60066a027: authors, title, container, volume, issue, pages and year matched (electrolyte-temperature EduTool)",
             "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Farelo, F.; von Brachel, G.; Offermann, H. (1993). Solid-liquid equilibria in the ternary system NaCl-KCl-H2O. Can. J. Chem. Eng. 71, 141-146.",
+          "doi": "10.1002/cjce.5450710119",
+          "note": "Table 1: the measured solubility of NaCl in water from 293 to 362 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/cjce.5450710119: authors, title, journal, volume, pages and year matched; the table is read in the dataset of the tutorial euniquac05_halite_gypsum_leal2025",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Leal, A. M. M.; Tambach, T.; Volpatto, D.; Liang, X.; Fosbøl, P. L.; Thomsen, K. (2025). Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model. Applied Geochemistry 180, 106274.",
+          "doi": "10.1016/j.apgeochem.2024.106274",
+          "note": "The parameter set Leal2025: pairs and the formation properties of the ions and solids (Tables 1 to 3), as transcribed in the catalogue.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2024.106274: authors, title, journal, volume, pages and year matched; the tables are read in the catalogue record data/standards/parameters/ExtendedUNIQUAC/Leal2025",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Zen, E-an (1965). Solubility measurements in the system CaSO4-NaCl-H2O at 35°, 50°, and 70° C and one atmosphere pressure. Journal of Petrology 6(1), 124–164.",
+          "doi": "10.1093/petrology/6.1.124",
+          "note": "Table 8, pp. 154 and 155: gypsum in sodium chloride solutions at 35 °C, in g per kg of water; p. 124: 46 ± 25 °C computed for the exchange of gypsum and anhydrite.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/petrology/6.1.124: authors, title, journal, volume, pages and year matched; the article was read on the page images of a scan in the public docket of the US EPA Environmental Appeals Board",
+            "date": "2026-12-24"
           }
         }
       ]
@@ -6597,6 +6773,50 @@
             "method": "official",
             "evidence": "energy.gov PDF opened and read in full: Table 2 hot water inlet 190 and 208 degF for systems 1 and 2, single stage, cooling COP 0.70 and 0.74; Table 1 two-stage machines on 350 degF water or 115 psig steam (C1028)",
             "date": "2026-12-23"
+          }
+        }
+      ]
+    },
+    "absorption-chiller": {
+      "references": [
+        {
+          "text": "Pátek, J.; Klomfar, J. (2006). A computationally effective formulation of the thermodynamic properties of LiBr–H₂O solutions from 273 to 500 K over full composition range. International Journal of Refrigeration 29(4), 566–578.",
+          "doi": "10.1016/j.ijrefrig.2005.10.007",
+          "note": "The formulation behind every vapor pressure, enthalpy and entropy of the solution in the chapter, with the accuracy its authors state.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ijrefrig.2005.10.007: authors, title, journal, volume, pages and year matched; the coefficients and the stated accuracy are read in the engine's record of the formulation",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Boryta, D. A. (1970). Solubility of lithium bromide in water between -50° and +100° (45 to 70% lithium bromide). Journal of Chemical & Engineering Data 15(1), 142–144.",
+          "doi": "10.1021/je60044a030",
+          "note": "The thirty measured points of the crystallization line in Examples 6 and 8 and in Problem 3.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/je60044a030: authors, title, journal, volume, pages and year matched; the thirty points are read in the engine's record of the formulation",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Department of Energy, Advanced Manufacturing Office (2017). Absorption Chillers for CHP Systems. Combined Heat and Power Technology Fact Sheet Series, DOE/EE-1608.",
+          "url": "https://www.energy.gov/sites/default/files/2017/06/f35/CHP-Absorption%20Chiller-compliant.pdf",
+          "note": "Table 2: hot water at 190 °F and a cooling coefficient of performance of 0.70 for a single-stage machine, quoted in Example 4 as a typical value at other conditions.",
+          "verified": {
+            "method": "official",
+            "evidence": "energy.gov PDF opened and read in full: Table 2 hot water inlet 190 and 208 degF for systems 1 and 2, single stage, cooling COP 0.70 and 0.74; Table 1 two-stage machines on 350 degF water or 115 psig steam (C1028)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Herold, K. E.; Radermacher, R.; Klein, S. A. (2016). Absorption Chillers and Heat Pumps. CRC Press.",
+          "doi": "10.1201/b19625",
+          "note": "Textbook on the machines of this chapter and on those with more than one effect; a place to read further, not the source of any number here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1201/b19625: authors, title, publisher and year matched; the text was not read",
+            "date": "2026-12-24"
           }
         }
       ]
@@ -7543,12 +7763,12 @@
           }
         },
         {
-          "text": "García, A. V.; Thomsen, K.; Stenby, E. H. (2006). Prediction of mineral scale formation in geothermal and oilfield operations using the Extended UNIQUAC model. Part II. Carbonate-scaling minerals. Geothermics 35(3), 239–284.",
-          "doi": "10.1016/j.geothermics.2006.03.001",
-          "note": "The set of 2006.",
+          "text": "Leal, A. M. M.; Tambach, T.; Volpatto, D.; Liang, X.; Fosbøl, P. L.; Thomsen, K. (2025). Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model. Applied Geochemistry 180, 106274.",
+          "doi": "10.1016/j.apgeochem.2024.106274",
+          "note": "The set of 2025.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1016/j.geothermics.2006.03.001: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2024.106274: authors, title, journal, volume, pages and year matched; the tables are read in the catalogue record data/standards/parameters/ExtendedUNIQUAC/Leal2025",
             "date": "2026-12-24"
           }
         },
@@ -7652,6 +7872,838 @@
             "method": "web",
             "evidence": "the rows are those of the dataset parker1965_phiL_nacl.dat of euniquac01_nacl_thomsen1996, which quotes the table and the page",
             "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "operating-window": {
+      "references": [
+        {
+          "text": "U.S. Environmental Protection Agency. Compilation of Air Pollutant Emission Factors, AP-42, 5th ed., Volume I, Section 8.1, Synthetic Ammonia (1993, reformatted 1995).",
+          "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.1_synthetic_ammonia.pdf",
+          "note": "Pressure range, iron oxide catalyst and recycled synthesis gas of the ammonia card.",
+          "verified": {
+            "method": "official",
+            "evidence": "the section was read at www.epa.gov: section number, title and dates on its pages, and the printed 13,800 to 34,500 kPa",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency. Compilation of Air Pollutant Emission Factors, AP-42, 5th ed., Volume I, Section 8.8, Nitric Acid (1998).",
+          "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.8_nitric_acid.pdf",
+          "note": "Gauze temperature, yield, cooling and pressures of the nitric acid card, printed in degrees Fahrenheit and psia.",
+          "verified": {
+            "method": "official",
+            "evidence": "the section was read at www.epa.gov: section number, title and date on its pages, and every quoted range",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency. Compilation of Air Pollutant Emission Factors, AP-42, 5th ed., Volume I, Section 8.10, Sulfuric Acid (1993, reformatted 1995).",
+          "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.10_sulfuric_acid.pdf",
+          "note": "Catalyst, the 98 % conversion at 430 °C, and the conversions with one and two absorptions.",
+          "verified": {
+            "method": "official",
+            "evidence": "the section was read at www.epa.gov: section number, title and dates on its pages, and every quoted number",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency (1986). Locating and Estimating Air Emissions from Sources of Ethylene Oxide. EPA-450/4-84-007L.",
+          "url": "https://www.epa.gov/sites/default/files/2020-11/documents/ethylene_oxide.pdf",
+          "note": "Temperature, pressure, exit composition and the share of ethylene that burns.",
+          "verified": {
+            "method": "official",
+            "evidence": "the parts quoted were read at www.epa.gov: title, report number and date on its cover, and every quoted range",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency (1998). Locating and Estimating Air Emissions from Sources of Benzene. EPA-454/R-98-011.",
+          "url": "https://www.epa.gov/sites/default/files/2020-11/documents/benzene_pt1.pdf",
+          "note": "Section 5.3: cumene over solid phosphoric acid with at least four moles of benzene per mole of propylene.",
+          "verified": {
+            "method": "official",
+            "evidence": "the parts quoted were read at www.epa.gov: title, report number and date on its cover, and section 5.3",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Liu, G.; Hagelin-Weaver, H.; Welt, B. (2023). A Concise Review of Catalytic Synthesis of Methanol from Synthesis Gas. Waste 1(1), 228–248.",
+          "doi": "10.3390/waste1010015",
+          "note": "Temperature, pressure and conversion per pass of the methanol card; open access.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.3390/waste1010015: authors, title, journal, volume, pages and year matched; the article was read on the publisher's page",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Shamiri, A.; Aliabadi, N. (2021). Modeling and performance improvement of an industrial ammonia synthesis reactor. Chemical Engineering Journal Advances 8, 100177.",
+          "doi": "10.1016/j.ceja.2021.100177",
+          "note": "The measured ammonia converter: pressure, bed temperatures and the ammonia at its exit.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ceja.2021.100177: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dyson, D. C.; Simon, J. M. (1968). A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst. Ind. Eng. Chem. Fundam. 7(4), 605–610.",
+          "doi": "10.1021/i160028a013",
+          "note": "The rate law behind the hill of ammonia synthesis.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i160028a013: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Glarborg, P.; Miller, J. A.; Ruscic, B.; Klippenstein, S. J. (2018). Modeling nitrogen chemistry in combustion. Progress in Energy and Combustion Science 67, 31–68.",
+          "doi": "10.1016/j.pecs.2018.01.002",
+          "note": "Review of how NO forms and disappears in flames.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.pecs.2018.01.002: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "quality-control": {
+      "references": [
+        {
+          "text": "Shewhart, W. A. (1926). Quality Control Charts. Bell System Technical Journal 5(4), 593–603.",
+          "doi": "10.1002/j.1538-7305.1926.tb00125.x",
+          "note": "The control chart, by its inventor: limits that come from the scatter of the process itself.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/j.1538-7305.1926.tb00125.x: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Shewhart, W. A. (1930). Economic Quality Control of Manufactured Product. Bell System Technical Journal 9(2), 364–389.",
+          "doi": "10.1002/j.1538-7305.1930.tb00373.x",
+          "note": "The same idea as a way to run a plant.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/j.1538-7305.1930.tb00373.x: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Shewhart, W. A. (1931). Economic Control of Quality of Manufactured Product. Van Nostrand, New York; reissued 1980 by the American Society for Quality Control, Milwaukee. ISBN 0-87389-076-0.",
+          "note": "The book that made the subject; a place to read further, not the source of any number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0873890760: title, American Society for Quality Control, Milwaukee, 501 pages, '50th anniversary commemorative reissue', 'Originally published: New York : Van Nostrand, 1931'; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Kane, V. E. (1986). Process Capability Indices. Journal of Quality Technology 18(1), 41–52.",
+          "doi": "10.1080/00224065.1986.11978984",
+          "note": "The two indices of section 4 and the index for one limit.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/00224065.1986.11978984: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Bissell, A. F. (1990). How Reliable is Your Capability Index? Applied Statistics 39(3), 331–340.",
+          "doi": "10.2307/2347383",
+          "note": "The standard error of an index estimated from n lots, used in Example 4 and in Problem 1.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2347383: author, title, journal, volume, issue, first page and year matched; the last page from the reference list deposited at Crossref by 10.1007/s00170-026-18833-9; the text was not read; the formula was checked by drawing Gaussian samples (holds from 25 lots, fails at 5)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Montgomery, D. C. (2009). Introduction to Statistical Quality Control, 6th ed. Wiley, Hoboken.",
+          "note": "Section 5.3, the statistical basis of the control chart and the average run length, ARL = 1/p (Eq. 5.2), with 370 points between false alarms for three-sigma limits (p. 191).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/montgomery-introduction-to-statistical-quality-control-6ed.pdf: title page (Sixth Edition) and the copyright line (2009 John Wiley & Sons) read in the text layer; PDF pp. 207 and 416-417 read in the text layer (printed page = PDF page - 16) (fault-diagnosis, C464)",
+            "date": "2026-11-21"
+          }
+        }
+      ]
+    },
+    "optimal-temperature": {
+      "references": [
+        {
+          "text": "Bilous, O.; Amundson, N. R. (1956). Optimum temperature gradients in tubular reactors, I. Chemical Engineering Science 5, 81–92.",
+          "doi": "10.1016/0009-2509(56)80021-3",
+          "note": "A primary source on the question of the page, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(56)80021-3: authors, title, container, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Denbigh, K. G. (1958). Optimum temperature sequences in reactors. Chemical Engineering Science 8, 125–132.",
+          "doi": "10.1016/0009-2509(58)80043-3",
+          "note": "A primary source on sequences of temperatures, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(58)80043-3: author, title, container, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Levenspiel, O. (1999). Chemical Reaction Engineering, 3rd ed. Wiley. ISBN 047125424X.",
+          "note": "Chapter 8 'Design for Nonisothermal Reactors', 8.1 temperature and pressure effects in single reactions.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Open Library ISBN 047125424X (3rd edition, Wiley); chapter and section titles read in ~/Choupo-Literature/levenspiel-chemical-reaction-engineering-3ed.epub (Wiley India reprint) (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Nelder, J. A.; Mead, R. (1965). A simplex method for function minimization. The Computer Journal 7(4), 308–313.",
+          "doi": "10.1093/comjnl/7.4.308",
+          "note": "The method that moves the piece temperatures in most of the searches of the page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/comjnl/7.4.308: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-11-24"
+          }
+        },
+        {
+          "text": "Vassiliadis, V. S.; Sargent, R. W. H.; Pantelides, C. C. (1994). Solution of a class of multistage dynamic optimization problems. 1. Problems without path constraints. Industrial & Engineering Chemistry Research 33(9), 2111–2122.",
+          "doi": "10.1021/ie00033a014",
+          "note": "A primary source on optimization over stages in time, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00033a014: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Williams, T. J.; Otto, R. E. (1960). A generalized chemical processing model for the investigation of computer control. Transactions of the American Institute of Electrical Engineers, Part I 79(5), 458–473.",
+          "doi": "10.1109/tce.1960.6367296",
+          "note": "The plant of the last example, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1109/tce.1960.6367296: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "layers-of-protection": {
+      "references": [
+        {
+          "text": "U.S. Chemical Safety and Hazard Investigation Board (2009). T2 Laboratories, Inc. Runaway Reaction. Investigation Report 2008-3-I-FL.",
+          "url": "https://www.csb.gov/assets/1/20/t2_final_copy_9_17_09.pdf",
+          "note": "The batch reactor of section 1: the ten minutes, the casualties, the cooling system without a second source and the relief system sized for normal operation.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the report was downloaded from csb.gov and read in the parts quoted: 1:23 and 1:33 pm, 4 killed and 32 injured, single-point failures of the cooling system, no emergency source of cooling, relief system designed for normal operating conditions",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Buncefield Standards Task Group (2007). Safety and environmental standards for fuel storage sites. Final report. Health and Safety Executive.",
+          "url": "https://www.icheme.org/media/10697/safety-and-environmental-standards-for-fuel-storage-sites.pdf",
+          "note": "Definition of an independent layer, the worked tank overfill of Example 7, the ten and forty minutes of an operator (quoted there from a handbook) and the test from end to end.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "downloaded and read in the parts used: paragraphs 22, 24, 28 to 37, 43 to 45, 48 and 54, and the worked example of Appendix 1; the handbook quoted in paragraph 54 was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Health and Safety Executive. Control systems. Technical measures document (COMAH safety report assessment).",
+          "url": "https://www.hse.gov.uk/comah/sragtech/techmeascontsyst.htm",
+          "note": "The bounds of the ladder: an ordinary control system not better than 10⁻⁵ dangerous failures per hour, an operator who responds to an alarm 0.1 typical and 0.01 best.",
+          "verified": {
+            "method": "official",
+            "evidence": "hse.gov.uk page fetched and read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Defense Nuclear Facilities Safety Board (2011). Letter to the U.S. Department of Energy of May 5, 2011, with the staff report Review of the Instrumentation and Control Design for the Waste Treatment and Immobilization Plant, Hanford Site.",
+          "url": "https://ehss.energy.gov/deprep/2011/FB11Y05A.PDF",
+          "note": "Table 1 prints the three safety integrity levels and their bands of average probability of failure on demand.  The report also gives cases of layers that were not independent of the cause.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "downloaded; the pages with Table 1 were read as pictures: level 1 from 1E-1 to 1E-2, level 2 from 1E-2 to 1E-3, level 3 from 1E-3 to 1E-4, for the standard ANSI/ISA-84.01-1996",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Stoessel, F. (2020). Thermal Safety of Chemical Processes, 2nd ed. Wiley-VCH.",
+          "doi": "10.1002/9783527696918",
+          "note": "MTSR, MTT, TD24 and the criticality classes.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9783527696918: authors, title, container, volume, pages and year matched (C259 safety-and-layout audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Crowl, D. A.; Louvar, J. F. (2019). Chemical Process Safety: Fundamentals with Applications, 4th ed. Pearson. ISBN 978-0-13-485777-0.",
+          "note": "The undergraduate process-safety text.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Pearson catalogue: title, 4th ed., 2019, ISBN (C259 safety-and-layout audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Health and Safety Executive (2000). Better alarm handling. Chemicals Sheet No 6 (CHIS6). Sudbury: HSE Books.",
+          "url": "https://www.hse.gov.uk/PuBns/chis6.pdf",
+          "note": "Guidance of the UK safety regulator, four pages, free on hse.gov.uk; read in full.  It quotes the alarm-rate targets and the proportions of priorities from the EEMUA guide (pages 37 and 65), which was not read.",
+          "verified": {
+            "method": "official",
+            "evidence": "PDF downloaded from hse.gov.uk and read in full 2026-11-13 (pdftotext): title, Chemicals Sheet No 6, 'information current at 3/00', Step 1 on alarm necessity and rate targets, prioritisation box, Step 2 on quick fixes",
+            "date": "2026-11-13"
+          }
+        },
+        {
+          "text": "Center for Chemical Process Safety. Layer of Protection Analysis: Simplified Process Risk Assessment. Wiley, online edition 2010.",
+          "doi": "10.1002/9780470935590",
+          "note": "The book of the method, listed as further reading.  It was not read, and nothing in this chapter is taken from it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9780470935590: author, title, subtitle and ISBN 978-0-8169-0811-0 of the print book matched; the record's date, 2010, is that of the online edition; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Crawley, F.; Tyler, B. (2015). HAZOP: Guide to Best Practice. Elsevier. ISBN 978-0-323-39460-4.",
+          "note": "Further reading on guide words and deviations; not read, nothing taken from it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org, records of three chapters (10.1016/b978-0-323-39460-4.00003-7, .00005-0, .00011-6): book title, authors, year and ISBN matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "IEC (2016). IEC 61882:2016, Hazard and operability studies (HAZOP studies) - Application guide, Edition 2.0. International Electrotechnical Commission.",
+          "url": "https://webstore.iec.ch/en/publication/24321",
+          "note": "The standard of the HAZOP study, a paid document listed as further reading only; not read, nothing taken from it.",
+          "verified": {
+            "method": "official",
+            "evidence": "IEC webstore publication page: number, title, edition and year; the body is paid and was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "IEC (2016). IEC 61511-1:2016, Functional safety - Safety instrumented systems for the process industry sector - Part 1, Edition 2.0. International Electrotechnical Commission.",
+          "url": "https://webstore.iec.ch/en/publication/24241",
+          "note": "The standard behind the safety integrity levels, a paid document listed as further reading only; not read, nothing taken from it.",
+          "verified": {
+            "method": "official",
+            "evidence": "IEC webstore publication page: number, title, edition and year; the body is paid and was not read",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "plant-test": {
+      "references": [
+        {
+          "text": "Ziegler, J. G.; Nichols, N. B. (1942). Optimum settings for automatic controllers. Trans. ASME 64(8), 759–765.",
+          "doi": "10.1115/1.4019264",
+          "note": "The rule for the reaction curve, and quarter decay as its aim.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4019264: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Cohen, G. H.; Coon, G. A. (1953). Theoretical Consideration of Retarded Control. Trans. ASME 75(5), 827–834.",
+          "doi": "10.1115/1.4015451",
+          "note": "The same aim, corrected for plants in which the dead time is a large part of the whole.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4015451: authors, title, journal, volume, issue, pages and year matched (the record files the old Transactions under a later journal name); the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Rivera, D. E.; Morari, M.; Skogestad, S. (1986). Internal model control: PID controller design. Industrial & Engineering Chemistry Process Design and Development 25(1), 252–265.",
+          "doi": "10.1021/i200032a041",
+          "note": "Settings from a declared response time of the closed loop.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200032a041: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Sundaresan, K. R.; Krishnaswamy, P. R. (1978). Estimation of time delay time constant parameters in time, frequency, and Laplace domains. The Canadian Journal of Chemical Engineering 56(2), 257–262.",
+          "doi": "10.1002/cjce.5450560215",
+          "note": "The two crossings at 35.3 % and 85.3 %.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/cjce.5450560215: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
+          "note": "A textbook for further reading on step tests and tuning; the source of no number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "bibliographic record carried from tank-response and loop-placement, where the title page was checked (2026-11-22); not read for this chapter",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "diffusion-and-films": {
+      "references": [
+        {
+          "text": "Einstein, A. (1905). Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen. Annalen der Physik 322(8), 549–560.",
+          "doi": "10.1002/andp.19053220806",
+          "note": "The random walk of small particles and its mean square distance.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/andp.19053220806: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Marrero, T. R.; Mason, E. A. (1972). Gaseous Diffusion Coefficients. Journal of Physical and Chemical Reference Data 1(1), 3–118.",
+          "doi": "10.1063/1.3253094",
+          "note": "The recommended gas values of section 5 with their uncertainty (Tables 11 to 13, Equations 4.3-1 and 4.3-2), and how gas pairs are measured.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the reprint served openly by NIST, srd.nist.gov/jpcrdreprint/1.3253094.pdf: title page and pages 32 to 36 read (equations 4.3-1 and 4.3-2, Figure 4, Tables 10 to 13); authors, title, journal, volume, issue and pages as printed",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Fuller, E. N.; Schettler, P. D.; Giddings, J. C. (1966). New method for prediction of binary gas-phase diffusion coefficients. Ind. Eng. Chem. 58(5), 18–27.",
+          "doi": "10.1021/ie50677a007",
+          "note": "The correlation for the diffusivity of a gas pair.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50677a007: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Wilke, C. R.; Chang, P. (1955). Correlation of diffusion coefficients in dilute solutions. AIChE Journal 1(2), 264–270.",
+          "doi": "10.1002/aic.690010222",
+          "note": "The correlation for a trace of a solute in a liquid.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690010222: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Vignes, A. (1966). Diffusion in Binary Solutions. Variation of Diffusion Coefficient with Composition. Industrial & Engineering Chemistry Fundamentals 5(2), 189–199.",
+          "doi": "10.1021/i160018a007",
+          "note": "The rule of section 6 between the two ends of a liquid mixture.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i160018a007: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Cullinan, H. T.; Toor, H. L. (1965). Diffusion in the Three-Component Liquid System Acetone-Benzene-Carbon Tetrachloride. Journal of Physical Chemistry 69(11), 3941–3949.",
+          "doi": "10.1021/j100895a050",
+          "note": "The four measured numbers of a mixture of three liquids.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/j100895a050: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Lewis, W. K.; Whitman, W. G. (1924). Principles of Gas Absorption. Industrial & Engineering Chemistry 16(12), 1215–1220.",
+          "doi": "10.1021/ie50180a002",
+          "note": "The film picture of gas absorption.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50180a002: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Danckwerts, P. V. (1951). Significance of Liquid-Film Coefficients in Gas Absorption. Industrial & Engineering Chemistry 43(6), 1460–1467.",
+          "doi": "10.1021/ie50498a055",
+          "note": "A liquid surface that is renewed, as an alternative to the still film.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50498a055: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Chilton, T. H.; Colburn, A. P. (1934). Mass Transfer (Absorption) Coefficients: Prediction from Data on Heat Transfer and Fluid Friction. Industrial & Engineering Chemistry 26(11), 1183–1187.",
+          "doi": "10.1021/ie50299a012",
+          "note": "The analogy behind the exponent 2/3 of the boundary layer.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50299a012: authors, title, container, volume 26, issue 11, pages 1183-1187 and year 1934 matched; text not read",
+            "date": "2026-12-15"
+          }
+        },
+        {
+          "text": "Rocha, J. A.; Bravo, J. L.; Fair, J. R. (1996). Distillation Columns Containing Structured Packings: A Comprehensive Model for Their Performance. 2. Mass-Transfer Model. Ind. Eng. Chem. Res. 35(5), 1660–1667.",
+          "doi": "10.1021/ie940406i",
+          "note": "The law for the sheet packing of sections 7 and 8.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie940406i: authors, title (part 2), container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
+          "doi": "10.1205/026387699526520",
+          "note": "The law for the ring packing of section 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Geraldes, V.; Afonso, M. D. (2007). Prediction of the concentration polarization in the nanofiltration/reverse osmosis of dilute multi-ionic solutions. Journal of Membrane Science 300(1–2), 20–27.",
+          "doi": "10.1016/j.memsci.2007.04.025",
+          "note": "The stirred cell with dye, sodium and chloride ions of sections 7 to 9.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.memsci.2007.04.025: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Bird, R. B.; Stewart, W. E.; Lightfoot, E. N. (2002). Transport Phenomena, 2nd ed. Wiley. ISBN 0471410772.",
+          "note": "Textbook treatment of diffusion in gases, liquids and films.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "reactive-absorption": {
+      "references": [
+        {
+          "text": "Missen, R. W.; Mims, C. A.; Saville, B. A. (1999). Introduction to Chemical Reaction Engineering and Kinetics. Wiley. ISBN 0-471-16339-2.",
+          "note": "The enhancement factor, the Hatta number and the limit of the supply on the film model (Sect. 9.2).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/missen-introduction-chemical-reaction-engineering-kinetics-1ed.pdf: publisher, copyright 1999 and ISBN 0-471-16339-2 read in the text layer of the front matter; PDF pp. 258-276 read, pp. 269-272 as page images (printed page = PDF page - 18) (one-flux-many-units, C401)",
+            "date": "2026-11-14"
+          }
+        },
+        {
+          "text": "van Krevelen, D. W.; Hoftijzer, P. J. (1948). Kinetics of gas-liquid reactions part I. General theory. Recueil des Travaux Chimiques des Pays-Bas 67(7), 563–586.",
+          "doi": "10.1002/recl.19480670708",
+          "note": "The enhancement factor between the fast reaction and the limit of the supply.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/recl.19480670708: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Pohorecki, R.; Moniuk, W. (1988). Kinetics of reaction between carbon dioxide and hydroxyl ions in aqueous electrolyte solutions. Chemical Engineering Science 43(7), 1677–1684.",
+          "doi": "10.1016/0009-2509(88)85159-5",
+          "note": "The rate constant of section 4 and the scatter of its measurements in section 8, through the shipped record.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(88)85159-5: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Versteeg, G. F.; van Swaaij, W. P. M. (1988). Solubility and diffusivity of acid gases (carbon dioxide, nitrous oxide) in aqueous alkanolamine solutions. Journal of Chemical & Engineering Data 33(1), 29–34.",
+          "doi": "10.1021/je00051a011",
+          "note": "The diffusivity of CO₂ in water, through the shipped cases.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/je00051a011: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
+          "doi": "10.1205/026387699526520",
+          "note": "The law for the metal rings of the tower.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Onda, K.; Takeuchi, H.; Okumoto, Y. (1968). Mass transfer coefficients between gas and liquid phases in packed columns. Journal of Chemical Engineering of Japan 1(1), 56–62.",
+          "doi": "10.1252/jcej.1.56",
+          "note": "The law for the ceramic saddles of the laboratory column.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1252/jcej.1.56: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Tontiwachwuthikul, P.; Meisen, A.; Lim, C. J. (1992). CO2 absorption by NaOH, monoethanolamine and 2-amino-2-methyl-1-propanol solutions in a packed column. Chemical Engineering Science 47(2), 381–390.",
+          "doi": "10.1016/0009-2509(92)80028-b",
+          "note": "The twelve measured runs of section 8, through the shipped cases.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(92)80028-b: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Aboudheir, A.; Tontiwachwuthikul, P.; Chakma, A.; Idem, R. (2003). Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine solutions. Chemical Engineering Science 58(23–24), 5195–5210.",
+          "doi": "10.1016/j.ces.2003.08.014",
+          "note": "The rate law of the amine row in section 9, through the shipped record.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ces.2003.08.014: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "velocity-profile": {
+      "references": [
+        {
+          "text": "Chhabra, R. P.; Richardson, J. F. (2008). Flow in Pipes and in Conduits of Non-circular Cross-sections. In Non-Newtonian Flow and Applied Rheology, 2nd ed., 110–205. Butterworth-Heinemann.",
+          "doi": "10.1016/b978-0-7506-8532-0.00003-2",
+          "note": "The polymer solution (Example 3.1) and the clay slurry (Example 3.3) of the chapter, with the printed answers that the runs are compared with.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/b978-0-7506-8532-0.00003-2: authors, chapter title, book title, pages and year matched; the examples are read through the cases pipe04 and pipe05, which quote them with their pages, not in the book",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Metzner, A. B.; Reed, J. C. (1955). Flow of non-Newtonian fluids—correlation of the laminar, transition, and turbulent-flow regions. AIChE Journal 1(4), 434–440.",
+          "doi": "10.1002/aic.690010409",
+          "note": "The effective viscosity and the Reynolds number of section 8.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690010409: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dodge, D. W.; Metzner, A. B. (1959). Turbulent flow of non-Newtonian systems. AIChE Journal 5(2), 189–204.",
+          "doi": "10.1002/aic.690050214",
+          "note": "The turbulent method that one of the runs declares.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690050214: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Herschel, W. H.; Bulkley, R. (1926). Konsistenzmessungen von Gummi-Benzollösungen. Kolloid-Zeitschrift 39(4), 291–300.",
+          "doi": "10.1007/bf01432034",
+          "note": "The flow curve with a yield stress and a power law, the form of the clay slurry.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf01432034: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Absi, R. (2009). A simple eddy viscosity formulation for turbulent boundary layers near smooth walls. Comptes Rendus Mécanique 337(3), 158–165.",
+          "doi": "10.1016/j.crme.2009.03.010",
+          "note": "The extent of the viscous sublayer, five wall units, and the velocity in proportion to the distance inside it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.crme.2009.03.010: author, title, journal, volume, issue, pages and year matched; the statement (viscous sublayer for y+ < 5, U+ = y+) read in the introduction of the author's version, arXiv 1106.0985",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Nikuradse, J. (1950). Laws of Flow in Rough Pipes. NACA Technical Memorandum 1292. Translation of Strömungsgesetze in rauhen Rohren, VDI-Forschungsheft 361, 1933.",
+          "note": "Roughness has no effect while its bumps lie inside the laminar layer at the wall, and begins to count when they reach through it.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "ntrs.nasa.gov citation 19930093938, the scanned report: the three ranges of the resistance curves and the summary read in the text layer",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Bird, R. B.; Stewart, W. E.; Lightfoot, E. N. (2002). Transport Phenomena, 2nd ed. Wiley. ISBN 0471410772.",
+          "note": "Velocity distributions in laminar flow by a balance of momentum; a place to read further.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read) (record carried to local-balance, C747 P7, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "condensing-through-air": {
+      "references": [
+        {
+          "text": "Colburn, A. P.; Hougen, O. A. (1934). Design of Cooler Condensers for Mixtures of Vapors with Noncondensing Gases. Industrial & Engineering Chemistry 26(11), 1178–1182.",
+          "doi": "10.1021/ie50299a011",
+          "note": "The balance of two fluxes at the surface of the condensate.  Further reading; the text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50299a011: authors, title, container, volume 26, issue 11, pages 1178-1182 and year 1934 matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Hwang, J.-H.; Bang, J.; Jerng, D.-W. (2023). Assessment of CUPID code used for condensation heat transfer analysis under steam-air mixture conditions. Nuclear Engineering and Technology 55(4), 1400–1409.",
+          "doi": "10.1016/j.net.2022.12.032",
+          "note": "The measured tube and plate of section 6: Tables 1 and 2, points read from Figures 4 and 5.  Open access.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the open-access PDF of the publisher read in full: title page (authors, journal, volume 55, year 2023, pages 1400-1409, DOI), section 2 (the two test rigs), Tables 1 and 2, Figures 4 and 5; issue 4 from api.crossref.org/works/10.1016/j.net.2022.12.032",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Marrero, T. R.; Mason, E. A. (1972). Gaseous Diffusion Coefficients. Journal of Physical and Chemical Reference Data 1(1), 3–118.",
+          "doi": "10.1063/1.3253094",
+          "note": "The recommended diffusivity of water vapor in air and its uncertainty, against which section 5 sets the estimate.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the reprint served openly by NIST, srd.nist.gov/jpcrdreprint/1.3253094.pdf: title page and pages 32 to 36 read (equations 4.3-1 and 4.3-2, Figure 4, Tables 10 to 13); authors, title, journal, volume, issue and pages as printed",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Othmer, D. F. (1929). The Condensation of Steam. Industrial & Engineering Chemistry 21(6), 576–583.",
+          "doi": "10.1021/ie50234a018",
+          "note": "The classical measurements of steam with a little air.  Further reading; the text was not read for this page and no number of it is quoted.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50234a018: author, title, container, volume 21, issue 6, pages 576-583 and year 1929 matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Lewis, W. K. (1922). The evaporation of a liquid into a gas. Trans. ASME 44, 325–332.",
+          "doi": "10.1115/1.4058175",
+          "note": "The origin of the Lewis relation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4058175: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Chilton, T. H.; Colburn, A. P. (1934). Mass Transfer (Absorption) Coefficients: Prediction from Data on Heat Transfer and Fluid Friction. Industrial & Engineering Chemistry 26(11), 1183–1187.",
+          "doi": "10.1021/ie50299a012",
+          "note": "The analogy that gives the ratio of the two films in section 8.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50299a012: authors, title, container, volume 26, issue 11, pages 1183-1187 and year 1934 matched; text not read",
+            "date": "2026-12-15"
+          }
+        }
+      ]
+    },
+    "loop-instruments": {
+      "references": [
+        {
+          "text": "Rivera, D. E.; Morari, M.; Skogestad, S. (1986). Internal model control: PID controller design. Industrial & Engineering Chemistry Process Design and Development 25(1), 252–265.",
+          "doi": "10.1021/i200032a041",
+          "note": "The rule that gives the settings of Example 1 from a declared response time.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200032a041: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Romero Segovia, V.; Hägglund, T.; Åström, K. J. (2014). Measurement noise filtering for PID controllers. Journal of Process Control 24(4), 299–313.",
+          "doi": "10.1016/j.jprocont.2014.01.017",
+          "note": "Further reading: a filter and a controller designed together; the source of no number here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.jprocont.2014.01.017: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
+          "note": "A textbook for further reading on instruments and digital control; the source of no number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "bibliographic record carried from tank-response and loop-placement, where the title page was checked (2026-11-22); not read for this chapter",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "film-coefficient": {
+      "references": [
+        {
+          "text": "Lienhard V, J. H.; Lienhard IV, J. H. (2024). A Heat Transfer Textbook, 6th ed. Phlogiston Press, Cambridge, Massachusetts.",
+          "url": "https://ahtt.mit.edu",
+          "note": "The textbook of this chapter, free to download. Read: the table of typical coefficients with the 1 mm wire (p. 21), the critical radius (pp. 69-71), radiation as a coefficient (pp. 71-72), the accuracy of Gnielinski's law (p. 369), free convection around a cylinder (pp. 430-431), film condensation on a tube (p. 452) and the accuracy of Rohsenow's law (pp. 482-483).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf (version 6.00) downloaded; title page and the printed pages named in the note read; equations 2.27, 2.31, 7.41, 7.42, 8.28, 8.29, 8.67 and 9.4 compared with those used",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Churchill, S. W.; Chu, H. H. S. (1975). Correlating equations for laminar and turbulent free convection from a horizontal cylinder. International Journal of Heat and Mass Transfer 18(9), 1049–1053.",
+          "doi": "10.1016/0017-9310(75)90222-7",
+          "note": "The formula of section 8. Read in the textbook above, not in the paper.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0017-9310(75)90222-7: authors, title, journal, volume, issue, pages and year matched; the text was not read, the equation was compared in Lienhard and Lienhard (2024), eq. 8.29",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Gnielinski, V. (1975). Neue Gleichungen für den Wärme- und den Stoffübergang in turbulent durchströmten Rohren und Kanälen. Forschung im Ingenieurwesen 41(1), 8–16.",
+          "doi": "10.1007/BF02559682",
+          "note": "Further reading: the law for the coefficient inside the tubes. Read in the textbook above.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/BF02559682: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dittus, F. W.; Boelter, L. M. K. (1985). Heat transfer in automobile radiators of the tubular type. International Communications in Heat and Mass Transfer 12(1), 3–22.",
+          "doi": "10.1016/0735-1933(85)90003-X",
+          "note": "Further reading: a reprint of the 1930 work behind the second law of section 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0735-1933(85)90003-X: authors, title, journal, volume, issue, pages and year of the reprint matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Rohsenow, W. M. (1952). A Method of Correlating Heat-Transfer Data for Surface Boiling of Liquids. Transactions of the ASME 74(6), 969–975.",
+          "doi": "10.1115/1.4015984",
+          "note": "Further reading: the law for boiling. Read in the textbook above.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4015984: author, title, volume, issue, pages and year matched (Crossref lists the container under the journal's present name, Journal of Fluids Engineering); the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Kern, D. Q. (1950). Process Heat Transfer. McGraw-Hill.",
+          "note": "Further reading: the method for the flow around the tubes that the simulator names. Not read for this chapter.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/kern-process-heat-transfer.pdf, ch. 7 printed pp. 147-148 read; Open Library lists the 1950 first publication (C259 separations/heat/control audit) (record carried to film-coefficient, C1062, 2026-12-24: not re-read)",
+            "date": "2026-11-09"
           }
         }
       ]

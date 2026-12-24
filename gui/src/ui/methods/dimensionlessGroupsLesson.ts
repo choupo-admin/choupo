@@ -329,7 +329,7 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "A few groups keep their home in the chapter of the equipment that uses them, because the definition "
       + "there is the local derivation: the {@thiele-modulus|Thiele modulus} and the {@weisz-modulus|Weisz modulus} of a catalyst pellet, the "
       + "{@mach-number|Mach number} of a nozzle, the {@archimedes-number|Archimedes number} of a fluidized bed and the {@friction-factor|friction factor} of a line.  "
-      + "The groups of natural convection, of transient conduction and of two-phase flow are outside this chapter.",
+      + "The groups of {@free-convection|natural convection}, of transient conduction and of two-phase flow are outside this chapter.",
     note: "A group of order one decides nothing: each group is a ratio of estimates of the terms, and the "
       + "boundary between two regimes is a range and not a line.",
   },

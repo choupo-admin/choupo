@@ -76,6 +76,18 @@ import { LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
 import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
+import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnConvergenceLesson.js";
+import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
+import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
+import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
+import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
+import { LOOP_INSTRUMENTS_QUIZ, LOOP_INSTRUMENTS_STEPS } from "../src/ui/methods/loopInstrumentsLesson.js";
+import { REACTIVE_QUIZ, REACTIVE_STEPS } from "../src/ui/methods/reactiveAbsorptionLesson.js";
+import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
+import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
+import { CONDENSING_QUIZ, CONDENSING_STEPS } from "../src/ui/methods/condensingThroughAirLesson.js";
+import { FILM_QUIZ, FILM_STEPS } from "../src/ui/methods/filmCoefficientLesson.js";
+import { QUALITY_QUIZ, QUALITY_STEPS } from "../src/ui/methods/qualityControlLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
 import { RecycleAndPurgeTool } from "../src/ui/methods/RecycleAndPurgeTool.js";
@@ -179,6 +191,8 @@ import { TwoRootsTool } from "../src/ui/methods/TwoRootsTool.js";
 import { TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "../src/ui/methods/twoRootsLesson.js";
 import { GAS_QUIZ, GAS_STEPS } from "../src/ui/methods/gasLineLesson.js";
 import { GasLineTool } from "../src/ui/methods/GasLineTool.js";
+import { MINLP_QUIZ, MINLP_STEPS } from "../src/ui/methods/minlpLesson.js";
+import { MinlpTool } from "../src/ui/methods/MinlpTool.js";
 import { OPT_QUIZ_ALL, OPT_STEPS_ALL } from "../src/ui/methods/bayesOpt/optimizersWithBayes.js";
 import { StiffChemistryTool } from "../src/ui/methods/StiffChemistryTool.js";
 import { IPM_QUIZ, IPM_STEPS } from "../src/ui/methods/interiorPointLesson.js";
@@ -197,6 +211,7 @@ import { QuasiNewtonTool } from "../src/ui/methods/QuasiNewtonTool.js";
 import { ISO_QUIZ, ISO_STEPS } from "../src/ui/methods/adsorptionIsothermsLesson.js";
 import { AdsorptionIsothermsTool } from "../src/ui/methods/AdsorptionIsothermsTool.js";
 
+import { PROGRAM_QUIZ, PROGRAM_STEPS } from "../src/ui/methods/optimalTemperatureLesson.js";
 import { APPROACH_QUIZ, APPROACH_STEPS } from "../src/ui/methods/approachToEquilibriumLesson.js";
 import { ApproachToEquilibriumTool } from "../src/ui/methods/ApproachToEquilibriumTool.js";
 
@@ -461,7 +476,12 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
     lesson: OPT_STEPS_ALL, lessonName: "OPT_STEPS_ALL",
     file: "src/ui/methods/OptimizersTool.tsx", tool: OptimizersTool,
-    maxQuestions: { n: 29, why: "C499, C535, C587, C1001, C1012: the chapter carries four lessons, the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5), the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3) the group on integer decisions (6) and the group on the optimality conditions (5)" },
+    maxQuestions: { n: 23, why: "C499, C535, C587, C1012: the chapter carries four lessons: the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5), the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3) and the group on the optimality conditions (5)" },
+  },
+  minlp: {
+    quiz: MINLP_QUIZ, quizName: "MINLP_QUIZ",
+    lesson: MINLP_STEPS, lessonName: "MINLP_STEPS",
+    file: "src/ui/methods/MinlpTool.tsx", tool: MinlpTool,
   },
   "stiff-chemistry": {
     quiz: SC_QUIZ, quizName: "SC_QUIZ",
@@ -617,6 +637,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: APPROACH_QUIZ, quizName: "APPROACH_QUIZ", lesson: APPROACH_STEPS, lessonName: "APPROACH_STEPS",
     file: "src/ui/methods/ApproachToEquilibriumTool.tsx", tool: ApproachToEquilibriumTool,
   },
+  "optimal-temperature": {
+    quiz: PROGRAM_QUIZ, quizName: "PROGRAM_QUIZ", lesson: PROGRAM_STEPS, lessonName: "PROGRAM_STEPS",
+    file: "src/ui/methods/OptimalTemperatureTool.tsx",
+  },
   "batch-adsorption": {
     quiz: BATCH_QUIZ, quizName: "BATCH_QUIZ", lesson: BATCH_STEPS, lessonName: "BATCH_STEPS",
     file: "src/ui/methods/BatchAdsorptionTool.tsx", tool: BatchAdsorptionTool,
@@ -703,6 +727,54 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "cold-from-heat": {
     quiz: COLD_QUIZ, quizName: "COLD_QUIZ", lesson: COLD_STEPS, lessonName: "COLD_STEPS",
     file: "src/ui/methods/ColdFromHeatTool.tsx",
+  },
+  "operating-window": {
+    quiz: WINDOW_QUIZ, quizName: "WINDOW_QUIZ", lesson: WINDOW_STEPS, lessonName: "WINDOW_STEPS",
+    file: "src/ui/methods/OperatingWindowTool.tsx",
+  },
+  "column-convergence": {
+    quiz: CONVERGENCE_QUIZ, quizName: "CONVERGENCE_QUIZ", lesson: CONVERGENCE_STEPS, lessonName: "CONVERGENCE_STEPS",
+    file: "src/ui/methods/ColumnConvergenceTool.tsx",
+  },
+  "absorption-chiller": {
+    quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",
+    file: "src/ui/methods/AbsorptionChillerTool.tsx",
+  },
+  "layers-of-protection": {
+    quiz: LAYERS_QUIZ, quizName: "LAYERS_QUIZ", lesson: LAYERS_STEPS, lessonName: "LAYERS_STEPS",
+    file: "src/ui/methods/LayersOfProtectionTool.tsx",
+  },
+  "plant-test": {
+    quiz: PLANT_TEST_QUIZ, quizName: "PLANT_TEST_QUIZ", lesson: PLANT_TEST_STEPS, lessonName: "PLANT_TEST_STEPS",
+    file: "src/ui/methods/PlantTestTool.tsx",
+  },
+  "film-coefficient": {
+    quiz: FILM_QUIZ, quizName: "FILM_QUIZ", lesson: FILM_STEPS, lessonName: "FILM_STEPS",
+    file: "src/ui/methods/FilmCoefficientTool.tsx",
+  },
+  "velocity-profile": {
+    quiz: PROFILE_QUIZ, quizName: "PROFILE_QUIZ", lesson: PROFILE_STEPS, lessonName: "PROFILE_STEPS",
+    file: "src/ui/methods/VelocityProfileTool.tsx",
+  },
+  "loop-instruments": {
+    quiz: LOOP_INSTRUMENTS_QUIZ, quizName: "LOOP_INSTRUMENTS_QUIZ", lesson: LOOP_INSTRUMENTS_STEPS, lessonName: "LOOP_INSTRUMENTS_STEPS",
+    file: "src/ui/methods/LoopInstrumentsTool.tsx",
+  },
+  "quality-control": {
+    quiz: QUALITY_QUIZ, quizName: "QUALITY_QUIZ", lesson: QUALITY_STEPS, lessonName: "QUALITY_STEPS",
+    file: "src/ui/methods/QualityControlTool.tsx",
+  },
+  "reactive-absorption": {
+    quiz: REACTIVE_QUIZ, quizName: "REACTIVE_QUIZ", lesson: REACTIVE_STEPS, lessonName: "REACTIVE_STEPS",
+    file: "src/ui/methods/ReactiveAbsorptionTool.tsx",
+  },
+  "diffusion-and-films": {
+    quiz: DIFFUSION_QUIZ, quizName: "DIFFUSION_QUIZ", lesson: DIFFUSION_STEPS, lessonName: "DIFFUSION_STEPS",
+    file: "src/ui/methods/DiffusionFilmsTool.tsx",
+  },
+  "condensing-through-air": {
+    quiz: CONDENSING_QUIZ, quizName: "CONDENSING_QUIZ", lesson: CONDENSING_STEPS, lessonName: "CONDENSING_STEPS",
+    file: "src/ui/methods/CondensingThroughAirTool.tsx",
   },
   "steam-distillation": {
     quiz: STEAMDIST_QUIZ, quizName: "STEAMDIST_QUIZ", lesson: STEAMDIST_STEPS, lessonName: "STEAMDIST_STEPS",

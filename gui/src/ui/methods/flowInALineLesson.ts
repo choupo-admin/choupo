@@ -100,7 +100,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "Flow area of a section; \\(A_1\\) and \\(A_2\\) at the two sections.", unit: "m2" },
       { sym: "D", means: "Internal diameter of the pipe.", unit: "m" },
     ],
-    note: "The kinetic-energy term written with the mean velocity is exact for a flat velocity profile and "
+    note: "The kinetic-energy term written with the mean velocity is exact for a flat {@velocity-profile|velocity profile} and "
       + "close for turbulent flow.  In laminar flow in a circular pipe the kinetic energy per unit mass is "
       + "\\(v^2\\) and not \\(v^2/2\\).  In a pipe of constant diameter carrying a liquid the velocity is the "
       + "same at both sections and the term vanishes.",
@@ -169,6 +169,8 @@ export const LINE_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "Group of the Churchill expression that carries the roughness.", unit: "-" },
       { sym: "B", means: "Group of the Churchill expression that acts in the transition range.", unit: "-" },
     ],
+    leadsTo: { tool: "velocity-profile", toolLabel: "Velocity profiles", stepTitle: "From rings to the velocity profile",
+      body: "That section builds the parabola from the stress in the tube, and the profiles of liquids whose viscosity changes with the flow." },
     note: "The pipe unit accepts the Colebrook-White equation, the explicit formula of Haaland and the "
       + "smooth-pipe formula of Blasius in place of the default, by the word `model` of the unit.",
   },

@@ -301,7 +301,7 @@ has to cover, two constructions each, and to prefer the tools whose
 
 % ---------------------------------------------------------------------
 \subsection*{The Distillation family \quad(\code{family=distillation})}
-Distillation is read as one family of eleven chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Distillation): \emph{Equilibrium flash} (\code{flash-operating-line}), \emph{The glass column: a distillation column seen from inside} (\code{glass-column}), \emph{Distillation (McCabe-Thiele)} (\code{mccabe}), \emph{Ponchon-Savarit method} (\code{ponchon-savarit}), \emph{Shortcut column design (FUG)} (\code{fug}), \emph{Column design} (\code{column-design}), \emph{Feed-stage location} (\code{feed-stage}), \emph{Batch distillation (Rayleigh)} (\code{rayleigh}), \emph{Equilibrium-stage and rate-based column models} (\code{equilibrium-or-rate-based}), \emph{Residue curve maps (azeotropic and extractive distillation)} (\code{residue-curves}) and \emph{A network of columns} (\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+Distillation is read as one family of twelve chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Distillation): \emph{Equilibrium flash} (\code{flash-operating-line}), \emph{The glass column: a distillation column seen from inside} (\code{glass-column}), \emph{Distillation (McCabe-Thiele)} (\code{mccabe}), \emph{Ponchon-Savarit method} (\code{ponchon-savarit}), \emph{Shortcut column design (FUG)} (\code{fug}), \emph{Column design} (\code{column-design}), \emph{Feed-stage location} (\code{feed-stage}), \emph{Batch distillation (Rayleigh)} (\code{rayleigh}), \emph{Equilibrium-stage and rate-based column models} (\code{equilibrium-or-rate-based}), \emph{Column convergence} (\code{column-convergence}), \emph{Residue curve maps (azeotropic and extractive distillation)} (\code{residue-curves}) and \emph{A network of columns} (\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits
 for an answer.  Each chapter states where the engine's relation is not the textbook's and gives both.
@@ -494,6 +494,15 @@ answer, and every number carries its origin mark.
 (\theorydest{ch:ratebased}) for the computed efficiency and the rate-based segment, and \emph{Distillation column, Wang-Henke
 bubble-point} (\theorydest{ch:distillation}) for the column and its declared Murphree efficiency.}
 
+\subsection*{Column convergence: watching the solver work \quad(\code{tool=column-convergence})}\label{sec:edu-column-convergence}
+A handbook chapter (C546), live, placed after \emph{Equilibrium-stage and rate-based column models}.  One column of toluene and n-hexadecane converges at once with 49~kmol/h of distillate, needs a second start with 50 and all four starts with 51.  The chapter follows the solver iterate by iterate to explain why.  Nine sections with one
+worked example each: the residuals of a stage and their norm; sweeps against Newton; the energy balances that join; the temperature front and the overall balance that places it; a solve whose norm falls while its front hardly moves; the four starts of the engine; what a declared start changes; a run that failed, and the specification
+behind it; and a converged column that is refused because its liquids would split.  Nine figures.  Two controls choose a recorded run (twelve distillate rates from 40 to 55~kmol/h) and a recorded iterate (0 to 80).  Four problems with worked solutions, a quiz of seven and the limits close the page.
+The rule it draws from 34 starts is that the distance the front has to move decides, not the norm of the start and not the difference in distillate rate.  Rows are marked engine or page.  The page starts no run: \file{columnConvergenceTable.json} holds native runs of shipped columns and of copies with a word or a rate changed, written by \file{bin/curate/c546\_convergence\_rows.py}.
+None of the columns is compared with a measurement.
+Theory: Theory Guide, \emph{Reading a column's iterations} (\theorydest{sec:column-convergence-read}).
+\declaredanchor{sec:column-convergence-read}
+
 % ---------------------------------------------------------------------
 \subsection*{The Absorption and extraction family \quad(\code{family=absorption-extraction})}
 Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
@@ -581,6 +590,25 @@ at the centre, the temperature rise, the flux at the surface, the conductance an
 numbers by a test.  The limits say that momentum is stated and not run, that the flux is read at the surface, and that the pellet is a teaching case.  Three open problems close the
 chapter, each with its worked solution folded apart.  Theory: Theory Guide, \emph{Local balances and fluxes: the balance on a differential volume, the three flux laws and the flux at a wall} (\theorydest{sec:local-balance}).
 \declaredanchor{sec:local-balance}
+\subsection*{Diffusion and films \quad(\code{tool=diffusion-and-films})}\label{sec:edu-diffusion-and-films}
+The chapter of the node \emph{Mass transfer} (C1062), a handbook chapter, live.  How far does a molecule get in a second by diffusion alone, and how thin is the layer that a flow leaves at a surface?
+Nine sections with ten worked examples: a random walk counted on four steps and the distance $\sqrt{Dt}$; the size of the diffusivity of a gas from speed and free path, with Fuller's correlation worked by hand; a pressure that changes $D$ and not the
+flux; a liquid read as a sphere in a viscous fluid, with the two questions that the correlation of Wilke and Chang does not answer; nine gas pairs held to the recommended values of Marrero and Mason and three liquid points held to measurements;
+one paragraph on mixtures, where one $D$ is not enough; the film thickness $D/k$ on two packings and in a stirred cell, where three solutes have three films; the film, penetration and boundary-layer pictures told apart by the exponent of $D$; and the wall of a membrane.
+Eight figures.  Two controls: a time from 1~ms to a year, and the picture drawn over the recorded coefficients.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page, assumption or reference.  The page starts no run:
+\file{diffusionFilmsTable.json} holds twenty native runs on copies of shipped cases, written by \file{bin/curate/c1062\_diffusion\_rows.py}.  The exponents are what the laws assume, not measurements, and the page says so; no dissolved gas is among the measured liquids.
+Theory: Theory Guide, \emph{Diffusion distance, the estimates held to measurements, and the film} (\theorydest{sec:diffusion-and-films}).
+\declaredanchor{sec:diffusion-and-films}
+
+\subsection*{Condensing through air \quad(\code{tool=condensing-through-air})}\label{sec:edu-condensing-through-air}
+The chapter of the node \emph{Simultaneous transport} (C1062), a handbook chapter, live.  Why does a gas that is one part in a hundred of the steam spoil one condenser and hardly touch another one?
+Nine sections with nine worked examples: pure steam on a tube, where nothing stands before the surface; the condensation curve and the air that collects as the steam leaves; the richer layer of air at the surface; the balance of two fluxes that fixes the interface temperature;
+what $1\,\%$ of air costs behind four gas films, from $1.4\,\%$ of the flux to $78\,\%$ at $0.1$~bar, with the uncertainty of the diffusivity; the film thickness that eight measured fluxes ask for; the local flux down a bundle; the wet bulb as the same balance turned round, where the film cancels; and the vent, the cold corner and the ejector.
+Nine figures.  Two controls: the pressure of the condensation curves, and the gas film at the crossing of the two fluxes.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page, assumption or reference.  The page starts no run:
+\file{condensingThroughAirTable.json} holds 153 native runs on copies of shipped cases, written by \file{bin/curate/c1062\_condensing\_rows.py}.  The balance at the surface is solved by that script and not by a unit of the engine, and the page says so.  The measured points are read from the figures of one open paper; no condenser under vacuum is among them.
+Theory: Theory Guide, \emph{Condensation through a gas that stays: the film of air, and the wet bulb} (\theorydest{sec:condensing-through-air}).
+\declaredanchor{sec:condensing-through-air}
+
 \subsection*{The books of a plant, from zero \quad(\code{tool=economics-from-zero})}\label{sec:edu-economics-from-zero}
 The first chapter of the node \emph{Costs and risk}, written as a handbook chapter for a reader with no experience of accounts.  One spray-drying plant is read
 for ten years through the three statements the engine publishes, the \emph{income statement}, the \emph{cash-flow statement} and the \emph{balance sheet}, every
@@ -907,6 +935,18 @@ runs, written to tables by \code{bin/curate/c733\_packing\_table.py} and \code{c
 and the liquid-film share of the engine's worked example is a slider in the HETP section of the equilibrium-or-rate-based chapter.  Theory: Theory Guide, \emph{The packing laws against measured points: what the packings chapter reads} (\theorydest{sec:packing-correlations-chapter}).
 \declaredanchor{sec:packing-correlations-chapter}
 
+\subsection*{Reactive absorption \quad(\code{tool=reactive-absorption})}\label{sec:edu-reactive-absorption}
+A handbook chapter (C1065), live, after \emph{Packings} in Absorption and extraction.  One tower takes CO$_2$ out of nitrogen: 0.6~\% of it with water, 45~\% with the same flow of dilute caustic soda, in which CO$_2$ dissolves worse.
+What did the hydroxide change, and what does 90~\% cost?  Nine sections with one worked example each: the two gifts of the reaction, capacity and rate; where the resistance sits; the film with its two clocks and the reaction depth; the
+Hatta number of a cell from four numbers, and why the film coefficient cancels; the limit that the supply of hydroxide sets; gas, hydroxide and enhancement along the bed, with the balance closed; the height or the hydroxide for 90~\%; twelve measured runs of a
+laboratory column beside the model, as a bound that names no cause; and the three situations in which the reaction does not help, with one row on an amine.  Eight figures.  The figure of the film draws the two ends, the two slopes and the reaction depth, because the engine
+prints no concentration inside the film.  Two controls choose recorded runs: the strength of the caustic, and the laboratory run.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page, reference or assumption.
+The page starts no run: \file{reactiveAbsorptionTable.json} holds native runs of copies of \code{packedAbsorber05\_CO2\_NaOH\_reactive}, of the twelve cases \code{packedAbsorber06\_tontiwachwuthikul\_T01} to \code{T12} and of the linear film of \code{choupoProps}, written by
+\file{bin/curate/c1065\_reactive\_rows.py}.  Four of the twelve runs give no number and stay on the page with their messages.  The comparison does not validate the model, and the paper was not read for the chapter.
+The derivation of the enhancement factor is in the chapter \emph{Mass-transfer coefficients}.
+Theory: Theory Guide, \emph{Reading a reactive absorber: capacity, rate and the height they cost} (\theorydest{sec:reactive-absorption-read}).
+\declaredanchor{sec:reactive-absorption-read}
+
 \subsection*{Choose the reboiler and the condenser \quad(\code{tool=reboiler-condenser-choice})}\label{sec:edu-reboiler-condenser-choice}
 A handbook chapter of the Distillation node, after the column-design chapter, on one column and one duty with the reboiler designed two ways by the engine: a kettle (a pool around a bundle)
 and a vertical thermosiphon (a loop driven by a density difference).  Nine sections: what the column hands over (two duties and four temperatures, with the engine's note that the reboiler duty is the remainder of the column's energy balance);
@@ -1112,6 +1152,18 @@ same sum through \code{reactionHeat}), heat released in an isothermal reactor ba
 the elements datum, and the range of the tabulated value.  Six worked examples read their numbers from the run or from the catalogue
 records; four optional problems, the limits (standard pressure, one phase along the path, the span of the polynomials) and the references.
 
+\subsection*{Temperature program \quad(\code{tool=optimal-temperature})}\label{sec:edu-optimal-temperature}
+A handbook chapter (C523), live, placed after \emph{Gibbs reactor and approach to equilibrium}.  A turns into B, B turns into C, and the page asks which temperatures along a tube give the most B.  The prize is small, about 2~\% more B than the best single
+temperature, so the chapter is about two other things: the reason for the shape of the best program, and how an optimizer's answer is tested.  Nine sections: one temperature for the whole tube; fast or clean, with the part of the reacting A that is
+kept as B; one temperature per piece; the nesting rule and the yield of very many pieces; the runs that three optimizers need; the trial of an answer that ended with the word converged, convicted before the right answer is shown; equal and reversed
+activation energies; a reversible exothermic reaction; and the same program as a batch recipe.  Twelve examples, five problems with worked solutions, a quiz of seven and the limits.  Three controls choose recorded rows: the number of pieces, the start
+of the search and the ratio of the activation energies.
+Rows are marked engine, page or assumption.  The page starts no run: \file{optimalTemperatureTable.json} holds native runs of copies of \code{steady/reactors/pfr03\_series\_selectivity} and \code{pfr02\_reversible\_wgs}, of a batch recipe and of
+\code{ctrl/ctrl16\_williams\_otto\_optimal}, written by \file{bin/curate/c523\_temperature\_rows.py}.  The yield of very many pieces is page arithmetic from the runs with ten and twenty.  The species are synthetic and nothing on the page is
+validated against a plant.
+Theory: Theory Guide, \emph{The best temperature along a tube of several pieces} (\theorydest{sec:optimal-temperature-program}).
+\declaredanchor{sec:optimal-temperature-program}
+
 \subsection*{Reactor models by the data available \quad(\code{tool=reactor-ladder})}\label{sec:edu-reactor-ladder}
 Five reactor models of one reaction, ordered by the data each requires, written as a handbook chapter with a live engine: one
 equimolar water--gas-shift feed at 10~bar divided into five equal parts, one per model, solved by \code{choupoSolve} in the browser.
@@ -1165,6 +1217,18 @@ states between two limit volumes, the case's own volume inside); the removal lin
 criterion $B > 4\gamma/(\gamma - 4)$ for one first-order reaction.  The engine finds the roots by scanning a temperature grid and
 bisecting each sign change, so two roots closer than one cell are not resolved, which a limit states.  Five worked examples, four
 optional problems, the limits and the references.
+
+\subsection*{Operating windows \quad(\code{tool=operating-window})}\label{sec:edu-operating-window}
+A handbook chapter (C417, with C218), live, placed after \emph{Stability} in the reactors branch.  It asks why ammonia, nitric acid, sulfuric acid, methanol, ethylene oxide and cumene plants run at such different temperatures and pressures.  The answer
+is built from four questions asked of any reaction: how far, how fast, what else, how much heat.  Nine sections are readings across several routes, never one section per route; a route stands whole only on its card in section 8.  The readings: a hand
+example and a schematic of a window; the logarithm of the equilibrium constant of seven reactions; what pressure buys for ammonia, methanol and sulfur trioxide, real gas beside ideal gas; the hill of the net rate of ammonia synthesis; three products
+that equilibrium rejects, and the excess of benzene in cumene; adiabatic beds of sulfur dioxide with and without absorption, the gauze that heats itself, and the heat of the rival in ethylene oxide; the quench of NO as a race of two times; six cards;
+and what the readings do not price.  Ten worked examples, seven figures, four problems with solutions, a quiz of seven.  Two controls choose recorded rows: the pressure of the line of best temperature (150, 200, 300~atm) and the cooling rate (100 to
+$10^6$~K/s).  Each card takes its equation and its family from the record of the route and prints a published window only where a document prints it.  The page starts no run: \file{operatingWindowTable.json} holds native runs on copies of eight shipped cases,
+written by \file{bin/curate/c417\_window\_rows.py}.  Only ammonia has a rate law, and nothing on the page is validated against a plant.
+Theory: Theory Guide, \emph{Operating windows: four readings of a route} (\theorydest{sec:operating-windows-of-routes}) and \emph{Cooling against reaction: the quench} (\theorydest{sec:quench-two-times}).
+\declaredanchor{sec:operating-windows-of-routes}
+\declaredanchor{sec:quench-two-times}
 
 \subsection*{The Thermodynamics family \quad(\code{family=thermodynamics})}
 State, laws and properties is read as one family of five chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ State, laws and properties): \emph{System, state and balances} (\code{thermodynamic-system}), \emph{Temperature} (\code{what-is-temperature}), \emph{Thermometer validation} (\code{thermometer-trust}), \emph{Entropy} (\code{what-is-entropy}) and \emph{Experiments in thermodynamics} (\code{thermo-experiments}); the order is a suggestion, not a lock.  The reading path of the same name
@@ -1308,6 +1372,17 @@ steam; the heat ratio built on it is marked mixed origin and carries the dry-per
 Rows are marked engine, page, reference or assumption.  The live path runs on the WebAssembly engine; the tests read a recorded native run.
 Theory: Theory Guide, \emph{Cold from heat: the reversible bound, the pump against the compressor and the steam jet} (\theorydest{sec:cold-from-heat}).
 \declaredanchor{sec:cold-from-heat}
+
+\subsection*{Absorption chiller \quad(\code{tool=absorption-chiller})}\label{sec:edu-absorption-chiller}
+A handbook chapter (C1061), live, placed after \emph{Cold from heat}, whose drawing it turns into numbers.  It closes one single-effect machine on water and lithium bromide state by state and asks two questions: how hot
+should the generator run, and how large should the solution exchanger be?  Eight sections with one worked example each: the vapor pressure of a warm salt solution against that of cold water; the ten states of the loop; the
+salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; the solution exchanger; the two walls of the generator temperature, no vapor and crystals; the cold lost in each device through
+the entropy it makes; and the choice.  Eight figures: three vapor-pressure curves, the machine with its states, the salt bars, the heat bars, the heat ratio with the temperatures along the exchanger, the loop on the map of the solution, the cold and
+the heat ratio against the generator temperature, and the losses.  Two controls choose recorded machines: the effectiveness of the exchanger from 0.1 to 0.8 and the generator temperature from 81 to 98 degrees Celsius.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or reference.  The page starts no run: \file{absorptionChillerTable.json} holds native runs of \code{steady/power/libr04\_single\_effect\_chiller} and of \code{saltSolutionTables}, written by \file{bin/curate/c1061\_chiller\_rows.py}.  The machine
+without an exchanger is page arithmetic by the first law.  The machine is a designed case and nothing on the page is validated against a plant.
+Theory: Theory Guide, \emph{The single-effect absorption chiller, state by state} (\theorydest{sec:absorption-chiller-single-effect}).
+\declaredanchor{sec:absorption-chiller-single-effect}
 
 \subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
 The last chapter of the Thermodynamics family (C679), written as a handbook chapter.  Each experiment is one apparatus with the same six
@@ -2200,6 +2275,18 @@ $T_\mathrm{p} + X_\mathrm{ac}\,\Delta T_\mathrm{ad}\,M_\mathrm{f}/M(t)$ holds th
 examples on the engine's runs.
 \declaredanchor{ch:batch-adiabatic}
 
+\subsection*{Layers of protection \quad(\code{tool=layers-of-protection})}\label{sec:edu-layers-of-protection}
+A handbook chapter (C1062), live, in the group \emph{Scenarios and layers of protection}.  A reactor has a temperature loop, an alarm, a trip and a relief valve: is that enough?  Nine sections with ten worked
+examples on one fictitious reaction that loses its cooling: guide words on two lines of the drawing, and the hidden deviation of a feed that comes too fast; the scenario as a clock from the failure to the boiling point; the last useful
+moment to stop the feed at five dosing rates, and why a trip on the feed protects no batch; the size of a quench by the first law, whose end does not depend on its instant; one thermometer for three devices; the frequency of the cause
+times the probabilities of failure, first on a tank overfill worked in a regulator's report and then on seven ladders of the reactor; a trip that sleeps, its test interval and two trips with a common cause; and why the relief valve is
+last.  Nine figures.  Two controls: the time between two portions (900 to 60~s) and the way the reactor is run or what is wrong with it.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page, reference or assumption.  The page starts no run: \file{layersOfProtectionTable.json} holds the results of 124 native runs on copies of \code{batch26\_cooling\_failure}, \code{batch27\_semibatch\_dosing},
+\code{bubble01\_reaction\_mass\_boiling\_point} and \code{ctrl25\_tank\_imposed\_outflow\_step}, written by \file{bin/curate/c1062\_layers\_rows.py}.  Every frequency and probability of the reactor is declared and called
+illustrative on the figure itself.
+Theory: Theory Guide, \emph{Scenarios, time to act and independent layers} (\theorydest{sec:layers-of-protection}).
+\declaredanchor{sec:layers-of-protection}
+
 \subsection*{Thermometer validation and the temperature scale \quad(\code{tool=thermometer-trust})}\label{sec:edu-thermometer-trust}
 A handbook chapter on the validation of a thermometer against a temperature known only through thermometers.  The engine solves the
 compressibility factor of nitrogen at 500.012\,K on a pressure scan whose upper end is a control; the chapter derives the first-order
@@ -2284,15 +2371,8 @@ references.
 The chapter closes with the engine's MADS in blocks of poll points on a pool of processes (the same history at any thread count), its
 speculative and quadratic search step, and column design by relaxation (\code{optim13}, \code{optim15}), and the
 1993 problem MT1 (\code{optim14}); every device the engine adds is listed with the log line that announces it.
-A group on integer decisions (steps 20 to 26) follows: what a mixed-integer nonlinear program is, on four shipped cases split into
-their integer and continuous decisions; why a stage count is a count of equations, with the recorded run of a count written with a
-fraction; the relaxation as a larger problem whose corners are ordinary columns; six families of search over several integer
-variables with their cost and with where the engine runs each; the two integers of \code{optim17}, searched by neighbourhood and
-exhaustively, as recorded runs; the stage counts of \code{optim14} posed, run, skipped and published, with hand checks on its golden
-rows and the paper's design solved in the case's model; and the three statements a run can make at its end (global, local in a declared neighbourhood,
-feasible and replayed).  Six questions, four recall questions and two problems with worked solutions close the group
-(Theory Guide, \code{sec:minlp-what-is-certified} and \code{sec:integer-search}).
-A last group, on optimality conditions (steps 27 to 32), reads the certificate the SQP prints: the Lagrangian and the four
+Step 20 leads to the chapter on integer decisions (\code{tool=minlp}, the next entry).
+A last group, on optimality conditions (steps 21 to 26), reads the certificate the SQP prints: the Lagrangian and the four
 conditions with the symbol mapping of the engine's \code{lambda} (\(\lambda\) for an equality row, \(\mu\) for an inequality row); the
 five lines of the shipped \code{optim04} run each against its tolerance; complementarity on its two scaling rows (one slack, one
 active); stationarity as a balance, with what the run prints of it and a named slot for the gradients and the bound multiplier; the
@@ -2301,6 +2381,22 @@ end multipliers); the price as a local statement, with the plateau of the constr
 optimal value across it; and what a first-order certificate leaves open, with the run that stopped and prints none.  Five questions
 and one problem with a worked solution close the group (Theory Guide, \code{sec:kkt-certificate}).
 \declaredanchor{ch:sqp}
+\subsection*{Integer decisions (MINLP) \quad(\code{tool=minlp})}\label{sec:edu-minlp}
+A handbook chapter on design decisions that are whole numbers or a yes or no.  Six sections are worked completely by hand, by the
+page's own arithmetic on declared teaching inputs.  Two sizes of reactor, 4.2 and 1.4 of them in the fractional answer, show where
+rounding fails: the best whole mix, three and three at 27~M\,EUR, is none of the four roundings.  The mixed-integer nonlinear program is
+then defined on four shipped cases, with the recorded run of a stage count written as 12.5.  The relaxed problem gives a floor and any
+whole design a ceiling; a tree of five nodes closes the distance; a recovery unit with a fixed charge shows the binary variable, the
+big-M limit and what a loose $M$ costs the bound; and the effects of an evaporator are found by a split and by outer approximation,
+tangent by tangent.  Three sections read recorded runs of the engine: the two integers of \code{optim17}, searched by neighbourhood and
+exhaustively; the 1993 column of \code{optim14}, its superstructure, its relaxed answer and the columns posed, run and skipped, beside
+the published design; and the three sentences a run can end with, in order of strength, with the six families of search.  Eight recall
+questions, five problems with worked solutions, a quiz of seven, the limits and the references.
+Theory: Theory Guide, \emph{Integer decisions: the problem class and what a run certifies}
+(\theorydest{sec:minlp-what-is-certified}, with \theorydest{sec:minlp-bound-and-tree} and \theorydest{sec:minlp-binary-and-oa}) and
+\emph{Several integer decisions} (\theorydest{sec:integer-search}).
+\declaredanchor{sec:minlp-what-is-certified}
+
 \subsection*{Element potentials: how a Gibbs reactor solves \quad(\code{tool=element-potential})}\label{sec:edu-element-potential}
 A handbook chapter on the solution method of the Gibbs reactor: the stationarity condition derived from the Lagrangian, the change of
 variables to $M+1$ unknowns (one potential $\pi_k$ per element and $\ln N$), the Newton iteration with its finite-difference Jacobian
@@ -2525,17 +2621,20 @@ coefficients with the constant fitted with them (C); and Davies.  States A and B
 generated as text from the catalogue's own records with the declaration lines taken out, so that no coefficient is typed on the page.  The
 solubility is the page's one subtraction, the total offered less the amount the engine leaves precipitated.  The engine's own sentences are
 quoted under the bars (the pair record that declares no complexes, the complexes left out, the constant the saturation index is on, Davies's
-trust note), the declarations of the sulfate records and the two constants of gypsum are read from the catalogue files as text, and a section
-states that no measured solubility of gypsum is in the tree (backlog C712), so that the curves are judged on what logic proves and not on a
-measurement; the set is the fixed one for waters near 25~\textdegree C, and a case that needs other parameters refits them to its own data and carries the
-records.  Two open problems close the chapter, each on a NaCl molality (1.5 and 5 mol/kg) that appears nowhere else on the page, with the worked
+trust note), and the declarations of the sulfate records and the two constants of gypsum are read from the catalogue files as text.  The last
+section judges the curves on measurements.  In pure water at 25~\textdegree C a handbook value finds the double count of state A and cannot
+separate state C, Davies and the extended UNIQUAC set of Leal et al.\ (2025), which agree with it within about 1~\%; a table and the third problem exchange
+the constant and the coefficients of two sets and get an error of a fifth to a quarter.  In NaCl at 35~\textdegree C the points of Zen (1965, Table~8) follow
+the Pitzer set and lie well below the set of 2025, about half too high above 1~mol/kg.  These rows are recorded runs of \code{speciate}
+(\file{bin/curate/c1060\_solubility\_rows.py}).  The set of the chapter is the fixed one for waters near 25~\textdegree C, and a case that needs other parameters refits them to its own data and carries the
+records.  Three open problems close the chapter, two of them on NaCl molalities (1.5 and 5 mol/kg) that appear nowhere else on the page, with the worked
 solution apart from the statement; their numbers are held by a test against the recorded native runs.
 \declaredanchor{sec:pitzer-set-complexes}
 \subsection*{Temperature dependence of electrolyte models \quad(\code{tool=electrolyte-temperature})}\label{sec:edu-electrolyte-temperature}
 The fifth chapter of the node \emph{Electrolyte activity models}, written as a handbook chapter with a live engine: where the temperature
 dependence of an electrolyte model comes from.  For an activity coefficient it is an integral of the relative partial molar enthalpy
 (Gibbs--Helmholtz), $(\partial\ln\gamma_\pm/\partial T)_{P,m}=-\bar L_2/(\nu R T^2)$; for a solubility constant it is an integral of the heat of
-solution of the solid, $\mathrm{d}\ln K_{sp}/\mathrm{d}T=\Delta H^\circ/(RT^2)$.  The chapter shows five things, each from the engine.
+solution of the solid, $\mathrm{d}\ln K_{sp}/\mathrm{d}T=\Delta H^\circ/(RT^2)$.  The chapter shows six things, each from the engine.
 The catalogue counts, read from the files of \code{data/standards/parameters/Pitzer/pairs} when the page is built and typed nowhere: how many
 Pitzer pair records exist, how many carry linear slopes, a series or the printed Silvester--Pitzer functions, how many declare the span of
 their data.  The one measured anchor of the temperature chapter: three \code{ionActivity} operations (Pitzer-HMW at 40, 60 and
@@ -2547,10 +2646,12 @@ sentence and the molality up to which the slopes of the record were fitted.  One
 standards hold at 25~\textdegree C.
 Gypsum and anhydrite from 10 to 150~\textdegree C on Pitzer-HMW, where the change of stable solid between 40 and 60~\textdegree C and the fall of
 solubility come from the constants $K(T)$ of the two solids while the engine states that the Ca--SO$_4$ coefficients stay at their
-25~\textdegree C values; the solubility is the page's arithmetic, the total minus the precipitated amount.  Two open problems close the chapter,
-each on a state that appears nowhere else on the page, the worked solution apart from the statement; their numbers are held by a test against
-the recorded native runs.  The limits are stated: three molalities per temperature anchor one 1-1 salt only, no measured solubility curve is in the
-tree, the figures of the activity coefficient stop at 100~\textdegree C (Helgeson's extended Debye--H\"uckel equation is the usual choice above), and the gypsum result is an equilibrium ceiling.
+25~\textdegree C values; the solubility is the page's arithmetic, the total minus the precipitated amount.  Gypsum (a handbook table) and halite
+(Farelo et al.\ 1993) in water, measured up to 100 and 89~\textdegree C, beside recorded runs on Pitzer and on the extended UNIQUAC set of Leal et al.\ (2025),
+with the change of each solubility split into the root of the constant and the coefficient.  Three open problems close the chapter, the third on the
+temperature at which a constant has its maximum, the worked solution apart from the statement; the numbers of the first two are held by a test against
+the recorded native runs.  The limits are stated: three molalities per temperature anchor the coefficient of one 1-1 salt only, the
+figures of the activity coefficient stop at 100~\textdegree C (Helgeson's extended Debye--H\"uckel equation is the usual choice above), and the gypsum result is an equilibrium ceiling.
 \declaredanchor{sec:pitzer-temperature-forms}
 
 \subsection*{From one function to an equipment: the property ledger of a brine \quad(\code{tool=electrolyte-property-ledger})}\label{sec:edu-electrolyte-property-ledger}
@@ -3338,6 +3439,58 @@ limits and alarms, balance residuals, absolute humidity as a conserved basis of 
 reconciliation (global chi-square and measurement tests), the conductance of a heat exchanger, a pump against its catalogue curve, time
 signatures, and control charts with the average run length.  A dehumidifier case history and seeded exercises with a hidden fault close
 the chapter.  Every plant is a toy computed in the chapter from declared numbers; no engine is run.
+
+\subsection*{Quality control \quad(\code{tool=quality-control})}\label{sec:edu-quality-control}
+A handbook chapter (C416), live, placed after \emph{Fault detection and diagnosis}.  A shift reactor makes 6.0\,\% CO on average, the customer accepts 6.5\,\%, and one lot in eighty fails: which input makes the bad
+lots, and which change removes most of them?  Nine sections with ten worked examples: the lots and their two numbers; what five lots are worth; the customer's limit against the control limits; the capability index and the
+tail it does not see; scatter through the bottom of a valley, with two bells of temperature at two set points; the shares of the variance beside the counts of failures, and a correlation near zero for the input that makes them; four proposals
+on the same random numbers, with a coin test of 11 bad lots against 1; the charts of averages and ranges, their factors by integration and the run length; a catalyst that dies; and an operator who corrects noise.  Ten figures.  Four controls: the size of the sample, the inputs that
+move, the proposal and the customer's limit from 6.3 to 6.7\,\%.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or assumption.  The page starts no run: \file{qualityControlTable.json} holds some 22\,000 native runs of \code{steady/reactors/pfr02\_reversible\_wgs}, written by \file{bin/curate/c416\_quality\_rows.py}.
+The scatters of the inputs are declared and the rate law is illustrative, so the ranking of the proposals belongs to them; the page gives a second set of scatters that changes it, and names no proposal the cheapest.
+Theory: Theory Guide, \emph{Scattered inputs, capability and control charts} (\theorydest{sec:quality-control-capability}).
+\declaredanchor{sec:quality-control-capability}
+
+\subsection*{Test and tune \quad(\code{tool=plant-test})}\label{sec:edu-plant-test}
+A handbook chapter (C1062), live, the first of the node \emph{Identification}.  A controller has to be tuned tonight and one test on the plant is allowed: what should be done, what should be read, and
+how far can the numbers be trusted?  Nine sections with nine worked examples on a jacketed stirred reactor: a step of 5~K read with a ruler; the two crossings and the fit; the second lag that the dead time hides, computed from the
+size of the vessel; the settings of Ziegler and Nichols, Cohen and Coon and internal model control; the loop closed with each through a setpoint change and a colder feed, after saying what each rule was made for; a sample line of 60~s, where
+the old settings make a swing that grows and a new test cures it; 127 small pulses and the average that recovers the step response, first by hand with seven; 31 tests spoiled by a restless feed, all refused by the engine; and the gain at other
+steps and states.  Two controls choose recorded runs: the rule drawn strongly and the size of the jumps in the feed.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or assumption.  The page starts no run: \file{plantTestTable.json} holds some 430 native runs of copies of \code{ctrl/ctrl17\_step\_reaction\_curve}, written by
+\file{bin/curate/c1062\_identification\_rows.py}; the statistics of the loops and the average over the pulses are computed there, outside the engine.  The substances are synthetic and the sample line is five vessels in a row, an approximation of a delay.
+Theory: Theory Guide, \emph{From a plant test to a closed loop} (\theorydest{sec:plant-test-closed-loop}); the rules themselves are derived in \theorydest{sec:reactioncurve}.
+\declaredanchor{sec:plant-test-closed-loop}
+\subsection*{Film coefficients \quad(\code{tool=film-coefficient})}\label{sec:edu-film-coefficient}
+The chapter of the node \emph{Heat transfer} (C1062), a handbook chapter, live.  Two exchangers have the same tubes.  Water with water passes 3400~W through a square meter for each kelvin, nitrogen with water only 131.  Where does the heat get stuck, and when is it worth paying to free it?
+Nine sections with nine worked examples: the three resistances as shares of a bar; the film coefficient as a conductivity over the thickness of an equivalent still layer, and the Nusselt number as the count of such layers; why the gas film is 66 times poorer; what a faster flow buys in film coefficient
+and costs in pressure drop and power; four changes, of which one is felt in the gas cooler; films made by condensing and by boiling; two accepted correlations on one exchanger, and what is left of their difference in the heat; and a steam pipe and a coated wire in a room, with free convection, radiation, insulation and the critical radius.
+Eight figures.  One control with two parts, the flow of nitrogen and that of water, chooses among sixteen recorded runs and moves the figures of sections 1, 4 and 5 together.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page, assumption or reference.
+The page starts no run: \file{filmCoefficientTable.json} holds 47 native runs of copies of shipped cases, written by \file{bin/curate/c1062\_film\_rows.py}.  The section on the room is hand arithmetic of that recorder on the gas properties of a run, because no unit has free convection, radiation or a loss to the surroundings, and the page says so.
+Theory: Theory Guide, \emph{Film coefficients compared} (\theorydest{sec:film-coefficients-compared}).
+\declaredanchor{sec:film-coefficients-compared}
+
+\subsection*{Velocity profiles \quad(\code{tool=velocity-profile})}\label{sec:edu-velocity-profile}
+A handbook chapter (C1062), live, the first of the node \emph{Momentum}.  A tube of 40\,mm and 500\,m must carry 0.5\,m/s: ethylene glycol needs 0.85\,bar, a polymer solution 16.8 and a clay slurry 14.7,
+and at 8\,bar the slurry does not move.  Ten sections with ten worked examples: the pressure drop of three liquids and of water; the shear stress as one straight line for any fluid; the flow curves; the
+velocity by hand with three rings; the profile as an integral, checked against the simulator's mean and plug velocities; a shear-thinning liquid and a wider pipe; the plug and the pressure that starts it; the effective
+viscosity against the apparent one, with every laminar run on $64/\mathrm{Re}$; turbulent water and the thickness of its viscous sublayer; and a summary.  Nine figures.  One control, the mean velocity among eight recorded
+values, moves the figures of sections 3, 5 and 7 together.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+The page starts no run: \file{velocityProfileTable.json} holds 51 native runs of the pipe unit, most of them copies of \code{steady/hydraulics/pipe01}, \code{pipe04} and \code{pipe05}, three of them refused, written by
+\file{bin/curate/c1062\_profile\_rows.py}.  The profile between wall and axis is the recorder's integral and not an output of the unit, and the page says so.  The polymer and the clay are a textbook's model liquids.
+Theory: Theory Guide, \emph{From the wall stress to the velocity profile} (\theorydest{sec:velocity-profile-from-stress}).
+\declaredanchor{sec:velocity-profile-from-stress}
+
+\subsection*{Loop instruments \quad(\code{tool=loop-instruments})}\label{sec:edu-loop-instruments}
+A handbook chapter (C1062), live, the first of the node \emph{Instrumentation}, after \emph{Test and tune}.  A temperature loop that is perfect on the reactor itself meets ordinary life: a thermometer in a pocket, a tube, a heat loss, noise,
+a filter, a slow card, a jacket at its limit.  What does the panel show, and what does the reactor do?  Nine sections with nine worked examples, one change at a time on the same reactor with the same settings: the loop by hand and by the engine; a pocket as a small tank, where the panel
+shows 53\,\% of overshoot and the reactor makes 147; the same 30~s as a tube, where the loop never settles; the gain for a phase margin of 45 degrees and derivative action; a steady reading error that the loop moves into the product; noise that the controller sends to the jacket;
+a filter that calms the trend and doubles the scatter of the reactor; the sample time; a jacket with no more to give; and a table that sets the panel beside the reactor.  Two controls choose recorded runs: the residence time of the pocket and that of the filter.
+Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page or assumption.  The page starts no run: \file{loopInstrumentsTable.json} holds some 50 native runs of copies of \code{ctrl/ctrl17\_step\_reaction\_curve}, written by
+\file{bin/curate/c1062\_instrument\_rows.py}.  The engine has no sensor model: pocket, tube and filter are small stirred vessels after the reactor, and every caption says so.
+Theory: Theory Guide, \emph{The instrument inside the loop} (\theorydest{sec:instrument-in-loop}).
+\declaredanchor{sec:instrument-in-loop}
+
 \subsection*{Where to put a control loop \quad(\code{tool=loop-placement})}\label{sec:edu-loop-placement}
 A handbook chapter on the placement of control loops on a jacketed reactor with a liquid level.  It states the control degrees of
 freedom (independent valves against variables to hold), the level as an integrating variable that the engine stops a run without, and

@@ -318,8 +318,8 @@ export const STEAM_EQUIPMENT_LIMITS: readonly { id: string; title: string; body:
   {
     id: "air-film",
     title: "No film coefficient with air",
-    body: "With a non-condensable gas the tube-by-tube calculation cannot be used. The two zones of the air "
-      + "case are therefore set by their outlet temperatures, not by their area. The film coefficient with air and the air-removal ejector are outside this chapter.",
+    body: "With a {@non-condensable-gas|non-condensable gas} the tube-by-tube calculation cannot be used. The two zones of the air "
+      + "case are therefore set by their outlet temperatures, not by their area. The film coefficient with air is the subject of the chapter Condensing through air, and the air-removal ejector that of the chapter on the Laval nozzle.",
   },
   {
     id: "air-exaggerated",

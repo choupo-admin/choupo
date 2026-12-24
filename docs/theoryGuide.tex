@@ -11303,11 +11303,11 @@ Set & Species & Pairs & Window, K & Source \\
 \midrule
 \code{Thomsen1996} & 8 & 36 & 273.15--383.15 & \cite{Thomsen1996EUQ} \\
 \code{Thomsen1999} & 15 & 120 & 273.15--383.15 & \cite{Thomsen1999EUQ} \\
-\code{Garcia2006} & 13 & 91 & 273.15--383.15 & \cite{Garcia2006EUQ} \\
+\code{Leal2025} & 14 & 105 & 273.15--383.15 & \cite{Leal2025EUQ} \\
 \bottomrule
 \end{tabular}
 \end{center}
-The species include water.  The pairs of \code{Thomsen1996} are of four kinds: eleven fixed by convention, six of an ion with water, eight of opposite sign and eleven of one sign.  Every one of them carries the same digits in \code{Thomsen1999}.  \code{Thomsen1999} and \code{Garcia2006} have 45 in common, and 21 of these differ.
+The species include water.  The pairs of \code{Thomsen1996} are of four kinds: eleven fixed by convention, six of an ion with water, eight of opposite sign and eleven of one sign.  Every one of them carries the same digits in \code{Thomsen1999}.  \code{Thomsen1999} and \code{Leal2025} have 55 in common.  In 17 of them one of the two numbers is a convention ($u^0=2500$, or so large that the pair is switched off); of the 38 that are fitted in both, seven differ by more than the rounding of the print, and six of those belong to CO$_2$(aq).
 Each set is one solution of one regression, so no pair is carried from one to another.
 
 \paragraph{Comparison on measured rows.}
@@ -22125,7 +22125,7 @@ balance.
 
 \paragraph{Measured on the membrane case.}  The case
 \code{optim04\_membrane\_recovery\_scaling} maximises the water recovery
-under two scaling limits.  The EduTool \code{optimizers} (steps 27 to 32)
+under two scaling limits.  The EduTool \code{optimizers} (steps 21 to 26)
 reads one table of native runs of scratch copies of it, written by
 \code{bin/curate/c1012\_kkt\_runs.py}: the shipped run converges in two
 iterations with a calcite multiplier of $1.1808$, the gypsum row slack with a multiplier of
@@ -24085,6 +24085,91 @@ model: it solves a larger, different problem, the share superstructure of
 Section~\ref{sec:column-relaxation}, whose integer vertices are the ordinary
 columns \cite{Kraemer2009}.
 
+\paragraph{A bound from the relaxed problem, and the search tree.}\label{sec:minlp-bound-and-tree}
+Let $z^{*}$ be the least cost over the integer designs of~\eqref{eq:minlp-class}.  The
+\emph{relaxed} problem lets $y$ take any real value.  It allows every integer design and more, so its
+least cost $z_R$ cannot be higher, and the cost $z_F$ of any integer design that meets the limits
+cannot be lower:
+\begin{equation}
+  z_R\;\le\; z^{*}\;\le\; z_F .
+  \label{eq:minlp-bracket}
+\end{equation}
+The left side holds on one condition: $z_R$ is the \emph{global} minimum of the relaxed problem.  That
+is certain for a linear or a convex problem, and unproved for a distillation column.
+
+Branch and bound \cite{LandDoig1960,Dakin1965} splits the relaxed problem on an integer variable whose
+relaxed value is fractional, $y\le\lfloor y_R\rfloor$ in one part and $y\ge\lfloor y_R\rfloor+1$ in the
+other.  No integer design lies in the strip between them.  A part (a \emph{node}) is closed when it is
+empty, when its relaxed answer is integer, or when its bound is not below the cost of the best integer
+design in hand.  Worked in the EduTool \code{minlp}, by its own arithmetic, on declared teaching inputs:
+$x_1$ large reactors (4~t/day, 5~M\,EUR, 3 bays) and $x_2$ small ones (3~t/day, 4~M\,EUR, 1 bay) for at
+least 21~t/day in a hall of 14 bays,
+\[
+  \min\; z=5x_1+4x_2,\qquad 4x_1+3x_2\ge 21,\qquad 3x_1+x_2\le 14,\qquad x_1,x_2=0,1,2,\dots
+\]
+\begin{center}
+\begin{tabular}{clccl}
+\toprule
+node & limit added & relaxed $(x_1,x_2)$ & $z_R$ & end \\
+\midrule
+1 & none & $(4.2,\,1.4)$ & 26.6 & split on $x_2$ \\
+2 & $x_2\le 1$ & none & none & empty \\
+3 & $x_2\ge 2$ & $(3.75,\,2)$ & 26.75 & split on $x_1$ \\
+4 & $x_2\ge 2$, $x_1\le 3$ & $(3,\,3)$ & 27 & integer: the best in hand \\
+5 & $x_2\ge 2$, $x_1\ge 4$ & $(4,\,2)$ & 28 & closed: $28\ge 27$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Node 2 is empty because three times the capacity row less four times the hall row leaves $5x_2\ge 7$.
+The answer $(3,3)$ at 27~M\,EUR is proved, and it is none of the four roundings of $(4.2,1.4)$, of which
+only $(4,2)$ meets both limits, at 28.  The engine runs no such tree.  Its nodes are solutions with
+fractional integers, and a flowsheet with a fractional stage count has no equations; what the engine
+does instead is the integer search of Section~\ref{sec:integer-search} and the relaxation of
+Section~\ref{sec:column-relaxation}.
+
+\paragraph{Binary variables and outer approximation.}\label{sec:minlp-binary-and-oa}
+A unit that is built or not is a binary variable $y\in\{0,1\}$.  Its flow $x$ is tied to it by
+\begin{equation}
+  0\le x\le M\,y,
+  \label{eq:minlp-big-m}
+\end{equation}
+with $M$ no smaller than the largest flow the unit can be given.  With a running cost $v$ per unit of
+flow and a fixed charge $F$, the cost is $v\,x+F\,y$.  In the relaxed problem the cheapest $y$ that lets
+$x$ pass is $x/M$, so the relaxed cost is $(v+F/M)\,x$: the fixed charge is paid only in the share $x/M$.
+Every valid $M$ gives the same integer answer; the smaller it is, the closer the bound.  Worked in the
+EduTool, by its own arithmetic, on declared teaching inputs: a recovery unit of 40~kmol/h with
+$v=2$~EUR/kmol and $F=60$~EUR/h, against fresh solvent at 5~EUR/kmol.  The two routes cost the same at
+$60/(5-2)=20$~kmol/h.  At a demand $D=30$~kmol/h the least cost is 120~EUR/h, with the unit; the bound is
+61.8 with $M=1000$, 105 with $M=40$ and 120 with $M=30$.  The smallest valid value is
+$M=\min(D,\,40)$, since the flow exceeds neither the demand nor the capacity.
+
+Outer approximation \cite{DuranGrossmann1986} replaces the curved limits of a convex problem by tangents.
+A tangent to a convex curve lies below it, so the linear problem written with the tangents allows every
+real design, and its least cost is a bound.  Its answer is the next design to try, which gives the next
+tangent.  Worked in the EduTool, by its own arithmetic, on declared teaching inputs: $N$ effects of an
+evaporator (18~EUR/h each) and $S$ t/h of steam (20~EUR/t),
+\[
+  \min\; z=18N+20S,\qquad S\ge\frac{12.5}{N},\qquad N=1,\dots,8,
+\]
+where the tangent at the design $N_k$ is
+\begin{equation}
+  S\ge\frac{25}{N_k}-\frac{12.5}{N_k^{2}}\,N .
+  \label{eq:minlp-tangent}
+\end{equation}
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+step & design tried $N_k$ & its cost & best so far & answer of the linear problem & bound \\
+\midrule
+1 & 2 & 161 & 161 & $N=4$, $S=0$ & 72 \\
+2 & 4 & 134.5 & 134.5 & $N=3$, $S=3.906$ & 132.1 \\
+3 & 3 & 137.3 & 134.5 & $N=4$, $S=3.125$ & 134.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Bound and best cost meet at four effects after three designs out of eight.  A tangent of a nonconvex
+limit may cut off real designs, and the bound is then lost.
+
 \paragraph{How the engine searches.}  Five routes, each with its own end:
 \begin{itemize}
 \item \emph{Exhaustive enumeration.}  A variable declared \code{integer;}
@@ -24118,7 +24203,8 @@ columns \cite{Kraemer2009}.
   integer variable before every simulation.
 \end{itemize}
 Branch and bound, and outer approximation, the two families that carry lower
-and upper bounds to a proof of optimality on a convex problem, are literature
+and upper bounds to a proof of optimality on a convex problem (the two
+paragraphs above), are literature
 here \cite{BieglerGrossmannWesterberg1997}; Viswanathan and Grossmann solved
 the column problems of \cite{ViswanathanGrossmann1993a,ViswanathanGrossmann1993b}
 with the combined penalty function and outer-approximation method of
@@ -24163,7 +24249,7 @@ result; nothing in the run speaks for the counts above 27.
 
 A stage count written with a fraction in a case
 (\code{nStages 12.5}) is read by its whole part by the engine of this tree,
-in silence; the EduTool \code{optimizers} shows the recorded run.
+in silence; the EduTool \code{minlp} shows the recorded run.
 
 % ---------------------------------------------------------------------
 \section{The relaxed column design problem}\label{sec:column-relaxation}
@@ -26317,6 +26403,79 @@ membrane's mass-transfer correlations, the fixed-bed adsorber, the
 spray dryer, and the electrodialysis stack.  A missing
 \code{diffusionVolume} refuses by name with the remedy.
 \end{tutoriallink}
+
+\subsection{Diffusion distance, the estimates held to measurements, and the film}\label{sec:diffusion-and-films}
+
+This section holds the equations of the EduTool \emph{Diffusion and films}.  The engine supplies diffusivities and mass-transfer
+coefficients; distances, times, film thicknesses and exponents are arithmetic on them.
+
+\paragraph{Distance and time.}  A walker on a line that takes $n$ steps of length $\ell$, each to either side with equal chance, has a
+mean square distance that grows by $\ell^2$ with every step, because $\tfrac12(x+\ell)^2+\tfrac12(x-\ell)^2=x^2+\ell^2$.  With the
+number of steps proportional to time \cite{Einstein1905},
+\begin{equation}\label{eq:diffusion-walk}
+\overline{x^2}=n\,\ell^2=2\,D\,t, \qquad L\equiv\sqrt{D\,t}, \qquad t=\frac{L^2}{D}.
+\end{equation}
+The chapter drops the factor $\sqrt2$.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
+tortuosity.  The porosity $\varepsilon$ lowers the flux per area of solid, $D_{\mathrm{eff}}=\varepsilon D/\tau$, and also the amount held per
+volume, so it cancels in the distance of a species that does not adsorb.
+
+\paragraph{The size of $D$.}  Fuller's correlation, equation~\eqref{eq:fuller}, is evaluated with the harmonic mean
+$M_{AB}=2/(1/M_A+1/M_B)$, which turns the constant into $1.43\times10^{-7}$ (\code{Fuller.cpp:46}).  At fixed temperature $D\propto1/P$ and the
+concentration $c=P/RT\propto P$, so $c\,D$ and the dilute flux $N_A=c\,D\,\Delta y_A/\delta$ do not depend on the pressure as long as
+$\delta$ and $\Delta y_A$ do not.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
+fluid, $D^{0}=k_BT/(6\pi\mu r)$ \cite{Einstein1905}, gives the group $D^{0}\mu/T$ that Wilke and Chang \cite{WilkeChang1955} keep in
+equation~\eqref{eq:wilke-chang}; it is constant for one solute in one solvent.
+
+\paragraph{Held to measurements.}  Marrero and Mason \cite{MarreroMason1972} recommend for each pair, at 1~atm,
+\begin{equation}\label{eq:marrero-mason}
+D_{AB}=A\,T^{s} \qquad\text{or}\qquad D_{AB}=\frac{A\,T^{s}}{\exp(S/T)}
+\end{equation}
+(their Eq.~4.3-2 and Table~13; the pairs of Table~12 follow Eq.~4.3-1, which has a logarithm of $T$ and one more term in the exponent), with an uncertainty group for each pair.  Table~\ref{tab:fuller-held} compares nine pairs.
+The one exponent $1.75$ is a compromise: water in air follows $T^{2.072}$ between 282 and 450~K, and the estimate that is exact at 298~K is 12\,\% low at
+448~K.  Fuller's constants were fitted to measured gases, so the agreement near room temperature is not a blind test.
+\begin{table}[ht]
+\centering\small
+\caption{Fuller's estimate against the recommended values of Marrero and Mason \cite{MarreroMason1972}, Tables~12 (H$_2$--N$_2$, CO--N$_2$) and 13, at 1~atm.
+Uncertainty near 300~K, their Fig.~4 and Tables~10 and 11.}\label{tab:fuller-held}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+pair & recommended at 298.15~K, $10^{-5}$~m$^2$/s & uncertainty (group) & deviation at 298~K & at 448~K \\
+\midrule
+H$_2$--N$_2$ & 7.759 & 1\,\% (I) & $+0.2$\,\% & $+0.9$\,\% \\
+H$_2$--air & 7.787 & 2\,\% (II) & $-2.7$\,\% & $-2.7$\,\% \\
+H$_2$--CH$_4$ & 7.293 & 3\,\% (III) & $-3.4$\,\% & $-4.0$\,\% \\
+H$_2$O--air & 2.505 & 5 to 10\,\% & $-0.1$\,\% & $-12.4$\,\% \\
+CH$_4$--air & 2.166 & 3\,\% (III) & $-3.2$\,\% & $-3.1$\,\% \\
+O$_2$--N$_2$ & 2.085 & 3\,\% (III) & $-1.3$\,\% & $-0.2$\,\% \\
+CO--N$_2$ & 2.176 & 2\,\% (II) & $-5.5$\,\% & $-3.1$\,\% \\
+CO$_2$--N$_2$ & 1.651 & 2\,\% (II) & $-1.8$\,\% & $-7.0$\,\% \\
+CO$_2$--air & 1.648 & 3\,\% (III) & $-4.5$\,\% & $-9.1$\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+For liquids the tree holds three measured points: methanol in water at 288 and 313~K (the estimate is 5.8 and 20.7\,\% high) and water in methanol
+at 313~K (161\,\% high, the pair that the correlation excludes), all in \code{liquidDiffusivity01\_pelkonen\_ternary}.
+
+\paragraph{The film and its three pictures.}  A coefficient $k=N/\Delta c$ defines the thickness $\delta=D/k$ of a layer at rest that would pass
+the same flux \cite{LewisWhitman1924}.  How $k$ depends on $D$ belongs to the picture behind a correlation:
+\begin{equation}\label{eq:film-pictures}
+k=\frac{D}{\delta}\;\propto D^{1},
+\qquad
+k=\frac1t\int_0^t\!\sqrt{\frac{D}{\pi t'}}\,\mathrm{d}t'=2\sqrt{\frac{D}{\pi t}}\;\propto D^{1/2},
+\qquad
+\mathrm{Sh}\propto\mathrm{Re}^{a}\mathrm{Sc}^{1/3}\;\Rightarrow\;k\propto D^{2/3}:
+\end{equation}
+a film of fixed thickness, a liquid surface that is renewed after the time $t$ (surface renewal, \cite{Danckwerts1951}), and a boundary layer on a wall.  With $D$
+varied alone, the liquid side of the two packing laws (Section~\ref{sec:packing-rbf} and the model \code{BilletSchultes}) returns the exponent $0.500$, their gas side $0.670$ and $0.667$, and the stirred cell of
+Section~\ref{sec:polarisation-multiionic} $0.670$.  These numbers are the form that the authors chose, not a measurement.  Since $k$ grows more slowly than $D$, three solutes in one
+cell have three thicknesses: 24, 37 and 43~\textmu m for a dye, the sodium ion and the chloride ion.  The film is a way of writing $k$.
+
+\paragraph{Validity.}  Binary and dilute; an ideal gas at low pressure; $D$ of a gas pair independent of composition.  A liquid mixture needs
+the rules of Section~\ref{sec:liquid-diffusivity-multicomponent}.  At a wall crossed by a volume flux $J_v$ the film picture gives
+$c_m/c_b=\exp(J_v/k)$ for a solute held back completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
+Engine: \file{src/thermo/transport/Fuller.cpp}, \file{src/thermo/transport/WilkeChang.cpp}, the property key \code{diffusivity} of \file{src/propertyOps/PropertyEvaluator.cpp} (components 0 and 1 of
+the package) and the operation \code{packingCorrelation}.  Rows: \file{bin/curate/c1062\_diffusion\_rows.py}.
+Chapter: \code{tool=diffusion-and-films} of the EduTools Guide.
 
 % ---------------------------------------------------------------------
 \section{Mixture rules}\label{ch:mixture-rules}
@@ -29173,7 +29332,8 @@ same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperatio
 two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
 \paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds a formulation of lithium bromide in water from 273 to 500~K and to 75~\% LiBr by mass, found by
 the engine from the set of components (Section~\ref{sec:dedicated-formulation}); the case \code{libr04\_single\_effect\_chiller} closes a single-effect machine on it.  Ammonia in water is a Henry constant fitted to the dilute end between 273 and 373~K
-(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37), far from the conditions of a generator.  The chapter draws the machine and runs the refrigerant half only.  The
+(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37), far from the conditions of a generator.  The chapter draws the machine and runs the refrigerant half only;
+Section~\ref{sec:absorption-chiller-single-effect} follows the whole machine.  The
 ratio it shows, 0.70 for a single-stage machine driven by hot water at 190~$^\circ$F (87.8~$^\circ$C), is a quotation of DOE/EE-1608, Table~2, at the conditions of that document.
 \paragraph{The steam jet.}  The ejector of Section~\ref{sec:laval-nozzle} is a one-dimensional model of a dry perfect gas with assumed efficiencies; its function returns the
 entrainment ratio $\omega$ that reaches the compression ratio of the run.  The heat ratio is the mixed product
@@ -29184,6 +29344,41 @@ with $q_\mathrm{e}$ the cold per kg of cold vapour and $q_\mathrm{b}$ the boiler
 model does not carry, so $\zeta_\mathrm{jet}$ overstates the energy of the jet: an order of magnitude with a stated bias.
 Validity: the water surface is the IF97 formulation within its range (the evaporator at 278.15~K is far inside it); the bound belongs to no fluid; the jet's $\omega$ holds for a dry perfect gas and the three assumed efficiencies of the Laval chapter.
 The reference for the property surface is the IAPWS release R7-97(2012); the chapter's references were checked on 2026-12-20.
+
+\subsection{The single-effect absorption chiller, state by state}\label{sec:absorption-chiller-single-effect}
+The EduTool \emph{Absorption chiller} (C1061) closes the machine that Section~\ref{sec:cold-from-heat} draws.  Its numbers are native runs of
+\code{steady/power/libr04\_single\_effect\_chiller} and of copies in which only the generator temperature or the exchanger temperature changes, stored by
+\file{bin/curate/c1061\_chiller\_rows.py}.  The solution is the formulation of Section~\ref{sec:patek-libr}, the refrigerant is water on IAPWS-IF97.  Symbols: $w$ the mass fraction of LiBr;
+$\dot m_\mathrm{weak}$, $\dot m_\mathrm{strong}$ and $\dot m_\mathrm{v}$ the flows of weak solution, strong solution and vapor (kg/s); $\dot Q_\mathrm{g}$, $\dot Q_\mathrm{e}$, $\dot Q_\mathrm{c}$, $\dot Q_\mathrm{a}$,
+$\dot Q_\mathrm{x}$ the heats of generator, evaporator, condenser, absorber and solution exchanger (kW, positive); $T_\mathrm{g}$, $T_0$, $T_\mathrm{e}$, $T_\mathrm{a}$ the temperatures of generator, condenser, evaporator and
+absorber (K).
+\paragraph{Why it absorbs, and the lowest generator temperature.}  Vapor flows from the evaporator to the absorber while $p(T_\mathrm{a}, w_\mathrm{weak}) < p^\mathrm{sat}(T_\mathrm{e})$.  At 40~$^\circ$C and $w = 0.579$ the
+formulation gives 0.863~kPa against the 0.873~kPa of water at 5~$^\circ$C.  The generator yields vapor only above the temperature at which $p(T, w_\mathrm{weak}) = p^\mathrm{sat}(T_0)$, 80.6~$^\circ$C here.
+\paragraph{Salt balance and circulation ratio.}  The salt stays in the liquid, so
+\begin{equation}
+  \frac{\dot m_\mathrm{v}}{\dot m_\mathrm{weak}} = 1 - \frac{w_\mathrm{weak}}{w_\mathrm{strong}}, \qquad
+  \lambda = \frac{\dot m_\mathrm{weak}}{\dot m_\mathrm{v}} = \frac{w_\mathrm{strong}}{w_\mathrm{strong} - w_\mathrm{weak}} , \label{eq:chiller-circulation}
+\end{equation}
+with $w_\mathrm{strong}$ the composition in equilibrium with the vapor at $T_\mathrm{g}$ and $p^\mathrm{sat}(T_0)$.
+\paragraph{Heats.}  $\dot Q_\mathrm{g} + \dot Q_\mathrm{e} + \dot W_\mathrm{pump} = \dot Q_\mathrm{a} + \dot Q_\mathrm{c}$, and $\zeta = \dot Q_\mathrm{e}/\dot Q_\mathrm{g}$ is bounded by Eq.~\eqref{eq:cold-bound}: 0.709 against 1.094 for
+the case as shipped.
+\paragraph{The solution exchanger.}  The case declares the temperature $T_\mathrm{w}$ at which the weak solution leaves, and the heat passes to the strong side as an energy wire.  The chapter reads
+$\varepsilon = (T_\mathrm{w} - T_\mathrm{a})/(T_\mathrm{g} - T_\mathrm{a})$ and $UA = \dot Q_\mathrm{x}/\Delta T_\mathrm{lm}$ from the four end temperatures.  The vapor flow does not depend on $\varepsilon$, so $\dot Q_\mathrm{e}$ and
+$\dot Q_\mathrm{g} + \dot Q_\mathrm{x}$ stay constant.  The machine without an exchanger therefore has $\zeta_0 = \dot Q_\mathrm{e}/(\dot Q_\mathrm{g} + \dot Q_\mathrm{x}) = 0.562$; this is arithmetic of the chapter, because the engine's
+\code{valve} does not converge on the hot strong solution.  With the exchanger split into two units no unit sees both ends of it.  At $\varepsilon = 0.82$ and 90~$^\circ$C the run ends with a strong
+solution at 38.1~$^\circ$C, colder than the weak one that cools it (40~$^\circ$C): a result no exchanger can give.  The chapter stops at 0.8.
+\paragraph{Crystallization.}  A state is refused when $T < T_\mathrm{cr}(w)$, with $T_\mathrm{cr}$ the straight pieces between the points of Boryta\cite{Boryta1970}.  With $\varepsilon = 0.6$ the machine runs at
+$T_\mathrm{g} = 98~^\circ$C and is refused at 99~$^\circ$C.  Up to 96~$^\circ$C the state nearest to the line is the liquid behind the solution valve, where part of the water flashes at $p^\mathrm{sat}(T_\mathrm{e})$: 16.7~K in the shipped case, against
+24.6~K at the exit of the exchanger.
+\paragraph{Entropy.}  For each device $\dot S_\mathrm{gen} = \dot S_\mathrm{out} - \dot S_\mathrm{in} - \sum \dot Q/T$, with the stream entropies of the engine and with $T$ the temperature of the machine's fluid: $T_\mathrm{g}$, $T_0$,
+$T_\mathrm{e}$ and $T_\mathrm{a}$.  With $T_\mathrm{a} = T_0$ the first and second laws give
+\begin{equation}
+  \dot Q_\mathrm{e} + \frac{T_0}{T_0/T_\mathrm{e} - 1}\sum \dot S_\mathrm{gen} = \zeta_\mathrm{rev}\,\dot Q_\mathrm{g} , \label{eq:chiller-lost-cold}
+\end{equation}
+which the rows satisfy within 0.03~kW in 247~kW.  The absorber makes 12.7 of the 35.0~W/K.  The second-law section of the engine's report takes the heat of a \code{mixer} at its coldest stream, for
+the absorber the vapor at 278~K, and prints 99.0~W/K; the chapter states both.
+\paragraph{Validity.}  Equilibrium at the exits of generator and absorber, no pressure drop, no heat loss, no temperature difference to the outer water circuits.  The formulation states 2.1~\% for the vapor pressure, about
+0.4~K on a boiling temperature.  The machine is a designed case: nothing in it is compared with a measured machine.  Sources: P\'atek and Klomfar\cite{PatekKlomfar2006}, Boryta\cite{Boryta1970}.
 
 \subsection{Material balance with reaction extent}
 
@@ -29778,6 +29973,55 @@ is stirred to uniformity.}
 \end{figure}
 
 result.
+
+\subsection{The best temperature along a tube of several pieces}\label{sec:optimal-temperature-program}
+The EduTool \emph{Temperature program} (C523) asks which temperatures along a tube give the most B when $A \to B \to C$.  Its numbers are native runs of copies of
+\code{steady/reactors/pfr03\_series\_selectivity} cut into $n$ equal pieces, stored by \file{bin/curate/c523\_temperature\_rows.py}.  Symbols: $T_i$ the temperature of piece $i$ (K); $F_j$ the molar flow of species $j$
+(mol/s); $c_j$ its concentration (mol/m$^3$); $Q$ the volumetric flow (m$^3$/s); $V_R$ the volume of all the pieces (m$^3$); $k_1$, $k_2$ the rate constants of the two reactions (1/s) and $E_1$, $E_2$ their activation
+energies (J/mol); $J$ the moles of B that leave per mole of A fed.  A, B and C are synthetic isomers without heat of reaction.
+\paragraph{Equations as implemented.}  Piece $i$ is a \code{pfr} at constant temperature (\file{src/unitOperations/reactor/PFR.cpp}:839), fed by a \code{phaseChanger} that delivers its \code{outletT}
+(\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:397):
+\begin{equation}
+  \frac{\mathrm{d}F_A}{\mathrm{d}V} = -k_1(T_i)\,c_A , \qquad \frac{\mathrm{d}F_B}{\mathrm{d}V} = k_1(T_i)\,c_A - k_2(T_i)\,c_B , \qquad c_j = \frac{F_j}{Q(T_i)} , \label{eq:program-piece}
+\end{equation}
+with the concentrations from \file{src/unitOperations/reactor/PFR.cpp}:1003--1004 and $Q$ from the liquid molar volume, the declared value at 298.15~K scaled by the Rackett shape
+(\file{src/thermo/ThermoPackage.cpp}:3719).  The tube therefore holds a hot liquid for a shorter time: 179.6~s at 300~K and 156.0~s at 400~K.  The problem is
+\begin{equation}
+  J^*_n = \max_{T_1,\ldots,T_n} J(T_1,\ldots,T_n) , \qquad 300~\mathrm{K} \le T_i \le 400~\mathrm{K} , \label{eq:program-problem}
+\end{equation}
+solved by \code{nelderMead}, \code{sqp} or \code{interiorPoint} (\file{src/outerDriver/OptimizationDriver.cpp}:805 and :1690, \file{src/outerDriver/OptimizationDriverIP.cpp}:286) with the mole fraction of B in the product as the
+objective (\file{src/outerDriver/ResponseExtractor.cpp}:131).
+\paragraph{Why the temperature falls.}  Divide the net gain of B in a slice by the A that reacts in it:
+\begin{equation}
+  \varphi = \frac{\mathrm{d}F_B}{-\mathrm{d}F_A} = 1 - \frac{k_2(T)}{k_1(T)}\,\frac{c_B}{c_A} . \label{eq:program-kept}
+\end{equation}
+At the entrance $c_B = 0$ and $\varphi = 1$ at every temperature: only speed counts.  Near the exit $c_B/c_A$ is large, and with $E_2 > E_1$ the ratio $k_2/k_1$ grows with $T$, so a cooler slice keeps more B.
+\paragraph{The nesting rule.}  If $d$ divides $n$, every program of $d$ equal pieces is a program of $n$ equal pieces with each temperature written $n/d$ times.  The feasible set of the finer problem contains the coarser one, and
+\begin{equation}
+  J^*_n \ge J^*_d \qquad (d \mid n) . \label{eq:program-nesting}
+\end{equation}
+An optimizer that reports $J_n < J_d$ has therefore not found $J^*_n$, whatever word it prints.  The test needs no knowledge of the answer.  It convicts and never acquits.
+\paragraph{Results.}  $J^*_1 = 0.54645$ at 342.9~K, $J^*_3 = 0.55426$, $J^*_{10} = 0.55752$ and $J^*_{20} = 0.55827$.  The gap closes as $1/n$, so $2J^*_{20} - J^*_{10} = 0.55902$ estimates the limit of many pieces.
+A check made outside the engine, by the minimum principle with $E_1 k_1 c_A (\lambda_B - \lambda_A) = E_2 k_2 c_B \lambda_B$ along the tube ($\lambda_j$ the value of one more mole of $j$ at that point), gives 0.55904 for a temperature free at every
+point.  The engine does not solve that condition.
+\paragraph{Two verdicts to distrust.}  Nelder-Mead moves a trial outside the bounds onto the bound (\file{src/solver/NelderMead.cpp}:42--50).  It stops when the simplex is small in every variable, scaled by the width of the
+bounds (:229--250), or when its values agree within \code{tolF} (:253--255).  With ten pieces started at 395~K two temperatures collapse onto 300~K; the simplex has then no extent in them, and the run ends as converged at 0.53259, below
+$J^*_1$.  With \code{tolF} $= 10^{-3}$ and the start at 350~K the search gives 0.55707 for twenty pieces and 0.55717 for ten, against Eq.~\eqref{eq:program-nesting}.  A search that starts from the best coarser program, each temperature
+repeated, begins at $J^*_d$ and cannot end below it.  The start alone does not repair a loose tolerance: from its own ten-piece program the loose search returns 0.55739 for twenty pieces, still below
+$J^*_{10}$.
+\paragraph{Equal and reversed activation energies.}  With $E_1 = E_2$ the ratio $k_1/k_2$ is fixed and only $\int k_1\,\mathrm{d}t$ counts: many programs give the same yield.  At one temperature with a free time
+\begin{equation}
+  J_\mathrm{max} = \left(\frac{k_1}{k_2}\right)^{k_2/(k_2 - k_1)} , \qquad t^* = \frac{\ln(k_1/k_2)}{k_1 - k_2} , \label{eq:program-besttime}
+\end{equation}
+which is 0.5 for $k_1/k_2 = 2$; the engine returns 0.5000 from every start.  With $E_1 > E_2$ heat is both fast and clean.  A tube that is too long for 400~K then gets cold pieces first and one hot piece at the exit, a sign that the
+volume is too large for the flow.
+\subsubsection{A reversible exothermic reaction}\label{sec:optimal-temperature-reversible}
+For $\mathrm{CO} + \mathrm{H_2O} \rightleftharpoons \mathrm{CO_2} + \mathrm{H_2}$ in \code{steady/reactors/pfr02\_reversible\_wgs}, $r = k_f\,(c_\mathrm{CO}\,c_\mathrm{H_2O} - c_\mathrm{CO_2}\,c_\mathrm{H_2}/K(T))$, and $K$ falls on heating.  Far from equilibrium the
+forward rate limits the conversion and the tube should be hot; near the exit the equilibrium limits it and the tube should be cooler.  In 0.1~L the best single temperature converts 74.49~\% and the best ten pieces, from 824 to 647~K, 76.46~\%.
+The rate constant of that case is illustrative.
+\paragraph{Validity.}  Equal pieces, exchangers that reach their temperature exactly and take no volume, first-order kinetics for the consecutive reactions, no cost of energy or of equipment.  Nothing here is compared with a measured reactor.  Primary
+sources on the question, cited by title: Bilous and Amundson\cite{BilousAmundson1956}, Denbigh\cite{Denbigh1958}; on optimization over stages in time, Vassiliadis, Sargent and Pantelides\cite{Vassiliadis1994}.  The simplex method is that of
+Nelder and Mead\cite{NelderMead1965}.
 
 \subsection{Worked example}
 
@@ -34265,6 +34509,51 @@ column in the map CSV, the anchor-KPI names --- because a $\Delta T$ that
 survives unnoticed in a copied case file is the classic silent-fudge
 accident.
 \end{intuition}
+
+\subsection{Operating windows: four readings of a route}\label{sec:operating-windows-of-routes}
+The EduTool \emph{Operating windows} (C417) asks the same four questions of six routes: how far equilibrium lets the reaction go, how fast it gets there, what else the feed can become, and how much heat it
+releases.  Its numbers are native runs of copies of shipped cases, stored by \file{bin/curate/c417\_window\_rows.py}; the operating windows it quotes are those printed in public documents and named on the page.
+\paragraph{How far.}  For a reaction with stoichiometric coefficients $\nu_i$ ($-$), standard enthalpy $\Delta H^\circ$ (J/mol) and entropy $\Delta S^\circ$ (J/(mol\,K)) at the temperature $T$ (K),
+\begin{equation}
+  \ln K = -\frac{\Delta H^\circ - T \Delta S^\circ}{R\,T}, \qquad \frac{\mathrm{d}\ln K}{\mathrm{d}(1/T)} = -\frac{\Delta H^\circ}{R}, \qquad
+  K_y = K \left(\frac{P}{P^\circ}\right)^{-\Delta\nu}, \label{eq:window-lnk}
+\end{equation}
+with $R$ the gas constant, $P^\circ = 1$~bar, $K_y$ the constant in mole fractions of an ideal gas and $\Delta\nu = \sum_i \nu_i$.  The first form is what \code{reactionGibbs} evaluates (\file{src/propertyOps/ReactionGibbs.cpp}).  The temperature
+at which $\ln K = 0$ is read by the chapter on a straight line in $1/T$ between two rows: 409~K for methanol, 456~K for ammonia, 669~K for cumene, 762~K for NO$_2$ and 1052~K for SO$_3$.  Compositions of ideal gas come from \code{gibbsMap}
+(\file{src/propertyOps/GibbsMapOp.cpp}), ammonia at 1 to 300~bar and methanol at 50 to 100~bar from \code{gibbsReactor} with the Soave--Redlich--Kwong equation.  At 450~$^\circ$C and 200~bar the mole fraction of ammonia is 0.2736, against 0.2546 for an ideal gas; the
+expression of $K_y$ with the first is 1.28 times that with the second, which is the ratio of fugacity coefficients.  Where methanol condenses (225~$^\circ$C at 80 and 100~bar, 237.5~$^\circ$C at 100~bar) a reactor with one outlet refuses the run and
+the chapter draws no point.
+\paragraph{How the rows are held.}  The recorder computes $\sum_i \nu_i \ln(y_i P/P^\circ)$ from every ideal-gas composition and stops when it differs from the $\ln K$ of \code{reactionGibbs} by more than 0.01.  The flag \code{converged} of the map is not enough: for
+benzene, propylene, cumene and \emph{p}-diisopropylbenzene at 500~K and 10~bar the operation reports convergence on a composition that misses the constant by about one unit of $\ln K$.  Those maps are therefore recorded at 1~bar, where all cells hold.
+\paragraph{How fast.}  Only ammonia has a rate law among the six.  The law of Dyson and Simon~\cite{DysonSimon1968} (Section~\ref{sec:converter-shell}) is evaluated by \code{rateLawBench} (\file{src/propertyOps/RateLawBench.cpp}) against temperature at a fixed conversion $X$
+of nitrogen from a feed of three H$_2$ to one N$_2$.  Written as $r = r_\mathrm{f}(1 - Q/K)$, with $r_\mathrm{f}$ the forward rate (kmol/(m$^3$\,h)) and $Q$ the reaction quotient, the net rate has a maximum: $r_\mathrm{f}$ grows with $T$ and, for an exothermic reaction,
+$Q/K$ grows toward one.  At 200~atm the maximum is 357~kmol/(m$^3$\,h) at 815~K for $X = 0.15$ and 39.2 at 726~K for $X = 0.30$.  The rate is intrinsic, without the effectiveness factor.
+\paragraph{What else.}  A list of allowed reactions states what a catalyst does.  The chapter compares the equilibrium of the wanted reaction alone with that of all reactions: ethylene oxide at 600~K, NO from ammonia at 1100~K, methanol at 525~K and 50~bar.  In each
+the product survives only under the restriction.  Selectivity itself needs measured rates, which none of these runs has.
+\paragraph{How much heat.}  In a bed without cooling the enthalpy of the outlet equals that of the inlet, so
+\begin{equation}
+  \Delta T = \frac{n_0\, X\, (-\Delta H)}{\sum_i n_i c_{p,i}} , \label{eq:window-rise}
+\end{equation}
+with $n_0$ the reactant fed (mol), $n_i$ and $c_{p,i}$ the amounts and molar heat capacities (J/(mol\,K)) of the outlet.  The engine does not use Eq.~\eqref{eq:window-rise}; \code{gibbsReactor} with \code{mode adiabatic} searches for the temperature at which the equilibrium
+gas has the enthalpy of its feed.  A gas with 10~\% of SO$_2$ and 11~\% of O$_2$ at 1.2~bar gives $\Delta T/X = 291$~K and conversions of 0.689, 0.929, 0.977 and 0.988 after four beds; with the SO$_3$ removed before the fourth, 0.9997.  The temperature of an insulated
+ammonia gauze is the zero of the duty $H_\mathrm{out} - H_\mathrm{in}$ of \code{equilibriumReactor}, 871~$^\circ$C by linear interpolation between runs at 1100 and 1150~K.
+\paragraph{Validity.}  Equilibrium, not reactors, for five routes of six; ideal gas at 1 to 10~bar in every map.  The inlet temperatures of the SO$_2$ beds are chosen.  No number is held to a plant; the documents quoted by the page describe plants of the 1980s and 1990s.
+
+\subsection{Cooling against reaction: the quench}\label{sec:quench-two-times}
+A product of high temperature survives cooling when the gas passes through each temperature faster than the product decomposes there.  With a cooling rate $\beta$ (K/s) the time spent in an interval $\Delta T$ is
+\begin{equation}
+  t_\mathrm{cool} = \Delta T/\beta , \label{eq:window-quench}
+\end{equation}
+and the composition is frozen below the temperature at which the time of the reaction exceeds $t_\mathrm{cool}$.  The chapter shows it for NO in the burnt gas of \code{nox01\_zeldovich\_postflame} at 1~atm, on the mechanism of that case.  \code{batchReactor} is isothermal or
+adiabatic (\file{src/unitOperations/batch/BatchReactor.cpp}) and has no temperature programme, so the cooling from 2500 to 1300~K is a staircase of twelve isothermal holds, each started from the end of the one before.  The time to form half of the final NO grows
+from 8.9~ms at 2500~K to 314~s at 1700~K, by a factor between 7 and 30 for each 200~K.
+\paragraph{The share kept.}  It is counted per atom of nitrogen,
+\begin{equation}
+  s = \frac{y_\mathrm{NO}\, n}{y_\mathrm{NO,0}\, n_0} , \label{eq:window-share}
+\end{equation}
+with $y_\mathrm{NO}$ the mole fraction and $n$ the moles of gas (mol), and the subscript 0 for the gas at 2500~K.  The mole fraction alone misleads: in the fastest cooling it rises by 0.8~\%, because radicals recombine and the gas loses 1.1~\% of its moles, while $s = 0.997$.
+For $\beta = 10^6$, $10^5$, $10^4$, $10^3$ and $10^2$~K/s the shares are 0.997, 0.983, 0.884, 0.626 and 0.422, and below 1800~K none of them changes by more than 0.4~\%.
+\paragraph{Validity.}  One gas, one pressure and one mechanism; steps of 100~K in place of a ramp.  The runs at a single temperature start with 2~\% of NO and the radicals of the gas at 2125~K, so their first instants show the relaxation of the radicals.
 
 % ---------------------------------------------------------------------
 \section{Distillation column, Wang-Henke bubble-point}\label{ch:distillation}
@@ -42994,6 +43283,66 @@ power-law fit of the rows) and \file{pipe05\_herschelbulkley\_clay\_slurry} (Exa
 as a table with the yield stress as a datum).
 \end{tutoriallink}
 
+\subsection{From the wall stress to the velocity profile}\label{sec:velocity-profile-from-stress}
+
+The EduTool \emph{Velocity profiles} (C1062) looks inside the tube of the two sections before this one.  Symbols: $r$ distance from the
+axis (m), $R=D/2$ radius and $D$ diameter of the tube (m), $L$ its length (m), $\tau$ shear stress (Pa) and $\tau_w$ its value at the wall,
+$\tau_y$ yield stress (Pa), $\dot\gamma$ shear rate (s$^{-1}$), $u(r)$ local and $v$ mean velocity (m\,s$^{-1}$), $\mu$ viscosity (Pa\,s),
+$\rho$ density (kg\,m$^{-3}$), $\nu=\mu/\rho$ (m$^2$\,s$^{-1}$), $m$ (Pa\,s$^n$) and $n$ consistency and flow index.
+
+\paragraph{The stress, for any fluid.}  In steady, developed flow the push on the ends of a rod of liquid of radius $r$ balances the drag on
+its side, $\pi r^2\,\Delta P = 2\pi r L\,\tau$.  No property of the fluid enters, so
+\begin{equation}
+  \tau = \tau_w\,\frac{r}{R},\qquad \tau_w = \frac{\Delta P\,D}{4L},\qquad R_p = R\,\frac{\tau_y}{\tau_w},\qquad
+  \Delta P_{\mathrm{start}} = \frac{4\,\tau_y L}{D}.
+\end{equation}
+$R_p$ is the radius of the core that does not yield, and $\Delta P_{\mathrm{start}}$ the pressure drop below which nothing moves.
+
+\paragraph{As implemented.}  For a liquid with a flow curve the pipe unit finds $\tau_w$ by bisection on $\ln(\tau_w-\tau_y)$ until the mean
+velocity of \S\ref{sec:pipe-nonnewtonian} is the required one, and forms $\Delta P = 4\tau_wL/D$ from it.  It publishes $\tau_w$, the shear rate
+at the wall and, with a yield stress, $\tau_y/\tau_w$, $R_p$ and the velocity of the plug,
+\begin{equation}
+  u_p = \frac{R}{\tau_w}\int_{\tau_y}^{\tau_w}\dot\gamma(\tau)\,\mathrm d\tau .
+\end{equation}
+The Reynolds number is that of Metzner and Reed~\cite{MetznerReed1955}, $\mathrm{Re}=8\rho v^2/\tau_w=\rho vD/\mu_{\mathrm{eff}}$ with
+$\mu_{\mathrm{eff}}=\tau_wD/(8v)$, and $f=8\tau_w/(\rho v^2)=64/\mathrm{Re}$ (Darcy) in laminar flow.  This last equality is a definition of
+$\mu_{\mathrm{eff}}$ and not a result about liquids.  The laminar limit is 2100 for a liquid with a flow curve and 2300 for a Newtonian one.
+For a Newtonian liquid the unit publishes no wall stress; the page forms it as $\Delta P\,D/(4L)$.
+
+\paragraph{The profile, not in the engine.}  The recorder \file{bin/curate/c1062\_profile\_rows.py} integrates the shear rate from the wall,
+where the liquid is at rest, with the engine's $\tau_w$ and the flow curve of the record:
+\begin{equation}
+  u(r) = \int_r^R \dot\gamma\!\left(\tau_w\frac{r'}{R}\right)\mathrm dr',\qquad v = \frac{2}{R^2}\int_0^R u\,r\,\mathrm dr .
+\end{equation}
+Two published numbers that do not enter the integral test it: its mean must be $v$ and its value on the axis must be $u_p$.  Both hold within
+$10^{-6}$ relative for every laminar run of the three liquids; the recorder stops otherwise.  For $\tau=m\dot\gamma^{\,n}$ the integral is
+\begin{equation}
+  \frac{u}{v} = \frac{3n+1}{n+1}\left[1-\left(\frac{r}{R}\right)^{1+1/n}\right],\qquad
+  \Delta P = \frac{4L}{D}\,m\left(\frac{3n+1}{4n}\,\frac{8v}{D}\right)^{n},
+\end{equation}
+which for $n=1$ is the parabola, with twice the mean velocity on the axis, and $\Delta P=32\mu Lv/D^2$.  At a fixed volume flow the pressure drop
+varies with $D^{-(3n+1)}$.
+
+\paragraph{The layer at the wall in turbulent flow, not in the engine.}  From the pressure drop of a turbulent run the page forms the friction
+velocity $u_*=\sqrt{\tau_w/\rho}$ and estimates the thickness of the viscous sublayer as $\delta\approx5\nu/u_*$, inside which
+$u\approx u_*^2y/\nu$ at the distance $y$ from the wall~\cite{Absi2009}.  The constant is found on smooth walls and the estimate is good to an order of
+magnitude.  No turbulent profile is drawn.
+
+\begin{example}[Three liquids in one tube.\ ]
+$D=40$\,mm, $L=500$\,m, $v=0.5$\,m/s.  Ethylene glycol: 0.850\,bar, $\tau_w=1.70$\,Pa, 1.000\,m/s on the axis.  The polymer of Example~3.1 of
+Chhabra and Richardson: 16.77\,bar, 33.5\,Pa, 0.833\,m/s.  The clay of Example~3.3: 14.67\,bar, 29.3\,Pa, a plug of 11.6\,mm radius at 0.619\,m/s,
+and no flow below 8.5\,bar.  One fifth of the radius from the wall these velocities have reached 36, 49 and 86\,\% of their value on the axis.
+Water at 1\,m/s needs 1.549\,bar, 18 times the laminar law, and its viscous sublayer is about 77\,\textmu m thick.
+\end{example}
+
+\paragraph{Validity.}  Steady, isothermal, developed laminar flow in a round tube without slip at the wall, of a liquid whose shear rate depends on
+the present stress alone.  The polymer and the clay are a textbook's model liquids: their rows are formulas evaluated, and nothing here is held to a
+measurement.
+
+\begin{tutoriallink}
+\file{tutorials/steady/hydraulics/pipe05\_herschelbulkley\_clay\_slurry}, whose tube the chapter uses for all four liquids.
+\end{tutoriallink}
+
 \subsection{Gas-liquid two-phase flow: Lockhart--Martinelli}\label{sec:pipe-twophase}
 
 When the feed flashes two-phase at $(T,P)$ --- the vapour fraction
@@ -45956,6 +46305,79 @@ exchanger whose cold outlet is above every $T_c$ therefore reports a gas, and
 scaling the continued curve by 0.1 or 10 moves no outlet temperature, vapour
 fraction or duty (DEV.md 4c C256 (c)).
 
+\subsection{Film coefficients compared: what each run publishes}\label{sec:film-coefficients-compared}
+
+The EduTool \emph{Film coefficients} (C1062) sets the films of four units side by side.  Symbols: $h$ film coefficient (W\,m$^{-2}$\,K$^{-1}$),
+$k$ thermal conductivity of the fluid (W\,m$^{-1}$\,K$^{-1}$), $D_i$, $D_o$ inner and outer diameter of the tube (m), $k_w$ conductivity of its wall,
+$\rho$ density (kg\,m$^{-3}$), $\mu$ viscosity (Pa\,s), $c_p$ heat capacity (J\,kg$^{-1}$\,K$^{-1}$), $v$ velocity in the tubes (m\,s$^{-1}$), $L$ length of one pass (m),
+$N_p$ number of passes, $q$ heat flux (W\,m$^{-2}$), $T_w$ temperature of the wall (K).
+
+\paragraph{The equivalent still layer.}  A film coefficient is the conductivity of the fluid over the thickness $\delta_T$ of a layer at rest that would pass the same flux,
+\begin{equation}
+  h=\frac{k}{\delta_T},\qquad \mathrm{Nu}=\frac{h\,D_i}{k}=\frac{D_i}{\delta_T}.
+\end{equation}
+The layer is a way of reading $h$, not a region of the flow.  The page forms $\delta_T=D_i/\mathrm{Nu}$ and $k=hD_i/\mathrm{Nu}$ from the two published numbers.
+
+\paragraph{In the tubes, as implemented.}  Each coefficient is evaluated once, with the properties of the stream at its \emph{inlet} temperature.  Gnielinski's law~\cite{Gnielinski1976}
+is the default and Dittus--Boelter~\cite{DittusBoelter1930} the alternative:
+\begin{equation}
+  \mathrm{Nu}=\frac{(f/8)(\mathrm{Re}-1000)\,\mathrm{Pr}}{1+12.7\sqrt{f/8}\,(\mathrm{Pr}^{2/3}-1)},\quad f=(0.790\ln\mathrm{Re}-1.64)^{-2};\qquad
+  \mathrm{Nu}=0.023\,\mathrm{Re}^{0.8}\,\mathrm{Pr}^{n},
+\end{equation}
+with $n=0.4$ for a fluid that is heated and 0.3 for one that is cooled.  The pressure drop uses another friction factor, that of Fanning, and four velocity heads for the turns of each pass:
+\begin{equation}
+  \Delta P_t=\left(\frac{4f_FL N_p}{D_i}+4N_p\right)\frac{\rho v^2}{2},\qquad f_F=0.079\,\mathrm{Re}^{-1/4}.
+\end{equation}
+The density is that of the inlet, and $\Delta P_t$ is announced and not subtracted from the outlet stream.  For a gas it means something only while it is a small part of the inlet pressure.
+
+\paragraph{Around the tubes, as implemented.}  Kern's method~\cite{Kern1950}, $\mathrm{Nu}_s=0.36\,\mathrm{Re}_s^{0.55}\,\mathrm{Pr}^{1/3}$ on the equivalent diameter
+$D_e=1.10\,(p^2-0.917D_o^2)/D_o$ of a triangular pitch $p$.  The wall correction of the viscosity is 1.
+
+\paragraph{The sum.}  Referred to the outer surface and without fouling,
+\begin{equation}
+  \frac1U=\frac{D_o}{D_i\,h_i}+\frac{D_o\ln(D_o/D_i)}{2k_w}+\frac1{h_o},\qquad
+  \frac{\mathrm dU}{U}=\frac{R_j}{R_i+R_w+R_o}\,\frac{\mathrm dh_j}{h_j}.
+\end{equation}
+The unit publishes the three terms $R_i$, $R_w$, $R_o$ and names the largest as controlling.  The second relation follows by differentiation and says which film is worth changing.
+
+\paragraph{Films made by a phase change, as implemented.}  On a horizontal tube the laminar film of Nusselt~\cite{Nusselt1916}, with $\Delta T=T_{\mathrm{sat}}-T_w$ and $h_{fg}'=h_{fg}+0.68\,c_{p,l}\Delta T$,
+\begin{equation}
+  h=0.729\left[\frac{k_l^3\rho_l(\rho_l-\rho_v)\,g\,h_{fg}'}{\mu_l D_o\,\Delta T}\right]^{1/4};
+\end{equation}
+in nucleate boiling the law of Rohsenow~\cite{Rohsenow1952}, with the critical flux of Zuber~\cite{Zuber1959}, $\Delta T_e=T_w-T_{\mathrm{sat}}$ and $\sigma$ the surface tension,
+\begin{equation}
+  q=\mu_l h_{fg}\sqrt{\frac{g(\rho_l-\rho_v)}{\sigma}}\left[\frac{c_{p,l}\Delta T_e}{C_{sf}h_{fg}\mathrm{Pr}_l^{s}}\right]^3,\qquad
+  q_{\max}=0.149\,h_{fg}\sqrt{\rho_v}\,\bigl[\sigma g(\rho_l-\rho_v)\bigr]^{1/4}.
+\end{equation}
+Both depend on $T_w$, which the unit finds by a balance at the wall.  So $h\propto\Delta T^{-1/4}$ in condensing and $h=q/\Delta T_e\propto\Delta T_e^{2}$ in boiling.
+
+\paragraph{A pipe in a room, not in the engine.}  No unit has free convection, radiation, insulation or a loss to the surroundings.  The recorder \file{bin/curate/c1062\_film\_rows.py} computes a horizontal cylinder of
+diameter $D$ and surface temperature $T_s$ in still gas at $T_a$ with the correlation of Churchill and Chu~\cite{ChurchillChu1975}, properties at $T_m=(T_s+T_a)/2$ from a run of nitrogen, and radiation to large walls at $T_a$:
+\begin{equation}
+  \mathrm{Nu}=\left\{0.60+\frac{0.387\,\mathrm{Ra}^{1/6}}{[1+(0.559/\mathrm{Pr})^{9/16}]^{8/27}}\right\}^2,\quad
+  \mathrm{Ra}=\frac{g(T_s-T_a)D^3}{T_m\nu\alpha},\quad
+  h_r=\varepsilon\sigma_{SB}(T_s^2+T_a^2)(T_s+T_a),
+\end{equation}
+with $\nu$ and $\alpha$ the kinematic viscosity and the thermal diffusivity, $\varepsilon$ the emissivity and $\sigma_{SB}$ the constant of Stefan and Boltzmann.  One meter of a cylinder of radius $r_1$ at $T_1$, under a coat of conductivity $k_c$ and outer radius $r_s$, loses
+\begin{equation}
+  Q'=\frac{T_1-T_a}{\dfrac{\ln(r_s/r_1)}{2\pi k_c}+\dfrac{1}{2\pi r_s(h_c+h_r)}},\qquad r_{s,\mathrm{crit}}=\frac{k_c}{h}\ \text{ for a constant } h .
+\end{equation}
+$T_s$ is solved by bisection for each thickness, because $h_c$ and $h_r$ depend on it~\cite{Lienhard2024}.
+
+\begin{example}[One kind of tube, two exchangers.\ ]
+$D_i=16$\,mm, $D_o=19$\,mm, carbon steel.  Water with water: $h_i=10\,949$, $h_o=6534$, $U=3398$\,W\,m$^{-2}$\,K$^{-1}$, shares of the resistance 37, 11 and 52\,\%.  Nitrogen cooled by water: $h_i=164.8$, $h_o=2589$, $U=131.1$, shares
+94.5, 0.4 and 5.1\,\%.  The equivalent still layers inside are 56 and 206\,\textmu m.  Four times the water lifts 131.1 to 134.8; twice the nitrogen lifts it to 215.7 and takes $\Delta P_t$ from 17.8 to 67.1\,kPa.  By hand: a painted pipe
+of 60\,mm at 120\,$^\circ$C in a room at 20\,$^\circ$C has $h_c=7.3$ and $h_r=8.4$ and loses 296\,W per meter.
+\end{example}
+
+\paragraph{Validity.}  Gnielinski: $3000<\mathrm{Re}<5\times10^6$, $0.5<\mathrm{Pr}<2000$, developed flow in smooth tubes.  Condensing vapor pure and at rest, film laminar.  Boiling with one constant for the pair of liquid and surface; its flux is good to a factor of about two.
+No exchanger of the chapter is held to a measurement.
+
+\begin{tutoriallink}
+\file{tutorials/steady/heat/heatExchanger06\_gas\_cooler\_in\_tubes} and \file{heatExchanger02\_geometry\_U}, the two exchangers; \file{condenser01\_film\_nusselt} and \file{reboiler\_water\_copper}, the two films with a change of phase.
+Chapter: \code{tool=film-coefficient} of the EduTools Guide.
+\end{tutoriallink}
+
 % ---------------------------------------------------------------------
 \section{Heat exchanger DESIGN: geometry, pressure drop, and the sizing
 workflow}\label{sec:hx-design}
@@ -46522,6 +46944,76 @@ override, announced in the run; it stays REQUIRED for a utility condensing
 inside the tubes (a kettle's steam: stratified flow, not a falling film) and
 for a boiling utility.  Witness: \file{column32b\_thermosiphon\_reboiler}.
 
+
+\subsection{Condensation through a gas that stays: the film of air, and the wet bulb}\label{sec:condensing-through-air}
+
+This section holds the equations of the EduTool \emph{Condensing through air}.  The condensation curves, the two condensers with pure steam, the
+properties and the wet bulb are engine runs.  The balance at the surface of the condensate, equation~\eqref{eq:cta-balance}, has no unit in the
+engine; the script that writes the rows of the chapter solves it.
+
+\paragraph{The condensation curve.}  A vapour with a mole fraction $y_0$ of air loses the share $s$ of its steam.  The air stays, so
+\begin{equation}\label{eq:cta-curve}
+y_a=\frac{y_0}{1-(1-y_0)\,s},\qquad p_{\mathrm{sat}}(T)=(1-y_a)\,P,\qquad
+\frac{n_w}{n_a}=\frac{p_{\mathrm{sat}}(T)}{P-p_{\mathrm{sat}}(T)} .
+\end{equation}
+At $0.1$~bar $1\,\%$ of air lowers the dew point by $0.2$~K; the last hundredth of the steam condenses more than $10$~K lower.  The third
+relation gives what a vent carries: $19.9$ moles of steam per mole of air at 318~K and $0.55$ at 300~K.  The flash of
+\code{condenser03\_air\_in\_steam}, repeated at other temperatures, pressures and air fractions, returns these shares within $0.005$.
+
+\paragraph{The film.}  Air does not cross the surface of the condensate.  The flow $N$ of steam carries it there and diffusion carries it back,
+$y_a N=cD\,\mathrm{d}y_a/\mathrm{d}z$, so over a film of thickness $\delta$
+\begin{equation}\label{eq:cta-stefan}
+N=\frac{cD}{\delta}\ln\frac{y_i}{y_b},
+\end{equation}
+with $y_b$ and $y_i$ the mole fraction of air in the bulk and at the surface.  The product $cD$ does not depend on the pressure
+(Section~\ref{sec:diffusion-and-films}).
+
+\paragraph{The balance at the surface.}  Let $U$ be the coefficient from the surface of the condensate to the cooling water at $T_c$, that is, the film
+of the coolant, the wall and Nusselt's film in series.  The heat that the steam brings must be the heat that the tube takes,
+\begin{equation}\label{eq:cta-balance}
+U\,(T_i-T_c)=\lambda\,\frac{cD}{\delta}\,\ln\frac{y_i}{y_b},\qquad y_i=1-\frac{p_{\mathrm{sat}}(T_i)}{P},
+\end{equation}
+one equation for the interface temperature $T_i$.  This is the balance that Colburn and Hougen introduced for the design of condensers
+\cite{ColburnHougen1934}, without the sensible heat of the gas and without the correction of its film for the flow toward the wall.
+Table~\ref{tab:cta-ratio} gives the flux as a share of the flux with pure steam.
+\begin{table}[ht]
+\centering\small
+\caption{Heat flux with $1\,\%$ of air in the bulk, as a share of the flux with pure steam, for four declared gas films.  Tubes of
+\code{condenser02\_surface\_vacuum} ($0.1$~bar, $89.7$~kW/m$^2$ with pure steam) and \code{condenser01\_film\_nusselt} ($1$~bar, $246$~kW/m$^2$).  In brackets: $D$ $10\,\%$ lower and higher.}\label{tab:cta-ratio}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& $0.3$~mm & $1$~mm & $3$~mm & $10$~mm \\
+\midrule
+$0.1$~bar & 0.986 (0.985--0.987) & 0.951 (0.940--0.958) & 0.632 (0.584--0.676) & 0.217 (0.196--0.238) \\
+$1$~bar & 0.983 (0.980--0.985) & 0.770 (0.719--0.812) & 0.299 (0.270--0.328) & 0.091 (0.082--0.100) \\
+\bottomrule
+\end{tabular}
+\end{table}
+The loss at the same film is larger at $1$~bar, because the tube asks for nearly three times the steam.  With the sensible heat (and its suction
+correction), the latent heat at $T_i$ and the thinner condensate film of the smaller flux put back, the share rises by at most $2.6$ points of a
+hundred at $0.1$~bar and $3.9$ at $1$~bar.  Fuller's diffusivity is $2\,\%$ below the recommended value \cite{MarreroMason1972} at 318~K and
+$7\,\%$ below it at 373~K.
+
+\paragraph{The film measured.}  Turned round, equation~\eqref{eq:cta-balance} gives $\delta$ from a measured flux and wall temperature,
+$\delta=\lambda\,cD\,\ln(y_i/y_b)/q$, with $y_i$ taken at the wall.  Hwang, Bang and Jerng \cite{HwangBangJerng2023} report a tube $0.75$~m high in a
+closed vessel.  At $2$~bar and air mole fractions of 0.17 to 0.65 their coefficients of 937, 406 and 225~W/(m$^2$\,K) give films of $2.61$,
+$2.34$ and $2.62$~mm; at $4$~bar 1178, 569 and 340~W/(m$^2$\,K) give $1.77$, $1.67$ and $1.56$~mm.  One mean film for each pressure returns the six coefficients
+within $7.3\,\%$.  The ratio of the two films is $1.51$; turbulent natural convection, $\mathrm{Sh}\propto(\mathrm{Gr\,Sc})^{1/3}$, gives
+$2^{2/3}=1.59$.  Along the plate that the same paper quotes the film is $6.0$~mm at $1$~m/s and $3.1$~mm at $3$~m/s.  The points are read from
+printed figures, and the paper states no uncertainty for them.
+
+\paragraph{The wet bulb.}  At a wet surface in unsaturated air the vapour leaves and the heat arrives through the same gas film,
+\begin{equation}\label{eq:cta-wetbulb}
+\frac{k}{\delta_T}\,(T_g-T_i)=\lambda\,\frac{cD}{\delta}\,\ln\frac{1-y_{w,b}}{1-y_{w,i}},\qquad \frac{\delta_T}{\delta}=\mathrm{Le}^{1/3},\qquad
+\mathrm{Le}=\frac{\alpha}{D},
+\end{equation}
+the second relation from the analogy of Chilton and Colburn \cite{ChiltonColburn1934}.  The film thickness cancels, which it does not do in
+equation~\eqref{eq:cta-balance}, where the heat leaves through the tube.  At 30~\textdegree C and $50\,\%$ relative humidity the engine's wet bulb,
+$21.86$~\textdegree C, makes the two sides $0.225$ and $0.231$~W/m.
+
+\paragraph{Validity.}  Steam and one gas that does not dissolve; a film at rest of declared thickness; no fog, no entrainment, no condensate from
+tubes above.  A film condenser of the engine (Section~\ref{sec:condenser-zones}) refuses a feed with air: the liquid density of the feed has no method.
+Rows: \file{bin/curate/c1062\_condensing\_rows.py}.  Chapter: \code{tool=condensing-through-air} of the EduTools Guide.
 
 \section{The water cooling tower: Merkel's enthalpy driving force}\label{ch:coolingTower}
 
@@ -48936,6 +49428,43 @@ failing with ``singular at row 87'') is the case it was written for; whether the
 letter it prints there is the \emph{right} one is a judgement the owner of that
 plant makes.  A column that converges prints nothing of this.
 \end{pitfall}
+
+\subsection{Reading a column's iterations}\label{sec:column-convergence-read}
+{\sloppy The EduTool \emph{Column convergence: watching the solver work} (C546) shows recorded iterates of the solvers of this chapter.  Its numbers are native runs of \code{column02}, \code{column03}, \code{column22}, \code{column25},
+\code{column29}, \code{column29b} and \code{column30}, and of copies in which a model word, a distillate rate or a starting profile changes.  \file{bin/curate/c546\_convergence\_rows.py} stores them.\par}
+\paragraph{Unknowns, rows and norm.}  The constant-molal-overflow Newton of a non-reactive column with $C$ components and $N$ stages has $C$ unknowns per stage, $x_{j,1},\dots,x_{j,C-1}$ and $T_j$, and $C$ rows per stage: $C-1$ component
+balances and $\sum_i K_i x_{j,i} - 1$.  Each balance is divided by the total feed, so all rows are fractions, and
+\begin{equation}
+  \|r\| = \Big(\sum_{j=1}^{N}\sum_{k=1}^{C} r_{j,k}^2\Big)^{1/2} \label{eq:column-read-norm}
+\end{equation}
+is the number published at each iteration (\file{src/unitOperations/distillation/DistillationColumn.cpp}:1995--1998, for the full MESH :3760).  The full MESH adds $V_j$ and $L_j$ with a total and an energy balance.
+\paragraph{Two rates.}  A Wang--Henke pass (Section~\ref{ch:distillation}) leaves a fixed share of the residual, $\rho = \|r_{k+1}\|/\|r_k\|$, and needs about $\ln(\varepsilon/\|r_0\|)/\ln\rho$ passes to reach a tolerance $\varepsilon$.  On
+benzene and toluene $\rho$ is 0.232 on 3 stages and 0.893 on 15; the solver stops when the largest balance and the largest bubble-point row are both under $10^{-9}$ and the compositions have settled
+(\file{src/unitOperations/distillation/ColumnWangHenke.cpp}:461--463), after 13 and 137 passes.  Its limit is 200 passes (:239).  Newton takes 4 and 5 iterations.
+\paragraph{The front.}  For a wide-boiling pair and a sharp split the overall balance $Fz = D x_D + B x_B$ fixes the end of the column at which the temperature front stands: at the reboiler for $D < Fz$, at the top for $D > Fz$.  At $D = Fz$ both products can be pure for
+any place of the front, and traces fix it (Section~\ref{sec:column-near-singular}).  On \code{column22} (toluene and n-hexadecane, 20 stages) the stage at which the profile crosses 470~K is 19.4 at $D = 49$, 11.2 at 50 and 1.3 at 51~kmol/h.
+\paragraph{Why a solve stalls while its norm falls.}  From the default seed the front forms at the reboiler.  Between iterations 20 and 80 at $D = 50$ the norm falls from 0.345 to 0.053, while the front moves 1.3 stages and has 7.1 to go.  For a shortened step
+$\alpha\delta$ with $J\delta = -r$,
+\begin{equation}
+  r(u + \alpha\delta) = (1-\alpha)\,r(u) + O(\alpha^2\|\delta\|^2) , \label{eq:column-read-step}
+\end{equation}
+so rows that are nearly linear lose the fraction $\alpha$.  At iterations 40 to 60 the median row loses 5~\%, and in most of the others 10~\%: these are the lengths that the safeguard of the line
+search gives after two refused trials and after one (\file{src/solver/NewtonND.cpp}:1009, the next trial between 0.1 and 0.5 of the last).  Without a line search the first attempt stalls as well (0.054 after 80 iterations), so the shortening is not the only cause.
+\paragraph{What orders the starts.}  Thirty-seven starts were declared on \code{column22} at twelve rates: the thermodynamic profile of Section~\ref{sec:column-thermo-seed}, and converged answers of other rates given as a \code{stageProfile}.  In 34 of them both fronts exist.  All ten whose front stands within 0.15
+stages of its place in the answer converge, in 4 to 22 iterations; all fourteen that are more than half a stage off stop at the limit of 80; of the ten between, nine converge in 30 to 79.  The initial norm does not order them (0.00098 stalls, 0.86 converges in 6 iterations), and
+neither does the difference in $D$.  This is an observation on one column and not a criterion of the engine.
+\paragraph{The ladder.}  After the default seed and the thermodynamic profile, rung~2 is the march of Section~\ref{sec:column-pseudo-transient} with the settings of \file{src/solver/PseudoTransient.H}:78--86 (hand-off at $\|r\|\le 0.1$), and rung~3 repeats it to
+a hand-off $10^{-4}$ times that, with at least 3000 steps allowed (\file{src/unitOperations/distillation/DistillationColumn.cpp}:2461--2462; the order is in \file{src/unitOperations/distillation/ColumnLadder.cpp}:256--295).  Above 50~kmol/h \code{column22} is answered by rung~3 at each of the five rates recorded, after
+274 march steps at 55 and 1442 at 50.1~kmol/h.
+\paragraph{A floor.}  On \code{column25} at $D = Fz$ the fourth attempt starts from the tight hand-off and stays near $2.9\times10^{-7}$ for more than sixty iterations.  The diagnosis names the specification as near-singular
+(\file{src/unitOperations/distillation/ColumnDiagnosis.cpp}:373--380) and reports an equilibrated condition number of $1.2\times10^5$, below the $10^9$ of verdict~(C): the Jacobian is not singular.  The 20-stage column meets the same specification and
+ends at $9.7\times10^{-10}$; what separates the two is not known.
+\paragraph{Slopes.}  \code{jacobian auto|fd|analytic;} (\file{src/unitOperations/distillation/ColumnSpec.cpp}:1091) chooses how $J$ is obtained.  On \code{column03} both ways take 5 iterations, with 70 residual evaluations against 130.
+\paragraph{What a small norm does not say.}  \code{column29} converges in 6 iterations to $\|r\| \approx 10^{-14}$ and is refused, because the one liquid of each stage would split (Section~\ref{sec:column-liquid-stability}).  Two liquids per stage are the subject of
+Section~\ref{sec:column-two-liquid-stages}.
+\paragraph{How the iterates are read.}  With the environment variable \code{CHOUPO\_COLUMN\_FREEZE} set to a folder, each Newton solve writes its unknowns and rows of every iteration there (\file{src/unitOperations/distillation/ColumnWork.H}:156--221).  The log prints neither.
+\paragraph{Validity.}  The runs show the behavior of this solver on an ideal wide-boiling pair and on two other mixtures.  Counts depend on the version of the engine.  None of the columns is compared with a measurement.  The simultaneous solution of the stage equations is that of Naphtali and Sandholm~\cite{NS};
+the bubble-point method is that of Wang and Henke~\cite{WH}; the convergence of pseudo-transient continuation is analyzed by Kelley and Keyes~\cite{KelleyKeyes1998}.
 
 \subsection{When a stage liquid would split: the tangent-plane test on every stage}\label{sec:column-liquid-stability}
 
@@ -51926,6 +52455,45 @@ H $3.2\times10^{-13}$, apparent flows $1.4\times10^{-17}$, $\max|W_k+A_kJ_{0,k}|
 211 bulk speciations, 14.3~s wall for the column.  The absorber's physical inputs of this run (amine $D$, packing) are declared in the
 case; the first shipped amine case is slice E4c.
 
+\subsubsection{Reading a reactive absorber: capacity, rate and the height they cost}\label{sec:reactive-absorption-read}
+This section holds the equations of the EduTool \emph{Reactive absorption}.  Every tower is a run of the unit of
+Sec.~\ref{sec:reactiveFilmColumn}: \code{packedAbsorber05\_CO2\_NaOH\_reactive} with another height, strength, flow or gas, and the twelve
+cases \code{packedAbsorber06\_tontiwachwuthikul\_T01..T12}.
+
+\paragraph{Capacity and rate.}  Water without alkali can take at most the share
+$\varphi_{\max}=L/(mV)$ of the CO$_2$, the liquid leaving in equilibrium with the entering gas.  Here $L=27.76$ and $V=2.778$~mol/s and $m=1619$, so
+$\varphi_{\max}=0.617\,\%$; the run gives 0.617\,\% in 3~m and in 12~m.  With 0.5~mol/kg of NaOH the bulk holds no free CO$_2$ and this ceiling is gone, although
+the Henry constant of free CO$_2$ is about 9\,\% higher there.  The same bed gives 5.18\,\% with the reaction in the bulk only (\code{interface speciatedBulk;}) and 44.80\,\% with
+the reacting film.  The gas film alone allows $1-e^{-N_G}$ with $N_G=k_y a_e A_T Z/V=12.42$ (coefficients and gas flow of the top cell), that is 99.9996\,\%.
+
+\paragraph{What is worked back.}  The profile of the unit prints $Ha$, $Da_b$, $E$, $J_0$, $k_f$, $a_e$, $h_L$ and the mole fractions, and does not print
+$k_L$, the film thickness or the concentrations.  They follow from the definitions of Sec.~\ref{sec:reactiveFilmColumn}:
+\begin{equation}\label{eq:reactive-derived}
+k_L=\frac{D\,a_e\,Da_b}{h_L\,Ha^2},\qquad \delta=\frac{D}{k_L},\qquad c_{\mathrm{OH}}=\frac{(Ha\,k_L)^2}{D\,k_f},\qquad c_I=\frac{J_0}{E\,k_L},\qquad
+\ell=\sqrt{\frac{D}{k_f\,c_{\mathrm{OH}}}}=\frac{\delta}{Ha}.
+\end{equation}
+The relation for $c_I$ takes the bulk free of CO$_2$.  $\ell$ is the distance CO$_2$ diffuses before it reacts.  At the top of the shipped tower $\delta=7.7$ and $\ell=0.63$~$\mu$m.  Where the
+hydroxide is plentiful $E\simeq Ha$, so $E\,k_L\simeq\sqrt{k_f c_{\mathrm{OH}}D}$ and the film coefficient cancels: with one quarter to twice the liquid flow $E\,k_L$ stays within
+0.6\,\% while $a_e$ goes from 52 to 119~m$^2$/m$^3$.  The share of the gas film in the resistance is $(\bar y-y_I)/\bar y$, because $p^*=0$.
+
+\paragraph{The supply of hydroxide.}  The film theory of van Krevelen and Hoftijzer \cite{vanKrevelenHoftijzer1948} bounds the enhancement by
+\begin{equation}\label{eq:reactive-supply}
+E_i=1+\frac{D_{\mathrm{OH}}\,c_{\mathrm{OH}}}{2\,D\,c_I}.
+\end{equation}
+The engine does not use $E_i$; it is an estimate beside the solved film, with $D_{\mathrm{OH}}$ of the species record moved with temperature as $D$ is.  In the last cell of T7,
+$Ha=6.9$, $E_i=4.3$ and the solved film gives $E=4.1$.
+
+\paragraph{Height.}  With no back-pressure from the liquid $N_{OG}=\ln(y_{in}/y_{out})$ and $Z=H_{OG}N_{OG}$.  At 90\,\% recovery $N_{OG}=2.29$.  $H_{OG}$ is 57~m without reaction in the
+film, 5.09~m at 0.5~mol/kg and 2.77~m at 2~mol/kg; the bed for 90\,\% is 11.7~m or 6.4~m.
+
+\paragraph{The comparison is a bound.}  Table~1 of Tontiwachwuthikul, Meisen and Lim \cite{Tontiwachwuthikul1992} is compared at its end values (Sec.~\ref{sec:reactiveFilmColumn}).  Moving the rate constant of
+Pohorecki and Moniuk \cite{PohoreckiMoniuk1988} by the worst row of its own data ($\pm0.233$ in $\log_{10}$) takes T1 from 89.8\,\% to 84.8 or 93.4\,\%, against 75.6\,\% measured.  A factor on the flux of the whole
+bed, obtained by scaling its height, would have to be 0.57 to 0.67 in T1, T4, T9 and T10.  The factor collects the effective area, both films, the temperature profile and the strength of the entering
+liquid; end values do not separate them.  Nothing here validates the model or blames one part of it.
+
+Engine: \file{src/unitOperations/separation/packed/ElectrolyteFilm.cpp} ($\delta$, $Ha$, $E$), \file{ReactiveFilmInterface.cpp} ($Da_b$ and the bounds) of the same folder, and
+\file{LinearReactiveFilm.cpp} for the linear film that gives 12.24 beside the solved 12.20.  Rows: \file{bin/curate/c1065\_reactive\_rows.py}.  Chapter: \code{tool=reactive-absorption} of the EduTools Guide.
+
 \subsubsection{The high-flux gas film (\code{gasFilm highFlux;})}\label{sec:packedHighFluxFilm}
 The default gas film of the packed absorber is the linearised stagnant film, $N_i=k_y(y_{I,i}-\bar y_i)/(1-\tilde y_t)$,
 $\tilde y_t$ the mean of the transferring fraction over the film, frozen per outer pass and refused above $\tilde y_t=0.5$.
@@ -54390,11 +54958,10 @@ monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions
   \emph{Chem.\ Eng.\ Sci.} \textbf{54} (1999) 1787--1802.
   doi:10.1016/S0009-2509(99)00019-6.
 
-\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
-  of mineral scale formation in geothermal and oilfield operations using the
-  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
-  \emph{Geothermics} \textbf{35} (2006) 239--284.
-  doi:10.1016/j.geothermics.2006.03.001.
+\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
+  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
+  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
+  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
 
 \bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
 Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
@@ -54480,10 +55047,11 @@ electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
   parameters and process simulation}, Ph.D.\ thesis, Department of Chemical
   Engineering, Technical University of Denmark, 1997.
 
-\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
-  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
-  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
-  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
+\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
+  of mineral scale formation in geothermal and oilfield operations using the
+  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
+  \emph{Geothermics} \textbf{35} (2006) 239--284.
+  doi:10.1016/j.geothermics.2006.03.001.
 
 \bibitem{Thomsen2009Compendium} Thomsen, K., \emph{Electrolyte Solutions:
   Thermodynamics, Crystallization, Separation methods}, DTU Chemical
@@ -54774,6 +55342,17 @@ design of distillation processes for homogeneous azeotropic mixtures,'' \emph{In
 Res.}\ \textbf{48}(14), 6749--6764 (2009).  doi:\code{10.1021/ie900143e}.  Read: superstructure (a),
 loose/tight steps, eq.~12 and 17.
 
+\bibitem{LandDoig1960} Land, A. H., \& Doig, A. G., ``An automatic method of solving discrete
+programming problems,'' \emph{Econometrica}\ \textbf{28}(3), 497 (1960).  Cited by title: the text was
+not read.
+
+\bibitem{Dakin1965} Dakin, R. J., ``A tree-search algorithm for mixed integer programming problems,''
+\emph{The Computer Journal}\ \textbf{8}(3), 250--255 (1965).  Cited by title: the text was not read.
+
+\bibitem{DuranGrossmann1986} Duran, M. A., \& Grossmann, I. E., ``An outer-approximation algorithm for a
+class of mixed-integer nonlinear programs,'' \emph{Mathematical Programming}\ \textbf{36}(3), 307--339
+(1986).  Cited by title: the text was not read.
+
 \bibitem{ViswanathanGrossmann1993a} Viswanathan, J., \& Grossmann, I. E., ``Optimal feed
 locations and number of trays for distillation columns with multiple feeds,''
 \emph{Ind. Eng. Chem. Res.}\ \textbf{32}(11), 2942--2949 (1993).
@@ -54952,6 +55531,28 @@ diffusion-volume correlation for binary gas diffusivity,
 eq.~\eqref{eq:fuller}; transcribed via Reid, Prausnitz \& Poling, 4th
 ed.\ (1987), eq.~11-4.4.  Choupo's \code{Fuller} model.
 
+\bibitem{Einstein1905} Einstein, A., ``\"{U}ber die von der molekularkinetischen
+Theorie der W\"{a}rme geforderte Bewegung von in ruhenden Fl\"{u}ssigkeiten
+suspendierten Teilchen,'' \emph{Annalen der Physik} \textbf{322}(8), 549--560
+(1905), doi:10.1002/andp.19053220806.
+
+\bibitem{WilkeChang1955} Wilke, C. R., \& Chang, P., ``Correlation of diffusion
+coefficients in dilute solutions,'' \emph{AIChE J.}\ \textbf{1}(2), 264--270 (1955),
+doi:10.1002/aic.690010222.
+
+\bibitem{MarreroMason1972} Marrero, T. R., \& Mason, E. A., ``Gaseous diffusion
+coefficients,'' \emph{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{1}(1), 3--118 (1972),
+doi:10.1063/1.3253094.  Read in the open reprint of NIST: Eqs.~4.3-1 and 4.3-2, Fig.~4
+and Tables~10 to 13 (pp.~32--35).
+
+\bibitem{LewisWhitman1924} Lewis, W. K., \& Whitman, W. G., ``Principles of gas
+absorption,'' \emph{Ind.\ Eng.\ Chem.}\ \textbf{16}(12), 1215--1220 (1924),
+doi:10.1021/ie50180a002.
+
+\bibitem{Danckwerts1951} Danckwerts, P. V., ``Significance of liquid-film
+coefficients in gas absorption,'' \emph{Ind.\ Eng.\ Chem.}\ \textbf{43}(6),
+1460--1467 (1951), doi:10.1021/ie50498a055.
+
 \bibitem{Wilke1950} Wilke, C. R., \emph{J. Chem. Phys.}\ \textbf{18},
 517--519, 1950.  The interaction factor $\phi_{ij}$ of
 eq.~\eqref{eq:wilke-rule} and the gas-viscosity mixing rule built on it;
@@ -55077,6 +55678,17 @@ boiling dispatch refuses to design above.
 
 \bibitem{Levenspiel1999} Levenspiel, O., \emph{Chemical Reaction Engineering}, 3rd ed., Wiley, 1999, ISBN 047125424X.
 
+\bibitem{Boryta1970} Boryta, D.~A., ``Solubility of lithium bromide in water
+between $-50$ and $+100^\circ$C (45 to 70\,\% lithium bromide)'',
+\emph{J.\ Chem.\ Eng.\ Data}, 15(1), 142--144 (1970).  The crystallisation
+line of the \code{PatekLiBr} model.
+
+\bibitem{PatekKlomfar2006} Patek, J., \& Klomfar, J.,
+``A computationally effective formulation of the thermodynamic properties of
+LiBr--H$_2$O solutions from 273 to 500 K over full composition range'',
+\emph{Int.\ J.\ Refrig.}, 29, 566--578 (2006), doi:10.1016/j.ijrefrig.2005.10.007.
+The coefficients of the \code{PatekLiBr} model (Eqs.~(1)--(5), (28)--(32)).
+
 \bibitem{Langmuir1918} Langmuir, I., ``The adsorption of gases on plane
 surfaces of glass, mica and platinum'', \emph{J.\ Am.\ Chem.\ Soc.} \textbf{40}
 (1918) 1361.  The isotherm Eq.~\eqref{eq:langmuir} rests on.
@@ -55095,6 +55707,12 @@ acetic acid esterification with methanol and methyl acetate hydrolysis'',
 \emph{Ind.\ Eng.\ Chem.\ Res.} \textbf{39} (2000) 2601.  Eq.~16 (adsorption-based
 rate law, Table 11), the adsorption constants (Table 10), the UNIQUAC parameters
 they were regressed with (Tables 2--3), and the independent $K_a$ of Eq.~17.
+
+\bibitem{BilousAmundson1956} Bilous, O., \& Amundson, N.~R., ``Optimum Temperature Gradients in Tubular Reactors, I,'' \emph{Chemical Engineering Science}, 5, 81--92, 1956. doi:10.1016/0009-2509(56)80021-3.  Cited by title; the text was not read.
+
+\bibitem{Denbigh1958} Denbigh, K.~G., ``Optimum Temperature Sequences in Reactors,'' \emph{Chemical Engineering Science}, 8, 125--132, 1958. doi:10.1016/0009-2509(58)80043-3.  Cited by title; the text was not read.
+
+\bibitem{Vassiliadis1994} Vassiliadis, V.~S., Sargent, R.~W.~H., \& Pantelides, C.~C., ``Solution of a Class of Multistage Dynamic Optimization Problems. 1. Problems without Path Constraints,'' \emph{Industrial \& Engineering Chemistry Research}, 33(9), 2111--2122, 1994. doi:10.1021/ie00033a014.  Cited by title; the text was not read.
 
 \bibitem{Aris1957} Aris, R., ``On shape factors for irregular particles~---
 I.\ The steady state problem.\ Diffusion and reaction'', \emph{Chemical
@@ -55138,17 +55756,6 @@ publication allowed.
 pp.~1348--1350 of the 5th edition).  The linear, Freundlich and Langmuir forms,
 the log--log and $1/q$ against $1/c$ plots, and the batch balance whose plot
 against $c$ meets the isotherm.
-
-\bibitem{PatekKlomfar2006} Patek, J., \& Klomfar, J.,
-``A computationally effective formulation of the thermodynamic properties of
-LiBr--H$_2$O solutions from 273 to 500 K over full composition range'',
-\emph{Int.\ J.\ Refrig.}, 29, 566--578 (2006), doi:10.1016/j.ijrefrig.2005.10.007.
-The coefficients of the \code{PatekLiBr} model (Eqs.~(1)--(5), (28)--(32)).
-
-\bibitem{Boryta1970} Boryta, D.~A., ``Solubility of lithium bromide in water
-between $-50$ and $+100^\circ$C (45 to 70\,\% lithium bromide)'',
-\emph{J.\ Chem.\ Eng.\ Data}, 15(1), 142--144 (1970).  The crystallisation
-line of the \code{PatekLiBr} model.
 
 \bibitem{HenleySeader} Henley, E. J., Seader, J. D., \& Roper, D. K.,
 \emph{Separation Process Principles}, 3rd ed., Wiley, 2011. Chapters
@@ -55520,6 +56127,12 @@ D. and Hof, B., ``The Onset of Turbulence in Pipe Flow,'' \emph{Science}
 $\mathrm{Re}_c \approx 2040$ is cited as Mukund and Hof report
 it.
 
+\bibitem{MetznerReed1955} Metzner, A. B., \& Reed, J. C., ``Flow of non-Newtonian fluids---correlation of the laminar, transition, and
+turbulent-flow regions,'' \emph{AIChE J.}\ \textbf{1}(4), 434--440, 1955.  doi:10.1002/aic.690010409.
+
+\bibitem{Absi2009} Absi, R., ``A simple eddy viscosity formulation for turbulent boundary layers near smooth walls,''
+\emph{Comptes Rendus M\'ecanique} \textbf{337}(3), 158--165, 2009.  doi:10.1016/j.crme.2009.03.010.  The viscous sublayer ($y^+<5$, $U^+=y^+$).
+
 \bibitem{Butterworth1975} Butterworth, D., ``A Comparison of Some
 Void-Fraction Relationships for Co-Current Gas--Liquid Flow,''
 \emph{Int. J. Multiphase Flow} \textbf{1}(6), 845--850, 1975.  The algebraic
@@ -55709,6 +56322,12 @@ with \cite{DittusBoelter1930}, the route is Incropera \& DeWitt
 \cite{IncroperaDeWitt} eq.~8.62 and no fuller reference to the original
 is recorded in this repository.
 
+\bibitem{ChurchillChu1975} Churchill, S. W., \& Chu, H. H. S., ``Correlating equations for laminar and turbulent free convection from a horizontal cylinder'',
+  \emph{International Journal of Heat and Mass Transfer} \textbf{18}(9), 1049--1053 (1975).  doi:10.1016/0017-9310(75)90222-7.
+
+\bibitem{Lienhard2024} Lienhard V, J. H., \& Lienhard IV, J. H., \emph{A Heat Transfer Textbook}, 6th ed.  Phlogiston Press, Cambridge, Massachusetts (2024).
+  \url{https://ahtt.mit.edu}.
+
 \bibitem{Blasius1913} Blasius, H., \emph{Forschungsheft des Vereins
 deutscher Ingenieure} \textbf{131}, 1--41, 1913.  The smooth-tube
 turbulent friction factor $f = 0.079\,Re^{-1/4}$ (Fanning); Choupo's
@@ -55747,6 +56366,21 @@ used as printed in \cite{SerthLestina2014}.
 \bibitem{Chen1966} Chen, J. C., ``Correlation for boiling heat transfer to
 saturated fluids in convective flow'', \emph{Ind. Eng. Chem. Process Des.
 Dev.} \textbf{5} (1966) 322--329.  Read: Eq.~18 and Figs.~6--7 (p.~326).
+
+\bibitem{ColburnHougen1934} Colburn, A. P., \& Hougen, O. A., ``Design of cooler
+condensers for mixtures of vapors with noncondensing gases,'' \emph{Ind.\ Eng.\ Chem.}
+\textbf{26}(11), 1178--1182 (1934), doi:10.1021/ie50299a011.  Bibliographic record matched;
+the text was not read.
+
+\bibitem{HwangBangJerng2023} Hwang, J.-H., Bang, J., \& Jerng, D.-W., ``Assessment of
+CUPID code used for condensation heat transfer analysis under steam-air mixture
+conditions,'' \emph{Nucl.\ Eng.\ Technol.} \textbf{55}(4), 1400--1409 (2023),
+doi:10.1016/j.net.2022.12.032.  Read; Tables~1 and 2, points from Figs.~4 and 5.
+
+\bibitem{ChiltonColburn1934} Chilton, T. H., \& Colburn, A. P., ``Mass transfer
+(absorption) coefficients: prediction from data on heat transfer and fluid friction,''
+\emph{Ind.\ Eng.\ Chem.} \textbf{26}(11), 1183--1187 (1934), doi:10.1021/ie50299a012.
+Bibliographic record matched; the text was not read.
 
 \bibitem{Turner1970} Turner, D. B., \emph{Workbook of Atmospheric
 Dispersion Estimates}, US EPA Office of Air Programs, Publication AP-26,
@@ -55854,6 +56488,10 @@ coloured finite-difference Jacobian that the \code{simultaneous} MESH
 column's declared block-tridiagonal structure buys --- about $3n_v$
 residual evaluations per Jacobian, independent of the stage count.
 
+\bibitem{KelleyKeyes1998} Kelley, C. T., \& Keyes, D. E., ``Convergence Analysis of
+Pseudo-Transient Continuation'', \emph{SIAM J.\ Numer.\ Anal.}, 35(2),
+508--523 (1998), doi:10.1137/S0036142996304796.
+
 \bibitem{SoudersBrown1934} Souders, M.\ and Brown, G.G., ``Design of
 fractionating columns.~I.\ Entrainment and capacity'', \emph{Industrial \&
 Engineering Chemistry} \textbf{26} (1934) 98.  The droplet-suspension argument
@@ -55935,6 +56573,15 @@ mass transfer in packed distillation columns'', \emph{Ind.\ Eng.\ Chem.\ Process
 diffusivity of acid gases (CO$_2$, N$_2$O) in aqueous alkanolamine solutions'', \emph{J.\ Chem.\ Eng.\ Data}
 \textbf{33} (1988) 29--34.  Eq.~8, p.~31: $D_{CO_2}$ in water.
 
+\bibitem{vanKrevelenHoftijzer1948} van Krevelen, D.~W.\ and Hoftijzer, P.~J., ``Kinetics of
+gas-liquid reactions part I. General theory,'' \emph{Recl.\ Trav.\ Chim.\ Pays-Bas} \textbf{67} (1948) 563--586.
+
+\bibitem{Tontiwachwuthikul1992} Tontiwachwuthikul, P., Meisen, A.\ and Lim, C.~J., ``CO$_2$ absorption by NaOH,
+monoethanolamine and 2-amino-2-methyl-1-propanol solutions in a packed column,'' \emph{Chem.\ Eng.\ Sci.} \textbf{47} (1992) 381--390.
+
+\bibitem{PohoreckiMoniuk1988} Pohorecki, R.\ and Moniuk, W., ``Kinetics of reaction between carbon dioxide and hydroxyl
+ions in aqueous electrolyte solutions,'' \emph{Chem.\ Eng.\ Sci.} \textbf{43} (1988) 1677--1684.
+
 \bibitem{Schulz2018} Schulz, R., Rietfort, T., Jansen, H.\ and Olujic, \v{Z}.,
 ``Experimental evidence on performance of an advanced gauze structured packing
 under deep vacuum distillation conditions'', \emph{Chem.\ Eng.\ Trans.}\
@@ -55975,6 +56622,16 @@ context of Appendix~C.
 % chapter, where both stood in prose; Flory1953 --
 % src/unitOperations/reactor/PolymerKPIs.H.
 
+\bibitem{BSTG2007} Buncefield Standards Task Group, \emph{Safety and
+environmental standards for fuel storage sites}, Final report, Health and
+Safety Executive (2007).  Paragraphs 22 to 54 and the worked example of its
+Appendix~1.
+
+\bibitem{DNFSB2011} Defense Nuclear Facilities Safety Board, letter to the U.S.\
+Department of Energy of May~5, 2011, with the staff report \emph{Review of the
+Instrumentation and Control Design for the Waste Treatment and Immobilization
+Plant, Hanford Site}, Table~1.
+
 \bibitem{DohertyPerkins1978} Doherty, M. F., \& Perkins, J. D., ``On the
 dynamics of distillation processes---I'', \emph{Chemical Engineering Science}
 \textbf{33} (1978) 281--301, doi:10.1016/0009-2509(78)80086-4.  The residue
@@ -55987,6 +56644,22 @@ frequency, and Laplace domains'', \emph{Can.\ J.\ Chem.\ Eng.}\
 \textbf{56}, 257--262 (1978).  The two-point reaction-curve construction
 (Eq.~\ref{eq:rc-twopoint}).
 
+\bibitem{ZieglerNichols1942} Ziegler, J. G., \& Nichols, N. B., ``Optimum
+settings for automatic controllers'', \emph{Trans.\ ASME} \textbf{64}(8),
+759--765 (1942), doi:10.1115/1.4019264.
+
+\bibitem{CohenCoon1953} Cohen, G. H., \& Coon, G. A., ``Theoretical
+consideration of retarded control'', \emph{Trans.\ ASME} \textbf{75}(5),
+827--834 (1953), doi:10.1115/1.4015451.
+
+\bibitem{RiveraMorariSkogestad1986} Rivera, D. E., Morari, M., \& Skogestad, S.,
+``Internal model control: PID controller design'', \emph{Ind.\ Eng.\ Chem.\
+Process Des.\ Dev.}\ \textbf{25}(1), 252--265 (1986), doi:10.1021/i200032a041.
+
+\bibitem{RomeroSegovia2014} Romero Segovia, V., H\"agglund, T., \& \AA str\"om, K. J.,
+``Measurement noise filtering for PID controllers'', \emph{J.\ Process Control}
+\textbf{24}(4), 299--313 (2014), doi:10.1016/j.jprocont.2014.01.017.
+
 \bibitem{NUREG0700r3} O'Hara, J. M., and Fleger, S., \emph{Human-System
 Interface Design Review Guidelines}, NUREG-0700, Revision~3, U.S. Nuclear
 Regulatory Commission, Washington, DC (2020).
@@ -55994,6 +56667,25 @@ Regulatory Commission, Washington, DC (2020).
 \bibitem{HSE_CHIS6} Health and Safety Executive, \emph{Better alarm
 handling}, Chemicals Sheet No.~6 (CHIS6), printed and published by the
 Health and Safety Executive (March 2000).
+
+\bibitem{Kane1986} Kane, V. E., ``Process capability indices,''
+\emph{Journal of Quality Technology} \textbf{18}(1), 41--52 (1986),
+doi:10.1080/00224065.1986.11978984.
+
+\bibitem{Bissell1990} Bissell, A. F., ``How reliable is your capability
+index?,'' \emph{Applied Statistics} \textbf{39}(3), 331--340 (1990),
+doi:10.2307/2347383.
+
+\bibitem{Shewhart1926} Shewhart, W. A., ``Quality control charts,''
+\emph{Bell System Technical Journal} \textbf{5}(4), 593--603 (1926),
+doi:10.1002/j.1538-7305.1926.tb00125.x.
+
+\bibitem{Shewhart1930} Shewhart, W. A., ``Economic quality control of
+manufactured product,'' \emph{Bell System Technical Journal} \textbf{9}(2),
+364--389 (1930), doi:10.1002/j.1538-7305.1930.tb00373.x.
+
+\bibitem{Montgomery2009} Montgomery, D. C., \emph{Introduction to Statistical
+Quality Control}, 6th ed., Wiley, Hoboken (2009), Section~5.3.
 
 \bibitem{ShampineReichelt1997} Shampine and Reichelt, \emph{SIAM J.\
 Sci.\ Comput.}\ \textbf{18}, 1, 1997.  The ``ode23s'' embedded 2(3)
@@ -56744,6 +57436,117 @@ case without \texttt{pathFlux} runs byte-identically.  Implementation:
 \texttt{BatchReactor::pathSplit\_}, \texttt{BatchReactor::reportPathFlux\_}.
 Witness: \texttt{ignition01\_h2o2\_rop}.
 
+\section{Scenarios, time to act and independent layers}\label{sec:layers-of-protection}
+
+A cooling failure is a scenario: a cause, a course in time and a consequence.
+This section holds the equations of the EduTool \emph{Layers of protection},
+which asks three questions of every protection of a reactor.  Does it act in
+time?  Is it large enough?  Is it independent of the cause and of the other
+layers?  The engine supplies the course in time.  The frequencies, the
+probabilities of failure and the formulas for tested devices are arithmetic of
+the page: \emph{they are not functions of the engine}, and every frequency and
+probability of the reactor is declared.
+
+\paragraph{The course in time.}  Two shipped batch cases are
+used, both with four fictitious substances: \code{batch26\_cooling\_failure}, and
+the dosed \code{batch27\_semibatch\_dosing}.  A recipe event sets the parameter \code{adiabatic} of the reactor
+(\code{BatchReactor.cpp:1847}).  From that instant the energy balance of
+Section~\ref{ch:batch-adiabatic} is integrated without a jacket,
+\begin{equation}
+C\,\frac{dT}{dt} \;=\; k(T)\,n_{\mathrm B}\,(-\Delta H_{\mathrm r}),
+\qquad
+k(T) \;=\; A\,e^{-E_a/RT},
+\label{eq:layers-clock}
+\end{equation}
+where $T$ is the temperature, $t$ the time after the failure, $n_{\mathrm B}$ the
+unreacted B, $\Delta H_{\mathrm r}$ the heat of reaction per mole of B, $C$ the
+heat capacity of the content, and $A$ and $E_a$ the constants of the rate law.
+The engine has no thermometer, alarm or trip.  The page finds the instant at which $T(t)$
+passes a setting in one run, and stops the feed at that instant in a second run.
+
+\paragraph{The limit.}  Vapor forms at the bubble point of the content, and
+from there on only the relief valve is left.  The page takes the bubble point
+$T_{\mathrm b}$ of the composition at the instant of the failure, at 1.013~bar
+(\code{props/thermo/bubble01\_reaction\_mass\_boiling\_point}).  The light
+reactants turn into a heavier product, so $T_{\mathrm b}$ rises during the run and
+the fixed value is the cautious choice.
+
+\paragraph{The window of an action.}  With $t_{\mathrm{signal}}$ the instant of the
+alarm or of the trip setting, and $t_{\mathrm{last}}$ the last instant at which
+the action still keeps the peak of $T$ below $T_{\mathrm b}$,
+\begin{equation}
+t_{\mathrm w} \;=\; t_{\mathrm{last}} - t_{\mathrm{signal}}.
+\label{eq:layers-window}
+\end{equation}
+When B is dosed in 16 portions, $t_{\mathrm{last}}$ is the instant just before the
+first portion that carries the peak above $T_{\mathrm b}$.  It is found by
+running the case with the feed stopped after every possible number of portions.
+With an alarm at 335~K the window is 122~min for a portion every 900~s and
+2.9~min for a portion every 60~s.  When all of B is charged at the start no
+stop of a feed helps.  The alarm then comes 70~s and the bubble point 255~s after
+the failure.
+
+\paragraph{The size of a quench.}  An amount $n$ of solvent at $T_{\mathrm q}$ and
+of molar heat capacity $c_{\mathrm S}$ is transferred into the reactor.  The engine finds the
+temperature after mixing from the balance of enthalpy
+(\code{BatchUnitOperation.cpp:194-275}).  Here $C$ does not change with the
+reaction, and the final temperature follows from the first law between the
+failure and complete conversion,
+\begin{equation}
+T_{\mathrm f} \;=\; \frac{C\,T_{\mathrm{ad}} + n\,c_{\mathrm S}\,T_{\mathrm q}}{C + n\,c_{\mathrm S}},
+\label{eq:layers-quench}
+\end{equation}
+with $T_{\mathrm{ad}}$ the final temperature without a quench.  The instant of the
+quench is not in Eq.~\eqref{eq:layers-quench}: early and late quenches end at the
+same temperature, as long as the mass has not boiled before.  For
+$C=4050$~J/K, $T_{\mathrm{ad}}=404.07$~K and 15~mol of solvent at 293.15~K it gives
+361.2~K, and so do the runs.  The diluted mass boils at 374.3~K.
+
+\paragraph{The frequency.}  A layer that passes the three tests fails with a
+probability $P_i$ when it is needed.  If the layers are independent of the cause and
+of one another,
+\begin{equation}
+f \;=\; f_0 \prod_i P_i,
+\label{eq:layers-lopa}
+\end{equation}
+where $f_0$ is the frequency of the cause.  A layer that is too late, too
+small or shares a part with the cause has $P_i=1$.  The page repeats a worked
+example that the UK regulator published \cite{BSTG2007}: three causes of an
+overfilled tank, the credit withheld from the level gauge where the gauge is the
+cause, and $5.16\times10^{-7}$ per year against the printed $5.1\times10^{-7}$.  The
+example uses 0.017 for the separate alarm, which is the device or the operator,
+$0.007 + 0.993\times0.01$.
+
+\paragraph{A device that waits.}  Failures that nobody sees come at the constant
+rate $\lambda$, and a proof test every $\tau$ finds and repairs them.  The mean
+over the interval is
+\begin{equation}
+P \;=\; \frac1\tau\int_0^\tau\!\left(1-e^{-\lambda t}\right)dt
+  \;=\; 1-\frac{1-e^{-\lambda\tau}}{\lambda\tau}
+  \;\approx\; \frac{\lambda\tau}{2}
+\qquad(\lambda\tau\ll1).
+\label{eq:layers-pfd}
+\end{equation}
+Two equal devices of which one is enough, tested together, are both dead with
+the probability $(\lambda t)^2$.  With a share $\beta$ of the failures that takes both,
+\begin{equation}
+P_2 \;\approx\; \frac{(\lambda\tau)^2}{3} + \beta\,\frac{\lambda\tau}{2}.
+\label{eq:layers-pair}
+\end{equation}
+The mean of the square is a third and not a quarter of $(\lambda\tau)^2$, so the
+product of two averages is too low.  For $\lambda=0.03$ per year, a yearly test
+and $\beta=0.1$ the two terms are $3\times10^{-4}$ and $1.5\times10^{-3}$: the
+common part decides.  The safety integrity levels 1, 2 and 3 are the bands of
+$P$ from $10^{-1}$ to $10^{-2}$, to $10^{-3}$ and to $10^{-4}$, as printed in
+\cite{DNFSB2011}.
+
+\paragraph{Validity.}  The reaction is fictitious and nothing here is compared
+with a measured reactor.  The run is a liquid that cannot boil, so a temperature
+above $T_{\mathrm b}$ is hypothetical.  Thermometers and valves act without delay.
+Equations~\eqref{eq:layers-pfd} and~\eqref{eq:layers-pair} leave out the time of the
+repair, failures that the test misses and failures that the test causes.
+
+% ---------------------------------------------------------------------
 \section{Rayleigh batch distillation}\label{ch:rayleigh}
 
 \begin{figure}[ht]
@@ -58320,10 +59123,11 @@ still differ by a large factor, and the reader has to choose.  Choupo
 publishes all three with their sources and recommends none.
 
 \begin{keyidea}
-None of these settings has been tested by closing the loop.  Choupo
+None of these settings is tested here by closing the loop.  Choupo
 identifies and publishes; it does not simulate the tuned controller and
 does not claim any of the three rules works.  A number obtained from an
 open-loop record and a published formula is a \emph{proposal}.
+Section~\ref{sec:plant-test-closed-loop} closes the loop with each on the same reactor.
 \end{keyidea}
 
 \subsection*{The worked case}
@@ -58357,6 +59161,255 @@ the four hits its lower bound of zero exactly.  Ziegler--Nichols and
 Cohen--Coon are refused by name; IMC still publishes.  One plant, one
 experiment, two honest answers.
 \end{tutoriallink}
+
+% ---------------------------------------------------------------------
+\section{From a plant test to a closed loop}\label{sec:plant-test-closed-loop}
+
+Section~\ref{sec:reactioncurve} derives the three numbers of a reaction curve and
+the tuning rules.  This section holds what the EduTool \emph{Test and tune} adds to
+them: the second lag that a dead time stands for, how a closed loop is judged, why a
+sample line upsets it, a test made of small pulses, and a disturbed test.  The
+runs are those of the engine on copies of \code{ctrl/ctrl17\_step\_reaction\_curve}.
+The statistics are arithmetic on the recorded runs, not a function of the engine.
+Compositions are in mole percent of B; the vessel holds a constant $n=12$~mol, so a
+gain in mol\,\% differs from one in kmol by a constant factor.
+
+\paragraph{The two lags of the reactor.}  With a constant volume and equal molar heat
+capacities the balances of the stirred reactor, without the heat of reaction, give two
+first-order lags in a row,
+\begin{equation}
+\tau_T=\frac{n\,c_p}{UA+F\,c_p}=\frac{1440}{50+6}=25.7~\mathrm{s},
+\qquad
+\tau_x=\frac{n}{F}=\frac{12}{0.05}=240~\mathrm{s},
+\label{eq:pt-lags}
+\end{equation}
+where $UA$ is in W/K and $F$ is the molar feed.  The fit of one lag and a dead time
+returns $\tau=238.8$~s and $\theta=25.9$~s: the short lag is written down as a dead time.  The two
+crossings \cite{SundaresanKrishnaswamy1978} give 232.9 and 32.8~s on the same record.
+
+\paragraph{The local gain.}  For a first-order reaction the steady conversion is
+$x=k\tau_x/(1+k\tau_x)$, and $k=A\exp(-E_a/RT)$ gives $dx/dT=x(1-x)\,E_a/(RT^2)$.
+The steady heat balance then gives
+\begin{equation}
+\frac{dx}{dT_j}=\frac{UA}{UA+F c_p+F\,\Delta H_r\,(dx/dT)}\;\frac{dx}{dT},
+\label{eq:pt-gain}
+\end{equation}
+with $T_j$ the jacket temperature and $\Delta H_r<0$ for the exothermic reaction.  At
+320~K this is 0.0912~mol\,\% per kelvin.  A step of 1~K reads 0.0935, one of 5~K 0.1033 and
+one of 20~K 0.1528, because a chord of a curve that bends upward is steeper than its tangent.
+
+\paragraph{The controller and how its loop is judged.}  The engine's controller computes
+\begin{equation}
+u=u_0+K_c\left(e+\frac{1}{\tau_I}\int_0^t e\,\mathrm{d}t'\right)-K_c\tau_D\,\frac{dy}{dt},
+\qquad e=y_\mathrm{sp}-y,
+\label{eq:pt-pid}
+\end{equation}
+held between two limits, with the integral stopped while the output is outside them
+(\code{PIDController.cpp}).  From a record that starts at $y_0$ and has a setpoint
+$y_\mathrm{sp}$ the chapter reads
+\begin{equation}
+\text{overshoot}=\frac{\max y-y_\mathrm{sp}}{y_\mathrm{sp}-y_0},
+\qquad
+\text{decay}=\frac{h_2}{h_1},
+\qquad
+\mathrm{IAE}=\int|e|\,\mathrm{d}t,
+\label{eq:pt-stats}
+\end{equation}
+where $h_1$ and $h_2$ are the heights of the first two maxima above the setpoint, and the
+settling time is the last instant at which $|e|$ is above 5\,\% of the step.  All are read
+on records of one point per second.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+settings & $K_c$, K/mol\,\% & $\tau_I$, s & overshoot, \% & settled, s & IAE after the feed, mol\,\%\,s \\
+\midrule
+Ziegler and Nichols & 80.2 & 86.4 & 41 & 220 & 0.6 \\
+Cohen and Coon & 81.0 & 70.4 & 48 & 223 & 0.6 \\
+IMC, $\lambda=\tau$ & 9.7 & 251.8 & none & 723 & 15.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The last column is the area after the feed becomes 5~K colder.  The first two rules
+\cite{ZieglerNichols1942,CohenCoon1953} were written for that task and do it 24 times better; IMC \cite{RiveraMorariSkogestad1986} keeps the jacket within 5.6~K where they
+use 53 to 57~K.
+
+\paragraph{A sample line, and the loop by hand.}  A line of 60~s is modeled as $m=5$ stirred
+vessels of 12~s in a row, an approximation of a delay.  A small sine wave of frequency
+$\omega$ that goes once round the loop is turned and scaled by
+\begin{equation}
+\phi=-\frac{\pi}{2}+\arctan(\omega \tau_I)-\sum_j\arctan(\omega\tau_j),
+\qquad
+G=\frac{K K_c\sqrt{1+(\omega \tau_I)^2}}{\omega \tau_I}\prod_j\frac{1}{\sqrt{1+(\omega\tau_j)^2}},
+\label{eq:pt-loop}
+\end{equation}
+where $j$ runs over the two lags of Eq.~\eqref{eq:pt-lags} and the $m$ vessels.  Where
+$\phi=-\pi$ the correction arrives reversed, and a swing grows if $G>1$.  With the settings
+found at the reactor and the gain of a 1~K step, $G=2.5$ at $0.0139$~rad/s.  The engine's
+loop swings with each maximum 5 to 6 times the one before.  Without the line the two lags
+never turn the wave by half a turn when $\tau_I>\tau_T\tau_x/(\tau_T+\tau_x)$, which holds here.
+A new test through the line gives $\theta=86.6$~s, a gain of 24.3 for Ziegler and Nichols
+and $G=0.42$.
+
+\paragraph{Many small pulses.}  The jacket follows a pseudorandom binary sequence of
+$N=127$ signs $s_i$ and height $a=2.5$~K, repeated.  Its circular autocorrelation is 1 at lag
+0 and $-1/N$ at every other lag.  Let $h_k$ be the rise of the output $k$ moves after a pulse of
+1~K that lasts one move, zero for large $k$.  For a linear plant
+\begin{equation}
+c_k=\frac1N\sum_{i=1}^{N}s_i\,y_{i+k}
+   =a\left(1+\frac1N\right)h_k+c_\infty,
+\qquad
+h_k=\frac{N}{N+1}\,\frac{c_k-c_\infty}{a},
+\label{eq:pt-prbs}
+\end{equation}
+where $c_\infty$ collects the terms that do not depend on $k$ and is read as the mean of
+$c_k$ at large $k$.  The sum of the $h_k$ is the gain.  The runs give 0.0920~mol\,\% per kelvin,
+within 1\,\% of Eq.~\eqref{eq:pt-gain}, while the composition moves by at most 8\,\% of its value.
+The sequence has to last longer than the plant remembers, about $5\tau$.
+
+\paragraph{A disturbed test.}  The feed temperature follows a list of 31 moves of 60~s, and the
+5~K step is made at each of its 31 phases.  With jumps of $\pm3$~K the gain stays within
+4\,\%, $\tau$ reads 219 to 265~s and $\theta$ 13 to 37~s, so the Ziegler and Nichols gain comes out
+between 53 and 171.  The engine refuses every one of these records at its default
+tolerance: the output has to move by less than 0.5\,\% of the change before the step
+and at its end (\code{ReactionCurve.cpp}).
+
+\begin{pitfall}
+\textbf{The numbers belong to this reactor.}  Its substances are synthetic, and its only
+delay is a hidden lag, which forgives strong settings.  A plant with a true dead
+time would not.  At a jacket of 340~K the local gain is 2.6 times larger, and with the
+sample line and the settings of 320~K the estimate of Eq.~\eqref{eq:pt-loop} rises to
+$G=0.98$.
+\end{pitfall}
+
+% ---------------------------------------------------------------------
+\section{The instrument inside the loop}\label{sec:instrument-in-loop}
+
+Sections~\ref{ch:pid} to~\ref{sec:plant-test-closed-loop} let the controller read the
+state of the plant exactly and at once, which is what the engine does.  This section holds
+what the EduTool \emph{Loop instruments} puts between the two: a lag, a row of lags, a
+heat loss, noise, a filter, a sample time and a limit.  The runs are those of the engine on copies
+of \code{ctrl/ctrl17\_step\_reaction\_curve}, with the temperature $T$ of the reactor held by the
+temperature $u$ of its jacket.
+
+\paragraph{What the engine does not model.}  The control layer has no block for a sensor, a transmitter, a
+filter, a dead time, a resolution, a range, a sticking valve or an actuator with a rate limit.
+It has output limits, a derivative on the measurement and one evaluation per \code{deltaT}.
+An instrument is therefore built from process units: a small \code{dynamicCSTR} without
+a reaction is placed after the reactor, and the controller measures in it.
+
+\paragraph{The controller as implemented.}  At each sample $k$ the engine
+(\code{PIDController.cpp}) computes
+\begin{equation}
+u_k=\mathrm{clamp}\!\left(u_0+K_p e_k+K_i I_k-K_d\,\frac{y_k-y_{k-1}}{\Delta t}\right),
+\qquad e_k=y_\mathrm{sp}-y_k,
+\label{eq:li-pid}
+\end{equation}
+and then $I_{k+1}=I_k+e_k\,\Delta t$, but only if the argument of the clamp lies inside the limits; otherwise
+$I_{k+1}=I_k$, which prevents integral windup.  The output is held until the next sample.  With
+\code{timeStepping adaptive} the units are integrated in finer steps between two samples.
+
+\paragraph{The settings.}  The step test of Section~\ref{sec:reactioncurve} gives $K=0.939$ and
+$\tau=27.1$~s for the temperature, with no dead time.  Internal model control
+\cite{RiveraMorariSkogestad1986} with $\lambda=\tau/4$ gives $K_c=4.26$ and $\tau_I=\tau$.  The zero of the
+controller then cancels the lag of the reactor, and the open loop is an integrator of rate
+$r=K K_c/\tau_I=0.148~\mathrm{s^{-1}}$.
+
+\paragraph{A pocket.}  A stirred vessel with a holdup $n_m$ in a stream $F$ gives
+\begin{equation}
+\tau_m\,\frac{dT_m}{dt}=T-T_m,\qquad \tau_m=\frac{n_m}{F}.
+\label{eq:li-lag}
+\end{equation}
+The linear closed loop is of second order, $T_m/T_\mathrm{sp}=r/(\tau_m s^2+s+r)$, with a damping ratio
+$\zeta=1/(2\sqrt{r\tau_m})$.  The reading overshoots by $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$, and the reactor, whose
+response has the additional factor $1+\tau_m s$, by much more.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\tau_m$, s & reading, linear, \% & reading, engine, \% & reactor, engine, \% & settled, s \\
+\midrule
+5   & 11 & 17 & 27 & 26 \\
+15  & 33 & 40 & 86 & 124 \\
+30  & 46 & 53 & 147 & 267 \\
+60  & 59 & 65 & 235 & 567 \\
+120 & 69 & 75 & 362 & 1325 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The engine's controller samples once per second and integrates by rectangles, which costs a further
+second or so of delay; the linear loop has none.
+
+\paragraph{A row of vessels, and a delay.}  With $m$ equal vessels of total residence time $\tau_m$ the
+open loop has the phase and the amplitude ratio
+\begin{equation}
+\varphi=-\frac{\pi}{2}-m\arctan\frac{\omega\tau_m}{m},
+\qquad
+G=\frac{r}{\omega}\left[1+\left(\frac{\omega\tau_m}{m}\right)^2\right]^{-m/2}.
+\label{eq:li-line}
+\end{equation}
+For $m=1$ the phase never reaches $-\pi$, and the loop is stable for every gain.  For $m\ge 3$ it does so at
+$\omega_u=(m/\tau_m)\tan(\pi/2m)$.  For five vessels of 6~s, $\omega_u=0.0542$~rad/s and $G=2.1$: the swings grow, and in the
+run they end as a cycle between the two limits of the jacket.  With a quarter of the gain $G=0.53$ and the loop settles.  A
+true delay has $\varphi=-\pi/2-\omega\tau_m$ and no attenuation, $\omega_u=\pi/(2\tau_m)$ and $G=2.8$.
+
+\paragraph{Two remedies.}  With one vessel, a phase margin of $45^\circ$ needs $\omega\tau_m=1$ where $G=1$, so
+\begin{equation}
+K_c=\frac{\sqrt2\,\tau_I}{K\,\tau_m},
+\label{eq:li-margin}
+\end{equation}
+1.36 for 30~s.  A derivative time $\tau_D=\tau_m$ makes $T_m+\tau_D\,dT_m/dt=T$ by
+Eq.~\eqref{eq:li-lag}, so the proportional and derivative parts together act on the temperature of the reactor;
+the integral still acts on $T_m$.
+
+\paragraph{A steady error.}  A vessel that loses heat to a room at $T_a$ settles at
+\begin{equation}
+T-T_m=\frac{UA_m\,(T_m-T_a)}{F c_p}.
+\label{eq:li-loss}
+\end{equation}
+Integral action brings $T_m$ to the setpoint, so the reactor carries the whole error.  With $F c_p=6$~W/K,
+$T_m=325.45$~K and $T_a=300$~K a loss of 1~W/K gives 4.24~K, equal to the run.
+
+\paragraph{Noise and a filter.}  The room temperature of a vessel of 5~s with 0.3~W/K follows a
+pseudorandom binary sequence of 511 moves of 2~s, $300\pm20$~K.  Standard deviations are taken over one whole
+period of 1022~s, the sixth of the run, when successive periods agree within 0.2\,\%.  A filter is a second vessel, which obeys
+Eq.~\eqref{eq:li-lag}: an exponentially weighted average of the past.
+
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+controller & filter, s & reading, K & jacket, K & reactor, K & jacket travel, K/min \\
+\midrule
+off & none & 0.41 & 0 & 0 & 0 \\
+$K_c=4.26$ & none & 0.45 & 1.92 & 0.40 & 43 \\
+$K_c=4.26$, $\tau_D=5$~s & none & 0.36 & 4.87 & 0.39 & 180 \\
+$K_c=4.26$ & 30 & 0.35 & 1.70 & 0.81 & 5.7 \\
+$K_c=1.06$ & none & 0.42 & 0.48 & 0.19 & 11 \\
+$K_c=1.06$ & 30 & 0.18 & 0.29 & 0.21 & 0.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+All the movement of the reactor is made by the loop.  A filter added to a tuned loop calms the reading and
+upsets the reactor; it has to be designed together with the controller.  Filters for this use are the subject of \cite{RomeroSegovia2014}, listed as further reading and not read here.
+
+\paragraph{The sample time.}  With an output held for $\Delta t$ the first interval ends at
+$T_0+K\,\Delta u\,(1-e^{-\Delta t/\tau})$.  For $\Delta t=30$~s and $\Delta u=20$~K this is 7.9~K above the setpoint, and
+the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s, and at 60~s the swings grow.
+
+\paragraph{A limit.}  A feed 10~K colder needs $10\,F c_p/UA=1.2$~K more in the jacket, 326.2~K.  With an upper limit of
+326~K the reactor stays 0.19~K below the setpoint, and the settings do not matter.
+
+\begin{pitfall}
+\textbf{The vessel is a model of an instrument, not the instrument.}  The whole stream of the plant passes through it.  A thermowell
+is heated through its wall, and its lag depends on wall, filling and flow.  The equation is the same; the number has to be
+measured.
+\end{pitfall}
 
 % ---------------------------------------------------------------------
 \section{Choosing a column control structure, and where the instruments
@@ -58675,6 +59728,152 @@ moved; it does not say the element is wrong.  At constant current the
 current density never moves, and that is a statement about the mode of
 operation.  Deciding what a fact means is the student's part of the
 exercise.
+\end{pitfall}
+
+% ---------------------------------------------------------------------
+\section{Scattered inputs, capability and control charts}\label{sec:quality-control-capability}
+
+A plant repeats one recipe and no two lots are equal.  This section holds the
+equations of the EduTool \emph{Quality control}, which samples a small reactor
+with scattered inputs and asks three questions of the lots: do they meet the
+limit of the customer, which input makes the bad ones, and has the process
+changed?  The engine supplies one steady run per lot.  The statistics are
+arithmetic on the recorded runs, not a function of the engine.
+
+\paragraph{The process that is sampled.}  The case is
+\code{steady/reactors/pfr02\_reversible\_wgs}, the shift reaction
+$\mathrm{CO}+\mathrm{H_2O}\rightleftharpoons\mathrm{CO_2}+\mathrm{H_2}$ in an
+isothermal plug-flow reactor,
+\begin{equation}
+\frac{dF_i}{dV} \;=\; \nu_i\,r,
+\qquad
+r \;=\; k\,\prod_j C_j^{\,n_j} \;-\; \frac{k}{K_c}\prod_{\nu_j>0} C_j^{\,\nu_j},
+\qquad
+C_j \;=\; \frac{F_j}{Q},
+\label{eq:qc-reactor}
+\end{equation}
+where $F_i$ is a molar flow, $V$ the volume passed, $\nu_i$ a stoichiometric
+coefficient, $n_j$ an order of the forward rate, $k=A\exp(-E_a/RT)$ the rate
+constant and $Q$ the local volumetric flow.  The equilibrium constant on
+concentrations, $K_c(T)$, comes from the formation data of the components, so
+the reverse constant is $k/K_c$ and the profile relaxes to equilibrium
+(\code{PFR.cpp:355-370} and \code{:399-410}).  The rate constant of the case is
+illustrative.  The quality of a lot is the mole percentage of CO in the dry
+product, $y = 100\,F_{\mathrm{CO}}/(F_{\mathrm{CO}}+F_{\mathrm{CO_2}}+F_{\mathrm{H_2}})$.
+
+Against temperature $y$ is a valley.  When cold the reaction does not finish and $y$
+falls with $T$; when hot the gas reaches equilibrium, and $y$ rises with $T$
+because the reaction is exothermic.  Each lot draws four independent Gaussian inputs,
+$x_k=\bar x_k+\sigma_k z_k$: temperature $537\pm6$~K, steam flow $\pm0.5\,\%$,
+pressure $\pm1\,\%$ and catalyst activity (a factor on $A$) $\pm5\,\%$.  These
+scatters are declared, not measured.  The proposals are compared on the same
+$z_k$, so two sets differ by the change alone.
+
+\paragraph{Mean, scatter and capability.}  From $n$ lots,
+\begin{equation}
+\bar y=\frac1n\sum_{i=1}^{n}y_i,
+\qquad
+s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(y_i-\bar y)^2},
+\qquad
+e_{\bar y}=\frac{s}{\sqrt n},
+\qquad
+e_s\approx\frac{s}{\sqrt{2(n-1)}},
+\label{eq:qc-estimators}
+\end{equation}
+the last for Gaussian lots.  With an upper limit $U$ and a lower limit $L$ of the
+customer the capability indices are \cite{Kane1986}
+\begin{equation}
+C_p=\frac{U-L}{6s},
+\qquad
+C_{pk}=\min\!\left(\frac{U-\bar y}{3s},\,\frac{\bar y-L}{3s}\right).
+\label{eq:qc-capability}
+\end{equation}
+An impurity has only $U$; then $C_{pk}$ is the first term alone and $C_p$ does not
+exist.  An index estimated from $n$ lots has the standard error \cite{Bissell1990}
+\begin{equation}
+e_C\;\approx\;\sqrt{\frac{1}{9n}+\frac{C_{pk}^2}{2(n-1)}},
+\label{eq:qc-bissell}
+\end{equation}
+which for $C_{pk}=0.94$ and $n=25$ is $0.15$.  The share of lots beyond $U$ is
+$1-\Phi(3C_{pk})$, with $\Phi$ the distribution function of the unit Gaussian,
+\emph{only if the lots are Gaussian}.  The lots of this reactor are not: with
+$C_{pk}=0.91$ the formula gives 13 bad lots in 4000, and 51 were counted.
+
+\paragraph{Propagation of scatter.}  Expanded to first order at the set point,
+independent inputs add their variances; at the bottom of a valley the slope of one
+input is zero and its bend $c$, the rise of $y$ for one standard deviation, is what remains:
+\begin{equation}
+s^2\approx\sum_k\left(\frac{\partial y}{\partial x_k}\,\sigma_k\right)^{\!2}
+\quad\text{(on a slope)},
+\qquad
+y=y_0+c\,z^2
+\;\Rightarrow\;
+\bar y=y_0+c,\quad s=\sqrt2\,c
+\quad\text{(in a valley)}.
+\label{eq:qc-propagation}
+\end{equation}
+The second pair follows from the moments of the Gaussian, $\langle z^2\rangle=1$ and
+$\langle z^4\rangle=3$.  Such lots have skewness $\sqrt8$: a tail on one side only.  At
+550~K the reactor stands on a slope, and the first form gives $0.254$ where the lots
+have $0.257\,\%$~CO.  At 537~K it gives $0.137$ against $0.183$ and has no tail.  With
+the temperature moving alone, $c=0.075$ predicts a mean shift of $0.075$ and
+$s=0.106$; the lots have $0.080$ and $0.118$, because the cold wall is steeper than a
+parabola.  The two sides of the valley also cancel in the correlation coefficient of $y$
+with $T$, which is $-0.05$, although 49 of the 51 bad lots ran more than 9~K away from the set point.
+
+\paragraph{The factors of the control charts.}  A control chart compares new points with limits
+that come from the process itself \cite{Shewhart1926,Shewhart1930}.  Lots are grouped by $m$,
+and the average $\bar y$ and the range $R$ (largest minus smallest) of each group are plotted.
+In units of the standard deviation the range of $m$ Gaussian values has the density
+\begin{equation}
+f_m(r)=m(m-1)\int_{-\infty}^{\infty}\varphi(x)\,\varphi(x+r)\,
+\bigl[\Phi(x+r)-\Phi(x)\bigr]^{m-2}dx,
+\label{eq:qc-range-density}
+\end{equation}
+with $\varphi$ the density of the unit Gaussian: one value at $x$, one at $x+r$ and the
+others between them.  Its first two moments are all that the factors need,
+\begin{equation}
+d_2=\int_0^\infty r\,f_m\,dr,
+\quad
+d_3=\sqrt{\int_0^\infty r^2f_m\,dr-d_2^2},
+\quad
+A_2=\frac{3}{d_2\sqrt m},
+\quad
+D_{3},D_{4}=\max\!\left(0,\,1\mp\frac{3d_3}{d_2}\right).
+\label{eq:qc-factors}
+\end{equation}
+The scatter of single lots is estimated as $\hat\sigma=\bar R/d_2$, the limits of the
+averages are $\bar{\bar y}\pm A_2\bar R$ and those of the ranges $D_3\bar R$ and
+$D_4\bar R$.  For $m=5$ the integrals give $d_2=2.326$, $d_3=0.864$, $A_2=0.577$,
+$D_3=0$ and $D_4=2.114$.  Single lots have no range; the difference between neighbors takes its
+place with $m=2$, and the limits are $\bar y\pm3\,\bar R/1.128$.
+
+\paragraph{Run length.}  If a point falls outside with probability $p$, independently of the
+others, the mean number of points up to a signal is \cite{Montgomery2009}
+\begin{equation}
+\mathrm{ARL}=\frac1p,
+\qquad
+p=1-\Phi\!\left(3-\delta\sqrt m\right)+\Phi\!\left(-3-\delta\sqrt m\right),
+\label{eq:qc-arl}
+\end{equation}
+where $\delta$ is the shift of the mean in standard deviations of single lots.  Without a
+shift this is 370 points; with $\delta=1$ it is 44 single lots or 6.3 averages of four.  The tail of
+the reactor shortens the first number: its single lots give a false alarm every 105.
+
+\paragraph{Correcting noise.}  An operator who moves the set point by minus the last deviation
+$d_{i-1}$ makes $y_i=\bar y+d_i-d_{i-1}$.  The two deviations are independent, so
+\begin{equation}
+s_{\mathrm{corr}}^2=2\,s^2 .
+\label{eq:qc-tampering}
+\end{equation}
+Four hundred engine runs, each with the steam set by the lot before, gave a factor of $1.86$.
+
+\begin{pitfall}
+\textbf{The ranking belongs to the declared scatters.}  With the scatters above, a temperature
+held twice as well leaves 1 bad lot in 4000 and one percent more steam leaves 11, although the
+second has the higher $C_{pk}$ (1.36 against 1.28).  With twice the scatter in the steam the
+better steam loop comes first.  Neither result is a property of shift reactors, and no
+number of this section is validated against a plant.
 \end{pitfall}
 
 % ====================================================================

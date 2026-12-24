@@ -92,6 +92,40 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C1062 (2026-12-24): the check for rest of a step test, and the rules that divide by an unresolved dead time.
+    (M + "plantTestLesson.ts", "By default it refuses a record in which the output",
+     "a tuning model from a record that is not at rest before the step or at its end",
+     [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED"), ("present", "src/propertyOps/ReactionCurve.cpp", r"settleTol = 0\.005")]),
+    (M + "plantTestLesson.ts", "The engine refuses a record because the plant was still moving",
+     "a tuning model from a record that moves before the step",
+     [("present", "src/propertyOps/ReactionCurve.cpp", r"still moving\.  Over the ")]),
+    (M + "PlantTestTool.tsx", "The engine then refuses the settings of Ziegler and Nichols",
+     "settings that divide by a dead time shorter than the sampling interval",
+     [("present", "src/propertyOps/ReactionCurve.cpp", r"divide by theta are refused below")]),
+    (M + "PlantTestTool.tsx", "tests refused by the engine", "the same check, counted over 31 disturbed tests",
+     [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED")]),
+    (M + "PlantTestTool.tsx", "s.days.refused", "the column of that count",
+     [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED")]),
+    (M + "PlantTestTool.tsx", "The engine refused both.", "a tuning model from a test that ends too early",
+     [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED")]),
+    (M + "CondensingThroughAirTool.tsx", "The film condenser of the engine stops when the feed holds air", "a condensing geometry for a vapor with a non-condensable gas",
+     [("present", "src/thermo/liquidProperty/DensityResolver.cpp", r": no method applies\.")]),
+    (M + "condensingThroughAirLesson.ts", "The engine has no unit for steam with air on a tube", "the same geometry, stated in the limits",
+     [("present", "src/thermo/liquidProperty/DensityResolver.cpp", r": no method applies\.")]),
+    (M + "condensingThroughAirFacts.ts", "REFUSAL = table.refusal", "the recorded words of that stop",
+     [("present", "src/thermo/liquidProperty/DensityResolver.cpp", r": no method applies\.")]),
+    (M + "CondensingThroughAirTool.tsx", "PURE, R, REFUSAL, VESSEL", "the same words, imported",
+     [("present", "src/thermo/liquidProperty/DensityResolver.cpp", r": no method applies\.")]),
+    #  C1062 (2026-12-24): the chapter `loop-instruments` puts small vessels where a plant has instruments.
+    (M + "loopInstrumentsLesson.ts", "The engine has no model of a sensor",
+     "a sensor, a transmitter or a filter as a class of the control or dynamic library",
+     [("absent", "src/control/**/*.H", r"class \w*(Sensor|Transmitter|Filter|Actuator)\w*"),
+      ("absent", "src/unitOperations/dynamic/*.H", r"class \w*(Sensor|Transmitter|Filter|Actuator)\w*")]),
+    #  C1062 (2026-12-24): the two questions that the liquid correlation does not answer, in the engine's own words.
+    (M + "diffusionFilmsLesson.ts", "The simulator refuses two questions here",
+     "Wilke-Chang with water as the solute, and with a solute that has no liquid at its boiling point at 1 atm",
+     [("present", "src/thermo/transport/LiquidTransportDeclarations.cpp", r"The method should not be used when water is the solute"),
+      ("present", "src/thermo/LiquidPropertyDoor.cpp", r"has no liquid density at its normal boiling point")]),
     #  C1049 (2026-12-24): two engine lines that the chapter quotes, and the salt whose Pitzer record is absent.
     (M + "twoElectrolyteRulersLesson.ts", "a missing interaction is refused, never",
      "the engine's own line, quoted beside its file and number",
