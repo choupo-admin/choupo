@@ -3992,6 +3992,21 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             std::cout << "  [advisory] " << out.activityDomainNote << "\n";
     }
 
+    //  A pair of the solution whose interaction the set declares a placeholder.
+    //  Here and not at each caller: every route that uses the model passes here.
+    {
+        const std::string note = activity_->placeholderNote([&](const std::string& s)
+        {
+            for (const auto& r : out.rows)
+                if (r.name == s && r.molality > 0.0) return true;
+            return false;
+        });
+        if (!note.empty()
+            && AdvisoryLog::instance().add("model", "warning", "speciation", note)
+            && verbosity >= 2)
+            std::cout << "  [advisory] " << note << "\n";
+    }
+
     if (verbosity >= 2)
     {
         if (solveH)

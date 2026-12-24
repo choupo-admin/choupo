@@ -19,8 +19,9 @@
   CALCIUM AND MAGNESIUM TOGETHER ARE NOT COVERED.  The Mg++-Ca++ interaction
   is printed as u0 = 1, ut = 1: a placeholder.  The same authors' fitted values
   are 155.2324 and 5.1921 (set Garcia2006, Tables 3-4).  A solution with both
-  ions runs on the printed pair and its activities are not a prediction of
-  the model; one with either ion alone is not affected.
+  ions runs on the printed pair, its activities are not a prediction of
+  the model, and the run says so (`placeholderPairs` below); one with either
+  ion alone is not affected.
 
   AGAINST Garcia2006, the pairs both sets have agree to the printed rounding
   except: every H+ pair (1e9 here, 1e10 there; both switch the pair off),
@@ -75,6 +76,17 @@ fixed
 // No ion pair or complex beyond the species of the set (HSO4-, HCO3-, CO2(aq)
 // are species of the set): every other association is inside the energies.
 complexes    ( );
+
+// ---- placeholder pairs --------------------------------------------------------
+// Interactions the paper prints with a value that is not a fit.  They are used as
+// printed; a run whose solution holds both species says so.
+placeholderPairs
+(
+    {
+        species ( Mg Ca );
+        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921, set Garcia2006";
+    }
+);
 
 // ---- windows -----------------------------------------------------------------
 // The paper states no window of its own.  It shows solubilities of the sulfates

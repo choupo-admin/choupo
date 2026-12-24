@@ -313,6 +313,15 @@ public:
     //  own (amine concentration, loading).  Default: no set, no window.
     virtual std::string domainNote(const IonState& /*st*/) const { return {}; }
 
+    //  A PLACEHOLDER INTERACTION IN PLAY: the sentence when `present` holds for
+    //  both species of a pair whose printed value is not a fit (declared by the
+    //  set's record), else empty.  It depends on WHICH species are present, never
+    //  on their amounts, so it is true at every state of a search and the
+    //  speciation says it at any solve (domainNote carries numbers and is said
+    //  at an answer only).  Default: none declared.
+    virtual std::string placeholderNote(
+        const std::function<bool(const std::string&)>& /*present*/) const { return {}; }
+
     //  A model whose long-range term needs a pure SOLVENT's liquid density
     //  (the mixed-solvent A_phi of eNRTL) receives it from the caller, who
     //  takes it from liquidProperty::evaluate (CLAUDE.md section 6: a liquid

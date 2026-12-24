@@ -184,6 +184,20 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
                     + a.first + "-" + c.first + " -- a missing interaction is refused, never"
                       " a zero.");
 
+    if (s->found("placeholderPairs"))
+        for (const auto& e : s->lookupDictList("placeholderPairs"))
+        {
+            const auto w2 = e->lookupWordList("species");
+            if (w2.size() != 2 || w2[0] == w2[1])
+                throw std::runtime_error(name_ + ": set.dat placeholderPairs needs"
+                    " `species ( A B );` with two different species");
+            for (const auto& x : w2)
+                if (!sp_.count(x))
+                    throw std::runtime_error(name_ + ": set.dat placeholderPairs names '"
+                        + x + "', which is not a species of the set");
+            placeholders_.push_back({ w2[0], w2[1], e->lookupWord("reason") });
+        }
+
     //  The solids of the set.  Closed: the ions it can price are its own.
     solids_.kind = "extended UNIQUAC set";
     solids_.set  = set;
@@ -548,6 +562,19 @@ std::string ExtendedUNIQUAC::domainNote(const IonState& st) const
     if (maxMolality_.count("HNO3") && std::min(get("H"), get("NO3")) > maxMolality_.at("HNO3"))
         over("HNO3", std::min(get("H"), get("NO3")), maxMolality_.at("HNO3"));
     return o.str();
+}
+
+std::string ExtendedUNIQUAC::placeholderNote(
+    const std::function<bool(const std::string&)>& present) const
+{
+    std::string note;
+    for (const auto& p : placeholders_)
+        if (present(p.a) && present(p.b))
+            note += (note.empty() ? "" : "  ") + name_ + ": " + p.a + " and " + p.b
+                  + " are together in this solution and the set has no fitted"
+                    " interaction for them (" + p.reason + ").  The result is not a"
+                    " prediction of the model.";
+    return note;
 }
 
 void ExtendedUNIQUAC::announceParameters(const IonState& st, std::ostream& os) const
