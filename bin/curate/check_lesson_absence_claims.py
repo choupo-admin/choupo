@@ -92,6 +92,16 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C1049 (2026-12-24): two engine lines that the chapter quotes, and the salt whose Pitzer record is absent.
+    (M + "twoElectrolyteRulersLesson.ts", "a missing interaction is refused, never",
+     "the engine's own line, quoted beside its file and number",
+     [("present", "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", r"a missing interaction is refused, never")]),
+    (M + "twoElectrolyteRulersLesson.ts", "Refused -- no zero interaction is",
+     "the engine's own line, quoted beside its file and number",
+     [("present", "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", r"Refused -- no zero interaction is")]),
+    (M + "TwoElectrolyteRulersTool.tsx", "Aluminum with sulfate has no Pitzer record in the catalogue",
+     "Pitzer record of aluminum with sulfate",
+     [("absent", "data/standards/parameters/Pitzer/pairs/*.dat", r"cation\s+Al;\s*anion\s+SO4")]),
     #  C525 K2 (2026-12-19): the chapter "The books of a plant, from zero" quotes two engine sentences VERBATIM from
     #  recorded runs (tests/fixtures/c525_economics_from_zero.json holds them equal); each is a sentence the engine prints.
     (M + "EconomicsFromZeroTool.tsx", "debtFractionZero:",

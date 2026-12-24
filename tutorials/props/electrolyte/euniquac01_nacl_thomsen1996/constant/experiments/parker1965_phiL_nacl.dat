@@ -13,7 +13,7 @@
 
   UNITS: phiL in thermochemical cal/mol AS PUBLISHED (1 cal_th = 4.184 J).
   Phi_L -> 0 at infinite dilution (the asymmetric reference anchor).
-  Sign: positive = heat ABSORBED on dilution from m to infinite dilution.
+  Sign: positive = heat RELEASED on dilution from m to infinite dilution.
 
   Form: converted 2026-12-24 to the columns + data grid with citation and sha256;
   every number is unchanged (checked as a multiset).  The unit of phiL stays

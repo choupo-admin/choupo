@@ -52,15 +52,11 @@ export const SBS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "What each model is for",
-    body: "A desalination plant and an amine absorber ask different things of a model.\n\nA natural water holds many ions at low or moderate concentration, close to 25 °C.  The question is which solid deposits first and how "
-      + "much pressure a membrane needs.  The {@pitzer-equations|Pitzer equations} are the fine ruler for this work.  They hold a few numbers for each pair of ions and further numbers for the mixtures, fitted one salt after the other.  Where the data are, "
-      + "the result is the most precise of the engine.  The price is a narrow field: water as the only solvent, roughly 15 to 40 °C, and up to about 6 mol/kg.  In the most dilute waters the Davies equation is enough.\n\n"
-      + "A second solvent, such as an alcohol, screens the charges less than water does.  The eNRTL model can follow this.  Its long-range term takes the permittivity of the mixture, and a "
-      + "{@nrtl|local-composition} term with two numbers for each salt and solvent describes the near neighbors.  The same model serves the amine solutions that take carbon dioxide out of a gas.  Its records for a single salt in water hold at 25 °C only.\n\n"
-      + "Ammonia, carbon dioxide and hydrogen sulfide dissolve in water partly as neutral molecules.  The Edwards form of the Pitzer equations adds terms for them.\n\nA few very concentrated mixtures have a formulation written for them alone.  "
-      + "For lithium bromide in water, the liquid of an {@absorption-refrigeration|absorption chiller}, the engine finds it from the list of components.  For caustic soda in water the case names it.",
-    note: "In the engine: the formulation of an exact set of components is looked up when the package is built (src/thermo/DedicatedFormulation.cpp, line 156), and the run announces it with its citation and its window.  "
-      + "For caustic soda the case declares the model OlssonNaOH.  An amine case declares eNRTL with a named set of parameters, as mea01_austgen1989 and mea03_zhang2011 do.",
+    body: "The {@pitzer-equations|Pitzer equations} were kept for waters: many ions, solids that may deposit, water as the only solvent.  A second solvent, such as an alcohol, screens the charges less than water does, and eNRTL can follow this; it also serves the amine solutions "
+      + "that take carbon dioxide out of a gas.  Both start from single salts in water at 25 °C.  There, and only there, the two answer the same question from their own records, so one measured table can judge both.",
+    note: "In the engine: Pitzer reads one record for each pair of ions, with further records for mixtures; eNRTL reads one record for each salt in water, or a named set for an amine (cases mea01_austgen1989 and mea03_zhang2011).",
+    leadsTo: { tool: "two-electrolyte-rulers", toolLabel: "Choosing an electrolyte model: the two rulers", stepTitle: "How is the choice made?",
+      body: "Which model a given solution needs, among these two and the others of the engine, is decided there." },
   },
   {
     n: 2,
@@ -112,8 +108,8 @@ export const SBS_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "What the enthalpy still omits",
-    body: "Mixing salt and water gives or takes heat even after the ions are fully dissolved.  This heat of dilution is tied to the activity coefficient: it is the slope of its logarithm with temperature.  The equation below writes it with the {@partial-molar-property|partial molar} enthalpy of the salt.\n\nThe engine treats it in two ways today.  A package with one salt and a calorimetric fit, "
-      + "such as Pitzer for sodium chloride, includes the heat of dilution in the enthalpy.  A speciated package, with many ions and a solved {@ph|pH}, leaves it out.  The run then prints the omitted amount beside the result and does not add it.  Its enthalpy holds the ions at infinite dilution and the heat of the "
+    body: "Mixing salt and water gives or takes heat even after the ions are fully dissolved.  This heat of dilution is tied to the activity coefficient: it is the slope of its logarithm with temperature.  The equation below writes it with the {@partial-molar-property|partial molar} enthalpy of the salt.\n\nThe engine treats it by the package.  A package with one salt and a calorimetric fit, "
+      + "such as Pitzer for sodium chloride, includes the heat of dilution in the enthalpy.  A speciated package, with many ions and a solved {@ph|pH}, includes it on a set of extended {@uniquac|UNIQUAC} and leaves it out on Pitzer.  With Pitzer the run prints the omitted amount beside the result and does not add it, so the enthalpy holds the ions at infinite dilution and the heat of the "
       + "reactions among them.\n\nA package of one salt on eNRTL leaves it out as well, because its two parameters were fitted at one temperature, 298.15 K, and one temperature gives no slope.  Away from it the engine scales the two parameters by a simple rule, and the run "
       + "announces that the pair is outside its span.  For this reason the whole chapter stays at 25 °C.",
     formula: String.raw`\left(\frac{\partial \ln\gamma_\pm}{\partial T}\right)_{P,m} = -\frac{\bar L_2}{\nu R T^2}`,

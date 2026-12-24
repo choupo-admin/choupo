@@ -191,7 +191,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "(data/standards/parameters/NRTL/ethanol-water.dat) was regressed "
       + "on 256 measured bubble "
       + "temperatures of 16 laboratories between 13 and 101 kPa together "
-      + "with 83 measured excess enthalpies, with a_ij, b_ij, a_ji and "
+      + "with 83 measured {@excess-enthalpy|excess enthalpies}, with a_ij, b_ij, a_ji and "
       + "b_ji free and α fixed at 0.30, in the same frame as this chapter "
       + "(ideal-gas vapor, Poynting factor omitted).  The twelve points "
       + "of the figure are a different, older set; they did not enter the "

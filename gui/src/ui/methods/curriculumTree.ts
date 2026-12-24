@@ -205,12 +205,13 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "mixtures", title: "Liquid-mixture models",
-              intro: "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+              intro: "Ten chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, the excess properties that one Gibbs function gives, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
               entry: "mixture-equilibrium",
               children: [
                 { tool: "mixture-equilibrium", label: "System", why: "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models." },
                 { tool: "four-ways-mixture", label: "Models", why: "Six liquid-mixture models by the information each requires; four evaluated against measured data." },
                 { tool: "local-composition", label: "Local composition", why: "Three excess Gibbs energy models built on one local-composition relation." },
+                { tool: "excess-properties", label: "Excess properties", why: "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each." },
                 { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
                 { tool: "cosmo-sac-theory", label: "COSMO-SAC", why: "Activity coefficients from the screening charge of the molecules alone: sigma profiles and the segment interactions, with no pair data." },
                 { tool: "solvent-mixture", label: "Solvent choice", why: "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs." },
@@ -255,14 +256,16 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
             {
               id: "electrolyte-model-choice", title: "Electrolyte activity models",
-              intro: "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
+              intro: "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, what an equipment reads from one model, and last the choice for a given task.",
               entry: "electrolyte-models",
               children: [
                 { tool: "isopiestic-method", label: "The isopiestic method", why: "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure." },
                 { tool: "electrolyte-models", label: "Equations and the 25 °C tables", why: "Davies, Pitzer and eNRTL against measured activities" },
-                { tool: "electrolyte-side-by-side", label: "Pitzer and eNRTL side by side", why: "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes." },
+                { tool: "electrolyte-side-by-side", label: "Pitzer and eNRTL side by side", why: "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes." },
                 { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
                 { tool: "electrolyte-temperature", label: "Temperature", why: "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid." },
+                { tool: "electrolyte-property-ledger", label: "Properties for a unit", why: "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere." },
+                { tool: "two-electrolyte-rulers", label: "Which model to choose", why: "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose." },
               ],
             },
             { tool: "salt-mixing", label: "Salt solubility", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },

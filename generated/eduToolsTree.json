@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 178,
+      "chapterCount": 181,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -179,6 +179,12 @@
           "href": "/app/?workspace=methods&tool=local-composition"
         },
         {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
+        },
+        {
           "tool": "unifac-theory",
           "label": "UNIFAC",
           "why": "Activity coefficients from the groups of the molecules, with no data of the pair.",
@@ -289,7 +295,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -303,6 +309,18 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -1269,7 +1287,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 45,
+      "chapterCount": 48,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1398,6 +1416,12 @@
           "href": "/app/?workspace=methods&tool=local-composition"
         },
         {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
+        },
+        {
           "tool": "unifac-theory",
           "label": "UNIFAC",
           "why": "Activity coefficients from the groups of the molecules, with no data of the pair.",
@@ -1508,7 +1532,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1522,6 +1546,18 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -1677,7 +1713,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 14,
+      "chapterCount": 15,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1726,6 +1762,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -1867,12 +1909,12 @@
         "mixtures"
       ],
       "line": null,
-      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Ten chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, the excess properties that one Gibbs function gives, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "entry": "mixture-equilibrium",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "mixture-equilibrium",
@@ -1891,6 +1933,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -2028,7 +2076,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 11,
       "chapters": [
         {
           "tool": "ionic-solutions",
@@ -2057,7 +2105,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -2071,6 +2119,18 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -2098,12 +2158,12 @@
         "electrolyte-model-choice"
       ],
       "line": null,
-      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, what an equipment reads from one model, and last the choice for a given task.",
       "entry": "electrolyte-models",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "isopiestic-method",
@@ -2120,7 +2180,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -2134,6 +2194,18 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         }
       ],
       "toWrite": [],
@@ -5438,6 +5510,12 @@
       "referencedFrom": []
     },
     {
+      "id": "excess-properties",
+      "home": "mixtures",
+      "family": "mixtures",
+      "referencedFrom": []
+    },
+    {
       "id": "unifac-theory",
       "home": "mixtures",
       "family": "mixtures",
@@ -5695,6 +5773,18 @@
     },
     {
       "id": "electrolyte-temperature",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "two-electrolyte-rulers",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-property-ledger",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []

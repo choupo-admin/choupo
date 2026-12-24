@@ -159,6 +159,12 @@ import { TOWEL_QUIZ, TOWEL_STEPS } from "../src/ui/methods/whichTowelLesson.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
 import { ISOP_QUIZ } from "../src/ui/methods/isopiesticQuiz.js";
 import { ISOP_STEPS } from "../src/ui/methods/isopiesticLesson.js";
+import { TER_QUIZ } from "../src/ui/methods/twoElectrolyteRulersQuiz.js";
+import { TER_STEPS } from "../src/ui/methods/twoElectrolyteRulersLesson.js";
+import { EPL_QUIZ } from "../src/ui/methods/electrolytePropertyLedgerQuiz.js";
+import { EPL_STEPS } from "../src/ui/methods/electrolytePropertyLedgerLesson.js";
+import { EXC_QUIZ } from "../src/ui/methods/excessPropertiesQuiz.js";
+import { EXC_STEPS } from "../src/ui/methods/excessPropertiesLesson.js";
 import { CAL_QUIZ } from "../src/ui/methods/calorimetryQuiz.js";
 import { CAL_STEPS } from "../src/ui/methods/calorimetryLesson.js";
 import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
@@ -405,6 +411,18 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "isopiestic-method": {
     quiz: ISOP_QUIZ, quizName: "ISOP_QUIZ", lesson: ISOP_STEPS, lessonName: "ISOP_STEPS",
     file: "src/ui/methods/IsopiesticMethodTool.tsx",
+  },
+  "two-electrolyte-rulers": {
+    quiz: TER_QUIZ, quizName: "TER_QUIZ", lesson: TER_STEPS, lessonName: "TER_STEPS",
+    file: "src/ui/methods/TwoElectrolyteRulersTool.tsx",
+  },
+  "electrolyte-property-ledger": {
+    quiz: EPL_QUIZ, quizName: "EPL_QUIZ", lesson: EPL_STEPS, lessonName: "EPL_STEPS",
+    file: "src/ui/methods/ElectrolytePropertyLedgerTool.tsx",
+  },
+  "excess-properties": {
+    quiz: EXC_QUIZ, quizName: "EXC_QUIZ", lesson: EXC_STEPS, lessonName: "EXC_STEPS",
+    file: "src/ui/methods/ExcessPropertiesTool.tsx",
   },
   "calorimetry": {
     quiz: CAL_QUIZ, quizName: "CAL_QUIZ", lesson: CAL_STEPS, lessonName: "CAL_STEPS",

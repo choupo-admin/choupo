@@ -513,6 +513,7 @@
         "mixture-equilibrium",
         "four-ways-mixture",
         "local-composition",
+        "excess-properties",
         "unifac-theory",
         "cosmo-sac-theory",
         "solvent-mixture",
@@ -534,6 +535,8 @@
         "electrolyte-side-by-side",
         "electrolyte-parameter-sets",
         "electrolyte-temperature",
+        "electrolyte-property-ledger",
+        "two-electrolyte-rulers",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -593,6 +596,7 @@
             "mixture-equilibrium",
             "four-ways-mixture",
             "local-composition",
+            "excess-properties",
             "unifac-theory",
             "cosmo-sac-theory",
             "solvent-mixture",
@@ -628,6 +632,8 @@
             "electrolyte-side-by-side",
             "electrolyte-parameter-sets",
             "electrolyte-temperature",
+            "electrolyte-property-ledger",
+            "two-electrolyte-rulers",
             "salt-mixing",
             "sour-water"
           ]
@@ -1469,7 +1475,7 @@
     {
       "id": "mixtures",
       "title": "Liquid-mixture models",
-      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Ten chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, the excess properties that one Gibbs function gives, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "href": "/app/?workspace=methods&family=mixtures",
       "steps": [
         {
@@ -1489,6 +1495,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -1619,7 +1631,7 @@
     {
       "id": "electrolyte-model-choice",
       "title": "Electrolyte activity models",
-      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, what an equipment reads from one model, and last the choice for a given task.",
       "href": "/app/?workspace=methods&family=electrolyte-model-choice",
       "steps": [
         {
@@ -1637,7 +1649,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1651,6 +1663,18 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         }
       ]
     },
@@ -2471,8 +2495,8 @@
       ]
     }
   ],
-  "liveTools": 178,
-  "registryTools": 178,
+  "liveTools": 181,
+  "registryTools": 181,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2868,6 +2892,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=local-composition"
+    },
+    {
+      "id": "excess-properties",
+      "label": "Excess properties: what one Gibbs function gives an energy balance",
+      "blurb": "From one Gibbs function to heat, entropy, heat capacity and volume.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "How every excess property of a liquid mixture comes out of the excess Gibbs energy of an activity model, one slope at a time, on equal moles of ethanol and water at 25 °C: the activity coefficients as the ends of a tangent, with the composition as a control; the excess enthalpy as the slope of gE/T against 1/T, beside measured heats; the excess entropy as what is left, and its share of the deviation from 25 to 110 °C; the excess heat capacity as the slope of the slope; the excess volume, on which a model without pressure is silent, beside measured densities; why parameters fitted to boiling points alone can give a heat of the wrong sign; the ledger of what comes from the model, what comes from the component records and which equipment reads each row; and what a mixer of the engine counts today. Eight worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=excess-properties"
     },
     {
       "id": "unifac-theory",
@@ -3451,7 +3490,7 @@
       "blurb": "Davies, Pitzer and eNRTL against measured activities; the model a solution needs.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution calls for by its use: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, a formulation of its own for LiBr-water and NaOH-water; and the engine's refusal, by name, of a pair the catalogue lacks.",
+      "teaches": "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the selection of a model by a few questions about the solution, with the threshold of Davies beside it; and the engine's refusal, by name, of a pair the catalogue lacks.",
       "origins": [
         "engine",
         "page",
@@ -3478,12 +3517,42 @@
       "href": "/app/?workspace=methods&tool=electrolyte-temperature"
     },
     {
+      "id": "two-electrolyte-rulers",
+      "label": "Choosing an electrolyte model: the two rulers",
+      "blurb": "Which electrolyte model a task needs, by fineness and by reach.",
+      "level": "core",
+      "discipline": "Property data & parameters",
+      "teaches": "How to choose among the electrolyte models of the engine by two properties, the distance from a measured table and the reach over salts, mixtures, temperatures and concentrations: Pitzer and extended UNIQUAC on the same rows of NaCl at 25 °C; the closed set of extended UNIQUAC as a triangle of pairs, with what a mixture gets free and what a new ion needs; why published sets are never merged; NaCl from 0 to 100 °C and KCl from 25 to 80 °C, where the order of the two models depends on the record of the salt; the heat of dilution of NaOH beyond the limit of the set, beside the formulation of that one mixture; a second solvent on eNRTL and on Pitzer; the lines with which runs announce or stop; the heat of mixing in a brine heater; one map of tasks by models; and the choice as a path of questions, the same that the chapter on the equations asks. Eight worked examples, four problems, a quiz.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
+    },
+    {
+      "id": "electrolyte-property-ledger",
+      "label": "From one function to an equipment: the property ledger of a brine",
+      "blurb": "What one brine model gives a heater, evaporator, membrane and crystallizer.",
+      "level": "advanced",
+      "discipline": "Thermodynamics",
+      "teaches": "How the properties that an equipment needs come out of the one excess Gibbs function of the extended UNIQUAC model, on one brine of 1 mol/kg of NaCl at 25 °C: the three rulers of an electrolyte (infinite dilution, molality, the mean of the two ions) and the osmotic coefficient; the charges against size and neighbors, with the molality as a control; the relative enthalpy as the slope of GE/T against 1/T, beside measured heats of dilution, and a mixer that uses it; the excess heat capacity as the gap between two temperatures; the excess entropy as what is left; the volume, on which the model is silent; the second ledger, of water, ions and solid, that the model does not hold; the duty of a heater cut into its rows; the boiling point of an evaporator, an osmotic pressure and a saturation, each from one row of the model and one of the records; and the parameters behind it all, by ion and by pair. Eight worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+    },
+    {
       "id": "electrolyte-side-by-side",
       "label": "Pitzer and eNRTL side by side",
       "blurb": "Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "What each electrolyte model of the engine is for: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, and the formulations of LiBr-water and NaOH-water; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C with Pitzer and eNRTL, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
+      "teaches": "Why Pitzer and eNRTL can be judged on one salt in water at 25 °C; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C with Pitzer and eNRTL, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
       "origins": [
         "engine",
         "page",

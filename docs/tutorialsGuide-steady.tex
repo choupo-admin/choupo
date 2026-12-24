@@ -22117,6 +22117,45 @@ Before the 2026-08-09 heater fix the sensible inversion happened to track the gl
 \end{tutgolden}
 
 \clearpage
+\tutentry{euniquac06\_nacl\_evaporator}{tutorials/steady/thermo/euniquac06\_nacl\_evaporator}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evap) at (0.0,-0.0) {\textbf{evap}\\[-1pt]{\tiny evaporator}};
+  \draw[->] ($(evap.west)+(-1.05,-0.17)$) -- ($(evap.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed};
+  \draw[->] ($(evap.west)+(-1.05,0.17)$) -- ($(evap.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {saturatedSteam};
+  \draw[->] ($(evap.east)+(0,-0.34)$) -- ($(evap.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {concentrated};
+  \draw[->] ($(evap.east)+(0,0.00)$) -- ($(evap.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {vapour};
+  \draw[->] ($(evap.east)+(0,0.34)$) -- ($(evap.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {condensate};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A single-effect evaporator on a NaCl brine written in its ions: the boiling-point rise from the water activity of the extended UNIQUAC set (Thomsen 1996), checked against an isothermal flash of the same feed}
+\begin{tutnarrative}
+/ flowsheetDict A single-effect evaporator on a brine written in its IONS. The boiling-point rise comes from the water activity of the package's own speciation (extended UNIQUAC, set Thomsen1996), not from the ideal K\_b $\ast$ m.
+
+\end{tutnarrative}
+\tutreadme{What it is. A brine of 1 mol NaCl per kg of water, with Na and Cl as flowsheet components, is concentrated in a single-effect evaporator heated by saturated steam at 1.35 bar. The package is the reactive electrolyte package on the extended UNIQUAC set of Thomsen, Rasmussen \& Gani (1996). The boiling-point rise comes from the water activity of the package's own speciation: a\_w(liquor, T) Psat(T) = Psat(T - BPE). Tier: witness.}
+\tutreadme{An isothermal flash of the same feed at the vessel's temperature and pressure solves the phase split by another route, the coupled speciation and vapour-liquid Newton. It gives an evaporated fraction of 0.53903, against 0.53923 here (0.04 \%).}
+\tutreadme{The liquor holds 4.53 mol of dissolved ions per kg of water, 2.27 mol/kg of salt. The ideal law K\_b m on the same ions gives 0.5129 x 4.532 = 2.324 K, 0.15 K more than the model. Before 2026-12-24 the unit used that law on any package written in ions, with nothing said.}
+\tutreadme{Theory Guide sec:extended-uniquac (paragraph sec:extended-uniquac-package).}
+\begin{tutgolden}
+\goldrow{stream}{concentrated}{F}{0.012513018463}
+\goldrow{stream}{concentrated}{T}{363.067152}
+\goldrow{stream}{condensate}{F}{0.0180555555556}
+\goldrow{stream}{condensate}{T}{381.368}
+\goldrow{stream}{feed}{F}{0.02715675}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{saturatedSteam}{F}{0.0180555555556}
+\goldrow{stream}{saturatedSteam}{T}{381.368}
+\goldrow{stream}{vapour}{F}{0.014643731537}
+\goldrow{stream}{vapour}{T}{363.067152}
+\goldrow{kpi}{evap}{A}{20}
+\goldrow{kpi}{evap}{A\_m2}{20}
+\goldrow{kpi}{evap}{BPE}{2.17836438819}
+\goldrow{kpi}{evap}{F\_conc}{0.012513018463}
+\goldmore{29}
+\end{tutgolden}
+
+\clearpage
 \tutentry{liquidDensity01\_water}{tutorials/steady/thermo/liquidDensity01\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
