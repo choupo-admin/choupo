@@ -397,7 +397,8 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
       + "\\(\\tau\\) and \\(\\theta\\) are identified by the engine from a step response in the "
       + "`reactionCurve` property operation (src/propertyOps/ReactionCurve.H), which also "
       + "publishes three cited tuning rules (src/propertyOps/ReactionCurve.H:137) and their "
-      + "disagreement.",
+      + "disagreement.  The chapter Test and tune records such a {@process-reaction-curve|reaction curve} and closes the loop with "
+      + "each rule.",
   },
   {
     id: "theory-guide-gap",

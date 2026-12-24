@@ -42,9 +42,10 @@ def render():
     #  branch of the synthesis, each in teaching order), no longer by discipline.
     #  The level is one letter (the page must stay under the free-assistant
     #  size rule, check_ai_manual_sizes: 30000 bytes, as the catalogue grows).
+    plain = "C"     # the most common level is not written after each id: 130 tools at 3 bytes each
     o += ["## Tools by branch of the curriculum (teaching order)", "",
-          "Level after each id: %s." % ", ".join("%s = %s" % (l["label"][:1].upper(), l["label"].lower())
-                                                 for l in d["levels"]), ""]
+          "Level after each id: %s; no letter = core." % ", ".join(
+              "%s = %s" % (l["label"][:1].upper(), l["label"].lower()) for l in d["levels"] if l["label"][:1].upper() != plain), ""]
     placed = set()
     for sh in d["shelves"]:
         ts = [by_id[i] for i in sh["tools"] if i in by_id]
@@ -54,15 +55,20 @@ def render():
         #  the shelf's own line is in the app; here it only cost size
         for t in ts:
             placed.add(t["id"])
-            o.append("- %s (`%s`, %s): %s" % (
-                t["label"], t["id"], levels.get(t["level"], t["level"])[:1].upper(),
-                " ".join(t["blurb"].split())))
+            level = levels.get(t["level"], t["level"])[:1].upper()
+            o.append("- %s (`%s`%s): %s" % (
+                t["label"], t["id"], "" if level == plain else ", " + level, " ".join(t["blurb"].split())))
         o.append("")
     stray = [t for t in tools if t["id"] not in placed]
     if stray:
         raise SystemExit("tools on no branch of the tree: %s" % [t["id"] for t in stray])
-    o += ["## Guided sequences (ids, in order)", ""]
+    o += ["## Guided sequences (ids, in order; other subjects: the order above)", ""]
+    #  a sequence whose tools stand one after the other in a branch above repeats the list: left out, for room under
+    #  the free-assistant size rule (C1062, 2026-12-24)
+    runs = ["\n%s\n" % "\n".join(i for i in sh["tools"] if i in by_id) for sh in d["shelves"]]
     for f in d["families"]:
+        if any("\n%s\n" % "\n".join(s["tool"] for s in f["steps"] if s["tool"] in by_id) in r for r in runs):
+            continue
         #  ids only: every label is listed once above (keeps the page under the
         #  free-assistant size rule, check_ai_manual_sizes: 30000 bytes).
         steps = ", ".join(s["tool"] for s in f["steps"] if s["tool"] in by_id)

@@ -444,6 +444,11 @@ ENTRIES = [
        note="C523: the best temperature program of A -> B -> C in a tube of n pieces, by three optimizers, with the runs that end in a "
             "wrong place and the comparisons that show it, read by the chapter optimal-temperature; the check runs a declared subset; "
             "needs the built engine"),
+    _e("plantTestTable", ["gui/src/ui/methods/plantTestTable.json"],
+       [PY, "bin/curate/c1062_identification_rows.py"],
+       [PY, "bin/curate/c1062_identification_rows.py", "--check"], "build",
+       note="C1062: step tests, tuning rules, closed loops, a pulse test and spoiled tests on copies of ctrl17_step_reaction_curve, "
+            "read by the chapter plant-test; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

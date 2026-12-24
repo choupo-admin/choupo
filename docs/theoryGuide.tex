@@ -56255,6 +56255,18 @@ frequency, and Laplace domains'', \emph{Can.\ J.\ Chem.\ Eng.}\
 \textbf{56}, 257--262 (1978).  The two-point reaction-curve construction
 (Eq.~\ref{eq:rc-twopoint}).
 
+\bibitem{ZieglerNichols1942} Ziegler, J. G., \& Nichols, N. B., ``Optimum
+settings for automatic controllers'', \emph{Trans.\ ASME} \textbf{64}(8),
+759--765 (1942), doi:10.1115/1.4019264.
+
+\bibitem{CohenCoon1953} Cohen, G. H., \& Coon, G. A., ``Theoretical
+consideration of retarded control'', \emph{Trans.\ ASME} \textbf{75}(5),
+827--834 (1953), doi:10.1115/1.4015451.
+
+\bibitem{RiveraMorariSkogestad1986} Rivera, D. E., Morari, M., \& Skogestad, S.,
+``Internal model control: PID controller design'', \emph{Ind.\ Eng.\ Chem.\
+Process Des.\ Dev.}\ \textbf{25}(1), 252--265 (1986), doi:10.1021/i200032a041.
+
 \bibitem{NUREG0700r3} O'Hara, J. M., and Fleger, S., \emph{Human-System
 Interface Design Review Guidelines}, NUREG-0700, Revision~3, U.S. Nuclear
 Regulatory Commission, Washington, DC (2020).
@@ -58718,10 +58730,11 @@ still differ by a large factor, and the reader has to choose.  Choupo
 publishes all three with their sources and recommends none.
 
 \begin{keyidea}
-None of these settings has been tested by closing the loop.  Choupo
+None of these settings is tested here by closing the loop.  Choupo
 identifies and publishes; it does not simulate the tuned controller and
 does not claim any of the three rules works.  A number obtained from an
 open-loop record and a published formula is a \emph{proposal}.
+Section~\ref{sec:plant-test-closed-loop} closes the loop with each on the same reactor.
 \end{keyidea}
 
 \subsection*{The worked case}
@@ -58755,6 +58768,128 @@ the four hits its lower bound of zero exactly.  Ziegler--Nichols and
 Cohen--Coon are refused by name; IMC still publishes.  One plant, one
 experiment, two honest answers.
 \end{tutoriallink}
+
+% ---------------------------------------------------------------------
+\section{From a plant test to a closed loop}\label{sec:plant-test-closed-loop}
+
+Section~\ref{sec:reactioncurve} derives the three numbers of a reaction curve and
+the tuning rules.  This section holds what the EduTool \emph{Test and tune} adds to
+them: the second lag that a dead time stands for, how a closed loop is judged, why a
+sample line upsets it, a test made of small pulses, and a disturbed test.  The
+runs are those of the engine on copies of \code{ctrl/ctrl17\_step\_reaction\_curve}.
+The statistics are arithmetic on the recorded runs, not a function of the engine.
+Compositions are in mole percent of B; the vessel holds a constant $n=12$~mol, so a
+gain in mol\,\% differs from one in kmol by a constant factor.
+
+\paragraph{The two lags of the reactor.}  With a constant volume and equal molar heat
+capacities the balances of the stirred reactor, without the heat of reaction, give two
+first-order lags in a row,
+\begin{equation}
+\tau_T=\frac{n\,c_p}{UA+F\,c_p}=\frac{1440}{50+6}=25.7~\mathrm{s},
+\qquad
+\tau_x=\frac{n}{F}=\frac{12}{0.05}=240~\mathrm{s},
+\label{eq:pt-lags}
+\end{equation}
+where $UA$ is in W/K and $F$ is the molar feed.  The fit of one lag and a dead time
+returns $\tau=238.8$~s and $\theta=25.9$~s: the short lag is written down as a dead time.  The two
+crossings \cite{SundaresanKrishnaswamy1978} give 232.9 and 32.8~s on the same record.
+
+\paragraph{The local gain.}  For a first-order reaction the steady conversion is
+$x=k\tau_x/(1+k\tau_x)$, and $k=A\exp(-E_a/RT)$ gives $dx/dT=x(1-x)\,E_a/(RT^2)$.
+The steady heat balance then gives
+\begin{equation}
+\frac{dx}{dT_j}=\frac{UA}{UA+F c_p+F\,\Delta H_r\,(dx/dT)}\;\frac{dx}{dT},
+\label{eq:pt-gain}
+\end{equation}
+with $T_j$ the jacket temperature and $\Delta H_r<0$ for the exothermic reaction.  At
+320~K this is 0.0912~mol\,\% per kelvin.  A step of 1~K reads 0.0935, one of 5~K 0.1033 and
+one of 20~K 0.1528, because a chord of a curve that bends upward is steeper than its tangent.
+
+\paragraph{The controller and how its loop is judged.}  The engine's controller computes
+\begin{equation}
+u=u_0+K_c\left(e+\frac{1}{\tau_I}\int_0^t e\,\mathrm{d}t'\right)-K_c\tau_D\,\frac{dy}{dt},
+\qquad e=y_\mathrm{sp}-y,
+\label{eq:pt-pid}
+\end{equation}
+held between two limits, with the integral stopped while the output is outside them
+(\code{PIDController.cpp}).  From a record that starts at $y_0$ and has a setpoint
+$y_\mathrm{sp}$ the chapter reads
+\begin{equation}
+\text{overshoot}=\frac{\max y-y_\mathrm{sp}}{y_\mathrm{sp}-y_0},
+\qquad
+\text{decay}=\frac{h_2}{h_1},
+\qquad
+\mathrm{IAE}=\int|e|\,\mathrm{d}t,
+\label{eq:pt-stats}
+\end{equation}
+where $h_1$ and $h_2$ are the heights of the first two maxima above the setpoint, and the
+settling time is the last instant at which $|e|$ is above 5\,\% of the step.  All are read
+on records of one point per second.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+settings & $K_c$, K/mol\,\% & $\tau_I$, s & overshoot, \% & settled, s & IAE after the feed, mol\,\%\,s \\
+\midrule
+Ziegler and Nichols & 80.2 & 86.4 & 41 & 220 & 0.6 \\
+Cohen and Coon & 81.0 & 70.4 & 48 & 223 & 0.6 \\
+IMC, $\lambda=\tau$ & 9.7 & 251.8 & none & 723 & 15.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The last column is the area after the feed becomes 5~K colder.  The first two rules
+\cite{ZieglerNichols1942,CohenCoon1953} were written for that task and do it 24 times better; IMC \cite{RiveraMorariSkogestad1986} keeps the jacket within 5.6~K where they
+use 53 to 57~K.
+
+\paragraph{A sample line, and the loop by hand.}  A line of 60~s is modeled as $m=5$ stirred
+vessels of 12~s in a row, an approximation of a delay.  A small sine wave of frequency
+$\omega$ that goes once round the loop is turned and scaled by
+\begin{equation}
+\phi=-\frac{\pi}{2}+\arctan(\omega \tau_I)-\sum_j\arctan(\omega\tau_j),
+\qquad
+G=\frac{K K_c\sqrt{1+(\omega \tau_I)^2}}{\omega \tau_I}\prod_j\frac{1}{\sqrt{1+(\omega\tau_j)^2}},
+\label{eq:pt-loop}
+\end{equation}
+where $j$ runs over the two lags of Eq.~\eqref{eq:pt-lags} and the $m$ vessels.  Where
+$\phi=-\pi$ the correction arrives reversed, and a swing grows if $G>1$.  With the settings
+found at the reactor and the gain of a 1~K step, $G=2.5$ at $0.0139$~rad/s.  The engine's
+loop swings with each maximum 5 to 6 times the one before.  Without the line the two lags
+never turn the wave by half a turn when $\tau_I>\tau_T\tau_x/(\tau_T+\tau_x)$, which holds here.
+A new test through the line gives $\theta=86.6$~s, a gain of 24.3 for Ziegler and Nichols
+and $G=0.42$.
+
+\paragraph{Many small pulses.}  The jacket follows a pseudorandom binary sequence of
+$N=127$ signs $s_i$ and height $a=2.5$~K, repeated.  Its circular autocorrelation is 1 at lag
+0 and $-1/N$ at every other lag.  Let $h_k$ be the rise of the output $k$ moves after a pulse of
+1~K that lasts one move, zero for large $k$.  For a linear plant
+\begin{equation}
+c_k=\frac1N\sum_{i=1}^{N}s_i\,y_{i+k}
+   =a\left(1+\frac1N\right)h_k+c_\infty,
+\qquad
+h_k=\frac{N}{N+1}\,\frac{c_k-c_\infty}{a},
+\label{eq:pt-prbs}
+\end{equation}
+where $c_\infty$ collects the terms that do not depend on $k$ and is read as the mean of
+$c_k$ at large $k$.  The sum of the $h_k$ is the gain.  The runs give 0.0920~mol\,\% per kelvin,
+within 1\,\% of Eq.~\eqref{eq:pt-gain}, while the composition moves by at most 8\,\% of its value.
+The sequence has to last longer than the plant remembers, about $5\tau$.
+
+\paragraph{A disturbed test.}  The feed temperature follows a list of 31 moves of 60~s, and the
+5~K step is made at each of its 31 phases.  With jumps of $\pm3$~K the gain stays within
+4\,\%, $\tau$ reads 219 to 265~s and $\theta$ 13 to 37~s, so the Ziegler and Nichols gain comes out
+between 53 and 171.  The engine refuses every one of these records at its default
+tolerance: the output has to move by less than 0.5\,\% of the change before the step
+and at its end (\code{ReactionCurve.cpp}).
+
+\begin{pitfall}
+\textbf{The numbers belong to this reactor.}  Its substances are synthetic, and its only
+delay is a hidden lag, which forgives strong settings.  A plant with a true dead
+time would not.  At a jacket of 340~K the local gain is 2.6 times larger, and with the
+sample line and the settings of 320~K the estimate of Eq.~\eqref{eq:pt-loop} rises to
+$G=0.98$.
+\end{pitfall}
 
 % ---------------------------------------------------------------------
 \section{Choosing a column control structure, and where the instruments

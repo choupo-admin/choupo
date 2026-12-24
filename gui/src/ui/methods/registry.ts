@@ -68,6 +68,7 @@ export type MethodToolId =
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
   | "quality-control" | "layers-of-protection"
+  | "plant-test"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1743,6 +1744,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Quality control of a running process on 4000 simulated lots of a shift reactor whose temperature, steam flow, pressure and catalyst scatter: mean and standard deviation and what five lots are worth; the customer's limit against the control limits; the capability indices and why an index does not give the share of bad lots when the tail is not Gaussian; the scatter of the inputs sent through a curved process by Monte Carlo sampling against slopes and squares; which input makes the variance and which makes the failures; four remedies compared by the lots they save; averages and ranges charts with their factors computed; average run length; a slow loss of catalyst seen on a chart; and why correcting after every lot doubles the variance.  Ten worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:quality-control-capability",
     fedBy: "gui/src/ui/methods/qualityControlTable.json (bin/curate/c416_quality_rows.py: some 22 000 runs of steady/reactors/pfr02_reversible_wgs)",
+  },
+  //  C1062 (2026-12-24): identification and tuning on the reactor of ctrl17; native runs recorded by bin/curate/c1062_identification_rows.py,
+  //  whose helpers (bin/curate/c1062_loops.py) write, run and judge a closed loop.
+  {
+    id: "plant-test", level: "core",
+    blurb: "One step on a plant, three numbers, and controller settings to judge.",
+    label: "Test and tune",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Identification of a process for control on a jacketed stirred reactor: a step test with the loop open read with a ruler, by two crossings and by a fit; gain, time constant and apparent dead time, and the second lag that the dead time hides; the settings of Ziegler and Nichols, Cohen and Coon and internal model control, what each rule was made for, and the loop closed with each through a setpoint change and a colder feed; the same test and loops through a sample line of 60 s, where the old settings make a swing that grows; a test with 127 small pulses and the average that recovers the step response; 31 tests spoiled by a restless feed and the check for rest that stops them; and the gain at other steps and states.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:plant-test-closed-loop",
+    fedBy: "gui/src/ui/methods/plantTestTable.json (bin/curate/c1062_identification_rows.py: some 430 runs of copies of ctrl/ctrl17_step_reaction_curve)",
   },
   //  COMMISSIONED (DEV.md 4c C204; scope decided by the architect): where to
   //  put a control loop.  The ENGINE runs the shipped two-loop reactor

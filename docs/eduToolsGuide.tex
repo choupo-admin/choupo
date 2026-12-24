@@ -3420,6 +3420,17 @@ The scatters of the inputs are declared and the rate law is illustrative, so the
 Theory: Theory Guide, \emph{Scattered inputs, capability and control charts} (\theorydest{sec:quality-control-capability}).
 \declaredanchor{sec:quality-control-capability}
 
+\subsection*{Test and tune \quad(\code{tool=plant-test})}\label{sec:edu-plant-test}
+A handbook chapter (C1062), live, the first of the node \emph{Identification}.  A controller has to be tuned tonight and one test on the plant is allowed: what should be done, what should be read, and
+how far can the numbers be trusted?  Nine sections with nine worked examples on a jacketed stirred reactor: a step of 5~K read with a ruler; the two crossings and the fit; the second lag that the dead time hides, computed from the
+size of the vessel; the settings of Ziegler and Nichols, Cohen and Coon and internal model control; the loop closed with each through a setpoint change and a colder feed, after saying what each rule was made for; a sample line of 60~s, where
+the old settings make a swing that grows and a new test cures it; 127 small pulses and the average that recovers the step response, first by hand with seven; 31 tests spoiled by a restless feed, all refused by the engine; and the gain at other
+steps and states.  Two controls choose recorded runs: the rule drawn strongly and the size of the jumps in the feed.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or assumption.  The page starts no run: \file{plantTestTable.json} holds some 430 native runs of copies of \code{ctrl/ctrl17\_step\_reaction\_curve}, written by
+\file{bin/curate/c1062\_identification\_rows.py}; the statistics of the loops and the average over the pulses are computed there, outside the engine.  The substances are synthetic and the sample line is five vessels in a row, an approximation of a delay.
+Theory: Theory Guide, \emph{From a plant test to a closed loop} (\theorydest{sec:plant-test-closed-loop}); the rules themselves are derived in \theorydest{sec:reactioncurve}.
+\declaredanchor{sec:plant-test-closed-loop}
+
 \subsection*{Where to put a control loop \quad(\code{tool=loop-placement})}\label{sec:edu-loop-placement}
 A handbook chapter on the placement of control loops on a jacketed reactor with a liquid level.  It states the control degrees of
 freedom (independent valves against variables to hold), the level as an integrating variable that the engine stops a run without, and

@@ -308,7 +308,8 @@ export const LOOP_PLACEMENT_LIMITS: readonly LessonLimit[] = [
       + "and not fitted to data. The PI recipe is an assumption, identical "
       + "for every pairing so that the pairing is the only difference. "
       + "Other loop gains did not rescue the swapped wiring in the trials "
-      + "run, which are a few trials and not a proof.",
+      + "run, which are a few trials and not a proof. The chapter Test and tune "
+      + "reads such settings from a {@process-reaction-curve|reaction curve} of the plant.",
   },
   {
     id: "feed-as-valve",

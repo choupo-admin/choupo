@@ -679,6 +679,7 @@ export const CURRICULUM_TREE: TreeNode =
           id: "identification", title: "Identification",
           intro: "A process model read from a test on the plant: the reaction curve of a step, a gain, a time constant and a dead time, and a sequence of pulses when a step is too costly.",
           children: [
+            { tool: "plant-test", label: "Test and tune", why: "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each." },
           ],
         },
         {

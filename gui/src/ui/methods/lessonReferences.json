@@ -8206,6 +8206,59 @@
           }
         }
       ]
+    },
+    "plant-test": {
+      "references": [
+        {
+          "text": "Ziegler, J. G.; Nichols, N. B. (1942). Optimum settings for automatic controllers. Trans. ASME 64(8), 759–765.",
+          "doi": "10.1115/1.4019264",
+          "note": "The rule for the reaction curve, and quarter decay as its aim.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4019264: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Cohen, G. H.; Coon, G. A. (1953). Theoretical Consideration of Retarded Control. Trans. ASME 75(5), 827–834.",
+          "doi": "10.1115/1.4015451",
+          "note": "The same aim, corrected for plants in which the dead time is a large part of the whole.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4015451: authors, title, journal, volume, issue, pages and year matched (the record files the old Transactions under a later journal name); the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Rivera, D. E.; Morari, M.; Skogestad, S. (1986). Internal model control: PID controller design. Industrial & Engineering Chemistry Process Design and Development 25(1), 252–265.",
+          "doi": "10.1021/i200032a041",
+          "note": "Settings from a declared response time of the closed loop.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200032a041: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Sundaresan, K. R.; Krishnaswamy, P. R. (1978). Estimation of time delay time constant parameters in time, frequency, and Laplace domains. The Canadian Journal of Chemical Engineering 56(2), 257–262.",
+          "doi": "10.1002/cjce.5450560215",
+          "note": "The two crossings at 35.3 % and 85.3 %.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/cjce.5450560215: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
+          "note": "A textbook for further reading on step tests and tuning; the source of no number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "bibliographic record carried from tank-response and loop-placement, where the title page was checked (2026-11-22); not read for this chapter",
+            "date": "2026-12-24"
+          }
+        }
+      ]
     }
   }
 }
