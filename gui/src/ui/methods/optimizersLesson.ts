@@ -1023,7 +1023,7 @@ export const TRICKS: readonly Trick[] = [
   { n: 4, group: "parallel", name: "The cache",
     plain: "A point simulated before is not simulated again; it is counted as a cache hit.",
     why: "A mesh is revisited whenever the poll size returns to a value it had.",
-    hides: "The simulations counted exclude the hits: the live run of optim12 reports 102 simulations and 22 cache hits.  A budget counted in simulations is a budget of new points.",
+    hides: "The simulations counted exclude the hits: the recorded run of optim12 reports 102 simulations and 22 cache hits; another computer, with another last digit, made 115.  A budget counted in simulations is a budget of new points.",
     log: "The poll and cached columns of the iteration table, and \"cache hits (not re-simulated): n\" in the end block.",
     cites: ["cacheHit", "cacheLine"] },
   { n: 5, group: "search", name: "The search is its own block",

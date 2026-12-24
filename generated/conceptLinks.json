@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 402,
-  "linkCount": 1773,
-  "chapterCount": 188,
+  "conceptCount": 411,
+  "linkCount": 1784,
+  "chapterCount": 189,
   "concepts": [
     {
       "id": "exact-differential",
@@ -3153,6 +3153,10 @@
         },
         {
           "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "velocity-profile",
           "marks": 1
         },
         {
@@ -6539,6 +6543,10 @@
       "title": "Three flux laws with one form",
       "linkedFrom": [
         {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         }
@@ -6815,6 +6823,156 @@
       "key": "three-pictures-one-exponent-each",
       "title": "Three pictures, one exponent each",
       "linkedFrom": []
+    },
+    {
+      "id": "shear-stress",
+      "name": "Shear stress",
+      "terms": [
+        "shear stress",
+        "shear stresses"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-stress-is-a-straight-line-whatever-the-fluid",
+      "title": "The stress is a straight line, whatever the fluid",
+      "linkedFrom": [
+        {
+          "tool": "local-balance",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "shear-rate",
+      "name": "Shear rate",
+      "terms": [
+        "shear rate",
+        "shear rates"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-flow-curve-each-fluid-s-own-law",
+      "title": "The flow curve: each fluid's own law",
+      "linkedFrom": []
+    },
+    {
+      "id": "flow-curve",
+      "name": "Flow curve",
+      "terms": [
+        "flow curve",
+        "flow curves"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-flow-curve-each-fluid-s-own-law",
+      "title": "The flow curve: each fluid's own law",
+      "linkedFrom": []
+    },
+    {
+      "id": "apparent-viscosity",
+      "name": "Apparent viscosity",
+      "terms": [
+        "apparent viscosity",
+        "apparent viscosities"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "the-flow-curve-each-fluid-s-own-law",
+      "title": "The flow curve: each fluid's own law",
+      "linkedFrom": []
+    },
+    {
+      "id": "velocity-profile",
+      "name": "Velocity profile",
+      "terms": [
+        "velocity profile",
+        "velocity profiles"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "from-rings-to-the-velocity-profile",
+      "title": "From rings to the velocity profile",
+      "linkedFrom": [
+        {
+          "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-balances",
+          "marks": 1
+        },
+        {
+          "tool": "flow-in-a-line",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "shear-thinning",
+      "name": "Shear-thinning fluid",
+      "terms": [
+        "shear-thinning"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "a-liquid-that-gets-thinner",
+      "title": "A liquid that gets thinner",
+      "linkedFrom": []
+    },
+    {
+      "id": "yield-stress",
+      "name": "Yield stress",
+      "terms": [
+        "yield stress",
+        "yield stresses"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "a-liquid-that-waits-for-a-push",
+      "title": "A liquid that waits for a push",
+      "linkedFrom": []
+    },
+    {
+      "id": "effective-viscosity",
+      "name": "Effective viscosity",
+      "terms": [
+        "effective viscosity"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "which-viscosity-goes-in-the-reynolds-number",
+      "title": "Which viscosity goes in the Reynolds number?",
+      "linkedFrom": []
+    },
+    {
+      "id": "viscous-sublayer",
+      "name": "Viscous sublayer",
+      "terms": [
+        "viscous sublayer"
+      ],
+      "not": [],
+      "tool": "velocity-profile",
+      "toolLabel": "Velocity profiles",
+      "key": "when-the-flow-turns-turbulent",
+      "title": "When the flow turns turbulent",
+      "linkedFrom": [
+        {
+          "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "production-capacity",
@@ -9146,6 +9304,10 @@
           "marks": 1
         },
         {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -9212,6 +9374,10 @@
         },
         {
           "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "velocity-profile",
           "marks": 1
         },
         {
@@ -12669,6 +12835,10 @@
           "marks": 1
         },
         {
+          "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
           "tool": "pump-system",
           "marks": 2
         },
@@ -15695,6 +15865,10 @@
           "in": "The balance on a differential volume"
         },
         {
+          "concept": "shear-stress",
+          "in": "Three flux laws with one form"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "The three coefficients and their units"
         },
@@ -15716,6 +15890,10 @@
         },
         {
           "concept": "component-balance",
+          "in": "Momentum is stated, not run"
+        },
+        {
+          "concept": "velocity-profile",
           "in": "Momentum is stated, not run"
         }
       ]
@@ -15764,6 +15942,33 @@
         {
           "concept": "concentration-polarisation",
           "in": "When the fluid itself moves to the wall"
+        }
+      ]
+    },
+    {
+      "tool": "velocity-profile",
+      "label": "Velocity profiles",
+      "homes": 9,
+      "marks": [
+        {
+          "concept": "newtons-law-of-viscosity",
+          "in": "The flow curve: each fluid's own law"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Which viscosity goes in the Reynolds number?"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "Which viscosity goes in the Reynolds number?"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "When the flow turns turbulent"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "When the flow turns turbulent"
         }
       ]
     },
@@ -17922,11 +18127,19 @@
           "in": "Laminar flow: a group drops out, the other enters as a power"
         },
         {
+          "concept": "viscous-sublayer",
+          "in": "Fully rough flow: complete similarity in Re"
+        },
+        {
           "concept": "boundary-layer",
           "in": "The boundary layer slaved to the outer flow"
         },
         {
           "concept": "nusselt-number",
+          "in": "The boundary layer slaved to the outer flow"
+        },
+        {
+          "concept": "velocity-profile",
           "in": "The boundary layer slaved to the outer flow"
         },
         {
@@ -18563,6 +18776,10 @@
         {
           "concept": "arrhenius-law",
           "in": "Example: one reaction in a stirred tank and in a tube"
+        },
+        {
+          "concept": "velocity-profile",
+          "in": "Ideal flow patterns"
         }
       ]
     },
@@ -21182,6 +21399,10 @@
       "label": "Flow of a fluid in a line",
       "homes": 1,
       "marks": [
+        {
+          "concept": "velocity-profile",
+          "in": "Mechanical-energy balance between two points of a line"
+        },
         {
           "concept": "reynolds-number",
           "in": "Friction loss in a straight pipe"

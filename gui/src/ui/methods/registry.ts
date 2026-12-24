@@ -70,6 +70,7 @@ export type MethodToolId =
   | "quality-control" | "layers-of-protection"
   | "plant-test"
   | "diffusion-and-films"
+  | "velocity-profile"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -96,7 +97,6 @@ export type MethodToolId =
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry"
-  | "filter-press-cycle"
   | "particle-size-milling"
   | "solid-liquid-separation"
   | "cyclones"
@@ -1266,6 +1266,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Molecular diffusion and the film that a flow leaves at a surface: the random walk and why the distance grows with the square root of time; why the diffusivity is near 1e-5 m2/s in a gas and 1e-9 in a liquid, and how it moves with temperature, pressure, viscosity and the size of the molecule; why pressure changes D and not the flux for the same mole fractions; the correlations of Fuller and of Wilke and Chang held to measured gas and liquid pairs, with the cases where they fail; a mixture with more than one D; the film thickness D/k on two packings and in a stirred cell, different for each solute in one flow; the film, penetration and boundary-layer pictures told apart by the exponent of D; and the wall of a membrane.  Ten worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:diffusion-and-films",
     fedBy: "gui/src/ui/methods/diffusionFilmsTable.json (bin/curate/c1062_diffusion_rows.py: 20 runs of choupoProps on copies of shipped cases)",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Momentum".  One tube, four liquids, native runs of the pipe unit; the profile
+  //  between wall and axis is the recorder's integral, closed on the engine's mean and plug velocities.
+  {
+    id: "velocity-profile", level: "core",
+    blurb: "Shear stress and velocity across a tube, for three kinds of liquid.",
+    label: "Velocity profiles",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How fast a liquid moves between the wall and the middle of a tube, and what that costs in pressure: the shear stress as a straight line across the tube for any fluid, the flow curve of a Newtonian, a shear-thinning and a yield-stress liquid, the velocity profile as the sum of the shear rates from the wall inward, first by three rings by hand and then as an integral; the parabola, the flattened profile and the plug; the pressure below which a clay slurry stands still; the effective viscosity of Metzner and Reed against the apparent one; and the thin viscous sublayer of a turbulent flow estimated from the wall stress.  Ten worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:velocity-profile-from-stress",
+    fedBy: "gui/src/ui/methods/velocityProfileTable.json (bin/curate/c1062_profile_rows.py: runs of steady/hydraulics/pipe01, pipe04 to pipe08 and copies)",
   },
   //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
   //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and

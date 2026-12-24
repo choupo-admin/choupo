@@ -3440,6 +3440,16 @@ Rows are marked engine, page or assumption.  The page starts no run: \file{plant
 \file{bin/curate/c1062\_identification\_rows.py}; the statistics of the loops and the average over the pulses are computed there, outside the engine.  The substances are synthetic and the sample line is five vessels in a row, an approximation of a delay.
 Theory: Theory Guide, \emph{From a plant test to a closed loop} (\theorydest{sec:plant-test-closed-loop}); the rules themselves are derived in \theorydest{sec:reactioncurve}.
 \declaredanchor{sec:plant-test-closed-loop}
+\subsection*{Velocity profiles \quad(\code{tool=velocity-profile})}\label{sec:edu-velocity-profile}
+A handbook chapter (C1062), live, the first of the node \emph{Momentum}.  A tube of 40\,mm and 500\,m must carry 0.5\,m/s: ethylene glycol needs 0.85\,bar, a polymer solution 16.8 and a clay slurry 14.7,
+and at 8\,bar the slurry does not move.  Ten sections with ten worked examples: the pressure drop of three liquids and of water; the shear stress as one straight line for any fluid; the flow curves; the
+velocity by hand with three rings; the profile as an integral, checked against the simulator's mean and plug velocities; a shear-thinning liquid and a wider pipe; the plug and the pressure that starts it; the effective
+viscosity against the apparent one, with every laminar run on $64/\mathrm{Re}$; turbulent water and the thickness of its viscous sublayer; and a summary.  Nine figures.  One control, the mean velocity among eight recorded
+values, moves the figures of sections 3, 5 and 7 together.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+The page starts no run: \file{velocityProfileTable.json} holds 51 native runs of the pipe unit, most of them copies of \code{steady/hydraulics/pipe01}, \code{pipe04} and \code{pipe05}, three of them refused, written by
+\file{bin/curate/c1062\_profile\_rows.py}.  The profile between wall and axis is the recorder's integral and not an output of the unit, and the page says so.  The polymer and the clay are a textbook's model liquids.
+Theory: Theory Guide, \emph{From the wall stress to the velocity profile} (\theorydest{sec:velocity-profile-from-stress}).
+\declaredanchor{sec:velocity-profile-from-stress}
 
 \subsection*{Where to put a control loop \quad(\code{tool=loop-placement})}\label{sec:edu-loop-placement}
 A handbook chapter on the placement of control loops on a jacketed reactor with a liquid level.  It states the control degrees of

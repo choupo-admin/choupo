@@ -381,8 +381,8 @@ export const REACTOR_LIMITS: readonly { id: string; title: string; body: string 
     id: "ideal-flow",
     title: "Ideal flow patterns",
     body: "The stirred tank and the plug-flow tube are the two limits of mixing along the flow.  A real "
-      + "vessel lies between them: bypassing and dead zones in a tank, axial dispersion and a velocity "
-      + "profile in a tube.  The balances of this chapter do not describe those departures; a "
+      + "vessel lies between them: bypassing and dead zones in a tank, axial dispersion and a "
+      + "{@velocity-profile|velocity profile} in a tube.  The balances of this chapter do not describe those departures; a "
       + "residence-time distribution measured on the vessel does.",
   },
   {

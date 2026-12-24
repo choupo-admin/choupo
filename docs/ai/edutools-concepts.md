@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 402 concepts, each with one home section, and 1773 links to them from the prose of 188 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 411 concepts, each with one home section, and 1784 links to them from the prose of 189 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -110,7 +110,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Pair parameter (`pair-parameter`) | pair parameters, binary interaction parameter | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 5 chapters |
 | Predictive model (`predictive-model`) | predictive models | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 2 chapters |
 | Identifiability (`identifiability`) | identifiable | `choosing-a-model`: What one parameter buys, and whether the data can fix it (`step=what-one-parameter-buys-and-whether-the-data-can-fix-it`) | 1 chapters |
-| Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 19 chapters |
+| Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 20 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 2 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 1 chapters |
 | Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 6 chapters |
@@ -178,7 +178,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 21 chapters |
 | Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 2 chapters |
 | Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 24 chapters |
-| Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 1 chapters |
+| Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Fourier's law (`fouriers-law`) | Fourier's law of conduction | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 1 chapters |
 | Fick's law (`ficks-law`) | Fick's law of diffusion | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Boundary condition (`boundary-condition`) | boundary conditions | `local-balance`: Boundary conditions and the heat balance of the same volume (`step=boundary-conditions-and-the-heat-balance-of-the-same-volume`) | 2 chapters |
@@ -188,6 +188,15 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Stokes-Einstein relation (`stokes-einstein-relation`) | - | `diffusion-and-films`: Why 10⁻⁹ in a liquid (`step=why-10-⁹-in-a-liquid`) | 0 chapters |
 | Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 1 chapters |
 | Penetration model (`penetration-model`) | penetration picture | `diffusion-and-films`: Three pictures, one exponent each (`step=three-pictures-one-exponent-each`) | 0 chapters |
+| Shear stress (`shear-stress`) | shear stresses | `velocity-profile`: The stress is a straight line, whatever the fluid (`step=the-stress-is-a-straight-line-whatever-the-fluid`) | 1 chapters |
+| Shear rate (`shear-rate`) | shear rates | `velocity-profile`: The flow curve: each fluid's own law (`step=the-flow-curve-each-fluid-s-own-law`) | 0 chapters |
+| Flow curve (`flow-curve`) | flow curves | `velocity-profile`: The flow curve: each fluid's own law (`step=the-flow-curve-each-fluid-s-own-law`) | 0 chapters |
+| Apparent viscosity (`apparent-viscosity`) | apparent viscosities | `velocity-profile`: The flow curve: each fluid's own law (`step=the-flow-curve-each-fluid-s-own-law`) | 0 chapters |
+| Velocity profile (`velocity-profile`) | velocity profiles | `velocity-profile`: From rings to the velocity profile (`step=from-rings-to-the-velocity-profile`) | 4 chapters |
+| Shear-thinning fluid (`shear-thinning`) | shear-thinning | `velocity-profile`: A liquid that gets thinner (`step=a-liquid-that-gets-thinner`) | 0 chapters |
+| Yield stress (`yield-stress`) | yield stresses | `velocity-profile`: A liquid that waits for a push (`step=a-liquid-that-waits-for-a-push`) | 0 chapters |
+| Effective viscosity (`effective-viscosity`) | - | `velocity-profile`: Which viscosity goes in the Reynolds number? (`step=which-viscosity-goes-in-the-reynolds-number`) | 0 chapters |
+| Viscous sublayer (`viscous-sublayer`) | - | `velocity-profile`: When the flow turns turbulent (`step=when-the-flow-turns-turbulent`) | 1 chapters |
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
@@ -251,9 +260,9 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Quarter decay (`quarter-decay`) | - | `plant-test`: The closed loop answers (`step=the-closed-loop-answers`) | 0 chapters |
 | Pseudorandom binary sequence (`pseudorandom-binary-sequence`) | pseudorandom sequence | `plant-test`: Many small pulses instead of one step (`step=many-small-pulses-instead-of-one-step`) | 0 chapters |
 | Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
-| Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 5 chapters |
+| Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 6 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
-| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 15 chapters |
+| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 16 chapters |
 | Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 8 chapters |
@@ -404,7 +413,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Grade efficiency (`grade-efficiency`) | grade-efficiency curve | `cyclones`: Grade efficiency by five models (`step=grade-efficiency-by-five-models`) | 0 chapters |
 | Inlet velocity heads (`inlet-velocity-heads`) | inlet velocity head | `cyclones`: Pressure drop and fan power (`step=pressure-drop-and-fan-power`) | 0 chapters |
 | Bag filter (`bag-filter`) | bag filters | `cyclones`: Bag filter after the cyclone (`step=bag-filter-after-the-cyclone`) | 0 chapters |
-| Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 7 chapters |
+| Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 8 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 5 chapters |
 | Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 38 chapters |

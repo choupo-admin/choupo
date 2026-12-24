@@ -97,7 +97,7 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
       + "and for that reason it holds to a good accuracy for gases and for liquids of small molecules; polymer solutions, slurries and pastes are non-Newtonian, and a concentrated non-ideal mixture needs a composition-dependent diffusion coefficient.",
     formula: String.raw`\tau_{yx} = -\mu\,\frac{\mathrm{d}v_x}{\mathrm{d}y} \qquad q_x = -k\,\frac{\mathrm{d}T}{\mathrm{d}x} \qquad J_{A,x} = -D_{AB}\,\frac{\mathrm{d}c_A}{\mathrm{d}x}`,
     where: [
-      { sym: "\\tau_{yx}", means: "Molecular flux of x-momentum across a surface normal to y (a shear stress).", unit: "Pa" },
+      { sym: "\\tau_{yx}", means: "Molecular flux of x-momentum across a surface normal to y (a {@shear-stress|shear stress}).", unit: "Pa" },
       { sym: "\\mu", means: "Dynamic viscosity of the fluid.", unit: "Pa s" },
       { sym: "v_x", means: "Velocity in the x direction.", unit: "m/s" },
       { sym: "y", means: "Coordinate across the flow.", unit: "m" },
@@ -260,8 +260,8 @@ export const LOCAL_VARIANTS: readonly LocalVariant[] = [
     answer: "Film coefficients, Henry constants and the overall coefficient, with the reaction in the film.",
     chapters: ["one-flux-many-units"], where: "" },
   { id: "local-momentum", question: "The local balance of momentum in a flow",
-    answer: "The velocity profile of a laminar flow and the boundary layer on a plate.",
-    chapters: [], where: "Momentum, a sub-branch of this branch, in preparation" },
+    answer: "How stress and velocity change from the wall to the middle of a tube in laminar flow, and the thin layer at the wall of a turbulent one.",
+    chapters: ["velocity-profile"], where: "" },
   { id: "local-heat", question: "The local balance of heat in a solid or a fluid",
     answer: "Conduction in a wall, a fin and a sphere; convection to a surface.",
     chapters: [], where: "Heat transfer, a sub-branch of this branch, in preparation" },
@@ -278,8 +278,8 @@ export const LOCAL_LIMITS: readonly { id: string; title: string; body: string }[
     id: "momentum-not-run",
     title: "Momentum is stated, not run",
     body: "The {@component-balance|species balance} and the heat balance of the pellet are solved by the engine; the balance of momentum is "
-      + "written in the first section and its law in the second, and the chapter reads no velocity profile of the engine.  "
-      + "The viscosity enters through the table of coefficients alone.",
+      + "written in the first section and its law in the second, and the chapter reads no {@velocity-profile|velocity profile} of the engine.  "
+      + "The viscosity enters through the table of coefficients alone.  The chapter on velocity profiles puts this law to work in a tube.",
   },
   {
     id: "surface-flux-only",

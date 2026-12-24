@@ -455,6 +455,11 @@ ENTRIES = [
        note="C1062: gas and liquid diffusivities, mixing rules and film coefficients of two packings and a stirred cell, on copies of "
             "shipped cases, with the recommended gas values of Marrero and Mason (1972), read by the chapter diffusion-and-films; "
             "needs the built engine"),
+    _e("velocityProfileTable", ["gui/src/ui/methods/velocityProfileTable.json"],
+       [PY, "bin/curate/c1062_profile_rows.py"],
+       [PY, "bin/curate/c1062_profile_rows.py", "--check"], "build",
+       note="C1062: four liquids in one tube (copies of pipe01, pipe04 and pipe05), the wall quantities of each run and the velocity profiles "
+            "integrated from them and closed on the engine's mean and plug velocities, read by the chapter velocity-profile; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

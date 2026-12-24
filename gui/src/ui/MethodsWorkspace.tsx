@@ -172,6 +172,8 @@ const PlantTestTool = lazy(() =>
   import("./methods/PlantTestTool.js").then((m) => ({ default: m.PlantTestTool })));
 const DiffusionFilmsTool = lazy(() =>
   import("./methods/DiffusionFilmsTool.js").then((m) => ({ default: m.DiffusionFilmsTool })));
+const VelocityProfileTool = lazy(() =>
+  import("./methods/VelocityProfileTool.js").then((m) => ({ default: m.VelocityProfileTool })));
 const QualityControlTool = lazy(() =>
   import("./methods/QualityControlTool.js").then((m) => ({ default: m.QualityControlTool })));
 const LayersOfProtectionTool = lazy(() =>
@@ -838,6 +840,7 @@ export function MethodsWorkspace() {
               : tool === "layers-of-protection" ? <LayersOfProtectionTool />
               : tool === "plant-test" ? <PlantTestTool />
               : tool === "diffusion-and-films" ? <DiffusionFilmsTool />
+              : tool === "velocity-profile" ? <VelocityProfileTool />
               : tool === "loop-placement" ? <LoopPlacementTool />
               : tool === "merkel" ? <MerkelTool />
               : tool === "rayleigh" ? <RayleighTool />

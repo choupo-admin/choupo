@@ -15,7 +15,7 @@ READ FROM THE RECORDS (data/standards/parameters/ExtendedUNIQUAC/<set>):
 NATIVE RUNS of choupoProps, one props case written into a scratch folder:
   at25      NaCl and KCl with pitzerHMW and with extendedUNIQUAC/Thomsen1996 at the
             molalities of the evaluated tables shipped with
-            euniquac04_nacl_kcl_thomsen1999_garcia2006; NaCl also on the other two sets
+            euniquac04_nacl_kcl_* (its measured rows); NaCl also on the other two sets
   hot       NaCl against the tables of Archer (euniquac01_nacl_thomsen1996 and, for
             0 C, archer01_nacl_cold_to_hot) and KCl against those of Snipes et al.
             (pitzer_kcl_temperature_anchor), both models, one run per temperature
@@ -64,7 +64,9 @@ ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 CAL = 4.184
 E96 = "extendedUNIQUAC/Thomsen1996"
 MODELS = {"pitzer": "pitzerHMW", "set": E96}
-CASE1, CASE2, CASE4 = "euniquac01_nacl_thomsen1996", "euniquac02_naoh_ions_thomsen1996", "euniquac04_nacl_kcl_thomsen1999_garcia2006"
+CASE1, CASE2 = "euniquac01_nacl_thomsen1996", "euniquac02_naoh_ions_thomsen1996"
+#  found by its number: the end of its name lists the sets it compares, and that list may change
+CASE4 = next(p.name for p in sorted((ROOT / "tutorials").glob("**/euniquac04_nacl_kcl_*")) if p.is_dir())
 #  the temperatures at which each measured table is compared: K, dataset, molalities of its rows
 HOT = {
     "NaCl": ((273.15, "archer273"), (298.15, "archer298"), (323.15, "archer323"), (373.15, "archer373")),

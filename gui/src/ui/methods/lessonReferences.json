@@ -8392,6 +8392,78 @@
           }
         }
       ]
+    },
+    "velocity-profile": {
+      "references": [
+        {
+          "text": "Chhabra, R. P.; Richardson, J. F. (2008). Flow in Pipes and in Conduits of Non-circular Cross-sections. In Non-Newtonian Flow and Applied Rheology, 2nd ed., 110–205. Butterworth-Heinemann.",
+          "doi": "10.1016/b978-0-7506-8532-0.00003-2",
+          "note": "The polymer solution (Example 3.1) and the clay slurry (Example 3.3) of the chapter, with the printed answers that the runs are compared with.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/b978-0-7506-8532-0.00003-2: authors, chapter title, book title, pages and year matched; the examples are read through the cases pipe04 and pipe05, which quote them with their pages, not in the book",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Metzner, A. B.; Reed, J. C. (1955). Flow of non-Newtonian fluids—correlation of the laminar, transition, and turbulent-flow regions. AIChE Journal 1(4), 434–440.",
+          "doi": "10.1002/aic.690010409",
+          "note": "The effective viscosity and the Reynolds number of section 8.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690010409: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dodge, D. W.; Metzner, A. B. (1959). Turbulent flow of non-Newtonian systems. AIChE Journal 5(2), 189–204.",
+          "doi": "10.1002/aic.690050214",
+          "note": "The turbulent method that one of the runs declares.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690050214: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Herschel, W. H.; Bulkley, R. (1926). Konsistenzmessungen von Gummi-Benzollösungen. Kolloid-Zeitschrift 39(4), 291–300.",
+          "doi": "10.1007/bf01432034",
+          "note": "The flow curve with a yield stress and a power law, the form of the clay slurry.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf01432034: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Absi, R. (2009). A simple eddy viscosity formulation for turbulent boundary layers near smooth walls. Comptes Rendus Mécanique 337(3), 158–165.",
+          "doi": "10.1016/j.crme.2009.03.010",
+          "note": "The extent of the viscous sublayer, five wall units, and the velocity in proportion to the distance inside it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.crme.2009.03.010: author, title, journal, volume, issue, pages and year matched; the statement (viscous sublayer for y+ < 5, U+ = y+) read in the introduction of the author's version, arXiv 1106.0985",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Nikuradse, J. (1950). Laws of Flow in Rough Pipes. NACA Technical Memorandum 1292. Translation of Strömungsgesetze in rauhen Rohren, VDI-Forschungsheft 361, 1933.",
+          "note": "Roughness has no effect while its bumps lie inside the laminar layer at the wall, and begins to count when they reach through it.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "ntrs.nasa.gov citation 19930093938, the scanned report: the three ranges of the resistance curves and the summary read in the text layer",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Bird, R. B.; Stewart, W. E.; Lightfoot, E. N. (2002). Transport Phenomena, 2nd ed. Wiley. ISBN 0471410772.",
+          "note": "Velocity distributions in laminar flow by a balance of momentum; a place to read further.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read) (record carried to local-balance, C747 P7, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }
