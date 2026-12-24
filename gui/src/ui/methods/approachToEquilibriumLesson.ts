@@ -300,6 +300,8 @@ n_N &= n_\mathrm{eq}\big(T_N + \Delta T,\; P;\; b\big)
       { sym: "\\Delta T", means: "temperature approach to equilibrium", unit: "K" },
       { sym: "P", means: "converter pressure", unit: "Pa" },
     ],
+    leadsTo: { tool: "optimal-temperature", toolLabel: "Temperature program", stepTitle: "The same shape for another reason",
+      body: "That section finds the best falling temperatures for a reversible exothermic reaction with a rate." },
   },
   {
     n: 8,

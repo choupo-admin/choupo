@@ -232,7 +232,6 @@ KNOWN_UNCITED = {
     "ch:ideal-mixing",
     "ch:mheatx",
     "ch:nr1d",
-    "ch:pfr",
     "ch:pid",
     "ch:ponchon",
     "ch:rackett",

@@ -356,6 +356,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "levenspiel", label: "Sizing", why: "Reactor volume as an area: the plug-flow integral against the stirred-tank rectangle." },
             { tool: "reactor-ladder", label: "Models", why: "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires." },
             { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
+            { tool: "optimal-temperature", label: "Temperature program", why: "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested." },
             { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
             { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
           ],
@@ -836,6 +837,9 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "minlp", label: "Integer decisions (MINLP)", why: "Whole-number and yes-or-no decisions: why rounding fails, bounds, the search tree, binary variables, and what a run proves." },
             { tool: "global-optimisation", label: "Local optima", why: "A blend with several local optima, two certified answers to one problem, and the bound that closes the gap." },
             { tool: "interior-point", label: "Interior point", why: "Interior-point optimizer" },
+          ],
+          seeAlso: [
+            { tool: "optimal-temperature", why: "One reactor problem under three optimizers, and a rule that shows a wrong answer without knowing the right one." },
           ],
         },
       ],

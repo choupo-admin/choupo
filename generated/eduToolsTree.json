@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 183,
+      "chapterCount": 184,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -405,6 +405,12 @@
           "label": "Equilibrium limit",
           "why": "The composition no reactor exceeds, and the temperature approach of a converter in service.",
           "href": "/app/?workspace=methods&tool=approach-to-equilibrium"
+        },
+        {
+          "tool": "optimal-temperature",
+          "label": "Temperature program",
+          "why": "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested.",
+          "href": "/app/?workspace=methods&tool=optimal-temperature"
         },
         {
           "tool": "limiting-reactant",
@@ -2468,7 +2474,7 @@
       "sequence": true,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "reactor-balances",
@@ -2499,6 +2505,12 @@
           "label": "Equilibrium limit",
           "why": "The composition no reactor exceeds, and the temperature approach of a converter in service.",
           "href": "/app/?workspace=methods&tool=approach-to-equilibrium"
+        },
+        {
+          "tool": "optimal-temperature",
+          "label": "Temperature program",
+          "why": "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested.",
+          "href": "/app/?workspace=methods&tool=optimal-temperature"
         },
         {
           "tool": "limiting-reactant",
@@ -2568,7 +2580,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "levenspiel",
@@ -2587,6 +2599,12 @@
           "label": "Equilibrium limit",
           "why": "The composition no reactor exceeds, and the temperature approach of a converter in service.",
           "href": "/app/?workspace=methods&tool=approach-to-equilibrium"
+        },
+        {
+          "tool": "optimal-temperature",
+          "label": "Temperature program",
+          "why": "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested.",
+          "href": "/app/?workspace=methods&tool=optimal-temperature"
         },
         {
           "tool": "limiting-reactant",
@@ -5332,7 +5350,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "optimal-temperature",
+          "why": "One reactor problem under three optimizers, and a rule that shows a wrong answer without knowing the right one."
+        }
+      ]
     },
     {
       "id": "reference",
@@ -6112,6 +6135,14 @@
       "family": "reactors",
       "referencedFrom": [
         "chemical-equilibrium"
+      ]
+    },
+    {
+      "id": "optimal-temperature",
+      "home": "ideal-reactors",
+      "family": "reactors",
+      "referencedFrom": [
+        "optimisation"
       ]
     },
     {

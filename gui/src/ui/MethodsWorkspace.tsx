@@ -182,6 +182,9 @@ const LevenspielTool = lazy(() =>
   import("./methods/LevenspielTool.js").then((m) => ({ default: m.LevenspielTool })));
 const VanHeerdenTool = lazy(() =>
   import("./methods/VanHeerdenTool.js").then((m) => ({ default: m.VanHeerdenTool })));
+const OptimalTemperatureTool = lazy(() =>
+  import("./methods/OptimalTemperatureTool.js")
+    .then((m) => ({ default: m.OptimalTemperatureTool })));
 const ApproachToEquilibriumTool = lazy(() =>
   import("./methods/ApproachToEquilibriumTool.js")
     .then((m) => ({ default: m.ApproachToEquilibriumTool })));
@@ -823,6 +826,7 @@ export function MethodsWorkspace() {
               : tool === "levenspiel" ? <LevenspielTool />
               : tool === "vanheerden" ? <VanHeerdenTool />
               : tool === "approach-to-equilibrium" ? <ApproachToEquilibriumTool />
+              : tool === "optimal-temperature" ? <OptimalTemperatureTool />
               : tool === "limiting-reactant" ? <LimitingReactantTool />
               : tool === "reaction-enthalpy" ? <ReactionEnthalpyTool />
               : tool === "standard-state" ? <StandardStateTool />

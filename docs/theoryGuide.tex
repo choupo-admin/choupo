@@ -29885,6 +29885,55 @@ is stirred to uniformity.}
 
 result.
 
+\subsection{The best temperature along a tube of several pieces}\label{sec:optimal-temperature-program}
+The EduTool \emph{Temperature program} (C523) asks which temperatures along a tube give the most B when $A \to B \to C$.  Its numbers are native runs of copies of
+\code{steady/reactors/pfr03\_series\_selectivity} cut into $n$ equal pieces, stored by \file{bin/curate/c523\_temperature\_rows.py}.  Symbols: $T_i$ the temperature of piece $i$ (K); $F_j$ the molar flow of species $j$
+(mol/s); $c_j$ its concentration (mol/m$^3$); $Q$ the volumetric flow (m$^3$/s); $V_R$ the volume of all the pieces (m$^3$); $k_1$, $k_2$ the rate constants of the two reactions (1/s) and $E_1$, $E_2$ their activation
+energies (J/mol); $J$ the moles of B that leave per mole of A fed.  A, B and C are synthetic isomers without heat of reaction.
+\paragraph{Equations as implemented.}  Piece $i$ is a \code{pfr} at constant temperature (\file{src/unitOperations/reactor/PFR.cpp}:839), fed by a \code{phaseChanger} that delivers its \code{outletT}
+(\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:397):
+\begin{equation}
+  \frac{\mathrm{d}F_A}{\mathrm{d}V} = -k_1(T_i)\,c_A , \qquad \frac{\mathrm{d}F_B}{\mathrm{d}V} = k_1(T_i)\,c_A - k_2(T_i)\,c_B , \qquad c_j = \frac{F_j}{Q(T_i)} , \label{eq:program-piece}
+\end{equation}
+with the concentrations from \file{src/unitOperations/reactor/PFR.cpp}:1003--1004 and $Q$ from the liquid molar volume, the declared value at 298.15~K scaled by the Rackett shape
+(\file{src/thermo/ThermoPackage.cpp}:3719).  The tube therefore holds a hot liquid for a shorter time: 179.6~s at 300~K and 156.0~s at 400~K.  The problem is
+\begin{equation}
+  J^*_n = \max_{T_1,\ldots,T_n} J(T_1,\ldots,T_n) , \qquad 300~\mathrm{K} \le T_i \le 400~\mathrm{K} , \label{eq:program-problem}
+\end{equation}
+solved by \code{nelderMead}, \code{sqp} or \code{interiorPoint} (\file{src/outerDriver/OptimizationDriver.cpp}:805 and :1690, \file{src/outerDriver/OptimizationDriverIP.cpp}:286) with the mole fraction of B in the product as the
+objective (\file{src/outerDriver/ResponseExtractor.cpp}:131).
+\paragraph{Why the temperature falls.}  Divide the net gain of B in a slice by the A that reacts in it:
+\begin{equation}
+  \varphi = \frac{\mathrm{d}F_B}{-\mathrm{d}F_A} = 1 - \frac{k_2(T)}{k_1(T)}\,\frac{c_B}{c_A} . \label{eq:program-kept}
+\end{equation}
+At the entrance $c_B = 0$ and $\varphi = 1$ at every temperature: only speed counts.  Near the exit $c_B/c_A$ is large, and with $E_2 > E_1$ the ratio $k_2/k_1$ grows with $T$, so a cooler slice keeps more B.
+\paragraph{The nesting rule.}  If $d$ divides $n$, every program of $d$ equal pieces is a program of $n$ equal pieces with each temperature written $n/d$ times.  The feasible set of the finer problem contains the coarser one, and
+\begin{equation}
+  J^*_n \ge J^*_d \qquad (d \mid n) . \label{eq:program-nesting}
+\end{equation}
+An optimizer that reports $J_n < J_d$ has therefore not found $J^*_n$, whatever word it prints.  The test needs no knowledge of the answer.  It convicts and never acquits.
+\paragraph{Results.}  $J^*_1 = 0.54645$ at 342.9~K, $J^*_3 = 0.55426$, $J^*_{10} = 0.55752$ and $J^*_{20} = 0.55827$.  The gap closes as $1/n$, so $2J^*_{20} - J^*_{10} = 0.55902$ estimates the limit of many pieces.
+A check made outside the engine, by the minimum principle with $E_1 k_1 c_A (\lambda_B - \lambda_A) = E_2 k_2 c_B \lambda_B$ along the tube ($\lambda_j$ the value of one more mole of $j$ at that point), gives 0.55904 for a temperature free at every
+point.  The engine does not solve that condition.
+\paragraph{Two verdicts to distrust.}  Nelder-Mead moves a trial outside the bounds onto the bound (\file{src/solver/NelderMead.cpp}:42--50).  It stops when the simplex is small in every variable, scaled by the width of the
+bounds (:229--250), or when its values agree within \code{tolF} (:253--255).  With ten pieces started at 395~K two temperatures collapse onto 300~K; the simplex has then no extent in them, and the run ends as converged at 0.53259, below
+$J^*_1$.  With \code{tolF} $= 10^{-3}$ and the start at 350~K the search gives 0.55707 for twenty pieces and 0.55717 for ten, against Eq.~\eqref{eq:program-nesting}.  A search that starts from the best coarser program, each temperature
+repeated, begins at $J^*_d$ and cannot end below it.  The start alone does not repair a loose tolerance: from its own ten-piece program the loose search returns 0.55739 for twenty pieces, still below
+$J^*_{10}$.
+\paragraph{Equal and reversed activation energies.}  With $E_1 = E_2$ the ratio $k_1/k_2$ is fixed and only $\int k_1\,\mathrm{d}t$ counts: many programs give the same yield.  At one temperature with a free time
+\begin{equation}
+  J_\mathrm{max} = \left(\frac{k_1}{k_2}\right)^{k_2/(k_2 - k_1)} , \qquad t^* = \frac{\ln(k_1/k_2)}{k_1 - k_2} , \label{eq:program-besttime}
+\end{equation}
+which is 0.5 for $k_1/k_2 = 2$; the engine returns 0.5000 from every start.  With $E_1 > E_2$ heat is both fast and clean.  A tube that is too long for 400~K then gets cold pieces first and one hot piece at the exit, a sign that the
+volume is too large for the flow.
+\subsubsection{A reversible exothermic reaction}\label{sec:optimal-temperature-reversible}
+For $\mathrm{CO} + \mathrm{H_2O} \rightleftharpoons \mathrm{CO_2} + \mathrm{H_2}$ in \code{steady/reactors/pfr02\_reversible\_wgs}, $r = k_f\,(c_\mathrm{CO}\,c_\mathrm{H_2O} - c_\mathrm{CO_2}\,c_\mathrm{H_2}/K(T))$, and $K$ falls on heating.  Far from equilibrium the
+forward rate limits the conversion and the tube should be hot; near the exit the equilibrium limits it and the tube should be cooler.  In 0.1~L the best single temperature converts 74.49~\% and the best ten pieces, from 824 to 647~K, 76.46~\%.
+The rate constant of that case is illustrative.
+\paragraph{Validity.}  Equal pieces, exchangers that reach their temperature exactly and take no volume, first-order kinetics for the consecutive reactions, no cost of energy or of equipment.  Nothing here is compared with a measured reactor.  Primary
+sources on the question, cited by title: Bilous and Amundson\cite{BilousAmundson1956}, Denbigh\cite{Denbigh1958}; on optimization over stages in time, Vassiliadis, Sargent and Pantelides\cite{Vassiliadis1994}.  The simplex method is that of
+Nelder and Mead\cite{NelderMead1965}.
+
 \subsection{Worked example}
 
 \begin{example}[Same kinetics as \code{cstr01\_first\_order}, in a PFR]
@@ -55223,6 +55272,12 @@ acetic acid esterification with methanol and methyl acetate hydrolysis'',
 \emph{Ind.\ Eng.\ Chem.\ Res.} \textbf{39} (2000) 2601.  Eq.~16 (adsorption-based
 rate law, Table 11), the adsorption constants (Table 10), the UNIQUAC parameters
 they were regressed with (Tables 2--3), and the independent $K_a$ of Eq.~17.
+
+\bibitem{BilousAmundson1956} Bilous, O., \& Amundson, N.~R., ``Optimum Temperature Gradients in Tubular Reactors, I,'' \emph{Chemical Engineering Science}, 5, 81--92, 1956. doi:10.1016/0009-2509(56)80021-3.  Cited by title; the text was not read.
+
+\bibitem{Denbigh1958} Denbigh, K.~G., ``Optimum Temperature Sequences in Reactors,'' \emph{Chemical Engineering Science}, 8, 125--132, 1958. doi:10.1016/0009-2509(58)80043-3.  Cited by title; the text was not read.
+
+\bibitem{Vassiliadis1994} Vassiliadis, V.~S., Sargent, R.~W.~H., \& Pantelides, C.~C., ``Solution of a Class of Multistage Dynamic Optimization Problems. 1. Problems without Path Constraints,'' \emph{Industrial \& Engineering Chemistry Research}, 33(9), 2111--2122, 1994. doi:10.1021/ie00033a014.  Cited by title; the text was not read.
 
 \bibitem{Aris1957} Aris, R., ``On shape factors for irregular particles~---
 I.\ The steady state problem.\ Diffusion and reaction'', \emph{Chemical

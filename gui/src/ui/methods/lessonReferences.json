@@ -7832,6 +7832,69 @@
           }
         }
       ]
+    },
+    "optimal-temperature": {
+      "references": [
+        {
+          "text": "Bilous, O.; Amundson, N. R. (1956). Optimum temperature gradients in tubular reactors, I. Chemical Engineering Science 5, 81–92.",
+          "doi": "10.1016/0009-2509(56)80021-3",
+          "note": "A primary source on the question of the page, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(56)80021-3: authors, title, container, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Denbigh, K. G. (1958). Optimum temperature sequences in reactors. Chemical Engineering Science 8, 125–132.",
+          "doi": "10.1016/0009-2509(58)80043-3",
+          "note": "A primary source on sequences of temperatures, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(58)80043-3: author, title, container, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Levenspiel, O. (1999). Chemical Reaction Engineering, 3rd ed. Wiley. ISBN 047125424X.",
+          "note": "Chapter 8 'Design for Nonisothermal Reactors', 8.1 temperature and pressure effects in single reactions.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Open Library ISBN 047125424X (3rd edition, Wiley); chapter and section titles read in ~/Choupo-Literature/levenspiel-chemical-reaction-engineering-3ed.epub (Wiley India reprint) (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Nelder, J. A.; Mead, R. (1965). A simplex method for function minimization. The Computer Journal 7(4), 308–313.",
+          "doi": "10.1093/comjnl/7.4.308",
+          "note": "The method that moves the piece temperatures in most of the searches of the page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/comjnl/7.4.308: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-11-24"
+          }
+        },
+        {
+          "text": "Vassiliadis, V. S.; Sargent, R. W. H.; Pantelides, C. C. (1994). Solution of a class of multistage dynamic optimization problems. 1. Problems without path constraints. Industrial & Engineering Chemistry Research 33(9), 2111–2122.",
+          "doi": "10.1021/ie00033a014",
+          "note": "A primary source on optimization over stages in time, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00033a014: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Williams, T. J.; Otto, R. E. (1960). A generalized chemical processing model for the investigation of computer control. Transactions of the American Institute of Electrical Engineers, Part I 79(5), 458–473.",
+          "doi": "10.1109/tce.1960.6367296",
+          "note": "The plant of the last example, cited by its title; the text was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1109/tce.1960.6367296: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-12-24"
+          }
+        }
+      ]
     }
   }
 }

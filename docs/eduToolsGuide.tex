@@ -1112,6 +1112,18 @@ same sum through \code{reactionHeat}), heat released in an isothermal reactor ba
 the elements datum, and the range of the tabulated value.  Six worked examples read their numbers from the run or from the catalogue
 records; four optional problems, the limits (standard pressure, one phase along the path, the span of the polynomials) and the references.
 
+\subsection*{Temperature program \quad(\code{tool=optimal-temperature})}\label{sec:edu-optimal-temperature}
+A handbook chapter (C523), live, placed after \emph{Gibbs reactor and approach to equilibrium}.  A turns into B, B turns into C, and the page asks which temperatures along a tube give the most B.  The prize is small, about 2~\% more B than the best single
+temperature, so the chapter is about two other things: the reason for the shape of the best program, and how an optimizer's answer is tested.  Nine sections: one temperature for the whole tube; fast or clean, with the part of the reacting A that is
+kept as B; one temperature per piece; the nesting rule and the yield of very many pieces; the runs that three optimizers need; the trial of an answer that ended with the word converged, convicted before the right answer is shown; equal and reversed
+activation energies; a reversible exothermic reaction; and the same program as a batch recipe.  Twelve examples, five problems with worked solutions, a quiz of seven and the limits.  Three controls choose recorded rows: the number of pieces, the start
+of the search and the ratio of the activation energies.
+Rows are marked engine, page or assumption.  The page starts no run: \file{optimalTemperatureTable.json} holds native runs of copies of \code{steady/reactors/pfr03\_series\_selectivity} and \code{pfr02\_reversible\_wgs}, of a batch recipe and of
+\code{ctrl/ctrl16\_williams\_otto\_optimal}, written by \file{bin/curate/c523\_temperature\_rows.py}.  The yield of very many pieces is page arithmetic from the runs with ten and twenty.  The species are synthetic and nothing on the page is
+validated against a plant.
+Theory: Theory Guide, \emph{The best temperature along a tube of several pieces} (\theorydest{sec:optimal-temperature-program}).
+\declaredanchor{sec:optimal-temperature-program}
+
 \subsection*{Reactor models by the data available \quad(\code{tool=reactor-ladder})}\label{sec:edu-reactor-ladder}
 Five reactor models of one reaction, ordered by the data each requires, written as a handbook chapter with a live engine: one
 equimolar water--gas-shift feed at 10~bar divided into five equal parts, one per model, solved by \code{choupoSolve} in the browser.
