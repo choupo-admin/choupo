@@ -44,7 +44,7 @@ name         Leal2025;
 model        extendedUNIQUAC;
 convention   Leal2025-x;         // water symmetric, solutes unsymmetric (the model of 1996)
 
-source       "A. M. M. Leal, T. Tambach, D. Volpatto, X. Liang, P. L. Fosbøl, K. Thomsen, Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model, Applied Geochemistry 180 (2025) 106274 (doi 10.1016/j.apgeochem.2024.106274), licence CC BY 4.0";
+source       "A. M. M. Leal, T. Tambach, D. Volpatto, X. Liang, P. L. Fosbøl, K. Thomsen, Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model, Applied Geochemistry 180 (2025) 106274 (doi 10.1016/j.apgeochem.2024.106274), licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), no value changed";
 
 // the short citation the engine's messages give for this set
 citation     "Leal et al. 2025";

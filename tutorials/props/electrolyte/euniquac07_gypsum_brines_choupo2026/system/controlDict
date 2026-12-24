@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Gypsum and anhydrite in NaCl, CaCl2 and MgCl2 brines on the extended UNIQUAC sets Leal2025 (published) and Choupo2026 (seven Ca and Mg pairs refitted), against measured solubilities, with the heats of dilution of CaCl2 and MgCl2";
+tier          witness;
+verbosity     2;

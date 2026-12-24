@@ -12874,9 +12874,10 @@ and 6\,mol/kg (p.~3675), announced beyond.
 \code{data/standards/parameters/ExtendedUNIQUAC/<set>/} (\code{set.dat},
 \code{species.dat}, \code{interactions.dat}) and the model key names the set:
 \code{extendedUNIQUAC/Thomsen1996}, \code{extendedUNIQUAC/Thomsen1999},
-\code{extendedUNIQUAC/Garcia2006}, \code{extendedUNIQUAC/Leal2025}.  A set is
+\code{extendedUNIQUAC/Garcia2006}, \code{extendedUNIQUAC/Leal2025},
+\code{extendedUNIQUAC/Choupo2026}.  A set is
 CLOSED: it is the species, the
-$r$, $q$ and the pair energies $u^0_{kl}$, $u^t_{kl}$ of ONE paper, read
+$r$, $q$ and the pair energies $u^0_{kl}$, $u^t_{kl}$ of ONE fit, read
 together, and a species or a pair the set does not print is refused by name,
 never borrowed from another set.  The reason is that the papers re-fit one
 another's pairs: Thomsen and Rasmussen~\cite{Thomsen1999EUQ} state that the
@@ -12918,6 +12919,12 @@ the set says so in its \code{set.dat}.
   properties of all of them and of the solids (\S\ref{sec:set-solids}).  The
   Mg$^{2+}$--Ca$^{2+}$ interaction is printed 1 and 1, a placeholder (155.2324
   and 5.1921 in Garcia2006): solutions with both ions are not covered.
+\item[Choupo2026] Leal2025 with seven of its pairs refitted by the Choupo
+  project: Ca$^{2+}$ with H$_2$O, Na$^+$, Cl$^-$ and SO$_4^{2-}$, Mg$^{2+}$ with
+  H$_2$O, Cl$^-$ and SO$_4^{2-}$.  Solubility, activity and heat of dilution
+  were fitted together, 0--110\,$^\circ$C.  The measurements used, and the error on
+  sources left out of the fit, are in the header of its \code{set.dat}.  The
+  Mg$^{2+}$--Ca$^{2+}$ placeholder and the solids' constants are those of Leal2025.
 \end{description}
 
 \paragraph{What is refused, and why.}  A species with no engine species record
@@ -12977,6 +12984,15 @@ in pure water with nothing fitted.  Halite against Farelo et al.\ (1993,
 the compilation of the CRC Handbook (0--100\,$^\circ$C): mean 1.6\,\%, worst
 $-4.4$\,\% at 100\,$^\circ$C.  Anhydrite, barite and celestite are not compared
 with a measurement there.
+
+In a chloride brine the published set is far less good, and that is why
+Choupo2026 exists.  The witness \code{euniquac07\_gypsum\_brines\_choupo2026}
+runs 15 measured solubilities on both sets.  Mean deviation, Leal2025 then
+Choupo2026: gypsum in NaCl at 25\,$^\circ$C 38 and 15\,\%; anhydrite in NaCl at
+100\,$^\circ$C 235 and 18\,\%; gypsum in CaCl$_2$ 18 and 15\,\%; gypsum in
+MgCl$_2$ 29 and 34\,\%.  The first three groups took part in the refit, the last
+did not, and there it gains nothing.  For an accurate solubility of gypsum or anhydrite
+in a brine the Pitzer model is the choice.
 
 \paragraph{A salt is not predicted from its ions.}
 The model has $r$ and $q$ PER SPECIES plus two numbers, $u^0$ and $u^t$, PER

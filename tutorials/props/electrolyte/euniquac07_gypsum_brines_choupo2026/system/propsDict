@@ -1,0 +1,396 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  euniquac07_gypsum_brines_choupo2026 --- gypsum and anhydrite in chloride
+  brines on two extended UNIQUAC sets: Leal2025 as published, and Choupo2026,
+  the same set with seven calcium and magnesium pairs refitted to measurements.
+
+  Each `speciate` operation puts 0.2 mol/kg of CaSO4 in a brine, lets ONE solid come to
+  equilibrium, and the sulfate left in solution is the solubility.  The same 15
+  measured points run on both sets:
+    gypsum in NaCl, 25 C (Marshall & Slusher 1966)      in the refit;
+    anhydrite in NaCl, 100 C (Freyer & Voigt 2004)      in the refit;
+    gypsum in CaCl2, 25 C (Sun et al. 2015)             in the refit;
+    gypsum in MgCl2, 25 C (Sun et al. 2015)             NOT in the refit.
+  `ionActivity` prints the relative molar enthalpy of CaCl2 and MgCl2 at 25 C.
+  The numbers, good and bad, are in README.md.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        gypsum_NaCl_0p548_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 0.548 mol/kg; Cl 0.548 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_0p548_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_NaCl_1p005_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 1.005 mol/kg; Cl 1.005 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_1p005_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_NaCl_2p024_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 2.024 mol/kg; Cl 2.024 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_2p024_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_NaCl_4p125_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 4.125 mol/kg; Cl 4.125 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_4p125_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_NaCl_6p13_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 6.13 mol/kg; Cl 6.13 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_6p13_Choupo2026.csv; }
+    }
+    {
+        name        anhydrite_NaCl_1p7831_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 1.7831 mol/kg; Cl 1.7831 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_1p7831_Choupo2026.csv; }
+    }
+    {
+        name        anhydrite_NaCl_2p9849_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 2.9849 mol/kg; Cl 2.9849 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_2p9849_Choupo2026.csv; }
+    }
+    {
+        name        anhydrite_NaCl_5p0527_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 5.0527 mol/kg; Cl 5.0527 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_5p0527_Choupo2026.csv; }
+    }
+    {
+        name        anhydrite_NaCl_6p7269_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 6.7269 mol/kg; Cl 6.7269 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_6p7269_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_CaCl2_0p101_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.301 mol/kg; SO4 0.2 mol/kg; Cl 0.202 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_CaCl2_0p101_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_CaCl2_0p507_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.707 mol/kg; SO4 0.2 mol/kg; Cl 1.014 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_CaCl2_0p507_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_CaCl2_2p113_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 2.313 mol/kg; SO4 0.2 mol/kg; Cl 4.226 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_CaCl2_2p113_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_MgCl2_0p251_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Mg 0.251 mol/kg; Cl 0.502 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_MgCl2_0p251_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_MgCl2_1p018_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Mg 1.018 mol/kg; Cl 2.036 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_MgCl2_1p018_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_MgCl2_3p311_Choupo2026;
+        type        speciate;
+        activityModel extendedUNIQUAC/Choupo2026;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Mg 3.311 mol/kg; Cl 6.622 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_MgCl2_3p311_Choupo2026.csv; }
+    }
+    {
+        name        gypsum_NaCl_0p548_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 0.548 mol/kg; Cl 0.548 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_0p548_Leal2025.csv; }
+    }
+    {
+        name        gypsum_NaCl_1p005_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 1.005 mol/kg; Cl 1.005 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_1p005_Leal2025.csv; }
+    }
+    {
+        name        gypsum_NaCl_2p024_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 2.024 mol/kg; Cl 2.024 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_2p024_Leal2025.csv; }
+    }
+    {
+        name        gypsum_NaCl_4p125_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 4.125 mol/kg; Cl 4.125 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_4p125_Leal2025.csv; }
+    }
+    {
+        name        gypsum_NaCl_6p13_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 6.13 mol/kg; Cl 6.13 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_NaCl_6p13_Leal2025.csv; }
+    }
+    {
+        name        anhydrite_NaCl_1p7831_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 1.7831 mol/kg; Cl 1.7831 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_1p7831_Leal2025.csv; }
+    }
+    {
+        name        anhydrite_NaCl_2p9849_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 2.9849 mol/kg; Cl 2.9849 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_2p9849_Leal2025.csv; }
+    }
+    {
+        name        anhydrite_NaCl_5p0527_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 5.0527 mol/kg; Cl 5.0527 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_5p0527_Leal2025.csv; }
+    }
+    {
+        name        anhydrite_NaCl_6p7269_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 373.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 6.7269 mol/kg; Cl 6.7269 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( anhydrite ); }
+        output      { file anhydrite_NaCl_6p7269_Leal2025.csv; }
+    }
+    {
+        name        gypsum_CaCl2_0p101_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.301 mol/kg; SO4 0.2 mol/kg; Cl 0.202 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_CaCl2_0p101_Leal2025.csv; }
+    }
+    {
+        name        gypsum_CaCl2_0p507_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.707 mol/kg; SO4 0.2 mol/kg; Cl 1.014 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_CaCl2_0p507_Leal2025.csv; }
+    }
+    {
+        name        gypsum_CaCl2_2p113_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 2.313 mol/kg; SO4 0.2 mol/kg; Cl 4.226 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_CaCl2_2p113_Leal2025.csv; }
+    }
+    {
+        name        gypsum_MgCl2_0p251_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Mg 0.251 mol/kg; Cl 0.502 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_MgCl2_0p251_Leal2025.csv; }
+    }
+    {
+        name        gypsum_MgCl2_1p018_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Mg 1.018 mol/kg; Cl 2.036 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_MgCl2_1p018_Leal2025.csv; }
+    }
+    {
+        name        gypsum_MgCl2_3p311_Leal2025;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Mg 3.311 mol/kg; Cl 6.622 mol/kg; }
+        pH          7;
+        diagSpecies ( SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_MgCl2_3p311_Leal2025.csv; }
+    }
+    {
+        name        heat_CaCl2_Choupo2026;
+        type        ionActivity;
+        model       extendedUNIQUAC/Choupo2026;
+        cation      Ca;
+        anion       Cl;
+        temperature 298.15;
+        molality    { from 1.0; to 4.0; n 4; }
+        output      { file heat_CaCl2_Choupo2026.csv; }
+    }
+    {
+        name        heat_CaCl2_Leal2025;
+        type        ionActivity;
+        model       extendedUNIQUAC/Leal2025;
+        cation      Ca;
+        anion       Cl;
+        temperature 298.15;
+        molality    { from 1.0; to 4.0; n 4; }
+        output      { file heat_CaCl2_Leal2025.csv; }
+    }
+    {
+        name        heat_MgCl2_Choupo2026;
+        type        ionActivity;
+        model       extendedUNIQUAC/Choupo2026;
+        cation      Mg;
+        anion       Cl;
+        temperature 298.15;
+        molality    { from 1.0; to 4.0; n 4; }
+        output      { file heat_MgCl2_Choupo2026.csv; }
+    }
+    {
+        name        heat_MgCl2_Leal2025;
+        type        ionActivity;
+        model       extendedUNIQUAC/Leal2025;
+        cation      Mg;
+        anion       Cl;
+        temperature 298.15;
+        molality    { from 1.0; to 4.0; n 4; }
+        output      { file heat_MgCl2_Leal2025.csv; }
+    }
+);
