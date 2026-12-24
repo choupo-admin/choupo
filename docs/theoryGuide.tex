@@ -7075,7 +7075,7 @@ where the heat-capacity term is dropped.  The entropy of vaporization at the nor
 \end{equation}
 evaluated as a central difference over 2~K on the NRTL pair of ethanol and water, which was fitted to bubble temperatures and to the measured heats~\cite{NagamachiFrancesconi2006,BrandtEtAl2014} together.  An
 isothermal mixer of the engine adds $h^\mathrm{E}$ to the liquid enthalpy only when every pair of the package is flagged \code{calorimetricFit}
-(\file{src/thermo/ThermoPackage.cpp}:2520); this pair is not.  The heats of neutralization are the duty of \code{neutralisation01\_hcl\_naoh\_heat}, as
+(\file{src/thermo/ThermoPackage.cpp}:2526); this pair is not.  The heats of neutralization are the duty of \code{neutralisation01\_hcl\_naoh\_heat}, as
 shipped and with a weak acid or a weak base in place of one feed (Section~\ref{sec:reactive-reaction-heat}), against the heat of ionization of water~\cite{Parker1965}.  Complete dissociation of the strong
 acid and base is an assumption of that package; the equality of the measured heats is the evidence for it.
 
@@ -7738,8 +7738,8 @@ The heat is the slope of $g^E/T$ and not of $g^E$: the slope of $g^E$ against $T
 \paragraph{As implemented.}  Every activity model inherits
 \[ h^E=-\Rgas T^2\,\frac{(g^E/\Rgas T)_{T+\delta}-(g^E/\Rgas T)_{T-\delta}}{2\delta},\qquad \delta=0.05~\mathrm{K}, \]
 from \code{ActivityModel::excessEnthalpy} (\file{src/thermo/activityCoefficient/ActivityModel.H}:95).  The enthalpy of a liquid adds it only when every
-pair of the model carries \code{calorimetricFit true;} (\file{src/thermo/ThermoPackage.cpp}:2520); the entropy adds $h^E/T-\Rgas\sum_i x_i\ln\gamma_i$ with
-the same condition on $h^E$ (\file{src/thermo/ThermoPackage.cpp}:3200).  Without the flag the run prints that $h^E$ is omitted
+pair of the model carries \code{calorimetricFit true;} (\file{src/thermo/ThermoPackage.cpp}:2526); the entropy adds $h^E/T-\Rgas\sum_i x_i\ln\gamma_i$ with
+the same condition on $h^E$ (\file{src/thermo/ThermoPackage.cpp}:3206).  Without the flag the run prints that $h^E$ is omitted
 (\file{src/thermo/ResolvedView.cpp}:690), the enthalpy is that of ideal mixing, and the entropy carries $-g^E/T$, so that $g=h-Ts$ stays the function of
 the phase equilibrium.  No NRTL, Wilson or UNIQUAC record carries the flag today.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
 $v^E=0$ for every pair because the model is silent on pressure; the liquid volume is the sum by mole fraction

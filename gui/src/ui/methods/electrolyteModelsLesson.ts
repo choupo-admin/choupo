@@ -41,8 +41,8 @@ const PAIRS = pitzerPairCounts();
 export const EM_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
   { file: "src/thermo/electrolyte/PitzerForm.H", line: 106, contains: "aPhiRef25 = 0.3915" },
   { file: "src/thermo/electrolyte/PitzerForm.H", line: 105, contains: "bDH       = 1.2" },
-  { file: "src/thermo/electrolyte/AqueousActivity.cpp", line: 167, contains: "0.51 * SolventProperties::debyeHuckelFactor(T)" },
-  { file: "src/thermo/electrolyte/AqueousActivity.cpp", line: 178, contains: "-A * z * z * (s / (1.0 + s) - 0.3 * I)" },
+  { file: "src/thermo/electrolyte/AqueousActivity.cpp", line: 168, contains: "0.51 * SolventProperties::debyeHuckelFactor(T)" },
+  { file: "src/thermo/electrolyte/AqueousActivity.cpp", line: 179, contains: "-A * z * z * (s / (1.0 + s) - 0.3 * I)" },
   { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 2610, contains: "phi = 1" },
   { file: "src/thermo/electrolyte/PitzerForm.H", line: 131, contains: "(2.0 / bDH) * std::log(1.0 + bDH * sI)" },
   { file: "src/thermo/electrolyte/PitzerForm.H", line: 422, contains: "inline double bGammaSingleSalt(double alpha, double beta, double I)" },

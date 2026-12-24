@@ -164,7 +164,7 @@ which number does a mixer need and which a column?
    g^E/T against 1/T (Gibbs-Helmholtz).  Evidence: the recorded curve at x = 0.5, 290-390 K
    (`calorimetryTable.json` `mixingCurve`) and the five measured heats.  Figure 3: g^E/T against
    1/T; the five measured heats drawn as short segments of their own slope on the curve; the curve's
-   minimum near 333 K is where the tank neither warms nor cools.  `calorimetry` section 8 keeps the
+   maximum near 329 K is where the tank neither warms nor cools.  `calorimetry` section 8 keeps the
    molecular reading of the heat; this section owns the construction.
 4. *The entropy is what is left.*  Claim: T s^E = h^E - g^E; at 25 degC the entropy carries more
    than the whole deviation and the heat opposes it.  Evidence: table 1.5.  Figure 4: g^E, h^E and

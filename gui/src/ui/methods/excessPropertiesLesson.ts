@@ -39,9 +39,9 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 export const EXC_ENGINE_SOURCES = [
   { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 172, contains: 'if (p->lookupWordOrDefault("calorimetricFit", "false") != "true")',
     claim: "one pair without the flag turns the heat of mixing of the whole model off" },
-  { file: "src/thermo/ThermoPackage.cpp", line: 2520, contains: "if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())",
+  { file: "src/thermo/ThermoPackage.cpp", line: 2526, contains: "if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())",
     claim: "the liquid enthalpy of a flowsheet receives the excess enthalpy only when every pair carries the flag" },
-  { file: "src/thermo/ThermoPackage.cpp", line: 3202, contains: "s += hE / T - constant::R * gE_RT;",
+  { file: "src/thermo/ThermoPackage.cpp", line: 3208, contains: "s += hE / T - constant::R * gE_RT;",
     claim: "the liquid entropy keeps the excess Gibbs energy, with a zero in place of a heat that was left out" },
   { file: "src/thermo/ResolvedView.cpp", line: 690, contains: "H^E: omitted, 0 -- not every pair of the activity model carries",
     claim: "the run prints the omission" },

@@ -84,7 +84,7 @@ Na-NO3, K-NO3, Na-SO4, K-SO4, Na-OH, K-OH, H-Cl, H-NO3.
 
 ## 2. The chapter
 
-**Id** `electrolyte-model-choice`.  **Title** "Choosing an electrolyte model: the two rulers".
+**Id** `two-electrolyte-rulers` (the first choice, `electrolyte-model-choice`, is the id of the tree node).  **Title** "Choosing an electrolyte model: the two rulers".
 **Opening question.**  A membrane concentrate, a brine preheater, a caustic evaporator and an
 amine absorber all hold ions in a solvent.  Why is one model not used for the four, and by
 what questions is one chosen?

@@ -36,7 +36,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
 /** The engine lines this chapter speaks about; tests/isopiesticMethod.test.ts reads each one back. */
 export const ISOP_ENGINE_SOURCES = [
-  { file: "src/propertyOps/AqueousIonActivity.cpp", line: 95, contains: "p.aw  = std::exp(-18.015e-3 * p.phi * nu * m);",
+  { file: "src/propertyOps/AqueousIonActivity.cpp", line: 103, contains: "p.aw  = std::exp(-18.015e-3 * p.phi * nu * m);",
     claim: "the water activity of one salt follows from its osmotic coefficient, the number of ions and the molality" },
 ] as const;
 
