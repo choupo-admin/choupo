@@ -7832,6 +7832,68 @@
           }
         }
       ]
+    },
+    "quality-control": {
+      "references": [
+        {
+          "text": "Shewhart, W. A. (1926). Quality Control Charts. Bell System Technical Journal 5(4), 593–603.",
+          "doi": "10.1002/j.1538-7305.1926.tb00125.x",
+          "note": "The control chart, by its inventor: limits that come from the scatter of the process itself.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/j.1538-7305.1926.tb00125.x: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Shewhart, W. A. (1930). Economic Quality Control of Manufactured Product. Bell System Technical Journal 9(2), 364–389.",
+          "doi": "10.1002/j.1538-7305.1930.tb00373.x",
+          "note": "The same idea as a way to run a plant.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/j.1538-7305.1930.tb00373.x: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Shewhart, W. A. (1931). Economic Control of Quality of Manufactured Product. Van Nostrand, New York; reissued 1980 by the American Society for Quality Control, Milwaukee. ISBN 0-87389-076-0.",
+          "note": "The book that made the subject; a place to read further, not the source of any number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0873890760: title, American Society for Quality Control, Milwaukee, 501 pages, '50th anniversary commemorative reissue', 'Originally published: New York : Van Nostrand, 1931'; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Kane, V. E. (1986). Process Capability Indices. Journal of Quality Technology 18(1), 41–52.",
+          "doi": "10.1080/00224065.1986.11978984",
+          "note": "The two indices of section 4 and the index for one limit.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/00224065.1986.11978984: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Bissell, A. F. (1990). How Reliable is Your Capability Index? Applied Statistics 39(3), 331–340.",
+          "doi": "10.2307/2347383",
+          "note": "The standard error of an index estimated from n lots, used in Example 4 and in Problem 1.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2347383: author, title, journal, volume, issue, first page and year matched; the last page from the reference list deposited at Crossref by 10.1007/s00170-026-18833-9; the text was not read; the formula was checked by drawing Gaussian samples (holds from 25 lots, fails at 5)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Montgomery, D. C. (2009). Introduction to Statistical Quality Control, 6th ed. Wiley, Hoboken.",
+          "note": "Section 5.3, the statistical basis of the control chart and the average run length, ARL = 1/p (Eq. 5.2), with 370 points between false alarms for three-sigma limits (p. 191).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/montgomery-introduction-to-statistical-quality-control-6ed.pdf: title page (Sixth Edition) and the copyright line (2009 John Wiley & Sons) read in the text layer; PDF pp. 207 and 416-417 read in the text layer (printed page = PDF page - 16) (fault-diagnosis, C464)",
+            "date": "2026-11-21"
+          }
+        }
+      ]
     }
   }
 }

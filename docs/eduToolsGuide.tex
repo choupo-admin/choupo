@@ -3363,6 +3363,18 @@ limits and alarms, balance residuals, absolute humidity as a conserved basis of 
 reconciliation (global chi-square and measurement tests), the conductance of a heat exchanger, a pump against its catalogue curve, time
 signatures, and control charts with the average run length.  A dehumidifier case history and seeded exercises with a hidden fault close
 the chapter.  Every plant is a toy computed in the chapter from declared numbers; no engine is run.
+
+\subsection*{Quality control \quad(\code{tool=quality-control})}\label{sec:edu-quality-control}
+A handbook chapter (C416), live, placed after \emph{Fault detection and diagnosis}.  A shift reactor makes 6.0\,\% CO on average, the customer accepts 6.5\,\%, and one lot in eighty fails: which input makes the bad
+lots, and which change removes most of them?  Nine sections with ten worked examples: the lots and their two numbers; what five lots are worth; the customer's limit against the control limits; the capability index and the
+tail it does not see; scatter through the bottom of a valley, with two bells of temperature at two set points; the shares of the variance beside the counts of failures, and a correlation near zero for the input that makes them; four proposals
+on the same random numbers, with a coin test of 11 bad lots against 1; the charts of averages and ranges, their factors by integration and the run length; a catalyst that dies; and an operator who corrects noise.  Ten figures.  Four controls: the size of the sample, the inputs that
+move, the proposal and the customer's limit from 6.3 to 6.7\,\%.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or assumption.  The page starts no run: \file{qualityControlTable.json} holds some 22\,000 native runs of \code{steady/reactors/pfr02\_reversible\_wgs}, written by \file{bin/curate/c416\_quality\_rows.py}.
+The scatters of the inputs are declared and the rate law is illustrative, so the ranking of the proposals belongs to them; the page gives a second set of scatters that changes it, and names no proposal the cheapest.
+Theory: Theory Guide, \emph{Scattered inputs, capability and control charts} (\theorydest{sec:quality-control-capability}).
+\declaredanchor{sec:quality-control-capability}
+
 \subsection*{Where to put a control loop \quad(\code{tool=loop-placement})}\label{sec:edu-loop-placement}
 A handbook chapter on the placement of control loops on a jacketed reactor with a liquid level.  It states the control degrees of
 freedom (independent valves against variables to hold), the level as an integrating variable that the engine stops a run without, and

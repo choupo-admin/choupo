@@ -1086,6 +1086,7 @@
         "bode",
         "operator-panels",
         "fault-diagnosis",
+        "quality-control",
         "data-reconciliation"
       ],
       "groups": [
@@ -1121,6 +1122,7 @@
           "tools": [
             "operator-panels",
             "fault-diagnosis",
+            "quality-control",
             "data-reconciliation"
           ]
         }
@@ -2325,7 +2327,7 @@
     {
       "id": "alarms-diagnosis",
       "title": "Alarms and diagnosis",
-      "intro": "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, and the reconciliation of redundant measurements with the balances.",
+      "intro": "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, the quality of a product lot by lot, and the reconciliation of redundant measurements with the balances.",
       "href": "/app/?workspace=methods&family=alarms-diagnosis",
       "steps": [
         {
@@ -2339,6 +2341,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "quality-control",
+          "label": "Capability and charts",
+          "why": "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see.",
+          "href": "/app/?workspace=methods&tool=quality-control"
         },
         {
           "tool": "data-reconciliation",
@@ -2511,8 +2519,8 @@
       ]
     }
   ],
-  "liveTools": 183,
-  "registryTools": 183,
+  "liveTools": 184,
+  "registryTools": 184,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3927,6 +3935,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=fault-diagnosis"
+    },
+    {
+      "id": "quality-control",
+      "label": "Quality control",
+      "blurb": "Why lots differ, which input makes the bad ones, and what helps.",
+      "level": "core",
+      "discipline": "Hydraulics & control",
+      "teaches": "Quality control of a running process on 4000 simulated lots of a shift reactor whose temperature, steam flow, pressure and catalyst scatter: mean and standard deviation and what five lots are worth; the customer's limit against the control limits; the capability indices and why an index does not give the share of bad lots when the tail is not Gaussian; the scatter of the inputs sent through a curved process by Monte Carlo sampling against slopes and squares; which input makes the variance and which makes the failures; four remedies compared by the lots they save; averages and ranges charts with their factors computed; average run length; a slow loss of catalyst seen on a chart; and why correcting after every lot doubles the variance.  Ten worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=quality-control"
     },
     {
       "id": "loop-placement",

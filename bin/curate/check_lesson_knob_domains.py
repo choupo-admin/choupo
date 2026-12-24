@@ -148,6 +148,9 @@ DOMAINS = [
      "the underflow concentration of thickener01: above 600 kg/m3 the underflow line lies below the compression point and the tangent of "
      "Talmage and Fitch is the construction in use; at 1000 kg/m3 it meets the last height of the test (C0 H0 / H = 250 x 0.360 / 0.090), "
      "beyond which the unit refuses; the knob runs 620 to 900, the range of the recorded sweep (C1033)", False),
+    (M + "qualityControlFacts.ts", "customerLimit", 6.0, 7.1,
+     "the customer's limit on CO in the dry gas of the 4000 recorded lots of pfr02_reversible_wgs: below their mean, 6.0 %, half of the lots fail and "
+     "the index is negative, and above the highest lot, 7.04 %, none does; the knob runs 6.3 to 6.7 around the 6.5 of the text (C416)", False),
     (M + "absorptionChillerFacts.ts", "generatorTemperature", 80.6, 99.0,
      "the generator temperature of libr04_single_effect_chiller: below 80.6 degC the weak solution does not boil at 7.384 kPa and at 99 degC the "
      "strong solution would leave the exchanger below its crystallization line; the knob runs over the eighteen recorded rows, 81 to 98 (C1061)", False),
