@@ -29,6 +29,13 @@
   CO3---Mg++ and HCO3--Mg++ (u0 99 here, 100 there).  HSO4- is new: with it the
   set carries a calcium sulfate solution, which Garcia2006 refuses.
 
+  GYPSUM IN NaCl COMES OUT ABOUT HALF TOO SOLUBLE.  Against Zen, J. Petrology 6
+  (1965) 124-164 (doi 10.1093/petrology/6.1.124), Table 8, at 35 C, the 14
+  measured rows above 1 mol/kg of NaCl (1.0 to 6.2) all lie below the set: it is
+  22 to 93 % high, 53 % on average.  The cause is not known.  In pure water it is
+  right (case euniquac05_halite_gypsum_leal2025).  For gypsum in a chloride brine
+  use the Pitzer model.
+
   THE MOLECULAR SOLUTE CO2(aq) is a solute of the model on the ions'
   unsymmetric convention, with no Debye-Hueckel term of its own (charge 0).
 

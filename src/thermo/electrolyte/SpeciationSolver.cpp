@@ -2699,10 +2699,15 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                       << "; a_w = gamma_w x_w on TRUE water (NOT phi = 1)\n"
                       << std::defaultfloat;
         else
+            //  The water activity is said from what the model supplies, not
+            //  from its name: an extended UNIQUAC set gives its own osmotic
+            //  coefficient and the solver uses it; Davies gives none.
             std::cout << "  aqueous activity: " << actDisp << " (A = "
                       << std::setprecision(4) << A
                       << ") -- " << activity_->validityDomain().bannerPhrase()
-                      << "; a_w from phi = 1 (dilute approximation)\n"
+                      << (activity_->evaluate(IonState{}, T).osmotic
+                          ? "; a_w from the model's own osmotic coefficient (NOT phi = 1)\n"
+                          : "; a_w from phi = 1 (dilute approximation)\n")
                       << std::defaultfloat;
         if (doExchange)
         {
