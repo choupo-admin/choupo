@@ -40,7 +40,7 @@ import { OriginMark, type OriginKind } from "./origin.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { SBS_LIMITS, SBS_OPENING, SBS_PROBLEMS, SBS_STEPS, SBS_TITLE, type SbsProblem } from "./electrolyteSideBySideLesson.js";
 import {
-  FIT_PARAMETERS, LIBR_WINDOW, RECORD_COUNT, SALT_NAME, SBS_SALTS, SHOWN_M, MODEL_LABEL, WEIGHED, WEIGHED_SHOWN, atEnd, enrtlWindow, fitValue,
+  FIT_PARAMETERS, RECORD_COUNT, SALT_NAME, SBS_SALTS, SHOWN_M, MODEL_LABEL, WEIGHED, WEIGHED_SHOWN, atEnd, enrtlWindow, fitValue,
   heldOutMax, largestInside, lastRow, saltOf, sharedMisses, tableOf, modelDeviation, bothModelsCaseFiles, valueAt, weighedAt, type PairModel,
 } from "./electrolyteSideBySideData.js";
 import { CoefficientFigure, DeviationFigure, DifferenceFigure, WeighingsFigure } from "./electrolyteSideBySideFigures.js";
@@ -143,13 +143,10 @@ export function ElectrolyteSideBySideTool({ runs }: { runs?: SbsRuns } = {}): JS
   const status = err ? <Text size="sm" c="red" data-run-error="">The engine run stopped: {err}</Text> : busy ? <Text size="sm" c="dimmed">The engine is running the four salts.</Text> : null;
 
   const rolesCard = (
-    <Panel id="roles" title="The electrolyte models of the engine" origin="reference" note="the counts are those of data/standards, generated with the catalogue; the ranges are those the records declare, and that of Pitzer is the project's rule of use">
+    <Panel id="roles" title="The two models and their records" origin="reference" note="the counts are those of data/standards, generated with the catalogue; the ranges are those the records declare, and that of Pitzer is the project's rule of use">
       <Rows id="role" min={620} head={["model", "work", "records in the catalogue", "limits"]} rows={[
         { key: "pitzer", cells: ["Pitzer, with Davies for dilute waters", "speciation, scaling and osmotic pressure of waters", `${RECORD_COUNT.pitzer} pairs of ions`, "water only, to about 6 mol/kg; near 25 °C unless the pair carries temperature terms"] },
         { key: "enrtl", cells: ["eNRTL", "mixed solvents; amine solutions that absorb CO₂", `${RECORD_COUNT.enrtl} salts in water; sets for monoethanolamine`, "single salts at 25 °C; water and one second solvent"] },
-        { key: "edwards", cells: ["Edwards-Pitzer", "NH₃, CO₂ and H₂S dissolved in water, with their ions", "ions and neutral molecules of these three gases", "water only"] },
-        { key: "libr", cells: ["formulation of LiBr-water", "the solution of an absorption chiller", "one, found from the list of components", `${fx(LIBR_WINDOW.tMin, 0)} to ${fx(LIBR_WINDOW.tMax, 0)} K, to ${fx(100 * LIBR_WINDOW.wMax, 0)} % LiBr by mass; the run stops outside`] },
-        { key: "naoh", cells: ["formulation of NaOH-water", "caustic soda, very concentrated", "one, named by the case", "to 80 % NaOH by mass, less below 150 °C"] },
       ]} />
     </Panel>
   );

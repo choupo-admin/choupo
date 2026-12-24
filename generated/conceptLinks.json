@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 373,
-  "linkCount": 1666,
-  "chapterCount": 177,
+  "conceptCount": 374,
+  "linkCount": 1672,
+  "chapterCount": 178,
   "concepts": [
     {
       "id": "exact-differential",
@@ -709,7 +709,7 @@
       "title": "Absorption: dissolve, pump, boil out",
       "linkedFrom": [
         {
-          "tool": "electrolyte-side-by-side",
+          "tool": "two-electrolyte-rulers",
           "marks": 1
         },
         {
@@ -1667,10 +1667,6 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-side-by-side",
-          "marks": 1
-        },
-        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -1737,6 +1733,18 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
           "tool": "how-many-phases",
           "marks": 1
         }
@@ -1754,7 +1762,12 @@
       "toolLabel": "Excess properties: what one Gibbs function gives an energy balance",
       "key": "what-the-word-excess-means",
       "title": "What the word excess means",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "two-electrolyte-rulers",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "excess-enthalpy",
@@ -3141,6 +3154,10 @@
         },
         {
           "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "two-electrolyte-rulers",
           "marks": 1
         },
         {
@@ -5513,6 +5530,10 @@
           "marks": 1
         },
         {
+          "tool": "two-electrolyte-rulers",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-side-by-side",
           "marks": 1
         },
@@ -5600,6 +5621,10 @@
           "marks": 1
         },
         {
+          "tool": "two-electrolyte-rulers",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-side-by-side",
           "marks": 1
         }
@@ -5633,10 +5658,6 @@
         },
         {
           "tool": "salt-mixing",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-models",
           "marks": 1
         },
         {
@@ -7358,6 +7379,10 @@
           "marks": 1
         },
         {
+          "tool": "two-electrolyte-rulers",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-side-by-side",
           "marks": 1
         },
@@ -7397,6 +7422,20 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "closed-parameter-set",
+      "name": "Closed parameter set",
+      "terms": [
+        "closed parameter set",
+        "closed set of parameters"
+      ],
+      "not": [],
+      "tool": "two-electrolyte-rulers",
+      "toolLabel": "Choosing an electrolyte model: the two rulers",
+      "key": "what-numbers-does-each-ruler-hold",
+      "title": "What numbers does each ruler hold?",
+      "linkedFrom": []
     },
     {
       "id": "relative-volatility",
@@ -15298,7 +15337,7 @@
           "in": "Osmotic pressure"
         },
         {
-          "concept": "ph",
+          "concept": "uniquac",
           "in": "Choice of a model by what the solution is for"
         },
         {
@@ -15343,20 +15382,47 @@
       ]
     },
     {
+      "tool": "two-electrolyte-rulers",
+      "label": "Choosing an electrolyte model: the two rulers",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "molality",
+          "in": "How fine is a ruler, and for how many salts?"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "How fine is a ruler, and for how many salts?"
+        },
+        {
+          "concept": "pitzer-equations",
+          "in": "How fine is a ruler, and for how many salts?"
+        },
+        {
+          "concept": "uniquac",
+          "in": "How fine is a ruler, and for how many salts?"
+        },
+        {
+          "concept": "absorption-refrigeration",
+          "in": "Where does each stop in concentration?"
+        },
+        {
+          "concept": "excess-property",
+          "in": "What does one function buy?"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "What does one function buy?"
+        }
+      ]
+    },
+    {
       "tool": "electrolyte-side-by-side",
       "label": "electrolyte-side-by-side",
       "homes": 0,
       "marks": [
         {
           "concept": "pitzer-equations",
-          "in": "What each model is for"
-        },
-        {
-          "concept": "nrtl",
-          "in": "What each model is for"
-        },
-        {
-          "concept": "absorption-refrigeration",
           "in": "What each model is for"
         },
         {
@@ -15385,6 +15451,10 @@
         },
         {
           "concept": "ph",
+          "in": "What the enthalpy still omits"
+        },
+        {
+          "concept": "uniquac",
           "in": "What the enthalpy still omits"
         }
       ]

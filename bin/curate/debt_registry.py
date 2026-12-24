@@ -1244,7 +1244,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/economicsErrorsLesson.ts": 4,
     "gui/src/ui/methods/economicsErrorsMath.ts": 17,
     "gui/src/ui/methods/electrolyteModelsData.ts": 1,
-    "gui/src/ui/methods/electrolyteModelsLesson.ts": 2,
+    "gui/src/ui/methods/electrolyteModelsLesson.ts": 1,
     "gui/src/ui/methods/elementPotentialLesson.ts": 1,
     "gui/src/ui/methods/epsilonNtuLesson.ts": 2,
     "gui/src/ui/methods/equilibriumLandscapesLesson.ts": 8,

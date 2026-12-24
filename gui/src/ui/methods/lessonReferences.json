@@ -7519,6 +7519,99 @@
           }
         }
       ]
+    },
+    "two-electrolyte-rulers": {
+      "references": [
+        {
+          "text": "Thomsen, K.; Rasmussen, P.; Gani, R. (1996). Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems. Chemical Engineering Science 51(14), 3675–3683.",
+          "doi": "10.1016/0009-2509(95)00418-1",
+          "note": "The set of 1996: its species, its pairs, its window of temperature and its limits of molality.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(95)00418-1: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Thomsen, K.; Rasmussen, P. (1999). Modeling of vapor–liquid–solid equilibrium in gas–aqueous electrolyte systems. Chemical Engineering Science 54(12), 1787–1802.",
+          "doi": "10.1016/s0009-2509(99)00019-6",
+          "note": "The set of 1999.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/s0009-2509(99)00019-6: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "García, A. V.; Thomsen, K.; Stenby, E. H. (2006). Prediction of mineral scale formation in geothermal and oilfield operations using the Extended UNIQUAC model. Part II. Carbonate-scaling minerals. Geothermics 35(3), 239–284.",
+          "doi": "10.1016/j.geothermics.2006.03.001",
+          "note": "The set of 2006.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.geothermics.2006.03.001: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "The tables of NaCl and KCl at 25 °C.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter electrolyte-models, verified there by crossref on 2026-11-12; the same rows are read here",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Archer, D. G. (1992). Thermodynamic Properties of the NaCl+H₂O System. II. Thermodynamic Properties of NaCl(aq), NaCl⋅2H₂O(cr), and Phase Equilibria. J. Phys. Chem. Ref. Data 21(4), 793–829.",
+          "doi": "10.1063/1.555915",
+          "note": "Tables 9 and 10: NaCl at 0, 25, 50 and 100 °C, the rows shipped with the case euniquac01_nacl_thomsen1996 and, at 0 °C, with archer01_nacl_cold_to_hot.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter isopiestic-method, verified there by crossref on 2026-12-23",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Snipes, H. P.; Manly, C.; Ensor, D. D. (1975). Heats of dilution of aqueous electrolytes. Temperature dependence. Journal of Chemical & Engineering Data 20(3), 287–291.",
+          "doi": "10.1021/je60066a027",
+          "note": "Table V: activity coefficients of KCl at 40, 60 and 80 °C.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter electrolyte-temperature, verified there by crossref on 2026-12-14; the same rows are read here",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Heats of dilution of NaOH and of NaCl at 25 °C.",
+          "verified": {
+            "method": "web",
+            "evidence": "the rows shipped with the cases euniquac01_nacl_thomsen1996 and euniquac02_naoh_ions_thomsen1996, which name the table; the edition is that of the chapter calorimetry",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Esteso, M. A.; Gonzalez-Diaz, O. M.; Hernandez-Luis, F. F.; Fernandez-Merida, L. (1989). Activity coefficients for NaCl in ethanol-water mixtures at 25 °C. Journal of Solution Chemistry 18(3), 277–288.",
+          "doi": "10.1007/bf00652989",
+          "note": "Table I: the rows of the case enrtl_mixed_nacl_ethanol_esteso.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf00652989: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Olsson, J.; Jernqvist, Å.; Aly, G. (1997). Thermophysical properties of aqueous NaOH−H₂O solutions at high concentrations. International Journal of Thermophysics 18(3), 779–793.",
+          "doi": "10.1007/bf02575133",
+          "note": "The formulation of NaOH-water.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf02575133: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        }
+      ]
     }
   }
 }

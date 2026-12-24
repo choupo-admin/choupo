@@ -535,6 +535,7 @@
         "electrolyte-side-by-side",
         "electrolyte-parameter-sets",
         "electrolyte-temperature",
+        "two-electrolyte-rulers",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -630,6 +631,7 @@
             "electrolyte-side-by-side",
             "electrolyte-parameter-sets",
             "electrolyte-temperature",
+            "two-electrolyte-rulers",
             "salt-mixing",
             "sour-water"
           ]
@@ -1627,7 +1629,7 @@
     {
       "id": "electrolyte-model-choice",
       "title": "Electrolyte activity models",
-      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, and last the choice for a given task.",
       "href": "/app/?workspace=methods&family=electrolyte-model-choice",
       "steps": [
         {
@@ -1645,7 +1647,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1659,6 +1661,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         }
       ]
     },
@@ -2479,8 +2487,8 @@
       ]
     }
   ],
-  "liveTools": 179,
-  "registryTools": 179,
+  "liveTools": 180,
+  "registryTools": 180,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3474,7 +3482,7 @@
       "blurb": "Davies, Pitzer and eNRTL against measured activities; the model a solution needs.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution calls for by its use: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, a formulation of its own for LiBr-water and NaOH-water; and the engine's refusal, by name, of a pair the catalogue lacks.",
+      "teaches": "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the selection of a model by a few questions about the solution, with the threshold of Davies beside it; and the engine's refusal, by name, of a pair the catalogue lacks.",
       "origins": [
         "engine",
         "page",
@@ -3501,12 +3509,27 @@
       "href": "/app/?workspace=methods&tool=electrolyte-temperature"
     },
     {
+      "id": "two-electrolyte-rulers",
+      "label": "Choosing an electrolyte model: the two rulers",
+      "blurb": "Which electrolyte model a task needs, by fineness and by reach.",
+      "level": "core",
+      "discipline": "Property data & parameters",
+      "teaches": "How to choose among the electrolyte models of the engine by two properties, the distance from a measured table and the reach over salts, mixtures, temperatures and concentrations: Pitzer and extended UNIQUAC on the same rows of NaCl at 25 °C; the closed set of extended UNIQUAC as a triangle of pairs, with what a mixture gets free and what a new ion needs; why published sets are never merged; NaCl from 0 to 100 °C and KCl from 25 to 80 °C, where the order of the two models depends on the record of the salt; the heat of dilution of NaOH beyond the limit of the set, beside the formulation of that one mixture; a second solvent on eNRTL and on Pitzer; the lines with which runs announce or stop; the heat of mixing in a brine heater; one map of tasks by models; and the choice as a path of questions, the same that the chapter on the equations asks. Eight worked examples, four problems, a quiz.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
+    },
+    {
       "id": "electrolyte-side-by-side",
       "label": "Pitzer and eNRTL side by side",
       "blurb": "Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "What each electrolyte model of the engine is for: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, and the formulations of LiBr-water and NaOH-water; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C with Pitzer and eNRTL, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
+      "teaches": "Why Pitzer and eNRTL can be judged on one salt in water at 25 °C; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C with Pitzer and eNRTL, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
       "origins": [
         "engine",
         "page",

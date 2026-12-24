@@ -519,6 +519,9 @@ const MachineStagesTool = lazy(() =>
 const ExcessPropertiesTool = lazy(() =>
   import("./methods/ExcessPropertiesTool.js")
     .then((m) => ({ default: m.ExcessPropertiesTool })));
+const TwoElectrolyteRulersTool = lazy(() =>
+  import("./methods/TwoElectrolyteRulersTool.js")
+    .then((m) => ({ default: m.TwoElectrolyteRulersTool })));
 const CalorimetryTool = lazy(() =>
   import("./methods/CalorimetryTool.js")
     .then((m) => ({ default: m.CalorimetryTool })));
@@ -917,6 +920,7 @@ export function MethodsWorkspace() {
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
               : tool === "calorimetry" ? <CalorimetryTool />
               : tool === "excess-properties" ? <ExcessPropertiesTool />
+              : tool === "two-electrolyte-rulers" ? <TwoElectrolyteRulersTool />
               : tool === "isopiestic-method" ? <IsopiesticMethodTool />
               : tool === "freeze-drying" ? <FreezeDryingTool />
               : tool === "crystallization" ? <CrystallizationTool />

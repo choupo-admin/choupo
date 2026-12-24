@@ -115,8 +115,8 @@ describe("electrolyte-side-by-side: the numbers of the page", () => {
     expect(rows[0]![2]).toBe(`${RECORD_COUNT.pitzer} pairs of ions`);
     expect(rows[1]![2]).toContain(`${RECORD_COUNT.enrtl} salts`);
     expect(RECORD_COUNT.pitzer).toBe(pitzerPairCounts().total);
-    expect(rows).toHaveLength(5);
-    expect(rows[3]![3]).toBe("273 to 500 K, to 75 % LiBr by mass; the run stops outside");
+    //  the other models of the engine and their reach have one home, the chapter `two-electrolyte-rulers`
+    expect(rows).toHaveLength(2);
   });
   it("the value table holds the measured rows and the engine's values", () => {
     const s = saltOf(SBS_DEFAULT_SALT), rows = rowsOf("value");

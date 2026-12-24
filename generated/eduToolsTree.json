@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 179,
+      "chapterCount": 180,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -295,7 +295,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -309,6 +309,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -1275,7 +1281,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 46,
+      "chapterCount": 47,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1520,7 +1526,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1534,6 +1540,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -2052,7 +2064,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "ionic-solutions",
@@ -2081,7 +2093,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -2095,6 +2107,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -2122,12 +2140,12 @@
         "electrolyte-model-choice"
       ],
       "line": null,
-      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, and last the choice for a given task.",
       "entry": "electrolyte-models",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "isopiestic-method",
@@ -2144,7 +2162,7 @@
         {
           "tool": "electrolyte-side-by-side",
           "label": "Pitzer and eNRTL side by side",
-          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -2158,6 +2176,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         }
       ],
       "toWrite": [],
@@ -5725,6 +5749,12 @@
     },
     {
       "id": "electrolyte-temperature",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "two-electrolyte-rulers",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []
