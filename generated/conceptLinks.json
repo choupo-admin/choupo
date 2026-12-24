@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 398,
-  "linkCount": 1756,
+  "linkCount": 1757,
   "chapterCount": 185,
   "concepts": [
     {
@@ -6797,6 +6797,10 @@
       "key": "from-rings-to-the-velocity-profile",
       "title": "From rings to the velocity profile",
       "linkedFrom": [
+        {
+          "tool": "local-balance",
+          "marks": 1
+        },
         {
           "tool": "correlation-simplicity",
           "marks": 1
@@ -15592,6 +15596,10 @@
         },
         {
           "concept": "component-balance",
+          "in": "Momentum is stated, not run"
+        },
+        {
+          "concept": "velocity-profile",
           "in": "Momentum is stated, not run"
         }
       ]
