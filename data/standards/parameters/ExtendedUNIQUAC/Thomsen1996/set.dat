@@ -37,7 +37,7 @@ citation     "Thomsen, Rasmussen & Gani 1996";
 
 // the label the set uses for the solvent; every other label is an engine
 // species name (species/<name>.dat)
-water        H2O;
+solvent      H2O;
 
 // ---- fixed numbers of the model (Appendix, p. 3683) --------------------------
 fixed

@@ -114,7 +114,7 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
         throw std::runtime_error("extendedUNIQUAC set '" + set + "': set.dat is not an"
             " extendedUNIQUACSet named '" + set + "' of model extendedUNIQUAC.");
     citation_ = s->lookupWord("citation");
-    water_ = s->lookupWord("water");
+    water_ = s->lookupWord("solvent");
     const DictPtr fx = s->subDict("fixed");
     zc_   = fx->lookupScalar("z");
     b_    = fx->lookupScalar("b");

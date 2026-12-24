@@ -33,7 +33,7 @@ convention   Leal2025-x;
 table        "Table 3, p. 21 and p. 22";
 
 form         formationProperties;
-water        H2O;
+solvent      H2O;
 Tref         298.15;      // K
 Theta        200;         // K, eq. (6)
 units        { DfG kJ/mol; DfH kJ/mol; Cp25 "J/(mol K)"; Cp "J/(mol K)"; }

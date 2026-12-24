@@ -32,6 +32,7 @@ License
 
 #include <algorithm>
 #include <cmath>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 
@@ -137,7 +138,7 @@ void readSetSolids(const fs::path& file, const std::string& recordType,
     {
         out.Tref  = d->lookupScalar("Tref");
         out.theta = d->lookupScalar("Theta");
-        out.water = d->lookupWordOrDefault("water", out.water);
+        out.water = d->lookupWordOrDefault("solvent", out.water);
         out.Trange = d->subDict("windows")->lookupList("Trange");
         if (out.Trange.size() != 2)
             throw std::runtime_error(who + ": " + sw + " windows Trange needs 2 numbers");

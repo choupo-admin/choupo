@@ -187,11 +187,11 @@ def check_euq_set(d):
     conv = key(st, "convention")
     if not conv:
         errs.append(f"{w0}/set.dat: no convention")
-    water = key(st, "water")
+    water = key(st, "solvent")
     m = re.search(r"(?m)^\s*ions\s*\(([^)]*)\)", st)
     ions = m.group(1).split() if m else []
     if not water or not ions:
-        errs.append(f"{w0}/set.dat: no `water` label or no `ions ( ... );`")
+        errs.append(f"{w0}/set.dat: no `solvent` label or no `ions ( ... );`")
     members = ([water] if water else []) + ions
     for n, rt in (("species.dat", "extendedUNIQUACSpecies"), ("interactions.dat", "extendedUNIQUACInteractions")):
         t = recs[n]

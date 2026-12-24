@@ -50,7 +50,7 @@ citation     "Leal et al. 2025";
 
 // the label the set uses for the solvent; every other label is an engine
 // species name (species/<name>.dat), whose record gives the charge
-water        H2O;
+solvent      H2O;
 
 // ---- fixed numbers of the model ------------------------------------------------
 // Printed on p. 19: b = 1.5 (kg/mol)^0.5 and the A law, eq. (18), the same

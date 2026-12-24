@@ -916,8 +916,8 @@ propertyManifest
         "components/witherite.dat"  "2ece3b5ce031bec48ed6ba958fd563c5fe9a7acb77dc971b79ca9b34f5430fe3";
         "components/zabuyelite.dat"  "41361cd08329361646bc5eff6fbb3d0e37bf05c1f47ce8a692f0262a3c2cb172";
         "parameters/ExtendedUNIQUAC/Leal2025/interactions.dat"  "2102963c0d264317268efa542f40b1d5279f450bc4d90898a807005bd65f8ac6";
-        "parameters/ExtendedUNIQUAC/Leal2025/set.dat"  "b8882044c96d72423d9640f6ebf8d96023e9bf221475ff62b75e6ec39f94e735";
-        "parameters/ExtendedUNIQUAC/Leal2025/solids.dat"  "d3d909c78b61c618dfbe70e228b59f1a643e1ea00b0d6c90cbb04897837cea8d";
+        "parameters/ExtendedUNIQUAC/Leal2025/set.dat"  "8c460577949bc7aad8da442b398c93802c2cee84d0d59bacddbfbfd85ba5c13e";
+        "parameters/ExtendedUNIQUAC/Leal2025/solids.dat"  "2f67337e18aa1fbbe1098f7955421f8a5bd66f75a008cefa8695ffb9aeeb2fbd";
         "parameters/ExtendedUNIQUAC/Leal2025/species.dat"  "19cb7fd07d43885a7f9e32da7cb03db6400632da857ab0d97b5a226a60a4095f";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
