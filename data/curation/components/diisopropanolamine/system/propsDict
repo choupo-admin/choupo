@@ -1,0 +1,111 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  diisopropanolamine -- the vapour pressure of diisopropanolamine, REFITTED to
+  measurements (DEV.md 4c C281 and C283).  Written by `bin/choupo-curate vp
+  diisopropanolamine`; everything above the RESULT paragraph is the DECLARATION,
+  committed before any fit ran, so it can be read against the result.
+
+  WHY.  The catalogue record carried an Antoine copied from the import
+  database, and the laboratories below agree with each other against it.  Here a three-parameter Antoine is fitted to EVERY
+  usable laboratory's measurements of it.
+
+  STUDIES (one per article, extracted by `choupo-thermoml extract-vp`; ranked
+  by points, ties by DOI):
+      10.1016/j.fluid.2012.11.009      33 pts  420-465 K  Uusi-Kyyny; Dell'Era; Penttila; Pakkanen et al.
+      10.1021/je101259r                19 pts  409.6-452.7 K  Klepacova; Huttenhuis; Derks; Versteeg
+  SET ASIDE BY NAME:
+      10.1021/acs.jced.7b00827: 1 pressure point(s), fewer than 5
+
+  FIT AND GRADED ACCEPTANCE (DEV.md 4c C285, Vitor 2026-11-10; the evidence,
+  objective and outliers of C283; declared before the fit).
+  EVIDENCE: every study above is fitted; none is held out (C283 amended:
+  laboratories disagree with each other by more than they claim, so the
+  test is agreement across all of them, not one laboratory's claimed
+  precision).  OBJECTIVE: `objective { method twoStage; }` -- least
+  squares in log10 P for a first estimate, then the LARGEST relative error in
+  P, (P_model - P)/P, over the kept points minimised from it (Vitor's
+  practice, C280); both answers kept.  OUTLIERS: after the least-squares
+  stage a point with a relative P error above 15 % (three times
+  the acceptance) is DISCARDED BY NAME (its study DOI, T and P), listed in
+  the result and the record, and the fit repeated without it, once
+  (`outliers { maxRelativeError 15 percent; }`).  ACCEPTANCE,
+  GRADED, the DEFAULT of C285: the maximum relative P error over all kept
+  points is graded clean up to 5 %, warning up to
+  10 %, severe up to 20 % and refused above; where the
+  normal-boiling-point condition below applies, the absolute gap is graded
+  clean up to 1 K, warning up to 2 K, severe up to
+  4 K and refused above.  The fit's grade is the WORSE of the
+  two.  A clean, warning or severe fit is ACCEPTED and promoted (autoPromoted,
+  humanReviewed false) with `fitGrade <grade>;` and the deciding numbers in
+  its provenance entry, which the component loader voices on every run that
+  uses it (a warning or a severe grade); a refused one is not promoted.  This
+  case declares no `system/curationDict`, so the default applies; a case
+  that needs another acceptance declares it there, with its reason.  The
+  AmbroseWalton curve's errors on the same points are reported beside the
+  fit's, as information.
+
+  NORMAL BOILING POINT: the record's Tb 521.9 K is one of the points fitted (constant/normalBoilingPoint.dat: Tb, 101.325 kPa), because the laboratories stop short of it and an Antoine fitted to them alone is free there.  The curve's error at Tb is therefore graded with the others, as a pressure, and the temperature criterion does not apply.
+
+  NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
+  series by DOI, NIST URL and sha256; `bin/choupo-curate fetch` regenerates
+  them into constant/archiveExtracts/ (gitignored).
+
+  RESULT
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
+  Objective twoStage. Antoine log10(Psat/bar) = 3.156367 - 999.8131/(T +
+  -208.2652), in-sample R2 0.994697 over 53 kept points, 409.6-521.9 K
+  (10.1016/j.fluid.2012.11.009 33/33 kept; 10.1021/je101259r 19/19 kept).
+  Relative error in P over the kept points: mean 4.4767 %, max 8.2038 %;
+  AmbroseWalton on the same points: mean 46.2189 %, max 60.4970 %.
+  Outliers discarded: none. Its own normal boiling point (101.325 kPa):
+  525.60 K. PROMOTED on 2026-12-24 into
+  data/standards/components/diisopropanolamine.dat as reviewStatus
+  autoPromoted, review by none, because: fit grade warning under the
+  DEFAULT graded acceptance of DEV.md 4c C285 (no system/curationDict), 2
+  studies, 53 points kept, 0 discarded as outliers; max relative error
+  8.204 % (mean 4.477 %), grade warning (limits 5 / 10 / 20 %); Tb inside
+  the kept points' range, normal boiling point 525.60 K, +3.70 K from the
+  record's Tb 521.9 K (reported, not a condition); AmbroseWalton on the
+  same points mean 46.22 % / max 60.5 %
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name       fit_antoine;
+        type       vaporPressureFit;
+        component  diisopropanolamine;
+
+        evidence
+        (
+            {
+                dataset   "constant/archiveExtracts/diisopropanolamine-vapourPressure-j.fluid.2012.11.009.dat";
+                identity  { doi "10.1016/j.fluid.2012.11.009"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/diisopropanolamine-vapourPressure-je101259r.dat";
+                identity  { doi "10.1021/je101259r"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/normalBoilingPoint.dat";
+                role      fit;
+            }
+        );
+
+        objective  { method twoStage; }
+        outliers   { maxRelativeError 15 percent; }
+
+        output     { file fit_antoine.csv; }
+    }
+);

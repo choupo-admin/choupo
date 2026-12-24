@@ -222,7 +222,7 @@ level up.)
 | `1Pentanamine` | 87.1660 | fit | 323-378 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `1Pentanol` | 88.14818 | (volatile) | 353-526 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Pentene` | 70.1329 | (volatile) | 283-414 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `1Phenylnaphthalene` | 204.2665 | (volatile) | 514-743 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `1Phenylnaphthalene` | 204.2665 | fit | 318-630 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Propanol` | 60.09502 | (volatile) | 323-483 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `1Propoxy2Propanol` | 118.1760 | fit | 298-413 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `1Undecene` | 154.2924 | (volatile) | 384-573 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -403,7 +403,7 @@ level up.)
 | `diethylSulfide` | 90.18719 | (volatile) | 337-496 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `diIsobutylEther` | 130.2310 | fit | 331-395 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `diisobutylKetone` | 142.2386 | (volatile) | 373-554 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `diisopropanolamine` | 133.1888 | (volatile) | 407-601 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
+| `diisopropanolamine` | 133.1888 | fit | 410-522 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `diisopropylamine` | 101.19 | (volatile) | 314-468 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `diisopropylEther` | 102.1748 | (volatile) | 300-450 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `diisopropylKetone` | 114.1855 | (volatile) | 350-520 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -456,7 +456,7 @@ level up.)
 | `fluoroethane` | 48.0600 | fit | 231-372 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `furan` | 68.0750 | fit | 284-304 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `furfural` | 96.08406 | fit | 277-430 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `glycerol` | 92.09382 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `glycerol` | 92.09382 | fit | 304-563 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `H2` | 2.016 | (volatile) | 14-25 | ✓ | — | ✓ | — | — | — | ✓ | Σv_F |
 | `H2O2` | 34.0147 | (volatile) | 330-446 | ✓ | — | ✓ | — | — | — | ✓ |   |
 | `HCHO` | 30.026 | (volatile) | 230-300 | ✓ | — | ✓ | — | — | — | ✓ |   |
@@ -542,7 +542,7 @@ level up.)
 | `methylTertPentylEther` | 102.1748 | fit | 274-360 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `mEthyltoluene` | 120.1916 | (volatile) | 383-565 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `methylTPentylSulfide` | 118.2404 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `mNitrotoluene` | 137.136 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `mNitrotoluene` | 137.136 | fit | 291-504 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `monochlorobenzene` | 112.5569 | (volatile) | 383-568 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `monoethanolamine` | 61.08308 | fit | 274-442 | ✓ | — | ✓ | — | — | — | ✓ | μ_L |
 | `morpholine` | 87.1220 | fit | 273-401 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
@@ -550,7 +550,7 @@ level up.)
 | `N2` | 28.013 | (volatile) | 61-84 | ✓ | ✓ | ✓ | — | — | — | ✓ | Σv_F |
 | `N2O` | 44.013 | (volatile) | 181-197 | ✓ | — | ✓ | — | — | — | ✓ |   |
 | `nAminoethylEthanolamine` | 104.1509 | fit | 323-374 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `nAminoethylPiperazine` | 129.2034 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `nAminoethylPiperazine` | 129.2034 | fit | 296-495 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `naphthalene` | 128.1705 | (volatile) | 453-673 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nButane` | 58.123 | (volatile) | 273-425 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `nButanol` | 74.122 | (volatile) | 295-392 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
@@ -597,7 +597,7 @@ level up.)
 | `nPentacosane` | 352.6804 | (volatile) | 503-735 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPentadecane` | 212.4146 | (volatile) | 434-633 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPentane` | 72.1488 | (volatile) | 211-460 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
-| `nPentylAcetate` | 130.1849 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `nPentylAcetate` | 130.1849 | fit | 274-422 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPropylAcetate` | 102.1317 | (volatile) | 331-493 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPropylbenzene` | 120.1916 | (volatile) | 383-565 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `nPropylcyclohexane` | 126.2392 | (volatile) | 384-566 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -635,7 +635,7 @@ level up.)
 | `pentanoicAcid` | 102.1330 | fit | 403-452 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `perfluorooctane` | 438.0520 | fit | 278-353 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `pEthyltoluene` | 120.1916 | (volatile) | 386-573 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `phenanthrene` | 178.2292 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `phenanthrene` | 178.2292 | fit | 384-610 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `phenol` | 94.11124 | (volatile) | 417-620 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `phosgene` | 98.9161 | (volatile) | 276-406 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `phthalicAcid` | 166.1308 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -652,7 +652,7 @@ level up.)
 | `propyne` | 40.065 | (volatile) | 274-395 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `pToluicAcid` | 136.1479 | (volatile) | 470-689 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pXylene` | 106.1650 | (volatile) | 287-604 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `pyrene` | 202.2506 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `pyrene` | 202.2506 | fit | 298-668 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pyridine` | 79.0999 | (volatile) | 373-555 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `pyrrole` | 67.0910 | fit | 338-402 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `R11` | 137.3680 | (volatile) | 212-462 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
@@ -703,7 +703,7 @@ level up.)
 | `trichloroacetaldehyde` | 147.3877 | (volatile) | 345-495 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `trichloroacetylChloride` | 181.8328 | (volatile) | 379-543 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `trichloroethylene` | 131.3883 | (volatile) | 343-511 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
-| `triethanolamine` | 149.1882 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `triethanolamine` | 149.1882 | fit | 365-613 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `triethylamine` | 101.19 | fit | 273-353 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `triethyleneGlycol` | 150.173 | (volatile) | 463-690 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `trimethylamine` | 59.11026 | (volatile) | 261-389 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |

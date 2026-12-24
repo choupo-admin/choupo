@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2211,
+  "cases": 2213,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 54
@@ -336,6 +336,22 @@
    "hasGolden": true
   },
   "data/curation/components/1Pentanamine": {
+   "application": "choupoProps",
+   "ops": [
+    "vaporPressureFit"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/components/1Phenylnaphthalene": {
    "application": "choupoProps",
    "ops": [
     "vaporPressureFit"
@@ -928,6 +944,22 @@
    "hasGolden": true
   },
   "data/curation/components/diethylethanolamine": {
+   "application": "choupoProps",
+   "ops": [
+    "vaporPressureFit"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/components/diisopropanolamine": {
    "application": "choupoProps",
    "ops": [
     "vaporPressureFit"
@@ -36259,6 +36291,7 @@
     "data/curation/components/1Methoxy2PropylAcetate",
     "data/curation/components/1Octanol",
     "data/curation/components/1Pentanamine",
+    "data/curation/components/1Phenylnaphthalene",
     "data/curation/components/1Propoxy2Propanol",
     "data/curation/components/244Trimethyl1Pentene",
     "data/curation/components/2Amino2Methyl1Propanol",
@@ -36296,6 +36329,7 @@
     "data/curation/components/diethyleneGlycolDiethylEther",
     "data/curation/components/diethyleneGlycolMonohexylEther",
     "data/curation/components/diethylethanolamine",
+    "data/curation/components/diisopropanolamine",
     "data/curation/components/dimethylSulfoxide",
     "data/curation/components/dimethylethanolamine",
     "data/curation/components/diphenylmethane",
@@ -40700,6 +40734,7 @@
     "data/curation/components/1Methoxy2PropylAcetate",
     "data/curation/components/1Octanol",
     "data/curation/components/1Pentanamine",
+    "data/curation/components/1Phenylnaphthalene",
     "data/curation/components/1Propoxy2Propanol",
     "data/curation/components/244Trimethyl1Pentene",
     "data/curation/components/2Amino2Methyl1Propanol",
@@ -40737,6 +40772,7 @@
     "data/curation/components/diethyleneGlycolDiethylEther",
     "data/curation/components/diethyleneGlycolMonohexylEther",
     "data/curation/components/diethylethanolamine",
+    "data/curation/components/diisopropanolamine",
     "data/curation/components/dimethylSulfoxide",
     "data/curation/components/dimethylethanolamine",
     "data/curation/components/diphenylmethane",
@@ -45036,6 +45072,7 @@
     "data/curation/components/1Methoxy2PropylAcetate",
     "data/curation/components/1Octanol",
     "data/curation/components/1Pentanamine",
+    "data/curation/components/1Phenylnaphthalene",
     "data/curation/components/1Propoxy2Propanol",
     "data/curation/components/244Trimethyl1Pentene",
     "data/curation/components/2Amino2Methyl1Propanol",
@@ -45073,6 +45110,7 @@
     "data/curation/components/diethyleneGlycolDiethylEther",
     "data/curation/components/diethyleneGlycolMonohexylEther",
     "data/curation/components/diethylethanolamine",
+    "data/curation/components/diisopropanolamine",
     "data/curation/components/dimethylSulfoxide",
     "data/curation/components/dimethylethanolamine",
     "data/curation/components/diphenylmethane",

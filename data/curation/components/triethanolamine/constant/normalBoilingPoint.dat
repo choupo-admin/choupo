@@ -1,0 +1,27 @@
+/*--------------------------------------------------------------------------*\
+  The normal boiling point the catalogue record of triethanolamine declares, written as
+  ONE saturation point so the fit can read it beside the measurements.  Not a
+  new value: the record's Tb is its home, and its source is there
+  (provenance.Tb).  Written by bin/choupo-curate vp --tb-datum.
+\*--------------------------------------------------------------------------*/
+
+property     vapourPressure;
+compound     triethanolamine;
+system       ( triethanolamine );
+
+provenance
+{
+    source       literature;
+    citation     "the record's own Tb, data/standards/components/triethanolamine.dat";
+}
+
+columns
+(
+    { name T;     unit K;   }
+    { name Psat;  unit kPa; }
+);
+
+data
+(
+    613  101.325
+);

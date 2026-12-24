@@ -845,6 +845,36 @@ recomputed refused, on its -5.23 K gap); the P limits tightened to 5 / 6 / 7 %
 in the gate (five records caught as refused, the P branch); the loader's line
 suppressed (caught, 18 failures: nine records, console and JSON).
 
+### 10.2 The record's Tb is a saturation point too (2026-12-24)
+
+Eight fits were refused above on the temperature criterion alone: the laboratory measured
+far below the boiling point, and a three-parameter Antoine is free where nothing holds
+it.  The record then kept an Ambrose-Walton curve that missed the same measurements by 13
+to 100 %.  Two remedies, both on the datum the curve had ignored, the record's own Tb:
+
+- **A fit reads Tb as one more point.**  `bin/choupo-curate vp <c> --redeclare --tb-datum`
+  writes (Tb, 101.325 kPa) to `constant/normalBoilingPoint.dat` and lists it in the
+  evidence with `role fit`.  The kept range then reaches Tb, so the error there is graded
+  as a pressure by the limits of section 10.1; objective, outlier rule and limits are
+  unchanged.  Seven are promoted: nPentylAcetate, mNitrotoluene, nAminoethylPiperazine and
+  pyrene clean, glycerol and phenanthrene warning, triethanolamine severe.  Independent
+  check: eight nPentylAcetate points at 380-423 K, set aside because each series has fewer
+  than five, are reproduced within about 2 %; the fit without Tb misses them by 55-80 %.
+  nEicosane keeps its estimate: its two laboratories disagree by 25-30 %.
+- **An estimate takes its omega from Tb.**  `bin/curate/omega_from_boiling_point.py` writes
+  the omega for which Ambrose-Walton gives 1 atm at Tb, for six records whose imported
+  omega contradicted Tb, Tc and Pc.  It is still an estimate and the engine says so.
+
+Neither applies where Tb is not a boiling point.  Maleic, phthalic and terephthalic acids,
+trinitrotoluene and the 2,4- and 2,6-dinitrotoluenes decompose or sublime first; their
+headers and `provenance.Tb` say so and their curves are unchanged.
+
+`--over-import` lets `vp` replace an Antoine copied from the import database when the
+laboratories agree against it: diisopropanolamine (two series and a third laboratory's point
+33-47 % above the import) and 1Phenylnaphthalene (a 0.1 % ebulliometric series, 7 %).
+Declarations and fits of this section were written together, after exploratory fits, not
+the declaration first.
+
 ## 11. Pairs in bulk, on every laboratory (2026-11-10, DEV.md 4c C283 amended, C284)
 
 ### 11.1 The rule, as built
