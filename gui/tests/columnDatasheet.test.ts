@@ -231,7 +231,7 @@ unit        "column09";
 equipment   sieveTrays;
 item        trays;
 material    carbonSteel;
-basis       "nTrays as the hydraulics pass rated them (a stage carrying vapor traffic is a tray); tray area = pi D^2 / 4 at the tower diameter";
+basis       "nTrays as the hydraulics pass rated them (a stage carrying vapour traffic is a tray); tray area = pi D^2 / 4 at the tower diameter";
 
 //  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realizes several
 //  physical items and the flowsheet wires only the unit; the streams between the
@@ -303,7 +303,7 @@ unit        "column09";
 equipment   vessel;
 item        refluxDrum;
 material    carbonSteel;
-basis       "V = Q_condensate * residenceTime; Q_condensate is the overhead vapor condensed, priced at the LIQUID density of the top-tray temperature; D and H from L_over_D; t_wall ASME thin-wall";
+basis       "V = Q_condensate * residenceTime; Q_condensate is the overhead vapour condensed, priced at the LIQUID density of the top-tray temperature; D and H from L_over_D; t_wall ASME thin-wall";
 
 //  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realizes several
 //  physical items and the flowsheet wires only the unit; the streams between the
