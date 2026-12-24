@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 411 concepts, each with one home section, and 1784 links to them from the prose of 189 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 413 concepts, each with one home section, and 1799 links to them from the prose of 190 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -150,9 +150,11 @@ There are 411 concepts, each with one home section, and 1784 links to them from 
 | Critical heat flux (`critical-heat-flux`) | - | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 0 chapters |
 | Thermosiphon circulation (`thermosiphon-circulation`) | thermosiphon, circulation rate | `reboiler-condenser-choice`: The thermosiphon: a loop driven by a density difference (`step=the-thermosiphon-a-loop-driven-by-a-density-difference`) | 3 chapters |
 | Film condensation (`film-condensation`) | condensate film | `reboiler-condenser-choice`: The condenser: where the vapor condenses and how much of it (`step=the-condenser-where-the-vapor-condenses-and-how-much-of-it`) | 4 chapters |
-| Effective interfacial area of a packing (`effective-interfacial-area`) | effective interfacial area, effective area of a packing | `packing-correlations`: What a packed bed asks of a correlation (`step=what-a-packed-bed-asks-of-a-correlation`) | 4 chapters |
+| Effective interfacial area of a packing (`effective-interfacial-area`) | effective interfacial area, effective area of a packing | `packing-correlations`: What a packed bed asks of a correlation (`step=what-a-packed-bed-asks-of-a-correlation`) | 5 chapters |
 | Loading point and flood point of a packing (`loading-and-flooding`) | loading point, flood point of a packing | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
+| Reactive absorption (`reactive-absorption`) | - | `reactive-absorption`: One tower, two liquids (`step=one-tower-two-liquids`) | 3 chapters |
+| Reaction depth (`reaction-depth`) | - | `reactive-absorption`: Inside 8 micrometers (`step=inside-8-micrometers`) | 0 chapters |
 | Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 15 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 5 chapters |
 | Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 17 chapters |
@@ -172,21 +174,21 @@ There are 411 concepts, each with one home section, and 1784 links to them from 
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
 | Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 17 chapters |
-| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 14 chapters |
+| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
 | Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 21 chapters |
 | Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 2 chapters |
-| Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 24 chapters |
+| Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 25 chapters |
 | Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Fourier's law (`fouriers-law`) | Fourier's law of conduction | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 1 chapters |
 | Fick's law (`ficks-law`) | Fick's law of diffusion | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Boundary condition (`boundary-condition`) | boundary conditions | `local-balance`: Boundary conditions and the heat balance of the same volume (`step=boundary-conditions-and-the-heat-balance-of-the-same-volume`) | 2 chapters |
-| Driving force (`driving-force`) | driving forces | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 22 chapters |
+| Driving force (`driving-force`) | driving forces | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 23 chapters |
 | Boundary layer (`boundary-layer`) | boundary layers | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 6 chapters |
 | Random walk (`random-walk`) | random walks | `diffusion-and-films`: How far in a second (`step=how-far-in-a-second`) | 1 chapters |
 | Stokes-Einstein relation (`stokes-einstein-relation`) | - | `diffusion-and-films`: Why 10⁻⁹ in a liquid (`step=why-10-⁹-in-a-liquid`) | 0 chapters |
-| Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 1 chapters |
+| Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 2 chapters |
 | Penetration model (`penetration-model`) | penetration picture | `diffusion-and-films`: Three pictures, one exponent each (`step=three-pictures-one-exponent-each`) | 0 chapters |
 | Shear stress (`shear-stress`) | shear stresses | `velocity-profile`: The stress is a straight line, whatever the fluid (`step=the-stress-is-a-straight-line-whatever-the-fluid`) | 1 chapters |
 | Shear rate (`shear-rate`) | shear rates | `velocity-profile`: The flow curve: each fluid's own law (`step=the-flow-curve-each-fluid-s-own-law`) | 0 chapters |
@@ -235,13 +237,13 @@ There are 411 concepts, each with one home section, and 1784 links to them from 
 | Working capacity (`working-capacity`) | - | `adsorption-operation`: Regeneration and the cycle (`step=regeneration-and-the-cycle`) | 2 chapters |
 | Absorption factor (`absorption-factor`) | absorption factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 2 chapters |
 | Stripping factor (`stripping-factor`) | stripping factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 3 chapters |
-| Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 5 chapters |
-| Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 6 chapters |
-| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 21 chapters |
-| Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 7 chapters |
+| Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 6 chapters |
+| Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 7 chapters |
+| Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 22 chapters |
+| Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 8 chapters |
 | Overall mass-transfer coefficient (`overall-mass-transfer-coefficient`) | overall mass-transfer coefficients, overall mass transfer coefficient | `one-flux-many-units`: Overall coefficients (`step=overall-coefficients`) | 2 chapters |
-| Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 3 chapters |
-| Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 2 chapters |
+| Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 4 chapters |
+| Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 3 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 2 chapters |
 | Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 14 chapters |
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
@@ -272,7 +274,7 @@ There are 411 concepts, each with one home section, and 1784 links to them from 
 | Stanton number (`stanton-number`) | - | `dimensionless-groups`: Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless (`step=nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless`) | 2 chapters |
 | Chilton-Colburn analogy (`chilton-colburn-analogy`) | Chilton-Colburn, j-factor, j factor | `dimensionless-groups`: The analogy between heat and mass transfer (`step=the-analogy-between-heat-and-mass-transfer`) | 3 chapters |
 | Biot number (`biot-number`) | - | `dimensionless-groups`: Biot number: resistance inside against resistance outside (`step=biot-number-resistance-inside-against-resistance-outside`) | 2 chapters |
-| Damköhler number (`damkohler-number`) | Damkohler number | `dimensionless-groups`: Damköhler number: reaction against transport (`step=damkohler-number-reaction-against-transport`) | 3 chapters |
+| Damköhler number (`damkohler-number`) | Damkohler number | `dimensionless-groups`: Damköhler number: reaction against transport (`step=damkohler-number-reaction-against-transport`) | 4 chapters |
 | Pi theorem (`pi-theorem`) | Buckingham | `correlation-simplicity`: Number of dimensionless groups: the Pi theorem (`step=number-of-dimensionless-groups-the-pi-theorem`) | 2 chapters |
 | Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 9 chapters |
 | Fall-off of a rate constant (`fall-off`) | fall-off, Lindemann, Troe | `how-do-we-know-k`: Pressure dependence: Lindemann and Troe fall-off (`step=pressure-dependence-lindemann-and-troe-fall-off`) | 1 chapters |

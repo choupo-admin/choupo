@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 324 records already exist
+## 1. Why an index, when 325 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 324 design records, **232 state a rejected alternative and 92 do not** —
+- Of 325 design records, **232 state a rejected alternative and 93 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -421,6 +421,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1061-absorption-chiller.md`](../design/c1061-absorption-chiller.md) | DESIGN | no | **2026-12-24, C1061 DESIGNED** -- a chapter `absorption-chiller` that closes a single-effect LiBr-water machine state by state on `libr04_single_effect_chiller`: the thirsty liquid, the loop, the circulation ratio, the four heats, the exchanger, the two walls (no vapor below about 81 degC, crystals above about 98 degC) and where the work is lost. No engine change. |
 | [`c546-column-convergence.md`](../design/c546-column-convergence.md) | DESIGN | no | **2026-12-24, C546 DESIGNED and BUILT the same day** -- a chapter `column-convergence` on recorded iterates of shipped columns: the rows of a stage and their norm, sweeps against Newton, the temperature front that stalls column22 while its norm falls, the four starts, what a declared start changes, a floor and the specification behind it, a converged column refused for two liquids.  Measured while building: what orders 34 starts is the distance the front has to move, not the initial norm nor the side of D = Fz; the design's side rule is withdrawn in its last section. |
 | [`c1062-identification.md`](../design/c1062-identification.md) | DESIGN | no | **2026-12-24, C1062 DESIGNED** -- a chapter `plant-test` on the reactor of `ctrl17_step_reaction_curve`: a step test read by ruler, two crossings and a fit, three tuning rules and the loop closed with each, a sample line that upsets the old settings, a test of 127 pulses, tests spoiled by a restless feed, and the gain at other states. No engine change; its last section says what the build changed. |
+| [`c1065-reactive-absorption.md`](../design/c1065-reactive-absorption.md) | DESIGN | no | **2026-12-24, C1065 DESIGNED and BUILT the same day** -- a chapter `reactive-absorption` on the shipped CO2 and caustic tower: capacity and rate as two ideas, the share of the gas film, the film with its two ends and the reaction depth, Ha by hand, the limit of the hydroxide supply, the balance along the bed, what 90 % costs, and twelve measured runs as a bound that names no cause and validates nothing. No engine change; its last section says what the build measured differently. |
 | [`c1062-momentum.md`](../design/c1062-momentum.md) | DESIGN | no | **2026-12-24, C1062 (momentum) DESIGNED and BUILT the same day** -- a chapter `velocity-profile` on one tube with four liquids: the linear shear stress, the flow curve, the profile by three rings and then as an integral closed on the engine's mean and plug velocities, the effective viscosity, and the viscous sublayer estimated from the wall stress. No turbulent profile is drawn. No engine change; its last section says what the build changed. |
 | [`c416-quality-control.md`](../design/c416-quality-control.md) | DESIGN | no | **2026-12-24, C416 DESIGNED** -- a chapter `quality-control` on 4000 simulated lots of a shift reactor with four scattered inputs (`pfr02_reversible_wgs`): the customer's limit against the control limits, capability and the tail it does not see, scatter through the bottom of a valley, which input makes the bad lots, four remedies on the same random numbers, control charts and their factors, a dying catalyst and tampering. No engine change; its last section says what the build changed. |
 | [`c1062-mass-transfer.md`](../design/c1062-mass-transfer.md) | DESIGN | no | **2026-12-24, C1062 (1 of 2) DESIGNED and BUILT the same day** -- a chapter `diffusion-and-films` for the empty node of mass transfer: the random walk and sqrt(Dt), why D is 1e-5 in a gas and 1e-9 in a liquid, the estimates held to nine gas pairs of Marrero and Mason and three liquid points, the film thickness D/k that differs from solute to solute in one cell, and three pictures told apart by the exponent of D. No engine change; its last section says what the build changed. |
@@ -478,7 +479,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**92 of 324 records state no rejected alternative.**  For a FORUM or a STUDY
+**93 of 325 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

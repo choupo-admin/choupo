@@ -491,6 +491,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
                 { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
                 { tool: "packing-correlations", label: "Packings", why: "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height." },
+                { tool: "reactive-absorption", label: "Reactive absorption", why: "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model." },
                 { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
               ],
               seeAlso: [

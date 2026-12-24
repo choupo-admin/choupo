@@ -52296,6 +52296,45 @@ H $3.2\times10^{-13}$, apparent flows $1.4\times10^{-17}$, $\max|W_k+A_kJ_{0,k}|
 211 bulk speciations, 14.3~s wall for the column.  The absorber's physical inputs of this run (amine $D$, packing) are declared in the
 case; the first shipped amine case is slice E4c.
 
+\subsubsection{Reading a reactive absorber: capacity, rate and the height they cost}\label{sec:reactive-absorption-read}
+This section holds the equations of the EduTool \emph{Reactive absorption}.  Every tower is a run of the unit of
+Sec.~\ref{sec:reactiveFilmColumn}: \code{packedAbsorber05\_CO2\_NaOH\_reactive} with another height, strength, flow or gas, and the twelve
+cases \code{packedAbsorber06\_tontiwachwuthikul\_T01..T12}.
+
+\paragraph{Capacity and rate.}  Water without alkali can take at most the share
+$\varphi_{\max}=L/(mV)$ of the CO$_2$, the liquid leaving in equilibrium with the entering gas.  Here $L=27.76$ and $V=2.778$~mol/s and $m=1619$, so
+$\varphi_{\max}=0.617\,\%$; the run gives 0.617\,\% in 3~m and in 12~m.  With 0.5~mol/kg of NaOH the bulk holds no free CO$_2$ and this ceiling is gone, although
+the Henry constant of free CO$_2$ is about 9\,\% higher there.  The same bed gives 5.18\,\% with the reaction in the bulk only (\code{interface speciatedBulk;}) and 44.80\,\% with
+the reacting film.  The gas film alone allows $1-e^{-N_G}$ with $N_G=k_y a_e A_T Z/V=12.42$ (coefficients and gas flow of the top cell), that is 99.9996\,\%.
+
+\paragraph{What is worked back.}  The profile of the unit prints $Ha$, $Da_b$, $E$, $J_0$, $k_f$, $a_e$, $h_L$ and the mole fractions, and does not print
+$k_L$, the film thickness or the concentrations.  They follow from the definitions of Sec.~\ref{sec:reactiveFilmColumn}:
+\begin{equation}\label{eq:reactive-derived}
+k_L=\frac{D\,a_e\,Da_b}{h_L\,Ha^2},\qquad \delta=\frac{D}{k_L},\qquad c_{\mathrm{OH}}=\frac{(Ha\,k_L)^2}{D\,k_f},\qquad c_I=\frac{J_0}{E\,k_L},\qquad
+\ell=\sqrt{\frac{D}{k_f\,c_{\mathrm{OH}}}}=\frac{\delta}{Ha}.
+\end{equation}
+The relation for $c_I$ takes the bulk free of CO$_2$.  $\ell$ is the distance CO$_2$ diffuses before it reacts.  At the top of the shipped tower $\delta=7.7$ and $\ell=0.63$~$\mu$m.  Where the
+hydroxide is plentiful $E\simeq Ha$, so $E\,k_L\simeq\sqrt{k_f c_{\mathrm{OH}}D}$ and the film coefficient cancels: with one quarter to twice the liquid flow $E\,k_L$ stays within
+0.6\,\% while $a_e$ goes from 52 to 119~m$^2$/m$^3$.  The share of the gas film in the resistance is $(\bar y-y_I)/\bar y$, because $p^*=0$.
+
+\paragraph{The supply of hydroxide.}  The film theory of van Krevelen and Hoftijzer \cite{vanKrevelenHoftijzer1948} bounds the enhancement by
+\begin{equation}\label{eq:reactive-supply}
+E_i=1+\frac{D_{\mathrm{OH}}\,c_{\mathrm{OH}}}{2\,D\,c_I}.
+\end{equation}
+The engine does not use $E_i$; it is an estimate beside the solved film, with $D_{\mathrm{OH}}$ of the species record moved with temperature as $D$ is.  In the last cell of T7,
+$Ha=6.9$, $E_i=4.3$ and the solved film gives $E=4.1$.
+
+\paragraph{Height.}  With no back-pressure from the liquid $N_{OG}=\ln(y_{in}/y_{out})$ and $Z=H_{OG}N_{OG}$.  At 90\,\% recovery $N_{OG}=2.29$.  $H_{OG}$ is 57~m without reaction in the
+film, 5.09~m at 0.5~mol/kg and 2.77~m at 2~mol/kg; the bed for 90\,\% is 11.7~m or 6.4~m.
+
+\paragraph{The comparison is a bound.}  Table~1 of Tontiwachwuthikul, Meisen and Lim \cite{Tontiwachwuthikul1992} is compared at its end values (Sec.~\ref{sec:reactiveFilmColumn}).  Moving the rate constant of
+Pohorecki and Moniuk \cite{PohoreckiMoniuk1988} by the worst row of its own data ($\pm0.233$ in $\log_{10}$) takes T1 from 89.8\,\% to 84.8 or 93.4\,\%, against 75.6\,\% measured.  A factor on the flux of the whole
+bed, obtained by scaling its height, would have to be 0.57 to 0.67 in T1, T4, T9 and T10.  The factor collects the effective area, both films, the temperature profile and the strength of the entering
+liquid; end values do not separate them.  Nothing here validates the model or blames one part of it.
+
+Engine: \file{src/unitOperations/separation/packed/ElectrolyteFilm.cpp} ($\delta$, $Ha$, $E$), \file{ReactiveFilmInterface.cpp} ($Da_b$ and the bounds) of the same folder, and
+\file{LinearReactiveFilm.cpp} for the linear film that gives 12.24 beside the solved 12.20.  Rows: \file{bin/curate/c1065\_reactive\_rows.py}.  Chapter: \code{tool=reactive-absorption} of the EduTools Guide.
+
 \subsubsection{The high-flux gas film (\code{gasFilm highFlux;})}\label{sec:packedHighFluxFilm}
 The default gas film of the packed absorber is the linearised stagnant film, $N_i=k_y(y_{I,i}-\bar y_i)/(1-\tilde y_t)$,
 $\tilde y_t$ the mean of the transferring fraction over the film, frozen per outer pass and refused above $\tilde y_t=0.5$.
@@ -56342,6 +56381,12 @@ P.~P.\ and Olujic, \v{Z}., ``Structured packing performance --- experimental
 evaluation of two predictive models'', \emph{Ind.\ Eng.\ Chem.\ Res.}\
 \textbf{39} (2000) 1788--1796.  Tables~2 and~4: the working equations.
 
+\bibitem{vanKrevelenHoftijzer1948} van Krevelen, D.~W.\ and Hoftijzer, P.~J., ``Kinetics of
+gas-liquid reactions part I. General theory,'' \emph{Recl.\ Trav.\ Chim.\ Pays-Bas} \textbf{67} (1948) 563--586.
+\bibitem{Tontiwachwuthikul1992} Tontiwachwuthikul, P., Meisen, A.\ and Lim, C.~J., ``CO$_2$ absorption by NaOH,
+monoethanolamine and 2-amino-2-methyl-1-propanol solutions in a packed column,'' \emph{Chem.\ Eng.\ Sci.} \textbf{47} (1992) 381--390.
+\bibitem{PohoreckiMoniuk1988} Pohorecki, R.\ and Moniuk, W., ``Kinetics of reaction between carbon dioxide and hydroxyl
+ions in aqueous electrolyte solutions,'' \emph{Chem.\ Eng.\ Sci.} \textbf{43} (1988) 1677--1684.
 \bibitem{Onda1968} Onda, K., Takeuchi, H.\ and Okumoto, Y., ``Mass transfer
 coefficients between gas and liquid phases in packed columns'', \emph{J.\ Chem.\ Eng.\ Japan}
 \textbf{1} (1968) 56--62.  Eqs.~(1)--(3), Table~1 and Fig.~3.

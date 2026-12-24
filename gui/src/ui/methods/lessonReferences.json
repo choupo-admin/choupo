@@ -8393,6 +8393,89 @@
         }
       ]
     },
+    "reactive-absorption": {
+      "references": [
+        {
+          "text": "Missen, R. W.; Mims, C. A.; Saville, B. A. (1999). Introduction to Chemical Reaction Engineering and Kinetics. Wiley. ISBN 0-471-16339-2.",
+          "note": "The enhancement factor, the Hatta number and the limit of the supply on the film model (Sect. 9.2).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/missen-introduction-chemical-reaction-engineering-kinetics-1ed.pdf: publisher, copyright 1999 and ISBN 0-471-16339-2 read in the text layer of the front matter; PDF pp. 258-276 read, pp. 269-272 as page images (printed page = PDF page - 18) (one-flux-many-units, C401)",
+            "date": "2026-11-14"
+          }
+        },
+        {
+          "text": "van Krevelen, D. W.; Hoftijzer, P. J. (1948). Kinetics of gas-liquid reactions part I. General theory. Recueil des Travaux Chimiques des Pays-Bas 67(7), 563–586.",
+          "doi": "10.1002/recl.19480670708",
+          "note": "The enhancement factor between the fast reaction and the limit of the supply.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/recl.19480670708: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Pohorecki, R.; Moniuk, W. (1988). Kinetics of reaction between carbon dioxide and hydroxyl ions in aqueous electrolyte solutions. Chemical Engineering Science 43(7), 1677–1684.",
+          "doi": "10.1016/0009-2509(88)85159-5",
+          "note": "The rate constant of section 4 and the scatter of its measurements in section 8, through the shipped record.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(88)85159-5: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Versteeg, G. F.; van Swaaij, W. P. M. (1988). Solubility and diffusivity of acid gases (carbon dioxide, nitrous oxide) in aqueous alkanolamine solutions. Journal of Chemical & Engineering Data 33(1), 29–34.",
+          "doi": "10.1021/je00051a011",
+          "note": "The diffusivity of CO₂ in water, through the shipped cases.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/je00051a011: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
+          "doi": "10.1205/026387699526520",
+          "note": "The law for the metal rings of the tower.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Onda, K.; Takeuchi, H.; Okumoto, Y. (1968). Mass transfer coefficients between gas and liquid phases in packed columns. Journal of Chemical Engineering of Japan 1(1), 56–62.",
+          "doi": "10.1252/jcej.1.56",
+          "note": "The law for the ceramic saddles of the laboratory column.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1252/jcej.1.56: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Tontiwachwuthikul, P.; Meisen, A.; Lim, C. J. (1992). CO2 absorption by NaOH, monoethanolamine and 2-amino-2-methyl-1-propanol solutions in a packed column. Chemical Engineering Science 47(2), 381–390.",
+          "doi": "10.1016/0009-2509(92)80028-b",
+          "note": "The twelve measured runs of section 8, through the shipped cases.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(92)80028-b: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Aboudheir, A.; Tontiwachwuthikul, P.; Chakma, A.; Idem, R. (2003). Kinetics of the reactive absorption of carbon dioxide in high CO2-loaded, concentrated aqueous monoethanolamine solutions. Chemical Engineering Science 58(23–24), 5195–5210.",
+          "doi": "10.1016/j.ces.2003.08.014",
+          "note": "The rate law of the amine row in section 9, through the shipped record.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ces.2003.08.014: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
     "velocity-profile": {
       "references": [
         {
