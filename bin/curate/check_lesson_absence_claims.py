@@ -108,6 +108,11 @@ CLAIMS = [
      [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED")]),
     (M + "PlantTestTool.tsx", "The engine refused both.", "a tuning model from a test that ends too early",
      [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED")]),
+    #  C1062 (2026-12-24): the two questions that the liquid correlation does not answer, in the engine's own words.
+    (M + "diffusionFilmsLesson.ts", "The simulator refuses two questions here",
+     "Wilke-Chang with water as the solute, and with a solute that has no liquid at its boiling point at 1 atm",
+     [("present", "src/thermo/transport/LiquidTransportDeclarations.cpp", r"The method should not be used when water is the solute"),
+      ("present", "src/thermo/LiquidPropertyDoor.cpp", r"has no liquid density at its normal boiling point")]),
     #  C1049 (2026-12-24): two engine lines that the chapter quotes, and the salt whose Pitzer record is absent.
     (M + "twoElectrolyteRulersLesson.ts", "a missing interaction is refused, never",
      "the engine's own line, quoted beside its file and number",

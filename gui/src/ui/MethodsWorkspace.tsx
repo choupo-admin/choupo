@@ -170,6 +170,8 @@ const DryerSelectionTool = lazy(() =>
   import("./methods/DryerSelectionTool.js").then((m) => ({ default: m.DryerSelectionTool })));
 const PlantTestTool = lazy(() =>
   import("./methods/PlantTestTool.js").then((m) => ({ default: m.PlantTestTool })));
+const DiffusionFilmsTool = lazy(() =>
+  import("./methods/DiffusionFilmsTool.js").then((m) => ({ default: m.DiffusionFilmsTool })));
 const QualityControlTool = lazy(() =>
   import("./methods/QualityControlTool.js").then((m) => ({ default: m.QualityControlTool })));
 const LayersOfProtectionTool = lazy(() =>
@@ -835,6 +837,7 @@ export function MethodsWorkspace() {
               : tool === "quality-control" ? <QualityControlTool />
               : tool === "layers-of-protection" ? <LayersOfProtectionTool />
               : tool === "plant-test" ? <PlantTestTool />
+              : tool === "diffusion-and-films" ? <DiffusionFilmsTool />
               : tool === "loop-placement" ? <LoopPlacementTool />
               : tool === "merkel" ? <MerkelTool />
               : tool === "rayleigh" ? <RayleighTool />

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 188,
+      "chapterCount": 190,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -375,6 +375,12 @@
           "label": "Orders of magnitude",
           "why": "The numbers an engineer carries, each with its reason and the case where it fails.",
           "href": "/app/?workspace=methods&tool=orders-of-magnitude"
+        },
+        {
+          "tool": "diffusion-and-films",
+          "label": "Diffusion and films",
+          "why": "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is.",
+          "href": "/app/?workspace=methods&tool=diffusion-and-films"
         },
         {
           "tool": "reactor-balances",
@@ -939,6 +945,12 @@
           "label": "The tank in time",
           "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
           "href": "/app/?workspace=methods&tool=tank-response"
+        },
+        {
+          "tool": "plant-test",
+          "label": "Test and tune",
+          "why": "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each.",
+          "href": "/app/?workspace=methods&tool=plant-test"
         },
         {
           "tool": "loop-placement",
@@ -2308,7 +2320,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "local-balance",
@@ -2339,6 +2351,12 @@
           "label": "Orders of magnitude",
           "why": "The numbers an engineer carries, each with its reason and the case where it fails.",
           "href": "/app/?workspace=methods&tool=orders-of-magnitude"
+        },
+        {
+          "tool": "diffusion-and-films",
+          "label": "Diffusion and films",
+          "why": "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is.",
+          "href": "/app/?workspace=methods&tool=diffusion-and-films"
         }
       ],
       "toWrite": [],
@@ -2460,15 +2478,43 @@
         "mass-transfer"
       ],
       "line": null,
-      "intro": "Diffusion, the film coefficient of each phase and the overall coefficient between two phases.  The coefficients are developed where the packed column uses them, in Absorption and extraction.",
+      "intro": "How far diffusion carries a molecule, and how thin a flow makes the layer that diffusion has to cross.",
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "diffusion-and-films",
+          "label": "Diffusion and films",
+          "why": "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is.",
+          "href": "/app/?workspace=methods&tool=diffusion-and-films"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "one-flux-many-units",
+          "why": "The two films of a gas and a liquid, and the overall coefficient between them."
+        },
+        {
+          "tool": "transfer-unit",
+          "why": "The height of a packed column from its coefficients."
+        },
+        {
+          "tool": "packing-correlations",
+          "why": "The laws for the coefficients of packings, held to measurements."
+        },
+        {
+          "tool": "thiele",
+          "why": "Diffusion with reaction in the pores of a catalyst."
+        },
+        {
+          "tool": "membrane-separation",
+          "why": "The layer in front of a membrane and what it costs."
+        }
+      ]
     },
     {
       "id": "simultaneous-transport",
@@ -4624,13 +4670,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 8,
+      "chapterCount": 9,
       "chapters": [
         {
           "tool": "tank-response",
           "label": "The tank in time",
           "why": "The tank of the balances with its accumulation: a ramp with a pump, a first-order lag for a tracer, the same lag as a Bode point, and the valve that makes a level settle.",
           "href": "/app/?workspace=methods&tool=tank-response"
+        },
+        {
+          "tool": "plant-test",
+          "label": "Test and tune",
+          "why": "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each.",
+          "href": "/app/?workspace=methods&tool=plant-test"
         },
         {
           "tool": "loop-placement",
@@ -4722,9 +4774,16 @@
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "plant-test",
+          "label": "Test and tune",
+          "why": "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each.",
+          "href": "/app/?workspace=methods&tool=plant-test"
+        }
+      ],
       "toWrite": [],
       "seeAlso": []
     },
@@ -5846,6 +5905,7 @@
       "home": "absorption-extraction",
       "family": "absorption-extraction",
       "referencedFrom": [
+        "mass-transfer",
         "distillation"
       ]
     },
@@ -5876,6 +5936,12 @@
     {
       "id": "local-balance",
       "home": "transport",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "diffusion-and-films",
+      "home": "mass-transfer",
       "family": null,
       "referencedFrom": []
     },
@@ -6049,7 +6115,9 @@
       "id": "transfer-unit",
       "home": "absorption-extraction",
       "family": "absorption-extraction",
-      "referencedFrom": []
+      "referencedFrom": [
+        "mass-transfer"
+      ]
     },
     {
       "id": "one-flux-many-units",
@@ -6057,6 +6125,7 @@
       "family": "absorption-extraction",
       "referencedFrom": [
         "modelling",
+        "mass-transfer",
         "membranes"
       ]
     },
@@ -6131,6 +6200,12 @@
       "referencedFrom": [
         "regression-validation"
       ]
+    },
+    {
+      "id": "plant-test",
+      "home": "identification",
+      "family": null,
+      "referencedFrom": []
     },
     {
       "id": "loop-placement",
@@ -6390,7 +6465,9 @@
       "id": "membrane-separation",
       "home": "membranes",
       "family": "membranes",
-      "referencedFrom": []
+      "referencedFrom": [
+        "mass-transfer"
+      ]
     },
     {
       "id": "uf-virtual-lab",
@@ -6417,7 +6494,8 @@
       "home": "catalysis",
       "family": "reactors",
       "referencedFrom": [
-        "modelling"
+        "modelling",
+        "mass-transfer"
       ]
     },
     {

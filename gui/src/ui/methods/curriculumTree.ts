@@ -324,8 +324,16 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "mass-transfer", title: "Mass transfer",
-          intro: "Diffusion, the film coefficient of each phase and the overall coefficient between two phases.  The coefficients are developed where the packed column uses them, in Absorption and extraction.",
+          intro: "How far diffusion carries a molecule, and how thin a flow makes the layer that diffusion has to cross.",
+          seeAlso: [
+            { tool: "one-flux-many-units", why: "The two films of a gas and a liquid, and the overall coefficient between them." },
+            { tool: "transfer-unit", why: "The height of a packed column from its coefficients." },
+            { tool: "packing-correlations", why: "The laws for the coefficients of packings, held to measurements." },
+            { tool: "thiele", why: "Diffusion with reaction in the pores of a catalyst." },
+            { tool: "membrane-separation", why: "The layer in front of a membrane and what it costs." },
+          ],
           children: [
+            { tool: "diffusion-and-films", label: "Diffusion and films", why: "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is." },
           ],
         },
         {

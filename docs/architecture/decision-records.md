@@ -12,8 +12,7 @@
 
 ---
 
-## 1. Why an index, when 321 records already exist
-## 1. Why an index, when 320 records already exist
+## 1. Why an index, when 323 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -28,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 321 design records, **232 state a rejected alternative and 89 do not** —
+- Of 323 design records, **232 state a rejected alternative and 91 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -423,6 +422,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c546-column-convergence.md`](../design/c546-column-convergence.md) | DESIGN | no | **2026-12-24, C546 DESIGNED and BUILT the same day** -- a chapter `column-convergence` on recorded iterates of shipped columns: the rows of a stage and their norm, sweeps against Newton, the temperature front that stalls column22 while its norm falls, the four starts, what a declared start changes, a floor and the specification behind it, a converged column refused for two liquids.  Measured while building: what orders 34 starts is the distance the front has to move, not the initial norm nor the side of D = Fz; the design's side rule is withdrawn in its last section. |
 | [`c1062-identification.md`](../design/c1062-identification.md) | DESIGN | no | **2026-12-24, C1062 DESIGNED** -- a chapter `plant-test` on the reactor of `ctrl17_step_reaction_curve`: a step test read by ruler, two crossings and a fit, three tuning rules and the loop closed with each, a sample line that upsets the old settings, a test of 127 pulses, tests spoiled by a restless feed, and the gain at other states. No engine change; its last section says what the build changed. |
 | [`c416-quality-control.md`](../design/c416-quality-control.md) | DESIGN | no | **2026-12-24, C416 DESIGNED** -- a chapter `quality-control` on 4000 simulated lots of a shift reactor with four scattered inputs (`pfr02_reversible_wgs`): the customer's limit against the control limits, capability and the tail it does not see, scatter through the bottom of a valley, which input makes the bad lots, four remedies on the same random numbers, control charts and their factors, a dying catalyst and tampering. No engine change; its last section says what the build changed. |
+| [`c1062-mass-transfer.md`](../design/c1062-mass-transfer.md) | DESIGN | no | **2026-12-24, C1062 (1 of 2) DESIGNED and BUILT the same day** -- a chapter `diffusion-and-films` for the empty node of mass transfer: the random walk and sqrt(Dt), why D is 1e-5 in a gas and 1e-9 in a liquid, the estimates held to nine gas pairs of Marrero and Mason and three liquid points, the film thickness D/k that differs from solute to solute in one cell, and three pictures told apart by the exponent of D. No engine change; its last section says what the build changed. |
 | [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
 
@@ -477,7 +477,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**89 of 321 records state no rejected alternative.**  For a FORUM or a STUDY
+**91 of 323 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

@@ -81,6 +81,7 @@ import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChiller
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
 import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
+import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
 import { QUALITY_QUIZ, QUALITY_STEPS } from "../src/ui/methods/qualityControlLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
@@ -745,6 +746,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "quality-control": {
     quiz: QUALITY_QUIZ, quizName: "QUALITY_QUIZ", lesson: QUALITY_STEPS, lessonName: "QUALITY_STEPS",
     file: "src/ui/methods/QualityControlTool.tsx",
+  },
+  "diffusion-and-films": {
+    quiz: DIFFUSION_QUIZ, quizName: "DIFFUSION_QUIZ", lesson: DIFFUSION_STEPS, lessonName: "DIFFUSION_STEPS",
+    file: "src/ui/methods/DiffusionFilmsTool.tsx",
   },
   "steam-distillation": {
     quiz: STEAMDIST_QUIZ, quizName: "STEAMDIST_QUIZ", lesson: STEAMDIST_STEPS, lessonName: "STEAMDIST_STEPS",

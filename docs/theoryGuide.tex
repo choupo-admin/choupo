@@ -26388,6 +26388,79 @@ spray dryer, and the electrodialysis stack.  A missing
 \code{diffusionVolume} refuses by name with the remedy.
 \end{tutoriallink}
 
+\subsection{Diffusion distance, the estimates held to measurements, and the film}\label{sec:diffusion-and-films}
+
+This section holds the equations of the EduTool \emph{Diffusion and films}.  The engine supplies diffusivities and mass-transfer
+coefficients; distances, times, film thicknesses and exponents are arithmetic on them.
+
+\paragraph{Distance and time.}  A walker on a line that takes $n$ steps of length $\ell$, each to either side with equal chance, has a
+mean square distance that grows by $\ell^2$ with every step, because $\tfrac12(x+\ell)^2+\tfrac12(x-\ell)^2=x^2+\ell^2$.  With the
+number of steps proportional to time \cite{Einstein1905},
+\begin{equation}\label{eq:diffusion-walk}
+\overline{x^2}=n\,\ell^2=2\,D\,t, \qquad L\equiv\sqrt{D\,t}, \qquad t=\frac{L^2}{D}.
+\end{equation}
+The chapter drops the factor $\sqrt2$.  In a porous solid whose pores hold the fluid the distance follows from $D/\tau$, with $\tau$ the
+tortuosity.  The porosity $\varepsilon$ lowers the flux per area of solid, $D_{\mathrm{eff}}=\varepsilon D/\tau$, and also the amount held per
+volume, so it cancels in the distance of a species that does not adsorb.
+
+\paragraph{The size of $D$.}  Fuller's correlation, equation~\eqref{eq:fuller}, is evaluated with the harmonic mean
+$M_{AB}=2/(1/M_A+1/M_B)$, which turns the constant into $1.43\times10^{-7}$ (\code{Fuller.cpp:46}).  At fixed temperature $D\propto1/P$ and the
+concentration $c=P/RT\propto P$, so $c\,D$ and the dilute flux $N_A=c\,D\,\Delta y_A/\delta$ do not depend on the pressure as long as
+$\delta$ and $\Delta y_A$ do not.  The engine keeps the $1/P$ at any pressure; the correlation was made for low pressure.  In a liquid the relation of a sphere in a viscous
+fluid, $D^{0}=k_BT/(6\pi\mu r)$ \cite{Einstein1905}, gives the group $D^{0}\mu/T$ that Wilke and Chang \cite{WilkeChang1955} keep in
+equation~\eqref{eq:wilke-chang}; it is constant for one solute in one solvent.
+
+\paragraph{Held to measurements.}  Marrero and Mason \cite{MarreroMason1972} recommend for each pair, at 1~atm,
+\begin{equation}\label{eq:marrero-mason}
+D_{AB}=A\,T^{s} \qquad\text{or}\qquad D_{AB}=\frac{A\,T^{s}}{\exp(S/T)}
+\end{equation}
+(their Eq.~4.3-2 and Table~13; the pairs of Table~12 follow Eq.~4.3-1, which has a logarithm of $T$ and one more term in the exponent), with an uncertainty group for each pair.  Table~\ref{tab:fuller-held} compares nine pairs.
+The one exponent $1.75$ is a compromise: water in air follows $T^{2.072}$ between 282 and 450~K, and the estimate that is exact at 298~K is 12\,\% low at
+448~K.  Fuller's constants were fitted to measured gases, so the agreement near room temperature is not a blind test.
+\begin{table}[ht]
+\centering\small
+\caption{Fuller's estimate against the recommended values of Marrero and Mason \cite{MarreroMason1972}, Tables~12 (H$_2$--N$_2$, CO--N$_2$) and 13, at 1~atm.
+Uncertainty near 300~K, their Fig.~4 and Tables~10 and 11.}\label{tab:fuller-held}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+pair & recommended at 298.15~K, $10^{-5}$~m$^2$/s & uncertainty (group) & deviation at 298~K & at 448~K \\
+\midrule
+H$_2$--N$_2$ & 7.759 & 1\,\% (I) & $+0.2$\,\% & $+0.9$\,\% \\
+H$_2$--air & 7.787 & 2\,\% (II) & $-2.7$\,\% & $-2.7$\,\% \\
+H$_2$--CH$_4$ & 7.293 & 3\,\% (III) & $-3.4$\,\% & $-4.0$\,\% \\
+H$_2$O--air & 2.505 & 5 to 10\,\% & $-0.1$\,\% & $-12.4$\,\% \\
+CH$_4$--air & 2.166 & 3\,\% (III) & $-3.2$\,\% & $-3.1$\,\% \\
+O$_2$--N$_2$ & 2.085 & 3\,\% (III) & $-1.3$\,\% & $-0.2$\,\% \\
+CO--N$_2$ & 2.176 & 2\,\% (II) & $-5.5$\,\% & $-3.1$\,\% \\
+CO$_2$--N$_2$ & 1.651 & 2\,\% (II) & $-1.8$\,\% & $-7.0$\,\% \\
+CO$_2$--air & 1.648 & 3\,\% (III) & $-4.5$\,\% & $-9.1$\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+For liquids the tree holds three measured points: methanol in water at 288 and 313~K (the estimate is 5.8 and 20.7\,\% high) and water in methanol
+at 313~K (161\,\% high, the pair that the correlation excludes), all in \code{liquidDiffusivity01\_pelkonen\_ternary}.
+
+\paragraph{The film and its three pictures.}  A coefficient $k=N/\Delta c$ defines the thickness $\delta=D/k$ of a layer at rest that would pass
+the same flux \cite{LewisWhitman1924}.  How $k$ depends on $D$ belongs to the picture behind a correlation:
+\begin{equation}\label{eq:film-pictures}
+k=\frac{D}{\delta}\;\propto D^{1},
+\qquad
+k=\frac1t\int_0^t\!\sqrt{\frac{D}{\pi t'}}\,\mathrm{d}t'=2\sqrt{\frac{D}{\pi t}}\;\propto D^{1/2},
+\qquad
+\mathrm{Sh}\propto\mathrm{Re}^{a}\mathrm{Sc}^{1/3}\;\Rightarrow\;k\propto D^{2/3}:
+\end{equation}
+a film of fixed thickness, a liquid surface that is renewed after the time $t$ (surface renewal, \cite{Danckwerts1951}), and a boundary layer on a wall.  With $D$
+varied alone, the liquid side of the two packing laws (Section~\ref{sec:packing-rbf} and the model \code{BilletSchultes}) returns the exponent $0.500$, their gas side $0.670$ and $0.667$, and the stirred cell of
+Section~\ref{sec:polarisation-multiionic} $0.670$.  These numbers are the form that the authors chose, not a measurement.  Since $k$ grows more slowly than $D$, three solutes in one
+cell have three thicknesses: 24, 37 and 43~\textmu m for a dye, the sodium ion and the chloride ion.  The film is a way of writing $k$.
+
+\paragraph{Validity.}  Binary and dilute; an ideal gas at low pressure; $D$ of a gas pair independent of composition.  A liquid mixture needs
+the rules of Section~\ref{sec:liquid-diffusivity-multicomponent}.  At a wall crossed by a volume flux $J_v$ the film picture gives
+$c_m/c_b=\exp(J_v/k)$ for a solute held back completely, and the engine solves the interface balance of Section~\ref{sec:polarisation-multiionic} in its place.
+Engine: \file{src/thermo/transport/Fuller.cpp}, \file{src/thermo/transport/WilkeChang.cpp}, the property key \code{diffusivity} of \file{src/propertyOps/PropertyEvaluator.cpp} (components 0 and 1 of
+the package) and the operation \code{packingCorrelation}.  Rows: \file{bin/curate/c1062\_diffusion\_rows.py}.
+Chapter: \code{tool=diffusion-and-films} of the EduTools Guide.
+
 % ---------------------------------------------------------------------
 \section{Mixture rules}\label{ch:mixture-rules}
 
@@ -55199,6 +55272,28 @@ anchor --- a THEORY anchor, not an arithmetic one.
 diffusion-volume correlation for binary gas diffusivity,
 eq.~\eqref{eq:fuller}; transcribed via Reid, Prausnitz \& Poling, 4th
 ed.\ (1987), eq.~11-4.4.  Choupo's \code{Fuller} model.
+
+\bibitem{Einstein1905} Einstein, A., ``\"{U}ber die von der molekularkinetischen
+Theorie der W\"{a}rme geforderte Bewegung von in ruhenden Fl\"{u}ssigkeiten
+suspendierten Teilchen,'' \emph{Annalen der Physik} \textbf{322}(8), 549--560
+(1905), doi:10.1002/andp.19053220806.
+
+\bibitem{WilkeChang1955} Wilke, C. R., \& Chang, P., ``Correlation of diffusion
+coefficients in dilute solutions,'' \emph{AIChE J.}\ \textbf{1}(2), 264--270 (1955),
+doi:10.1002/aic.690010222.
+
+\bibitem{MarreroMason1972} Marrero, T. R., \& Mason, E. A., ``Gaseous diffusion
+coefficients,'' \emph{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{1}(1), 3--118 (1972),
+doi:10.1063/1.3253094.  Read in the open reprint of NIST: Eqs.~4.3-1 and 4.3-2, Fig.~4
+and Tables~10 to 13 (pp.~32--35).
+
+\bibitem{LewisWhitman1924} Lewis, W. K., \& Whitman, W. G., ``Principles of gas
+absorption,'' \emph{Ind.\ Eng.\ Chem.}\ \textbf{16}(12), 1215--1220 (1924),
+doi:10.1021/ie50180a002.
+
+\bibitem{Danckwerts1951} Danckwerts, P. V., ``Significance of liquid-film
+coefficients in gas absorption,'' \emph{Ind.\ Eng.\ Chem.}\ \textbf{43}(6),
+1460--1467 (1951), doi:10.1021/ie50498a055.
 
 \bibitem{Wilke1950} Wilke, C. R., \emph{J. Chem. Phys.}\ \textbf{18},
 517--519, 1950.  The interaction factor $\phi_{ij}$ of

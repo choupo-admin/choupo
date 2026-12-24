@@ -661,7 +661,8 @@
         "dimensionless-groups",
         "correlation-simplicity",
         "fast-and-slow",
-        "orders-of-magnitude"
+        "orders-of-magnitude",
+        "diffusion-and-films"
       ],
       "groups": [
         {
@@ -681,6 +682,14 @@
             "correlation-simplicity",
             "fast-and-slow",
             "orders-of-magnitude"
+          ]
+        },
+        {
+          "id": "mass-transfer",
+          "title": "Mass transfer",
+          "entry": "diffusion-and-films",
+          "tools": [
+            "diffusion-and-films"
           ]
         }
       ]
@@ -1087,6 +1096,7 @@
       "dark": "#a4bdd6",
       "tools": [
         "tank-response",
+        "plant-test",
         "loop-placement",
         "column-control",
         "bode",
@@ -1102,6 +1112,14 @@
           "entry": "tank-response",
           "tools": [
             "tank-response"
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "entry": "plant-test",
+          "tools": [
+            "plant-test"
           ]
         },
         {
@@ -2552,8 +2570,8 @@
       ]
     }
   ],
-  "liveTools": 188,
-  "registryTools": 188,
+  "liveTools": 190,
+  "registryTools": 190,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3420,6 +3438,22 @@
       "href": "/app/?workspace=methods&tool=local-balance"
     },
     {
+      "id": "diffusion-and-films",
+      "label": "Diffusion and films",
+      "blurb": "How far molecules diffuse, and how thin a flow makes the way.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Molecular diffusion and the film that a flow leaves at a surface: the random walk and why the distance grows with the square root of time; why the diffusivity is near 1e-5 m2/s in a gas and 1e-9 in a liquid, and how it moves with temperature, pressure, viscosity and the size of the molecule; why pressure changes D and not the flux for the same mole fractions; the correlations of Fuller and of Wilke and Chang held to measured gas and liquid pairs, with the cases where they fail; a mixture with more than one D; the film thickness D/k on two packings and in a stirred cell, different for each solute in one flow; the film, penetration and boundary-layer pictures told apart by the exponent of D; and the wall of a membrane.  Ten worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=diffusion-and-films"
+    },
+    {
       "id": "product-to-investment",
       "label": "From product to investment",
       "blurb": "Capacity, economic potential and the order of design decisions.",
@@ -4012,6 +4046,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=quality-control"
+    },
+    {
+      "id": "plant-test",
+      "label": "Test and tune",
+      "blurb": "One step on a plant, three numbers, and controller settings to judge.",
+      "level": "core",
+      "discipline": "Hydraulics & control",
+      "teaches": "Identification of a process for control on a jacketed stirred reactor: a step test with the loop open read with a ruler, by two crossings and by a fit; gain, time constant and apparent dead time, and the second lag that the dead time hides; the settings of Ziegler and Nichols, Cohen and Coon and internal model control, what each rule was made for, and the loop closed with each through a setpoint change and a colder feed; the same test and loops through a sample line of 60 s, where the old settings make a swing that grows; a test with 127 small pulses and the average that recovers the step response; 31 tests spoiled by a restless feed and the check for rest that stops them; and the gain at other steps and states.  Nine worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=plant-test"
     },
     {
       "id": "loop-placement",

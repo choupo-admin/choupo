@@ -449,6 +449,12 @@ ENTRIES = [
        [PY, "bin/curate/c1062_identification_rows.py", "--check"], "build",
        note="C1062: step tests, tuning rules, closed loops, a pulse test and spoiled tests on copies of ctrl17_step_reaction_curve, "
             "read by the chapter plant-test; needs the built engine"),
+    _e("diffusionFilmsTable", ["gui/src/ui/methods/diffusionFilmsTable.json"],
+       [PY, "bin/curate/c1062_diffusion_rows.py"],
+       [PY, "bin/curate/c1062_diffusion_rows.py", "--check"], "build",
+       note="C1062: gas and liquid diffusivities, mixing rules and film coefficients of two packings and a stirred cell, on copies of "
+            "shipped cases, with the recommended gas values of Marrero and Mason (1972), read by the chapter diffusion-and-films; "
+            "needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",
