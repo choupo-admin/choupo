@@ -661,7 +661,8 @@
         "dimensionless-groups",
         "correlation-simplicity",
         "fast-and-slow",
-        "orders-of-magnitude"
+        "orders-of-magnitude",
+        "velocity-profile"
       ],
       "groups": [
         {
@@ -681,6 +682,14 @@
             "correlation-simplicity",
             "fast-and-slow",
             "orders-of-magnitude"
+          ]
+        },
+        {
+          "id": "momentum-transport",
+          "title": "Momentum",
+          "entry": "velocity-profile",
+          "tools": [
+            "velocity-profile"
           ]
         }
       ]
@@ -2535,8 +2544,8 @@
       ]
     }
   ],
-  "liveTools": 186,
-  "registryTools": 186,
+  "liveTools": 187,
+  "registryTools": 187,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3401,6 +3410,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=local-balance"
+    },
+    {
+      "id": "velocity-profile",
+      "label": "Velocity profiles",
+      "blurb": "Shear stress and velocity across a tube, for three kinds of liquid.",
+      "level": "core",
+      "discipline": "Hydraulics & control",
+      "teaches": "How fast a liquid moves between the wall and the middle of a tube, and what that costs in pressure: the shear stress as a straight line across the tube for any fluid, the flow curve of a Newtonian, a shear-thinning and a yield-stress liquid, the velocity profile as the sum of the shear rates from the wall inward, first by three rings by hand and then as an integral; the parabola, the flattened profile and the plug; the pressure below which a clay slurry stands still; the effective viscosity of Metzner and Reed against the apparent one; and the thin viscous sublayer of a turbulent flow estimated from the wall stress.  Ten worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=velocity-profile"
     },
     {
       "id": "product-to-investment",

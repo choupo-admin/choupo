@@ -43145,6 +43145,66 @@ power-law fit of the rows) and \file{pipe05\_herschelbulkley\_clay\_slurry} (Exa
 as a table with the yield stress as a datum).
 \end{tutoriallink}
 
+\subsection{From the wall stress to the velocity profile}\label{sec:velocity-profile-from-stress}
+
+The EduTool \emph{Velocity profiles} (C1062) looks inside the tube of the two sections before this one.  Symbols: $r$ distance from the
+axis (m), $R=D/2$ radius and $D$ diameter of the tube (m), $L$ its length (m), $\tau$ shear stress (Pa) and $\tau_w$ its value at the wall,
+$\tau_y$ yield stress (Pa), $\dot\gamma$ shear rate (s$^{-1}$), $u(r)$ local and $v$ mean velocity (m\,s$^{-1}$), $\mu$ viscosity (Pa\,s),
+$\rho$ density (kg\,m$^{-3}$), $\nu=\mu/\rho$ (m$^2$\,s$^{-1}$), $m$ (Pa\,s$^n$) and $n$ consistency and flow index.
+
+\paragraph{The stress, for any fluid.}  In steady, developed flow the push on the ends of a rod of liquid of radius $r$ balances the drag on
+its side, $\pi r^2\,\Delta P = 2\pi r L\,\tau$.  No property of the fluid enters, so
+\begin{equation}
+  \tau = \tau_w\,\frac{r}{R},\qquad \tau_w = \frac{\Delta P\,D}{4L},\qquad R_p = R\,\frac{\tau_y}{\tau_w},\qquad
+  \Delta P_{\mathrm{start}} = \frac{4\,\tau_y L}{D}.
+\end{equation}
+$R_p$ is the radius of the core that does not yield, and $\Delta P_{\mathrm{start}}$ the pressure drop below which nothing moves.
+
+\paragraph{As implemented.}  For a liquid with a flow curve the pipe unit finds $\tau_w$ by bisection on $\ln(\tau_w-\tau_y)$ until the mean
+velocity of \S\ref{sec:pipe-nonnewtonian} is the required one, and forms $\Delta P = 4\tau_wL/D$ from it.  It publishes $\tau_w$, the shear rate
+at the wall and, with a yield stress, $\tau_y/\tau_w$, $R_p$ and the velocity of the plug,
+\begin{equation}
+  u_p = \frac{R}{\tau_w}\int_{\tau_y}^{\tau_w}\dot\gamma(\tau)\,\mathrm d\tau .
+\end{equation}
+The Reynolds number is that of Metzner and Reed~\cite{MetznerReed1955}, $\mathrm{Re}=8\rho v^2/\tau_w=\rho vD/\mu_{\mathrm{eff}}$ with
+$\mu_{\mathrm{eff}}=\tau_wD/(8v)$, and $f=8\tau_w/(\rho v^2)=64/\mathrm{Re}$ (Darcy) in laminar flow.  This last equality is a definition of
+$\mu_{\mathrm{eff}}$ and not a result about liquids.  The laminar limit is 2100 for a liquid with a flow curve and 2300 for a Newtonian one.
+For a Newtonian liquid the unit publishes no wall stress; the page forms it as $\Delta P\,D/(4L)$.
+
+\paragraph{The profile, not in the engine.}  The recorder \file{bin/curate/c1062\_profile\_rows.py} integrates the shear rate from the wall,
+where the liquid is at rest, with the engine's $\tau_w$ and the flow curve of the record:
+\begin{equation}
+  u(r) = \int_r^R \dot\gamma\!\left(\tau_w\frac{r'}{R}\right)\mathrm dr',\qquad v = \frac{2}{R^2}\int_0^R u\,r\,\mathrm dr .
+\end{equation}
+Two published numbers that do not enter the integral test it: its mean must be $v$ and its value on the axis must be $u_p$.  Both hold within
+$10^{-6}$ relative for every laminar run of the three liquids; the recorder stops otherwise.  For $\tau=m\dot\gamma^{\,n}$ the integral is
+\begin{equation}
+  \frac{u}{v} = \frac{3n+1}{n+1}\left[1-\left(\frac{r}{R}\right)^{1+1/n}\right],\qquad
+  \Delta P = \frac{4L}{D}\,m\left(\frac{3n+1}{4n}\,\frac{8v}{D}\right)^{n},
+\end{equation}
+which for $n=1$ is the parabola, with twice the mean velocity on the axis, and $\Delta P=32\mu Lv/D^2$.  At a fixed volume flow the pressure drop
+varies with $D^{-(3n+1)}$.
+
+\paragraph{The layer at the wall in turbulent flow, not in the engine.}  From the pressure drop of a turbulent run the page forms the friction
+velocity $u_*=\sqrt{\tau_w/\rho}$ and estimates the thickness of the viscous sublayer as $\delta\approx5\nu/u_*$, inside which
+$u\approx u_*^2y/\nu$ at the distance $y$ from the wall~\cite{Absi2009}.  The constant is found on smooth walls and the estimate is good to an order of
+magnitude.  No turbulent profile is drawn.
+
+\begin{example}[Three liquids in one tube.\ ]
+$D=40$\,mm, $L=500$\,m, $v=0.5$\,m/s.  Ethylene glycol: 0.850\,bar, $\tau_w=1.70$\,Pa, 1.000\,m/s on the axis.  The polymer of Example~3.1 of
+Chhabra and Richardson: 16.77\,bar, 33.5\,Pa, 0.833\,m/s.  The clay of Example~3.3: 14.67\,bar, 29.3\,Pa, a plug of 11.6\,mm radius at 0.619\,m/s,
+and no flow below 8.5\,bar.  One fifth of the radius from the wall these velocities have reached 36, 49 and 86\,\% of their value on the axis.
+Water at 1\,m/s needs 1.549\,bar, 18 times the laminar law, and its viscous sublayer is about 77\,\textmu m thick.
+\end{example}
+
+\paragraph{Validity.}  Steady, isothermal, developed laminar flow in a round tube without slip at the wall, of a liquid whose shear rate depends on
+the present stress alone.  The polymer and the clay are a textbook's model liquids: their rows are formulas evaluated, and nothing here is held to a
+measurement.
+
+\begin{tutoriallink}
+\file{tutorials/steady/hydraulics/pipe05\_herschelbulkley\_clay\_slurry}, whose tube the chapter uses for all four liquids.
+\end{tutoriallink}
+
 \subsection{Gas-liquid two-phase flow: Lockhart--Martinelli}\label{sec:pipe-twophase}
 
 When the feed flashes two-phase at $(T,P)$ --- the vapour fraction
@@ -55227,6 +55287,12 @@ model.
 the Friction Factor in Turbulent Pipe Flow,'' \emph{J. Fluids Eng.}\
 \textbf{105}(1), 89--90, 1983.  The explicit approximation to
 Colebrook used by Choupo's \code{Haaland} model.
+
+\bibitem{MetznerReed1955} Metzner, A. B., \& Reed, J. C., ``Flow of non-Newtonian fluids---correlation of the laminar, transition, and
+turbulent-flow regions,'' \emph{AIChE J.}\ \textbf{1}(4), 434--440, 1955.  doi:10.1002/aic.690010409.
+
+\bibitem{Absi2009} Absi, R., ``A simple eddy viscosity formulation for turbulent boundary layers near smooth walls,''
+\emph{Comptes Rendus M\'ecanique} \textbf{337}(3), 158--165, 2009.  doi:10.1016/j.crme.2009.03.010.  The viscous sublayer ($y^+<5$, $U^+=y^+$).
 
 \bibitem{Churchill1977} Churchill, S. W., ``Friction-Factor Equation
 Spans All Fluid-Flow Regimes,'' \emph{Chem. Eng.}\ \textbf{84}(24),

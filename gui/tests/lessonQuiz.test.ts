@@ -79,6 +79,7 @@ import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnConvergenceLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
+import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
 import { QUALITY_QUIZ, QUALITY_STEPS } from "../src/ui/methods/qualityControlLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
@@ -726,6 +727,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "absorption-chiller": {
     quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",
     file: "src/ui/methods/AbsorptionChillerTool.tsx",
+  },
+  "velocity-profile": {
+    quiz: PROFILE_QUIZ, quizName: "PROFILE_QUIZ", lesson: PROFILE_STEPS, lessonName: "PROFILE_STEPS",
+    file: "src/ui/methods/VelocityProfileTool.tsx",
   },
   "quality-control": {
     quiz: QUALITY_QUIZ, quizName: "QUALITY_QUIZ", lesson: QUALITY_STEPS, lessonName: "QUALITY_STEPS",

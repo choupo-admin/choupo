@@ -58,7 +58,7 @@ export const LINES: Record<LiquidId, Record<string, Row>> = table.lines;
 export const FLUIDS: Record<LiquidId, { rho: number; mu?: number }> = table.fluids;
 export const CURVES: Record<LaminarId, { rows: readonly (readonly number[])[]; yield: number }> = table.curves;
 export const PROFILES: Record<LaminarId, Record<string, Profile>> = table.profiles;
-export const BOOK = table.book, SMALL = table.small, DODGE = table.dodgeMetzner, REFUSED = table.refused;
+export const BOOK = table.book, SMALL = table.small, DODGE = table.dodgeMetzner, STOPPED = table.stopped;
 export const SPEEDS: readonly string[] = table.speeds.map(String);
 /** The velocity of the opening question, m/s. */
 export const ASKED = "0.5";

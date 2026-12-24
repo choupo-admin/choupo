@@ -67,7 +67,7 @@ export type MethodToolId =
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
-  | "quality-control"
+  | "quality-control" | "velocity-profile"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1252,6 +1252,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The balance on a differential volume, the three molecular flux laws of momentum, heat and a species with their coefficients at one state, the species and heat balances of a catalyst sphere as the engine solves them, the boundary conditions, and the flux at a surface read as a transfer coefficient and a layer thickness; three open problems with worked solutions.",
     theory: "sec:local-balance",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Momentum".  One tube, four liquids, native runs of the pipe unit; the profile
+  //  between wall and axis is the recorder's integral, closed on the engine's mean and plug velocities.
+  {
+    id: "velocity-profile", level: "core",
+    blurb: "Shear stress and velocity across a tube, for three kinds of liquid.",
+    label: "Velocity profiles",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How fast a liquid moves between the wall and the middle of a tube, and what that costs in pressure: the shear stress as a straight line across the tube for any fluid, the flow curve of a Newtonian, a shear-thinning and a yield-stress liquid, the velocity profile as the sum of the shear rates from the wall inward, first by three rings by hand and then as an integral; the parabola, the flattened profile and the plug; the pressure below which a clay slurry stands still; the effective viscosity of Metzner and Reed against the apparent one; and the thin viscous sublayer of a turbulent flow estimated from the wall stress.  Ten worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:velocity-profile-from-stress",
+    fedBy: "gui/src/ui/methods/velocityProfileTable.json (bin/curate/c1062_profile_rows.py: runs of steady/hydraulics/pipe01, pipe04 to pipe08 and copies)",
   },
   //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
   //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and

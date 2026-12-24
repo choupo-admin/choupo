@@ -50,7 +50,7 @@ const keyOf = (ids: readonly LiquidId[]): { color: string; name: string }[] => i
 // ---- 1. pressure drop against velocity ---------------------------------------------------------------------
 
 export function PressureFigure(): JSX.Element {
-  const X = logScale(0.008, 2.4, 50, 342), Y = logScale(0.0005, 60, 262, 28), end: Record<LiquidId, number> = { glycol: 5, polymer: -4, clay: 13, water: 14 };
+  const X = logScale(0.008, 2.4, 50, 342), Y = logScale(0.0005, 60, 262, 28), end: Record<LiquidId, number> = { glycol: 5, polymer: 1, clay: 3, water: 8 };
   return (
     <Frame id="pressure" caption={`Pressure drop of four liquids in the tube of ${1000 * TUBE.D} mm and ${TUBE.L} m.  Each point is one run.  Open points: flow that is no longer laminar.  Dashed: the velocity of the question.`}>
       <svg viewBox="0 0 430 302" style={wide(640)} role="img" aria-label="Pressure drop against mean velocity on logarithmic scales for glycol, polymer solution, clay slurry and water">
@@ -62,7 +62,7 @@ export function PressureFigure(): JSX.Element {
             <g key={l} data-line={l} data-count={r.length}>
               <path d={line(p)} fill="none" stroke={COLOR[l]} strokeWidth={2} />
               {p.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.4} fill={r[i]!.regime === 0 ? COLOR[l] : PAPER} stroke={COLOR[l]} strokeWidth={1.6} />)}
-              <S x={last[0] + 9} y={last[1] + (end[l] === 5 ? 6 : end[l])} fill={COLOR[l]}>{l === "polymer" ? "polymer" : l === "clay" ? "clay" : l}</S>
+              <S x={last[0] + 9} y={last[1] + end[l]} fill={COLOR[l]}>{l}</S>
             </g>
           );
         })}
@@ -95,7 +95,7 @@ export function StressFigure(): JSX.Element {
           <path d={`M${X(0)},${Y(phi)}H${X(phi)}V${Y(0)}`} fill="none" stroke={HEAT} strokeWidth={1.6} strokeDasharray="5 4" />
           <circle cx={X(phi)} cy={Y(phi)} r={5} fill={HEAT} stroke={PAPER} data-yield={phi} />
           <S x={X(phi) - 10} y={Y(phi) - 10} anchor="end" fill={HEAT}>clay yields here</S>
-          <S x={X(0.03)} y={Y(0.09) - 4} fill={HEAT}>solid core</S><S x={X(0.66)} y={Y(0.09) - 4} fill={HEAT}>sheared</S><S x={X(0.82)} y={Y(0.72)}>any liquid</S>
+          <S x={X(0.29)} y={Y(0.07)} fill={HEAT}>solid core</S><S x={X(0.66)} y={Y(0.07)} fill={HEAT}>sheared</S><S x={X(0.82)} y={Y(0.72)}>any liquid</S>
         </svg>
       </Panels>
     </Frame>
@@ -111,8 +111,8 @@ export function CurvesFigure({ v }: { v: string }): JSX.Element {
   const X = logScale(0.1, 2000, 50, 342), Y = logScale(0.01, 200, 262, 28), from = 0.1, to = 2000;
   const run = (a: number, b: number, l: LaminarId): string => line(span(60).map((q): Pt => { const g = a * (b / a) ** q; return [X(g), Y(stressOf(l, g))]; }));
   return (
-    <Frame id="curves" caption={`Flow curves of the three liquids.  Small dots: the rows of the two records.  The thick part runs from the axis of the tube to the wall at ${v} m/s, and the circle is the wall.${PROFILES.glycol[v] ? "" : "  The glycol is no longer laminar at this velocity and has no mark."}`}>
-      <svg viewBox="0 0 430 302" style={wide(640)} role="img" aria-label={`Shear stress against shear rate for three liquids with their state at the wall at ${v} metres per second`}>
+    <Frame id="curves" caption={`Flow curves of the three liquids.  Small dots: the rows of the two records.  The thick part runs from the axis of the tube to the wall at ${v} m/s, and the circle is the wall.${PROFILES.glycol[v] ? "" : "  The glycol is no longer laminar at this velocity and is drawn without a mark."}`}>
+      <svg viewBox="0 0 430 302" style={wide(640)} role="img" aria-label={`Shear stress against shear rate for three liquids with their state at the wall at ${v} meters per second`}>
         <Axes x0={50} x1={342} y0={262} y1={28} X={X} Y={Y} xt={[0.1, 1, 10, 100, 1000]} yt={[0.01, 0.1, 1, 10, 100]} xname="shear rate, 1/s" yname="shear stress, Pa" />
         {THREE.map((l) => {
           const p = profileOf(l, v), lo = l === "glycol" ? 0.01 / FLUIDS.glycol.mu! : from;
@@ -122,7 +122,7 @@ export function CurvesFigure({ v }: { v: string }): JSX.Element {
               {p && <path d={run(lo, Math.max(lo * 1.01, p.rateW), l)} fill="none" stroke={COLOR[l]} strokeWidth={5} strokeOpacity={0.45} />}
               {l !== "glycol" && CURVES[l].rows.filter(([g]) => g! >= from && g! <= to).map(([g, t]) => <circle key={g} cx={X(g!)} cy={Y(t!)} r={2.4} fill={COLOR[l]} />)}
               {p && <circle cx={X(p.rateW)} cy={Y(p.tauW)} r={5.4} fill={COLOR[l]} stroke={PAPER} strokeWidth={1.6} data-wall={l} data-rate={p.rateW} />}
-              <S x={348} y={Y(stressOf(l, to)) + (l === "clay" ? 9 : l === "polymer" ? -1 : 4)} fill={COLOR[l]}>{l}</S>
+              <S x={348} y={Y(stressOf(l, to)) + (l === "clay" ? 1 : l === "polymer" ? -1 : 9)} fill={COLOR[l]}>{l}</S>
             </g>
           );
         })}
@@ -161,7 +161,7 @@ export function ProfilesFigure({ v }: { v: string }): JSX.Element {
       <svg viewBox="0 0 430 300" style={wide(640)} role="img" aria-label={`Velocity profiles of ${shown.map((l) => NAME[l]).join(", ")} across the tube`}>
         <rect x={46} y={32} width={364} height={8} fill={REJECT} /><rect x={46} y={250} width={364} height={8} fill={REJECT} />
         {[0, 0.5, 1, 1.5, 2].map((t) => <g key={t}><line x1={X(t)} x2={X(t)} y1={40} y2={250} stroke={DIM} strokeOpacity={0.22} /><S x={X(t)} y={274} anchor="middle">{t}</S></g>)}
-        <line x1={30} x2={410} y1={145} y2={145} stroke={DIM} strokeDasharray="10 4 2 4" /><line x1={X(1)} x2={X(1)} y1={40} y2={250} stroke={INK} strokeOpacity={0.5} /><S x={X(1) - 5} y={242} anchor="end" fill={DIM}>mean</S>
+        <line x1={30} x2={410} y1={145} y2={145} stroke={DIM} strokeDasharray="10 4 2 4" /><line x1={X(1)} x2={X(1)} y1={40} y2={250} stroke={INK} strokeOpacity={0.5} /><S x={X(1) - 5} y={139} anchor="end" fill={DIM}>mean</S>
         {shown.map((l) => { const p = PROFILES[l][v]!, half = span(100).map((x): [number, number] => [uAt(p, x) / p.mean, x]); return <path key={l} d={line([...[...half].reverse().map(([u, x]): Pt => [X(u), Y(x)]), ...half.map(([u, x]): Pt => [X(u), Y(-x)])])} fill="none" stroke={COLOR[l]} strokeWidth={2.6} data-profile={l} data-top={half[0]![0]} />; })}
         <S x={410} y={292} anchor="end" fill={DIM}>velocity over mean velocity</S><S x={46} y={24} fill={DIM}>wall</S>
       </svg>
@@ -201,7 +201,7 @@ export function PlugFigure({ v }: { v: string }): JSX.Element {
   return (
     <Frame id="plug" caption={`The drawing: the clay in the tube at ${v} m/s, velocity over the mean velocity; the shaded core moves as a solid.  The plot: the radius of the plug over that of the tube, one point per run, and the large point is the velocity shown.`}>
       <Panels>
-        <svg viewBox="0 0 430 272" style={wide(480)} role="img" aria-label={`Velocity profile of the clay with its plug at ${v} metres per second`}>
+        <svg viewBox="0 0 430 272" style={wide(480)} role="img" aria-label={`Velocity profile of the clay with its plug at ${v} meters per second`}>
           <rect x={60} y={top - 8} width={340} height={8} fill={REJECT} /><rect x={60} y={220} width={340} height={8} fill={REJECT} />
           <rect x={60} width={U(half[0]![0]) - 60} y={Y0(phi)} height={Y0(-phi) - Y0(phi)} fill={REJECT} fillOpacity={0.35} data-plug={phi} />
           <path d={line([...[...half].reverse().map(([u, x]): Pt => [U(u), Y0(x)]), ...half.map(([u, x]): Pt => [U(u), Y0(-x)])])} fill="none" stroke={HEAT} strokeWidth={2.8} />

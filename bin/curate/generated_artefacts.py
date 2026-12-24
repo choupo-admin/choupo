@@ -433,6 +433,11 @@ ENTRIES = [
        [PY, "bin/curate/c416_quality_rows.py", "--check"], "build",
        note="C416: some 22 000 lots of the shift reactor pfr02_reversible_wgs with four declared random inputs, one run each, read by the "
             "chapter quality-control; --check runs a sample of the lots and every curve again and says how many; needs the built engine"),
+    _e("velocityProfileTable", ["gui/src/ui/methods/velocityProfileTable.json"],
+       [PY, "bin/curate/c1062_profile_rows.py"],
+       [PY, "bin/curate/c1062_profile_rows.py", "--check"], "build",
+       note="C1062: four liquids in one tube (copies of pipe01, pipe04 and pipe05), the wall quantities of each run and the velocity profiles "
+            "integrated from them and closed on the engine's mean and plug velocities, read by the chapter velocity-profile; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

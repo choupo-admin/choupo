@@ -313,7 +313,15 @@ export const CURRICULUM_TREE: TreeNode =
         {
           id: "momentum-transport", title: "Momentum",
           intro: "Shear stress and the velocity profile of a fluid in a tube, and the friction factor that follows from them.  The balance of a whole line is in Fluid movement.",
+          entry: "velocity-profile",
           children: [
+            { tool: "velocity-profile", label: "Velocity profiles", why: "The linear shear stress of any fluid in a tube and the profile each fluid's flow curve makes of it: parabola, flattened profile, plug." },
+          ],
+          seeAlso: [
+            { tool: "flow-in-a-line", why: "Mechanical-energy balance of a line, friction factor, fittings, gravity flow." },
+            { tool: "correlation-simplicity", why: "The laminar law, the smooth and the rough wall, and the transition band of the friction factor." },
+            { tool: "pump-system", why: "The pump that has to give the pressure drop, on the curve of its line." },
+            { tool: "gas-line", why: "A gas whose density changes along the pipe." },
           ],
         },
         {

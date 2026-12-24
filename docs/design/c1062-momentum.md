@@ -223,3 +223,17 @@ Rabinowitsch 1929, Churchill 1977.
 3. Laminar limit 2100 for a flow-curve liquid (Pipe.cpp:682) and 2300 for a Newtonian one (Pipe.cpp:59): a Newtonian liquid entered as a flow curve
    would change regime at another Reynolds number.
 4. Glycol at 1.0 m/s (Re 2613) returns 2.634 bar from Churchill's blend inside the band; announced, as `flow-in-a-line` says.  No defect.
+
+## What the build changed (2026-12-24)
+
+* Ten sections, not nine: the hand sum over three rings has its own section before the integral.  It is exact for the glycol (a straight line, midpoints)
+  and 4 % short on the axis for the polymer.
+* All copies start at 40 bar, not 25: the polymer and the glycol run to 2 m/s and no run stops for a negative outlet pressure.  Water is 998.30 kg/m3 there.
+* The sentence "most of the shearing is in the outer fifth" was computed and is true for the clay only.  One fifth of the radius from the wall the velocity has
+  reached 36 % (glycol), 49 % (polymer) and 86 % (clay) of that on the axis.  Section 6 has a figure of it.
+* A table on the page holds the mean and the axis of each drawn profile against the engine's mean and plug velocities (within 1e-6 in the recorder).
+* The constant 5 of the viscous sublayer has a source that was read (Absi 2009, introduction); the sublayer panel stays.  Its edge moves at 5 u*, 28 % of the mean
+  velocity for water at 1 m/s, where a parabola would have 1.5 %.  No turbulent profile is drawn.
+* f Re = 64 holds within 1e-3 for the Newtonian runs, not exactly: the pipe's default friction factor is a blend of the laminar and the turbulent laws.
+* The gap between the book's 29.31 Pa and the engine's 29.34 Pa is the book's rounding of the ratio to 0.58.
+* Section 10 has a table and no figure.

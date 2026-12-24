@@ -24,7 +24,7 @@ sum of the shear rates from the wall inward, integrated in closed form on each s
 the curve.  The recorder stops unless the area mean of every profile returns the engine's
 mean velocity and the velocity of the core its plug velocity.
 
-  python3 bin/curate/c1062_profile_rows.py            write the table (about 45 runs, 1 minute)
+  python3 bin/curate/c1062_profile_rows.py            write the table (51 runs, some seconds)
   python3 bin/curate/c1062_profile_rows.py --check    run everything again and compare
 
 Binaries: this tree's if built, else those of CHOUPO_BIN (default: the primary checkout).
@@ -255,7 +255,7 @@ def build(b):
         "book": {"narrow": {**row(p4), "D": 0.025, "L": 10.0, "centre": r7(centre)}, "wide": {**row(wide), "D": 0.037, "L": 10.0}},
         "small": {**row(small), "D": 0.025, "L": 10.0, "flow": 0.548e-3},
         "dodgeMetzner": {**row(p6), "nPrime": r7(p6["nPrime"])},
-        "refused": {"pipe07": {"Re": r7(float(re7[1]))}, "clay4": {"v": 4.0, "Re": r7(float(re_fast[1]))}},
+        "stopped": {"pipe07": {"Re": r7(float(re7[1]))}, "clay4": {"v": 4.0, "Re": r7(float(re_fast[1]))}},
     }
 
 

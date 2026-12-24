@@ -42,7 +42,7 @@ import { useState } from "react";
 import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
 import {
-  ASKED, BOOK, DODGE, FLUIDS, LINES, MU_WATER, NAME, NU_WATER, PROFILES, R, REFUSED, SMALL, SPEEDS, START, THREE, TUBE, YIELD,
+  ASKED, BOOK, DODGE, FLUIDS, LINES, MU_WATER, NAME, NU_WATER, PROFILES, R, STOPPED, SMALL, SPEEDS, START, THREE, TUBE, YIELD,
   apparent, at, bar, climb, effective, f, flowOf, g, laminarDrop, meanOf, profileOf, rings, row, sig, wallLayer, wallStress, type LiquidId,
 } from "./velocityProfileFacts.js";
 import { ClimbFigure, CurvesFigure, FrictionFigure, PlugFigure, PressureFigure, ProfilesFigure, RingsFigure, StressFigure, WallFigure } from "./VelocityProfileFigures.js";
@@ -55,7 +55,7 @@ const CASE = "steady/hydraulics/pipe05_herschelbulkley_clay_slurry";
 const runMark = (note: string, c = CASE): JSX.Element => <OriginMark of="engine" run={{ mode: "recorded", case: c, commit: "stored results" }} note={note} />;
 const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} />;
 const refMark = (note: string): JSX.Element => <OriginMark of="reference" note={note} />;
-const TUBE_NOTE = "the tube of this case; the polymer is the liquid of pipe04, glycol and water run in copies of pipe01";
+const TUBE_NOTE = "the tube and the clay of pipe05, the polymer of pipe04; glycol and water run in copies of pipe01";
 
 const MM = 1000 * TUBE.D, mpas = (v: number): string => sig(1000 * v, 3), ALL: readonly LiquidId[] = ["glycol", "polymer", "clay", "water"];
 /** Wall stress of a run: the engine's where it is published, else from the pressure drop. */
@@ -111,7 +111,7 @@ function StressCard(): JSX.Element {
       <StressFigure />
       <Text size="sm">The clay at 0.5 m/s loses {f(bar(c.dP), 2)} bar, or {g(dP, 4)} Pa, over {TUBE.L} m.  The stress at the wall is {g(dP, 4)} × {TUBE.D}/(4 × {TUBE.L}) = {sig(wallStress(dP), 4)} Pa.  The simulator gives {sig(c.tauW!, 4)} Pa.  Halfway to the axis it is half of that, {sig(c.tauW! / 2, 3)} Pa.</Text>
       <Grid id="stress" head={["liquid at 0.5 m/s", "pressure drop, bar", "stress at the wall, Pa", "stress at half the radius, Pa"]} rows={THREE.map((l) => [NAME[l], sig(bar(row(l).dP), 3), sig(tauOf(l), 3), sig(tauOf(l) / 2, 3)])} />
-      <Text size="sm">For a sense of size: one pascal is the weight of a sheet of paper lying on a table, spread over its area.  The clay and the polymer pull on each square meter of the wall with the weight of about three kilograms.</Text>
+      <Text size="sm">For a sense of size: one pascal is roughly the weight of a sheet of paper lying on a table, spread over its area.  The clay and the polymer pull on each square meter of the wall with the weight of about three kilograms.</Text>
     </Card>
   );
 }
@@ -139,7 +139,7 @@ function RingsCard(): JSX.Element {
       <RingsFigure />
       <Text size="sm">The radius is {f(1000 * R, 0)} mm.  Cut it into three rings with edges at 15 and 10 mm; the last one is the full core.  Take the glycol first.  Its shear rate at the wall is {f(at("glycol").rateW, 0)} 1/s and falls in a straight line to zero on the axis.  In the middle of the outer ring, at {mm(G[0]!.middle)} mm, it is {f(G[0]!.rate, 1)} 1/s.  Over a width of 0.005 m the liquid gains {text(G[0]!)} m/s.</Text>
       <Grid id="rings" head={["liquid", "ring, mm", "shear rate in the middle, 1/s", "velocity gained, m/s", "velocity at the inner edge, m/s", "exact, m/s"]}
-        rows={[...G.map((q) => ["glycol", `${mm(q.from)} to ${mm(q.to)}`, f(q.rate, 1), f(q.gain, 3), f(q.sum, 3), f(q.exact, 3)]), ...P.map((q) => ["polymer", `${mm(q.from)} to ${mm(q.to)}`, f(q.rate, 1), f(q.gain, 3), f(q.sum, 3), f(q.exact, 3)])]} />
+        rows={[...G.map((q) => ["glycol", `${mm(q.from)} to ${mm(q.to)}`, sig(q.rate, 3), sig(q.gain, 4), sig(q.sum, 4), sig(q.exact, 4)]), ...P.map((q) => ["polymer", `${mm(q.from)} to ${mm(q.to)}`, sig(q.rate, 3), sig(q.gain, 4), sig(q.sum, 4), sig(q.exact, 4)])]} />
       <Text size="sm">The three sums of the glycol are the exact velocities.  That is no luck.  On a straight line the value in the middle is the average, so each block has the area under the line.</Text>
       <Text size="sm">The polymer has {f(at("polymer").rateW, 0)} 1/s at the wall.  With the flow index 0.5 the shear rate goes with the square of the stress, so in the middle of the outer ring it is {f(at("polymer").rateW, 0)} × 0.875² = {f(P[0]!.rate, 1)} 1/s.  Now the line is curved, and the blocks miss a little.  On the axis three rings give {f(last.sum, 3)} m/s and the exact value is {f(last.exact, 3)}, a gap of {f(100 * (1 - last.sum / last.exact), 0)} %.  Most of it comes from the wide core.</Text>
     </Card>
@@ -182,8 +182,8 @@ function PlugCard({ v, setV }: Speed): JSX.Element {
       marks={<>{runMark("wall stress, radius and velocity of the plug; at 0.5 m/s the case is as shipped")}{refMark("the printed answers of the textbook")}{pageMark("4 × yield stress × length / diameter")}</>}>
       <SpeedChoice v={v} setV={setV} />
       <PlugFigure v={v} />
-      <Text size="sm">At {v} m/s the stress at the wall is {sig(r.tauW!, 3)} Pa.  The plug reaches out to {YIELD}/{sig(r.tauW!, 3)} = {f(r.yieldRatio!, 3)} of the radius, that is {f(1000 * r.plugR!, 1)} mm of {f(1000 * R, 0)}.  It moves at {sig(r.plugU!, 3)} m/s.</Text>
-      <Text size="sm">The textbook works this tube at 0.5 m/s.  It prints a plug of 11.6 mm that moves at 0.62 m/s, a wall stress of 29.31 Pa and a pressure drop of 1.46 MPa.  The simulator gives {f(1000 * c.plugR!, 1)} mm, {f(c.plugU!, 2)} m/s, {f(c.tauW!, 2)} Pa and {f(c.dP / 1e6, 2)} MPa.</Text>
+      <Text size="sm">At {v} m/s the stress at the wall is {sig(r.tauW!, 4)} Pa.  The plug reaches out to {YIELD}/{sig(r.tauW!, 4)} = {f(r.yieldRatio!, 3)} of the radius, that is {f(1000 * r.plugR!, 1)} mm of {f(1000 * R, 0)}.  It moves at {sig(r.plugU!, 3)} m/s.</Text>
+      <Text size="sm">The textbook works this tube at 0.5 m/s.  It prints a plug of 11.6 mm that moves at 0.62 m/s, a wall stress of 29.31 Pa and a pressure drop of 1.46 MPa.  The simulator gives {f(1000 * c.plugR!, 1)} mm, {f(c.plugU!, 2)} m/s, {f(c.tauW!, 2)} Pa and {f(c.dP / 1e6, 2)} MPa.  The gap is a rounding: the book finds the ratio by trial and stops at 0.58, and {YIELD}/0.58 = {f(YIELD / 0.58, 2)}.</Text>
       <Text size="sm">When does the clay start to move?  When the wall reaches {YIELD} Pa: 4 × {YIELD} × {TUBE.L}/{TUBE.D} = {g(START, 4)} Pa, or {f(bar(START), 1)} bar.  Eight bar are not enough.  At 0.5 m/s this threshold is {f(100 * START / c.dP, 0)} % of the pressure drop.</Text>
     </Card>
   );
@@ -195,12 +195,12 @@ function ViscosityCard(): JSX.Element {
   const rows = THREE.map((l) => { const p = at(l), r = row(l), e = effective(p.tauW, 0.5); return [NAME[l], f(FLUIDS[l].rho, 0), mpas(apparent(p)), mpas(e), g(r.Re, 4), sig(r.f, 3), f(r.f * r.Re, 2)]; });
   const p = at("polymer"), e = effective(p.tauW, 0.5), rho = FLUIDS.polymer.rho;
   return (
-    <Card id="viscosity" title="Example 8. Two viscosities of one liquid" marks={<>{runMark("Reynolds number, friction factor, wall stress and shear rate at 0.5 m/s; one case with a turbulent method and one refusal")}{pageMark("effective and apparent viscosity")}</>}>
+    <Card id="viscosity" title="Example 8. Two viscosities of one liquid" marks={<>{runMark("Reynolds number, friction factor, wall stress and shear rate at 0.5 m/s; one case with a turbulent method and two that stop")}{pageMark("effective and apparent viscosity")}</>}>
       <FrictionFigure />
       <Text size="sm">For the polymer at 0.5 m/s the effective viscosity is {sig(p.tauW, 4)} × {TUBE.D}/(8 × 0.5) = {f(e, 4)} Pa s, or {mpas(e)} mPa s.  The Reynolds number is {f(rho, 0)} × 0.5 × {TUBE.D}/{f(e, 4)} = {f((rho * 0.5 * TUBE.D) / e, 1)}, and 64/{f((rho * 0.5 * TUBE.D) / e, 1)} = {f(64 / ((rho * 0.5 * TUBE.D) / e), 3)}.  The simulator gives a friction factor of {f(row("polymer").f, 3)}.</Text>
       <Grid id="viscosity" head={["liquid at 0.5 m/s", "density, kg/m³", "apparent viscosity at the wall, mPa s", "effective viscosity, mPa s", "Re", "f", "f × Re"]} rows={rows} />
       <Text size="sm">For the glycol the two viscosities are one.  For the polymer they are {f(100 * (e / apparent(p) - 1), 0)} % apart, and for the clay the effective one is more than twice the other.</Text>
-      <Text size="sm">Beyond the laminar limit the common line ends.  The clay at {f(REFUSED.clay4.v, 0)} m/s would have a Reynolds number of {f(REFUSED.clay4.Re, 0)}, and the simulator refuses it.  Another polymer, in a pipe of 100 mm at {f(DODGE.v, 0)} m/s, reaches {g(DODGE.Re, 3)}.  It is refused too, until the case names a method; with that of Dodge and Metzner it needs {f(bar(DODGE.dP), 2)} bar.</Text>
+      <Text size="sm">Beyond the laminar limit the common line ends.  The clay at {f(STOPPED.clay4.v, 0)} m/s would have a Reynolds number of {f(STOPPED.clay4.Re, 0)}, and the simulator stops there.  Another polymer, in a pipe of 100 mm at {f(DODGE.v, 0)} m/s, reaches {g(DODGE.Re, 3)}.  The simulator stops there too, until the case names a method; with that of Dodge and Metzner it needs {f(bar(DODGE.dP), 2)} bar.</Text>
     </Card>
   );
 }
@@ -210,8 +210,8 @@ function WallCard(): JSX.Element {
   return (
     <Card id="wall" title="Example 9. Water at 1 m/s" marks={<>{runMark("pressure drops of water at 300 K", "steady/hydraulics/pipe01_water_line")}{refMark("the viscous sublayer ends at about 5 ν/u* (Absi 2009)")}{pageMark("laminar law, friction velocity and thickness; an estimate by hand")}</>}>
       <WallFigure />
-      <Text size="sm">Water has {f(1000 * MU_WATER, 3)} mPa s here.  The laminar law would ask for 32 × {f(1000 * MU_WATER, 3)}·10⁻³ × {TUBE.L} × 1/{TUBE.D}² = {f(lam, 0)} Pa.  The run needs {f(r.dP, 0)} Pa, {f(r.dP / lam, 0)} times as much.  The stress at the wall is {f(r.dP, 0)} × {TUBE.D}/{4 * TUBE.L} = {f(w.tauW, 2)} Pa.</Text>
-      <Text size="sm">The friction velocity is √({f(w.tauW, 2)}/{f(FLUIDS.water.rho, 0)}) = {f(w.uStar, 4)} m/s.  The kinematic viscosity is {f(1e7 * NU_WATER, 2)}·10⁻⁷ m²/s, so the viscous sublayer is about 5 × {f(1e7 * NU_WATER, 2)}·10⁻⁷/{f(w.uStar, 4)} m thick, or {micro(w.thickness)} micrometers.  That is about the thickness of a hair, in a tube of {MM} mm.</Text>
+      <Text size="sm">Water has {f(1000 * MU_WATER, 3)} mPa s here.  The laminar law would ask for 32 × {f(1000 * MU_WATER, 3)}·10⁻³ × {TUBE.L} × 1/{TUBE.D}² = {g(lam, 4)} Pa.  The run needs {g(r.dP, 4)} Pa, {f(r.dP / lam, 0)} times as much.  The stress at the wall is {g(r.dP, 4)} × {TUBE.D}/{4 * TUBE.L} = {f(w.tauW, 2)} Pa.</Text>
+      <Text size="sm">The friction velocity is √({f(w.tauW, 2)}/{f(FLUIDS.water.rho, 0)}) = {f(w.uStar, 4)} m/s.  The kinematic viscosity is {f(1e7 * NU_WATER, 2)}·10⁻⁷ m²/s, so the viscous sublayer is about 5 × {f(1e7 * NU_WATER, 2)}·10⁻⁷/{f(w.uStar, 4)} m thick, or {micro(w.thickness)} micrometers.  That is about the thickness of a hair, and {f(100 * x, 1)} % of the radius.</Text>
       <Text size="sm">At the edge of this layer the water already moves at 5 × {f(w.uStar, 4)} = {f(w.edge, 2)} m/s, {f(100 * w.edge, 0)} % of the mean velocity.  In laminar flow it would have {f(100 * lamThere, 1)} % there.  This is what squeezing the climb into a thin layer means.</Text>
       <Text size="sm">At 2 m/s the layer is about {micro(w2.thickness)} micrometers thick, a little less than the bumps of the wall.  The estimate is rough, but it shows where the roughness begins to matter for this pipe.</Text>
     </Card>
@@ -222,7 +222,7 @@ function WallCard(): JSX.Element {
 
 function SummaryCard(): JSX.Element {
   return (
-    <Card id="summary" title="Example 10. The three answers side by side" marks={<>{runMark("pressure drops at 0.5 and 1 m/s")}{pageMark("ratios")}</>}>
+    <Card id="summary" title="Example 10. The three answers side by side" marks={<>{runMark("pressure drops at 0.1, 0.2 and 0.5 m/s")}{pageMark("ratios")}</>}>
       <Grid id="summary" head={["liquid", "its flow curve", "bar at 0.5 m/s", "twice the flow costs", "axis over mean at 0.5 m/s"]}
         rows={[["ethylene glycol", "stress in proportion to shear rate"], ["polymer solution", "stress with the square root of the shear rate"], ["clay slurry", `nothing below ${YIELD} Pa, then thinning`]].map(([n, c], i) => {
           const l = THREE[i]!, a = row(l, "0.1").dP, b = row(l, "0.2").dP; return [n!, c!, f(bar(row(l).dP), 2), `${f(100 * (b / a - 1), 0)} % more`, f(at(l).u[0]! / 0.5, 2)];
@@ -242,7 +242,7 @@ function Problems(): JSX.Element {
     { id: "p3", q: "The clay line has a pump that delivers 8 bar.  It is replaced by one that delivers 12 bar.  What flow does each one give?  Use the recorded runs.",
       a: <>The clay starts at {f(bar(START), 1)} bar, so 8 bar move nothing.  Twelve bar lie between the runs at 0.1 m/s ({f(bar(b1.dP), 2)} bar) and at 0.2 m/s ({f(bar(b2.dP), 2)} bar), so the flow is between {f(1000 * flowOf(0.1), 2)} and {f(1000 * flowOf(0.2), 2)} L/s, nearer to the first.  The plug fills between {f(b2.yieldRatio!, 2)} and {f(b1.yieldRatio!, 2)} of the radius.  Half as much pressure again turns nothing into a slow flow.</> },
     { id: "p4", q: `Water flows through the ${MM} mm tube at 2 m/s, and the pressure drop is ${f(bar(w.dP), 2)} bar.  Find the stress at the wall, the friction velocity, the thickness of the viscous sublayer, and how many times the laminar law is exceeded.`,
-      a: <>The stress is {g(w.dP, 4)} × {TUBE.D}/{4 * TUBE.L} = {f(l2.tauW, 2)} Pa and the friction velocity √({f(l2.tauW, 2)}/{f(FLUIDS.water.rho, 0)}) = {f(l2.uStar, 3)} m/s.  The layer is 5 × {f(1e7 * NU_WATER, 2)}·10⁻⁷/{f(l2.uStar, 3)} m, about {f(1e6 * l2.thickness, 0)} micrometers.  The laminar law asks for twice the {f(laminarDrop(MU_WATER, 1), 0)} Pa of Example 9, {f(lam, 0)} Pa.  The run needs {f(w.dP / lam, 0)} times that.  The factor was {f(row("water", "1").dP / laminarDrop(MU_WATER, 1), 0)} at 1 m/s: it grows with the flow.</> },
+      a: <>The stress is {g(w.dP, 4)} × {TUBE.D}/{4 * TUBE.L} = {f(l2.tauW, 2)} Pa and the friction velocity √({f(l2.tauW, 2)}/{f(FLUIDS.water.rho, 0)}) = {f(l2.uStar, 3)} m/s.  The layer is 5 × {f(1e7 * NU_WATER, 2)}·10⁻⁷/{f(l2.uStar, 3)} m, about {f(1e6 * l2.thickness, 0)} micrometers.  The laminar law asks for twice the {f(laminarDrop(MU_WATER, 1), 0)} Pa of Example 9, {g(lam, 4)} Pa.  The run needs {f(w.dP / lam, 0)} times that.  The factor was {f(row("water", "1").dP / laminarDrop(MU_WATER, 1), 0)} at 1 m/s: it grows with the flow.</> },
   ];
   return (
     <Card id="problems" title="Four problems, each with its solution" marks={<>{runMark("runs of the four liquids")}{pageMark("each solution shows its working")}</>}>
@@ -278,12 +278,13 @@ export function VelocityProfileTool(): JSX.Element {
       section("pressure", 1, bench(<PressureCard />)),
       section("stress", 2, bench(<StressCard />)),
       section("curves", 3, bench(<CurvesCard {...speed} />)),
-      section("profiles", 4, bench(<RingsCard />), bench(<ProfilesCard {...speed} />)),
-      section("thinning", 5, bench(<ThinningCard />)),
-      section("plug", 6, bench(<PlugCard {...speed} />)),
-      section("viscosity", 7, bench(<ViscosityCard />)),
-      section("wall", 8, bench(<WallCard />)),
-      section("summary", 9, bench(<SummaryCard />)),
+      section("rings", 4, bench(<RingsCard />)),
+      section("profiles", 5, bench(<ProfilesCard {...speed} />)),
+      section("thinning", 6, bench(<ThinningCard />)),
+      section("plug", 7, bench(<PlugCard {...speed} />)),
+      section("viscosity", 8, bench(<ViscosityCard />)),
+      section("wall", 9, bench(<WallCard />)),
+      section("summary", 10, bench(<SummaryCard />)),
       { id: "worked-problems", title: "Worked problems", pieces: [bench(<Problems />)] },
     ],
   };
