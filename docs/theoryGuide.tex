@@ -56987,10 +56987,9 @@ probabilities of failure and the formulas for tested devices are arithmetic of
 the page: \emph{they are not functions of the engine}, and every frequency and
 probability of the reactor is declared.
 
-\paragraph{The course in time.}  The cases are
-\code{batch/reactor/batch26\_cooling\_failure} and
-\code{batch/reactor/batch27\_semibatch\_dosing}, with four fictitious
-substances.  A recipe event sets the parameter \code{adiabatic} of the reactor
+\paragraph{The course in time.}  Two shipped batch cases are
+used, both with four fictitious substances: \code{batch26\_cooling\_failure}, and
+the dosed \code{batch27\_semibatch\_dosing}.  A recipe event sets the parameter \code{adiabatic} of the reactor
 (\code{BatchReactor.cpp:1847}).  From that instant the energy balance of
 Section~\ref{ch:batch-adiabatic} is integrated without a jacket,
 \begin{equation}
