@@ -7075,7 +7075,7 @@ where the heat-capacity term is dropped.  The entropy of vaporization at the nor
 \end{equation}
 evaluated as a central difference over 2~K on the NRTL pair of ethanol and water, which was fitted to bubble temperatures and to the measured heats~\cite{NagamachiFrancesconi2006,BrandtEtAl2014} together.  An
 isothermal mixer of the engine adds $h^\mathrm{E}$ to the liquid enthalpy only when every pair of the package is flagged \code{calorimetricFit}
-(\file{src/thermo/ThermoPackage.cpp}:2499); this pair is not.  The heats of neutralization are the duty of \code{neutralisation01\_hcl\_naoh\_heat}, as
+(\file{src/thermo/ThermoPackage.cpp}:2520); this pair is not.  The heats of neutralization are the duty of \code{neutralisation01\_hcl\_naoh\_heat}, as
 shipped and with a weak acid or a weak base in place of one feed (Section~\ref{sec:reactive-reaction-heat}), against the heat of ionization of water~\cite{Parker1965}.  Complete dissociation of the strong
 acid and base is an assumption of that package; the equality of the measured heats is the evidence for it.
 

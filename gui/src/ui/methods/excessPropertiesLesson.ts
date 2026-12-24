@@ -63,10 +63,10 @@ export const EXC_STEPS: readonly LessonStep[] = [
     defines: [{ id: "excess-property", name: "Excess property", terms: ["excess property", "excess properties"] }],
     body: "Make one mole of mixture from two liquids, at constant temperature and pressure.  Its {@gibbs-energy|Gibbs energy} has three parts.\n\n"
       + "The first is the Gibbs energy that the two liquids had before they met.  The second is what any two liquids gain when their molecules mingle at random.  It is always negative, which is why "
-      + "liquids tend to mix, and it depends on the composition alone.  The third part is all the rest, and it is the only one that knows these are ethanol and water.\n\n"
+      + "liquids tend to mix, and at a given temperature it depends on the composition alone.  The third part is all the rest, and it is the only one that knows these are ethanol and water.\n\n"
       + "An excess property is a property of the mixture less the value it would have if the same liquids formed an ideal solution at the same temperature, pressure and composition.  "
       + "The third part is therefore the excess Gibbs energy, gᴱ.  An activity model is one formula for gᴱ, written in temperature and composition.\n\n"
-      + "The sign has a meaning.  With gᴱ above zero the molecules are held less firmly than in an ideal solution and escape more easily to the vapor.  With gᴱ below zero they are held more firmly.",
+      + "The sign has a meaning.  With gᴱ above zero the molecules escape to the vapor more easily than from an ideal solution, and with gᴱ below zero less easily.  Why they do so, gᴱ alone cannot say: the heat and the entropy found below share the answer.",
     formula: String.raw`\begin{aligned} g = {} & \underbrace{\textstyle\sum_i x_i\,g_i}_{\text{two liquids apart}} \\ & + \underbrace{\textstyle RT \sum_i x_i \ln x_i}_{\text{ideal mixing}} + \underbrace{g^\mathrm{E}}_{\text{the rest}} \end{aligned}`,
     where: [
       { sym: "g", means: "Molar Gibbs energy of the mixture.", unit: "J/mol" },
