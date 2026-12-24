@@ -103,7 +103,7 @@
   10.1021/je025566c 3/3 kept; 10.1021/je034153o 3/3 kept;
   10.1021/je200565u 3/3 kept). Relative error in P over the kept points:
   mean 4.1951 %, max 5.7297 %; AmbroseWalton on the same points: mean
-  27.9638 %, max 60.1253 %. Outliers discarded: none. Its own normal
+  4.0072 %, max 7.4660 %. Outliers discarded: none. Its own normal
   boiling point (101.325 kPa): 409.50 K. PROMOTED on 2026-12-24 into
   data/standards/components/2Ethoxyethanol.dat as reviewStatus
   autoPromoted, review by none, because: fit grade warning under the
@@ -113,7 +113,7 @@
   (limits 5 / 10 / 20 %); Tb outside the kept points' range, normal
   boiling point 409.50 K, +1.10 K from the record's Tb 408.405 K, grade
   warning (limits 1 / 2 / 4 K); AmbroseWalton on the same points mean
-  27.96 % / max 60.13 %
+  4.007 % / max 7.466 %
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

@@ -46,10 +46,10 @@ propertyManifest
         "parameters/NRTL/cyclohexanol-cyclohexene.dat"
         {
             type          imported;
-            sha256        "df855bb7b18e67c7bd4568ae3d062d2f0e75b5601cecf74c205f839186d922a6";
-            computationalSha256 "2f40ea194fe586e53db8ab8acb68e905b5fd942f4ce7bd5df2cedf4f664f62bd";
+            sha256        "95fc339a52faf9a813eb8210b7254f9cf2c2ffe09ab00735c34fc1766d9fc7bc";
+            computationalSha256 "8552e5796e876f72039a1734c5e4d493ea34238f18fe5215ea05069cc2bcc52b";
             origin        "data/standards/parameters/NRTL/cyclohexanol-cyclohexene.dat";
-            originSha256  "bbf99bb50725f156ad7546446d6c0bd21183f1e985c3f02cd61918e28370ba45";
+            originSha256  "445651b045232b99ce649b1e285f2adc2c8142c4e470cad900fceb622fefd4e8";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"

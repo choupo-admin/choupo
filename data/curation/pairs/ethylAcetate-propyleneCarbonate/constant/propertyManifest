@@ -46,10 +46,10 @@ propertyManifest
         "parameters/NRTL/ethylAcetate-propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "f594d5664c4c97463cbaba1467e9b1d4e6d9eb941e0581cef1390be180dd8469";
-            computationalSha256 "b1f7a742333d166fc2442b7898945e604e401729723410452075d0d63fca8ae1";
+            sha256        "087f6e7a265f50d2e1395a7912b40931e91585f7619a1196172075dc9d285853";
+            computationalSha256 "550fac9f39fe755f7fe8342f5430ec583be8bea9bc9c9fdafacbe581d5255a55";
             origin        "data/standards/parameters/NRTL/ethylAcetate-propyleneCarbonate.dat";
-            originSha256  "aaa48144ee7752cbfb47b55a2a732a2f4203ad1739070ae1dc505dbb033f14e8";
+            originSha256  "6d131ba41b058e59a468d0b83d8d95d51dea96c80fba30b86998fb2c661c0204";
             release       Choupo-2608;
         }
         "parameters/Wilson/ethylAcetate-propyleneCarbonate.dat"

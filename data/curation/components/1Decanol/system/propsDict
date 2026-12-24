@@ -88,7 +88,7 @@
   -134.8480), in-sample R2 0.999208 over 14 kept points, 469.23-502.95 K
   (10.1021/acs.jced.8b00680 13/13 kept). Relative error in P over the
   kept points: mean 0.7431 %, max 1.0212 %; AmbroseWalton on the same
-  points: mean 0.7099 %, max 1.3028 %. Outliers discarded: none. Its own
+  points: mean 0.7115 %, max 1.1923 %. Outliers discarded: none. Its own
   normal boiling point (101.325 kPa): 503.36 K. PROMOTED on 2026-12-24
   into data/standards/components/1Decanol.dat as reviewStatus
   autoPromoted, review by none, because: fit grade clean under the
@@ -97,7 +97,7 @@
   1.021 % (mean 0.7431 %), grade clean (limits 5 / 10 / 20 %); Tb inside
   the kept points' range, normal boiling point 503.36 K, +0.41 K from the
   record's Tb 502.95 K (reported, not a condition); AmbroseWalton on the
-  same points mean 0.7099 % / max 1.303 %
+  same points mean 0.7115 % / max 1.192 %
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

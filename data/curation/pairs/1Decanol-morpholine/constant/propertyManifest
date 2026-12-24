@@ -28,10 +28,10 @@ propertyManifest
         "components/1Decanol.dat"
         {
             type          imported;
-            sha256        "3a79b634c89c1054435821ee8ce9bba1f2600c10f847f15578398b35ca83ef03";
-            computationalSha256 "bada238574c05bc91db8e4e53c880090fb732f70c372c26cfd64c74a158dd278";
+            sha256        "756589be4f37774536cbaf381333020d5e64c728555c1093c92b1ef1a8cb9679";
+            computationalSha256 "7985a8348a9a59f01ca0b98b1a42a621ebffde49c1453141eceb9bc0d5315cfa";
             origin        "data/standards/components/1Decanol.dat";
-            originSha256  "57f8ea2d54a6a163e36c6f95d0c4a8c1bae3c49117d83b7d38165032de79bf5e";
+            originSha256  "fe313c9da41f5353c6155e04c472da5450b295fffeaf8cdddc082af60916577f";
             release       Choupo-2608;
         }
         "components/morpholine.dat"
@@ -46,10 +46,10 @@ propertyManifest
         "parameters/NRTL/1Decanol-morpholine.dat"
         {
             type          imported;
-            sha256        "808de084deba977fb9e4fbc5716f826c9443dc58d8610c1e231283e36c5c5213";
-            computationalSha256 "7e8a204aec86e16bbc5db84824e781a5b10583d1ce80165be7c8fe229bd7e981";
+            sha256        "ae438e58836d2bd450b1f72bd91170952724816535a0b18fc7b2b57dde181d20";
+            computationalSha256 "9d3f884e9d367edef791a60841c64e6774ec0ba65044a62dca6790c37530ba54";
             origin        "data/standards/parameters/NRTL/1Decanol-morpholine.dat";
-            originSha256  "71f8597ab0486e6b2f29f2e30a4c359d0556ba3f37e468a1944ba1c0b554db6e";
+            originSha256  "1ea4c6f2ced95b95a6bc2056183d888fbb65ca6d9685cb22000a9d2fdb864b3a";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"
