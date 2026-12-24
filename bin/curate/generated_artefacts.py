@@ -433,6 +433,12 @@ ENTRIES = [
        [PY, "bin/curate/c416_quality_rows.py", "--check"], "build",
        note="C416: some 22 000 lots of the shift reactor pfr02_reversible_wgs with four declared random inputs, one run each, read by the "
             "chapter quality-control; --check runs a sample of the lots and every curve again and says how many; needs the built engine"),
+    _e("optimalTemperatureTable", ["gui/src/ui/methods/optimalTemperatureTable.json"],
+       [PY, "bin/curate/c523_temperature_rows.py"],
+       [PY, "bin/curate/c523_temperature_rows.py", "--check"], "build",
+       note="C523: the best temperature program of A -> B -> C in a tube of n pieces, by three optimizers, with the runs that end in a "
+            "wrong place and the comparisons that show it, read by the chapter optimal-temperature; the check runs a declared subset; "
+            "needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

@@ -697,6 +697,7 @@
         "levenspiel",
         "reactor-ladder",
         "approach-to-equilibrium",
+        "optimal-temperature",
         "limiting-reactant",
         "vanheerden",
         "operating-window",
@@ -728,6 +729,7 @@
             "levenspiel",
             "reactor-ladder",
             "approach-to-equilibrium",
+            "optimal-temperature",
             "limiting-reactant",
             "vanheerden",
             "operating-window"
@@ -1763,6 +1765,12 @@
           "href": "/app/?workspace=methods&tool=approach-to-equilibrium"
         },
         {
+          "tool": "optimal-temperature",
+          "label": "Temperature program",
+          "why": "Hot first, then cool: why the best temperature falls along a tube, and how an optimizer's answer is tested.",
+          "href": "/app/?workspace=methods&tool=optimal-temperature"
+        },
+        {
           "tool": "limiting-reactant",
           "label": "Feed ratio",
           "why": "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit.",
@@ -2535,8 +2543,8 @@
       ]
     }
   ],
-  "liveTools": 186,
-  "registryTools": 186,
+  "liveTools": 187,
+  "registryTools": 187,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4301,6 +4309,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=approach-to-equilibrium"
+    },
+    {
+      "id": "optimal-temperature",
+      "label": "Temperature program",
+      "blurb": "Hot first, then cool: why, and how to test an optimizer's answer.",
+      "level": "core",
+      "discipline": "Reaction engineering",
+      "teaches": "Which temperatures along a tube give the most B when A turns into B and B into C: the best single temperature; the part of the reacting A that is kept as B, and why the entrance should be hot and the exit cool; the tube cut into pieces, one temperature each, optimized by the engine; the nesting rule and the yield of very many pieces; the runs that three optimizers need; how an answer that ends with the word converged is shown to be wrong without knowing the right one, and how it is repaired; equal and reversed activation energies; the falling program of a reversible exothermic reaction; the same program as a batch recipe.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=optimal-temperature"
     },
     {
       "id": "reaction-enthalpy",

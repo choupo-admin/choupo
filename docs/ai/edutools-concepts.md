@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 389 concepts, each with one home section, and 1746 links to them from the prose of 184 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 390 concepts, each with one home section, and 1753 links to them from the prose of 185 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -26,7 +26,7 @@ There are 389 concepts, each with one home section, and 1746 links to them from 
 | Pooling problem (`pooling-problem`) | pooling problems | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 1 chapters |
 | Bilinear term (`bilinear-term`) | bilinear terms, bilinear constraint, bilinear constraints | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 1 chapters |
 | Global optimum (`global-optimum`) | global minimum, globally optimal | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 2 chapters |
-| Local optimum (`local-optimum`) | local minimum, local optima | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 6 chapters |
+| Local optimum (`local-optimum`) | local minimum, local optima | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 7 chapters |
 | Multi-start (`multi-start`) | multi start, multiple starts | `global-optimisation`: Starts that stop, and the best of the runs that converge (`step=starts-that-stop-and-the-best-of-the-runs-that-converge`) | 0 chapters |
 | McCormick envelope (`mccormick-envelope`) | McCormick envelopes, McCormick relaxation, McCormick inequalities | `global-optimisation`: The envelope of one product (`step=the-envelope-of-one-product`) | 0 chapters |
 | Convex relaxation (`convex-relaxation`) | convex relaxations | `global-optimisation`: The envelope of one product (`step=the-envelope-of-one-product`) | 1 chapters |
@@ -155,7 +155,7 @@ There are 389 concepts, each with one home section, and 1746 links to them from 
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 15 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 5 chapters |
-| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 16 chapters |
+| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 17 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 3 chapters |
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
 | Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
@@ -192,7 +192,7 @@ There are 389 concepts, each with one home section, and 1746 links to them from 
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 7 chapters |
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 30 chapters |
 | Order of convergence (`order-of-convergence`) | rate of convergence, convergence rate, quadratic convergence, linear convergence | `equations-to-result`: How fast: the order of convergence (`step=how-fast-the-order-of-convergence`) | 1 chapters |
-| Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 25 chapters |
+| Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 26 chapters |
 | Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 3 chapters |
 | Total condenser (`total-condenser`) | total condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 10 chapters |
 | Partial condenser (`partial-condenser`) | partial condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 6 chapters |
@@ -257,7 +257,7 @@ There are 389 concepts, each with one home section, and 1746 links to them from 
 | Biot number (`biot-number`) | - | `dimensionless-groups`: Biot number: resistance inside against resistance outside (`step=biot-number-resistance-inside-against-resistance-outside`) | 2 chapters |
 | Damköhler number (`damkohler-number`) | Damkohler number | `dimensionless-groups`: Damköhler number: reaction against transport (`step=damkohler-number-reaction-against-transport`) | 3 chapters |
 | Pi theorem (`pi-theorem`) | Buckingham | `correlation-simplicity`: Number of dimensionless groups: the Pi theorem (`step=number-of-dimensionless-groups-the-pi-theorem`) | 2 chapters |
-| Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 7 chapters |
+| Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 8 chapters |
 | Fall-off of a rate constant (`fall-off`) | fall-off, Lindemann, Troe | `how-do-we-know-k`: Pressure dependence: Lindemann and Troe fall-off (`step=pressure-dependence-lindemann-and-troe-fall-off`) | 1 chapters |
 | Ignition delay (`ignition-delay`) | ignition delays | `methane-assembly`: Ignition delay (`step=ignition-delay`) | 0 chapters |
 | Chain branching (`chain-branching`) | - | `methane-assembly`: Chain branching of the methyl radical (`step=chain-branching-of-the-methyl-radical`) | 0 chapters |
@@ -268,11 +268,12 @@ There are 389 concepts, each with one home section, and 1746 links to them from 
 | Limiting reactant (`limiting-reactant`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 10 chapters |
 | Conversion (`conversion`) | fractional conversion, conversion of the limiting reactant, conversion of A | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 5 chapters |
 | Percent excess (`percent-excess`) | excess of B, excess reactant | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
-| Yield (`yield`) | yield of the desired product, yield of B, yield of D | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
+| Yield (`yield`) | yield of the desired product, yield of B, yield of D | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 2 chapters |
 | Selectivity (`selectivity`) | selectivity of B, selectivity of D, overall selectivity, instantaneous selectivity | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 2 chapters |
-| Plug-flow reactor (`plug-flow-reactor`) | plug flow reactor | `reactor-balances`: Plug-flow reactor (`step=plug-flow-reactor`) | 5 chapters |
+| Plug-flow reactor (`plug-flow-reactor`) | plug flow reactor | `reactor-balances`: Plug-flow reactor (`step=plug-flow-reactor`) | 6 chapters |
+| Temperature program (`temperature-program`) | temperature programs | `optimal-temperature`: One temperature per piece (`step=one-temperature-per-piece`) | 0 chapters |
 | Kirchhoff's relation (`kirchhoff-relation`) | Kirchhoff relation | `reaction-enthalpy`: Kirchhoff's relation (`step=kirchhoff-s-relation`) | 1 chapters |
-| van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 17 chapters |
+| van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 18 chapters |
 | Characteristic drying curve (`characteristic-drying-curve`) | - | `drying`: Falling-rate period (`step=falling-rate-period`) | 3 chapters |
 | Residence time of a spray droplet (`spray-residence-time`) | residence time of the droplet | `drying`: Residence time in a spray chamber (`step=residence-time-in-a-spray-chamber`) | 1 chapters |
 | Langmuir isotherm (`langmuir-isotherm`) | Langmuir | `adsorption-isotherms`: Langmuir isotherm (`step=langmuir-isotherm`) | 7 chapters |

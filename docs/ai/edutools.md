@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 186 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 187 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -87,6 +87,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Reactor sizing: the Levenspiel plot (`levenspiel`, C): Reactor volume as an area: plug-flow integral against CSTR rectangle.
 - Reactor models by the data available (`reactor-ladder`, I): Conversion, equilibrium and kinetic reactor models, chosen by the data at hand.
 - Gibbs reactor and approach to equilibrium (`approach-to-equilibrium`, C): The Gibbs reactor, the temperature approach and its sign.
+- Temperature program (`optimal-temperature`, C): Hot first, then cool: why, and how to test an optimizer's answer.
 - Limiting reactant and feed ratio in a recycle loop (`limiting-reactant`, I): Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant.
 - Multiple steady states of an adiabatic CSTR (Van Heerden) (`vanheerden`, C): Heat generated against heat removed: steady states, ignition, extinction.
 - Operating windows (`operating-window`, C): Six routes, four questions: what sets their temperature and pressure.
@@ -239,7 +240,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Electrolyte solutions: `ionic-solutions`, `bjerrum`, `salt-mixing`, `sour-water`.
 - Electrolyte activity models: `isopiestic-method`, `electrolyte-models`, `electrolyte-side-by-side`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-property-ledger`, `two-electrolyte-rulers`.
 - Dimensional analysis and scales: `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`, `orders-of-magnitude`.
-- 4. Reaction engineering: `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `operating-window`, `thiele`, `methane-assembly`.
+- 4. Reaction engineering: `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `optimal-temperature`, `limiting-reactant`, `vanheerden`, `operating-window`, `thiele`, `methane-assembly`.
 - Fluid movement: `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
 - Heating and cooling: `heat-between-two-streams`, `entu`, `merkel`.
 - Distillation: `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `column-convergence`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.

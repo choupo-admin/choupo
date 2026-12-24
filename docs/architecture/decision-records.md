@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 319 records already exist
+## 1. Why an index, when 320 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 319 design records, **231 state a rejected alternative and 88 do not** —
+- Of 320 design records, **232 state a rejected alternative and 88 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -416,6 +416,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1050-properties-from-one-function.md`](../design/c1050-properties-from-one-function.md) | DESIGN | yes | **2026-12-24, C1050 DESIGNED, ACCEPTED and BUILT the same day** (`excess-properties`, `electrolyte-property-ledger`) -- how every property a unit operation needs comes out of one excess Gibbs function: a general chapter on ethanol-water (engine of main), then a chapter on one brine with extended UNIQUAC; rejected: one chapter on extended UNIQUAC alone, and an interactive page that follows one number |
 | [`c1059-minlp-chapter.md`](../design/c1059-minlp-chapter.md) | DESIGN | yes | **2026-12-24, C1059 DESIGNED and ACCEPTED with the corrections of its section 13, BUILT the same day** -- a chapter `minlp` of its own: an integer program solved by hand by branch and bound, yes-or-no decisions with a big-M limit, outer approximation on a convex problem, then the engine's recorded integer runs and what each ending proves. |
 | [`c417-reaction-routes.md`](../design/c417-reaction-routes.md) | DESIGN | yes | **2026-12-24, C417 with C218 BUILT** -- one chapter `operating-window` on why six routes run at such different temperatures and pressures, read by four questions (how far, how fast, what else, how much heat); sections are readings, a route stands whole only on its card; the quench of NO is one section. Rejected: one section or chapter per route, a chapter per class of organic reactions (C215 stays a filter for `tree-of-chemistry`). No engine change. |
+| [`c523-optimal-temperature.md`](../design/c523-optimal-temperature.md) | DESIGN | yes | **2026-12-24, C523 DESIGNED, ACCEPTED and BUILT the same day** (`optimal-temperature`) -- the best temperature program of A to B to C in a tube of 1 to 20 pieces, on the engine's three optimizers, and how an answer that says converged is convicted without the right one (the nesting rule); rejected: SQP beyond twelve pieces (cost), the value of the minimum principle on the page (it is not engine output), seconds as the cost shown |
 | [`c1061-absorption-chiller.md`](../design/c1061-absorption-chiller.md) | DESIGN | no | **2026-12-24, C1061 DESIGNED** -- a chapter `absorption-chiller` that closes a single-effect LiBr-water machine state by state on `libr04_single_effect_chiller`: the thirsty liquid, the loop, the circulation ratio, the four heats, the exchanger, the two walls (no vapor below about 81 degC, crystals above about 98 degC) and where the work is lost. No engine change. |
 | [`c546-column-convergence.md`](../design/c546-column-convergence.md) | DESIGN | no | **2026-12-24, C546 DESIGNED and BUILT the same day** -- a chapter `column-convergence` on recorded iterates of shipped columns: the rows of a stage and their norm, sweeps against Newton, the temperature front that stalls column22 while its norm falls, the four starts, what a declared start changes, a floor and the specification behind it, a converged column refused for two liquids.  Measured while building: what orders 34 starts is the distance the front has to move, not the initial norm nor the side of D = Fz; the design's side rule is withdrawn in its last section. |
 | [`c416-quality-control.md`](../design/c416-quality-control.md) | DESIGN | no | **2026-12-24, C416 DESIGNED** -- a chapter `quality-control` on 4000 simulated lots of a shift reactor with four scattered inputs (`pfr02_reversible_wgs`): the customer's limit against the control limits, capability and the tail it does not see, scatter through the bottom of a valley, which input makes the bad lots, four remedies on the same random numbers, control charts and their factors, a dying catalyst and tampering. No engine change; its last section says what the build changed. |
@@ -473,7 +474,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**88 of 319 records state no rejected alternative.**  For a FORUM or a STUDY
+**88 of 320 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

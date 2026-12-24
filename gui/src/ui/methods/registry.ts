@@ -76,7 +76,7 @@ export type MethodToolId =
   | "sour-water" | "rules-of-thumb" | "bode"
   | "tear-streams" | "relaxation" | "wegstein" | "active-set-qp" | "lub-scaleup"
   | "linear-algebra-without-pain"
-  | "membrane-separation" | "batch-membrane" | "uf-virtual-lab" | "approach-to-equilibrium" | "equilibrium-landscapes"
+  | "membrane-separation" | "batch-membrane" | "uf-virtual-lab" | "approach-to-equilibrium" | "optimal-temperature" | "equilibrium-landscapes"
   | "declared-pathways" | "reactor-ladder" | "route-screening"
   | "least-squares" | "element-potential" | "limiting-reactant"
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
@@ -2037,6 +2037,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "Gibbs-energy minimization with element balances and element potentials; the reactor models by the data available; the temperature approach, with chemistry evaluated at T plus or minus ΔT while enthalpy, saturation pressure and the energy balance stay at T; the sign assigned by the engine from the thermicity, plus for exothermic and minus for endothermic; the restrictions of one empirical, global parameter; the fractional approach and the effectiveness factor; Gibbs beds in series; published approach values; each relation as the engine's gibbsReactor evaluates it, with worked examples on two engine runs.",
     theory: "sec:gibbs-maps",
+  },
+  //  C523 (2026-12-24): the temperature program of consecutive reactions, and how an optimizer's answer is tested; rows
+  //  recorded by bin/curate/c523_temperature_rows.py.
+  {
+    id: "optimal-temperature", level: "core",
+    blurb: "Hot first, then cool: why, and how to test an optimizer's answer.",
+    label: "Temperature program",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Which temperatures along a tube give the most B when A turns into B and B into C: the best single temperature; the part of the reacting A that is kept as B, and why the entrance should be hot and the exit cool; the tube cut into pieces, one temperature each, optimized by the engine; the nesting rule and the yield of very many pieces; the runs that three optimizers need; how an answer that ends with the word converged is shown to be wrong without knowing the right one, and how it is repaired; equal and reversed activation energies; the falling program of a reversible exothermic reaction; the same program as a batch recipe.",
+    theory: "sec:optimal-temperature-program",
+    fedBy: "gui/src/ui/methods/optimalTemperatureTable.json (bin/curate/c523_temperature_rows.py: runs of steady/reactors/pfr03_series_selectivity cut into pieces, of pfr02_reversible_wgs, of a batch recipe and of ctrl/ctrl16_williams_otto_optimal)",
   },
   //  COMMISSIONED 2026-10-02 (DEV.md 4c, C31): the tabulated reaction
   //  enthalpy is a 25 C number and no reactor runs there -- "isso é

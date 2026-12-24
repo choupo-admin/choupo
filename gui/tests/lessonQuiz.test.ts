@@ -203,6 +203,7 @@ import { QuasiNewtonTool } from "../src/ui/methods/QuasiNewtonTool.js";
 import { ISO_QUIZ, ISO_STEPS } from "../src/ui/methods/adsorptionIsothermsLesson.js";
 import { AdsorptionIsothermsTool } from "../src/ui/methods/AdsorptionIsothermsTool.js";
 
+import { PROGRAM_QUIZ, PROGRAM_STEPS } from "../src/ui/methods/optimalTemperatureLesson.js";
 import { APPROACH_QUIZ, APPROACH_STEPS } from "../src/ui/methods/approachToEquilibriumLesson.js";
 import { ApproachToEquilibriumTool } from "../src/ui/methods/ApproachToEquilibriumTool.js";
 
@@ -627,6 +628,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "approach-to-equilibrium": {
     quiz: APPROACH_QUIZ, quizName: "APPROACH_QUIZ", lesson: APPROACH_STEPS, lessonName: "APPROACH_STEPS",
     file: "src/ui/methods/ApproachToEquilibriumTool.tsx", tool: ApproachToEquilibriumTool,
+  },
+  "optimal-temperature": {
+    quiz: PROGRAM_QUIZ, quizName: "PROGRAM_QUIZ", lesson: PROGRAM_STEPS, lessonName: "PROGRAM_STEPS",
+    file: "src/ui/methods/OptimalTemperatureTool.tsx",
   },
   "batch-adsorption": {
     quiz: BATCH_QUIZ, quizName: "BATCH_QUIZ", lesson: BATCH_STEPS, lessonName: "BATCH_STEPS",

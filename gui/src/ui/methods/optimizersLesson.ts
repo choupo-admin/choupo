@@ -430,6 +430,8 @@ export const OPT_STEPS: readonly LessonStep[] = [
     ],
     note: "McKinnon (1998) gives the function and the simplex; the proof is not reprinted.  The table of the example "
       + "is the engine's rules run on the function.",
+    leadsTo: { tool: "optimal-temperature", toolLabel: "Temperature program", stepTitle: "Can the answer be trusted?",
+      body: "That section shows a flowsheet search that ends as converged in the wrong place, and a rule that proves it without the right answer." },
   },
   {
     n: 4,
