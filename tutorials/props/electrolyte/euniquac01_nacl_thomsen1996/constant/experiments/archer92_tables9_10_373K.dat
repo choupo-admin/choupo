@@ -24,34 +24,39 @@
   Temperatures are the printed table values (273 K etc., not 273.15);
   the reading ambiguity is worth < 2e-4 in gamma_pm and is stated in the
   propsDict header.
+
+  Form: converted 2026-12-24 from the legacy file archer92_tables9_10.dat, which
+  held the series nacl298, nacl323 and nacl373 in one file; the columns form
+  carries one temperature per file, so the series are now three files
+  (archer92_tables9_10_298K.dat, _323K.dat, _373K.dat).  Every number is
+  unchanged (checked as a multiset).  Series in this file: nacl373 (373 K).
 \*---------------------------------------------------------------------------*/
+provenance
+{
+    source        "D. G. Archer, J. Phys. Chem. Ref. Data 21 (1992) 793-829";
+    doi           "10.1063/1.555915";
+    location      "Table 9 (phi) and Table 10 (gamma_pm), the 373 K block";
+    reviewStatus  interim;
+    citation      "D. G. Archer (1992). Thermodynamic Properties of the NaCl + H2O System. II. Thermodynamic Properties of NaCl(aq), NaCl.2H2O(cr), and Phase Equilibria. J. Phys. Chem. Ref. Data 21, 793. doi:10.1063/1.555915";
+    sha256        "aef28aebd4fd64b68fc4e636253202ab5e20af74311939cd0dcbfc03c40efad6";   // of archer1992-nacl-water-thermodynamic-properties.pdf (Choupo-Literature/Articles/Electrolytes)
+}
 
-reviewStatus interim;
+system ( water NaCl );   // the salt in water
 
+temperature 373;   // K, as printed in the tables (not 373.15)
 
-nacl298
+columns
 (
-    { m 0.1; gamma 0.7771; phi 0.9322; }
-    { m 0.5; gamma 0.6805; phi 0.9218; }
-    { m 1.0; gamma 0.6572; phi 0.9371; }
-    { m 3.0; gamma 0.7177; phi 1.0486; }
-    { m 6.0; gamma 0.9885; phi 1.2694; }
+    { name m;    unit mol/kg; }   // molality
+    { name gamma; unit -; }   // gamma_pm, molality scale
+    { name phi;  unit -; }   // molal osmotic coefficient
 );
 
-nacl323
+data
 (
-    { m 0.1; gamma 0.7697; phi 0.9302; }
-    { m 0.5; gamma 0.6755; phi 0.9234; }
-    { m 1.0; gamma 0.6569; phi 0.9431; }
-    { m 3.0; gamma 0.7299; phi 1.0609; }
-    { m 6.0; gamma 0.9933; phi 1.2648; }
-);
-
-nacl373
-(
-    { m 0.1; gamma 0.7459; phi 0.9219; }
-    { m 0.5; gamma 0.6443; phi 0.9139; }
-    { m 1.0; gamma 0.6228; phi 0.9340; }
-    { m 3.0; gamma 0.6801; phi 1.0459; }
-    { m 6.0; gamma 0.8727; phi 1.2111; }
+    0.1  0.7459  0.9219
+    0.5  0.6443  0.9139
+    1.0  0.6228  0.9340
+    3.0  0.6801  1.0459
+    6.0  0.8727  1.2111
 );

@@ -20,40 +20,99 @@
   The shape is the lesson: NaOH rises to ~+121 at m~0.28, dips NEGATIVE
   (-22 at m~3), recrosses zero at m~4, then climbs steeply (+4,260 at
   m~22) -- no anchored-tau model reproduces this; it must be FITTED.
-\*-----------------------------------------------------------------------------*/
 
+  Form: converted 2026-12-24 to the columns + data grid with citation and sha256;
+  every number is unchanged (checked as a multiset).  The unit of phiL stays
+  the published one, declared in the columns and by `phiLUnit`.
+\*-----------------------------------------------------------------------------*/
 provenance
 {
-    origin   measured;
-    method   "Parker NSRDS-NBS 2 (1965) Table XIV A, smoothed best values; transcribed from the primary scan 2026-06-11";
-    validity (273 308);          // the table is the 25 C isotherm; T-extension needs Cp_phi (Table VI)
+    source        "V. B. Parker, Thermal Properties of Aqueous Uni-univalent Electrolytes, NSRDS-NBS 2 (1965)";
+    location      "Table XIV A, pp. 55-56 (smoothed best values; Phi_L in cal/mol, thermochemical)";
+    reviewStatus  transcribed;
+    citation      "V. B. Parker (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2, National Bureau of Standards.";
+    sha256        "9f6b958db41f7fae1b07f22c3f4173d86ef1fd997841e475865249aa2985eefd";   // of parker1965-thermal-properties-uni-univalent-electrolytes.pdf (Choupo-Literature/Handbooks-DataCompilations)
 }
+
+system ( water NaOH );   // the salt in water
+
+temperature 298.15;   // K, the 25 C isotherm (validity 273 to 308 K: the T-extension needs Cp_phi, Table VI)
 
 phiLUnit "cal/mol";   // as published; the op converts at 4.184 J/cal_th
 
-naoh    // Phi_L [cal/mol], 25 C   (m [mol/kg])
+columns
 (
-    { m 0.000111; phiL 5; }    { m 0.000555; phiL 11; }   { m 0.00111; phiL 15; }
-    { m 0.00278;  phiL 23; }   { m 0.00555;  phiL 32; }   { m 0.00793; phiL 38; }
-    { m 0.01110;  phiL 44; }   { m 0.01388;  phiL 49; }   { m 0.01850; phiL 55; }
-    { m 0.02775;  phiL 65; }   { m 0.03700;  phiL 72; }   { m 0.05000; phiL 81; }
-    { m 0.05551;  phiL 84; }   { m 0.0617;   phiL 87; }   { m 0.0694;  phiL 90; }
-    { m 0.0793;   phiL 95; }   { m 0.0925;   phiL 99; }   { m 0.1000;  phiL 101; }
-    { m 0.1110;   phiL 104; }  { m 0.1388;   phiL 110; }  { m 0.1850;  phiL 116; }
-    { m 0.2000;   phiL 117; }  { m 0.2775;   phiL 121; }  { m 0.3700;  phiL 118; }
-    { m 0.5000;   phiL 115; }  { m 0.5551;   phiL 112; }  { m 0.7401;  phiL 99; }
-    { m 1.0000;   phiL 78; }   { m 1.1101;   phiL 67; }   { m 1.3877;  phiL 44; }
-    { m 1.5000;   phiL 36; }   { m 1.8502;   phiL 13; }   { m 2.0000;  phiL 4; }
-    { m 2.2202;   phiL -4; }   { m 2.5000;   phiL -14; }  { m 2.7753;  phiL -20; }
-    { m 3.0000;   phiL -22; }  { m 3.5000;   phiL -16; }  { m 3.7004;  phiL -10; }
-    { m 4.0000;   phiL 0; }    { m 4.5000;   phiL 26; }   { m 4.6255;  phiL 34; }
-    { m 5.0000;   phiL 61; }   { m 5.5506;   phiL 112; }  { m 5.8427;  phiL 142; }
-    { m 6.0000;   phiL 161; }  { m 6.1674;   phiL 181; }  { m 6.5301;  phiL 229; }
-    { m 6.9383;   phiL 289; }  { m 7.0000;   phiL 299; }  { m 7.4008;  phiL 364; }
-    { m 7.9295;   phiL 457; }  { m 8.0000;   phiL 469; }  { m 8.5394;  phiL 575; }
-    { m 9.0000;   phiL 672; }  { m 9.2510;   phiL 727; }  { m 10.0000; phiL 903; }
-    { m 10.0920;  phiL 926; }  { m 11.1012;  phiL 1178; } { m 12.3346; phiL 1513; }
-    { m 13.8765;  phiL 1955; } { m 15.0000;  phiL 2290; } { m 15.8589; phiL 2543; }
-    { m 17.0788;  phiL 2903; } { m 18.5020;  phiL 3307; } { m 20.0000; phiL 3722; }
-    { m 22.2024;  phiL 4260; }
+    { name m;    unit mol/kg; }   // molality
+    { name phiL; unit cal/mol; }   // relative apparent molal enthalpy, as published
+);
+
+data
+(
+    0.000111  5
+    0.000555  11
+    0.00111   15
+    0.00278   23
+    0.00555   32
+    0.00793   38
+    0.01110   44
+    0.01388   49
+    0.01850   55
+    0.02775   65
+    0.03700   72
+    0.05000   81
+    0.05551   84
+    0.0617    87
+    0.0694    90
+    0.0793    95
+    0.0925    99
+    0.1000    101
+    0.1110    104
+    0.1388    110
+    0.1850    116
+    0.2000    117
+    0.2775    121
+    0.3700    118
+    0.5000    115
+    0.5551    112
+    0.7401    99
+    1.0000    78
+    1.1101    67
+    1.3877    44
+    1.5000    36
+    1.8502    13
+    2.0000    4
+    2.2202    -4
+    2.5000    -14
+    2.7753    -20
+    3.0000    -22
+    3.5000    -16
+    3.7004    -10
+    4.0000    0
+    4.5000    26
+    4.6255    34
+    5.0000    61
+    5.5506    112
+    5.8427    142
+    6.0000    161
+    6.1674    181
+    6.5301    229
+    6.9383    289
+    7.0000    299
+    7.4008    364
+    7.9295    457
+    8.0000    469
+    8.5394    575
+    9.0000    672
+    9.2510    727
+    10.0000   903
+    10.0920   926
+    11.1012   1178
+    12.3346   1513
+    13.8765   1955
+    15.0000   2290
+    15.8589   2543
+    17.0788   2903
+    18.5020   3307
+    20.0000   3722
+    22.2024   4260
 );

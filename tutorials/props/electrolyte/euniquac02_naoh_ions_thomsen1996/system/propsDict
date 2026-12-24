@@ -31,7 +31,6 @@ operations
         validation
         {
             dataset "constant/experiments/phiL_25C_parker1965_naoh.dat";
-            series  naoh;
             bands   ( 1 6 );
         }
         output { file naoh25_phiL.csv; }

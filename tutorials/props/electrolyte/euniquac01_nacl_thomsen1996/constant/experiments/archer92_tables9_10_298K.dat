@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  NaCl(aq) osmotic coefficient phi and stoichiometric mean activity
+  coefficient gamma_pm, 0.1 MPa, at 273 / 298 / 323 / 373 K.
+
+  PRIMARY: D. G. Archer, J. Phys. Chem. Ref. Data 21 (1992) 793,
+  DOI 10.1063/1.555915 -- Table 9 (phi) and Table 10 (gamma_pm).
+  These are CALCULATED values of Archer's own fitted equation, published
+  "only as a means to test the validity of coding" -- i.e. smoothed
+  check-values of an independent critical evaluation (his fit spans
+  250-600 K), NOT raw measurements.  Transcribed 2026-08-08 from the
+  paper's PDF, provided by the project owner.
+
+  reviewStatus interim -- pending Vitor's primary review of the
+  transcription (the standing batch-review pattern for staged anchors).
+
+  Temperatures are the printed table values (273 K etc., not 273.15);
+  the reading ambiguity is worth < 2e-4 in gamma_pm and is stated in the
+  propsDict header.
+
+  Form: converted 2026-12-24 from the legacy file archer92_tables9_10.dat, which
+  held the series nacl298, nacl323 and nacl373 in one file; the columns form
+  carries one temperature per file, so the series are now three files
+  (archer92_tables9_10_298K.dat, _323K.dat, _373K.dat).  Every number is
+  unchanged (checked as a multiset).  Series in this file: nacl298 (298 K).
+\*---------------------------------------------------------------------------*/
+provenance
+{
+    source        "D. G. Archer, J. Phys. Chem. Ref. Data 21 (1992) 793-829";
+    doi           "10.1063/1.555915";
+    location      "Table 9 (phi) and Table 10 (gamma_pm), the 298 K block";
+    reviewStatus  interim;
+    citation      "D. G. Archer (1992). Thermodynamic Properties of the NaCl + H2O System. II. Thermodynamic Properties of NaCl(aq), NaCl.2H2O(cr), and Phase Equilibria. J. Phys. Chem. Ref. Data 21, 793. doi:10.1063/1.555915";
+    sha256        "aef28aebd4fd64b68fc4e636253202ab5e20af74311939cd0dcbfc03c40efad6";   // of archer1992-nacl-water-thermodynamic-properties.pdf (Choupo-Literature/Articles/Electrolytes)
+}
+
+system ( water NaCl );   // the salt in water
+
+temperature 298;   // K, as printed in the tables (not 298.15)
+
+columns
+(
+    { name m;    unit mol/kg; }   // molality
+    { name gamma; unit -; }   // gamma_pm, molality scale
+    { name phi;  unit -; }   // molal osmotic coefficient
+);
+
+data
+(
+    0.1  0.7771  0.9322
+    0.5  0.6805  0.9218
+    1.0  0.6572  0.9371
+    3.0  0.7177  1.0486
+    6.0  0.9885  1.2694
+);

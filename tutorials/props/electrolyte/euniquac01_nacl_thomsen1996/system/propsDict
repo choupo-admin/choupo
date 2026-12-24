@@ -36,7 +36,7 @@ operations
         cation Na;   anion Cl;
         temperature 298.15;
         molality { from 0.005; to 6.0; n 60; }
-        validation { dataset "constant/experiments/thomsen2009_table5_3.dat"; series nacl298; }
+        validation { dataset "constant/experiments/thomsen2009_table5_3.dat"; }
         output { file nacl25_table53.csv; }
     }
     {
@@ -46,7 +46,7 @@ operations
         cation Na;   anion Cl;
         temperature 298.15;
         molality { from 0.1; to 6.0; n 60; }
-        validation { dataset "constant/experiments/parker1965_phiL_nacl.dat"; series nacl; }
+        validation { dataset "constant/experiments/parker1965_phiL_nacl.dat"; }
         output { file nacl25_phiL.csv; }
     }
     {
@@ -56,7 +56,7 @@ operations
         cation Na;   anion Cl;
         temperature 323.15;
         molality { from 0.1; to 6.0; n 60; }
-        validation { dataset "constant/experiments/archer92_tables9_10.dat"; series nacl323; }
+        validation { dataset "constant/experiments/archer92_tables9_10_323K.dat"; }
         output { file nacl50_archer.csv; }
     }
     {
@@ -66,7 +66,7 @@ operations
         cation Na;   anion Cl;
         temperature 373.15;
         molality { from 0.1; to 6.0; n 60; }
-        validation { dataset "constant/experiments/archer92_tables9_10.dat"; series nacl373; }
+        validation { dataset "constant/experiments/archer92_tables9_10_373K.dat"; }
         output { file nacl100_archer.csv; }
     }
 );

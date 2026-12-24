@@ -14,33 +14,79 @@
   UNITS: phiL in thermochemical cal/mol AS PUBLISHED (1 cal_th = 4.184 J).
   Phi_L -> 0 at infinite dilution (the asymmetric reference anchor).
   Sign: positive = heat ABSORBED on dilution from m to infinite dilution.
-\*-----------------------------------------------------------------------------*/
 
+  Form: converted 2026-12-24 to the columns + data grid with citation and sha256;
+  every number is unchanged (checked as a multiset).  The unit of phiL stays
+  the published one, declared in the columns and by `phiLUnit`.
+\*-----------------------------------------------------------------------------*/
 provenance
 {
-    origin   measured;
-    method   "Parker NSRDS-NBS 2 (1965) Table XIV A, smoothed best values; transcribed from the primary scan 2026-06-11";
-    validity (273 308);          // the table is the 25 C isotherm; T-extension needs Cp_phi (Table VI)
+    source        "V. B. Parker, Thermal Properties of Aqueous Uni-univalent Electrolytes, NSRDS-NBS 2 (1965)";
+    location      "Table XIV A, pp. 55-56 (smoothed best values; Phi_L in cal/mol, thermochemical)";
+    reviewStatus  transcribed;
+    citation      "V. B. Parker (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2, National Bureau of Standards.";
+    sha256        "9f6b958db41f7fae1b07f22c3f4173d86ef1fd997841e475865249aa2985eefd";   // of parker1965-thermal-properties-uni-univalent-electrolytes.pdf (Choupo-Literature/Handbooks-DataCompilations)
 }
+
+system ( water NaCl );   // the salt in water
+
+temperature 298.15;   // K, the 25 C isotherm (validity 273 to 308 K: the T-extension needs Cp_phi, Table VI)
 
 phiLUnit "cal/mol";   // as published; the op converts at 4.184 J/cal_th
 
-nacl    // Phi_L [cal/mol], 25 C   (m [mol/kg]) -- the smoke-test oracle:
-(       //   the anchored Pitzer FD gave +523 at m=6 where this says -479.
-    { m 0.000111; phiL 5; }    { m 0.000555; phiL 11; }   { m 0.00111; phiL 14; }
-    { m 0.00278;  phiL 22; }   { m 0.00555;  phiL 31; }   { m 0.00793; phiL 37; }
-    { m 0.01110;  phiL 42; }   { m 0.01388;  phiL 46; }   { m 0.01850; phiL 51; }
-    { m 0.02775;  phiL 59; }   { m 0.03700;  phiL 64; }   { m 0.05000; phiL 71; }
-    { m 0.05551;  phiL 73; }   { m 0.0617;   phiL 75; }   { m 0.0694;  phiL 78; }
-    { m 0.0793;   phiL 80; }   { m 0.0925;   phiL 83; }   { m 0.1000;  phiL 84; }
-    { m 0.1110;   phiL 85; }   { m 0.1388;   phiL 87; }   { m 0.1850;  phiL 88; }
-    { m 0.2000;   phiL 87; }   { m 0.2775;   phiL 83; }   { m 0.3700;  phiL 74; }
-    { m 0.5000;   phiL 57; }   { m 0.5551;   phiL 49; }   { m 0.7401;  phiL 20; }
-    { m 1.0000;   phiL -23; }  { m 1.1101;   phiL -41; }  { m 1.3877;  phiL -85; }
-    { m 1.5000;   phiL -104; } { m 1.8502;   phiL -156; } { m 2.0000;  phiL -172; }
-    { m 2.2202;   phiL -207; } { m 2.5000;   phiL -242; } { m 2.7753;  phiL -274; }
-    { m 3.0000;   phiL -299; } { m 3.5000;   phiL -349; } { m 3.7004;  phiL -367; }
-    { m 4.0000;   phiL -390; } { m 4.5000;   phiL -423; } { m 4.6255;  phiL -430; }
-    { m 5.0000;   phiL -449; } { m 5.5506;   phiL -469; } { m 5.8427;  phiL -476; }
-    { m 6.0000;   phiL -479; } { m 6.1674;   phiL -480; }
+columns
+(
+    { name m;    unit mol/kg; }   // molality
+    { name phiL; unit cal/mol; }   // relative apparent molal enthalpy, as published
+);
+
+data
+(
+    0.000111  5
+    0.000555  11
+    0.00111   14
+    0.00278   22
+    0.00555   31
+    0.00793   37
+    0.01110   42
+    0.01388   46
+    0.01850   51
+    0.02775   59
+    0.03700   64
+    0.05000   71
+    0.05551   73
+    0.0617    75
+    0.0694    78
+    0.0793    80
+    0.0925    83
+    0.1000    84
+    0.1110    85
+    0.1388    87
+    0.1850    88
+    0.2000    87
+    0.2775    83
+    0.3700    74
+    0.5000    57
+    0.5551    49
+    0.7401    20
+    1.0000    -23
+    1.1101    -41
+    1.3877    -85
+    1.5000    -104
+    1.8502    -156
+    2.0000    -172
+    2.2202    -207
+    2.5000    -242
+    2.7753    -274
+    3.0000    -299
+    3.5000    -349
+    3.7004    -367
+    4.0000    -390
+    4.5000    -423
+    4.6255    -430
+    5.0000    -449
+    5.5506    -469
+    5.8427    -476
+    6.0000    -479
+    6.1674    -480
 );
