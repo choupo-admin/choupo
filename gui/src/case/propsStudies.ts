@@ -76,7 +76,7 @@ export const STUDY_PURPOSES: Readonly<Record<string, PurposeWords>> = {
   },
   numericalStudy: {
     label: "numerical study",
-    sentence: "A discretisation, convergence or solver study: no number in it is a measurement.",
+    sentence: "A discretization, convergence or solver study: no number in it is a measurement.",
   },
   demonstration: {
     label: "demonstration",

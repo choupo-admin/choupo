@@ -101,19 +101,19 @@ describe("layoutFactsOf", () => {
   });
 });
 
-describe("colour by a published quantity", () => {
+describe("color by a published quantity", () => {
   it("paints temperature from the pipe's published T and leaves a pipe without one neutral", () => {
     const c = colourPipes(scene.pipes, { kind: "T" }, facts);
     const flashing = scene.pipes.findIndex((p) => p.stream === "flashing");
     expect(c.colours[flashing]).toBe(NEUTRAL_COLOUR);
     expect(c.neutral[flashing]).toBe(true);
-    expect(c.legend.notes.join(" ")).toMatch(/1 pipe grey/);
+    expect(c.legend.notes.join(" ")).toMatch(/1 pipe gray/);
     expect(c.legend.unit).toBe("K");
     // every other pipe is at 250 K: a degenerate range is widened, never divided by zero
     expect(Number.isFinite(c.legend.lo)).toBe(true);
     expect(c.legend.hi!).toBeGreaterThan(c.legend.lo!);
   });
-  it("shows the pressure in bar and orders the colours by pressure", () => {
+  it("shows the pressure in bar and orders the colors by pressure", () => {
     const c = colourPipes(scene.pipes, { kind: "P" }, facts);
     const hp = scene.pipes.findIndex((p) => p.stream === "rawLiquid");
     const lp = scene.pipes.findIndex((p) => p.stream === "letdownGas");
@@ -121,7 +121,7 @@ describe("colour by a published quantity", () => {
     expect(c.colours[hp]).toBe(rampColour(1));
     expect(c.colours[lp]).not.toBe(c.colours[hp]);
   });
-  it("reads a component's mole fraction from the stream table: absent component 0, no composition grey", () => {
+  it("reads a component's mole fraction from the stream table: absent component 0, no composition gray", () => {
     const c = colourPipes(scene.pipes, { kind: "x", component: "NH3" }, facts);
     const idx = (n: string) => scene.pipes.findIndex((p) => p.stream === n);
     expect(c.colours[idx("rawLiquid")]).toBe(rampColour(1));           // 0.6, the maximum
@@ -134,7 +134,7 @@ describe("colour by a published quantity", () => {
     expect(availableModes(scene.pipes, null)).toEqual({ phase: true, T: true, P: true, x: false });
     expect(availableModes(scene.pipes, facts).x).toBe(true);
   });
-  it("phase colouring keeps the legend of the phases present", () => {
+  it("phase coloring keeps the legend of the phases present", () => {
     const c = colourPipes(scene.pipes, { kind: "phase" });
     expect(c.legend.kind).toBe("category");
     expect(c.legend.entries.length).toBe(3);   // liquid, vapour, two-phase
@@ -244,12 +244,12 @@ describe("the click cards: no value, no line", () => {
     expect(c.rows.find((r) => r.label === "Total-module cost")!.value).toBe("470 kEUR");
     expect(c.rows.find((r) => r.label === "Purchased cost")!.value).toBe("100 kEUR");
   });
-  it("prints no cost row for an item with no cost, and says an unsized one is not modelled", () => {
+  it("prints no cost row for an item with no cost, and says an unsized one is not modeled", () => {
     const sep = itemCard(scene.solids.find((s) => s.id === "separator")!, facts);
     expect(sep.rows.some((r) => /cost/.test(r.label))).toBe(false);
     const mk = scene.solids.find((s) => s.id === "makeupComp")!;
     expect(notModelled(mk, facts)).toBe(true);
-    expect(itemCard(mk, facts).notes.join(" ")).toMatch(/Not modelled/);
+    expect(itemCard(mk, facts).notes.join(" ")).toMatch(/Not modeled/);
     expect(notModelled(mk, null)).toBe(false);          // no sizing pass known: nothing is claimed
   });
   it("describes a pipe by its published stream and drops what is absent", () => {

@@ -663,7 +663,7 @@ export function exercises(): Exercise[] {
         "H^cp = 1.3×10⁻⁵ mol/(m³ Pa), T = 298.15 K (Sander 2015, Table 6, p. 4408)",
         "ρ_w = 997 kg/m³ and M_w = 18.0153 g/mol (the values behind Sander's Table 1)",
         "y_O2 = 0.21 and P = 101325 Pa: illustrative values of this example; M_O2 = 31.998 g/mol",
-        "for the precision notes: the vapour pressure of water at 298.15 K from Choupo's water record "
+        "for the precision notes: the vapor pressure of water at 298.15 K from Choupo's water record "
           + "(data/standards/components/water.dat, the IAPWS saturation equation, Wagner & Pruss 2002 Eq. 2.5)",
       ],
       source: "Sander (2015), Eqs. 3, 6, 15 and Table 6 (pp. 4401-4403, 4408); the air composition is the example's own",
@@ -674,7 +674,7 @@ export function exercises(): Exercise[] {
         `m = K_H^px/P = ${sig(h2.KHpx, 4)}/101325 = ${sig(m2, 4)}.`,
         `x = y/m = 0.21/${sig(m2, 4)} = ${sig(x2, 4)}; c = H^cp p = 1.3×10⁻⁵ × 0.21 × 101325 = ${sig(c2, 4)} mol/m³ = ${sig(mg2, 4)} mg/L.`,
         `Precision: the datum has two significant figures, so the answers do too.  Sander's oxygen rows spread from 1.2×10⁻⁵ to 1.3×10⁻⁵ mol/(m³ Pa) (Table 6, p. 4408), which alone moves the dissolved oxygen from ${sig(mgLow2, 2)} to ${sig(mg2, 2)} mg/L.`,
-        `Water vapour is neglected: over water at 25 °C the air is saturated, and the vapour pressure of water, ${sig(pw2, 3)} Pa (Choupo's water record, the Wagner form of IAPWS), lowers p_O2 to 0.21 × (101325 − ${sig(pw2, 3)}) = ${sig(pHumid2, 4)} Pa, ${sig(100 * pw2 / ATM, 2)} % less: ${sig(mgHumid2, 2)} mg/L instead of ${sig(mg2, 2)}.`,
+        `Water vapor is neglected: over water at 25 °C the air is saturated, and the vapor pressure of water, ${sig(pw2, 3)} Pa (Choupo's water record, the Wagner form of IAPWS), lowers p_O2 to 0.21 × (101325 − ${sig(pw2, 3)}) = ${sig(pHumid2, 4)} Pa, ${sig(100 * pw2 / ATM, 2)} % less: ${sig(mgHumid2, 2)} mg/L instead of ${sig(mg2, 2)}.`,
       ],
       answer: `K_H^px = ${sig(h2.KHpx, 2)} Pa (${sig(h2.KHpx / ATM, 2)} atm); H^cc = ${sig(h2.Hcc, 2)}; m = ${sig(m2, 2)}; x = ${sig(x2, 2)}; ${sig(mg2, 2)} mg/L in dry air (${sig(mgHumid2, 2)} mg/L over saturated air).`,
       values: { Hxp: h2.Hxp, KHpx: h2.KHpx, KHpxAtm: h2.KHpx / ATM, Hcc: h2.Hcc, KHcc: h2.KHcc, m: m2, x: x2, c: c2, mg: mg2,
@@ -706,7 +706,7 @@ export function exercises(): Exercise[] {
         + "K_L, the flux, the share of the resistance in the gas film, and the interface partial pressure and concentration.",
       data: [
         "H^cp(NH₃) = 0.59 mol/(m³ Pa) at 298.15 K (Sander 2015, Table 6, p. 4410), used as a plain Henry constant: "
-          + "ammonia's ionisation in water is not counted",
+          + "ammonia's ionization in water is not counted",
         "k_p = 1.0×10⁻⁵ mol/(m² s Pa) and k_L = 1.0×10⁻⁴ m/s: illustrative values of this example",
         "p_b = 0.01 × 101325 = 1013.25 Pa; c_b = 0",
       ],

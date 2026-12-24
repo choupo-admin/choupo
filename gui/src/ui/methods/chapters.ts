@@ -1815,11 +1815,29 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-survives-the-run-and-what-a-reader-months-later-can-check": "record-of-a-fitted-parameter",
     "why-squares-and-what-choosing-them-quietly-assumes": "weighting-and-the-error-model",
   },
+  "electrolyte-side-by-side": {
+    // 2026-12-23 (C1047): the chapter became Pitzer and eNRTL on one solution.
+    "the-table-the-engine-prints": "one-salt-under-both-models",
+    "where-the-families-part": "where-the-two-part",
+    "what-a-disagreement-costs-in-a-unit": "where-the-two-part",
+    "agreement-is-not-accuracy": "where-the-two-part",
+    "which-family-where": "what-each-model-is-for",
+    "what-each-track-is-for": "what-each-model-is-for",
+    "one-salt-on-both-tracks": "one-salt-under-both-models",
+    // the sections of the withdrawn chapter `electrolyte-engineering`, whose address opens this page
+    "one-parameter-per-salt": "what-each-model-is-for",
+    "reduced-activity-coefficient-of-meissner": "what-each-model-is-for",
+    "comparison-with-measured-tables-at-25-c": "one-salt-under-both-models",
+    "band-of-the-family": "where-the-two-part",
+    "self-tests-of-the-run": "one-salt-under-both-models",
+  },
   "electrolyte-models": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
     "every-model-starts-from-the-same-term-an-ion-is-never-ideal-even-dilute": "debye-huckel-limiting-law",
-    "the-choice-as-four-questions": "selection-by-the-composition-of-the-solution",
+    "selection-by-the-composition-of-the-solution": "choice-of-a-model-by-what-the-solution-is-for",
+    "the-choice-as-four-questions": "choice-of-a-model-by-what-the-solution-is-for",
+    "two-tracks-and-the-choice-of-a-model": "choice-of-a-model-by-what-the-solution-is-for",
     "the-deviation-as-a-design-number-the-osmotic-pressure-a-membrane-must-overcome": "osmotic-pressure",
     "the-same-salt-under-each-model-against-measurement": "comparison-with-measured-tables",
     "what-each-model-adds-to-the-limit": "davies-equation",

@@ -2581,17 +2581,17 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                          "ESTIMATED by Eqs 21-24, and the paper calls its own "
                          "tables preliminary\n"
                       << std::defaultfloat;
-        else if (activityName_ == "bromley")
-            //  Its own sentence (a Davies default would claim phi = 1, which is
-            //  false here: Bromley's surface supplies the osmotic coefficient).
-            std::cout << "  aqueous activity: Bromley (1973) on one excess-"
-                         "Gibbs surface (A = " << std::setprecision(4) << A
-                      << ") -- "
-                      << activity_->validityDomain().bannerPhrase()
-                      << "; per-ion gamma and a_w from the osmotic coefficient "
-                         "of the same surface (NOT phi = 1); B per pair is "
-                         "announced with its origin\n"
-                      << std::defaultfloat;
+        //  (Until 2026-12-23 a branch here printed the banner of `bromley`,
+        //  the per-ion engineering correlation, whose surface supplied its
+        //  own osmotic coefficient.  That model and `meissner` were retired
+        //  by the owner: on the same NaCl data they erred several times more
+        //  than Pitzer and eNRTL in the osmotic coefficient and the heat of
+        //  dilution, and neither is an excess-Gibbs function a heat of
+        //  mixing can be derived from.  A case naming either never reaches
+        //  this banner: AqueousActivity::New refuses it by name, with the
+        //  sentence retiredActivityModelRefusal writes, before the solver
+        //  exists.  Nothing falls back to Davies or to Pitzer in its place;
+        //  git history keeps the branch.)
         else if (!set_.empty())
             //  C715 E4-0d: a set-owned model (eNRTL/<set>) works on the
             //  MOLE-FRACTION basis over TRUE water; its water activity is

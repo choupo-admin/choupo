@@ -150,7 +150,7 @@ export function colourPipes(pipes: ScenePipe[], mode: ColourMode,
       colours: pipes.map((p) => PHASE_COLOURS[phaseOf(p.vf)]),
       neutral: pipes.map((p) => phaseOf(p.vf) === "unknown"),
       legend: {
-        title: "Pipe colour: phase", kind: "category", unit: "",
+        title: "Pipe color: phase", kind: "category", unit: "",
         entries: order.filter((ph) => seen.has(ph))
           .map((ph) => ({ label: PHASE_WORDS[ph], colour: PHASE_COLOURS[ph] })),
         notes: [],
@@ -161,9 +161,9 @@ export function colourPipes(pipes: ScenePipe[], mode: ColourMode,
   const pub = vals.filter((v): v is number => v !== null);
   const unit = mode.kind === "T" ? "K" : mode.kind === "P" ? "bar" : "mol/mol";
   const disp = (v: number) => (mode.kind === "P" ? v / 1e5 : v);
-  const title = mode.kind === "T" ? "Pipe colour: temperature"
-    : mode.kind === "P" ? "Pipe colour: pressure"
-    : `Pipe colour: mole fraction of ${mode.component}`;
+  const title = mode.kind === "T" ? "Pipe color: temperature"
+    : mode.kind === "P" ? "Pipe color: pressure"
+    : `Pipe color: mole fraction of ${mode.component}`;
   const nNeutral = vals.filter((v) => v === null).length;
   const notes: string[] = [];
   if (mode.kind === "x")
@@ -171,13 +171,13 @@ export function colourPipes(pipes: ScenePipe[], mode: ColourMode,
       + "a stream that publishes a composition without this component carries 0");
   else notes.push("read from the engine's stream table (as published on the pipe)");
   if (nNeutral > 0)
-    notes.push(`${nNeutral} pipe${nNeutral === 1 ? "" : "s"} grey: the value is not published for `
+    notes.push(`${nNeutral} pipe${nNeutral === 1 ? "" : "s"} gray: the value is not published for `
       + `${nNeutral === 1 ? "its stream" : "their streams"}`);
   if (pub.length === 0) {
     const what = mode.kind === "x" ? "composition" : mode.kind === "T" ? "temperature" : "pressure";
     return { colours: pipes.map(() => NEUTRAL_COLOUR), neutral: pipes.map(() => true),
              legend: { title, kind: "scale", unit, entries: [],
-                       notes: [`no pipe carries a published ${what}: all grey`] } };
+                       notes: [`no pipe carries a published ${what}: all gray`] } };
   }
   const [lo, hi] = mode.kind === "x"
     ? niceRange(0, Math.max(...pub))

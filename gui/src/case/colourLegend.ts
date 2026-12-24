@@ -109,7 +109,7 @@ export function streamLegend(inp: StreamLegendInput): ColourLegend {
     if (inp.scale.scale === "log") qualifiers.push("log scale");
     if (inp.scale.origin === "fixed") {
       qualifiers.push("fixed range");
-      notes.push("values outside the range take the end colours");
+      notes.push("values outside the range take the end colors");
     }
     if (inp.scale.degenerate) {
       ticks = [`all ${fmt(inp.scale.min)}`];
@@ -145,7 +145,7 @@ export function unitLegend(kpi: string, uc: UnitColouring, map: ColorMap,
   let stops: string[];
   let ticks: string[];
   if (uc.map === "diverging") {
-    qualifiers.push("centred at 0");
+    qualifiers.push("centered at 0");
     stops = sampleStops("coolwarm");
     ticks = [formatSig(-uc.maxAbs), "0", formatSig(uc.maxAbs)];
     //  The SIGN is the one each unit publishes, and for a duty it does not

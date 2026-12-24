@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*137 of 137 registered operations carry a schema and are documented below.*
+*138 of 138 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -903,17 +903,17 @@ A hydrocyclone classifying a slurry on the case's size grid. Model declared: the
 
 ## `ionActivity`  (ionActivity operation)
 
-Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family (Bromley's single excess-Gibbs surface), as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality. Bromley records: a pair record wins over eq. (14) built from the ion values; a salt with neither is ESTIMATED with B = 0 and announced. For model bromley the run also reports the identity diagnostics dev_bromley_eq4, dev_bromley_eq5 and dev_bromley_gibbsDuhem.
+Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family, as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `cation` | ✓ | string | — | Species key of the cation, e.g. Na. Its charge comes from its own species record. |
 | `anion` | ✓ | string | — | Species key of the anion, e.g. Cl. |
 | `molality` |   | object | — | `{ from ...; to ...; n ...; }` — the molality range to sweep. Absent, a default scan is used. |
-| `temperature` |   | number | K | Defaults to 298.15 K. Bromley's B is a 25 C value: off 298.15 K the run announces that. |
+| `temperature` |   | number | K | Defaults to 298.15 K. |
 | `validation` |   | object | — | `{ dataset <file>; series <name>; }` -- a published dataset (a `series (...)` list or a `columns`/`data` table with m, gamma, phi) to com… |
 | `output` |   | object | — | `{ file <name>.csv; }` — where the per-row results are written, relative to the case directory. |
-| `model` | ✓ | string | — | Name of the per-ion activity model, e.g. bromley. |
+| `model` | ✓ | string | — | Name of the per-ion activity model, e.g. pitzerHMW. |
 
 ## `ionExchanger`  (ionExchanger operation)
 
@@ -1505,13 +1505,23 @@ A pure fluid from its REFERENCE (multiparameter Helmholtz-energy) equation of st
 | `saturation` |   | object | — | psat, rhoL, rhoV, h and s of both phases and hLV at T, by the Maxwell criterion (equal p and g), from the triple point to the critical po… |
 | `output` |   | object | — | `{ file <name>.csv; }` -- optional; writes a one-row CSV of the state (12 significant digits, SI). |
 
+## `saltSolutionTables`  (saltSolutionTables operation)
+
+Properties of an aqueous salt solution from the DEDICATED FORMULATION the engine found for the package's exact component set (kernel PatekLiBr; first set {LiBr, water}, Patek & Klomfar, Int. J. Refrig. 29 (2006) 566; crystallisation line Boryta 1970). The case names no formulation: it declares components ( LiBr water ) and a general model in constant/thermoPhysPropDict, and the package build finds the formulation registered for that set (parameters/solution/LiBr-water.dat) and announces it. A package whose set has no PatekLiBr formulation, or that writes dedicatedFormulation off;, is refused by name. A propsDict operation under choupoProps, NOT a flowsheet unit. At load the record's check values (the paper's Table 9) are reproduced and the run is REFUSED if any is off by more than one unit of its last printed digit. Give exactly ONE mode block: point, isosteres or crystallisation. A state outside the window (273.16-500 K, 0-75 wt %), below the crystallisation line or beyond the last measured crystallisation point is refused, the margin in K in the sentence. h and s are on the formulation's datum (IAPWS-95 water; solution h = s = 0 at w = 0.50, 273.15 K), not the engine's element datum. Theory Guide sec:patek-libr; tutorial tutorials/props/electrolyte/libr01_patek_absorption.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `point` |   | object | — | p, rho, cp, h, s per kg of solution, the mole fraction x and the margin to crystallisation in K, printed and stored as diagnostics (p_kPa… |
+| `isosteres` |   | object | — | One table per mass fraction, n temperatures from `from` to `to`. A row outside the window or below the crystallisation line is NOT evalua… |
+| `crystallisation` |   | object | — | The record's measured crystallisation points (w, T) and, for those inside the window, the vapour pressure there. Takes no keys. An output… |
+| `output` |   | object | — | `{ file <name>.csv; }` -- required by `isosteres` and `crystallisation`, optional for `point`. Columns canonical SI per kg of solution. |
+
 ## `scalingScan`  (scalingScan operation)
 
 Concentration scan of a water analysis, the RO/evaporator scaling audit: the declared analysis is concentrated point by point along a recovery axis, the full speciation is solved at each point, and every mineral's saturation index is reported — WHERE each scale becomes possible, before any membrane is sized. Takes the same solution-definition keys as `speciate` (totals, pH incl. `solve`, atmosphere for an open system, temperature, equilibrate for allowed precipitation); adds the recovery axis and, with an equilibrate block, a `feedFlow` that turns precipitation into kg/day. `feedFlow` without `equilibrate` is REFUSED — it only feeds a rate an SI-only scan does not compute — and a bare number is refused too: it needs a volumetric unit.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
-| `compareWith` |   | string | - | Opt-in (C698 S5): prints, once per reported state, a table of mean ionic activity coefficients by pitzerHMW and by the named family, thei… |
 | `analyticalTotals` |   | object | — | `{ Ca 84 mg/L; ... }` — the feed water. `totals` is a synonym. |
 | `totals` |   | object | — |  |
 | `pH` |   | ? | — | A number to fix it, or `solve` to compute it per point. |
@@ -1611,7 +1621,6 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
-| `compareWith` |   | string | - | Opt-in (C698 S5): prints, once per reported state, a table of mean ionic activity coefficients by pitzerHMW and by the named family, thei… |
 | `analyticalTotals` |   | object | — | `{ Na 0.486 mol/kg; Cl 0.566 mol/kg; ... }` — the element/master totals the solution is made of. `totals` is accepted as a synonym. |
 | `totals` |   | object | — | Synonym of `analyticalTotals`. |
 | `composition` |   | object | — | Alternative to the totals block for a case that states the solution as a composition. |

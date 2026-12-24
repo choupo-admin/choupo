@@ -85,14 +85,14 @@ export type MethodToolId =
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "isopiestic-method" | "electrolyte-models" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
-  | "filter-press-cycle" | "crystallization" | "freeze-drying"
+  | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry"
   | "filter-press-cycle"
   | "particle-size-milling"
   | "solid-liquid-separation"
@@ -585,7 +585,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Cold from heat",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn without a number and the records that explain why; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
     theory: "sec:cold-from-heat",
   },
   {
@@ -599,6 +599,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions; a sealed tank of water heated at constant volume (Experiment 2): the level in the sight glass rises to a liquid-full tank or falls to a dry one according to the mean density against the critical density, the pressure is the saturation pressure of the temperature while two phases remain, and the state after the last phase is gone is read from the reference equation; a valve beside the piston (Experiment 3): the valve keeps the enthalpy, an ideal gas keeps its temperature, nitrogen and carbon dioxide cool, hydrogen at room temperature warms, the sign changes at an inversion temperature read between two engine rows, the mean Joule-Thomson coefficient is the page's finite difference, and the reference equations of nitrogen and carbon dioxide give a second outlet temperature; a closed binary charge boiled under a piston at constant pressure (Experiment 4): the first bubble is richer in the volatile component, the last drop poorer, the boiling range and the heat across it are differences of engine rows, and the lever rule divides the charge.",
     theory: "sec:thermo-experiments",
+  },
+  {
+    //  C1040 (2026-12-23, Vítor: how can calorimetry tell so much about molecules?): one kind of heat
+    //  per section; rows recorded by bin/curate/c1040_calorimetry_rows.py, measured values quoted.
+    id: "calorimetry", level: "intro",
+    blurb: "Molecular shape, disorder, strain, ions and equilibrium read from measured heat.",
+    label: "Calorimetry: what measured heat says about molecules",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "What each kind of measured heat reveals about molecules: the heat capacity of a gas as a sum of translation, rotation and vibration, with the temperature as a control; the absolute entropy of benzoic acid as the area under C/T from 0 K, with the jump at the melting point; the residual entropy of ice and carbon monoxide as frozen disorder; the enthalpy of formation from the heat of combustion; ring strain and the stability of benzene; the ideal solubility of a solid from its heat of fusion; the entropy of vaporization of plain, hydrogen-bonded and pairing liquids; the heat of mixing of ethanol and water as the slope of the excess Gibbs energy; the heat of neutralization as evidence of complete dissociation; the equilibrium constant of the ammonia synthesis from thermal data beside the measured one. Ten worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:calorimetry-molecules",
+    fedBy: "gui/src/ui/methods/calorimetryTable.json (bin/curate/c1040_calorimetry_rows.py: props runs on the catalogue and neutralisation01_hcl_naoh_heat) and the solubilities of slePairData.ts",
   },
   {
     //  REARCHITECTED 2026-08-29 on the owner's pedagogical ruling: one page,
@@ -1328,6 +1340,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Why a second salt with a common ion changes a salt's solubility (common ion against ionic strength); what the single-salt Pitzer parameters predict for NaCl + KCl + water; how θ and ψ follow from a measured solubility curve by linear least squares, in-sample at the fitted temperature and held out at the others; the solubility product from a record or from the measured binary; the eutonic point; other second salts; a cooling crystallization.",
     theory: "ch:pitzer-hmw",
   },
+  //  C1046 (2026-12-23, Vítor: should the isopiestic method appear?): where a measured activity coefficient
+  //  of a salt comes from; rows recorded by bin/curate/c1046_isopiestic_rows.py, weighings of Stokes quoted.
+  {
+    id: "isopiestic-method", level: "advanced", blurb: "Weighed dishes that share one vapor give a salt's activity coefficient.",
+    label: "The isopiestic method: where electrolyte data come from",
+    discipline: "Property data & parameters", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How the activity coefficient of a salt is measured: the water activity as the quantity an experiment reaches; the isopiestic chamber, in which dishes of several salts exchange water through the vapor until their vapor pressures agree and are then weighed; the osmotic coefficient from the ratio of two molalities, on Stokes's weighings of CaCl2 against NaCl; the Gibbs-Duhem integral in the square root of the molality, and why its lower end needs the limiting law; the reference salts and the absolute measurements under them; freezing points, vapor pressures and cell voltages with the range of each; the fit of Pitzer parameters to the resulting table. Seven worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:isopiestic-method",
+    fedBy: "gui/src/ui/methods/isopiesticTable.json (bin/curate/c1046_isopiestic_rows.py: ionActivity runs on the catalogue's pairs, fpd01_nacl_freezing and electrolyteFit01_nacl)",
+  },
   //  CHOOSING AN ELECTROLYTE MODEL (scope approved by Vitor, relayed by the
   //  coordinator, 2026-11-12).  ENGINE: Pitzer and eNRTL through the package a
   //  unit declares (electrolyteActivity), Davies through the speciation solver
@@ -1340,46 +1363,34 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Activity models for aqueous electrolytes",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution's composition calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
+    teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution calls for by its use: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, a formulation of its own for LiBr-water and NaOH-water; and the engine's refusal, by name, of a pair the catalogue lacks.",
     theory: "ch:electrolytes",
   },
-  //  C704 chapter 2 (docs/design/c704-electrolyte-models-section.md): the engineering
-  //  family of the section "Electrolyte activity models".  ENGINE: one `ionActivity`
-  //  run per salt, three operations (Pitzer, Bromley, Meissner) scored against the
-  //  tree's evaluated tables by the engine's own gamma_AAD_pct.  PAGE: three
-  //  declared definitions (the reduced coefficient, a per-cent difference).
-  {
-    id: "electrolyte-engineering", level: "advanced", blurb: "Bromley and Meissner beside Pitzer: one parameter per salt.",
-    label: "Engineering family of electrolyte activity models",
-    discipline: "Property data & parameters", kind: "selection", status: "live",
-    origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
-    theory: "sec:bromley-engineering",
-  },  //  C704 chapter 4 (docs/design/c704-electrolyte-models-section.md): where the temperature
-  //  dependence of an electrolyte model comes from.  ENGINE: nine ionActivity runs of KCl scored
-  //  against Snipes, Manly and Ensor (1975), a Pitzer-Bromley grid over temperature, one run for
+  //  C704 chapter 4 (docs/design/c704-electrolyte-models-section.md): where the temperature
+  //  dependence of an electrolyte model comes from.  ENGINE: three ionActivity runs of KCl scored
+  //  against Snipes, Manly and Ensor (1975), a Pitzer grid over temperature per salt, one run for
   //  the validity sentence, nine speciate runs of gypsum and anhydrite.  PAGE: the counts of the
-  //  catalogue's Pitzer records and two declared steps (a per-cent difference, a total minus a
-  //  precipitated amount).
+  //  catalogue's Pitzer records and three declared steps (a per-cent difference, a mean enthalpy
+  //  between two temperatures, a total minus a precipitated amount).
   {
     id: "electrolyte-temperature", level: "advanced", blurb: "Where an electrolyte model's temperature dependence comes from.",
     label: "Temperature dependence of electrolyte models",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
+    teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients on Pitzer, where the deviation of a record fitted at 25 °C grows with temperature; a pair used outside the span of its record, with the engine's own sentence, and the molality its slopes reach; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
     theory: "sec:pitzer-temperature-forms",
   },
-  //  C704 chapter 5 (docs/design/c704-electrolyte-models-section.md): two models side by side.
-  //  ENGINE: speciate runs with compareWith bromley, the ionActivity grid of chapter 4, Na2SO4 on three
-  //  families.  REFERENCE: the published expected files of the reverse-osmosis twins (recorded runs).
-  //  PAGE: a per-cent difference, a difference in points, a largest molality over a grid.
+  //  C704 chapter 5, rewritten for C1047: Pitzer and eNRTL on one solution.
+  //  ENGINE: one run per salt with both models on one grid and both fitted to the measured table.
+  //  REFERENCE: the evaluated tables, the weighings of Stokes, the records' counts and ranges.
+  //  PAGE: relative differences, their means and maxima.  ASSUMPTION: the salt.
   {
-    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the range of the two predictions.",
-    label: "Two electrolyte models side by side",
+    id: "electrolyte-side-by-side", level: "advanced", blurb: "Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.",
+    label: "Pitzer and eNRTL side by side",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
-    theory: "sec:electrolyte-side-by-side",
+    teaches: "What each electrolyte model of the engine is for: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, and the formulations of LiBr-water and NaOH-water; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C with Pitzer and eNRTL, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
+    theory: "sec:electrolyte-pitzer-enrtl",
   },
   //  C704 chapter 3 (docs/design/c704-electrolyte-models-section.md): parameter sets and the
   //  history of gypsum.  ENGINE: `speciate` with equilibrate, four runs (three Pitzer sets, Davies).
@@ -3074,6 +3085,8 @@ export const TOOL_ALIASES: Readonly<Record<string, string>> = {
   "which-towel-dries-first": "equilibrium-moisture",
   "why-did-it-not-dry": "dryer-diagnosis",
   "distillation-not-the-villain": "column-exergy-heat-pump",
+  //  2026-12-23 (C1047): the chapter on Bromley and Meissner was withdrawn; its reader lands on the comparison of models.
+  "electrolyte-engineering": "electrolyte-side-by-side",
 };
 
 /** The current id for an address's tool id (itself when it is not an alias). */

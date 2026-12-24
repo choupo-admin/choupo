@@ -497,6 +497,7 @@
         "thermometer-trust",
         "what-is-entropy",
         "thermo-experiments",
+        "calorimetry",
         "gibbs-chemical-potential",
         "pure-fluid-states",
         "rankine-cycle",
@@ -528,11 +529,11 @@
         "syngas",
         "ionic-solutions",
         "bjerrum",
+        "isopiestic-method",
         "electrolyte-models",
-        "electrolyte-engineering",
+        "electrolyte-side-by-side",
         "electrolyte-parameter-sets",
         "electrolyte-temperature",
-        "electrolyte-side-by-side",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -548,6 +549,7 @@
             "thermometer-trust",
             "what-is-entropy",
             "thermo-experiments",
+            "calorimetry",
             "gibbs-chemical-potential"
           ]
         },
@@ -621,11 +623,11 @@
           "tools": [
             "ionic-solutions",
             "bjerrum",
+            "isopiestic-method",
             "electrolyte-models",
-            "electrolyte-engineering",
+            "electrolyte-side-by-side",
             "electrolyte-parameter-sets",
             "electrolyte-temperature",
-            "electrolyte-side-by-side",
             "salt-mixing",
             "sour-water"
           ]
@@ -1361,6 +1363,12 @@
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
+        },
+        {
           "tool": "gibbs-chemical-potential",
           "label": "Gibbs energy",
           "why": "The Gibbs energy as the potential at fixed T and P, the chemical potential, and what equal potentials mean, on water on its saturation line, a reacting gas and a liquid pair.",
@@ -1611,9 +1619,15 @@
     {
       "id": "electrolyte-model-choice",
       "title": "Electrolyte activity models",
-      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
       "href": "/app/?workspace=methods&family=electrolyte-model-choice",
       "steps": [
+        {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
+        },
         {
           "tool": "electrolyte-models",
           "label": "Equations and the 25 °C tables",
@@ -1621,10 +1635,10 @@
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Pitzer and eNRTL side by side",
+          "why": "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -1637,12 +1651,6 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
-        },
-        {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ]
     },
@@ -2463,8 +2471,8 @@
       ]
     }
   ],
-  "liveTools": 177,
-  "registryTools": 177,
+  "liveTools": 178,
+  "registryTools": 178,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2594,7 +2602,7 @@
       "blurb": "Steam can make cold: absorption, the steam jet, and their costs.",
       "level": "intro",
       "discipline": "Thermodynamics",
-      "teaches": "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn without a number and the records that explain why; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+      "teaches": "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
       "origins": [
         "engine",
         "page",
@@ -2618,6 +2626,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=thermo-experiments"
+    },
+    {
+      "id": "calorimetry",
+      "label": "Calorimetry: what measured heat says about molecules",
+      "blurb": "Molecular shape, disorder, strain, ions and equilibrium read from measured heat.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "What each kind of measured heat reveals about molecules: the heat capacity of a gas as a sum of translation, rotation and vibration, with the temperature as a control; the absolute entropy of benzoic acid as the area under C/T from 0 K, with the jump at the melting point; the residual entropy of ice and carbon monoxide as frozen disorder; the enthalpy of formation from the heat of combustion; ring strain and the stability of benzene; the ideal solubility of a solid from its heat of fusion; the entropy of vaporization of plain, hydrogen-bonded and pairing liquids; the heat of mixing of ethanol and water as the slope of the excess Gibbs energy; the heat of neutralization as evidence of complete dissociation; the equilibrium constant of the ammonia synthesis from thermal data beside the measured one. Ten worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=calorimetry"
     },
     {
       "id": "what-is-temperature",
@@ -3408,12 +3431,27 @@
       "href": "/app/?workspace=methods&tool=salt-mixing"
     },
     {
+      "id": "isopiestic-method",
+      "label": "The isopiestic method: where electrolyte data come from",
+      "blurb": "Weighed dishes that share one vapor give a salt's activity coefficient.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "How the activity coefficient of a salt is measured: the water activity as the quantity an experiment reaches; the isopiestic chamber, in which dishes of several salts exchange water through the vapor until their vapor pressures agree and are then weighed; the osmotic coefficient from the ratio of two molalities, on Stokes's weighings of CaCl2 against NaCl; the Gibbs-Duhem integral in the square root of the molality, and why its lower end needs the limiting law; the reference salts and the absolute measurements under them; freezing points, vapor pressures and cell voltages with the range of each; the fit of Pitzer parameters to the resulting table. Seven worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=isopiestic-method"
+    },
+    {
       "id": "electrolyte-models",
       "label": "Activity models for aqueous electrolytes",
       "blurb": "Davies, Pitzer and eNRTL against measured activities; the model a solution needs.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution's composition calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
+      "teaches": "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution calls for by its use: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, a formulation of its own for LiBr-water and NaOH-water; and the engine's refusal, by name, of a pair the catalogue lacks.",
       "origins": [
         "engine",
         "page",
@@ -3424,28 +3462,12 @@
       "href": "/app/?workspace=methods&tool=electrolyte-models"
     },
     {
-      "id": "electrolyte-engineering",
-      "label": "Engineering family of electrolyte activity models",
-      "blurb": "Bromley and Meissner beside Pitzer: one parameter per salt.",
-      "level": "advanced",
-      "discipline": "Property data & parameters",
-      "teaches": "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
-      "origins": [
-        "engine",
-        "page",
-        "reference",
-        "assumption"
-      ],
-      "alt": [],
-      "href": "/app/?workspace=methods&tool=electrolyte-engineering"
-    },
-    {
       "id": "electrolyte-temperature",
       "label": "Temperature dependence of electrolyte models",
       "blurb": "Where an electrolyte model's temperature dependence comes from.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
+      "teaches": "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients on Pitzer, where the deviation of a record fitted at 25 °C grows with temperature; a pair used outside the span of its record, with the engine's own sentence, and the molality its slopes reach; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
       "origins": [
         "engine",
         "page",
@@ -3457,11 +3479,11 @@
     },
     {
       "id": "electrolyte-side-by-side",
-      "label": "Two electrolyte models side by side",
-      "blurb": "Two electrolyte models on one state: the range of the two predictions.",
+      "label": "Pitzer and eNRTL side by side",
+      "blurb": "Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
+      "teaches": "What each electrolyte model of the engine is for: Pitzer for waters near 25 °C, eNRTL for mixed solvents and amine solutions, Edwards-Pitzer for volatile weak electrolytes, and the formulations of LiBr-water and NaOH-water; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C with Pitzer and eNRTL, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
       "origins": [
         "engine",
         "page",

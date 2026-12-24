@@ -1,9 +1,13 @@
 # economics04_building_royalty_breakeven
 
+## What the case is
+
 The four economic extensions of the plant-design (PIF) reports, in one small
 plant: a building cost from the GMP rooms' areas, the two break-evens, a
 royalty inside a declared patent window, and the working capital by three
 methods.
+
+## The plant and what it declares
 
 The plant is `sprayDryer07_design` (one sized spray dryer, 100 kg/h of a
 40 wt% sugar liquor) standing in the 17-room, two-floor oral-solid-dose block
@@ -26,6 +30,8 @@ reason:
   the patent window.  A royalty with no declared window is refused.
 * `workingCapitalMethods` -- 10 % of sales and 20 % of the fixed capital beside
   the 15 % of FCI the appraisal uses; the spread is printed.
+
+## The numbers and their check
 
 Every price, rate and fraction is an author-set teaching round number, not a
 datum.  `bin/curate/check_economic_extensions.py` recomputes each published

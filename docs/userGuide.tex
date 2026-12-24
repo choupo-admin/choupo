@@ -2944,7 +2944,7 @@ cutDiameter 20e-6 m; \} \}} (or \code{fraction 0.15;}, exactly one of the two) s
 size classes of the powder's own distribution below the cut to the exhaust stream as a
 solid; the case declares the share, the engine does not predict it.  Mass, elements and
 energy close; the residual water stays on the powder
-(\file{sprayDryer08\_fines}; Theory Guide, \S\ref{sec:spray-dryer-fines}).  The
+(\file{sprayDryer08\_fines}; Theory Guide, \emph{Fines on the exhaust}).  The
 particle-temperature column of the axial profile is named \code{T\_particle\_drawn}: an
 interpolation between the wet bulb and the gas, not a solved temperature.
 
@@ -3809,7 +3809,7 @@ follow the case's property choices) or \emph{declared} (the case gave it).  A
 number the engine did not record reads ``value not recorded''.  The app only
 displays the engine's table; it computes and rewords nothing.  The section is
 absent from a result that has no such block.  What the three classes mean is
-in the Theory Guide, \S\ref{sec:liquid-property-sources}.
+in the Theory Guide, \emph{Where a unit takes its liquid properties from}.
 
 \paragraph{The PFD as a printable sheet.}\label{sec:pfd-sheet}
 Exporting the flowsheet has two forms.  The canvas \emph{Colours} menu,
@@ -4573,7 +4573,7 @@ bulb through the constant-rate period and then integrates one lumped temperature
 water, heated by the air through $h=k_Y c_H$ (the wet bulb's own Lewis~$=1$ relation) and cooled by the
 evaporation; the solid needs a \code{solidHeatCapacity} and the moisture a \code{liquidHeatCapacity}, and
 the unit's heat balance closes in \code{solidEnergy\_closure\_rel}
-(\file{dryer03\_solid\_temperature}; theory: Theory Guide, \S\ref{sec:batch-dryer-solid-T}).
+(\file{dryer03\_solid\_temperature}; theory: Theory Guide, \emph{The solid's temperature in the falling-rate period}).
 
 %  Engine: src/unitOperations/batch/BatchDiafilter.{H,cpp} (schema
 %  gui/schemas/operations/batchDiafilter.schema.json); witnesses
@@ -5509,7 +5509,7 @@ table, thermo foundation) open on demand as workspaces.
         to disk).  After a run the card of a unit that priced a liquid
         also lists \emph{Liquid properties used}: the number, the state it
         was asked at and where it came from, in the engine's words, with
-        a link to the Theory Guide (\S\ref{sec:liquid-property-sources});
+        a link to the Theory Guide (\emph{Where a unit takes its liquid properties from});
         a unit with nothing to report shows no such section.
   \item \textbf{Double-click} --- pops the unit out, or drills into a
         composite sector (the drilled sub-case is seeded from the

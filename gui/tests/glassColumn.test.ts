@@ -235,7 +235,7 @@ describe("the rendered figure", () => {
   });
   it("the legend's end values are the run's: composition 0 to 1, temperature T_top to T_bottom", () => {
     const hc = html({ model: col });
-    expect(hc).toContain("liquid / vapour mole fraction of benzene");
+    expect(hc).toContain("liquid / vapor mole fraction of benzene");
     const ht = html({ model: col, mode: "temperature" });
     expect(ht).toContain(`${col.T_top.toFixed(1)} K`);
     expect(ht).toContain(`${col.T_bottom.toFixed(1)} K`);
@@ -299,11 +299,11 @@ describe("deriveTraffic on the real run (page derivation)", () => {
     expect(rel(t.L[N - 2]!, col.parts["sumpLiquid"]!.F_kmolh)).toBeLessThan(1e-6);
     expect(t.L[N - 1]).toBeCloseTo(col.B, 9);
   });
-  it("the top vapour is D (R + 1)", () => {
+  it("the top vapor is D (R + 1)", () => {
     expect(rel(t.V[0]!, col.D * (col.R + 1))).toBeLessThan(1e-6);
     expect(t.V[0]!).toBeCloseTo(150, 6);
   });
-  it("every envelope closes for every component to 1e-9 relative to the top vapour", () => {
+  it("every envelope closes for every component to 1e-9 relative to the top vapor", () => {
     let worst = 0;
     for (let j = 1; j <= N - 1; ++j)
       for (const c of col.components) {
@@ -358,7 +358,7 @@ describe("columnScene3d", () => {
   const hyd = { traySpacing_m: 0.5, weirHeight_m: 0.05, diameter_m: 1.35, downcomerAreaFraction: 0.12 };
   const col = readGlassColumn(run())!;
   const sc = columnScene3d(col, hyd);
-  it("one plate per stage, with the engine's colour inputs and flags", () => {
+  it("one plate per stage, with the engine's color inputs and flags", () => {
     expect(sc.plates).toHaveLength(15);
     expect(sc.plates[0]!.xLight).toBeCloseTo(0.94414, 4);
     expect(sc.plates[0]!.T).toBeCloseTo(354.39, 2);
@@ -381,7 +381,7 @@ describe("columnScene3d", () => {
     expect(sc.plates[0]!.downcomerBackup_mm!).toBeCloseTo(173.872, 2);
     expect(sc.plates[0]!.downcomerBackupFraction!).toBeCloseTo(0.34774, 4);
   });
-  it("vapour velocity by hand: V_1 = 150 kmol/h at 354.39 K, 101325 Pa, A_net = pi/4 1.35^2 0.88", () => {
+  it("vapor velocity by hand: V_1 = 150 kmol/h at 354.39 K, 101325 Pa, A_net = pi/4 1.35^2 0.88", () => {
     // 41.667 mol/s x 8.31446 x 354.390 / 101325 = 1.2116 m3/s; A_net = 1.4314 x 0.88 = 1.2596 m2
     expect(sc.plates[0]!.vapourVelocity_ms!).toBeCloseTo(0.9619, 3);
     expect(sc.plates[0]!.frothIntensity!).toBeGreaterThan(0);

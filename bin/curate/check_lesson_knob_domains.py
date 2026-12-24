@@ -148,6 +148,12 @@ DOMAINS = [
      "the underflow concentration of thickener01: above 600 kg/m3 the underflow line lies below the compression point and the tangent of "
      "Talmage and Fitch is the construction in use; at 1000 kg/m3 it meets the last height of the test (C0 H0 / H = 250 x 0.360 / 0.090), "
      "beyond which the unit refuses; the knob runs 620 to 900, the range of the recorded sweep (C1033)", False),
+    (M + "isopiesticFacts.ts", "startMolality", 0.1, 3.0,
+     "the common molality of the three dishes at the start: the isopiestic method works from about 0.1 mol/kg upward, and above 3 mol/kg the KCl dish "
+     "would end near its saturation, 4.80 mol/kg, the top of its pair record; the knob runs over the six recorded rows, 0.5 to 3 (C1046)", False),
+    (M + "calorimetryFacts.ts", "gasTemperature", 250.0, 1500.0,
+     "the ideal-gas heat-capacity laws of the six records are declared from 250 to 1500 K (water from 200, argon constant to 6000); the knob "
+     "runs over the recorded rows, 300 to 1000 K, below the bend of the nitrogen polynomial above 1200 K (C1040)", False),
     (M + "freezeDryingFacts.ts", "ductDiameter", 0.0, None,
      "the diameter of a duct is a positive length with no upper physical bound, and the choked flow is page arithmetic valid at any section; "
      "the knob runs 0.1 to 1.2 m, around the 0.1 to 0.8 m of the published dryers (C1034)", False),

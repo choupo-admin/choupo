@@ -87,6 +87,6 @@ describe("the card is on the page and its witness is the engine's tray", () => {
     const th = read("docs/theoryGuide.tex");
     expect(th).toContain("\\label{sec:drying-tray-day}");
     expect(th).toMatch(/t_\\mathrm\{cycle\}=t_\\mathrm\{load\}\+t_\\mathrm\{dry\}/);
-    expect(read("docs/eduToolsGuide.tex")).toContain("Section~\\ref{sec:drying-tray-day}");
+    expect(read("docs/eduToolsGuide.tex")).toContain("\\theorydest{sec:drying-tray-day}");
   });
 });

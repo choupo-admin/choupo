@@ -490,7 +490,7 @@ export function buildLayoutExport(input: LayoutExportInput): { fileName: string;
 <p>This file is self-contained: the layout is embedded as data, and the viewer is Choupo's
 own drawing compiled with three.js ${esc(input.viewer.threeVersion)}.  It loads nothing from
 the network.  Choupo is free software under the GNU GPL-3.0-or-later (choupo.org).</p>
-<details><summary>three.js ${esc(input.viewer.threeVersion)} licence (MIT), bundled in this file</summary>
+<details><summary>three.js ${esc(input.viewer.threeVersion)} license (MIT), bundled in this file</summary>
 <pre>${esc(input.viewer.threeLicence.trim())}</pre></details>
 </footer>`;
 

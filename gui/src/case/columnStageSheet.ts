@@ -249,7 +249,7 @@ export function columnStageModel(unit: UnitSpec, kpis: Kpis | undefined,
       "the local liquid hold-up, liquid load u_L and wetted area a_e/a_p along "
         + "the bed (only their means are published: `holdup_mean`, "
         + "`uL_mean_m3_m2h`, `aeOverAp_mean`)",
-      "the liquid composition along the bed (only the vapour `y` of the light "
+      "the liquid composition along the bed (only the vapor `y` of the light "
         + "key is published; at total reflux x = y on every section, but the "
         + "profile does not carry it)",
     );
@@ -319,16 +319,16 @@ export function columnStageModel(unit: UnitSpec, kpis: Kpis | undefined,
     missing.push("a consistent tray enumeration: the profile's non-zero "
       + "`floodApproach` rows do not match the `nTrays` KPI");
 
-  if (Vst) missing.push("the liquid molar flow of each stage (only the vapour "
+  if (Vst) missing.push("the liquid molar flow of each stage (only the vapor "
     + "`V_kmol_h` is in the profile)");
-  else missing.push("the liquid and vapour molar flows of each stage (only the "
+  else missing.push("the liquid and vapor molar flows of each stage (only the "
     + "section values `L_rect`, `V_rect`, `L_strip`, `V_strip` are published, "
     + "and those are what is drawn)");
   if (hasHydraulics) {
     missing.push(
-      "per tray: the vapour velocity and the flood velocity "
+      "per tray: the vapor velocity and the flood velocity "
         + "(`TrayHydraulics::Stage::uVapour`, `uFlood`), and the flow parameter "
-        + "F_LV with its capacity C_SB -- the vapour-load axis, the liquid-load "
+        + "F_LV with its capacity C_SB -- the vapor-load axis, the liquid-load "
         + "axis and the flood line of the operating window",
       "per tray: the hole velocity and the weep-point hole velocity "
         + "(`Stage::u_h`, `u_hMin`) and the weep verdict (`Stage::weeps`) -- "
@@ -742,7 +742,7 @@ export function stageFigureSvg(inp: FigureInput): StageFigure {
 
   notes.unshift(toScale
     ? (packed ? `The bed is drawn TO SCALE: its declared height and diameter in one scale.`
-      : `The tray stack is drawn TO SCALE: the tray spacing and the diameter in one scale${Hshell ? `, and the shell at the sheet's height H = ${f.n(Hshell)} m centred on the stack (how the leftover height splits between top space and sump is not published)` : ""}.`)
+      : `The tray stack is drawn TO SCALE: the tray spacing and the diameter in one scale${Hshell ? `, and the shell at the sheet's height H = ${f.n(Hshell)} m centered on the stack (how the leftover height splits between top space and sump is not published)` : ""}.`)
     : (packed ? `The bed is NOT to scale: its height or diameter is not declared.`
       : `The trays are NOT drawn to scale: ${!D ? "no diameter was published or declared" : !TS ? "no tray spacing was declared or sized" : "at this ratio a true-scale drawing is unreadable"}; one row per stage.`));
   if (!packed) notes.push("Weirs and downcomers are schematic and alternate "
@@ -853,7 +853,7 @@ function stagePanels(m: ColumnStageModel, k: Kpis, unit: UnitSpec, f: Fmt,
     if (r.stage === m.worst) tags.push(`<span class="cs-tag bad">worst tray</span>`);
     for (const fd of m.feeds) if (fd.stage === r.stage) tags.push(`<span class="cs-tag">feed ${esc(fd.name)}</span>`);
     for (const d of m.draws) if (d.stage === r.stage) tags.push(`<span class="cs-tag">${esc(d.name)} draw</span>`);
-    if (r.isTray === false) tags.push(`<span class="cs-tag">not a tray (no vapour traffic rated)</span>`);
+    if (r.isTray === false) tags.push(`<span class="cs-tag">not a tray (no vapor traffic rated)</span>`);
     const head = m.kind === "packed"
       ? `<h3>Bed at z = ${f.n(r.z)} m <span>(point ${r.stage} of ${m.rows.length}, z from the bed bottom)</span></h3>`
       : `<h3>Stage ${r.stage} ${tags.join(" ")}</h3>`;
@@ -995,7 +995,7 @@ export function columnStageSection(unit: UnitSpec, kpis: Kpis | undefined,
   <div class="cs-sel${plan ? "" : " noplan"}">
     ${plan ? `<div class="cs-plan"><h3>Tray plan <span>(every tray: the geometry is one declaration)</span></h3>${plan.svg}<ul class="notes one">${plan.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}
     <div class="cs-stages">${stagePanels(m, k, unit, f, selected)}
-      ${m.kind === "trays" && m.hasHydraulics ? `<p class="cs-why"><b>Why bars and not an operating window.</b> A tray's operating window plots its vapour load against its liquid load inside the flood, entrainment, weeping and downcomer-backup limit lines. This run publishes the approach to flood, the tray pressure drop and the downcomer backup for each tray, but not the loads nor any limit line, so the window is not drawn; what it would need is listed below.</p>` : ""}
+      ${m.kind === "trays" && m.hasHydraulics ? `<p class="cs-why"><b>Why bars and not an operating window.</b> A tray's operating window plots its vapor load against its liquid load inside the flood, entrainment, weeping and downcomer-backup limit lines. This run publishes the approach to flood, the tray pressure drop and the downcomer backup for each tray, but not the loads nor any limit line, so the window is not drawn; what it would need is listed below.</p>` : ""}
     </div>
   </div>
   <h2>Stage table <span>· click a header to sort, a row to select</span></h2>

@@ -165,7 +165,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "Perry's two thresholds and says when a choice runs against them.  A batch tray dryer "
       + "is rarely economical except for a long heating cycle (over 12 to 24 h), several "
       + "products that need strict batch identity, or quantities that do not justify "
-      + "continuous equipment (Perry p.12-38), which is why pharmaceutical plants use it; "
+      + "continuous equipment (Perry p.12-39), which is why pharmaceutical plants use it; "
       + "pharmaceutical freeze drying is usually batchwise for the same reason, good "
       + "manufacturing practice (van 't Land p.232).  The mode also limits the choice of type: "
       + "among the nine, the spray, rotary, belt, drum and flash dryers are continuous, the tray "
@@ -690,7 +690,7 @@ export const DRYER_SELECTION_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Perry puts batch dryers below about 50 kg/h and continuous dryers generally "
       + "above 1 t/h; several grades needing strict batch identity is one of the three "
-      + "situations in which a batch tray dryer is economical (p.12-36 and 12-38).",
+      + "situations in which a batch tray dryer is economical (p.12-36 and 12-39).",
   },
   {
     id: "energy", steps: [10],

@@ -157,6 +157,10 @@ import { SC_QUIZ, SC_STEPS } from "../src/ui/methods/stiffChemistryLesson.js";
 import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 import { TOWEL_QUIZ, TOWEL_STEPS } from "../src/ui/methods/whichTowelLesson.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
+import { ISOP_QUIZ } from "../src/ui/methods/isopiesticQuiz.js";
+import { ISOP_STEPS } from "../src/ui/methods/isopiesticLesson.js";
+import { CAL_QUIZ } from "../src/ui/methods/calorimetryQuiz.js";
+import { CAL_STEPS } from "../src/ui/methods/calorimetryLesson.js";
 import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
 import { FD_STEPS } from "../src/ui/methods/freezeDryingLesson.js";
 import { CRYST_QUIZ } from "../src/ui/methods/crystallizationQuiz.js";
@@ -397,6 +401,14 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",
     file: "src/ui/methods/WhyDidItNotDryTool.tsx", tool: WhyDidItNotDryTool,
+  },
+  "isopiestic-method": {
+    quiz: ISOP_QUIZ, quizName: "ISOP_QUIZ", lesson: ISOP_STEPS, lessonName: "ISOP_STEPS",
+    file: "src/ui/methods/IsopiesticMethodTool.tsx",
+  },
+  "calorimetry": {
+    quiz: CAL_QUIZ, quizName: "CAL_QUIZ", lesson: CAL_STEPS, lessonName: "CAL_STEPS",
+    file: "src/ui/methods/CalorimetryTool.tsx",
   },
   "freeze-drying": {
     quiz: FD_QUIZ, quizName: "FD_QUIZ", lesson: FD_STEPS, lessonName: "FD_STEPS",
@@ -1039,7 +1051,7 @@ describe("the quiz coverage (C158)", () => {
     //  statement, and no multiple choice.  tests/dryingBalance.test.ts holds that they are drawn
     //  and that their numbers close; a tool is added here only with a test that does the same.
     //  `glass-adsorber`: tests/glassBedCompare.test.ts (problems drawn, numbers closed on the fixtures).
-    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "column-system", "process-formulation", "gibbs-chemical-potential", "pure-fluid-states", "phases-in-contact", "ionic-solutions", "unit-operation-principle", "glass-column", "membrane-separation", "laval-nozzle", "heat-between-two-streams", "flow-in-a-line", "reactor-balances", "thermodynamic-system", "rankine-cycle", "thermo-experiments", "uf-virtual-lab", "phase-contact", "adsorption-operation", "mixture-equilibrium", "glass-adsorber", "electrolyte-engineering", "electrolyte-parameter-sets", "electrolyte-temperature", "electrolyte-side-by-side", "local-balance", "product-to-investment", "reaction-equilibrium", "equations-to-result"];
+    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "column-system", "process-formulation", "gibbs-chemical-potential", "pure-fluid-states", "phases-in-contact", "ionic-solutions", "unit-operation-principle", "glass-column", "membrane-separation", "laval-nozzle", "heat-between-two-streams", "flow-in-a-line", "reactor-balances", "thermodynamic-system", "rankine-cycle", "thermo-experiments", "uf-virtual-lab", "phase-contact", "adsorption-operation", "mixture-equilibrium", "glass-adsorber", "electrolyte-parameter-sets", "electrolyte-temperature", "electrolyte-side-by-side", "local-balance", "product-to-investment", "reaction-equilibrium", "equations-to-result"];
     const missing = live.filter((t) => QUIZZES[t.id] === undefined && !WORKED_PROBLEMS.includes(t.id)).map((t) => t.id);
     expect(missing, `live tool(s) with no quiz: ${missing.join(", ")}`).toEqual([]);
   });

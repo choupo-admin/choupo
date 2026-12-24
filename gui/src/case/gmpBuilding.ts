@@ -84,7 +84,7 @@ export const FLOW_KINDS: FlowKind[] = ["personnel", "material", "waste"];
 /** The one sentence that says how the interior is drawn (app and export). */
 export const GMP_LEGEND =
   "The GMP interior (building {}): each room a translucent box tinted by its grade (A violet,"
-  + " B blue, C teal, D green, CNC grey) and labelled with its grade and pressure to outside;"
+  + " B blue, C teal, D green, CNC gray) and labeled with its grade and pressure to outside;"
   + " an airlock dashed and named with its regime; a room named in a finding outlined in"
   + " orange with a warning sign; flows as arrows -- personnel blue and lowest, material"
   + " orange and heavier, waste purple and dashed, highest.";
@@ -231,7 +231,7 @@ export function buildingScene(b: GmpBuilding): BuildingScene {
       `pressure ${fmtP(r.pressureToOutside)} to outside`
         + (r.relativeTo !== "outside" ? ` (declared ${fmtP(r.pressure)} vs ${r.relativeTo})` : ""),
       `floor ${r.floor}, ${Number(r.area.toFixed(2))} m², ${r.height} m high`,
-      ...(r.containment ? ["containment: negative to its neighbours"] : []),
+      ...(r.containment ? ["containment: negative to its neighbors"] : []),
       ...(r.atexZone !== undefined ? [`hazardous area: zone ${r.atexZone}`] : []),
       ...(r.ignition ? [`ignition source: ${r.ignition}`] : []),
       ...(r.occupancy !== undefined ? [`occupancy ${r.occupancy}`] : []),

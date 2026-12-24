@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 364,
-  "linkCount": 1634,
-  "chapterCount": 175,
+  "conceptCount": 368,
+  "linkCount": 1647,
+  "chapterCount": 176,
   "concepts": [
     {
       "id": "exact-differential",
@@ -709,6 +709,10 @@
       "title": "Absorption: dissolve, pump, boil out",
       "linkedFrom": [
         {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         }
@@ -743,6 +747,47 @@
       "toolLabel": "Cold from heat",
       "key": "the-steam-jet-an-ejector-for-a-compressor",
       "title": "The steam jet: an ejector for a compressor",
+      "linkedFrom": []
+    },
+    {
+      "id": "equipartition",
+      "name": "Equipartition of energy",
+      "terms": [
+        "equipartition"
+      ],
+      "not": [],
+      "tool": "calorimetry",
+      "toolLabel": "Calorimetry: what measured heat says about molecules",
+      "key": "heat-capacity-of-a-gas-and-the-motions-of-its-molecules",
+      "title": "Heat capacity of a gas and the motions of its molecules",
+      "linkedFrom": []
+    },
+    {
+      "id": "residual-entropy",
+      "name": "Residual entropy of a crystal",
+      "terms": [
+        "entropy left in a crystal at 0 K",
+        "frozen disorder"
+      ],
+      "not": [],
+      "tool": "calorimetry",
+      "toolLabel": "Calorimetry: what measured heat says about molecules",
+      "key": "residual-entropy-and-frozen-disorder",
+      "title": "Residual entropy and frozen disorder",
+      "linkedFrom": []
+    },
+    {
+      "id": "ring-strain",
+      "name": "Ring strain",
+      "terms": [
+        "ring strain",
+        "strain energy"
+      ],
+      "not": [],
+      "tool": "calorimetry",
+      "toolLabel": "Calorimetry: what measured heat says about molecules",
+      "key": "ring-strain-and-the-stability-of-benzene",
+      "title": "Ring strain and the stability of benzene",
       "linkedFrom": []
     },
     {
@@ -835,6 +880,10 @@
           "marks": 1
         },
         {
+          "tool": "calorimetry",
+          "marks": 1
+        },
+        {
           "tool": "what-is-temperature",
           "marks": 1
         },
@@ -880,10 +929,6 @@
         },
         {
           "tool": "sle-pair",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-engineering",
           "marks": 1
         },
         {
@@ -1251,6 +1296,10 @@
       "title": "The activity coefficient and the excess Gibbs energy",
       "linkedFrom": [
         {
+          "tool": "calorimetry",
+          "marks": 1
+        },
+        {
           "tool": "what-is-entropy",
           "marks": 1
         },
@@ -1449,6 +1498,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
           "tool": "least-squares",
           "marks": 1
         }
@@ -1591,6 +1644,10 @@
         },
         {
           "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -2840,7 +2897,12 @@
       "toolLabel": "Orders of magnitude",
       "key": "latent-heat-boiling-point-and-vapor-pressure",
       "title": "Latent heat, boiling point and vapor pressure",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "calorimetry",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "logarithmic-scale",
@@ -2906,6 +2968,10 @@
         {
           "tool": "thermodynamic-system",
           "marks": 1
+        },
+        {
+          "tool": "calorimetry",
+          "marks": 2
         },
         {
           "tool": "property-origins",
@@ -3016,6 +3082,10 @@
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "calorimetry",
           "marks": 1
         },
         {
@@ -3134,6 +3204,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
           "tool": "merkel",
           "marks": 1
         },
@@ -3196,11 +3270,11 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-models",
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
-          "tool": "electrolyte-engineering",
+          "tool": "electrolyte-models",
           "marks": 1
         },
         {
@@ -3295,6 +3369,10 @@
         },
         {
           "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -3410,6 +3488,10 @@
         },
         {
           "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -3687,6 +3769,10 @@
           "marks": 1
         },
         {
+          "tool": "calorimetry",
+          "marks": 1
+        },
+        {
           "tool": "thermometer-trust",
           "marks": 1
         },
@@ -3898,6 +3984,10 @@
         },
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "calorimetry",
           "marks": 1
         },
         {
@@ -5067,6 +5157,10 @@
       "title": "The equilibrium constant from the chemical potentials",
       "linkedFrom": [
         {
+          "tool": "calorimetry",
+          "marks": 1
+        },
+        {
           "tool": "claus-gibbs",
           "marks": 1
         },
@@ -5182,10 +5276,6 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-engineering",
-          "marks": 1
-        },
-        {
           "tool": "electrolyte-parameter-sets",
           "marks": 1
         },
@@ -5265,11 +5355,11 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-models",
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
-          "tool": "electrolyte-engineering",
+          "tool": "electrolyte-models",
           "marks": 1
         },
         {
@@ -5327,14 +5417,6 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-engineering",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-side-by-side",
-          "marks": 1
-        },
-        {
           "tool": "electrolyte-parameter-sets",
           "marks": 1
         }
@@ -5360,11 +5442,11 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-models",
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
-          "tool": "electrolyte-engineering",
+          "tool": "electrolyte-models",
           "marks": 1
         },
         {
@@ -5405,6 +5487,14 @@
         },
         {
           "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -5659,10 +5749,6 @@
         },
         {
           "tool": "column-system",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -7032,6 +7118,24 @@
       "linkedFrom": []
     },
     {
+      "id": "isopiestic-equilibrium",
+      "name": "Isopiestic equilibrium",
+      "terms": [
+        "isopiestic equilibrium"
+      ],
+      "not": [],
+      "tool": "isopiestic-method",
+      "toolLabel": "The isopiestic method: where electrolyte data come from",
+      "key": "the-isopiestic-chamber",
+      "title": "The isopiestic chamber",
+      "linkedFrom": [
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "debye-huckel-limiting-law",
       "name": "Debye-Hückel limiting law",
       "terms": [
@@ -7054,7 +7158,7 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-engineering",
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -7080,10 +7184,6 @@
       "title": "Pitzer equations",
       "linkedFrom": [
         {
-          "tool": "cold-from-heat",
-          "marks": 1
-        },
-        {
           "tool": "local-composition",
           "marks": 1
         },
@@ -7104,7 +7204,7 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-engineering",
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -7139,7 +7239,11 @@
       "title": "Comparison with measured tables",
       "linkedFrom": [
         {
-          "tool": "electrolyte-engineering",
+          "tool": "isopiestic-method",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -12177,12 +12281,8 @@
           "in": "The steam jet: an ejector for a compressor"
         },
         {
-          "concept": "pitzer-equations",
-          "in": "Absorption is drawn and quoted, not calculated"
-        },
-        {
           "concept": "henry-law",
-          "in": "Absorption is drawn and quoted, not calculated"
+          "in": "Absorption is drawn and quoted on this page"
         },
         {
           "concept": "saturation",
@@ -12266,6 +12366,49 @@
         {
           "concept": "raoult-law",
           "in": "Equilibrium at every instant"
+        }
+      ]
+    },
+    {
+      "tool": "calorimetry",
+      "label": "Calorimetry: what measured heat says about molecules",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "entropy",
+          "in": "Entropy from heat capacities down to 0 K"
+        },
+        {
+          "concept": "triple-point",
+          "in": "Entropy from heat capacities down to 0 K"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Heat of fusion and the solubility of a solid"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "Heat of fusion and the solubility of a solid"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Heat of vaporization and association in the liquid"
+        },
+        {
+          "concept": "trouton-rule",
+          "in": "Heat of vaporization and association in the liquid"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "An equilibrium constant from heat alone"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "An equilibrium constant from heat alone"
+        },
+        {
+          "concept": "chemical-potential",
+          "in": "An equilibrium constant from heat alone"
         }
       ]
     },
@@ -14850,6 +14993,45 @@
       ]
     },
     {
+      "tool": "isopiestic-method",
+      "label": "The isopiestic method: where electrolyte data come from",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "What can be measured: the activity of the water"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "What can be measured: the activity of the water"
+        },
+        {
+          "concept": "molality",
+          "in": "The isopiestic chamber"
+        },
+        {
+          "concept": "osmotic-coefficient",
+          "in": "From two molalities to an osmotic coefficient"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "From the water to the salt"
+        },
+        {
+          "concept": "debye-huckel-limiting-law",
+          "in": "From the water to the salt"
+        },
+        {
+          "concept": "pitzer-equations",
+          "in": "From the tables to the parameters of a model"
+        },
+        {
+          "concept": "fugacity",
+          "in": "Vapor as an ideal gas"
+        }
+      ]
+    },
+    {
       "tool": "electrolyte-models",
       "label": "Activity models for aqueous electrolytes",
       "homes": 3,
@@ -14887,51 +15069,12 @@
           "in": "Osmotic pressure"
         },
         {
+          "concept": "ph",
+          "in": "Choice of a model by what the solution is for"
+        },
+        {
           "concept": "partial-molar-property",
           "in": "Osmotic pressure"
-        }
-      ]
-    },
-    {
-      "tool": "electrolyte-engineering",
-      "label": "electrolyte-engineering",
-      "homes": 0,
-      "marks": [
-        {
-          "concept": "debye-huckel-limiting-law",
-          "in": "One parameter per salt"
-        },
-        {
-          "concept": "ionic-strength",
-          "in": "One parameter per salt"
-        },
-        {
-          "concept": "speciation",
-          "in": "One parameter per salt"
-        },
-        {
-          "concept": "mean-ionic-activity-coefficient",
-          "in": "One parameter per salt"
-        },
-        {
-          "concept": "molality",
-          "in": "One parameter per salt"
-        },
-        {
-          "concept": "pitzer-equations",
-          "in": "Comparison with measured tables at 25 °C"
-        },
-        {
-          "concept": "osmotic-coefficient",
-          "in": "Self-tests of the run"
-        },
-        {
-          "concept": "gibbs-duhem",
-          "in": "Self-tests of the run"
-        },
-        {
-          "concept": "entropy",
-          "in": "No enthalpy from Meissner"
         }
       ]
     },
@@ -14977,23 +15120,43 @@
       "marks": [
         {
           "concept": "pitzer-equations",
-          "in": "The table the engine prints"
+          "in": "What each model is for"
         },
         {
-          "concept": "ionic-strength",
-          "in": "The table the engine prints"
+          "concept": "nrtl",
+          "in": "What each model is for"
         },
         {
-          "concept": "molality",
-          "in": "The table the engine prints"
+          "concept": "absorption-refrigeration",
+          "in": "What each model is for"
         },
         {
           "concept": "mean-ionic-activity-coefficient",
-          "in": "The table the engine prints"
+          "in": "One salt under both models"
         },
         {
-          "concept": "recovery",
-          "in": "What a disagreement costs in a unit"
+          "concept": "osmotic-coefficient",
+          "in": "One salt under both models"
+        },
+        {
+          "concept": "molality",
+          "in": "One salt under both models"
+        },
+        {
+          "concept": "average-absolute-deviation",
+          "in": "One salt under both models"
+        },
+        {
+          "concept": "isopiestic-equilibrium",
+          "in": "Where the two part"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "What the enthalpy still omits"
+        },
+        {
+          "concept": "ph",
+          "in": "What the enthalpy still omits"
         }
       ]
     },

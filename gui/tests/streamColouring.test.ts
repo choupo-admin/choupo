@@ -129,7 +129,7 @@ describe("values -- no data is never a zero", () => {
     expect(streamFieldValue(product, per["ammonia"], "n:NH3")).toBeCloseTo(0.2, 12);
     expect(streamFieldValue(product, per["ammonia"], "m:NH3")).toBeCloseTo(0.2 * 17.031, 12);
   });
-  it("a stream with no colour field is drawn NO_DATA grey", () => {
+  it("a stream with no color field is drawn NO_DATA gray", () => {
     const rs = resolveScale([1, 2], "linear", null);
     expect(colourOfValue(undefined, rs, "turbo")).toBe(NO_DATA_COLOUR);
   });
@@ -142,7 +142,7 @@ describe("scale -- auto, fixed, log with zeros", () => {
   it("a log auto range ignores non-positive values", () => {
     expect(autoRange([0, 1e-6, 0.5, -1], "log")).toEqual({ min: 1e-6, max: 0.5 });
   });
-  it("on a log scale a zero is BELOW RANGE, not the bottom colour", () => {
+  it("on a log scale a zero is BELOW RANGE, not the bottom color", () => {
     const rs = resolveScale([0, 1e-6, 0.5], "log", null)!;
     expect(scalePosition(0, rs)).toBe("below");
     expect(colourOfValue(0, rs, "turbo")).toBe(BELOW_RANGE_COLOUR);
@@ -154,7 +154,7 @@ describe("scale -- auto, fixed, log with zeros", () => {
     expect(scalePosition(1e-2, rs)).toBeCloseTo(0.5, 12);
     expect(scaleTicks(rs)[1]).toBeCloseTo(1e-2, 12);   // geometric mid
   });
-  it("a fixed range wins, and values outside take the end colours", () => {
+  it("a fixed range wins, and values outside take the end colors", () => {
     const rs = resolveScale([1, 2, 3], "linear", { min: 0, max: 10 })!;
     expect(rs.origin).toBe("fixed");
     expect(scalePosition(5, rs)).toBeCloseTo(0.5, 12);
@@ -165,15 +165,15 @@ describe("scale -- auto, fixed, log with zeros", () => {
     const rs = resolveScale([1e-3, 1], "log", { min: 0, max: 1 })!;
     expect(rs.origin).toBe("auto");
   });
-  it("a degenerate range draws the mid colour", () => {
+  it("a degenerate range draws the mid color", () => {
     const rs = resolveScale([370, 370], "linear", null)!;
     expect(rs.degenerate).toBe(true);
     expect(colourOfValue(370, rs, "turbo")).toBe(gradientColor(0.5, "turbo"));
   });
 });
 
-describe("diverging unit map -- centred at zero", () => {
-  it("heating (+) is red, cooling (-) is blue, zero is the centre", () => {
+describe("diverging unit map -- centered at zero", () => {
+  it("heating (+) is red, cooling (-) is blue, zero is the center", () => {
     expect(divergingColour(0, 100)).toBe(gradientColor(0.5, "coolwarm"));
     expect(divergingColour(100, 100)).toBe(gradientColor(1, "coolwarm"));
     expect(divergingColour(-100, 100)).toBe(gradientColor(0, "coolwarm"));
@@ -191,10 +191,10 @@ describe("diverging unit map -- centred at zero", () => {
     const k = availableUnitKpis({ A: { Q_kW: 1, x: 2 }, B: { Q_kW: 3 } });
     expect(k[0]).toEqual({ key: "Q_kW", count: 2 });
   });
-  it("the unit legend says it is centred at 0 and names units without it", () => {
+  it("the unit legend says it is centered at 0 and names units without it", () => {
     const uc = colourUnits({ H1: { Q_kW: 120 }, C1: { Q_kW: -80 } }, "Q_kW", "diverging", "turbo")!;
     const lg = unitLegend("Q_kW", uc, "turbo", null, true);
-    expect(lg.qualifiers).toContain("centred at 0");
+    expect(lg.qualifiers).toContain("centered at 0");
     expect(lg.ticks).toEqual(["-120", "0", "120"]);
     expect(lg.extras[0]!.label).toBe("no Q_kW");
   });
@@ -270,7 +270,7 @@ describe("probe -- every published field, in the reader's units", () => {
     const rows = probeRows(feed, per["syngas"], DEFAULT_PREFS);
     const labels = rows.map((r) => r.label);
     expect(labels).toContain("Temperature");
-    expect(labels).toContain("Vapour fraction");
+    expect(labels).toContain("Vapor fraction");
     expect(labels).not.toContain("pH (speciation)");
     expect(labels).toContain("x H2");
     expect(rows.find((r) => r.label === "Pressure")!.value).toBe("20 bar");

@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The generator of a single-effect LiBr-water chiller.  The weak solution
+  (57 wt % LiBr, 60 C) is held at the condenser pressure 7.4 kPa and
+  363.15 K (90 C), above its bubble temperature: it BOILS.  ONE isothermal
+  flash: pure water vapour leaves on `vapour`, the strong solution on
+  `liquid`, and the flash computes the duty.  Water is the only volatile
+  component, so the flash solves the split as one equation in the liquid
+  composition (the bubble condition at T and P), by a bracket from the feed;
+  the log says so in its `[flash] ... one volatile component` line.  The
+  unit holds no chemistry: the water activity, the liquid enthalpy and the
+  entropy come from the dedicated formulation of {LiBr, water}, found by the
+  engine (constant/thermoPhysPropDict names only Pitzer).  (The case keeps
+  its first name; it was a preheat before the flash could boil it.)
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        generator;
+        type        isothermalFlash;
+        in          weak;
+        outputs     ( liquid  vapour );
+
+        operation   { T 363.15 K;  P 7.4 kPa; }
+    }
+);

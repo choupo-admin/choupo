@@ -1,0 +1,29 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- the SOLVENT basis (water, ideal gamma-phi).  The
+  electrolyte model this case teaches is Pitzer-HMW (KCl gamma_pm away from 25 C): it is selected in the
+  propsDict OPERATIONS (ionActivity, `model pitzerHMW;`), which override this ideal basis
+  with the real activity coefficients.
+  The species and their parameters live in the curated constant/species/ +
+  constant/parameters/ tree, sealed into this case.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

@@ -29,14 +29,13 @@ import { describe, expect, it } from "vitest";
 
 import { diffPct } from "../src/case/electrolyteSection.js";
 import {
-  GYPSUM_PROBLEM_T_C, KCL_TEMPERATURES, WINDOW_SALTS, declaredSpanK, gypsumRow, klOpName, pairSpanNote, pitzerPairCounts,
-  snipesRows, windowGamma,
+  GYPSUM_PROBLEM_T_C, KCL_TEMPERATURES, WINDOW_SALTS, declaredSpanK, functionWindowK, gypsumCaseFiles, gypsumRow, kclCaseFiles,
+  kclGamma, klOpName, pairSpanNote, pitzerPairCounts, slopeMolalityMax, snipesRows, windowCaseFiles, windowGamma, windowPointFiles,
 } from "../src/ui/methods/electrolyteTemperatureData.js";
 import { ET_CITATIONS, ET_LIMITS, ET_OPENING, ET_PROBLEMS, ET_STEPS } from "../src/ui/methods/electrolyteTemperatureLesson.js";
 import {
   ET_MOLALITY_CHOICES, ET_TEMPERATURE_CHOICES, ElectrolyteTemperatureTool, GYPSUM_SHOWN_T_C, problemSolution, type EtRuns,
 } from "../src/ui/methods/ElectrolyteTemperatureTool.js";
-import { EE_STEPS } from "../src/ui/methods/electrolyteEngineeringLesson.js";
 import { METHOD_TOOLS, familyOf, treeIndex } from "../src/ui/methods/registry.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -50,12 +49,12 @@ const rowsOf = (html: string, attr: string): string[][] =>
     .map((m) => [...m[1]!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1]!.replace(/<[^>]+>/g, "").trim()));
 
 describe("electrolyte-temperature: its place in the tree", () => {
-  it("is the fourth chapter of the node, in the node's one chapter bar, after the parameter sets", () => {
+  it("follows the parameter sets in the node's one chapter bar", () => {
     const f = familyOf("electrolyte-temperature")!;
     expect(f.id).toBe("electrolyte-model-choice");
     const tools = f.steps.map((x) => x.tool);
     expect(tools.indexOf("electrolyte-temperature")).toBe(tools.indexOf("electrolyte-parameter-sets") + 1);
-    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-engineering") + 1);
+    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-side-by-side") + 1);
     const node = treeIndex().byId.get("electrolyte-model-choice")!.node;
     expect(treeIndex().chaptersUnder(node).map((c) => c.tool)).toContain("electrolyte-temperature");
   });
@@ -109,10 +108,9 @@ describe("electrolyte-temperature: the text", () => {
     }
     expect(readFileSync(join(HERE, "../src/ui/methods/ElectrolyteTemperatureTool.tsx"), "utf-8")).not.toMatch(/\b(you|your)\b/i);
   });
-  it("section titles are unique, and none repeats a title of the engineering chapter", () => {
+  it("section titles are unique", () => {
     const t = [...ET_STEPS.map((s) => s.title), "Problems"];
     expect(new Set(t).size).toBe(t.length);
-    for (const s of EE_STEPS) expect(t).not.toContain(s.title);
   });
   it("states what explains the KCl result, and prints no measurement in its prose", () => {
     expect(ET_STEPS[2]!.body).toContain("no declared span");
@@ -127,14 +125,36 @@ describe("electrolyte-temperature: the numbers of the page are the engine's", ()
     KCL_TEMPERATURES.forEach((t, i) => {
       const cells = rows[i]!;
       expect(Number(cells[0])).toBe(t.celsius);
-      (["pitzerHMW", "bromley", "meissner"] as const).forEach((f, k) => {
-        const d = FX.kcl.operationResults!.find((o) => o.name === klOpName(t, f))!.diagnostics.gamma_AAD_pct!;
-        expect(Number(cells[2 + k]), `${t.celsius} ${f}`).toBeCloseTo(d, 1);
-      });
+      const d = FX.kcl.operationResults!.find((o) => o.name === klOpName(t))!.diagnostics.gamma_AAD_pct!;
+      expect(Number(cells[2]), `${t.celsius}`).toBeCloseTo(d, 2);
     });
-    //  the model fitted best at 25 C is the worst at 80 C: read from the cells
-    const last = rows[2]!.slice(2).map(Number);
-    expect(last[0]).toBe(Math.max(...last));
+    //  the deviation grows with every step in temperature: read from the cells
+    const aad = rows.map((r) => Number(r[2]));
+    expect(aad[1]!).toBeGreaterThan(aad[0]!);
+    expect(aad[2]!).toBeGreaterThan(aad[1]!);
+  });
+  it("what the prose says of the rows: measured falls from 40 to 80 C at each molality, Pitzer rises at 2 and 4 mol/kg", () => {
+    const [t40, , t80] = KCL_TEMPERATURES;
+    const cold = snipesRows(t40!), hot = snipesRows(t80!);
+    cold.forEach((r, i) => expect(hot[i]!.gamma, `${r.m}`).toBeLessThan(r.gamma));
+    for (const m of [2, 4]) expect(kclGamma(FX.kcl, t80!, m)).toBeGreaterThan(kclGamma(FX.kcl, t40!, m));
+  });
+  it("the limits beside the window figure are lines of the records: CaCl2 slopes to 0.1 mol/kg, NaCl functions over the whole figure", () => {
+    expect(slopeMolalityMax("Ca-Cl")).toBe(0.1);
+    expect(page()).toContain("were fitted up to 0.1 mol/kg");
+    const [lo, hi] = functionWindowK("Na-Cl")!;
+    expect(lo).toBeLessThan(283.15);
+    expect(hi).toBeGreaterThan(373.15);
+    expect(slopeMolalityMax("Na-Cl")).toBeNull();
+    //  the NaCl curve turns, as the prose says
+    const g = [10, 50, 100].map((c) => windowGamma(FX.window.NaCl!, c, 1));
+    expect(g[1]!).toBeGreaterThan(g[0]!);
+    expect(g[1]!).toBeGreaterThan(g[2]!);
+  });
+  it("every case the page sends is on Pitzer", () => {
+    const sent = [kclCaseFiles(), gypsumCaseFiles(), ...WINDOW_SALTS.map(windowCaseFiles), windowPointFiles(WINDOW_SALTS[0]!, 60)]
+      .map((f) => f["system/propsDict"]!).join("\n");
+    expect(new Set([...sent.matchAll(/\bmodel (\w+);/g)].map((m) => m[1]))).toEqual(new Set(["pitzerHMW"]));
   });
   it("the per-point table sets each model value beside the measured row of the tree", () => {
     const rows = rowsOf(page(), "data-point-row");
@@ -170,7 +190,7 @@ describe("electrolyte-temperature: the worked problems", () => {
     expect(ET_TEMPERATURE_CHOICES.map(Number)).not.toContain((p1 as { tc: number }).tc);
     const html = page();
     const outside = html.replace(/<div[^>]*data-problems[\s\S]*$/, "");
-    const P = windowGamma(FX.window.CaCl2!, 70, "pitzerHMW", 2.5).toFixed(4);
+    const P = windowGamma(FX.window.CaCl2!, 70, 2.5).toFixed(4);
     const sol2 = gypsumRow(FX.gypsum, GYPSUM_PROBLEM_T_C)!.solubility.toFixed(5);
     for (const v of [P, sol2]) {
       expect(html).toContain(v);
@@ -178,14 +198,16 @@ describe("electrolyte-temperature: the worked problems", () => {
     }
   });
   it("Problem 1 states the engine's values and its solution closes on them", () => {
-    const P = windowGamma(FX.window.CaCl2!, 70, "pitzerHMW", 2.5), B = windowGamma(FX.window.CaCl2!, 70, "bromley", 2.5);
+    const g = windowGamma(FX.window.CaCl2!, 70, 2.5), g25 = windowGamma(FX.window.CaCl2!, 25, 2.5);
     const span = declaredSpanK(pairSpanNote(FX.window.CaCl2!, "Ca-Cl"))!;
     const s = problemSolution(ET_PROBLEMS[0]!, runs)!;
-    expect(s.statement).toContain(P.toFixed(4));
-    expect(s.statement).toContain(B.toFixed(4));
-    expect(s.lines[0]).toContain(`${diffPct(B, P).toFixed(1)} %`);
+    expect(s.statement).toContain(g.toFixed(4));
+    expect(s.statement).toContain(g25.toFixed(4));
+    expect(s.lines[0]).toContain(`${diffPct(g, g25).toFixed(1)} %`);
     expect(s.lines[1]).toContain(`${(343.15 - span[1]).toFixed(2)} K beyond`);
-    expect(s.lines[2]).toContain("neither family is judged");
+    //  the mean enthalpy, by the integrated relation written the other way round: ln(g/g25) = -(L/3R)(1/T0 - 1/T)
+    const L = Number(/= ([0-9.]+) kJ\/mol/.exec(s.lines[2]!)![1]) * 1000;
+    expect(-(L / (3 * 8.314462618)) * (1 / 298.15 - 1 / 343.15)).toBeCloseTo(Math.log(g / g25), 2);
   });
   it("Problem 2 states the engine's solubilities and its ratio and sign close on them", () => {
     const r = gypsumRow(FX.gypsum, GYPSUM_PROBLEM_T_C)!, r25 = gypsumRow(FX.gypsum, 25)!;
@@ -201,6 +223,6 @@ describe("electrolyte-temperature: the worked problems", () => {
     expect(html.match(/data-problem-solution/g)!.length).toBe(ET_PROBLEMS.length);
   });
   it("every salt of the window is a salt the grid ran, over the whole grid", () => {
-    for (const s of WINDOW_SALTS) expect(windowGamma(FX.window[s.id]!, 100, "bromley", 3)).toBeGreaterThan(0);
+    for (const s of WINDOW_SALTS) expect(windowGamma(FX.window[s.id]!, 100, 3)).toBeGreaterThan(0);
   });
 });

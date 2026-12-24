@@ -292,14 +292,14 @@ const SUBCLASS_LABEL: { [slug: string]: string } = {
   electrodialysis: "Electrodialysis",
   heat: "Heat transfer & integration",
   "gas-solid": "Gas–solid separation",
-  crystallisation: "Crystallisation",
+  crystallisation: "Crystallization",
   evaporation: "Evaporation",
   drying: "Drying",
   rotating: "Rotating equipment",
   power: "Power cycles",
   utilities: "Utilities & heat sources",
   flowsheets: "Flowsheets & recycle",
-  optimisation: "Optimisation, sensitivity & fitting",
+  optimisation: "Optimization, sensitivity & fitting",
   thermo: "Thermodynamic models",
   userops: "Custom unit ops",
   reactor: "Batch reactor",
@@ -342,7 +342,7 @@ const SUBCLASS_LABEL: { [slug: string]: string } = {
  *  could not find); `reactor` is the batch reactor under batch/ and the
  *  catalyst-pellet (Thiele) benches under props/.  Looked up first. */
 const SUBCLASS_LABEL_IN: { [catSlash: string]: string } = {
-  "props/membrane": "Membrane transport (DSPM-DE / polarisation)",
+  "props/membrane": "Membrane transport (DSPM-DE / polarization)",
   "props/reactor": "Catalyst pellet (Thiele / Prater)",
 };
 

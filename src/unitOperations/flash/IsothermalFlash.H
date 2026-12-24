@@ -143,6 +143,16 @@ struct FlashSolution
     // number silently omits the heat of fusion, which is the whole duty of
     // a freezer).
     bool sleBranch = false;
+
+    //  C776 S3b: a NOT converged answer of the one-volatile route
+    //  (SingleVolatileSplit.H) whose last state the package accepted is a
+    //  liquid still above its bubble point: the equilibrium at this T lies
+    //  beyond the package's edge on the concentrated side.  At fixed P a
+    //  stable liquid's bubble temperature rises with its nonvolatile content,
+    //  so every equilibrium state of this feed the package accepts lies at a
+    //  LOWER temperature.  A (P, H) or (P, S) search reads it as the top of
+    //  its window (specifiedFlash); false everywhere else.
+    bool aboveAcceptedStates = false;
 };
 
 enum class OuterAccelerator { DirectSubstitution, Wegstein };

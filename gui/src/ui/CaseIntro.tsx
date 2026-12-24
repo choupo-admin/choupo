@@ -275,7 +275,7 @@ export function CaseIntro() {
         //  when the case declares one.
         ? [ct.formulation ? `formulation: ${ct.formulation}` : null,
            activity ? `liquid: ${activity}` : null,
-           eos ? `vapour: ${eos}` : null].filter(Boolean).join(",  ")
+           eos ? `vapor: ${eos}` : null].filter(Boolean).join(",  ")
         : "the thermodynamic models declared in constant/thermoPhysPropDict");
   const trace = guide
     ? guide.trace

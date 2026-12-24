@@ -214,12 +214,12 @@ export function atFs(s: EfficiencySweep, fs: number): { overall: number; murphre
  *  its Fig. 12). */
 export interface MeasuredPoint { fs: number; overall: number; source: string }
 export const YANAGI_14_34KPA: readonly MeasuredPoint[] = [
-  { fs: 1.007, overall: 0.633, source: "Fig. 12, digitised" },
-  { fs: 1.440, overall: 0.711, source: "Fig. 12, digitised" },
+  { fs: 1.007, overall: 0.633, source: "Fig. 12, digitized" },
+  { fs: 1.440, overall: 0.711, source: "Fig. 12, digitized" },
   { fs: 1.472, overall: 0.708, source: "Table III, run 628" },
-  { fs: 1.825, overall: 0.743, source: "Fig. 12, digitised" },
-  { fs: 2.030, overall: 0.675, source: "Fig. 12, digitised" },
-  { fs: 2.305, overall: 0.413, source: "Fig. 12, digitised" },
+  { fs: 1.825, overall: 0.743, source: "Fig. 12, digitized" },
+  { fs: 2.030, overall: 0.675, source: "Fig. 12, digitized" },
+  { fs: 2.305, overall: 0.413, source: "Fig. 12, digitized" },
   { fs: 2.356, overall: 0.411, source: "Table III, run 625 (flooding)" },
 ];
 /** The F-factor of the page's comparison row: a point of every sweep's grid,

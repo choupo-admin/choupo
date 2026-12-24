@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  libr04_single_effect_chiller -- Properties mode (`runCase <case> props`):
+  the three states of the solution the flowsheet cannot judge itself, read
+  at the formulation's own door (saltSolutionTables, point).  Each T and w
+  is the flowsheet run's printed result (the stream table of Process mode),
+  typed with its digits; w = m(LiBr) / m(stream).
+
+    absorberOutlet   313.15 K, w 0.579: the weak solution's vapour pressure
+                     against P_evap = 872.5748611 Pa -- below it, the
+                     absorber's outlet is a liquid that can still absorb.
+    generatorOutlet  363.15 K, w of strongHot: its vapour pressure must be
+                     P_cond = 7384.427487 Pa (the flash's equilibrium).
+    shxStrongOutlet  T and w of strongCool: the coldest strong solution of
+                     the machine, and its margin to the crystallisation
+                     line (Boryta 1970, the formulation's record).
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name   absorberOutlet;
+        type   saltSolutionTables;
+        point { T 313.15 K; w 0.579; }
+    }
+    {
+        name   generatorOutlet;
+        type   saltSolutionTables;
+        point { T 363.15 K; w 0.6214462039; }
+    }
+    {
+        name   shxStrongOutlet;
+        type   saltSolutionTables;
+        point { T 329.181854 K; w 0.6214462039; }
+    }
+)
+;

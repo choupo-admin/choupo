@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  libr01_patek_absorption --- run control.  See system/propsDict for what the
+  case evaluates and why.
+\*---------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "Aqueous lithium bromide on the Patek & Klomfar (2006) formulation: vapour pressure against temperature at constant mass fraction, the measured crystallisation line of Boryta (1970), and the absorber and generator states of a single-effect absorption chiller with their margin to crystallisation.";
+verbosity     2;

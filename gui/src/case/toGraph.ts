@@ -996,7 +996,7 @@ function buildGraph(
     //  -> the returned layer back to the column.  `partStream` names the engine's internal
     //  stream, so FlowCanvas colours the wire by ITS published phase when there is one.
     edges.push({ id: `e:decanter:${u.name}:vapour`, source: `unit:${u.name}`, sourceHandle: "decVap",
-                 target: cond, targetHandle: "vap", label: "overhead vapour", type: "smoothstep",
+                 target: cond, targetHandle: "vap", label: "overhead vapor", type: "smoothstep",
                  animated: false, data: { kind: "decanter", phase: "vapour", partStream: "overhead", owner: u.name } });
     edges.push({ id: `e:decanter:${u.name}:condensate`, source: cond, sourceHandle: "out",
                  target: id, targetHandle: "vap", label: "condensate (L + L)", type: "smoothstep",

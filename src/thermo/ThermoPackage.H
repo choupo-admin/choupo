@@ -84,6 +84,7 @@ Description
 
 #include "thermo/electrolyte/SolventIdentity.H"   // C1015
 #include "thermo/AqueousCaloric.H"   // C661 A1: S_liquid_formation's aqueous door
+#include "thermo/DedicatedFormulation.H"   // C776 S2
 
 namespace Choupo {
 
@@ -808,6 +809,23 @@ public:
     std::optional<scalar> dHsolnForSolute(std::size_t i, bool announce = true,
                                           std::string* source = nullptr) const;
 
+    // ---- The DEDICATED FORMULATION of the exact component set (C776 S2) ---
+    //  Found once at build (ThermoPackageBuilder::buildV2) from the component
+    //  set alone -- never chosen by state, never named by the case; see
+    //  DedicatedFormulation.H.  The accessor returns the loaded formulation of
+    //  kernel `model` or REFUSES naming what is missing (the components of the
+    //  registered set this package lacks, or the case's `dedicatedFormulation
+    //  off;`).  `who` opens the sentence (the operation asking).
+    void setDedicatedFormulationLookup(DedicatedFormulationLookup l)
+    { dedicated_ = std::make_shared<const DedicatedFormulationLookup>(std::move(l)); }
+    const DedicatedFormulation& dedicatedFormulation(const std::string& model,
+                                                     const std::string& who) const
+    {
+        if (dedicated_ && dedicated_->found && dedicated_->found->model == model)
+            return *dedicated_->found;
+        refuseDedicatedFormulation(dedicated_.get(), model, who);
+    }
+
     // C377: the electrolyte SOLVENT's liquid enthalpy above its liquid-Cp
     // record's declared window, from the component's reference equation
     // (IAPWS-95 for water) on the elements datum: the polynomial's own value
@@ -1493,6 +1511,7 @@ private:
     // package; the flash delegates to it when present).
     std::unique_ptr<electrolyte::ReactiveVLE> reactive_;
     electrolyte::SolventIdentity solvent_;      // C1015: from the builder
+    std::shared_ptr<const DedicatedFormulationLookup> dedicated_;   // C776 S2: the lookup's outcome
     //  C631 S3a: the ion-derived leg of each apparent electrolyte, resolved
     //  ONCE when the reactive engine is adopted (records are read there, not
     //  in the enthalpy call).  `plain` species are masters and H+; `derived`

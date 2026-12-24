@@ -719,10 +719,9 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Phase diagrams of a mixture (P-T envelope of a feed ...)
 - A cubic equation of state's alpha function (SRK, PR) fitted ...
 - Property bench (phase diagrams, steam tables, psychrometry, parameter fitting)
+- Lithium bromide-water properties (LiBr solution, absorption chiller, absorption refrigeration working ...)
 - Dose to a target pH on the bench (titration, how ...)
 - Dose a stream to a target pH in a flowsheet ...
-- Engineering electrolyte activity (Bromley, mean ionic activity coefficient and osmotic ...)
-- Engineering electrolyte activity, Meissner reduced-activity-coefficient (q) method (gamma+- and phi ...)
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
 - Pitzer parameter set (a family of Pitzer records with its ...)

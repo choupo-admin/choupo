@@ -141,7 +141,7 @@ export class MockAdapter implements SolverAdapter {
     let full = "";
     for (const line of lines) {
       if (signal?.aborted) {
-        return { status: "error", log: full + "\n[user] cancelled\n", streams: [], convergence: [] };
+        return { status: "error", log: full + "\n[user] canceled\n", streams: [], convergence: [] };
       }
       await new Promise((r) => setTimeout(r, this.stepMs));
       const chunk = line + "\n";

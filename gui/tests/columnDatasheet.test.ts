@@ -122,7 +122,7 @@ item        shell;
 material    carbonSteel;
 basis       "straight tower at the wider section; D from the tray hydraulics, H = (nTrays-1)*traySpacing + disengagement + sump; t_wall ASME thin-wall";
 
-//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realises several
+//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realizes several
 //  physical items and the flowsheet wires only the unit; the streams between the
 //  items are internal to it and this engine does not model them.
 inlets
@@ -231,9 +231,9 @@ unit        "column09";
 equipment   sieveTrays;
 item        trays;
 material    carbonSteel;
-basis       "nTrays as the hydraulics pass rated them (a stage carrying vapour traffic is a tray); tray area = pi D^2 / 4 at the tower diameter";
+basis       "nTrays as the hydraulics pass rated them (a stage carrying vapor traffic is a tray); tray area = pi D^2 / 4 at the tower diameter";
 
-//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realises several
+//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realizes several
 //  physical items and the flowsheet wires only the unit; the streams between the
 //  items are internal to it and this engine does not model them.
 inlets
@@ -303,9 +303,9 @@ unit        "column09";
 equipment   vessel;
 item        refluxDrum;
 material    carbonSteel;
-basis       "V = Q_condensate * residenceTime; Q_condensate is the overhead vapour condensed, priced at the LIQUID density of the top-tray temperature; D and H from L_over_D; t_wall ASME thin-wall";
+basis       "V = Q_condensate * residenceTime; Q_condensate is the overhead vapor condensed, priced at the LIQUID density of the top-tray temperature; D and H from L_over_D; t_wall ASME thin-wall";
 
-//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realises several
+//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  \`column09\` realizes several
 //  physical items and the flowsheet wires only the unit; the streams between the
 //  items are internal to it and this engine does not model them.
 inlets
@@ -523,7 +523,7 @@ describe("the schematic is dispatched on the equipment word", () => {
 
   it("says WHY a kind has no drawing, in that kind's own terms", () => {
     expect(noSchematicReason("shellTubeHX")).toMatch(/by its area\s+alone/);
-    expect(noSchematicReason("vessel")).toMatch(/labelled box beats a wrong picture/i);
+    expect(noSchematicReason("vessel")).toMatch(/labeled box beats a wrong picture/i);
     expect(noSchematicReason("vessel")).toMatch(/'vessel'/);
   });
 
@@ -542,7 +542,7 @@ describe("the schematic is dispatched on the equipment word", () => {
     //  AND NO PROSE.  The reason a kind has no drawing is a sentence, an SVG
     //  has no reflow, and the first version cut it at both ends inside the
     //  viewBox.  It is printed beside the picture instead.
-    expect(svg).not.toMatch(/labelled box beats/);
+    expect(svg).not.toMatch(/labeled box beats/);
   });
 });
 
@@ -746,7 +746,7 @@ describe("the printable page", () => {
     expect(html).toContain("Assumed by the sizer");
   });
 
-  it("gives the other three items a labelled box and their own table", () => {
+  it("gives the other three items a labeled box and their own table", () => {
     const html = columnDatasheetHtml(UNIT, KPIS, FILES);
     expect(html).toContain("The other items of this unit");
     expect(html).toContain("SIZED BY CHOUPO  ·  design/…/refluxDrum");

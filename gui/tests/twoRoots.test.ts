@@ -78,7 +78,7 @@ const ENGINE_SAYS: readonly [string, string, string | RegExp][] = [
   ["one generic cubic in Z", EOS + "CubicEoS.cpp", /Z³ \+ c2 Z² \+ c1 Z \+ c0 = 0[\s\S]*const scalar c0 = /],
   ["at most two Newton steps, kept only when the residual falls", EOS + "CubicEoS.cpp",
     /At most two Newton steps on f\(Z\), each kept only when \|f\| falls\.[\s\S]*for \(int k = 0; k < 2; \+\+k\)/],
-  ["three roots: largest for a vapour, smallest above B for a liquid", EOS + "CubicEoS.cpp",
+  ["three roots: largest for a vapor, smallest above B for a liquid", EOS + "CubicEoS.cpp",
     "vapour: LARGEST physical root; liquid: SMALLEST above the co-volume."],
   ["zero slope is beta = h(u), whose minimum is the critical point", EOS + "CubicEoS.cpp",
     /dP\/dv = 0 is[\s\S]*h has one minimum on u > 1, at \(u_c, beta_c\) -- the critical point of/],
@@ -93,7 +93,7 @@ const ENGINE_SAYS: readonly [string, string, string | RegExp][] = [
     /constexpr scalar PR78_BREAK = 0\.491;[\s\S]*if \(omega <= PR78_BREAK\)\s*return 0\.37464 \+ 1\.54226 \* omega - 0\.26992 \* omega \* omega;\s*return 0\.379642 \+ 1\.48503 \* omega - 0\.164423 \* omega \* omega\s*\+ 0\.016666 \* omega \* omega \* omega;/],
   ["the header's fugacity coefficient with I = ln[(Z + sigma B)/(Z + eps B)]/(sigma - eps)", EOS + "CubicEoS.H",
     "generalised-cubic forms with I = ln[(Z + σB)/(Z + εB)] / (σ − ε)"],
-  ["the header credits the labelled pseudo-root and states the difference", EOS + "CubicEoS.H",
+  ["the header credits the labeled pseudo-root and states the difference", EOS + "CubicEoS.H",
     /Poling, Grens & Prausnitz[\s\S]*Mathias, Boston & Watanasiri[\s\S]*EXTRAPOLATING past the\s+spinodal\.\s+Holding it AT the spinodal is this code's simplification[\s\S]*its derivative in P jumps at\s+the spinodal/],
 ];
 
@@ -149,7 +149,7 @@ describe("the record is the engine's run of the component record's fluid", () =>
 });
 
 describe("the page's algebra is the engine's cubic", () => {
-  it("every recorded vapour-label Z is the page's root for that label (1e-7), pseudo-roots included", () => {
+  it("every recorded vapor-label Z is the page's root for that label (1e-7), pseudo-roots included", () => {
     let pseudo = 0, metastable = 0;
     for (const T of ISOTHERM_TEMPERATURES) {
       const c = cubicAt(T), sat = saturation(c);
@@ -165,7 +165,7 @@ describe("the page's algebra is the engine's cubic", () => {
     expect(pseudo).toBeGreaterThan(100);
     expect(metastable).toBeGreaterThan(10);
   });
-  it("beyond the vapour spinodal the engine holds the spinodal volume", () => {
+  it("beyond the vapor spinodal the engine holds the spinodal volume", () => {
     for (const T of SUB) {
       const sp = spinodals(cubicAt(T))!;
       const past = isothermRecord(T).points.filter((p) => p.P_Pa > sp.PV);
@@ -181,7 +181,7 @@ describe("the page's algebra is the engine's cubic", () => {
     expect(isothermRecord(380).P_bubble_Pa).toBeNull();
     expect(saturation(cubicAt(380))).toBeNull();
   });
-  it("the engine's advisory is on the scans that pass the vapour spinodal, and is the source's sentence", () => {
+  it("the engine's advisory is on the scans that pass the vapor spinodal, and is the source's sentence", () => {
     const src = read(EOS + "CubicEoS.cpp");
     for (const T of ISOTHERM_TEMPERATURES) {
       const sp = spinodals(cubicAt(T)), adv = isothermRecord(T).advisories;
@@ -239,8 +239,8 @@ describe("the page's own identities", () => {
     expect(stateKind(c, sat.vL * 0.99)).toBe("stable liquid");
     expect(stateKind(c, 0.5 * (sat.vL + sp.vL))).toBe("superheated liquid (metastable)");
     expect(stateKind(c, 0.5 * (sp.vL + sp.vV))).toBe("unstable");
-    expect(stateKind(c, 0.5 * (sp.vV + sat.vV))).toBe("subcooled vapour (metastable)");
-    expect(stateKind(c, sat.vV * 1.01)).toBe("stable vapour");
+    expect(stateKind(c, 0.5 * (sp.vV + sat.vV))).toBe("subcooled vapor (metastable)");
+    expect(stateKind(c, sat.vV * 1.01)).toBe("stable vapor");
     expect(stateKind(cubicAt(380), 1e-3)).toBe("supercritical");
   });
   it("the liquid label past the liquid spinodal is a pseudo-root at the liquid spinodal volume", () => {
@@ -337,7 +337,7 @@ describe("the chapter and the page", () => {
     expect(open).toContain(`spinodal ${(sp.PV / 1e5).toFixed(2)} bar`);
     //  the initial state: 320 K at 12 bar, three roots, the liquid one superheated
     const v = viewAt(320, 12e5);
-    expect(v.roots.map((r) => r.kind)).toEqual(["superheated liquid (metastable)", "unstable", "stable vapour"]);
+    expect(v.roots.map((r) => r.kind)).toEqual(["superheated liquid (metastable)", "unstable", "stable vapor"]);
     expect(h).toContain("superheated liquid (metastable)");
     expect(h).toContain("data-two-roots-advisory");
     expect(h).toContain("PSEUDO-ROOT");

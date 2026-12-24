@@ -8,8 +8,7 @@
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
   The ion-basis package of membrane30: six ions of seawater's major salts on
-  Pitzer-HMW.  The model word below (`ionic pitzerHMW;`) is the ONLY line that
-  differs from membrane30_ro_ion_basis_bromley.
+  Pitzer-HMW (`ionic pitzerHMW;`).
 \*---------------------------------------------------------------------------*/
 recordType    thermophysicalPropertySystem;
 schemaVersion 1;

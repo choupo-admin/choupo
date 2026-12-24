@@ -460,7 +460,7 @@ export interface ExampleSystem {
 export const EXAMPLES: readonly ExampleSystem[] = [
   {
     id: "dye-carbon", label: "Dye on powdered activated carbon (Langmuir, this page's numbers)",
-    story: "A strongly favourable isotherm with a clear capacity, the shape of a dye taken up by "
+    story: "A strongly favorable isotherm with a clear capacity, the shape of a dye taken up by "
       + "a powdered carbon.",
     iso: { model: "langmuir", params: [200, 4] },
   },

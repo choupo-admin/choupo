@@ -1,0 +1,19 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  strong                 F                0.0080868498032    1e-4
+stream  strong                 T                318.15             1e-4
+stream  vapour                 F                0.000308384987819  1e-4
+stream  vapour                 T                343.15             1e-4
+stream  weak                   F                0.00839523479102   1e-4
+stream  weak                   T                346.661546432      1e-4
+kpi     absorber               F_out            0.00839523479102   1e-4
+kpi     absorber               P_out            20000              1e-4
+kpi     absorber               T_out            346.661546432      1e-4
+kpi     absorber               n_in             2                  1e-4
+kpi     absorber               vf               0                  1e-4
+boundary global               H_feeds_kW       -2565.4814045      1e-4
+boundary global               Q_boundary_kW    0                  1e-4
+boundary global               H_products_kW    -2565.4814045      1e-4
+boundary global               noBoundary       false              exact

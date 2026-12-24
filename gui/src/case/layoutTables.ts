@@ -309,7 +309,7 @@ export interface FenceView {
 
 export const FENCE_CAPTION =
   "Fence crossings: every pipe that enters or leaves the plant crosses the fence at the"
-  + " point the engine published, labelled with where it comes from or goes to (a crossing"
+  + " point the engine published, labeled with where it comes from or goes to (a crossing"
   + " with no label is announced).";
 
 export function fenceSummary(layout: PlantLayout): FenceView | null {
@@ -387,7 +387,7 @@ export function bundSummary(layout: PlantLayout): BundView | null {
     rows: bs.map((b) => ({
       bund: b.bund,
       kind: b.containment === "bund" ? `bund, wall ${b.wallHeight.toFixed(2)} m`
-        : `impounding, kerb ${b.wallHeight.toFixed(2)} m`,
+        : `impounding, curb ${b.wallHeight.toFixed(2)} m`,
       items: b.items.join(", "),
       holds: b.containment === "bund"
         ? `${b.netVolume.toFixed(1)} (${b.area.toFixed(0)} m² x ${b.wallHeight.toFixed(2)} m`
@@ -462,7 +462,7 @@ export function roadSummary(layout: PlantLayout): RoadView | null {
     : "no gate placed, so no entrance is checked";
   return {
     headline: `${roads.length} road${roads.length === 1 ? "" : "s"}, ${n.length.toFixed(0)} m of`
-      + ` centre line, ${n.pavedArea.toFixed(0)} m² paved (counted once where roads meet);`
+      + ` center line, ${n.pavedArea.toFixed(0)} m² paved (counted once where roads meet);`
       + ` ${n.components} connected network${n.components === 1 ? "" : "s"}, ${gates}.`,
     notes,
     rows: roads.map((r) => ({

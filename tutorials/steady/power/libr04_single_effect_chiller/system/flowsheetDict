@@ -1,0 +1,158 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  libr04_single_effect_chiller -- a single-effect LiBr-water absorption
+  chiller, hot-water fired, as ONE closed flowsheet.
+
+        vapourHP --> [condenser] --> liquidHP --> [refrigerantValve]
+           ^                                             |
+      [generator] 363.15 K, P_cond                   twoPhaseLP
+       ^       |                                         v
+   weakWarm  strongHot                             [evaporator]
+       ^       v                                         |
+   [shxCold]==[shxHot]   (one heat wire)              vapourLP
+       ^       |                                         |
+    weakHP   strongCool --> [solutionValve] --> strongLP |
+       ^                                          v      v
+  [solutionPump] <------ weakLP <------------ [absorber] 313.15 K, P_evap
+
+  THE SPECIFICATION (each number, where it comes from):
+    P_evap = 872.5748611 Pa and P_cond = 7384.427487 Pa: the saturation
+      pressures of water at 5 degC and 40 degC, from the steamTables
+      operation of heatPump02_water_vacuum_cycle (IAPWS-IF97, R7-97(2012)),
+      typed with their printed digits.  The temperatures 5 and 40 degC are
+      ASSUMED (a chilled-water evaporator; a condenser on cooling water).
+    absorber outlet 313.15 K: ASSUMED (the absorber on the same cooling
+      water as the condenser).
+    generator 363.15 K: ASSUMED (hot water at about 95 degC).
+    weak solution 1 kg/s at w(LiBr) = 0.579: the flow is an ASSUMED basis;
+      0.579 is the absorber's equilibrium at (313.15 K, P_evap) computed by
+      this package (an isothermal flash, README), taken 0.1 wt % richer so
+      that the absorber outlet is a liquid below its bubble pressure (the
+      Properties mode prints that pressure).
+    weak solution out of the exchanger 343.15 K: ASSUMED.
+    pump efficiency 0.75: ASSUMED (the value of heatPump02).
+  Everything else is a RESULT: the strong concentration (the generator's
+  equilibrium), the refrigerant flow, the four duties, the pump work, the
+  strong solution's temperature out of the exchanger.
+
+  The units hold no chemistry.  The water activity, the enthalpy, the
+  entropy and the density of the solution come from the formulation
+  dedicated to {LiBr, water}, which the engine finds from the component set
+  (constant/thermoPhysPropDict names only the general model, Pitzer).
+
+  The solution heat exchanger is TWO units joined by one heat wire: shxCold
+  (a one-inlet mixer at the declared outlet temperature, which computes the
+  duty) gives its duty to shxHot (a heater on the strong solution).  The
+  two-stream heatExchanger and the phaseChanger price a liquid from its
+  components' heat capacities and refuse this solution (README).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        solutionPump;
+        type        pump;
+        in          weakLP;
+        outputs     ( weakHP );
+        operation
+        {
+            P_out 7384.427487 Pa;
+            eta   0.75;
+        }
+    }
+
+    {
+        name        shxCold;
+        type        mixer;
+        inputs      ( weakHP );
+        outputs     ( weakWarm );
+        operation
+        {
+            T 343.15 K;
+        }
+        energyOutputs ( { name duty;  kind heat;  expression "-1000*Q_kW";  unit W; } );
+    }
+
+    {
+        name        generator;
+        type        isothermalFlash;
+        in          weakWarm;
+        outputs     ( strongHot  vapourHP );
+        operation
+        {
+            T 363.15 K;
+            P 7384.427487 Pa;
+        }
+    }
+
+    {
+        name        shxHot;
+        type        heater;
+        in          strongHot;
+        outputs     ( strongCool );
+        operation   { }
+        energyInputs ( { from shxCold.duty;  kind heat;  target Q; } );
+    }
+
+    {
+        name        solutionValve;
+        type        valve;
+        in          strongCool;
+        outputs     ( strongLP );
+        operation
+        {
+            P 872.5748611 Pa;
+        }
+    }
+
+    {
+        name        condenser;
+        type        phaseChanger;
+        in          vapourHP;
+        outputs     ( liquidHP );
+        operation
+        {
+            outletState saturatedLiquid;
+        }
+    }
+
+    {
+        name        refrigerantValve;
+        type        valve;
+        in          liquidHP;
+        outputs     ( twoPhaseLP );
+        operation
+        {
+            P 872.5748611 Pa;
+        }
+    }
+
+    {
+        name        evaporator;
+        type        phaseChanger;
+        in          twoPhaseLP;
+        outputs     ( vapourLP );
+        operation
+        {
+            outletState saturatedVapour;
+        }
+    }
+
+    {
+        name        absorber;
+        type        mixer;
+        inputs      ( strongLP  vapourLP );
+        outputs     ( weakLP );
+        operation
+        {
+            T 313.15 K;
+        }
+    }
+);

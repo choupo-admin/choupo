@@ -49,11 +49,11 @@ const cell = (h: string, attr: string): string => {
 };
 
 describe("electrolyte-parameter-sets: its place in the tree", () => {
-  it("is the third chapter of the node, in the node's one chapter bar", () => {
+  it("is the fourth chapter of the node, in the node's one chapter bar", () => {
     const fam = familyOf("electrolyte-parameter-sets")!;
     expect(fam.id).toBe("electrolyte-model-choice");
     const tools = fam.steps.map((x) => x.tool);
-    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-engineering") + 1);
+    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-side-by-side") + 1);
     const node = treeIndex().byId.get("electrolyte-model-choice")!.node;
     expect(treeIndex().chaptersUnder(node).map((c) => c.tool)).toEqual(tools);
   });
@@ -130,7 +130,8 @@ describe("electrolyte-parameter-sets: the lesson says what it may", () => {
     for (const bad of ["0.015", "0.0204", "0.0165", "0.01505", "0.0216"]) expect(all, bad).not.toContain(bad);
     expect(all).not.toMatch(/about 0\.0/);
     expect(all).toContain("no measured gypsum solubility");
-    expect(all).toContain("known fault");
+    expect(all).toContain("carry their own records");
+    expect(all).not.toMatch(/Bromley|Meissner/);
     expect(all).not.toMatch(/\byou\b/i);
   });
   it("no other lesson of the section shows a gypsum solubility (one quantity, one home)", () => {

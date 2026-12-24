@@ -62,6 +62,16 @@ substitute the water number — the no-silent-crutch credo, applied to solvents)
 |---|---|---|
 | `sucrose-water.dat` | +5.40 kJ/mol | Putnam & Kilday, *J. Res. NBS* 91(4) (1986) 219 |
 
+**Dedicated formulations (C776 S2).**  A record of this tier may also REGISTER
+the formulation written for exactly its set, `dedicatedFormulation { model
+<kernel>; }`, with no number in it; the engine finds it at package build from
+the case's components and loads `parameters/<kernel>/<set>.dat`
+(`src/thermo/DedicatedFormulation.H`, Theory Guide `sec:dedicated-formulation`).
+
+| file | registers | coefficients |
+|---|---|---|
+| `LiBr-water.dat` | `PatekLiBr` (Patek & Klomfar, Int. J. Refrig. 29 (2006) 566) | `parameters/PatekLiBr/LiBr-water.dat` |
+
 **Deferred (no clean PRIMARY cite found this pass):** `glucose-water.dat`
 (≈ +11 kJ/mol α-D-glucose is widely quoted but the primary calorimetric
 study was not located cleanly — left to a curation act rather than shipping

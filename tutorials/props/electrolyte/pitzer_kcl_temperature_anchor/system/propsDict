@@ -1,0 +1,163 @@
+/*---------------------------------------------------------------------------*\
+  pitzer_kcl_temperature_anchor
+  =============================
+
+  The tree's Pitzer-HMW K-Cl pair away from 25 C, against numbers its
+  temperature slopes never saw.  The pair's 25 C values are Appelo (2015);
+  its dbeta0/dT, dbeta1/dT and dCphi/dT are a CALORIMETRIC fit to Parker's
+  apparent relative molal enthalpies at 25 C (see the record).
+  1. THE ANCHOR.  KCl gamma_pm at 40, 60 and 80 C, 1, 2 and 4 mol/kg, against
+     Snipes, Manly & Ensor, J. Chem. Eng. Data 20 (1975) 287, Table V p. 290
+     (constant/experiments/snipes1975_kcl_*K.dat), which the authors computed
+     from their OWN measured heats of dilution.  Each (T, m) is one op, so
+     the gamma_AAD_pct of that op IS the error of that point, pinned as a
+     plain row.  Measured on conversion (2026-12-23): 0.3 to 1.0 % at 40 C,
+     1.4 to 4.0 % at 60 C, 2.7 to 8.9 % at 80 C, the error growing with
+     molality and temperature: the linear slopes, fitted to 25 C enthalpies,
+     do not carry the pair to 80 C at 4 mol/kg.
+  2. MgSO4 at 25 C, the 2-2 pair (beta2) of the tree, against Snipes Table V
+     25 C column, 0.1-2 mol/kg.  That column is the table's ref. 12, Pitzer:
+     these rows are a CONSISTENCY check of the tree's pair against a
+     Pitzer-derived table, plain rows, not an anchor.
+  HONEST LIMIT: linear temperature slopes; the K-Cl record caps the
+  enthalpy side at saturation (4.8 mol/kg).
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name kcl40_m1;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 313.15;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_313K.dat"; }
+        output { file kcl40_m1.csv; }
+    }
+    {
+        name kcl40_m2;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 313.15;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_313K.dat"; }
+        output { file kcl40_m2.csv; }
+    }
+    {
+        name kcl40_m4;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 313.15;
+        molality { from 4.0; to 4.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_313K.dat"; }
+        output { file kcl40_m4.csv; }
+    }
+    {
+        name kcl60_m1;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 333.15;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_333K.dat"; }
+        output { file kcl60_m1.csv; }
+    }
+    {
+        name kcl60_m2;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 333.15;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_333K.dat"; }
+        output { file kcl60_m2.csv; }
+    }
+    {
+        name kcl60_m4;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 333.15;
+        molality { from 4.0; to 4.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_333K.dat"; }
+        output { file kcl60_m4.csv; }
+    }
+    {
+        name kcl80_m1;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 353.15;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_353K.dat"; }
+        output { file kcl80_m1.csv; }
+    }
+    {
+        name kcl80_m2;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 353.15;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_353K.dat"; }
+        output { file kcl80_m2.csv; }
+    }
+    {
+        name kcl80_m4;
+        type ionActivity;
+        model pitzerHMW;
+        cation K;   anion Cl;
+        temperature 353.15;
+        molality { from 4.0; to 4.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_kcl_353K.dat"; }
+        output { file kcl80_m4.csv; }
+    }
+    {
+        name mgso4_25_m0p1;
+        type ionActivity;
+        model pitzerHMW;
+        cation Mg;   anion SO4;
+        molality { from 0.1; to 0.1; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m0p1.csv; }
+    }
+    {
+        name mgso4_25_m0p2;
+        type ionActivity;
+        model pitzerHMW;
+        cation Mg;   anion SO4;
+        molality { from 0.2; to 0.2; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m0p2.csv; }
+    }
+    {
+        name mgso4_25_m0p5;
+        type ionActivity;
+        model pitzerHMW;
+        cation Mg;   anion SO4;
+        molality { from 0.5; to 0.5; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m0p5.csv; }
+    }
+    {
+        name mgso4_25_m1p0;
+        type ionActivity;
+        model pitzerHMW;
+        cation Mg;   anion SO4;
+        molality { from 1.0; to 1.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m1p0.csv; }
+    }
+    {
+        name mgso4_25_m2p0;
+        type ionActivity;
+        model pitzerHMW;
+        cation Mg;   anion SO4;
+        molality { from 2.0; to 2.0; n 2; }
+        validation { dataset "constant/experiments/snipes1975_mgso4_298K.dat"; }
+        output { file mgso4_25_m2p0.csv; }
+    }
+);

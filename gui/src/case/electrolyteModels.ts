@@ -513,16 +513,29 @@ export function deviationNearI(points: readonly ModelPoint[], table: MeasuredTab
 // ---- selection: the choice as questions ---------------------------------------------------
 
 export interface ChoiceAnswers {
-  /** Highest ionic strength the solution reaches, mol/kg. */
-  ionicStrength: "below0.1" | "0.1to0.5" | "above0.5";
-  severalSalts: boolean;
-  otherSolvent: boolean;
+  /** An amine solution that absorbs CO2 from a gas. */
+  amine: boolean;
+  /** Volatile weak electrolytes dissolved in water: H2S, CO2 or NH3 with their ions, and no amine. */
   acidGases: boolean;
+  /** A concentrated mixture with a formulation of its own: LiBr-water or NaOH-water. */
+  dedicatedMixture: boolean;
+  /** A solvent besides water. */
+  otherSolvent: boolean;
+  /** A temperature away from 25 C, or heats among the questions. */
+  temperatureOrHeat: boolean;
+  /** What is asked of the solution: scaling, osmotic pressure or pH of a water, or the behavior of one concentrated salt. */
+  question: "water" | "concentrated";
+  /** Highest ionic strength the solution reaches, mol/kg. */
+  ionicStrength: "below0.1" | "above0.1";
 }
 
-export type ChoiceModel = "davies" | "pitzer" | "pitzerHMW" | "eNRTL" | "edwardsPitzer";
+/** What the solution is for: a water near 25 C, a mixed solvent, amine gas treating, volatile weak electrolytes,
+ *  a mixture with its own formulation, or a salt in water outside those uses ("record": its records decide). */
+export type ChoiceUse = "waters" | "mixedSolvent" | "amine" | "volatile" | "dedicated" | "record";
+export type ChoiceModel = "davies" | "pitzerHMW" | "eNRTL" | "edwardsPitzer" | "dedicated" | "byRecord";
 
 export interface ChoiceVerdict {
+  use: ChoiceUse;
   model: ChoiceModel;
   /** The word a case declares, and where. */
   declare: string;
@@ -531,13 +544,24 @@ export interface ChoiceVerdict {
   seeTool?: string;
 }
 
-/** The decision, in the order the page asks: what the solution carries first
- *  (acid gases, a second solvent, a second salt), its ionic strength last.
+/** The decision, in the order the page asks: the kinds of solution that call for a model of their own first,
+ *  then what takes a solution out of the waters near 25 C, and the ionic strength last, inside the waters.
  *  Each branch names its reason; none of them is a ranking. */
 export function chooseModel(a: ChoiceAnswers): ChoiceVerdict {
+  if (a.amine)
+    return {
+      use: "amine", model: "eNRTL",
+      declare: "aqueous { activityModel { ionic eNRTL; set Zhang2011; } } (formulation electrolyteGammaPhi)",
+      because: [
+        "The amine is a molecule and part of the solvent, and it reacts with CO2 to ions.  eNRTL gives the molecules and the ions "
+          + "one expression.",
+        "A named set carries the interaction parameters with the equilibrium constants and the Henry constant they were fitted with.  "
+          + "The sets of the catalogue are for monoethanolamine; the cases mea01_austgen1989 and mea03_zhang2011 declare them.",
+      ],
+    };
   if (a.acidGases)
     return {
-      model: "edwardsPitzer",
+      use: "volatile", model: "edwardsPitzer",
       declare: "activityModel edwardsPitzer; (speciate) or model EdwardsPitzer; (aqueousProperties)",
       because: [
         "NH3, CO2 and H2S dissolve partly as neutral molecules, and a neutral solute is salted "
@@ -548,51 +572,66 @@ export function chooseModel(a: ChoiceAnswers): ChoiceVerdict {
       ],
       seeTool: "sour-water",
     };
-  if (a.otherSolvent)
+  if (a.dedicatedMixture)
     return {
-      model: "eNRTL",
-      declare: "a mixed-solvent eNRTL declaration (Theory Guide, eNRTL with a second solvent)",
+      use: "dedicated", model: "dedicated",
+      declare: "LiBr-water: components ( LiBr water ); with a general model, and the engine finds the formulation.  "
+        + "NaOH-water: aqueous { activityModel { model OlssonNaOH; } }",
       because: [
-        "eNRTL is a local-composition model: the solvent is a species with its own interaction "
-          + "parameters, so a second solvent is a second set of pairs, not a new model.",
-        "Pitzer's virial coefficients are fitted in water; nothing in them says what an "
-          + "ethanol-water solvent does.",
-        "The mixed-solvent route is not compared with measurements on this page.",
+        "LiBr-water and NaOH-water reach concentrations at which a formulation written for that one "
+          + "mixture, on its own measurements, replaces a general model.",
+        "For LiBr-water the engine finds it from the exact set of components, announces it with its window and refuses a state outside.  "
+          + "With a third component the set is another one, and the declared general model answers.  For NaOH-water the case names the formulation.",
       ],
     };
-  if (a.severalSalts)
+  if (a.otherSolvent)
     return {
-      model: "pitzerHMW",
-      declare: "activityModel pitzerHMW; (speciate)",
+      use: "mixedSolvent", model: "eNRTL",
+      declare: "aqueous { activityModel { model eNRTL; } } with the second solvent among the components",
       because: [
-        "With two salts the ions of one meet the ions of the other: Pitzer's mixing parameters "
-          + "theta and psi carry that, and the Harvie-Moller-Weare assembly sums them with the "
-          + "single-salt binaries.",
-        "Its binaries are the same records as single-salt Pitzer: on one salt the two agree to "
-          + "round-off.",
+        "In a package the second solvent enters eNRTL through the permittivity and the molar volume of the mixture and through the Born "
+          + "energy of the ions.  Pitzer's virial coefficients are fitted in water.",
+        "The single-salt records of the catalogue are for water at 298.15 K.  The operation enrtlMixedSolvent also takes a pair of numbers "
+          + "for the salt with the alcohol, as the case enrtl_mixed_nacl_ethanol_esteso does.",
       ],
-      seeTool: "salt-mixing",
+      seeTool: "electrolyte-side-by-side",
+    };
+  if (a.temperatureOrHeat || a.question === "concentrated")
+    return {
+      use: "record", model: "byRecord",
+      declare: "aqueous { activityModel { model Pitzer; } } or { model eNRTL; } (formulation electrolyteGammaPhi)",
+      because: [
+        "A salt in water outside the waters near 25 °C is only as good as its record, and the record is read before the model is named.",
+        ...(a.temperatureOrHeat ? ["Away from 25 °C, or for a heat of dilution, take the Pitzer pair if it carries temperature terms, and "
+          + "stay inside the window they were fitted in.  The eNRTL records of single salts hold at 298.15 K only."] : []),
+        ...(a.question === "concentrated" ? ["At 25 °C a concentrated salt may take either model.  Each holds up to the last molality of the "
+          + "data it was fitted to, and the two part beyond it."] : []),
+        "The run announces a temperature outside the span of a record.  A molality outside its range passes in silence.  A case with its own "
+          + "measurements refits either model with electrolyteFit.",
+      ],
+      seeTool: a.temperatureOrHeat ? "electrolyte-temperature" : "electrolyte-side-by-side",
     };
   if (a.ionicStrength === "below0.1")
     return {
-      model: "davies",
+      use: "waters", model: "davies",
       declare: "activityModel davies; (speciate) or model Davies; (aqueousProperties)",
       because: [
         "Below about I = 0.1 mol/kg the charge of an ion decides almost all of its "
           + "non-ideality, and Davies needs no parameter beyond the charge.",
-        "Pitzer is equally valid there, and is the alternative when its pair record exists and "
-          + "the solution may concentrate.",
+        "Pitzer is equally valid there, and is the alternative when the solution may concentrate.",
       ],
     };
   return {
-    model: "pitzer",
-    declare: "aqueous { activityModel { model Pitzer; } } (formulation electrolyteGammaPhi)",
+    use: "waters", model: "pitzerHMW",
+    declare: "activityModel pitzerHMW; (speciate) or model PitzerHMW; (aqueousProperties)",
     because: [
       "Above I = 0.1 mol/kg the specific short-range interactions of each ion pair matter, and "
         + "Davies does not carry them; Pitzer's binary coefficients do.",
-      "Its coefficients are fitted to each salt's own measurements; the catalogue holds one "
-        + "record per cation-anion pair (the section on pair records lists where they are kept).",
-      "eNRTL is the alternative where a Pitzer pair is missing and an eNRTL pair exists.",
+      "In a water with several salts the ions of one meet the ions of the other: Pitzer's mixing parameters "
+        + "theta and psi carry that, and the Harvie-Moller-Weare assembly sums them with the "
+        + "single-salt binaries.",
+      "The parameters and the solubility constants are one set, for water near 25 °C and up to about 6 mol/kg.",
     ],
+    seeTool: "electrolyte-parameter-sets",
   };
 }

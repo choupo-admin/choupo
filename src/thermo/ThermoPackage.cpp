@@ -37,6 +37,7 @@ License
 #include "SurfaceTensionModel.H"
 #include "activityCoefficient/ActivityModel.H"
 #include "electrolyte/ElectrolyteModel.H"
+#include "electrolyte/PatekLiBr.H"   // B_h named in the dedicated announcement (C776 S3)
 #include "electrolyte/ReactiveVLE.H"
 #include "electrolyte/SaltFromCatalogue.H"   // ionAqReference: the one home of the ion sum (C631 S3a)
 #include "core/ReadLog.H"                    // the witness column asks only records already parsed (C631 S3b-1)
@@ -139,6 +140,7 @@ ThermoPackage& ThermoPackage::operator=(ThermoPackage&& o) noexcept
         ionLegs_            = std::move(o.ionLegs_);
         aqueous_            = std::move(o.aqueous_);
         speciator_          = std::move(o.speciator_);
+        dedicated_          = std::move(o.dedicated_);   // C776 S2
         for (auto& p : phases_) if (p) p->rebindComponents(&components_);
         for (auto& p : phases_) if (p) p->rebindPureFluids(&pureFluid_);
         bindVapourReference();
@@ -556,6 +558,12 @@ std::string ThermoPackage::reactionHeatsReport() const
 bool ThermoPackage::pricedOnFormationSurface(std::size_t i) const
 {
     if (i >= n()) return false;
+    //  C776 S3: the salt of a DEDICATED formulation is priced on the elements
+    //  datum by H_liquid_formation (n_s [Phi_H + B_h], B_h from the NBS
+    //  anchor): it IS on the formation surface.  Scoped to the dedicated
+    //  route, so no other package's surface question changes.
+    if (hasElectrolyte() && electrolyte().dedicated() && i == electrolyte().soluteIndex())
+        return true;
     return components_[i].hasGibbsData() || onIonDerivedLeg(i);
 }
 
@@ -2427,7 +2435,20 @@ scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
             // LOUD per-species announcement (forum 2026-06-28: the pedagogical win
             // the rejected `liquidEnthalpy` menu was reaching for -- SEE the
             // reference, never PICK it).  Deduped once per salt per run.
-            if (AdvisoryLog::instance().add("thermo", "info",
+            if (el.dedicated())
+            {
+                //  C776 S3: the salt is the dedicated formulation's, not the
+                //  ion reference's: say which, once.
+                if (AdvisoryLog::instance().add("thermo", "info",
+                        "H_liquid '" + el.soluteName() + "'",
+                        "dedicated formulation " + el.dedicated()->model))
+                    std::cerr << "[thermo] H_liquid(" << el.soluteName() << "): dedicated"
+                                 " formulation " << el.dedicated()->model << ", H = n_w h_w(T)"
+                                 " + n_s [Phi_H(T,m) + B_h], h_w the engine's liquid water,"
+                                 " B_h = " << el.dedicated()->patekLiBr->Bh() << " J/mol"
+                                 " (engine datum, the record's NBS anchor)\n";
+            }
+            else if (AdvisoryLog::instance().add("thermo", "info",
                     "H_liquid '" + el.soluteName() + "'",
                     "aqueous infinite-dilution ion reference"))
                 std::cerr << "[thermo] H_liquid(" << el.soluteName()
