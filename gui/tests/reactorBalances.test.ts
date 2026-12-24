@@ -160,7 +160,7 @@ const SECTIONS = [
 ] as const;
 
 const FAMILY = ["reactor-balances", "how-do-we-know-k", "levenspiel", "reactor-ladder", "approach-to-equilibrium",
-  "optimal-temperature", "limiting-reactant", "vanheerden", "thiele", "methane-assembly"] as const;
+  "optimal-temperature", "limiting-reactant", "vanheerden", "operating-window", "thiele", "methane-assembly"] as const;
 // C674 S1: fluidised-beds is fluid-particle mechanics and lives in Unit operations; the branch is one
 // `sequence` whose last development is the mechanism of a reaction network.
 
@@ -415,7 +415,7 @@ describe("(f) the wiring", () => {
     const fam = METHOD_FAMILIES.find((x) => x.id === "reactors")!;
     expect(fam.steps.map((s) => s.tool)).toEqual([...FAMILY]);
     expect(fam.steps.map((s) => s.label)).toEqual(
-      ["Balances", "Rate constants", "Sizing", "Models", "Equilibrium limit", "Temperature program", "Feed ratio", "Stability", "Pellet", "Mechanism"]);
+      ["Balances", "Rate constants", "Sizing", "Models", "Equilibrium limit", "Temperature program", "Feed ratio", "Stability", "Operating windows", "Pellet", "Mechanism"]);
     for (const s of fam.steps) expect(METHOD_TOOLS.find((m) => m.id === s.tool)?.status, s.tool).toBe("live");
     expect(fam.intro.startsWith("The mole balance of a species on a reacting volume")).toBe(true);
     // thermodynamics keeps its own pages
