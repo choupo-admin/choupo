@@ -24,14 +24,15 @@ What the MINLP section of the chapter `optimizers` reads, in ONE file:
       - `optim06_integer_stages` without its outerDict and with `nStages 12.5;`: the exit code, the
         stage count and feed stage of the result JSON, and how many output lines name the count;
       - `optim14_column_relaxation_mt1` whole: the listing of the relaxation's variables, the end line of
-        each relaxed step, the relaxed answer, every row of the neighbourhood of ordinary columns, the best
+        each relaxed step, the relaxed answer with its shares, every row of the neighbourhood of ordinary columns, the best
         row, the gap and the replay.  LONG: `--check` stops the run when the neighbourhood starts
         and keeps the rows on disk, after holding the best one to the golden rows (the suite runs the
         same case whole);
       - the PAPER'S DESIGN in the model of optim14: an ordinary column of 30 active stages with the feeds
         on stages 12 and 19 from the bottom, R and D optimised for the least R under the same two purities;
       - `optim17_integer_search_column` as shipped (the neighbourhood search: every row, in the order of the
-        run) and with `integerSearch exhaustive;` (every combination): what each solved, its answer and the
+        run, with the start and the block of the log it stands in) and with `integerSearch exhaustive;` (every
+        combination, kept as a map of status and objective over the box): what each solved, its answer and the
         sentence it ends with.  The exhaustive run is LONG: `--check` keeps its rows on disk, after holding
         its best to the golden rows of the shipped case.
   * TWO SENTENCES OF THE ENGINE on the relaxed optimum, read from the source lines that print them.
@@ -57,6 +58,9 @@ CASES = {
 }
 #  Viswanathan and Grossmann 1993, Table XV: the paper's design of MT1 (30 trays, the feeds from the bottom).
 PAPER_STAGES, PAPER_FEEDS_FROM_BOTTOM = 30, {"feed1": 12, "feed2": 19}
+#  The walk starts each pair from the reflux of its neighbor, the map from the declared one: the same local optimum
+#  is reached to the tolerance of the local method, not to the last digit.
+MAP_TOLERANCE = 1e-5
 
 
 def golden(case, kind, name, key):
@@ -235,7 +239,14 @@ def run_mt1(whole):
     head = {"case": dst.name, "variables": variables, "shares": shares,
             "looseLine": step("LOOSE"), "tightLine": step("TIGHT"),
             "tightConverged": ": converged (" in step("TIGHT"),
-            "relaxed": relaxed_answer(text)}
+            "relaxed": relaxed_answer(text), "relaxedShares": relaxed_shares(text)}
+    #  The printed shares give the printed count of active stages, N_s - k + 1 for the reflux on stage k,
+    #  within the four decimals the run prints them with.
+    r = head["relaxedShares"]["reflux"]
+    n_sup = declared()["optim14"]["nSuperstructure"]
+    n_active = sum(q * (n_sup - k + 1) for k, q in enumerate(r["share"], r["first"]))
+    if abs(n_active - head["relaxed"]["nActive"]) > 5e-5 * sum(n_sup - k + 1 for k in range(r["first"], r["last"] + 1)):
+        sys.exit(f"optim14: the relaxed reflux shares give {n_active} active stages, not {head['relaxed']['nActive']}")
     if not whole:
         return head, None
 
@@ -277,6 +288,20 @@ def relaxed_answer(text):
             "columnSolves": int(one(r"column solves (\d+)", tail, "optim14 relaxed solves").group(1))}
 
 
+def relaxed_shares(text):
+    """The reflux shares and the shares of each feed at the relaxed answer, one per candidate stage, as printed."""
+    tail = text[text.index("=  Relaxed answer  ="):]
+    out = {}
+    for m in re.finditer(r"^  (?:c   |phi\[(\w+)\] )stages (\d+)\.\.(\d+):  ([0-9. ]+)$", tail, flags=re.M):
+        share = [float(x) for x in m[4].split()]
+        if len(share) != int(m[3]) - int(m[2]) + 1 or abs(sum(share) - 1) > 5e-5 * len(share):
+            sys.exit("optim14: a line of relaxed shares was not read whole")
+        out[m[1] or "reflux"] = {"first": int(m[2]), "last": int(m[3]), "share": share}
+    if sorted(out) != ["feed1", "feed2", "reflux"]:
+        sys.exit("optim14: the relaxed shares of the reflux and of the two feeds were not all read")
+    return out
+
+
 def run_paper_design():
     """The paper's design in the model of optim14: the least R of an ordinary column with its stages and feeds."""
     n = PAPER_STAGES
@@ -295,6 +320,61 @@ def run_paper_design():
     return {"stages": n, "feedsFromBottom": list(PAPER_FEEDS_FROM_BOTTOM.values()), "R": round(g("R"), 6),
             "D_kmol_h": round(3600 * g("D"), 4),
             "edit": "an ordinary column: nStages 30, feed1 on stage 19 and feed2 on stage 12 (12 and 19 from the bottom); method interiorPoint on R and D, the objective R"}
+
+
+WHY = {"one integer moved": "one", "two integers moved": "two"}
+
+
+def walk_order(out):
+    """The rows of the walk in the order of the log, each with the start it belongs to, the block of the log it
+    stands in (0 for the start's own point, then 1, 2, ... for each heading of that start), what the block
+    moved, and whether the log marks it as the best so far."""
+    rows, start, block, move = [], 0, 0, None
+    for ln in out[out.index("=  Integer search  ="):out.index("Integer search: ")].splitlines():
+        if h := re.match(r"^  -- (.*\S)\s*$", ln):
+            if s := re.fullmatch(r"start (\d+)", h[1]):
+                start, block, move = int(s[1]), 0, "start"
+            elif h[1] in WHY:
+                block, move = block + 1, WHY[h[1]]
+            else:
+                sys.exit(f"optim17: a heading of the walk was not read: {h[1]!r}")
+        elif q := re.match(rf"^\s+(\d+)\s+(\d+)\s+(-|{NUM})\s+(solved|infeasible|failed)(\s+<- best so far)?\s*$", ln):
+            rows.append({"stages": int(q[1]), "feed": int(q[2]), "status": q[4], "start": start, "block": block,
+                         "move": move, "bestSoFar": q[5] is not None})
+    return rows
+
+
+def map_of(rows):
+    """Every pair of the box as a grid: status and objective of [stage count][feed stage]."""
+    stages, feeds = sorted({q["stages"] for q in rows}), sorted({q["feed"] for q in rows})
+    at = {(q["stages"], q["feed"]): q for q in rows}
+    if len(at) != len(stages) * len(feeds):
+        sys.exit(f"optim17: {len(at)} pairs do not fill a grid of {len(stages)} by {len(feeds)}")
+    return {"stages": stages, "feeds": feeds,
+            "status": [[at[n, f]["status"] for f in feeds] for n in stages],
+            "objective": [[at[n, f]["objective"] for f in feeds] for n in stages]}
+
+
+def hold_map(whole, near):
+    """The map against the other records of the same runs: the counts, the nine pairs about the best, the least
+    objective at each stage count, and every pair the walk solved."""
+    m = whole["map"]
+    cell = {(n, f): {"stages": n, "feed": f, "status": m["status"][i][j], "objective": m["objective"][i][j]}
+            for i, n in enumerate(m["stages"]) for j, f in enumerate(m["feeds"])}
+    if len(cell) != whole["combinations"]:
+        sys.exit("optim17: the map does not hold every combination")
+    if {s: sum(q["status"] == s for q in cell.values()) for s in whole["byStatus"]} != whole["byStatus"]:
+        sys.exit("optim17: the map's status counts are not the run's")
+    for q in whole["around"] + whole["leastByStages"]:
+        if cell[q["stages"], q["feed"]] != q:
+            sys.exit(f"optim17: the map differs from the recorded row {q}")
+    for q in whole["leastByStages"]:
+        if q["objective"] != min(c["objective"] for c in cell.values() if c["stages"] == q["stages"] and c["status"] == "solved"):
+            sys.exit(f"optim17: the map holds a lower objective at {q['stages']} stages")
+    for q in near["rows"]:
+        c = cell[q["stages"], q["feed"]]
+        if q["status"] == c["status"] == "solved" and abs(q["objective"] - c["objective"]) > MAP_TOLERANCE * abs(c["objective"]):
+            sys.exit(f"optim17: the walk and the map differ at {q['stages']}, {q['feed']}: {q['objective']} and {c['objective']}")
 
 
 def run_integer_search(exhaustive):
@@ -322,13 +402,17 @@ def run_integer_search(exhaustive):
          "byStatus": {s: sum(q["status"] == s for q in rows) for s in ("solved", "infeasible", "failed")}}
     if not exhaustive:
         r["starts"] = len(re.findall(r"^  -- start \d+", out, flags=re.M))
-        r["rows"] = rows
+        order = walk_order(out)
+        if [(q["stages"], q["feed"], q["status"]) for q in order] != [(q["stages"], q["feed"], q["status"]) for q in rows]:
+            sys.exit("optim17: the rows of the log and of integer_search.csv are not the same")
+        r["rows"] = [dict(q, **{k: o[k] for k in ("start", "block", "move", "bestSoFar")}) for q, o in zip(rows, order)]
     else:
         N0, f0 = r["best"]["stages"], r["best"]["feed"]
         r["around"] = [q for q in rows if abs(q["stages"] - N0) <= 1 and abs(q["feed"] - f0) <= 1]
         r["leastByStages"] = [min((q for q in rows if q["stages"] == n and q["status"] == "solved"), key=lambda q: q["objective"], default=None)
                               for n in sorted({q["stages"] for q in rows})]
         r["leastByStages"] = [q for q in r["leastByStages"] if q]
+        r["map"] = map_of(rows)
     return r
 
 
@@ -364,6 +448,7 @@ def build(check):
         nb, whole = disk["mt1Neighbourhood"], disk["integerSearch"]["exhaustive"]
     else:
         whole = run_integer_search(True)
+    hold_map(whole, near)
     g14, g17 = gold["optim14"], gold["optim17"]
     for name, q in (("neighbourhood", near), ("exhaustive", whole)):
         if (q["best"]["stages"], q["best"]["feed"]) != (g17["nStages"], g17["feedStage"]) or abs(q["best"]["R"] - g17["R"]) > 1e-3:

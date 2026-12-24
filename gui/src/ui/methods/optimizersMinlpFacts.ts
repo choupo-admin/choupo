@@ -35,7 +35,7 @@ import { neighbourCounts } from "./optimizersMath.js";
 export const MINLP_TABLE = table;
 export const MINLP_GENERATOR = "bin/curate/c1001_minlp_runs.py";
 /** The engine build whose native runs the generator recorded (the recorded runs of the table). */
-export const MINLP_RECORD_COMMIT = "3c0454138f";
+export const MINLP_RECORD_COMMIT = "44da41da75";
 export const MINLP_CASE_DIR = "tutorials/steady/optimisation/";
 
 /** Problem MT1 as its paper prints it: Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949,
@@ -217,6 +217,64 @@ export function halfTray(): { written: number; nStages: number; feedStage: numbe
 export const P2_INPUT = { feeds: [{ F: 60, z: 0.20 }, { F: 40, z: 0.50 }], xD: 0.995, xB: 0.005 } as const;
 export function problemSplit(): ReturnType<typeof splitByBalance> {
   return splitByBalance(P2_INPUT.feeds, P2_INPUT.xD, P2_INPUT.xB);
+}
+
+// ---- the figures of the chapter `minlp` (BACKLOG C1059, sections 7 to 9 of its design) --------------------
+
+/** optim17: every pair of the box as the exhaustive run left it.  `outside` marks the pairs whose feed stage is the
+ *  last stage or past it (the test `feedOutside` counts by): such a pair is no column. */
+export interface MapCell { stages: number; feed: number; status: string; objective: number | null; outside: boolean }
+export function integerMap(): { stages: number[]; feeds: number[]; cells: MapCell[] } {
+  const m = table.integerSearch.exhaustive.map;
+  return { stages: m.stages, feeds: m.feeds,
+    cells: m.stages.flatMap((stages, i) => m.feeds.map((feed, j) => ({ stages, feed, status: m.status[i]![j]!, objective: m.objective[i]![j]!, outside: feed >= stages }))) };
+}
+/** The map by status; the pairs with no state split into those that are no column and the columns that gave none. */
+export function mapCounts(): { pairs: number; solved: number; infeasible: number; noState: number; noColumn: number; columnNoState: number; bestObjective: number } {
+  const c = integerMap().cells, n = (f: (q: MapCell) => boolean): number => c.filter(f).length;
+  return { pairs: c.length, solved: n((q) => q.status === "solved"), infeasible: n((q) => q.status === "infeasible"), noState: n((q) => q.status === "failed"),
+    noColumn: n((q) => q.outside), columnNoState: n((q) => q.status === "failed" && !q.outside),
+    bestObjective: Math.min(...c.filter((q) => q.status === "solved").map((q) => q.objective!)) };
+}
+
+/** optim17: the walk as its log prints it.  `block` counts the headings of one start, 0 being the start's own pair. */
+export interface WalkRow { stages: number; feed: number; status: string; objective: number | null; start: number; block: number; move: string; bestSoFar: boolean }
+export function walkRows(start?: number): WalkRow[] {
+  const rows = table.integerSearch.neighbourhood.rows as WalkRow[];
+  return start === undefined ? rows : rows.filter((r) => r.start === start);
+}
+/** One start of the walk: its pairs, the headings of the log it fills, its own pair and the best objective among its rows. */
+export function walkStart(start: number): { start: number; pairs: number; blocks: number; from: WalkRow; best: WalkRow; marked: WalkRow[] } {
+  const rows = walkRows(start), solved = rows.filter((r) => r.status === "solved");
+  return { start, pairs: rows.length, blocks: Math.max(...rows.map((r) => r.block)), from: rows[0]!,
+    best: solved.reduce((a, b) => (b.objective! < a.objective! ? b : a)), marked: rows.filter((r) => r.bestSoFar) };
+}
+
+/** MT1: the feed placements the posed problem holds at each stage count N: each feed on one of the stages 2 to N - 1
+ *  (the last stage, the reboiler, is on no feed's list). */
+export function mt1Placements(): { stages: number; columns: number }[] {
+  const { stageCountMin: lo, stageCountMax: hi } = table.space, feeds = mt1Counts().feedCandidates.length;
+  return Array.from({ length: hi - lo + 1 }, (_, i) => ({ stages: lo + i, columns: (lo + i - 2) ** feeds }));
+}
+
+/** MT1: a column of the superstructure as shares over its candidate stages (stage 1 at the top).  `wet` is the share of the reflux
+ *  returned on a stage or above it, stage by stage: their sum is the count of active stages, sum of r_k (N_s - k + 1). */
+export interface ShareColumn { id: "start" | "relaxed" | "ordinary"; reflux: Map<number, number>; feeds: { name: string; shares: Map<number, number> }[]; wet: number[]; nActive: number }
+export function mt1ShareColumns(): ShareColumn[] {
+  const d = table.declared.optim14, Ns = d.nSuperstructure, s = table.mt1Head.relaxedShares, best = table.mt1Neighbourhood.best;
+  const names = Object.keys(d.feedCandidates) as (keyof typeof d.feedCandidates)[];
+  const even = (stages: readonly number[]): Map<number, number> => new Map(stages.map((k) => [k, 1 / stages.length]));
+  const read = (g: { first: number; share: number[] }): Map<number, number> => new Map(g.share.map((v, i) => [g.first + i, v]));
+  const column = (id: ShareColumn["id"], reflux: Map<number, number>, feeds: ShareColumn["feeds"]): ShareColumn => {
+    let above = 0;
+    const wet = Array.from({ length: Ns }, (_, i) => (above += reflux.get(i + 1) ?? 0));
+    return { id, reflux, feeds, wet, nActive: sum(wet) };
+  };
+  return [
+    column("start", even(d.refluxCandidates), names.map((name) => ({ name, shares: even(d.feedCandidates[name]) }))),
+    column("relaxed", read(s.reflux), names.map((name) => ({ name, shares: read(s[name]) }))),
+    column("ordinary", new Map([[Ns - best.stages + 1, 1]]), names.map((name, i) => ({ name, shares: new Map([[Ns - best.feedsFromBottom[i]! + 1, 1]]) }))),
+  ];
 }
 
 /** Display helpers of the group: one rounding per quantity, used by prose, cards and quiz alike. */
