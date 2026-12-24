@@ -50,7 +50,7 @@ export function twoElectrolyteRulersQuiz(): QuizQuestion[] {
       feedback: "The number for a cation with an anion comes from data on that salt.  Once every pair is printed, any proportion of the ions can be calculated.",
       hint: "Look at the orange cells of the triangle, and at the cells marked 2.", hintStep: 2 },
     { id: "ter-merge", steps: [3], origins: ["engine"],
-      q: `Two published sets share ${between.shared} pairs, and ${between.differ} of them carry other numbers. A brine needs one ion from each. What is sound?`,
+      q: `Two published sets share ${between.fitted} fitted pairs, and ${between.moved} of them carry other numbers. A brine needs one ion from each. What is sound?`,
       options: ["use one set that holds every ion, or measure and fit", "copy the row of the other ion from the second set", "average the shared pairs of the two", "run each half of the brine on its own set"], correct: 0,
       feedback: "The numbers of a set compensate for each other.  A borrowed row meets partners it was never fitted with.",
       hint: "What was fitted together stays together.", hintStep: 3 },

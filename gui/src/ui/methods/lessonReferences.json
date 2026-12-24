@@ -7763,12 +7763,12 @@
           }
         },
         {
-          "text": "García, A. V.; Thomsen, K.; Stenby, E. H. (2006). Prediction of mineral scale formation in geothermal and oilfield operations using the Extended UNIQUAC model. Part II. Carbonate-scaling minerals. Geothermics 35(3), 239–284.",
-          "doi": "10.1016/j.geothermics.2006.03.001",
-          "note": "The set of 2006.",
+          "text": "Leal, A. M. M.; Tambach, T.; Volpatto, D.; Liang, X.; Fosbøl, P. L.; Thomsen, K. (2025). Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model. Applied Geochemistry 180, 106274.",
+          "doi": "10.1016/j.apgeochem.2024.106274",
+          "note": "The set of 2025.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1016/j.geothermics.2006.03.001: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2024.106274: authors, title, journal, volume, pages and year matched; the tables are read in the catalogue record data/standards/parameters/ExtendedUNIQUAC/Leal2025",
             "date": "2026-12-24"
           }
         },

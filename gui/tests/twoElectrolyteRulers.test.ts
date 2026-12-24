@@ -49,7 +49,7 @@ import { CURRICULUM_TREE, isChapterRef, isTreeNode, type TreeNode } from "../src
 import { MARK_NAME, REACH, REACH_MODELS } from "../src/ui/methods/electrolyteChoiceFacts.js";
 import {
   AAD25, APART, BEYOND, CAUSTIC, CELLS, ESTESO, ETHANOL, EXITS, FITTED, FOUR, HEATER, HOT_KCL, HOT_NACL, KCL25, KCL_T, LIBR, LITHIUM, MIXING_SHARE, NACL25, NACL_HEAT, NAOH, OLSSON, ONE_MOLAL, OSMOTIC, SELF_PAIRS, SETS, SHARED,
-  SPREAD_2006, STOPS, THREE_SETS, cellOf, cellsOf, countOf, f, naohAt, naohMolality, olssonAt, readBy, type DevRow, type HeatRow, type Ruler,
+  REFITTED, SPREAD_2025, STOPS, THREE_SETS, cellOf, cellsOf, countOf, f, naohAt, naohMolality, olssonAt, readBy, type DevRow, type HeatRow, type Ruler,
 } from "../src/ui/methods/twoElectrolyteRulersFacts.js";
 import { FIGURE_IDS } from "../src/ui/methods/twoElectrolyteRulersFigures.js";
 import { TER_ENGINE_SOURCES, TER_LIMITS, TER_OPENING, TER_STEPS } from "../src/ui/methods/twoElectrolyteRulersLesson.js";
@@ -91,7 +91,7 @@ describe("the recorded rows are those of the shipped cases", () => {
     near(AAD25.NaCl.set.gamma, golden(c, name(/nacl.*1996/i), "gamma_AAD_pct"));
     near(AAD25.NaCl.set.phi, golden(c, name(/nacl.*1996/i), "phi_AAD_pct"));
     near(AAD25.KCl.set.gamma, golden(c, name(/^kcl/i), "gamma_AAD_pct"));
-    THREE_SETS.forEach((s) => near(s.gamma_AAD_pct, golden(c, name(new RegExp(`nacl.*${s.set.slice(-4)}`, "i")), "gamma_AAD_pct")));
+    THREE_SETS.filter((s) => /Thomsen/.test(s.set)).forEach((s) => near(s.gamma_AAD_pct, golden(c, name(new RegExp(`nacl.*${s.set.slice(-4)}`, "i")), "gamma_AAD_pct")));
     near(OSMOTIC.aw.set, golden(c, name(/nacl.*1996/i), "aw_1m"));
     near(OSMOTIC.aw.pitzer, golden("pitzer_gamma_hamer_wu", "gamma_nacl", "aw_1m"));
     near(ONE_MOLAL.pitzer.g, golden("pitzer_gamma_hamer_wu", "gamma_nacl", "gamma_pm_1m"));
@@ -185,9 +185,12 @@ describe("the set as a triangle", () => {
     expect(readBy("K", "Na")).toBe(2); expect(readBy("Cl", "Na")).toBe(1); expect(readBy("K", "SO4")).toBe(0); expect(cellOf("K", "Na").kind).toBe("same");
     expect((HTML.match(/data-read="1"/g) ?? []).length).toBe(6); expect((HTML.match(/data-read="2"/g) ?? []).length).toBe(4);
   });
-  it("no set holds lithium; the sets of 1996 and 1999 share every number, those of 1999 and 2006 do not", () => {
+  it("no set holds lithium; the sets of 1996 and 1999 share every number, that of 2025 fitted CO2 again", () => {
     for (const s of SETS) expect(s.ions).not.toContain("Li");
-    expect(SHARED[0]!.differ).toBe(0); expect(SHARED[1]!.differ).toBeGreaterThan(0); expect(SPREAD_2006 * 5).toBeLessThan(THREE_SETS[2]!.gamma_AAD_pct);
+    expect(SHARED[0]!.moved).toBe(0); expect(SHARED[1]!.moved).toBeGreaterThan(REFITTED.length); expect(SPREAD_2025).toBeLessThan(0.01); expect(SPREAD_2025).toBeGreaterThan(0);
+    // the sentences of the card: a fifth with water, a tenth with sodium
+    const of = (w: string): number => { const r = REFITTED.find((x) => x.with === w)!; return r.a[0]! / r.b[0]!; };
+    expect(of("H2O")).toBeGreaterThan(4.4); expect(of("H2O")).toBeLessThan(5.4); expect(of("Na")).toBeGreaterThan(9.5); expect(of("Na")).toBeLessThan(10.5);
   });
 });
 

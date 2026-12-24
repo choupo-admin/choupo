@@ -9,9 +9,9 @@
    "window": [273.15, 383.15]
   },
   {
-   "name": "Garcia2006",
-   "ions": ["CO2aq", "H", "Na", "Ca", "Ba", "Sr", "Mg", "OH", "Cl", "SO4", "CO3", "HCO3"],
-   "pairs": 91,
+   "name": "Leal2025",
+   "ions": ["CO2aq", "HCO3", "CO3", "Na", "Mg", "Ca", "Ba", "Sr", "H", "Cl", "HSO4", "SO4", "OH"],
+   "pairs": 105,
    "window": [273.15, 383.15]
   }
  ],
@@ -56,7 +56,23 @@
    {"i": "OH", "j": "OH", "kind": "same", "u0": 1562.88, "ut": 5.6169}
   ]
  },
- "shared": [{"a": "Thomsen1996", "b": "Thomsen1999", "shared": 36, "differ": 0}, {"a": "Thomsen1999", "b": "Garcia2006", "shared": 45, "differ": 21}],
+ "shared": [
+  {"a": "Thomsen1996", "b": "Thomsen1999", "shared": 36, "fitted": 29, "moved": 0},
+  {"a": "Thomsen1999", "b": "Leal2025", "shared": 55, "fitted": 38, "moved": 7}
+ ],
+ "refitted": {
+  "species": "CO2aq",
+  "a": "Thomsen1999",
+  "b": "Leal2025",
+  "rows": [
+   {"with": "H2O", "a": [41.0717, 7.5184], "b": [8.838254, 0.86293]},
+   {"with": "Na", "a": [1788.83, -0.2208], "b": [172.3919, -0.43633]},
+   {"with": "Cl", "a": [1601.93, 14.533], "b": [1613.011, 15.015]},
+   {"with": "SO4", "a": [1059.85, 9.2494], "b": [1942.395, 4.7896]},
+   {"with": "CO2aq", "a": [40.5176, 13.629], "b": [302.2475, 0.35871]},
+   {"with": "HCO3", "a": [651.045, 2.773], "b": [526.305, -3.7342]}
+  ]
+ },
  "at25": {
   "NaCl": {
    "rows": [
@@ -117,10 +133,10 @@
   "rows": [
    {"set": "Thomsen1996", "gamma_pm_1m": 0.629028, "gamma_pm_3m": 0.722571, "Lphi_1m_Jmol": -196.895, "gamma_AAD_pct": 2.65056, "phi_AAD_pct": 1.61593},
    {"set": "Thomsen1999", "gamma_pm_1m": 0.629028, "gamma_pm_3m": 0.722571, "Lphi_1m_Jmol": -196.895, "gamma_AAD_pct": 2.65056, "phi_AAD_pct": 1.61593},
-   {"set": "Garcia2006", "gamma_pm_1m": 0.629665, "gamma_pm_3m": 0.724048, "Lphi_1m_Jmol": -199.057, "gamma_AAD_pct": 2.65656, "phi_AAD_pct": 1.63122}
+   {"set": "Leal2025", "gamma_pm_1m": 0.629026, "gamma_pm_3m": 0.722567, "Lphi_1m_Jmol": -196.919, "gamma_AAD_pct": 2.65054, "phi_AAD_pct": 1.61583}
   ],
   "spread1999": 0.0,
-  "spread2006": 0.261427
+  "spread2025": 0.00112355
  },
  "hot": {
   "NaCl": [

@@ -119,8 +119,18 @@ def read_set(name):
 CATIONS = ("H", "Na", "K")
 
 
+def unfitted(pair):
+    """A number set by convention and not by data: the round 2500, or one so large that the pair is switched off."""
+    return pair[0] >= 1e4 or (pair[0], pair[1]) == (2500.0, 0.0)
+
+
+def moved(p, q):
+    """Two values of one pair that differ by more than the rounding of a print."""
+    return any(abs(x - y) > 1e-3 * max(1.0, abs(x)) for x, y in zip(p[:2], q[:2]))
+
+
 def records():
-    sets = {n: read_set(n) for n in ("Thomsen1996", "Thomsen1999", "Garcia2006")}
+    sets = {n: read_set(n) for n in ("Thomsen1996", "Thomsen1999", "Leal2025")}
     cells = []
     for u0, ut, fixed, i, j in sets["Thomsen1996"]["pairs"].values():
         kind = "fixed" if fixed else "water" if "H2O" in (i, j) else "opposite" if (i in CATIONS) != (j in CATIONS) else "same"
@@ -129,11 +139,20 @@ def records():
     def shared(a, b):
         pa, pb = sets[a]["pairs"], sets[b]["pairs"]
         both = [k for k in pa if k in pb]
-        return {"a": a, "b": b, "shared": len(both), "differ": sum(pa[k][:2] != pb[k][:2] for k in both)}
+        fitted = [k for k in both if not (unfitted(pa[k]) or unfitted(pb[k]))]
+        return {"a": a, "b": b, "shared": len(both), "fitted": len(fitted), "moved": sum(moved(pa[k], pb[k]) for k in fitted)}
+
+    def refitted(a, b, species):
+        """The fitted pairs of one species in two sets, with u0 and ut of each."""
+        pa, pb = sets[a]["pairs"], sets[b]["pairs"]
+        partner = lambda k: next(iter(k - {species}), species)
+        return [{"with": partner(k), "a": list(pa[k][:2]), "b": list(pb[k][:2])} for k in pa
+                if species in k and k in pb and not (unfitted(pa[k]) or unfitted(pb[k])) and moved(pa[k], pb[k])]
     return {
         "sets": [{"name": n, "ions": s["ions"], "pairs": len(s["pairs"]), "window": s["window"]} for n, s in sets.items()],
         "matrix": {"order": ["H2O"] + sets["Thomsen1996"]["ions"], "cells": cells},
-        "shared": [shared("Thomsen1996", "Thomsen1999"), shared("Thomsen1999", "Garcia2006")],
+        "shared": [shared("Thomsen1996", "Thomsen1999"), shared("Thomsen1999", "Leal2025")],
+        "refitted": {"species": "CO2aq", "a": "Thomsen1999", "b": "Leal2025", "rows": refitted("Thomsen1999", "Leal2025", "CO2aq")},
     }
 
 
@@ -218,7 +237,7 @@ def one_salt(tmp):
     for salt, top in (("NaCl", 6.0), ("KCl", 4.5)):
         for tag, model in MODELS.items():
             ops.append(op("t25_%s_%s" % (salt, tag), model, *ions[salt], T0, 0.05, top, round(top / 0.05), against(salt)))
-    for s in ("Thomsen1999", "Garcia2006"):
+    for s in ("Thomsen1999", "Leal2025"):
         ops.append(op("t25_NaCl_%s" % s, "extendedUNIQUAC/" + s, "Na", "Cl", T0, 0.05, 6.0, 120, against("NaCl")))
     for salt, temps in HOT.items():
         for T, key in temps:
@@ -250,7 +269,7 @@ def one_salt(tmp):
     def spread(a, b):
         return r6(max(abs(100 * (p["gamma_pm"] / q["gamma_pm"] - 1)) for p, q in zip(C(a), C(b))))
     sets25 = [{"set": s, **{k: r6(diag[n][k]) for k in ("gamma_pm_1m", "gamma_pm_3m", "Lphi_1m_Jmol", "gamma_AAD_pct", "phi_AAD_pct")}}
-              for s, n in (("Thomsen1996", "t25_NaCl_set"), ("Thomsen1999", "t25_NaCl_Thomsen1999"), ("Garcia2006", "t25_NaCl_Garcia2006"))]
+              for s, n in (("Thomsen1996", "t25_NaCl_set"), ("Thomsen1999", "t25_NaCl_Thomsen1999"), ("Leal2025", "t25_NaCl_Leal2025"))]
 
     def heats(name, key, lo, hi):
         """Measured and model heats of dilution, J/mol, of the rows that the run prints: those between the ends of its grid."""
@@ -267,7 +286,7 @@ def one_salt(tmp):
     return {
         "at25": {s: compare("t25_" + s, s) for s in ("NaCl", "KCl")},
         "water1m": {t: r6(diag["t25_NaCl_" + t]["aw_1m"]) for t in MODELS},
-        "threeSets": {"rows": sets25, "spread1999": spread("t25_NaCl_set", "t25_NaCl_Thomsen1999"), "spread2006": spread("t25_NaCl_set", "t25_NaCl_Garcia2006")},
+        "threeSets": {"rows": sets25, "spread1999": spread("t25_NaCl_set", "t25_NaCl_Thomsen1999"), "spread2025": spread("t25_NaCl_set", "t25_NaCl_Leal2025")},
         "hot": {s: [{"T": T, **compare("hot_%s_%d" % (s, round(T)), key)} for T, key in temps] for s, temps in HOT.items()},
         "naoh": {"rows": heats("naoh", "parkerNaOH", 0.0001, 22.3), "bands": bands, "curve": [[float("%.3g" % p["m"]), float("%.4g" % p["Lphi_Jmol"])] for i, p in enumerate(C("naoh")) if i < 12 or i % 4 == 0 or i == 223]},
         "nacl": {"rows": heats("nacl", "parkerNaCl", 0.1, 6.0), "aad": r6(diag["nacl"]["Lphi_AAD_abs_Jmol"]), "at1": r6(diag["nacl"]["Lphi_1m_Jmol"]),
