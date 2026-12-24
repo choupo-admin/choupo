@@ -69,7 +69,7 @@ export interface EduDoc {
   /** The prose an excerpt is cut from. */
   text: string;
   /** Folded haystacks. */
-  f: { title: string; glossary: string; text: string; toolName: string; shelf: string; alt: string; family: string; teaches: string; label: string };
+  f: { title: string; glossary: string; text: string; toolName: string; shelf: string; alt: string; family: string; teaches: string; label: string; defines: string };
 }
 
 type LessonModule = Record<string, unknown>;
@@ -95,9 +95,13 @@ function glossaryOf(o: Record<string, unknown>): string {
   const glossary = where.filter(isObj)
     .map((g) => `${symbolWords(str(g.sym))} ${stripConceptMarks(str(g.means))} ${str(g.unit)}`).join(" · ");
   // C719: the concepts this step is the home of are searchable by name and terms.
-  const defined = Array.isArray(o.defines) ? o.defines.filter(isObj)
-    .map((c) => [str(c.name), ...(Array.isArray(c.terms) ? c.terms.map(str) : [])].join(" ")) : [];
-  return [glossary, ...defined].filter(Boolean).join(" · ");
+  return [glossary, definedNames(o)].filter(Boolean).join(" · ");
+}
+
+/** The names and terms of the concepts this step is the home of ("" for none). */
+function definedNames(o: Record<string, unknown>): string {
+  return Array.isArray(o.defines) ? o.defines.filter(isObj)
+    .map((c) => [str(c.name), ...(Array.isArray(c.terms) ? c.terms.map(str) : [])].join(" ")).join(" · ") : "";
 }
 
 function stepText(o: Record<string, unknown>): string {
@@ -108,7 +112,7 @@ function stepText(o: Record<string, unknown>): string {
 
 /** Classify one export of a lesson module by its shape. */
 function docsOfExport(value: unknown): { kind: EduDocKind; title: string; key: string;
-  text: string; glossary: string }[] {
+  text: string; glossary: string; defines?: string }[] {
   if (!Array.isArray(value) || value.length === 0 || !value.every(isObj)) return [];
   const rows = value as Record<string, unknown>[];
   if (rows.every((r) => typeof r.title === "string" && typeof r.body === "string")) {
@@ -121,6 +125,7 @@ function docsOfExport(value: unknown): { kind: EduDocKind; title: string; key: s
         key: steps ? chapterSlug(title) : `limits/${chapterSlug(title)}`,
         text: steps ? stepText(r) : stripConceptMarks(str(r.body)),
         glossary: glossaryOf(r),
+        defines: definedNames(r),
       };
     });
   }
@@ -156,7 +161,7 @@ function familyHitLabel(tool: (typeof METHOD_TOOLS)[number]): string {
 
 function makeDoc(
   tool: (typeof METHOD_TOOLS)[number], kind: EduDocKind, chapter: string | null,
-  chapterKey: string | null, text: string, glossary: string,
+  chapterKey: string | null, text: string, glossary: string, defines = "",
 ): EduDoc {
   return {
     tool: tool.id, toolLabel: familyHitLabel(tool), discipline: tool.discipline, kind,
@@ -174,6 +179,7 @@ function makeDoc(
       // C774: the family and branch names on the tool's path, apart from what it teaches.
       family: fold(`${tool.discipline} ${treePathOf(tool.id).map((n) => n.title).join(" ")} ${familyOf(tool.id)?.title ?? ""}`),
       teaches: fold(`${tool.teaches} ${tool.blurb}`),
+      defines: fold(defines),
     },
   };
 }
@@ -191,7 +197,7 @@ export function buildEduToolsIndex(): EduDoc[] {
       for (const value of Object.values(mod)) {
         for (const d of docsOfExport(value)) {
           if (d.kind !== "source") seenTitles.add(chapterSlug(d.title));
-          docs.push(makeDoc(tool, d.kind, d.title, d.key, d.text, d.glossary));
+          docs.push(makeDoc(tool, d.kind, d.title, d.key, d.text, d.glossary, d.defines));
         }
       }
     }
@@ -257,8 +263,11 @@ function scoreDoc(terms: readonly Term[], doc: EduDoc, query: string): number | 
   });
   if (score === null) return null;
   const exact = isTool && doc.f.label === fold(query).replace(/\s+/g, " ").trim() ? RANK.exactTitle : 0;
-  // Same score: a step before a source.
-  return (doc.kind === "source" ? score - 1 : score) + exact;
+  // Same score: a step before a source, and the step that defines the concept
+  // asked for before every page that only uses its name (half a body hit, so
+  // no higher field is ever overtaken).
+  const home = doc.f.defines !== "" && terms.every((t) => termMatches(t, doc.f.defines)) ? RANK.body / 2 : 0;
+  return (doc.kind === "source" ? score - 1 : score) + home + exact;
 }
 
 /** The deep link a hit opens: `?workspace=methods&tool=<id>[&step=<key>]`,
