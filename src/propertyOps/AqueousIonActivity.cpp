@@ -163,12 +163,13 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         //  L_phi; the dataset names their unit (`phiLUnit "cal/mol";`, the
         //  thermochemical calorie, 4.184 J, or "J/mol").
         scalar lUnit = 0.0;
+        std::string lWord;
         if (euq && ds->found("phiLUnit"))
         {
-            const std::string u = ds->lookupWord("phiLUnit");
-            if (u == "cal/mol")     lUnit = 4.184;
-            else if (u == "J/mol")  lUnit = 1.0;
-            else throw std::runtime_error("ionActivity: phiLUnit '" + u
+            lWord = ds->lookupWord("phiLUnit");
+            if (lWord == "cal/mol")     lUnit = 4.184;
+            else if (lWord == "J/mol")  lUnit = 1.0;
+            else throw std::runtime_error("ionActivity: phiLUnit '" + lWord
                 + "' is neither \"cal/mol\" nor \"J/mol\"");
         }
         //  X2: `bands ( 1 6 );` splits the L_phi comparison at those
@@ -183,7 +184,7 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             if (m < mFrom || m > mTo) continue;
             if (lUnit > 0.0 && !edges.empty() && e->found("phiL"))
             {
-                const scalar meas = lUnit * e->lookupScalar("phiL"), mod = Lphi(m);
+                const scalar meas = lUnit * e->lookupScalarIn("phiL", Dims::molarEnergy, lWord), mod = Lphi(m);
                 std::size_t k = 0;
                 while (k < edges.size() && m > edges[k]) ++k;
                 bSum[k] += std::fabs(mod - meas);
@@ -200,7 +201,7 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             if (e->found("phi"))
             { const scalar x = e->lookupScalar("phi");   pSum += std::fabs(p.phi - x) / x;   ++pN; }
             if (lUnit > 0.0 && e->found("phiL"))
-            { lSum += std::fabs(Lphi(m) - lUnit * e->lookupScalar("phiL")); ++lN; }
+            { lSum += std::fabs(Lphi(m) - lUnit * e->lookupScalarIn("phiL", Dims::molarEnergy, lWord)); ++lN; }
         }
         if (gN > 0)
         {
