@@ -13,9 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  OptimizersMinlpCards -- the exhibits of the group "Integer decisions (MINLP)"
-  of the `optimizers` chapter (BACKLOG C1001; design
-  docs/design/c1001-minlp-section.md).
+  MinlpCards -- the exhibits of the chapter `minlp` that show the engine's runs
+  (BACKLOG C1001 and C1059; design docs/design/c1059-minlp-chapter.md).
 
   Every number drawn here is read through optimizersMinlpFacts.ts: golden rows
   of six shipped cases and the recorded runs of the generator (origin:
@@ -28,10 +27,10 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./origin.js";
 import { Cites } from "./OptimizersRelaxationFigures.js";
-import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_RECALL } from "./optimizersLesson.js";
+import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_RECALL } from "./minlpLesson.js";
 import {
-  MINLP_CASE_DIR, MINLP_GENERATOR, MINLP_RECORD_COMMIT, MINLP_TABLE as T, MT1_PAPER, enumerationAgainstMads, f3, halfTray, integerCosts, integerSearchFacts, mt1Counts,
-  mt1Facts, mt1Split, mt1Start, mt1Visited, optim06BoxValues, stageBlock, thousands,
+  MINLP_CASE_DIR, MINLP_GENERATOR, MINLP_RECORD_COMMIT, MINLP_TABLE as T, MT1_PAPER, enumerationAgainstMads, f3, integerCosts, integerSearchFacts, mt1Counts,
+  mt1Facts, mt1Split, mt1Visited, optim06BoxValues, thousands,
 } from "./optimizersMinlpFacts.js";
 
 const BORDER = "1px solid var(--mantine-color-default-border)";
@@ -53,18 +52,18 @@ function Frame({ id, title, children }: { id: string; title: string; children: R
   );
 }
 
-// ---- step 20: four cases, split into their two kinds of decision ------------------------------------------
+// ---- section 2: four cases, split into their two kinds of decision ------------------------------------------
 
 export function MinlpCasesCard(): JSX.Element {
   const c = mt1Counts(), g = T.golden, d6 = T.declared.optim06, m = mt1Facts(), q = integerSearchFacts(), r17 = T.declared.optim17.variables.refluxRatio;
   const rows = [
-    { id: "optim06", method: "sqp, the integer enumerated", integer: `stage count in ${d6.nStagesMin}..${d6.nStagesMax}`, continuous: `reflux ratio in [${d6.refluxMin}, ${d6.refluxMax}]`,
+    { id: "optim06", kind: "count", method: "sqp, the integer enumerated", integer: `stage count in ${d6.nStagesMin}..${d6.nStagesMax}`, continuous: `reflux ratio in [${d6.refluxMin}, ${d6.refluxMax}]`,
       result: `${g.optim06.nStages} stages, R ${g.optim06.R.toFixed(4)}` },
-    { id: "optim07", method: "mads, one run", integer: `stage count in ${d6.nStagesMin}..${d6.nStagesMax}`, continuous: `reflux ratio in [${d6.refluxMin}, ${d6.refluxMax}]`,
+    { id: "optim07", kind: "count", method: "mads, one run", integer: `stage count in ${d6.nStagesMin}..${d6.nStagesMax}`, continuous: `reflux ratio in [${d6.refluxMin}, ${d6.refluxMax}]`,
       result: `${g.optim07.nStages} stages, R ${g.optim07.R.toFixed(4)}` },
-    { id: "optim14", method: "columnRelaxation", integer: `stage count in ${c.stageCountMin}..${c.stageCountMax} and the stage of each of ${c.feedCandidates.length} feeds`,
+    { id: "optim14", kind: "count and two positions", method: "columnRelaxation", integer: `stage count in ${c.stageCountMin}..${c.stageCountMax} and the stage of each of ${c.feedCandidates.length} feeds`,
       continuous: "reflux ratio and distillate rate", result: `${m.nStages} stages, feed on stage ${m.feedStageTop} from the top, R ${m.R.toFixed(4)}` },
-    { id: "optim17", method: "sqp, the integers searched", integer: `stage count in ${q.stages.min}..${q.stages.max} and feed stage in ${q.feeds.min}..${q.feeds.max}`,
+    { id: "optim17", kind: "count and position", method: "sqp, the integers searched", integer: `stage count in ${q.stages.min}..${q.stages.max} and feed stage in ${q.feeds.min}..${q.feeds.max}`,
       continuous: `reflux ratio in [${r17.min}, ${r17.max}]`, result: `${g.optim17.nStages} stages, feed on stage ${g.optim17.feedStage} from the top, R ${g.optim17.R.toFixed(4)}` },
   ];
   return (
@@ -72,9 +71,9 @@ export function MinlpCasesCard(): JSX.Element {
       <OriginMark of={["engine", "page"]} note={golden("optim06, optim07, optim14 and optim17") + "; the boxes are the cases' own outerDict and flowsheetDict lists; the count of columns is the page's enumeration by the engine's rule"} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-cases="">
-          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>integer decisions y</Table.Th><Table.Th>continuous decisions x</Table.Th><Table.Th>method declared</Table.Th><Table.Th>stored result</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>integer decisions y</Table.Th><Table.Th>kind</Table.Th><Table.Th>continuous decisions x</Table.Th><Table.Th>method declared</Table.Th><Table.Th>stored result</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map((r) => (
-            <Table.Tr key={r.id}><Table.Td>{T.cases[r.id as "optim06"]}</Table.Td><Table.Td>{r.integer}</Table.Td><Table.Td>{r.continuous}</Table.Td><Table.Td>{r.method}</Table.Td><Table.Td>{r.result}</Table.Td></Table.Tr>
+            <Table.Tr key={r.id}><Table.Td>{T.cases[r.id as "optim06"]}</Table.Td><Table.Td>{r.integer}</Table.Td><Table.Td>{r.kind}</Table.Td><Table.Td>{r.continuous}</Table.Td><Table.Td>{r.method}</Table.Td><Table.Td>{r.result}</Table.Td></Table.Tr>
           ))}</Table.Tbody>
         </Table>
       </Box>
@@ -89,66 +88,7 @@ export function MinlpCasesCard(): JSX.Element {
   );
 }
 
-// ---- step 21: the count of equations and the recorded run of 12.5 -------------------------------------------
-
-export function HalfTrayCard(): JSX.Element {
-  const h = halfTray();
-  const lo = stageBlock(Math.trunc(h.written)), hi = stageBlock(Math.trunc(h.written) + 1);
-  return (
-    <Frame id="half-tray" title={`A stage count of ${h.written}, as the engine ran it`}>
-      <OriginMark of="page" note="the textbook count of one equilibrium stage, 2c + 3 unknowns and as many equations, times the number of stages; c is the number of components of optim06's feed" />
-      <Box data-pan-x="" style={{ overflowX: "auto" }}>
-        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-blocks="">
-          <Table.Thead><Table.Tr><Table.Th>stages N</Table.Th><Table.Th>components c</Table.Th><Table.Th>unknowns per stage</Table.Th><Table.Th>equations of the stage blocks</Table.Th></Table.Tr></Table.Thead>
-          <Table.Tbody>
-            {[[Math.trunc(h.written), lo], [Math.trunc(h.written) + 1, hi]].map(([n, b]) => {
-              const blk = b as ReturnType<typeof stageBlock>;
-              return <Table.Tr key={String(n)}><Table.Td>{String(n)}</Table.Td><Table.Td>{blk.components}</Table.Td><Table.Td>{blk.perStage}</Table.Td><Table.Td>{blk.unknowns}</Table.Td></Table.Tr>;
-            })}
-            <Table.Tr><Table.Td>{h.written}</Table.Td><Table.Td>{lo.components}</Table.Td><Table.Td>{lo.perStage}</Table.Td><Table.Td>a system of neither size</Table.Td></Table.Tr>
-          </Table.Tbody>
-        </Table>
-      </Box>
-      <Box data-minlp-half-tray="">
-        <OriginMark of="engine" run={recorded(T.halfTray.case)} note={`recorded native run of a copy of ${T.halfTray.case} (${T.halfTray.edit}), by ${MINLP_GENERATOR}; --check runs it again`} />
-        <Text size="sm">
-          Written: nStages {h.written}.  Result of the run: nStages {h.nStages}, feedStage {h.feedStage}, exit code {h.exitCode}; lines of the output that name the fraction: {h.linesNamingTheCount}.
-          The engine reads the whole part of the count and simulates the column of {h.nStages} stages.
-        </Text>
-      </Box>
-      <Cites ids={["stageCountRead", "enumeration"]} />
-    </Frame>
-  );
-}
-
-// ---- step 22: a fractional count by hand, and the corners ----------------------------------------------------
-
-export function RelaxationStartCard(): JSX.Element {
-  const s = mt1Start(), c = mt1Counts(), g = T.golden, m = mt1Facts();
-  return (
-    <Frame id="relaxation-start" title="A fractional stage count computed by hand">
-      <OriginMark of={["engine", "page"]} note={`the start listed by the recorded head of the run of ${T.mt1Head.case} (reflux shares on stages ${T.mt1Head.shares.reflux.first} to ${T.mt1Head.shares.reflux.last}, reflux ratio ${s.refluxStart}); the mean and the sum are the page's`} />
-      <Text size="sm" data-minlp-start="">
-        Equal reflux shares on stages 1 to {c.refluxCandidates} of {c.nSuperstructure}: the relaxed count is the mean of N - k + 1, ({c.nSuperstructure} + {c.nSuperstructure - c.refluxCandidates + 1}) / 2 = {s.activeStages.toFixed(1)} active stages.
-        With the reflux ratio at its start, {s.refluxStart}, the objective (reflux ratio plus active stages) is {s.objective.toFixed(1)}.
-      </Text>
-      <OriginMark of="engine" note={golden("optim13, optim14 and optim15") + "; the relaxed count of optim14 is read from its recorded run"} />
-      <Box data-pan-x="" style={{ overflowX: "auto" }}>
-        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-corners="">
-          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>relaxed answer</Table.Th><Table.Th>ordinary column stored</Table.Th></Table.Tr></Table.Thead>
-          <Table.Tbody>
-            <Table.Tr><Table.Td>{T.cases.optim15}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim15.nStages} stages, feed stage {g.optim15.feedStage}, R {g.optim15.R.toFixed(4)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>{T.cases.optim13}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim13.nStages} stages, feed stage {g.optim13.feedStage}, R {g.optim13.R.toFixed(4)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>{T.cases.optim14}</Table.Td><Table.Td>fractional: {m.relaxed.nActive} active stages at a converged tight step</Table.Td><Table.Td>{g.optim14.nStages} stages, the best of the neighborhood</Table.Td></Table.Tr>
-          </Table.Tbody>
-        </Table>
-      </Box>
-      <Cites ids={["relaxShares", "relaxFrac"]} />
-    </Frame>
-  );
-}
-
-// ---- step 23: the families of search ---------------------------------------------------------------------------
+// ---- section 9: the families of search ---------------------------------------------------------------------------
 
 export function IntegerFamiliesCard(): JSX.Element {
   const v = optim06BoxValues(), em = enumerationAgainstMads();
@@ -181,7 +121,7 @@ export function IntegerFamiliesCard(): JSX.Element {
   );
 }
 
-// ---- step 23: optim17 by both searches -------------------------------------------------------------------------------
+// ---- section 7: optim17 by both searches -------------------------------------------------------------------------------
 
 export function IntegerSearchCard(): JSX.Element {
   const q = integerSearchFacts();
@@ -230,7 +170,7 @@ export function IntegerSearchCard(): JSX.Element {
   );
 }
 
-// ---- step 24: the strip of the stage count ------------------------------------------------------------------------
+// ---- section 8: the strip of the stage count ------------------------------------------------------------------------
 
 export function Mt1StripCard(): JSX.Element {
   const c = mt1Counts(), m = mt1Facts(), v = mt1Visited(), s = mt1Split(), p = m.paperDesign;
@@ -296,14 +236,14 @@ export function Mt1StripCard(): JSX.Element {
   );
 }
 
-// ---- step 25: what the engine prints at the end -----------------------------------------------------------------------
+// ---- section 9: what the engine prints at the end -----------------------------------------------------------------------
 
 export function CertifiesCard(): JSX.Element {
   const m = mt1Facts();
   const rows = [
-    { what: "global optimum", needs: "the whole integer space, each continuous subproblem at its own global optimum; or bounds on a convex problem", who: "outer approximation and branch and bound on a convex problem (reference)" },
-    { what: "local optimum in a declared integer neighborhood", needs: "every listed neighbor run, or a failed poll at the mesh floor", who: "the enumeration of optim06 and an exhaustive integer search (the whole box, local inside each combination); the neighborhood search of optim17 as shipped; MADS; the neighborhood of the relaxation, its skipped columns excepted" },
-    { what: "feasible design, closed and replayed", needs: "the balances closed and the replay identical to the table row", who: "every run of the engine, pass or fail" },
+    { what: "no other point of the box is better", needs: "every point of the box tried", who: "the enumeration of optim06; the exhaustive search of optim17" },
+    { what: "no neighbor is better", needs: "every point one step away in one or two integers tried", who: "the walk of optim17 as shipped" },
+    { what: "this is the best of the points visited", needs: "a list of points visited", who: "a relaxed column followed by its neighbors (optim13, optim14, optim15); a direct search (optim07); rounding inside a surrogate" },
   ];
   return (
     <Frame id="certifies" title="Three statements, and the sentences the engine prints">
@@ -333,12 +273,12 @@ export function CertifiesCard(): JSX.Element {
           So no better point stands one unit away in a single integer; a better one may stand where two integers change together.
         </Text>
       </Box>
-      <Cites ids={["relaxLocal", "relaxBounds", "relaxReplay", "closure", "madsAxial", "madsIntStop", "madsDirections"]} />
+      <Cites ids={["relaxLocal", "relaxBounds", "relaxReplay", "closure", "madsAxial", "madsIntStop"]} />
     </Frame>
   );
 }
 
-// ---- step 26: recall and the two problems -----------------------------------------------------------------------------
+// ---- the last section: recall and the problems -----------------------------------------------------------------------------
 
 export function MinlpRecallCard(): JSX.Element {
   return (
@@ -355,8 +295,8 @@ export function MinlpRecallCard(): JSX.Element {
 
 export function MinlpProblemsCard(): JSX.Element {
   return (
-    <Frame id="problems" title="Open problems on integer decisions, with worked solutions">
-      <OriginMark of={["page", "assumption"]} note="counts and balances by the page; an equal cost for every continuous optimization (problem 1) and the feeds and limits of problem 2 are declared inputs" />
+    <Frame id="problems" title="Problems, with worked solutions">
+      <OriginMark of={["engine", "page", "assumption"]} note="recorded runs of optim17 and optim14 (problems 4 and 5); trees, lists and costs by the page on the inputs declared for the reactors and the recovery unit; an equal cost for every continuous optimization (problem 5)" />
       {MINLP_PROBLEMS.map((p, i) => (
         <Box key={p.id} mt="xs" data-minlp-problem={p.id}>
           <Text size="sm" fw={700}>Problem {i + 1}. {p.title}</Text>

@@ -179,6 +179,8 @@ import { TwoRootsTool } from "../src/ui/methods/TwoRootsTool.js";
 import { TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "../src/ui/methods/twoRootsLesson.js";
 import { GAS_QUIZ, GAS_STEPS } from "../src/ui/methods/gasLineLesson.js";
 import { GasLineTool } from "../src/ui/methods/GasLineTool.js";
+import { MINLP_QUIZ, MINLP_STEPS } from "../src/ui/methods/minlpLesson.js";
+import { MinlpTool } from "../src/ui/methods/MinlpTool.js";
 import { OPT_QUIZ_ALL, OPT_STEPS_ALL } from "../src/ui/methods/bayesOpt/optimizersWithBayes.js";
 import { StiffChemistryTool } from "../src/ui/methods/StiffChemistryTool.js";
 import { IPM_QUIZ, IPM_STEPS } from "../src/ui/methods/interiorPointLesson.js";
@@ -461,7 +463,12 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
     lesson: OPT_STEPS_ALL, lessonName: "OPT_STEPS_ALL",
     file: "src/ui/methods/OptimizersTool.tsx", tool: OptimizersTool,
-    maxQuestions: { n: 29, why: "C499, C535, C587, C1001, C1012: the chapter carries four lessons, the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5), the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3) the group on integer decisions (6) and the group on the optimality conditions (5)" },
+    maxQuestions: { n: 23, why: "C499, C535, C587, C1012: the chapter carries four lessons: the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5), the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3) and the group on the optimality conditions (5)" },
+  },
+  minlp: {
+    quiz: MINLP_QUIZ, quizName: "MINLP_QUIZ",
+    lesson: MINLP_STEPS, lessonName: "MINLP_STEPS",
+    file: "src/ui/methods/MinlpTool.tsx", tool: MinlpTool,
   },
   "stiff-chemistry": {
     quiz: SC_QUIZ, quizName: "SC_QUIZ",

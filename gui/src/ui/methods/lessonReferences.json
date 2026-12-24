@@ -4297,6 +4297,89 @@
         }
       ]
     },
+    "minlp": {
+      "references": [
+        {
+          "text": "Land, A. H.; Doig, A. G. (1960). An automatic method of solving discrete programming problems. Econometrica 28(3), 497.",
+          "doi": "10.2307/1910129",
+          "note": "The origin of branch and bound for integer programs, the search tree. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/1910129: authors, title, journal, volume, issue, first page and year matched; the record gives no last page (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dakin, R. J. (1965). A tree-search algorithm for mixed integer programming problems. The Computer Journal 8(3), 250–255.",
+          "doi": "10.1093/comjnl/8.3.250",
+          "note": "The branching on a fractional variable by two inequalities, as in the tree of the reactors. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/comjnl/8.3.250: author, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Duran, M. A.; Grossmann, I. E. (1986). An outer-approximation algorithm for a class of mixed-integer nonlinear programs. Mathematical Programming 36(3), 307–339.",
+          "doi": "10.1007/BF02592064",
+          "note": "The origin of outer approximation, the tangents of the evaporator. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/BF02592064: authors, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Trespalacios, F.; Grossmann, I. E. (2014). Review of mixed-integer nonlinear and generalized disjunctive programming methods. Chemie Ingenieur Technik 86(7), 991–1012.",
+          "doi": "10.1002/cite.201400037",
+          "note": "A review of the methods, the big-M limit included. Bibliographic record only; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/cite.201400037: authors, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Biegler, L. T.; Grossmann, I. E.; Westerberg, A. W. (1997). Systematic Methods of Chemical Process Design. Prentice Hall PTR. ISBN 0-13-492422-3.",
+          "note": "Chapters on mixed-integer programming and process synthesis. Cited as further reading; the book was not read for this page.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0134924223: Prentice Hall PTR, 1997, 796 pp. (C259 design-and-economics audit; C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1993). Optimal feed locations and number of trays for distillation columns with multiple feeds. Industrial & Engineering Chemistry Research 32(11), 2942–2949.",
+          "doi": "10.1021/ie00023a069",
+          "note": "The MT1 problem, optim14 (Tables VIII, XV and XVI), and its solution with outer approximation. Cited by title and by the numbers its case header and the Theory Guide quote; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "text": "Kraemer, K.; Kossack, S.; Marquardt, W. (2009). Efficient Optimization-Based Design of Distillation Processes for Homogeneous Azeotropic Mixtures. Industrial & Engineering Chemistry Research 48(14), 6749–6764.",
+          "doi": "10.1021/ie900143e",
+          "note": "The relaxation of the stage count and the feed stages by continuous shares (superstructure (a)). Cited through the case headers and the Theory Guide; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic (Kraemer, Kossack, Marquardt 2009): DOI 10.1021/ie900143e, title, container Industrial & Engineering Chemistry Research, volume 48, issue 14, pages 6749-6764 and year 2009 matched; bibliographic record only",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Audet, C.; Dennis, J. E., Jr. (2006). Mesh adaptive direct search algorithms for constrained optimization. SIAM J. Optim. 17(1), 188–217.",
+          "doi": "10.1137/040603371",
+          "note": "The direct search that optim07 runs on the integer lattice. The paper itself was not available to the page's author.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/040603371: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-11-24"
+          }
+        }
+      ]
+    },
     "column-design": {
       "references": [
         {

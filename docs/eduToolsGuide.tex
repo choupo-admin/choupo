@@ -2284,15 +2284,8 @@ references.
 The chapter closes with the engine's MADS in blocks of poll points on a pool of processes (the same history at any thread count), its
 speculative and quadratic search step, and column design by relaxation (\code{optim13}, \code{optim15}), and the
 1993 problem MT1 (\code{optim14}); every device the engine adds is listed with the log line that announces it.
-A group on integer decisions (steps 20 to 26) follows: what a mixed-integer nonlinear program is, on four shipped cases split into
-their integer and continuous decisions; why a stage count is a count of equations, with the recorded run of a count written with a
-fraction; the relaxation as a larger problem whose corners are ordinary columns; six families of search over several integer
-variables with their cost and with where the engine runs each; the two integers of \code{optim17}, searched by neighbourhood and
-exhaustively, as recorded runs; the stage counts of \code{optim14} posed, run, skipped and published, with hand checks on its golden
-rows and the paper's design solved in the case's model; and the three statements a run can make at its end (global, local in a declared neighbourhood,
-feasible and replayed).  Six questions, four recall questions and two problems with worked solutions close the group
-(Theory Guide, \code{sec:minlp-what-is-certified} and \code{sec:integer-search}).
-A last group, on optimality conditions (steps 27 to 32), reads the certificate the SQP prints: the Lagrangian and the four
+Step 20 leads to the chapter on integer decisions (\code{tool=minlp}, the next entry).
+A last group, on optimality conditions (steps 21 to 26), reads the certificate the SQP prints: the Lagrangian and the four
 conditions with the symbol mapping of the engine's \code{lambda} (\(\lambda\) for an equality row, \(\mu\) for an inequality row); the
 five lines of the shipped \code{optim04} run each against its tolerance; complementarity on its two scaling rows (one slack, one
 active); stationarity as a balance, with what the run prints of it and a named slot for the gradients and the bound multiplier; the
@@ -2301,6 +2294,22 @@ end multipliers); the price as a local statement, with the plateau of the constr
 optimal value across it; and what a first-order certificate leaves open, with the run that stopped and prints none.  Five questions
 and one problem with a worked solution close the group (Theory Guide, \code{sec:kkt-certificate}).
 \declaredanchor{ch:sqp}
+\subsection*{Integer decisions (MINLP) \quad(\code{tool=minlp})}\label{sec:edu-minlp}
+A handbook chapter on design decisions that are whole numbers or a yes or no.  Six sections are worked completely by hand, by the
+page's own arithmetic on declared teaching inputs.  Two sizes of reactor, 4.2 and 1.4 of them in the fractional answer, show where
+rounding fails: the best whole mix, three and three at 27~M\,EUR, is none of the four roundings.  The mixed-integer nonlinear program is
+then defined on four shipped cases, with the recorded run of a stage count written as 12.5.  The relaxed problem gives a floor and any
+whole design a ceiling; a tree of five nodes closes the distance; a recovery unit with a fixed charge shows the binary variable, the
+big-M limit and what a loose $M$ costs the bound; and the effects of an evaporator are found by a split and by outer approximation,
+tangent by tangent.  Three sections read recorded runs of the engine: the two integers of \code{optim17}, searched by neighbourhood and
+exhaustively; the 1993 column of \code{optim14}, its superstructure, its relaxed answer and the columns posed, run and skipped, beside
+the published design; and the three sentences a run can end with, in order of strength, with the six families of search.  Eight recall
+questions, five problems with worked solutions, a quiz of seven, the limits and the references.
+Theory: Theory Guide, \emph{Integer decisions: the problem class and what a run certifies}
+(\theorydest{sec:minlp-what-is-certified}, with \theorydest{sec:minlp-bound-and-tree} and \theorydest{sec:minlp-binary-and-oa}) and
+\emph{Several integer decisions} (\theorydest{sec:integer-search}).
+\declaredanchor{sec:minlp-what-is-certified}
+
 \subsection*{Element potentials: how a Gibbs reactor solves \quad(\code{tool=element-potential})}\label{sec:edu-element-potential}
 A handbook chapter on the solution method of the Gibbs reactor: the stationarity condition derived from the Lagrangian, the change of
 variables to $M+1$ unknowns (one potential $\pi_k$ per element and $\ln N$), the Newton iteration with its finite-difference Jacobian

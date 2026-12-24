@@ -297,7 +297,7 @@ describe("(7) the page", () => {
   it("eight steps in order; the homes of the design are declared once", () => {
     expect(GLOBAL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     const ids = GLOBAL_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id)).sort();
-    expect(ids).toEqual(["bilinear-term", "branch-and-bound", "convex-relaxation", "mccormick-envelope", "multi-start", "optimality-gap", "pooling-problem"]);
+    expect(ids).toEqual(["bilinear-term", "branch-and-bound", "convex-relaxation", "global-optimum", "local-optimum", "mccormick-envelope", "multi-start", "optimality-gap", "pooling-problem"]);
   });
   it("the brand names of solvers and modelling languages appear nowhere in the chapter's files", () => {
     for (const f of ["GlobalOptimisationTool.tsx", "globalOptimisationLesson.ts", "globalOptimisationFacts.ts"]) {

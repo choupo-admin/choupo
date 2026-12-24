@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 181,
+      "chapterCount": 182,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -1068,9 +1068,15 @@
         },
         {
           "tool": "optimizers",
-          "label": "Optimization",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
+          "label": "Optimizers",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, and shadow prices.",
           "href": "/app/?workspace=methods&tool=optimizers"
+        },
+        {
+          "tool": "minlp",
+          "label": "Integer decisions (MINLP)",
+          "why": "Whole-number and yes-or-no decisions: why rounding fails, bounds, the search tree, binary variables, and what a run proves.",
+          "href": "/app/?workspace=methods&tool=minlp"
         },
         {
           "tool": "global-optimisation",
@@ -4958,7 +4964,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 17,
+      "chapterCount": 18,
       "chapters": [
         {
           "tool": "equations-to-result",
@@ -5046,9 +5052,15 @@
         },
         {
           "tool": "optimizers",
-          "label": "Optimization",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
+          "label": "Optimizers",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, and shadow prices.",
           "href": "/app/?workspace=methods&tool=optimizers"
+        },
+        {
+          "tool": "minlp",
+          "label": "Integer decisions (MINLP)",
+          "why": "Whole-number and yes-or-no decisions: why rounding fails, bounds, the search tree, binary variables, and what a run proves.",
+          "href": "/app/?workspace=methods&tool=minlp"
         },
         {
           "tool": "global-optimisation",
@@ -5262,7 +5274,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "active-set-qp",
@@ -5278,9 +5290,15 @@
         },
         {
           "tool": "optimizers",
-          "label": "Optimization",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
+          "label": "Optimizers",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, and shadow prices.",
           "href": "/app/?workspace=methods&tool=optimizers"
+        },
+        {
+          "tool": "minlp",
+          "label": "Integer decisions (MINLP)",
+          "why": "Whole-number and yes-or-no decisions: why rounding fails, bounds, the search tree, binary variables, and what a run proves.",
+          "href": "/app/?workspace=methods&tool=minlp"
         },
         {
           "tool": "global-optimisation",
@@ -6282,6 +6300,12 @@
     },
     {
       "id": "optimizers",
+      "home": "optimisation",
+      "family": "optimisation",
+      "referencedFrom": []
+    },
+    {
+      "id": "minlp",
       "home": "optimisation",
       "family": "optimisation",
       "referencedFrom": []

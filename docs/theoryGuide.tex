@@ -22109,7 +22109,7 @@ balance.
 
 \paragraph{Measured on the membrane case.}  The case
 \code{optim04\_membrane\_recovery\_scaling} maximises the water recovery
-under two scaling limits.  The EduTool \code{optimizers} (steps 27 to 32)
+under two scaling limits.  The EduTool \code{optimizers} (steps 21 to 26)
 reads one table of native runs of scratch copies of it, written by
 \code{bin/curate/c1012\_kkt\_runs.py}: the shipped run converges in two
 iterations with a calcite multiplier of $1.1808$, the gypsum row slack with a multiplier of
@@ -24069,6 +24069,91 @@ model: it solves a larger, different problem, the share superstructure of
 Section~\ref{sec:column-relaxation}, whose integer vertices are the ordinary
 columns \cite{Kraemer2009}.
 
+\paragraph{A bound from the relaxed problem, and the search tree.}\label{sec:minlp-bound-and-tree}
+Let $z^{*}$ be the least cost over the integer designs of~\eqref{eq:minlp-class}.  The
+\emph{relaxed} problem lets $y$ take any real value.  It allows every integer design and more, so its
+least cost $z_R$ cannot be higher, and the cost $z_F$ of any integer design that meets the limits
+cannot be lower:
+\begin{equation}
+  z_R\;\le\; z^{*}\;\le\; z_F .
+  \label{eq:minlp-bracket}
+\end{equation}
+The left side holds on one condition: $z_R$ is the \emph{global} minimum of the relaxed problem.  That
+is certain for a linear or a convex problem, and unproved for a distillation column.
+
+Branch and bound \cite{LandDoig1960,Dakin1965} splits the relaxed problem on an integer variable whose
+relaxed value is fractional, $y\le\lfloor y_R\rfloor$ in one part and $y\ge\lfloor y_R\rfloor+1$ in the
+other.  No integer design lies in the strip between them.  A part (a \emph{node}) is closed when it is
+empty, when its relaxed answer is integer, or when its bound is not below the cost of the best integer
+design in hand.  Worked in the EduTool \code{minlp}, by its own arithmetic, on declared teaching inputs:
+$x_1$ large reactors (4~t/day, 5~M\,EUR, 3 bays) and $x_2$ small ones (3~t/day, 4~M\,EUR, 1 bay) for at
+least 21~t/day in a hall of 14 bays,
+\[
+  \min\; z=5x_1+4x_2,\qquad 4x_1+3x_2\ge 21,\qquad 3x_1+x_2\le 14,\qquad x_1,x_2=0,1,2,\dots
+\]
+\begin{center}
+\begin{tabular}{clccl}
+\toprule
+node & limit added & relaxed $(x_1,x_2)$ & $z_R$ & end \\
+\midrule
+1 & none & $(4.2,\,1.4)$ & 26.6 & split on $x_2$ \\
+2 & $x_2\le 1$ & none & none & empty \\
+3 & $x_2\ge 2$ & $(3.75,\,2)$ & 26.75 & split on $x_1$ \\
+4 & $x_2\ge 2$, $x_1\le 3$ & $(3,\,3)$ & 27 & integer: the best in hand \\
+5 & $x_2\ge 2$, $x_1\ge 4$ & $(4,\,2)$ & 28 & closed: $28\ge 27$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Node 2 is empty because three times the capacity row less four times the hall row leaves $5x_2\ge 7$.
+The answer $(3,3)$ at 27~M\,EUR is proved, and it is none of the four roundings of $(4.2,1.4)$, of which
+only $(4,2)$ meets both limits, at 28.  The engine runs no such tree.  Its nodes are solutions with
+fractional integers, and a flowsheet with a fractional stage count has no equations; what the engine
+does instead is the integer search of Section~\ref{sec:integer-search} and the relaxation of
+Section~\ref{sec:column-relaxation}.
+
+\paragraph{Binary variables and outer approximation.}\label{sec:minlp-binary-and-oa}
+A unit that is built or not is a binary variable $y\in\{0,1\}$.  Its flow $x$ is tied to it by
+\begin{equation}
+  0\le x\le M\,y,
+  \label{eq:minlp-big-m}
+\end{equation}
+with $M$ no smaller than the largest flow the unit can be given.  With a running cost $v$ per unit of
+flow and a fixed charge $F$, the cost is $v\,x+F\,y$.  In the relaxed problem the cheapest $y$ that lets
+$x$ pass is $x/M$, so the relaxed cost is $(v+F/M)\,x$: the fixed charge is paid only in the share $x/M$.
+Every valid $M$ gives the same integer answer; the smaller it is, the closer the bound.  Worked in the
+EduTool, by its own arithmetic, on declared teaching inputs: a recovery unit of 40~kmol/h with
+$v=2$~EUR/kmol and $F=60$~EUR/h, against fresh solvent at 5~EUR/kmol.  The two routes cost the same at
+$60/(5-2)=20$~kmol/h.  At a demand $D=30$~kmol/h the least cost is 120~EUR/h, with the unit; the bound is
+61.8 with $M=1000$, 105 with $M=40$ and 120 with $M=30$.  The smallest valid value is
+$M=\min(D,\,40)$, since the flow exceeds neither the demand nor the capacity.
+
+Outer approximation \cite{DuranGrossmann1986} replaces the curved limits of a convex problem by tangents.
+A tangent to a convex curve lies below it, so the linear problem written with the tangents allows every
+real design, and its least cost is a bound.  Its answer is the next design to try, which gives the next
+tangent.  Worked in the EduTool, by its own arithmetic, on declared teaching inputs: $N$ effects of an
+evaporator (18~EUR/h each) and $S$ t/h of steam (20~EUR/t),
+\[
+  \min\; z=18N+20S,\qquad S\ge\frac{12.5}{N},\qquad N=1,\dots,8,
+\]
+where the tangent at the design $N_k$ is
+\begin{equation}
+  S\ge\frac{25}{N_k}-\frac{12.5}{N_k^{2}}\,N .
+  \label{eq:minlp-tangent}
+\end{equation}
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+step & design tried $N_k$ & its cost & best so far & answer of the linear problem & bound \\
+\midrule
+1 & 2 & 161 & 161 & $N=4$, $S=0$ & 72 \\
+2 & 4 & 134.5 & 134.5 & $N=3$, $S=3.906$ & 132.1 \\
+3 & 3 & 137.3 & 134.5 & $N=4$, $S=3.125$ & 134.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Bound and best cost meet at four effects after three designs out of eight.  A tangent of a nonconvex
+limit may cut off real designs, and the bound is then lost.
+
 \paragraph{How the engine searches.}  Five routes, each with its own end:
 \begin{itemize}
 \item \emph{Exhaustive enumeration.}  A variable declared \code{integer;}
@@ -24102,7 +24187,8 @@ columns \cite{Kraemer2009}.
   integer variable before every simulation.
 \end{itemize}
 Branch and bound, and outer approximation, the two families that carry lower
-and upper bounds to a proof of optimality on a convex problem, are literature
+and upper bounds to a proof of optimality on a convex problem (the two
+paragraphs above), are literature
 here \cite{BieglerGrossmannWesterberg1997}; Viswanathan and Grossmann solved
 the column problems of \cite{ViswanathanGrossmann1993a,ViswanathanGrossmann1993b}
 with the combined penalty function and outer-approximation method of
@@ -24147,7 +24233,7 @@ result; nothing in the run speaks for the counts above 27.
 
 A stage count written with a fraction in a case
 (\code{nStages 12.5}) is read by its whole part by the engine of this tree,
-in silence; the EduTool \code{optimizers} shows the recorded run.
+in silence; the EduTool \code{minlp} shows the recorded run.
 
 % ---------------------------------------------------------------------
 \section{The relaxed column design problem}\label{sec:column-relaxation}
@@ -54757,6 +54843,17 @@ READ. Published optimum of HS35 used by \code{verifyMADS}.
 design of distillation processes for homogeneous azeotropic mixtures,'' \emph{Ind. Eng. Chem.
 Res.}\ \textbf{48}(14), 6749--6764 (2009).  doi:\code{10.1021/ie900143e}.  Read: superstructure (a),
 loose/tight steps, eq.~12 and 17.
+
+\bibitem{LandDoig1960} Land, A. H., \& Doig, A. G., ``An automatic method of solving discrete
+programming problems,'' \emph{Econometrica}\ \textbf{28}(3), 497 (1960).  Cited by title: the text was
+not read.
+
+\bibitem{Dakin1965} Dakin, R. J., ``A tree-search algorithm for mixed integer programming problems,''
+\emph{The Computer Journal}\ \textbf{8}(3), 250--255 (1965).  Cited by title: the text was not read.
+
+\bibitem{DuranGrossmann1986} Duran, M. A., \& Grossmann, I. E., ``An outer-approximation algorithm for a
+class of mixed-integer nonlinear programs,'' \emph{Mathematical Programming}\ \textbf{36}(3), 307--339
+(1986).  Cited by title: the text was not read.
 
 \bibitem{ViswanathanGrossmann1993a} Viswanathan, J., \& Grossmann, I. E., ``Optimal feed
 locations and number of trays for distillation columns with multiple feeds,''

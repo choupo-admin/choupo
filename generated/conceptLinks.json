@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 375,
-  "linkCount": 1689,
-  "chapterCount": 179,
+  "conceptCount": 381,
+  "linkCount": 1707,
+  "chapterCount": 180,
   "concepts": [
     {
       "id": "exact-differential",
@@ -330,6 +330,70 @@
       ]
     },
     {
+      "id": "global-optimum",
+      "name": "Global optimum",
+      "terms": [
+        "global optimum",
+        "global minimum",
+        "globally optimal"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "why-a-blend-has-several-local-optima",
+      "title": "Why a blend has several local optima",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "local-optimum",
+      "name": "Local optimum",
+      "terms": [
+        "local optimum",
+        "local minimum",
+        "local optima"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "why-a-blend-has-several-local-optima",
+      "title": "Why a blend has several local optima",
+      "linkedFrom": [
+        {
+          "tool": "water-network",
+          "marks": 1
+        },
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
+          "tool": "minlp",
+          "marks": 2
+        },
+        {
+          "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "multi-start",
       "name": "Multi-start",
       "terms": [
@@ -374,7 +438,12 @@
       "toolLabel": "Local optima and a bound",
       "key": "the-envelope-of-one-product",
       "title": "The envelope of one product",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "optimality-gap",
@@ -389,7 +458,12 @@
       "toolLabel": "Local optima and a bound",
       "key": "the-relaxation-of-the-whole-instance-bounds-the-profit-from-above",
       "title": "The relaxation of the whole instance bounds the profit from above",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "branch-and-bound",
@@ -405,7 +479,7 @@
       "title": "Branch and bound on the pool quality",
       "linkedFrom": [
         {
-          "tool": "optimizers",
+          "tool": "minlp",
           "marks": 1
         }
       ]
@@ -5917,6 +5991,10 @@
           "marks": 1
         },
         {
+          "tool": "minlp",
+          "marks": 1
+        },
+        {
           "tool": "ip-strategy",
           "marks": 1
         }
@@ -5941,6 +6019,7 @@
         "work recovery",
         "exergy recovery",
         "recovery boiler",
+        "recovery unit",
         "recovery factor",
         "recovery toy",
         "recovery ratio of the membrane",
@@ -6144,7 +6223,7 @@
           "marks": 1
         },
         {
-          "tool": "optimizers",
+          "tool": "minlp",
           "marks": 1
         }
       ]
@@ -10190,143 +10269,11 @@
           "marks": 1
         },
         {
-          "tool": "optimizers",
+          "tool": "minlp",
           "marks": 1
         },
         {
           "tool": "element-potential",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "mixed-integer-program",
-      "name": "Mixed-integer nonlinear program",
-      "terms": [
-        "mixed-integer nonlinear program",
-        "mixed-integer nonlinear program",
-        "mixed-integer program",
-        "MINLP"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-a-mixed-integer-nonlinear-program-is",
-      "title": "What a mixed-integer nonlinear program is",
-      "linkedFrom": [
-        {
-          "tool": "column-network",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "integer-variable",
-      "name": "Integer variable",
-      "terms": [
-        "integer variable",
-        "integer variables",
-        "integer decision",
-        "integer decisions"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-a-mixed-integer-nonlinear-program-is",
-      "title": "What a mixed-integer nonlinear program is",
-      "linkedFrom": [
-        {
-          "tool": "column-network",
-          "marks": 1
-        }
-      ]
-    },
-    {
-      "id": "continuous-relaxation",
-      "name": "Continuous relaxation",
-      "terms": [
-        "continuous relaxation",
-        "relaxed problem"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "a-continuous-stand-in-the-relaxation",
-      "title": "A continuous stand-in: the relaxation",
-      "linkedFrom": []
-    },
-    {
-      "id": "integer-enumeration",
-      "name": "Exhaustive enumeration",
-      "terms": [
-        "exhaustive enumeration",
-        "integer enumeration"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "searching-several-integer-variables",
-      "title": "Searching several integer variables",
-      "linkedFrom": []
-    },
-    {
-      "id": "integer-neighbourhood",
-      "name": "Integer neighborhood",
-      "terms": [
-        "integer neighborhood",
-        "integer neighborhoods",
-        "neighborhood of ordinary columns"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "searching-several-integer-variables",
-      "title": "Searching several integer variables",
-      "linkedFrom": []
-    },
-    {
-      "id": "global-optimum",
-      "name": "Global optimum",
-      "terms": [
-        "global optimum",
-        "global minimum",
-        "globally optimal"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-the-end-of-a-run-certifies",
-      "title": "What the end of a run certifies",
-      "linkedFrom": []
-    },
-    {
-      "id": "local-optimum",
-      "name": "Local optimum",
-      "terms": [
-        "local optimum",
-        "local minimum",
-        "local optima"
-      ],
-      "not": [],
-      "tool": "optimizers",
-      "toolLabel": "Optimization of a flowsheet",
-      "key": "what-the-end-of-a-run-certifies",
-      "title": "What the end of a run certifies",
-      "linkedFrom": [
-        {
-          "tool": "water-network",
-          "marks": 1
-        },
-        {
-          "tool": "global-optimisation",
-          "marks": 1
-        },
-        {
-          "tool": "active-set-qp",
-          "marks": 1
-        },
-        {
-          "tool": "how-many-phases",
           "marks": 1
         }
       ]
@@ -10363,7 +10310,11 @@
         },
         {
           "tool": "optimizers",
-          "marks": 2
+          "marks": 1
+        },
+        {
+          "tool": "minlp",
+          "marks": 1
         }
       ]
     },
@@ -10437,6 +10388,214 @@
         {
           "tool": "element-potential",
           "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "mixed-integer-program",
+      "name": "Mixed-integer nonlinear program",
+      "terms": [
+        "mixed-integer nonlinear program",
+        "mixed-integer nonlinear program",
+        "mixed-integer program",
+        "MINLP"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "mixed-integer-nonlinear-program-the-kinds-of-decision",
+      "title": "Mixed-integer nonlinear program: the kinds of decision",
+      "linkedFrom": [
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "integer-variable",
+      "name": "Integer variable",
+      "terms": [
+        "integer variable",
+        "integer variables",
+        "integer decision",
+        "integer decisions"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "mixed-integer-nonlinear-program-the-kinds-of-decision",
+      "title": "Mixed-integer nonlinear program: the kinds of decision",
+      "linkedFrom": [
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "continuous-relaxation",
+      "name": "Continuous relaxation",
+      "terms": [
+        "continuous relaxation",
+        "relaxed problem"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-relaxed-problem-gives-a-bound",
+      "title": "The relaxed problem gives a bound",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "incumbent",
+      "name": "Incumbent",
+      "terms": [
+        "incumbent design",
+        "best design in hand"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "branch-and-bound-by-hand",
+      "title": "Branch and bound by hand",
+      "linkedFrom": [
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "binary-variable",
+      "name": "Binary variable",
+      "terms": [
+        "binary variable",
+        "binary variables",
+        "0-1 variable"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": [
+        {
+          "tool": "column-network",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "fixed-charge",
+      "name": "Fixed charge",
+      "terms": [
+        "fixed charge",
+        "fixed charges"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": []
+    },
+    {
+      "id": "big-m-constraint",
+      "name": "Big-M limit",
+      "terms": [
+        "big-M limit",
+        "big-M constraint",
+        "big-M"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": []
+    },
+    {
+      "id": "outer-approximation",
+      "name": "Outer approximation",
+      "terms": [
+        "outer approximation",
+        "outer-approximation"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "a-nonlinear-case-evaporator-effects-by-a-tree-and-by-outer-approximation",
+      "title": "A nonlinear case: evaporator effects, by a tree and by outer approximation",
+      "linkedFrom": []
+    },
+    {
+      "id": "integer-enumeration",
+      "name": "Exhaustive enumeration",
+      "terms": [
+        "exhaustive enumeration",
+        "integer enumeration"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-integer-space-of-a-column-every-pair-and-a-walk-over-the-pairs",
+      "title": "The integer space of a column: every pair, and a walk over the pairs",
+      "linkedFrom": []
+    },
+    {
+      "id": "integer-neighbourhood",
+      "name": "Integer neighborhood",
+      "terms": [
+        "integer neighborhood",
+        "integer neighborhoods",
+        "neighborhood of ordinary columns"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-integer-space-of-a-column-every-pair-and-a-walk-over-the-pairs",
+      "title": "The integer space of a column: every pair, and a walk over the pairs",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "superstructure",
+      "name": "Superstructure",
+      "terms": [
+        "superstructure",
+        "superstructures"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-column-of-1993-a-superstructure-and-its-relaxation",
+      "title": "The column of 1993: a superstructure and its relaxation",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
         }
       ]
     },
@@ -12373,7 +12532,7 @@
     {
       "tool": "global-optimisation",
       "label": "Local optima and a bound",
-      "homes": 7,
+      "homes": 9,
       "marks": [
         {
           "concept": "kkt-conditions",
@@ -12384,11 +12543,19 @@
           "in": "Two starts, two certified answers"
         },
         {
+          "concept": "incumbent",
+          "in": "The relaxation of the whole instance bounds the profit from above"
+        },
+        {
           "concept": "convergence-criterion",
           "in": "Branch and bound on the pool quality"
         },
         {
           "concept": "local-optimum",
+          "in": "What is certified, and by whom"
+        },
+        {
+          "concept": "integer-variable",
           "in": "What is certified, and by whom"
         }
       ]
@@ -17558,6 +17725,10 @@
           "in": "Recycle convergence"
         },
         {
+          "concept": "binary-variable",
+          "in": "Recycle convergence"
+        },
+        {
           "concept": "integer-variable",
           "in": "Recycle convergence"
         }
@@ -19091,10 +19262,14 @@
     {
       "tool": "optimizers",
       "label": "Optimization of a flowsheet",
-      "homes": 12,
+      "homes": 5,
       "marks": [
         {
           "concept": "purity",
+          "in": "Problem statement and test landscapes"
+        },
+        {
+          "concept": "integer-variable",
           "in": "Problem statement and test landscapes"
         },
         {
@@ -19106,20 +19281,32 @@
           "in": "Sequential quadratic programming and the Lagrange multiplier"
         },
         {
-          "concept": "equilibrium-stage",
-          "in": "Why half a tray cannot be simulated"
+          "concept": "mixed-integer-program",
+          "in": "Integer variables: the enumeration of optim06"
         },
         {
-          "concept": "branch-and-bound",
-          "in": "Searching several integer variables"
+          "concept": "continuous-relaxation",
+          "in": "Column design by relaxation: stages as a continuous variable"
         },
         {
-          "concept": "kkt-conditions",
-          "in": "What the end of a run certifies"
+          "concept": "superstructure",
+          "in": "Column design by relaxation: stages as a continuous variable"
         },
         {
-          "concept": "lagrange-multiplier",
-          "in": "What the end of a run certifies"
+          "concept": "global-optimum",
+          "in": "Column design by relaxation: stages as a continuous variable"
+        },
+        {
+          "concept": "integer-variable",
+          "in": "Integer decisions: a chapter of their own"
+        },
+        {
+          "concept": "mixed-integer-program",
+          "in": "Integer decisions: a chapter of their own"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "The Lagrangian and the four conditions"
         },
         {
           "concept": "convergence-criterion",
@@ -19132,6 +19319,57 @@
         {
           "concept": "residual",
           "in": "Stationarity as a vector sum"
+        },
+        {
+          "concept": "integer-neighbourhood",
+          "in": "The relaxed optimum is local"
+        }
+      ]
+    },
+    {
+      "tool": "minlp",
+      "label": "Integer decisions (MINLP)",
+      "homes": 11,
+      "marks": [
+        {
+          "concept": "equilibrium-stage",
+          "in": "Mixed-integer nonlinear program: the kinds of decision"
+        },
+        {
+          "concept": "optimality-gap",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "global-optimum",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "convex-relaxation",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "branch-and-bound",
+          "in": "Branch and bound by hand"
+        },
+        {
+          "concept": "purity",
+          "in": "The integer space of a column: every pair, and a walk over the pairs"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "What the end of a run certifies"
+        },
+        {
+          "concept": "kkt-conditions",
+          "in": "What the end of a run certifies"
+        },
+        {
+          "concept": "lagrange-multiplier",
+          "in": "What the end of a run certifies"
         }
       ]
     },

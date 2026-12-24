@@ -1468,6 +1468,14 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "when-one-evaluation-is-the-expensive-thing": "expensive-evaluations",
     "which-one-and-when": "selection-of-a-method",
     "conditions-that-disfavour-bayesian-optimisation": "conditions-that-disfavor-bayesian-optimization",
+    // 2026-12-24 (C1059): the group on integer decisions became the chapter `minlp`; one pointer with a link to each section stays here.
+    "what-a-mixed-integer-nonlinear-program-is": "integer-decisions-a-chapter-of-their-own",
+    "why-half-a-tray-cannot-be-simulated": "integer-decisions-a-chapter-of-their-own",
+    "a-continuous-stand-in-the-relaxation": "integer-decisions-a-chapter-of-their-own",
+    "searching-several-integer-variables": "integer-decisions-a-chapter-of-their-own",
+    "the-column-of-1993-how-much-of-the-space-was-visited": "integer-decisions-a-chapter-of-their-own",
+    "what-the-end-of-a-run-certifies": "integer-decisions-a-chapter-of-their-own",
+    "recall-and-what-the-integer-answers-are-worth": "integer-decisions-a-chapter-of-their-own",
   },
   "relaxation": {
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
