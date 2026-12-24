@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 309 records already exist
+## 1. Why an index, when 310 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 309 design records, **226 state a rejected alternative and 83 do not** —
+- Of 310 design records, **226 state a rejected alternative and 84 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -464,7 +464,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**83 of 309 records state no rejected alternative.**  For a FORUM or a STUDY
+**84 of 310 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
