@@ -513,6 +513,7 @@
         "mixture-equilibrium",
         "four-ways-mixture",
         "local-composition",
+        "excess-properties",
         "unifac-theory",
         "cosmo-sac-theory",
         "solvent-mixture",
@@ -593,6 +594,7 @@
             "mixture-equilibrium",
             "four-ways-mixture",
             "local-composition",
+            "excess-properties",
             "unifac-theory",
             "cosmo-sac-theory",
             "solvent-mixture",
@@ -1469,7 +1471,7 @@
     {
       "id": "mixtures",
       "title": "Liquid-mixture models",
-      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Ten chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, the excess properties that one Gibbs function gives, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "href": "/app/?workspace=methods&family=mixtures",
       "steps": [
         {
@@ -1489,6 +1491,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -2471,8 +2479,8 @@
       ]
     }
   ],
-  "liveTools": 178,
-  "registryTools": 178,
+  "liveTools": 179,
+  "registryTools": 179,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2868,6 +2876,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=local-composition"
+    },
+    {
+      "id": "excess-properties",
+      "label": "Excess properties: what one Gibbs function gives an energy balance",
+      "blurb": "From one Gibbs function to heat, entropy, heat capacity and volume.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "How every excess property of a liquid mixture comes out of the excess Gibbs energy of an activity model, one slope at a time, on equal moles of ethanol and water at 25 °C: the activity coefficients as the ends of a tangent, with the composition as a control; the excess enthalpy as the slope of gE/T against 1/T, beside measured heats; the excess entropy as what is left, and its share of the deviation from 25 to 110 °C; the excess heat capacity as the slope of the slope; the excess volume, on which a model without pressure is silent, beside measured densities; why parameters fitted to boiling points alone can give a heat of the wrong sign; the ledger of what comes from the model, what comes from the component records and which equipment reads each row; and what a mixer of the engine counts today. Eight worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=excess-properties"
     },
     {
       "id": "unifac-theory",

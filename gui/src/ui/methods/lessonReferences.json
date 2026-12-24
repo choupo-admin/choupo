@@ -7467,6 +7467,58 @@
           }
         }
       ]
+    },
+    "excess-properties": {
+      "references": [
+        {
+          "text": "Nagamachi, M. Y.; Francesconi, A. Z. (2006). Measurement and correlation of excess molar enthalpy for (1,2-propanediol, or 1,3-propanediol, or 1,4-butanediol + water) at the temperatures (298.15, 323.15, and 343.15) K. J. Chem. Thermodyn. 38, 461–466.",
+          "doi": "10.1016/j.jct.2005.06.018",
+          "note": "Heats of mixing of ethanol + water at 298.15 and 323.15 K.",
+          "verified": {
+            "method": "web",
+            "evidence": "trc.nist.gov/ThermoML/10.1016/j.jct.2005.06.018.json fetched: authors, journal and year matched; the two values are those the chapter calorimetry read there",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Brandt, S.; Horstmann, S.; Steinigeweg, S.; Gmehling, J. (2014). Phase equilibria and excess properties for binary systems in reactive distillation processes. Part II. Ethyl acetate synthesis. Fluid Phase Equilib. 376, 48–54.",
+          "doi": "10.1016/j.fluid.2014.05.031",
+          "note": "Heats of mixing of ethanol + water at 333.15, 363.15 and 383.15 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter calorimetry, verified there by crossref on 2026-12-23; the same values are read here from calorimetryFacts.ts",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "International Organization of Legal Metrology (1973). International Alcoholometric Tables. International Recommendation R 22. OIML, Paris.",
+          "note": "Table I, pp. 24 and 25: densities at 25 °C of water, of ethanol and of the mixture with 72 % of ethanol by mass, from which the excess volume is taken.",
+          "verified": {
+            "method": "official",
+            "evidence": "www.oiml.org/en/files/pdf_r/r022-e75.pdf fetched; Table I read on the page images at 25 °C: 997.04 (0 %), 858.54 (72 %) and 784.95 kg/m3 (100 %)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Renon, H.; Prausnitz, J. M. (1968). Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal 14(1), 135–144.",
+          "doi": "10.1002/aic.690140124",
+          "note": "The equation of gᴱ used in this chapter.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/renon1968-nrtl.pdf, p. 139 read (recommended alpha_12 and tabulated alphas); Crossref 10.1002/aic.690140124 matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
+          "note": "The excess functions, their relations by derivatives and the partial molar form: the chapter on fugacities in liquid mixtures; verified as an edition only, no page cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

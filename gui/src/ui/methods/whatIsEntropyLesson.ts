@@ -243,9 +243,10 @@ export const WHAT_IS_ENTROPY_LIMITS: readonly LessonLimit[] = [
     id: "liquids-and-steam",
     title: "Liquids, wet steam and stream tables",
     body: "A liquid priced by an equation of state carries its residual "
-      + "entropy; a liquid priced by an activity model omits the excess "
-      + "entropy, since no temperature derivative of the {@activity-coefficient|activity "
-      + "coefficient} is taken.  Wet-steam entropy and an entropy column on "
+      + "entropy; a liquid priced by an activity model carries the {@excess-entropy|excess "
+      + "entropy} that its {@activity-coefficient|activity coefficients} and its {@excess-enthalpy|excess "
+      + "enthalpy} imply, with that enthalpy counted as zero unless every "
+      + "pair is flagged as fitted to calorimetry.  Wet-steam entropy and an entropy column on "
       + "streams lie outside the engine's tables: the entropy of a state is "
       + "read through the property operations and the unit KPI dS_gen.",
   },

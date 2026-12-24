@@ -196,7 +196,7 @@ export const CAL_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Heat of mixing and the activity coefficients",
-    body: "Mix two liquids at constant temperature.  The heat that leaves or enters is the excess enthalpy, and it compares the new contacts between unlike molecules with the old ones "
+    body: "Mix two liquids at constant temperature.  The heat that leaves or enters is the {@excess-enthalpy|excess enthalpy}, and it compares the new contacts between unlike molecules with the old ones "
       + "between like molecules.  Ethanol and water at room temperature give off heat: a small amount of ethanol makes the water around it bind more firmly.  At higher temperature the ordered water "
       + "falls apart, and the same mixing absorbs heat.  The sign of a heat has shown a change in the structure of the liquid.\n\nThe same heat governs phase equilibrium.  The activity coefficients "
       + "are collected in the excess Gibbs energy, and the Gibbs-Helmholtz relation says that its variation with temperature is the heat of mixing.  Where mixing gives off heat, "
@@ -213,6 +213,8 @@ export const CAL_STEPS: readonly LessonStep[] = [
       { sym: "\\gamma_i", means: "Activity coefficient of the component i." },
       { sym: "i", means: "Index over the two components." },
     ],
+    leadsTo: { tool: "excess-properties", toolLabel: "Excess properties", stepTitle: "The slope with temperature gives the heat of mixing",
+      body: "That section shows on a drawing why this slope is a heat, and goes on to the entropy, the heat capacity and the volume that come out of the same function." },
   },
   {
     n: 9,

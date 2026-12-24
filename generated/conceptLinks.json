@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 368,
-  "linkCount": 1647,
-  "chapterCount": 176,
+  "conceptCount": 373,
+  "linkCount": 1666,
+  "chapterCount": 177,
   "concepts": [
     {
       "id": "exact-differential",
@@ -904,6 +904,10 @@
           "marks": 1
         },
         {
+          "tool": "excess-properties",
+          "marks": 1
+        },
+        {
           "tool": "claus-gibbs",
           "marks": 1
         },
@@ -991,6 +995,10 @@
         },
         {
           "tool": "what-is-entropy",
+          "marks": 1
+        },
+        {
+          "tool": "excess-properties",
           "marks": 1
         },
         {
@@ -1328,6 +1336,10 @@
           "marks": 1
         },
         {
+          "tool": "excess-properties",
+          "marks": 1
+        },
+        {
           "tool": "unifac-theory",
           "marks": 1
         },
@@ -1577,6 +1589,10 @@
           "marks": 1
         },
         {
+          "tool": "excess-properties",
+          "marks": 1
+        },
+        {
           "tool": "pcsaft-theory",
           "marks": 1
         },
@@ -1624,6 +1640,10 @@
         },
         {
           "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "excess-properties",
           "marks": 1
         },
         {
@@ -1705,6 +1725,10 @@
           "marks": 1
         },
         {
+          "tool": "excess-properties",
+          "marks": 1
+        },
+        {
           "tool": "unifac-theory",
           "marks": 1
         },
@@ -1714,6 +1738,112 @@
         },
         {
           "tool": "how-many-phases",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "excess-property",
+      "name": "Excess property",
+      "terms": [
+        "excess property",
+        "excess properties"
+      ],
+      "not": [],
+      "tool": "excess-properties",
+      "toolLabel": "Excess properties: what one Gibbs function gives an energy balance",
+      "key": "what-the-word-excess-means",
+      "title": "What the word excess means",
+      "linkedFrom": []
+    },
+    {
+      "id": "excess-enthalpy",
+      "name": "Excess enthalpy",
+      "terms": [
+        "excess enthalpy",
+        "excess enthalpies"
+      ],
+      "not": [],
+      "tool": "excess-properties",
+      "toolLabel": "Excess properties: what one Gibbs function gives an energy balance",
+      "key": "the-slope-with-temperature-gives-the-heat-of-mixing",
+      "title": "The slope with temperature gives the heat of mixing",
+      "linkedFrom": [
+        {
+          "tool": "calorimetry",
+          "marks": 1
+        },
+        {
+          "tool": "what-is-entropy",
+          "marks": 1
+        },
+        {
+          "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "unifac-theory",
+          "marks": 1
+        },
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "excess-entropy",
+      "name": "Excess entropy",
+      "terms": [
+        "excess entropy"
+      ],
+      "not": [],
+      "tool": "excess-properties",
+      "toolLabel": "Excess properties: what one Gibbs function gives an energy balance",
+      "key": "what-is-left-is-the-entropy",
+      "title": "What is left is the entropy",
+      "linkedFrom": [
+        {
+          "tool": "what-is-entropy",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "excess-heat-capacity",
+      "name": "Excess heat capacity",
+      "terms": [
+        "excess heat capacity"
+      ],
+      "not": [],
+      "tool": "excess-properties",
+      "toolLabel": "Excess properties: what one Gibbs function gives an energy balance",
+      "key": "the-slope-of-the-slope-is-a-heat-capacity",
+      "title": "The slope of the slope is a heat capacity",
+      "linkedFrom": []
+    },
+    {
+      "id": "excess-volume",
+      "name": "Excess volume",
+      "terms": [
+        "excess volume"
+      ],
+      "not": [],
+      "tool": "excess-properties",
+      "toolLabel": "Excess properties: what one Gibbs function gives an energy balance",
+      "key": "the-slope-with-pressure-is-a-volume-and-this-model-is-silent-on-it",
+      "title": "The slope with pressure is a volume, and this model is silent on it",
+      "linkedFrom": [
+        {
+          "tool": "property-trust",
           "marks": 1
         }
       ]
@@ -2986,6 +3116,10 @@
           "marks": 1
         },
         {
+          "tool": "excess-properties",
+          "marks": 1
+        },
+        {
           "tool": "pcsaft-theory",
           "marks": 1
         },
@@ -3189,6 +3323,10 @@
         },
         {
           "tool": "local-composition",
+          "marks": 1
+        },
+        {
+          "tool": "excess-properties",
           "marks": 1
         },
         {
@@ -3464,6 +3602,10 @@
         },
         {
           "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "excess-properties",
           "marks": 1
         },
         {
@@ -4281,6 +4423,10 @@
       "linkedFrom": [
         {
           "tool": "mixture-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "excess-properties",
           "marks": 1
         },
         {
@@ -12399,6 +12545,10 @@
           "in": "Heat of vaporization and association in the liquid"
         },
         {
+          "concept": "excess-enthalpy",
+          "in": "Heat of mixing and the activity coefficients"
+        },
+        {
           "concept": "gibbs-energy",
           "in": "An equilibrium constant from heat alone"
         },
@@ -12457,7 +12607,15 @@
           "in": "Gas routes of the ledger"
         },
         {
+          "concept": "excess-entropy",
+          "in": "Liquids, wet steam and stream tables"
+        },
+        {
           "concept": "activity-coefficient",
+          "in": "Liquids, wet steam and stream tables"
+        },
+        {
+          "concept": "excess-enthalpy",
           "in": "Liquids, wet steam and stream tables"
         }
       ]
@@ -12691,6 +12849,14 @@
         },
         {
           "concept": "gibbs-duhem",
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
+        },
+        {
+          "concept": "excess-volume",
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
+        },
+        {
+          "concept": "excess-enthalpy",
           "in": "Gibbs-Duhem constraint on measured activity coefficients"
         },
         {
@@ -12942,6 +13108,10 @@
           "in": "NRTL record of the pair"
         },
         {
+          "concept": "excess-enthalpy",
+          "in": "NRTL record of the pair"
+        },
+        {
           "concept": "unifac",
           "in": "UNIFAC on the pair"
         },
@@ -13022,6 +13192,53 @@
       ]
     },
     {
+      "tool": "excess-properties",
+      "label": "Excess properties: what one Gibbs function gives an energy balance",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "gibbs-energy",
+          "in": "What the word excess means"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "The slope with composition gives the activity coefficients"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "The slope with composition gives the activity coefficients"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "The slope with composition gives the activity coefficients"
+        },
+        {
+          "concept": "entropy",
+          "in": "The slope with temperature gives the heat of mixing"
+        },
+        {
+          "concept": "nrtl",
+          "in": "The slope with pressure is a volume, and this model is silent on it"
+        },
+        {
+          "concept": "wilson-equation",
+          "in": "The slope with pressure is a volume, and this model is silent on it"
+        },
+        {
+          "concept": "uniquac",
+          "in": "The slope with pressure is a volume, and this model is silent on it"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "The ledger, and the equation each row enters"
+        },
+        {
+          "concept": "exergy",
+          "in": "The ledger, and the equation each row enters"
+        }
+      ]
+    },
+    {
       "tool": "unifac-theory",
       "label": "UNIFAC (activity coefficients from groups)",
       "homes": 2,
@@ -13045,6 +13262,10 @@
         {
           "concept": "gibbs-duhem",
           "in": "Unlisted parameters"
+        },
+        {
+          "concept": "excess-enthalpy",
+          "in": "Temperature dependence"
         }
       ]
     },
@@ -13146,6 +13367,10 @@
         },
         {
           "concept": "latent-heat",
+          "in": "Saturated-liquid and saturated-vapor enthalpy"
+        },
+        {
+          "concept": "excess-enthalpy",
           "in": "Saturated-liquid and saturated-vapor enthalpy"
         },
         {
@@ -14791,6 +15016,10 @@
         },
         {
           "concept": "activity-coefficient",
+          "in": "Fitted parameters and their data"
+        },
+        {
+          "concept": "excess-enthalpy",
           "in": "Fitted parameters and their data"
         },
         {

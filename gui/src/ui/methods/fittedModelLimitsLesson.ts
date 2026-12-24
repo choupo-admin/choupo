@@ -79,7 +79,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "\\(1/T\\), so a pair carries \\(a_{ij}\\), \\(a_{ji}\\) (pure numbers), \\(b_{ij}\\), "
       + "\\(b_{ji}\\) (K) and one non-randomness factor \\(\\alpha_{ij} = \\alpha_{ji}\\), and the "
       + "{@activity-coefficient|activity coefficient} is the mole-number derivative of the excess Gibbs energy. The five numbers "
-      + "are regressed to measurements: bubble temperatures, vapor compositions, excess enthalpies, the "
+      + "are regressed to measurements: bubble temperatures, vapor compositions, {@excess-enthalpy|excess enthalpies}, the "
       + "two liquids of a split. The relation is defined at every composition and temperature and "
       + "returns a value at each; what the regression supports is narrower, and a pair record states it "
       + "in two places: the method line of its provenance (the kind of measurement regressed) and "
@@ -205,6 +205,8 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       { sym: "T_1", means: "lower of the two temperatures", unit: "K" },
       { sym: "T_2", means: "higher of the two temperatures", unit: "K" },
     ],
+    leadsTo: { tool: "excess-properties", toolLabel: "Excess properties", stepTitle: "A good value can have a wrong slope",
+      body: "That section shows what the assumption costs on ethanol and water: the same pair fitted to boiling points alone gives a heat of mixing of the wrong sign." },
   },
   {
     n: 5,

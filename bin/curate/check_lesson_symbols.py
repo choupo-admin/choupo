@@ -90,6 +90,7 @@ OPERATORS = {
     "begin", "end", "hline", "left", "right", "middle",
     "displaystyle", "textstyle", "scriptstyle", "limits", "nolimits",
     "quad", "qquad", "phantom", "hspace", "vspace", "mathstrut",
+    "underbrace",
     "big", "Big", "bigg", "Bigg", "bigl", "bigr", "Bigl", "Bigr",
     # fractions, roots, functions
     "frac", "dfrac", "tfrac", "cfrac", "binom", "sqrt",
