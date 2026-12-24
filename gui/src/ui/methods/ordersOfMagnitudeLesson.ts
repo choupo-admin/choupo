@@ -117,7 +117,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "the {@lewis-number|Lewis number}.  In a gas the three transports are of one size and the groups are near one; in "
       + "a liquid they are several decades apart.  The diffusion time to cross a length is the page's definition, the "
       + "square of the length over the diffusivity, with no numerical factor; the card gives it for a length the reader "
-      + "chooses, and an estimate is asked first.  The picture is a random walk, and it fails as soon as the fluid "
+      + "chooses, and an estimate is asked first.  The picture is a {@random-walk|random walk}, and it fails as soon as the fluid "
       + "moves: the {@peclet-number|Péclet number} then decides, which is why a liquid is stirred.",
     formula: String.raw`t = \frac{L^{2}}{D}`,
     where: [

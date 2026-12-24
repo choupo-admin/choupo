@@ -100,9 +100,9 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Pressure changes D and not the flux",
     body: "Take a vessel to a tenth of an atmosphere and the diffusivity becomes ten times larger.  Does ten times more vapor get through a layer of gas?\n\n"
-      + "No.  Each molecule crosses ten times more easily, and there are ten times fewer of them in every liter.  The flux is the product of both, \\(c\\,D\\), and in the product the pressure cancels.\n\n"
+      + "No.  Each molecule crosses ten times more easily, and there are ten times fewer of them in every liter.  The {@flux|flux} is the product of both, \\(c\\,D\\), and in the product the pressure cancels.\n\n"
       + "The figure sets the three quantities side by side, each divided by its value at 1 bar.  The concentration climbs, the diffusivity falls, and the product stays on the line at 1 over the whole range.\n\n"
-      + "The statement needs its conditions.  The layer keeps its thickness, and the mole fractions at its two sides stay the same.  If it is the partial pressures that stay the same, a tenth of the total pressure makes the mole fractions ten times larger and the flux with them.  That is why a vacuum helps a wet solid to dry.  "
+      + "The statement needs its conditions.  The layer keeps its thickness, and the mole fractions at its two sides stay the same.  If it is the {@partial-pressure|partial pressures} that stay the same, a tenth of the total pressure makes the mole fractions ten times larger and the flux with them.  That is why a vacuum helps a wet solid to dry.  "
       + "And the point at 100 bar, drawn hollow, is only the formula.  The correlation was made for gases at low pressure, and the engine extends the 1/P without a warning for the state.",
     formula: String.raw`N_\mathrm{A} = \frac{c\,D_\mathrm{AB}}{\delta}\,(y_{\mathrm{A}1} - y_{\mathrm{A}2}) \qquad c = \frac{P}{R\,T}`,
     where: [
@@ -156,7 +156,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "A mixture has more than one D",
     body: "Methanol in water and water in methanol are two different numbers, because the solvent is another one.  Between the two ends a rule interpolates, and the figure shows what four published rules make of the same ends: three curves, since two of the rules agree here, at most 11 % apart.  "
-      + "The choice of the rule matters less than the ends, and one of these ends is the estimate that section 5 found far too high.  With three components a second surprise comes.  The flux of one species also answers to the gradient of another, so \\(D\\) becomes a small table of four numbers, and some of them can be negative.  The {@flux|flux} of a mixture is then solved for all species at once.",
+      + "The choice of the rule matters less than the ends, and one of these ends is the estimate that section 5 found far too high.  With three components a second surprise comes.  The flux of one species also answers to the gradient of another, so \\(D\\) becomes a small table of four numbers, and some of them can be negative.  The fluxes of a mixture are then solved for all species at once.",
     formula: String.raw`D = \left(D^{0}_\mathrm{AB}\right)^{x_\mathrm{B}} \left(D^{0}_\mathrm{BA}\right)^{x_\mathrm{A}}`,
     where: [
       { sym: "D", means: "Diffusivity in the mixture by the rule of Vignes, one of the four.", unit: "m2/s" },
@@ -192,7 +192,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     defines: [{ id: "penetration-model", name: "Penetration model", terms: ["penetration model", "penetration picture"] }],
     body: "How does \\(k\\) change with \\(D\\)?  The question is practical.  A coefficient is measured with one solute, often oxygen, and needed for another.  The answer depends on the picture behind the law.\n\n"
       + "First picture: a still film of fixed thickness.  Twice the \\(D\\) gives twice the \\(k\\).  Section 7 has just taken this picture apart.\n\n"
-      + "Second picture: fresh liquid comes to the surface, stays for a short time and is mixed back into the bulk.  Think of pancakes that are turned before the heat is through.  In that time the solute penetrates a depth of about \\(\\sqrt{D t}\\).  A faster solute finds a thicker layer, so \\(k\\) grows only with the square root of \\(D\\).\n\n"
+      + "Second picture, the penetration model: fresh liquid comes to the surface, stays for a short time and is mixed back into the bulk.  Think of pancakes that are turned before the heat is through.  In that time the solute penetrates a depth of about \\(\\sqrt{D t}\\).  A faster solute finds a thicker layer, so \\(k\\) grows only with the square root of \\(D\\).\n\n"
       + "Third picture: a {@boundary-layer|boundary layer} on a solid wall.  The liquid at the wall cannot be renewed, and it is slow close to it and faster farther out.  A fast solute reaches out into the moving liquid.  The exponent lies between the other two, at 2/3.\n\n"
       + "The figure plots how \\(k\\) grows in three laws of the engine when only \\(D\\) changes.  The selector draws the line of one picture.  The liquid side of the packing follows the 1/2.  The gas side and the stirred cell follow the 2/3.  Nothing has been measured here.  The points show what the authors of each law assumed when they chose its form.",
     derivation: [
@@ -210,9 +210,9 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       { sym: "N", means: "Molar flux of the solute at the surface.", unit: "mol/(m2 s)" },
       { sym: "\\Delta c", means: "Difference of concentration between the surface and the bulk.", unit: "mol/m3" },
       { sym: "L", means: "Length that characterizes the flow.", unit: "m" },
-      { sym: "\\mathrm{Re}", means: "Reynolds number of the flow." },
+      { sym: "\\mathrm{Re}", means: "{@reynolds-number|Reynolds number} of the flow." },
       { sym: "a", means: "Exponent of the Reynolds number in the law." },
-      { sym: "\\mathrm{Sc}", means: "Schmidt number, the kinematic viscosity over the diffusivity." },
+      { sym: "\\mathrm{Sc}", means: "{@schmidt-number|Schmidt number}, the {@kinematic-viscosity|kinematic viscosity} over the diffusivity." },
     ],
     leadsTo: { tool: "dimensionless-groups", toolLabel: "Dimensionless groups", stepTitle: "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless",
       body: "The third law is written there with the Sherwood and Schmidt numbers, beside its twin for heat." },

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 394 concepts, each with one home section, and 1759 links to them from the prose of 186 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 394 concepts, each with one home section, and 1765 links to them from the prose of 186 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -131,7 +131,7 @@ There are 394 concepts, each with one home section, and 1759 links to them from 
 | Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 7 chapters |
 | Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 12 chapters |
 | Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 6 chapters |
-| Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 25 chapters |
+| Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 26 chapters |
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 16 chapters |
 | Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 30 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 11 chapters |
@@ -184,9 +184,9 @@ There are 394 concepts, each with one home section, and 1759 links to them from 
 | Boundary condition (`boundary-condition`) | boundary conditions | `local-balance`: Boundary conditions and the heat balance of the same volume (`step=boundary-conditions-and-the-heat-balance-of-the-same-volume`) | 2 chapters |
 | Driving force (`driving-force`) | driving forces | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 22 chapters |
 | Boundary layer (`boundary-layer`) | boundary layers | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 6 chapters |
-| Random walk (`random-walk`) | random walks | `diffusion-and-films`: How far in a second (`step=how-far-in-a-second`) | 0 chapters |
+| Random walk (`random-walk`) | random walks | `diffusion-and-films`: How far in a second (`step=how-far-in-a-second`) | 1 chapters |
 | Stokes-Einstein relation (`stokes-einstein-relation`) | - | `diffusion-and-films`: Why 10⁻⁹ in a liquid (`step=why-10-⁹-in-a-liquid`) | 0 chapters |
-| Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 0 chapters |
+| Film thickness (`film-thickness`) | film thicknesses | `diffusion-and-films`: How thin is the layer a flow leaves? (`step=how-thin-is-the-layer-a-flow-leaves`) | 1 chapters |
 | Penetration model (`penetration-model`) | penetration picture | `diffusion-and-films`: Three pictures, one exponent each (`step=three-pictures-one-exponent-each`) | 0 chapters |
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
@@ -247,11 +247,11 @@ There are 394 concepts, each with one home section, and 1759 links to them from 
 | Monte Carlo sampling (`monte-carlo-sampling`) | - | `quality-control`: Scatter goes through the process (`step=scatter-goes-through-the-process`) | 0 chapters |
 | Correlation coefficient (`correlation-coefficient`) | correlation coefficients | `quality-control`: Which input makes the failures? (`step=which-input-makes-the-failures`) | 1 chapters |
 | Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
-| Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
+| Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 5 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
-| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 14 chapters |
+| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 15 chapters |
 | Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
-| Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 2 chapters |
+| Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 8 chapters |
 | Péclet number (`peclet-number`) | Peclet number | `dimensionless-groups`: Péclet number: convection against diffusion (`step=peclet-number-convection-against-diffusion`) | 6 chapters |
 | Nusselt number (`nusselt-number`) | Nusselt numbers | `dimensionless-groups`: Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless (`step=nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless`) | 5 chapters |

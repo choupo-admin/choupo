@@ -377,7 +377,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "A balance on a slice of the liquid film, first-order reaction, in Missen's dimensionless form (Eq. "
           + "9.2-39), with λ the concentration of A over its interface value and z the distance from the interface "
-          + "over the film thickness:",
+          + "over the {@film-thickness|film thickness}:",
         eq: String.raw`\frac{\mathrm{d}^2\lambda}{\mathrm{d}z^2} = \mathrm{Ha}^2\,\lambda, \qquad \mathrm{Ha} = \delta_L\,\sqrt{\frac{k_1}{D_\mathrm{A}}} = \frac{\sqrt{D_\mathrm{A}\,k_1}}{k_L}, \qquad k_L = \frac{D_\mathrm{A}}{\delta_L}` },
       { step: "A consumed within the film (λ = 1 at the interface, 0 at the film's far side), Missen's Eq. 9.2-46:",
         eq: String.raw`\lambda = \frac{\sinh\left[\mathrm{Ha}\,(1 - z)\right]}{\sinh \mathrm{Ha}}` },
