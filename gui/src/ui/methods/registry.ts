@@ -73,6 +73,7 @@ export type MethodToolId =
   | "diffusion-and-films"
   | "velocity-profile"
   | "condensing-through-air"
+  | "film-coefficient"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1293,6 +1294,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Heat and mass through one gas film: pure steam on a tube, where nothing stands before the surface; the condensation curve of steam with air at 0.1 and 1 bar and the air that collects as the steam leaves; the richer layer of air at the surface and its logarithm; the balance of two fluxes that fixes the interface temperature, solved by the page; what 1 % of air costs behind four gas films, from 1.4 % of the flux to 78 % at 0.1 bar, with the uncertainty of the diffusivity; film thicknesses read from measured heat fluxes in a closed vessel and along a plate; the local flux down a bundle; the wet bulb as the same balance turned round, where the film cancels; and the vent, the cold corner and the ejector.  Nine worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:condensing-through-air",
     fedBy: "gui/src/ui/methods/condensingThroughAirTable.json (bin/curate/c1062_condensing_rows.py: 153 runs of choupoSolve and choupoProps on copies of shipped cases, and the page's balance)",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Heat transfer".  Two exchangers with the same tubes, one with a gas; a condenser and a
+  //  boiler; and a pipe in a room, which is hand arithmetic of the recorder, for the engine has no free convection and no radiation.
+  {
+    id: "film-coefficient", level: "core",
+    blurb: "What a film coefficient is, and the price of raising one.",
+    label: "Film coefficients",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Where the heat gets stuck between two fluids and what it costs to free it: the shares of two films and a wall in two exchangers with the same tubes, one with water on both sides and one with nitrogen; the film coefficient as a conductivity over the thickness of an equivalent still layer, and the Nusselt number as the count of such layers across the tube; why a gas film is 66 times poorer than a water film; what a faster flow buys in film coefficient and costs in pressure drop and power; why only the film that controls is worth changing, and when the tube material is felt; films made by condensing and by boiling, whose coefficients move in opposite directions with the temperature difference; how the difference between two accepted correlations passes into the overall coefficient and the heat; and, by hand calculation, a steam pipe in a room with free convection, radiation, insulation and the critical radius of a coated wire.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:film-coefficients-compared",
+    fedBy: "gui/src/ui/methods/filmCoefficientTable.json (bin/curate/c1062_film_rows.py: 47 runs of copies of steady/heat and props cases)",
   },
   //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
   //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and

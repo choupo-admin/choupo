@@ -470,6 +470,11 @@ ENTRIES = [
        [PY, "bin/curate/c1062_condensing_rows.py", "--check"], "build",
        note="C1062: steam that condenses through air: condensation curves, two condensers with pure steam and a wet bulb on copies of "
             "shipped cases, and the balance at the surface of the condensate, solved by the script; needs the built engine"),
+    _e("filmCoefficientTable", ["gui/src/ui/methods/filmCoefficientTable.json"],
+       [PY, "bin/curate/c1062_film_rows.py"],
+       [PY, "bin/curate/c1062_film_rows.py", "--check"], "build",
+       note="C1062: two exchangers at several flows and wall materials, a condenser and a boiler at several temperatures, two correlations on one "
+            "exchanger, and a pipe and a wire in a room by the recorder's hand arithmetic, read by the chapter film-coefficient; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

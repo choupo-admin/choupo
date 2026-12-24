@@ -250,7 +250,7 @@ t = \frac{-A + \sqrt{A^2 - 4B\,(1 - R/R_0)}}{2B}`,
     n: 8,
     title: "Radiation thermometry",
     body: "A radiation thermometer observes the radiance of a surface, which depends on the "
-      + "temperature and on the emissivity \\(\\varepsilon\\) of the surface, and the instrument "
+      + "temperature and on the {@emissivity|emissivity} \\(\\varepsilon\\) of the surface, and the instrument "
       + "must assume an emissivity to convert the radiance into a temperature.  In Wien's "
       + "approximation to Planck's law, valid where \\(c_2/(\\lambda T) \\gg 1\\), the radiance at "
       + "wavelength \\(\\lambda\\) varies as \\(\\varepsilon\\,\\exp(-c_2/(\\lambda T))\\).  At a fixed "

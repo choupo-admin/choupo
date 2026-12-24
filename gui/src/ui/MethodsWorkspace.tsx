@@ -178,6 +178,8 @@ const VelocityProfileTool = lazy(() =>
   import("./methods/VelocityProfileTool.js").then((m) => ({ default: m.VelocityProfileTool })));
 const CondensingThroughAirTool = lazy(() =>
   import("./methods/CondensingThroughAirTool.js").then((m) => ({ default: m.CondensingThroughAirTool })));
+const FilmCoefficientTool = lazy(() =>
+  import("./methods/FilmCoefficientTool.js").then((m) => ({ default: m.FilmCoefficientTool })));
 const QualityControlTool = lazy(() =>
   import("./methods/QualityControlTool.js").then((m) => ({ default: m.QualityControlTool })));
 const LayersOfProtectionTool = lazy(() =>
@@ -847,6 +849,7 @@ export function MethodsWorkspace() {
               : tool === "diffusion-and-films" ? <DiffusionFilmsTool />
               : tool === "velocity-profile" ? <VelocityProfileTool />
               : tool === "condensing-through-air" ? <CondensingThroughAirTool />
+              : tool === "film-coefficient" ? <FilmCoefficientTool />
               : tool === "loop-placement" ? <LoopPlacementTool />
               : tool === "merkel" ? <MerkelTool />
               : tool === "rayleigh" ? <RayleighTool />

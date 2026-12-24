@@ -46289,6 +46289,79 @@ exchanger whose cold outlet is above every $T_c$ therefore reports a gas, and
 scaling the continued curve by 0.1 or 10 moves no outlet temperature, vapour
 fraction or duty (DEV.md 4c C256 (c)).
 
+\subsection{Film coefficients compared: what each run publishes}\label{sec:film-coefficients-compared}
+
+The EduTool \emph{Film coefficients} (C1062) sets the films of four units side by side.  Symbols: $h$ film coefficient (W\,m$^{-2}$\,K$^{-1}$),
+$k$ thermal conductivity of the fluid (W\,m$^{-1}$\,K$^{-1}$), $D_i$, $D_o$ inner and outer diameter of the tube (m), $k_w$ conductivity of its wall,
+$\rho$ density (kg\,m$^{-3}$), $\mu$ viscosity (Pa\,s), $c_p$ heat capacity (J\,kg$^{-1}$\,K$^{-1}$), $v$ velocity in the tubes (m\,s$^{-1}$), $L$ length of one pass (m),
+$N_p$ number of passes, $q$ heat flux (W\,m$^{-2}$), $T_w$ temperature of the wall (K).
+
+\paragraph{The equivalent still layer.}  A film coefficient is the conductivity of the fluid over the thickness $\delta_T$ of a layer at rest that would pass the same flux,
+\begin{equation}
+  h=\frac{k}{\delta_T},\qquad \mathrm{Nu}=\frac{h\,D_i}{k}=\frac{D_i}{\delta_T}.
+\end{equation}
+The layer is a way of reading $h$, not a region of the flow.  The page forms $\delta_T=D_i/\mathrm{Nu}$ and $k=hD_i/\mathrm{Nu}$ from the two published numbers.
+
+\paragraph{In the tubes, as implemented.}  Each coefficient is evaluated once, with the properties of the stream at its \emph{inlet} temperature.  Gnielinski's law~\cite{Gnielinski1976}
+is the default and Dittus--Boelter~\cite{DittusBoelter1930} the alternative:
+\begin{equation}
+  \mathrm{Nu}=\frac{(f/8)(\mathrm{Re}-1000)\,\mathrm{Pr}}{1+12.7\sqrt{f/8}\,(\mathrm{Pr}^{2/3}-1)},\quad f=(0.790\ln\mathrm{Re}-1.64)^{-2};\qquad
+  \mathrm{Nu}=0.023\,\mathrm{Re}^{0.8}\,\mathrm{Pr}^{n},
+\end{equation}
+with $n=0.4$ for a fluid that is heated and 0.3 for one that is cooled.  The pressure drop uses another friction factor, that of Fanning, and four velocity heads for the turns of each pass:
+\begin{equation}
+  \Delta P_t=\left(\frac{4f_FL N_p}{D_i}+4N_p\right)\frac{\rho v^2}{2},\qquad f_F=0.079\,\mathrm{Re}^{-1/4}.
+\end{equation}
+The density is that of the inlet, and $\Delta P_t$ is announced and not subtracted from the outlet stream.  For a gas it means something only while it is a small part of the inlet pressure.
+
+\paragraph{Around the tubes, as implemented.}  Kern's method~\cite{Kern1950}, $\mathrm{Nu}_s=0.36\,\mathrm{Re}_s^{0.55}\,\mathrm{Pr}^{1/3}$ on the equivalent diameter
+$D_e=1.10\,(p^2-0.917D_o^2)/D_o$ of a triangular pitch $p$.  The wall correction of the viscosity is 1.
+
+\paragraph{The sum.}  Referred to the outer surface and without fouling,
+\begin{equation}
+  \frac1U=\frac{D_o}{D_i\,h_i}+\frac{D_o\ln(D_o/D_i)}{2k_w}+\frac1{h_o},\qquad
+  \frac{\mathrm dU}{U}=\frac{R_j}{R_i+R_w+R_o}\,\frac{\mathrm dh_j}{h_j}.
+\end{equation}
+The unit publishes the three terms $R_i$, $R_w$, $R_o$ and names the largest as controlling.  The second relation follows by differentiation and says which film is worth changing.
+
+\paragraph{Films made by a phase change, as implemented.}  On a horizontal tube the laminar film of Nusselt~\cite{Nusselt1916}, with $\Delta T=T_{\mathrm{sat}}-T_w$ and $h_{fg}'=h_{fg}+0.68\,c_{p,l}\Delta T$,
+\begin{equation}
+  h=0.729\left[\frac{k_l^3\rho_l(\rho_l-\rho_v)\,g\,h_{fg}'}{\mu_l D_o\,\Delta T}\right]^{1/4};
+\end{equation}
+in nucleate boiling the law of Rohsenow~\cite{Rohsenow1952}, with the critical flux of Zuber~\cite{Zuber1959}, $\Delta T_e=T_w-T_{\mathrm{sat}}$ and $\sigma$ the surface tension,
+\begin{equation}
+  q=\mu_l h_{fg}\sqrt{\frac{g(\rho_l-\rho_v)}{\sigma}}\left[\frac{c_{p,l}\Delta T_e}{C_{sf}h_{fg}\mathrm{Pr}_l^{s}}\right]^3,\qquad
+  q_{\max}=0.149\,h_{fg}\sqrt{\rho_v}\,\bigl[\sigma g(\rho_l-\rho_v)\bigr]^{1/4}.
+\end{equation}
+Both depend on $T_w$, which the unit finds by a balance at the wall.  So $h\propto\Delta T^{-1/4}$ in condensing and $h=q/\Delta T_e\propto\Delta T_e^{2}$ in boiling.
+
+\paragraph{A pipe in a room, not in the engine.}  No unit has free convection, radiation, insulation or a loss to the surroundings.  The recorder \file{bin/curate/c1062\_film\_rows.py} computes a horizontal cylinder of
+diameter $D$ and surface temperature $T_s$ in still gas at $T_a$ with the correlation of Churchill and Chu~\cite{ChurchillChu1975}, properties at $T_m=(T_s+T_a)/2$ from a run of nitrogen, and radiation to large walls at $T_a$:
+\begin{equation}
+  \mathrm{Nu}=\left\{0.60+\frac{0.387\,\mathrm{Ra}^{1/6}}{[1+(0.559/\mathrm{Pr})^{9/16}]^{8/27}}\right\}^2,\quad
+  \mathrm{Ra}=\frac{g(T_s-T_a)D^3}{T_m\nu\alpha},\quad
+  h_r=\varepsilon\sigma_{SB}(T_s^2+T_a^2)(T_s+T_a),
+\end{equation}
+with $\nu$ and $\alpha$ the kinematic viscosity and the thermal diffusivity, $\varepsilon$ the emissivity and $\sigma_{SB}$ the constant of Stefan and Boltzmann.  One meter of a cylinder of radius $r_1$ at $T_1$, under a coat of conductivity $k_c$ and outer radius $r_s$, loses
+\begin{equation}
+  Q'=\frac{T_1-T_a}{\dfrac{\ln(r_s/r_1)}{2\pi k_c}+\dfrac{1}{2\pi r_s(h_c+h_r)}},\qquad r_{s,\mathrm{crit}}=\frac{k_c}{h}\ \text{ for a constant } h .
+\end{equation}
+$T_s$ is solved by bisection for each thickness, because $h_c$ and $h_r$ depend on it~\cite{Lienhard2024}.
+
+\begin{example}[One kind of tube, two exchangers.\ ]
+$D_i=16$\,mm, $D_o=19$\,mm, carbon steel.  Water with water: $h_i=10\,949$, $h_o=6534$, $U=3398$\,W\,m$^{-2}$\,K$^{-1}$, shares of the resistance 37, 11 and 52\,\%.  Nitrogen cooled by water: $h_i=164.8$, $h_o=2589$, $U=131.1$, shares
+94.5, 0.4 and 5.1\,\%.  The equivalent still layers inside are 56 and 206\,\textmu m.  Four times the water lifts 131.1 to 134.8; twice the nitrogen lifts it to 215.7 and takes $\Delta P_t$ from 17.8 to 67.1\,kPa.  By hand: a painted pipe
+of 60\,mm at 120\,$^\circ$C in a room at 20\,$^\circ$C has $h_c=7.3$ and $h_r=8.4$ and loses 296\,W per meter.
+\end{example}
+
+\paragraph{Validity.}  Gnielinski: $3000<\mathrm{Re}<5\times10^6$, $0.5<\mathrm{Pr}<2000$, developed flow in smooth tubes.  Condensing vapor pure and at rest, film laminar.  Boiling with one constant for the pair of liquid and surface; its flux is good to a factor of about two.
+No exchanger of the chapter is held to a measurement.
+
+\begin{tutoriallink}
+\file{tutorials/steady/heat/heatExchanger06\_gas\_cooler\_in\_tubes} and \file{heatExchanger02\_geometry\_U}, the two exchangers; \file{condenser01\_film\_nusselt} and \file{reboiler\_water\_copper}, the two films with a change of phase.
+Chapter: \code{tool=film-coefficient} of the EduTools Guide.
+\end{tutoriallink}
+
 % ---------------------------------------------------------------------
 \section{Heat exchanger DESIGN: geometry, pressure drop, and the sizing
 workflow}\label{sec:hx-design}
@@ -56194,6 +56267,12 @@ with \cite{DittusBoelter1930}, the route is Incropera \& DeWitt
 \cite{IncroperaDeWitt} eq.~8.62 and no fuller reference to the original
 is recorded in this repository.
 
+\bibitem{ChurchillChu1975} Churchill, S. W., \& Chu, H. H. S., ``Correlating equations for laminar and turbulent free convection from a horizontal cylinder'',
+  \emph{International Journal of Heat and Mass Transfer} \textbf{18}(9), 1049--1053 (1975).  doi:10.1016/0017-9310(75)90222-7.
+
+\bibitem{Lienhard2024} Lienhard V, J. H., \& Lienhard IV, J. H., \emph{A Heat Transfer Textbook}, 6th ed.  Phlogiston Press, Cambridge, Massachusetts (2024).
+  \url{https://ahtt.mit.edu}.
+
 \bibitem{Blasius1913} Blasius, H., \emph{Forschungsheft des Vereins
 deutscher Ingenieure} \textbf{131}, 1--41, 1913.  The smooth-tube
 turbulent friction factor $f = 0.079\,Re^{-1/4}$ (Fanning); Choupo's
@@ -59253,7 +59332,7 @@ $K_c=1.06$ & 30 & 0.18 & 0.29 & 0.21 & 0.8 \\
 
 \noindent
 All the movement of the reactor is made by the loop.  A filter added to a tuned loop calms the reading and
-upsets the reactor; it has to be designed together with the controller \cite{RomeroSegovia2014}.
+upsets the reactor; it has to be designed together with the controller.  Filters for this use are the subject of \cite{RomeroSegovia2014}, listed as further reading and not read here.
 
 \paragraph{The sample time.}  With an output held for $\Delta t$ the first interval ends at
 $T_0+K\,\Delta u\,(1-e^{-\Delta t/\tau})$.  For $\Delta t=30$~s and $\Delta u=20$~K this is 7.9~K above the setpoint, and

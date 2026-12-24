@@ -326,8 +326,17 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "heat-transfer", title: "Heat transfer",
-          intro: "Conduction through a wall, convection at a film and radiation, and the resistances in series that give an overall coefficient.  The exchanger built on them is in Heating and cooling.",
+          intro: "What the fluid next to a wall does to the heat that crosses it, in forced flow, with a change of phase and in still air with radiation.  The exchanger built on it is in Heating and cooling.",
+          entry: "film-coefficient",
           children: [
+            { tool: "film-coefficient", label: "Film coefficients", why: "What a film coefficient is, why a gas film is poor and a boiling film good, what raising one costs in pressure drop, and which film is worth changing." },
+          ],
+          seeAlso: [
+            { tool: "heat-between-two-streams", why: "The resistances in series, the temperatures along an exchanger and its size." },
+            { tool: "entu", why: "How much of the heat an exchanger of a given size can take." },
+            { tool: "reboiler-condenser-choice", why: "Boiling and condensing in the equipment of a column." },
+            { tool: "pool-fire", why: "Radiation from a flame to a target at a distance." },
+            { tool: "merkel", why: "Heat that leaves through a film together with evaporating water." },
           ],
         },
         {

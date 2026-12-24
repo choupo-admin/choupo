@@ -3449,6 +3449,15 @@ Rows are marked engine, page or assumption.  The page starts no run: \file{plant
 \file{bin/curate/c1062\_identification\_rows.py}; the statistics of the loops and the average over the pulses are computed there, outside the engine.  The substances are synthetic and the sample line is five vessels in a row, an approximation of a delay.
 Theory: Theory Guide, \emph{From a plant test to a closed loop} (\theorydest{sec:plant-test-closed-loop}); the rules themselves are derived in \theorydest{sec:reactioncurve}.
 \declaredanchor{sec:plant-test-closed-loop}
+\subsection*{Film coefficients \quad(\code{tool=film-coefficient})}\label{sec:edu-film-coefficient}
+The chapter of the node \emph{Heat transfer} (C1062), a handbook chapter, live.  Two exchangers have the same tubes.  Water with water passes 3400~W through a square meter for each kelvin, nitrogen with water only 131.  Where does the heat get stuck, and when is it worth paying to free it?
+Nine sections with nine worked examples: the three resistances as shares of a bar; the film coefficient as a conductivity over the thickness of an equivalent still layer, and the Nusselt number as the count of such layers; why the gas film is 66 times poorer; what a faster flow buys in film coefficient
+and costs in pressure drop and power; four changes, of which one is felt in the gas cooler; films made by condensing and by boiling; two accepted correlations on one exchanger, and what is left of their difference in the heat; and a steam pipe and a coated wire in a room, with free convection, radiation, insulation and the critical radius.
+Eight figures.  One control with two parts, the flow of nitrogen and that of water, chooses among sixteen recorded runs and moves the figures of sections 1, 4 and 5 together.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page, assumption or reference.
+The page starts no run: \file{filmCoefficientTable.json} holds 47 native runs of copies of shipped cases, written by \file{bin/curate/c1062\_film\_rows.py}.  The section on the room is hand arithmetic of that recorder on the gas properties of a run, because no unit has free convection, radiation or a loss to the surroundings, and the page says so.
+Theory: Theory Guide, \emph{Film coefficients compared} (\theorydest{sec:film-coefficients-compared}).
+\declaredanchor{sec:film-coefficients-compared}
+
 \subsection*{Velocity profiles \quad(\code{tool=velocity-profile})}\label{sec:edu-velocity-profile}
 A handbook chapter (C1062), live, the first of the node \emph{Momentum}.  A tube of 40\,mm and 500\,m must carry 0.5\,m/s: ethylene glycol needs 0.85\,bar, a polymer solution 16.8 and a clay slurry 14.7,
 and at 8\,bar the slurry does not move.  Ten sections with ten worked examples: the pressure drop of three liquids and of water; the shear stress as one straight line for any fluid; the flow curves; the

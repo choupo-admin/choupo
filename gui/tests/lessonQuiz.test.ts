@@ -85,6 +85,7 @@ import { LOOP_INSTRUMENTS_QUIZ, LOOP_INSTRUMENTS_STEPS } from "../src/ui/methods
 import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
 import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
 import { CONDENSING_QUIZ, CONDENSING_STEPS } from "../src/ui/methods/condensingThroughAirLesson.js";
+import { FILM_QUIZ, FILM_STEPS } from "../src/ui/methods/filmCoefficientLesson.js";
 import { QUALITY_QUIZ, QUALITY_STEPS } from "../src/ui/methods/qualityControlLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
@@ -745,6 +746,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "plant-test": {
     quiz: PLANT_TEST_QUIZ, quizName: "PLANT_TEST_QUIZ", lesson: PLANT_TEST_STEPS, lessonName: "PLANT_TEST_STEPS",
     file: "src/ui/methods/PlantTestTool.tsx",
+  },
+  "film-coefficient": {
+    quiz: FILM_QUIZ, quizName: "FILM_QUIZ", lesson: FILM_STEPS, lessonName: "FILM_STEPS",
+    file: "src/ui/methods/FilmCoefficientTool.tsx",
   },
   "velocity-profile": {
     quiz: PROFILE_QUIZ, quizName: "PROFILE_QUIZ", lesson: PROFILE_STEPS, lessonName: "PROFILE_STEPS",

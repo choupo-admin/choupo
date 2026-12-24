@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 192,
+      "chapterCount": 194,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -381,6 +381,12 @@
           "label": "Velocity profiles",
           "why": "The linear shear stress of any fluid in a tube and the profile each fluid's flow curve makes of it: parabola, flattened profile, plug.",
           "href": "/app/?workspace=methods&tool=velocity-profile"
+        },
+        {
+          "tool": "film-coefficient",
+          "label": "Film coefficients",
+          "why": "What a film coefficient is, why a gas film is poor and a boiling film good, what raising one costs in pressure drop, and which film is worth changing.",
+          "href": "/app/?workspace=methods&tool=film-coefficient"
         },
         {
           "tool": "diffusion-and-films",
@@ -963,6 +969,12 @@
           "label": "Test and tune",
           "why": "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each.",
           "href": "/app/?workspace=methods&tool=plant-test"
+        },
+        {
+          "tool": "loop-instruments",
+          "label": "Loop instruments",
+          "why": "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does.",
+          "href": "/app/?workspace=methods&tool=loop-instruments"
         },
         {
           "tool": "loop-placement",
@@ -2332,7 +2344,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 8,
+      "chapterCount": 9,
       "chapters": [
         {
           "tool": "local-balance",
@@ -2369,6 +2381,12 @@
           "label": "Velocity profiles",
           "why": "The linear shear stress of any fluid in a tube and the profile each fluid's flow curve makes of it: parabola, flattened profile, plug.",
           "href": "/app/?workspace=methods&tool=velocity-profile"
+        },
+        {
+          "tool": "film-coefficient",
+          "label": "Film coefficients",
+          "why": "What a film coefficient is, why a gas film is poor and a boiling film good, what raising one costs in pressure drop, and which film is worth changing.",
+          "href": "/app/?workspace=methods&tool=film-coefficient"
         },
         {
           "tool": "diffusion-and-films",
@@ -2507,15 +2525,43 @@
         "heat-transfer"
       ],
       "line": null,
-      "intro": "Conduction through a wall, convection at a film and radiation, and the resistances in series that give an overall coefficient.  The exchanger built on them is in Heating and cooling.",
-      "entry": null,
+      "intro": "What the fluid next to a wall does to the heat that crosses it, in forced flow, with a change of phase and in still air with radiation.  The exchanger built on it is in Heating and cooling.",
+      "entry": "film-coefficient",
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "film-coefficient",
+          "label": "Film coefficients",
+          "why": "What a film coefficient is, why a gas film is poor and a boiling film good, what raising one costs in pressure drop, and which film is worth changing.",
+          "href": "/app/?workspace=methods&tool=film-coefficient"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "heat-between-two-streams",
+          "why": "The resistances in series, the temperatures along an exchanger and its size."
+        },
+        {
+          "tool": "entu",
+          "why": "How much of the heat an exchanger of a given size can take."
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "why": "Boiling and condensing in the equipment of a column."
+        },
+        {
+          "tool": "pool-fire",
+          "why": "Radiation from a flame to a target at a distance."
+        },
+        {
+          "tool": "merkel",
+          "why": "Heat that leaves through a film together with evaporating water."
+        }
+      ]
     },
     {
       "id": "mass-transfer",
@@ -4750,7 +4796,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "tank-response",
@@ -4763,6 +4809,12 @@
           "label": "Test and tune",
           "why": "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each.",
           "href": "/app/?workspace=methods&tool=plant-test"
+        },
+        {
+          "tool": "loop-instruments",
+          "label": "Loop instruments",
+          "why": "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does.",
+          "href": "/app/?workspace=methods&tool=loop-instruments"
         },
         {
           "tool": "loop-placement",
@@ -4880,11 +4932,23 @@
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "loop-instruments",
+          "label": "Loop instruments",
+          "why": "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does.",
+          "href": "/app/?workspace=methods&tool=loop-instruments"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "control-valve",
+          "why": "The other end of the loop: a valve's characteristic, authority, gain and fail position."
+        }
+      ]
     },
     {
       "id": "control-loops",
@@ -5979,6 +6043,7 @@
       "home": "distillation",
       "family": "distillation",
       "referencedFrom": [
+        "heat-transfer",
         "sizing-selection"
       ]
     },
@@ -6036,6 +6101,12 @@
     {
       "id": "condensing-through-air",
       "home": "simultaneous-transport",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "film-coefficient",
+      "home": "heat-transfer",
       "family": null,
       "referencedFrom": []
     },
@@ -6245,14 +6316,17 @@
       "home": "heat",
       "family": "heat",
       "referencedFrom": [
-        "modelling"
+        "modelling",
+        "heat-transfer"
       ]
     },
     {
       "id": "entu",
       "home": "heat",
       "family": "heat",
-      "referencedFrom": []
+      "referencedFrom": [
+        "heat-transfer"
+      ]
     },
     {
       "id": "pump-system",
@@ -6307,6 +6381,12 @@
       "referencedFrom": []
     },
     {
+      "id": "loop-instruments",
+      "home": "instrumentation",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
       "id": "loop-placement",
       "home": "control-loops",
       "family": "control-loops",
@@ -6325,6 +6405,7 @@
       "home": "pressure-and-flow",
       "family": "pressure-and-flow",
       "referencedFrom": [
+        "instrumentation",
         "control-loops"
       ]
     },
@@ -6376,6 +6457,7 @@
       "family": "heat",
       "referencedFrom": [
         "modelling",
+        "heat-transfer",
         "simultaneous-transport"
       ]
     },
@@ -6747,7 +6829,9 @@
       "id": "pool-fire",
       "home": "fire-dispersion",
       "family": "fire-dispersion",
-      "referencedFrom": []
+      "referencedFrom": [
+        "heat-transfer"
+      ]
     },
     {
       "id": "stack-dispersion",
