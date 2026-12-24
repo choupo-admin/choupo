@@ -1,7 +1,7 @@
 /*--------------------------------*- Choupo -*-----------------------*\
   Component: methylNButylEther  (butyl methyl ether, 1-methoxybutane; CAS 628-28-4)
   Written by bin/curate/components_aw.py; every value's source is in provenance.
-  MEASURED: Tc, Pc, Tb, liquid Cp at 298.15 K; dHf_298 evaluated.
+  MEASURED: Tc, Pc, Tb, liquid Cp at 298.15 K; the evaluated dHf_298.
   FITTED to measurements: omega and the vapour pressure (one number), Vliq.
   ESTIMATED: ideal-gas Cp (Joback), s_298 (groups).
   No measured series is reproduced here.
@@ -65,6 +65,7 @@ liquidHeatCapacity
     // Cp [J/(mol K)], MEASURED at 298.15 K (provenance.liquidHeatCapacity)
     coefficients  (192.72);
     Trange        unknown;   // ONE temperature (298.15 K): no interval can be claimed
+    check         { T 298.15 K;  value 192.72 J/mol/K;  tolerance 2.6e-05; }   // the review's printed value
 }
 
 // UNIQUAC van der Waals volume r and surface area q: the sum of the
@@ -135,6 +136,13 @@ provenance
     {
         origin        derived;
         method        "Clausius-Clapeyron on this record's fitted vapour pressure at Tb, real vapour by the second virial coefficient of Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4)";
+        inputs
+        (
+            { quantity "critical temperature"; value 512.7; unit K; doi "10.1021/je0001680"; }
+            { quantity "critical pressure"; value 33.7; unit bar; doi "10.1021/je0001680"; }
+            { quantity "normal boiling temperature"; value 342.91; unit K; doi "10.1016/j.fluid.2007.09.002"; }
+            { quantity "omega, the fitted parameter of the vapour pressure"; value 0.3048; unit "-"; doi "10.1016/j.jct.2012.03.016"; }
+        );
         derivedBy     "bin/curate/components_aw.py";
         uncertainty   "about 3 %: the spread between this route and measured heats";
         reviewStatus  interim;

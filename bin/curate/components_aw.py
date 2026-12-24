@@ -57,9 +57,11 @@ EXPONENTS = (1.0, 1.5, 2.5, 5.0)
 AW = ((-5.97616, -5.03365, -0.64771), (1.29874, 1.11505, 2.41539),
       (-0.60394, -5.41217, -4.26979), (-1.06841, -7.46628, 3.25259))
 P7, P9, P10 = C.IUPAC_PARTS["P7"], C.IUPAC_PARTS["P9"], C.IUPAC_PARTS["P10"]
-W18 = ("Wilson, L.C.; Jasperson, L.V.; VonNiederhausern, D.; Giles, N.F.; Ihmels, C. DIPPR Project 851 - "
-       "Thirty Years of Vapor-Liquid Critical Point Measurements and Experimental Technique Development. "
-       "J. Chem. Eng. Data 63 (2018) 3408-3417", "10.1021/acs.jced.8b00298")
+#  The article's title names DIPPR Project 851, the programme that paid for these
+#  measurements; the values are the authors' own, not a databank's, so the record
+#  cites the article without its title.
+W18 = ("Wilson, L.C.; Jasperson, L.V.; VonNiederhausern, D.; Giles, N.F.; Ihmels, C. "
+       "J. Chem. Eng. Data 63 (2018) 3408-3417, the authors' own measurements", "10.1021/acs.jced.8b00298")
 DH = ("Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen "
       "Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159", "10.1063/1.555927")
 
@@ -217,7 +219,8 @@ def build(name, d, data, sha):
     if d["cpl"]:
         cpl = (f"    // Cp [J/(mol K)], MEASURED at 298.15 K (provenance.liquidHeatCapacity)\n"
                f"    coefficients  ({d['cpl'][0]:g});\n"
-               "    Trange        unknown;   // ONE temperature (298.15 K): no interval can be claimed\n")
+               "    Trange        unknown;   // ONE temperature (298.15 K): no interval can be claimed\n"
+               f"    check         {{ T 298.15 K;  value {d['cpl'][0]:g} J/mol/K;  tolerance {0.5 * 10 ** -len(f'{d["cpl"][0]:g}'.partition('.')[2]) / d['cpl'][0]:.1e}; }}   // the review's printed value\n")
         cple = entry("liquidHeatCapacity", "origin        literature;",
                      f'method        "measured value at 298.15 K, code {d["cpl"][1]} in the review\'s tables; held constant, no temperature dependence in hand";',
                      f'source        "{DH[0]}";', f'doi           "{DH[1]}";')
@@ -241,6 +244,12 @@ def build(name, d, data, sha):
         hv = f"HvapTb      {h:.0f};      // J/mol at Tb, from the slope of the fitted vapour pressure (provenance.HvapTb)\n"
         hve = entry("HvapTb", "origin        derived;",
                     'method        "Clausius-Clapeyron on this record\'s fitted vapour pressure at Tb, real vapour by the second virial coefficient of Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4)";',
+                    "inputs", "(",
+                    f'    {{ quantity "critical temperature"; value {Tc:g}; unit K; doi "{d["crit"][1]}"; }}',
+                    f'    {{ quantity "critical pressure"; value {Pc:g}; unit bar; doi "{d["crit"][1]}"; }}',
+                    f'    {{ quantity "normal boiling temperature"; value {Tb:.2f}; unit K; doi "{used[-1][2]}"; }}',
+                    f'    {{ quantity "omega, the fitted parameter of the vapour pressure"; value {w:.4f}; unit "-"; doi "{collections.Counter(p[2] for p in pts).most_common(1)[0][0]}"; }}',
+                    ");",
                     f'derivedBy     "{TOOL}";', 'uncertainty   "about 3 %: the spread between this route and measured heats";')
     # ---- formation
     if gas:
@@ -292,7 +301,7 @@ def build(name, d, data, sha):
     text = f"""/*--------------------------------*- Choupo -*-----------------------*\\
   Component: {name}  ({d['label']}; CAS {d['cas']})
   Written by {TOOL}; every value's source is in provenance.
-  MEASURED: Tc, Pc, Tb{', liquid Cp at 298.15 K' if d['cpl'] else ''}{'; dHf_298 evaluated' if gas else ''}.
+  MEASURED: Tc, Pc, Tb{', liquid Cp at 298.15 K' if d['cpl'] else ''}{'; the evaluated dHf_298' if gas else ''}.
   FITTED to measurements: omega and the vapour pressure (one number), Vliq.
   ESTIMATED: ideal-gas Cp (Joback){'' if d['cpl'] else ', liquid Cp (Rowlinson-Bondi)'}{', s_298 (groups)' if d.get('sEstimated') else ''}.
   No measured series is reproduced here.
