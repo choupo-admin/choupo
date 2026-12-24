@@ -99,6 +99,7 @@ Description
 #pragma once
 
 #include "thermo/electrolyte/AqueousActivity.H"
+#include "thermo/electrolyte/SetSolids.H"
 
 #include <map>
 #include <string>
@@ -128,6 +129,13 @@ public:
     //  two of its ions the association is in the parameters, so the tree
     //  network's complex of those two ions is not formed beside it.
     PairComplexes pairComplexes(const std::string& a, const std::string& b) const override;
+    //  The same declaration for a complex of the set's ions that is not
+    //  written as two of them: CaOH+ is Ca++ - H+ + water in the network.
+    bool leavesOut(const std::string& complex) const override;
+
+    //  The set is closed: it owns the whole liquid, so it prices the solids of
+    //  its own record and no other (SetSolids.H).
+    const SetSolids* setSolids() const override { return &solids_; }
 
     //  The water molar mass of the frame [kg/mol] (see Description).
     static constexpr double Mw = 18.015e-3;
@@ -204,6 +212,7 @@ private:
     std::vector<std::string> withheld_;
     bool complexesDeclared_ = false;
     std::vector<std::string> complexes_;
+    SetSolids solids_;
     std::map<std::string, Sp> sp_;
     std::map<std::pair<std::string, std::string>, U> u_;   // both orders stored
 

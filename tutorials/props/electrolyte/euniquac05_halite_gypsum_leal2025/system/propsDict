@@ -1,0 +1,379 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  euniquac05_halite_gypsum_leal2025 --- the solubility of halite and of gypsum
+  in water with temperature, on the extended UNIQUAC set Leal2025, against
+  measured tables.
+
+  THE POINT.  A solubility constant is valid only with the activity
+  coefficients it was derived with.  Here both come from one paper (Leal et al.,
+  Appl. Geochem. 180 (2025) 106274): r, q and u(T) give the activities, and the
+  Gibbs energies, enthalpies and Cp(T) of the ions, of water and of the solid
+  give ln K(T) (Theory Guide, sec:set-solids).  The set is closed: no solid's
+  constant is read from the catalogue.
+
+  Each operation puts more salt in 1 kg of water than dissolves, lets the solid
+  come to equilibrium, and what stays dissolved is the solubility:
+    halite_<T>   7 mol/kg NaCl, at the 19 temperatures Farelo et al. (1993)
+                 measured, 293.1-362.1 K
+                 (constant/experiments/NaCl-water-Farelo1993-T1.dat);
+    gypsum_<t>C  0.02 mol/kg CaSO4, at 0-100 C, the 12 values of the CRC
+                 Handbook, 82nd ed., p. 8-104
+                 (constant/experiments/CaSO4-water-CRC82.dat).
+
+  NOTHING IS FITTED.  Only the solid named is let out of solution: above 40-50 C
+  the log shows a positive SI of anhydrite beside the gypsum, which is then the
+  metastable solid, as in the measurements.
+  The numbers are in README.md; every measurement is an `anchor` row of
+  `expected`.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        halite_293p1;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 293.1;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_293p1.csv; }
+    }
+    {
+        name        halite_297p6;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 297.6;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_297p6.csv; }
+    }
+    {
+        name        halite_302p0;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 302.0;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_302p0.csv; }
+    }
+    {
+        name        halite_304p3;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 304.3;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_304p3.csv; }
+    }
+    {
+        name        halite_307p8;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 307.8;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_307p8.csv; }
+    }
+    {
+        name        halite_311p5;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 311.5;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_311p5.csv; }
+    }
+    {
+        name        halite_313p9;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 313.9;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_313p9.csv; }
+    }
+    {
+        name        halite_318p1;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 318.1;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_318p1.csv; }
+    }
+    {
+        name        halite_321p5;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 321.5;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_321p5.csv; }
+    }
+    {
+        name        halite_323p4;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 323.4;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_323p4.csv; }
+    }
+    {
+        name        halite_327p8;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 327.8;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_327p8.csv; }
+    }
+    {
+        name        halite_333p7;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 333.7;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_333p7.csv; }
+    }
+    {
+        name        halite_338p1;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 338.1;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_338p1.csv; }
+    }
+    {
+        name        halite_339p2;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 339.2;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_339p2.csv; }
+    }
+    {
+        name        halite_344p4;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 344.4;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_344p4.csv; }
+    }
+    {
+        name        halite_349p9;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 349.9;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_349p9.csv; }
+    }
+    {
+        name        halite_353p3;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 353.3;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_353p3.csv; }
+    }
+    {
+        name        halite_358p0;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 358.0;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_358p0.csv; }
+    }
+    {
+        name        halite_362p1;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 362.1;
+        totals      { Na 7.0 mol/kg; Cl 7.0 mol/kg; }
+        pH          7;
+        diagSpecies ( Na );
+        equilibrate { minerals ( halite ); }
+        output      { file halite_362p1.csv; }
+    }
+    {
+        name        gypsum_0C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 273.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_0C.csv; }
+    }
+    {
+        name        gypsum_10C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 283.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_10C.csv; }
+    }
+    {
+        name        gypsum_20C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 293.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_20C.csv; }
+    }
+    {
+        name        gypsum_25C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 298.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_25C.csv; }
+    }
+    {
+        name        gypsum_30C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 303.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_30C.csv; }
+    }
+    {
+        name        gypsum_40C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 313.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_40C.csv; }
+    }
+    {
+        name        gypsum_50C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 323.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_50C.csv; }
+    }
+    {
+        name        gypsum_60C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 333.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_60C.csv; }
+    }
+    {
+        name        gypsum_70C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 343.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_70C.csv; }
+    }
+    {
+        name        gypsum_80C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 353.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_80C.csv; }
+    }
+    {
+        name        gypsum_90C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 363.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_90C.csv; }
+    }
+    {
+        name        gypsum_100C;
+        type        speciate;
+        activityModel extendedUNIQUAC/Leal2025;
+        temperature 373.15;
+        totals      { Ca 0.02 mol/kg; SO4 0.02 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_100C.csv; }
+    }
+);

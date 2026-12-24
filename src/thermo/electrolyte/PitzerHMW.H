@@ -141,6 +141,7 @@ public:
     //  sum, E-theta).  Null: the tree, byte-identical to the default model.
     explicit PitzerHMW(std::shared_ptr<const PitzerSet> set) : set_(std::move(set)) {}
     const PitzerSet* pitzerSet() const { return set_.get(); }
+    const SetSolids* setSolids() const override { return set_ ? &set_->solids : nullptr; }
     const std::string& modelName() const override;
 
     //  The HMW parameters are regressed against MEAN activity coefficients

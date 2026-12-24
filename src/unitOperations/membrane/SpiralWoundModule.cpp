@@ -1367,6 +1367,9 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                 if (me.mineral == m) { known = true; break; }
             if (!known)
             {
+                if (const std::string why = specSolver->whyNotPriced(m); !why.empty())
+                    throw std::runtime_error("spiralWoundModule scaling{}: mineral "
+                                             + why + ".");
                 std::string avail;
                 for (const auto& me : specSolver->minerals())
                     avail += " " + me.mineral;

@@ -2810,6 +2810,59 @@ Sets (records under data/standards/parameters/ExtendedUNIQUAC/<set>): Thomsen199
 \end{tutgolden}
 
 \clearpage
+\tutentry{euniquac05\_halite\_gypsum\_leal2025}{tutorials/props/electrolyte/euniquac05\_halite\_gypsum\_leal2025}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{halite\_293p1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{halite\_297p6}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{halite\_302p0}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{halite\_304p3}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{halite\_307p8}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{halite\_311p5}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{halite\_313p9}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{halite\_318p1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{halite\_321p5}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{halite\_323p4}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{halite\_327p8}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{halite\_333p7}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Halite and gypsum dissolving in water, 0-100 C, on the extended UNIQUAC set Leal2025, whose own Gibbs energies, enthalpies and heat capacities give the solubility constants; against Farelo et al. 1993 (NaCl) and the CRC Handbook (CaSO4), nothing fitted}
+\begin{tutnarrative}
+the solubility of halite and of gypsum in water with temperature, on the extended UNIQUAC set Leal2025, against measured tables.
+
+THE POINT. A solubility constant is valid only with the activity coefficients it was derived with. Here both come from one paper (Leal et al., Appl. Geochem. 180 (2025) 106274): r, q and u(T) give the activities, and the Gibbs energies, enthalpies and Cp(T) of the ions, of water and of the solid give ln K(T) (Theory Guide, sec:set-solids). The set is closed: no solid's constant is read from the catalogue.
+
+Each operation puts more salt in 1 kg of water than dissolves, lets the solid come to equilibrium, and what stays dissolved is the solubility: halite\_<T> 7 mol/kg NaCl, at the 19 temperatures Farelo et al. (1993) measured, 293.1-362.1 K (constant/experiments/NaCl-water-Farelo1993-T1.dat); gypsum\_<t>C 0.02 mol/kg CaSO4, at 0-100 C, the 12 values of the CRC Handbook, 82nd ed., p. 8-104 (constant/experiments/CaSO4-water-CRC82.dat).
+
+NOTHING IS FITTED. Only the solid named is let out of solution: above 40-50 C the log shows a positive SI of anhydrite beside the gypsum, which is then the metastable solid, as in the measurements. The numbers are in README.md; every measurement is an `anchor` row of `expected`.
+
+\end{tutnarrative}
+\tutreadme{What it is. The solubility of two salts from 0 to 100 C with an electrolyte model whose activity coefficients AND solubility constants come from one source: the extended UNIQUAC set extendedUNIQUAC/Leal2025 (Leal et al., Applied Geochemistry 180 (2025) 106274). A solubility constant is valid only with the activity coefficients it was derived with (Theory Guide sec:set-solids); under this set no solid's constant is read from the catalogue. Nothing is fitted. Tier: witness.}
+\tutreadme{How. Each operation (speciate) puts more salt in 1 kg of water than dissolves, lets the solid come to equilibrium (equilibrate), and what stays dissolved is the solubility. ln K(T) is formed from the Gibbs energy, enthalpy and heat capacity Cp = a + b T + c/(T - 200) of the ions, of water and of the solid (data/standards/parameters/ExtendedUNIQUAC/Leal2025/solids.dat).}
+\tutreadme{Halite, 19 points: mean deviation 0.27 \% (0.017 mol/kg), worst +0.52 \% (0.034 mol/kg) at 362.1 K. The model is above every point and drifts up with temperature. 2.0 g/kg at the hot end is three times the uncertainty the paper states: a real, small error of the model, not scatter.}
+\tutreadme{Gypsum, 12 points: mean deviation 1.6 \% (2.3e-4 mol/kg), worst -4.4 \% at 100 C. The model has the measured maximum near 40 C, is up to 2.2 \% high from 30 to 70 C, and falls too fast above 80 C. It is also 2.5 \% high at 0 C and 1.9 \% low at 10 C.}
+\tutreadme{Gypsum above 40-50 C is the metastable solid. Between those two operations the log's SI of anhydrite turns from negative to positive: anhydrite dissolves less, and given time it is what remains. Only gypsum is let out of solution here, because the measurements are of gypsum.}
+\tutreadme{- Only pure water. Gypsum in NaCl brine, anhydrite, barite and celestite are served by the set and not compared with a measurement here. - Calcium and magnesium together: the set prints their interaction as a placeholder (its set.dat). - Pressure: the set prints alpha and beta for its solids; they are carried and not applied, and the log says so. - The heat of dissolution. An extended UNIQUAC package with an admitted solid is refused in a flowsheet, because the heat of crystallisation from the set's own numbers is not built.}
+\begin{tutgolden}
+\goldrow{diag}{halite\_293p1}{I}{6.13582990141}
+\goldrow{diag}{halite\_293p1}{SI\_halite}{-3.05577785298e-12}
+\goldrow{diag}{halite\_293p1}{T\_K}{293.1}
+\goldrow{diag}{halite\_293p1}{aw}{0.75484396355}
+\goldrow{diag}{halite\_293p1}{chargeImposed}{0}
+\goldrow{diag}{halite\_293p1}{chargeResidual}{4.18561603008e-08}
+\goldrow{diag}{halite\_293p1}{gamma\_Na}{0.031366216276}
+\goldrow{diag}{halite\_293p1}{m\_Na}{6.13433}
+\goldrow{diag}{halite\_293p1}{mass\_halite}{50504.7082791}
+\goldrow{diag}{halite\_293p1}{n\_halite}{0.864170358796}
+\goldrow{diag}{halite\_293p1}{pH}{7}
+\goldrow{diag}{halite\_297p6}{I}{6.15322778919}
+\goldrow{diag}{halite\_297p6}{SI\_halite}{-3.56559226589e-12}
+\goldrow{diag}{halite\_297p6}{T\_K}{297.6}
+\goldmore{339}
+\end{tutgolden}
+
+\clearpage
 \tutentry{evaporite01\_major\_salts}{tutorials/props/electrolyte/evaporite01\_major\_salts}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

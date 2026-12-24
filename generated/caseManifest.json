@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2208,
+  "cases": 2209,
   "witnesses": 16,
   "validationOp": 13,
-  "anchored": 52
+  "anchored": 53
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24865,6 +24865,22 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/evaporite01_major_salts": {
    "application": "choupoProps",
    "ops": [
@@ -37529,6 +37545,7 @@
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
     "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
     "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
@@ -41942,6 +41959,7 @@
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
     "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
@@ -44907,6 +44925,7 @@
     "tutorials/props/electrolyte/edwards01_sour_water_activity",
     "tutorials/props/electrolyte/edwards02_table7_vle",
     "tutorials/props/electrolyte/edwards03_table8_vle",
+    "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",

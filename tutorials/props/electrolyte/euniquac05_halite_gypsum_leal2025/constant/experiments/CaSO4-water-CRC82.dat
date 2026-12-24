@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CaSO4 + H2O: solubility of gypsum in water, 0-100 C, as COMPILED in the CRC
+  Handbook of Chemistry and Physics, 82nd ed. (D. R. Lide, ed.), table "Aqueous
+  Solubility of Inorganic Compounds at Various Temperatures", p. 8-104, row
+  CaSO4, reference 9 of the table: W. L. Marshall and R. Slusher, J. Phys. Chem.
+  70 (1966) 4015, and O. Knacke and W. Gans, Z. Phys. Chem. NF 104 (1977) 41.
+  NOT THE PRIMARY: the handbook says that in many cases the data were refitted
+  or interpolated to rounded temperatures.  The two papers were not read.
+  Unit: mass per cent of anhydrous CaSO4 in the solution (column w); the
+  molality is m = 1000 w / (136.14 (100 - w)).
+  THE SOLID is gypsum in every row: the handbook does not name it, the values
+  do.  Above about 40-60 C anhydrite is the stable solid and dissolves less, and the
+  table goes on, smooth, on the metastable gypsum branch.
+  Not used by any fit in this case: every row is a comparison.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "CRC Handbook of Chemistry and Physics, 82nd ed., D. R. Lide (ed.), CRC Press, 2001; the row's reference 9: W. L. Marshall and R. Slusher, J. Phys. Chem. 70 (1966) 4015; O. Knacke and W. Gans, Z. Phys. Chem. NF 104 (1977) 41";
+    location      "Aqueous Solubility of Inorganic Compounds at Various Temperatures, p. 8-104, row CaSO4";
+    reviewStatus  transcribed;
+    citation      "D. R. Lide (ed.) (2001). CRC Handbook of Chemistry and Physics, 82nd ed., p. 8-104. CRC Press.";
+    sha256        "b22f885358c743540a85aecb05a2545238bef5fddb58445537659c0df4b48384";   // of the copy the row was read from
+}
+
+system ( water CaSO4 );
+
+columns
+(
+    { name T; unit K; }
+    { name w; unit "wt%"; }      // mass per cent of CaSO4 in the solution, as printed
+    { name m; unit mol/kg; }
+);
+
+data
+(
+    273.15   0.174   0.012803
+    283.15   0.191   0.014057
+    293.15   0.202   0.014868
+    298.15   0.205   0.015089
+    303.15   0.208   0.015310
+    313.15   0.210   0.015458
+    323.15   0.207   0.015236
+    333.15   0.201   0.014794
+    343.15   0.193   0.014204
+    353.15   0.184   0.013540
+    363.15   0.173   0.012730
+    373.15   0.163   0.011993
+);

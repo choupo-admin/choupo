@@ -185,6 +185,14 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
                     + a.first + "-" + c.first + " -- a missing interaction is refused, never"
                       " a zero.");
 
+    //  The solids of the set.  Closed: the ions it can price are its own.
+    solids_.kind = "extended UNIQUAC set";
+    solids_.set  = set;
+    for (const auto& p : sp_)
+        if (p.first != water_ && p.second.refused.empty()) solids_.ions.insert(p.first);
+    readSetSolids(records::resolveRecord("parameters/ExtendedUNIQUAC/" + set + "/solids.dat"),
+                  "extendedUNIQUACSolids", set + "-x", solids_);
+
     pHScale_ = "free H+ activity on the extended UNIQUAC single-ion scale of "
                + set + ", anchored on H+ (its UNIQUAC terms switched off, so its gamma"
                " is the Debye-Hueckel term; Thomsen, Rasmussen & Gani 1996 p. 3676)";
@@ -513,6 +521,13 @@ AqueousActivity::PairComplexes ExtendedUNIQUAC::pairComplexes(const std::string&
     for (const auto& s : sp_)
         if (s.first != water_ && s.second.refused.empty()) pc.complexes.push_back(s.first);
     return pc;
+}
+
+bool ExtendedUNIQUAC::leavesOut(const std::string& complex) const
+{
+    const auto it = sp_.find(complex);
+    return complexesDeclared_ && (it == sp_.end() || !it->second.refused.empty())
+        && std::find(complexes_.begin(), complexes_.end(), complex) == complexes_.end();
 }
 
 std::string ExtendedUNIQUAC::domainNote(const IonState& st) const
