@@ -125,11 +125,20 @@ export const CURRICULUM_TREE: TreeNode =
           intro: "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
           children: [
           ],
+          seeAlso: [
+            { tool: "thermodynamic-system", why: "The balances of a boundary without reaction, on a turbine and a condenser." },
+            { tool: "reactor-balances", why: "The same balance with generation, for one species in a reactor." },
+            { tool: "local-balance", why: "The same balance on a small volume inside the fluid." },
+          ],
         },
         {
           id: "accumulation", title: "Accumulation",
           intro: "The term a steady balance sets to zero: a tank that fills, empties or changes composition with time.  Its chapter is the entry of the branch on dynamics, the tank in time.",
           children: [
+          ],
+          seeAlso: [
+            { tool: "tank-response", why: "A tank whose level and composition change with time." },
+            { tool: "reactor-balances", why: "The batch reactor: accumulation equals generation." },
           ],
         },
         {
@@ -530,7 +539,14 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "phase-contacting", title: "Phase contacting",
+          intro: "Two phases exchange heat or a component only through the area between them.  Trays, packings, bubbles, drops and suspended solids are ways to make that area and to renew it.  Each is treated in the chapter of the operation that uses it.",
           children: [
+          ],
+          seeAlso: [
+            { tool: "stages-to-hardware", why: "Trays or packing for a column: what each gives and what it costs in pressure." },
+            { tool: "packing-correlations", why: "How much area a packing wets, and how fast each film carries the solute." },
+            { tool: "fluidised-beds", why: "A gas through a bed of solid that behaves as a liquid." },
+            { tool: "batch-adsorption", why: "A solid stirred into a liquid: dose, stages and time." },
           ],
         },
         {
