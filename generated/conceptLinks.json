@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 381,
-  "linkCount": 1707,
+  "linkCount": 1709,
   "chapterCount": 180,
   "concepts": [
     {
@@ -5754,6 +5754,10 @@
         {
           "tool": "electrolyte-side-by-side",
           "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
         }
       ]
     },
@@ -7417,6 +7421,10 @@
       "linkedFrom": [
         {
           "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
           "marks": 1
         }
       ]
@@ -15812,6 +15820,14 @@
         {
           "concept": "molality",
           "in": "Gypsum in NaCl"
+        },
+        {
+          "concept": "solubility-product",
+          "in": "Measured solubility"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "Measured solubility"
         }
       ]
     },

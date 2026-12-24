@@ -23,10 +23,14 @@
   Sources read for this chapter: the Theory Guide section
   sec:pitzer-set-complexes (Harvie, Moller and Weare 1984, Table 4 for the
   complexes of their system; Appelo 2015 for the Ca-SO4 coefficients and the
-  gypsum constant), the catalogue records named in each "In the engine" note.
+  gypsum constant), the catalogue records named in each "In the engine" note,
+  Zen (1965), Table 8 and its discussion, on the page images.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
+import {
+  BRINE_END, COEFFICIENT_RATIO, CONSTANT_RATIO, CROSSED, SALTY_COUNT, SALT_FROM, WATER_25, deviation, off, saltMean, saltSpread,
+} from "./electrolyteSolubilityFacts.js";
 
 /** The source lines this lesson cites, each with a fragment it must contain
  *  (held by tests/electrolyteParameterSets.test.ts). */
@@ -46,7 +50,9 @@ export const EP_OPENING =
   + "parameter sets, from pure water to 6 mol/kg of NaCl: the two ways counted together, the "
   + "coefficients alone with the constant of another set, the set as shipped, and Davies. The "
   + "four sets give solubilities that differ by a large factor, and the page shows the lines "
-  + "the engine prints to say why.";
+  + "the engine prints to say why. The last section puts the curves beside measurements, in water and in salt.";
+
+const n0 = (v: number): string => Math.abs(v).toFixed(0);
 
 export const EP_STEPS: readonly LessonStep[] = [
   {
@@ -80,7 +86,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: a Pitzer pair record declares the complexes its fit was made with, and on pitzerHMW "
       + "a complex made of exactly the two members of a pair that has a record is activated only if the record names it "
-      + "(a record without the key is announced as legacy and every complex stays active: SpeciationSolver.cpp line 1031).",
+      + "(a record without the key is announced as legacy and every complex stays active: SpeciationSolver.cpp line 1091).",
   },
   {
     n: 2,
@@ -112,8 +118,8 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "parts from them as soon as salt is added: the engine says so in a note, because Davies "
       + "is trusted only to a fraction of a mol/kg.",
     note: "In the engine: a speciate operation with equilibrate { minerals ( gypsum ); }, one per NaCl {@molality|molality}, "
-      + "per parameter set; the page subtracts the precipitated amount from the total. The shape of the curve "
-      + "(a maximum near the middle of the range) is the check that the page can state without a measurement.",
+      + "per parameter set; the page subtracts the precipitated amount from the total. The measurements "
+      + "that judge the curves stand in the section on measured solubility.",
   },
   {
     n: 4,
@@ -150,36 +156,52 @@ export const EP_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Measured solubility",
-    body: "Which figure is the right answer in pure water is a question for a "
-      + "measurement, and no measured solubility of gypsum, in water or in NaCl, is transcribed in the "
-      + "tree. The sources the gypsum record names for its fit are in the literature, not in the data of "
-      + "the project, so the curves above are judged on what the logic proves: the attraction counted once, "
-      + "the constant of the same set, and a curve that turns. A comparison with a measurement "
-      + "is still to be made.",
+    body: "Start in pure water at 25 °C, where a handbook gives the solubility of gypsum. The table sets the states of this chapter beside "
+      + "it. State A is far off: one measurement finds the double count. State C and Davies are both within about 1 %, so the same "
+      + "measurement cannot choose between them.\n\n"
+      + `A fifth model joins here, the extended UNIQUAC set Leal2025. Its record brings the pairs of the ions and the constants of its solids from one paper. In water it is `
+      + `${Math.abs(deviation(WATER_25, "set")).toFixed(1)} % from the handbook, as good as state C. Yet its constant for gypsum is ${CONSTANT_RATIO.toFixed(2)} times the one of state C. Neither is wrong. `
+      + `The activity coefficient of the set is larger too, ${COEFFICIENT_RATIO.toFixed(2)} times the other, and in the solubility the two nearly cancel. Exchange the constants between the two models and the answer is `
+      + `${n0(off(CROSSED.setConstant, WATER_25.measured))} % too high on one and ${n0(off(CROSSED.pitzerConstant, WATER_25.measured))} % too low on the other. A constant and its coefficients are one piece.\n\n`
+      + `Now add salt. Zen (1965) measured gypsum in sodium chloride at 35 °C, from water to the saturation of the salt. In the dilute part the points scatter too much to judge a model. Above ${SALT_FROM} mol/kg they decide. `
+      + `The Pitzer set stays within ${n0(saltSpread("pitzer"))} % on average, above and below the ${SALTY_COUNT} points. Leal2025 is above every one of them, by ${n0(saltMean("set"))} % on average. `
+      + `Davies has fallen to ${BRINE_END.davies.toFixed(3)} mol/kg at the end of the curve, where Pitzer gives ${BRINE_END.pitzer.toFixed(3)}.\n\n`
+      + "Three models agreed in water. Only one of them holds in brine. A measurement judges a model where it was made, and a scaling study must look for one in the water of the plant.",
+    formula: String.raw`S = \frac{\sqrt{K_{\mathrm{sp}}}}{\gamma_\pm\,a_{\mathrm{H_2O}}}`,
+    where: [
+      { sym: "S", means: "solubility of gypsum in pure water, the molality of the dissolved calcium sulfate", unit: "mol/kg" },
+      { sym: "K_{\\mathrm{sp}}", means: "{@solubility-product|solubility constant} of gypsum in the set in use" },
+      { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of calcium sulfate in the same set" },
+      { sym: "a_{\\mathrm{H_2O}}", means: "activity of water, within 0.1 % of 1 in this solution" },
+    ],
+    note: "In the engine: activityModel extendedUNIQUAC/Leal2025 in a speciate operation takes the constants from the file solids.dat of the set "
+      + "and says so. Theory Guide, 'The solids of a parameter set'. The tutorial euniquac05_halite_gypsum_leal2025 runs the solids in water.",
+    leadsTo: { tool: "electrolyte-temperature", toolLabel: "Temperature dependence", stepTitle: "Two solids against measurement, from 0 to 100 °C",
+      body: "That section heats the same solution and finds which half of the quotient, the constant or the coefficient, goes wrong." },
   },
 ];
 
 export const EP_LIMITS: readonly LessonLimit[] = [
   {
-    id: "no-measurement",
-    title: "No measured solubility",
-    body: "The page states which set counts the attraction once and which counts it twice; it cannot state "
-      + "which curve is closest to a measurement, because Choupo carries no measured gypsum solubility. "
-      + "What the Theory Guide cites in prose is not data of this page.",
+    id: "measured-reach",
+    title: "What the measurements can decide",
+    body: "Zen reached each composition from both sides, by dissolving and by precipitating, and the runs differ: six in pure water at 35 °C spread over a quarter of their value. "
+      + "They settle a difference of a half and leave one of a tenth open. The record of the Pitzer constant names measured solubilities among the data of its fit, "
+      + "so its agreement in salt is no blind test. For Leal2025 the comparison in salt is one solid at one temperature; it says nothing about the other solids of the set.",
   },
   {
     id: "single-solid",
-    title: "One solid at 25 °C",
-    body: "Gypsum at 25 °C only. Anhydrite and the other sulfates still carry constants from the "
-      + "ion-pairing database, and the temperature dependence of the constant, which this page does not "
-      + "show, is the subject of the chapter on temperature. A case that was sealed before the declarations "
+    title: "One solid",
+    body: "Gypsum only, at 25 °C, with the brine of the last section at 35 °C. The Pitzer record of the pair names a constant of its own for anhydrite too. How the constants "
+      + "move with temperature is the subject of the next chapter. A case that was sealed before the declarations "
       + "existed keeps its old copies of the records until it is imported again.",
   },
 ];
 
-/** Open problems at the foot of the chapter; the NaCl molalities (1.5 and 5 mol/kg) appear nowhere else on the page. */
+/** Open problems at the foot of the chapter; the NaCl molalities of the first two (1.5 and 5 mol/kg) appear nowhere else on the page. */
 export interface EpProblem { n: number; title: string; nacl: number }
 export const EP_PROBLEMS: readonly EpProblem[] = [
   { n: 1, title: "The cost of the double count", nacl: 1.5 },
   { n: 2, title: "Where the curve has turned", nacl: 5 },
+  { n: 3, title: "One solid with two constants", nacl: 0 },
 ];

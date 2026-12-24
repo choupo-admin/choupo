@@ -5988,6 +5988,26 @@
             "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2014.11.007: author, title, container, volume, pages and year matched (electrolyte-parameter-sets EduTool)",
             "date": "2026-12-14"
           }
+        },
+        {
+          "text": "Zen, E-an (1965). Solubility measurements in the system CaSO4-NaCl-H2O at 35°, 50°, and 70° C and one atmosphere pressure. Journal of Petrology 6(1), 124–164.",
+          "doi": "10.1093/petrology/6.1.124",
+          "note": "Table 8, pp. 154 and 155: gypsum in sodium chloride solutions at 35 °C, in g per kg of water; p. 124: 46 ± 25 °C computed for the exchange of gypsum and anhydrite.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/petrology/6.1.124: authors, title, journal, volume, pages and year matched; the article was read on the page images of a scan in the public docket of the US EPA Environmental Appeals Board",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Leal, A. M. M.; Tambach, T.; Volpatto, D.; Liang, X.; Fosbøl, P. L.; Thomsen, K. (2025). Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model. Applied Geochemistry 180, 106274.",
+          "doi": "10.1016/j.apgeochem.2024.106274",
+          "note": "The parameter set Leal2025: pairs and the formation properties of the ions and solids (Tables 1 to 3), as transcribed in the catalogue.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2024.106274: authors, title, journal, volume, pages and year matched; the tables are read in the catalogue record data/standards/parameters/ExtendedUNIQUAC/Leal2025",
+            "date": "2026-12-24"
+          }
         }
       ]
     },
@@ -6001,6 +6021,36 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/je60066a027: authors, title, container, volume, issue, pages and year matched (electrolyte-temperature EduTool)",
             "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Farelo, F.; von Brachel, G.; Offermann, H. (1993). Solid-liquid equilibria in the ternary system NaCl-KCl-H2O. Can. J. Chem. Eng. 71, 141-146.",
+          "doi": "10.1002/cjce.5450710119",
+          "note": "Table 1: the measured solubility of NaCl in water from 293 to 362 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/cjce.5450710119: authors, title, journal, volume, pages and year matched; the table is read in the dataset of the tutorial euniquac05_halite_gypsum_leal2025",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Leal, A. M. M.; Tambach, T.; Volpatto, D.; Liang, X.; Fosbøl, P. L.; Thomsen, K. (2025). Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model. Applied Geochemistry 180, 106274.",
+          "doi": "10.1016/j.apgeochem.2024.106274",
+          "note": "The parameter set Leal2025: pairs and the formation properties of the ions and solids (Tables 1 to 3), as transcribed in the catalogue.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2024.106274: authors, title, journal, volume, pages and year matched; the tables are read in the catalogue record data/standards/parameters/ExtendedUNIQUAC/Leal2025",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Zen, E-an (1965). Solubility measurements in the system CaSO4-NaCl-H2O at 35°, 50°, and 70° C and one atmosphere pressure. Journal of Petrology 6(1), 124–164.",
+          "doi": "10.1093/petrology/6.1.124",
+          "note": "Table 8, pp. 154 and 155: gypsum in sodium chloride solutions at 35 °C, in g per kg of water; p. 124: 46 ± 25 °C computed for the exchange of gypsum and anhydrite.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/petrology/6.1.124: authors, title, journal, volume, pages and year matched; the article was read on the page images of a scan in the public docket of the US EPA Environmental Appeals Board",
+            "date": "2026-12-24"
           }
         }
       ]

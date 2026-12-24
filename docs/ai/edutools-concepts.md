@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 381 concepts, each with one home section, and 1707 links to them from the prose of 180 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 381 concepts, each with one home section, and 1709 links to them from the prose of 180 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -160,7 +160,7 @@ There are 381 concepts, each with one home section, and 1707 links to them from 
 | Electroneutrality (`electroneutrality`) | electroneutral | `ionic-solutions`: Electroneutrality (`step=electroneutrality`) | 5 chapters |
 | Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 14 chapters |
 | Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
-| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
+| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
 | pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 8 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
@@ -197,7 +197,7 @@ There are 381 concepts, each with one home section, and 1707 links to them from 
 | Energy balance of a column (`column-energy-balance`) | energy balance of the column | `column-system`: Energy balance of the column (`step=energy-balance-of-the-column`) | 1 chapters |
 | Rectifying line (`rectifying-line`) | rectifying operating line | `column-system`: Balance on a section: the operating line (`step=balance-on-a-section-the-operating-line`) | 4 chapters |
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 3 chapters |
-| Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 1 chapters |
+| Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 2 chapters |
 | Isopiestic equilibrium (`isopiestic-equilibrium`) | - | `isopiestic-method`: The isopiestic chamber (`step=the-isopiestic-chamber`) | 1 chapters |
 | Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 6 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |

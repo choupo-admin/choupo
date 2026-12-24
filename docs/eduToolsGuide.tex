@@ -2534,17 +2534,20 @@ coefficients with the constant fitted with them (C); and Davies.  States A and B
 generated as text from the catalogue's own records with the declaration lines taken out, so that no coefficient is typed on the page.  The
 solubility is the page's one subtraction, the total offered less the amount the engine leaves precipitated.  The engine's own sentences are
 quoted under the bars (the pair record that declares no complexes, the complexes left out, the constant the saturation index is on, Davies's
-trust note), the declarations of the sulfate records and the two constants of gypsum are read from the catalogue files as text, and a section
-states that no measured solubility of gypsum is in the tree (backlog C712), so that the curves are judged on what logic proves and not on a
-measurement; the set is the fixed one for waters near 25~\textdegree C, and a case that needs other parameters refits them to its own data and carries the
-records.  Two open problems close the chapter, each on a NaCl molality (1.5 and 5 mol/kg) that appears nowhere else on the page, with the worked
+trust note), and the declarations of the sulfate records and the two constants of gypsum are read from the catalogue files as text.  The last
+section judges the curves on measurements.  In pure water at 25~\textdegree C a handbook value finds the double count of state A and cannot
+separate state C, Davies and the extended UNIQUAC set of Leal et al.\ (2025), which agree with it within about 1~\%; a table and the third problem exchange
+the constant and the coefficients of two sets and get an error of a fifth to a quarter.  In NaCl at 35~\textdegree C the points of Zen (1965, Table~8) follow
+the Pitzer set and lie well below the set of 2025, about half too high above 1~mol/kg.  These rows are recorded runs of \code{speciate}
+(\file{bin/curate/c1060\_solubility\_rows.py}).  The set of the chapter is the fixed one for waters near 25~\textdegree C, and a case that needs other parameters refits them to its own data and carries the
+records.  Three open problems close the chapter, two of them on NaCl molalities (1.5 and 5 mol/kg) that appear nowhere else on the page, with the worked
 solution apart from the statement; their numbers are held by a test against the recorded native runs.
 \declaredanchor{sec:pitzer-set-complexes}
 \subsection*{Temperature dependence of electrolyte models \quad(\code{tool=electrolyte-temperature})}\label{sec:edu-electrolyte-temperature}
 The fifth chapter of the node \emph{Electrolyte activity models}, written as a handbook chapter with a live engine: where the temperature
 dependence of an electrolyte model comes from.  For an activity coefficient it is an integral of the relative partial molar enthalpy
 (Gibbs--Helmholtz), $(\partial\ln\gamma_\pm/\partial T)_{P,m}=-\bar L_2/(\nu R T^2)$; for a solubility constant it is an integral of the heat of
-solution of the solid, $\mathrm{d}\ln K_{sp}/\mathrm{d}T=\Delta H^\circ/(RT^2)$.  The chapter shows five things, each from the engine.
+solution of the solid, $\mathrm{d}\ln K_{sp}/\mathrm{d}T=\Delta H^\circ/(RT^2)$.  The chapter shows six things, each from the engine.
 The catalogue counts, read from the files of \code{data/standards/parameters/Pitzer/pairs} when the page is built and typed nowhere: how many
 Pitzer pair records exist, how many carry linear slopes, a series or the printed Silvester--Pitzer functions, how many declare the span of
 their data.  The one measured anchor of the temperature chapter: three \code{ionActivity} operations (Pitzer-HMW at 40, 60 and
@@ -2556,10 +2559,12 @@ sentence and the molality up to which the slopes of the record were fitted.  One
 standards hold at 25~\textdegree C.
 Gypsum and anhydrite from 10 to 150~\textdegree C on Pitzer-HMW, where the change of stable solid between 40 and 60~\textdegree C and the fall of
 solubility come from the constants $K(T)$ of the two solids while the engine states that the Ca--SO$_4$ coefficients stay at their
-25~\textdegree C values; the solubility is the page's arithmetic, the total minus the precipitated amount.  Two open problems close the chapter,
-each on a state that appears nowhere else on the page, the worked solution apart from the statement; their numbers are held by a test against
-the recorded native runs.  The limits are stated: three molalities per temperature anchor one 1-1 salt only, no measured solubility curve is in the
-tree, the figures of the activity coefficient stop at 100~\textdegree C (Helgeson's extended Debye--H\"uckel equation is the usual choice above), and the gypsum result is an equilibrium ceiling.
+25~\textdegree C values; the solubility is the page's arithmetic, the total minus the precipitated amount.  Gypsum (a handbook table) and halite
+(Farelo et al.\ 1993) in water, measured up to 100 and 89~\textdegree C, beside recorded runs on Pitzer and on the extended UNIQUAC set of Leal et al.\ (2025),
+with the change of each solubility split into the root of the constant and the coefficient.  Three open problems close the chapter, the third on the
+temperature at which a constant has its maximum, the worked solution apart from the statement; the numbers of the first two are held by a test against
+the recorded native runs.  The limits are stated: three molalities per temperature anchor the coefficient of one 1-1 salt only, the
+figures of the activity coefficient stop at 100~\textdegree C (Helgeson's extended Debye--H\"uckel equation is the usual choice above), and the gypsum result is an equilibrium ceiling.
 \declaredanchor{sec:pitzer-temperature-forms}
 
 \subsection*{From one function to an equipment: the property ledger of a brine \quad(\code{tool=electrolyte-property-ledger})}\label{sec:edu-electrolyte-property-ledger}

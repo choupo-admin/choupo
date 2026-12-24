@@ -24,6 +24,8 @@
   ( gypsum ); }` (parameter sets A, B, C on pitzerHMW; D on Davies), the
   amount of gypsum that precipitates, and the two sentences the engine prints
   about the complexes left out and the constant the saturation index is on.
+  RECORDED (C1060): gypsum on extendedUNIQUAC/Leal2025 at 25 C, and in NaCl at
+  35 C on three models, beside the measurements.
   WHAT IS THE PAGE'S: the catalogue records read as text (the declarations are
   shown, two of them taken out to make states A and B), and ONE subtraction,
   the solubility as the total offered less what precipitated.
@@ -42,6 +44,11 @@ import {
   declaredList, gypsumCaseFiles, gypsumConstants, pairRaw, solubility, DECLARING_PAIRS, type GypRun, type GypsumState,
 } from "./electrolyteParameterSetsData.js";
 import { EP_LIMITS, EP_OPENING, EP_PROBLEMS, EP_STEPS, type EpProblem } from "./electrolyteParameterSetsLesson.js";
+import { BrineFigure } from "./ElectrolyteSolubilityFigures.js";
+import {
+  CROSSED, LINES, SOURCES, WATER_25, ZEN_COUNT, ZEN_WATER, off, solubilityOf, zenMean,
+} from "./electrolyteSolubilityFacts.js";
+import { Frame } from "./figureMarks.js";
 import { Panel, Plot, Status, Wide, fmt, type Line, type SeriesStyle } from "./ElectrolyteModelsTool.js";
 
 const GRID = "var(--mantine-color-default-border)";
@@ -59,6 +66,20 @@ export function problemSolution(p: EpProblem, runs: Readonly<Record<GypsumState,
   { statement: string; lines: string[]; error: string } | null {
   const v = (s: GypsumState, n: number): number => solubility(runs[s], n);
   const f4 = (x: number): string => x.toFixed(4);
+  if (p.n === 3) {
+    const { pitzer: x, set: y } = WATER_25, m3 = (v: number): string => v.toFixed(5), neg = (v: number): string => String(v).replace("-", "−");
+    return {
+      statement: `Gypsum in water at 25 °C. The Pitzer set gives log K = ${neg(x.logK)} and a mean activity coefficient of ${x.gamma} at saturation; the set Leal2025 gives ${neg(y.logK)} and ${y.gamma}. `
+        + `The handbook has ${m3(WATER_25.measured)} mol/kg. Find the solubility on each set, and then with the constant of one and the coefficient of the other. Take the activity of water as 1.`,
+      lines: [
+        `Pitzer: S = 10^(${neg(x.logK)}/2) / ${x.gamma} = ${m3(solubilityOf(x.logK, x.gamma))} mol/kg. Leal2025: S = 10^(${neg(y.logK)}/2) / ${y.gamma} = ${m3(solubilityOf(y.logK, y.gamma))} mol/kg. Both are within 1 % of the handbook.`,
+        `Constant of Leal2025 with the coefficient of Pitzer: ${m3(CROSSED.setConstant)} mol/kg, ${off(CROSSED.setConstant, WATER_25.measured).toFixed(0)} % too high.`,
+        `Constant of Pitzer with the coefficient of Leal2025: ${m3(CROSSED.pitzerConstant)} mol/kg, ${Math.abs(off(CROSSED.pitzerConstant, WATER_25.measured)).toFixed(0)} % too low.`,
+        "The exchange keeps the coefficient of each set at its own saturation; run to equilibrium, the numbers move a little and the conclusion stays.",
+      ],
+      error: "Taking the newer constant from one paper and leaving the coefficients of another in place. Each number is sound and the result is not.",
+    };
+  }
   const n = p.nacl;
   const [a, b, c, d] = (["A", "B", "C", "D"] as const).map((s) => v(s, n)) as [number, number, number, number];
   if (![a, b, c, d].every(Number.isFinite)) return null;
@@ -79,11 +100,12 @@ export function problemSolution(p: EpProblem, runs: Readonly<Record<GypsumState,
   const at3 = (s: GypsumState): number => v(s, 3);
   return {
     statement: `Gypsum at 25 °C in ${n} mol/kg NaCl: ${f4(a)} mol/kg on set A and ${f4(c)} mol/kg on set C. The same sets give ${f4(at3("A"))} and `
-      + `${f4(at3("C"))} at 3 mol/kg. Say which curve has turned between 3 and ${n} mol/kg, and which cannot be judged right by this page.`,
+      + `${f4(at3("C"))} at 3 mol/kg. Say which curve has turned between 3 and ${n} mol/kg, and which one the measurements of Zen (1965) support.`,
     lines: [
       `Set A: ${f4(a)} / ${f4(at3("A"))} = ${(a / at3("A")).toFixed(3)}; ${a > at3("A") ? "the solubility is still rising" : "the solubility has fallen"}.`,
       `Set C: ${f4(c)} / ${f4(at3("C"))} = ${(c / at3("C")).toFixed(3)}; ${c < at3("C") ? "the solubility has fallen after its maximum" : "the solubility is still rising"}.`,
-      `Choupo carries no measurement of gypsum solubility, so the page can state which curve has the shape that the attraction counted once gives, not which is closest to a measurement.`,
+      `Zen's points are at 35 °C, where the solubility differs little from that at 25 °C. The two between 2.9 and 4.5 mol/kg have a mean of ${f4(zenMean(2.9, 4.5).measured)} mol/kg, and the four near the saturation of the salt ${f4(zenMean(5.5, 7).measured)}. `
+        + `The measured curve has turned, and it lies at the level of set C, near half of set A.`,
     ],
     error: "Reading the agreement of two curves in pure water as agreement in salt: Davies and set C are close at zero NaCl and far apart from the first salt added.",
   };
@@ -236,6 +258,41 @@ export function ElectrolyteParameterSetsTool({ runs }: { runs?: Partial<Record<G
     </Panel>
   );
 
+  // ---- section 6: the measurements --------------------------------------------------------------------
+  const inWater: [string, string, number][] = [
+    ...GYPSUM_STATES.map((s): [string, string, number] => [s, STYLE[s].label, sol(s, 0)]),
+    ["Leal2025", "Leal2025: pairs and solids of one paper", WATER_25.set.s],
+  ];
+  const measuredWater = (
+    <Panel title="Gypsum in pure water at 25 °C, against the handbook" origin={["engine", "reference", "page"]}
+      originNote={`states A to D are the runs of this page; Leal2025 is a recorded run; measured: ${SOURCES.gypsum}; the deviation is the page's arithmetic`}>
+      <Wide>
+        <Table fz="xs" striped withTableBorder>
+          <Table.Thead><Table.Tr><Table.Th>set</Table.Th><Table.Th>solubility, mol/kg</Table.Th><Table.Th>against the handbook</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {inWater.map(([id, name, v]) => (
+              <Table.Tr key={id} data-water-row={id}>
+                <Table.Td>{name}</Table.Td><Table.Td>{fmt(v, 5)}</Table.Td>
+                <Table.Td>{Number.isFinite(v) ? `${off(v, WATER_25.measured) > 0 ? "+" : "−"}${Math.abs(off(v, WATER_25.measured)).toFixed(1)} %` : "—"}</Table.Td>
+              </Table.Tr>
+            ))}
+            <Table.Tr data-water-row="measured"><Table.Td fw={700}>handbook</Table.Td><Table.Td fw={700}>{fmt(WATER_25.measured, 5)}</Table.Td><Table.Td /></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="xs" style={{ overflowWrap: "anywhere" }} data-sentence="set-constant">The engine, on Leal2025: {LINES.constant.replace("[chemistry] ", "")}</Text>
+    </Panel>
+  );
+  const measuredBrine = (
+    <Panel title="Gypsum in sodium chloride at 35 °C: three models and the measurements" origin={["engine", "reference"]}
+      originNote={`recorded speciate runs with gypsum allowed to precipitate, on pitzerHMW, extendedUNIQUAC/Leal2025 and davies; measured: ${SOURCES.zen}, the runs that ended with gypsum`}>
+      <Frame id="brine" caption={`Points: ${ZEN_COUNT} runs of Zen (1965); six of them in pure water run from ${ZEN_WATER.low.toFixed(4)} to ${ZEN_WATER.high.toFixed(4)} mol/kg, which shows their scatter. `
+        + "All three lines start together. By 1 mol/kg of sodium chloride they have parted, and the points follow the Pitzer line up, over its maximum and down to the saturation of the salt."}>
+        <BrineFigure />
+      </Frame>
+    </Panel>
+  );
+
   // ---- problems -----------------------------------------------------------------------------------------------
   const problems = (
     <Stack gap="sm" data-problems="">
@@ -270,7 +327,7 @@ export function ElectrolyteParameterSetsTool({ runs }: { runs?: Partial<Record<G
     { id: "gypsum-nacl", title: titleOf(3), pieces: [{ kind: "step", n: 3 }, node(curves)] },
     { id: "declared", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, node(declTable)] },
     { id: "one-solid", title: titleOf(5), pieces: [{ kind: "step", n: 5 }, node(constTable)] },
-    { id: "measured", title: titleOf(6), pieces: [{ kind: "step", n: 6 }] },
+    { id: "measured", title: titleOf(6), pieces: [{ kind: "step", n: 6 }, node(measuredWater), node(measuredBrine)] },
     { id: "problems", title: "Problems", pieces: [node(problems)] },
   ];
   const doc: LessonDoc = {

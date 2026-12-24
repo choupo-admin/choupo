@@ -408,6 +408,11 @@ ENTRIES = [
        [PY, "bin/curate/c1049_ruler_rows.py", "--check"], "build",
        note="C1049: NaCl, KCl, NaOH and LiCl on Pitzer and on extended UNIQUAC beside measured rows, the pairs of the three sets, and the lines "
             "with which runs announce or stop, read by the chapter two-electrolyte-rulers; needs the built engine"),
+    _e("electrolyteSolubilityTable", ["gui/src/ui/methods/electrolyteSolubilityTable.json"],
+       [PY, "bin/curate/c1060_solubility_rows.py"],
+       [PY, "bin/curate/c1060_solubility_rows.py", "--check"], "build",
+       note="C1060: gypsum and halite in water against temperature and gypsum in NaCl, measured rows beside Pitzer and extended UNIQUAC, "
+            "read by the chapters electrolyte-parameter-sets and electrolyte-temperature; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

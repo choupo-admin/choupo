@@ -44,6 +44,11 @@ import { ink } from "../../theme/inks.js";
 import { R_GAS, T_25 } from "../../case/electrolyteModels.js";
 import { ES_CASE_NAME, diffPct, type EsRun } from "../../case/electrolyteSection.js";
 import { OriginMark } from "./origin.js";
+import { TemperatureFigure } from "./ElectrolyteSolubilityFigures.js";
+import {
+  HEAT, HEAT_CP, SOURCES, SPAN, celsius, deviation, measuredRatio, split, topC, zeroHeatC,
+} from "./electrolyteSolubilityFacts.js";
+import { Frame } from "./figureMarks.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { ET_LIMITS, ET_OPENING, ET_PROBLEMS, ET_STEPS, type EtProblem } from "./electrolyteTemperatureLesson.js";
 import {
@@ -84,6 +89,20 @@ const f4 = (x: number): string => x.toFixed(4);
  *  exported so a test holds the numbers. */
 export function problemSolution(p: EtProblem, runs: { window: EsRun | null; gypsum: EsRun | null }):
   { statement: string; lines: string[]; error: string } | null {
+  if (p.n === 3) {
+    const [h, c, z] = [HEAT, HEAT_CP, zeroHeatC], k1 = (v: number): string => v.toFixed(1), minus = (v: number): string => v.toFixed(1).replace("-", "−");
+    return {
+      statement: `On the set Leal2025 the heat of dissolution at 25 °C is ${h.gypsum.toFixed(3)} kJ/mol for gypsum and ${h.halite.toFixed(3)} kJ/mol for halite, and the heat capacity of the reaction is ${minus(c.gypsum)} and ${minus(c.halite)} J/(mol K). `
+        + "At what temperature does the constant of each solid have its maximum? Compare with the runs of the last section, and say why the solubility of gypsum has its maximum somewhat higher.",
+      lines: [
+        "The constant has its maximum where d ln K / dT = 0, that is where the heat of dissolution passes through zero. With a heat capacity that stays constant, T = T₀ − ΔH°(T₀)/ΔCp°.",
+        `Gypsum: 25 + ${(1000 * h.gypsum).toFixed(0)}/${Math.abs(c.gypsum).toFixed(1)} = ${k1(z("gypsum"))} °C. Halite: 25 + ${(1000 * h.halite).toFixed(0)}/${Math.abs(c.halite).toFixed(1)} = ${k1(z("halite"))} °C.`,
+        `The runs, on a grid of 5 °C, have the largest constants at ${topC("gypsum", "set", "logK")} and ${topC("halite", "set", "logK")} °C. The record lets the heat capacity of the ions change with temperature, which moves the maximum of halite by a few degrees.`,
+        `The solubility is the root of the constant divided by the activity coefficient. The coefficient of gypsum still falls at ${topC("gypsum", "set", "logK")} °C, so the solubility rises a little longer, to ${topC("gypsum", "set", "s")} °C.`,
+      ],
+      error: "Taking the maximum of the solubility for the temperature at which the heat of dissolution is zero. The two agree only where the activity coefficient stands still.",
+    };
+  }
   if (p.n === 1)
   {
     const s = salt(p.salt);
@@ -366,6 +385,41 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
     </Panel>
   );
 
+  // ---- section 6: gypsum and halite against measurement ----------------------------------------------------------------
+  const signed = (v: number): string => `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)} %`;
+  const measuredPanel = (
+    <Panel title="Gypsum and halite in water: two models and the measurements" origin={["engine", "reference", "page"]}
+      originNote={`recorded speciate runs with one solid allowed, on pitzerHMW and extendedUNIQUAC/Leal2025; measured: ${SOURCES.gypsum}; ${SOURCES.halite}; deviations and factors are the page's arithmetic`}>
+      <Frame id="solubility-temperature" caption="Points are measured, lines are runs in pure water with nothing fitted here. The axis of halite starts at 6 mol/kg, so its lines look steeper than they are: the whole measured rise is 7 %.">
+        <TemperatureFigure />
+      </Frame>
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 520 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>from 25 °C to the hot end</Table.Th><Table.Th>from the constant</Table.Th><Table.Th>from the coefficient</Table.Th><Table.Th>solubility</Table.Th><Table.Th>error at the hot end</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {(["gypsum", "halite"] as const).flatMap((solid) => [
+              ...(["pitzer", "set"] as const).map((m) => {
+                const x = split(solid, m);
+                return (
+                  <Table.Tr key={solid + m} data-split-row={`${solid}-${m}`}>
+                    <Table.Td>{solid}, {m === "pitzer" ? "Pitzer" : "Leal2025"}</Table.Td><Table.Td>× {x.root.toFixed(3)}</Table.Td><Table.Td>× {x.coefficient.toFixed(3)}</Table.Td>
+                    <Table.Td>× {x.both.toFixed(3)}</Table.Td><Table.Td>{signed(deviation(SPAN[solid].hot, m))}</Table.Td>
+                  </Table.Tr>
+                );
+              }),
+              <Table.Tr key={solid} data-split-row={`${solid}-measured`}>
+                <Table.Td fw={700}>{solid}, measured</Table.Td><Table.Td /><Table.Td /><Table.Td fw={700}>× {measuredRatio(solid).toFixed(3)}</Table.Td><Table.Td />
+              </Table.Tr>,
+            ])}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="xs" c="dimmed">The hot end is {fmt(celsius(SPAN.gypsum.hot.T), 0)} °C for gypsum and {fmt(celsius(SPAN.halite.hot.T), 0)} °C for halite, the last measured rows. The third column is the product of the first two.</Text>
+    </Panel>
+  );
+
   // ---- problems ------------------------------------------------------------------------------------------------------
   const problems = (
     <Stack gap="sm" data-problems="">
@@ -399,6 +453,7 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
     { id: "kcl", title: ET_STEPS[2]!.title, pieces: [{ kind: "step", n: 3 }, node(aadTable), node(pointTable)] },
     { id: "window", title: ET_STEPS[3]!.title, pieces: [{ kind: "step", n: 4 }, node(windowPanel)] },
     { id: "solid", title: ET_STEPS[4]!.title, pieces: [{ kind: "step", n: 5 }, node(gypsumPanel)] },
+    { id: "measured-solids", title: ET_STEPS[5]!.title, pieces: [{ kind: "step", n: 6 }, node(measuredPanel)] },
     { id: "problems", title: "Problems", pieces: [node(problems)] },
   ];
   const doc: LessonDoc = {
