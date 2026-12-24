@@ -65,3 +65,16 @@ Four problems, quiz of seven, a selector over the RECORDED runs (generator tempe
 * The weak solution stays at w 0.579 in every run (the absorber does not change).
 * Nothing here is held to a published machine; the page says so.  The quoted 0.70 is a typical value at other conditions.
 * Theory Guide section `sec:absorption-chiller-single-effect`, EduTools Guide section, `docs/ai`, capability index, PDFs.
+
+## Measured again before writing (2026-12-24)
+
+The chapter follows these where they differ from the text above.
+
+* At 90 degC the exchanger does not end at crystals.  The strong solution (w = 0.6214) crystallizes at 31.5 degC, below the 40 degC of the weak
+  solution that cools it.  Above an effectiveness of about 0.81 the weak solution begins to boil (80.6 degC), and at 0.82 the run ends with a strong
+  solution at 38.1 degC, colder than its coolant, with no word from the engine.
+* The state nearest to the line is the liquid behind the solution valve up to a generator of 96 degC (16.7 K in the shipped case, 24.6 K at the
+  exchanger exit); from 97 degC up it is the exchanger exit.
+* "The absorber makes three quarters of the entropy" (99 W/K) comes from taking its heat at its coldest stream, the vapor at 278 K.  At 40 degC the
+  absorber makes 12.7 of 35.0 W/K, and the account closes with the reversible bound within 0.03 kW.
+* The runs without exchanger stop in the solution `valve`; the page takes that machine from the first law (heat ratio 0.562).

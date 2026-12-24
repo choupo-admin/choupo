@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -587,6 +587,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
     theory: "sec:cold-from-heat",
+  },
+  //  C1061 (2026-12-24): the machine that cold-from-heat draws, closed state by state on libr04_single_effect_chiller; rows
+  //  recorded by bin/curate/c1061_chiller_rows.py.
+  {
+    id: "absorption-chiller", level: "core",
+    blurb: "Hot water in, cold out: one chiller and its two walls.",
+    label: "Absorption chiller",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How a single-effect absorption chiller on water and lithium bromide works, state by state: why a warm salt solution takes vapor from cold water; the ten states of the loop; the salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; what the solution heat exchanger saves and the surface it needs; the lowest generator temperature, where no vapor leaves, and the highest, where the strong solution crystallizes; the entropy made in each device as cold lost; and the choice of generator temperature and exchanger.  Eight worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:absorption-chiller-single-effect",
+    fedBy: "gui/src/ui/methods/absorptionChillerTable.json (bin/curate/c1061_chiller_rows.py: runs of steady/power/libr04_single_effect_chiller and saltSolutionTables)",
   },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 381 concepts, each with one home section, and 1712 links to them from the prose of 180 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 382 concepts, each with one home section, and 1721 links to them from the prose of 181 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -33,11 +33,11 @@ There are 381 concepts, each with one home section, and 1712 links to them from 
 | Optimality gap (`optimality-gap`) | gap between the bounds, upper bound and lower bound | `global-optimisation`: The relaxation of the whole instance bounds the profit from above (`step=the-relaxation-of-the-whole-instance-bounds-the-profit-from-above`) | 1 chapters |
 | Branch and bound (`branch-and-bound`) | branch-and-bound | `global-optimisation`: Branch and bound on the pool quality (`step=branch-and-bound-on-the-pool-quality`) | 1 chapters |
 | Vapor-compression cycle (`vapour-compression-cycle`) | vapor compression cycle, refrigeration cycle | `heat-pump-cycle`: Why the fluid boils cold and condenses hot (`step=why-the-fluid-boils-cold-and-condenses-hot`) | 4 chapters |
-| Throttling (`throttling`) | expansion valve | `heat-pump-cycle`: The four devices (`step=the-four-devices`) | 6 chapters |
+| Throttling (`throttling`) | expansion valve | `heat-pump-cycle`: The four devices (`step=the-four-devices`) | 7 chapters |
 | Coefficient of performance (`coefficient-of-performance`) | COP | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 3 chapters |
 | Heat pump (`heat-pump`) | - | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 5 chapters |
 | Temperature lift (`temperature-lift`) | - | `heat-pump-cycle`: The best a machine could do: the Carnot bound (`step=the-best-a-machine-could-do-the-carnot-bound`) | 1 chapters |
-| Refrigerant (`refrigerant`) | working fluid of a heat pump | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 3 chapters |
+| Refrigerant (`refrigerant`) | working fluid of a heat pump | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 4 chapters |
 | Natural refrigerant (`natural-refrigerant`) | natural alternative | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 1 chapters |
 | Volumetric heating capacity (`volumetric-heating-capacity`) | - | `heat-pump-cycle`: Size: heat per cubic meter of suction vapor (`step=size-heat-per-cubic-meter-of-suction-vapor`) | 0 chapters |
 | Transcritical cycle (`transcritical-cycle`) | - | `heat-pump-cycle`: Carbon dioxide does not condense above its critical temperature (`step=carbon-dioxide-does-not-condense-above-its-critical-temperature`) | 0 chapters |
@@ -45,14 +45,15 @@ There are 381 concepts, each with one home section, and 1712 links to them from 
 | CO2 equivalent (`co2-equivalent`) | tonnes of CO2 equivalent | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
 | Fluorinated greenhouse gas (`fluorinated-greenhouse-gas`) | F-gas, hydrofluorocarbon | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
 | Hydrofluorocarbon phase-down (`hfc-phase-down`) | phase-down, HFC quota | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
-| Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 2 chapters |
-| Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 0 chapters |
+| Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 3 chapters |
+| Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 1 chapters |
 | Steam-jet refrigeration (`steam-jet-refrigeration`) | steam jet refrigeration, steam jet machine | `cold-from-heat`: The steam jet: an ejector for a compressor (`step=the-steam-jet-an-ejector-for-a-compressor`) | 0 chapters |
+| Circulation ratio (`circulation-ratio`) | - | `absorption-chiller`: How much solution for a kilogram of vapor? (`step=how-much-solution-for-a-kilogram-of-vapor`) | 0 chapters |
 | Equipartition of energy (`equipartition`) | equipartition | `calorimetry`: Heat capacity of a gas and the motions of its molecules (`step=heat-capacity-of-a-gas-and-the-motions-of-its-molecules`) | 0 chapters |
 | Residual entropy of a crystal (`residual-entropy`) | entropy left in a crystal at 0 K, frozen disorder | `calorimetry`: Residual entropy and frozen disorder (`step=residual-entropy-and-frozen-disorder`) | 0 chapters |
 | Ring strain (`ring-strain`) | strain energy | `calorimetry`: Ring strain and the stability of benzene (`step=ring-strain-and-the-stability-of-benzene`) | 0 chapters |
-| Entropy generation (`entropy-generation`) | entropy generated, generation of entropy, entropy production | `what-is-entropy`: Entropy balance (`step=entropy-balance`) | 10 chapters |
-| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 27 chapters |
+| Entropy generation (`entropy-generation`) | entropy generated, generation of entropy, entropy production | `what-is-entropy`: Entropy balance (`step=entropy-balance`) | 11 chapters |
+| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 28 chapters |
 | Exergy (`exergy`) | - | `what-is-exergy`: Physical exergy of a stream (`step=physical-exergy-of-a-stream`) | 10 chapters |
 | Exergy destruction (`exergy-destruction`) | exergy destroyed, exergy is destroyed, destroyed exergy, lost work | `what-is-exergy`: Exergy destruction (`step=exergy-destruction`) | 3 chapters |
 | Compressibility factor (`compressibility-factor`) | compressibility factors | `thermometer-trust`: Gas thermometer and compressibility factor (`step=gas-thermometer-and-compressibility-factor`) | 10 chapters |
@@ -118,13 +119,13 @@ There are 381 concepts, each with one home section, and 1712 links to them from 
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 22 chapters |
-| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 39 chapters |
+| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 40 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 37 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
 | Vapor quality (`vapour-quality`) | steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 4 chapters |
 | Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 13 chapters |
-| Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 29 chapters |
+| Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 30 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 2 chapters |
 | Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 7 chapters |
 | Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 12 chapters |
@@ -226,7 +227,7 @@ There are 381 concepts, each with one home section, and 1712 links to them from 
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 3 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 2 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 2 chapters |
-| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 13 chapters |
+| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 14 chapters |
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
 | Isentropic temperature exponent (`isentropic-temperature-exponent`) | - | `compression`: Isentropic work and head (`step=isentropic-work-and-head`) | 1 chapters |

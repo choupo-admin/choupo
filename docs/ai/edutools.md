@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 182 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 183 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -35,6 +35,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Boiler, condenser, deaerator (`steam-cycle-equipment`, C): Boiler, condenser and deaerator read as flowsheets of recorded runs.
 - How a heat pump works (`heat-pump-cycle`, I): Why a change of pressure moves heat uphill, and what it costs.
 - Cold from heat (`cold-from-heat`, I): Steam can make cold: absorption, the steam jet, and their costs.
+- Absorption chiller (`absorption-chiller`, C): Hot water in, cold out: one chiller and its two walls.
 - Roots of a cubic equation of state (`two-roots`, C): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
 - PC-SAFT equation of state (`pcsaft-theory`, A): Residual Helmholtz energy: chains, dispersion, association, roots.
 - Phases in contact (`phases-in-contact`, C): Phase rule, partial pressure, K-value, bubble and dew points.
@@ -227,7 +228,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 
 - How Choupo works: `case-assembly`, `run-log`, `useful-model`, `logic-and-measurement`.
 - State, laws and properties: `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `calorimetry`, `gibbs-chemical-potential`.
-- Pure substances and cycles: `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`.
+- Pure substances and cycles: `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`, `absorption-chiller`.
 - Equations of state: `two-roots`, `pcsaft-theory`.
 - Phase equilibrium: `phases-in-contact`, `how-many-phases`, `sle-pair`.
 - Liquid-mixture models: `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `excess-properties`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.

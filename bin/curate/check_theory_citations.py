@@ -221,7 +221,6 @@ KNOWN_UNCITED = {
     "ch:conversion-reactor",
     "ch:coolingTower",
     "ch:criticals",
-    "ch:cstr",
     "ch:dyn-cstr",
     "ch:dyn-cstr-level",
     "ch:dyn-tank",

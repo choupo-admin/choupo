@@ -513,6 +513,9 @@ const SteamDistillationTool = lazy(() =>
 const ColdFromHeatTool = lazy(() =>
   import("./methods/ColdFromHeatTool.js")
     .then((m) => ({ default: m.ColdFromHeatTool })));
+const AbsorptionChillerTool = lazy(() =>
+  import("./methods/AbsorptionChillerTool.js")
+    .then((m) => ({ default: m.AbsorptionChillerTool })));
 const MachineStagesTool = lazy(() =>
   import("./methods/MachineStagesTool.js")
     .then((m) => ({ default: m.MachineStagesTool })));
@@ -967,6 +970,7 @@ export function MethodsWorkspace() {
               : tool === "rankine-cycle" ? <RankineCycleTool />
               : tool === "heat-pump-cycle" ? <HeatPumpCycleTool />
               : tool === "cold-from-heat" ? <ColdFromHeatTool />
+              : tool === "absorption-chiller" ? <AbsorptionChillerTool />
               : tool === "steam-distillation" ? <SteamDistillationTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />

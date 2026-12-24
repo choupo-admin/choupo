@@ -6734,6 +6734,50 @@
         }
       ]
     },
+    "absorption-chiller": {
+      "references": [
+        {
+          "text": "Pátek, J.; Klomfar, J. (2006). A computationally effective formulation of the thermodynamic properties of LiBr–H₂O solutions from 273 to 500 K over full composition range. International Journal of Refrigeration 29(4), 566–578.",
+          "doi": "10.1016/j.ijrefrig.2005.10.007",
+          "note": "The formulation behind every vapor pressure, enthalpy and entropy of the solution in the chapter, with the accuracy its authors state.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ijrefrig.2005.10.007: authors, title, journal, volume, pages and year matched; the coefficients and the stated accuracy are read in the engine's record of the formulation",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Boryta, D. A. (1970). Solubility of lithium bromide in water between -50° and +100° (45 to 70% lithium bromide). Journal of Chemical & Engineering Data 15(1), 142–144.",
+          "doi": "10.1021/je60044a030",
+          "note": "The thirty measured points of the crystallization line in Examples 6 and 8 and in Problem 3.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/je60044a030: authors, title, journal, volume, pages and year matched; the thirty points are read in the engine's record of the formulation",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Department of Energy, Advanced Manufacturing Office (2017). Absorption Chillers for CHP Systems. Combined Heat and Power Technology Fact Sheet Series, DOE/EE-1608.",
+          "url": "https://www.energy.gov/sites/default/files/2017/06/f35/CHP-Absorption%20Chiller-compliant.pdf",
+          "note": "Table 2: hot water at 190 °F and a cooling coefficient of performance of 0.70 for a single-stage machine, quoted in Example 4 as a typical value at other conditions.",
+          "verified": {
+            "method": "official",
+            "evidence": "energy.gov PDF opened and read in full: Table 2 hot water inlet 190 and 208 degF for systems 1 and 2, single stage, cooling COP 0.70 and 0.74; Table 1 two-stage machines on 350 degF water or 115 psig steam (C1028)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Herold, K. E.; Radermacher, R.; Klein, S. A. (2016). Absorption Chillers and Heat Pumps. CRC Press.",
+          "doi": "10.1201/b19625",
+          "note": "Textbook on the machines of this chapter and on those with more than one effect; a place to read further, not the source of any number here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1201/b19625: authors, title, publisher and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
     "unit-operation-principle": {
       "references": [
         {

@@ -1309,6 +1309,17 @@ Rows are marked engine, page, reference or assumption.  The live path runs on th
 Theory: Theory Guide, \emph{Cold from heat: the reversible bound, the pump against the compressor and the steam jet} (\theorydest{sec:cold-from-heat}).
 \declaredanchor{sec:cold-from-heat}
 
+\subsection*{Absorption chiller \quad(\code{tool=absorption-chiller})}\label{sec:edu-absorption-chiller}
+A handbook chapter (C1061), live, placed after \emph{Cold from heat}, whose drawing it turns into numbers.  It closes one single-effect machine on water and lithium bromide state by state and asks two questions: how hot
+should the generator run, and how large should the solution exchanger be?  Eight sections with one worked example each: the vapor pressure of a warm salt solution against that of cold water; the ten states of the loop; the
+salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; the solution exchanger; the two walls of the generator temperature, no vapor and crystals; the cold lost in each device through
+the entropy it makes; and the choice.  Eight figures: three vapor-pressure curves, the machine with its states, the salt bars, the heat bars, the heat ratio with the temperatures along the exchanger, the loop on the map of the solution, the cold and
+the heat ratio against the generator temperature, and the losses.  Two controls choose recorded machines: the effectiveness of the exchanger from 0.1 to 0.8 and the generator temperature from 81 to 98 degrees Celsius.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or reference.  The page starts no run: \file{absorptionChillerTable.json} holds native runs of \code{steady/power/libr04\_single\_effect\_chiller} and of \code{saltSolutionTables}, written by \file{bin/curate/c1061\_chiller\_rows.py}.  The machine
+without an exchanger is page arithmetic by the first law.  The machine is a designed case and nothing on the page is validated against a plant.
+Theory: Theory Guide, \emph{The single-effect absorption chiller, state by state} (\theorydest{sec:absorption-chiller-single-effect}).
+\declaredanchor{sec:absorption-chiller-single-effect}
+
 \subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
 The last chapter of the Thermodynamics family (C679), written as a handbook chapter.  Each experiment is one apparatus with the same six
 parts: the apparatus drawn from the numbers of a run, a prediction typed first (one number; never locked, never graded, never stored; the

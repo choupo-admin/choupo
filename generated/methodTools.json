@@ -505,6 +505,7 @@
         "steam-cycle-equipment",
         "heat-pump-cycle",
         "cold-from-heat",
+        "absorption-chiller",
         "two-roots",
         "pcsaft-theory",
         "phases-in-contact",
@@ -566,7 +567,8 @@
             "machine-stages",
             "steam-cycle-equipment",
             "heat-pump-cycle",
-            "cold-from-heat"
+            "cold-from-heat",
+            "absorption-chiller"
           ]
         },
         {
@@ -1425,6 +1427,12 @@
           "label": "Cold from heat",
           "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
           "href": "/app/?workspace=methods&tool=cold-from-heat"
+        },
+        {
+          "tool": "absorption-chiller",
+          "label": "Absorption chiller",
+          "why": "One water and lithium bromide machine closed state by state: its four heats, its solution exchanger, and the two temperatures between which the generator can run.",
+          "href": "/app/?workspace=methods&tool=absorption-chiller"
         }
       ]
     },
@@ -2503,8 +2511,8 @@
       ]
     }
   ],
-  "liveTools": 182,
-  "registryTools": 182,
+  "liveTools": 183,
+  "registryTools": 183,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2643,6 +2651,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=cold-from-heat"
+    },
+    {
+      "id": "absorption-chiller",
+      "label": "Absorption chiller",
+      "blurb": "Hot water in, cold out: one chiller and its two walls.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "How a single-effect absorption chiller on water and lithium bromide works, state by state: why a warm salt solution takes vapor from cold water; the ten states of the loop; the salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; what the solution heat exchanger saves and the surface it needs; the lowest generator temperature, where no vapor leaves, and the highest, where the strong solution crystallizes; the entropy made in each device as cold lost; and the choice of generator temperature and exchanger.  Eight worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=absorption-chiller"
     },
     {
       "id": "thermo-experiments",
