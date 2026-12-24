@@ -6,9 +6,9 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2211,
+  "cases": 2212,
   "witnesses": 16,
-  "validationOp": 14,
+  "validationOp": 15,
   "anchored": 53
  },
  "cases": {
@@ -24882,6 +24882,22 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/evaporite01_major_salts": {
    "application": "choupoProps",
    "ops": [
@@ -37575,6 +37591,7 @@
     "tutorials/props/electrolyte/estimatedSpecies01_announced",
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
     "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
@@ -41996,6 +42013,7 @@
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/pitzer01_nacl",
@@ -43581,6 +43599,7 @@
     "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
     "tutorials/props/electrolyte/meissner_q_curves"
    ],
    "isothermEval": [
