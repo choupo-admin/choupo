@@ -439,6 +439,7 @@ propertyManifest
         "components/KCl.dat"  "dd324db21dabb95e74f106c14c3d6b3140f69a841e7bb9522beb92d3abcf7b83";
         "components/KNO3.dat"  "aa8070bd439e8152865c4ba58235a31208cba49c5cbafb255baeadf2ad3d59b5";
         "components/KOH.dat"  "e1c6ddae569e6de5707bc6882c03f005387f38dad9a6bc1b3562590030ceea9a";
+        "components/LiBr.dat"  "1e297fe0ff9345be3946ac61956bec7965445503feb5d8238b16e7186409e319";
         "components/LiCl.dat"  "1491eaedee6036178ec156fc7327f8ea443152b67ed0dd031539c35939346d5e";
         "components/MD3M.dat"  "93eaf6b9a02014d6e7ea20f74f1b245b43e8d476bbd33fb78cf442e330ee6572";
         "components/MD4M.dat"  "453773a6583ccef1c662f43f7faba71d7621f8acf0a86da02365895c62f87c4e";
