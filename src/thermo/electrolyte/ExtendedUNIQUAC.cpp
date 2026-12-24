@@ -468,6 +468,9 @@ ActivityResult ExtendedUNIQUAC::evaluate(const IonState& st, double T) const
           << " K (" << citation_ << ", " << TrangeSource_ << "; A law (A8)): extrapolated";
         say(name_ + "/T/" + std::to_string(static_cast<int>(std::lround(T * 100))), o.str());
     }
+    //  Pure water: phi = 1 exactly, and the caller sees that this model gives
+    //  the osmotic coefficient (the log's sentence on a_w reads it).
+    res.osmotic = []() { return 1.0; };
     if (st.name.empty()) return res;
 
     std::vector<std::string> s{ water_ };

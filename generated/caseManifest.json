@@ -24849,7 +24849,7 @@
    ],
    "hasGolden": true
   },
-  "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006": {
+  "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999": {
    "application": "choupoProps",
    "ops": [
     "ionActivity"
@@ -37576,7 +37576,7 @@
     "tutorials/props/electrolyte/estimatedSpecies01_announced",
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
-    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999",
     "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
     "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026",
     "tutorials/props/electrolyte/evaporite01_major_salts",
@@ -41994,7 +41994,7 @@
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
-    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999",
     "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
     "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
@@ -43580,7 +43580,7 @@
    "ionActivity": [
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
-    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999",
     "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026",
     "tutorials/props/electrolyte/pitzer_kcl_temperature_anchor"
    ],

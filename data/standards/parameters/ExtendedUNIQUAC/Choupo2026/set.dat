@@ -102,7 +102,7 @@ placeholderPairs
 (
     {
         species ( Mg Ca );
-        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921, set Garcia2006";
+        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921 (Garcia, Thomsen & Stenby, Geothermics 35 (2006) 239, Tables 3-4)";
     }
 );
 

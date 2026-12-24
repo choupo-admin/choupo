@@ -9,6 +9,10 @@ Branch read: `origin/build/extended-uniquac` at **de7aeb31704ea45a14a270c2d04d39
 "VERIFIED" = read in code or a record; "CLAIMED" = a comment, README or guide says so and
 no code or golden row was found behind it; "FROM MEMORY" = not opened.
 
+> **2026-12-24.**  The set Garcia2006, named below as one of three, was removed from Choupo; the third set
+> is now Leal2025 and the case is `euniquac04_nacl_kcl_thomsen1999`.  The text below is as it was written.
+> Reason and comparison: [`extended-uniquac-thomsen1996.md`](extended-uniquac-thomsen1996.md), last section.
+
 ## 1. What the branch offers today
 
 **Model and keys (VERIFIED).**  One class, `src/thermo/electrolyte/ExtendedUNIQUAC.{H,cpp}`,
