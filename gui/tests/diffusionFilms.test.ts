@@ -88,7 +88,7 @@ describe("section 4: liquids", () => {
     expect(F.liqD("methanol") / F.liqD("toluene")).toBeLessThan(2); expect(F.liqD("methanol", 353.15) / F.liqD("methanol", 278.15)).toBeGreaterThan(5); expect(F.muWater(278.15) / F.muWater(353.15)).toBeGreaterThan(4);
   });
   it("the spheres are a few tenths of a nanometer across", () => { for (const s of ["methanol", "toluene"] as const) { const d = 2e9 * F.sphereRadius(F.liqD(s), T0, F.muWater()); expect(d).toBeGreaterThan(0.2); expect(d).toBeLessThan(0.6); } });
-  it("the two refusals are the engine's words", () => { expect(F.REFUSED.water).toContain("water is the solute"); expect(F.REFUSED.CO2).toContain("normal boiling point"); });
+  it("the two refusals are the engine's words", () => { expect(F.STOPS.water).toContain("water is the solute"); expect(F.STOPS.CO2).toContain("normal boiling point"); });
 });
 
 describe("section 5: held to measurements", () => {

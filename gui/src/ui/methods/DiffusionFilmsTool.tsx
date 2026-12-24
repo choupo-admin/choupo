@@ -42,7 +42,7 @@ import { useState } from "react";
 import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
 import {
-  CELL, D_GAS, D_LIQUID, D_PORE, FILMS, HELD, IONS, ION_NAME, LIQ, MEASURED, MIX, NAME, PICTURES, RECOMMENDED, RECORDS, REFUSED, SOLUTES, THICKNESSES, TIMES, TORTUOSITY,
+  CELL, D_GAS, D_LIQUID, D_PORE, FILMS, HELD, IONS, ION_NAME, LIQ, MEASURED, MIX, NAME, PICTURES, RECOMMENDED, RECORDS, STOPS, SOLUTES, THICKNESSES, TIMES, TORTUOSITY,
   cellFilm, contactTime, density, deviation, duration, e, exponentOf, f, film, freePath, g, gasD, gasDp, heldAt, length, liqD, meanMass, meanSpeed, meanSquare, muWater, pairName, reach, sphereRadius, timeOver, walks, type PictureId, type TimeId,
 } from "./diffusionFilmsFacts.js";
 import { GasFigure, HeldFigure, LiquidFigure, MixtureFigure, PicturesFigure, PressureFigure, REACH_LINES, ReachFigure, ScaleFigure } from "./DiffusionFilmsFigures.js";
@@ -73,7 +73,7 @@ function Grid({ id, head, rows, mark }: { id: string; head: readonly string[]; r
     <Box style={{ overflowX: "auto", maxWidth: "100%" }}>
       <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
         <Table.Thead><Table.Tr>{head.map((h) => <Table.Th key={h}>{h}</Table.Th>)}</Table.Tr></Table.Thead>
-        <Table.Tbody>{rows.map((r) => <Table.Tr key={r[0]} data-row={r[0]} style={r[0] === mark ? { fontWeight: 700, background: "var(--mantine-color-default-hover)" } : undefined}>{r.map((c, i) => <Table.Td key={head[i]}>{c}</Table.Td>)}</Table.Tr>)}</Table.Tbody>
+        <Table.Tbody>{rows.map((r) => <Table.Tr key={r[0]} data-row={r[0]} style={r[0] === mark ? { fontWeight: 700, background: "var(--mantine-color-default-hover)" } : undefined}>{r.map((c, i) => <Table.Td key={head[i]} style={c.includes("× 10") ? { whiteSpace: "nowrap" } : undefined}>{c}</Table.Td>)}</Table.Tr>)}</Table.Tbody>
       </Table>
     </Box>
   );
@@ -117,8 +117,8 @@ function GasCard(): JSX.Element {
       marks={<>{runMark("twelve pairs at 1 atm between 0 and 200 °C", GAS_CASE)}{pageMark("mean speed and free path; the correlation worked by hand for one pair")}</>}>
       <GasFigure />
       <Text size="sm">The mean speed of a nitrogen molecule at 25 °C is √(8 R T/(π M)) = {f(v, 0)} m/s.  Oxygen in nitrogen has D = {e(D)} m²/s.  The free path that goes with it is 3 D/v = {f(lambda * 1e6, 2)} µm.  In one second the molecule flies {f(v, 0)} m and gets √(D t) = {length(reach(D, 1))} away.</Text>
-      <Text size="sm">Now water vapor in air by the correlation, at 25 °C and 1 atm = 1.013 bar.  The diffusion volumes are {g(a.volume)} for water and {g(b.volume)} for air, and their cube roots add to {f(sum, 3)}.  The mean molar mass is 2/(1/{f(a.M, 2)} + 1/{f(b.M, 2)}) = {f(M, 2)} g/mol.  T to the power 1.75 is {f(power, 0)}.  So D = 1.43 × 10⁻⁷ × {f(power, 0)}/(1.013 × √{f(M, 2)} × {f(sum, 3)}²) = {e(byHand)} m²/s.  The recorded run gives {e(D_GAS)}.</Text>
-      <Text size="sm">From 0 to 200 °C every curve rises by the same factor, (473.15/273.15)^1.75 = {f((473.15 / 273.15) ** 1.75, 2)}.</Text>
+      <Text size="sm">Now water vapor in air by the correlation, at 25 °C and 1 atm = 1.013 bar.  The diffusion volumes are {g(a.volume)} for water and {g(b.volume)} for air, and their cube roots add to {f(sum, 3)}.  The mean molar mass is 2/(1/{f(a.M, 2)} + 1/{f(b.M, 2)}) = {f(M, 2)} g/mol.  T to the power 1.75 is {e(power, 3)}.  So D = 1.43 × 10⁻⁷ × {e(power, 3)}/(1.013 × √{f(M, 2)} × {f(sum, 3)}²) = {e(byHand)} m²/s.  The recorded run gives {e(D_GAS)}.</Text>
+      <Text size="sm">From 0 to 200 °C every curve rises by the same factor, (473.15/273.15)<sup>1.75</sup> = {f((473.15 / 273.15) ** 1.75, 2)}.</Text>
     </Card>
   );
 }
@@ -148,10 +148,10 @@ function LiquidCard(): JSX.Element {
     <Card id="liquid" title="Example 5. The spoon and the molecule"
       marks={<>{runMark("five solutes in water at eight temperatures", LIQUID_CASE)}{pageMark("radius of the sphere, and the molar volume read back from the correlation")}</>}>
       <LiquidFigure />
-      <Text size="sm">At 25 °C water has a viscosity of {f(1e3 * mu, 3)} mPa s and methanol in it has D⁰ = {e(liqD("methanol"))} m²/s.  The sphere that would diffuse so fast has a radius of k_B T/(6 π µ D⁰) = {radius("methanol")} nm.  For toluene the radius is {radius("toluene")} nm.  A methanol molecule is indeed a few tenths of a nanometer across, so a law made for spoons gives the right size for molecules.</Text>
+      <Text size="sm">At 25 °C water has a viscosity of {f(1e3 * mu, 3)} mPa s and methanol in it has D⁰ = {e(liqD("methanol"))} m²/s.  The sphere that would diffuse so fast has a radius of k<sub>B</sub> T/(6 π µ D⁰) = {radius("methanol")} nm.  For toluene the radius is {radius("toluene")} nm.  A methanol molecule is indeed a few tenths of a nanometer across, so a law made for spoons gives the right size for molecules.</Text>
       <Text size="sm">The correlation of Wilke and Chang gives the same two numbers with a molar volume of {f(volume("methanol"), 0)} cm³/mol for methanol and {f(volume("toluene"), 0)} cm³/mol for toluene.  The ratio of the volumes to the power 0.6 is {f((volume("toluene") / volume("methanol")) ** 0.6, 2)}, and that is the ratio of the two diffusivities.</Text>
       <Text size="sm">From 5 to 80 °C the viscosity falls from {f(1e3 * muWater(cold), 3)} to {f(1e3 * muWater(hot), 3)} mPa s, a factor of {f(muWater(cold) / muWater(hot), 2)}.  The temperature adds {f(hot / cold, 2)}.  Together they make {f(liqD("methanol", hot) / liqD("methanol", cold), 1)}, for each of the {SOLUTES.length} solutes alike.</Text>
-      <Text size="sm">The refusals, in the words of the simulator: “{REFUSED.water}”, and “{REFUSED.CO2}”.  At 1 atm solid carbon dioxide turns into gas at {f(REFUSED.CO2boils, 0)} K, without a liquid in between.</Text>
+      <Text size="sm">The two stops, in the words of the simulator: “{STOPS.water}”, and “{STOPS.CO2}”.  At 1 atm solid carbon dioxide turns into gas at {f(STOPS.CO2boils, 0)} K, without a liquid in between.</Text>
     </Card>
   );
 }
@@ -167,8 +167,8 @@ function HeldCard(): JSX.Element {
       <Grid id="held" head={["pair", "recommended at 25 °C, 10⁻⁵ m²/s", "uncertainty, % (group)", "estimate, 10⁻⁵ m²/s", "deviation, %", "deviation at 175 °C, %"]}
         rows={HELD.map((p) => [pairName(p), f(1e5 * room[p].D, 3), p === "water-air" ? "5 to 10 (its own)" : `${room[p].band} (${room[p].group})`, f(1e5 * gasD(p), 3), signed(heldAt(p, C25)), signed(heldAt(p, 448.15))])} />
       <Text size="sm">Marrero and Mason sort the pairs into groups by the quality of the data.  Near 27 °C a value of group I is good to 1 %, of group II to 2 % and of group III to 3 %.  Around 230 °C they add 1 % to each.  Water vapor in air stands apart, with 5 to 10 %.  At 25 °C {inside} of the {HELD.length} estimates lie inside these limits.</Text>
-      <Text size="sm">Between 25 and 175 °C the recommended value for water in air grows from {f(1e5 * room["water-air"].D, 2)} to {f(1e5 * hot["water-air"].D, 2)}, a factor of {f(hot["water-air"].D / room["water-air"].D, 2)}.  The correlation gives (448.15/298.15)^1.75 = {f((448.15 / C25) ** 1.75, 2)}.  Hydrogen in nitrogen grows by {f(hot["H2-N2"].D / room["H2-N2"].D, 2)}, and there the correlation holds.</Text>
-      <Grid id="held-liquids" head={["liquid pair", "temperature, °C", "measured, 10⁻⁹ m²/s", "estimate, 10⁻⁹ m²/s", "deviation, %"]} rows={MEASURED.map((m) => [`${NAME[m.solute]!} in ${NAME[m.solvent]!}, ${f(m.T - 273.15, 0)} °C`, f(m.T - 273.15, 0), f(1e9 * m.measured, 2), f(1e9 * m.estimate, 2), signed(deviation(m.estimate, m.measured))])} />
+      <Text size="sm">Between 25 and 175 °C the recommended value for water in air grows from {f(1e5 * room["water-air"].D, 2)} to {f(1e5 * hot["water-air"].D, 2)}, a factor of {f(hot["water-air"].D / room["water-air"].D, 2)}.  The correlation gives (448.15/298.15)<sup>1.75</sup> = {f((448.15 / C25) ** 1.75, 2)}.  Hydrogen in nitrogen grows by {f(hot["H2-N2"].D / room["H2-N2"].D, 2)}, and there the correlation holds.</Text>
+      <Grid id="held-liquids" head={["liquid pair", "measured, 10⁻⁹ m²/s", "estimate, 10⁻⁹ m²/s", "deviation, %"]} rows={MEASURED.map((m) => [`${NAME[m.solute]!} in ${NAME[m.solvent]!}, ${f(m.T - 273.15, 0)} °C`, f(1e9 * m.measured, 2), f(1e9 * m.estimate, 2), signed(deviation(m.estimate, m.measured))])} />
     </Card>
   );
 }
@@ -214,7 +214,7 @@ function PicturesCard(): JSX.Element {
       marks={<>{runMark("the packing with D four times larger in three steps, and three solutes of the stirred cell", PACK_CASE)}{pageMark("n = ln(k₂/k₁)/ln(D₂/D₁) and the contact time of the penetration picture")}</>}>
       <Choice label="picture" value={id} onChange={(v) => setId(v as PictureId)} data={PICTURES.map((p) => ({ value: p.id, label: p.name }))} />
       <PicturesFigure picture={id} />
-      <Text size="sm" data-picture="">The {q.name} gives k ∝ D^{q.power}: with D four times larger, k grows {f(4 ** q.n, 2)} times.  {id === "film" ? "No law in the figure follows this line." : id === "penetration" ? "The liquid side of the packing lies on this line." : "The gas side of the packing and the stirred cell lie on this line."}</Text>
+      <Text size="sm" data-picture="">The picture chosen, {q.name}, lets k grow with D to the power {q.power}: with D four times larger, k grows {f(4 ** q.n, 2)} times.  {id === "film" ? "No law in the figure follows this line." : id === "penetration" ? "The liquid side of the packing lies on this line." : "The gas side of the packing and the stirred cell lie on this line."}</Text>
       <Grid id="exponents" head={["law", "D grows", "k grows", "exponent"]} rows={[
         ["packing, liquid side", "4 times", `${f(M.kL[2]! / M.kL[0]!, 2)} times`, f(exponentOf(M.DL, M.kL), 2)], ["packing, gas side", "4 times", `${f(M.kG[2]! / M.kG[0]!, 2)} times`, f(exponentOf(M.DG, M.kG), 2)],
         ["stirred cell", `${f(CELL.ions.Cl.D / CELL.ions.dye.D, 2)} times`, `${f(CELL.ions.Cl.k / CELL.ions.dye.k, 2)} times`, f(cell, 2)]]} />
@@ -240,15 +240,16 @@ function WallCard(): JSX.Element {
 
 function Problems(): JSX.Element {
   const dye = CELL.ions.dye.D, air = gasD("water-air"), h2 = gasD("water-H2"), L = 5e-3, T1 = C25, T2 = 313.15, m1 = 1e3 * muWater(T1), m2 = 1e3 * muWater(T2), D1 = liqD("acetone"), D2 = (D1 * (T2 / T1) * m1) / m2, M = FILMS.Mellapak, D = M.DL[1]!, k = M.kL[1]!, half = 0.25, slow = half * D;
-  const list: { id: string; q: string; a: React.ReactNode }[] = [
+  const kL = <>k<sub>L</sub></>;
+  const list: { id: string; q: React.ReactNode; a: React.ReactNode }[] = [
     { id: "p1", q: `A dye has a diffusivity of ${e(dye, 1)} m²/s in water.  How long does it take to diffuse over 1 cm, and how far does it get in one hour?`,
       a: <>The time is L²/D = (10⁻²)²/({e(dye, 1)}) = {e(timeOver(1e-2, dye), 2)} s, or {f(timeOver(1e-2, dye) / 86400, 1)} days.  In one hour it gets √({e(dye, 1)} × 3600) = {length(reach(dye, 3600))}.  The drop of the opening is still a drop.</> },
     { id: "p2", q: `Water vapor diffuses through 5 mm of still gas at 25 °C and 1 atm, once through air (D = ${e(air)} m²/s) and once through hydrogen (D = ${e(h2)} m²/s).  Compare the times.  What happens to both at 2 atm?`,
       a: <>In air (5 × 10⁻³)²/({e(air)}) = {f(timeOver(L, air), 1)} s, and in hydrogen {f(timeOver(L, h2), 2)} s, {f(h2 / air, 1)} times less.  At 2 atm both diffusivities are halved and both times double, to {f(2 * timeOver(L, air), 1)} and {f(2 * timeOver(L, h2), 2)} s.  The flux for the same mole fractions does not change, because there are twice as many molecules.</> },
     { id: "p3", q: `Acetone in water has D⁰ = ${e(D1)} m²/s at 25 °C.  Water has a viscosity of ${f(m1, 3)} mPa s at 25 °C and ${f(m2, 3)} mPa s at 40 °C.  Find D⁰ at 40 °C.`,
       a: <>D⁰ goes with T/µ.  The temperature gives {f(T2, 2)}/{f(T1, 2)} = {f(T2 / T1, 3)} and the viscosity {f(m1, 3)}/{f(m2, 3)} = {f(m1 / m2, 3)}.  So D⁰ = {e(D1)} × {f(T2 / T1, 3)} × {f(m1 / m2, 3)} = {e(D2)} m²/s.  The recorded run gives {e(liqD("acetone", T2))}.  Without the viscosity the answer would be {f(100 * (1 - m2 / m1), 0)} % too low.</> },
-    { id: "p4", q: `A packing has k_L = ${e(k)} m/s for a solute of ${e(D, 0)} m²/s.  Find the film thickness and the contact time.  Then predict k_L for a solute of ${e(slow, 0)} m²/s with each of the three pictures.`,
-      a: <>The film is {e(D, 0)}/({e(k)}) = {length(film(D, k))} and the contact time 4 D/(π k²) = {f(contactTime(D, k), 3)} s.  D falls to a quarter.  The still film gives k_L × 0.25 = {e(k * half)} m/s, the boundary layer k_L × 0.25^(2/3) = {e(k * half ** (2 / 3))} m/s, and penetration k_L × 0.5 = {e(k * Math.sqrt(half))} m/s.  The law of this packing uses the last one.</> },
+    { id: "p4", q: <>A packing has {kL} = {e(k)} m/s for a solute of {e(D, 0)} m²/s.  Find the film thickness and the contact time.  Then predict {kL} for a solute of {e(slow, 0)} m²/s with each of the three pictures.</>,
+      a: <>The film is {e(D, 0)}/({e(k)}) = {length(film(D, k))} and the contact time 4 D/(π k²) = {f(contactTime(D, k), 3)} s.  D falls to a quarter.  The still film gives {kL} × 0.25 = {e(k * half)} m/s, the boundary layer {kL} × 0.25<sup>2/3</sup> = {e(k * half ** (2 / 3))} m/s, and penetration {kL} × 0.5 = {e(k * Math.sqrt(half))} m/s.  The law of this packing uses the last one.</> },
   ];
   return (
     <Card id="problems" title="Four problems, each with its solution" marks={<>{runMark("diffusivities, viscosities and coefficients of the recorded runs", GAS_CASE)}{pageMark("each solution shows its working")}</>}>

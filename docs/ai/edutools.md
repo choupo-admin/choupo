@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 187 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 188 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -79,6 +79,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Dimensional analysis and the form of correlations (`correlation-simplicity`, I): Why dimensional analysis leaves correlations arbitrary, and what makes them simple.
 - Separation of time scales (`fast-and-slow`, A): Reduced models from fast and slow variables, with error and window.
 - Orders of magnitude (`orders-of-magnitude`, C): The numbers an engineer carries, each with its reason and its limit.
+- Diffusion and films (`diffusion-and-films`, C): How far molecules diffuse, and how thin a flow makes the way.
 
 ### 4. Reaction engineering
 
@@ -228,35 +229,6 @@ Level after each id: I = introductory, C = core, A = advanced.
 - The tree of chemistry: a hundred products, eleven roots (`tree-of-chemistry`, I): Commodity chemicals as one graph of routes from eleven roots.
 - From molecular structure to properties: the open tools (`open-molecular-tools`, A): Open programs that compute properties from molecular structure, with licenses.
 
-## Guided sequences (one subject, several tools in order)
+## Guided sequences (one subject, several tools in order; other subjects: the order above)
 
-- How Choupo works: `case-assembly`, `run-log`, `useful-model`, `logic-and-measurement`.
-- State, laws and properties: `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `calorimetry`, `gibbs-chemical-potential`.
-- Pure substances and cycles: `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`, `absorption-chiller`.
-- Equations of state: `two-roots`, `pcsaft-theory`.
-- Phase equilibrium: `phases-in-contact`, `how-many-phases`, `sle-pair`.
-- Liquid-mixture models: `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `excess-properties`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
-- Chemical equilibrium: `reaction-equilibrium`, `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
 - Electrolyte solutions: `ionic-solutions`, `bjerrum`, `salt-mixing`, `sour-water`.
-- Electrolyte activity models: `isopiestic-method`, `electrolyte-models`, `electrolyte-side-by-side`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-property-ledger`, `two-electrolyte-rulers`.
-- Dimensional analysis and scales: `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`, `orders-of-magnitude`.
-- 4. Reaction engineering: `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `optimal-temperature`, `limiting-reactant`, `vanheerden`, `operating-window`, `thiele`, `methane-assembly`.
-- Fluid movement: `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
-- Heating and cooling: `heat-between-two-streams`, `entu`, `merkel`.
-- Distillation: `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `column-convergence`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.
-- Absorption and extraction: `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
-- Adsorption: `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
-- Drying: `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `freeze-drying`, `dryer-diagnosis`.
-- Membranes: `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
-- Solid-liquid separation: `solid-liquid-separation`, `filter-press-cycle`.
-- Energy and water integration: `utilities-heat-quality`, `pinch-composite`, `heat-exchanger-network`, `water-network`, `column-exergy-heat-pump`.
-- Layout and materials: `materials`, `plant-layout`, `gmp-layout`.
-- Costs and risk: `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `chemical-competition`, `patent-expiry`, `ip-strategy`, `sines-pta`.
-- Loops: `loop-placement`, `column-control`.
-- Alarms and diagnosis: `operator-panels`, `fault-diagnosis`, `quality-control`, `data-reconciliation`.
-- Fire and dispersion: `pool-fire`, `stack-dispersion`.
-- Properties and estimation: `property-origins`, `property-data-sources`, `property-trust`.
-- Regression and validation: `least-squares`, `sentence-to-decision`, `choosing-a-model`.
-- Algebraic and differential equations: `linear-algebra-without-pain`, `stiff-chemistry`.
-- Flowsheets: `relaxation`, `wegstein`, `tear-streams`.
-- Optimization: `active-set-qp`, `quasi-newton`, `optimizers`, `minlp`, `global-optimisation`, `interior-point`.

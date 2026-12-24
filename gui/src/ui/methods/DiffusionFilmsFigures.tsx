@@ -65,7 +65,7 @@ export const REACH_LINES = [
 ] as const;
 
 export function ReachFigure({ t }: { t: number }): JSX.Element {
-  const x0 = 58, x1 = 420, y0 = 270, y1 = 28, X = log(1e-3, YEAR, x0, x1), Y = log(1e-7, 100, y0, y1);
+  const x0 = 58, x1 = 404, y0 = 270, y1 = 28, X = log(1e-3, YEAR, x0, x1), Y = log(1e-7, 100, y0, y1);
   return (
     <Frame id="reach" caption="Distance covered by diffusion against time, both on logarithmic scales.  The dots stand at the time chosen above.  Horizontal lines: a film of 10 µm, 1 mm, 1 m.">
       <svg viewBox="0 0 430 312" style={wide(660)} role="img" aria-label="Three parallel lines of diffusion distance against time, for a vapor in air, a solute in water and a solute in wet pores">
@@ -77,7 +77,7 @@ export function ReachFigure({ t }: { t: number }): JSX.Element {
         {REACH_LINES.map((q) => <path key={q.id} d={line([1e-3, YEAR].map((s): Pt => [X(s), Y(reach(q.D, s))]))} stroke={q.color} strokeWidth={2.4} strokeDasharray={q.id === "pore" ? "7 4" : undefined} data-line={q.id} />)}
         <line x1={X(t)} x2={X(t)} y1={y0} y2={y1} stroke={INK} strokeOpacity={0.55} />
         {REACH_LINES.map((q) => <Dot key={q.id} p={[X(t), Y(reach(q.D, t))]} color={q.color} r={5} id={q.id} />)}
-        <L x={X(2.2e3)} y={Y(1.9)} anchor="end" fill={HEAT}>vapor in air</L><L x={X(1e2)} y={Y(2.4e-3)} anchor="end" fill={COLD}>solute in water</L><L x={X(1.2e2)} y={Y(3.1e-5)} fill={REJECT}>in wet pores</L>
+        <L x={X(2.2e3)} y={Y(1.9)} anchor="end" fill={HEAT}>vapor in air</L><L x={X(4e3)} y={Y(6e-3)} anchor="end" fill={COLD}>solute in water</L><L x={X(1.2e2)} y={Y(3.1e-5)} fill={REJECT}>in wet pores</L>
       </svg>
     </Frame>
   );
@@ -136,7 +136,7 @@ export function PressureFigure(): JSX.Element {
 // ---- 4. liquids against T / mu -----------------------------------------------------------------------------------
 
 export function LiquidFigure(): JSX.Element {
-  const x0 = 40, x1 = 350, y0 = 280, y1 = 28, X = scale(0, 1050, x0, x1), Y = scale(0, 5.6, y0, y1), q = LIQ.T.map((t, i) => t / (1e3 * LIQ.mu[i]!)), top = q.length - 1;
+  const x0 = 40, x1 = 350, y0 = 280, y1 = 28, X = scale(0, 1050, x0, x1), Y = scale(0, 6, y0, y1), q = LIQ.T.map((t, i) => t / (1e3 * LIQ.mu[i]!)), top = q.length - 1;
   const colors = [COLD, FLOW, HEAT, WORK, INK];
   const temps = [278.15, 298.15, 323.15, 353.15];
   return (
@@ -212,16 +212,16 @@ export function MixtureFigure(): JSX.Element {
 // ---- 7. the scale of the films ------------------------------------------------------------------------------------------
 
 export function ScaleFigure(): JSX.Element {
-  const x0 = 24, x1 = 410, X = log(1e-6, 1e-2, x0, x1), axis = 208;
+  const x0 = 24, x1 = 320, X = log(1e-6, 1e-2, x0, x1), axis = 208;
   return (
     <Frame id="scale" caption="Film thicknesses D/k on one logarithmic scale.  Packings: 20 m/h of water and nitrogen at 1 m/s, for a solute of 2 × 10⁻⁹ m²/s in the liquid and 2 × 10⁻⁵ m²/s in the gas.  Stirred cell: three solutes at one stirring speed.">
       <svg viewBox="0 0 430 258" style={wide(660)} role="img" aria-label="Seven film thicknesses between seven micrometers and eight tenths of a millimeter on a logarithmic scale">
         {([[1e-6, "1 µm"], [1e-5, "10 µm"], [1e-4, "0.1 mm"], [1e-3, "1 mm"], [1e-2, "1 cm"]] as const).map(([v, n]) => <g key={n}><line x1={X(v)} x2={X(v)} y1={18} y2={axis + 5} stroke={DIM} strokeOpacity={0.35} /><T x={X(v)} y={axis + 19}>{n}</T></g>)}
         <line x1={x0} x2={x1} y1={axis} y2={axis} stroke={INK} /><T x={x1} y={axis + 38} anchor="end" fill={DIM}>film thickness</T>
-        {THICKNESSES.map((q, i) => { const y = 32 + i * 25, color = q.phase === "gas" ? HEAT : COLD, left = q.phase === "gas"; return (
+        {THICKNESSES.map((q, i) => { const y = 32 + i * 25, color = q.phase === "gas" ? HEAT : COLD; return (
           <g key={q.id}>
-            <line x1={x0} x2={X(q.d)} y1={y} y2={y} stroke={color} strokeWidth={7} strokeOpacity={left ? 0.8 : 0.8} data-film={q.id} data-micro={(q.d * 1e6).toFixed(2)} />
-            {left ? <L x={X(q.d) + 6} y={y + 4}>{q.id === "ring-gas" ? "ring packing, gas" : "sheet packing, gas"}: {length(q.d)}</L> : <L x={X(q.d) + 6} y={y + 4}>{q.name}: {length(q.d)}</L>}
+            <line x1={x0} x2={X(q.d)} y1={y} y2={y} stroke={color} strokeWidth={7} strokeOpacity={0.8} data-film={q.id} data-micro={(q.d * 1e6).toFixed(2)} />
+            <L x={X(q.d) + 6} y={y + 4}>{q.name}: {length(q.d)}</L>
           </g>); })}
       </svg>
       <Key items={[{ color: COLD, name: "in a liquid" }, { color: HEAT, name: "in a gas" }]} />
@@ -232,7 +232,7 @@ export function ScaleFigure(): JSX.Element {
 // ---- 8. three pictures ------------------------------------------------------------------------------------------------------
 
 export function PicturesFigure({ picture }: { picture: PictureId }): JSX.Element {
-  const x0 = 46, x1 = 400, y0 = 270, y1 = 28, X = log(0.9, 7, x0, x1), Y = log(0.9, 7, y0, y1), M = FILMS.Mellapak, ions: readonly IonId[] = ["dye", "Na", "Cl"], first = CELL.ions.dye;
+  const x0 = 46, x1 = 304, y0 = 270, y1 = 28, X = log(0.9, 7, x0, x1), Y = log(0.9, 7, y0, y1), M = FILMS.Mellapak, ions: readonly IonId[] = ["dye", "Na", "Cl"], first = CELL.ions.dye;
   const series = [
     { id: "kL", name: "packing, liquid side", color: COLD, p: M.DL.map((d, i): [number, number] => [d / M.DL[0]!, M.kL[i]! / M.kL[0]!]) },
     { id: "kG", name: "packing, gas side", color: HEAT, p: M.DG.map((d, i): [number, number] => [d / M.DG[0]!, M.kG[i]! / M.kG[0]!]) },
@@ -246,7 +246,7 @@ export function PicturesFigure({ picture }: { picture: PictureId }): JSX.Element
         {PICTURES.map((q) => { const on = q.id === picture, end = 6.2; return (
           <g key={q.id}>
             <line x1={X(1)} y1={Y(1)} x2={X(end)} y2={Y(end ** q.n)} stroke={on ? INK : DIM} strokeWidth={on ? 3 : 1.2} strokeDasharray={on ? undefined : "5 4"} data-slope={q.id} data-on={on ? "" : undefined} />
-            <L x={X(end) - 4} y={Y(end ** q.n) + (q.id === "film" ? 0 : q.id === "layer" ? -9 : 22)} anchor="end" fill={on ? INK : DIM}>{q.name}, {q.power}</L>
+            <L x={x1 + 4} y={Y(end ** q.n) + 4} fill={on ? INK : DIM}>{q.name}, {q.power}</L>
           </g>); })}
         {series.map((s) => s.p.map((v, i) => <Dot key={`${s.id}${i}`} p={[X(v[0]), Y(v[1])]} color={s.color} r={i === 0 ? 4 : 5} id={s.id} />))}
       </svg>

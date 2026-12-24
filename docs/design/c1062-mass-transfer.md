@@ -260,3 +260,22 @@ was NOT found on crossref: cite it only through Danckwerts, or not at all.
 6. `WilkeChang.H` says "ethanol in water at 25 degC: ~1.5e-9"; the engine returns 1.401e-9 at 25 degC and 1.224e-9 at 20 degC.
 7. `packingCorrelation` prints k_L in its log table with four decimals ("0.0001", "0.0002"); the value is readable only in the
    JSON.  A record that lacks a model's constants is reported as "DistillationColumn 'p3'" although the op is a props operation.
+
+## 2026-12-24: what the build changed
+
+* The gas estimates ARE held to data.  Marrero and Mason (1972) was read in the open reprint of NIST (Eqs. 4.3-1 and 4.3-2, p. 32; Fig. 4 and
+  Tables 10 and 11, p. 34; Tables 12 and 13, p. 35).  Nine pairs: within 5.5 % at 25 degC, four of them inside the uncertainty of the
+  recommended value; at 175 degC the pairs with CO2 and with water are 7 to 12 % low, because one exponent 1.75 stands for all gases (water
+  in air follows T^2.072).  The groups are stated per pair; Fuller was fitted to measured gases, so this is no blind test and the page says so.
+* The tree holds THREE measured binary liquid points, not four; the fourth is the ternary matrix.
+* Distance in a porous solid: the note used D_eff = eps D/tau.  The distance follows from D/tau: the porosity lowers the flux and the
+  hold-up alike and cancels.  Tortuosity 3 is declared.
+* Four mixing rules draw three curves: Leffler and Cullinan equals Vignes here, because the viscosity of the mixture is log-linear.  One end
+  of the curves (water in methanol) is the estimate that section 5 finds 161 % high, and section 6 says it.
+* The wall of `polarisation01` is 6.0 mol/m3 and the plain exponential of the film gives 7.7: the engine adds the suction correction and the
+  electric coupling.  Section 9 shows both numbers.
+* Section 6 is one paragraph, one figure and its numbers.  Higbie is not named: no source on him was read.  Two controls: the time in
+  section 1 and the picture in section 8.  Twenty runs, three seconds.  The table is `diffusionFilmsTable.json`.
+* `waterAir` in that table holds the rows of water in air for the second note of this item.
+* More engine findings: `liquidDiffusivity01` says "+156 %" for water in methanol where its own numbers give +161 %; a comment in
+  `psychro02_air_water` gives a Lewis number of 0.82 where the golden has 0.907.

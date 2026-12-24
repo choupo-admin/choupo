@@ -52,7 +52,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     title: "How far in a second",
     defines: [{ id: "random-walk", name: "Random walk", terms: ["random walk", "random walks"] }],
     body: "Let a drop of dye fall into a glass of water that nobody stirs.  After an hour the edge is blurred, and it is still a drop.  Now think of a stadium after the match.  The crowd is out in no time, because everybody knows the way.\n\n"
-      + "A molecule does not know the way.  It takes a step, hits a neighbor and forgets where it came from.  The next step goes anywhere, often straight back.  This is a random walk.\n\n"
+      + "A molecule knows no way.  It takes a step, hits a neighbor and forgets where it came from.  The next step goes anywhere, often straight back.  This is a random walk.\n\n"
       + "A small example shows what comes of it.  A walker on a line goes one step to the left or to the right, as a coin decides.  After one step the distance from the start is 1, and so is its square.  After two steps there are four possible walks.  They end at −2, 0, 0 and 2, so the mean of the squares is (4 + 0 + 0 + 4)/4 = 2.  After three steps the mean is 3, and after four steps it is 4.  "
       + "The mean square grows by one with every step.  The distance itself grows with the square root: a hundred steps lead about ten steps away.\n\n"
       + "Steps take time, so the distance grows with the square root of time.  The constant between the two is the diffusivity \\(D\\), the same \\(D\\) that stands in {@ficks-law|Fick's law}.  Its unit, m²/s, says it already: an area per time.  Ten times farther takes a hundred times longer.  This {@diffusion-time|diffusion time}, the square of the length over the diffusivity, is the one number to compute before any other.\n\n"
@@ -65,6 +65,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     formula: String.raw`\overline{x^2} = n\,\ell^2 \qquad L = \sqrt{D\,t} \qquad t = \frac{L^2}{D}`,
     where: [
       { sym: "\\overline{x^2}", means: "Mean of the squared distances of many walkers.", unit: "m2" },
+      { sym: "x", means: "Distance of one walker from the start, with its sign.", unit: "m" },
       { sym: "n", means: "Number of steps." },
       { sym: "\\ell", means: "Length of one step.", unit: "m" },
       { sym: "L", means: "Distance that diffusion covers in the time t.", unit: "m" },
@@ -121,11 +122,11 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Why 10⁻⁹ in a liquid",
     defines: [{ id: "stokes-einstein-relation", name: "Stokes-Einstein relation", terms: ["Stokes-Einstein relation"] }],
-    body: "In a liquid there is no free flight.  The molecules touch, and each one sits in a cage of its neighbors and gets out by pushing.  Think of a spoon in honey and of the same spoon in water.  What slows the spoon is the viscosity.\n\n"
+    body: "In a liquid nothing flies freely.  The molecules touch, and each one sits in a cage of its neighbors and gets out by pushing.  Think of a spoon in honey and of the same spoon in water.  What slows the spoon is the viscosity.\n\n"
       + "Take the solute for a small sphere pulled through a viscous fluid.  Heat shakes it, friction holds it back, and the diffusivity is the ratio of the two.  This is the Stokes-Einstein relation.  It leaves two levers only: the size of the solute, and the temperature over the viscosity, \\(T/\\mu\\).\n\n"
       + "The correlation of Wilke and Chang keeps the \\(T/\\mu\\) and replaces the sphere by the molar volume of the solute as a liquid at its boiling point.  A number for the solvent corrects for molecules that hold on to each other, as water does.\n\n"
       + "In the figure \\(T/\\mu\\) is the horizontal axis, and each solute gives a straight line through the origin.  The five solutes differ by less than a factor of two.  Heating water from 5 to 80 °C multiplies \\(D\\) by more than five, and most of that is the viscosity.\n\n"
-      + "The simulator refuses two questions here.  Water as the solute: the handbook that reprints the method says that it should not be used for it.  And carbon dioxide in water: the method asks for the volume of the liquid at its boiling point, and carbon dioxide at 1 atm goes from solid to gas and has none.  A refusal is an answer.  It says that a measured value is needed.",
+      + "The simulator refuses two questions here.  Water as the solute: the handbook that reprints the method says that it should not be used for it.  And carbon dioxide in water: the method asks for the volume of the liquid at its boiling point, and carbon dioxide at 1 atm goes from solid to gas and has none.  Such a stop is an answer.  It says that a measured value is needed.",
     formula: String.raw`D^{0}_\mathrm{AB} = \frac{k_\mathrm{B} T}{6 \pi \mu\, r} \qquad D^{0}_\mathrm{AB} = \frac{7.4\times 10^{-12}\,(\varphi M_\mathrm{B})^{1/2}\,T}{\mu\,V_\mathrm{A}^{0.6}}`,
     where: [
       { sym: "D^{0}_\\mathrm{AB}", means: "Diffusivity of a trace of solute A in the solvent B.", unit: "m2/s" },
@@ -133,6 +134,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "Absolute temperature.", unit: "K" },
       { sym: "\\mu", means: "Viscosity of the solvent: in Pa s in the first formula, in mPa s in the second.", unit: "Pa s" },
       { sym: "r", means: "Radius of the solute as a sphere.", unit: "m" },
+      { sym: "\\pi", means: "Ratio of a circle's circumference to its diameter, 3.142." },
       { sym: "\\varphi", means: "Association factor of the solvent; 2.6 for water, 1 for a liquid whose molecules do not hold on to each other." },
       { sym: "M_\\mathrm{B}", means: "Molar mass of the solvent.", unit: "g/mol" },
       { sym: "V_\\mathrm{A}", means: "Molar volume of the liquid solute at its normal boiling point.", unit: "cm3/mol" },
@@ -171,11 +173,11 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     defines: [{ id: "film-thickness", name: "Film thickness", terms: ["film thickness", "film thicknesses"] }],
     body: "The blades of a fan collect dust.  They cut through the air all day, and yet the air that touches them does not move.  At every surface a flow leaves a layer that is almost still, and a molecule has to cross it by diffusion.\n\n"
       + "Nobody measures this layer.  What is measured is a flux and a difference of concentration, and their ratio is the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\).  Its unit is that of a speed, m/s.  Divide \\(D\\) by \\(k\\) and a length comes out: the thickness that a still layer would need to let the same flux through.  This is the film thickness.\n\n"
-      + "The figure places seven of them on one scale.  In the liquid that runs down a packing the film is about ten micrometers thick, much thinner than a hair.  On the gas side it is a fraction of a millimeter.  Section 1 now explains why an absorber works.  Over such lengths diffusion is fast: a few hundredths of a second or less.  A flow does not make the molecules faster.  It makes the way short.\n\n"
-      + "Now read the three points of the stirred cell.  One vessel, one liquid, one speed of the stirrer, and three solutes.  Each has its own film, and the slowest solute has the thinnest.  A real layer of still water would have one thickness for all three.  So the film is not a thing in the vessel that could be photographed.  It is a way of writing \\(k\\).",
+      + "The figure places seven of them on one scale.  In the liquid that runs down a packing the film is about ten micrometers thick, much thinner than a hair.  On the gas side it is a fraction of a millimeter.  Section 1 now explains why an absorber works.  Diffusion crosses either film in less than a tenth of a second.  A flow does not make the molecules faster.  It makes the way short.\n\n"
+      + "Now read the three bars of the stirred cell.  One vessel, one liquid, one speed of the stirrer, and three solutes.  Each has its own film, and the slowest solute has the thinnest.  A real layer of still water would have one thickness for all three.  So the film is not a thing in the vessel that could be photographed.  It is a way of writing \\(k\\).",
     formula: String.raw`k = \frac{N}{\Delta c} \qquad \delta = \frac{D}{k}`,
     where: [
-      { sym: "k", means: "Mass-transfer coefficient; k_L in a liquid, k_G in a gas.", unit: "m/s" },
+      { sym: "k", means: "Mass-transfer coefficient; with the index L in a liquid and G in a gas.", unit: "m/s" },
       { sym: "N", means: "Molar flux of the solute.", unit: "mol/(m2 s)" },
       { sym: "\\Delta c", means: "Difference of concentration between the surface and the bulk.", unit: "mol/m3" },
       { sym: "\\delta", means: "Film thickness.", unit: "m" },
@@ -195,7 +197,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       + "The figure plots how \\(k\\) grows in three laws of the engine when only \\(D\\) changes.  The selector draws the line of one picture.  The liquid side of the packing follows the 1/2.  The gas side and the stirred cell follow the 2/3.  Nothing has been measured here.  The points show what the authors of each law assumed when they chose its form.",
     derivation: [
       { step: "In the penetration picture the profile is as deep as \\(\\sqrt{D t'}\\) after the time \\(t'\\).  The exact solution for a deep liquid gives the flux at the surface:", eq: String.raw`N(t') = \Delta c\,\sqrt{\frac{D}{\pi\,t'}}` },
-      { step: "Its mean over the time \\(t\\) that the liquid stays at the surface is twice the last value.", eq: String.raw`k = \frac{1}{t}\int_0^t \sqrt{\frac{D}{\pi\,t'}}\;dt' = 2\,\sqrt{\frac{D}{\pi\,t}}` },
+      { step: "Its mean over the time \\(t\\) that the liquid stays at the surface is twice the last value.", eq: String.raw`k = \frac{1}{t}\int_0^t \sqrt{\frac{D}{\pi\,t'}}\;\mathrm{d}t' = 2\,\sqrt{\frac{D}{\pi\,t}}` },
     ],
     formula: String.raw`k = \frac{D}{\delta} \qquad k = 2\,\sqrt{\frac{D}{\pi\,t}} \qquad \frac{k\,L}{D} \propto \mathrm{Re}^{a}\,\mathrm{Sc}^{1/3}\ \Rightarrow\ k \propto D^{2/3}`,
     where: [
@@ -203,6 +205,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
       { sym: "D", means: "Diffusivity of the solute.", unit: "m2/s" },
       { sym: "\\delta", means: "Thickness of a film that does not depend on the solute.", unit: "m" },
       { sym: "t", means: "Contact time of the liquid at the surface.", unit: "s" },
+      { sym: "\\pi", means: "Ratio of a circle's circumference to its diameter, 3.142." },
       { sym: "t'", means: "Time since the liquid arrived at the surface.", unit: "s" },
       { sym: "N", means: "Molar flux of the solute at the surface.", unit: "mol/(m2 s)" },
       { sym: "\\Delta c", means: "Difference of concentration between the surface and the bulk.", unit: "mol/m3" },
@@ -219,7 +222,7 @@ export const DIFFUSION_STEPS: readonly LessonStep[] = [
     title: "When the fluid itself moves to the wall",
     body: "So far the solute crossed a layer at rest.  Sometimes the fluid itself moves toward the wall and leaves the solute behind.  Water goes through a membrane and salt stays.  Leaves pile up at a grating in the same way.  The solute can only go back by diffusion, against the flow, and its concentration at the wall rises above that of the bulk.  "
       + "The ratio of the two speeds decides: the flow toward the wall over \\(k\\).  For a solute that is held back completely, the wall holds \\(e^{J_v/k}\\) times the bulk.  This is {@concentration-polarisation|concentration polarization}, and its derivation stands in the chapter on membranes.",
-    formula: String.raw`\frac{c_\mathrm{m}}{c_\mathrm{b}} = e^{J_v/k}`,
+    formula: String.raw`\frac{c_\mathrm{m}}{c_\mathrm{b}} = \exp\!\left(\frac{J_v}{k}\right)`,
     where: [
       { sym: "c_\\mathrm{m}", means: "Concentration of the solute at the wall.", unit: "mol/m3" },
       { sym: "c_\\mathrm{b}", means: "Concentration of the solute in the bulk.", unit: "mol/m3" },
@@ -265,7 +268,7 @@ export function diffusionQuiz(): QuizQuestion[] {
       options: ["the water becomes less viscous", "the molecules move faster", "the water expands", "the methanol molecules shrink"], correct: 0,
       feedback: `The viscosity falls by a factor of ${f(muWater(278.15) / muWater(353.15), 2)}.  The temperature itself gives only ${f(353.15 / 278.15, 2)}.  The product of the two is the whole rise.`,
       hint: "Divide the two absolute temperatures.", hintStep: 4 },
-    { id: "diffusion-refusal", steps: [4, 5], origins: ["engine", "page"],
+    { id: "diffusion-water-solute", steps: [4, 5], origins: ["engine", "page"],
       q: "Wilke and Chang's correlation is asked for water as the solute in methanol. What is the right answer?",
       options: ["the usual one, good to about 15 %", "the same number as for methanol in water", "none: the method is not meant for it, and a measured value is needed", "zero, because water does not diffuse in alcohols"], correct: 2,
       feedback: `Where the number was forced and could be checked, it was ${f(deviation(outside.estimate, outside.measured), 0)} % too high.  That is no longer an estimate.`,

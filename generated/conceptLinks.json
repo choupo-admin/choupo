@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 390,
-  "linkCount": 1753,
-  "chapterCount": 185,
+  "conceptCount": 394,
+  "linkCount": 1759,
+  "chapterCount": 186,
   "concepts": [
     {
       "id": "exact-differential",
@@ -3215,6 +3215,10 @@
       "title": "One ruler for three transports",
       "linkedFrom": [
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         }
@@ -6421,6 +6425,10 @@
           "marks": 1
         },
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -6556,6 +6564,10 @@
       "key": "three-flux-laws-with-one-form",
       "title": "Three flux laws with one form",
       "linkedFrom": [
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -6702,6 +6714,10 @@
       "title": "From the gradient at a wall to a transfer coefficient",
       "linkedFrom": [
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -6722,6 +6738,61 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "random-walk",
+      "name": "Random walk",
+      "terms": [
+        "random walk",
+        "random walks"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "how-far-in-a-second",
+      "title": "How far in a second",
+      "linkedFrom": []
+    },
+    {
+      "id": "stokes-einstein-relation",
+      "name": "Stokes-Einstein relation",
+      "terms": [
+        "Stokes-Einstein relation"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "why-10-⁹-in-a-liquid",
+      "title": "Why 10⁻⁹ in a liquid",
+      "linkedFrom": []
+    },
+    {
+      "id": "film-thickness",
+      "name": "Film thickness",
+      "terms": [
+        "film thickness",
+        "film thicknesses"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "how-thin-is-the-layer-a-flow-leaves",
+      "title": "How thin is the layer a flow leaves?",
+      "linkedFrom": []
+    },
+    {
+      "id": "penetration-model",
+      "name": "Penetration model",
+      "terms": [
+        "penetration model",
+        "penetration picture"
+      ],
+      "not": [],
+      "tool": "diffusion-and-films",
+      "toolLabel": "Diffusion and films",
+      "key": "three-pictures-one-exponent-each",
+      "title": "Three pictures, one exponent each",
+      "linkedFrom": []
     },
     {
       "id": "production-capacity",
@@ -8455,6 +8526,10 @@
         },
         {
           "tool": "local-balance",
+          "marks": 1
+        },
+        {
+          "tool": "diffusion-and-films",
           "marks": 1
         },
         {
@@ -10229,7 +10304,12 @@
       "toolLabel": "The membrane as a separator",
       "key": "concentration-polarization-the-wall-is-not-the-bulk",
       "title": "Concentration polarization: the wall is not the bulk",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "thiele-modulus",
@@ -15465,6 +15545,37 @@
         {
           "concept": "component-balance",
           "in": "Momentum is stated, not run"
+        }
+      ]
+    },
+    {
+      "tool": "diffusion-and-films",
+      "label": "Diffusion and films",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "ficks-law",
+          "in": "How far in a second"
+        },
+        {
+          "concept": "diffusion-time",
+          "in": "How far in a second"
+        },
+        {
+          "concept": "flux",
+          "in": "A mixture has more than one D"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "How thin is the layer a flow leaves?"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "Three pictures, one exponent each"
+        },
+        {
+          "concept": "concentration-polarisation",
+          "in": "When the fluid itself moves to the wall"
         }
       ]
     },

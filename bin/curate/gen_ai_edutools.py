@@ -63,8 +63,13 @@ def render():
     stray = [t for t in tools if t["id"] not in placed]
     if stray:
         raise SystemExit("tools on no branch of the tree: %s" % [t["id"] for t in stray])
-    o += ["## Guided sequences (one subject, several tools in order)", ""]
+    o += ["## Guided sequences (one subject, several tools in order; other subjects: the order above)", ""]
+    #  a sequence whose tools stand one after the other in a branch above repeats the list: left out, for room under
+    #  the free-assistant size rule (C1062, 2026-12-24: the page was served at 30227 bytes with 187 tools)
+    runs = ["\n%s\n" % "\n".join(i for i in sh["tools"] if i in by_id) for sh in d["shelves"]]
     for f in d["families"]:
+        if any("\n%s\n" % "\n".join(s["tool"] for s in f["steps"] if s["tool"] in by_id) in r for r in runs):
+            continue
         #  ids only: every label is listed once above (keeps the page under the
         #  free-assistant size rule, check_ai_manual_sizes: 30000 bytes).
         steps = ", ".join("`%s`" % s["tool"] for s in f["steps"] if s["tool"] in by_id)

@@ -46,7 +46,7 @@ export const e = (v: number, d = 2): string => { const [m, p] = v.toExponential(
 // ---- the engine's rows ------------------------------------------------------------------------------
 
 export const GAS = table.gas, LIQ = table.liquid, MIX = table.mixture, FILMS = table.films, CELL = table.cell;
-export const WATER_AIR = table.waterAir, REFUSED = table.refusals, RECORDS = table.gas.records;
+export const WATER_AIR = table.waterAir, STOPS = table.refusals, RECORDS = table.gas.records;
 export type PairId = keyof typeof table.gas.pairs;
 export type SoluteId = keyof typeof table.liquid.inWater;
 export type IonId = keyof typeof table.cell.ions;
@@ -104,13 +104,14 @@ export type TimeId = (typeof TIMES)[number]["id"];
 /** A length with the unit a reader would choose. */
 export function length(m: number): string {
   if (m < 1e-6) return `${g(m * 1e9, 2)} nm`;
-  if (m < 9.995e-4) return `${g(m * 1e6, m < 1e-4 ? 2 : 3)} µm`;
+  if (m < 9.95e-5) return `${g(m * 1e6, 2)} µm`;
   if (m < 0.01) return `${g(m * 1e3, 2)} mm`;
   if (m < 1) return `${g(m * 1e2, 2)} cm`;
   return `${g(m, 2)} m`;
 }
 /** A time with the unit a reader would choose. */
 export function duration(s: number): string {
+  if (s < 1e-3) return `${g(s * 1e6, 2)} µs`;
   if (s < 90) return `${g(s, 2)} s`;
   if (s < 5400) return `${g(s / 60, 2)} min`;
   if (s < 48 * 3600) return `${g(s / 3600, 2)} h`;

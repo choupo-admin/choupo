@@ -661,7 +661,8 @@
         "dimensionless-groups",
         "correlation-simplicity",
         "fast-and-slow",
-        "orders-of-magnitude"
+        "orders-of-magnitude",
+        "diffusion-and-films"
       ],
       "groups": [
         {
@@ -681,6 +682,14 @@
             "correlation-simplicity",
             "fast-and-slow",
             "orders-of-magnitude"
+          ]
+        },
+        {
+          "id": "mass-transfer",
+          "title": "Mass transfer",
+          "entry": "diffusion-and-films",
+          "tools": [
+            "diffusion-and-films"
           ]
         }
       ]
@@ -2543,8 +2552,8 @@
       ]
     }
   ],
-  "liveTools": 187,
-  "registryTools": 187,
+  "liveTools": 188,
+  "registryTools": 188,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3409,6 +3418,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=local-balance"
+    },
+    {
+      "id": "diffusion-and-films",
+      "label": "Diffusion and films",
+      "blurb": "How far molecules diffuse, and how thin a flow makes the way.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Molecular diffusion and the film that a flow leaves at a surface: the random walk and why the distance grows with the square root of time; why the diffusivity is near 1e-5 m2/s in a gas and 1e-9 in a liquid, and how it moves with temperature, pressure, viscosity and the size of the molecule; why pressure changes D and not the flux for the same mole fractions; the correlations of Fuller and of Wilke and Chang held to measured gas and liquid pairs, with the cases where they fail; a mixture with more than one D; the film thickness D/k on two packings and in a stirred cell, different for each solute in one flow; the film, penetration and boundary-layer pictures told apart by the exponent of D; and the wall of a membrane.  Ten worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=diffusion-and-films"
     },
     {
       "id": "product-to-investment",

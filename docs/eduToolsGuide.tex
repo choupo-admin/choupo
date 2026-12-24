@@ -590,6 +590,16 @@ at the centre, the temperature rise, the flux at the surface, the conductance an
 numbers by a test.  The limits say that momentum is stated and not run, that the flux is read at the surface, and that the pellet is a teaching case.  Three open problems close the
 chapter, each with its worked solution folded apart.  Theory: Theory Guide, \emph{Local balances and fluxes: the balance on a differential volume, the three flux laws and the flux at a wall} (\theorydest{sec:local-balance}).
 \declaredanchor{sec:local-balance}
+\subsection*{Diffusion and films \quad(\code{tool=diffusion-and-films})}\label{sec:edu-diffusion-and-films}
+The chapter of the node \emph{Mass transfer} (C1062), a handbook chapter, live.  How far does a molecule get in a second by diffusion alone, and how thin is the layer that a flow leaves at a surface?
+Nine sections with ten worked examples: a random walk counted on four steps and the distance $\sqrt{Dt}$; the size of the diffusivity of a gas from speed and free path, with Fuller's correlation worked by hand; a pressure that changes $D$ and not the
+flux; a liquid read as a sphere in a viscous fluid, with the two questions that the correlation of Wilke and Chang does not answer; nine gas pairs held to the recommended values of Marrero and Mason and three liquid points held to measurements;
+one paragraph on mixtures, where one $D$ is not enough; the film thickness $D/k$ on two packings and in a stirred cell, where three solutes have three films; the film, penetration and boundary-layer pictures told apart by the exponent of $D$; and the wall of a membrane.
+Eight figures.  Two controls: a time from 1~ms to a year, and the picture drawn over the recorded coefficients.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page, assumption or reference.  The page starts no run:
+\file{diffusionFilmsTable.json} holds twenty native runs on copies of shipped cases, written by \file{bin/curate/c1062\_diffusion\_rows.py}.  The exponents are what the laws assume, not measurements, and the page says so; no dissolved gas is among the measured liquids.
+Theory: Theory Guide, \emph{Diffusion distance, the estimates held to measurements, and the film} (\theorydest{sec:diffusion-and-films}).
+\declaredanchor{sec:diffusion-and-films}
+
 \subsection*{The books of a plant, from zero \quad(\code{tool=economics-from-zero})}\label{sec:edu-economics-from-zero}
 The first chapter of the node \emph{Costs and risk}, written as a handbook chapter for a reader with no experience of accounts.  One spray-drying plant is read
 for ten years through the three statements the engine publishes, the \emph{income statement}, the \emph{cash-flow statement} and the \emph{balance sheet}, every
