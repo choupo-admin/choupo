@@ -4683,7 +4683,7 @@
     {
       "id": "optimizers",
       "label": "Optimization of a flowsheet",
-      "blurb": "Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; the enumeration of one integer.",
+      "blurb": "Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; one integer enumerated.",
       "level": "advanced",
       "discipline": "Flowsheeting & numerics",
       "teaches": "Optimization of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimization with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993. Integer decisions have a chapter of their own.",
