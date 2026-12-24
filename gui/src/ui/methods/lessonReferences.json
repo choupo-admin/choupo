@@ -4302,7 +4302,7 @@
         {
           "text": "Land, A. H.; Doig, A. G. (1960). An automatic method of solving discrete programming problems. Econometrica 28(3), 497.",
           "doi": "10.2307/1910129",
-          "note": "The origin of branch and bound for integer programs (section 4). Bibliographic record only; the paper's text was not read for this page.",
+          "note": "The origin of branch and bound for integer programs, the search tree. Bibliographic record only; the paper's text was not read for this page.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/1910129: authors, title, journal, volume, issue, first page and year matched; the record gives no last page (minlp EduTool, C1059); bibliographic record only",
@@ -4312,7 +4312,7 @@
         {
           "text": "Dakin, R. J. (1965). A tree-search algorithm for mixed integer programming problems. The Computer Journal 8(3), 250–255.",
           "doi": "10.1093/comjnl/8.3.250",
-          "note": "The branching on a fractional variable by two inequalities, as used in section 4. Bibliographic record only; the paper's text was not read for this page.",
+          "note": "The branching on a fractional variable by two inequalities, as in the tree of the reactors. Bibliographic record only; the paper's text was not read for this page.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1093/comjnl/8.3.250: author, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
@@ -4322,7 +4322,7 @@
         {
           "text": "Duran, M. A.; Grossmann, I. E. (1986). An outer-approximation algorithm for a class of mixed-integer nonlinear programs. Mathematical Programming 36(3), 307–339.",
           "doi": "10.1007/BF02592064",
-          "note": "The origin of outer approximation (section 6). Bibliographic record only; the paper's text was not read for this page.",
+          "note": "The origin of outer approximation, the tangents of the evaporator. Bibliographic record only; the paper's text was not read for this page.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1007/BF02592064: authors, title, journal, volume, issue, pages and year matched (minlp EduTool, C1059); bibliographic record only",
