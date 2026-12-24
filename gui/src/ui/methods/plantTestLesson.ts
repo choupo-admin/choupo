@@ -202,7 +202,7 @@ export const PLANT_TEST_LIMITS: readonly LessonLimit[] = [
   { id: "delay", title: "The delay is an approximation",
     body: "The sample line is five small stirred vessels in a row.  A true delay is harder to control than a row of vessels with the same total time, so a real line would ask for more caution." },
   { id: "noise", title: "No noise of the instrument",
-    body: "The records are exact to the last digit.  The disturbance of section 8 acts on the reactor.  An instrument adds its own scatter, and derivative action would amplify it." },
+    body: "The records are exact to the last digit.  The disturbance of section 8 acts on the reactor.  An instrument adds its own scatter, its own {@measurement-lag|lag} and its own errors; the chapter Loop instruments puts them into a loop." },
   { id: "statistics", title: "What is computed outside the engine",
     body: "The engine integrates the reactor, fits the model and writes the settings.  Overshoot, settling time, decay and areas are read from the records by this chapter, and so is the average over the pulses." },
 ];

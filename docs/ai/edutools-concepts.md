@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 402 concepts, each with one home section, and 1773 links to them from the prose of 188 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 405 concepts, each with one home section, and 1779 links to them from the prose of 189 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -136,7 +136,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 31 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 11 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
-| Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 9 chapters |
+| Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 10 chapters |
 | Recycle ratio (`recycle-ratio`) | recycle ratios | `recycle-and-purge`: Two boundaries around one loop (`step=two-boundaries-around-one-loop`) | 0 chapters |
 | Single-pass conversion (`single-pass-conversion`) | conversion per pass, per-pass conversion | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 3 chapters |
 | Overall conversion (`overall-conversion`) | overall conversions | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 0 chapters |
@@ -249,7 +249,10 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Process reaction curve (`process-reaction-curve`) | reaction curve, reaction curves | `plant-test`: One step, and a ruler (`step=one-step-and-a-ruler`) | 2 chapters |
 | Apparent dead time (`apparent-dead-time`) | - | `plant-test`: Two crossings instead of a guess (`step=two-crossings-instead-of-a-guess`) | 0 chapters |
 | Quarter decay (`quarter-decay`) | - | `plant-test`: The closed loop answers (`step=the-closed-loop-answers`) | 0 chapters |
-| Pseudorandom binary sequence (`pseudorandom-binary-sequence`) | pseudorandom sequence | `plant-test`: Many small pulses instead of one step (`step=many-small-pulses-instead-of-one-step`) | 0 chapters |
+| Pseudorandom binary sequence (`pseudorandom-binary-sequence`) | pseudorandom sequence | `plant-test`: Many small pulses instead of one step (`step=many-small-pulses-instead-of-one-step`) | 1 chapters |
+| Measurement lag (`measurement-lag`) | - | `loop-instruments`: A sensor is a small tank (`step=a-sensor-is-a-small-tank`) | 2 chapters |
+| Sample time of a controller (`sample-time`) | sample time | `loop-instruments`: A controller that looks now and then (`step=a-controller-that-looks-now-and-then`) | 1 chapters |
+| Integral windup (`integral-windup`) | - | `loop-instruments`: When the jacket can give no more (`step=when-the-jacket-can-give-no-more`) | 0 chapters |
 | Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 5 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
@@ -300,7 +303,7 @@ There are 402 concepts, each with one home section, and 1773 links to them from 
 | Frequency response (`frequency-response`) | - | `bode`: Frequency response of a linear system (`step=frequency-response-of-a-linear-system`) | 2 chapters |
 | Frequency response of a first-order lag (`first-order-frequency-response`) | - | `bode`: The first-order lag of a stirred tank (`step=the-first-order-lag-of-a-stirred-tank`) | 1 chapters |
 | Corner frequency (`corner-frequency`) | - | `bode`: Corner frequency and asymptotes (`step=corner-frequency-and-asymptotes`) | 0 chapters |
-| Phase margin (`phase-margin`) | - | `bode`: The open loop, and the two crossover frequencies (`step=the-open-loop-and-the-two-crossover-frequencies`) | 0 chapters |
+| Phase margin (`phase-margin`) | - | `bode`: The open loop, and the two crossover frequencies (`step=the-open-loop-and-the-two-crossover-frequencies`) | 1 chapters |
 | Gain margin (`gain-margin`) | - | `bode`: The open loop, and the two crossover frequencies (`step=the-open-loop-and-the-two-crossover-frequencies`) | 1 chapters |
 | Alarm flood (`alarm-flood`) | alarm floods | `operator-panels`: Alarm rate (`step=alarm-rate`) | 0 chapters |
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 7 chapters |

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 190,
+      "chapterCount": 191,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -951,6 +951,12 @@
           "label": "Test and tune",
           "why": "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each.",
           "href": "/app/?workspace=methods&tool=plant-test"
+        },
+        {
+          "tool": "loop-instruments",
+          "label": "Loop instruments",
+          "why": "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does.",
+          "href": "/app/?workspace=methods&tool=loop-instruments"
         },
         {
           "tool": "loop-placement",
@@ -4670,7 +4676,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "tank-response",
@@ -4683,6 +4689,12 @@
           "label": "Test and tune",
           "why": "A step on the jacket of a reactor, the three numbers read from it, three tuning rules, and the loop closed with each.",
           "href": "/app/?workspace=methods&tool=plant-test"
+        },
+        {
+          "tool": "loop-instruments",
+          "label": "Loop instruments",
+          "why": "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does.",
+          "href": "/app/?workspace=methods&tool=loop-instruments"
         },
         {
           "tool": "loop-placement",
@@ -4800,11 +4812,23 @@
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "loop-instruments",
+          "label": "Loop instruments",
+          "why": "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does.",
+          "href": "/app/?workspace=methods&tool=loop-instruments"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "control-valve",
+          "why": "The other end of the loop: a valve's characteristic, authority, gain and fail position."
+        }
+      ]
     },
     {
       "id": "control-loops",
@@ -6208,6 +6232,12 @@
       "referencedFrom": []
     },
     {
+      "id": "loop-instruments",
+      "home": "instrumentation",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
       "id": "loop-placement",
       "home": "control-loops",
       "family": "control-loops",
@@ -6226,6 +6256,7 @@
       "home": "pressure-and-flow",
       "family": "pressure-and-flow",
       "referencedFrom": [
+        "instrumentation",
         "control-loops"
       ]
     },

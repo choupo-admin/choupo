@@ -80,6 +80,7 @@ path = [
   "gui/src/ui/methods/optimalTemperatureTable.json",
   "gui/src/ui/methods/layersOfProtectionTable.json",
   "gui/src/ui/methods/plantTestTable.json",
+  "gui/src/ui/methods/loopInstrumentsTable.json",
   "gui/src/ui/methods/electrolyteSolubilityTable.json",
   "gui/src/ui/methods/excessPropertiesTable.json",
   "gui/src/ui/methods/twoElectrolyteRulersTable.json",

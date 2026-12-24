@@ -481,7 +481,7 @@ export const CV_LIMITS: readonly LessonLimit[] = [
       + "relations (the letdown chapter treats it), and a liquid that flashes does not obey the square-root law." },
   { id: "friction",
     title: "Stiction and hysteresis",
-    body: "A real valve sticks and lags, most of all at small openings, where these effects dominate its behavior; the curves here are smooth." },
+    body: "A real valve sticks and lags, most of all at small openings, where these effects dominate its behavior; the curves here are smooth. What the sensor at the other end of the loop adds, a {@measurement-lag|measurement lag} above all, is the subject of the chapter Loop instruments." },
   { id: "conventions",
     title: "Characteristic formulas, rangeability and minimum opening are declared values",
     body: "The names of the three inherent shapes were read in a source; their formulas, the rangeability R and the lowest controlling "

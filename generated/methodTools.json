@@ -1097,6 +1097,7 @@
       "tools": [
         "tank-response",
         "plant-test",
+        "loop-instruments",
         "loop-placement",
         "column-control",
         "bode",
@@ -1120,6 +1121,14 @@
           "entry": "plant-test",
           "tools": [
             "plant-test"
+          ]
+        },
+        {
+          "id": "instrumentation",
+          "title": "Instrumentation",
+          "entry": "loop-instruments",
+          "tools": [
+            "loop-instruments"
           ]
         },
         {
@@ -2570,8 +2579,8 @@
       ]
     }
   ],
-  "liveTools": 190,
-  "registryTools": 190,
+  "liveTools": 191,
+  "registryTools": 191,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4061,6 +4070,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=plant-test"
+    },
+    {
+      "id": "loop-instruments",
+      "label": "Loop instruments",
+      "blurb": "How a pocket, noise and a filter spoil a loop.",
+      "level": "core",
+      "discipline": "Hydraulics & control",
+      "teaches": "What stands between a process and its controller, on one temperature loop of a jacketed stirred reactor and one change at a time: a thermometer pocket as a first-order lag that makes the reactor swing and hides part of the swing; the same residence time as a tube, where the loop never settles; less gain, a phase margin by hand and derivative action as remedies; a pocket that loses heat, whose steady error the loop moves into the product; noise that the controller turns into movement of the jacket and of the reactor; a filter as one more lag, which calms the reading and not the plant; the sample time; and a jacket at its limit, with integral windup.  Nine worked examples, two controls, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=loop-instruments"
     },
     {
       "id": "loop-placement",

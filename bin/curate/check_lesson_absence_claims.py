@@ -108,6 +108,11 @@ CLAIMS = [
      [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED")]),
     (M + "PlantTestTool.tsx", "The engine refused both.", "a tuning model from a test that ends too early",
      [("present", "src/propertyOps/ReactionCurve.cpp", r"NEVER SETTLED")]),
+    #  C1062 (2026-12-24): the chapter `loop-instruments` puts small vessels where a plant has instruments.
+    (M + "loopInstrumentsLesson.ts", "The engine has no model of a sensor",
+     "a sensor, a transmitter or a filter as a class of the control or dynamic library",
+     [("absent", "src/control/**/*.H", r"class \w*(Sensor|Transmitter|Filter|Actuator)\w*"),
+      ("absent", "src/unitOperations/dynamic/*.H", r"class \w*(Sensor|Transmitter|Filter|Actuator)\w*")]),
     #  C1062 (2026-12-24): the two questions that the liquid correlation does not answer, in the engine's own words.
     (M + "diffusionFilmsLesson.ts", "The simulator refuses two questions here",
      "Wilke-Chang with water as the solute, and with a solute that has no liquid at its boiling point at 1 atm",

@@ -8392,6 +8392,39 @@
           }
         }
       ]
+    },
+    "loop-instruments": {
+      "references": [
+        {
+          "text": "Rivera, D. E.; Morari, M.; Skogestad, S. (1986). Internal model control: PID controller design. Industrial & Engineering Chemistry Process Design and Development 25(1), 252–265.",
+          "doi": "10.1021/i200032a041",
+          "note": "The rule that gives the settings of Example 1 from a declared response time.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i200032a041: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Romero Segovia, V.; Hägglund, T.; Åström, K. J. (2014). Measurement noise filtering for PID controllers. Journal of Process Control 24(4), 299–313.",
+          "doi": "10.1016/j.jprocont.2014.01.017",
+          "note": "Further reading: a filter and a controller designed together; the source of no number here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.jprocont.2014.01.017: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
+          "note": "A textbook for further reading on instruments and digital control; the source of no number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "bibliographic record carried from tank-response and loop-placement, where the title page was checked (2026-11-22); not read for this chapter",
+            "date": "2026-12-24"
+          }
+        }
+      ]
     }
   }
 }

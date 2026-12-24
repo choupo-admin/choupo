@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 402,
-  "linkCount": 1773,
-  "chapterCount": 188,
+  "conceptCount": 405,
+  "linkCount": 1779,
+  "chapterCount": 189,
   "concepts": [
     {
       "id": "exact-differential",
@@ -5118,6 +5118,10 @@
           "marks": 1
         },
         {
+          "tool": "loop-instruments",
+          "marks": 1
+        },
+        {
           "tool": "fast-and-slow",
           "marks": 1
         },
@@ -9097,6 +9101,65 @@
       "toolLabel": "Test and tune",
       "key": "many-small-pulses-instead-of-one-step",
       "title": "Many small pulses instead of one step",
+      "linkedFrom": [
+        {
+          "tool": "loop-instruments",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "measurement-lag",
+      "name": "Measurement lag",
+      "terms": [
+        "measurement lag"
+      ],
+      "not": [],
+      "tool": "loop-instruments",
+      "toolLabel": "Loop instruments",
+      "key": "a-sensor-is-a-small-tank",
+      "title": "A sensor is a small tank",
+      "linkedFrom": [
+        {
+          "tool": "plant-test",
+          "marks": 1
+        },
+        {
+          "tool": "control-valve",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "sample-time",
+      "name": "Sample time of a controller",
+      "terms": [
+        "sample time of a controller",
+        "sample time"
+      ],
+      "not": [],
+      "tool": "loop-instruments",
+      "toolLabel": "Loop instruments",
+      "key": "a-controller-that-looks-now-and-then",
+      "title": "A controller that looks now and then",
+      "linkedFrom": [
+        {
+          "tool": "bode",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "integral-windup",
+      "name": "Integral windup",
+      "terms": [
+        "integral windup"
+      ],
+      "not": [],
+      "tool": "loop-instruments",
+      "toolLabel": "Loop instruments",
+      "key": "when-the-jacket-can-give-no-more",
+      "title": "When the jacket can give no more",
       "linkedFrom": []
     },
     {
@@ -10524,7 +10587,12 @@
       "toolLabel": "Frequency response (Bode diagram)",
       "key": "the-open-loop-and-the-two-crossover-frequencies",
       "title": "The open loop, and the two crossover frequencies",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "loop-instruments",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "gain-margin",
@@ -17693,6 +17761,29 @@
         {
           "concept": "arrhenius-law",
           "in": "How long the model holds"
+        },
+        {
+          "concept": "measurement-lag",
+          "in": "No noise of the instrument"
+        }
+      ]
+    },
+    {
+      "tool": "loop-instruments",
+      "label": "Loop instruments",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "time-constant",
+          "in": "A loop that reads the reactor itself"
+        },
+        {
+          "concept": "phase-margin",
+          "in": "Slow down, or look ahead"
+        },
+        {
+          "concept": "pseudorandom-binary-sequence",
+          "in": "Noise goes through the controller"
         }
       ]
     },
@@ -17766,6 +17857,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Choked flow and cavitation"
+        },
+        {
+          "concept": "measurement-lag",
+          "in": "Stiction and hysteresis"
         }
       ]
     },
@@ -19904,6 +19999,10 @@
         {
           "concept": "steady-state",
           "in": "Gain, integrator and dead time"
+        },
+        {
+          "concept": "sample-time",
+          "in": "Phase bias of the measurement"
         },
         {
           "concept": "process-reaction-curve",
