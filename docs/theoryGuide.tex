@@ -11199,8 +11199,8 @@ comparison; the README gives every row and the stand-ins.
 The two models were kept for different work and overlap in one place: a single salt in water at 25~\textdegree C.
 
 \paragraph{What each model is for.}
-Pitzer (\S\ref{ch:electrolytes} for one salt, \S\ref{ch:pitzer-hmw} for a mixture), with Davies for dilute waters, serves speciation, scaling and osmotic pressure: water only, near 25~\textdegree C (about 15 to 40~\textdegree C), to about
-6~mol/kg.  The set of pair and mixing parameters is kept as it is.  eNRTL (\S\ref{ch:enrtl}) serves mixed solvents (\S\ref{sec:enrtl-mixed}) and amine gas treating.  The Edwards truncation (\S\ref{ch:edwards}) serves NH$_3$, CO$_2$ and H$_2$S dissolved in
+Pitzer (\S\ref{ch:electrolytes} for one salt, \S\ref{ch:pitzer-hmw} for a mixture), with Davies for dilute waters, serves speciation, scaling and osmotic pressure: water only, to about
+6~mol/kg, and near 25~\textdegree C unless the pair carries temperature terms (that of NaCl is held to measurements from 0 to 100~\textdegree C by \code{archer01\_nacl\_cold\_to\_hot}).  The set of pair and mixing parameters is kept as it is.  eNRTL (\S\ref{ch:enrtl}) serves mixed solvents (\S\ref{sec:enrtl-mixed}) and amine gas treating.  The Edwards truncation (\S\ref{ch:edwards}) serves NH$_3$, CO$_2$ and H$_2$S dissolved in
 water without an amine.  Two very concentrated mixtures have a formulation of their own: that of LiBr--water is found by the engine from the exact set of components (\S\ref{sec:dedicated-formulation}), and that of NaOH--water is named by the case
 (\code{OlssonNaOH}, \S\ref{sec:olsson-naoh}).
 

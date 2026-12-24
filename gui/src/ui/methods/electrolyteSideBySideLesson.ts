@@ -54,12 +54,12 @@ export const SBS_STEPS: readonly LessonStep[] = [
     title: "What each model is for",
     body: "A desalination plant and an amine absorber ask different things of a model.\n\nA natural water holds many ions at low or moderate concentration, close to 25 °C.  The question is which solid deposits first and how "
       + "much pressure a membrane needs.  The {@pitzer-equations|Pitzer equations} are the fine ruler for this work.  They hold a few numbers for each pair of ions and further numbers for the mixtures, fitted one salt after the other.  Where the data are, "
-      + "the result is the most precise of the engine.  The price is a narrow field: water as the only solvent, roughly 15 to 40 °C, and up to about 6 mol/kg.  In the most dilute waters the Davies equation is enough.\n\n"
+      + "the result is the most precise of the engine.  The price is a narrow field: water as the only solvent, up to about 6 mol/kg, and for most pairs a temperature near 25 °C.  A few pairs carry temperature terms and reach further; that of sodium chloride is held to measurements from 0 to 100 °C.  In the most dilute waters the Davies equation is enough.\n\n"
       + "A second solvent, such as an alcohol, screens the charges less than water does.  The eNRTL model can follow this.  Its long-range term takes the permittivity of the mixture, and a "
       + "{@nrtl|local-composition} term with two numbers for each salt and solvent describes the near neighbors.  The same model serves the amine solutions that take carbon dioxide out of a gas.  Its records for a single salt in water hold at 25 °C only.\n\n"
       + "Ammonia, carbon dioxide and hydrogen sulfide dissolve in water partly as neutral molecules.  The Edwards form of the Pitzer equations adds terms for them.\n\nA few very concentrated mixtures have a formulation written for them alone.  "
       + "For lithium bromide in water, the liquid of an {@absorption-refrigeration|absorption chiller}, the engine finds it from the list of components.  For caustic soda in water the case names it.",
-    note: "In the engine: the formulation of an exact set of components is looked up when the package is built (src/thermo/DedicatedFormulation.cpp, line 156), and the run announces it with its citation and its window.  "
+    note: "In the engine: the formulation of an exact set of components is looked up when the package is built (src/thermo/DedicatedFormulation.cpp, line 156), and the run announces it with its citation and its window.  The case archer01_nacl_cold_to_hot compares the pair of sodium chloride with measurements at 0, 25, 50 and 100 °C.  "
       + "For caustic soda the case declares the model OlssonNaOH.  An amine case declares eNRTL with a named set of parameters, as mea01_austgen1989 and mea03_zhang2011 do.",
   },
   {

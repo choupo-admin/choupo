@@ -145,7 +145,7 @@ export function ElectrolyteSideBySideTool({ runs }: { runs?: SbsRuns } = {}): JS
   const rolesCard = (
     <Panel id="roles" title="The electrolyte models of the engine" origin="reference" note="the counts are those of data/standards, generated with the catalogue; the ranges are those the records declare, and that of Pitzer is the project's rule of use">
       <Rows id="role" min={620} head={["model", "work", "records in the catalogue", "limits"]} rows={[
-        { key: "pitzer", cells: ["Pitzer, with Davies for dilute waters", "speciation, scaling and osmotic pressure of waters", `${RECORD_COUNT.pitzer} pairs of ions`, "water only, near 25 °C, to about 6 mol/kg"] },
+        { key: "pitzer", cells: ["Pitzer, with Davies for dilute waters", "speciation, scaling and osmotic pressure of waters", `${RECORD_COUNT.pitzer} pairs of ions`, "water only, to about 6 mol/kg; near 25 °C unless the pair carries temperature terms"] },
         { key: "enrtl", cells: ["eNRTL", "mixed solvents; amine solutions that absorb CO₂", `${RECORD_COUNT.enrtl} salts in water; sets for monoethanolamine`, "single salts at 25 °C; water and one second solvent"] },
         { key: "edwards", cells: ["Edwards-Pitzer", "NH₃, CO₂ and H₂S dissolved in water, with their ions", "ions and neutral molecules of these three gases", "water only"] },
         { key: "libr", cells: ["formulation of LiBr-water", "the solution of an absorption chiller", "one, found from the list of components", `${fx(LIBR_WINDOW.tMin, 0)} to ${fx(LIBR_WINDOW.tMax, 0)} K, to ${fx(100 * LIBR_WINDOW.wMax, 0)} % LiBr by mass; the run stops outside`] },
