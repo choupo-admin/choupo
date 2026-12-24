@@ -1262,7 +1262,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "How far molecules diffuse, and how thin a flow makes the way.",
     label: "Diffusion and films",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption", "reference"],
+    origins: ["engine", "page", "reference", "assumption"],
     teaches: "Molecular diffusion and the film that a flow leaves at a surface: the random walk and why the distance grows with the square root of time; why the diffusivity is near 1e-5 m2/s in a gas and 1e-9 in a liquid, and how it moves with temperature, pressure, viscosity and the size of the molecule; why pressure changes D and not the flux for the same mole fractions; the correlations of Fuller and of Wilke and Chang held to measured gas and liquid pairs, with the cases where they fail; a mixture with more than one D; the film thickness D/k on two packings and in a stirred cell, different for each solute in one flow; the film, penetration and boundary-layer pictures told apart by the exponent of D; and the wall of a membrane.  Ten worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:diffusion-and-films",
     fedBy: "gui/src/ui/methods/diffusionFilmsTable.json (bin/curate/c1062_diffusion_rows.py: 20 runs of choupoProps on copies of shipped cases)",
