@@ -75,12 +75,12 @@ export function ReactorFigure(): JSX.Element {
         <rect x={128} y={176} width={134} height={104} rx={14} fill={COLD} opacity={0.25} stroke={COLD} />
         <rect x={140} y={142} width={110} height={126} rx={12} fill={PAPER} stroke={INK} strokeWidth={1.8} /><path d="M141,192H249V256Q249,267 238,267H152Q141,267 141,256Z" fill={HEAT} opacity={0.3} />
         <T x={185} y={228}>A + B → P</T><T x={185} y={244} fill={DIM}>and heat</T>
-        <path d="M8,250H128" stroke={COLD} strokeWidth={4} /><path d="M128,196H40" stroke={COLD} strokeWidth={4} /><Thin from={[46, 196]} to={[24, 196]} color={COLD} width={4} /><Valve x={66} y={250} color={LOOP} /><T x={8} y={270} anchor="start" fill={COLD}>cooling water</T>
+        <path d="M8,250H128" stroke={COLD} strokeWidth={4} /><path d="M128,196H40" stroke={COLD} strokeWidth={4} /><Thin from={[46, 196]} to={[24, 196]} color={COLD} width={4} /><Valve x={66} y={250} color={LOOP} /><T x={8} y={238} anchor="start" fill={COLD}>cooling</T><T x={8} y={270} anchor="start" fill={COLD}>water</T>
         <rect x={334} y={12} width={58} height={36} rx={6} fill={COLD} opacity={0.25} stroke={COLD} /><T x={363} y={34}>tank of B</T><path d="M363,48V112H222V142" fill="none" stroke={INK} strokeWidth={2.4} /><Valve x={363} y={76} color={ALARM} up /><Valve x={288} y={112} color={TRIP} />
         <path d="M166,142V62H100" fill="none" stroke={INK} strokeWidth={2.4} /><Valve x={166} y={96} color={RELIEF} up /><Thin from={[106, 62]} to={[84, 62]} width={2.4} /><rect x={18} y={44} width={64} height={36} rx={6} fill="none" stroke={INK} /><T x={50} y={66}>catch tank</T><L x={178} y={92} fill={RELIEF} bold>4 relief</L><L x={178} y={106} fill={RELIEF} bold>valve</L>
         {[[196, "3 trip", TRIP], [226, "2 alarm", ALARM], [256, "1 loop", LOOP]].map(([y, name, c]) => <g key={name}><line x1={250} x2={334} y1={y as number} y2={y as number} stroke={INK} strokeWidth={1.2} /><Thermo x={292} y={y as number} /><Tag x={334} y={y as number} color={c as string}>{name}</Tag></g>)}
         <Wire pts={[[352, 184], [352, 146], [288, 146], [288, 122]]} color={TRIP} /><Wire pts={[[406, 226], [420, 226], [420, 76], [374, 76]]} color={ALARM} /><Wire pts={[[370, 268], [370, 306], [66, 306], [66, 260]]} color={LOOP} />
-        <L x={424} y={140} anchor="end" fill={ALARM}>operator</L>
+        <L x={414} y={134} anchor="end" fill={ALARM}>operator</L>
       </svg>
     </Frame>
   );
@@ -128,14 +128,15 @@ export function ClockFigure(): JSX.Element {
 
 export function StoriesFigure({ interval }: { interval: number }): JSX.Element {
   const d = dosed(interval), min = (s: number): number => s / 60, last = ((d.curve.free.T.length - 1) * d.curve.free.every) / 60, tick = [0.5, 1, 2, 5, 10, 20, 50].find((k) => last / k <= 7)!;
+  const same = d.stopOnTrip.portions === d.lastUsefulPortions;
   const X = scale(0, last, 46, 336), Y = scale(328, 392, 256, 40), px = (c: readonly [number, number][]): Pt[] => c.filter(([, v]) => v <= 391.5).map(([t, v]) => [X(min(t)), Y(v)]), [below, above] = split(curveOf(d.curve.free), d.boilingPoint);
   return (
-    <Frame id="stories" caption={`One portion every ${interval} s, cooling lost at time zero.  Red: nobody stops the feed, dashed once the mass should boil.  Blue: the feed stops at the last useful moment.  Violet: the trip stops the feed when the reactor crosses 340 K.  The shaded strip is the operator's window, from the alarm to the last useful moment.  The small teeth are portions at 330 K that fall into a hotter mass.`}>
+    <Frame id="stories" caption={`One portion every ${interval} s, cooling lost at time zero.  Red: nobody stops the feed, dashed once the mass should boil.  Blue: the feed stops at the last useful moment.  Violet: the trip stops the feed when the reactor crosses 340 K.  The shaded strip is the operator's window, from the alarm to the last useful moment.  The small teeth are portions at 330 K that fall into a hotter mass.${same ? "  Blue and violet coincide, because no portion is due between the two stops." : ""}`}>
       <svg viewBox="0 0 430 296" style={wide(660)} role="img" aria-label={`Temperature after the loss of cooling with one portion every ${interval} seconds, for three ends`}>
         <rect x={X(min(d.alarm))} width={X(min(d.deadline)) - X(min(d.alarm))} y={40} height={216} fill={HEAT} opacity={0.13} data-window={d.window} />
         <Axes x0={46} x1={336} y0={256} y1={40} X={X} Y={Y} xt={range(0, Math.floor(last / tick) * tick, tick)} yt={range(330, 390, 10)} xname="time after the loss of cooling, min" yname="temperature, K" />
         <Level y={Y(DECLARED.alarm)} x0={46} x1={336} color={ALARM} name="alarm" dash="5 4" dy={8} /><Level y={Y(DECLARED.trip)} x0={46} x1={336} color={TRIP} name="trip setting" dash="5 4" dy={0} /><Level y={Y(d.boilingPoint)} x0={46} x1={336} color={LOSS} name="boiling point" dy={-2} />
-        <path d={line(px(curveOf(d.curve.trip)))} fill="none" stroke={TRIP} strokeWidth={2.2} data-curve="trip" /><path d={line(px(curveOf(d.curve.last)))} fill="none" stroke={COLD} strokeWidth={2.2} data-curve="last" />
+        <path d={line(px(curveOf(d.curve.last)))} fill="none" stroke={COLD} strokeWidth={2.2} data-curve="last" /><path d={line(px(curveOf(d.curve.trip)))} fill="none" stroke={TRIP} strokeWidth={2.2} strokeDasharray={same ? "7 7" : undefined} data-curve="trip" />
         <path d={line(px(below))} fill="none" stroke={LOSS} strokeWidth={2.2} data-curve="free" /><path d={line(px(above))} fill="none" stroke={LOSS} strokeWidth={1.8} strokeDasharray="4 4" />
         <L x={(X(min(d.alarm)) + X(min(d.deadline))) / 2} y={55} anchor="middle" fill={ALARM} bold>{f(d.window / 60, d.window < 1000 ? 1 : 0)} min</L>
       </svg>
@@ -152,7 +153,7 @@ export function WindowFigure({ interval }: { interval: number }): JSX.Element {
         <rect x={46} width={358} y={Y(10)} height={236 - Y(10)} fill={LOSS} opacity={0.08} />
         <Axes x0={46} x1={404} y0={236} y1={34} X={X} Y={Y} xt={[]} yt={[1, 2, 5, 10, 20, 50, 100, 200]} yname="window, min" />
         <line x1={46} x2={404} y1={Y(10)} y2={Y(10)} stroke={LOSS} strokeWidth={1.8} /><line x1={46} x2={404} y1={Y(40)} y2={Y(40)} stroke={FLOW} strokeWidth={1.8} /><L x={52} y={Y(10) - 5} fill={LOSS}>10 min: fails 1 in 10</L><L x={52} y={Y(40) - 5} fill={FLOW}>40 min: fails 1 in 100</L>
-        {pts.map((p, i) => <g key={p.id}><circle cx={X(i)} cy={Y(p.w / 60)} r={p.id === interval ? 7.5 : 4.6} fill={p.id ? COLD : REJECT} data-window-of={p.id} /><L x={X(i)} y={Y(p.w / 60) + (p.id === interval ? 21 : 18)} anchor="middle" bold>{f(p.w / 60, p.w < 1000 ? 1 : 0)}</L><T x={X(i)} y={252}>{p.name}</T></g>)}
+        {pts.map((p, i) => <g key={p.id}><circle cx={X(i)} cy={Y(p.w / 60)} r={p.id === interval ? 7.5 : 4.6} fill={p.id ? COLD : REJECT} data-window-of={p.id} /><L x={X(i)} y={Y(p.w / 60) + (p.id === 450 ? (p.id === interval ? -12 : -9) : p.id === interval ? 21 : 18)} anchor="middle" bold>{f(p.w / 60, p.w < 1000 ? 1 : 0)}</L><T x={X(i)} y={252}>{p.name}</T></g>)}
         <T x={404} y={269} anchor="end" fill={DIM}>time between two portions</T>
       </svg>
     </Frame>
@@ -170,14 +171,14 @@ export function QuenchFigure(): JSX.Element {
         <svg viewBox="0 0 306 280" style={wide(440)} role="img" aria-label="Temperature against time for a quench at three instants">
           <Axes x0={42} x1={292} y0={236} y1={34} X={X} Y={Y} xt={range(0, 600, 100)} yt={range(310, 410, 20)} xname="time after the loss of cooling, s" yname="temperature, K" />
           <path d={line(free)} fill="none" stroke={DIM} strokeWidth={1.8} strokeDasharray="4 4" /><L x={X(330)} y={Y(404) + 14}>no quench</L>
-          {BATCH.quenchByTime.filter((q) => q.at < BATCH.boils).map((q, i) => <g key={q.at}><path d={line(curveOf(q.curve).map(([t, v]): Pt => [X(t), Y(v)]))} fill="none" stroke={colors[i]} strokeWidth={2.2} data-quench={q.at} /><L x={X(q.at) + (i === 2 ? 5 : 3)} y={Y(q.mixed) + (i === 2 ? 14 : 15)} fill={colors[i]} bold>{q.at} s</L></g>)}
-          <L x={292} y={Y(BATCH.quenchOnTrip.end) - 8} anchor="end">all end at {f(BATCH.quenchOnTrip.end, 0)} K</L>
+          {BATCH.quenchByTime.filter((q) => q.at < BATCH.boils).map((q, i) => <g key={q.at}><path d={line(curveOf(q.curve).map(([t, v]): Pt => [X(t), Y(v)]))} fill="none" stroke={colors[i]} strokeWidth={2.2} data-quench={q.at} /><L x={X(q.at) + [3, 5, 5][i]!} y={Y(q.mixed) + [15, -6, 14][i]!} fill={colors[i]} bold>{q.at} s</L></g>)}
+          <L x={292} y={Y(BATCH.quenchOnTrip.end) - 8} anchor="end">later all reach {f(BATCH.quenchOnTrip.end, 0)} K</L>
         </svg>
         <svg viewBox="0 0 306 280" style={wide(440)} role="img" aria-label="Final temperature and boiling point against the solvent added">
           <Axes x0={42} x1={292} y0={236} y1={34} X={M} Y={YM} xt={range(0, 30, 5)} yt={range(330, 410, 10)} xname="cold solvent added, mol" yname="temperature, K" />
           <path d={line(mol.map((m): Pt => [M(m), YM(quenchEnd(m))]))} fill="none" stroke={INK} strokeWidth={2.2} /><path d={line(mol.map((m): Pt => [M(m), YM(quenchBoils(m))]))} fill="none" stroke={LOSS} strokeWidth={2.2} />
           {BATCH.quenchByAmount.map((q) => <circle key={q.mol} cx={M(q.mol)} cy={YM(q.end)} r={4.2} fill={INK} stroke={PAPER} data-amount={q.mol} />)}
-          <L x={M(29.5)} y={YM(quenchBoils(29)) - 8} anchor="end" fill={LOSS} bold>boiling point</L><L x={M(17)} y={YM(quenchEnd(17)) - 2}>final temperature</L><L x={M(2.4)} y={YM(quenchEnd(2.4)) - 6}>too small</L>
+          <L x={M(29.5)} y={YM(quenchBoils(29)) - 8} anchor="end" fill={LOSS} bold>boiling point</L><L x={M(17.6)} y={YM(quenchEnd(17)) - 3}>final temperature</L><L x={M(2.4)} y={YM(quenchEnd(2.4)) - 6}>too small</L>
         </svg>
       </Panels>
     </Frame>

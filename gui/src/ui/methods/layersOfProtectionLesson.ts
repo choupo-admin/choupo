@@ -87,7 +87,7 @@ export const LAYERS_STEPS: readonly LessonStep[] = [
       + "The third is a property: the {@bubble-point|bubble point} of the mass in the vessel at the instant of the failure.  As the light reactants turn into a heavy product, the boiling point rises, so this fixed value is the cautious choice.  The chapter uses it everywhere.\n\n"
       + "The figure is the clock of the scenario.  Read the time at each crossing.  The curve gets steeper all the way, so the last ten kelvin take much less time than the first ten.  What the operator has is the distance between the alarm and the boiling point.  "
       + "Beyond the boiling point the curve is dashed, because the run treats the content as a liquid that cannot boil.",
-    formula: String.raw`\frac{dT}{dt} = \frac{k(T)\, n_\mathrm{B}\, (-\Delta H_\mathrm{r})}{C}`,
+    formula: String.raw`\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{k(T)\, n_\mathrm{B}\, (-\Delta H_\mathrm{r})}{C}`,
     where: [
       { sym: "T", means: "Temperature of the reactor.", unit: "K" },
       { sym: "t", means: "Time after the loss of cooling.", unit: "s" },
@@ -110,7 +110,7 @@ export const LAYERS_STEPS: readonly LessonStep[] = [
       + "How many minutes does an operator need?  The report that the UK safety regulator published after a depot fire quotes a handbook on this subject: with ten minutes an operator fails to respond about once in ten times, and with forty minutes about once in a hundred.  The second figure draws both lines.  Above the first line this chapter counts the operator as one layer that fails once in ten.  Below it the operator does not count.  "
       + "The same person and the same alarm are a layer in one plant and none in another.\n\n"
       + "The trip has a clock too.  It needs no time to think, but its valve needs time to close, and with fast dosing less than a minute is left.\n\n"
-      + "And the batch?  All of B is already inside.  There is no feed to stop, so an alarm or a trip on the feed protects nothing, however fast it is.  A layer that works for one way of running is no layer for the other.  The batch needs another action, and the next section gives it one.",
+      + "And the batch?  All of B is already inside.  Nothing is left to feed, so an alarm or a trip on the feed protects nothing, however fast it is.  A layer that works for one way of running is no layer for the other.  The batch needs another action, and the next section gives it one.",
     formula: String.raw`t_\mathrm{w} = t_\mathrm{last} - t_\mathrm{signal}`,
     where: [
       { sym: "t_\\mathrm{w}", means: "Window: the time that the process leaves for the action.", unit: "s" },
@@ -119,7 +119,7 @@ export const LAYERS_STEPS: readonly LessonStep[] = [
     ],
     leadsTo: { tool: "operator-panels", toolLabel: "Operator panels", stepTitle: "Alarm rate",
       body: "Ten minutes assume one alarm.  That section shows what happens to the time when many come together." },
-    note: "In the engine: the simulator has no thermometer, alarm or trip.  A first run gives the instant at which the reactor crosses the setting.  A second run stops the feed there.",
+    note: "In the engine: an alarm or a trip is made with two runs.  The first gives the instant at which the reactor crosses the setting.  The second stops the feed there.",
   },
   {
     n: 5,
@@ -131,9 +131,9 @@ export const LAYERS_STEPS: readonly LessonStep[] = [
       + "The right plot changes the amount.  The falling line is the final temperature.  The rising line is the boiling point, which also moves, because the solvent boils higher than the reactants.  Left of the crossing the quench is too small, and the batch boils in spite of it.  The chapter takes 15 mol, well to the right.\n\n"
       + "More is not always better.  A very large quench leaves the mass cold with B still in it.  The reaction then goes on slowly, and the heat is postponed and not removed.\n\nSo this trip passes both tests, time and size.  It earns the credit that the trip on the feed cannot have in a batch.",
     derivation: [
-      { step: "Without the quench, all the heat of B stays in the batch and takes it from \\(T_0\\) to \\(T_\\mathrm{ad}\\).", eq: String.raw`C\, (T_\mathrm{ad} - T_0) = n_{\mathrm{B},0}\, (-\Delta H_\mathrm{r})` },
-      { step: "With the quench, the same heat also warms the solvent from \\(T_\\mathrm{q}\\).", eq: String.raw`C\, (T_\mathrm{f} - T_0) + n\, c_\mathrm{S}\, (T_\mathrm{f} - T_\mathrm{q}) = n_{\mathrm{B},0}\, (-\Delta H_\mathrm{r})` },
-      { step: "Set the two left sides equal and solve for the final temperature.  No time is left in it.", eq: String.raw`T_\mathrm{f} = \frac{C\, T_\mathrm{ad} + n\, c_\mathrm{S}\, T_\mathrm{q}}{C + n\, c_\mathrm{S}}` },
+      { step: "Without the quench, all the heat \\(Q_\\mathrm{B}\\) that B can give stays in the batch and takes it from \\(T_0\\) to \\(T_\\mathrm{ad}\\).", eq: String.raw`Q_\mathrm{B} = C\, (T_\mathrm{ad} - T_0)` },
+      { step: "With the quench, the same heat also warms the solvent from \\(T_\\mathrm{q}\\).", eq: String.raw`Q_\mathrm{B} = C\, (T_\mathrm{f} - T_0) + n\, c_\mathrm{S}\, (T_\mathrm{f} - T_\mathrm{q})` },
+      { step: "Set the two right sides equal and solve for the final temperature.  No time is left in it.", eq: String.raw`T_\mathrm{f} = \frac{C\, T_\mathrm{ad} + n\, c_\mathrm{S}\, T_\mathrm{q}}{C + n\, c_\mathrm{S}}` },
     ],
     formula: String.raw`T_\mathrm{f} = \frac{C\, T_\mathrm{ad} + n\, c_\mathrm{S}\, T_\mathrm{q}}{C + n\, c_\mathrm{S}}`,
     where: [
@@ -144,8 +144,7 @@ export const LAYERS_STEPS: readonly LessonStep[] = [
       { sym: "n", means: "Solvent added.", unit: "mol" },
       { sym: "c_\\mathrm{S}", means: "Molar heat capacity of the solvent.", unit: "J/(mol K)" },
       { sym: "T_\\mathrm{q}", means: "Temperature of the solvent in its tank, 293.15 K.", unit: "K" },
-      { sym: "n_{\\mathrm{B},0}", means: "B in the batch at the instant of the failure.", unit: "mol" },
-      { sym: "\\Delta H_\\mathrm{r}", means: "Heat of reaction for each mole of B.", unit: "J/mol" },
+      { sym: "Q_\\mathrm{B}", means: "Heat that all the B in the batch can still give.", unit: "J" },
     ],
   },
   {
@@ -182,16 +181,16 @@ export const LAYERS_STEPS: readonly LessonStep[] = [
     title: "A trip sleeps",
     defines: [{ id: "proof-test", name: "Proof test", terms: ["proof test", "proof tests"] }],
     body: "A smoke detector hangs on the ceiling for years and does nothing.  Is it well, or is it dead?  From below both look the same.  Only the test button tells, or the fire.\n\n"
-      + "A trip is such a device.  It waits for a day that may never come.  If its valve seizes in March, nobody knows.  A pump that stops is noticed within the hour.  The failure of a sleeping device is found only by a test or by a demand.\n\n"
+      + "A trip is such a device.  It waits for a day that may never come.  If its valve seizes in March, nobody knows.  A pump that stops is noticed within the hour.  The failure of a sleeping device shows only on the day it is needed, or in a proof test.  That is a test made on purpose, at fixed intervals, to see whether the device still works.\n\n"
       + "Let such failures come at a constant rate.  The chance that the trip is already dead then grows with the time since the last test.  A test that finds it well sets the chance back to zero.  A test that finds it dead leads to a repair, with the same result.  This gives the saw-tooth in the figure.  The demand can come on any day, so what counts is the average height of the teeth, and that is half a tooth.  "
-      + "Test twice as often, and the average halves.  Never test, and the curve climbs without end.\n\n"
+      + "Test twice as often, and the average halves.  Never test, and the curve goes on climbing.\n\n"
       + "Two trips in parallel do much better, as long as nothing kills both.  A small share of common failures, such as the same dirt in both valves, soon decides the result.\n\n"
       + "The probability is often given as a class, the safety integrity level.  Each level is a band of one power of ten.  The table is taken from a report of a US safety board, which prints it for the standard in use there.\n\n"
       + "A test has to wake the whole chain.  Sending a false signal to the logic and watching a lamp tests half a trip.  The regulator's report asks for a test from end to end, with the sensor and the valve in it.",
     derivation: [
-      { step: "Failures come at the constant rate \\(\\lambda\\).  The chance of being dead at a time \\(t\\) after a test is", eq: String.raw`p(t) = 1 - e^{-\lambda t} \approx \lambda t \qquad (\lambda t \ll 1)` },
-      { step: "The demand can come at any time between two tests, so take the average over the interval \\(\\tau\\).", eq: String.raw`P = \frac{1}{\tau} \int_0^{\tau} \lambda t\, dt = \frac{\lambda \tau}{2}` },
-      { step: "Two independent trips tested together are both dead with the chance \\((\\lambda t)^2\\).  The average of a square is a third, not a quarter.", eq: String.raw`P_2 = \frac{1}{\tau} \int_0^{\tau} (\lambda t)^2\, dt = \frac{(\lambda \tau)^2}{3}` },
+      { step: "Failures come at the constant rate \\(\\lambda\\).  The chance of being dead at a time \\(t\\) after a test is", eq: String.raw`p(t) = 1 - \exp(-\lambda t) \approx \lambda t \qquad (\lambda t \ll 1)` },
+      { step: "The demand can come at any time between two tests, so take the average over the interval \\(\\tau\\).", eq: String.raw`P = \frac{1}{\tau} \int_0^{\tau} \lambda t\, \mathrm{d}t = \frac{\lambda \tau}{2}` },
+      { step: "Two independent trips tested together are both dead with the chance \\((\\lambda t)^2\\).  The average of a square is a third, not a quarter.", eq: String.raw`P_2 = \frac{1}{\tau} \int_0^{\tau} (\lambda t)^2\, \mathrm{d}t = \frac{(\lambda \tau)^2}{3}` },
       { step: "If a share \\(\\beta\\) of the failures takes both trips at once, that share behaves like a single trip and is added.", eq: String.raw`P_2 \approx \frac{(\lambda \tau)^2}{3} + \beta\, \frac{\lambda \tau}{2}` },
     ],
     formula: String.raw`P = \frac{\lambda \tau}{2} \qquad P_2 \approx \frac{(\lambda \tau)^2}{3} + \beta\, \frac{\lambda \tau}{2}`,

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 389 concepts, each with one home section, and 1746 links to them from the prose of 184 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 393 concepts, each with one home section, and 1750 links to them from the prose of 185 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -133,7 +133,7 @@ There are 389 concepts, each with one home section, and 1746 links to them from 
 | Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 6 chapters |
 | Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 25 chapters |
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 16 chapters |
-| Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 30 chapters |
+| Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 31 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 11 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 8 chapters |
@@ -318,10 +318,14 @@ There are 389 concepts, each with one home section, and 1746 links to them from 
 | Case folder (`case-folder`) | case folders | `case-assembly`: Layout of a case (`step=layout-of-a-case`) | 1 chapters |
 | Precedence of records (`record-precedence`) | record precedence | `case-assembly`: Precedence of records (`step=precedence-of-records`) | 0 chapters |
 | Estimate class (`estimate-class`) | estimate classes, class of estimate, classes of estimate | `front-end-loading`: Estimate classes (`step=estimate-classes`) | 1 chapters |
-| Protective layer (`protective-layer`) | protective layers, layers of protection | `process-safety`: Failure of protective layers: Gall and Kletz (`step=failure-of-protective-layers-gall-and-kletz`) | 0 chapters |
+| Protective layer (`protective-layer`) | protective layers, layers of protection | `process-safety`: Failure of protective layers: Gall and Kletz (`step=failure-of-protective-layers-gall-and-kletz`) | 1 chapters |
 | Inherently safer design (`inherently-safer-design`) | inherently safer, inherent safety | `process-safety`: The inherently safer principles (`step=the-inherently-safer-principles`) | 1 chapters |
 | MTSR (`mtsr`) | maximum temperature of the synthesis reaction | `process-safety`: Cooling failure, accumulation and the MTSR (`step=cooling-failure-accumulation-and-the-mtsr`) | 1 chapters |
 | Criticality class (`criticality-class`) | criticality classes | `process-safety`: The five criticality classes (`step=the-five-criticality-classes`) | 0 chapters |
+| Deviation and guide word (`hazop-deviation`) | guide word, guide words, HAZOP | `layers-of-protection`: From a line to a deviation (`step=from-a-line-to-a-deviation`) | 0 chapters |
+| Independent protection layer (`independent-protection-layer`) | independent protection layers | `layers-of-protection`: Is the layer independent? (`step=is-the-layer-independent`) | 1 chapters |
+| Probability of failure on demand (`probability-of-failure-on-demand`) | failure on demand | `layers-of-protection`: The arithmetic of layers (`step=the-arithmetic-of-layers`) | 0 chapters |
+| Proof test (`proof-test`) | proof tests | `layers-of-protection`: A trip sleeps (`step=a-trip-sleeps`) | 0 chapters |
 | Set pressure (`set-pressure`) | - | `overpressure`: Operating, design, set and relieving pressure (`step=operating-design-set-and-relieving-pressure`) | 0 chapters |
 | Back pressure (`back-pressure`) | - | `overpressure`: Relief devices and back pressure (`step=relief-devices-and-back-pressure`) | 0 chapters |
 | View factor (`view-factor`) | view factors | `pool-fire`: Solid-flame model and the view factor (`step=solid-flame-model-and-the-view-factor`) | 0 chapters |

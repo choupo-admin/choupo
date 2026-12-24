@@ -67,7 +67,7 @@ export type MethodToolId =
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
-  | "quality-control"
+  | "quality-control" | "layers-of-protection"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -2619,6 +2619,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Inherent safety and layers of protection as a handbook chapter with a live engine: Gall beside Kletz, Flixborough and Bhopal; Stoessel's cooling-failure scenario on a fictitious reaction (accumulation, MTSR, technical limit as a bubble point, T_D24, the five criticality classes); a batch and a dosed reactor, the class of a scenario against the class of the process, the margin along the run; a dosing vessel that bounds a feed failure; a 150 bar and a 50 bar ammonia loop with volumetric flow, a partial inventory and, at 50 bar, about four times as much ammonia in the recycle stream; each relation as the engine evaluates it, with nine worked examples.",
     theory: "ch:batch-adiabatic",
+  },
+  //  C1062 (2026-12-24): one reactor that loses its cooling, followed from the deviation to the frequency; copies of batch26 and
+  //  batch27, recorded by bin/curate/c1062_layers_rows.py.
+  {
+    id: "layers-of-protection", level: "core",
+    blurb: "Deviation, time for each layer, independence and the arithmetic of protection.",
+    label: "Layers of protection",
+    discipline: "Process safety", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Scenarios and layers of protection on one reactor that loses its cooling: guide words on two lines of the drawing and the deviations they give; the scenario as a clock, from the failure to the alarm, the trip setting and the boiling point; the three tests of a layer, in time (the last useful stop of the feed at five dosing rates, and why a trip on the feed protects no batch), large enough (a quench by the first law, whose final temperature does not depend on its instant) and independent (one thermometer for three devices); the frequency of the cause times the probabilities of failure on demand, first on the UK regulator's worked tank overfill and then on seven ladders of the reactor; a trip that sleeps, its test interval, two trips with a common cause and the safety integrity levels; and why the relief valve is last.  Ten worked examples, four problems with solutions and a quiz of seven.  All frequencies are declared.",
+    theory: "sec:layers-of-protection",
+    fedBy: "gui/src/ui/methods/layersOfProtectionTable.json (bin/curate/c1062_layers_rows.py: runs of copies of batch26_cooling_failure, batch27_semibatch_dosing, bubble01_reaction_mass_boiling_point and ctrl25_tank_imposed_outflow_step)",
   },
   //  COMMISSIONED 2026-10-11 (DEV.md 4c C61): "E depois outro sobre design
   //  de sistemas para lidar com a sobre pressão".  A CONSTRUCTION beside the

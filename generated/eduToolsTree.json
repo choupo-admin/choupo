@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 186,
+      "chapterCount": 187,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -981,6 +981,12 @@
           "label": "Inherent safety",
           "why": "Removal of the hazard before protective layers are added.",
           "href": "/app/?workspace=methods&tool=process-safety"
+        },
+        {
+          "tool": "layers-of-protection",
+          "label": "Layers of protection",
+          "why": "Deviations, the time each layer has, and the arithmetic of independent layers.",
+          "href": "/app/?workspace=methods&tool=layers-of-protection"
         },
         {
           "tool": "overpressure",
@@ -4852,13 +4858,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "process-safety",
           "label": "Inherent safety",
           "why": "Removal of the hazard before protective layers are added.",
           "href": "/app/?workspace=methods&tool=process-safety"
+        },
+        {
+          "tool": "layers-of-protection",
+          "label": "Layers of protection",
+          "why": "Deviations, the time each layer has, and the arithmetic of independent layers.",
+          "href": "/app/?workspace=methods&tool=layers-of-protection"
         },
         {
           "tool": "overpressure",
@@ -4934,14 +4946,30 @@
       ],
       "line": null,
       "intro": "From a deviation to its consequence: the scenarios of a plant section and the independent layers, from the control loop and the alarm to the relief device and the bund, that stand between them.",
-      "entry": null,
+      "entry": "layers-of-protection",
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "layers-of-protection",
+          "label": "Layers of protection",
+          "why": "Deviations, the time each layer has, and the arithmetic of independent layers.",
+          "href": "/app/?workspace=methods&tool=layers-of-protection"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "operator-panels",
+          "why": "Panel elements, display forms and alarm limits on an engine-run batch rig."
+        },
+        {
+          "tool": "fault-diagnosis",
+          "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults."
+        }
+      ]
     },
     {
       "id": "overpressure-relief",
@@ -6069,7 +6097,9 @@
       "id": "fault-diagnosis",
       "home": "alarms-diagnosis",
       "family": "alarms-diagnosis",
-      "referencedFrom": []
+      "referencedFrom": [
+        "scenarios-layers"
+      ]
     },
     {
       "id": "quality-control",
@@ -6378,7 +6408,8 @@
       "home": "alarms-diagnosis",
       "family": "alarms-diagnosis",
       "referencedFrom": [
-        "safety"
+        "safety",
+        "scenarios-layers"
       ]
     },
     {
@@ -6486,6 +6517,12 @@
       "referencedFrom": [
         "ideal-reactors"
       ]
+    },
+    {
+      "id": "layers-of-protection",
+      "home": "scenarios-layers",
+      "family": null,
+      "referencedFrom": []
     },
     {
       "id": "overpressure",

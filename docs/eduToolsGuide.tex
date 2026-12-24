@@ -2232,6 +2232,18 @@ $T_\mathrm{p} + X_\mathrm{ac}\,\Delta T_\mathrm{ad}\,M_\mathrm{f}/M(t)$ holds th
 examples on the engine's runs.
 \declaredanchor{ch:batch-adiabatic}
 
+\subsection*{Layers of protection \quad(\code{tool=layers-of-protection})}\label{sec:edu-layers-of-protection}
+A handbook chapter (C1062), live, in the group \emph{Scenarios and layers of protection}.  A reactor has a temperature loop, an alarm, a trip and a relief valve: is that enough?  Nine sections with ten worked
+examples on one fictitious reaction that loses its cooling: guide words on two lines of the drawing, and the hidden deviation of a feed that comes too fast; the scenario as a clock from the failure to the boiling point; the last useful
+moment to stop the feed at five dosing rates, and why a trip on the feed protects no batch; the size of a quench by the first law, whose end does not depend on its instant; one thermometer for three devices; the frequency of the cause
+times the probabilities of failure, first on a tank overfill worked in a regulator's report and then on seven ladders of the reactor; a trip that sleeps, its test interval and two trips with a common cause; and why the relief valve is
+last.  Nine figures.  Two controls: the time between two portions (900 to 60~s) and the way the reactor is run or what is wrong with it.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page, reference or assumption.  The page starts no run: \file{layersOfProtectionTable.json} holds the results of 124 native runs on copies of \code{batch26\_cooling\_failure}, \code{batch27\_semibatch\_dosing},
+\code{bubble01\_reaction\_mass\_boiling\_point} and \code{ctrl25\_tank\_imposed\_outflow\_step}, written by \file{bin/curate/c1062\_layers\_rows.py}.  Every frequency and probability of the reactor is declared and called
+illustrative on the figure itself.
+Theory: Theory Guide, \emph{Scenarios, time to act and independent layers} (\theorydest{sec:layers-of-protection}).
+\declaredanchor{sec:layers-of-protection}
+
 \subsection*{Thermometer validation and the temperature scale \quad(\code{tool=thermometer-trust})}\label{sec:edu-thermometer-trust}
 A handbook chapter on the validation of a thermometer against a temperature known only through thermometers.  The engine solves the
 compressibility factor of nitrogen at 500.012\,K on a pressure scan whose upper end is a control; the chapter derives the first-order

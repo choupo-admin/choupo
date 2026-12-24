@@ -57,7 +57,7 @@ describe("the tree covers the live tools exactly once", () => {
       for (const c of node.children) if (isChapterRef(c)) seen.push(c.tool);
     expect(seen.length).toBe(new Set(seen).size);
     expect([...seen].sort()).toEqual([...live].sort());
-    expect(live.length).toBe(186);
+    expect(live.length).toBe(187);
     expect(idx.duplicates).toEqual([]);
     for (const t of live) expect(idx.homeOf.has(t), t).toBe(true);
   });
@@ -166,7 +166,7 @@ describe("?family= and ?node= accept any node of the tree", () => {
   });
   it("an unknown or unpublished id goes back to the home, no error", () => {
     expect(withUrl("?workspace=methods&family=no-such-node")).toBeNull();
-    expect(withUrl("?workspace=methods&family=scenarios-layers")).toBeNull();
+    expect(withUrl("?workspace=methods&family=scenarios-layers")).toBe("layers-of-protection");
     expect(nodeEntryTool(undefined)).toBeNull();
   });
 });
