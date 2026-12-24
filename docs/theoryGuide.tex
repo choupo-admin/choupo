@@ -12657,6 +12657,238 @@ cases that taught the two models are in the repository's history.
 % ---------------------------------------------------------------------
 
 % ---------------------------------------------------------------------
+\section{The extended UNIQUAC model of Thomsen: one excess Gibbs function
+for ions and water}\label{sec:extended-uniquac}
+
+The extended UNIQUAC model~\cite{Thomsen1996EUQ,Thomsen2005EUQ} is selected by
+\code{model extendedUNIQUAC/Thomsen1996;} (op \code{ionActivity}; registered as
+a per-ion aqueous activity model under its SET-bound key only, the shape of
+\code{eNRTL/Austgen1989}).  It is a Debye--H\"uckel term plus the standard
+UNIQUAC term, with ion-specific volume and surface parameters $r_i$, $q_i$ and
+interaction energies linear in temperature; activities, the water activity,
+the heat of mixing and the heat capacity all come from the ONE excess Gibbs
+function below.  Every equation is the papers' and is cited where it is used.
+
+\paragraph{The function.}  On the mole-fraction scale over water ($w$) and
+every ion~\cite[Appendix, eqs.~A1--A8]{Thomsen1996EUQ}:
+\begin{align}
+  \frac{G^{E,C}}{RT} &= \sum_i x_i\ln\frac{\phi_i}{x_i}
+     - \frac{z}{2}\sum_i q_i x_i\ln\frac{\phi_i}{\theta_i},\qquad
+     \phi_i=\frac{x_ir_i}{\sum_l x_lr_l},\quad
+     \theta_i=\frac{x_iq_i}{\sum_l x_lq_l},\label{eq:euq-comb}\\
+  \frac{G^{E,R}}{RT} &= -\sum_i x_iq_i\ln\Bigl(\sum_k\theta_k\psi_{ki}\Bigr),
+     \qquad \psi_{kl}=\exp\Bigl(-\frac{u_{kl}-u_{ll}}{T}\Bigr),\quad
+     u_{kl}=u^0_{kl}+u^t_{kl}(T-298.15),\label{eq:euq-res}\\
+  \frac{G^{E,DH}}{RT} &= -x_wM_w\frac{4A}{b^3}\Bigl[\ln(1+b\sqrt I)
+     - b\sqrt I + \tfrac12 b^2 I\Bigr],\qquad
+     I=\frac{\tfrac12\sum_i x_iz_i^2}{x_wM_w},\label{eq:euq-dh}
+\end{align}
+with $z=10$, $b=1.5$\,(kg/mol)$^{1/2}$, $u_{kl}=u_{lk}$, and the
+Debye--H\"uckel parameter on the natural-log basis
+$A=1.131+1.335\times10^{-3}(T-273.15)+1.164\times10^{-5}(T-273.15)^2$
+(eq.~A8, stated for $273.15\le T\le383.15$\,K).  The ionic strength is on
+the TRUE water of the solution~\cite[eq.~7]{Thomsen2005EUQ}.
+
+\paragraph{Activity coefficients and their reference states.}  Water is
+symmetric ($\gamma_w\to1$ pure); an ion is unsymmetric ($\gamma_i^*\to1$ at
+infinite dilution in water).  The UNIQUAC parts are symmetric and are divided
+by their values at $x_w=1$~\cite[eqs.~8,~9,~17,~18]{Thomsen2005EUQ},
+\cite[eqs.~6.68--6.69]{Thomsen2009Compendium}:
+\begin{align}
+  \ln\gamma_i^C &= \ln\frac{\phi_i}{x_i}+1-\frac{\phi_i}{x_i}
+     -\frac z2q_i\Bigl[\ln\frac{\phi_i}{\theta_i}+1-\frac{\phi_i}{\theta_i}\Bigr],
+  \qquad
+  \ln\gamma_i^R = q_i\Bigl[1-\ln\sum_k\theta_k\psi_{ki}
+     -\sum_j\frac{\theta_j\psi_{ij}}{\sum_l\theta_l\psi_{lj}}\Bigr],\\
+  \ln\gamma_i^{C,\infty} &= \ln\frac{r_i}{r_w}+1-\frac{r_i}{r_w}
+     -\frac z2q_i\Bigl[\ln\frac{r_iq_w}{r_wq_i}+1-\frac{r_iq_w}{r_wq_i}\Bigr],
+  \qquad
+  \ln\gamma_i^{R,\infty} = q_i\bigl[1-\ln\psi_{wi}-\psi_{iw}\bigr],\\
+  \ln\gamma_i^* &= \ln\gamma_i^C-\ln\gamma_i^{C,\infty}
+     +\ln\gamma_i^R-\ln\gamma_i^{R,\infty}
+     -z_i^2\frac{A\sqrt I}{1+b\sqrt I},\label{eq:euq-ion}\\
+  \ln\gamma_w &= \ln\gamma_w^C+\ln\gamma_w^R
+     +M_w\frac{2A}{b^3}\Bigl[1+b\sqrt I-\frac1{1+b\sqrt I}
+     -2\ln(1+b\sqrt I)\Bigr].\label{eq:euq-water}
+\end{align}
+
+\paragraph{What the solver receives.}  The speciation kernel speaks molality.
+The molal activity coefficient is $\gamma_i^{(m)}=\gamma_i^*\,x_w$
+\cite[eq.~4]{Thomsen2005EUQ}, and the water activity $a_w=x_w\gamma_w$ is
+handed over as the osmotic coefficient $\phi=-\ln a_w/(M_w\sum_im_i)$, so that
+the solver's $a_w=\exp(-M_w\phi\sum m)$ IS $x_w\gamma_w$.  $M_w=18.015\times
+10^{-3}$\,kg/mol is the frame's value (the papers print none).  The
+Debye--H\"uckel term is the model's own extended form with $b=1.5$ and the
+paper's polynomial $A$, not the Pitzer--Debye--H\"uckel term of the virial
+kernels: the parameters were fitted with it.
+
+\paragraph{The same mathematics as the molecular UNIQUAC, not the same
+code.}  Equations for $\gamma^C$, $\gamma^R$ are those of
+\code{src/thermo/activityCoefficient/UNIQUAC.cpp}, whose
+$\tau_{ij}=\exp(-A_{ij}/T)$ is $\psi_{ij}$ with
+$A_{ij}=(u^0_{ij}-u^0_{jj})+(u^t_{ij}-u^t_{jj})(T-298.15)$.  The code is not
+shared: the molecular class resolves pairs from a catalogue, gives an absent
+pair an announced ideal default and writes the pair audit, and an ion set must
+refuse all three.  The electrolyte model adds the unsymmetric references, the
+Debye--H\"uckel term and the molal conversion.
+
+\paragraph{The enthalpy.}  The partial molal relative enthalpy is
+$L_i=-RT^2\,\partial\ln\gamma_i/\partial T$, the relative enthalpy
+$L=\sum_in_iL_i$ and the apparent relative molal enthalpy of a salt
+$L_\phi=L/n_s$~\cite[eqs.~6, 9]{Thomsen1996EUQ}.  The derivatives are
+analytic: the combinatorial part has none; $\mathrm d\psi_{kl}/\mathrm dT=
+\psi_{kl}[-(u^t_{kl}-u^t_{ll})/T+(u_{kl}-u_{ll})/T^2]$; the Debye--H\"uckel
+terms carry $\mathrm dA/\mathrm dT$.
+
+\paragraph{The set (\code{data/standards/parameters/ExtendedUNIQUAC/Thomsen1996}).}
+$r$, $q$ of water and of H$^+$, Na$^+$, K$^+$, Cl$^-$, SO$_4^{2-}$, NO$_3^-$,
+OH$^-$ from Table~1 (p.~3678), $u^0$ and $u^t$ of every pair from Tables~2--3
+(p.~3679) of~\cite{Thomsen1996EUQ}, read from page images in both orientations
+and checked against Thomsen's thesis~\cite{Thomsen1997Thesis} (Tables~1--3 of
+section~5.7), which reprints the same digits.  H$^+$ is the reference ion: its
+$q=10^{-15}$ and energies of $10^5$ (water) and $10^{10}$ (ions) switch its
+UNIQUAC terms off.  NOT in the set: CO$_3^{2-}$ and HCO$_3^-$ (their
+interactions are withheld in the paper, Tables~2--3 print `*'), every other
+ion and every molecule, refused by name; the standard-state heat capacities of
+Table~1 (not read: the model gives excess properties only).  Window: 0--110\,$^\circ$C
+(p.~3680); HCl, HNO$_3$ and OH$^-$ are regarded fully dissociated below 6, 2
+and 6\,mol/kg (p.~3675), announced beyond.
+
+\paragraph{Three closed sets, never mixed.}  The records live in
+\code{data/standards/parameters/ExtendedUNIQUAC/<set>/} (\code{set.dat},
+\code{species.dat}, \code{interactions.dat}) and the model key names the set:
+\code{extendedUNIQUAC/Thomsen1996}, \code{extendedUNIQUAC/Thomsen1999},
+\code{extendedUNIQUAC/Garcia2006}.  A set is CLOSED: it is the species, the
+$r$, $q$ and the pair energies $u^0_{kl}$, $u^t_{kl}$ of ONE paper, read
+together, and a species or a pair the set does not print is refused by name,
+never borrowed from another set.  The reason is that the papers re-fit one
+another's pairs: Thomsen and Rasmussen~\cite{Thomsen1999EUQ} state that the
+parameters of the ammonium and bicarbonate ions had to be re-evaluated, and
+Garcia, Thomsen and Stenby~\cite{Garcia2006EUQ} reprint pairs of the earlier
+work with their own digits (Na$^+$--H$_2$O $u^0$ 733.2863 against 733.286;
+OH$^-$--CO$_3^{2-}$ $u^t$ 2.7496 against 2.5176) and re-fit those with
+CO$_2$(aq).  A pair taken from one paper and the rest from another belongs to
+no fit and reproduces neither.  Measured on the records: every pair and the
+common $r$, $q$ of Thomsen1996 are in Thomsen1999 with IDENTICAL numbers, so
+on H, Na, K, Cl, SO$_4$, NO$_3$, OH the two sets give the same curves (NaCl
+and KCl, byte-identical); of the pairs that Garcia2006 shares with
+Thomsen1999, about half are identical and the rest differ, and its $r$, $q$ are rounded to
+two decimals, so no salt of Garcia2006 is numerically that of Thomsen1996
+(NaCl at 1\,mol/kg: $\gamma_\pm$ 0.62966 against 0.62903).  Each set carries the
+same fixed definition of the model ($z=10$, $b=1.5$, the polynomial $A$ above),
+because neither paper prints one and both use that of~\cite{Thomsen1996EUQ};
+the set says so in its \code{set.dat}.
+
+\begin{description}
+\item[Thomsen1996] water and seven ions, every pair printed; 0--110\,$^\circ$C.
+  CO$_3^{2-}$, HCO$_3^-$ withheld by the paper.
+\item[Thomsen1999~\cite{Thomsen1999EUQ}] fifteen species, every pair (Tables 9--10,
+  p.~1797): the 1996 ions plus NH$_4^+$, HSO$_4^-$, HCO$_3^-$, CO$_3^{2-}$,
+  NH$_2$COO$^-$ and the solutes NH$_3$ and CO$_2$.  $r$, $q$ of six species
+  from Table~8 (p.~1796), of the other nine from the thesis table
+  \cite{Thomsen1997Thesis}, which the paper points to (p.~1789).  0--110\,$^\circ$C
+  (p.~1787); HCl 6, HNO$_3$ 2, OH$^-$ 6\,mol/kg (p.~1790).
+\item[Garcia2006~\cite{Garcia2006EUQ}] thirteen species, every pair (Tables 2--4,
+  pp.~243--245): water, CO$_2$(aq), H$^+$, Na$^+$, Ca$^{2+}$, Ba$^{2+}$,
+  Sr$^{2+}$, Mg$^{2+}$, OH$^-$, Cl$^-$, SO$_4^{2-}$, CO$_3^{2-}$, HCO$_3^-$; NO K$^+$,
+  NH$_4^+$ or NO$_3^-$.  The paper fits 0--250\,$^\circ$C and 1--1000\,bar; the
+  model carries the polynomial $A$ of 273.15--383.15\,K only, so the set is
+  served on that window and announced as extrapolated above it.  The pressure
+  parameters of its Table~5 (they correct the solubility products, not the
+  activities) are not carried.
+\end{description}
+
+\paragraph{What is refused, and why.}  A species with no engine species record
+has no charge the engine can verify, and none is guessed: NH$_3$(aq) and the
+carbamate NH$_2$COO$^-$ keep their $r$, $q$ and every interaction in
+\code{Thomsen1999} as printed and are refused by name when an operation asks
+for them.  CO$_2$(aq) (charge 0) is served, as an unsymmetric solute without
+its own Debye--H\"uckel term, as the papers treat it~\cite[p.~1788]{Thomsen1999EUQ}.
+Every species outside a set is refused for that set.  Nor is the vapour phase, the solids, the standard-state
+heat capacities or any pressure dependence part of a set.
+
+\paragraph{A salt is not predicted from its ions.}
+The model has $r$ and $q$ PER SPECIES plus two numbers, $u^0$ and $u^t$, PER
+PAIR of species.  A salt is therefore not the sum of two ions: it needs the
+cation--anion pair and each ion--water pair, and the cation--cation and
+anion--anion pairs of every other ion present.  Each set prints every pair of
+its own species, so any salt of its ions is computable, in the mixtures too.  A salt
+with an ion outside the set (K$^+$ in Garcia2006, Ca$^{2+}$ in Thomsen1999) is
+NOT computable from the $r$, $q$ of that ion taken from elsewhere: its pairs
+with the set's species do not exist, and no combining rule fills them (the
+molecular UNIQUAC's ideal default for an absent pair is refused here).  Making
+such a salt computable needs a measurement to fit its two numbers per pair
+against, not a rule.
+
+\paragraph{The witness and the self-test.}
+\code{tutorials/props/electrolyte/euniquac01\_nacl\_thomsen1996}: NaCl at
+25\,$^\circ$C against Table~5.3 of~\cite{Thomsen2009Compendium} (AAD 1.87\,\%
+in $\gamma_\pm$, 1.29\,\% in $\phi$; the model is 4\,\% low in $\gamma_\pm$ at
+1\,mol/kg -- the published set's own deviation), $L_\phi$ against Parker
+(AAD 54.5\,J/mol), and 50 and 100\,$^\circ$C against Archer's evaluation
+(1.9 and 2.3\,\% in $\gamma_\pm$).  No paper of the set prints NaCl values
+calculated with the model.  The witness
+\code{euniquac04\_nacl\_kcl\_thomsen1999\_garcia2006} runs NaCl with the three
+sets and KCl with the two Thomsen sets at 25\,$^\circ$C against Hamer and
+Wu~\cite{HamerWu1972}: NaCl $\gamma_\pm$ AAD 2.65\,\% (Thomsen1996 and
+Thomsen1999, identical) and 2.66\,\% (Garcia2006), $\phi$ 1.62 and 1.63\,\%;
+KCl $\gamma_\pm$ 1.94\,\%, $\phi$ 1.46\,\% (both Thomsen sets).  The
+alkaline-earth ions of Garcia2006 and the ammonium and carbonate species of
+Thomsen1999 have no activity table in the tutorials and are not anchored by it.  Every op prints four identities: the limiting law
+(ln$\gamma_\pm$ and $\phi-1$ against $-|z_+z_-|A\sqrt I$ and its third,
+extrapolated to $I=0$; $10^{-5}$), Gibbs--Duhem over water and the seven ions
+($10^{-9}$), each $\ln\gamma$ as the derivative of $nG^*/RT$ ($10^{-7}$), and the
+analytic $L$ against $-RT^2\,\partial(nG^*/RT)/\partial T$ by finite difference
+($10^{-10}$).
+
+\paragraph{In a reactive electrolyte package: the heat of mixing enters
+the enthalpy.}\label{sec:extended-uniquac-package}
+A case chooses the set as the ionic activity model of its electrolyte
+package, \code{activityModel \{ ionic extendedUNIQUAC; set Thomsen1996; \}}.
+The set is a parameter family of a per-ion model on the molal tree network
+(the shape of a Pitzer set), not a set-owned network on true water: the
+speciation solves the tree's reactions with the set's $\gamma_j$ and its
+$a_w=x_w\gamma_w$.  The set's species are water and free ions only
+(\code{complexes ( );} in \code{set.dat}), so a curated complex of two of its
+ions (HCl(aq), HSO$_4^-$, NaSO$_4^-$, \dots) is not formed beside it -- the
+rule the Pitzer pair records already follow.  A molecular
+backbone, a second liquid or an admitted solid is refused on this model.
+
+ONE RULE, named after no model, decides whether the liquid enthalpy carries
+the heat of mixing: it is added when the activity model in use supplies the
+temperature derivative of its own excess Gibbs energy for every interaction
+in the solution; otherwise it stays an announced omission
+(\code{omittedL} of the caloric door, sec.~\ref{sec:aqueous-caloric-speciated}).
+Here every $u_{kl}$ carries its $u^t_{kl}$ and $A(T)$ its slope, so at the
+solved state of each liquid
+\begin{equation}
+  H_\ell \;=\; H_\ell^{\text{rungs}} + H_{\text{rx}}
+  \;+\; \underbrace{\Big(-RT^2\!\!\sum_{j\in\{w\}\cup\text{species}}\! n_j
+  \frac{\partial\ln\gamma_j}{\partial T}\Big)}_{L,\ \text{eq.~(9) of the set}},
+\end{equation}
+on the same species and the same $\gamma_j$ the speciation solved with; the
+run log says so (\code{[reaction heats] the heat of mixing IS in the liquid
+enthalpy ...}).  The energy-balance column \code{aqueousReactions\_kW} reads
+$H_{\text{rx}}+L$, as it reads $H_{\text{rx}}+H^{\text{ex}}$ on an eNRTL set.
+The entropy door builds $G$ from the same $\gamma_j$, so its
+Gibbs--Helmholtz residual \code{omittedL} measures what is left.  Pitzer-HMW
+and Davies packages are unchanged: their kernels expose no such
+derivative here, and their enthalpy omits $L$ as before.
+
+Witnesses.  \code{tutorials/props/electrolyte/euniquac02\_naoh\_ions\_thomsen1996}:
+the heat of dilution of NaOH from Na$^+$ and OH$^-$ alone at 25\,$^\circ$C
+against Parker~\cite{Parker1965} over his whole table (0.000111--22.2
+mol/kg): AAD 66.5\,J/mol to 1\,mol/kg, 64.7\,J/mol from 1 to 6\,mol/kg, and
+3256\,J/mol above 6\,mol/kg, the set's own OH$^-$ limit -- the model follows
+the hump, the dip below zero near 3\,mol/kg and the recrossing, and falls
+short of the steep rise beyond 6\,mol/kg (about $-32$\,\% at 6.9\,mol/kg,
+$-60$\,\% at 22\,mol/kg).  \code{tutorials/steady/thermo/euniquac03\_nacl\_kcl\_heater}:
+a 2\,mol/kg NaCl, 1\,mol/kg KCl brine speciated at 25\,$^\circ$C and heated
+with 102.6\,kW to 75\,$^\circ$C; $L=-5116$\,J per kg of water at the inlet,
+the heater closes at 100.00\,\%, and the same duty on Pitzer-HMW (no $L$)
+leaves the brine 2.7\,K hotter.
+
+% ---------------------------------------------------------------------
 \section{Molecular solutes in a Pitzer expansion: the Edwards
 truncation}\label{ch:edwards}
 
@@ -53981,6 +54213,34 @@ electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
 313--320.
 
 \bibitem{Meissner1980} Meissner, H. P., ``Prediction of activity coefficients of strong electrolytes in aqueous systems'', in \emph{Thermodynamics of Aqueous Systems with Industrial Applications}, ACS Symp.\ Ser.\ \textbf{133} (1980), ch.~25, p.~495ff.
+
+\bibitem{Thomsen1996EUQ} Thomsen, K., Rasmussen, P., Gani, R., Correlation
+  and prediction of thermal properties and phase behaviour for a class of
+  aqueous electrolyte systems, \emph{Chem.\ Eng.\ Sci.} \textbf{51} (1996)
+  3675--3683.
+
+\bibitem{Thomsen2005EUQ} Thomsen, K., Modeling electrolyte solutions with the
+  extended universal quasichemical (UNIQUAC) model, \emph{Pure Appl.\ Chem.}
+  \textbf{77} (2005) 531--542.
+
+\bibitem{Thomsen1997Thesis} Thomsen, K., \emph{Aqueous electrolytes: model
+  parameters and process simulation}, Ph.D.\ thesis, Department of Chemical
+  Engineering, Technical University of Denmark, 1997.
+
+\bibitem{Thomsen1999EUQ} Thomsen, K., Rasmussen, P., Modeling of
+  vapor--liquid--solid equilibrium in gas--aqueous electrolyte systems,
+  \emph{Chem.\ Eng.\ Sci.} \textbf{54} (1999) 1787--1802.
+  doi:10.1016/S0009-2509(99)00019-6.
+
+\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
+  of mineral scale formation in geothermal and oilfield operations using the
+  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
+  \emph{Geothermics} \textbf{35} (2006) 239--284.
+  doi:10.1016/j.geothermics.2006.03.001.
+
+\bibitem{Thomsen2009Compendium} Thomsen, K., \emph{Electrolyte Solutions:
+  Thermodynamics, Crystallization, Separation methods}, DTU Chemical
+  Engineering, 2009.
 
 \bibitem{Edwards1978} Edwards, T. J., Maurer, G., Newman, J. and
 Prausnitz, J. M., ``Vapor-Liquid Equilibria in Multicomponent Aqueous

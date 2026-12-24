@@ -523,6 +523,12 @@ std::string ThermoPackage::reactionHeatsReport() const
         out += "[reaction heats] the activity coefficients' own enthalpy IS"
                " included: H^ex = -R T^2 d(nG*/RT)/dT of set "
              + reactiveConfig()->activitySet + " at the solved true state\n";
+    else if (reactive_->heatOfMixingRule().supplied)
+        out += "[reaction heats] the activity coefficients' own enthalpy IS"
+               " included: the heat of mixing L = -R T^2 sum_j n_j d ln gamma_j/dT"
+               " of " + reactiveConfig()->activityModel + " on the solved species"
+               " (the model supplies the temperature derivative of its own"
+               " excess Gibbs energy for every interaction)\n";
     else
         out += "[reaction heats] the activity coefficients' own enthalpy is NOT"
                " included (valid at low molality)\n";

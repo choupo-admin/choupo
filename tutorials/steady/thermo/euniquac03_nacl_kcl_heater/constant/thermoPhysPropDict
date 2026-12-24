@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  euniquac03_nacl_kcl_heater -- the extended UNIQUAC set of Thomsen,
+  Rasmussen & Gani (1996) as the ionic activity model of the REACTIVE
+  electrolyte package (X2).  The ions are flowsheet components (case-local
+  records, as in membrane30_ro_ion_basis_pitzer); the network is the tree's,
+  less the complexes of two ions of the set (the set's own
+  `complexes ( );`); the liquid enthalpy carries the heat of mixing
+  L = -R T^2 sum n_j d ln gamma_j/dT of the same excess Gibbs function.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components    ( water  Na  K  Cl );
+
+equilibrium
+{
+    formulation electrolyteGammaPhi;
+    aqueous
+    {
+        activityModel { ionic extendedUNIQUAC;  set Thomsen1996; }
+    }
+    vapour    { fugacityModel idealGas; }
+    volatiles ( water );
+}

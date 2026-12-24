@@ -6,9 +6,9 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2204,
+  "cases": 2208,
   "witnesses": 16,
-  "validationOp": 10,
+  "validationOp": 13,
   "anchored": 52
  },
  "cases": {
@@ -24817,6 +24817,54 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/evaporite01_major_salts": {
    "application": "choupoProps",
    "ops": [
@@ -35608,6 +35656,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/thermo/euniquac03_nacl_kcl_heater": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heater"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "extendedUNIQUAC"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/thermo/liquidDensity01_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37463,6 +37526,9 @@
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/enthalpy_naoh_water",
     "tutorials/props/electrolyte/estimatedSpecies01_announced",
+    "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
+    "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
     "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
@@ -38207,6 +38273,7 @@
     "tutorials/steady/solids/thickener01_settlingTest_talmageFitch",
     "tutorials/steady/thermo/air01_heater_expand",
     "tutorials/steady/thermo/basis01_two_unit_chain",
+    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater",
     "tutorials/steady/thermo/liquidDensity01_water",
     "tutorials/steady/thermo/liquidDensity02_waterEthanol",
     "tutorials/steady/thermo/liquidDensity03_NaOH",
@@ -38861,7 +38928,8 @@
     "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/thermo/air01_heater_expand",
-    "tutorials/steady/thermo/basis01_two_unit_chain"
+    "tutorials/steady/thermo/basis01_two_unit_chain",
+    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater"
    ],
    "hydrocyclone": [
     "tutorials/steady/solids/hydrocyclone01_quartz_willsTable91"
@@ -40554,6 +40622,9 @@
    "edwardsPitzer": [
     "tutorials/props/electrolyte/edwards01_sour_water_activity"
    ],
+   "extendedUNIQUAC": [
+    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater"
+   ],
    "ideal": [
     "data/curation/batches/henry_sander",
     "data/curation/batches/new_components",
@@ -41868,6 +41939,9 @@
     "tutorials/props/electrolyte/electrolyteFit01_nacl",
     "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso",
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
+    "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
+    "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
@@ -43449,6 +43523,9 @@
     "tutorials/props/hydraulics/moody02_correlation_sweeps"
    ],
    "ionActivity": [
+    "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
+    "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
     "tutorials/props/electrolyte/pitzer_kcl_temperature_anchor"
    ],
    "isothermEval": [

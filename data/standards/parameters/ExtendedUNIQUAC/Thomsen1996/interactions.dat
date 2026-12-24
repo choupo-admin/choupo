@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Thomsen1996/interactions.dat -- the UNIQUAC
+  interaction energies of the set, symmetric (u_ij = u_ji, p. 3678) and
+  linear in temperature, eq. (A5):
+
+      u_ij(T) = u0_ij + ut_ij (T - 298.15)        [K]
+      psi_ij  = exp( -(u_ij - u_jj) / T )          eq. (A4)
+
+  PRIMARY: Thomsen, Rasmussen and Gani, Chem. Eng. Sci. 51 (1996) 3675,
+  Table 2 (u0, p. 3679) and Table 3 (ut, p. 3679).  The tables are printed
+  rotated and have no usable text layer: every number was read from a
+  200-dpi render of p. 3679 in both orientations, and checked against
+  Thomsen's thesis (DTU 1997, Tables 2 and 3 of section 5.7, pp. 73-74),
+  which reprints the same digits for every pair below.
+
+  `fixed true` marks a value the authors FIXED, not estimated: the water-
+  water and like-cation energies at zero, and every H+ value (p. 3676; the
+  thesis shades the same fields, "not estimated").  The H+ energies of
+  1e5 (with water) and 1e10 (with every ion) switch its UNIQUAC terms off.
+
+  Every pair of the eight species is printed: a pair absent from this list
+  is refused by name, never given a zero.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACInteractions;
+schemaVersion 1;
+set          Thomsen1996;
+convention   Thomsen1996-x;
+table        "Tables 2 (u0) and 3 (ut), p. 3679";
+units        { u0 K; ut "K/K"; }
+
+pairs
+(
+    { i H2O; j H2O; u0 0;        ut 0;      fixed true; }
+    { i H;   j H2O; u0 1.0e5;    ut 0;      fixed true; }
+    { i H;   j H;   u0 0;        ut 0;      fixed true; }
+    { i Na;  j H2O; u0 733.286;  ut 0.4872; }
+    { i Na;  j H;   u0 1.0e10;   ut 0;      fixed true; }
+    { i Na;  j Na;  u0 0;        ut 0;      fixed true; }
+    { i K;   j H2O; u0 535.023;  ut 0.9936; }
+    { i K;   j H;   u0 1.0e10;   ut 0;      fixed true; }
+    { i K;   j Na;  u0 -46.194;  ut 0.1190; }
+    { i K;   j K;   u0 0;        ut 0;      fixed true; }
+    { i Cl;  j H2O; u0 1523.39;  ut 14.631; }
+    { i Cl;  j H;   u0 1.0e10;   ut 0;      fixed true; }
+    { i Cl;  j Na;  u0 1443.23;  ut 15.635; }
+    { i Cl;  j K;   u0 1465.18;  ut 15.329; }
+    { i Cl;  j Cl;  u0 2214.81;  ut 14.436; }
+    { i SO4; j H2O; u0 752.879;  ut 9.4905; }
+    { i SO4; j H;   u0 1.0e10;   ut 0;      fixed true; }
+    { i SO4; j Na;  u0 845.135;  ut 11.681; }
+    { i SO4; j K;   u0 913.824;  ut 12.278; }
+    { i SO4; j Cl;  u0 2036.06;  ut 12.407; }
+    { i SO4; j SO4; u0 1265.83;  ut 8.3194; }
+    { i NO3; j H2O; u0 998.920;  ut 9.3251; }
+    { i NO3; j H;   u0 1.0e10;   ut 0;      fixed true; }
+    { i NO3; j Na;  u0 797.474;  ut 9.3047; }
+    { i NO3; j K;   u0 818.568;  ut 10.302; }
+    { i NO3; j Cl;  u0 2175.02;  ut 13.449; }
+    { i NO3; j SO4; u0 1757.79;  ut 6.9013; }
+    { i NO3; j NO3; u0 2753.71;  ut 2.2866; }
+    { i OH;  j H2O; u0 600.495;  ut 8.5455; }
+    { i OH;  j H;   u0 1.0e10;   ut 0;      fixed true; }
+    { i OH;  j Na;  u0 1398.14;  ut 20.278; }
+    { i OH;  j K;   u0 1805.75;  ut 27.283; }
+    { i OH;  j Cl;  u0 1895.52;  ut 13.628; }
+    { i OH;  j SO4; u0 1225.67;  ut 8.5902; }
+    { i OH;  j NO3; u0 1379.95;  ut 6.6369; }
+    { i OH;  j OH;  u0 1562.88;  ut 5.6169; }
+);

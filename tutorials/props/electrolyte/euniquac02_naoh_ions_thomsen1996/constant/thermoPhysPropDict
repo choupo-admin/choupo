@@ -1,0 +1,30 @@
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- the SOLVENT basis (water, ideal gamma-phi).  The
+  electrolyte model this case witnesses is extended UNIQUAC (set Thomsen1996):
+  it is selected in the propsDict OPERATIONS (ionActivity,
+  `model extendedUNIQUAC/Thomsen1996;`), which override this ideal basis
+  with the real activity coefficients.
+  The species and their parameters live in the curated constant/species/ +
+  constant/parameters/ tree, sealed into this case.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
