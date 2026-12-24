@@ -279,9 +279,9 @@ describe("10. the drawings", () => {
     for (const q of HALL_TREE.nodes) if (q.split) expect(q.split.at + 1 - q.split.at).toBe(1);
     expect(all[6]![1].match(/data-shown="true"/g)).toHaveLength(4);
   });
-  it("the whole page draws, with the three places kept for the figures of the recorded runs", () => {
+  it("the whole page draws, with the four figures of the recorded runs", () => {
     const html = draw(MinlpTool, {});
-    for (const f of ["F7", "F8", "F9"]) expect(html).toContain(`data-minlp-slot="${f}"`);
+    for (const f of ["map", "superstructure", "visited", "endings"]) expect(html).toContain(`data-card="${f}"`);
     for (const id of ["lattice", "staircase", "bracket", "tree", "fixed-charge", "tangents"]) expect(html).toContain(`data-figure="${id}"`);
   });
 });

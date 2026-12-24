@@ -40,8 +40,9 @@ import { useState } from "react";
 import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
-import { CertifiesCard, IntegerFamiliesCard, IntegerSearchCard, MinlpCasesCard, MinlpProblemsCard, MinlpRecallCard, Mt1StripCard } from "./MinlpCards.js";
+import { CertifiesCard, IntegerFamiliesCard, IntegerSearchCard, MinlpCasesCard, MinlpProblemsCard, MinlpRecallCard, Mt1NumbersCard } from "./MinlpCards.js";
 import { BracketFigure, FixedChargeFigure, LatticeFigure, StaircaseFigure, TangentsFigure, TreeFigure } from "./MinlpFigures.js";
+import { EndingsFigure, IntegerMapFigure, SuperstructureFigure, VisitedSpaceFigure } from "./minlpEngineFigures.js";
 import { REACTORS, RECOVERY, corners, evaporatorDesigns, evaporatorBest, fixedCharge, smallestM } from "./minlpMath.js";
 import {
   DEMAND, DEMAND_LOW, EFF_OA, HALL, HALL_BEST, HALL_LIST, HALL_RELAXED, HALL_ROUND, HALL_STANDS, HALL_TREE, MINLP_LIMITS, MINLP_OPENING, MINLP_QUIZ, MINLP_STEPS, MINLP_TITLE,
@@ -58,7 +59,7 @@ function Card({ id, title, marks, children }: { id: string; title: string; marks
   return (
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{title}</Title>
-      <Box>{marks}</Box>
+      {marks !== null && <Box>{marks}</Box>}
       <Stack gap={8} mt={6}>{children}</Stack>
     </Box>
   );
@@ -204,9 +205,14 @@ export function MinlpTool(): JSX.Element {
       section("tree", 4, bench(<TreeCard />)),
       section("yes-or-no", 5, bench(<FixedChargeCard />)),
       section("evaporator", 6, bench(<EvaporatorCard />)),
-      section("search", 7, bench(<Box data-minlp-slot="F7"><IntegerSearchCard /></Box>)),
-      section("mt1", 8, bench(<><Box data-minlp-slot="F8"><Mt1StripCard /></Box><OriginMark of="reference" note="the column of the paper: Viswanathan and Grossmann (1993), Tables XV and XVI" /></>)),
-      section("certifies", 9, bench(<Box data-minlp-slot="F9"><Stack gap="xs"><CertifiesCard /><IntegerFamiliesCard /></Stack></Box>)),
+      section("search", 7, bench(<Card id="map" title="Example 7. Every design of the box, and what the walk saw of it" marks={null}><IntegerMapFigure /></Card>), bench(<IntegerSearchCard />)),
+      section("mt1", 8,
+        bench(<Card id="superstructure" title="Example 8. How a number of stages becomes continuous" marks={null}><SuperstructureFigure /></Card>),
+        bench(<Card id="visited" title="Example 9. How much of the space was visited" marks={null}><VisitedSpaceFigure /></Card>),
+        bench(<><Mt1NumbersCard /><OriginMark of="reference" note="the column of the paper: Viswanathan and Grossmann (1993), Tables XV and XVI" /></>)),
+      section("certifies", 9,
+        bench(<Card id="endings" title="Example 10. Which part of the box does the last sentence speak for?" marks={null}><EndingsFigure /></Card>),
+        bench(<CertifiesCard />), bench(<IntegerFamiliesCard />)),
       { id: "problems", title: PROBLEMS_TITLE, pieces: [bench(<MinlpRecallCard />), bench(<MinlpProblemsCard />)] },
     ],
   };

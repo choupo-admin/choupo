@@ -35,10 +35,6 @@ import {
 
 const BORDER = "1px solid var(--mantine-color-default-border)";
 const CARD = { border: BORDER, borderRadius: 6 } as const;
-const ACCENT = "var(--mantine-color-teal-6)";
-const WARN = "var(--mantine-color-orange-6)";
-const TEXT = "var(--mantine-color-text)";
-const INK = "var(--mantine-color-dimmed)";
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: "steady/optimisation/" + c, commit: MINLP_RECORD_COMMIT });
 const golden = (names: string): string => `stored results of ${names} (${MINLP_CASE_DIR}<case>/expected), read by ${MINLP_GENERATOR}`;
@@ -126,11 +122,6 @@ export function IntegerFamiliesCard(): JSX.Element {
 export function IntegerSearchCard(): JSX.Element {
   const q = integerSearchFacts();
   const runs = [{ id: "neighbourhood", word: "neighborhood (as shipped)", r: q.near }, { id: "exhaustive", word: "exhaustive", r: q.all }];
-  const Ns = [...new Set(q.around.map((p) => p.stages))].sort((a, b) => a - b), fs = [...new Set(q.around.map((p) => p.feed))].sort((a, b) => a - b);
-  const at = (N: number, f: number): string => {
-    const p = q.around.find((x) => x.stages === N && x.feed === f);
-    return p === undefined ? "-" : p.objective === null ? "no state" : p.status === "solved" ? p.objective.toFixed(4) : p.status;
-  };
   return (
     <Frame id="integer-search" title="optim17: two integers, searched by neighborhood and exhaustively">
       <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is the one in the case's stored results`} />
@@ -153,54 +144,18 @@ export function IntegerSearchCard(): JSX.Element {
         The exhaustive run also prints that {q.all.unknown} combinations gave no state, so their value is unknown and not worse.
         Of these, {q.feedOutside} put the feed on the last stage or below it, where a column cannot be built.
       </Text>
-      <Text size="sm">The objective at the best design and at the combinations beside it (exhaustive run; rows: stages, columns: feed stage):</Text>
-      <Box data-pan-x="" style={{ overflowX: "auto" }}>
-        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-around="">
-          <Table.Thead><Table.Tr><Table.Th>stages</Table.Th>{fs.map((f) => <Table.Th key={f}>feed {f}</Table.Th>)}</Table.Tr></Table.Thead>
-          <Table.Tbody>{Ns.map((N) => (
-            <Table.Tr key={N}><Table.Td>{N}</Table.Td>{fs.map((f) => <Table.Td key={f} fw={N === q.all.best.stages && f === q.all.best.feed ? 700 : undefined}>{at(N, f)}</Table.Td>)}</Table.Tr>
-          ))}</Table.Tbody>
-        </Table>
-      </Box>
-      <Text size="sm">
-        The next best of these is {q.secondBest.stages} stages with the feed on stage {q.secondBest.feed}, at {q.secondBest.objective!.toFixed(4)}.
-      </Text>
       <Cites ids={["severalIntegers", "searchEvery", "searchNeighbours", "searchUnknown", "optim17"]} />
     </Frame>
   );
 }
 
-// ---- section 8: the strip of the stage count ------------------------------------------------------------------------
+// ---- section 8: the numbers of the 1993 column ------------------------------------------------------------------------
 
-export function Mt1StripCard(): JSX.Element {
+export function Mt1NumbersCard(): JSX.Element {
   const c = mt1Counts(), m = mt1Facts(), v = mt1Visited(), s = mt1Split(), p = m.paperDesign;
-  const W = 760, H = 126, x0 = 24, x1 = W - 24, y = 62;
-  const X = (n: number): number => x0 + (x1 - x0) * (n - c.stageCountMin) / (c.stageCountMax - c.stageCountMin);
-  const all = Array.from({ length: c.stageCountMax - c.stageCountMin + 1 }, (_, i) => c.stageCountMin + i);
   return (
-    <Frame id="mt1-strip" title="MT1: the stage counts posed, run, skipped and published">
+    <Frame id="mt1-numbers" title="MT1: the numbers, and a check by hand">
       <OriginMark of={["engine", "page", "reference"]} note={golden("optim14") + `; the counts run and skipped are those of its recorded run (${MINLP_GENERATOR}), around the relaxed count ${m.relaxed.nActive}; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI`} />
-      <Box data-pan-x="" style={{ overflowX: "auto" }}>
-        <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W, display: "block" }} role="img" data-minlp-strip=""
-          aria-label={`Stage counts ${c.stageCountMin} to ${c.stageCountMax}: run ${[...v.infeasibleCounts, ...v.feasibleCounts].join(", ")}; skipped ${v.skippedCounts.join(", ")}; best found ${m.nStages}; paper ${MT1_PAPER.stages}`}>
-          <line x1={x0} y1={y} x2={x1} y2={y} stroke={INK} strokeWidth={1} />
-          {all.map((n) => {
-            const skipped = v.skippedCounts.includes(n), visited = v.counts.includes(n) && !skipped;
-            return (
-              <g key={n}>
-                <rect x={X(n) - 7} y={y - 7} width={14} height={14} rx={2} fill={visited ? ACCENT : "none"} stroke={visited || skipped ? ACCENT : INK} strokeWidth={1} strokeDasharray={skipped ? "3 2" : undefined} />
-                {(n % 3 === 0 || visited || skipped) && <text x={X(n)} y={y + 24} fontSize={10} textAnchor="middle" fill={TEXT}>{n}</text>}
-              </g>
-            );
-          })}
-          <rect x={X(MT1_PAPER.stages) - 9} y={y - 9} width={18} height={18} rx={2} fill="none" stroke={WARN} strokeWidth={2} />
-          <text x={X(MT1_PAPER.stages)} y={y - 16} fontSize={11} textAnchor="middle" fill={TEXT}>paper: {MT1_PAPER.stages}</text>
-          <rect x={X(m.nStages) - 9} y={y - 9} width={18} height={18} rx={2} fill="none" stroke={TEXT} strokeWidth={2} />
-          <text x={X(m.nStages)} y={y - 16} fontSize={11} textAnchor="end" fill={TEXT}>best found: {m.nStages}</text>
-          <text x={x0} y={y + 55} fontSize={11} textAnchor="start" fill={TEXT}>run: {[...v.infeasibleCounts, ...v.feasibleCounts].join(", ")} (filled); skipped: {v.skippedCounts.join(", ")} (dashed)</text>
-          <text x={x0} y={y + 40} fontSize={11} textAnchor="start" fill={TEXT}>stage count, {c.stageCountMin} to {c.stageCountMax}; empty squares are outside the neighborhood</text>
-        </svg>
-      </Box>
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-hand="">
           <Table.Thead><Table.Tr><Table.Th>hand check</Table.Th><Table.Th>arithmetic</Table.Th><Table.Th>value</Table.Th></Table.Tr></Table.Thead>
@@ -239,31 +194,13 @@ export function Mt1StripCard(): JSX.Element {
 // ---- section 9: what the engine prints at the end -----------------------------------------------------------------------
 
 export function CertifiesCard(): JSX.Element {
-  const m = mt1Facts();
-  const rows = [
-    { what: "no other point of the box is better", needs: "every point of the box tried", who: "the enumeration of optim06; the exhaustive search of optim17" },
-    { what: "no neighbor is better", needs: "every point one step away in one or two integers tried", who: "the walk of optim17 as shipped" },
-    { what: "this is the best of the points visited", needs: "a list of points visited", who: "a relaxed column followed by its neighbors (optim13, optim14, optim15); a direct search (optim07); rounding inside a surrogate" },
-  ];
   return (
-    <Frame id="certifies" title="Three statements, and the sentences the engine prints">
-      <Box data-pan-x="" style={{ overflowX: "auto" }}>
-        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-statements="">
-          <Table.Thead><Table.Tr><Table.Th>statement</Table.Th><Table.Th>what it needs</Table.Th><Table.Th>which run makes it</Table.Th></Table.Tr></Table.Thead>
-          <Table.Tbody>{rows.map((r) => <Table.Tr key={r.what}><Table.Td>{r.what}</Table.Td><Table.Td>{r.needs}</Table.Td><Table.Td>{r.who}</Table.Td></Table.Tr>)}</Table.Tbody>
-        </Table>
-      </Box>
+    <Frame id="certifies" title="What the engine prints, and how the direct search stops">
       <Box data-minlp-sentences="">
         <OriginMark of="engine" note={`the sentences as the source prints them, read by ${MINLP_GENERATOR} from the lines named`} />
         {[T.sentences.relaxedLocal, T.sentences.boundsNothing].map((s) => (
           <Text size="xs" key={s.line}><Text span ff="monospace" size="xs">{s.file}:{s.line}</Text>: <Text span ff="monospace" size="xs">{s.text}</Text></Text>
         ))}
-      </Box>
-      <Box data-minlp-gap="">
-        <OriginMark of={["engine", "page"]} note={"the relaxed objective is read from the recorded run of optim14; the best column's objective is the page's sum of two stored results"} />
-        <Text size="sm">
-          MT1: relaxed objective {f3(m.relaxed.objective)}, best ordinary column {f3(m.objectiveEngine)}.  The relaxed value lies {f3(m.relaxedBelowBest)} below, the right sign for a lower bound.  It is a local optimum of the relaxed problem, so it proves no bound.
-        </Text>
       </Box>
       <Box p="xs" style={CARD} data-minlp-mads-floor="">
         <OriginMark of="engine" note="the cited lines of src/solver/MADS.cpp; the count of lattice neighbors is the page's" />

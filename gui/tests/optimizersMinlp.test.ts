@@ -268,7 +268,7 @@ describe("the exhibits", () => {
   it("no request slot is left, and the recorded runs are drawn", () => {
     const src = text("gui/src/ui/methods/MinlpCards.tsx");
     expect(src).not.toContain("S-L44");
-    for (const a of ["data-minlp-searches", "data-minlp-around", "data-minlp-counts", "data-minlp-paper-design"]) expect(src).toContain(a);
+    for (const a of ["data-minlp-searches", "data-minlp-counts", "data-minlp-paper-design"]) expect(src).toContain(a);
     expect(text("gui/src/ui/methods/MinlpTool.tsx")).toContain("<IntegerSearchCard />");
   });
 });

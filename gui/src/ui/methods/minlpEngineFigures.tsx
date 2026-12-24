@@ -298,7 +298,7 @@ function BracketSheet(): JSX.Element {
         <line x1={14} x2={212} y1={y} y2={y} stroke={INK} /><Thin from={[X(lo) - 4, y - 19]} to={[X(lo) - 38, y - 19]} color={HEAT} width={2} />
         <T x={X(lo)} y={y + 20} bold>{lo.toFixed(2)}</T><T x={X(hi)} y={y + 20} bold>{hi.toFixed(2)}</T>
         <T x={X(lo)} y={y + 34}>relaxed</T><T x={X(hi)} y={y + 34}>best found</T><T x={212} y={y + 54} anchor="end" fill={DIM}>objective</T>
-        <T x={14} y={42} anchor="start">a wall only if the relaxed</T><T x={14} y={56} anchor="start">minimum is global</T>
+        <T x={14} y={42} anchor="start">a sure wall only if the relaxed</T><T x={14} y={56} anchor="start">minimum is global</T>
       </svg>
       <Box maw={350} mx="auto"><Text size="sm">The relaxed column was solved by a local method.  The engine says so: “{MINLP_TABLE.sentences.relaxedLocal.text}”</Text></Box>
     </Box>
