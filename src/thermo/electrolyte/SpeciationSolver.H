@@ -203,6 +203,23 @@ struct KTcorrection
 //  it; ColdChem.dat prints it).  Defined beside setAnalyticK.
 void toner32ToAnalytic(const std::vector<double>& a, KTcorrection& kt, double& logK25);
 
+struct SetSolids;      // SetSolids.H
+struct SetSolid;
+
+//  THE CONSTANT OF A SET'S SOLID, ONE FUNCTION: dispatches on the printed form
+//  (SetSolids.H).  `masters` and `nuWater` are the catalogue's dissolution
+//  reaction.  toner2017eq32 goes to the loader above.  formationProperties:
+//  D_r = sum nu (ions, water) - solid for G, H, a, b, c, and
+//    ln K = -DG/(R Tr) + (1/R) [ (DH - a Tr - b/2 Tr^2)(1/Tr - 1/T)
+//           + a ln(T/Tr) + b/2 (T - Tr)
+//           + c (L/Th - L/T - ln(T/Tr)/Th) ],  L = ln((T - Th)/(Tr - Th)),
+//  the exact integral of Cp = a + b T + c/(T - Th).  The a, b and DH terms are
+//  the engine's analytic form exactly; the c term goes in kt.extraLog10.  A
+//  state the record does not carry, or a `check` it does not meet, is refused.
+void setSolidToAnalytic(const SetSolids& set, const SetSolid& s,
+                        const std::vector<std::pair<std::string, double>>& masters,
+                        double nuWater, KTcorrection& kt, double& logK25);
+
 //  THE SOLVENT'S IDENTITY (C1015): SolventIdentity.H, its one loader
 //  SolventIdentity::load (defined in SpeciationSolver.cpp).
 
@@ -706,6 +723,7 @@ private:
         //  hydrate has none).
         std::string set, alias;
         bool        catalogueHad = true;
+        std::string form;                   // the printed form (SetSolids.H)
     };
     std::vector<SetConstant>        setConstants_;
     //  low-T D4/D3 under a closed set: the network's complexes the set

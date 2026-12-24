@@ -357,6 +357,66 @@ void toner32ToAnalytic(const std::vector<double>& a, KTcorrection& kt, double& l
     logK25 = a[0] / l10;
 }
 
+void setSolidToAnalytic(const SetSolids& set, const SetSolid& s,
+                        const std::vector<std::pair<std::string, double>>& masters,
+                        double nuWater, KTcorrection& kt, double& logK25)
+{
+    if (s.form != "formationProperties")
+    {
+        toner32ToAnalytic(s.coefficients, kt, logK25);
+        return;
+    }
+    FormationState d;              // the reaction's change
+    auto add = [&](const FormationState& f, double nu)
+    {
+        d.G += nu * f.G;  d.H += nu * f.H;
+        d.a += nu * f.a;  d.b += nu * f.b;  d.c += nu * f.c;
+    };
+    auto state = [&](const std::string& name) -> const FormationState&
+    {
+        const auto it = set.states.find(name);
+        if (it == set.states.end())
+            throw std::runtime_error("speciation: " + set.label() + " solid '" + s.name
+                + "' dissolves into " + name + ", and the set's solids.dat carries no"
+                  " standard state for it -- the constant cannot be formed.");
+        return it->second;
+    };
+    add(s.state, -1.0);
+    for (const auto& [ion, nu] : masters) add(state(ion), nu);
+    if (nuWater != 0.0) add(state(set.water), nuWater);
+
+    constexpr double R = constant::R;
+    const double l10 = std::log(10.0);
+    const double Tr = set.Tref, th = set.theta;
+    logK25 = -1.0e3 * d.G / (R * Tr * l10);
+    if (s.hasCheck && std::fabs(logK25 - s.checkLogK25) > s.checkTol)
+    {
+        std::ostringstream os;
+        os << "speciation: " << set.label() << " solid '" << s.name << "': its numbers"
+              " give log K " << std::setprecision(6) << logK25 << " at " << Tr
+           << " K, its `check` says " << s.checkLogK25 << " +- " << s.checkTol
+           << " -- a transcription or the reaction is wrong.";
+        throw std::runtime_error(os.str());
+    }
+    const double A2 = d.b / (2.0 * R * l10);
+    const double A3 = -(1.0e3 * d.H - d.a * Tr - 0.5 * d.b * Tr * Tr) / (R * l10);
+    const double A4 = d.a / R;
+    kt.hasAnalytic = true;
+    kt.a = { logK25 - A2 * Tr - A3 / Tr - A4 * std::log10(Tr), A2, A3, A4, 0.0, 0.0 };
+    if (d.c != 0.0)
+        kt.extraLog10 = [k = d.c / (R * l10), Tr, th](double T)
+        {
+            const double L = std::log((T - th) / (Tr - th));
+            return k * (L / th - L / T - std::log(T / Tr) / th);
+        };
+    if (set.Trange.size() == 2)
+    {
+        kt.hasRange = true;
+        kt.Tlo_C = set.Trange[0] - 273.15;
+        kt.Thi_C = set.Trange[1] - 273.15;
+    }
+}
+
 namespace {
 
 //  "6a: MEAH+ + H2O = MEA + H3O+" -> species -> net nu (products +).
@@ -1378,7 +1438,8 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                 for (const auto& mm : m.masters) sc.masters.push_back(mm.first);
                 m.hasDH = false;  m.dH = 0.0;  m.dHmark = DatumMark{};
                 m.kt    = KTcorrection{};
-                toner32ToAnalytic(ss->coefficients, m.kt, m.logK25);
+                setSolidToAnalytic(*own, *ss, m.masters, m.nuWater, m.kt, m.logK25);
+                sc.form = ss->form;
                 m.source     = own->label() + " solids.dat"
                              + (ss->source.empty() ? "" : ": " + ss->source);
                 m.constantOf = own->set;
@@ -2144,6 +2205,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             std::cout << " (" << setExcludedForeign_
                       << " other catalogue solid(s) carry an ion foreign to the set)\n";
         }
+        std::string unpressed;      // solids whose pressure term is carried only
         for (const auto& sc : setConstants_)
         {
             bool here = true;
@@ -2158,8 +2220,13 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                    << sc.set
                    << (sc.alias.empty() ? std::string()
                                         : " (the set's name: " + sc.alias + ")")
-                   << ": log K(25 C) " << sc.logK << ", eq 32 through"
-                      " toner32ToAnalytic; ";
+                   << ": log K(25 C) " << sc.logK
+                   << (sc.form == "formationProperties"
+                           ? ", from the formation G, H and Cp(T) of its solids.dat; "
+                           : ", eq 32 through toner32ToAnalytic; ");
+                const SetSolid* ss = activity_->setSolids()->solid(sc.solid);
+                if (ss && (ss->alpha != 0.0 || ss->beta != 0.0))
+                    unpressed += (unpressed.empty() ? "" : ", ") + sc.solid;
                 if (sc.catalogueHad)
                     os << "not the catalogue's " << sc.logKcatalogue << ".\n";
                 else
@@ -2176,6 +2243,11 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                << " (the pair record names the solid phases of its set).\n";
             std::cout << os.str();
         }
+        if (!unpressed.empty())
+            std::cout << "  [chemistry] every solubility constant is at 1 bar: the"
+                         " pressure terms (alpha, beta) the set prints for " << unpressed
+                      << " are carried and NOT applied, the speciation has no"
+                         " pressure.\n";
         for (const auto& p : undeclaredPairs_)
             std::cout << "  [chemistry] pair record " << p << " declares no"
                          " `complexes ( ... );` -- the network's complexes of"

@@ -31,6 +31,8 @@ License
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 
 #include <algorithm>
+#include <cmath>
+#include <sstream>
 #include <stdexcept>
 
 namespace Choupo {
@@ -52,9 +54,12 @@ std::string SetSolids::whyNotPriced(const std::string& phase) const
 {
     std::string own;
     for (const auto& [k, s] : solids) own += " " + k;
+    const auto w = withheld.find(phase);
     return "'" + phase + "' has no constant in the " + label() + ", which is closed over"
            " solids: " + (own.empty() ? std::string("it carries no solid")
                                       : "it carries" + own)
+         + (w == withheld.end() ? std::string() : "; its solids.dat withholds " + phase
+                                                  + ": " + w->second)
          + ".  The catalogue's constant belongs to another liquid and is not read";
 }
 
@@ -76,6 +81,37 @@ void readPrintedLnK(const DictPtr& host, const std::string& where, SetSolid& s)
     s.source = host->lookupWordOrDefault("source", "");
 }
 
+namespace {
+
+//  DfG, DfH, Cp ( a b c ) and the printed Cp25, which the law must return at
+//  Tref: the one check a mistyped a, b or c cannot pass (log K at Tref does
+//  not see them).  The tables print Cp to 0.001 and are consistent within
+//  0.02 J/(mol K).
+FormationState readState(const DictPtr& e, const std::string& where,
+                         double Tref, double theta)
+{
+    FormationState f;
+    f.G = e->lookupScalar("DfG");
+    f.H = e->lookupScalar("DfH");
+    const auto cp = e->lookupList("Cp");
+    if (cp.size() != 3)
+        throw std::runtime_error(where + ": `Cp ( a b c );` needs three numbers, found "
+                                 + std::to_string(cp.size()));
+    f.a = cp[0]; f.b = cp[1]; f.c = cp[2];
+    const double cp25 = e->lookupScalar("Cp25");
+    const double law  = f.a + f.b * Tref + f.c / (Tref - theta);
+    if (std::fabs(law - cp25) > 0.02)
+    {
+        std::ostringstream o;
+        o << where << ": Cp ( a b c ) gives " << law << " J/(mol K) at " << Tref
+          << " K, the record prints Cp25 " << cp25 << " -- one of the four is wrong";
+        throw std::runtime_error(o.str());
+    }
+    return f;
+}
+
+} // namespace
+
 void readSetSolids(const fs::path& file, const std::string& recordType,
                    const std::string& convention, SetSolids& out)
 {
@@ -90,6 +126,27 @@ void readSetSolids(const fs::path& file, const std::string& recordType,
             + ";`, not the set's `convention " + convention + ";`");
     out.declared = true;
 
+    //  The file's form: absent, each solid prints its own `lnK`.
+    const std::string form = d->lookupWordOrDefault("form", "");
+    const bool formation = (form == "formationProperties");
+    if (!form.empty() && !formation)
+        throw std::runtime_error(who + ": " + sw + " `form " + form + ";` is not a known"
+            " printed form (legal: formationProperties; or no `form` and a `lnK {}` in"
+            " each solid)");
+    if (formation)
+    {
+        out.Tref  = d->lookupScalar("Tref");
+        out.theta = d->lookupScalar("Theta");
+        out.water = d->lookupWordOrDefault("water", out.water);
+        out.Trange = d->subDict("windows")->lookupList("Trange");
+        if (out.Trange.size() != 2)
+            throw std::runtime_error(who + ": " + sw + " windows Trange needs 2 numbers");
+        const DictPtr st = d->subDict("standardStates");
+        for (const auto& k : st->keys())
+            out.states[k] = readState(st->subDict(k), sw + " standardStates " + k,
+                                      out.Tref, out.theta);
+    }
+
     std::set<std::string> seen;
     const DictPtr sol = d->subDict("solids");
     for (const auto& k : sol->keys())
@@ -98,7 +155,20 @@ void readSetSolids(const fs::path& file, const std::string& recordType,
         x.name = k;
         const DictPtr e = sol->subDict(k);
         if (e->found("aliases")) x.aliases = e->lookupWordList("aliases");
-        readPrintedLnK(e, sw + " solid " + k, x);
+        if (formation)
+        {
+            x.form   = form;
+            x.state  = readState(e, sw + " solid " + k, out.Tref, out.theta);
+            x.alpha  = e->lookupScalarOrDefault("alpha", 0.0);
+            x.beta   = e->lookupScalarOrDefault("beta", 0.0);
+            x.source = e->lookupWord("table");
+            const DictPtr c = e->subDict("check");
+            x.hasCheck    = true;
+            x.checkLogK25 = c->lookupScalar("logK25");
+            x.checkTol    = c->lookupScalar("tolerance");
+        }
+        else
+            readPrintedLnK(e, sw + " solid " + k, x);
         std::vector<std::string> names = x.aliases;
         names.push_back(k);
         for (const auto& n : names)
@@ -107,6 +177,19 @@ void readSetSolids(const fs::path& file, const std::string& recordType,
                     + "' twice (as a key or an alias) -- one solid, one constant");
         out.solids.emplace(k, std::move(x));
     }
+
+    if (d->found("withheld"))
+        for (const auto& g : d->lookupDictList("withheld"))
+        {
+            const std::string why = g->lookupWord("reason");
+            for (const auto& n : g->lookupWordList("solids"))
+            {
+                if (seen.count(n))
+                    throw std::runtime_error(who + ": " + sw + " both serves and withholds"
+                                             " the solid '" + n + "'");
+                out.withheld[n] = why;
+            }
+        }
 }
 
 } // namespace electrolyte

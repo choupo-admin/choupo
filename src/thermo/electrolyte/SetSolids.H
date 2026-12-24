@@ -49,11 +49,20 @@ Description
         There is no fallback to the catalogue.
 
     THE PRINTED FORMS.  `form` names how the paper prints the constant; each is
-    converted by ONE function (declared in SpeciationSolver.H) to the engine's log10 K(T), so K and its heat come from the same numbers:
+    converted by ONE function (setSolidToAnalytic, SpeciationSolver.H) to the
+    engine's log10 K(T), so K and its heat come from the same numbers:
 
       toner2017eq32        a solid's `lnK { form; coefficients ( a0..a5 ); }`:
                            ln K = a0 + a1 (1/T - 1/Tr) + a2 ln(T/Tr)
                            + a3 (T - Tr) + a4 (T^2 - Tr^2) + a5 (1/T^2 - 1/Tr^2);
+      formationProperties  the file's `form`: Gibbs energy and enthalpy of
+                           formation at Tref and Cp(T) = a + b T + c/(T - Theta)
+                           of every solid, of every ion of its reaction and of
+                           water (`standardStates`), on the molal scale.
+
+    THE PRESSURE TERM.  ln K(P) = ln K(P0) + alpha (P - P0) + beta (P - P0)^2
+    (P in bar).  alpha and beta are carried with the solid and NOT APPLIED: the
+    speciation has no pressure input.  The run says so once.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -69,6 +78,14 @@ Description
 namespace Choupo {
 namespace electrolyte {
 
+//  Formation properties at Tref, as printed: G and H in kJ/mol, Cp in
+//  J/(mol K) with Cp(T) = a + b T + c/(T - Theta).
+struct FormationState
+{
+    double G = 0.0, H = 0.0;
+    double a = 0.0, b = 0.0, c = 0.0;
+};
+
 //  A solid the set owns: its constant as the record prints it.
 struct SetSolid
 {
@@ -76,6 +93,12 @@ struct SetSolid
     std::vector<std::string> aliases;   // the set's own names (starkeyite)
     std::string              form;      // the printed form (Description)
     std::vector<double>      coefficients;   // toner2017eq32: a0..a5
+    FormationState           state;          // formationProperties
+    double                   alpha = 0.0, beta = 0.0;   // 1/bar, 1/bar^2
+    //  `check { logK25; tolerance; }`: the value the record says its own
+    //  numbers give; the conversion recomputes it and refuses a mismatch.
+    bool                     hasCheck = false;
+    double                   checkLogK25 = 0.0, checkTol = 0.0;
     std::string              source;
 };
 
@@ -87,6 +110,16 @@ struct SetSolids
     bool        declared = false;            // it ships a solids.dat
     std::map<std::string, SetSolid> solids;  // by the catalogue's phase name
     std::set<std::string>           ions;    // the ions the set admits
+    //  A solid the paper prints and the record does not serve, by the
+    //  catalogue's phase name or the paper's formula -> the record's reason.
+    std::map<std::string, std::string> withheld;
+
+    //  formationProperties: the states of the ions and of water, the
+    //  reference temperature and Theta of the Cp law, the printed window.
+    std::map<std::string, FormationState> states;
+    std::string water = "H2O";
+    double      Tref = 298.15, theta = 0.0;
+    std::vector<double> Trange;              // K; empty = none stated
 
     std::string label() const { return kind + " " + set; }
     //  The set's solid for a catalogue phase name OR one of its aliases, or null.
