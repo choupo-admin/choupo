@@ -4699,7 +4699,7 @@
     {
       "id": "minlp",
       "label": "Integer decisions (MINLP)",
-      "blurb": "Whole-number and yes-or-no decisions: rounding, bounds, the search tree, and what a run proves.",
+      "blurb": "Whole-number and yes-or-no decisions: rounding, bounds, the search tree, proof.",
       "level": "core",
       "discipline": "Flowsheeting & numerics",
       "teaches": "Optimization with whole-number and yes-or-no decisions, from the beginning. Two sizes of reactor in a hall show why rounding a fractional answer fails; the relaxed problem gives a bound; branch and bound solves the example in five small problems; a binary variable, a fixed charge and the big-M limit write the choice of a recovery unit; the number of effects of an evaporator is found by a tree and by outer approximation. Then the engine's recorded runs: the 550 columns of optim17 and the walk over them, the column problem of 1993 (optim14) with its superstructure and relaxation, and what the last line of each run proves. A quiz of seven and worked problems.",

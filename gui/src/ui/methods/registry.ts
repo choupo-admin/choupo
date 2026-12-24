@@ -2453,7 +2453,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  C1059 (2026-12-24; docs/design/c1059-minlp-chapter.md): the integer decisions left `optimizers` for a chapter that
   //  starts from a problem solved by hand.
   {
-    id: "minlp", level: "core", blurb: "Whole-number and yes-or-no decisions: rounding, bounds, the search tree, and what a run proves.",
+    id: "minlp", level: "core", blurb: "Whole-number and yes-or-no decisions: rounding, bounds, the search tree, proof.",
     label: "Integer decisions (MINLP)",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],

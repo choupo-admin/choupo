@@ -213,7 +213,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic program, and its multipliers.
 - Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimizer learns curvature from its steps: DFP and BFGS.
 - Optimization of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; the enumeration of one integer.
-- Integer decisions (MINLP) (`minlp`, C): Whole-number and yes-or-no decisions: rounding, bounds, the search tree, and what a run proves.
+- Integer decisions (MINLP) (`minlp`, C): Whole-number and yes-or-no decisions: rounding, bounds, the search tree, proof.
 - Local optima and a bound (`global-optimisation`, A): Local optima of a blend, and the bound that closes the gap.
 - Interior-point method: barrier, filter and restoration (`interior-point`, A): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 
