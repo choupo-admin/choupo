@@ -365,6 +365,8 @@ private:
 //  refusal sentence when `name` (any spelling case, any of the doors that
 //  name an aqueous activity model) is one of them, else an empty string;
 //  every door throws it as is.  Nothing falls back to another model.
+//  The parameter set `extendedUNIQUAC/Garcia2006` left on 2026-12-24 and is
+//  answered here too: no open licence, and Leal2025 prints its 91 pairs.
 std::string retiredActivityModelRefusal(const std::string& name);
 
 } // namespace electrolyte

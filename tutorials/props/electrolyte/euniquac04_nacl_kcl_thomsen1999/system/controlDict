@@ -7,6 +7,6 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoProps;
-description   "Extended UNIQUAC, the sets Thomsen1999 and Garcia2006 beside Thomsen1996: NaCl and KCl at 25 C against Hamer & Wu 1972; Thomsen1999 gives the 1996 numbers identically, Garcia2006 (rounded r, q, re-printed energies) differs; the model's self-test";
+description   "Extended UNIQUAC, the sets Thomsen1999 and Leal2025 beside Thomsen1996: NaCl and KCl at 25 C against Hamer & Wu 1972; Thomsen1999 gives the 1996 numbers identically, Leal2025 (its own printed digits) differs; the model's self-test";
 tier          witness;
 verbosity     3;

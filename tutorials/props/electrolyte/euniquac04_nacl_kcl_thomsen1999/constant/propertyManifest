@@ -21,9 +21,10 @@ propertyManifest
     pins
     {
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
-        "parameters/ExtendedUNIQUAC/Garcia2006/interactions.dat"  "a6c49b46127b14b130742249f8ed263adeffa440f598d676a0c4702311c56592";
-        "parameters/ExtendedUNIQUAC/Garcia2006/set.dat"  "ed8d220e1b6bb00e2cd6947d2c52dea086d4eab6cf2c6dd1febb11375cf396b0";
-        "parameters/ExtendedUNIQUAC/Garcia2006/species.dat"  "67b29c63e742eff8b61550e8dbdb1dc8db6b6d994e4f27f90328ccf32b7705be";
+        "parameters/ExtendedUNIQUAC/Leal2025/interactions.dat"  "2102963c0d264317268efa542f40b1d5279f450bc4d90898a807005bd65f8ac6";
+        "parameters/ExtendedUNIQUAC/Leal2025/set.dat"  "f9064cd2d5769a5808f9e2e38a65c8f555581e1102dd8bb5f7275300e27efbfc";
+        "parameters/ExtendedUNIQUAC/Leal2025/solids.dat"  "2f67337e18aa1fbbe1098f7955421f8a5bd66f75a008cefa8695ffb9aeeb2fbd";
+        "parameters/ExtendedUNIQUAC/Leal2025/species.dat"  "19cb7fd07d43885a7f9e32da7cb03db6400632da857ab0d97b5a226a60a4095f";
         "parameters/ExtendedUNIQUAC/Thomsen1996/interactions.dat"  "1cc132c6c8b9aaea23698e4edde95a4c389e2b2205ecf3433d9784610a9021d6";
         "parameters/ExtendedUNIQUAC/Thomsen1996/set.dat"  "94cde8437261f42e4b3e146da18fb2749037ef548af65a88761382f297e97a0f";
         "parameters/ExtendedUNIQUAC/Thomsen1996/species.dat"  "cbfa72035b9a51ad75d9e727ea21273d3733a70902ac56c70a5eed0e6fd943a2";

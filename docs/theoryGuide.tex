@@ -12874,27 +12874,25 @@ and 6\,mol/kg (p.~3675), announced beyond.
 \code{data/standards/parameters/ExtendedUNIQUAC/<set>/} (\code{set.dat},
 \code{species.dat}, \code{interactions.dat}) and the model key names the set:
 \code{extendedUNIQUAC/Thomsen1996}, \code{extendedUNIQUAC/Thomsen1999},
-\code{extendedUNIQUAC/Garcia2006}, \code{extendedUNIQUAC/Leal2025},
-\code{extendedUNIQUAC/Choupo2026}.  A set is
+\code{extendedUNIQUAC/Leal2025}, \code{extendedUNIQUAC/Choupo2026}.  A set is
 CLOSED: it is the species, the
 $r$, $q$ and the pair energies $u^0_{kl}$, $u^t_{kl}$ of ONE fit, read
 together, and a species or a pair the set does not print is refused by name,
 never borrowed from another set.  The reason is that the papers re-fit one
 another's pairs: Thomsen and Rasmussen~\cite{Thomsen1999EUQ} state that the
 parameters of the ammonium and bicarbonate ions had to be re-evaluated, and
-Garcia, Thomsen and Stenby~\cite{Garcia2006EUQ} reprint pairs of the earlier
+Leal et al.~\cite{Leal2025EUQ} print pairs of the earlier
 work with their own digits (Na$^+$--H$_2$O $u^0$ 733.2863 against 733.286;
-OH$^-$--CO$_3^{2-}$ $u^t$ 2.7496 against 2.5176) and re-fit those with
+OH$^-$--CO$_3^{2-}$ $u^t$ 2.7496 against 2.5176) and other values for those with
 CO$_2$(aq).  A pair taken from one paper and the rest from another belongs to
 no fit and reproduces neither.  Measured on the records: every pair and the
 common $r$, $q$ of Thomsen1996 are in Thomsen1999 with IDENTICAL numbers, so
 on H, Na, K, Cl, SO$_4$, NO$_3$, OH the two sets give the same curves (NaCl
-and KCl, byte-identical); of the pairs that Garcia2006 shares with
-Thomsen1999, about half are identical and the rest differ, and its $r$, $q$ are rounded to
-two decimals, so no salt of Garcia2006 is numerically that of Thomsen1996
-(NaCl at 1\,mol/kg: $\gamma_\pm$ 0.62966 against 0.62903).  Each set carries the
+and KCl, byte-identical); of the pairs that Leal2025 shares with
+Thomsen1999, one in five is the same number, so no salt of Leal2025 is numerically that of
+Thomsen1996, though NaCl comes within 0.002\,\% in $\gamma_\pm$ to 6\,mol/kg.  Each set carries the
 same fixed definition of the model ($z=10$, $b=1.5$, the polynomial $A$ above),
-because neither paper prints one and both use that of~\cite{Thomsen1996EUQ};
+which is that of~\cite{Thomsen1996EUQ};
 the set says so in its \code{set.dat}.
 
 \begin{description}
@@ -12906,19 +12904,15 @@ the set says so in its \code{set.dat}.
   from Table~8 (p.~1796), of the other nine from the thesis table
   \cite{Thomsen1997Thesis}, which the paper points to (p.~1789).  0--110\,$^\circ$C
   (p.~1787); HCl 6, HNO$_3$ 2, OH$^-$ 6\,mol/kg (p.~1790).
-\item[Garcia2006~\cite{Garcia2006EUQ}] thirteen species, every pair (Tables 2--4,
-  pp.~243--245): water, CO$_2$(aq), H$^+$, Na$^+$, Ca$^{2+}$, Ba$^{2+}$,
-  Sr$^{2+}$, Mg$^{2+}$, OH$^-$, Cl$^-$, SO$_4^{2-}$, CO$_3^{2-}$, HCO$_3^-$; NO K$^+$,
-  NH$_4^+$ or NO$_3^-$.  The paper fits 0--250\,$^\circ$C and 1--1000\,bar; the
-  model carries the polynomial $A$ of 273.15--383.15\,K only, so the set is
-  served on that window and announced as extrapolated above it.  The pressure
-  parameters of its Table~5 (they correct the solubility products, not the
-  activities) are not carried.
-\item[Leal2025~\cite{Leal2025EUQ}] water, CO$_2$(aq) and the ions of Garcia2006
-  plus HSO$_4^-$, every pair (Tables 1--2, pp.~19--20), and the formation
+\item[Leal2025~\cite{Leal2025EUQ}] water, CO$_2$(aq), H$^+$, Na$^+$,
+  Ca$^{2+}$, Ba$^{2+}$, Sr$^{2+}$, Mg$^{2+}$, OH$^-$, Cl$^-$, SO$_4^{2-}$, HSO$_4^-$,
+  CO$_3^{2-}$, HCO$_3^-$; NO K$^+$, NH$_4^+$ or NO$_3^-$; every pair (Tables 1--2, pp.~19--20), and the formation
   properties of all of them and of the solids (\S\ref{sec:set-solids}).  The
   Mg$^{2+}$--Ca$^{2+}$ interaction is printed 1 and 1, a placeholder (155.2324
-  and 5.1921 in Garcia2006): solutions with both ions are not covered.
+  and 5.1921 in the 2006 paper of the same group~\cite{Garcia2006EUQ}): solutions with both ions
+  are not covered.  Choupo carried that paper as a set, Garcia2006, until 2026-12-24;
+  Leal2025 has every one of its pairs and an open licence, and a case that names the old set is
+  refused with the two to use instead.
 \item[Choupo2026] Leal2025 with seven of its pairs refitted by the Choupo
   project: Ca$^{2+}$ with H$_2$O, Na$^+$, Cl$^-$ and SO$_4^{2-}$, Mg$^{2+}$ with
   H$_2$O, Cl$^-$ and SO$_4^{2-}$.  Solubility, activity and heat of dilution
@@ -12947,8 +12941,8 @@ constant.  A model that reads the catalogue tree (Davies, Pitzer--HMW with no
 set) uses the catalogue's constants.  An open set replaces those it carries.  A
 CLOSED set prices its own solids and no other: a solid it does not carry gets no
 saturation index, is named in the log, and is refused by name when the case asks
-for it.  A closed set with no \file{solids.dat} prices none; Thomsen1996,
-Thomsen1999 and Garcia2006 are in that state.
+for it.  A closed set with no \file{solids.dat} prices none; Thomsen1996
+and Thomsen1999 are in that state.
 
 Leal2025~\cite{Leal2025EUQ} prints formation properties (Table~3,
 pp.~21--22), from which the constant is formed.  With
@@ -13002,7 +12996,7 @@ PAIR of species.  A salt is therefore not the sum of two ions: it needs the
 cation--anion pair and each ion--water pair, and the cation--cation and
 anion--anion pairs of every other ion present.  Each set prints every pair of
 its own species, so any salt of its ions is computable, in the mixtures too.  A salt
-with an ion outside the set (K$^+$ in Garcia2006, Ca$^{2+}$ in Thomsen1999) is
+with an ion outside the set (K$^+$ in Leal2025, Ca$^{2+}$ in Thomsen1999) is
 NOT computable from the $r$, $q$ of that ion taken from elsewhere: its pairs
 with the set's species do not exist, and no combining rule fills them (the
 molecular UNIQUAC's ideal default for an absent pair is refused here).  Making
@@ -13017,12 +13011,12 @@ in $\gamma_\pm$, 1.29\,\% in $\phi$; the model is 4\,\% low in $\gamma_\pm$ at
 (AAD 54.5\,J/mol), and 50 and 100\,$^\circ$C against Archer's evaluation
 (1.9 and 2.3\,\% in $\gamma_\pm$).  No paper of the set prints NaCl values
 calculated with the model.  The witness
-\code{euniquac04\_nacl\_kcl\_thomsen1999\_garcia2006} runs NaCl with the three
+\code{euniquac04\_nacl\_kcl\_thomsen1999} runs NaCl with the three
 sets and KCl with the two Thomsen sets at 25\,$^\circ$C against Hamer and
-Wu~\cite{HamerWu1972}: NaCl $\gamma_\pm$ AAD 2.65\,\% (Thomsen1996 and
-Thomsen1999, identical) and 2.66\,\% (Garcia2006), $\phi$ 1.62 and 1.63\,\%;
+Wu~\cite{HamerWu1972}: NaCl $\gamma_\pm$ AAD 2.65\,\% and $\phi$ 1.62\,\% on
+each (Thomsen1996 and Thomsen1999 identical);
 KCl $\gamma_\pm$ 1.94\,\%, $\phi$ 1.46\,\% (both Thomsen sets).  The
-alkaline-earth ions of Garcia2006 and the ammonium and carbonate species of
+alkaline-earth ions of Leal2025 and the ammonium and carbonate species of
 Thomsen1999 have no activity table in the tutorials and are not anchored by it.  Every op prints four identities: the limiting law
 (ln$\gamma_\pm$ and $\phi-1$ against $-|z_+z_-|A\sqrt I$ and its third,
 extrapolated to $I=0$; $10^{-5}$), Gibbs--Duhem over water and the seven ions
