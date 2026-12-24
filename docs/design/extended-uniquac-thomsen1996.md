@@ -99,3 +99,35 @@ interaction); no Ca++, Mg++, NH4+, HSO4- (thesis extensions not mixed in), no mo
 273.15-383.15 K; stated limits HCl 6, HNO3 2, OH- 6 mol/kg (and NaOH L_phi fails beyond 6, above);
 no standard-state Cp (Table 1 a, b, c not read); no pressure dependence; no excess heat capacity
 (second T-derivative not written); no solids, second liquid or molecular backbone on the package.
+
+## X3: two more closed sets (Thomsen1999, Garcia2006)
+
+A set is the species, r, q and u0, ut of ONE paper, read together
+(`data/standards/parameters/ExtendedUNIQUAC/<set>/{set,species,interactions}.dat`); the model key
+names it; nothing is mixed between sets, because the papers re-fit one another's pairs.
+
+| set | source | species | pairs | window served |
+|---|---|---|---|---|
+| Thomsen1996 | CES 51 (1996) 3675, Tables 1-3 | 8 (water + 7 ions) | 36 | 273.15-383.15 K |
+| Thomsen1999 | CES 54 (1999) 1787, Tables 8-10 | 15 | 120 | 273.15-383.15 K (paper 0-110 C); HCl 6, HNO3 2, OH 6 mol/kg |
+| Garcia2006 | Geothermics 35 (2006) 239, Tables 2-4 | 13 | 91 | 273.15-383.15 K (paper fits 0-250 C, 1-1000 bar; A law of 1996 only to 383.15 K) |
+
+Thomsen1999: H2O H Na K NH3aq NH4 Cl SO4 HSO4 NO3 OH CO2aq HCO3 CO3 NH2COO; r, q of 6 species from
+Table 8 (p. 1796), 9 from the thesis Table 1 (p. 72).  Garcia2006: H2O CO2aq H Na Ca Ba Sr Mg OH Cl
+SO4 CO3 HCO3; bold cells marked; r, q rounded to two decimals; Table 5 pressure parameters not carried;
+H+-H2O energy 1e4 (not 1e5) as printed.
+
+Measured on the records: all 36 pairs and the 8 common r, q of Thomsen1996 are in Thomsen1999 with
+identical numbers; Garcia2006 against Thomsen1999: 45 common pairs, 24 identical, 21 differ.
+NaCl 0.1-6 mol/kg, Garcia2006 against Thomsen1999: gamma +-  at most 0.26 %, phi 0.073 %, a_w 0.017 %,
+L_phi 6.7 J/mol.  Against Hamer & Wu 1972 (`euniquac04`): NaCl gamma AAD 2.65 % (1996 = 1999), 2.66 %
+(Garcia), phi 1.62 / 1.63 %; KCl 1.94 % / 1.46 % (1996 = 1999).
+
+Refused, by name: NH3aq and NH2COO (no engine species record, so no charge; their parameters are kept
+as printed); every species outside the set; K, NH4, NO3 in Garcia2006; Ca, Mg, Ba, Sr in Thomsen1999.
+CO2aq (charge 0) is served as an unsymmetric solute with no Debye-Hueckel term of its own.  A salt is
+not predicted from its ions: r, q per species plus two numbers per pair; a salt with an ion outside a
+set needs a measurement to fit its pairs, not a combining rule.
+
+Not anchored: no ammonium or carbonate activity or osmotic table exists in the tutorials, and none for
+Ca, Mg, Ba, Sr; the witness covers only NaCl and KCl.
