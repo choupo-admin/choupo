@@ -69,6 +69,7 @@ export type MethodToolId =
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
   | "quality-control" | "layers-of-protection"
   | "plant-test"
+  | "loop-instruments"
   | "diffusion-and-films"
   | "velocity-profile"
   | "condensing-through-air"
@@ -1795,6 +1796,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Identification of a process for control on a jacketed stirred reactor: a step test with the loop open read with a ruler, by two crossings and by a fit; gain, time constant and apparent dead time, and the second lag that the dead time hides; the settings of Ziegler and Nichols, Cohen and Coon and internal model control, what each rule was made for, and the loop closed with each through a setpoint change and a colder feed; the same test and loops through a sample line of 60 s, where the old settings make a swing that grows; a test with 127 small pulses and the average that recovers the step response; 31 tests spoiled by a restless feed and the check for rest that stops them; and the gain at other steps and states.  Nine worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:plant-test-closed-loop",
     fedBy: "gui/src/ui/methods/plantTestTable.json (bin/curate/c1062_identification_rows.py: some 430 runs of copies of ctrl/ctrl17_step_reaction_curve)",
+  },
+  //  C1062 (2026-12-24): the instrument inside the loop, on the reactor of plant-test; native runs recorded by bin/curate/c1062_instrument_rows.py.
+  {
+    id: "loop-instruments", level: "core",
+    blurb: "How a pocket, noise and a filter spoil a loop.",
+    label: "Loop instruments",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What stands between a process and its controller, on one temperature loop of a jacketed stirred reactor and one change at a time: a thermometer pocket as a first-order lag that makes the reactor swing and hides part of the swing; the same residence time as a tube, where the loop never settles; less gain, a phase margin by hand and derivative action as remedies; a pocket that loses heat, whose steady error the loop moves into the product; noise that the controller turns into movement of the jacket and of the reactor; a filter as one more lag, which calms the reading and not the plant; the sample time; and a jacket at its limit, with integral windup.  Nine worked examples, two controls, four problems with solutions and a quiz of seven.",
+    theory: "sec:instrument-in-loop",
+    fedBy: "gui/src/ui/methods/loopInstrumentsTable.json (bin/curate/c1062_instrument_rows.py: some 50 runs of copies of ctrl/ctrl17_step_reaction_curve)",
   },
   //  COMMISSIONED (DEV.md 4c C204; scope decided by the architect): where to
   //  put a control loop.  The ENGINE runs the shipped two-loop reactor

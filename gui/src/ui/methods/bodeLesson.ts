@@ -386,7 +386,7 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
       + "fit carries a lag of \\(\\omega\\Delta t/2\\) radians.  Here \\(\\Delta t\\) is the drive "
       + "period divided by 1000, so that the bias is \\(\\pi/1000\\) = 3.1416e-3 rad = 0.18 "
       + "degrees at every point of the sweep.  It is printed beside the residual and left "
-      + "uncorrected, being part of the measurement.",
+      + "uncorrected, being part of the measurement.  The chapter Loop instruments shows what a long {@sample-time|sample time} does to a closed loop.",
   },
   {
     id: "no-closed-loop-run",

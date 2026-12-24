@@ -3460,6 +3460,16 @@ The page starts no run: \file{velocityProfileTable.json} holds 51 native runs of
 Theory: Theory Guide, \emph{From the wall stress to the velocity profile} (\theorydest{sec:velocity-profile-from-stress}).
 \declaredanchor{sec:velocity-profile-from-stress}
 
+\subsection*{Loop instruments \quad(\code{tool=loop-instruments})}\label{sec:edu-loop-instruments}
+A handbook chapter (C1062), live, the first of the node \emph{Instrumentation}, after \emph{Test and tune}.  A temperature loop that is perfect on the reactor itself meets ordinary life: a thermometer in a pocket, a tube, a heat loss, noise,
+a filter, a slow card, a jacket at its limit.  What does the panel show, and what does the reactor do?  Nine sections with nine worked examples, one change at a time on the same reactor with the same settings: the loop by hand and by the engine; a pocket as a small tank, where the panel
+shows 53\,\% of overshoot and the reactor makes 147; the same 30~s as a tube, where the loop never settles; the gain for a phase margin of 45 degrees and derivative action; a steady reading error that the loop moves into the product; noise that the controller sends to the jacket;
+a filter that calms the trend and doubles the scatter of the reactor; the sample time; a jacket with no more to give; and a table that sets the panel beside the reactor.  Two controls choose recorded runs: the residence time of the pocket and that of the filter.
+Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page or assumption.  The page starts no run: \file{loopInstrumentsTable.json} holds some 50 native runs of copies of \code{ctrl/ctrl17\_step\_reaction\_curve}, written by
+\file{bin/curate/c1062\_instrument\_rows.py}.  The engine has no sensor model: pocket, tube and filter are small stirred vessels after the reactor, and every caption says so.
+Theory: Theory Guide, \emph{The instrument inside the loop} (\theorydest{sec:instrument-in-loop}).
+\declaredanchor{sec:instrument-in-loop}
+
 \subsection*{Where to put a control loop \quad(\code{tool=loop-placement})}\label{sec:edu-loop-placement}
 A handbook chapter on the placement of control loops on a jacketed reactor with a liquid level.  It states the control degrees of
 freedom (independent valves against variables to hold), the level as an integrating variable that the engine stops a run without, and

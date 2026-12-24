@@ -449,6 +449,11 @@ ENTRIES = [
        [PY, "bin/curate/c1062_identification_rows.py", "--check"], "build",
        note="C1062: step tests, tuning rules, closed loops, a pulse test and spoiled tests on copies of ctrl17_step_reaction_curve, "
             "read by the chapter plant-test; needs the built engine"),
+    _e("loopInstrumentsTable", ["gui/src/ui/methods/loopInstrumentsTable.json"],
+       [PY, "bin/curate/c1062_instrument_rows.py"],
+       [PY, "bin/curate/c1062_instrument_rows.py", "--check"], "build",
+       note="C1062: one temperature loop with small vessels, noise, a filter, sample times and a jacket limit between reactor and "
+            "controller, on copies of ctrl17_step_reaction_curve, read by the chapter loop-instruments; needs the built engine"),
     _e("diffusionFilmsTable", ["gui/src/ui/methods/diffusionFilmsTable.json"],
        [PY, "bin/curate/c1062_diffusion_rows.py"],
        [PY, "bin/curate/c1062_diffusion_rows.py", "--check"], "build",

@@ -81,6 +81,7 @@ import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChiller
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
 import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
+import { LOOP_INSTRUMENTS_QUIZ, LOOP_INSTRUMENTS_STEPS } from "../src/ui/methods/loopInstrumentsLesson.js";
 import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
 import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
 import { CONDENSING_QUIZ, CONDENSING_STEPS } from "../src/ui/methods/condensingThroughAirLesson.js";
@@ -748,6 +749,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "velocity-profile": {
     quiz: PROFILE_QUIZ, quizName: "PROFILE_QUIZ", lesson: PROFILE_STEPS, lessonName: "PROFILE_STEPS",
     file: "src/ui/methods/VelocityProfileTool.tsx",
+  },
+  "loop-instruments": {
+    quiz: LOOP_INSTRUMENTS_QUIZ, quizName: "LOOP_INSTRUMENTS_QUIZ", lesson: LOOP_INSTRUMENTS_STEPS, lessonName: "LOOP_INSTRUMENTS_STEPS",
+    file: "src/ui/methods/LoopInstrumentsTool.tsx",
   },
   "quality-control": {
     quiz: QUALITY_QUIZ, quizName: "QUALITY_QUIZ", lesson: QUALITY_STEPS, lessonName: "QUALITY_STEPS",

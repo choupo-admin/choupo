@@ -56513,6 +56513,10 @@ consideration of retarded control'', \emph{Trans.\ ASME} \textbf{75}(5),
 ``Internal model control: PID controller design'', \emph{Ind.\ Eng.\ Chem.\
 Process Des.\ Dev.}\ \textbf{25}(1), 252--265 (1986), doi:10.1021/i200032a041.
 
+\bibitem{RomeroSegovia2014} Romero Segovia, V., H\"agglund, T., \& \AA str\"om, K. J.,
+``Measurement noise filtering for PID controllers'', \emph{J.\ Process Control}
+\textbf{24}(4), 299--313 (2014), doi:10.1016/j.jprocont.2014.01.017.
+
 \bibitem{NUREG0700r3} O'Hara, J. M., and Fleger, S., \emph{Human-System
 Interface Design Review Guidelines}, NUREG-0700, Revision~3, U.S. Nuclear
 Regulatory Commission, Washington, DC (2020).
@@ -59135,6 +59139,133 @@ delay is a hidden lag, which forgives strong settings.  A plant with a true dead
 time would not.  At a jacket of 340~K the local gain is 2.6 times larger, and with the
 sample line and the settings of 320~K the estimate of Eq.~\eqref{eq:pt-loop} rises to
 $G=0.98$.
+\end{pitfall}
+
+% ---------------------------------------------------------------------
+\section{The instrument inside the loop}\label{sec:instrument-in-loop}
+
+Sections~\ref{ch:pid} to~\ref{sec:plant-test-closed-loop} let the controller read the
+state of the plant exactly and at once, which is what the engine does.  This section holds
+what the EduTool \emph{Loop instruments} puts between the two: a lag, a row of lags, a
+heat loss, noise, a filter, a sample time and a limit.  The runs are those of the engine on copies
+of \code{ctrl/ctrl17\_step\_reaction\_curve}, with the temperature $T$ of the reactor held by the
+temperature $u$ of its jacket.
+
+\paragraph{What the engine does not model.}  The control layer has no block for a sensor, a transmitter, a
+filter, a dead time, a resolution, a range, a sticking valve or an actuator with a rate limit.
+It has output limits, a derivative on the measurement and one evaluation per \code{deltaT}.
+An instrument is therefore built from process units: a small \code{dynamicCSTR} without
+a reaction is placed after the reactor, and the controller measures in it.
+
+\paragraph{The controller as implemented.}  At each sample $k$ the engine
+(\code{PIDController.cpp}) computes
+\begin{equation}
+u_k=\mathrm{clamp}\!\left(u_0+K_p e_k+K_i I_k-K_d\,\frac{y_k-y_{k-1}}{\Delta t}\right),
+\qquad e_k=y_\mathrm{sp}-y_k,
+\label{eq:li-pid}
+\end{equation}
+and then $I_{k+1}=I_k+e_k\,\Delta t$, but only if the argument of the clamp lies inside the limits; otherwise
+$I_{k+1}=I_k$, which prevents integral windup.  The output is held until the next sample.  With
+\code{timeStepping adaptive} the units are integrated in finer steps between two samples.
+
+\paragraph{The settings.}  The step test of Section~\ref{sec:reactioncurve} gives $K=0.939$ and
+$\tau=27.1$~s for the temperature, with no dead time.  Internal model control
+\cite{RiveraMorariSkogestad1986} with $\lambda=\tau/4$ gives $K_c=4.26$ and $\tau_I=\tau$.  The zero of the
+controller then cancels the lag of the reactor, and the open loop is an integrator of rate
+$r=K K_c/\tau_I=0.148~\mathrm{s^{-1}}$.
+
+\paragraph{A pocket.}  A stirred vessel with a holdup $n_m$ in a stream $F$ gives
+\begin{equation}
+\tau_m\,\frac{dT_m}{dt}=T-T_m,\qquad \tau_m=\frac{n_m}{F}.
+\label{eq:li-lag}
+\end{equation}
+The linear closed loop is of second order, $T_m/T_\mathrm{sp}=r/(\tau_m s^2+s+r)$, with a damping ratio
+$\zeta=1/(2\sqrt{r\tau_m})$.  The reading overshoots by $\exp(-\pi\zeta/\sqrt{1-\zeta^2})$, and the reactor, whose
+response has the additional factor $1+\tau_m s$, by much more.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\tau_m$, s & reading, linear, \% & reading, engine, \% & reactor, engine, \% & settled, s \\
+\midrule
+5   & 11 & 17 & 27 & 26 \\
+15  & 33 & 40 & 86 & 124 \\
+30  & 46 & 53 & 147 & 267 \\
+60  & 59 & 65 & 235 & 567 \\
+120 & 69 & 75 & 362 & 1325 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The engine's controller samples once per second and integrates by rectangles, which costs a further
+second or so of delay; the linear loop has none.
+
+\paragraph{A row of vessels, and a delay.}  With $m$ equal vessels of total residence time $\tau_m$ the
+open loop has the phase and the amplitude ratio
+\begin{equation}
+\varphi=-\frac{\pi}{2}-m\arctan\frac{\omega\tau_m}{m},
+\qquad
+G=\frac{r}{\omega}\left[1+\left(\frac{\omega\tau_m}{m}\right)^2\right]^{-m/2}.
+\label{eq:li-line}
+\end{equation}
+For $m=1$ the phase never reaches $-\pi$, and the loop is stable for every gain.  For $m\ge 3$ it does so at
+$\omega_u=(m/\tau_m)\tan(\pi/2m)$.  For five vessels of 6~s, $\omega_u=0.0542$~rad/s and $G=2.1$: the swings grow, and in the
+run they end as a cycle between the two limits of the jacket.  With a quarter of the gain $G=0.53$ and the loop settles.  A
+true delay has $\varphi=-\pi/2-\omega\tau_m$ and no attenuation, $\omega_u=\pi/(2\tau_m)$ and $G=2.8$.
+
+\paragraph{Two remedies.}  With one vessel, a phase margin of $45^\circ$ needs $\omega\tau_m=1$ where $G=1$, so
+\begin{equation}
+K_c=\frac{\sqrt2\,\tau_I}{K\,\tau_m},
+\label{eq:li-margin}
+\end{equation}
+1.36 for 30~s.  A derivative time $\tau_D=\tau_m$ makes $T_m+\tau_D\,dT_m/dt=T$ by
+Eq.~\eqref{eq:li-lag}, so the proportional and derivative parts together act on the temperature of the reactor;
+the integral still acts on $T_m$.
+
+\paragraph{A steady error.}  A vessel that loses heat to a room at $T_a$ settles at
+\begin{equation}
+T-T_m=\frac{UA_m\,(T_m-T_a)}{F c_p}.
+\label{eq:li-loss}
+\end{equation}
+Integral action brings $T_m$ to the setpoint, so the reactor carries the whole error.  With $F c_p=6$~W/K,
+$T_m=325.45$~K and $T_a=300$~K a loss of 1~W/K gives 4.24~K, equal to the run.
+
+\paragraph{Noise and a filter.}  The room temperature of a vessel of 5~s with 0.3~W/K follows a
+pseudorandom binary sequence of 511 moves of 2~s, $300\pm20$~K.  Standard deviations are taken over one whole
+period of 1022~s, the sixth of the run, when successive periods agree within 0.2\,\%.  A filter is a second vessel, which obeys
+Eq.~\eqref{eq:li-lag}: an exponentially weighted average of the past.
+
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+controller & filter, s & reading, K & jacket, K & reactor, K & jacket travel, K/min \\
+\midrule
+off & none & 0.41 & 0 & 0 & 0 \\
+$K_c=4.26$ & none & 0.45 & 1.92 & 0.40 & 43 \\
+$K_c=4.26$, $\tau_D=5$~s & none & 0.36 & 4.87 & 0.39 & 180 \\
+$K_c=4.26$ & 30 & 0.35 & 1.70 & 0.81 & 5.7 \\
+$K_c=1.06$ & none & 0.42 & 0.48 & 0.19 & 11 \\
+$K_c=1.06$ & 30 & 0.18 & 0.29 & 0.21 & 0.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+All the movement of the reactor is made by the loop.  A filter added to a tuned loop calms the reading and
+upsets the reactor; it has to be designed together with the controller \cite{RomeroSegovia2014}.
+
+\paragraph{The sample time.}  With an output held for $\Delta t$ the first interval ends at
+$T_0+K\,\Delta u\,(1-e^{-\Delta t/\tau})$.  For $\Delta t=30$~s and $\Delta u=20$~K this is 7.9~K above the setpoint, and
+the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s, and at 60~s the swings grow.
+
+\paragraph{A limit.}  A feed 10~K colder needs $10\,F c_p/UA=1.2$~K more in the jacket, 326.2~K.  With an upper limit of
+326~K the reactor stays 0.19~K below the setpoint, and the settings do not matter.
+
+\begin{pitfall}
+\textbf{The vessel is a model of an instrument, not the instrument.}  The whole stream of the plant passes through it.  A thermowell
+is heated through its wall, and its lag depends on wall, filling and flow.  The equation is the same; the number has to be
+measured.
 \end{pitfall}
 
 % ---------------------------------------------------------------------

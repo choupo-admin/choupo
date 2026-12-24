@@ -711,6 +711,10 @@ export const CURRICULUM_TREE: TreeNode =
           id: "instrumentation", title: "Instrumentation",
           intro: "What a loop sees and what it moves: the sensor with its range, accuracy and lag, the transmitter and the final control element.",
           children: [
+            { tool: "loop-instruments", label: "Loop instruments", why: "One temperature loop with a pocket, a tube, a heat loss, noise, a filter and a slow card between reactor and controller: what the panel shows and what the reactor does." },
+          ],
+          seeAlso: [
+            { tool: "control-valve", why: "The other end of the loop: a valve's characteristic, authority, gain and fail position." },
           ],
         },
         {
