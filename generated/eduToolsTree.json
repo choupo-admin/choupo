@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 182,
+      "chapterCount": 183,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -129,6 +129,12 @@
           "label": "Cold from heat",
           "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
           "href": "/app/?workspace=methods&tool=cold-from-heat"
+        },
+        {
+          "tool": "absorption-chiller",
+          "label": "Absorption chiller",
+          "why": "One water and lithium bromide machine closed state by state: its four heats, its solution exchanger, and the two temperatures between which the generator can run.",
+          "href": "/app/?workspace=methods&tool=absorption-chiller"
         },
         {
           "tool": "two-roots",
@@ -1293,7 +1299,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 48,
+      "chapterCount": 49,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1372,6 +1378,12 @@
           "label": "Cold from heat",
           "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
           "href": "/app/?workspace=methods&tool=cold-from-heat"
+        },
+        {
+          "tool": "absorption-chiller",
+          "label": "Absorption chiller",
+          "why": "One water and lithium bromide machine closed state by state: its four heats, its solution exchanger, and the two temperatures between which the generator can run.",
+          "href": "/app/?workspace=methods&tool=absorption-chiller"
         },
         {
           "tool": "two-roots",
@@ -1663,7 +1675,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "pure-fluid-states",
@@ -1700,6 +1712,12 @@
           "label": "Cold from heat",
           "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
           "href": "/app/?workspace=methods&tool=cold-from-heat"
+        },
+        {
+          "tool": "absorption-chiller",
+          "label": "Absorption chiller",
+          "why": "One water and lithium bromide machine closed state by state: its four heats, its solution exchanger, and the two temperatures between which the generator can run.",
+          "href": "/app/?workspace=methods&tool=absorption-chiller"
         }
       ],
       "toWrite": [],
@@ -5409,6 +5427,12 @@
     },
     {
       "id": "cold-from-heat",
+      "home": "pure-fluids-cycles",
+      "family": "pure-fluids-cycles",
+      "referencedFrom": []
+    },
+    {
+      "id": "absorption-chiller",
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
       "referencedFrom": []

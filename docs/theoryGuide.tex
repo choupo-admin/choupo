@@ -29243,7 +29243,8 @@ same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperatio
 two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
 \paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds a formulation of lithium bromide in water from 273 to 500~K and to 75~\% LiBr by mass, found by
 the engine from the set of components (Section~\ref{sec:dedicated-formulation}); the case \code{libr04\_single\_effect\_chiller} closes a single-effect machine on it.  Ammonia in water is a Henry constant fitted to the dilute end between 273 and 373~K
-(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37), far from the conditions of a generator.  The chapter draws the machine and runs the refrigerant half only.  The
+(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37), far from the conditions of a generator.  The chapter draws the machine and runs the refrigerant half only;
+Section~\ref{sec:absorption-chiller-single-effect} follows the whole machine.  The
 ratio it shows, 0.70 for a single-stage machine driven by hot water at 190~$^\circ$F (87.8~$^\circ$C), is a quotation of DOE/EE-1608, Table~2, at the conditions of that document.
 \paragraph{The steam jet.}  The ejector of Section~\ref{sec:laval-nozzle} is a one-dimensional model of a dry perfect gas with assumed efficiencies; its function returns the
 entrainment ratio $\omega$ that reaches the compression ratio of the run.  The heat ratio is the mixed product
@@ -29254,6 +29255,41 @@ with $q_\mathrm{e}$ the cold per kg of cold vapour and $q_\mathrm{b}$ the boiler
 model does not carry, so $\zeta_\mathrm{jet}$ overstates the energy of the jet: an order of magnitude with a stated bias.
 Validity: the water surface is the IF97 formulation within its range (the evaporator at 278.15~K is far inside it); the bound belongs to no fluid; the jet's $\omega$ holds for a dry perfect gas and the three assumed efficiencies of the Laval chapter.
 The reference for the property surface is the IAPWS release R7-97(2012); the chapter's references were checked on 2026-12-20.
+
+\subsection{The single-effect absorption chiller, state by state}\label{sec:absorption-chiller-single-effect}
+The EduTool \emph{Absorption chiller} (C1061) closes the machine that Section~\ref{sec:cold-from-heat} draws.  Its numbers are native runs of
+\code{steady/power/libr04\_single\_effect\_chiller} and of copies in which only the generator temperature or the exchanger temperature changes, stored by
+\file{bin/curate/c1061\_chiller\_rows.py}.  The solution is the formulation of Section~\ref{sec:patek-libr}, the refrigerant is water on IAPWS-IF97.  Symbols: $w$ the mass fraction of LiBr;
+$\dot m_\mathrm{weak}$, $\dot m_\mathrm{strong}$ and $\dot m_\mathrm{v}$ the flows of weak solution, strong solution and vapor (kg/s); $\dot Q_\mathrm{g}$, $\dot Q_\mathrm{e}$, $\dot Q_\mathrm{c}$, $\dot Q_\mathrm{a}$,
+$\dot Q_\mathrm{x}$ the heats of generator, evaporator, condenser, absorber and solution exchanger (kW, positive); $T_\mathrm{g}$, $T_0$, $T_\mathrm{e}$, $T_\mathrm{a}$ the temperatures of generator, condenser, evaporator and
+absorber (K).
+\paragraph{Why it absorbs, and the lowest generator temperature.}  Vapor flows from the evaporator to the absorber while $p(T_\mathrm{a}, w_\mathrm{weak}) < p^\mathrm{sat}(T_\mathrm{e})$.  At 40~$^\circ$C and $w = 0.579$ the
+formulation gives 0.863~kPa against the 0.873~kPa of water at 5~$^\circ$C.  The generator yields vapor only above the temperature at which $p(T, w_\mathrm{weak}) = p^\mathrm{sat}(T_0)$, 80.6~$^\circ$C here.
+\paragraph{Salt balance and circulation ratio.}  The salt stays in the liquid, so
+\begin{equation}
+  \frac{\dot m_\mathrm{v}}{\dot m_\mathrm{weak}} = 1 - \frac{w_\mathrm{weak}}{w_\mathrm{strong}}, \qquad
+  \lambda = \frac{\dot m_\mathrm{weak}}{\dot m_\mathrm{v}} = \frac{w_\mathrm{strong}}{w_\mathrm{strong} - w_\mathrm{weak}} , \label{eq:chiller-circulation}
+\end{equation}
+with $w_\mathrm{strong}$ the composition in equilibrium with the vapor at $T_\mathrm{g}$ and $p^\mathrm{sat}(T_0)$.
+\paragraph{Heats.}  $\dot Q_\mathrm{g} + \dot Q_\mathrm{e} + \dot W_\mathrm{pump} = \dot Q_\mathrm{a} + \dot Q_\mathrm{c}$, and $\zeta = \dot Q_\mathrm{e}/\dot Q_\mathrm{g}$ is bounded by Eq.~\eqref{eq:cold-bound}: 0.709 against 1.094 for
+the case as shipped.
+\paragraph{The solution exchanger.}  The case declares the temperature $T_\mathrm{w}$ at which the weak solution leaves, and the heat passes to the strong side as an energy wire.  The chapter reads
+$\varepsilon = (T_\mathrm{w} - T_\mathrm{a})/(T_\mathrm{g} - T_\mathrm{a})$ and $UA = \dot Q_\mathrm{x}/\Delta T_\mathrm{lm}$ from the four end temperatures.  The vapor flow does not depend on $\varepsilon$, so $\dot Q_\mathrm{e}$ and
+$\dot Q_\mathrm{g} + \dot Q_\mathrm{x}$ stay constant.  The machine without an exchanger therefore has $\zeta_0 = \dot Q_\mathrm{e}/(\dot Q_\mathrm{g} + \dot Q_\mathrm{x}) = 0.562$; this is arithmetic of the chapter, because the engine's
+\code{valve} does not converge on the hot strong solution.  With the exchanger split into two units no unit sees both ends of it.  At $\varepsilon = 0.82$ and 90~$^\circ$C the run ends with a strong
+solution at 38.1~$^\circ$C, colder than the weak one that cools it (40~$^\circ$C): a result no exchanger can give.  The chapter stops at 0.8.
+\paragraph{Crystallization.}  A state is refused when $T < T_\mathrm{cr}(w)$, with $T_\mathrm{cr}$ the straight pieces between the points of Boryta\cite{Boryta1970}.  With $\varepsilon = 0.6$ the machine runs at
+$T_\mathrm{g} = 98~^\circ$C and is refused at 99~$^\circ$C.  Up to 96~$^\circ$C the state nearest to the line is the liquid behind the solution valve, where part of the water flashes at $p^\mathrm{sat}(T_\mathrm{e})$: 16.7~K in the shipped case, against
+24.6~K at the exit of the exchanger.
+\paragraph{Entropy.}  For each device $\dot S_\mathrm{gen} = \dot S_\mathrm{out} - \dot S_\mathrm{in} - \sum \dot Q/T$, with the stream entropies of the engine and with $T$ the temperature of the machine's fluid: $T_\mathrm{g}$, $T_0$,
+$T_\mathrm{e}$ and $T_\mathrm{a}$.  With $T_\mathrm{a} = T_0$ the first and second laws give
+\begin{equation}
+  \dot Q_\mathrm{e} + \frac{T_0}{T_0/T_\mathrm{e} - 1}\sum \dot S_\mathrm{gen} = \zeta_\mathrm{rev}\,\dot Q_\mathrm{g} , \label{eq:chiller-lost-cold}
+\end{equation}
+which the rows satisfy within 0.03~kW in 247~kW.  The absorber makes 12.7 of the 35.0~W/K.  The second-law section of the engine's report takes the heat of a \code{mixer} at its coldest stream, for
+the absorber the vapor at 278~K, and prints 99.0~W/K; the chapter states both.
+\paragraph{Validity.}  Equilibrium at the exits of generator and absorber, no pressure drop, no heat loss, no temperature difference to the outer water circuits.  The formulation states 2.1~\% for the vapor pressure, about
+0.4~K on a boiling temperature.  The machine is a designed case: nothing in it is compared with a measured machine.  Sources: P\'atek and Klomfar\cite{PatekKlomfar2006}, Boryta\cite{Boryta1970}.
 
 \subsection{Material balance with reaction extent}
 
@@ -55158,6 +55194,17 @@ boiling dispatch refuses to design above.
 
 \bibitem{Levenspiel1999} Levenspiel, O., \emph{Chemical Reaction Engineering}, 3rd ed., Wiley, 1999, ISBN 047125424X.
 
+\bibitem{Boryta1970} Boryta, D.~A., ``Solubility of lithium bromide in water
+between $-50$ and $+100^\circ$C (45 to 70\,\% lithium bromide)'',
+\emph{J.\ Chem.\ Eng.\ Data}, 15(1), 142--144 (1970).  The crystallisation
+line of the \code{PatekLiBr} model.
+
+\bibitem{PatekKlomfar2006} Patek, J., \& Klomfar, J.,
+``A computationally effective formulation of the thermodynamic properties of
+LiBr--H$_2$O solutions from 273 to 500 K over full composition range'',
+\emph{Int.\ J.\ Refrig.}, 29, 566--578 (2006), doi:10.1016/j.ijrefrig.2005.10.007.
+The coefficients of the \code{PatekLiBr} model (Eqs.~(1)--(5), (28)--(32)).
+
 \bibitem{Langmuir1918} Langmuir, I., ``The adsorption of gases on plane
 surfaces of glass, mica and platinum'', \emph{J.\ Am.\ Chem.\ Soc.} \textbf{40}
 (1918) 1361.  The isotherm Eq.~\eqref{eq:langmuir} rests on.
@@ -55219,17 +55266,6 @@ publication allowed.
 pp.~1348--1350 of the 5th edition).  The linear, Freundlich and Langmuir forms,
 the log--log and $1/q$ against $1/c$ plots, and the batch balance whose plot
 against $c$ meets the isotherm.
-
-\bibitem{PatekKlomfar2006} Patek, J., \& Klomfar, J.,
-``A computationally effective formulation of the thermodynamic properties of
-LiBr--H$_2$O solutions from 273 to 500 K over full composition range'',
-\emph{Int.\ J.\ Refrig.}, 29, 566--578 (2006), doi:10.1016/j.ijrefrig.2005.10.007.
-The coefficients of the \code{PatekLiBr} model (Eqs.~(1)--(5), (28)--(32)).
-
-\bibitem{Boryta1970} Boryta, D.~A., ``Solubility of lithium bromide in water
-between $-50$ and $+100^\circ$C (45 to 70\,\% lithium bromide)'',
-\emph{J.\ Chem.\ Eng.\ Data}, 15(1), 142--144 (1970).  The crystallisation
-line of the \code{PatekLiBr} model.
 
 \bibitem{HenleySeader} Henley, E. J., Seader, J. D., \& Roper, D. K.,
 \emph{Separation Process Principles}, 3rd ed., Wiley, 2011. Chapters
