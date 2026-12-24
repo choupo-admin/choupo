@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "A single-effect evaporator on a NaCl brine written in its ions: the boiling-point rise from the water activity of the extended UNIQUAC set (Thomsen 1996), checked against an isothermal flash of the same feed";
+verbosity     3;
+tier          witness;
+
+reports
+{
+    streamTable {}
+}

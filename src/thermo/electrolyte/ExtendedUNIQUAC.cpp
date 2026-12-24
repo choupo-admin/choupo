@@ -37,8 +37,10 @@ License
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <iomanip>
 #include <iostream>
+#include <map>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -113,7 +115,7 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
         throw std::runtime_error("extendedUNIQUAC set '" + set + "': set.dat is not an"
             " extendedUNIQUACSet named '" + set + "' of model extendedUNIQUAC.");
     citation_ = s->lookupWord("citation");
-    water_ = s->lookupWord("water");
+    water_ = s->lookupWord("solvent");
     const DictPtr fx = s->subDict("fixed");
     zc_   = fx->lookupScalar("z");
     b_    = fx->lookupScalar("b");
@@ -183,6 +185,28 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
                 throw std::runtime_error(name_ + ": interactions.dat does not print the pair "
                     + a.first + "-" + c.first + " -- a missing interaction is refused, never"
                       " a zero.");
+
+    if (s->found("placeholderPairs"))
+        for (const auto& e : s->lookupDictList("placeholderPairs"))
+        {
+            const auto w2 = e->lookupWordList("species");
+            if (w2.size() != 2 || w2[0] == w2[1])
+                throw std::runtime_error(name_ + ": set.dat placeholderPairs needs"
+                    " `species ( A B );` with two different species");
+            for (const auto& x : w2)
+                if (!sp_.count(x))
+                    throw std::runtime_error(name_ + ": set.dat placeholderPairs names '"
+                        + x + "', which is not a species of the set");
+            placeholders_.push_back({ w2[0], w2[1], e->lookupWord("reason") });
+        }
+
+    //  The solids of the set.  Closed: the ions it can price are its own.
+    solids_.kind = "extended UNIQUAC set";
+    solids_.set  = set;
+    for (const auto& p : sp_)
+        if (p.first != water_ && p.second.refused.empty()) solids_.ions.insert(p.first);
+    readSetSolids(records::resolveRecord("parameters/ExtendedUNIQUAC/" + set + "/solids.dat"),
+                  "extendedUNIQUACSolids", set + "-x", solids_);
 
     pHScale_ = "free H+ activity on the extended UNIQUAC single-ion scale of "
                + set + ", anchored on H+ (its UNIQUAC terms switched off, so its gamma"
@@ -514,6 +538,13 @@ AqueousActivity::PairComplexes ExtendedUNIQUAC::pairComplexes(const std::string&
     return pc;
 }
 
+bool ExtendedUNIQUAC::leavesOut(const std::string& complex) const
+{
+    const auto it = sp_.find(complex);
+    return complexesDeclared_ && (it == sp_.end() || !it->second.refused.empty())
+        && std::find(complexes_.begin(), complexes_.end(), complex) == complexes_.end();
+}
+
 std::string ExtendedUNIQUAC::domainNote(const IonState& st) const
 {
     std::map<std::string, double> m;
@@ -533,6 +564,19 @@ std::string ExtendedUNIQUAC::domainNote(const IonState& st) const
     if (maxMolality_.count("HNO3") && std::min(get("H"), get("NO3")) > maxMolality_.at("HNO3"))
         over("HNO3", std::min(get("H"), get("NO3")), maxMolality_.at("HNO3"));
     return o.str();
+}
+
+std::string ExtendedUNIQUAC::placeholderNote(
+    const std::function<bool(const std::string&)>& present) const
+{
+    std::string note;
+    for (const auto& p : placeholders_)
+        if (present(p.a) && present(p.b))
+            note += (note.empty() ? "" : "  ") + name_ + ": " + p.a + " and " + p.b
+                  + " are together in this solution and the set has no fitted"
+                    " interaction for them (" + p.reason + ").  The result is not a"
+                    " prediction of the model.";
+    return note;
 }
 
 void ExtendedUNIQUAC::announceParameters(const IonState& st, std::ostream& os) const

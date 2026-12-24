@@ -273,6 +273,8 @@ void AqueousActivity::registerBuiltins()
                  []{ return std::make_unique<ExtendedUNIQUAC>("Thomsen1999"); });
     registerType("extendedUNIQUAC/Garcia2006",
                  []{ return std::make_unique<ExtendedUNIQUAC>("Garcia2006"); });
+    registerType("extendedUNIQUAC/Leal2025",
+                 []{ return std::make_unique<ExtendedUNIQUAC>("Leal2025"); });
 }
 
 } // namespace electrolyte

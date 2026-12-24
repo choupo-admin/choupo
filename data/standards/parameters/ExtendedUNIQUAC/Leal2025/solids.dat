@@ -1,0 +1,138 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Leal2025/solids.dat -- the standard states of
+  the set's ions and water, and the solids of the set.
+
+  THE SET OWNS THESE CONSTANTS (Theory Guide, sec:set-solids): a solubility
+  constant is valid only with the activity coefficients it was derived with.
+  Under this set no solid is priced on the catalogue's constant: a solid that is
+  not below is not priced, and is refused by name when a case asks for it.  The
+  stoichiometry is the component's (solidPhases.<phase>.dissolutionReaction).
+
+  PRIMARY: Leal et al., Applied Geochemistry 180 (2025) 106274, Table 3,
+  pp. 21-22: formation from the elements at 298.15 K and 1 bar, H+ = 0; G and H
+  in kJ/mol, Cp in J/(mol K), eq. (6) p. 11,
+      Cp(T) = a + b T + c / (T - 200 K).
+  `Cp25` is the printed column Cp; the law returns it to the printed rounding for
+  every row but water, where it gives 75.335 against 75.323.  The ions are on the
+  molal scale.  Read twice independently, the two readings agreeing cell for cell.
+
+  ln K(T) of the dissolution follows from these numbers alone (eqs. 8 and 10
+  p. 12-13), and `check` holds log10 K at 298.15 K, computed by hand from the
+  Gibbs energies: the loader recomputes it and refuses a mismatch.
+
+  PRESSURE, eq. (11) p. 14: ln K(P) = ln K(1 bar) + alpha (P - 1) + beta (P - 1)^2,
+  P in bar.  alpha and beta are carried as printed and NOT APPLIED: the
+  speciation has no pressure.  Every constant is at 1 bar, and the run says so.
+
+  EVERY OTHER SOLID OF TABLE 3 IS WITHHELD, by the reason written at the end.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSolids;
+schemaVersion 1;
+set          Leal2025;
+convention   Leal2025-x;
+table        "Table 3, p. 21 and p. 22";
+
+form         formationProperties;
+solvent      H2O;
+Tref         298.15;      // K
+Theta        200;         // K, eq. (6)
+units        { DfG kJ/mol; DfH kJ/mol; Cp25 "J/(mol K)"; Cp "J/(mol K)"; }
+
+// The paper compares its sulfates with measurements from 0 to 200 C along the
+// vapour pressure of water (Figs. 5, 15, 17); it shows no halite.
+windows      { Trange ( 273.15 473.15 ); }
+
+standardStates
+{
+    H2O    { DfG -237.129;   DfH -285.83;    Cp25 75.323;   Cp ( 58.36952 0.039 523.8794 ); }
+    CO2aq  { DfG -385.98;    DfH -413.8;     Cp25 243;      Cp ( 243 0 0 ); }
+    HCO3   { DfG -586.77;    DfH -691.99;    Cp25 -21.857;  Cp ( -0.6770971 0.2737451 -10089.51 ); }
+    CO3    { DfG -527.81;    DfH -677.14;    Cp25 -163.734; Cp ( 894.6877 -2.827237 -21149.44 ); }
+    Na     { DfG -261.905;   DfH -240.12;    Cp25 35.767;   Cp ( 600.6158 -1.100623 -23231.92 ); }
+    Mg     { DfG -454.8;     DfH -466.85;    Cp25 -18.635;  Cp ( -646.9708 1.331126 22717.85 ); }
+    Ca     { DfG -553.58;    DfH -542.83;    Cp25 -32.809;  Cp ( -403.2824 0.8858481 10439.03 ); }
+    Ba     { DfG -560.77;    DfH -537.64;    Cp25 0.695;    Cp ( 0.6954 0 0 ); }
+    Sr     { DfG -559.48;    DfH -545.8;     Cp25 -96.006;  Cp ( -1124.756 3.450446 0 ); }
+    H      { DfG 0;          DfH 0;          Cp25 0;        Cp ( 0 0 0 ); }
+    Cl     { DfG -131.228;   DfH -167.159;   Cp25 -126.166; Cp ( 400.3516 -1.131228 -18574.12 ); }
+    HSO4   { DfG -755.91;    DfH -887.34;    Cp25 -4.131;   Cp ( 647.2966 -1.585654 -17535.99 ); }
+    SO4    { DfG -744.53;    DfH -909.27;    Cp25 -267.755; Cp ( 643.2988 -1.760458 -37902.93 ); }
+    OH     { DfG -157.248;   DfH -230.243;   Cp25 -133.632; Cp ( 1418.157 -3.445769 -51473.13 ); }
+}
+
+solids
+{
+    halite
+    {
+        DfG -384.126;   DfH -411.958;   Cp25 45.131;   Cp ( 45.13074 0 0 );
+        alpha 9.93e-5;  beta -1.36e-8;      // 1/bar, 1/bar^2
+        table "Table 3, p. 21";
+        check { logK25 1.578; tolerance 0.0006; }
+    }
+    gypsum
+    {
+        DfG -1797.407;  DfH -2026.294;  Cp25 186.02;   Cp ( 186.02 0 0 );
+        alpha 0.00108;  beta 3.08e-7;      // 1/bar, 1/bar^2
+        table "Table 3, p. 21";
+        check { logK25 -4.387; tolerance 0.0006; }
+    }
+    anhydrite
+    {
+        DfG -1321.8;    DfH -1436.132;  Cp25 99.66;    Cp ( 99.66 0 0 );
+        alpha 0.00233;  beta -8.42e-7;      // 1/bar, 1/bar^2
+        table "Table 3, p. 21";
+        check { logK25 -4.15; tolerance 0.0006; }
+    }
+    barite
+    {
+        DfG -1361.866;  DfH -1467.929;  Cp25 104.004;  Cp ( 104.0038 0 0 );
+        alpha 0.00164;  beta 3.34e-7;      // 1/bar, 1/bar^2
+        table "Table 3, p. 22";
+        check { logK25 -9.91; tolerance 0.0006; }
+    }
+    celestite
+    {
+        DfG -1341.538;  DfH -1452.955;  Cp25 100;      Cp ( 100 0 0 );
+        alpha 0.00104;  beta 7.15e-7;      // 1/bar, 1/bar^2
+        table "Table 3, p. 22";
+        check { logK25 -6.575; tolerance 0.0006; }
+    }
+}
+
+// ---- printed in Table 3 and NOT served -------------------------------------------
+// By the catalogue's phase name where it has one, else by the paper's formula.
+withheld
+(
+    {
+        reason "its row in Table 3 is a placeholder or a misprint (a Gibbs energy of +200, -200, 2279.5 or -2.241 kJ/mol, or a tenth of the anhydrous solid's)";
+        solids
+        (
+            "Na2SO4.NaHSO4" "Na2SO4.NaHSO4.H2O" "Ba(HCO3)2" "Ba(OH)2.H2O" "Ba(OH)2.3H2O"
+            "Sr(HCO3)2" "SrCl2.CaCl2.12H2O"
+        );
+    }
+    {
+        reason "Table 3 prints the anhydrous salt and its monohydrate with the same numbers; at least one of the two rows is wrong";
+        solids ( "NaHSO4" "NaHSO4.H2O" );
+    }
+    {
+        reason "its Gibbs energy in Table 3 is a tenth of what its enthalpy requires, a misprint";
+        solids ( "Ba(OH)2.8H2O" "Sr(OH)2.8H2O" );
+    }
+    {
+        reason "Table 3 prints it, and no measured solubility has been compared with it in this catalogue yet";
+        solids
+        (
+            nahcolite "Na2CO3" "Na2CO3.H2O" "Na2CO3.7H2O" natron "Na2CO3.3NaHCO3" trona
+            burkeite hydrohalite "NaOH" thenardite mirabilite "3Na2SO4.MgSO4"
+            "2Na2SO4.2MgSO4.5H2O" bloedite glauberite "Mg(HCO3)2" magnesite nesquehonite
+            "MgCl2" "MgCl2.4H2O" bischofite "MgCl2.8H2O" "MgCl2.12H2O"
+            "2MgCl2.CaCl2.12H2O" "MgCl2.2CaCl2.6H2O" brucite "MgSO4" kieserite
+            leonhardite pentahydrite hexahydrite epsomite "MgSO4.12H2O" "Ca(HCO3)2"
+            calcite dolomite "CaCl2" "CaCl2.2H2O" "CaCl2.4H2O" "CaCl2.6H2O"
+            "CaCl2.3Ca(OH)2.13H2O" "CaCl2.Ca(OH)2.H2O" portlandite witherite "BaCl2"
+            "BaCl2.H2O" "BaCl2.2H2O" "Ba(OH)2" strontianite "SrCl2" "SrCl2.H2O"
+            "SrCl2.2H2O" "SrCl2.6H2O" "Sr(OH)2" "Sr(OH)2.H2O" "H2SO4" "Ice"
+        );
+    }
+);

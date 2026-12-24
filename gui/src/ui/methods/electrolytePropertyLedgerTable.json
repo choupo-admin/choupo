@@ -101,7 +101,7 @@
  "Psat": 3169.824,
  "stops": {
   "module": "speciation: set 'Thomsen1996' -- parameters/eNRTL/Thomsen1996/set.dat not found.",
-  "solid": "thermophysicalPropertySystem: the extendedUNIQUAC set Thomsen1996 prices water and the ions of its tables only, and the case also declares admitted solid phases (constant/chemistryDict), which this slice does not serve on it.  Remove it.",
+  "solid": "thermophysicalPropertySystem: the extendedUNIQUAC set Thomsen1996 is closed over solids and carries no constant for: halite (admitted in constant/chemistryDict).  A catalogue constant belongs to another liquid and is not read.  Remove the phase, or use an activity model whose solids include it.",
   "mixer": "Component 'Na': liquidHeatCapacity missing, and this component is declared `role nonvolatile;` -- the ideal-gas fallback the engine uses for a dissolved permanent gas is FORBIDDEN here (a nonvolatile's enthalpy must not route through the ideal-gas reference).  Give it a liquidHeatCapacity block, or price it on the solid/aqueous rung.  (Refused on the sensible liquid leg.)"
  },
  "measured": [

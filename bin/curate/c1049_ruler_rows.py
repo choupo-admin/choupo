@@ -26,7 +26,6 @@ NATIVE RUNS of choupoProps, one props case written into a scratch folder:
   nacl      the same for NaCl against the 29 rows shipped with euniquac01
   caustic   NaOH at 10 mol/kg on the set, above the 6 mol/kg of its authors for OH-
   lithium   LiCl at 60 C on the Pitzer pair: the number and the line of the run
-  silentPair  Al-SO4, a pair the Pitzer tree does not hold, on the multi-ion model
 
 SHIPPED CASES run as they stand:
   olsson01_naoh_high_concentration, enrtl_mixed_nacl_ethanol_esteso,
@@ -289,7 +288,6 @@ def announcements(tmp):
         "beyond": {s: {t: one("b_%s_%s" % (s, t), mod, c, "Cl", BEYOND, 3.0) for t, mod in MODELS.items()} for s, c in (("NaCl", "Na"), ("KCl", "K"))},
         "caustic": one("caustic", E96, "Na", "OH", 298.15, 10.0),
         "lithium": one("lithium", "pitzerHMW", "Li", "Cl", 333.15, 5.0),
-        "silentPair": one("silentPair", "pitzerHMW", "Al", "SO4", 298.15, 1.0),
     }
 
 
@@ -359,6 +357,7 @@ def stops(tmp):
         "solid": edited("solid", chemistry="recordType chemistrySystem;\nschemaVersion 1;\nequilibria { solidPhases ( halite ); }\n"),
         "solvent": edited("solvent", "set Thomsen1996; }", "set Thomsen1996; molecular NRTL; }"),
         "pitzerPair": props("pitzerPair", [pitzer]),
+        "multiIonPair": props("multiIonPair", [op("a", "pitzerHMW", "Al", "SO4", 298.15, 1.0, 1.0, 2)]),
         "enrtlPair": props("enrtlPair", [package], enrtl),
     }
 

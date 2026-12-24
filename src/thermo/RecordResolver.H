@@ -379,8 +379,16 @@ inline void note(const std::string& sub, bool found)
 // the case is STRICTLY sealed and the record is absent locally (the
 // catalogue must not even be probed; callers' fs::exists guards then treat
 // the record as absent, loudly where the physics demands it).
+//
+// A record named by a component set grows with the set: 25 names joined pass
+// the 255 bytes a file system allows for one name, and fs::exists THROWS on
+// such a path instead of answering false.  No file can carry that name, so
+// the record is absent.
 inline fs::path resolveRecord(const std::string& sub)
 {
+    constexpr std::size_t longestFileName = 255;
+    if (fs::path(sub).filename().string().size() > longestFileName)
+    { ledger::note(sub, false); return {}; }
     fs::path p = localRecord(sub);
     if (!p.empty()) { ledger::note(sub, true); checkLocalShadow(sub, p); return p; }
     if (sealedStrict()) { ledger::note(sub, false); return {}; }

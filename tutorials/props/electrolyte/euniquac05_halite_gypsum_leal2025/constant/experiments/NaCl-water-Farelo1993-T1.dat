@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  NaCl + H2O: solubility of halite in water, 293.1-362.1 K, MEASURED by the
+  visual polythermal method, F. Farelo, G. von Brachel and H. Offermann,
+  Can. J. Chem. Eng. 71 (1993) 141-146, Table 1, p. 142 (all 19 NaCl rows).
+  Uncertainty stated by the paper: T +- 0.13 K; +- 0.6 g per kg of water.
+  The published unit is g of salt per kg of water (column S); the molality is
+  m = S / 58.44.  Not used by any fit in this case: every row is a comparison.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "F. Farelo, G. von Brachel and H. Offermann, Solid-liquid equilibria in the ternary system NaCl-KCl-H2O, Can. J. Chem. Eng. 71 (1993) 141-146";
+    location      "Table 1, p. 142";
+    reviewStatus  transcribed;
+    citation      "F. Farelo, G. von Brachel and H. Offermann (1993). Solid-liquid equilibria in the ternary system NaCl-KCl-H2O. Can. J. Chem. Eng. 71, 141-146.";
+    sha256        "262ed93c4c8d9a1cad9ba845f4f7b4772b51ffecf05f07efc2315c69d25880ff";   // of the scan the rows were read from
+}
+
+system ( water NaCl );
+
+columns
+(
+    { name T; unit K; }
+    { name S; unit g/kg; }       // g of NaCl per kg of water, as printed
+    { name m; unit mol/kg; }     // S / 58.44
+);
+
+data
+(
+    293.1   358.49   6.1343
+    297.6   358.59   6.1360
+    302.0   360.02   6.1605
+    304.3   361.04   6.1780
+    307.8   361.71   6.1894
+    311.5   362.75   6.2072
+    313.9   363.31   6.2168
+    318.1   365.00   6.2457
+    321.5   366.07   6.2640
+    323.4   367.01   6.2801
+    327.8   368.70   6.3090
+    333.7   371.52   6.3573
+    338.1   372.85   6.3800
+    339.2   373.24   6.3867
+    344.4   375.38   6.4233
+    349.9   378.16   6.4709
+    353.3   379.78   6.4986
+    358.0   382.11   6.5385
+    362.1   384.04   6.5715
+);

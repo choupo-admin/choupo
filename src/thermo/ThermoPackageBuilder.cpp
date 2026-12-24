@@ -17,6 +17,7 @@
 #include "thermo/electrolyte/PitzerSingleSalt.H"
 #include "thermo/electrolyte/PatekLiBr.H"   // the dedicated kernel's salt (C776 S3)
 #include "thermo/electrolyte/AqueousActivity.H"
+#include "thermo/electrolyte/ExtendedUNIQUAC.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/equationOfState/CubicMixingRule.H"
@@ -1178,7 +1179,26 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
                                              + molecularModel + ";`)";
         else if (eq->found("organic")) extra = "a second liquid (`organic {}`)";
         else if (chem && !chem->solidPhases.empty())
-            extra = "admitted solid phases (constant/chemistryDict)";
+        {
+            //  A closed set prices its own solids and no other (SetSolids.H):
+            //  name what it does not carry.  What it does carry is priced by
+            //  the speciation, but not served HERE yet: a flowsheet also needs
+            //  the solid's enthalpy, and that is still the catalogue's.
+            const electrolyte::ExtendedUNIQUAC model(actSet);
+            std::string foreign, carried;
+            for (const auto& s : chem->solidPhases)
+                (model.setSolids()->solid(s) ? carried : foreign) += " " + s;
+            if (!foreign.empty())
+                throw std::runtime_error("thermophysicalPropertySystem: the"
+                    " extendedUNIQUAC set " + actSet + " is closed over solids and"
+                    " carries no constant for:" + foreign + " (admitted in"
+                    " constant/chemistryDict).  A catalogue constant belongs to"
+                    " another liquid and is not read.  Remove the phase, or use an"
+                    " activity model whose solids include it.");
+            extra = "the admitted solid phase(s)" + carried + " (constant/chemistryDict),"
+                    " whose heat of crystallisation from the set's own numbers is"
+                    " not built (a `speciate` operation does price them)";
+        }
         if (!extra.empty())
             throw std::runtime_error("thermophysicalPropertySystem: the"
                 " extendedUNIQUAC set " + actSet + " prices water and the ions"

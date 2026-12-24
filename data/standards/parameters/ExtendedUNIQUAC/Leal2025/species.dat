@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Leal2025/species.dat -- the UNIQUAC volume r
+  and surface area q of water and of each solute of the set.
+
+  PRIMARY: Leal et al., Applied Geochemistry 180 (2025) 106274, Table 1,
+  p. 19 (columns printed q, r).  H+ q is printed 1.0e-16: the model switches the
+  UNIQUAC terms of H+ off.  Read twice independently from the printed page,
+  the two readings agreeing cell for cell.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSpecies;
+schemaVersion 1;
+set          Leal2025;
+convention   Leal2025-x;
+table        "Table 1, p. 19";
+
+species
+(
+    { name H2O;    r 0.92;      q 1.4;      }
+    { name CO2aq;  r 0.74721;   q 2.4496;   }
+    { name HCO3;   r 8.0756;    q 8.6806;   }
+    { name CO3;    r 10.828;    q 10.769;   }
+    { name Na;     r 1.4034;    q 1.199;    }
+    { name Mg;     r 5.406;     q 2.542;    }
+    { name Ca;     r 3.87;      q 1.48;     }
+    { name Ba;     r 15.671;    q 14.475;   }
+    { name Sr;     r 7.1446;    q 12.894;   }
+    { name H;      r 0.13779;   q 1e-16;    }
+    { name Cl;     r 10.386;    q 10.197;   }
+    { name HSO4;   r 19.588;    q 22.495;   }
+    { name SO4;    r 12.794;    q 12.444;   }
+    { name OH;     r 9.3973;    q 8.8171;   }
+);

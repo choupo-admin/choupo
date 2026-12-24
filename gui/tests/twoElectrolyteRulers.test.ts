@@ -49,7 +49,7 @@ import { CURRICULUM_TREE, isChapterRef, isTreeNode, type TreeNode } from "../src
 import { MARK_NAME, REACH, REACH_MODELS } from "../src/ui/methods/electrolyteChoiceFacts.js";
 import {
   AAD25, APART, BEYOND, CAUSTIC, CELLS, ESTESO, ETHANOL, EXITS, FITTED, FOUR, HEATER, HOT_KCL, HOT_NACL, KCL25, KCL_T, LIBR, LITHIUM, MIXING_SHARE, NACL25, NACL_HEAT, NAOH, OLSSON, ONE_MOLAL, OSMOTIC, SELF_PAIRS, SETS, SHARED,
-  SILENT, SPREAD_2006, STOPS, THREE_SETS, cellOf, cellsOf, countOf, f, naohAt, naohMolality, olssonAt, readBy, type DevRow, type HeatRow, type Ruler,
+  SPREAD_2006, STOPS, THREE_SETS, cellOf, cellsOf, countOf, f, naohAt, naohMolality, olssonAt, readBy, type DevRow, type HeatRow, type Ruler,
 } from "../src/ui/methods/twoElectrolyteRulersFacts.js";
 import { FIGURE_IDS } from "../src/ui/methods/twoElectrolyteRulersFigures.js";
 import { TER_ENGINE_SOURCES, TER_LIMITS, TER_OPENING, TER_STEPS } from "../src/ui/methods/twoElectrolyteRulersLesson.js";
@@ -145,19 +145,19 @@ describe("what the text says of the rows holds on the rows", () => {
     expect(LITHIUM.said).toContain("ABOVE its declared validity span");
     expect(Math.abs(APART.KCl)).toBeGreaterThan(10 * Math.abs(APART.NaCl));
   });
-  it("section 5: inside the limit the shape is right, outside it the set falls short and the formulation does not; the run at 10 mol/kg is silent", () => {
+  it("section 5: inside the limit the shape is right, outside it the set falls short and the formulation does not; the run at 10 mol/kg says that the limit was left", () => {
     const crossings = (v: (r: HeatRow) => number): number => { const s = NAOH.rows.filter((r) => r.m <= 6).map(v).filter((x) => x !== 0); return s.filter((x, i) => i > 0 && x * s[i - 1]! < 0).length; };
     expect(crossings((r) => r.measured)).toBe(2); expect(crossings((r) => r.model)).toBe(2);
     for (const m of [10, 15, 20]) { expect(naohAt(m).model / naohAt(m).measured).toBeLessThan(0.6); expect(Math.abs(olssonAt(m) / naohAt(m).measured - 1)).toBeLessThan(0.03); }
     expect(OLSSON.map((o) => o.m)).toEqual([6, 10, 15, 20]);
-    expect(CAUSTIC.m).toBeGreaterThan(NAOH.limit); expect(CAUSTIC.said).toBe("");
+    expect(CAUSTIC.m).toBeGreaterThan(NAOH.limit); expect(CAUSTIC.said).toContain("6 mol/kg");
     expect(repo("data/standards/parameters/ExtendedUNIQUAC/Thomsen1996/set.dat")).toMatch(new RegExp(`\\bOH\\s+${NAOH.limit};`));
     expect(NAOH.bands[2]!.aad / NAOH.bands[1]!.aad).toBeCloseTo(50, -1);
   });
-  it("section 6: ethanol moves the solubility on eNRTL and leaves it on Pitzer; a pair without a record gives a water activity above one", () => {
+  it("section 6: ethanol moves the solubility on eNRTL and leaves it on Pitzer; a pair without a record stops both Pitzer doors", () => {
     expect(ETHANOL.eNRTL.mSat).toBeLessThan(0.2 * ETHANOL.Pitzer.mSat);
     expect(existsSync(join(ROOT, "data/standards/parameters/Pitzer/pairs/Al-SO4.dat"))).toBe(false);
-    expect(SILENT.aw).toBeGreaterThan(1); expect(SILENT.said).toBe("");
+    expect(STOPS.multiIonPair).toContain("no parameter record for the pair Al-SO4");
     expect(STOPS.pitzerPair).toContain("no Pitzer pair (Al, SO4)");
     for (const k of ["ionOutside", "solid", "solvent", "enrtlPair"] as const) expect(TEXT).toContain(STOPS[k].replace(/\s+/g, " "));
   });

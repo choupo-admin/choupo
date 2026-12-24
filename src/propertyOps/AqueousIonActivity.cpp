@@ -31,6 +31,7 @@ License
 
 #include "propertyOps/AqueousIonActivity.H"
 
+#include "core/Advisory.H"
 #include "propertyOps/EvidencePartition.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/electrolyte/AqueousActivity.H"
@@ -67,6 +68,14 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
     const int nu = nuc + nua;
 
     auto model = electrolyte::AqueousActivity::New(modelName);
+    //  The one salt asked about must be in the model's own records: with no
+    //  record its coefficients count as zero, and the answer is the
+    //  long-range term alone (Al2(SO4)3 at 1 mol/kg gave a_w = 1.057).
+    if (model->needsPairRecord() && !model->pairComplexes(cation, anion).hasRecord)
+        throw std::runtime_error("ionActivity: the model " + modelName + " has no"
+            " parameter record for the pair " + cation + "-" + anion + ", so it has"
+            " no answer for this salt.  Remedy: a record of the pair with its"
+            " source, or another model that covers both ions.");
     //  A model whose excess Gibbs function carries its own temperature
     //  dependence (extended UNIQUAC) also gives L_phi, the apparent relative
     //  molal enthalpy, from the SAME function: one more column and the
@@ -87,7 +96,7 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
     }
 
     struct Pt { scalar gamma, phi, aw; };
-    auto at = [&](scalar m) -> Pt
+    auto stateAt = [&](scalar m)
     {
         electrolyte::IonState st;
         st.name = { cation, anion };
@@ -95,14 +104,40 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         st.molality = { nuc * m, nua * m };
         st.I = 0.5 * (nuc * m * zc * zc + nua * m * za * za);
         st.T = T;
+        return st;
+    };
+    auto at = [&](scalar m) -> Pt
+    {
+        const electrolyte::IonState st = stateAt(m);
         auto ar = model->evaluate(st, T);
+        //  A charge-only model (Davies) gives gamma(z) and no gamma by name.
+        auto lnGamma = [&](const std::string& ion, scalar z)
+        { return std::log(ar.gammaNamed ? ar.gammaNamed(ion, z) : ar.gamma(z)); };
         Pt p;
-        p.gamma = std::exp((nuc * std::log(ar.gammaNamed(cation, zc))
-                          + nua * std::log(ar.gammaNamed(anion, -za))) / nu);
+        p.gamma = std::exp((nuc * lnGamma(cation, zc) + nua * lnGamma(anion, -za)) / nu);
         p.phi = ar.osmotic ? ar.osmotic() : 1.0;
         p.aw  = std::exp(-18.015e-3 * p.phi * nu * m);
         return p;
     };
+
+    //  What the answer is worth, said before the table: a model with no
+    //  osmotic coefficient, and the most concentrated state against the
+    //  windows the model states (ionic strength, and its set's own).
+    auto say = [&](const std::string& text)
+    {
+        AdvisoryLog::instance().add("model", "warning", "ionActivity", text);
+        if (verbosity >= 1) std::cout << "  [ionActivity] " << text << "\n";
+    };
+    {
+        const electrolyte::IonState top = stateAt(std::max(mFrom, mTo));
+        if (!model->evaluate(top, T).osmotic)
+            say("the model " + modelName + " gives no osmotic coefficient: phi = 1 and"
+                " the water activity that follows from it are the ideal values");
+        const auto domain = model->validityDomain();
+        if (domain.beyond(top.I)) say(domain.sentence(top.I));
+        const std::string note = model->domainNote(top);
+        if (!note.empty()) say(note);
+    }
 
     const std::string outFile = dict->subDict("output")->lookupWord("file");
     records::refuseStandardsWrite("ionActivity", "file", outFile);
@@ -163,12 +198,13 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         //  L_phi; the dataset names their unit (`phiLUnit "cal/mol";`, the
         //  thermochemical calorie, 4.184 J, or "J/mol").
         scalar lUnit = 0.0;
+        std::string lWord;
         if (euq && ds->found("phiLUnit"))
         {
-            const std::string u = ds->lookupWord("phiLUnit");
-            if (u == "cal/mol")     lUnit = 4.184;
-            else if (u == "J/mol")  lUnit = 1.0;
-            else throw std::runtime_error("ionActivity: phiLUnit '" + u
+            lWord = ds->lookupWord("phiLUnit");
+            if (lWord == "cal/mol")     lUnit = 4.184;
+            else if (lWord == "J/mol")  lUnit = 1.0;
+            else throw std::runtime_error("ionActivity: phiLUnit '" + lWord
                 + "' is neither \"cal/mol\" nor \"J/mol\"");
         }
         //  X2: `bands ( 1 6 );` splits the L_phi comparison at those
@@ -183,7 +219,7 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             if (m < mFrom || m > mTo) continue;
             if (lUnit > 0.0 && !edges.empty() && e->found("phiL"))
             {
-                const scalar meas = lUnit * e->lookupScalar("phiL"), mod = Lphi(m);
+                const scalar meas = lUnit * e->lookupScalarIn("phiL", Dims::molarEnergy, lWord), mod = Lphi(m);
                 std::size_t k = 0;
                 while (k < edges.size() && m > edges[k]) ++k;
                 bSum[k] += std::fabs(mod - meas);
@@ -200,7 +236,7 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             if (e->found("phi"))
             { const scalar x = e->lookupScalar("phi");   pSum += std::fabs(p.phi - x) / x;   ++pN; }
             if (lUnit > 0.0 && e->found("phiL"))
-            { lSum += std::fabs(Lphi(m) - lUnit * e->lookupScalar("phiL")); ++lN; }
+            { lSum += std::fabs(Lphi(m) - lUnit * e->lookupScalarIn("phiL", Dims::molarEnergy, lWord)); ++lN; }
         }
         if (gN > 0)
         {

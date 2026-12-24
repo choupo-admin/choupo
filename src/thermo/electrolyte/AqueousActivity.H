@@ -113,6 +113,8 @@ namespace electrolyte {
 // is a double sum over EVERY other ion, keyed by the (cation,anion) pair params
 // in pairs.dat, so the model must know WHICH ions are present, not just their
 // charges.  S1 left `name` empty (Davies-only); S2 fills it.
+struct SetSolids;      // the solids of a parameter set (SetSolids.H)
+
 struct IonState
 {
     std::vector<std::string> name;  // species identity (parallel to molality)
@@ -236,6 +238,12 @@ public:
     virtual void announceParameters(const IonState& /*st*/,
                                     std::ostream& /*os*/) const {}
 
+    // Whether the model's set OWNS ITS NETWORK and leaves this complex out: it
+    // declares the complexes it was fitted with, carries no species of this
+    // name and does not list it, so the association is in its coefficients.
+    // Default false: the set does not say, and the pair rule below decides.
+    virtual bool leavesOut(const std::string& /*complex*/) const { return false; }
+
     // WHICH COMPLEXES A PAIR'S PARAMETERS WERE FITTED WITH (C697).  A virial
     // set regressed on complete dissociation carries a cation-anion pair's
     // association INSIDE its coefficients (the beta2 of a 2-2 sulfate is that
@@ -261,6 +269,19 @@ public:
     virtual PairComplexes pairComplexes(const std::string& /*cation*/,
                                         const std::string& /*anion*/) const
     { return {}; }
+
+    //  Whether this model NEEDS a record per cation-anion pair: with none, the
+    //  pair's coefficients count as zero and what is left is the long-range
+    //  term alone.  In a mixture that is an approximation; for the one salt a
+    //  caller asks about it is no answer, and the caller refuses.  Default
+    //  false: a charge-only model (Davies) has no pair records to miss.
+    virtual bool needsPairRecord() const { return false; }
+
+    //  THE SOLIDS OF THE MODEL'S PARAMETER SET (SetSolids.H): the constants
+    //  that go with these activity coefficients.  Null (the default): the
+    //  model reads the catalogue tree and the catalogue's constants serve.
+    //  A closed set prices its own solids and no other.
+    virtual const SetSolids* setSolids() const { return nullptr; }
 
     //  THE HEAT OF MIXING (X2; sec:extended-uniquac).  One rule, named after
     //  no model: the relative enthalpy of the solution enters the liquid
@@ -298,6 +319,15 @@ public:
     //  `validityDomain()` stays the ionic-strength band; this is the set's
     //  own (amine concentration, loading).  Default: no set, no window.
     virtual std::string domainNote(const IonState& /*st*/) const { return {}; }
+
+    //  A PLACEHOLDER INTERACTION IN PLAY: the sentence when `present` holds for
+    //  both species of a pair whose printed value is not a fit (declared by the
+    //  set's record), else empty.  It depends on WHICH species are present, never
+    //  on their amounts, so it is true at every state of a search and the
+    //  speciation says it at any solve (domainNote carries numbers and is said
+    //  at an answer only).  Default: none declared.
+    virtual std::string placeholderNote(
+        const std::function<bool(const std::string&)>& /*present*/) const { return {}; }
 
     //  A model whose long-range term needs a pure SOLVENT's liquid density
     //  (the mixed-solvent A_phi of eNRTL) receives it from the caller, who

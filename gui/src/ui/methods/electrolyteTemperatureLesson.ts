@@ -37,8 +37,8 @@ export const ET_CITATIONS: readonly { file: string; line: number; contains: stri
   { file: "src/thermo/electrolyte/PitzerSingleSalt.H", line: 72, contains: "tCorrelationForm linearSlopes" },
   { file: "src/thermo/PairAudit.H", line: 362, contains: '(above ? "ABOVE" : "BELOW")' },
   { file: "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H", line: 118, contains: '"TvalidHi", 573.15' },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1586, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1608, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1668, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1690, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
   { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
 ];
 

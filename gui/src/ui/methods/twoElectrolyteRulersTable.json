@@ -458,7 +458,13 @@
    }
   }
  },
- "caustic": {"T": 298.15, "m": 10.0, "gamma": 2.92295, "aw": 0.506115, "said": ""},
+ "caustic": {
+  "T": 298.15,
+  "m": 10.0,
+  "gamma": 2.92295,
+  "aw": 0.506115,
+  "said": "[ionActivity] OH- 10 mol/kg above the 6 mol/kg below which Thomsen1996 regards it fully dissociated (p. 3675)"
+ },
  "lithium": {
   "T": 333.15,
   "m": 5.0,
@@ -466,7 +472,6 @@
   "aw": 0.766131,
   "said": "[pair-span] Pitzer pair Li-Cl: used at T = 333.15 K, ABOVE its declared validity span (278.15 318.15 K) by 15 K -- the parameters are extrapolated, still used; this pair's temperature functions are used beyond the window they were fitted for, so beta0, beta1 and Cphi are extrapolated in T.  Read the record's validity block and header before the result is cited."
  },
- "silentPair": {"T": 298.15, "m": 1.0, "gamma": 0.000227435, "aw": 1.05657, "said": ""},
  "olsson": [[6, 711.325], [10, 3860.78], [15, 9786.91], [20, 15707.3]],
  "esteso": {"byWeight": [[0, 1.01013], [20, 5.27484], [40, 5.27092], [60, 2.69902], [70, 1.18874], [80, 7.80889], [90, 7.7865]], "total": 4.30645, "n": 47},
  "libr": {"answered": 130, "stopped": 14},
@@ -484,9 +489,10 @@
  },
  "stops": {
   "ionOutside": "extendedUNIQUAC/Thomsen1996: species 'Li' is not in the set.  The set carries: Cl H H2O K NO3 Na OH SO4.  Refused -- no zero interaction is assumed for a species the set does not parameterise.",
-  "solid": "thermophysicalPropertySystem: the extendedUNIQUAC set Thomsen1996 prices water and the ions of its tables only, and the case also declares admitted solid phases (constant/chemistryDict), which this slice does not serve on it.  Remove it.",
+  "solid": "thermophysicalPropertySystem: the extendedUNIQUAC set Thomsen1996 is closed over solids and carries no constant for: halite (admitted in constant/chemistryDict).  A catalogue constant belongs to another liquid and is not read.  Remove the phase, or use an activity model whose solids include it.",
   "solvent": "thermophysicalPropertySystem: the extendedUNIQUAC set Thomsen1996 prices water and the ions of its tables only, and the case also declares a molecular backbone (`molecular NRTL;`), which this slice does not serve on it.  Remove it.",
   "pitzerPair": "electrolyte: no Pitzer pair (Al, SO4) in constant/electrolyte/pairs.dat (case) or standards/parameters/Pitzer/pairs/Al-SO4.dat",
+  "multiIonPair": "ionActivity: the model pitzerHMW has no parameter record for the pair Al-SO4, so it has no answer for this salt.  Remedy: a record of the pair with its source, or another model that covers both ions.",
   "enrtlPair": "eNRTL: no parameters for (Mg, SO4) in constant/electrolyte/enrtl.dat (case) or standards/parameters/eNRTL/Mg-SO4.dat"
  }
 }

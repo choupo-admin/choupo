@@ -46,7 +46,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import {
   AAD25, APART, BEYOND, CAUSTIC, CELLS, ESTESO, ETHANOL, EXITS, FITTED, FOUR, HEATER, HOT_NACL, KCL_80, KCL_T, LABEL, LIBR, LITHIUM, MIXING_SHARE, NACL_HEAT, NAOH, OLSSON, ONE_MOLAL, OSMOTIC, SETS, SHARED,
-  SILENT, SPREAD_2006, STOPS, THREE_SETS, cellsOf, countOf, SELF_PAIRS, f, kJ, naohAt, naohMolality, olssonAt, onProduct, perKg, signed,
+  SPREAD_2006, STOPS, THREE_SETS, cellsOf, countOf, SELF_PAIRS, f, kJ, naohAt, naohMolality, olssonAt, onProduct, perKg, signed,
 } from "./twoElectrolyteRulersFacts.js";
 import { CausticFigure, DeviationFigure, PathFigure, ReachFigure, SaltHeatFigure, TemperatureFigure, TriangleFigure } from "./twoElectrolyteRulersFigures.js";
 import { TER_LIMITS, TER_OPENING, TER_STEPS, TER_TITLE } from "./twoElectrolyteRulersLesson.js";
@@ -164,16 +164,17 @@ function CausticCard(): JSX.Element {
 function ReachCard(): JSX.Element {
   const wt = (w: number): number => ESTESO.byWeight.find((r) => r[0] === w)![1]!;
   return (
-    <Card id="reach" title="Example 6. The map, and three runs that stop"
-      marks={<>{recorded("the lines of the runs that stop, and Al-SO₄ on the multi-ion Pitzer model")}{recorded("eNRTL for NaCl in water and ethanol", "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso")}{recorded("solubility of NaCl with ethanol, on both models", "tutorials/steady/crystallisation")}{refMark("activity of NaCl in water and ethanol: Esteso et al. (1989)")}</>}>
+    <Card id="reach" title="Example 6. The map, and four runs that stop"
+      marks={<>{recorded("the lines of the runs that stop")}{recorded("eNRTL for NaCl in water and ethanol", "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso")}{recorded("solubility of NaCl with ethanol, on both models", "tutorials/steady/crystallisation")}{refMark("activity of NaCl in water and ethanol: Esteso et al. (1989)")}</>}>
       <Text size="sm">First the second solvent.  A saturated brine meets ethanol, four molecules of it for six of water, at 25 °C.  With eNRTL the solubility of sodium chloride falls to {f(ETHANOL.eNRTL.mSat, 2)} mol/kg and salt comes out.  With Pitzer it stays at {f(ETHANOL.Pitzer.mSat, 2)} mol/kg, as if the ethanol were not there.  Against measured activities in water and ethanol,
         eNRTL stands {f(ESTESO.total, 1)} % off on average over {ESTESO.n} rows: {f(wt(0), 1)} % in water alone and {f(wt(80), 1)} % with 80 % of ethanol by mass.</Text>
       <Text size="sm">Then the salts and mixtures that a model does not hold.  A set with a solid declared, a set with a second solvent, and eNRTL on magnesium sulfate:</Text>
       <Line id="solid">{STOPS.solid}</Line>
       <Line id="solvent">{STOPS.solvent}</Line>
       <Line id="enrtl-pair">{STOPS.enrtlPair}</Line>
-      <Text size="sm">And one run that should have stopped.  Aluminum with sulfate has no Pitzer record in the catalogue.  Alone, the salt stops the run.  On the model for many ions the pair counts as zero, and at 1 mol/kg the run prints a water activity of {f(SILENT.aw, 3)}.  Water with salt in it cannot be more active than pure water, whose activity is 1.  A value
-        above 1 is the sign to look for.</Text>
+      <Text size="sm">Aluminum with sulfate has no Pitzer record in the catalogue, and the salt stops the run:</Text>
+      <Line id="pitzer-pair">{STOPS.multiIonPair}</Line>
+      <Text size="sm">In a water with many ions the model gives such a pair the value zero and continues.  Water with salt in it cannot be more active than pure water, whose activity is 1.  A water activity above 1 is the sign to look for.</Text>
       <ReachFigure />
       <Box style={{ overflowX: "auto", maxWidth: "100%" }}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="reach" style={{ minWidth: 720 }}>

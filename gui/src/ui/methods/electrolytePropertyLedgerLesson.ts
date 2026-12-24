@@ -43,7 +43,7 @@ export const EPL_ENGINE_SOURCES = [
     claim: "one excess Gibbs function, the sum of a size part, a neighbor part and a charge part" },
   { file: "src/thermo/electrolyte/ExtendedUNIQUAC.H", line: 62, contains: "gamma_i(molal) = gamma*_i x_w",
     claim: "the molality coefficient of an ion is the mole-fraction one times the mole fraction of water" },
-  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 183, contains: "interactions.dat does not print the pair",
+  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 185, contains: "interactions.dat does not print the pair",
     claim: "a pair of species that the set leaves out stops the run" },
   { file: "src/thermo/AqueousCaloric.cpp", line: 379, contains: "st.S = (st.H - st.G) / T;",
     claim: "the entropy of the liquid is the difference of its enthalpy and its Gibbs energy" },

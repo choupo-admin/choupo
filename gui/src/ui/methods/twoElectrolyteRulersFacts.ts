@@ -129,7 +129,7 @@ export const perKg = (J: number): number => J / M_NAOH / 1000;
 
 // ---- 6. another solvent, and a salt with no data --------------------------------------------------------------------
 
-export const ESTESO = table.esteso, ETHANOL = table.ethanol, STOPS = table.stops, LITHIUM = table.lithium, SILENT = table.silentPair;
+export const ESTESO = table.esteso, ETHANOL = table.ethanol, STOPS = table.stops, LITHIUM = table.lithium;
 
 // ---- 7. the heat of mixing ------------------------------------------------------------------------------------------------
 

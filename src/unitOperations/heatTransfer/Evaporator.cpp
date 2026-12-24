@@ -34,6 +34,7 @@ License
 #include "thermo/electrolyte/ElectrolyteModel.H"
 #include "thermo/electrolyte/UnmodelledSolutes.H"
 #include "thermo/electrolyte/BoilingPointRise.H"
+#include "thermo/electrolyte/ReactiveVLE.H"
 #include "core/Advisory.H"
 #include "core/Constants.H"
 
@@ -268,6 +269,12 @@ int Evaporator::solve(const DictPtr& dict,
     // to saturation -- instead of the ideal ebullioscopic K_b * m (linear,
     // wrong for a concentrated brine).  Selected in the PACKAGE, not here.
     const bool useElectrolyte = thermo.hasElectrolyte();
+    //  A package whose components are the IONS (reactive, any activity model)
+    //  answers the same question through its own speciation: the water activity
+    //  of the liquor as it stands.  Before 2026-12-24 such a liquor fell to the
+    //  ideal K_b * m with nothing said.
+    const bool useSpeciation = !useElectrolyte && thermo.hasReactiveEquilibrium()
+        && thermo.reactiveEngine()->carriesBridgedComponent(z);
 
     // HONEST OMISSION (no silent crutch): the energy balance below prices the
     // liquor on the package's liquid surface, which carries the heat of
@@ -438,13 +445,19 @@ int Evaporator::solve(const DictPtr& dict,
     //                 it replaced the linearised Clausius-Clapeyron form
     //                 BPE = -(R T_boil^2 / dHvap) ln a_w, which is its first
     //                 term and drifts from it as the rise grows;
+    //    ions:        the same relation, a_w from the package's speciation;
     //    otherwise:   the ideal ebullioscopic K_b * m_solute.
+    auto waterActivityOf = [&](scalar VoF, scalar T_boil) -> scalar
+    {
+        return useSpeciation
+            ? thermo.speciateReactivePlain(T_boil, xL_of(VoF)).aw
+            : thermo.electrolyte().waterActivity(molality_salt(VoF), T_boil);
+    };
     auto BPE_of = [&](scalar VoF, scalar T_boil) -> scalar
     {
-        if (useElectrolyte)
+        if (useElectrolyte || useSpeciation)
         {
-            const scalar aw = thermo.electrolyte().waterActivity(
-                molality_salt(VoF), T_boil);
+            const scalar aw = waterActivityOf(VoF, T_boil);
             return exactBoilingPointRise(
                 [&](scalar T) { return thermo.Psat(iSolvent, T); }, aw, T_boil,
                 //  the SEED only, the linearised form on the record's Watson
@@ -720,6 +733,24 @@ int Evaporator::solve(const DictPtr& dict,
                                                   " boiling-point rise,") << "\n";
         }
     }
+    //  On ions the speciation prices what has a bridge to aqueous species; a
+    //  dissolved component without one is outside the water activity, and said.
+    if (useSpeciation && verbosity >= 1)
+    {
+        std::string outside;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (i == iSolvent || z[i] <= 0.0) continue;
+            sVector alone(n, 0.0);
+            alone[i] = 1.0;
+            if (!thermo.reactiveEngine()->carriesBridgedComponent(alone))
+                outside += (outside.empty() ? "" : ", ") + thermo.comp(i).name();
+        }
+        if (!outside.empty())
+            std::cout << "  [electrolyte] the water activity, and so the boiling-point"
+                         " rise, does not count " << outside << ": no mapping to"
+                         " aqueous species\n";
+    }
     const scalar T_sat_pure_at_Pop = T_boil - BPE;
     const scalar P_op = thermo.Psat(iSolvent, T_sat_pure_at_Pop);
     const scalar Tsat_pure = T_sat_pure_at_Pop;
@@ -768,6 +799,11 @@ int Evaporator::solve(const DictPtr& dict,
                   << (useElectrolyte
                         ? ("  BPE = electrolyte a_w(m=" + std::to_string(awMolality)
                            + ") -> " + std::to_string(BPE) + " K  (electrolyte model)\n")
+                      : useSpeciation
+                        ? ("  BPE = a_w of the speciated liquor (" + std::to_string(
+                              waterActivityOf(V_over_F, T_boil))
+                           + ", " + std::to_string(molality) + " mol/kg dissolved in all) -> "
+                           + std::to_string(BPE) + " K  (the package's ionic activity model)\n")
                         : ("  BPE = K_b · m_solute = " + std::to_string(K_b)
                            + " · " + std::to_string(molality) + " = " + std::to_string(BPE) + " K\n"
                            //  GLASS BOX: say where K_b came from.  It is a

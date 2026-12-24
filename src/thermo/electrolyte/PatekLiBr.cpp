@@ -72,7 +72,7 @@ PatekLiBr::Terms readTerms(const DictPtr& rec, const std::string& block,
 PatekLiBr::Series readSeries(const DictPtr& wat, const std::string& block,
                              const std::string& where)
 {
-    const std::string w = where + " water." + block;
+    const std::string w = where + " pureSolvent." + block;
     if (!wat->found(block))
         throw std::runtime_error(w + ": block missing.");
     auto d = wat->subDict(block);
@@ -123,7 +123,7 @@ PatekLiBr PatekLiBr::fromRecord(const DictPtr& rec, const DictPtr& waterRec,
 
     auto mm = rec->subDict("molarMass");
     o.Msalt_ = mm->lookupScalar("salt");
-    o.Mw_    = mm->lookupScalar("water");
+    o.Mw_    = mm->lookupScalar("solvent");
     o.Tc_ = rec->lookupScalar("Tc");
     o.pc_ = rec->lookupScalar("pc");
     o.Tt_ = rec->lookupScalar("Tt");
@@ -153,7 +153,7 @@ PatekLiBr PatekLiBr::fromRecord(const DictPtr& rec, const DictPtr& waterRec,
                     " diverge at x = 0; the (1-x)-weighted water term carries the"
                     " pure solvent.");
 
-    auto wat = rec->subDict("water");
+    auto wat = rec->subDict("pureSolvent");
     o.rhoW_ = readSeries(wat, "liquidDensity", where);
     o.cpW_  = readSeries(wat, "heatCapacity",  where);
     o.hW_   = readSeries(wat, "enthalpy",      where);

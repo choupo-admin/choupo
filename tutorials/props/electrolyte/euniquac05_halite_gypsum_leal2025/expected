@@ -1,0 +1,366 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# ANCHOR rows (31): MEASURED solubilities, nothing fitted to them.
+#   m_Na of halite_<T> (19): Farelo, von Brachel & Offermann, Can. J. Chem. Eng.
+#     71 (1993) 141, Table 1: g NaCl per kg water / 58.44.  Tolerance 1 %: the
+#     model is within 0.52 % of every point; the paper states +- 0.6 g/kg (0.16 %).
+#   m_Ca of gypsum_<t>C (12): CRC Handbook, 82nd ed. (2001), p. 8-104, row CaSO4
+#     (a compilation of Marshall & Slusher 1966 and Knacke & Gans 1977):
+#     1000 w / (136.14 (100 - w)).  Tolerance 5 %: the model is within 4.4 %.
+# The model's own solubility is held to 1e-4 by n_halite and n_gypsum (the solid
+# formed: 7 - m_Na and 0.02 - m_Ca).  Every other row is self-recorded.
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    halite_293p1           I                6.13582990141      1e-4
+diag    halite_293p1           SI_halite        -3.05577785298e-12 abs:1e-09
+diag    halite_293p1           T_K              293.1              1e-4
+diag    halite_293p1           aw               0.75484396355      1e-4
+diag    halite_293p1           chargeImposed    0                  1e-4
+diag    halite_293p1           chargeResidual   4.18561603008e-08  abs:4.186e-12
+diag    halite_293p1           gamma_Na         0.031366216276     1e-4
+diag    halite_293p1           m_Na             6.13433            1e-2    anchor
+diag    halite_293p1           mass_halite      50504.7082791      1e-4
+diag    halite_293p1           n_halite         0.864170358796     1e-4
+diag    halite_293p1           pH               7                  1e-4
+diag    halite_297p6           I                6.15322778919      1e-4
+diag    halite_297p6           SI_halite        -3.56559226589e-12 abs:1e-09
+diag    halite_297p6           T_K              297.6              1e-4
+diag    halite_297p6           aw               0.753491641348     1e-4
+diag    halite_297p6           chargeImposed    0                  1e-4
+diag    halite_297p6           chargeResidual   4.18781504613e-08  abs:4.188e-12
+diag    halite_297p6           gamma_Na         0.0327673000771    1e-4
+diag    halite_297p6           m_Na             6.13604            1e-2    anchor
+diag    halite_297p6           mass_halite      49487.9236672      1e-4
+diag    halite_297p6           n_halite         0.846772473474     1e-4
+diag    halite_297p6           pH               7                  1e-4
+diag    halite_302p0           I                6.17245307902      1e-4
+diag    halite_302p0           SI_halite        2.10054196259e-12  abs:1e-09
+diag    halite_302p0           T_K              302                1e-4
+diag    halite_302p0           aw               0.752225748526     1e-4
+diag    halite_302p0           chargeImposed    0                  1e-4
+diag    halite_302p0           chargeResidual   4.18557413376e-08  abs:4.186e-12
+diag    halite_302p0           gamma_Na         0.0340853795504    1e-4
+diag    halite_302p0           m_Na             6.16051            1e-2    anchor
+diag    halite_302p0           mass_halite      48364.3402207      1e-4
+diag    halite_302p0           n_halite         0.827547186502     1e-4
+diag    halite_302p0           pH               7                  1e-4
+diag    halite_304p3           I                6.18332694777      1e-4
+diag    halite_304p3           SI_halite        2.11364259428e-12  abs:1e-09
+diag    halite_304p3           T_K              304.3              1e-4
+diag    halite_304p3           aw               0.75158404281      1e-4
+diag    halite_304p3           chargeImposed    0                  1e-4
+diag    halite_304p3           chargeResidual   4.18214421581e-08  abs:4.182e-12
+diag    halite_304p3           gamma_Na         0.0347536670069    1e-4
+diag    halite_304p3           m_Na             6.17796            1e-2    anchor
+diag    halite_304p3           mass_halite      47728.8388092      1e-4
+diag    halite_304p3           n_halite         0.816673319459     1e-4
+diag    halite_304p3           pH               7                  1e-4
+diag    halite_307p8           I                6.20091358174      1e-4
+diag    halite_307p8           SI_halite        2.05013783727e-12  abs:1e-09
+diag    halite_307p8           T_K              307.8              1e-4
+diag    halite_307p8           aw               0.750631480528     1e-4
+diag    halite_307p8           chargeImposed    0                  1e-4
+diag    halite_307p8           chargeResidual   4.17316929743e-08  abs:4.173e-12
+diag    halite_307p8           gamma_Na         0.0357429810924    1e-4
+diag    halite_307p8           m_Na             6.18943            1e-2    anchor
+diag    halite_307p8           mass_halite      46701.0233317      1e-4
+diag    halite_307p8           n_halite         0.799086688426     1e-4
+diag    halite_307p8           pH               7                  1e-4
+diag    halite_311p5           I                6.22082092341      1e-4
+diag    halite_311p5           SI_halite        -3.44391182239e-12 abs:1e-09
+diag    halite_311p5           T_K              311.5              1e-4
+diag    halite_311p5           aw               0.749653228096     1e-4
+diag    halite_311p5           chargeImposed    0                  1e-4
+diag    halite_311p5           chargeResidual   4.15760843949e-08  abs:4.158e-12
+diag    halite_311p5           gamma_Na         0.0367521159057    1e-4
+diag    halite_311p5           m_Na             6.20722            1e-2    anchor
+diag    halite_311p5           mass_halite      45537.5787733      1e-4
+diag    halite_311p5           n_halite         0.779179350363     1e-4
+diag    halite_311p5           pH               7                  1e-4
+diag    halite_313p9           I                6.23443297863      1e-4
+diag    halite_313p9           SI_halite        -3.19722026632e-12 abs:1e-09
+diag    halite_313p9           T_K              313.9              1e-4
+diag    halite_313p9           aw               0.749033129714     1e-4
+diag    halite_313p9           chargeImposed    0                  1e-4
+diag    halite_313p9           chargeResidual   4.14343961005e-08  abs:4.143e-12
+diag    halite_313p9           gamma_Na         0.0373862900792    1e-4
+diag    halite_313p9           m_Na             6.2168             1e-2    anchor
+diag    halite_313p9           mass_halite      44742.0495864      1e-4
+diag    halite_313p9           n_halite         0.765567297818     1e-4
+diag    halite_313p9           pH               7                  1e-4
+diag    halite_318p1           I                6.25953438226      1e-4
+diag    halite_318p1           SI_halite        -2.66053845621e-12 abs:1e-09
+diag    halite_318p1           T_K              318.1              1e-4
+diag    halite_318p1           aw               0.747972900715     1e-4
+diag    halite_318p1           chargeImposed    0                  1e-4
+diag    halite_318p1           chargeResidual   4.10916034098e-08  abs:4.109e-12
+diag    halite_318p1           gamma_Na         0.0384570647335    1e-4
+diag    halite_318p1           m_Na             6.24572            1e-2    anchor
+diag    halite_318p1           mass_halite      43275.0485714      1e-4
+diag    halite_318p1           n_halite         0.740465899619     1e-4
+diag    halite_318p1           pH               7                  1e-4
+diag    halite_321p5           I                6.28101157356      1e-4
+diag    halite_321p5           SI_halite        -2.21778151399e-12 abs:1e-09
+diag    halite_321p5           T_K              321.5              1e-4
+diag    halite_321p5           aw               0.747136004152     1e-4
+diag    halite_321p5           chargeImposed    0                  1e-4
+diag    halite_321p5           chargeResidual   4.07070090185e-08  abs:4.071e-12
+diag    halite_321p5           gamma_Na         0.0392871937516    1e-4
+diag    halite_321p5           m_Na             6.26403            1e-2    anchor
+diag    halite_321p5           mass_halite      42019.8573846      1e-4
+diag    halite_321p5           n_halite         0.718988713525     1e-4
+diag    halite_321p5           pH               7                  1e-4
+diag    halite_323p4           I                6.29345152505      1e-4
+diag    halite_323p4           SI_halite        -1.97530880541e-12 abs:1e-09
+diag    halite_323p4           T_K              323.4              1e-4
+diag    halite_323p4           aw               0.746676067314     1e-4
+diag    halite_323p4           chargeImposed    0                  1e-4
+diag    halite_323p4           chargeResidual   4.04424829157e-08  abs:4.044e-12
+diag    halite_323p4           gamma_Na         0.039736701008     1e-4
+diag    halite_323p4           m_Na             6.28012            1e-2    anchor
+diag    halite_323p4           mass_halite      41292.8294918      1e-4
+diag    halite_323p4           n_halite         0.706548765323     1e-4
+diag    halite_323p4           pH               7                  1e-4
+diag    halite_327p8           I                6.3234302828       1e-4
+diag    halite_327p8           SI_halite        2.65409916267e-12  abs:1e-09
+diag    halite_327p8           T_K              327.8              1e-4
+diag    halite_327p8           aw               0.745630906955     1e-4
+diag    halite_327p8           chargeImposed    0                  1e-4
+diag    halite_327p8           chargeResidual   3.96678063395e-08  abs:3.967e-12
+diag    halite_327p8           gamma_Na         0.0407378845       1e-4
+diag    halite_327p8           m_Na             6.30903            1e-2    anchor
+diag    halite_327p8           mass_halite      39540.7814678      1e-4
+diag    halite_327p8           n_halite         0.676570016389     1e-4
+diag    halite_327p8           pH               7                  1e-4
+diag    halite_333p7           I                6.36609847509      1e-4
+diag    halite_333p7           SI_halite        -2.98161495493e-12 abs:1e-09
+diag    halite_333p7           T_K              333.7              1e-4
+diag    halite_333p7           aw               0.74427039275      1e-4
+diag    halite_333p7           chargeImposed    0                  1e-4
+diag    halite_333p7           chargeResidual   3.81915615547e-08  abs:3.819e-12
+diag    halite_333p7           gamma_Na         0.0419929622241    1e-4
+diag    halite_333p7           m_Na             6.35729            1e-2    anchor
+diag    halite_333p7           mass_halite      37047.1251831      1e-4
+diag    halite_333p7           n_halite         0.633901839109     1e-4
+diag    halite_333p7           pH               7                  1e-4
+diag    halite_338p1           I                6.39967237706      1e-4
+diag    halite_338p1           SI_halite        -1.93889349021e-12 abs:1e-09
+diag    halite_338p1           T_K              338.1              1e-4
+diag    halite_338p1           aw               0.743284626193     1e-4
+diag    halite_338p1           chargeImposed    0                  1e-4
+diag    halite_338p1           chargeResidual   3.66783005597e-08  abs:3.668e-12
+diag    halite_338p1           gamma_Na         0.0428638390758    1e-4
+diag    halite_338p1           m_Na             6.38005            1e-2    anchor
+diag    halite_338p1           mass_halite      35084.9664589      1e-4
+diag    halite_338p1           n_halite         0.600327951319     1e-4
+diag    halite_338p1           pH               7                  1e-4
+diag    halite_339p2           I                6.40829058641      1e-4
+diag    halite_339p2           SI_halite        -1.72750702632e-12 abs:1e-09
+diag    halite_339p2           T_K              339.2              1e-4
+diag    halite_339p2           aw               0.743041938454     1e-4
+diag    halite_339p2           chargeImposed    0                  1e-4
+diag    halite_339p2           chargeResidual   3.6234726309e-08   abs:3.623e-12
+diag    halite_339p2           gamma_Na         0.0430729007261    1e-4
+diag    halite_339p2           m_Na             6.38672            1e-2    anchor
+diag    halite_339p2           mass_halite      34581.2926842      1e-4
+diag    halite_339p2           n_halite         0.591709745977     1e-4
+diag    halite_339p2           pH               7                  1e-4
+diag    halite_344p4           I                6.45019873402      1e-4
+diag    halite_344p4           SI_halite        1.83342230287e-12  abs:1e-09
+diag    halite_344p4           T_K              344.4              1e-4
+diag    halite_344p4           aw               0.7419148897       1e-4
+diag    halite_344p4           chargeImposed    0                  1e-4
+diag    halite_344p4           chargeResidual   3.37250279575e-08  abs:3.373e-12
+diag    halite_344p4           gamma_Na         0.0440146282987    1e-4
+diag    halite_344p4           m_Na             6.42334            1e-2    anchor
+diag    halite_344p4           mass_halite      32132.0560962      1e-4
+diag    halite_344p4           n_halite         0.549801620318     1e-4
+diag    halite_344p4           pH               7                  1e-4
+diag    halite_349p9           I                6.49651992065      1e-4
+diag    halite_349p9           SI_halite        -1.79034564951e-12 abs:1e-09
+diag    halite_349p9           T_K              349.9              1e-4
+diag    halite_349p9           aw               0.740759515101     1e-4
+diag    halite_349p9           chargeImposed    0                  1e-4
+diag    halite_349p9           chargeResidual   3.01956592327e-08  abs:3.02e-12
+diag    halite_349p9           gamma_Na         0.044927923346     1e-4
+diag    halite_349p9           m_Na             6.47091            1e-2    anchor
+diag    halite_349p9           mass_halite      29424.9087099      1e-4
+diag    halite_349p9           n_halite         0.503480463185     1e-4
+diag    halite_349p9           pH               7                  1e-4
+diag    halite_353p3           I                6.5261153853       1e-4
+diag    halite_353p3           SI_halite        2.24220642053e-12  abs:1e-09
+diag    halite_353p3           T_K              353.3              1e-4
+diag    halite_353p3           aw               0.740064741527     1e-4
+diag    halite_353p3           chargeImposed    0                  1e-4
+diag    halite_353p3           chargeResidual   2.7472641566e-08   abs:2.747e-12
+diag    halite_353p3           gamma_Na         0.0454506350032    1e-4
+diag    halite_353p3           m_Na             6.49863            1e-2    anchor
+diag    halite_353p3           mass_halite      27695.2622629      1e-4
+diag    halite_353p3           n_halite         0.473885020669     1e-4
+diag    halite_353p3           pH               7                  1e-4
+diag    halite_358p0           I                6.56815162397      1e-4
+diag    halite_358p0           SI_halite        -2.28794760915e-12 abs:1e-09
+diag    halite_358p0           T_K              358                1e-4
+diag    halite_358p0           aw               0.739129974992     1e-4
+diag    halite_358p0           chargeImposed    0                  1e-4
+diag    halite_358p0           chargeResidual   2.29018765313e-08  abs:2.29e-12
+diag    halite_358p0           gamma_Na         0.0461215601038    1e-4
+diag    halite_358p0           m_Na             6.5385             1e-2    anchor
+diag    halite_358p0           mass_halite      25238.540494       1e-4
+diag    halite_358p0           n_halite         0.431848818404     1e-4
+diag    halite_358p0           pH               7                  1e-4
+diag    halite_362p1           I                6.60581297848      1e-4
+diag    halite_362p1           SI_halite        2.51776377524e-12  abs:1e-09
+diag    halite_362p1           T_K              362.1              1e-4
+diag    halite_362p1           aw               0.738340179862     1e-4
+diag    halite_362p1           chargeImposed    0                  1e-4
+diag    halite_362p1           chargeResidual   1.80310573625e-08  abs:1.803e-12
+diag    halite_362p1           gamma_Na         0.0466589098727    1e-4
+diag    halite_362p1           m_Na             6.57153            1e-2    anchor
+diag    halite_362p1           mass_halite      23037.5001835      1e-4
+diag    halite_362p1           n_halite         0.39418750207      1e-4
+diag    halite_362p1           pH               7                  1e-4
+diag    gypsum_0C              I                0.0525105844877    1e-4
+diag    gypsum_0C              SI_anhydrite     -0.519351011113    abs:5.194e-05
+diag    gypsum_0C              SI_gypsum        1.5182699542e-10   abs:1e-09
+diag    gypsum_0C              T_K              273.15             1e-4
+diag    gypsum_0C              aw               0.999649370394     1e-4
+diag    gypsum_0C              chargeImposed    0                  1e-4
+diag    gypsum_0C              chargeResidual   2.82503671645e-06  abs:2.825e-10
+diag    gypsum_0C              gamma_Ca         0.419525204018     1e-4
+diag    gypsum_0C              m_Ca             0.0128032          5e-2    anchor
+diag    gypsum_0C              mass_gypsum      1183.19973269      1e-4
+diag    gypsum_0C              n_gypsum         0.00687235567986   1e-4
+diag    gypsum_0C              pH               7                  1e-4
+diag    gypsum_10C             I                0.0551866310248    1e-4
+diag    gypsum_10C             SI_anhydrite     -0.403153731117    abs:4.032e-05
+diag    gypsum_10C             SI_gypsum        9.63318314007e-11  abs:1e-09
+diag    gypsum_10C             T_K              283.15             1e-4
+diag    gypsum_10C             aw               0.9996220623       1e-4
+diag    gypsum_10C             chargeImposed    0                  1e-4
+diag    gypsum_10C             chargeResidual   2.51683760221e-06  abs:2.517e-10
+diag    gypsum_10C             gamma_Ca         0.431253360429     1e-4
+diag    gypsum_10C             m_Ca             0.0140565          5e-2    anchor
+diag    gypsum_10C             mass_gypsum      1068.01706316      1e-4
+diag    gypsum_10C             n_gypsum         0.00620334245133   1e-4
+diag    gypsum_10C             pH               7                  1e-4
+diag    gypsum_20C             I                0.059137681139     1e-4
+diag    gypsum_20C             SI_anhydrite     -0.290787154448    abs:2.908e-05
+diag    gypsum_20C             SI_gypsum        2.69714028889e-10  abs:1e-09
+diag    gypsum_20C             T_K              293.15             1e-4
+diag    gypsum_20C             aw               0.9995974253       1e-4
+diag    gypsum_20C             chargeImposed    0                  1e-4
+diag    gypsum_20C             chargeResidual   1.79299445142e-06  abs:1.793e-10
+diag    gypsum_20C             gamma_Ca         0.420550656177     1e-4
+diag    gypsum_20C             m_Ca             0.0148677          5e-2    anchor
+diag    gypsum_20C             mass_gypsum      897.956078295      1e-4
+diag    gypsum_20C             n_gypsum         0.00521558058579   1e-4
+diag    gypsum_20C             pH               7                  1e-4
+diag    gypsum_25C             I                0.0606555761953    1e-4
+diag    gypsum_25C             SI_anhydrite     -0.235977409503    abs:2.36e-05
+diag    gypsum_25C             SI_gypsum        9.678746693e-11    abs:1e-09
+diag    gypsum_25C             T_K              298.15             1e-4
+diag    gypsum_25C             aw               0.999588882639     1e-4
+diag    gypsum_25C             chargeImposed    0                  1e-4
+diag    gypsum_25C             chargeResidual   1.22094753828e-06  abs:1.221e-10
+diag    gypsum_25C             gamma_Ca         0.414923365625     1e-4
+diag    gypsum_25C             m_Ca             0.015089           5e-2    anchor
+diag    gypsum_25C             mass_gypsum      832.623173828      1e-4
+diag    gypsum_25C             n_gypsum         0.00483610876486   1e-4
+diag    gypsum_25C             pH               7                  1e-4
+diag    gypsum_30C             I                0.0617724726112    1e-4
+diag    gypsum_30C             SI_anhydrite     -0.182048564667    abs:1.82e-05
+diag    gypsum_30C             SI_gypsum        1.10842890422e-10  abs:1e-09
+diag    gypsum_30C             T_K              303.15             1e-4
+diag    gypsum_30C             aw               0.999583080344     1e-4
+diag    gypsum_30C             chargeImposed    0                  1e-4
+diag    gypsum_30C             chargeResidual   4.32331731737e-07  abs:4.323e-11
+diag    gypsum_30C             gamma_Ca         0.409862082351     1e-4
+diag    gypsum_30C             m_Ca             0.0153102          5e-2    anchor
+diag    gypsum_30C             mass_gypsum      784.550339838      1e-4
+diag    gypsum_30C             n_gypsum         0.00455688827098   1e-4
+diag    gypsum_30C             pH               7                  1e-4
+diag    gypsum_40C             I                0.0627809935281    1e-4
+diag    gypsum_40C             SI_anhydrite     -0.0767302203486   abs:7.673e-06
+diag    gypsum_40C             SI_gypsum        1.51319845543e-10  abs:1e-09
+diag    gypsum_40C             T_K              313.15             1e-4
+diag    gypsum_40C             aw               0.999579406771     1e-4
+diag    gypsum_40C             chargeImposed    0                  1e-4
+diag    gypsum_40C             chargeResidual   -2.14382930331e-06 abs:2.144e-10
+diag    gypsum_40C             gamma_Ca         0.401791313001     1e-4
+diag    gypsum_40C             m_Ca             0.0154578          5e-2    anchor
+diag    gypsum_40C             mass_gypsum      741.144108211      1e-4
+diag    gypsum_40C             n_gypsum         0.0043047727116    1e-4
+diag    gypsum_40C             pH               7                  1e-4
+diag    gypsum_50C             I                0.0622726876527    1e-4
+diag    gypsum_50C             SI_anhydrite     0.025369881579     abs:2.537e-06
+diag    gypsum_50C             SI_gypsum        2.1352164481e-10   abs:1e-09
+diag    gypsum_50C             T_K              323.15             1e-4
+diag    gypsum_50C             aw               0.999585211615     1e-4
+diag    gypsum_50C             chargeImposed    0                  1e-4
+diag    gypsum_50C             chargeResidual   -6.89243989926e-06 abs:6.892e-10
+diag    gypsum_50C             gamma_Ca         0.396369493097     1e-4
+diag    gypsum_50C             m_Ca             0.0152365          5e-2    anchor
+diag    gypsum_50C             mass_gypsum      763.027767338      1e-4
+diag    gypsum_50C             n_gypsum         0.00443187913746   1e-4
+diag    gypsum_50C             pH               7                  1e-4
+diag    gypsum_60C             I                0.0604825315554    1e-4
+diag    gypsum_60C             SI_anhydrite     0.124444143998     abs:1.244e-05
+diag    gypsum_60C             SI_gypsum        3.04914316018e-10  abs:1e-09
+diag    gypsum_60C             T_K              333.15             1e-4
+diag    gypsum_60C             aw               0.999598800053     1e-4
+diag    gypsum_60C             chargeImposed    0                  1e-4
+diag    gypsum_60C             chargeResidual   -1.53085410315e-05 abs:1.531e-09
+diag    gypsum_60C             gamma_Ca         0.393285673767     1e-4
+diag    gypsum_60C             m_Ca             0.0147939          5e-2    anchor
+diag    gypsum_60C             mass_gypsum      840.088883168      1e-4
+diag    gypsum_60C             n_gypsum         0.00487947169722   1e-4
+diag    gypsum_60C             pH               7                  1e-4
+diag    gypsum_70C             I                0.0576854423047    1e-4
+diag    gypsum_70C             SI_anhydrite     0.220673745841     abs:2.207e-05
+diag    gypsum_70C             SI_gypsum        1.50340184746e-10  abs:1e-09
+diag    gypsum_70C             T_K              343.15             1e-4
+diag    gypsum_70C             aw               0.99961835489      1e-4
+diag    gypsum_70C             chargeImposed    0                  1e-4
+diag    gypsum_70C             chargeResidual   -2.96407521877e-05 abs:2.964e-09
+diag    gypsum_70C             gamma_Ca         0.392229540757     1e-4
+diag    gypsum_70C             m_Ca             0.014204           5e-2    anchor
+diag    gypsum_70C             mass_gypsum      960.496244974      1e-4
+diag    gypsum_70C             n_gypsum         0.0055788314029    1e-4
+diag    gypsum_70C             pH               7                  1e-4
+diag    gypsum_80C             I                0.0541564982746    1e-4
+diag    gypsum_80C             SI_anhydrite     0.314228114082     abs:3.142e-05
+diag    gypsum_80C             SI_gypsum        2.05814920662e-10  abs:1e-09
+diag    gypsum_80C             T_K              353.15             1e-4
+diag    gypsum_80C             aw               0.9996421336       1e-4
+diag    gypsum_80C             chargeImposed    0                  1e-4
+diag    gypsum_80C             chargeResidual   -5.31500379108e-05 abs:5.315e-09
+diag    gypsum_80C             gamma_Ca         0.392941986825     1e-4
+diag    gypsum_80C             m_Ca             0.0135404          5e-2    anchor
+diag    gypsum_80C             mass_gypsum      1112.41194815      1e-4
+diag    gypsum_80C             n_gypsum         0.00646120038655   1e-4
+diag    gypsum_80C             pH               7                  1e-4
+diag    gypsum_90C             I                0.0501487475742    1e-4
+diag    gypsum_90C             SI_anhydrite     0.405265000671     abs:4.053e-05
+diag    gypsum_90C             SI_gypsum        2.67732502834e-10  abs:1e-09
+diag    gypsum_90C             T_K              363.15             1e-4
+diag    gypsum_90C             aw               0.999668578124     1e-4
+diag    gypsum_90C             chargeImposed    0                  1e-4
+diag    gypsum_90C             chargeResidual   -9.03990936959e-05 abs:9.04e-09
+diag    gypsum_90C             gamma_Ca         0.39521449586      1e-4
+diag    gypsum_90C             m_Ca             0.0127295          5e-2    anchor
+diag    gypsum_90C             mass_gypsum      1284.94639278      1e-4
+diag    gypsum_90C             n_gypsum         0.00746332879968   1e-4
+diag    gypsum_90C             pH               7                  1e-4
+diag    gypsum_100C            I                0.0458813612333    1e-4
+diag    gypsum_100C            SI_anhydrite     0.493930904333     abs:4.939e-05
+diag    gypsum_100C            SI_gypsum        1.16259002425e-10  abs:1e-09
+diag    gypsum_100C            T_K              373.15             1e-4
+diag    gypsum_100C            aw               0.999696368259     1e-4
+diag    gypsum_100C            chargeImposed    0                  1e-4
+diag    gypsum_100C            chargeResidual   -0.000147549181794 abs:1.475e-08
+diag    gypsum_100C            gamma_Ca         0.398879853917     1e-4
+diag    gypsum_100C            m_Ca             0.0119925          5e-2    anchor
+diag    gypsum_100C            mass_gypsum      1468.66795121      1e-4
+diag    gypsum_100C            n_gypsum         0.00853043510531   1e-4
+diag    gypsum_100C            pH               7                  1e-4

@@ -212,8 +212,8 @@ def boiling(tmp, m):
 
 
 def evaporator(tmp, m, m_out):
-    """One boiling vessel at 1 atm: the flash whose liquid leaves at m_out.  The unit `evaporator` is not used: on ion
-    components it raises the boiling point by K_b times the molality of one ion, not by the water activity of the set."""
+    """One boiling vessel at 1 atm: the flash whose liquid leaves at m_out.  The flash fixes T and P and
+    reads the split; the unit `evaporator` computes both from its steam (euniquac06_nacl_evaporator agrees to 0.04 %)."""
     feed = brine(m)
 
     def at(t):

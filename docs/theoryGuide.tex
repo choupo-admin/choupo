@@ -11293,8 +11293,8 @@ Extended UNIQUAC (\S\ref{sec:extended-uniquac}) keeps $r_i$ and $q_i$ per specie
   u_{ij}(T) = u^0_{ij} + u^t_{ij}\,(T - 298.15~\mathrm{K})
   \label{eq:rulers-uij}
 \end{equation}
-(\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:236).  A set of $N$ species is \emph{closed}: all $N(N+1)/2$ pairs are printed, or the set is refused as it is read (line 184).  Every cation--anion pair of a set was fitted to data on that salt; a mixture of ions inside the set asks for no further number,
-and an ion outside it stops the run by name (line 220).  eNRTL (\S\ref{ch:enrtl}) keeps two $\tau$ per salt and solvent, and a missing pair stops the run (\file{SaltFromCatalogue.H}:999).
+(\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:260).  A set of $N$ species is \emph{closed}: all $N(N+1)/2$ pairs are printed, or the set is refused as it is read (line 186).  Every cation--anion pair of a set was fitted to data on that salt; a mixture of ions inside the set asks for no further number,
+and an ion outside it stops the run by name (line 244).  eNRTL (\S\ref{ch:enrtl}) keeps two $\tau$ per salt and solvent, and a missing pair stops the run (\file{SaltFromCatalogue.H}:999).
 
 \begin{center}\small
 \begin{tabular}{lrrrl}
@@ -11333,9 +11333,9 @@ For NaCl Pitzer is the closer at every temperature.  For KCl the order changes b
 record of the pair.  Tables of one salt are smoothed, and some of these data entered the fits, so the entries measure closeness and are no blind test.
 
 \paragraph{Where a run speaks.}
-A temperature outside the window of a set is announced and the model still answers (\file{ExtendedUNIQUAC.cpp}:443); a Pitzer record that declares \code{TvalidLo} and \code{TvalidHi} announces likewise, and a record that declares none is silent.  The limits of molality of \code{Thomsen1996} (OH$^-$: 6~mol/kg) are
+A temperature outside the window of a set is announced and the model still answers (\file{ExtendedUNIQUAC.cpp}:467); a Pitzer record that declares \code{TvalidLo} and \code{TvalidHi} announces likewise, and a record that declares none is silent.  The limits of molality of \code{Thomsen1996} (OH$^-$: 6~mol/kg) are
 read by the reactive package and by the membrane module (\code{domainNote}, line 517); \code{ionActivity} does not print them.  Against the heats of dilution of NaOH \cite{Parker1965} the mean deviation is 65~J/mol from 1 to 6~mol/kg and 3256~J/mol above.  The formulation of NaOH--water (\S\ref{sec:olsson-naoh}) serves that range.
-A package on a set takes water as its only solvent, one liquid and no solid (\file{src/thermo/ThermoPackageBuilder.cpp}:1184).
+A package on a set takes water as its only solvent, one liquid and no solid (\file{src/thermo/ThermoPackageBuilder.cpp}:1204).
 
 \paragraph{Heat of mixing.}
 The derivative of the same function gives the enthalpy (\S\ref{sec:extended-uniquac-package}), so a speciated package on a set carries the heat of mixing in its liquid.  In \code{euniquac03\_nacl\_kcl\_heater} it takes 5.3 of the 102.6~kW.
@@ -12780,9 +12780,10 @@ The extended UNIQUAC model~\cite{Thomsen1996EUQ,Thomsen2005EUQ} is selected by
 a per-ion aqueous activity model under its SET-bound key only, the shape of
 \code{eNRTL/Austgen1989}).  It is a Debye--H\"uckel term plus the standard
 UNIQUAC term, with ion-specific volume and surface parameters $r_i$, $q_i$ and
-interaction energies linear in temperature; activities, the water activity,
-the heat of mixing and the heat capacity all come from the ONE excess Gibbs
-function below.  Every equation is the papers' and is cited where it is used.
+interaction energies linear in temperature; activities, the water activity
+and the heat of mixing all come from the ONE excess Gibbs function below.  The
+heat of mixing is taken at each temperature, so an enthalpy difference carries
+the model's share of the heat capacity; no operation prints that share alone.  Every equation is the papers' and is cited where it is used.
 
 \paragraph{The function.}  On the mole-fraction scale over water ($w$) and
 every ion~\cite[Appendix, eqs.~A1--A8]{Thomsen1996EUQ}:
@@ -12869,11 +12870,12 @@ Table~1 (not read: the model gives excess properties only).  Window: 0--110\,$^\
 (p.~3680); HCl, HNO$_3$ and OH$^-$ are regarded fully dissociated below 6, 2
 and 6\,mol/kg (p.~3675), announced beyond.
 
-\paragraph{Three closed sets, never mixed.}  The records live in
+\paragraph{Closed sets, never mixed.}  The records live in
 \code{data/standards/parameters/ExtendedUNIQUAC/<set>/} (\code{set.dat},
 \code{species.dat}, \code{interactions.dat}) and the model key names the set:
 \code{extendedUNIQUAC/Thomsen1996}, \code{extendedUNIQUAC/Thomsen1999},
-\code{extendedUNIQUAC/Garcia2006}.  A set is CLOSED: it is the species, the
+\code{extendedUNIQUAC/Garcia2006}, \code{extendedUNIQUAC/Leal2025}.  A set is
+CLOSED: it is the species, the
 $r$, $q$ and the pair energies $u^0_{kl}$, $u^t_{kl}$ of ONE paper, read
 together, and a species or a pair the set does not print is refused by name,
 never borrowed from another set.  The reason is that the papers re-fit one
@@ -12911,6 +12913,11 @@ the set says so in its \code{set.dat}.
   served on that window and announced as extrapolated above it.  The pressure
   parameters of its Table~5 (they correct the solubility products, not the
   activities) are not carried.
+\item[Leal2025~\cite{Leal2025EUQ}] water, CO$_2$(aq) and the ions of Garcia2006
+  plus HSO$_4^-$, every pair (Tables 1--2, pp.~19--20), and the formation
+  properties of all of them and of the solids (\S\ref{sec:set-solids}).  The
+  Mg$^{2+}$--Ca$^{2+}$ interaction is printed 1 and 1, a placeholder (155.2324
+  and 5.1921 in Garcia2006): solutions with both ions are not covered.
 \end{description}
 
 \paragraph{What is refused, and why.}  A species with no engine species record
@@ -12919,8 +12926,57 @@ carbamate NH$_2$COO$^-$ keep their $r$, $q$ and every interaction in
 \code{Thomsen1999} as printed and are refused by name when an operation asks
 for them.  CO$_2$(aq) (charge 0) is served, as an unsymmetric solute without
 its own Debye--H\"uckel term, as the papers treat it~\cite[p.~1788]{Thomsen1999EUQ}.
-Every species outside a set is refused for that set.  Nor is the vapour phase, the solids, the standard-state
-heat capacities or any pressure dependence part of a set.
+Every species outside a set is refused for that set.  Neither the vapour phase nor
+any pressure dependence is served by a set.  A complex of two set ions
+that the set does not carry (CaOH$^+$, CaSO$_4$(aq)) is not formed: the
+association is in the pair energies, and the log names it.
+
+\paragraph{The solids of a parameter set.}\label{sec:set-solids}
+A solubility constant is valid only with the activity coefficients it was
+derived with.  So a set of parameters brings its own, and there is one rule for
+every activity model.  The component record keeps a solid's identity and the
+stoichiometry of its dissolution; the set's \file{solids.dat} keeps the
+constant.  A model that reads the catalogue tree (Davies, Pitzer--HMW with no
+set) uses the catalogue's constants.  An open set replaces those it carries.  A
+CLOSED set prices its own solids and no other: a solid it does not carry gets no
+saturation index, is named in the log, and is refused by name when the case asks
+for it.  A closed set with no \file{solids.dat} prices none; Thomsen1996,
+Thomsen1999 and Garcia2006 are in that state.
+
+Leal2025~\cite{Leal2025EUQ} prints formation properties (Table~3,
+pp.~21--22), from which the constant is formed.  With
+$\Delta M=\sum_i\nu_i M_i-M_{\mathrm{solid}}$ over the ions and the water of the
+reaction, for $M=G,H,a,b,c$, and $C_p=a+bT+c/(T-\Theta)$,
+$\Theta=200$\,K, $T_r=298.15$\,K:
+\begin{multline*}
+\ln K(T)=-\frac{\Delta G}{RT_r}+\frac1R\Bigl[\bigl(\Delta H-\Delta a\,T_r
+-\tfrac{\Delta b}{2}T_r^2\bigr)\Bigl(\frac1{T_r}-\frac1T\Bigr)
++\Delta a\ln\frac{T}{T_r}+\frac{\Delta b}{2}(T-T_r)\\
++\Delta c\Bigl(\frac{L}{\Theta}-\frac{L}{T}
+-\frac1\Theta\ln\frac{T}{T_r}\Bigr)\Bigr],\qquad
+L=\ln\frac{T-\Theta}{T_r-\Theta}.
+\end{multline*}
+This is the exact integral of $\partial\ln K/\partial T=\Delta H(T)/RT^2$, so the
+constant and its heat come from the same numbers.  At 25\,$^\circ$C, $\log_{10}K$
+is 1.578 for halite, $-4.387$ for gypsum, $-4.150$ for anhydrite, $-9.910$ for
+barite and $-6.575$ for celestite.  The loader recomputes each and refuses a
+record that does not return it, one whose $a,b,c$ do not return the printed
+$C_p$ at 25\,$^\circ$C, and a solid whose ion has no standard state.  The other
+solids of the table are withheld with a reason each: some rows are placeholders or
+misprints, the rest have not been compared with a measurement.
+
+The paper adds a pressure term, $\alpha(P-P_r)+\beta(P-P_r)^2$ in $\ln K$, with
+$P$ in bar and $P_r=1$\,bar.  $\alpha$ and $\beta$ are carried and NOT applied,
+because the speciation has no pressure; the log says so.  Nor is the heat of
+crystallisation built from the set's numbers: a flowsheet package on an extended
+UNIQUAC set refuses an admitted solid.
+
+The witness \code{euniquac05\_halite\_gypsum\_leal2025} dissolves halite and gypsum
+in pure water with nothing fitted.  Halite against Farelo et al.\ (1993,
+293--362\,K): mean deviation 0.27\,\%, worst 0.52\,\% at 362\,K.  Gypsum against
+the compilation of the CRC Handbook (0--100\,$^\circ$C): mean 1.6\,\%, worst
+$-4.4$\,\% at 100\,$^\circ$C.  Anhydrite, barite and celestite are not compared
+with a measurement there.
 
 \paragraph{A salt is not predicted from its ions.}
 The model has $r$ and $q$ PER SPECIES plus two numbers, $u^0$ and $u^t$, PER
@@ -13022,7 +13078,7 @@ the term \code{excessG} of the caloric door (\file{src/thermo/AqueousCaloric.cpp
   V^E=\left(\frac{\partial G^E}{\partial P}\right)_{T,m}=0 .
   \label{eq:ledger-slopes}
 \end{equation}
-$L$ is \code{ExtendedUNIQUAC::relativeEnthalpy} (\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:409), an analytic derivative.  No operation prints $C_P^E$: the chapter takes it as the difference of two rows of $L$, and a heater
+$L$ is \code{ExtendedUNIQUAC::relativeEnthalpy} (\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:433), an analytic derivative.  No operation prints $C_P^E$: the chapter takes it as the difference of two rows of $L$, and a heater
 carries it through $L(T_2)-L(T_1)$.  $V^E$ is zero because the function holds no pressure.  The part of $\ln\gamma_\pm$ that belongs to the charges is $-A\sqrt{I}/(1+b\sqrt{I})$ (eq.~\ref{eq:euq-ion}); the page draws it from the constants of the set and
 draws the rest, the UNIQUAC terms with $\ln x_w$, by difference.
 
@@ -30626,7 +30682,10 @@ being incrementally aligned to the same shape.
 \subsection{The exact boiling-point rise of an electrolyte liquor}\label{sec:evap-exact-bpe}
 
 When the package carries an electrolyte model, the rise is not $K_b\,m$:
-it comes from the water activity $a_w(m,T)$ the model returns.  The
+it comes from the water activity $a_w(m,T)$ the model returns.  A package
+whose components are the ions gives $a_w$ from its own speciation of the liquor
+(\S\ref{sec:extended-uniquac-package}), with the ionic activity model the case
+chose; the witness is \code{euniquac06\_nacl\_evaporator}.  The
 liquor at $T_{\!\text{boil}}$ boils at the pressure its water exerts,
 $a_w\,P^{\text{sat}}(T_{\!\text{boil}})$ (the salt is not volatile and the
 vapour is ideal), and pure water boils at that same pressure at
@@ -54404,6 +54463,11 @@ electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
 \bibitem{Thomsen1997Thesis} Thomsen, K., \emph{Aqueous electrolytes: model
   parameters and process simulation}, Ph.D.\ thesis, Department of Chemical
   Engineering, Technical University of Denmark, 1997.
+
+\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
+  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
+  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
+  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
 
 \bibitem{Thomsen2009Compendium} Thomsen, K., \emph{Electrolyte Solutions:
   Thermodynamics, Crystallization, Separation methods}, DTU Chemical

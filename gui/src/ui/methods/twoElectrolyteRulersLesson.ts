@@ -39,17 +39,17 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
 /** The engine lines this chapter speaks about; tests/twoElectrolyteRulers.test.ts reads each one back. */
 export const TER_ENGINE_SOURCES = [
-  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 184, contains: "a missing interaction is refused, never",
+  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 186, contains: "a missing interaction is refused, never",
     claim: "a set is read only if every pair of its species is printed" },
-  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 220, contains: "Refused -- no zero interaction is",
+  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 244, contains: "Refused -- no zero interaction is",
     claim: "an ion outside the set stops the run, and the line lists the ions of the set" },
-  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 236, contains: "return v.u0 + v.ut * (T - Tref_);",
+  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 260, contains: "return v.u0 + v.ut * (T - Tref_);",
     claim: "each pair carries two numbers, a value at 25 °C and a slope in temperature" },
-  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 443, contains: "outside the set's window",
+  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 467, contains: "outside the set's window",
     claim: "a temperature outside the window of the set is announced and the model still answers" },
-  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 409, contains: "double ExtendedUNIQUAC::relativeEnthalpy(",
+  { file: "src/thermo/electrolyte/ExtendedUNIQUAC.cpp", line: 433, contains: "double ExtendedUNIQUAC::relativeEnthalpy(",
     claim: "the heat of mixing is the temperature derivative of the same function" },
-  { file: "src/thermo/ThermoPackageBuilder.cpp", line: 1184, contains: "prices water and the ions",
+  { file: "src/thermo/ThermoPackageBuilder.cpp", line: 1204, contains: "prices water and the ions",
     claim: "a package on a set takes no second solvent, no second liquid and no solid" },
   { file: "src/thermo/electrolyte/PitzerHMW.cpp", line: 151, contains: "if (!d && (!set || !set->closed)) d = findPitzerPair(cation, anion);",
     claim: "the multi-ion Pitzer model looks for a pair record, and a pair without one keeps zero coefficients" },

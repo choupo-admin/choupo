@@ -112,7 +112,7 @@ describe("headline numbers", () => {
     near(c.water * 3600 / (STRONG.flows.water * 18.01528 * c.dT), DUTY.water / DUTY.dT, 0.005);
   });
   it("Problem 3: 3 mol/kg fits in 40 m2 and 6 does not", () => { expect(areaFor(TO_3)).toBeLessThan(40); expect(areaFor(TO_6)).toBeGreaterThan(80); near(areaFor(TO_3, TO_3.T_water) / areaFor(TO_3), 2 / 3, 0.02); expect(AREA.steam).toBeGreaterThan(TO_6.T_boil); });
-  it("the three units that stop say why", () => { expect(STOPS.module).toContain("set 'Thomsen1996'"); expect(STOPS.solid).toContain("admitted solid phases"); expect(STOPS.mixer).toContain("liquidHeatCapacity"); });
+  it("the three units that stop say why", () => { expect(STOPS.module).toContain("set 'Thomsen1996'"); expect(STOPS.solid).toContain("closed over solids"); expect(STOPS.mixer).toContain("liquidHeatCapacity"); });
   it("the control stays inside the solubility and always finds its own row", () => {
     expect(M_KNOB.max).toBeLessThan(HALITE.solubility);
     for (let m = M_KNOB.min; m <= M_KNOB.max + 1e-9; m += M_KNOB.step) near(rowAt(m).m, m, 1e-9);

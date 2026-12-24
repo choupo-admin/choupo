@@ -916,7 +916,7 @@ propertyManifest
         "components/witherite.dat"  "2ece3b5ce031bec48ed6ba958fd563c5fe9a7acb77dc971b79ca9b34f5430fe3";
         "components/zabuyelite.dat"  "41361cd08329361646bc5eff6fbb3d0e37bf05c1f47ce8a692f0262a3c2cb172";
         "parameters/ExtendedUNIQUAC/Thomsen1996/interactions.dat"  "1cc132c6c8b9aaea23698e4edde95a4c389e2b2205ecf3433d9784610a9021d6";
-        "parameters/ExtendedUNIQUAC/Thomsen1996/set.dat"  "6fc38097f6e51e17b859c74af162774e07d2f463da5641a8cd65ad9e9847e5ec";
+        "parameters/ExtendedUNIQUAC/Thomsen1996/set.dat"  "94cde8437261f42e4b3e146da18fb2749037ef548af65a88761382f297e97a0f";
         "parameters/ExtendedUNIQUAC/Thomsen1996/species.dat"  "cbfa72035b9a51ad75d9e727ea21273d3733a70902ac56c70a5eed0e6fd943a2";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

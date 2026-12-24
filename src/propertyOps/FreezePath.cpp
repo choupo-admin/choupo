@@ -173,6 +173,8 @@ int FreezePath::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
         bool found = false;
         for (const auto& m : solver.minerals())
             if (m.mineral == a) { nuW[a] = m.nuWater; found = true; }
+        if (const std::string why = solver.whyNotPriced(a); !found && !why.empty())
+            throw std::runtime_error(who + ": admitted mineral " + why + ".");
         if (!found)
             throw std::runtime_error(who + ": admitted mineral '" + a
                 + "' is not in this network's mineral list.");
