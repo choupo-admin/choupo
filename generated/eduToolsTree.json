@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 194,
+      "chapterCount": 195,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -669,6 +669,12 @@
           "label": "Packings",
           "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
           "href": "/app/?workspace=methods&tool=packing-correlations"
+        },
+        {
+          "tool": "reactive-absorption",
+          "label": "Reactive absorption",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
           "tool": "hunter-nash",
@@ -2922,7 +2928,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 59,
+      "chapterCount": 60,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -3127,6 +3133,12 @@
           "label": "Packings",
           "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
           "href": "/app/?workspace=methods&tool=packing-correlations"
+        },
+        {
+          "tool": "reactive-absorption",
+          "label": "Reactive absorption",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
           "tool": "hunter-nash",
@@ -3445,7 +3457,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 41,
+      "chapterCount": 42,
       "chapters": [
         {
           "tool": "column-system",
@@ -3578,6 +3590,12 @@
           "label": "Packings",
           "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
           "href": "/app/?workspace=methods&tool=packing-correlations"
+        },
+        {
+          "tool": "reactive-absorption",
+          "label": "Reactive absorption",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
           "tool": "hunter-nash",
@@ -3856,7 +3874,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "phase-contact",
@@ -3887,6 +3905,12 @@
           "label": "Packings",
           "why": "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height.",
           "href": "/app/?workspace=methods&tool=packing-correlations"
+        },
+        {
+          "tool": "reactive-absorption",
+          "label": "Reactive absorption",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "href": "/app/?workspace=methods&tool=reactive-absorption"
         },
         {
           "tool": "hunter-nash",
@@ -6055,6 +6079,12 @@
         "mass-transfer",
         "distillation"
       ]
+    },
+    {
+      "id": "reactive-absorption",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
+      "referencedFrom": []
     },
     {
       "id": "reaction-equilibrium",

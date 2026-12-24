@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 421,
-  "linkCount": 1828,
-  "chapterCount": 192,
+  "conceptCount": 423,
+  "linkCount": 1843,
+  "chapterCount": 193,
   "concepts": [
     {
       "id": "exact-differential",
@@ -5451,6 +5451,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -5489,6 +5493,45 @@
       "toolLabel": "Packings",
       "key": "pressure-drop-holdup-and-the-flood-point",
       "title": "Pressure drop, holdup and the flood point",
+      "linkedFrom": []
+    },
+    {
+      "id": "reactive-absorption",
+      "name": "Reactive absorption",
+      "terms": [
+        "reactive absorption"
+      ],
+      "not": [],
+      "tool": "reactive-absorption",
+      "toolLabel": "Reactive absorption",
+      "key": "one-tower-two-liquids",
+      "title": "One tower, two liquids",
+      "linkedFrom": [
+        {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reaction-depth",
+      "name": "Reaction depth",
+      "terms": [
+        "reaction depth"
+      ],
+      "not": [],
+      "tool": "reactive-absorption",
+      "toolLabel": "Reactive absorption",
+      "key": "inside-8-micrometers",
+      "title": "Inside 8 micrometers",
       "linkedFrom": []
     },
     {
@@ -6253,6 +6296,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -6486,6 +6533,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "diffusion-and-films",
           "marks": 1
         },
@@ -6696,6 +6747,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -6861,6 +6916,10 @@
       "key": "how-thin-is-the-layer-a-flow-leaves",
       "title": "How thin is the layer a flow leaves?",
       "linkedFrom": [
+        {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
         {
           "tool": "condensing-through-air",
           "marks": 1
@@ -8845,6 +8904,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -8877,6 +8940,10 @@
         },
         {
           "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -8922,6 +8989,10 @@
         },
         {
           "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -9029,6 +9100,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "phase-contact",
           "marks": 1
         },
@@ -9084,6 +9159,10 @@
           "marks": 1
         },
         {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
+        {
           "tool": "one-flux-many-units",
           "marks": 1
         },
@@ -9107,6 +9186,10 @@
       "linkedFrom": [
         {
           "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
+          "tool": "reactive-absorption",
           "marks": 1
         },
         {
@@ -10024,6 +10107,10 @@
       "key": "damkohler-number-reaction-against-transport",
       "title": "Damköhler number: reaction against transport",
       "linkedFrom": [
+        {
+          "tool": "reactive-absorption",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -15176,6 +15263,10 @@
           "in": "Fast reaction or slow: area or liquid volume"
         },
         {
+          "concept": "reactive-absorption",
+          "in": "Fast reaction or slow: area or liquid volume"
+        },
+        {
           "concept": "recovery",
           "in": "The absorber and its solvent"
         },
@@ -16036,6 +16127,61 @@
         {
           "concept": "recovery",
           "in": "What the choice of law costs in bed height"
+        }
+      ]
+    },
+    {
+      "tool": "reactive-absorption",
+      "label": "Reactive absorption",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "henry-law",
+          "in": "One tower, two liquids"
+        },
+        {
+          "concept": "recovery",
+          "in": "One tower, two liquids"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "Where the resistance sits"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Where the resistance sits"
+        },
+        {
+          "concept": "enhancement-factor",
+          "in": "Where the resistance sits"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "Inside 8 micrometers"
+        },
+        {
+          "concept": "film-thickness",
+          "in": "Inside 8 micrometers"
+        },
+        {
+          "concept": "flux",
+          "in": "Inside 8 micrometers"
+        },
+        {
+          "concept": "hatta-number",
+          "in": "One number for the race"
+        },
+        {
+          "concept": "effective-interfacial-area",
+          "in": "One number for the race"
+        },
+        {
+          "concept": "transfer-unit",
+          "in": "What 90 % costs"
+        },
+        {
+          "concept": "damkohler-number",
+          "in": "When the reaction does not help"
         }
       ]
     },
@@ -17426,6 +17572,10 @@
           "in": "Point efficiency of a tray from the two film resistances"
         },
         {
+          "concept": "reactive-absorption",
+          "in": "HETP of a packed bed"
+        },
+        {
           "concept": "two-film-model",
           "in": "Rate-based model of a packed segment"
         },
@@ -17894,6 +18044,10 @@
         },
         {
           "concept": "two-film-model",
+          "in": "Reaction in the liquid film"
+        },
+        {
+          "concept": "reactive-absorption",
           "in": "Reaction in the liquid film"
         },
         {

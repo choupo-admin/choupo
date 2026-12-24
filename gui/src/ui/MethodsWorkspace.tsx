@@ -172,6 +172,8 @@ const PlantTestTool = lazy(() =>
   import("./methods/PlantTestTool.js").then((m) => ({ default: m.PlantTestTool })));
 const LoopInstrumentsTool = lazy(() =>
   import("./methods/LoopInstrumentsTool.js").then((m) => ({ default: m.LoopInstrumentsTool })));
+const ReactiveAbsorptionTool = lazy(() =>
+  import("./methods/ReactiveAbsorptionTool.js").then((m) => ({ default: m.ReactiveAbsorptionTool })));
 const DiffusionFilmsTool = lazy(() =>
   import("./methods/DiffusionFilmsTool.js").then((m) => ({ default: m.DiffusionFilmsTool })));
 const VelocityProfileTool = lazy(() =>
@@ -984,6 +986,7 @@ export function MethodsWorkspace() {
               : tool === "column-exergy-heat-pump" ? <NotVillainTool />
               : tool === "reboiler-condenser-choice" ? <ReboilerCondenserChoiceTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
+              : tool === "reactive-absorption" ? <ReactiveAbsorptionTool />
               : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
               : tool === "reaction-equilibrium" ? <ReactionEquilibriumTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />

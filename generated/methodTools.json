@@ -830,6 +830,7 @@
         "transfer-unit",
         "one-flux-many-units",
         "packing-correlations",
+        "reactive-absorption",
         "hunter-nash",
         "adsorption-operation",
         "adsorption-isotherms",
@@ -924,6 +925,7 @@
             "transfer-unit",
             "one-flux-many-units",
             "packing-correlations",
+            "reactive-absorption",
             "hunter-nash"
           ]
         },
@@ -2094,6 +2096,12 @@
           "href": "/app/?workspace=methods&tool=packing-correlations"
         },
         {
+          "tool": "reactive-absorption",
+          "label": "Reactive absorption",
+          "why": "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model.",
+          "href": "/app/?workspace=methods&tool=reactive-absorption"
+        },
+        {
           "tool": "hunter-nash",
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
@@ -2606,8 +2614,8 @@
       ]
     }
   ],
-  "liveTools": 194,
-  "registryTools": 194,
+  "liveTools": 195,
+  "registryTools": 195,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3398,6 +3406,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=packing-correlations"
+    },
+    {
+      "id": "reactive-absorption",
+      "label": "Reactive absorption",
+      "blurb": "A gas that reacts in the liquid film, and its tower.",
+      "level": "advanced",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Absorption with chemical reaction in a packed column, solved along the bed: why water ends saturated and caustic soda does not (capacity) and why the reaction in the film speeds up the transfer (rate); where the resistance sits; the film thickness, the reaction depth and the two clocks of the film; the Hatta number from four numbers and the enhancement factor on 300 recorded cells; the limit set by the supply of hydroxide; gas, hydroxide and enhancement along the bed with the balance closed; the height or the hydroxide that 90 % costs; twelve measured runs of a laboratory column beside the model, as a bound and not a validation; and the three situations in which the reaction does not help.  Nine worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=reactive-absorption"
     },
     {
       "id": "reaction-equilibrium",

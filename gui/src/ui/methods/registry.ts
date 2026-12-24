@@ -74,6 +74,7 @@ export type MethodToolId =
   | "velocity-profile"
   | "condensing-through-air"
   | "film-coefficient"
+  | "reactive-absorption"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1192,6 +1193,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
     theory: "sec:packing-correlations-chapter",
+  },
+  //  C1065 (2026-12-24): CO2 absorbed by caustic soda in a packed tower, from the film to the height of the bed; rows by
+  //  bin/curate/c1065_reactive_rows.py on copies of packedAbsorber05 and on the twelve cases of packedAbsorber06.
+  {
+    id: "reactive-absorption", level: "advanced",
+    blurb: "A gas that reacts in the liquid film, and its tower.",
+    label: "Reactive absorption",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Absorption with chemical reaction in a packed column, solved along the bed: why water ends saturated and caustic soda does not (capacity) and why the reaction in the film speeds up the transfer (rate); where the resistance sits; the film thickness, the reaction depth and the two clocks of the film; the Hatta number from four numbers and the enhancement factor on 300 recorded cells; the limit set by the supply of hydroxide; gas, hydroxide and enhancement along the bed with the balance closed; the height or the hydroxide that 90 % costs; twelve measured runs of a laboratory column beside the model, as a bound and not a validation; and the three situations in which the reaction does not help.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:reactive-absorption-read",
+    fedBy: "gui/src/ui/methods/reactiveAbsorptionTable.json (bin/curate/c1065_reactive_rows.py: runs of packedAbsorber05_CO2_NaOH_reactive, packedAbsorber06_tontiwachwuthikul_T01 to T12 and the props operation reactiveFilm)",
   },
   //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
   //  C747 P5 (2026-12-19): the entry chapter of the node "Chemical equilibrium" of Thermodynamics.

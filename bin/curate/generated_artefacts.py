@@ -454,6 +454,12 @@ ENTRIES = [
        [PY, "bin/curate/c1062_instrument_rows.py", "--check"], "build",
        note="C1062: one temperature loop with small vessels, noise, a filter, sample times and a jacket limit between reactor and "
             "controller, on copies of ctrl17_step_reaction_curve, read by the chapter loop-instruments; needs the built engine"),
+    _e("reactiveAbsorptionTable", ["gui/src/ui/methods/reactiveAbsorptionTable.json"],
+       [PY, "bin/curate/c1065_reactive_rows.py"],
+       [PY, "bin/curate/c1065_reactive_rows.py", "--check"], "build",
+       note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
+            "bounds on four of them, and one amine tower, read by the chapter reactive-absorption; the check re-runs ten of the 57 runs; "
+            "needs the built engine"),
     _e("diffusionFilmsTable", ["gui/src/ui/methods/diffusionFilmsTable.json"],
        [PY, "bin/curate/c1062_diffusion_rows.py"],
        [PY, "bin/curate/c1062_diffusion_rows.py", "--check"], "build",
