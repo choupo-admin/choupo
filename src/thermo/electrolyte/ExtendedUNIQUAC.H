@@ -119,6 +119,8 @@ public:
     const std::string& pHScale() const override { return pHScale_; }
     ActivityResult evaluate(const IonState& st, double T) const override;
     std::string domainNote(const IonState& st) const override;
+    std::string placeholderNote(
+        const std::function<bool(const std::string&)>& present) const override;
     void announceParameters(const IonState& st, std::ostream& os) const override;
     //  X2: every interaction of the set carries its ut term (u = u0 + ut
     //  (T - 298.15)) and A(T) its derivative, so the heat of mixing is always
@@ -210,6 +212,9 @@ private:
     std::string water_ = "H2O";
     std::map<std::string, double> maxMolality_;
     std::vector<std::string> withheld_;
+    //  set.dat `placeholderPairs`: pairs the paper prints without a fit.
+    struct Placeholder { std::string a, b, reason; };
+    std::vector<Placeholder> placeholders_;
     bool complexesDeclared_ = false;
     std::vector<std::string> complexes_;
     SetSolids solids_;
