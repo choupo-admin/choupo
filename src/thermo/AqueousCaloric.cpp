@@ -423,8 +423,12 @@ AqueousState evaluateMultiSpecies(const ThermoPackage& pkg, scalar T, const sVec
             " the speciation solved with",
         "a_w and gamma_j: " + model + " at the solved speciation (the solver's"
             " own activity object)",
-        "H: the package's (ion rungs + heat of the aqueous reactions); no heat of"
-            " dilution in it (printed as omittedL, not added)" };
+        pkg.reactiveEngine()->heatOfMixingRule().supplied
+            ? "H: the package's (ion rungs + heat of the aqueous reactions + the"
+              " heat of mixing of " + model + ", -R T^2 sum n_j d ln gamma_j/dT on"
+              " the solved species; omittedL is then the residual of the two)"
+            : "H: the package's (ion rungs + heat of the aqueous reactions); no heat of"
+              " dilution in it (printed as omittedL, not added)" };
 
     //  Announced once per run, and again whenever a liquid's worst affinity
     //  is above the tolerance: G is then not at the minimum the solver claims.

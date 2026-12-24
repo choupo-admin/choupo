@@ -103,6 +103,7 @@ Description
 #include "core/Identifiers.H"
 #include "core/Types.H"
 #include "solver/Convergence.H"
+#include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/DoseToPH.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
 
@@ -565,6 +566,10 @@ public:
     std::pair<scalar, scalar> saltFreeExcess(scalar T_K, const sVector& nApp) const;
     //  True when the package's aqueous model is a set-owned eNRTL (H^ex on).
     bool carriesExcessEnthalpy() const;
+    //  X2: whether the tree-network activity model supplies the heat of
+    //  mixing (AqueousActivity::heatOfMixing on an empty state), and if not
+    //  why.  `excess` of aqueousHeat carries it when supplied.
+    AqueousActivity::HeatOfMixing heatOfMixingRule() const;
 
     //  True when `nApp` carries, above zero, a component with a bridge to
     //  aqueous species.  The gate of reactionEnthalpy, exposed so the package

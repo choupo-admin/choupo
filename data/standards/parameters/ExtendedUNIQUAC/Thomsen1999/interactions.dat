@@ -1,0 +1,154 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Thomsen1999/interactions.dat -- the UNIQUAC
+  interaction energies of the set, symmetric (u_ij = u_ji, table captions)
+  and linear in temperature:
+
+      u_ij(T) = u0_ij + ut_ij (T - 298.15)        [K]
+
+  PRIMARY: Thomsen & Rasmussen, Chem. Eng. Sci. 54 (1999) 1787, Table 9
+  (u0) and Table 10 (ut), p. 1797, printed sideways on one page; lower
+  triangle in the printed order of species.  Transcribed from the printed
+  page, read twice independently, the two readings agreeing cell for cell.
+
+  FOOTNOTES, carried as printed (u0Note / utNote, the letter of the cell):
+    a  "This value was assigned to the parameter due to model
+       considerations (Thomsen, 1997)" -- water-water and like-cation
+       energies at 0, every H+ energy (1e5 with water, 1e10 with every
+       other species: its UNIQUAC terms switched off);
+    b  "This value was assigned to the parameter due to chemical
+       considerations";
+    c  "No experimental data were available to fit this parameter".
+  An assigned u0 of 2500 with ut 0 (p. 1799) is a value of the set like
+  any other: the set was regressed with it.  Every pair of the 15 species
+  is printed; none is absent, none is given a zero by the engine.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACInteractions;
+schemaVersion 1;
+set          Thomsen1999;
+convention   Thomsen1999-x;
+table        "Tables 9 (u0) and 10 (ut), p. 1797";
+units        { u0 K; ut "K/K"; }
+
+pairs
+(
+    { i H2O;    j H2O;    u0 0;          ut 0;        u0Note a; utNote a; }
+    { i H;      j H2O;    u0 1.0e5;      ut 0;        u0Note a; utNote a; }
+    { i H;      j H;      u0 0;          ut 0;        u0Note a; utNote a; }
+    { i Na;     j H2O;    u0 733.286;    ut 0.4872;   }
+    { i Na;     j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i Na;     j Na;     u0 0;          ut 0;        u0Note a; utNote a; }
+    { i K;      j H2O;    u0 535.023;    ut 0.9936;   }
+    { i K;      j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i K;      j Na;     u0 -46.194;    ut 0.1190;   }
+    { i K;      j K;      u0 0;          ut 0;        u0Note a; utNote a; }
+    { i NH3aq;  j H2O;    u0 371.603;    ut 6.1937;   }
+    { i NH3aq;  j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i NH3aq;  j Na;     u0 1461.77;    ut -0.9853;  }
+    { i NH3aq;  j K;      u0 1511.98;    ut -10.495;  }
+    { i NH3aq;  j NH3aq;  u0 1140.19;    ut 4.0165;   }
+    { i NH4;    j H2O;    u0 52.7305;    ut 0.5092;   }
+    { i NH4;    j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i NH4;    j Na;     u0 384.051;    ut -0.5545;  }
+    { i NH4;    j K;      u0 146.949;    ut 1.0968;   }
+    { i NH4;    j NH3aq;  u0 359.883;    ut 6.5432;   }
+    { i NH4;    j NH4;    u0 0;          ut 0;        u0Note a; utNote a; }
+    { i Cl;     j H2O;    u0 1523.39;    ut 14.631;   }
+    { i Cl;     j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i Cl;     j Na;     u0 1443.23;    ut 15.635;   }
+    { i Cl;     j K;      u0 1465.18;    ut 15.329;   }
+    { i Cl;     j NH3aq;  u0 1598.05;    ut 15.540;   }
+    { i Cl;     j NH4;    u0 1385.39;    ut 14.796;   }
+    { i Cl;     j Cl;     u0 2214.81;    ut 14.436;   }
+    { i SO4;    j H2O;    u0 752.879;    ut 9.4905;   }
+    { i SO4;    j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i SO4;    j Na;     u0 845.135;    ut 11.681;   }
+    { i SO4;    j K;      u0 913.824;    ut 12.278;   }
+    { i SO4;    j NH3aq;  u0 2177.41;    ut -3.9804;  }
+    { i SO4;    j NH4;    u0 674.557;    ut 10.225;   }
+    { i SO4;    j Cl;     u0 2036.06;    ut 12.407;   }
+    { i SO4;    j SO4;    u0 1265.83;    ut 8.3194;   }
+    { i HSO4;   j H2O;    u0 602.252;    ut 5.5499;   }
+    { i HSO4;   j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i HSO4;   j Na;     u0 469.488;    ut 6.5329;   }
+    { i HSO4;   j K;      u0 445.673;    ut 5.2231;   }
+    { i HSO4;   j NH3aq;  u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i HSO4;   j NH4;    u0 418.886;    ut 5.1053;   }
+    { i HSO4;   j Cl;     u0 2500.0;     ut 0;        u0Note c; utNote c; }
+    { i HSO4;   j SO4;    u0 1004.16;    ut 8.7877;   }
+    { i HSO4;   j HSO4;   u0 822.989;    ut 5.7939;   }
+    { i NO3;    j H2O;    u0 998.920;    ut 9.3251;   }
+    { i NO3;    j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i NO3;    j Na;     u0 797.474;    ut 9.3047;   }
+    { i NO3;    j K;      u0 818.568;    ut 10.302;   }
+    { i NO3;    j NH3aq;  u0 1001.18;    ut 10.919;   }
+    { i NO3;    j NH4;    u0 804.342;    ut 9.8819;   }
+    { i NO3;    j Cl;     u0 2175.02;    ut 13.449;   }
+    { i NO3;    j SO4;    u0 1757.79;    ut 6.9013;   }
+    { i NO3;    j HSO4;   u0 2500.0;     ut 0;        u0Note c; utNote c; }
+    { i NO3;    j NO3;    u0 2753.71;    ut 2.2866;   }
+    { i OH;     j H2O;    u0 600.495;    ut 8.5455;   }
+    { i OH;     j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i OH;     j Na;     u0 1398.14;    ut 20.278;   }
+    { i OH;     j K;      u0 1805.75;    ut 27.283;   }
+    { i OH;     j NH3aq;  u0 2046.80;    ut 0.0904;   }
+    { i OH;     j NH4;    u0 1877.90;    ut 0.3492;   }
+    { i OH;     j Cl;     u0 1895.52;    ut 13.628;   }
+    { i OH;     j SO4;    u0 1225.67;    ut 8.5902;   }
+    { i OH;     j HSO4;   u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i OH;     j NO3;    u0 1379.95;    ut 6.6369;   }
+    { i OH;     j OH;     u0 1562.88;    ut 5.6169;   }
+    { i CO2aq;  j H2O;    u0 41.0717;    ut 7.5184;   }
+    { i CO2aq;  j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i CO2aq;  j Na;     u0 1788.83;    ut -0.2208;  }
+    { i CO2aq;  j K;      u0 398.532;    ut 3.3356;   }
+    { i CO2aq;  j NH3aq;  u0 2500.0;     ut 0;        utNote b; }
+    { i CO2aq;  j NH4;    u0 -1.01722;   ut 7.0675;   }
+    { i CO2aq;  j Cl;     u0 1601.93;    ut 14.533;   }
+    { i CO2aq;  j SO4;    u0 1059.85;    ut 9.2494;   }
+    { i CO2aq;  j HSO4;   u0 2500.0;     ut 0;        u0Note c; utNote c; }
+    { i CO2aq;  j NO3;    u0 1043.92;    ut 9.3236;   }
+    { i CO2aq;  j OH;     u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i CO2aq;  j CO2aq;  u0 40.5176;    ut 13.629;   }
+    { i HCO3;   j H2O;    u0 577.050;    ut -0.3880;  }
+    { i HCO3;   j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i HCO3;   j Na;     u0 1101.92;    ut 1.8290;   }
+    { i HCO3;   j K;      u0 967.752;    ut 1.2602;   }
+    { i HCO3;   j NH3aq;  u0 1506.13;    ut 0.1113;   }
+    { i HCO3;   j NH4;    u0 505.545;    ut -0.0080;  }
+    { i HCO3;   j Cl;     u0 1736.62;    ut 14.035;   }
+    { i HCO3;   j SO4;    u0 990.480;    ut 6.9646;   }
+    { i HCO3;   j HSO4;   u0 2500.0;     ut 0;        u0Note c; utNote c; }
+    { i HCO3;   j NO3;    u0 1268.52;    ut 6.7058;   }
+    { i HCO3;   j OH;     u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i HCO3;   j CO2aq;  u0 651.045;    ut 2.7730;   }
+    { i HCO3;   j HCO3;   u0 771.038;    ut -0.0198;  }
+    { i CO3;    j H2O;    u0 361.388;    ut 3.3516;   }
+    { i CO3;    j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i CO3;    j Na;     u0 547.954;    ut 3.7820;   }
+    { i CO3;    j K;      u0 1857.12;    ut 4.0596;   }
+    { i CO3;    j NH3aq;  u0 1662.36;    ut -0.1314;  }
+    { i CO3;    j NH4;    u0 226.599;    ut 4.0555;   }
+    { i CO3;    j Cl;     u0 2724.94;    ut 5.7267;   }
+    { i CO3;    j SO4;    u0 1216.76;    ut 7.0067;   }
+    { i CO3;    j HSO4;   u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i CO3;    j NO3;    u0 2500.0;     ut 0;        u0Note c; utNote c; }
+    { i CO3;    j OH;     u0 1588.03;    ut 2.5176;   }
+    { i CO3;    j CO2aq;  u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i CO3;    j HCO3;   u0 800.008;    ut 1.7241;   }
+    { i CO3;    j CO3;    u0 1458.34;    ut -1.3448;  }
+    { i NH2COO; j H2O;    u0 125.809;    ut 5.2622;   }
+    { i NH2COO; j H;      u0 1.0e10;     ut 0;        u0Note a; utNote a; }
+    { i NH2COO; j Na;     u0 589.345;    ut 19.079;   }
+    { i NH2COO; j K;      u0 2500.0;     ut 0;        u0Note c; utNote c; }
+    { i NH2COO; j NH3aq;  u0 1006.36;    ut 6.1568;   }
+    { i NH2COO; j NH4;    u0 85.2119;    ut 5.6035;   }
+    { i NH2COO; j Cl;     u0 2079.87;    ut 22.453;   }
+    { i NH2COO; j SO4;    u0 1484.03;    ut -0.5260;  }
+    { i NH2COO; j HSO4;   u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i NH2COO; j NO3;    u0 1397.521;   ut 0;        utNote c; }
+    { i NH2COO; j OH;     u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i NH2COO; j CO2aq;  u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i NH2COO; j HCO3;   u0 612.952;    ut 3.4233;   }
+    { i NH2COO; j CO3;    u0 2500.0;     ut 0;        u0Note b; utNote b; }
+    { i NH2COO; j NH2COO; u0 1405.17;    ut 0;        }
+);

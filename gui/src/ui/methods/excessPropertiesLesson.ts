@@ -66,7 +66,7 @@ export const EXC_STEPS: readonly LessonStep[] = [
       + "liquids tend to mix, and at a given temperature it depends on the composition alone.  The third part is all the rest, and it is the only one that knows these are ethanol and water.\n\n"
       + "An excess property is a property of the mixture less the value it would have if the same liquids formed an ideal solution at the same temperature, pressure and composition.  "
       + "The third part is therefore the excess Gibbs energy, gᴱ.  An activity model is one formula for gᴱ, written in temperature and composition.\n\n"
-      + "The sign has a meaning.  With gᴱ above zero the molecules escape to the vapor more easily than from an ideal solution, and with gᴱ below zero less easily.  Why they do so, gᴱ alone cannot say: the heat and the entropy found below share the answer.",
+      + "The sign has a meaning.  With gᴱ above zero the molecules escape to the vapor more easily than from an ideal solution, and with gᴱ below zero less easily.  Why they do so, the value of gᴱ alone cannot say: its change with temperature, found below, gives the reasons.",
     formula: String.raw`\begin{aligned} g = {} & \underbrace{\textstyle\sum_i x_i\,g_i}_{\text{two liquids apart}} \\ & + \underbrace{\textstyle RT \sum_i x_i \ln x_i}_{\text{ideal mixing}} + \underbrace{g^\mathrm{E}}_{\text{the rest}} \end{aligned}`,
     where: [
       { sym: "g", means: "Molar Gibbs energy of the mixture.", unit: "J/mol" },

@@ -370,6 +370,11 @@ scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
     return aqueousHeat(T_K, nApp).reaction;
 }
 
+AqueousActivity::HeatOfMixing ReactiveVLE::heatOfMixingRule() const
+{
+    return spec_->activity().heatOfMixing(IonState{}, 298.15);
+}
+
 bool ReactiveVLE::carriesExcessEnthalpy() const
 {
     return !cfg_.activitySet.empty()
@@ -513,6 +518,43 @@ ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
         throw std::runtime_error("reactionEnthalpy: the speciation did not"
             " converge at " + locus() + " (non-finite reaction heat)");
     out.reaction = h;
+
+    //  X2: THE HEAT OF MIXING on a tree-network model that supplies the
+    //  temperature derivative of its own G^E for every interaction (the one
+    //  rule, AqueousActivity::heatOfMixing): L at the SAME solved state, per
+    //  kg of water times kg_w.  A model that does not supply it leaves 0.
+    if (!carriesExcessEnthalpy())
+    {
+        IonState st;
+        st.T = T_K;
+        st.I = res.I;
+        st.waterRatio = res.waterRatio;
+        for (const auto& row : res.rows)
+        {
+            if (row.name == spec_->solventIdentity().species) continue;
+            st.name.push_back(row.name);
+            st.charge.push_back(row.z);
+            st.molality.push_back(std::max(row.molality, 0.0));
+        }
+        const AqueousActivity::HeatOfMixing hm = spec_->activity().heatOfMixing(st, T_K);
+        if (hm.supplied)
+        {
+            out.excess = kgw * hm.perKgWater;
+            if (!std::isfinite(out.excess))
+                throw std::runtime_error("heat of mixing: non-finite L at " + locus());
+            if (AdvisoryLog::instance().add("thermo", "info",
+                    "heat of mixing: added",
+                    "the heat of mixing of the aqueous activity model is in H"))
+                std::cerr << "[reaction heats] the heat of mixing IS in the liquid"
+                             " enthalpy: L = -R T^2 sum_j n_j d ln gamma_j/dT of "
+                          << spec_->activity().modelName() << " on the solved"
+                             " species (first liquid: " << locus() << ", L = "
+                          << hm.perKgWater << " J per kg of water); the model"
+                             " supplies the temperature derivative of its own"
+                             " excess Gibbs energy for every interaction"
+                             " (docs: sec:extended-uniquac)\n";
+        }
+    }
 
     //  C715 E4-0e: H^ex of the ONE G* at the SAME solved state (one solve,
     //  two outputs [S3-11]); per kg apparent water, times kg_w.

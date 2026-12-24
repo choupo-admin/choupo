@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  NaCl(aq) at 25 C: water activity a_w, osmotic coefficient phi and mean
+  molal activity coefficient gamma_pm.
+
+  PRIMARY (as printed): K. Thomsen, Electrolyte Solutions: Thermodynamics,
+  Crystallization, Separation methods, DTU Chemical Engineering (2009),
+  Table 5.3, p. 30.  Read twice: from the PDF text layer and from a 150-dpi
+  render of the page; the two agree in every digit.  The compendium does not
+  name the source of the table; the 1996 set's NaCl parameters were fitted to
+  the evaluation of Clarke & Glew (1985) only (Thomsen, Rasmussen & Gani,
+  Chem. Eng. Sci. 51 (1996) 3675, p. 3677).  These are the NaCl values the
+  model's own author prints; they are NOT values calculated with the model
+  (no paper of the set prints NaCl values calculated with it).
+  a_w is printed for reference; the op compares gamma and phi.
+
+  Form: converted 2026-12-24 from the legacy `nacl298 ( { ... } )` list to the
+  columns + data grid; every number is unchanged (checked as a multiset).
+\*---------------------------------------------------------------------------*/
+provenance
+{
+    source        "K. Thomsen, Electrolyte Solutions: Thermodynamics, Crystallization, Separation methods, DTU Chemical Engineering (2009)";
+    doi           "10.11581/dtu:00000073";
+    location      "Table 5.3, p. 30";
+    reviewStatus  transcribed;
+    citation      "K. Thomsen (2009). Electrolyte Solutions: Thermodynamics, Crystallization, Separation methods. Technical University of Denmark, DTU Chemical Engineering. doi:10.11581/dtu:00000073";
+    sha256        "8cab374133f4b4fc140dc7fdc22faa06f7e1de0d79c9935314bc977d9f5b1356";   // of thomsen2009-electrolyte-solutions-compendium.pdf (Choupo-Literature/Articles/Electrolytes)
+}
+
+system ( water NaCl );   // the salt in water
+
+temperature 298.15;   // K, every row
+
+columns
+(
+    { name m;    unit mol/kg; }   // molality
+    { name aw;   unit -; }   // water activity, printed for reference
+    { name phi;  unit -; }   // molal osmotic coefficient
+    { name gamma; unit -; }   // gamma_pm, molality scale
+);
+
+data
+(
+    0.0064  0.9997755  0.9737  0.9198
+    0.1     0.996646   0.9324  0.778
+    0.2     0.993360   0.9245  0.735
+    0.3     0.99009    0.9215  0.710
+    0.5     0.98355    0.9209  0.681
+    1.0     0.96686    0.9355  0.657
+    2.0     0.9316     0.9833  0.668
+    3.0     0.8932     1.0453  0.714
+    5.0     0.8068     1.1916  0.874
+    6.0     0.7598     1.2706  0.986
+);

@@ -1,0 +1,27 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  feed                   F                0.0307802777778    1e-4
+stream  feed                   T                298.15             1e-4
+stream  hotBrine               F                0.0307802777778    1e-4
+stream  hotBrine               T                348.136231933      1e-4
+kpi     heater                 F                0.0307802777778    1e-4
+kpi     heater                 P                100000             1e-4
+kpi     heater                 Q                102600             1e-4
+kpi     heater                 Q_kW             102.6              1e-4
+kpi     heater                 Q_per_mol        3333.30325154      1e-4
+kpi     heater                 T_in             298.15             1e-4
+kpi     heater                 T_out            348.136231933      1e-4
+kpi     heater                 aqueousReactions_kW 5.33106984264      1e-4
+kpi     heater                 dT               49.9862319332      1e-4
+kpi     heater                 vf_out           0                  1e-4
+boundary global               H_feeds_kW       -8559.79881053     1e-4
+boundary global               Q_boundary_kW    102.6              1e-4
+boundary global               H_products_kW    -8457.19877439     1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 102.6              1e-4
+utility heater                 heating.steamLP.duty_kW 102.6              1e-4
+utility heater                 heating.steamLP.T 348.136231933      1e-4
+utility heater                 heating.steamLP.kg_s 0.0469350411711    1e-4
+utility heater                 heating.steamLP.eur_h 4.43232            1e-4

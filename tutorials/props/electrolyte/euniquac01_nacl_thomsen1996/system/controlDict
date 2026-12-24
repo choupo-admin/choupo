@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Extended UNIQUAC (Thomsen, Rasmussen & Gani 1996 set): NaCl-water gamma_pm, phi, a_w and L_phi at 25 C against Thomsen 2009 Table 5.3 and Parker 1965, and at 50 and 100 C against Archer 1992; the model's self-test";
+tier          witness;
+verbosity     3;
