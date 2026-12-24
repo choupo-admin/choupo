@@ -301,7 +301,7 @@ has to cover, two constructions each, and to prefer the tools whose
 
 % ---------------------------------------------------------------------
 \subsection*{The Distillation family \quad(\code{family=distillation})}
-Distillation is read as one family of eleven chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Distillation): \emph{Equilibrium flash} (\code{flash-operating-line}), \emph{The glass column: a distillation column seen from inside} (\code{glass-column}), \emph{Distillation (McCabe-Thiele)} (\code{mccabe}), \emph{Ponchon-Savarit method} (\code{ponchon-savarit}), \emph{Shortcut column design (FUG)} (\code{fug}), \emph{Column design} (\code{column-design}), \emph{Feed-stage location} (\code{feed-stage}), \emph{Batch distillation (Rayleigh)} (\code{rayleigh}), \emph{Equilibrium-stage and rate-based column models} (\code{equilibrium-or-rate-based}), \emph{Residue curve maps (azeotropic and extractive distillation)} (\code{residue-curves}) and \emph{A network of columns} (\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+Distillation is read as one family of twelve chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Distillation): \emph{Equilibrium flash} (\code{flash-operating-line}), \emph{The glass column: a distillation column seen from inside} (\code{glass-column}), \emph{Distillation (McCabe-Thiele)} (\code{mccabe}), \emph{Ponchon-Savarit method} (\code{ponchon-savarit}), \emph{Shortcut column design (FUG)} (\code{fug}), \emph{Column design} (\code{column-design}), \emph{Feed-stage location} (\code{feed-stage}), \emph{Batch distillation (Rayleigh)} (\code{rayleigh}), \emph{Equilibrium-stage and rate-based column models} (\code{equilibrium-or-rate-based}), \emph{Column convergence} (\code{column-convergence}), \emph{Residue curve maps (azeotropic and extractive distillation)} (\code{residue-curves}) and \emph{A network of columns} (\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits
 for an answer.  Each chapter states where the engine's relation is not the textbook's and gives both.
@@ -493,6 +493,15 @@ answer, and every number carries its origin mark.
 \derivation{Theory Guide, \emph{Columns from their internals: total reflux, computed tray efficiency, packed beds}
 (\theorydest{ch:ratebased}) for the computed efficiency and the rate-based segment, and \emph{Distillation column, Wang-Henke
 bubble-point} (\theorydest{ch:distillation}) for the column and its declared Murphree efficiency.}
+
+\subsection*{Column convergence: watching the solver work \quad(\code{tool=column-convergence})}\label{sec:edu-column-convergence}
+A handbook chapter (C546), live, placed after \emph{Equilibrium-stage and rate-based column models}.  One column of toluene and n-hexadecane converges at once with 49~kmol/h of distillate, needs a second start with 50 and all four starts with 51.  The chapter follows the solver iterate by iterate to explain why.  Nine sections with one
+worked example each: the residuals of a stage and their norm; sweeps against Newton; the energy balances that join; the temperature front and the overall balance that places it; a solve whose norm falls while its front hardly moves; the four starts of the engine; what a declared start changes; a run that failed, and the specification
+behind it; and a converged column that is refused because its liquids would split.  Nine figures.  Two controls choose a recorded run (twelve distillate rates from 40 to 55~kmol/h) and a recorded iterate (0 to 80).  Four problems with worked solutions, a quiz of seven and the limits close the page.
+The rule it draws from 34 starts is that the distance the front has to move decides, not the norm of the start and not the difference in distillate rate.  Rows are marked engine or page.  The page starts no run: \file{columnConvergenceTable.json} holds native runs of shipped columns and of copies with a word or a rate changed, written by \file{bin/curate/c546\_convergence\_rows.py}.
+None of the columns is compared with a measurement.
+Theory: Theory Guide, \emph{Reading a column's iterations} (\theorydest{sec:column-convergence-read}).
+\declaredanchor{sec:column-convergence-read}
 
 % ---------------------------------------------------------------------
 \subsection*{The Absorption and extraction family \quad(\code{family=absorption-extraction})}

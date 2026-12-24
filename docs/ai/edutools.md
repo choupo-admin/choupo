@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 183 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 184 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -118,6 +118,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Batch distillation (Rayleigh) (`rayleigh`, C): Rayleigh equation for a batch still, graphical and rectified.
 - Steam distillation (`steam-distillation`, C): Two immiscible liquids boil where their vapor pressures add up.
 - Equilibrium-stage and rate-based column models (`equilibrium-or-rate-based`, A): Tray efficiency, HETP and the rate-based model of a column.
+- Column convergence: watching the solver work (`column-convergence`, A): Why a column solver stalls, and what to declare so it finishes.
 - Hardware (`stages-to-hardware`, C): The decisions that turn a stage model into a real column.
 - Residue curve maps (azeotropic and extractive distillation) (`residue-curves`, A): Map where a boiling ternary goes and which products a column reaches.
 - A network of columns (`column-network`, A): Column sequences and plants with a recycle, on two recorded plants.
@@ -239,7 +240,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - 4. Reaction engineering: `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
 - Fluid movement: `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
 - Heating and cooling: `heat-between-two-streams`, `entu`, `merkel`.
-- Distillation: `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.
+- Distillation: `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `column-convergence`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.
 - Absorption and extraction: `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
 - Adsorption: `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - Drying: `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `freeze-drying`, `dryer-diagnosis`.

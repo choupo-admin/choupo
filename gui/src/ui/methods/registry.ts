@@ -86,7 +86,7 @@ export type MethodToolId =
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
   | "adsorption-isotherms" | "isopiestic-method" | "electrolyte-models" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-property-ledger" | "two-electrolyte-rulers" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
-  | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
+  | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based" | "column-convergence"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
   | "column-design" | "column-network" | "feed-stage"
@@ -1502,6 +1502,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates) and which model to choose.",
     theory: "ch:ratebased",
+  },
+  //  C546 (2026-12-24): how the Newton of a rigorous column converges and why it stalls, on recorded
+  //  iterates of shipped columns (column02, 22, 25, 29).  Record: docs/design/c546-column-convergence.md.
+  {
+    id: "column-convergence", level: "advanced", blurb: "Why a column solver stalls, and what to declare so it finishes.",
+    label: "Column convergence: watching the solver work",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "The residuals of a stage model and their norm, sweeps against Newton, the jump when the energy balances join, the temperature front that carries the difficulty of a sharp split, the four starts the engine tries, what a declared start changes, how to read a flat or a falling norm, and why a converged column can still be rejected.",
+    theory: "sec:column-convergence-read",
   },
   //  C535 DRYING PILOT, slice S5 (2026-12-05): the family's first chapter.  The
   //  student predicts which of two equally wet towels dries first, then the

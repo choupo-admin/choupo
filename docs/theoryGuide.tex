@@ -49043,6 +49043,43 @@ letter it prints there is the \emph{right} one is a judgement the owner of that
 plant makes.  A column that converges prints nothing of this.
 \end{pitfall}
 
+\subsection{Reading a column's iterations}\label{sec:column-convergence-read}
+{\sloppy The EduTool \emph{Column convergence: watching the solver work} (C546) shows recorded iterates of the solvers of this chapter.  Its numbers are native runs of \code{column02}, \code{column03}, \code{column22}, \code{column25},
+\code{column29}, \code{column29b} and \code{column30}, and of copies in which a model word, a distillate rate or a starting profile changes.  \file{bin/curate/c546\_convergence\_rows.py} stores them.\par}
+\paragraph{Unknowns, rows and norm.}  The constant-molal-overflow Newton of a non-reactive column with $C$ components and $N$ stages has $C$ unknowns per stage, $x_{j,1},\dots,x_{j,C-1}$ and $T_j$, and $C$ rows per stage: $C-1$ component
+balances and $\sum_i K_i x_{j,i} - 1$.  Each balance is divided by the total feed, so all rows are fractions, and
+\begin{equation}
+  \|r\| = \Big(\sum_{j=1}^{N}\sum_{k=1}^{C} r_{j,k}^2\Big)^{1/2} \label{eq:column-read-norm}
+\end{equation}
+is the number published at each iteration (\file{src/unitOperations/distillation/DistillationColumn.cpp}:1995--1998, for the full MESH :3760).  The full MESH adds $V_j$ and $L_j$ with a total and an energy balance.
+\paragraph{Two rates.}  A Wang--Henke pass (Section~\ref{ch:distillation}) leaves a fixed share of the residual, $\rho = \|r_{k+1}\|/\|r_k\|$, and needs about $\ln(\varepsilon/\|r_0\|)/\ln\rho$ passes to reach a tolerance $\varepsilon$.  On
+benzene and toluene $\rho$ is 0.232 on 3 stages and 0.893 on 15; the solver stops when the largest balance and the largest bubble-point row are both under $10^{-9}$ and the compositions have settled
+(\file{src/unitOperations/distillation/ColumnWangHenke.cpp}:461--463), after 13 and 137 passes.  Its limit is 200 passes (:239).  Newton takes 4 and 5 iterations.
+\paragraph{The front.}  For a wide-boiling pair and a sharp split the overall balance $Fz = D x_D + B x_B$ fixes the end of the column at which the temperature front stands: at the reboiler for $D < Fz$, at the top for $D > Fz$.  At $D = Fz$ both products can be pure for
+any place of the front, and traces fix it (Section~\ref{sec:column-near-singular}).  On \code{column22} (toluene and n-hexadecane, 20 stages) the stage at which the profile crosses 470~K is 19.4 at $D = 49$, 11.2 at 50 and 1.3 at 51~kmol/h.
+\paragraph{Why a solve stalls while its norm falls.}  From the default seed the front forms at the reboiler.  Between iterations 20 and 80 at $D = 50$ the norm falls from 0.345 to 0.053, while the front moves 1.3 stages and has 7.1 to go.  For a shortened step
+$\alpha\delta$ with $J\delta = -r$,
+\begin{equation}
+  r(u + \alpha\delta) = (1-\alpha)\,r(u) + O(\alpha^2\|\delta\|^2) , \label{eq:column-read-step}
+\end{equation}
+so rows that are nearly linear lose the fraction $\alpha$.  At iterations 40 to 60 the median row loses 5~\%, and in most of the others 10~\%: these are the lengths that the safeguard of the line
+search gives after two refused trials and after one (\file{src/solver/NewtonND.cpp}:1009, the next trial between 0.1 and 0.5 of the last).  Without a line search the first attempt stalls as well (0.054 after 80 iterations), so the shortening is not the only cause.
+\paragraph{What orders the starts.}  Thirty-seven starts were declared on \code{column22} at twelve rates: the thermodynamic profile of Section~\ref{sec:column-thermo-seed}, and converged answers of other rates given as a \code{stageProfile}.  In 34 of them both fronts exist.  All ten whose front stands within 0.15
+stages of its place in the answer converge, in 4 to 22 iterations; all fourteen that are more than half a stage off stop at the limit of 80; of the ten between, nine converge in 30 to 79.  The initial norm does not order them (0.00098 stalls, 0.86 converges in 6 iterations), and
+neither does the difference in $D$.  This is an observation on one column and not a criterion of the engine.
+\paragraph{The ladder.}  After the default seed and the thermodynamic profile, rung~2 is the march of Section~\ref{sec:column-pseudo-transient} with the settings of \file{src/solver/PseudoTransient.H}:78--86 (hand-off at $\|r\|\le 0.1$), and rung~3 repeats it to
+a hand-off $10^{-4}$ times that, with at least 3000 steps allowed (\file{src/unitOperations/distillation/DistillationColumn.cpp}:2461--2462; the order is in \file{src/unitOperations/distillation/ColumnLadder.cpp}:256--295).  Above 50~kmol/h \code{column22} is answered by rung~3 at each of the five rates recorded, after
+274 march steps at 55 and 1442 at 50.1~kmol/h.
+\paragraph{A floor.}  On \code{column25} at $D = Fz$ the fourth attempt starts from the tight hand-off and stays near $2.9\times10^{-7}$ for more than sixty iterations.  The diagnosis names the specification as near-singular
+(\file{src/unitOperations/distillation/ColumnDiagnosis.cpp}:373--380) and reports an equilibrated condition number of $1.2\times10^5$, below the $10^9$ of verdict~(C): the Jacobian is not singular.  The 20-stage column meets the same specification and
+ends at $9.7\times10^{-10}$; what separates the two is not known.
+\paragraph{Slopes.}  \code{jacobian auto|fd|analytic;} (\file{src/unitOperations/distillation/ColumnSpec.cpp}:1091) chooses how $J$ is obtained.  On \code{column03} both ways take 5 iterations, with 70 residual evaluations against 130.
+\paragraph{What a small norm does not say.}  \code{column29} converges in 6 iterations to $\|r\| \approx 10^{-14}$ and is refused, because the one liquid of each stage would split (Section~\ref{sec:column-liquid-stability}).  Two liquids per stage are the subject of
+Section~\ref{sec:column-two-liquid-stages}.
+\paragraph{How the iterates are read.}  With the environment variable \code{CHOUPO\_COLUMN\_FREEZE} set to a folder, each Newton solve writes its unknowns and rows of every iteration there (\file{src/unitOperations/distillation/ColumnWork.H}:156--221).  The log prints neither.
+\paragraph{Validity.}  The runs show the behavior of this solver on an ideal wide-boiling pair and on two other mixtures.  Counts depend on the version of the engine.  None of the columns is compared with a measurement.  The simultaneous solution of the stage equations is that of Naphtali and Sandholm~\cite{NS};
+the bubble-point method is that of Wang and Henke~\cite{WH}; the convergence of pseudo-transient continuation is analyzed by Kelley and Keyes~\cite{KelleyKeyes1998}.
+
 \subsection{When a stage liquid would split: the tangent-plane test on every stage}\label{sec:column-liquid-stability}
 
 Every column model of this chapter solves vapour and \emph{one} liquid on each
@@ -55970,6 +56007,10 @@ J. K., \emph{J. Inst. Maths Applics} \textbf{13}, 117, 1974.  The
 coloured finite-difference Jacobian that the \code{simultaneous} MESH
 column's declared block-tridiagonal structure buys --- about $3n_v$
 residual evaluations per Jacobian, independent of the stage count.
+
+\bibitem{KelleyKeyes1998} Kelley, C. T., \& Keyes, D. E., ``Convergence Analysis of
+Pseudo-Transient Continuation'', \emph{SIAM J.\ Numer.\ Anal.}, 35(2),
+508--523 (1998), doi:10.1137/S0036142996304796.
 
 \bibitem{SoudersBrown1934} Souders, M.\ and Brown, G.G., ``Design of
 fractionating columns.~I.\ Entrainment and capacity'', \emph{Industrial \&

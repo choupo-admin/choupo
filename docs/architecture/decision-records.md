@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 316 records already exist
+## 1. Why an index, when 317 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 316 design records, **230 state a rejected alternative and 86 do not** —
+- Of 317 design records, **230 state a rejected alternative and 87 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -416,6 +416,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1050-properties-from-one-function.md`](../design/c1050-properties-from-one-function.md) | DESIGN | yes | **2026-12-24, C1050 DESIGNED, ACCEPTED and BUILT the same day** (`excess-properties`, `electrolyte-property-ledger`) -- how every property a unit operation needs comes out of one excess Gibbs function: a general chapter on ethanol-water (engine of main), then a chapter on one brine with extended UNIQUAC; rejected: one chapter on extended UNIQUAC alone, and an interactive page that follows one number |
 | [`c1059-minlp-chapter.md`](../design/c1059-minlp-chapter.md) | DESIGN | yes | **2026-12-24, C1059 DESIGNED and ACCEPTED with the corrections of its section 13, BUILT the same day** -- a chapter `minlp` of its own: an integer program solved by hand by branch and bound, yes-or-no decisions with a big-M limit, outer approximation on a convex problem, then the engine's recorded integer runs and what each ending proves. |
 | [`c1061-absorption-chiller.md`](../design/c1061-absorption-chiller.md) | DESIGN | no | **2026-12-24, C1061 DESIGNED** -- a chapter `absorption-chiller` that closes a single-effect LiBr-water machine state by state on `libr04_single_effect_chiller`: the thirsty liquid, the loop, the circulation ratio, the four heats, the exchanger, the two walls (no vapor below about 81 degC, crystals above about 98 degC) and where the work is lost. No engine change. |
+| [`c546-column-convergence.md`](../design/c546-column-convergence.md) | DESIGN | no | **2026-12-24, C546 DESIGNED and BUILT the same day** -- a chapter `column-convergence` on recorded iterates of shipped columns: the rows of a stage and their norm, sweeps against Newton, the temperature front that stalls column22 while its norm falls, the four starts, what a declared start changes, a floor and the specification behind it, a converged column refused for two liquids.  Measured while building: what orders 34 starts is the distance the front has to move, not the initial norm nor the side of D = Fz; the design's side rule is withdrawn in its last section. |
 | [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
 
@@ -470,7 +471,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**86 of 316 records state no rejected alternative.**  For a FORUM or a STUDY
+**87 of 317 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
