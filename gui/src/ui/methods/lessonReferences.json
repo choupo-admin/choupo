@@ -8094,6 +8094,118 @@
           }
         }
       ]
+    },
+    "layers-of-protection": {
+      "references": [
+        {
+          "text": "U.S. Chemical Safety and Hazard Investigation Board (2009). T2 Laboratories, Inc. Runaway Reaction. Investigation Report 2008-3-I-FL.",
+          "url": "https://www.csb.gov/assets/1/20/t2_final_copy_9_17_09.pdf",
+          "note": "The batch reactor of section 1: the ten minutes, the casualties, the cooling system without a second source and the relief system sized for normal operation.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the report was downloaded from csb.gov and read in the parts quoted: 1:23 and 1:33 pm, 4 killed and 32 injured, single-point failures of the cooling system, no emergency source of cooling, relief system designed for normal operating conditions",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Buncefield Standards Task Group (2007). Safety and environmental standards for fuel storage sites. Final report. Health and Safety Executive.",
+          "url": "https://www.icheme.org/media/10697/safety-and-environmental-standards-for-fuel-storage-sites.pdf",
+          "note": "Definition of an independent layer, the worked tank overfill of Example 7, the ten and forty minutes of an operator (quoted there from a handbook) and the test from end to end.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "downloaded and read in the parts used: paragraphs 22, 24, 28 to 37, 43 to 45, 48 and 54, and the worked example of Appendix 1; the handbook quoted in paragraph 54 was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Health and Safety Executive. Control systems. Technical measures document (COMAH safety report assessment).",
+          "url": "https://www.hse.gov.uk/comah/sragtech/techmeascontsyst.htm",
+          "note": "The bounds of the ladder: an ordinary control system not better than 10⁻⁵ dangerous failures per hour, an operator who responds to an alarm 0.1 typical and 0.01 best.",
+          "verified": {
+            "method": "official",
+            "evidence": "hse.gov.uk page fetched and read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Defense Nuclear Facilities Safety Board (2011). Letter to the U.S. Department of Energy of May 5, 2011, with the staff report Review of the Instrumentation and Control Design for the Waste Treatment and Immobilization Plant, Hanford Site.",
+          "url": "https://ehss.energy.gov/deprep/2011/FB11Y05A.PDF",
+          "note": "Table 1 prints the three safety integrity levels and their bands of average probability of failure on demand.  The report also gives cases of layers that were not independent of the cause.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "downloaded; the pages with Table 1 were read as pictures: level 1 from 1E-1 to 1E-2, level 2 from 1E-2 to 1E-3, level 3 from 1E-3 to 1E-4, for the standard ANSI/ISA-84.01-1996",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Stoessel, F. (2020). Thermal Safety of Chemical Processes, 2nd ed. Wiley-VCH.",
+          "doi": "10.1002/9783527696918",
+          "note": "MTSR, MTT, TD24 and the criticality classes.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9783527696918: authors, title, container, volume, pages and year matched (C259 safety-and-layout audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Crowl, D. A.; Louvar, J. F. (2019). Chemical Process Safety: Fundamentals with Applications, 4th ed. Pearson. ISBN 978-0-13-485777-0.",
+          "note": "The undergraduate process-safety text.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Pearson catalogue: title, 4th ed., 2019, ISBN (C259 safety-and-layout audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Health and Safety Executive (2000). Better alarm handling. Chemicals Sheet No 6 (CHIS6). Sudbury: HSE Books.",
+          "url": "https://www.hse.gov.uk/PuBns/chis6.pdf",
+          "note": "Guidance of the UK safety regulator, four pages, free on hse.gov.uk; read in full.  It quotes the alarm-rate targets and the proportions of priorities from the EEMUA guide (pages 37 and 65), which was not read.",
+          "verified": {
+            "method": "official",
+            "evidence": "PDF downloaded from hse.gov.uk and read in full 2026-11-13 (pdftotext): title, Chemicals Sheet No 6, 'information current at 3/00', Step 1 on alarm necessity and rate targets, prioritisation box, Step 2 on quick fixes",
+            "date": "2026-11-13"
+          }
+        },
+        {
+          "text": "Center for Chemical Process Safety. Layer of Protection Analysis: Simplified Process Risk Assessment. Wiley, online edition 2010.",
+          "doi": "10.1002/9780470935590",
+          "note": "The book of the method, listed as further reading.  It was not read, and nothing in this chapter is taken from it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9780470935590: author, title, subtitle and ISBN 978-0-8169-0811-0 of the print book matched; the record's date, 2010, is that of the online edition; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Crawley, F.; Tyler, B. (2015). HAZOP: Guide to Best Practice. Elsevier. ISBN 978-0-323-39460-4.",
+          "note": "Further reading on guide words and deviations; not read, nothing taken from it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org, records of three chapters (10.1016/b978-0-323-39460-4.00003-7, .00005-0, .00011-6): book title, authors, year and ISBN matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "IEC (2016). IEC 61882:2016, Hazard and operability studies (HAZOP studies) - Application guide, Edition 2.0. International Electrotechnical Commission.",
+          "url": "https://webstore.iec.ch/en/publication/24321",
+          "note": "The standard of the HAZOP study, a paid document listed as further reading only; not read, nothing taken from it.",
+          "verified": {
+            "method": "official",
+            "evidence": "IEC webstore publication page: number, title, edition and year; the body is paid and was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "IEC (2016). IEC 61511-1:2016, Functional safety - Safety instrumented systems for the process industry sector - Part 1, Edition 2.0. International Electrotechnical Commission.",
+          "url": "https://webstore.iec.ch/en/publication/24241",
+          "note": "The standard behind the safety integrity levels, a paid document listed as further reading only; not read, nothing taken from it.",
+          "verified": {
+            "method": "official",
+            "evidence": "IEC webstore publication page: number, title, edition and year; the body is paid and was not read",
+            "date": "2026-12-24"
+          }
+        }
+      ]
     }
   }
 }

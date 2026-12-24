@@ -428,6 +428,11 @@ ENTRIES = [
        [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
        note="C417: equilibria, rates, adiabatic beds, a self-heated gauze and the quench of NO for six routes, copies of shipped cases, "
             "read by the chapter operating-window; needs the built engine"),
+    _e("layersOfProtectionTable", ["gui/src/ui/methods/layersOfProtectionTable.json"],
+       [PY, "bin/curate/c1062_layers_rows.py"],
+       [PY, "bin/curate/c1062_layers_rows.py", "--check"], "build",
+       note="C1062: times and temperatures of batch26 and batch27 after a loss of cooling, the feed stopped after every number of portions, the "
+            "quench, the boiling points and one tank overflow, read by the chapter layers-of-protection; needs the built engine"),
     _e("qualityControlTable", ["gui/src/ui/methods/qualityControlTable.json"],
        [PY, "bin/curate/c416_quality_rows.py"],
        [PY, "bin/curate/c416_quality_rows.py", "--check"], "build",

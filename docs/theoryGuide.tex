@@ -56233,6 +56233,16 @@ context of Appendix~C.
 % chapter, where both stood in prose; Flory1953 --
 % src/unitOperations/reactor/PolymerKPIs.H.
 
+\bibitem{BSTG2007} Buncefield Standards Task Group, \emph{Safety and
+environmental standards for fuel storage sites}, Final report, Health and
+Safety Executive (2007).  Paragraphs 22 to 54 and the worked example of its
+Appendix~1.
+
+\bibitem{DNFSB2011} Defense Nuclear Facilities Safety Board, letter to the U.S.\
+Department of Energy of May~5, 2011, with the staff report \emph{Review of the
+Instrumentation and Control Design for the Waste Treatment and Immobilization
+Plant, Hanford Site}, Table~1.
+
 \bibitem{DohertyPerkins1978} Doherty, M. F., \& Perkins, J. D., ``On the
 dynamics of distillation processes---I'', \emph{Chemical Engineering Science}
 \textbf{33} (1978) 281--301, doi:10.1016/0009-2509(78)80086-4.  The residue
@@ -57021,6 +57031,117 @@ case without \texttt{pathFlux} runs byte-identically.  Implementation:
 \texttt{BatchReactor::pathSplit\_}, \texttt{BatchReactor::reportPathFlux\_}.
 Witness: \texttt{ignition01\_h2o2\_rop}.
 
+\section{Scenarios, time to act and independent layers}\label{sec:layers-of-protection}
+
+A cooling failure is a scenario: a cause, a course in time and a consequence.
+This section holds the equations of the EduTool \emph{Layers of protection},
+which asks three questions of every protection of a reactor.  Does it act in
+time?  Is it large enough?  Is it independent of the cause and of the other
+layers?  The engine supplies the course in time.  The frequencies, the
+probabilities of failure and the formulas for tested devices are arithmetic of
+the page: \emph{they are not functions of the engine}, and every frequency and
+probability of the reactor is declared.
+
+\paragraph{The course in time.}  Two shipped batch cases are
+used, both with four fictitious substances: \code{batch26\_cooling\_failure}, and
+the dosed \code{batch27\_semibatch\_dosing}.  A recipe event sets the parameter \code{adiabatic} of the reactor
+(\code{BatchReactor.cpp:1847}).  From that instant the energy balance of
+Section~\ref{ch:batch-adiabatic} is integrated without a jacket,
+\begin{equation}
+C\,\frac{dT}{dt} \;=\; k(T)\,n_{\mathrm B}\,(-\Delta H_{\mathrm r}),
+\qquad
+k(T) \;=\; A\,e^{-E_a/RT},
+\label{eq:layers-clock}
+\end{equation}
+where $T$ is the temperature, $t$ the time after the failure, $n_{\mathrm B}$ the
+unreacted B, $\Delta H_{\mathrm r}$ the heat of reaction per mole of B, $C$ the
+heat capacity of the content, and $A$ and $E_a$ the constants of the rate law.
+The engine has no thermometer, alarm or trip.  The page finds the instant at which $T(t)$
+passes a setting in one run, and stops the feed at that instant in a second run.
+
+\paragraph{The limit.}  Vapor forms at the bubble point of the content, and
+from there on only the relief valve is left.  The page takes the bubble point
+$T_{\mathrm b}$ of the composition at the instant of the failure, at 1.013~bar
+(\code{props/thermo/bubble01\_reaction\_mass\_boiling\_point}).  The light
+reactants turn into a heavier product, so $T_{\mathrm b}$ rises during the run and
+the fixed value is the cautious choice.
+
+\paragraph{The window of an action.}  With $t_{\mathrm{signal}}$ the instant of the
+alarm or of the trip setting, and $t_{\mathrm{last}}$ the last instant at which
+the action still keeps the peak of $T$ below $T_{\mathrm b}$,
+\begin{equation}
+t_{\mathrm w} \;=\; t_{\mathrm{last}} - t_{\mathrm{signal}}.
+\label{eq:layers-window}
+\end{equation}
+When B is dosed in 16 portions, $t_{\mathrm{last}}$ is the instant just before the
+first portion that carries the peak above $T_{\mathrm b}$.  It is found by
+running the case with the feed stopped after every possible number of portions.
+With an alarm at 335~K the window is 122~min for a portion every 900~s and
+2.9~min for a portion every 60~s.  When all of B is charged at the start no
+stop of a feed helps.  The alarm then comes 70~s and the bubble point 255~s after
+the failure.
+
+\paragraph{The size of a quench.}  An amount $n$ of solvent at $T_{\mathrm q}$ and
+of molar heat capacity $c_{\mathrm S}$ is transferred into the reactor.  The engine finds the
+temperature after mixing from the balance of enthalpy
+(\code{BatchUnitOperation.cpp:194-275}).  Here $C$ does not change with the
+reaction, and the final temperature follows from the first law between the
+failure and complete conversion,
+\begin{equation}
+T_{\mathrm f} \;=\; \frac{C\,T_{\mathrm{ad}} + n\,c_{\mathrm S}\,T_{\mathrm q}}{C + n\,c_{\mathrm S}},
+\label{eq:layers-quench}
+\end{equation}
+with $T_{\mathrm{ad}}$ the final temperature without a quench.  The instant of the
+quench is not in Eq.~\eqref{eq:layers-quench}: early and late quenches end at the
+same temperature, as long as the mass has not boiled before.  For
+$C=4050$~J/K, $T_{\mathrm{ad}}=404.07$~K and 15~mol of solvent at 293.15~K it gives
+361.2~K, and so do the runs.  The diluted mass boils at 374.3~K.
+
+\paragraph{The frequency.}  A layer that passes the three tests fails with a
+probability $P_i$ when it is needed.  If the layers are independent of the cause and
+of one another,
+\begin{equation}
+f \;=\; f_0 \prod_i P_i,
+\label{eq:layers-lopa}
+\end{equation}
+where $f_0$ is the frequency of the cause.  A layer that is too late, too
+small or shares a part with the cause has $P_i=1$.  The page repeats a worked
+example that the UK regulator published \cite{BSTG2007}: three causes of an
+overfilled tank, the credit withheld from the level gauge where the gauge is the
+cause, and $5.16\times10^{-7}$ per year against the printed $5.1\times10^{-7}$.  The
+example uses 0.017 for the separate alarm, which is the device or the operator,
+$0.007 + 0.993\times0.01$.
+
+\paragraph{A device that waits.}  Failures that nobody sees come at the constant
+rate $\lambda$, and a proof test every $\tau$ finds and repairs them.  The mean
+over the interval is
+\begin{equation}
+P \;=\; \frac1\tau\int_0^\tau\!\left(1-e^{-\lambda t}\right)dt
+  \;=\; 1-\frac{1-e^{-\lambda\tau}}{\lambda\tau}
+  \;\approx\; \frac{\lambda\tau}{2}
+\qquad(\lambda\tau\ll1).
+\label{eq:layers-pfd}
+\end{equation}
+Two equal devices of which one is enough, tested together, are both dead with
+the probability $(\lambda t)^2$.  With a share $\beta$ of the failures that takes both,
+\begin{equation}
+P_2 \;\approx\; \frac{(\lambda\tau)^2}{3} + \beta\,\frac{\lambda\tau}{2}.
+\label{eq:layers-pair}
+\end{equation}
+The mean of the square is a third and not a quarter of $(\lambda\tau)^2$, so the
+product of two averages is too low.  For $\lambda=0.03$ per year, a yearly test
+and $\beta=0.1$ the two terms are $3\times10^{-4}$ and $1.5\times10^{-3}$: the
+common part decides.  The safety integrity levels 1, 2 and 3 are the bands of
+$P$ from $10^{-1}$ to $10^{-2}$, to $10^{-3}$ and to $10^{-4}$, as printed in
+\cite{DNFSB2011}.
+
+\paragraph{Validity.}  The reaction is fictitious and nothing here is compared
+with a measured reactor.  The run is a liquid that cannot boil, so a temperature
+above $T_{\mathrm b}$ is hypothetical.  Thermometers and valves act without delay.
+Equations~\eqref{eq:layers-pfd} and~\eqref{eq:layers-pair} leave out the time of the
+repair, failures that the test misses and failures that the test causes.
+
+% ---------------------------------------------------------------------
 \section{Rayleigh batch distillation}\label{ch:rayleigh}
 
 \begin{figure}[ht]

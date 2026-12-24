@@ -1142,6 +1142,7 @@
       "dark": "#e07a60",
       "tools": [
         "process-safety",
+        "layers-of-protection",
         "overpressure",
         "pool-fire",
         "stack-dispersion",
@@ -1154,6 +1155,14 @@
           "entry": "process-safety",
           "tools": [
             "process-safety"
+          ]
+        },
+        {
+          "id": "scenarios-layers",
+          "title": "Scenarios and layers of protection",
+          "entry": "layers-of-protection",
+          "tools": [
+            "layers-of-protection"
           ]
         },
         {
@@ -2543,8 +2552,8 @@
       ]
     }
   ],
-  "liveTools": 187,
-  "registryTools": 187,
+  "liveTools": 188,
+  "registryTools": 188,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4948,6 +4957,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=process-safety"
+    },
+    {
+      "id": "layers-of-protection",
+      "label": "Layers of protection",
+      "blurb": "Deviation, time for each layer, independence and the arithmetic of protection.",
+      "level": "core",
+      "discipline": "Process safety",
+      "teaches": "Scenarios and layers of protection on one reactor that loses its cooling: guide words on two lines of the drawing and the deviations they give; the scenario as a clock, from the failure to the alarm, the trip setting and the boiling point; the three tests of a layer, in time (the last useful stop of the feed at five dosing rates, and why a trip on the feed protects no batch), large enough (a quench by the first law, whose final temperature does not depend on its instant) and independent (one thermometer for three devices); the frequency of the cause times the probabilities of failure on demand, first on the UK regulator's worked tank overfill and then on seven ladders of the reactor; a trip that sleeps, its test interval, two trips with a common cause and the safety integrity levels; and why the relief valve is last.  Ten worked examples, four problems with solutions and a quiz of seven.  All frequencies are declared.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=layers-of-protection"
     },
     {
       "id": "overpressure",

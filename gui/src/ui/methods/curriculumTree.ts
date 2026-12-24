@@ -742,7 +742,13 @@ export const CURRICULUM_TREE: TreeNode =
         {
           id: "scenarios-layers", title: "Scenarios and layers of protection",
           intro: "From a deviation to its consequence: the scenarios of a plant section and the independent layers, from the control loop and the alarm to the relief device and the bund, that stand between them.",
+          entry: "layers-of-protection",
           children: [
+            { tool: "layers-of-protection", label: "Layers of protection", why: "Deviations, the time each layer has, and the arithmetic of independent layers." },
+          ],
+          seeAlso: [
+            { tool: "operator-panels", why: "Panel elements, display forms and alarm limits on an engine-run batch rig." },
+            { tool: "fault-diagnosis", why: "Limits, residuals, redundancy, reconciliation and control charts for plant faults." },
           ],
         },
         {
