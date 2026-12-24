@@ -85,7 +85,7 @@ export type MethodToolId =
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "isopiestic-method" | "electrolyte-models" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "two-electrolyte-rulers" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "isopiestic-method" | "electrolyte-models" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-property-ledger" | "two-electrolyte-rulers" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
@@ -1402,6 +1402,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "How to choose among the electrolyte models of the engine by two properties, the distance from a measured table and the reach over salts, mixtures, temperatures and concentrations: Pitzer and extended UNIQUAC on the same rows of NaCl at 25 °C; the closed set of extended UNIQUAC as a triangle of pairs, with what a mixture gets free and what a new ion needs; why published sets are never merged; NaCl from 0 to 100 °C and KCl from 25 to 80 °C, where the order of the two models depends on the record of the salt; the heat of dilution of NaOH beyond the limit of the set, beside the formulation of that one mixture; a second solvent on eNRTL and on Pitzer; the lines with which runs announce or stop; the heat of mixing in a brine heater; one map of tasks by models; and the choice as a path of questions, the same that the chapter on the equations asks. Eight worked examples, four problems, a quiz.",
     theory: "sec:two-electrolyte-rulers",
     fedBy: "gui/src/ui/methods/twoElectrolyteRulersTable.json (bin/curate/c1049_ruler_rows.py: ionActivity runs on NaCl, KCl, NaOH and LiCl, the records of the three sets, and six shipped cases)",
+  },
+  //  C1050 part 2: one brine on the extended UNIQUAC set of 1996, one row of a ledger per section; rows recorded by
+  //  bin/curate/c1050_ledger_rows.py, measured values quoted.
+  {
+    id: "electrolyte-property-ledger", level: "advanced", blurb: "What one brine model gives a heater, evaporator, membrane and crystallizer.",
+    label: "From one function to an equipment: the property ledger of a brine",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How the properties that an equipment needs come out of the one excess Gibbs function of the extended UNIQUAC model, on one brine of 1 mol/kg of NaCl at 25 °C: the three rulers of an electrolyte (infinite dilution, molality, the mean of the two ions) and the osmotic coefficient; the charges against size and neighbors, with the molality as a control; the relative enthalpy as the slope of GE/T against 1/T, beside measured heats of dilution, and a mixer that uses it; the excess heat capacity as the gap between two temperatures; the excess entropy as what is left; the volume, on which the model is silent; the second ledger, of water, ions and solid, that the model does not hold; the duty of a heater cut into its rows; the boiling point of an evaporator, an osmotic pressure and a saturation, each from one row of the model and one of the records; and the parameters behind it all, by ion and by pair. Eight worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:electrolyte-property-ledger",
+    fedBy: "gui/src/ui/methods/electrolytePropertyLedgerTable.json (bin/curate/c1050_ledger_rows.py: ionActivity runs and small flowsheets on extendedUNIQUAC/Thomsen1996, and the golden rows of euniquac03_nacl_kcl_heater)",
   },
   //  C704 chapter 5, rewritten for C1047: Pitzer and eNRTL on one solution.
   //  ENGINE: one run per salt with both models on one grid and both fitted to the measured table.

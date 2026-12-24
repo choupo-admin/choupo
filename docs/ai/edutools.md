@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 180 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 181 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -65,6 +65,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Pitzer and eNRTL side by side (`electrolyte-side-by-side`, A): Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.
 - Parameter sets and solubility (`electrolyte-parameter-sets`, A): Why ion pairs, coefficients and solubility constants are one parameter set.
 - Temperature dependence of electrolyte models (`electrolyte-temperature`, A): Where an electrolyte model's temperature dependence comes from.
+- From one function to an equipment: the property ledger of a brine (`electrolyte-property-ledger`, A): What one brine model gives a heater, evaporator, membrane and crystallizer.
 - Choosing an electrolyte model: the two rulers (`two-electrolyte-rulers`, C): Which electrolyte model a task needs, by fineness and by reach.
 - Salt mixtures: Pitzer mixing parameters from ternary solubility (`salt-mixing`, A): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
 - Sour-water stripping: speciation and the reactive column (`sour-water`, C): Speciation of H2S, CO2 and NH3 on each stage of a stripper.
@@ -231,7 +232,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Liquid-mixture models: `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `excess-properties`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
 - Chemical equilibrium: `reaction-equilibrium`, `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
 - Electrolyte solutions: `ionic-solutions`, `bjerrum`, `salt-mixing`, `sour-water`.
-- Electrolyte activity models: `isopiestic-method`, `electrolyte-models`, `electrolyte-side-by-side`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `two-electrolyte-rulers`.
+- Electrolyte activity models: `isopiestic-method`, `electrolyte-models`, `electrolyte-side-by-side`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-property-ledger`, `two-electrolyte-rulers`.
 - Dimensional analysis and scales: `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`, `orders-of-magnitude`.
 - 4. Reaction engineering: `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
 - Fluid movement: `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.

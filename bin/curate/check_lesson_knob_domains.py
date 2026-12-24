@@ -154,6 +154,9 @@ DOMAINS = [
     (M + "excessPropertiesFacts.ts", "ethanolFraction", 0.0, 1.0,
      "a mole fraction lies between 0 and 1; the knob chooses a recorded row between 0.2 and 0.8, where both ends of the tangent to gE/RT stay "
      "on the drawing (C1050)", False),
+    (M + "electrolytePropertyLedgerFacts.ts", "saltMolality", 0.0, 6.144,
+     "a brine at 25 C holds between no salt and 6.144 mol/kg, the measured solubility of NaCl in its record; the knob chooses a recorded row "
+     "between 0.5 and 6 (C1050)", False),
     (M + "calorimetryFacts.ts", "gasTemperature", 250.0, 1500.0,
      "the ideal-gas heat-capacity laws of the six records are declared from 250 to 1500 K (water from 200, argon constant to 6000); the knob "
      "runs over the recorded rows, 300 to 1000 K, below the bend of the nitrogen polynomial above 1200 K (C1040)", False),

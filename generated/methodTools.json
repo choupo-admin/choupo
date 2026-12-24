@@ -535,6 +535,7 @@
         "electrolyte-side-by-side",
         "electrolyte-parameter-sets",
         "electrolyte-temperature",
+        "electrolyte-property-ledger",
         "two-electrolyte-rulers",
         "salt-mixing",
         "sour-water",
@@ -631,6 +632,7 @@
             "electrolyte-side-by-side",
             "electrolyte-parameter-sets",
             "electrolyte-temperature",
+            "electrolyte-property-ledger",
             "two-electrolyte-rulers",
             "salt-mixing",
             "sour-water"
@@ -1629,7 +1631,7 @@
     {
       "id": "electrolyte-model-choice",
       "title": "Electrolyte activity models",
-      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, and last the choice for a given task.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, what an equipment reads from one model, and last the choice for a given task.",
       "href": "/app/?workspace=methods&family=electrolyte-model-choice",
       "steps": [
         {
@@ -1661,6 +1663,12 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
         },
         {
           "tool": "two-electrolyte-rulers",
@@ -2487,8 +2495,8 @@
       ]
     }
   ],
-  "liveTools": 180,
-  "registryTools": 180,
+  "liveTools": 181,
+  "registryTools": 181,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3522,6 +3530,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
+    },
+    {
+      "id": "electrolyte-property-ledger",
+      "label": "From one function to an equipment: the property ledger of a brine",
+      "blurb": "What one brine model gives a heater, evaporator, membrane and crystallizer.",
+      "level": "advanced",
+      "discipline": "Thermodynamics",
+      "teaches": "How the properties that an equipment needs come out of the one excess Gibbs function of the extended UNIQUAC model, on one brine of 1 mol/kg of NaCl at 25 °C: the three rulers of an electrolyte (infinite dilution, molality, the mean of the two ions) and the osmotic coefficient; the charges against size and neighbors, with the molality as a control; the relative enthalpy as the slope of GE/T against 1/T, beside measured heats of dilution, and a mixer that uses it; the excess heat capacity as the gap between two temperatures; the excess entropy as what is left; the volume, on which the model is silent; the second ledger, of water, ions and solid, that the model does not hold; the duty of a heater cut into its rows; the boiling point of an evaporator, an osmotic pressure and a saturation, each from one row of the model and one of the records; and the parameters behind it all, by ion and by pair. Eight worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
     },
     {
       "id": "electrolyte-side-by-side",

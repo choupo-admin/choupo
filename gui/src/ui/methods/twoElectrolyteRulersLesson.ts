@@ -159,6 +159,8 @@ export const TER_STEPS: readonly LessonStep[] = [
       { sym: "P", means: "Pressure, held constant.", unit: "Pa" },
       { sym: "n", means: "All amounts, held constant.", unit: "mol" },
     ],
+    leadsTo: { tool: "electrolyte-property-ledger", toolLabel: "Properties for a unit", stepTitle: "Four equipments come to the ledger",
+      body: "That chapter takes one brine and draws every property out of the one function, down to a heater, an evaporator, a membrane and a crystallizer." },
     note: "In the engine: a package that declares ionic extendedUNIQUAC prints that the heat of mixing is included in the enthalpy of the liquid, as in the case euniquac03_nacl_kcl_heater.",
   },
   {

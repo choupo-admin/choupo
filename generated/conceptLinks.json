@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 374,
-  "linkCount": 1672,
-  "chapterCount": 178,
+  "conceptCount": 375,
+  "linkCount": 1689,
+  "chapterCount": 179,
   "concepts": [
     {
       "id": "exact-differential",
@@ -936,6 +936,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "compression",
           "marks": 1
         },
@@ -1372,6 +1376,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "steam-distillation",
           "marks": 1
         },
@@ -1667,6 +1675,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -1741,6 +1753,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-side-by-side",
           "marks": 1
         },
@@ -1809,6 +1825,10 @@
         {
           "tool": "fitted-model-limits",
           "marks": 1
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
         }
       ]
     },
@@ -1827,6 +1847,10 @@
         {
           "tool": "what-is-entropy",
           "marks": 1
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
         }
       ]
     },
@@ -1841,7 +1865,12 @@
       "toolLabel": "Excess properties: what one Gibbs function gives an energy balance",
       "key": "the-slope-of-the-slope-is-a-heat-capacity",
       "title": "The slope of the slope is a heat capacity",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "excess-volume",
@@ -1857,6 +1886,10 @@
       "linkedFrom": [
         {
           "tool": "property-trust",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-property-ledger",
           "marks": 1
         }
       ]
@@ -3161,6 +3194,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "reactor-ladder",
           "marks": 1
         },
@@ -3651,6 +3688,10 @@
         },
         {
           "tool": "isopiestic-method",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-property-ledger",
           "marks": 1
         },
         {
@@ -5534,6 +5575,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-side-by-side",
           "marks": 1
         },
@@ -5584,6 +5629,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-parameter-sets",
           "marks": 1
         }
@@ -5622,6 +5671,10 @@
         },
         {
           "tool": "two-electrolyte-rulers",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-property-ledger",
           "marks": 1
         },
         {
@@ -7282,7 +7335,12 @@
       "toolLabel": "Salt mixtures: Pitzer mixing parameters from ternary solubility",
       "key": "solubility-product",
       "title": "Solubility product",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "isopiestic-equilibrium",
@@ -7330,6 +7388,10 @@
         },
         {
           "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-property-ledger",
           "marks": 1
         },
         {
@@ -7414,6 +7476,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-side-by-side",
           "marks": 1
         },
@@ -7435,6 +7501,19 @@
       "toolLabel": "Choosing an electrolyte model: the two rulers",
       "key": "what-numbers-does-each-ruler-hold",
       "title": "What numbers does each ruler hold?",
+      "linkedFrom": []
+    },
+    {
+      "id": "relative-enthalpy",
+      "name": "Relative enthalpy",
+      "terms": [
+        "relative enthalpy"
+      ],
+      "not": [],
+      "tool": "electrolyte-property-ledger",
+      "toolLabel": "From one function to an equipment: the property ledger of a brine",
+      "key": "the-slope-with-temperature-gives-the-heat",
+      "title": "The slope with temperature gives the heat",
       "linkedFrom": []
     },
     {
@@ -12041,6 +12120,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        },
+        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -15413,6 +15496,81 @@
         {
           "concept": "gibbs-energy",
           "in": "What does one function buy?"
+        }
+      ]
+    },
+    {
+      "tool": "electrolyte-property-ledger",
+      "label": "From one function to an equipment: the property ledger of a brine",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "entropy",
+          "in": "One function and its slopes"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "One function and its slopes"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "The slopes with the amounts, on the rulers of a brine"
+        },
+        {
+          "concept": "uniquac",
+          "in": "The slopes with the amounts, on the rulers of a brine"
+        },
+        {
+          "concept": "molality",
+          "in": "The slopes with the amounts, on the rulers of a brine"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "The slopes with the amounts, on the rulers of a brine"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "The slopes with the amounts, on the rulers of a brine"
+        },
+        {
+          "concept": "osmotic-coefficient",
+          "in": "The slopes with the amounts, on the rulers of a brine"
+        },
+        {
+          "concept": "debye-huckel-limiting-law",
+          "in": "What stands inside the function"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "What stands inside the function"
+        },
+        {
+          "concept": "excess-enthalpy",
+          "in": "The slope with temperature gives the heat"
+        },
+        {
+          "concept": "excess-heat-capacity",
+          "in": "The slope with temperature gives the heat"
+        },
+        {
+          "concept": "excess-entropy",
+          "in": "What is left after the heat"
+        },
+        {
+          "concept": "nrtl",
+          "in": "What the function does not contain"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "What the function does not contain"
+        },
+        {
+          "concept": "excess-volume",
+          "in": "What the function does not contain"
+        },
+        {
+          "concept": "solubility-product",
+          "in": "Four equipments come to the ledger"
         }
       ]
     },

@@ -161,6 +161,8 @@ import { ISOP_QUIZ } from "../src/ui/methods/isopiesticQuiz.js";
 import { ISOP_STEPS } from "../src/ui/methods/isopiesticLesson.js";
 import { TER_QUIZ } from "../src/ui/methods/twoElectrolyteRulersQuiz.js";
 import { TER_STEPS } from "../src/ui/methods/twoElectrolyteRulersLesson.js";
+import { EPL_QUIZ } from "../src/ui/methods/electrolytePropertyLedgerQuiz.js";
+import { EPL_STEPS } from "../src/ui/methods/electrolytePropertyLedgerLesson.js";
 import { EXC_QUIZ } from "../src/ui/methods/excessPropertiesQuiz.js";
 import { EXC_STEPS } from "../src/ui/methods/excessPropertiesLesson.js";
 import { CAL_QUIZ } from "../src/ui/methods/calorimetryQuiz.js";
@@ -413,6 +415,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "two-electrolyte-rulers": {
     quiz: TER_QUIZ, quizName: "TER_QUIZ", lesson: TER_STEPS, lessonName: "TER_STEPS",
     file: "src/ui/methods/TwoElectrolyteRulersTool.tsx",
+  },
+  "electrolyte-property-ledger": {
+    quiz: EPL_QUIZ, quizName: "EPL_QUIZ", lesson: EPL_STEPS, lessonName: "EPL_STEPS",
+    file: "src/ui/methods/ElectrolytePropertyLedgerTool.tsx",
   },
   "excess-properties": {
     quiz: EXC_QUIZ, quizName: "EXC_QUIZ", lesson: EXC_STEPS, lessonName: "EXC_STEPS",

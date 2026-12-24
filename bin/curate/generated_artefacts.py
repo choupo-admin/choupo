@@ -408,6 +408,11 @@ ENTRIES = [
        [PY, "bin/curate/c1049_ruler_rows.py", "--check"], "build",
        note="C1049: NaCl, KCl, NaOH and LiCl on Pitzer and on extended UNIQUAC beside measured rows, the pairs of the three sets, and the lines "
             "with which runs announce or stop, read by the chapter two-electrolyte-rulers; needs the built engine"),
+    _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
+       [PY, "bin/curate/c1050_ledger_rows.py"],
+       [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",
+       note="C1050: activities, heats and small flowsheets of NaCl + water on extendedUNIQUAC/Thomsen1996, with the records they are read beside, "
+            "read by the chapter electrolyte-property-ledger; needs the built engine"),
     _e("isopiesticTable", ["gui/src/ui/methods/isopiesticTable.json"],
        [PY, "bin/curate/c1046_isopiestic_rows.py"],
        [PY, "bin/curate/c1046_isopiestic_rows.py", "--check"], "build",
