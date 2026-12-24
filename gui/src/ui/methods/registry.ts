@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
@@ -2443,12 +2443,22 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  arrives at a design, and on the linear-solves path after the page whose
   //  QP every SQP step solves.
   {
-    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; integer variables (MINLP).",
+    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; the enumeration of one integer.",
     label: "Optimization of a flowsheet",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Optimization of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimization with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993, and integer decisions, with optim17, whose two integers are searched by neighborhood and exhaustively.",
+    teaches: "Optimization of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimization with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993. Integer decisions have a chapter of their own.",
     theory: "ch:sqp",
+  },
+  //  C1059 (2026-12-24; docs/design/c1059-minlp-chapter.md): the integer decisions left `optimizers` for a chapter that
+  //  starts from a problem solved by hand.
+  {
+    id: "minlp", level: "core", blurb: "Whole-number and yes-or-no decisions: rounding, bounds, the search tree, and what a run proves.",
+    label: "Integer decisions (MINLP)",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Optimization with whole-number and yes-or-no decisions, from the beginning. Two sizes of reactor in a hall show why rounding a fractional answer fails; the relaxed problem gives a bound; branch and bound solves the example in five small problems; a binary variable, a fixed charge and the big-M limit write the choice of a recovery unit; the number of effects of an evaporator is found by a tree and by outer approximation. Then the engine's recorded runs: the 550 columns of optim17 and the walk over them, the column problem of 1993 (optim14) with its superstructure and relaxation, and what the last line of each run proves. A quiz of seven and worked problems.",
+    theory: "sec:minlp-what-is-certified",
   },
   //  COMMISSIONED 2026-12-07 (DEV.md 4c C641), the owner: "esse e um algoritmo importante ... Eu quero entender
   //  tudo so indo la".  The first chapter written to the plain-words rule (C652 addenda 3 and 4): the walker in

@@ -552,6 +552,9 @@ const CyclonesTool = lazy(() =>
 const WaterNetworkTool = lazy(() =>
   import("./methods/WaterNetworkTool.js")
     .then((m) => ({ default: m.WaterNetworkTool })));
+const MinlpTool = lazy(() =>
+  import("./methods/MinlpTool.js")
+    .then((m) => ({ default: m.MinlpTool })));
 const GlobalOptimisationTool = lazy(() =>
   import("./methods/GlobalOptimisationTool.js")
     .then((m) => ({ default: m.GlobalOptimisationTool })));
@@ -914,6 +917,7 @@ export function MethodsWorkspace() {
               : tool === "wegstein" ? <WegsteinTool />
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
+              : tool === "minlp" ? <MinlpTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "recycle-and-purge" ? <RecycleAndPurgeTool />
               : tool === "tank-response" ? <TankResponseTool />

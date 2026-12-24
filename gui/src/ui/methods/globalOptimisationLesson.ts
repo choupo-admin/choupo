@@ -72,6 +72,8 @@ export const GLOBAL_STEPS: readonly LessonStep[] = [
         terms: ["pooling problem", "pooling problems"], not: ["pooling of samples"] },
       { id: "bilinear-term", name: "Bilinear term",
         terms: ["bilinear term", "bilinear terms", "bilinear constraint", "bilinear constraints"] },
+      { id: "global-optimum", name: "Global optimum", terms: ["global optimum", "global minimum", "globally optimal"] },
+      { id: "local-optimum", name: "Local optimum", terms: ["local optimum", "local minimum", "local optima"] },
     ],
     body: "In a pooling problem (a class of problems described by Haverly in 1978), feeds are blended in a "
       + "pool, the pool outflow is split among products, and each product has a limit on the mole fraction "
@@ -79,7 +81,8 @@ export const GLOBAL_STEPS: readonly LessonStep[] = [
       + `two products and a carrier stream on each blender. The feeds A, B and C hold ${pc(DECL.feedQuality.A)}, ${pc(DECL.feedQuality.B)} and ${pc(DECL.feedQuality.C)} of `
       + `toluene, and the products X and Y may hold at most ${pc(DECL.limits["X.x_toluene"])} and ${pc(Y_LIMIT)}. Toluene is the limited quality. The `
       + "toluene that reaches a product from the pool is the pool quality q times the flow u sent on: a "
-      + "bilinear term. Two blends can then be optimal, each in its own neighborhood. One sends a pool rich "
+      + "bilinear term. Two blends can then be optimal, each in its own neighborhood. A local optimum is a point "
+      + "that no nearby point improves; a global optimum is the best of all the points that the limits allow. One blend sends a pool rich "
       + "in the cheap, dirty feed to the product with the loose limit. The other sends a clean pool to the "
       + "product with the tight limit and fills the other product from the bypass. With q fixed, every "
       + "balance is linear in the flows and the problem is a linear program, whose local answer is its "
@@ -242,7 +245,7 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
       + "it did not visit. A global optimizer is a method that computes such a bound until its stopping rule "
       + "is met; here that is done by hand on one example. The method is exact for this type of problem. Its "
       + "limit is the cost: each extra bilinear term doubles the boxes that may have to be examined.",
-    note: "See the step 'What the end of a run certifies' of the optimization chapter for what the status line of a run claims.",
+    note: "See the section 'What the end of a run certifies' of the chapter on {@integer-variable|integer decisions} for what the last line of a run claims.",
   },
 ];
 

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 375 concepts, each with one home section, and 1689 links to them from the prose of 179 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 375 concepts, each with one home section, and 1701 links to them from the prose of 180 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -25,6 +25,8 @@ There are 375 concepts, each with one home section, and 1689 links to them from 
 | Water pinch (`water-pinch`) | freshwater target, fresh-water target, limiting composite | `water-network`: The least fresh water: concentration intervals and the pinch (`step=the-least-fresh-water-concentration-intervals-and-the-pinch`) | 0 chapters |
 | Pooling problem (`pooling-problem`) | pooling problems | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 1 chapters |
 | Bilinear term (`bilinear-term`) | bilinear terms, bilinear constraint, bilinear constraints | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 1 chapters |
+| Global optimum (`global-optimum`) | global minimum, globally optimal | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 2 chapters |
+| Local optimum (`local-optimum`) | local minimum, local optima | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 6 chapters |
 | Multi-start (`multi-start`) | multi start, multiple starts | `global-optimisation`: Starts that stop, and the best of the runs that converge (`step=starts-that-stop-and-the-best-of-the-runs-that-converge`) | 0 chapters |
 | McCormick envelope (`mccormick-envelope`) | McCormick envelopes, McCormick relaxation, McCormick inequalities | `global-optimisation`: The envelope of one product (`step=the-envelope-of-one-product`) | 0 chapters |
 | Convex relaxation (`convex-relaxation`) | convex relaxations | `global-optimisation`: The envelope of one product (`step=the-envelope-of-one-product`) | 0 chapters |
@@ -167,7 +169,7 @@ There are 375 concepts, each with one home section, and 1689 links to them from 
 | Cash-flow statement (`cash-flow-statement`) | cash flow statement, cash-flow statements | `economics-from-zero`: The cash-flow statement: profit is not cash (`step=the-cash-flow-statement-profit-is-not-cash`) | 0 chapters |
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
-| Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
+| Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 16 chapters |
 | Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 14 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
@@ -288,17 +290,15 @@ There are 375 concepts, each with one home section, and 1689 links to them from 
 | Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 17 chapters |
 | Loop gain of a recycle (`loop-gain`) | loop gain | `relaxation`: Direct substitution and the loop gain (`step=direct-substitution-and-the-loop-gain`) | 1 chapters |
 | Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers, shadow price, shadow prices | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 7 chapters |
-| Mixed-integer nonlinear program (`mixed-integer-program`) | mixed-integer program, MINLP | `optimizers`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 1 chapters |
-| Integer variable (`integer-variable`) | integer variables, integer decision, integer decisions | `optimizers`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 1 chapters |
-| Continuous relaxation (`continuous-relaxation`) | relaxed problem | `optimizers`: A continuous stand-in: the relaxation (`step=a-continuous-stand-in-the-relaxation`) | 0 chapters |
-| Exhaustive enumeration (`integer-enumeration`) | integer enumeration | `optimizers`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
-| Integer neighborhood (`integer-neighbourhood`) | integer neighborhoods, neighborhood of ordinary columns | `optimizers`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
-| Global optimum (`global-optimum`) | global minimum, globally optimal | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 0 chapters |
-| Local optimum (`local-optimum`) | local minimum, local optima | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 4 chapters |
-| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `optimizers`: The Lagrangian and the four conditions (`step=the-lagrangian-and-the-four-conditions`) | 4 chapters |
+| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `optimizers`: The Lagrangian and the four conditions (`step=the-lagrangian-and-the-four-conditions`) | 5 chapters |
 | Complementary slackness (`complementary-slackness`) | complementarity condition, complementarity conditions | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 0 chapters |
 | Active constraint (`active-constraint`) | active constraints | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 3 chapters |
 | Stationarity condition (`stationarity-condition`) | stationarity conditions | `optimizers`: Stationarity as a vector sum (`step=stationarity-as-a-vector-sum`) | 4 chapters |
+| Mixed-integer nonlinear program (`mixed-integer-program`) | mixed-integer program, MINLP | `minlp`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 2 chapters |
+| Integer variable (`integer-variable`) | integer variables, integer decision, integer decisions | `minlp`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 3 chapters |
+| Continuous relaxation (`continuous-relaxation`) | relaxed problem | `minlp`: A continuous stand-in: the relaxation (`step=a-continuous-stand-in-the-relaxation`) | 1 chapters |
+| Exhaustive enumeration (`integer-enumeration`) | integer enumeration | `minlp`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
+| Integer neighborhood (`integer-neighbourhood`) | integer neighborhoods, neighborhood of ordinary columns | `minlp`: Searching several integer variables (`step=searching-several-integer-variables`) | 1 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
 | Held-out deviation (`held-out-deviation`) | held-out deviations | `least-squares`: Held-out deviation and acceptance band (`step=held-out-deviation-and-acceptance-band`) | 2 chapters |
 | Case folder (`case-folder`) | case folders | `case-assembly`: Layout of a case (`step=layout-of-a-case`) | 1 chapters |

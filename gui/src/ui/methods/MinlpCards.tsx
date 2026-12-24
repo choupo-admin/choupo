@@ -13,9 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  OptimizersMinlpCards -- the exhibits of the group "Integer decisions (MINLP)"
-  of the `optimizers` chapter (BACKLOG C1001; design
-  docs/design/c1001-minlp-section.md).
+  MinlpCards -- the exhibits of the chapter `minlp` that show the engine's runs
+  (BACKLOG C1001 and C1059; design docs/design/c1059-minlp-chapter.md).
 
   Every number drawn here is read through optimizersMinlpFacts.ts: golden rows
   of six shipped cases and the recorded runs of the generator (origin:
@@ -28,7 +27,7 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./origin.js";
 import { Cites } from "./OptimizersRelaxationFigures.js";
-import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_RECALL } from "./optimizersLesson.js";
+import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_RECALL } from "./minlpLesson.js";
 import {
   MINLP_CASE_DIR, MINLP_GENERATOR, MINLP_RECORD_COMMIT, MINLP_TABLE as T, MT1_PAPER, enumerationAgainstMads, f3, halfTray, integerCosts, integerSearchFacts, mt1Counts,
   mt1Facts, mt1Split, mt1Start, mt1Visited, optim06BoxValues, stageBlock, thousands,

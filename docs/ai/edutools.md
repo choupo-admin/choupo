@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 181 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 182 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -212,7 +212,8 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Tear streams (where to cut a recycle) (`tear-streams`, C): Where to cut a recycle: tears, declared order and the engine's refusals.
 - Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic program, and its multipliers.
 - Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimizer learns curvature from its steps: DFP and BFGS.
-- Optimization of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; integer variables (MINLP).
+- Optimization of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; the enumeration of one integer.
+- Integer decisions (MINLP) (`minlp`, C): Whole-number and yes-or-no decisions: rounding, bounds, the search tree, and what a run proves.
 - Local optima and a bound (`global-optimisation`, A): Local optima of a blend, and the bound that closes the gap.
 - Interior-point method: barrier, filter and restoration (`interior-point`, A): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 
@@ -253,4 +254,4 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Regression and validation: `least-squares`, `sentence-to-decision`, `choosing-a-model`.
 - Algebraic and differential equations: `linear-algebra-without-pain`, `stiff-chemistry`.
 - Flowsheets: `relaxation`, `wegstein`, `tear-streams`.
-- Optimization: `active-set-qp`, `quasi-newton`, `optimizers`, `global-optimisation`, `interior-point`.
+- Optimization: `active-set-qp`, `quasi-newton`, `optimizers`, `minlp`, `global-optimisation`, `interior-point`.
