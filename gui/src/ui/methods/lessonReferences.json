@@ -8464,6 +8464,69 @@
           }
         }
       ]
+    },
+    "film-coefficient": {
+      "references": [
+        {
+          "text": "Lienhard V, J. H.; Lienhard IV, J. H. (2024). A Heat Transfer Textbook, 6th ed. Phlogiston Press, Cambridge, Massachusetts.",
+          "url": "https://ahtt.mit.edu",
+          "note": "The textbook of this chapter, free to download. Read: the table of typical coefficients with the 1 mm wire (p. 21), the critical radius (pp. 69-71), radiation as a coefficient (pp. 71-72), the accuracy of Gnielinski's law (p. 369), free convection around a cylinder (pp. 430-431), film condensation on a tube (p. 452) and the accuracy of Rohsenow's law (pp. 482-483).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf (version 6.00) downloaded; title page and the printed pages named in the note read; equations 2.27, 2.31, 7.41, 7.42, 8.28, 8.29, 8.67 and 9.4 compared with those used",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Churchill, S. W.; Chu, H. H. S. (1975). Correlating equations for laminar and turbulent free convection from a horizontal cylinder. International Journal of Heat and Mass Transfer 18(9), 1049–1053.",
+          "doi": "10.1016/0017-9310(75)90222-7",
+          "note": "The formula of section 8. Read in the textbook above, not in the paper.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0017-9310(75)90222-7: authors, title, journal, volume, issue, pages and year matched; the text was not read, the equation was compared in Lienhard and Lienhard (2024), eq. 8.29",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Gnielinski, V. (1975). Neue Gleichungen für den Wärme- und den Stoffübergang in turbulent durchströmten Rohren und Kanälen. Forschung im Ingenieurwesen 41(1), 8–16.",
+          "doi": "10.1007/BF02559682",
+          "note": "Further reading: the law for the coefficient inside the tubes. Read in the textbook above.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/BF02559682: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dittus, F. W.; Boelter, L. M. K. (1985). Heat transfer in automobile radiators of the tubular type. International Communications in Heat and Mass Transfer 12(1), 3–22.",
+          "doi": "10.1016/0735-1933(85)90003-X",
+          "note": "Further reading: a reprint of the 1930 work behind the second law of section 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0735-1933(85)90003-X: authors, title, journal, volume, issue, pages and year of the reprint matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Rohsenow, W. M. (1952). A Method of Correlating Heat-Transfer Data for Surface Boiling of Liquids. Transactions of the ASME 74(6), 969–975.",
+          "doi": "10.1115/1.4015984",
+          "note": "Further reading: the law for boiling. Read in the textbook above.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4015984: author, title, volume, issue, pages and year matched (Crossref lists the container under the journal's present name, Journal of Fluids Engineering); the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Kern, D. Q. (1950). Process Heat Transfer. McGraw-Hill.",
+          "note": "Further reading: the method for the flow around the tubes that the simulator names. Not read for this chapter.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/kern-process-heat-transfer.pdf, ch. 7 printed pp. 147-148 read; Open Library lists the 1950 first publication (C259 separations/heat/control audit) (record carried to film-coefficient, C1062, 2026-12-24: not re-read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

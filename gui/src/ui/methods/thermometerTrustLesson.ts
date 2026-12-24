@@ -189,7 +189,7 @@ T_{\mathrm{fit}} &= \bar y - m\,\bar P
       + "measurement made on the scale, in the extrapolated radiation region, and that status "
       + "states nothing, by itself, about how good the measurement is.  Its uncertainty is "
       + "what the measurement earned: the realization of the scale at that temperature, the "
-      + "assumed emissivity or the calibration of the sensor, and the sample, since a melting point "
+      + "assumed {@emissivity|emissivity} or the calibration of the sensor, and the sample, since a melting point "
       + "is sensitive to impurity and parts per million move it measurably.  A reading of radiance "
       + "carries Planck's law, an assumed emissivity, the transmission of any window and the "
       + "geometry of the sight path together, and a result in error does not show which of them "

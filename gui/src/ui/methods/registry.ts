@@ -71,6 +71,7 @@ export type MethodToolId =
   | "plant-test"
   | "diffusion-and-films"
   | "velocity-profile"
+  | "film-coefficient"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1278,6 +1279,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "How fast a liquid moves between the wall and the middle of a tube, and what that costs in pressure: the shear stress as a straight line across the tube for any fluid, the flow curve of a Newtonian, a shear-thinning and a yield-stress liquid, the velocity profile as the sum of the shear rates from the wall inward, first by three rings by hand and then as an integral; the parabola, the flattened profile and the plug; the pressure below which a clay slurry stands still; the effective viscosity of Metzner and Reed against the apparent one; and the thin viscous sublayer of a turbulent flow estimated from the wall stress.  Ten worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:velocity-profile-from-stress",
     fedBy: "gui/src/ui/methods/velocityProfileTable.json (bin/curate/c1062_profile_rows.py: runs of steady/hydraulics/pipe01, pipe04 to pipe08 and copies)",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Heat transfer".  Two exchangers with the same tubes, one with a gas; a condenser and a
+  //  boiler; and a pipe in a room, which is hand arithmetic of the recorder, for the engine has no free convection and no radiation.
+  {
+    id: "film-coefficient", level: "core",
+    blurb: "What a film coefficient is, and the price of raising one.",
+    label: "Film coefficients",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption", "reference"],
+    teaches: "Where the heat gets stuck between two fluids and what it costs to free it: the shares of two films and a wall in two exchangers with the same tubes, one with water on both sides and one with nitrogen; the film coefficient as a conductivity over the thickness of an equivalent still layer, and the Nusselt number as the count of such layers across the tube; why a gas film is 66 times poorer than a water film; what a faster flow buys in film coefficient and costs in pressure drop and power; why only the film that controls is worth changing, and when the tube material is felt; films made by condensing and by boiling, whose coefficients move in opposite directions with the temperature difference; how the difference between two accepted correlations passes into the overall coefficient and the heat; and, by hand calculation, a steam pipe in a room with free convection, radiation, insulation and the critical radius of a coated wire.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:film-coefficients-compared",
+    fedBy: "gui/src/ui/methods/filmCoefficientTable.json (bin/curate/c1062_film_rows.py: 47 runs of copies of steady/heat and props cases)",
   },
   //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
   //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and

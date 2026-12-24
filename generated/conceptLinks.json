@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 411,
-  "linkCount": 1784,
-  "chapterCount": 189,
+  "conceptCount": 415,
+  "linkCount": 1803,
+  "chapterCount": 190,
   "concepts": [
     {
       "id": "exact-differential",
@@ -4529,6 +4529,10 @@
           "marks": 1
         },
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -5328,7 +5332,12 @@
       "toolLabel": "Reboiler and condenser",
       "key": "the-kettle-a-pool-around-a-bundle",
       "title": "The kettle: a pool around a bundle",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "film-coefficient",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "thermosiphon-circulation",
@@ -6445,6 +6454,10 @@
           "marks": 1
         },
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -6565,6 +6578,10 @@
       "key": "three-flux-laws-with-one-form",
       "title": "Three flux laws with one form",
       "linkedFrom": [
+        {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -6805,6 +6822,10 @@
       "title": "How thin is the layer a flow leaves?",
       "linkedFrom": [
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "one-flux-many-units",
           "marks": 1
         }
@@ -6903,6 +6924,10 @@
           "marks": 1
         },
         {
+          "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
           "tool": "correlation-simplicity",
           "marks": 1
         },
@@ -6973,6 +6998,89 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "film-coefficient",
+      "name": "Film coefficient (heat)",
+      "terms": [
+        "film coefficient of heat transfer",
+        "heat-transfer film coefficient"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "two-exchangers-one-kind-of-tube",
+      "title": "Two exchangers, one kind of tube",
+      "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "free-convection",
+      "name": "Free convection",
+      "terms": [
+        "free convection",
+        "natural convection"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "a-pipe-in-a-room-still-air-and-radiation",
+      "title": "A pipe in a room: still air and radiation",
+      "linkedFrom": [
+        {
+          "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "emissivity",
+      "name": "Emissivity",
+      "terms": [
+        "emissivity",
+        "emissivities"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "a-pipe-in-a-room-still-air-and-radiation",
+      "title": "A pipe in a room: still air and radiation",
+      "linkedFrom": [
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "thermometer-trust",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "critical-insulation-radius",
+      "name": "Critical radius of insulation",
+      "terms": [
+        "critical radius of insulation",
+        "critical radius"
+      ],
+      "not": [],
+      "tool": "film-coefficient",
+      "toolLabel": "Film coefficients",
+      "key": "a-pipe-in-a-room-still-air-and-radiation",
+      "title": "A pipe in a room: still air and radiation",
+      "linkedFrom": []
     },
     {
       "id": "production-capacity",
@@ -8961,6 +9069,10 @@
           "marks": 1
         },
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -9308,6 +9420,10 @@
           "marks": 1
         },
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "dimensionless-groups",
           "marks": 1
         },
@@ -9331,6 +9447,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -9378,6 +9498,10 @@
         },
         {
           "tool": "velocity-profile",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -9440,6 +9564,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -9586,6 +9714,10 @@
         },
         {
           "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
+          "tool": "film-coefficient",
           "marks": 1
         },
         {
@@ -12839,6 +12971,10 @@
           "marks": 1
         },
         {
+          "tool": "film-coefficient",
+          "marks": 1
+        },
+        {
           "tool": "pump-system",
           "marks": 2
         },
@@ -13680,6 +13816,10 @@
           "in": "Temperature in the engine"
         },
         {
+          "concept": "emissivity",
+          "in": "Radiation thermometry"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "Difference between T and T90"
         }
@@ -13747,6 +13887,10 @@
         {
           "concept": "triple-point",
           "in": "Realization of ITS-90"
+        },
+        {
+          "concept": "emissivity",
+          "in": "Quantities above the highest fixed point"
         }
       ]
     },
@@ -15113,6 +15257,10 @@
           "in": "Rate and temperature"
         },
         {
+          "concept": "film-coefficient",
+          "in": "Film coefficients and the resistance that governs"
+        },
+        {
           "concept": "nusselt-number",
           "in": "Film coefficients and the resistance that governs"
         },
@@ -15619,6 +15767,10 @@
           "in": "The kettle: a pool around a bundle"
         },
         {
+          "concept": "free-convection",
+          "in": "The kettle: a pool around a bundle"
+        },
+        {
           "concept": "vapour-quality",
           "in": "The thermosiphon: a loop driven by a density difference"
         },
@@ -15942,6 +16094,10 @@
         {
           "concept": "concentration-polarisation",
           "in": "When the fluid itself moves to the wall"
+        },
+        {
+          "concept": "velocity-profile",
+          "in": "The film follows from k"
         }
       ]
     },
@@ -15969,6 +16125,61 @@
         {
           "concept": "kinematic-viscosity",
           "in": "When the flow turns turbulent"
+        }
+      ]
+    },
+    {
+      "tool": "film-coefficient",
+      "label": "Film coefficients",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "Two exchangers, one kind of tube"
+        },
+        {
+          "concept": "flux",
+          "in": "Two exchangers, one kind of tube"
+        },
+        {
+          "concept": "film-thickness",
+          "in": "A film coefficient is a conductivity over a thickness"
+        },
+        {
+          "concept": "fouriers-law",
+          "in": "A film coefficient is a conductivity over a thickness"
+        },
+        {
+          "concept": "nusselt-number",
+          "in": "A film coefficient is a conductivity over a thickness"
+        },
+        {
+          "concept": "prandtl-number",
+          "in": "Why gas films are poor"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Thinning the film costs pressure"
+        },
+        {
+          "concept": "friction-factor",
+          "in": "Thinning the film costs pressure"
+        },
+        {
+          "concept": "superheat",
+          "in": "Films made by a phase change"
+        },
+        {
+          "concept": "critical-heat-flux",
+          "in": "Films made by a phase change"
+        },
+        {
+          "concept": "kinematic-viscosity",
+          "in": "A pipe in a room: still air and radiation"
+        },
+        {
+          "concept": "thermal-diffusivity",
+          "in": "A pipe in a room: still air and radiation"
         }
       ]
     },
@@ -17632,6 +17843,10 @@
           "in": "Overall coefficient: resistances in series"
         },
         {
+          "concept": "film-coefficient",
+          "in": "Overall coefficient: resistances in series"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "Overall coefficient: resistances in series"
         },
@@ -18089,6 +18304,10 @@
         },
         {
           "concept": "friction-factor",
+          "in": "The family on one page"
+        },
+        {
+          "concept": "free-convection",
           "in": "The family on one page"
         },
         {

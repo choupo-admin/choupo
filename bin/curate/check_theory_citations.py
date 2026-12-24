@@ -227,7 +227,6 @@ KNOWN_UNCITED = {
     "ch:extractor",
     "ch:gentle",
     "ch:heat",
-    "ch:hx-entu",
     "ch:ideal-mixing",
     "ch:mheatx",
     "ch:nr1d",

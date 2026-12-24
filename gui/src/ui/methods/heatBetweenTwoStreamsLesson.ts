@@ -132,7 +132,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
     ],
     body: "The same heat {@flux|flux} crosses each layer between the two fluids, and each layer takes a share of "
       + "the temperature difference in proportion to its resistance.  A fluid film transfers heat by "
-      + "convection with a film coefficient \\(h\\); its resistance is \\(1/h\\).  A plane wall of "
+      + "convection with a {@film-coefficient|film coefficient} \\(h\\); its resistance is \\(1/h\\).  A plane wall of "
       + "thickness \\(\\delta\\) and thermal conductivity \\(k\\) has the conduction resistance "
       + "\\(\\delta/k\\).  A deposit that builds up in service on a face of the wall adds a fouling "
       + "resistance \\(R_f\\), a design allowance taken from experience with the service.  The "
@@ -337,7 +337,8 @@ export const TWO_STREAMS_LIMITS: readonly { id: string; title: string; body: str
     body: "The chapter takes each film coefficient as given.  The correlations that give it from the "
       + "flow, the geometry and the properties are those the engine names in its run: Gnielinski for "
       + "the tube side and the Kern method for the shell side in the example.  The ranking of gases, "
-      + "liquids and phase change by film coefficient is stated without numbers.",
+      + "liquids and phase change by film coefficient is stated without numbers; the chapter Film "
+      + "coefficients gives them.",
   },
 ];
 

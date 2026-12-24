@@ -247,7 +247,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Film coefficients and the resistance that governs",
-    body: "The film coefficient of a fluid against a wall is the product of a Nusselt number and the conductivity of the "
+    body: "The {@film-coefficient|film coefficient} of a fluid against a wall is the product of a Nusselt number and the conductivity of the "
       + "fluid over a length ({@nusselt-number|Nusselt number}).  At a {@reynolds-number|Reynolds number} of the same order the Nusselt number "
       + "is of one size for a gas and for a liquid, so the coefficients differ as the conductivities do, as step 2 showed.  "
       + "The chart puts five film coefficients of three shipped exchangers on one logarithmic bar: a gas and water in the "

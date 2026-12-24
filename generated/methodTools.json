@@ -663,6 +663,7 @@
         "fast-and-slow",
         "orders-of-magnitude",
         "velocity-profile",
+        "film-coefficient",
         "diffusion-and-films"
       ],
       "groups": [
@@ -691,6 +692,14 @@
           "entry": "velocity-profile",
           "tools": [
             "velocity-profile"
+          ]
+        },
+        {
+          "id": "heat-transfer",
+          "title": "Heat transfer",
+          "entry": "film-coefficient",
+          "tools": [
+            "film-coefficient"
           ]
         },
         {
@@ -2579,8 +2588,8 @@
       ]
     }
   ],
-  "liveTools": 191,
-  "registryTools": 191,
+  "liveTools": 192,
+  "registryTools": 192,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3476,6 +3485,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=velocity-profile"
+    },
+    {
+      "id": "film-coefficient",
+      "label": "Film coefficients",
+      "blurb": "What a film coefficient is, and the price of raising one.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Where the heat gets stuck between two fluids and what it costs to free it: the shares of two films and a wall in two exchangers with the same tubes, one with water on both sides and one with nitrogen; the film coefficient as a conductivity over the thickness of an equivalent still layer, and the Nusselt number as the count of such layers across the tube; why a gas film is 66 times poorer than a water film; what a faster flow buys in film coefficient and costs in pressure drop and power; why only the film that controls is worth changing, and when the tube material is felt; films made by condensing and by boiling, whose coefficients move in opposite directions with the temperature difference; how the difference between two accepted correlations passes into the overall coefficient and the heat; and, by hand calculation, a steam pipe in a room with free convection, radiation, insulation and the critical radius of a coated wire.  Nine worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=film-coefficient"
     },
     {
       "id": "product-to-investment",
