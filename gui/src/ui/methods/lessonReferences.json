@@ -8464,6 +8464,70 @@
           }
         }
       ]
+    },
+    "condensing-through-air": {
+      "references": [
+        {
+          "text": "Colburn, A. P.; Hougen, O. A. (1934). Design of Cooler Condensers for Mixtures of Vapors with Noncondensing Gases. Industrial & Engineering Chemistry 26(11), 1178–1182.",
+          "doi": "10.1021/ie50299a011",
+          "note": "The balance of two fluxes at the surface of the condensate.  Further reading; the text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50299a011: authors, title, container, volume 26, issue 11, pages 1178-1182 and year 1934 matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Hwang, J.-H.; Bang, J.; Jerng, D.-W. (2023). Assessment of CUPID code used for condensation heat transfer analysis under steam-air mixture conditions. Nuclear Engineering and Technology 55(4), 1400–1409.",
+          "doi": "10.1016/j.net.2022.12.032",
+          "note": "The measured tube and plate of section 6: Tables 1 and 2, points read from Figures 4 and 5.  Open access.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the open-access PDF of the publisher read in full: title page (authors, journal, volume 55, year 2023, pages 1400-1409, DOI), section 2 (the two test rigs), Tables 1 and 2, Figures 4 and 5; issue 4 from api.crossref.org/works/10.1016/j.net.2022.12.032",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Marrero, T. R.; Mason, E. A. (1972). Gaseous Diffusion Coefficients. Journal of Physical and Chemical Reference Data 1(1), 3–118.",
+          "doi": "10.1063/1.3253094",
+          "note": "The recommended diffusivity of water vapor in air and its uncertainty, against which section 5 sets the estimate.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the reprint served openly by NIST, srd.nist.gov/jpcrdreprint/1.3253094.pdf: title page and pages 32 to 36 read (equations 4.3-1 and 4.3-2, Figure 4, Tables 10 to 13); authors, title, journal, volume, issue and pages as printed",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Othmer, D. F. (1929). The Condensation of Steam. Industrial & Engineering Chemistry 21(6), 576–583.",
+          "doi": "10.1021/ie50234a018",
+          "note": "The classical measurements of steam with a little air.  Further reading; the text was not read for this page and no number of it is quoted.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50234a018: author, title, container, volume 21, issue 6, pages 576-583 and year 1929 matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Lewis, W. K. (1922). The evaporation of a liquid into a gas. Trans. ASME 44, 325–332.",
+          "doi": "10.1115/1.4058175",
+          "note": "The origin of the Lewis relation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4058175: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Chilton, T. H.; Colburn, A. P. (1934). Mass Transfer (Absorption) Coefficients: Prediction from Data on Heat Transfer and Fluid Friction. Industrial & Engineering Chemistry 26(11), 1183–1187.",
+          "doi": "10.1021/ie50299a012",
+          "note": "The analogy that gives the ratio of the two films in section 8.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50299a012: authors, title, container, volume 26, issue 11, pages 1183-1187 and year 1934 matched; text not read",
+            "date": "2026-12-15"
+          }
+        }
+      ]
     }
   }
 }

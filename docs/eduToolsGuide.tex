@@ -600,6 +600,15 @@ Eight figures.  Two controls: a time from 1~ms to a year, and the picture drawn 
 Theory: Theory Guide, \emph{Diffusion distance, the estimates held to measurements, and the film} (\theorydest{sec:diffusion-and-films}).
 \declaredanchor{sec:diffusion-and-films}
 
+\subsection*{Condensing through air \quad(\code{tool=condensing-through-air})}\label{sec:edu-condensing-through-air}
+The chapter of the node \emph{Simultaneous transport} (C1062), a handbook chapter, live.  Why does a gas that is one part in a hundred of the steam spoil one condenser and hardly touch another one?
+Nine sections with nine worked examples: pure steam on a tube, where nothing stands before the surface; the condensation curve and the air that collects as the steam leaves; the richer layer of air at the surface; the balance of two fluxes that fixes the interface temperature;
+what $1\,\%$ of air costs behind four gas films, from $1.4\,\%$ of the flux to $78\,\%$ at $0.1$~bar, with the uncertainty of the diffusivity; the film thickness that eight measured fluxes ask for; the local flux down a bundle; the wet bulb as the same balance turned round, where the film cancels; and the vent, the cold corner and the ejector.
+Nine figures.  Two controls: the pressure of the condensation curves, and the gas film at the crossing of the two fluxes.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page, assumption or reference.  The page starts no run:
+\file{condensingThroughAirTable.json} holds 153 native runs on copies of shipped cases, written by \file{bin/curate/c1062\_condensing\_rows.py}.  The balance at the surface is solved by that script and not by a unit of the engine, and the page says so.  The measured points are read from the figures of one open paper; no condenser under vacuum is among them.
+Theory: Theory Guide, \emph{Condensation through a gas that stays: the film of air, and the wet bulb} (\theorydest{sec:condensing-through-air}).
+\declaredanchor{sec:condensing-through-air}
+
 \subsection*{The books of a plant, from zero \quad(\code{tool=economics-from-zero})}\label{sec:edu-economics-from-zero}
 The first chapter of the node \emph{Costs and risk}, written as a handbook chapter for a reader with no experience of accounts.  One spray-drying plant is read
 for ten years through the three statements the engine publishes, the \emph{income statement}, the \emph{cash-flow statement} and the \emph{balance sheet}, every

@@ -71,6 +71,7 @@ export type MethodToolId =
   | "plant-test"
   | "diffusion-and-films"
   | "velocity-profile"
+  | "condensing-through-air"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1278,6 +1279,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "How fast a liquid moves between the wall and the middle of a tube, and what that costs in pressure: the shear stress as a straight line across the tube for any fluid, the flow curve of a Newtonian, a shear-thinning and a yield-stress liquid, the velocity profile as the sum of the shear rates from the wall inward, first by three rings by hand and then as an integral; the parabola, the flattened profile and the plug; the pressure below which a clay slurry stands still; the effective viscosity of Metzner and Reed against the apparent one; and the thin viscous sublayer of a turbulent flow estimated from the wall stress.  Ten worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:velocity-profile-from-stress",
     fedBy: "gui/src/ui/methods/velocityProfileTable.json (bin/curate/c1062_profile_rows.py: runs of steady/hydraulics/pipe01, pipe04 to pipe08 and copies)",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Simultaneous transport".  Steam that condenses through air: the condensation
+  //  curve by engine runs, the balance at the surface of the condensate by the page (no unit of the engine has it), its film
+  //  held to a measurement, and the wet bulb as the same balance; rows by bin/curate/c1062_condensing_rows.py.
+  {
+    id: "condensing-through-air", level: "core",
+    blurb: "Why a little air spoils a condenser, and when it hardly matters.",
+    label: "Condensing through air",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Heat and mass through one gas film: pure steam on a tube, where nothing stands before the surface; the condensation curve of steam with air at 0.1 and 1 bar and the air that collects as the steam leaves; the richer layer of air at the surface and its logarithm; the balance of two fluxes that fixes the interface temperature, solved by the page; what 1 % of air costs behind four gas films, from 1.4 % of the flux to 78 % at 0.1 bar, with the uncertainty of the diffusivity; film thicknesses read from measured heat fluxes in a closed vessel and along a plate; the local flux down a bundle; the wet bulb as the same balance turned round, where the film cancels; and the vent, the cold corner and the ejector.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:condensing-through-air",
+    fedBy: "gui/src/ui/methods/condensingThroughAirTable.json (bin/curate/c1062_condensing_rows.py: 153 runs of choupoSolve and choupoProps on copies of shipped cases, and the page's balance)",
   },
   //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
   //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and

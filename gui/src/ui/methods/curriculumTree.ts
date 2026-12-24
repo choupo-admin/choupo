@@ -346,8 +346,17 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "simultaneous-transport", title: "Simultaneous transport",
-          intro: "Heat and mass crossing one film at once: the wet-bulb temperature, the Lewis relation and the enthalpy driving force of a cooling tower.",
+          intro: "Heat and mass crossing one film at once: steam that has to reach a cold tube through the air it brought along, and the wet bulb as the same balance turned round.",
+          seeAlso: [
+            { tool: "psychro", why: "The wet-bulb temperature on the chart of moist air." },
+            { tool: "merkel", why: "A cooling tower, where one driving force stands for heat and mass." },
+            { tool: "drying", why: "A wet solid that dries at the wet-bulb temperature." },
+            { tool: "freeze-drying", why: "Vapor that leaves ice through a thin gas." },
+            { tool: "steam-cycle-equipment", why: "The condenser of a turbine and its air-cooling zone." },
+            { tool: "laval-nozzle", why: "The ejector that pumps the air out." },
+          ],
           children: [
+            { tool: "condensing-through-air", label: "Condensing through air", why: "Why a little air spoils a condenser, how thick the gas film must be for it, and why the wet bulb is the same balance." },
           ],
         },
       ],

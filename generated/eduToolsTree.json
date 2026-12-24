@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 191,
+      "chapterCount": 192,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -387,6 +387,12 @@
           "label": "Diffusion and films",
           "why": "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is.",
           "href": "/app/?workspace=methods&tool=diffusion-and-films"
+        },
+        {
+          "tool": "condensing-through-air",
+          "label": "Condensing through air",
+          "why": "Why a little air spoils a condenser, how thick the gas film must be for it, and why the wet bulb is the same balance.",
+          "href": "/app/?workspace=methods&tool=condensing-through-air"
         },
         {
           "tool": "reactor-balances",
@@ -2326,7 +2332,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "local-balance",
@@ -2369,6 +2375,12 @@
           "label": "Diffusion and films",
           "why": "How far a molecule gets in a second, what a diffusivity estimate is worth, and what a film thickness is.",
           "href": "/app/?workspace=methods&tool=diffusion-and-films"
+        },
+        {
+          "tool": "condensing-through-air",
+          "label": "Condensing through air",
+          "why": "Why a little air spoils a condenser, how thick the gas film must be for it, and why the wet bulb is the same balance.",
+          "href": "/app/?workspace=methods&tool=condensing-through-air"
         }
       ],
       "toWrite": [],
@@ -2561,15 +2573,47 @@
         "simultaneous-transport"
       ],
       "line": null,
-      "intro": "Heat and mass crossing one film at once: the wet-bulb temperature, the Lewis relation and the enthalpy driving force of a cooling tower.",
+      "intro": "Heat and mass crossing one film at once: steam that has to reach a cold tube through the air it brought along, and the wet bulb as the same balance turned round.",
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "condensing-through-air",
+          "label": "Condensing through air",
+          "why": "Why a little air spoils a condenser, how thick the gas film must be for it, and why the wet bulb is the same balance.",
+          "href": "/app/?workspace=methods&tool=condensing-through-air"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "psychro",
+          "why": "The wet-bulb temperature on the chart of moist air."
+        },
+        {
+          "tool": "merkel",
+          "why": "A cooling tower, where one driving force stands for heat and mass."
+        },
+        {
+          "tool": "drying",
+          "why": "A wet solid that dries at the wet-bulb temperature."
+        },
+        {
+          "tool": "freeze-drying",
+          "why": "Vapor that leaves ice through a thin gas."
+        },
+        {
+          "tool": "steam-cycle-equipment",
+          "why": "The condenser of a turbine and its air-cooling zone."
+        },
+        {
+          "tool": "laval-nozzle",
+          "why": "The ejector that pumps the air out."
+        }
+      ]
     },
     {
       "id": "reactors",
@@ -5619,7 +5663,9 @@
       "id": "steam-cycle-equipment",
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
-      "referencedFrom": []
+      "referencedFrom": [
+        "simultaneous-transport"
+      ]
     },
     {
       "id": "water-network",
@@ -5988,6 +6034,12 @@
       "referencedFrom": []
     },
     {
+      "id": "condensing-through-air",
+      "home": "simultaneous-transport",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
       "id": "product-to-investment",
       "home": "product-to-investment-entry",
       "family": null,
@@ -6132,6 +6184,7 @@
       "referencedFrom": [
         "mixtures-phase-equilibrium",
         "modelling",
+        "simultaneous-transport",
         "heat"
       ]
     },
@@ -6227,7 +6280,9 @@
       "id": "freeze-drying",
       "home": "drying",
       "family": "drying",
-      "referencedFrom": []
+      "referencedFrom": [
+        "simultaneous-transport"
+      ]
     },
     {
       "id": "fault-diagnosis",
@@ -6320,7 +6375,8 @@
       "home": "heat",
       "family": "heat",
       "referencedFrom": [
-        "modelling"
+        "modelling",
+        "simultaneous-transport"
       ]
     },
     {
@@ -6459,7 +6515,9 @@
       "id": "drying",
       "home": "drying",
       "family": "drying",
-      "referencedFrom": []
+      "referencedFrom": [
+        "simultaneous-transport"
+      ]
     },
     {
       "id": "adsorption-isotherms",
@@ -6867,6 +6925,7 @@
       "home": "pressure-and-flow",
       "family": "pressure-and-flow",
       "referencedFrom": [
+        "simultaneous-transport",
         "distillation"
       ]
     },

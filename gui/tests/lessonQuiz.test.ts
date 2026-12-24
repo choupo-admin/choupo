@@ -83,6 +83,7 @@ import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionL
 import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
 import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
 import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
+import { CONDENSING_QUIZ, CONDENSING_STEPS } from "../src/ui/methods/condensingThroughAirLesson.js";
 import { QUALITY_QUIZ, QUALITY_STEPS } from "../src/ui/methods/qualityControlLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
@@ -755,6 +756,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "diffusion-and-films": {
     quiz: DIFFUSION_QUIZ, quizName: "DIFFUSION_QUIZ", lesson: DIFFUSION_STEPS, lessonName: "DIFFUSION_STEPS",
     file: "src/ui/methods/DiffusionFilmsTool.tsx",
+  },
+  "condensing-through-air": {
+    quiz: CONDENSING_QUIZ, quizName: "CONDENSING_QUIZ", lesson: CONDENSING_STEPS, lessonName: "CONDENSING_STEPS",
+    file: "src/ui/methods/CondensingThroughAirTool.tsx",
   },
   "steam-distillation": {
     quiz: STEAMDIST_QUIZ, quizName: "STEAMDIST_QUIZ", lesson: STEAMDIST_STEPS, lessonName: "STEAMDIST_STEPS",

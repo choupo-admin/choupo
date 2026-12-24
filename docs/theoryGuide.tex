@@ -46856,6 +46856,76 @@ inside the tubes (a kettle's steam: stratified flow, not a falling film) and
 for a boiling utility.  Witness: \file{column32b\_thermosiphon\_reboiler}.
 
 
+\subsection{Condensation through a gas that stays: the film of air, and the wet bulb}\label{sec:condensing-through-air}
+
+This section holds the equations of the EduTool \emph{Condensing through air}.  The condensation curves, the two condensers with pure steam, the
+properties and the wet bulb are engine runs.  The balance at the surface of the condensate, equation~\eqref{eq:cta-balance}, has no unit in the
+engine; the script that writes the rows of the chapter solves it.
+
+\paragraph{The condensation curve.}  A vapour with a mole fraction $y_0$ of air loses the share $s$ of its steam.  The air stays, so
+\begin{equation}\label{eq:cta-curve}
+y_a=\frac{y_0}{1-(1-y_0)\,s},\qquad p_{\mathrm{sat}}(T)=(1-y_a)\,P,\qquad
+\frac{n_w}{n_a}=\frac{p_{\mathrm{sat}}(T)}{P-p_{\mathrm{sat}}(T)} .
+\end{equation}
+At $0.1$~bar $1\,\%$ of air lowers the dew point by $0.2$~K; the last hundredth of the steam condenses more than $10$~K lower.  The third
+relation gives what a vent carries: $19.9$ moles of steam per mole of air at 318~K and $0.55$ at 300~K.  The flash of
+\code{condenser03\_air\_in\_steam}, repeated at other temperatures, pressures and air fractions, returns these shares within $0.005$.
+
+\paragraph{The film.}  Air does not cross the surface of the condensate.  The flow $N$ of steam carries it there and diffusion carries it back,
+$y_a N=cD\,\mathrm{d}y_a/\mathrm{d}z$, so over a film of thickness $\delta$
+\begin{equation}\label{eq:cta-stefan}
+N=\frac{cD}{\delta}\ln\frac{y_i}{y_b},
+\end{equation}
+with $y_b$ and $y_i$ the mole fraction of air in the bulk and at the surface.  The product $cD$ does not depend on the pressure
+(Section~\ref{sec:diffusion-and-films}).
+
+\paragraph{The balance at the surface.}  Let $U$ be the coefficient from the surface of the condensate to the cooling water at $T_c$, that is, the film
+of the coolant, the wall and Nusselt's film in series.  The heat that the steam brings must be the heat that the tube takes,
+\begin{equation}\label{eq:cta-balance}
+U\,(T_i-T_c)=\lambda\,\frac{cD}{\delta}\,\ln\frac{y_i}{y_b},\qquad y_i=1-\frac{p_{\mathrm{sat}}(T_i)}{P},
+\end{equation}
+one equation for the interface temperature $T_i$.  This is the balance that Colburn and Hougen introduced for the design of condensers
+\cite{ColburnHougen1934}, without the sensible heat of the gas and without the correction of its film for the flow toward the wall.
+Table~\ref{tab:cta-ratio} gives the flux as a share of the flux with pure steam.
+\begin{table}[ht]
+\centering\small
+\caption{Heat flux with $1\,\%$ of air in the bulk, as a share of the flux with pure steam, for four declared gas films.  Tubes of
+\code{condenser02\_surface\_vacuum} ($0.1$~bar, $89.7$~kW/m$^2$ with pure steam) and \code{condenser01\_film\_nusselt} ($1$~bar, $246$~kW/m$^2$).  In brackets: $D$ $10\,\%$ lower and higher.}\label{tab:cta-ratio}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& $0.3$~mm & $1$~mm & $3$~mm & $10$~mm \\
+\midrule
+$0.1$~bar & 0.986 (0.985--0.987) & 0.951 (0.940--0.958) & 0.632 (0.584--0.676) & 0.217 (0.196--0.238) \\
+$1$~bar & 0.983 (0.980--0.985) & 0.770 (0.719--0.812) & 0.299 (0.270--0.328) & 0.091 (0.082--0.100) \\
+\bottomrule
+\end{tabular}
+\end{table}
+The loss at the same film is larger at $1$~bar, because the tube asks for nearly three times the steam.  With the sensible heat (and its suction
+correction), the latent heat at $T_i$ and the thinner condensate film of the smaller flux put back, the share rises by at most $2.6$ points of a
+hundred at $0.1$~bar and $3.9$ at $1$~bar.  Fuller's diffusivity is $2\,\%$ below the recommended value \cite{MarreroMason1972} at 318~K and
+$7\,\%$ below it at 373~K.
+
+\paragraph{The film measured.}  Turned round, equation~\eqref{eq:cta-balance} gives $\delta$ from a measured flux and wall temperature,
+$\delta=\lambda\,cD\,\ln(y_i/y_b)/q$, with $y_i$ taken at the wall.  Hwang, Bang and Jerng \cite{HwangBangJerng2023} report a tube $0.75$~m high in a
+closed vessel.  At $2$~bar and air mole fractions of 0.17 to 0.65 their coefficients of 937, 406 and 225~W/(m$^2$\,K) give films of $2.61$,
+$2.34$ and $2.62$~mm; at $4$~bar 1178, 569 and 340~W/(m$^2$\,K) give $1.77$, $1.67$ and $1.56$~mm.  One mean film for each pressure returns the six coefficients
+within $7.3\,\%$.  The ratio of the two films is $1.51$; turbulent natural convection, $\mathrm{Sh}\propto(\mathrm{Gr\,Sc})^{1/3}$, gives
+$2^{2/3}=1.59$.  Along the plate that the same paper quotes the film is $6.0$~mm at $1$~m/s and $3.1$~mm at $3$~m/s.  The points are read from
+printed figures, and the paper states no uncertainty for them.
+
+\paragraph{The wet bulb.}  At a wet surface in unsaturated air the vapour leaves and the heat arrives through the same gas film,
+\begin{equation}\label{eq:cta-wetbulb}
+\frac{k}{\delta_T}\,(T_g-T_i)=\lambda\,\frac{cD}{\delta}\,\ln\frac{1-y_{w,b}}{1-y_{w,i}},\qquad \frac{\delta_T}{\delta}=\mathrm{Le}^{1/3},\qquad
+\mathrm{Le}=\frac{\alpha}{D},
+\end{equation}
+the second relation from the analogy of Chilton and Colburn \cite{ChiltonColburn1934}.  The film thickness cancels, which it does not do in
+equation~\eqref{eq:cta-balance}, where the heat leaves through the tube.  At 30~\textdegree C and $50\,\%$ relative humidity the engine's wet bulb,
+$21.86$~\textdegree C, makes the two sides $0.225$ and $0.231$~W/m.
+
+\paragraph{Validity.}  Steam and one gas that does not dissolve; a film at rest of declared thickness; no fog, no entrainment, no condensate from
+tubes above.  A film condenser of the engine (Section~\ref{sec:condenser-zones}) refuses a feed with air: the liquid density of the feed has no method.
+Rows: \file{bin/curate/c1062\_condensing\_rows.py}.  Chapter: \code{tool=condensing-through-air} of the EduTools Guide.
+
 \section{The water cooling tower: Merkel's enthalpy driving force}\label{ch:coolingTower}
 
 \begin{whatyoulllearn}
@@ -54760,11 +54830,10 @@ monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions
   \emph{Chem.\ Eng.\ Sci.} \textbf{54} (1999) 1787--1802.
   doi:10.1016/S0009-2509(99)00019-6.
 
-\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
-  of mineral scale formation in geothermal and oilfield operations using the
-  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
-  \emph{Geothermics} \textbf{35} (2006) 239--284.
-  doi:10.1016/j.geothermics.2006.03.001.
+\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
+  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
+  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
+  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
 
 \bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
 Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
@@ -54850,10 +54919,11 @@ electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
   parameters and process simulation}, Ph.D.\ thesis, Department of Chemical
   Engineering, Technical University of Denmark, 1997.
 
-\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
-  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
-  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
-  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
+\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
+  of mineral scale formation in geothermal and oilfield operations using the
+  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
+  \emph{Geothermics} \textbf{35} (2006) 239--284.
+  doi:10.1016/j.geothermics.2006.03.001.
 
 \bibitem{Thomsen2009Compendium} Thomsen, K., \emph{Electrolyte Solutions:
   Thermodynamics, Crystallization, Separation methods}, DTU Chemical
@@ -56162,6 +56232,21 @@ used as printed in \cite{SerthLestina2014}.
 \bibitem{Chen1966} Chen, J. C., ``Correlation for boiling heat transfer to
 saturated fluids in convective flow'', \emph{Ind. Eng. Chem. Process Des.
 Dev.} \textbf{5} (1966) 322--329.  Read: Eq.~18 and Figs.~6--7 (p.~326).
+
+\bibitem{ColburnHougen1934} Colburn, A. P., \& Hougen, O. A., ``Design of cooler
+condensers for mixtures of vapors with noncondensing gases,'' \emph{Ind.\ Eng.\ Chem.}
+\textbf{26}(11), 1178--1182 (1934), doi:10.1021/ie50299a011.  Bibliographic record matched;
+the text was not read.
+
+\bibitem{HwangBangJerng2023} Hwang, J.-H., Bang, J., \& Jerng, D.-W., ``Assessment of
+CUPID code used for condensation heat transfer analysis under steam-air mixture
+conditions,'' \emph{Nucl.\ Eng.\ Technol.} \textbf{55}(4), 1400--1409 (2023),
+doi:10.1016/j.net.2022.12.032.  Read; Tables~1 and 2, points from Figs.~4 and 5.
+
+\bibitem{ChiltonColburn1934} Chilton, T. H., \& Colburn, A. P., ``Mass transfer
+(absorption) coefficients: prediction from data on heat transfer and fluid friction,''
+\emph{Ind.\ Eng.\ Chem.} \textbf{26}(11), 1183--1187 (1934), doi:10.1021/ie50299a012.
+Bibliographic record matched; the text was not read.
 
 \bibitem{Turner1970} Turner, D. B., \emph{Workbook of Atmospheric
 Dispersion Estimates}, US EPA Office of Air Programs, Publication AP-26,

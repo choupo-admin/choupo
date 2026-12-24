@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 411,
-  "linkCount": 1785,
-  "chapterCount": 189,
+  "conceptCount": 414,
+  "linkCount": 1804,
+  "chapterCount": 190,
   "concepts": [
     {
       "id": "exact-differential",
@@ -205,6 +205,10 @@
       "key": "air-in-the-steam-and-the-air-cooling-zone",
       "title": "Air in the steam and the air-cooling zone",
       "linkedFrom": [
+        {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
         {
           "tool": "freeze-drying",
           "marks": 1
@@ -2368,6 +2372,10 @@
           "marks": 1
         },
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -3862,6 +3870,10 @@
           "marks": 1
         },
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "fitted-model-limits",
           "marks": 1
         },
@@ -4043,6 +4055,10 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -4398,6 +4414,10 @@
           "marks": 1
         },
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
           "marks": 1
         },
@@ -4684,6 +4704,10 @@
         },
         {
           "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -5013,6 +5037,10 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -5372,6 +5400,10 @@
       "linkedFrom": [
         {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -6445,6 +6477,10 @@
           "marks": 1
         },
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -6805,6 +6841,10 @@
       "title": "How thin is the layer a flow leaves?",
       "linkedFrom": [
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "one-flux-many-units",
           "marks": 1
         }
@@ -6974,6 +7014,70 @@
       "linkedFrom": [
         {
           "tool": "correlation-simplicity",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "condensation-curve",
+      "name": "Condensation curve",
+      "terms": [
+        "condensation curve",
+        "condensation curves"
+      ],
+      "not": [],
+      "tool": "condensing-through-air",
+      "toolLabel": "Condensing through air",
+      "key": "the-steam-leaves-the-air-stays",
+      "title": "The steam leaves, the air stays",
+      "linkedFrom": []
+    },
+    {
+      "id": "non-condensable-gas",
+      "name": "Non-condensable gas",
+      "terms": [
+        "non-condensable gas",
+        "non-condensable gases"
+      ],
+      "not": [],
+      "tool": "condensing-through-air",
+      "toolLabel": "Condensing through air",
+      "key": "the-steam-leaves-the-air-stays",
+      "title": "The steam leaves, the air stays",
+      "linkedFrom": [
+        {
+          "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
+        {
+          "tool": "freeze-drying",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "interface-temperature",
+      "name": "Interface temperature",
+      "terms": [
+        "interface temperature",
+        "interface temperatures"
+      ],
+      "not": [],
+      "tool": "condensing-through-air",
+      "toolLabel": "Condensing through air",
+      "key": "two-fluxes-that-must-agree",
+      "title": "Two fluxes that must agree",
+      "linkedFrom": [
+        {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "merkel",
           "marks": 1
         }
       ]
@@ -8344,6 +8448,10 @@
       "title": "Wet-bulb temperature",
       "linkedFrom": [
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "drying-balance",
           "marks": 1
         },
@@ -8965,6 +9073,10 @@
           "marks": 1
         },
         {
+          "tool": "condensing-through-air",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -9496,6 +9608,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         },
         {
@@ -10578,6 +10694,10 @@
       "linkedFrom": [
         {
           "tool": "diffusion-and-films",
+          "marks": 1
+        },
+        {
+          "tool": "condensing-through-air",
           "marks": 1
         }
       ]
@@ -13228,6 +13348,10 @@
         {
           "concept": "exergy",
           "in": "What is checked in each of the four cases"
+        },
+        {
+          "concept": "non-condensable-gas",
+          "in": "No film coefficient with air"
         }
       ]
     },
@@ -15981,6 +16105,69 @@
       ]
     },
     {
+      "tool": "condensing-through-air",
+      "label": "Condensing through air",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "saturation",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "film-condensation",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "flux",
+          "in": "Pure steam has nothing to cross"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "The steam leaves, the air stays"
+        },
+        {
+          "concept": "dew-point",
+          "in": "The steam leaves, the air stays"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "The steam leaves, the air stays"
+        },
+        {
+          "concept": "steady-state",
+          "in": "At the tube the air is richer still"
+        },
+        {
+          "concept": "concentration-polarisation",
+          "in": "At the tube the air is richer still"
+        },
+        {
+          "concept": "film-thickness",
+          "in": "At the tube the air is richer still"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "Two fluxes that must agree"
+        },
+        {
+          "concept": "air-blanketing",
+          "in": "Down the bundle it gets worse twice"
+        },
+        {
+          "concept": "wet-bulb-temperature",
+          "in": "The wet bulb is the same film read backward"
+        },
+        {
+          "concept": "lewis-number",
+          "in": "The wet bulb is the same film read backward"
+        }
+      ]
+    },
+    {
       "tool": "product-to-investment",
       "label": "From product to investment",
       "homes": 3,
@@ -16988,6 +17175,10 @@
           "in": "Rate-based model of a packed segment"
         },
         {
+          "concept": "interface-temperature",
+          "in": "Rate-based model of a packed segment"
+        },
+        {
           "concept": "effective-interfacial-area",
           "in": "Rate-based model of a packed segment"
         },
@@ -17827,6 +18018,10 @@
       "homes": 4,
       "marks": [
         {
+          "concept": "non-condensable-gas",
+          "in": "Pressures from the product to the pump"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Vapor pressure of ice at two temperatures"
         },
@@ -18311,6 +18506,10 @@
         {
           "concept": "partial-molar-property",
           "in": "Wet-bulb temperature of the inlet air"
+        },
+        {
+          "concept": "interface-temperature",
+          "in": "Enthalpy driving force"
         },
         {
           "concept": "overall-mass-transfer-coefficient",
@@ -20801,6 +21000,10 @@
         {
           "concept": "latent-heat",
           "in": "External fire"
+        },
+        {
+          "concept": "non-condensable-gas",
+          "in": "Runaway reaction, tube rupture and thermal expansion"
         },
         {
           "concept": "design-heuristic",
