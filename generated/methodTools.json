@@ -782,6 +782,7 @@
         "rayleigh",
         "steam-distillation",
         "equilibrium-or-rate-based",
+        "column-convergence",
         "stages-to-hardware",
         "residue-curves",
         "column-network",
@@ -868,6 +869,7 @@
             "rayleigh",
             "steam-distillation",
             "equilibrium-or-rate-based",
+            "column-convergence",
             "stages-to-hardware",
             "residue-curves",
             "column-network",
@@ -1951,6 +1953,12 @@
           "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
         },
         {
+          "tool": "column-convergence",
+          "label": "Convergence",
+          "why": "What the solver of a stage model does: residuals, sweeps and Newton, a temperature front that stalls it, and the start or specification to declare.",
+          "href": "/app/?workspace=methods&tool=column-convergence"
+        },
+        {
           "tool": "stages-to-hardware",
           "label": "Hardware",
           "why": "The decisions between a stage model and a real column: stages, diameter, efficiency, trays or packing, and the solvent of an absorber.",
@@ -2519,8 +2527,8 @@
       ]
     }
   ],
-  "liveTools": 184,
-  "registryTools": 184,
+  "liveTools": 185,
+  "registryTools": 185,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3682,6 +3690,20 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+    },
+    {
+      "id": "column-convergence",
+      "label": "Column convergence: watching the solver work",
+      "blurb": "Why a column solver stalls, and what to declare so it finishes.",
+      "level": "advanced",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "The residuals of a stage model and their norm, sweeps against Newton, the jump when the energy balances join, the temperature front that carries the difficulty of a sharp split, the four starts the engine tries, what a declared start changes, how to read a flat or a falling norm, and why a converged column can still be rejected.",
+      "origins": [
+        "engine",
+        "page"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=column-convergence"
     },
     {
       "id": "drying-balance",

@@ -3488,6 +3488,49 @@
         }
       ]
     },
+    "column-convergence": {
+      "references": [
+        {
+          "text": "Naphtali, L. M.; Sandholm, D. P. (1971). Multicomponent separation calculations by linearization. AIChE Journal 17(1), 148–153.",
+          "doi": "10.1002/aic.690170130",
+          "note": "The simultaneous Newton solution of the stage equations with their energy balances, the method of section 3.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690170130: authors, title, journal, volume, issue, pages and year matched; the text was not read for this chapter",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Kelley, C. T.; Keyes, D. E. (1998). Convergence Analysis of Pseudo-Transient Continuation. SIAM Journal on Numerical Analysis 35(2), 508–523.",
+          "doi": "10.1137/S0036142996304796",
+          "note": "When a march through an invented time reaches the steady state, and how its steps should grow (section 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/S0036142996304796: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "The line search that shortens a Newton step (section 5).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, series and year 2006 matched (the DOI is of the online edition of the same book)",
+            "date": "2026-11-24"
+          }
+        },
+        {
+          "text": "Henley, E. J.; Seader, J. D. (1981). Equilibrium-Stage Separation Operations in Chemical Engineering. Wiley. ISBN 978-0-471-37108-3.",
+          "note": "Textbook on stage calculations, with the bubble-point method and the simultaneous methods; a place to read further, not the source of any number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780471371083: title, Wiley, 1981, by-statement 'Ernest J. Henley and J. D. Seader' (C259 separations/heat/control audit; co-author re-read 2026-11-09)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "one-flux-many-units": {
       "references": [
         {

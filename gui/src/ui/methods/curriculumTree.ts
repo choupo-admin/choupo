@@ -450,6 +450,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
                 { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs." },
                 { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
+                { tool: "column-convergence", label: "Convergence", why: "What the solver of a stage model does: residuals, sweeps and Newton, a temperature front that stalls it, and the start or specification to declare." },
                 { tool: "stages-to-hardware", label: "Hardware", why: "The decisions between a stage model and a real column: stages, diameter, efficiency, trays or packing, and the solvent of an absorber." },
                 { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
                 { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
@@ -826,6 +827,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "tear-streams", label: "Tears", why: "Where to cut a recycle" },
           ],
           seeAlso: [
+            { tool: "column-convergence", why: "Newton and sweeps inside one unit: a distillation column that converges, and one that stalls." },
             { tool: "limiting-reactant", why: "Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant." },
           ],
         },

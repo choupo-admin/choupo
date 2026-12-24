@@ -3179,7 +3179,7 @@ traffic, published as \code{Q\_reboiler\_ownEnvelope\_kW}.  Under
 \code{fullMESH} the two agree and the closure is reported \emph{verified}
 (\file{column27}: 1342.18 and 1342.18~kW).  Under the constant-molal models
 they need not: on \file{column22} (toluene from n-hexadecane, very
-different latent heats) the duty is 4284.4~kW and the envelope 3633.7~kW.
+different latent heats) the duty is 4236.6~kW and the envelope 3656.5~kW.
 That gap is not a defect to report; it is the size of the constant-molal
 approximation on that mixture, and it is the reason to switch to
 \code{fullMESH} before quoting a duty.
@@ -3254,6 +3254,10 @@ A column that converges from its default start prints nothing of what
 follows.  When it does not, it climbs a ladder, and every rung is announced
 in the log and repeated as an advisory in the result.  No rung swaps in
 another model: the verdict is always the residual of the model you asked for.
+The EduTool \emph{Column convergence: watching the solver work}
+(\code{tool=column-convergence}) shows the iterates of this ladder on
+\file{column22}, and how to tell a column that needs another start from one
+that needs another specification.
 
 \begin{enumerate}[leftmargin=*,nosep,topsep=2pt]
 \item \textbf{The default seed.}  The feed composition on every stage and a
@@ -3318,15 +3322,15 @@ above, the log prints every key with ``default'' or ``declared'' and then
 \begin{lstlisting}
 [solver] column 'column22' (explicit pseudoTransient block):
   pseudo-transient continuation, 70 step(s), 4 rejected, 210 inner
-  Newton iterations, |F| 1.430e+00 -> 8.694e-02 (hand-off to the
+  Newton iterations, |F| 1.430e+00 -> 8.692e-02 (hand-off to the
   steady Newton at |F| <= 0.100000); the steady Newton then
-  CONVERGED in 32 iteration(s), |F| = 6.514e-10
+  CONVERGED in 21 iteration(s), |F| = 4.268e-10
 \end{lstlisting}
 Read it as: how long the march was (steps, rejections), where it started
 and where it handed off, and whether the steady Newton finished.  The
 answer is the steady Newton's; the march changes the path, never the
 solution.  On this column the thermodynamic profile is the cheaper cure
-(8 Newton iterations, \S\ref{sec:column-practice-examples}); the march
+(7 Newton iterations, \S\ref{sec:column-practice-examples}); the march
 earns its place where no good profile can be guessed.
 
 \paragraph{The fall-back.}  An aid that was asked for must not turn a
@@ -3621,11 +3625,11 @@ feed (300~K) of toluene and n-hexadecane.  \emph{The run prints:}
 [solver] column 'column22' (simultaneous): the MESH from the default
   seed did NOT converge; it was re-solved from the thermodynamic
   profile (the same equations, never another model) -- CONVERGED in
-  8 Newton iterations (the default seed stopped at |F| = 5.303e-02)
+  7 Newton iterations (the default seed stopped at |F| = 5.303e-02)
 \end{lstlisting}
 \emph{Look at:} the default ramp ran from 295 to 315~K while the column
-runs from 384 to 560~K; the duty (4284.4~kW) against its own envelope
-(3633.7~kW), the constant-molal gap of \S\ref{sec:column-practice-model}.
+runs from 384 to 560~K; the duty (4236.6~kW) against its own envelope
+(3656.5~kW), the constant-molal gap of \S\ref{sec:column-practice-model}.
 Add \code{seed thermodynamic;} and the column starts from the profile.
 
 \paragraph{\file{column23\_extractive\_ethanol\_water\_glycol}: a solvent.}

@@ -516,6 +516,9 @@ const ColdFromHeatTool = lazy(() =>
 const OperatingWindowTool = lazy(() =>
   import("./methods/OperatingWindowTool.js")
     .then((m) => ({ default: m.OperatingWindowTool })));
+const ColumnConvergenceTool = lazy(() =>
+  import("./methods/ColumnConvergenceTool.js")
+    .then((m) => ({ default: m.ColumnConvergenceTool })));
 const AbsorptionChillerTool = lazy(() =>
   import("./methods/AbsorptionChillerTool.js")
     .then((m) => ({ default: m.AbsorptionChillerTool })));
@@ -905,6 +908,7 @@ export function MethodsWorkspace() {
               : tool === "how-do-we-know-k" ? <KnowKTool />
               : tool === "methane-assembly" ? <MethaneAssemblyTool />
               : tool === "equilibrium-or-rate-based" ? <EquilibriumOrRateBasedTool />
+              : tool === "column-convergence" ? <ColumnConvergenceTool />
               : tool === "one-flux-many-units" ? <OneFluxManyUnitsTool />
               : tool === "bund" ? <BundTool />
               : tool === "letdown" ? <LetdownTool />

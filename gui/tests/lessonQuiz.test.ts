@@ -76,6 +76,7 @@ import { LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
 import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
+import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnConvergenceLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
@@ -716,6 +717,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "operating-window": {
     quiz: WINDOW_QUIZ, quizName: "WINDOW_QUIZ", lesson: WINDOW_STEPS, lessonName: "WINDOW_STEPS",
     file: "src/ui/methods/OperatingWindowTool.tsx",
+  },
+  "column-convergence": {
+    quiz: CONVERGENCE_QUIZ, quizName: "CONVERGENCE_QUIZ", lesson: CONVERGENCE_STEPS, lessonName: "CONVERGENCE_STEPS",
+    file: "src/ui/methods/ColumnConvergenceTool.tsx",
   },
   "absorption-chiller": {
     quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",

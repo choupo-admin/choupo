@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 383,
-  "linkCount": 1731,
-  "chapterCount": 182,
+  "conceptCount": 385,
+  "linkCount": 1743,
+  "chapterCount": 183,
   "concepts": [
     {
       "id": "exact-differential",
@@ -3353,6 +3353,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "reactor-ladder",
           "marks": 1
         },
@@ -4802,6 +4806,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "one-flux-many-units",
           "marks": 1
         },
@@ -4909,6 +4917,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "transfer-unit",
           "marks": 1
         },
@@ -4989,6 +5001,10 @@
         },
         {
           "tool": "fug",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -6068,6 +6084,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         },
@@ -6841,6 +6861,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "fault-diagnosis",
           "marks": 1
         },
@@ -6979,6 +7003,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "adsorption-operation",
           "marks": 1
         },
@@ -7086,6 +7114,10 @@
         },
         {
           "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -7241,6 +7273,10 @@
         },
         {
           "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -7761,6 +7797,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "transfer-unit",
           "marks": 1
         },
@@ -7928,6 +7968,33 @@
           "marks": 2
         }
       ]
+    },
+    {
+      "id": "temperature-front",
+      "name": "Temperature front of a column",
+      "terms": [
+        "temperature front"
+      ],
+      "not": [],
+      "tool": "column-convergence",
+      "toolLabel": "Column convergence: watching the solver work",
+      "key": "a-front-that-stands-somewhere",
+      "title": "A front that stands somewhere",
+      "linkedFrom": []
+    },
+    {
+      "id": "pseudo-transient-march",
+      "name": "Pseudo-transient march",
+      "terms": [
+        "pseudo-transient march",
+        "pseudo-transient continuation"
+      ],
+      "not": [],
+      "tool": "column-convergence",
+      "toolLabel": "Column convergence: watching the solver work",
+      "key": "the-four-attempts",
+      "title": "The four attempts",
+      "linkedFrom": []
     },
     {
       "id": "moisture-content",
@@ -10284,6 +10351,10 @@
           "marks": 1
         },
         {
+          "tool": "column-convergence",
+          "marks": 1
+        },
+        {
           "tool": "residue-curves",
           "marks": 1
         },
@@ -12302,6 +12373,10 @@
         },
         {
           "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "column-convergence",
           "marks": 1
         },
         {
@@ -16296,6 +16371,61 @@
         {
           "concept": "vapour-pressure",
           "in": "Column of Examples 1 and 2."
+        }
+      ]
+    },
+    {
+      "tool": "column-convergence",
+      "label": "Column convergence: watching the solver work",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "k-value",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "bubble-point",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "residual",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "initial-estimate",
+          "in": "Six numbers and six conditions"
+        },
+        {
+          "concept": "newton-method",
+          "in": "In sweeps, or all at once"
+        },
+        {
+          "concept": "jacobian",
+          "in": "In sweeps, or all at once"
+        },
+        {
+          "concept": "purity",
+          "in": "When the flows join in"
+        },
+        {
+          "concept": "dew-point",
+          "in": "The four attempts"
+        },
+        {
+          "concept": "relative-volatility",
+          "in": "The four attempts"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Reading a run that failed"
+        },
+        {
+          "concept": "tangent-plane-distance",
+          "in": "Zero residual, wrong column"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Zero residual, wrong column"
         }
       ]
     },

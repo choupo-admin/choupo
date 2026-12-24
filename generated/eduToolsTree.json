@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 184,
+      "chapterCount": 185,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -579,6 +579,12 @@
           "label": "Models",
           "why": "Tray efficiency, HETP and the rate-based model: when each describes a column.",
           "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+        },
+        {
+          "tool": "column-convergence",
+          "label": "Convergence",
+          "why": "What the solver of a stage model does: residuals, sweeps and Newton, a temperature front that stalls it, and the start or specification to declare.",
+          "href": "/app/?workspace=methods&tool=column-convergence"
         },
         {
           "tool": "stages-to-hardware",
@@ -2714,7 +2720,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 58,
+      "chapterCount": 59,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2859,6 +2865,12 @@
           "label": "Models",
           "why": "Tray efficiency, HETP and the rate-based model: when each describes a column.",
           "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+        },
+        {
+          "tool": "column-convergence",
+          "label": "Convergence",
+          "why": "What the solver of a stage model does: residuals, sweeps and Newton, a temperature front that stalls it, and the start or specification to declare.",
+          "href": "/app/?workspace=methods&tool=column-convergence"
         },
         {
           "tool": "stages-to-hardware",
@@ -3231,7 +3243,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 40,
+      "chapterCount": 41,
       "chapters": [
         {
           "tool": "column-system",
@@ -3304,6 +3316,12 @@
           "label": "Models",
           "why": "Tray efficiency, HETP and the rate-based model: when each describes a column.",
           "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+        },
+        {
+          "tool": "column-convergence",
+          "label": "Convergence",
+          "why": "What the solver of a stage model does: residuals, sweeps and Newton, a temperature front that stalls it, and the start or specification to declare.",
+          "href": "/app/?workspace=methods&tool=column-convergence"
         },
         {
           "tool": "stages-to-hardware",
@@ -3492,7 +3510,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 16,
+      "chapterCount": 17,
       "chapters": [
         {
           "tool": "column-system",
@@ -3565,6 +3583,12 @@
           "label": "Models",
           "why": "Tray efficiency, HETP and the rate-based model: when each describes a column.",
           "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+        },
+        {
+          "tool": "column-convergence",
+          "label": "Convergence",
+          "why": "What the solver of a stage model does: residuals, sweeps and Newton, a temperature front that stalls it, and the start or specification to declare.",
+          "href": "/app/?workspace=methods&tool=column-convergence"
         },
         {
           "tool": "stages-to-hardware",
@@ -5299,6 +5323,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "column-convergence",
+          "why": "Newton and sweeps inside one unit: a distillation column that converges, and one that stalls."
+        },
+        {
           "tool": "limiting-reactant",
           "why": "Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant."
         }
@@ -5895,6 +5923,14 @@
       "home": "distillation",
       "family": "distillation",
       "referencedFrom": []
+    },
+    {
+      "id": "column-convergence",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": [
+        "flowsheets"
+      ]
     },
     {
       "id": "drying-balance",
