@@ -101,6 +101,7 @@ Description
 #include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/SetSolids.H"
 
+#include <functional>
 #include <map>
 #include <string>
 #include <utility>
