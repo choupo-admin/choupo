@@ -8094,6 +8094,139 @@
           }
         }
       ]
+    },
+    "diffusion-and-films": {
+      "references": [
+        {
+          "text": "Einstein, A. (1905). Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen. Annalen der Physik 322(8), 549–560.",
+          "doi": "10.1002/andp.19053220806",
+          "note": "The random walk of small particles and its mean square distance.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/andp.19053220806: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Marrero, T. R.; Mason, E. A. (1972). Gaseous Diffusion Coefficients. Journal of Physical and Chemical Reference Data 1(1), 3–118.",
+          "doi": "10.1063/1.3253094",
+          "note": "The recommended gas values of section 5 with their uncertainty (Tables 11 to 13, Equations 4.3-1 and 4.3-2), and how gas pairs are measured.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the reprint served openly by NIST, srd.nist.gov/jpcrdreprint/1.3253094.pdf: title page and pages 32 to 36 read (equations 4.3-1 and 4.3-2, Figure 4, Tables 10 to 13); authors, title, journal, volume, issue and pages as printed",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Fuller, E. N.; Schettler, P. D.; Giddings, J. C. (1966). New method for prediction of binary gas-phase diffusion coefficients. Ind. Eng. Chem. 58(5), 18–27.",
+          "doi": "10.1021/ie50677a007",
+          "note": "The correlation for the diffusivity of a gas pair.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50677a007: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Wilke, C. R.; Chang, P. (1955). Correlation of diffusion coefficients in dilute solutions. AIChE Journal 1(2), 264–270.",
+          "doi": "10.1002/aic.690010222",
+          "note": "The correlation for a trace of a solute in a liquid.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690010222: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Vignes, A. (1966). Diffusion in Binary Solutions. Variation of Diffusion Coefficient with Composition. Industrial & Engineering Chemistry Fundamentals 5(2), 189–199.",
+          "doi": "10.1021/i160018a007",
+          "note": "The rule of section 6 between the two ends of a liquid mixture.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i160018a007: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Cullinan, H. T.; Toor, H. L. (1965). Diffusion in the Three-Component Liquid System Acetone-Benzene-Carbon Tetrachloride. Journal of Physical Chemistry 69(11), 3941–3949.",
+          "doi": "10.1021/j100895a050",
+          "note": "The four measured numbers of a mixture of three liquids.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/j100895a050: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Lewis, W. K.; Whitman, W. G. (1924). Principles of Gas Absorption. Industrial & Engineering Chemistry 16(12), 1215–1220.",
+          "doi": "10.1021/ie50180a002",
+          "note": "The film picture of gas absorption.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50180a002: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Danckwerts, P. V. (1951). Significance of Liquid-Film Coefficients in Gas Absorption. Industrial & Engineering Chemistry 43(6), 1460–1467.",
+          "doi": "10.1021/ie50498a055",
+          "note": "A liquid surface that is renewed, as an alternative to the still film.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50498a055: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Chilton, T. H.; Colburn, A. P. (1934). Mass Transfer (Absorption) Coefficients: Prediction from Data on Heat Transfer and Fluid Friction. Industrial & Engineering Chemistry 26(11), 1183–1187.",
+          "doi": "10.1021/ie50299a012",
+          "note": "The analogy behind the exponent 2/3 of the boundary layer.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50299a012: authors, title, container, volume 26, issue 11, pages 1183-1187 and year 1934 matched; text not read",
+            "date": "2026-12-15"
+          }
+        },
+        {
+          "text": "Rocha, J. A.; Bravo, J. L.; Fair, J. R. (1996). Distillation Columns Containing Structured Packings: A Comprehensive Model for Their Performance. 2. Mass-Transfer Model. Ind. Eng. Chem. Res. 35(5), 1660–1667.",
+          "doi": "10.1021/ie940406i",
+          "note": "The law for the sheet packing of sections 7 and 8.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie940406i: authors, title (part 2), container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
+          "doi": "10.1205/026387699526520",
+          "note": "The law for the ring packing of section 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Geraldes, V.; Afonso, M. D. (2007). Prediction of the concentration polarization in the nanofiltration/reverse osmosis of dilute multi-ionic solutions. Journal of Membrane Science 300(1–2), 20–27.",
+          "doi": "10.1016/j.memsci.2007.04.025",
+          "note": "The stirred cell with dye, sodium and chloride ions of sections 7 to 9.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.memsci.2007.04.025: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Bird, R. B.; Stewart, W. E.; Lightfoot, E. N. (2002). Transport Phenomena, 2nd ed. Wiley. ISBN 0471410772.",
+          "note": "Textbook treatment of diffusion in gases, liquids and films.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

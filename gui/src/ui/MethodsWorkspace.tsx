@@ -168,6 +168,8 @@ const CompressionTool = lazy(() =>
   import("./methods/CompressionTool.js").then((m) => ({ default: m.CompressionTool })));
 const DryerSelectionTool = lazy(() =>
   import("./methods/DryerSelectionTool.js").then((m) => ({ default: m.DryerSelectionTool })));
+const DiffusionFilmsTool = lazy(() =>
+  import("./methods/DiffusionFilmsTool.js").then((m) => ({ default: m.DiffusionFilmsTool })));
 const QualityControlTool = lazy(() =>
   import("./methods/QualityControlTool.js").then((m) => ({ default: m.QualityControlTool })));
 const FaultDiagnosisTool = lazy(() =>
@@ -829,6 +831,7 @@ export function MethodsWorkspace() {
               : tool === "dryer-selection" ? <DryerSelectionTool />
               : tool === "fault-diagnosis" ? <FaultDiagnosisTool />
               : tool === "quality-control" ? <QualityControlTool />
+              : tool === "diffusion-and-films" ? <DiffusionFilmsTool />
               : tool === "loop-placement" ? <LoopPlacementTool />
               : tool === "merkel" ? <MerkelTool />
               : tool === "rayleigh" ? <RayleighTool />
