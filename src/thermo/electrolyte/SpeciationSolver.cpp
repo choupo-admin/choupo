@@ -1050,7 +1050,30 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                 }
                 kept.push_back(std::move(r));
             }
-            reactions_ = std::move(kept);
+            //  A closed set that declares its complexes answers for every other
+            //  one of its ions too: CaOH+, written Ca - H + water, is the
+            //  Ca-OH association the pair rule above cannot read as a pair.
+            //  With an ion foreign to the set the reaction stays, and the set
+            //  refuses that ion by name.
+            const SetSolids* const net = activity_->setSolids();
+            reactions_.clear();
+            for (auto& r : kept)
+            {
+                bool inside = net && activity_->leavesOut(r.species);
+                VirialCarried vc;
+                for (const auto& [ion, nu] : r.masters)
+                {
+                    if (!inside) break;
+                    inside = net->admitsIon(ion);
+                    vc.masters.push_back(ion);
+                    vc.pair += (vc.pair.empty() ? "" : "-")
+                             + (nu < 0.0 && ion == solvent_.lyonium ? solvent_.lyate : ion);
+                }
+                if (!inside) { reactions_.push_back(std::move(r)); continue; }
+                vc.record  = r.record;
+                vc.species = r.species;
+                virialCarried_.push_back(std::move(vc));
+            }
             undeclaredPairs_.assign(undeclared.begin(), undeclared.end());
         }
         // Gas dissolution (Henry) constants for the OPEN-system option

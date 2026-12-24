@@ -129,6 +129,9 @@ public:
     //  two of its ions the association is in the parameters, so the tree
     //  network's complex of those two ions is not formed beside it.
     PairComplexes pairComplexes(const std::string& a, const std::string& b) const override;
+    //  The same declaration for a complex of the set's ions that is not
+    //  written as two of them: CaOH+ is Ca++ - H+ + water in the network.
+    bool leavesOut(const std::string& complex) const override;
 
     //  The set is closed: it owns the whole liquid, so it prices the solids of
     //  its own record and no other (SetSolids.H).

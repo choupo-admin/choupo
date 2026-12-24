@@ -522,6 +522,13 @@ AqueousActivity::PairComplexes ExtendedUNIQUAC::pairComplexes(const std::string&
     return pc;
 }
 
+bool ExtendedUNIQUAC::leavesOut(const std::string& complex) const
+{
+    const auto it = sp_.find(complex);
+    return complexesDeclared_ && (it == sp_.end() || !it->second.refused.empty())
+        && std::find(complexes_.begin(), complexes_.end(), complex) == complexes_.end();
+}
+
 std::string ExtendedUNIQUAC::domainNote(const IonState& st) const
 {
     std::map<std::string, double> m;

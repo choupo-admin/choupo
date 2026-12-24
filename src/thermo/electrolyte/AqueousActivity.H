@@ -238,6 +238,12 @@ public:
     virtual void announceParameters(const IonState& /*st*/,
                                     std::ostream& /*os*/) const {}
 
+    // Whether the model's set OWNS ITS NETWORK and leaves this complex out: it
+    // declares the complexes it was fitted with, carries no species of this
+    // name and does not list it, so the association is in its coefficients.
+    // Default false: the set does not say, and the pair rule below decides.
+    virtual bool leavesOut(const std::string& /*complex*/) const { return false; }
+
     // WHICH COMPLEXES A PAIR'S PARAMETERS WERE FITTED WITH (C697).  A virial
     // set regressed on complete dissociation carries a cation-anion pair's
     // association INSIDE its coefficients (the beta2 of a 2-2 sulfate is that
