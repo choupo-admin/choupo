@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 309 records already exist
+## 1. Why an index, when 314 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 309 design records, **226 state a rejected alternative and 83 do not** —
+- Of 314 design records, **229 state a rejected alternative and 85 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -67,6 +67,8 @@ direction is an error.
 
 | record | kind | alt | status |
 |---|---|---|---|
+| [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | ADR | no | **SHIPPED on the development line (2026-12): extended UNIQUAC as a per-ion model of the aqueous route** -- one excess Gibbs function gives ion activities, water activity and heat of mixing; each published paper is a CLOSED, NAMED parameter set (`data/standards/parameters/ExtendedUNIQUAC/<set>/`), and pairs of two sets are never mixed. Known limit: the heat of dilution of NaOH from the ions fails above 6 mol/kg (-60 % at 22 mol/kg). No rejected alternative is recorded |
+| [`libr-water-patek2006.md`](../design/libr-water-patek2006.md) | ADR | no | **SHIPPED 2026-12-23 (C776 M3), PROPS LEVEL ONLY** -- LiBr-water 273-500 K by the Patek-Klomfar 2006 formulation in ONE home (`src/thermo/electrolyte/PatekLiBr.{H,cpp}`, record `data/standards/parameters/PatekLiBr/LiBr-water.dat`), read by the props operation `saltSolutionTables`; the paper's Table 9 is held at load to one unit of its last printed digit; Boryta's crystallisation line refuses a colder state and returns the margin inside; h and s are printed on the PAPER's datum and said so.  NOT DONE, by decision: the salt datum B (and B_s) against the engine's elements datum, and the builder route that would let a flowsheet package select the model.  No rejected alternative is recorded |
 | [`random-packings.md`](../design/random-packings.md) | ADR | yes | **BUILT 2026-11-25 (C513)** -- the random-packing law: Billet & Schultes 1999 first (hydraulics AND mass transfer from six per-packing constants; `model BilletSchultes;` in the rate-based segment), Onda and Bravo-Fair next as the independent cross-check; five Table 2a records; in-sample for the law, no held-out measurement of a random packing in hand, so none is claimed.  The 0.03 N/m surface-tension floor binds on every organic liquid (open reading). |
 | [`parity-with-an-open-reaction-library.md`](../design/parity-with-an-open-reaction-library.md) | STUDY | yes | **STUDY + PROPOSAL, AWAITING Vítor's scope ruling -- 2026-10-25 (DEV.md 4c C160, phase 0; no engine code).**  The inventory of Choupo's thermodynamics, kinetics, reactors and transport measured in the code with `file:line`, a parity matrix against the 3.2 documentation and the 68-example gallery of an open-source (BSD-3) reaction library used ONLY as a curation-time oracle, twelve confirmed gaps, a recommended scope, an architecture with no second home, nine landable phases, and oracle tolerances per problem class with the three error classes (implementation / numerical method / legitimate formulation difference) kept apart.  Headline finding: the CHEMKIN-style rate forms and the stiff integrator live ONLY inside `batchReactor` (constant volume, pressure never computed), so `cstr`/`pfr` cannot reach them -- phase 1 is that extraction.  Rejected: linking the library at run time, vendoring its or GRI-Mech's files, comparing against the library's own data, refitting Choupo polynomials for the comparison, a skip-when-absent oracle gate, 1-D flames.  RESERVED: the scope; the GRI-Mech 3.0 licence reading (its H/O subset ships verbatim in three tutorials) |
 | [`adsorption-isotherms-from-laboratory-data.md`](../design/adsorption-isotherms-from-laboratory-data.md) | ADR | no | **PAGE BUILT AND SOURCE-CHECKED 2026-11-12** -- the `adsorption-isotherms` EduTool fits the linear, Langmuir and Freundlich isotherms to laboratory (c, q) points in TypeScript (a declared departure from the GUI credo's zero-physics rule, badge `page`) because the engine has `henry` and `langmuir` in gas partial pressure only and no Freundlich; section 7 is the source-check table (18 rows, one correction: the Freundlich exponent is written n as the course text writes it); the engine-side liquid-phase isotherm is a proposal, not built |
@@ -410,6 +412,9 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1010-heat-pump-glass-3d.md`](../design/c1010-heat-pump-glass-3d.md) | DESIGN | yes | **2026-12-20, C1010 DESIGNED and REVIEWED, not built** -- a typical vapour-compression heat pump as an augmented-glass 3D scene: one pure scene mounted in two chapters on their own runs (`heat-pump-cycle` ammonia, `cold-from-heat` water), no fluid toggle; both cases to 1 kg/s; COP and the condenser's desuperheat/subcool split are page arithmetic in one facts home, marked page; engine requests E1-E3 (review `docs/reviews/2026-12-20-c1010-design-review.md`, decisions R1-R13 in section 10) |
 | [`c1011-refrigerant-choice.md`](../design/c1011-refrigerant-choice.md) | DESIGN | yes | **2026-12-20, C1011 DESIGNED and REVIEWED, not built** -- which refrigerants the law allows and why some are energetically better: the EU fluorinated-gases regulation read from the consolidated text with its corrigenda into one dated JSON (gate check_dated_readings, nightly check_law_currency); the energy comparison by engine runs of one cycle over the catalogue fluids, blocked on engine defect E1 (two saturation temperatures at one pressure on a cubic); the law half lands first (decisions R1-R14 in section 10) |
 | [`c1012-optimisation-kkt-global-networks.md`](../design/c1012-optimisation-kkt-global-networks.md) | DESIGN | yes | **2026-12-20, C1012 DESIGNED and REVIEWED, not built** -- the KKT conditions shown on the engine's own certificate, a pooling problem with named carrier streams whose two optima the engine certifies today, McCormick relaxation and branch-and-bound as labelled page arithmetic under six conditions, heat-exchanger networks by the sequential route on three cases and a water-use network; engine requests ordered E9, E12, E3, E2a, E2b, E1, E10, E6, E8, E5, E4 (decisions R1-R11 in section 10) |
+| [`c1049-two-rulers.md`](../design/c1049-two-rulers.md) | DESIGN | yes | **2026-12-24, C1049 DESIGNED and BUILT the same day** (`two-electrolyte-rulers`) -- the EduTool chapter on choosing an electrolyte model (Pitzer the fine ruler, extended UNIQUAC the coarse one, eNRTL for other solvents and amines, dedicated formulations): eight sections, seven figures possible from the branch build/extended-uniquac, three waiting for the engine, and five facts of the order that the branch qualifies |
+| [`c1050-properties-from-one-function.md`](../design/c1050-properties-from-one-function.md) | DESIGN | yes | **2026-12-24, C1050 DESIGNED, ACCEPTED and BUILT the same day** (`excess-properties`, `electrolyte-property-ledger`) -- how every property a unit operation needs comes out of one excess Gibbs function: a general chapter on ethanol-water (engine of main), then a chapter on one brine with extended UNIQUAC; rejected: one chapter on extended UNIQUAC alone, and an interactive page that follows one number |
+| [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
 
 ### Historical
@@ -463,7 +468,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**83 of 309 records state no rejected alternative.**  For a FORUM or a STUDY
+**85 of 314 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

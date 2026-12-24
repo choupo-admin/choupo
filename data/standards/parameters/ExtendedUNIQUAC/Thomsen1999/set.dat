@@ -1,0 +1,103 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Thomsen1999/set.dat -- the extended UNIQUAC
+  parameter SET of Thomsen and Rasmussen, Chem. Eng. Sci. 54 (1999)
+  1787-1802 (Appendix, Tables 8-10, pp. 1796-1797), for water, the ions
+  H+, Na+, K+, NH4+, Cl-, SO4--, HSO4-, NO3-, OH-, HCO3-, CO3--, NH2COO-
+  and the molecular solutes NH3 and CO2.
+
+  One set, one source.  Its three records are read together and nothing
+  from another set is mixed in: the 1999 paper RE-FITTED some pairs it
+  shares with the earlier work (NH4+, HCO3-: "it was however found
+  necessary to re-evaluate the parameters for the ammonium and the
+  bicarbonate ions", p. 1789), so a pair is read from Tables 9-10 or not
+  at all.  The one exception, stated by the paper itself: Table 8 prints r
+  and q only for the six species "treated in this work"; for the others
+  the paper points to Thomsen et al. (1996) and Thomsen (1997) (p. 1789),
+  and species.dat takes them from the thesis table, row by row (`from`).
+    set.dat           the model's fixed numbers and the set's windows;
+    species.dat       r and q (Table 8, p. 1796; thesis Table 1, p. 72);
+    interactions.dat  u0 and ut of every printed pair (Tables 9 and 10,
+                      p. 1797), 120 pairs of 15 species.
+
+  THE MOLECULAR SOLUTES.  CO2 and NH3 are solutes of the model, on the
+  same unsymmetric convention as the ions (hypothetical ideal solution of
+  unit molality, p. 1788), with no Debye-Hueckel term of their own (charge
+  0).  CO2 is the engine species CO2aq and is served.  NH3 (label NH3aq)
+  and the carbamate ion NH2COO- have NO engine species record: their r, q
+  and every interaction are kept in the records, as printed, and the
+  engine refuses each by name at use (no charge or identity is guessed).
+
+  NOT IN THIS SET, said plainly:
+    * the vapour phase (Soave-Redlich-Kwong, p. 1788) and the standard-
+      state chemical potentials (NIST tables, p. 1788): not the excess
+      function;
+    * the standard-state heat capacities (Table 8 columns a, b, c);
+    * the solids (ammonium bicarbonate, carbamate, carbonate and
+      sesquicarbonate, eqs. 9-12) and their constants;
+    * pressure: the model has none in the liquid; its stated window is
+      0-100 bar (abstract, p. 1787).
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSet;
+schemaVersion 1;
+
+name         Thomsen1999;
+model        extendedUNIQUAC;
+convention   Thomsen1999-x;      // mole fraction, water symmetric, solutes unsymmetric (pp. 1788-1789)
+
+source       "K. Thomsen, P. Rasmussen, Modeling of vapor-liquid-solid equilibrium in gas-aqueous electrolyte systems, Chem. Eng. Sci. 54 (1999) 1787-1802 (doi 10.1016/S0009-2509(99)00019-6)";
+
+// the short citation the engine's messages give for this set
+citation     "Thomsen & Rasmussen 1999";
+
+// the label the set uses for the solvent; every other label is an engine
+// species name (species/<name>.dat) where the engine has one
+solvent      H2O;
+
+// ---- fixed numbers of the model ------------------------------------------------
+// The 1999 paper prints no equation of the excess function: "the aqueous-
+// phase activity coefficients are determined by the extended UNIQUAC model
+// (Thomsen et al., 1996)" (p. 1788).  These are that model's definition
+// (Thomsen, Rasmussen & Gani, Chem. Eng. Sci. 51 (1996) 3683, Appendix), the
+// same numbers as set Thomsen1996 -- the model, not a regressed parameter.
+fixed
+{
+    z            10;         // coordination number, 1996 below eq. (A1)
+    b            1.50;       // (kg/mol)^0.5, 1996 below eq. (A8)
+    Tref         298.15;     // K: u = u0 + ut (T - 298.15), Tables 9-10 captions
+    debyeHuckelA
+    {
+        a0       1.131;
+        a1       1.335e-3;
+        a2       1.164e-5;
+        T0       273.15;
+        Trange   ( 273.15 383.15 );
+    }
+}
+
+// ---- complexes ---------------------------------------------------------------
+// No ion pair or complex beyond the species of the set: HSO4-, HCO3- and
+// NH4+ are species of the set (formed by the speciation), every other
+// association of two of its ions is inside the energies.
+complexes    ( );
+
+// ---- windows -----------------------------------------------------------------
+// STATED by the authors: 0-110 C, 0-100 bar, up to about 80 mol/kg ammonia
+// (abstract, p. 1787).  "For HCl, NaOH, and KOH the upper concentration limit
+// is 6 mol (kg H2O)-1, for HNO3 the upper concentration limit is 2 mol
+// (kg H2O)-1" (p. 1790).  Announced, never refused.
+windows
+{
+    Trange       ( 273.15 383.15 );    // K
+    TrangeSource "p. 1787";
+    maxMolalitySource "p. 1790";
+    maxMolality
+    {
+        HCl      6;      // mol/kg, p. 1790
+        HNO3     2;      // mol/kg, p. 1790
+        OH       6;      // mol/kg of OH- (NaOH, KOH), p. 1790
+    }
+}
+
+// every species of Tables 8-10 other than water (the members of the set);
+// NH3aq and NH2COO are members the engine refuses at use (no record)
+ions        ( H Na K NH3aq NH4 Cl SO4 HSO4 NO3 OH CO2aq HCO3 CO3 NH2COO );

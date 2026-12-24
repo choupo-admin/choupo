@@ -171,7 +171,7 @@ export function fallbackBoxSvg(sheet: DesignSheet): string {
   sheet.inlets.forEach((pt, i) => p.push(stub(i, sheet.inlets.length, "in", pt)));
   sheet.outlets.forEach((pt, i) => p.push(stub(i, sheet.outlets.length, "out", pt)));
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" `
-    + `role="img" aria-label="labelled box for ${esc(sheet.equipment)}">`
+    + `role="img" aria-label="labeled box for ${esc(sheet.equipment)}">`
     + p.join("") + "</svg>";
 }
 
@@ -411,7 +411,7 @@ export function columnTowerSvg(d: ColumnDrawing): ColumnSchematic {
   if (d.hasCondenser) {
     box(BX, 44, BW, 38, "condenser", "shell-and-tube");
     line([[xR, top + 14], [452, top + 14], [452, 63], [BX, 63]], coldInk,
-         "overhead vapour", [xR + 6, top + 8]);
+         "overhead vapor", [xR + 6, top + 8]);
     if (d.hasRefluxDrum) {
       box(BX, 118, BW, 38, "reflux drum", "condensate holdup");
       line([[BX + BW / 2, 82], [BX + BW / 2, 118]], coldInk);
@@ -435,7 +435,7 @@ export function columnTowerSvg(d: ColumnDrawing): ColumnSchematic {
     line([[xR, bot - 10], [452, bot - 10], [452, 347], [BX, 347]], hotInk,
          "to reboiler", [xR + 6, bot - 14]);
     line([[BX, 327], [428, 327], [428, bot - 30], [xR, bot - 30]], hotInk,
-         "vapour return", [xR + 6, bot - 34]);
+         "vapor return", [xR + 6, bot - 34]);
     if (botOut)
       line([[BX + BW, 347], [PROD, 347]], hotInk,
            `${botOut.global || "bottoms"}${degC(botOut.T)}`,
@@ -859,7 +859,7 @@ export function trainSchematicSvg(sheets: readonly DesignSheet[],
       + "are the per-train numbers their sheets carry.", who: "choupo" },
     { text: "Each box's rows carry their provenance in ink and in the word: the case's declared maxima and "
       + "ratings, the unit's own counts, Choupo's computed flows.", who: null },
-    { text: "A bank's `headers` row lists its feed / brine / permeate header bores in metres (the nominal bore the "
+    { text: "A bank's `headers` row lists its feed / brine / permeate header bores in meters (the nominal bore the "
       + "header sizer picked from the case's declared list); the rack elevation draws them.", who: "declared" },
     { text: "Roles are found from the streams the sheets name, never from unit names. Pipes, valves and "
       + "headers are not drawn here (see the rack elevation); the lines are the flowsheet's connections.", who: null },
@@ -910,6 +910,6 @@ export function noSchematicReason(equipment: string): string {
       + "ID — to draw.  A sheet from a Kern design (`design { method Kern; }` "
       + "in the postDict) carries one, and the exchanger datasheet draws it.";
   return `No schematic is registered for equipment kind '${equipment}'. `
-    + "A labelled box beats a wrong picture: nothing is approximated from "
+    + "A labeled box beats a wrong picture: nothing is approximated from "
     + "another kind's geometry.";
 }

@@ -1,0 +1,67 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Substance: Lithium bromide (LiBr, CAS 7550-35-8)
+
+  A non-volatile, fully dissociating 1-1 salt (Li+ + Br-), the absorbent of
+  the LiBr-water absorption cycle.  The solution's properties are the
+  PatekLiBr formulation (parameters/PatekLiBr/LiBr-water.dat, which also
+  holds the NBS and Parker 25 C anchors of the solution); the ions live in
+  species/Li.dat and species/Br.dat.
+
+  This record: identity, molar mass, ion stoichiometry and the formation
+  data of the anhydrous crystal, as the NBS tables print them.  Absent, never
+  zero: solubility (the crystallisation line is Boryta's points in the
+  PatekLiBr record), crystal density, heat capacity, and the hydrates.  The
+  hydrates are distinct solids (Boryta: LiBr.2H2O is the stable solid from
+  2.9 to 42.8 C); the NBS tables print them on p. 2-293 (LiBr.H2O cr,
+  LiBr.2H2O cr) and curating them is a later act.
+
+  The ideal-gas data of LiBr(g) (formation enthalpy, absolute entropy and
+  the NASA 9-coefficient Cp, 200-6000 K) are in NASA/TP-2002-211556
+  (McBride, Zehe & Gordon 2002), appendix D, p. 144, entry LiBr, and
+  Table B1, p. 23; they are NOT carried.  A salt that is a component has
+  one home here, and the thermoTables import leaves a name components/
+  holds out (thermoTables/NASA-TP-2002-211556/INDEX.md, as for NaOH).
+
+  Source of every value: D. D. Wagman et al., The NBS tables of chemical
+  thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) Suppl. 2,
+  Table 98 (Li, prepared 1980), p. 2-292 (PDF p. 300); 298.15 K, 0.1 MPa.
+  Read off the page image twice (200 dpi page, 300 dpi crop), 2026-12-23;
+  the readings agree.
+\*---------------------------------------------------------------------------*/
+
+name           LiBr;
+formula        LiBr;
+CAS            7550-35-8;
+reviewStatus   interim;        // transcribed and read twice; not yet read back by a curator
+
+MW             86.844;         // g/mol (= kg/kmol), 6.94 + 79.904 (IUPAC 2021 abridged); Wagman 1982 p. 2-292 prints 86.8500
+role           nonvolatile;    // a dissolved salt never enters the vapour (K = 0)
+
+// APPARENT COMPONENT view -- the balance/representation map (apparent -> ions).
+// The van't Hoff factor is DERIVED from it (Component.cpp), never stored twice.
+dissociatesTo  { Li 1; Br 1; }   // ion stoichiometry (formula-like identity)
+
+// SOLID PHASE view: the anhydrous crystal, LiBr(cr).
+solidPhases
+{
+    lithiumBromide
+    {
+        dissolutionReaction { masters ( { ion Li; nu 1; } { ion Br; nu 1; } ); }
+
+        thermochemistry
+        {
+            Hf298  -351213;    // J/mol, DfH of LiBr(cr), printed -351.213 kJ/mol
+            S298   74.27;      // J/(mol.K), S of LiBr(cr), printed 74.27
+            source "Wagman et al., J. Phys. Chem. Ref. Data 11 (1982) Suppl. 2, Table 98, p. 2-292 (PDF 300), LiBr cr: DfH -351.213 kJ/mol, DfG -342.00 kJ/mol, S 74.27 J/(mol K); Cp and DfH(0 K) not printed";
+        }
+    }
+}
+
+provenance
+{
+    MW
+    {
+        origin        literature;
+        method        "Wagman et al., J. Phys. Chem. Ref. Data 11 (1982) Suppl. 2, p. 2-292 (PDF 300), LiBr formula weight 86.8500; the PatekLiBr record's M_LiBr (Patek & Klomfar 2006, p. 567) is the same 0.08685 kg/mol";
+    }
+}

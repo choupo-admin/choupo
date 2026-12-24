@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+//  Saturated steam at 1.35 bar.  A saturated supply sits ON the saturation
+//  line, so the file says which phase it is.
+componentMolarFlows
+{
+    water   65.0 kmol/h;
+}
+T               381.368 K;
+P               1.35 bar;
+phase           gas;

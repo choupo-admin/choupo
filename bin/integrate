@@ -2390,7 +2390,8 @@ def cases_called(wt, name):
     """The tracked case directories (holding an `expected`) of that name."""
     if not re.fullmatch(r"[\w.+-]+", name):
         return []
-    got = git(wt, "ls-files", "--", f":(glob)tutorials/**/{name}/expected") or ""
+    got = git(wt, "ls-files", "--", f":(glob)tutorials/**/{name}/expected",
+              f":(glob)data/curation/**/{name}/expected") or ""
     return sorted(f.rsplit("/", 1)[0] for f in got.split())
 
 

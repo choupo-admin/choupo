@@ -141,6 +141,7 @@ public:
     //  sum, E-theta).  Null: the tree, byte-identical to the default model.
     explicit PitzerHMW(std::shared_ptr<const PitzerSet> set) : set_(std::move(set)) {}
     const PitzerSet* pitzerSet() const { return set_.get(); }
+    const SetSolids* setSolids() const override { return set_ ? &set_->solids : nullptr; }
     const std::string& modelName() const override;
 
     //  The HMW parameters are regressed against MEAN activity coefficients
@@ -175,6 +176,7 @@ public:
     //  AqueousActivity::pairComplexes.
     PairComplexes pairComplexes(const std::string& cation,
                                 const std::string& anion) const override;
+    bool needsPairRecord() const override { return true; }
 
     // TIER-1 self-test (the skeptic's gate): for EVERY binary in the Pitzer
     // pairs catalogue, assert this multi-ion model's single-salt-solution mean

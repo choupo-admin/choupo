@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Solution properties: LITHIUM BROMIDE dissolved in liquid WATER -- the
+  REGISTRATION of the set's dedicated formulation (C776 S2, 2026-12-23).
+
+  The set {LiBr, water} has a formulation written for it alone: Patek &
+  Klomfar, Int. J. Refrig. 29 (2006) 566 (vapour pressure, density, cp, h,
+  s, 273-500 K, 0-75 wt %).  A case never names it.  The engine forms the
+  package's component set, sorted case-insensitively (`LiBr-water`, this
+  file's name), reads this record at package build, loads the kernel the
+  block below names from its coefficient record
+  parameters/<model>/<set>.dat (here parameters/PatekLiBr/LiBr-water.dat,
+  where the paper's numbers, citation and window live), and announces it.
+  A package whose set is not exactly {LiBr, water} reads another file and
+  finds nothing; `dedicatedFormulation off;` in a case's thermoPhysPropDict
+  switches the result off (src/thermo/DedicatedFormulation.H).
+
+  This file carries no number: no heat of solution (`dHsoln`) and no density
+  law (`liquidDensity`), so neither the enthalpy tier (SolutionRegistry) nor
+  the liquid-density kernel (SolutionLaw) reads a value from it.
+\*---------------------------------------------------------------------------*/
+
+solute      LiBr;
+solvent     water;
+
+dedicatedFormulation
+{
+    model   PatekLiBr;     // the kernel, src/thermo/electrolyte/PatekLiBr.{H,cpp}
+}

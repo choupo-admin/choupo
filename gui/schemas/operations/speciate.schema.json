@@ -16,13 +16,6 @@
  "description": "Aqueous speciation: distributes the declared analytical totals over the curated equilibrium network and reports every species, its activity coefficient, the ionic strength, the water activity and the mineral saturation indices. By default it is SI-ONLY — it says which solids are supersaturated without precipitating any. Adding an `equilibrate { minerals ( ... ) }` block lets the NAMED solids precipitate to their SI = 0 ceiling; naming the allowed set is the author's decision and is required, because which solid a brine is permitted to drop is chemistry, not a default.",
  "type": "object",
  "properties": {
-  "compareWith": {
-   "type": "string",
-   "enum": ["bromley"],
-   "title": "Compare with an engineering family",
-   "description": "Opt-in (C698 S5): prints, once per reported state, a table of mean ionic activity coefficients by pitzerHMW and by the named family, their difference in %, and a_w of each; warns above 25 % on a pair carrying more than 1 % of I, and names a Pitzer pair used outside its temperature window. Reading the family's records is a consumption the case pins. Changes no number of the run.",
-   "unit": "-"
-  },
   "analyticalTotals": {
    "type": "object",
    "title": "Analytical totals",

@@ -238,7 +238,7 @@ export function readComponentRecord(raw: string): ComponentRecord | null {
       tc !== null && pc !== null,
       tc !== null && pc !== null ? `Tc ${tc} K · Pc ${pc} bar${num(j.omega) !== null ? ` · ω ${num(j.omega)}` : ""}` : "",
       "equation of state, corresponding states"),
-    cap("psat", "Vapour pressure",
+    cap("psat", "Vapor pressure",
       vp !== null,
       vp !== null ? `${modelOf(vp)}${trange(vp)}` : "",
       nonvolatile ? "not applicable — declared `role nonvolatile`" : "VLE, flash, distillation"),
@@ -312,7 +312,7 @@ export function readComponentRecord(raw: string): ComponentRecord | null {
   }
   if (nonvolatile) {
     marks.push({ kind: "role", text:
-      "role nonvolatile — no vapour pressure BY DESIGN; the absence above is a modelling choice, not a gap",
+      "role nonvolatile — no vapor pressure BY DESIGN; the absence above is a modeling choice, not a gap",
       tone: "info" });
   }
   // A SYNTHETIC STAND-IN IS NOT A CHEMICAL, and the record now says so in a

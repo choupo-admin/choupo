@@ -1,0 +1,47 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  concentrated           F                0.012513018463     1e-4
+stream  concentrated           T                363.067152         1e-4
+stream  condensate             F                0.0180555555556    1e-4
+stream  condensate             T                381.368            1e-4
+stream  feed                   F                0.02715675         1e-4
+stream  feed                   T                298.15             1e-4
+stream  saturatedSteam         F                0.0180555555556    1e-4
+stream  saturatedSteam         T                381.368            1e-4
+stream  vapour                 F                0.014643731537     1e-4
+stream  vapour                 T                363.067152         1e-4
+kpi     evap                   A                20                 1e-4
+kpi     evap                   A_m2             20                 1e-4
+kpi     evap                   BPE              2.17836438819      1e-4
+kpi     evap                   F_conc           0.012513018463     1e-4
+kpi     evap                   F_conc_kmol_h    45.0468664667      1e-4
+kpi     evap                   F_conc_mass      0.236005944277     1e-4
+kpi     evap                   F_cond           0.325270833333     1e-4
+kpi     evap                   F_cond_kg_h      1170.975           1e-4
+kpi     evap                   F_in             0.02715675         1e-4
+kpi     evap                   F_in_kmol_h      97.7643            1e-4
+kpi     evap                   F_steam          0.325270833333     1e-4
+kpi     evap                   F_steam_kg_h     1170.975           1e-4
+kpi     evap                   F_vap            0.014643731537     1e-4
+kpi     evap                   F_vap_kmol_h     52.7174335333      1e-4
+kpi     evap                   F_vap_mass       0.263806823639     1e-4
+kpi     evap                   P                64367.413477       1e-4
+kpi     evap                   T_boil           363.067152         1e-4
+kpi     evap                   T_sat_pure       360.888787612      1e-4
+kpi     evap                   T_steam          381.368            1e-4
+kpi     evap                   U                2000               1e-4
+kpi     evap                   U_W_m2_K         2000               1e-4
+kpi     evap                   V_over_F         0.539229898166     1e-4
+kpi     evap                   aqueousReactions_kW 1.5625044991       1e-4
+kpi     evap                   converged        1                  1e-4
+kpi     evap                   dT               18.3008480001      1e-4
+kpi     evap                   duty             732033.920005      1e-4
+kpi     evap                   duty_kW          732.033920005      1e-4
+kpi     evap                   economy          0.811037438973     1e-4
+kpi     evap                   molality         4.53171219246      1e-4
+boundary global               H_feeds_kW       -11999.8889709     1e-4
+boundary global               Q_boundary_kW    0                  1e-4
+boundary global               H_products_kW    -11999.8889708     1e-4
+boundary global               noBoundary       false              exact

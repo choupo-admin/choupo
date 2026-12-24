@@ -202,9 +202,14 @@ describe("(e) the records the absorption box quotes", () => {
       expect(lines[rec.line - 1]).toContain(rec.needle);
     });
   }
-  it("the Pitzer pair has no temperature term and the Henry constant is a dilute fit", () => {
-    const pz = readFileSync(join(ROOT, "data/standards/parameters/Pitzer/pairs/Li-Br.dat"), "utf-8");
-    expect(pz).not.toMatch(/dbeta|beta0_T|temperature/i);
+  it("the window of the lithium bromide formulation is the one the box states, the tutorial it names exists, and the Henry constant is a dilute fit", () => {
+    const lb = readFileSync(join(ROOT, "data/standards/parameters/PatekLiBr/LiBr-water.dat"), "utf-8");
+    const says = ABSORPTION_RECORDS.find((r) => r.id === "libr")!.says;
+    expect(says).toContain(`from ${Math.floor(Number(/Tmin\s+([\d.]+)/.exec(lb)![1]))} to ${/Tmax\s+([\d.]+)/.exec(lb)![1]} K`);
+    expect(says).toContain(`up to ${100 * Number(/wMax\s+([\d.]+)/.exec(lb)![1])} %`);
+    expect(readFileSync(join(ROOT, "data/standards/parameters/solution/LiBr-water.dat"), "utf-8")).toMatch(/dedicatedFormulation\s*\{\s*model\s+PatekLiBr;/);
+    const named = /steady\/power\/libr04_\w+/.exec(html)![0];
+    expect(readFileSync(join(ROOT, "tutorials", named, "constant/thermoPhysPropDict"), "utf-8")).toMatch(/components\s*\(\s*LiBr\s+water\s*\)/);
     expect(readFileSync(join(ROOT, "data/standards/parameters/Henry/NH3-water.dat"), "utf-8")).toMatch(/Trange\s+\(\s*273\s+373\s*\)/);
   });
 });

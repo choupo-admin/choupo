@@ -576,7 +576,7 @@ export function rampPosition(v: number, min: number, max: number): number {
 /** The ramp range of a mode over a run: mole fraction 0..1, or T_top..T_bottom of the run. */
 export function legendOf(col: GlassColumn, mode: ColourMode): GlassLegend {
   if (mode === "composition")
-    return { mode, label: `liquid / vapour mole fraction of ${col.lightKey}`, unit: "-", min: 0, max: 1 };
+    return { mode, label: `liquid / vapor mole fraction of ${col.lightKey}`, unit: "-", min: 0, max: 1 };
   const T = col.stages.map((s) => s.T);
   return { mode, label: "temperature", unit: "K", min: Math.min(...T), max: Math.max(...T) };
 }

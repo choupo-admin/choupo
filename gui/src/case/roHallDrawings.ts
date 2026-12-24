@@ -159,7 +159,7 @@ const count = (n: number, what: string): string => `${n} ${what}${n === 1 ? "" :
  *  whose sheet is absent is a dashed mark with NO diameter, said so. */
 const HEADER_FALLBACK_NOTE: Drawing["notes"][number] = {
   text: "A header drawn dashed is NOT SIZED: the run carries no `pipeHeader` sheet for it (the case declares no "
-    + "header sizing for this bank), so it is a plain labelled mark with no diameter.",
+    + "header sizing for this bank), so it is a plain labeled mark with no diameter.",
   who: null };
 
 const ROLE_INK: { [R in HeaderRole]: string } = { feed: COOL, brine: WARM, permeate: "#3a9a6a" };
@@ -249,7 +249,7 @@ export function rackSectionSvg(read: BankRead, rackIndex = 0, roof?: RoofInput):
   const notes: Drawing["notes"] = [
     { text: `Section through rack ${r + 1} of ${b.racks}, looking along the vessels: ${count(n, "vessel")}, `
         + `${b.tiers} tiers of up to ${b.vesselsPerTier}.`, who: "choupo" },
-    { text: "convention: each vessel is centred in its pitch cell and a rack fills bottom tier first; "
+    { text: "convention: each vessel is centered in its pitch cell and a rack fills bottom tier first; "
         + "the frame (base, posts) is drawn, not sized.", who: null },
     roof
       ? { text: `The roof is the declared room height of ${roof.name} (the headroom is computed from it).`,

@@ -202,7 +202,7 @@ const DISPLAY: Record<string, Display> = {
   surfaceTension:           { words: "surface tension", unit: "mN/m", scale: 1e3, digits: 4, fixed: false },
   liquidDiffusivity:        { words: "liquid diffusivity", unit: "m2/s", scale: 1, digits: 3, fixed: false },
   liquidKinematicViscosity: { words: "liquid kinematic viscosity", unit: "m2/s", scale: 1, digits: 3, fixed: false },
-  vapourVolume:             { words: "vapour molar volume", unit: "cm3/mol", scale: 1e6, digits: 2, fixed: true },
+  vapourVolume:             { words: "vapor molar volume", unit: "cm3/mol", scale: 1e6, digits: 2, fixed: true },
 };
 
 /** The property in the engine's words; an unknown key is shown as it is. */

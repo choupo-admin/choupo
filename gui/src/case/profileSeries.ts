@@ -102,7 +102,7 @@ const RULES: Rule[] = [
     match: (k) => k.startsWith("x_") || k.startsWith("xI_") || k.startsWith("xII_"),
     label: (k) => (k.startsWith("xII_") ? `${k.slice(4)} (L2)`
                    : k.startsWith("xI_") ? `${k.slice(3)} (L1)` : k.slice(2)) },
-  { id: "vapour", title: "Vapour mole fraction y (-)", chip: "Vapour y", weight: 1.0,
+  { id: "vapour", title: "Vapor mole fraction y (-)", chip: "Vapor y", weight: 1.0,
     match: (k) => k.startsWith("y_"), label: strip("y_") },
   { id: "massFraction", title: "Mass fraction (-)", chip: "Mass fraction", weight: 1.0,
     match: (k) => k.startsWith("massFrac"), label: same },
@@ -133,7 +133,7 @@ const RULES: Rule[] = [
                      dpi_wall_Pa: "osmotic dpi at the wall", NDP_Pa: "net driving pressure" } as { [k: string]: string })[k] ?? k },
   { id: "permeateFlux", title: "Permeate flux J_w (L/(m2 h))", chip: "Permeate flux", weight: 0.9,
     unit: "L/(m2 h)", convert: (v) => v * 3.6e6, match: (k) => k === "J_w" },
-  { id: "polarisation", title: "Concentration polarisation c_wall / c_bulk (-)", chip: "Polarisation",
+  { id: "polarisation", title: "Concentration polarization c_wall / c_bulk (-)", chip: "Polarization",
     weight: 0.8, match: (k) => k === "CP_factor" },
   { id: "bulkTDS", title: "Bulk dissolved solute (kg/m3)", chip: "Bulk TDS", weight: 0.8,
     match: (k) => k === "TDS_bulk_kg_m3" },

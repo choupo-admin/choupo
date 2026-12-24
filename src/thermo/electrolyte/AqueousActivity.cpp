@@ -30,11 +30,12 @@ License
 
 #include "thermo/electrolyte/SolventProperties.H"
 #include "thermo/electrolyte/PitzerHMW.H"
-#include "thermo/electrolyte/Bromley.H"
-#include "thermo/electrolyte/Meissner.H"
+//  (bromley and meissner: retired 2026-12-23, see retiredActivityModelRefusal)
 #include "thermo/electrolyte/ENRTLActivity.H"
 #include "thermo/electrolyte/EdwardsCatalogue.H"
+#include "thermo/electrolyte/ExtendedUNIQUAC.H"
 
+#include <cctype>
 #include <cmath>
 #include <iomanip>
 #include <map>
@@ -203,8 +204,28 @@ std::vector<std::string> AqueousActivity::availableTypes()
     return names;
 }
 
+std::string retiredActivityModelRefusal(const std::string& name)
+{
+    std::string low;
+    for (char c : name)
+        low += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    if (low != "bromley" && low != "meissner") return {};
+    return "the aqueous activity model '" + name + "' is RETIRED (removed from"
+        " Choupo on 2026-12-23): measured on the same NaCl data against Pitzer"
+        " and eNRTL it errs several times more in the osmotic coefficient and in"
+        " the heat of dilution, and it is not an excess-Gibbs function from"
+        " which a heat of mixing and a heat capacity can be derived.  Nothing"
+        " is substituted for it.  Declare instead `pitzerHMW` (Pitzer HMW, with"
+        " `davies` for dilute water speciation) or an eNRTL set (`eNRTL`,"
+        " `eNRTL/<set>`), or a dedicated formulation where the system has one."
+        "  (docs: sec:retired-electrolyte-models)";
+}
+
 std::unique_ptr<AqueousActivity> AqueousActivity::New(const std::string& name)
 {
+    const std::string retired = retiredActivityModelRefusal(name);
+    if (!retired.empty())
+        throw std::runtime_error("AqueousActivity::New: " + retired);
     auto it = registry().find(name);
     if (it == registry().end())
     {
@@ -232,12 +253,6 @@ void AqueousActivity::registerBuiltins()
     //  sour-water system needs and what Davies cannot express at all.
     registerType("edwardsPitzer",
                  []{ return std::make_unique<EdwardsPitzerModel>(); });
-    //  Bromley (1973) on ONE excess-Gibbs surface: the engineering family,
-    //  25 C, I <= 6 mol/kg (C698).
-    registerType("bromley", []{ return std::make_unique<Bromley>(); });
-    //  Meissner reduced activity coefficient (q), props-grade; never feeds the
-    //  caloric door (two separate correlations, not one surface).
-    registerType("meissner", []{ return std::make_unique<Meissner>(); });
     //  C715 E4-0d: the Austgen 1989 eNRTL SET, registered under its set-bound
     //  key ONLY.  The bare word `eNRTL` is the single-salt adapter's
     //  (ThermoPackageBuilder) and is never a key here: a caller that names no
@@ -248,6 +263,18 @@ void AqueousActivity::registerBuiltins()
                  []{ return std::make_unique<ENRTLActivity>("Hessen2010"); });
     registerType("eNRTL/Zhang2011",
                  []{ return std::make_unique<ENRTLActivity>("Zhang2011"); });
+    //  The extended UNIQUAC model of Thomsen and co-workers, registered under
+    //  its set-bound key only (the eNRTL shape above): one excess Gibbs
+    //  function, ion-specific r, q and u(T), the set's numbers from
+    //  parameters/ExtendedUNIQUAC/<set>/ alone.
+    registerType("extendedUNIQUAC/Thomsen1996",
+                 []{ return std::make_unique<ExtendedUNIQUAC>("Thomsen1996"); });
+    registerType("extendedUNIQUAC/Thomsen1999",
+                 []{ return std::make_unique<ExtendedUNIQUAC>("Thomsen1999"); });
+    registerType("extendedUNIQUAC/Garcia2006",
+                 []{ return std::make_unique<ExtendedUNIQUAC>("Garcia2006"); });
+    registerType("extendedUNIQUAC/Leal2025",
+                 []{ return std::make_unique<ExtendedUNIQUAC>("Leal2025"); });
 }
 
 } // namespace electrolyte

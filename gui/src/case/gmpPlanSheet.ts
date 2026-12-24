@@ -583,7 +583,7 @@ export function planFootnotes(kind: PlanSheetKind): string[] {
   ];
   if (kind === "pressure")
     notes.push("Each arrow crosses a door from the higher to the lower pressure (air moves that"
-      + " way), labelled with the published step dP [Pa]; each room shows its pressure to outside.");
+      + " way), labeled with the published step dP [Pa]; each room shows its pressure to outside.");
   if (kind === "personnel" || kind === "material" || kind === "waste")
     notes.push("The engine publishes the sequence of rooms; the route inside a room is drawn door"
       + " to door.  A step with no door, stair or lift is dashed and marked x.");

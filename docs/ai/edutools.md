@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 177 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 181 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -27,6 +27,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Thermometer validation (`thermometer-trust`, C): Gas thermometer, ITS-90 and the limits of agreement as validation.
 - Entropy (`what-is-entropy`, I): Entropy balance, third-law datum, the ledger of a gas, generation.
 - Experiments in thermodynamics (`thermo-experiments`, I): Predict, then read the engine: piston, tank, valve and a boiling mixture.
+- Calorimetry: what measured heat says about molecules (`calorimetry`, I): Molecular shape, disorder, strain, ions and equilibrium read from measured heat.
 - Gibbs energy and chemical potential (`gibbs-chemical-potential`, C): Gibbs energy as the potential at fixed T and P; chemical potential.
 - States of a pure fluid (`pure-fluid-states`, C): Saturation line, quality, lever rule and latent heat of water.
 - Electricity from heat: the steam cycle (`rankine-cycle`, I): Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.
@@ -42,6 +43,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - A liquid mixture and its vapor: fugacity, activity and the models (`mixture-equilibrium`, C): Fugacity, gamma-phi and phi-phi, activity, and the map of the models.
 - Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT) (`four-ways-mixture`, A): Liquid-mixture models, ordered by the information each requires about a pair.
 - Local-composition models (Wilson · NRTL · UNIQUAC) (`local-composition`, A): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
+- Excess properties: what one Gibbs function gives an energy balance (`excess-properties`, I): From one Gibbs function to heat, entropy, heat capacity and volume.
 - UNIFAC (activity coefficients from groups) (`unifac-theory`, A): Activity coefficients of a liquid mixture from its structural groups.
 - COSMO-SAC (`cosmo-sac-theory`, A): Activity coefficients from sigma-profiles, with the engine.
 - Choosing a solvent, or a solvent mixture (`solvent-mixture`, C): Hansen distance of solvents and blends from a solute.
@@ -58,11 +60,13 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Synthesis gas: one gas, many products (`syngas`, C): Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.
 - Ionic solutions (`ionic-solutions`, C): Charge balance, molality, ionic strength, mean coefficient, pH.
 - Carbonate speciation against pH (Bjerrum) (`bjerrum`, C): Carbonate speciation against pH from 44 engine equilibrium calculations.
+- The isopiestic method: where electrolyte data come from (`isopiestic-method`, A): Weighed dishes that share one vapor give a salt's activity coefficient.
 - Activity models for aqueous electrolytes (`electrolyte-models`, A): Davies, Pitzer and eNRTL against measured activities; the model a solution needs.
-- Engineering family of electrolyte activity models (`electrolyte-engineering`, A): Bromley and Meissner beside Pitzer: one parameter per salt.
+- Pitzer and eNRTL side by side (`electrolyte-side-by-side`, A): Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.
 - Parameter sets and solubility (`electrolyte-parameter-sets`, A): Why ion pairs, coefficients and solubility constants are one parameter set.
 - Temperature dependence of electrolyte models (`electrolyte-temperature`, A): Where an electrolyte model's temperature dependence comes from.
-- Two electrolyte models side by side (`electrolyte-side-by-side`, A): Two electrolyte models on one state: the range of the two predictions.
+- From one function to an equipment: the property ledger of a brine (`electrolyte-property-ledger`, A): What one brine model gives a heater, evaporator, membrane and crystallizer.
+- Choosing an electrolyte model: the two rulers (`two-electrolyte-rulers`, C): Which electrolyte model a task needs, by fineness and by reach.
 - Salt mixtures: Pitzer mixing parameters from ternary solubility (`salt-mixing`, A): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
 - Sour-water stripping: speciation and the reactive column (`sour-water`, C): Speciation of H2S, CO2 and NH3 on each stage of a stripper.
 - Exergy (`what-is-exergy`, C): Exergy of heat and of a stream, its destruction, second-law efficiency.
@@ -221,14 +225,14 @@ Level after each id: I = introductory, C = core, A = advanced.
 ## Guided sequences (one subject, several tools in order)
 
 - How Choupo works: `case-assembly`, `run-log`, `useful-model`, `logic-and-measurement`.
-- State, laws and properties: `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `gibbs-chemical-potential`.
+- State, laws and properties: `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `calorimetry`, `gibbs-chemical-potential`.
 - Pure substances and cycles: `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`.
 - Equations of state: `two-roots`, `pcsaft-theory`.
 - Phase equilibrium: `phases-in-contact`, `how-many-phases`, `sle-pair`.
-- Liquid-mixture models: `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
+- Liquid-mixture models: `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `excess-properties`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
 - Chemical equilibrium: `reaction-equilibrium`, `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
 - Electrolyte solutions: `ionic-solutions`, `bjerrum`, `salt-mixing`, `sour-water`.
-- Electrolyte activity models: `electrolyte-models`, `electrolyte-engineering`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-side-by-side`.
+- Electrolyte activity models: `isopiestic-method`, `electrolyte-models`, `electrolyte-side-by-side`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-property-ledger`, `two-electrolyte-rulers`.
 - Dimensional analysis and scales: `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`, `orders-of-magnitude`.
 - 4. Reaction engineering: `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
 - Fluid movement: `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.

@@ -118,10 +118,10 @@ export type EnvelopeEos = (typeof ENVELOPE_EOS)[number];
 /** Why a vapour model cannot make this diagram, or null when it can. */
 export function envelopeModelWhy(eos: string): string | null {
   if (eos === "PR" || eos === "SRK") return null;
-  return "An ideal-gas vapour has no non-ideality at pressure: the dew curve it draws keeps "
+  return "An ideal-gas vapor has no non-ideality at pressure: the dew curve it draws keeps "
     + "rising with P and the cricondentherm and the retrograde region -- the features this "
     + "diagram is drawn to find -- never form.  Pick a cubic equation of state (PR or SRK) "
-    + "for the vapour.";
+    + "for the vapor.";
 }
 
 export interface EnvelopeSpec {
@@ -413,10 +413,10 @@ export interface EnvelopePoint { P: number; T: number }
 /** What the student READS at each marked point of a traced envelope: one
  *  sentence each, shown in the legend and on hover. */
 export const ENVELOPE_MARK_READING = {
-  critical: "the bubble and dew curves meet here; liquid and vapour become one phase",
+  critical: "the bubble and dew curves meet here; liquid and vapor become one phase",
   cricondenbar: "the highest pressure at which the feed can be two phases; above it, one phase at every temperature",
   cricondentherm: "the highest temperature at which any liquid can form; between it and the critical "
-    + "temperature a gas condenses on being depressurised (retrograde)",
+    + "temperature a gas condenses on being depressurized (retrograde)",
 } as const;
 
 export interface EnvelopeMarks { critical?: EnvelopePoint; cricondenbar?: EnvelopePoint; cricondentherm?: EnvelopePoint }

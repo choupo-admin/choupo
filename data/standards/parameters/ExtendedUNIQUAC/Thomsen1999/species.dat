@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Thomsen1999/species.dat -- the UNIQUAC volume r
+  and surface area q of water and of each solute of the set.
+
+  PRIMARY, row by row (`from`):
+    Table 8, p. 1796 of Thomsen & Rasmussen, Chem. Eng. Sci. 54 (1999) 1787
+      -- NH3, NH4+, CO2, HCO3-, CO3--, NH2COO-, "fitted to experimental
+      data" (p. 1799);
+    thesis Table 1, p. 72 of K. Thomsen, Aqueous electrolytes: model
+      parameters and process simulation, PhD thesis, DTU (1997), section
+      5.7 -- water, H+, Na+, K+, Cl-, SO4--, HSO4-, NO3-, OH-: the species
+      Table 8 does not print and for which the 1999 paper points to
+      Thomsen et al. (1996) and Thomsen (1997) (p. 1789).  For the eight of
+      them in set Thomsen1996 the digits are those of its Table 1.
+  The thesis prints other r, q for CO3-- (11.090, 11.320) and HCO3-
+  (3.7550, 4.7120); the 1999 paper re-fitted them and prints its own in
+  Table 8, which are the ones here.  The shaded thesis fields (water, H+)
+  were "not estimated".  Columns a, b, c of Table 8 (standard-state heat
+  capacity) are not read.  Every number transcribed from the printed page,
+  read twice independently, the two readings agreeing cell for cell.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSpecies;
+schemaVersion 1;
+set          Thomsen1999;
+convention   Thomsen1999-x;
+table        "Table 8, p. 1796, and thesis Table 1, p. 72";
+
+species
+(
+    { name H2O;     r 0.9200;   q 1.4000;   from "thesis Table 1, p. 72"; }
+    { name H;       r 0.13779;  q 1.0e-15;  from "thesis Table 1, p. 72"; }
+    { name Na;      r 1.4034;   q 1.1990;   from "thesis Table 1, p. 72"; }
+    { name K;       r 2.2304;   q 2.4306;   from "thesis Table 1, p. 72"; }
+    { name NH3aq;   r 1.4397;   q 2.0918;   from "Table 8, p. 1796"; }
+    { name NH4;     r 4.8154;   q 4.6028;   from "Table 8, p. 1796"; }
+    { name Cl;      r 10.386;   q 10.197;   from "thesis Table 1, p. 72"; }
+    { name SO4;     r 12.794;   q 12.444;   from "thesis Table 1, p. 72"; }
+    { name HSO4;    r 19.588;   q 22.495;   from "thesis Table 1, p. 72"; }
+    { name NO3;     r 5.4041;   q 6.2074;   from "thesis Table 1, p. 72"; }
+    { name OH;      r 9.3973;   q 8.8171;   from "thesis Table 1, p. 72"; }
+    { name CO2aq;   r 5.7410;   q 6.0806;   from "Table 8, p. 1796"; }
+    { name HCO3;    r 8.0756;   q 8.6806;   from "Table 8, p. 1796"; }
+    { name CO3;     r 10.828;   q 10.769;   from "Table 8, p. 1796"; }
+    { name NH2COO;  r 4.3757;   q 5.1358;   from "Table 8, p. 1796"; }
+);

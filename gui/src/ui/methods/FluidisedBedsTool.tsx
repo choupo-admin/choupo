@@ -80,7 +80,7 @@ const REGIME_COLOR: Readonly<Record<FlowRegime, string>> = {
   "particulate (no bubbles)": "#8a5cd6",
   "bubbling": "#2a78d6",
   "turbulent": "#e0a100",
-  "fast fluidisation or pneumatic transport": "#d4572a",
+  "fast fluidization or pneumatic transport": "#d4572a",
 };
 
 function grid(lo: number, hi: number, n: number, log = false): number[] {

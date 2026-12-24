@@ -267,10 +267,25 @@ perfectly fine in the PDF.  theoryGuide.tex carried three -- `eq:langmuir`,
 CORRECTLY, which is worse than if it had not: nothing would have revealed the
 collision until someone added a third or moved a section.
 
+REFERENCES THAT LEAD NOWHERE are checked too (2026-12-23).  A `\\ref{x}`
+whose `\\label{x}` is not in the same manual (the master and what it
+`\\input`s) does not stop the build: LaTeX prints `??` in its place and
+warns in a log nobody reads.  Measured that day in the LaTeX logs of a
+rebuild: 83 such references in four manuals, 73 of them in the EduTools
+Guide, every one written as `Section~\\ref{sec:...}` to a section of ANOTHER
+manual, so the reader saw "Theory: Section ??".  A manual cannot number the
+sections of another one (the number would go stale with every edit of the
+other), so a reference across manuals names the manual and the section's
+title, and in the EduTools Guide also its label through `\\theorydest{...}`.
+That label is held here as well: a `\\theorydest{x}` in any manual must be a
+`\\label` of one of the manuals.
+
 WHAT IT DOES *NOT* CHECK, and the first one is the honest limit:
   * IT IS NOT A COMPILE.  An undefined MACRO (`\\code{...}` vs `\\kode{...}`),
-    a bad math expression, a missing brace or a broken reference all still
-    kill the build and none of them is visible here.  `make -C docs all`
+    a bad math expression or a missing brace all still
+    kill the build and none of them is visible here.
+  * the TITLE printed beside a reference to another manual: it is a copy of
+    that section's heading and nothing compares the two.  `make -C docs all`
     remains the only real answer; this is the cheap check that runs always.
   * environments used only inside a `\\newcommand` body, or built by string
     concatenation.
@@ -388,6 +403,61 @@ Exit 0 = every environment opened is defined and balanced.
                                     f"time(s) and \\end{{{name}}} {ce[name]} -- an "
                                     f"unbalanced environment stops the build")
 
+        #  References: every \\ref of a manual resolves inside that manual
+        #  (the master and what it \\input's); every \\theorydest names a label
+        #  of the Theory Guide.
+        REF = re.compile(r"\\(?:ref|eqref|autoref|cref|Cref|pageref|nameref)\{([^}]+)\}")
+        INPUT = re.compile(r"\\(?:input|include)\{([^}]+)\}")
+        DEST = re.compile(r"\\theorydest\{([^}#]+)\}")
+        COMMENT = re.compile(r"(?<!\\)%.*")
+
+        def manual_files(master):
+            seen, stack = [], [master]
+            while stack:
+                p = stack.pop()
+                if p in seen or not p.exists():
+                    continue
+                seen.append(p)
+                body = COMMENT.sub("", p.read_text(errors="replace"))
+                for name in INPUT.findall(body):
+                    stack.append(p.parent / (name if name.endswith(".tex") else name + ".tex"))
+            return seen
+
+        masters = [Path(f) for f in tex
+                   if "\\begin{document}" in Path(f).read_text(errors="replace")]
+        refs_seen, labels_of_manual = 0, {}
+        for master in masters:
+            files = manual_files(master)
+            labels = set()
+            for p in files:
+                labels |= set(LABEL.findall(COMMENT.sub("", p.read_text(errors="replace"))))
+            labels_of_manual[master.name] = labels
+            for p in files:
+                rel = p.relative_to(ROOT).as_posix()
+                for lineno, line in enumerate(p.read_text(errors="replace").splitlines(), 1):
+                    for m in REF.finditer(COMMENT.sub("", line)):
+                        for name in (x.strip() for x in m.group(1).split(",")):
+                            refs_seen += 1
+                            if name not in labels:
+                                problems.append(f"{rel}:{lineno}: \\ref{{{name}}} -- no such "
+                                                f"\\label in {master.name} or what it inputs, so "
+                                                f"the PDF prints `??` here.  A reference to "
+                                                f"another manual names the manual and the "
+                                                f"section's title, not a number")
+        #  The macro is used for a label of any manual (the Theory Guide points at
+        #  the User Guide's sec:column-practice with it), so the label must exist
+        #  in ONE of them.
+        anywhere = set().union(*labels_of_manual.values()) if labels_of_manual else set()
+        dests_seen = 0
+        for f in tex:
+            rel = Path(f).relative_to(ROOT).as_posix()
+            for lineno, line in enumerate(Path(f).read_text(errors="replace").splitlines(), 1):
+                for name in DEST.findall(COMMENT.sub("", line)):
+                    dests_seen += 1
+                    if name not in anywhere:
+                        problems.append(f"{rel}:{lineno}: \\theorydest{{{name}}} -- not a "
+                                        f"\\label of any manual")
+
         if problems:
             print("check_guide_environments: FAIL")
             for p in problems[:30]:
@@ -399,8 +469,11 @@ Exit 0 = every environment opened is defined and balanced.
         print(f"check_guide_environments: OK -- {opened} environment openings "
               f"across {len(tex)} manual(s) all resolve ({len(defined)} defined in "
               f"the tree, the rest standard or package-provided) and every one is "
-              f"balanced, and no label is defined twice.  NOT checked: this is not a compile -- an undefined "
-              f"MACRO, bad math, a stray brace or a broken reference still kill "
+              f"balanced, no label is defined twice, the {refs_seen} references of "
+              f"{len(masters)} manual(s) each resolve inside their own manual and the "
+              f"{dests_seen} \\theorydest name labels that exist.  NOT checked: "
+              f"this is not a compile -- an undefined "
+              f"MACRO, bad math or a stray brace still kill "
               f"`make -C docs all` and none is visible here.")
         return 0
     return main()

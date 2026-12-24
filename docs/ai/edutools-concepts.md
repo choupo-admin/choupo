@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 364 concepts, each with one home section, and 1634 links to them from the prose of 175 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 375 concepts, each with one home section, and 1689 links to them from the prose of 179 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -43,12 +43,15 @@ There are 364 concepts, each with one home section, and 1634 links to them from 
 | CO2 equivalent (`co2-equivalent`) | tonnes of CO2 equivalent | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
 | Fluorinated greenhouse gas (`fluorinated-greenhouse-gas`) | F-gas, hydrofluorocarbon | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
 | Hydrofluorocarbon phase-down (`hfc-phase-down`) | phase-down, HFC quota | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
-| Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 1 chapters |
+| Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 2 chapters |
 | Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 0 chapters |
 | Steam-jet refrigeration (`steam-jet-refrigeration`) | steam jet refrigeration, steam jet machine | `cold-from-heat`: The steam jet: an ejector for a compressor (`step=the-steam-jet-an-ejector-for-a-compressor`) | 0 chapters |
+| Equipartition of energy (`equipartition`) | equipartition | `calorimetry`: Heat capacity of a gas and the motions of its molecules (`step=heat-capacity-of-a-gas-and-the-motions-of-its-molecules`) | 0 chapters |
+| Residual entropy of a crystal (`residual-entropy`) | entropy left in a crystal at 0 K, frozen disorder | `calorimetry`: Residual entropy and frozen disorder (`step=residual-entropy-and-frozen-disorder`) | 0 chapters |
+| Ring strain (`ring-strain`) | strain energy | `calorimetry`: Ring strain and the stability of benzene (`step=ring-strain-and-the-stability-of-benzene`) | 0 chapters |
 | Entropy generation (`entropy-generation`) | entropy generated, generation of entropy, entropy production | `what-is-entropy`: Entropy balance (`step=entropy-balance`) | 10 chapters |
-| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 25 chapters |
-| Exergy (`exergy`) | - | `what-is-exergy`: Physical exergy of a stream (`step=physical-exergy-of-a-stream`) | 9 chapters |
+| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 27 chapters |
+| Exergy (`exergy`) | - | `what-is-exergy`: Physical exergy of a stream (`step=physical-exergy-of-a-stream`) | 10 chapters |
 | Exergy destruction (`exergy-destruction`) | exergy destroyed, exergy is destroyed, destroyed exergy, lost work | `what-is-exergy`: Exergy destruction (`step=exergy-destruction`) | 3 chapters |
 | Compressibility factor (`compressibility-factor`) | compressibility factors | `thermometer-trust`: Gas thermometer and compressibility factor (`step=gas-thermometer-and-compressibility-factor`) | 10 chapters |
 | Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapor pressure and the acentric factor (`step=correlated-values-vapor-pressure-and-the-acentric-factor`) | 4 chapters |
@@ -57,13 +60,18 @@ There are 364 concepts, each with one home section, and 1634 links to them from 
 | Residual of a fitted point (`fit-residual`) | residual of point k | `database-to-parameters`: Objective function (`step=objective-function`) | 1 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 10 chapters |
-| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 21 chapters |
+| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 24 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 18 chapters |
-| Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 4 chapters |
+| Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 5 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 6 chapters |
-| Wilson equation (`wilson-equation`) | Wilson | `local-composition`: Wilson equation (`step=wilson-equation`) | 6 chapters |
-| NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 15 chapters |
-| UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |
+| Wilson equation (`wilson-equation`) | Wilson | `local-composition`: Wilson equation (`step=wilson-equation`) | 7 chapters |
+| NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 17 chapters |
+| UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 13 chapters |
+| Excess property (`excess-property`) | excess properties | `excess-properties`: What the word excess means (`step=what-the-word-excess-means`) | 1 chapters |
+| Excess enthalpy (`excess-enthalpy`) | excess enthalpies | `excess-properties`: The slope with temperature gives the heat of mixing (`step=the-slope-with-temperature-gives-the-heat-of-mixing`) | 8 chapters |
+| Excess entropy (`excess-entropy`) | - | `excess-properties`: What is left is the entropy (`step=what-is-left-is-the-entropy`) | 2 chapters |
+| Excess heat capacity (`excess-heat-capacity`) | - | `excess-properties`: The slope of the slope is a heat capacity (`step=the-slope-of-the-slope-is-a-heat-capacity`) | 1 chapters |
+| Excess volume (`excess-volume`) | - | `excess-properties`: The slope with pressure is a volume, and this model is silent on it (`step=the-slope-with-pressure-is-a-volume-and-this-model-is-silent-on-it`) | 2 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 9 chapters |
 | Activity coefficient at infinite dilution (`infinite-dilution-activity-coefficient`) | activity coefficients at infinite dilution, infinite-dilution activity coefficient, infinite-dilution activity coefficients | `unifac-theory`: Activity coefficient at infinite dilution (`step=activity-coefficient-at-infinite-dilution`) | 4 chapters |
 | Design heuristic (`design-heuristic`) | design heuristics, heuristic, heuristics, rule of thumb, rules of thumb | `rules-of-thumb`: Design heuristic (`step=design-heuristic`) | 11 chapters |
@@ -100,26 +108,26 @@ There are 364 concepts, each with one home section, and 1634 links to them from 
 | Identifiability (`identifiability`) | identifiable | `choosing-a-model`: What one parameter buys, and whether the data can fix it (`step=what-one-parameter-buys-and-whether-the-data-can-fix-it`) | 1 chapters |
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 19 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 1 chapters |
-| Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 0 chapters |
+| Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 1 chapters |
 | Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 6 chapters |
-| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 24 chapters |
-| Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 19 chapters |
-| Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 10 chapters |
+| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 28 chapters |
+| Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 20 chapters |
+| Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 12 chapters |
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
-| Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 21 chapters |
-| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 36 chapters |
+| Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 22 chapters |
+| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 39 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 37 chapters |
-| Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 7 chapters |
+| Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
 | Vapor quality (`vapour-quality`) | steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 4 chapters |
 | Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 13 chapters |
-| Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 28 chapters |
+| Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 29 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 2 chapters |
 | Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 7 chapters |
 | Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 12 chapters |
 | Phase rule (`phase-rule`) | Gibbs phase rule, Gibbs' phase rule | `phases-in-contact`: How many variables are free: the phase rule (`step=how-many-variables-are-free-the-phase-rule`) | 6 chapters |
-| Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 24 chapters |
+| Partial pressure (`partial-pressure`) | partial pressures | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 25 chapters |
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 15 chapters |
 | Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 29 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 10 chapters |
@@ -143,15 +151,15 @@ There are 364 concepts, each with one home section, and 1634 links to them from 
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 15 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 4 chapters |
-| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 13 chapters |
+| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 14 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 2 chapters |
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
-| Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 6 chapters |
+| Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
 | Electroneutrality (`electroneutrality`) | electroneutral | `ionic-solutions`: Electroneutrality (`step=electroneutrality`) | 5 chapters |
-| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 12 chapters |
-| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
-| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 5 chapters |
-| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 7 chapters |
+| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 14 chapters |
+| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
+| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
+| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 8 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
 | EBITDA (`ebitda`) | - | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 1 chapters |
@@ -160,7 +168,7 @@ There are 364 concepts, each with one home section, and 1634 links to them from 
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
 | Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
-| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
+| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 14 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
 | Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 21 chapters |
@@ -187,10 +195,13 @@ There are 364 concepts, each with one home section, and 1634 links to them from 
 | Energy balance of a column (`column-energy-balance`) | energy balance of the column | `column-system`: Energy balance of the column (`step=energy-balance-of-the-column`) | 1 chapters |
 | Rectifying line (`rectifying-line`) | rectifying operating line | `column-system`: Balance on a section: the operating line (`step=balance-on-a-section-the-operating-line`) | 4 chapters |
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 3 chapters |
-| Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 0 chapters |
-| Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 5 chapters |
+| Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 1 chapters |
+| Isopiestic equilibrium (`isopiestic-equilibrium`) | - | `isopiestic-method`: The isopiestic chamber (`step=the-isopiestic-chamber`) | 1 chapters |
+| Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 6 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
-| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 2 chapters |
+| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 4 chapters |
+| Closed parameter set (`closed-parameter-set`) | closed set of parameters | `two-electrolyte-rulers`: What numbers does each ruler hold? (`step=what-numbers-does-each-ruler-hold`) | 0 chapters |
+| Relative enthalpy (`relative-enthalpy`) | - | `electrolyte-property-ledger`: The slope with temperature gives the heat (`step=the-slope-with-temperature-gives-the-heat`) | 0 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 16 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 10 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 8 chapters |
@@ -369,4 +380,4 @@ There are 364 concepts, each with one home section, and 1634 links to them from 
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 7 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |
-| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 37 chapters |
+| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 38 chapters |

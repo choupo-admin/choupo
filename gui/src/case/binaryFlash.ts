@@ -319,7 +319,7 @@ export function flashAtT(curve: EqCurve, z: number, T: number): FlashSolution
       note: T < Tlo - 1e-6 ? "below the bubble point — subcooled liquid; the tie-line collapses (V/F = 0)" : undefined };
   if (T >= Thi - 1e-9)
     return { ...base, VF: 1, xLiq: invertMonotone(curve.x, curve.yEq, z), yVap: z, regime: "all-vapour",
-      note: T > Thi + 1e-6 ? "above the dew point — superheated vapour; the tie-line collapses (V/F = 1)" : undefined };
+      note: T > Thi + 1e-6 ? "above the dew point — superheated vapor; the tie-line collapses (V/F = 1)" : undefined };
 
   const xLiq = invertMonotone(curve.x, curve.Tbub, T);
   if (touchesGap(curve, z, xLiq))

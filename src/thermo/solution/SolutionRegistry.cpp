@@ -68,12 +68,16 @@ void SolutionRegistry::loadFrom(const std::string& dataRoot)
             //  no heat of solution (C378 pilot: NaOH-water); the liquid-density
             //  kernel reads it (liquidProperty/SolutionLaw), this enthalpy
             //  registry does not -- registering it would read a heat of
-            //  solution that does not exist.  A file with neither is refused.
+            //  solution that does not exist.  So may a record that only
+            //  REGISTERS the set's dedicated formulation (C776 S2: LiBr-water;
+            //  read at package build, DedicatedFormulation.H).  A file with
+            //  none of the three is refused.
             if (!d->found("dHsoln"))
             {
-                if (d->found("liquidDensity")) continue;
+                if (d->found("liquidDensity") || d->found("dedicatedFormulation")) continue;
                 throw std::runtime_error("SolutionRegistry: file '" + e.path().string()
-                    + "' carries neither `dHsoln` nor a `liquidDensity` block");
+                    + "' carries none of `dHsoln`, a `liquidDensity` block or a"
+                      " `dedicatedFormulation` block");
             }
             SolutionPair s;
             s.readFromDict(d);

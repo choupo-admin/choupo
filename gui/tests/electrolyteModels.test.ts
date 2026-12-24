@@ -37,7 +37,7 @@ import {
   daviesHandGamma, pitzerHandGamma,
   type ChoiceAnswers, type RunLike,
 } from "../src/case/electrolyteModels.js";
-import { inSampleAgainst, measuredTable, pairRecord, pitzerParams } from "../src/ui/methods/electrolyteModelsData.js";
+import { inSampleAgainst, measuredTable, pairRecord, pitzerParams, scoreDataset } from "../src/ui/methods/electrolyteModelsData.js";
 import { EM_CITATIONS, EM_OPENING, EM_QUIZ, EM_STEPS } from "../src/ui/methods/electrolyteModelsLesson.js";
 import { ElectrolyteModelsTool, tableCite } from "../src/ui/methods/ElectrolyteModelsTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -275,25 +275,88 @@ describe("reading the engine's answers, and not another question's", () => {
 });
 
 describe("the choice", () => {
-  const base: ChoiceAnswers = { ionicStrength: "0.1to0.5", severalSalts: false, otherSolvent: false, acidGases: false };
-  it("asks in the order that decides", () => {
-    expect(chooseModel({ ...base, acidGases: true, severalSalts: true }).model).toBe("edwardsPitzer");
-    expect(chooseModel({ ...base, otherSolvent: true, severalSalts: true }).model).toBe("eNRTL");
-    expect(chooseModel({ ...base, severalSalts: true }).model).toBe("pitzerHMW");
-    expect(chooseModel({ ...base, ionicStrength: "below0.1" }).model).toBe("davies");
-    expect(chooseModel(base).model).toBe("pitzer");
-    expect(chooseModel({ ...base, ionicStrength: "above0.5" }).model).toBe("pitzer");
+  const base: ChoiceAnswers = { amine: false, acidGases: false, dedicatedMixture: false, otherSolvent: false, temperatureOrHeat: false, insideOneSet: false,
+    question: "water", ionicStrength: "above0.1" };
+  /** Every combination of the answers the page can hold. */
+  const NY = [false, true];
+  const ALL: ChoiceAnswers[] = NY.flatMap((amine) => NY.flatMap((acidGases) => NY.flatMap((dedicatedMixture) => NY.flatMap((otherSolvent) =>
+    NY.flatMap((temperatureOrHeat) => NY.flatMap((insideOneSet) => (["water", "concentrated"] as const).flatMap((question) => (["below0.1", "above0.1"] as const).map((ionicStrength) =>
+      ({ amine, acidGases, dedicatedMixture, otherSolvent, temperatureOrHeat, insideOneSet, question, ionicStrength })))))))));
+
+  it("asks in the order that decides, one change at a time", () => {
+    expect(chooseModel(base)).toMatchObject({ use: "waters", model: "pitzerHMW" });
+    expect(chooseModel({ ...base, ionicStrength: "below0.1" })).toMatchObject({ use: "waters", model: "davies" });
+    expect(chooseModel({ ...base, question: "concentrated" })).toMatchObject({ use: "record", model: "byRecord" });
+    expect(chooseModel({ ...base, temperatureOrHeat: true })).toMatchObject({ use: "record", model: "byRecord" });
+    expect(chooseModel({ ...base, otherSolvent: true })).toMatchObject({ use: "mixedSolvent", model: "eNRTL" });
+    expect(chooseModel({ ...base, dedicatedMixture: true })).toMatchObject({ use: "dedicated", model: "dedicated" });
+    expect(chooseModel({ ...base, acidGases: true })).toMatchObject({ use: "volatile", model: "edwardsPitzer" });
+    expect(chooseModel({ ...base, acidGases: true, amine: true })).toMatchObject({ use: "amine", model: "eNRTL" });
+    //  the Edwards form has water as its only solvent, and a formulation of one mixture ends at a third component
+    expect(chooseModel({ ...base, acidGases: true, otherSolvent: true })).toMatchObject({ use: "mixedSolvent", model: "eNRTL" });
+    expect(chooseModel({ ...base, dedicatedMixture: true, otherSolvent: true })).toMatchObject({ use: "mixedSolvent", model: "eNRTL" });
+    //  a closed set counts when the task leaves 25 C or asks for heats, and only then
+    expect(chooseModel({ ...base, insideOneSet: true })).toMatchObject({ use: "waters", model: "pitzerHMW" });
+    expect(chooseModel({ ...base, insideOneSet: true, temperatureOrHeat: true })).toMatchObject({ use: "oneSet", model: "extendedUNIQUAC" });
   });
-  it("points to EduTools that exist", () => {
-    for (const a of [{ ...base, acidGases: true }, { ...base, severalSalts: true }]) {
-      const t = chooseModel(a).seeTool!;
-      expect(METHOD_TOOLS.find((x) => x.id === t)?.status).toBe("live");
+  it("over all 256 combinations: the use follows the rule, and the ionic strength decides for a water only", () => {
+    expect(ALL.length).toBe(256);
+    for (const a of ALL) {
+      const want = a.amine ? "amine" : a.otherSolvent ? "mixedSolvent" : a.acidGases ? "volatile" : a.dedicatedMixture ? "dedicated"
+        : a.temperatureOrHeat && a.insideOneSet ? "oneSet" : a.temperatureOrHeat || a.question === "concentrated" ? "record" : "waters";
+      const v = chooseModel(a);
+      expect(v.use, JSON.stringify(a)).toBe(want);
+      const other = chooseModel({ ...a, ionicStrength: a.ionicStrength === "below0.1" ? "above0.1" : "below0.1" });
+      expect(other.model !== v.model, JSON.stringify(a)).toBe(want === "waters");
     }
   });
-  it("never ranks without a number: no 'best' in a verdict", () => {
-    for (const a of [base, { ...base, acidGases: true }, { ...base, otherSolvent: true },
-      { ...base, severalSalts: true }, { ...base, ionicStrength: "below0.1" as const }])
-      for (const b of chooseModel(a).because) expect(b).not.toMatch(/\bbest\b/i);
+  it("eNRTL is chosen for a second solvent and for an amine only, and the limits of its records are stated", () => {
+    for (const a of ALL) {
+      const v = chooseModel(a), why = v.because.join(" ");
+      expect(v.model === "eNRTL", JSON.stringify(a)).toBe(v.use === "mixedSolvent" || v.use === "amine");
+      if (v.use === "mixedSolvent" || (v.use === "record" && a.temperatureOrHeat)) expect(why).toContain("298.15 K");
+      if (v.use === "record") expect(why).toMatch(/announces a temperature[\s\S]*passes in silence/);
+    }
+  });
+  it("what the verdicts declare is what the shipped cases and the engine read", () => {
+    const amine = chooseModel({ ...base, amine: true });
+    for (const c of ["mea01_austgen1989", "mea03_zhang2011"]) {
+      expect(amine.because.join(" ")).toContain(c);
+      expect(repo(`tutorials/props/electrolyte/${c}/constant/thermoPhysPropDict`)).toMatch(/activityModel \{ ionic eNRTL; set \w+; \}/);
+    }
+    expect(repo("tutorials/props/electrolyte/mea03_zhang2011/constant/thermoPhysPropDict")).toContain("activityModel { ionic eNRTL; set Zhang2011; }");
+    const set = chooseModel({ ...base, temperatureOrHeat: true, insideOneSet: true });
+    expect(set.because.join(" ")).toContain("euniquac03_nacl_kcl_heater");
+    expect(set.declare).toContain("activityModel { ionic extendedUNIQUAC; set Thomsen1996; }");
+    expect(repo("tutorials/steady/thermo/euniquac03_nacl_kcl_heater/constant/thermoPhysPropDict")).toMatch(/activityModel \{ ionic extendedUNIQUAC;\s+set Thomsen1996; \}/);
+    const own = chooseModel({ ...base, dedicatedMixture: true });
+    expect(own.declare).toContain("OlssonNaOH");
+    expect(repo("tutorials/props/electrolyte/olsson01_naoh_high_concentration/constant/thermoPhysPropDict")).toMatch(/model OlssonNaOH;/);
+    expect(repo("tutorials/steady/flash/libr02_generator_preheat/constant/thermoPhysPropDict")).toMatch(/components \( LiBr water \);/);
+    expect(repo("data/standards/parameters/solution/LiBr-water.dat")).toMatch(/dedicatedFormulation\s*\{\s*model\s+PatekLiBr;/);
+    expect(repo("src/thermo/ThermoPackageBuilder.cpp")).toContain('model != "Pitzer" && model != "eNRTL" && model != "OlssonNaOH"');
+    expect(repo("tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso/system/propsDict")).toContain("enrtlMixedSolvent");
+  });
+  it("points to EduTools that exist", () => {
+    for (const a of ALL) {
+      const t = chooseModel(a).seeTool;
+      if (t) expect(METHOD_TOOLS.find((x) => x.id === t)?.status, t).toBe("live");
+    }
+  });
+  it("never ranks without a number: no 'best' in a verdict, and no withdrawn model", () => {
+    for (const a of ALL) for (const b of chooseModel(a).because) expect(b).not.toMatch(/\bbest\b|Bromley|Meissner/i);
+  });
+});
+
+describe("the rows the engine scores a salt against", () => {
+  it("each is a file of the tree outside the withdrawn cases, sent as it stands", () => {
+    for (const s of EM_SALTS) {
+      const d = scoreDataset(s);
+      expect(repo(d.file)).toBe(d.raw);
+      expect(d.file).not.toContain("bromley");
+    }
+    expect(scoreDataset(CaCl2).file).toBe("data/curation/electrolytes/Ca-Cl/constant/experiments/Ca-Cl.dat");
+    expect(scoreDataset(NaCl).series).toBe("nacl");
   });
 });
 

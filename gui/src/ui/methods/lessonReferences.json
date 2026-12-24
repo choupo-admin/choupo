@@ -69,7 +69,7 @@
         {
           "text": "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). Chemical Equilibrium in Complex Mixtures. J. Chem. Phys. 28(5), 751–755.",
           "doi": "10.1063/1.1744264",
-          "note": "The origin of Gibbs-energy minimisation with element multipliers.",
+          "note": "The origin of Gibbs-energy minimization with element multipliers.",
           "verified": {
             "method": "pdf",
             "evidence": "~/Choupo-Literature/white1958-chemical-equilibrium-complex-mixtures.pdf read; Crossref 10.1063/1.1744264 matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
@@ -132,7 +132,7 @@
         {
           "text": "Zeleznik, F. J.; Gordon, S. (1968). Calculation of Complex Chemical Equilibria. Ind. Eng. Chem. 60(6), 27–57.",
           "doi": "10.1021/ie50702a006",
-          "note": "The review of the element-potential and minimisation formulations of chemical equilibrium.",
+          "note": "The review of the element-potential and minimization formulations of chemical equilibrium.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie50702a006: authors, title, container, volume 60, issue 6, pages 27-57 and year 1968 matched (C535, 2026-12-06)",
@@ -693,7 +693,7 @@
         {
           "text": "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). Chemical Equilibrium in Complex Mixtures. J. Chem. Phys. 28(5), 751–755.",
           "doi": "10.1063/1.1744264",
-          "note": "The element-potential formulation of Gibbs minimisation.",
+          "note": "The element-potential formulation of Gibbs minimization.",
           "verified": {
             "method": "pdf",
             "evidence": "~/Choupo-Literature/white1958-chemical-equilibrium-complex-mixtures.pdf read; Crossref 10.1063/1.1744264 matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
@@ -702,7 +702,7 @@
         },
         {
           "text": "Smith, W. R.; Missen, R. W. (1982). Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley. ISBN 0-471-09347-5.",
-          "note": "The monograph on nonstoichiometric Gibbs minimisation.",
+          "note": "The monograph on nonstoichiometric Gibbs minimization.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
@@ -1411,7 +1411,7 @@
         {
           "text": "London, A. L.; Seban, R. A. (1980). A generalization of the methods of heat exchanger analysis. Int. J. Heat Mass Transfer 23(1), 5–16.",
           "doi": "10.1016/0017-9310(80)90133-7",
-          "note": "The generalisation of exchanger analysis by effectiveness.",
+          "note": "The generalization of exchanger analysis by effectiveness.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0017-9310(80)90133-7: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit); re-checked on Crossref 2026-11-09",
@@ -1634,7 +1634,7 @@
         {
           "text": "Blatt, W. F.; Dravid, A.; Michaels, A. S.; Nelsen, L. (1970). Solute Polarization and Cake Formation in Membrane Ultrafiltration: Causes, Consequences, and Control Techniques. In: Membrane Science and Technology, pp. 47–97.",
           "doi": "10.1007/978-1-4684-1851-4_4",
-          "note": "The gel-polarisation flux law.",
+          "note": "The gel-polarization flux law.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1007/978-1-4684-1851-4_4: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
@@ -2426,7 +2426,7 @@
         {
           "text": "Trefethen, L. N.; Bau, D. (1997). Numerical Linear Algebra. SIAM, Philadelphia.",
           "doi": "10.1137/1.9780898719574",
-          "note": "LU factorisation, pivoting, conditioning and stability.",
+          "note": "LU factorization, pivoting, conditioning and stability.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1137/1.9780898719574: authors, title, publisher and year 1997 matched (C535, 2026-12-06)",
@@ -2863,7 +2863,7 @@
         {
           "text": "Kinniburgh, D. G. (1986). General purpose adsorption isotherms. Environmental Science & Technology 20(9), 895–904.",
           "doi": "10.1021/es00151a008",
-          "note": "Fitting isotherms by nonlinear least squares, and what the linearised forms do to the errors.",
+          "note": "Fitting isotherms by nonlinear least squares, and what the linearized forms do to the errors.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/es00151a008: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2873,7 +2873,7 @@
         {
           "text": "Bolster, C. H.; Hornberger, G. M. (2007). On the Use of Linearized Langmuir Equations. Soil Science Society of America Journal 71(6), 1796–1806.",
           "doi": "10.2136/sssaj2006.0304",
-          "note": "How each linearised Langmuir form weights the points, against the direct fit (the section Fitting by linearised plots).",
+          "note": "How each linearized Langmuir form weights the points, against the direct fit (the section Fitting by linearized plots).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2136/sssaj2006.0304: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -3064,60 +3064,6 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ja00825a004: authors, title, journal, volume, issue, pages and year match",
             "date": "2026-12-07"
-          }
-        }
-      ]
-    },
-    "electrolyte-engineering": {
-      "references": [
-        {
-          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
-          "doi": "10.1063/1.3253108",
-          "note": "The evaluated NaCl and KCl tables (Tables 16 and 28) the page compares every model with.",
-          "verified": {
-            "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
-            "date": "2026-11-12"
-          }
-        },
-        {
-          "text": "Goldberg, R. N.; Nuttall, R. L. (1978). Evaluated activity and osmotic coefficients for aqueous solutions: The alkaline earth metal halides. J. Phys. Chem. Ref. Data 7(1), 263–310.",
-          "doi": "10.1063/1.555569",
-          "note": "The evaluated CaCl2 table (Table 20).",
-          "verified": {
-            "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1063/1.555569: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
-            "date": "2026-11-12"
-          }
-        },
-        {
-          "text": "Goldberg, R. N. (1981). Evaluated activity and osmotic coefficients for aqueous solutions: thirty-six uni-bivalent electrolytes. J. Phys. Chem. Ref. Data 10(3), 671–764.",
-          "doi": "10.1063/1.555646",
-          "note": "The evaluated Na2SO4 table.",
-          "verified": {
-            "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1063/1.555646: title, container, volume, pages and year matched (electrolyte-engineering EduTool)",
-            "date": "2026-12-14"
-          }
-        },
-        {
-          "text": "Bromley, L. A. (1973). Thermodynamic properties of strong electrolytes in aqueous solutions. AIChE Journal 19(2), 313–320.",
-          "doi": "10.1002/aic.690190216",
-          "note": "Equation (4), one parameter B per salt, and the ion additivity of B.",
-          "verified": {
-            "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1002/aic.690190216: author, title, container, volume, pages and year matched (electrolyte-engineering EduTool)",
-            "date": "2026-12-14"
-          }
-        },
-        {
-          "text": "Meissner, H. P. (1980). Prediction of Activity Coefficients of Strong Electrolytes in Aqueous Systems. In Thermodynamics of Aqueous Systems with Industrial Applications, ACS Symposium Series 133, 495–511.",
-          "doi": "10.1021/bk-1980-0133.ch025",
-          "note": "The reduced activity coefficient and the one-parameter curve q (equations 4 to 6).",
-          "verified": {
-            "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1021/bk-1980-0133.ch025: author, title, container, pages and year matched (electrolyte-engineering EduTool)",
-            "date": "2026-12-14"
           }
         }
       ]
@@ -3401,7 +3347,7 @@
         {
           "text": "Bi, H. T.; Grace, J. R. (1995). Flow regime diagrams for gas-solid fluidization and upward transport. International Journal of Multiphase Flow 21(6), 1229–1236.",
           "doi": "10.1016/0301-9322(95)00037-X",
-          "note": "The onsets of turbulent fluidisation and of significant entrainment; constants unchecked.",
+          "note": "The onsets of turbulent fluidization and of significant entrainment; constants unchecked.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0301-9322(95)00037-X: authors, title, container, volume, issue, pages and year matched (Bi, Grace; Int. J. Multiphase Flow 21(6) 1229-1236, 1995; fluidised-beds EduTool)",
@@ -3524,7 +3470,7 @@
         {
           "text": "Murphree, E. V. (1925). Rectifying Column Calculations. Ind. Eng. Chem. 17(7), 747–750.",
           "doi": "10.1021/ie50187a044",
-          "note": "The definition of the vapour efficiency the engine reads.",
+          "note": "The definition of the vapor efficiency the engine reads.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie50187a044: author Murphree, title, container, volume 17, issue 7, pages 747-750, year 1925 matched (equilibrium-or-rate-based commission)",
@@ -3650,7 +3596,7 @@
       "references": [
         {
           "text": "Mujumdar, A. S. (ed.) (2006). Handbook of Industrial Drying, 3rd ed. Taylor & Francis / CRC Press, Boca Raton.",
-          "note": "Chapter 1 (Principles, classification and selection of dryers): the feed-form table (Table 1.1, p. 21, eleven feed columns), residence times (Table 1.2, p. 21), heating methods and the vacuum and freeze-drying remarks (sections 1.5.1-1.5.2, pp. 21-22; the sentence on the heat of sublimation on p. 22 is contradicted by Chapter 11, p. 259, and the page says so), handling methods (Table 1.3, p. 23), selection by feed form (section 1.5.3, pp. 23-24), typical evaporation capacity and energy consumption (Table 1.4, p. 26), approximate ha and temperature differences (Table 1.5, p. 27), the selection checklist (Table 1.6 and the minimum information, pp. 27-28), the batch-dryer feed-rate remark and the selection guidelines (section 1.8, pp. 26-28) and the call for tests on the real feed (p. 27).  For the drawings and the notes on the rules: Chapter 7 rotary drying (pp. 151-152 and Fig. 7.1), Chapter 8 fluidised bed dryers (section 8.7.3 and Fig. 8.8, p. 184), Chapter 9 drum dryers (pp. 203-208, dip feeding), Chapter 10 spray drying (p. 216 and Fig. 10.1, p. 219), Chapter 11 freeze drying (p. 259) and Chapter 17 conveyor dryers (pp. 411-413).",
+          "note": "Chapter 1 (Principles, classification and selection of dryers): the feed-form table (Table 1.1, p. 21, eleven feed columns), residence times (Table 1.2, p. 21), heating methods and the vacuum and freeze-drying remarks (sections 1.5.1-1.5.2, pp. 21-22; the sentence on the heat of sublimation on p. 22 is contradicted by Chapter 11, p. 259, and the page says so), handling methods (Table 1.3, p. 23), selection by feed form (section 1.5.3, pp. 23-24), typical evaporation capacity and energy consumption (Table 1.4, p. 26), approximate ha and temperature differences (Table 1.5, p. 27), the selection checklist (Table 1.6 and the minimum information, pp. 27-28), the batch-dryer feed-rate remark and the selection guidelines (section 1.8, pp. 26-28) and the call for tests on the real feed (p. 27).  For the drawings and the notes on the rules: Chapter 7 rotary drying (pp. 151-152 and Fig. 7.1), Chapter 8 fluidized bed dryers (section 8.7.3 and Fig. 8.8, p. 184), Chapter 9 drum dryers (pp. 203-208, dip feeding), Chapter 10 spray drying (p. 216 and Fig. 10.1, p. 219), Chapter 11 freeze drying (p. 259) and Chapter 17 conveyor dryers (pp. 411-413).",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Handbooks-DataCompilations/mujumdar-handbook-industrial-drying-3ed.pdf: title and the 2006 Taylor & Francis footer read in the text layer; PDF pp. 47-54 read in the text layer, Tables 1.1, 1.2, 1.4, 1.5 and 1.6 read as page images (Table 1.1 at 220 dpi, cell by cell) (printed page = PDF page - 26; the contents list puts section 1.8 on p. 26, PDF p. 52); PDF pp. 177-179 (Chapter 7, Fig. 7.1 viewed), 210 (Fig. 8.8 viewed), 229-234 (Chapter 9), 241-262 (Chapter 10, Figs. 10.1 and 10.8 viewed), 285 (Chapter 11) and 437-439 (Chapter 17, Figs. 17.1-17.3 viewed) read (dryer-selection, expert review 2026-11-21)",
@@ -3659,7 +3605,7 @@
         },
         {
           "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill Education.",
-          "note": "Section 12, Solids drying: the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34), direct and indirect dryers (p. 12-35), flow patterns and the selection considerations and procedure (pp. 12-36 to 12-38), batch tray dryers and their air recirculation (pp. 12-38 and 12-39), rotary and fluidised-bed dryers (pp. 12-62 and 12-63), products that have been spray-dried (Table 12-41, p. 12-72), the heat of vaporisation of water in Example 12-19 (p. 12-71) and the drum dryer operating information (Table 12-46, p. 12-81).",
+          "note": "Section 12, Solids drying: the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34), direct and indirect dryers (p. 12-35), flow patterns and the selection considerations and procedure (pp. 12-36 to 12-38), batch tray dryers and their air recirculation (pp. 12-38 and 12-39), rotary and fluidized-bed dryers (pp. 12-62 and 12-63), products that have been spray-dried (Table 12-41, p. 12-72), the heat of vaporization of water in Example 12-19 (p. 12-71) and the drum dryer operating information (Table 12-46, p. 12-81).",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Handbooks-DataCompilations/perry-chemical-engineers-handbook-9ed.pdf: copyright 2019 McGraw-Hill Education and the ISBNs printed there read in the text layer of PDF p. 5; PDF pp. 1076-1083, 1105-1106, 1114-1118 and 1124 read in the text layer, Tables 12-11 and 12-46 read as page images (printed page 12-n = PDF page - 1043) (dryer-selection, expert review 2026-11-21)",
@@ -3677,7 +3623,7 @@
         },
         {
           "text": "Towler, G.; Sinnott, R. (2008). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 1st ed. Butterworth-Heinemann (Elsevier), Amsterdam.",
-          "note": "Chapter 10, section 10.4, drying: the factors for selecting a dryer and Table 10.7, dryer selection (printed p. 571), the dryer descriptions on pp. 570-576 and the sketches of the tray, conveyor, rotary and fluidised-bed dryers (Figs. 10.25-10.28, pp. 573-574).",
+          "note": "Chapter 10, section 10.4, drying: the factors for selecting a dryer and Table 10.7, dryer selection (printed p. 571), the dryer descriptions on pp. 570-576 and the sketches of the tray, conveyor, rotary and fluidized-bed dryers (Figs. 10.25-10.28, pp. 573-574).",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Books/towler-chemical-engineering-design-1ed.pdf: title, authors, 'Copyright 2008, Elsevier Inc.' and ISBN 978-0-7506-8423-1 read in the text layer of PDF pp. 1-5; PDF pp. 588-593 read in the text layer, Table 10.7 read as a 300 dpi page image, row by row, and Figs. 10.25-10.28 viewed (printed page = PDF page - 18) (dryer-selection, expert review 2026-11-21)",
@@ -3743,7 +3689,7 @@
         {
           "text": "Bell, I. H.; Mickoleit, E.; Hsieh, C.-M.; Lin, S.-T.; Vrabec, J.; Breitkopf, C.; Jäger, A. (2020). A Benchmark Open-Source Implementation of COSMO-SAC. J. Chem. Theory Comput. 16(4), 2635–2646.",
           "doi": "10.1021/acs.jctc.9b01016",
-          "note": "The NIST benchmark code, and the source of the note that its bundled profiles came from a commercial quantum-chemistry program under a narrower licence (read on the PMC copy of the paper).",
+          "note": "The NIST benchmark code, and the source of the note that its bundled profiles came from a commercial quantum-chemistry program under a narrower license (read on the PMC copy of the paper).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/acs.jctc.9b01016: authors, title, container, volume, issue and pages matched (open tools page)",
@@ -3913,7 +3859,7 @@
         {
           "text": "Vendor licence statement of the quantum-chemistry program the openCOSMO-RS conformer pipeline calls (product page).",
           "url": "https://www.faccts.de/orca/",
-          "note": "Free for academic and personal use, commercial licences sold separately; not open source.",
+          "note": "Free for academic and personal use, commercial licenses sold separately; not open source.",
           "verified": {
             "method": "official",
             "evidence": "www.faccts.de/orca fetched 2026-11-22: 'It is free for academic use, while commercial licenses are available through FACCTs' and 'ORCA is and will remain free for academic and personal use'",
@@ -3947,7 +3893,7 @@
         {
           "text": "Lindemann, F. A. (1922). Discussion on “the radiation theory of chemical action”. Trans. Faraday Soc. 17, 598–606.",
           "doi": "10.1039/TF9221700598",
-          "note": "The original of the picture of an energised molecule that either reacts or is de-energised, whose blend the page draws as the Lindemann curve.",
+          "note": "The original of the picture of an energized molecule that either reacts or is de-energized, whose blend the page draws as the Lindemann curve.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1039/TF9221700598: author, container, volume, pages and year matched; the same citation is reference [1] of Gilbert, Luther and Troe 1983 in the project's literature folder",
@@ -4193,7 +4139,7 @@
         {
           "text": "McKinnon, K. I. M. (1998). Convergence of the Nelder–Mead simplex method to a nonstationary point. SIAM J. Optim. 9(1), 148–158.",
           "doi": "10.1137/S1052623496303482",
-          "note": "The counter-example of card 6: a smooth convex function on which Nelder-Mead converges to a point that is not stationary. The page uses the function's published form and reproduces the behaviour by running the engine's rules; it does not reprint the proof.",
+          "note": "The counter-example of card 6: a smooth convex function on which Nelder-Mead converges to a point that is not stationary. The page uses the function's published form and reproduces the behavior by running the engine's rules; it does not reprint the proof.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1137/S1052623496303482: author, title, container, volume, issue, pages and year matched",
@@ -4813,7 +4759,7 @@
         {
           "text": "Poling, B. E.; Grens, E. A.; Prausnitz, J. M. (1981). Thermodynamic properties from a cubic equation of state: avoiding trivial roots and spurious derivatives. Ind. Eng. Chem. Process Des. Dev. 20(1), 127–130.",
           "doi": "10.1021/i200012a019",
-          "note": "The idea of a labelled pseudo-root for a phase whose root does not exist, as the engine's header credits it (CubicEoS.H).  The paper was not read for this page; the rule shown is the engine's own, read in its source.",
+          "note": "The idea of a labeled pseudo-root for a phase whose root does not exist, as the engine's header credits it (CubicEoS.H).  The paper was not read for this page; the rule shown is the engine's own, read in its source.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/i200012a019: authors Poling, Grens, Prausnitz, title, container Industrial & Engineering Chemistry Process Design and Development, volume 20, issue 1, pages 127-130, year 1981 matched (the paper not read)",
@@ -4878,7 +4824,7 @@
         {
           "text": "Huang, B. J.; Chang, J. M.; Wang, C. P.; Petrenko, V. A. (1999). A 1-D analysis of ejector performance. International Journal of Refrigeration 22(5), 354–364.",
           "doi": "10.1016/S0140-7007(99)00004-3",
-          "note": "A one-dimensional analysis of the ejector at its critical (double-choking) mode, the regime in which the entrainment does not depend on the discharge pressure.  The paper was not read and its model is not the page's; it is named as the place where the plateau and the critical discharge pressure are analysed.",
+          "note": "A one-dimensional analysis of the ejector at its critical (double-choking) mode, the regime in which the entrainment does not depend on the discharge pressure.  The paper was not read and its model is not the page's; it is named as the place where the plateau and the critical discharge pressure are analyzed.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/S0140-7007(99)00004-3 (fetched 2026-12-12, C673): title, the four authors, International Journal of Refrigeration, volume 22, issue 5, pages 354-364 and year 1999 matched",
@@ -4887,7 +4833,7 @@
         },
         {
           "text": "Power, R. B. (1994). Steam Jet Ejectors for the Process Industries. McGraw-Hill. ISBN 978-0-07-050618-3.",
-          "note": "The practitioner's book on specifying, operating and troubleshooting steam ejectors.  Not read for this page: the practical notes are stated from the physics of the chapter (the choked motive nozzle, the critical discharge pressure, the vapour pressure of the cooling water) and carry no number of the book.",
+          "note": "The practitioner's book on specifying, operating and troubleshooting steam ejectors.  Not read for this page: the practical notes are stated from the physics of the chapter (the choked motive nozzle, the critical discharge pressure, the vapor pressure of the cooling water) and carry no number of the book.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 9780070506183 (openlibrary.org/isbn/9780070506183.json, fetched 2026-12-12, C673): title \"Steam jet ejectors for the process industries\", by-statement \"Robert B. Power.\", publisher McGraw-Hill, 1994, 498 pages.  The record is of the work; no chapter or page is claimed",
@@ -4918,7 +4864,7 @@
       "references": [
         {
           "text": "Rachford, H. H., Jr.; Rice, J. D. (1952). Procedure for Use of Electronic Digital Computers in Calculating Flash Vaporization Hydrocarbon Equilibrium. Petroleum Transactions, AIME 195, 327–328.",
-          "note": "The Rachford-Rice equation the engine solves for the vapour fraction, which the intersection on this page reproduces on the diagram.",
+          "note": "The Rachford-Rice equation the engine solves for the vapor fraction, which the intersection on this page reproduces on the diagram.",
           "verified": {
             "method": "pdf",
             "evidence": "~/Choupo-Literature/Articles/Thermodynamics-PhaseEquilibria/rachford1952-flash-calculation-digital-computers.pdf read: title, authors, Vol. 195, 1952 and pages 327 and 328 (C535 distillation, Flash)",
@@ -4940,7 +4886,7 @@
       "references": [
         {
           "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
-          "note": "The Gibbs-Duhem equation, the test of vapour-liquid data for thermodynamic consistency, and the temperature dependence of activity coefficients through the excess enthalpy.",
+          "note": "The Gibbs-Duhem equation, the test of vapor-liquid data for thermodynamic consistency, and the temperature dependence of activity coefficients through the excess enthalpy.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
@@ -4950,7 +4896,7 @@
         {
           "text": "Van Ness, H. C.; Byer, S. M.; Gibbs, R. E. (1973). Vapor-liquid equilibrium: Part I. An appraisal of data reduction methods. AIChE Journal 19(2), 238–244.",
           "doi": "10.1002/aic.690190206",
-          "note": "The stricter consistency test named under the limits: fit the liquid, predict the vapour, judge the residual of y.",
+          "note": "The stricter consistency test named under the limits: fit the liquid, predict the vapor, judge the residual of y.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690190206: authors, title, container, volume, issue, pages and year matched (C551)",
@@ -5007,7 +4953,7 @@
         {
           "text": "Viswanathan, J.; Grossmann, I. E. (1990). A combined penalty function and outer-approximation method for MINLP optimization. Computers & Chemical Engineering 14(7), 769–782.",
           "doi": "10.1016/0098-1354(90)87085-4",
-          "note": "The mixed-integer nonlinear programming method (the algorithm paper) behind the literature's optimisation of distillation columns with binary tray variables. Cited by title only: its text was not read for this page.",
+          "note": "The mixed-integer nonlinear programming method (the algorithm paper) behind the literature's optimization of distillation columns with binary tray variables. Cited by title only: its text was not read for this page.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0098-1354(90)87085-4: authors, title, container, volume 14, issue 7, pages 769-782 and year 1990 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
@@ -5017,7 +4963,7 @@
         {
           "text": "Viswanathan, J.; Grossmann, I. E. (1993). Optimal feed locations and number of trays for distillation columns with multiple feeds. Industrial & Engineering Chemistry Research 32(11), 2942–2949.",
           "doi": "10.1021/ie00023a069",
-          "note": "Optimal feed tray and number of trays posed as a mixed-integer programme. Cited by title only: its text was not read for this page.",
+          "note": "Optimal feed tray and number of trays posed as a mixed-integer program. Cited by title only: its text was not read for this page.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
@@ -5232,7 +5178,7 @@
       "references": [
         {
           "text": "Smith, W. R.; Missen, R. W. (1982). Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley. ISBN 0-471-09347-5.",
-          "note": "The stoichiometric formulation (equilibrium along declared reactions) and the nonstoichiometric one (Gibbs minimisation under element balances), and the number of independent reactions R = N - rank A.",
+          "note": "The stoichiometric formulation (equilibrium along declared reactions) and the nonstoichiometric one (Gibbs minimization under element balances), and the number of independent reactions R = N - rank A.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
@@ -5455,7 +5401,7 @@
         },
         {
           "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
-          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "note": "The corresponding-states vapor-pressure relation the engine evaluates when a record carries no correlation.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
@@ -5468,7 +5414,7 @@
       "references": [
         {
           "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
-          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "note": "The corresponding-states vapor-pressure relation the engine evaluates when a record carries no correlation.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
@@ -5967,7 +5913,7 @@
         {
           "text": "Snipes, H. P.; Manly, C.; Ensor, D. D. (1975). Heats of dilution of aqueous electrolytes. Temperature dependence. Journal of Chemical & Engineering Data 20(3), 287–291.",
           "doi": "10.1021/je60066a027",
-          "note": "Table V: activity coefficients of KCl at 40, 60 and 80 °C derived from the measured heats of dilution; the measured rows the page scores the three families against.",
+          "note": "Table V: activity coefficients of KCl at 40, 60 and 80 °C derived from the measured heats of dilution; the measured rows the page scores the Pitzer record against.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/je60066a027: authors, title, container, volume, issue, pages and year matched (electrolyte-temperature EduTool)",
@@ -5979,23 +5925,72 @@
     "electrolyte-side-by-side": {
       "references": [
         {
-          "text": "Pitzer, K. S. (1973). Thermodynamics of electrolytes. I. Theoretical basis and general equations. J. Phys. Chem. 77, 268-277.",
-          "doi": "10.1021/j100621a026",
-          "note": "The Pitzer ion-interaction model that is the reference of the side-by-side table.",
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "Tables 16 and 28: the evaluated coefficients of NaCl and KCl that both models are compared with and fitted to.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1021/j100621a026: author, title, container, volume, pages and year matched (electrolyte-models EduTool)",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
             "date": "2026-11-12"
           }
         },
         {
-          "text": "Bromley, L. A. (1973). Thermodynamic properties of strong electrolytes in aqueous solutions. AIChE Journal 19(2), 313–320.",
-          "doi": "10.1002/aic.690190216",
-          "note": "The engineering family the page sets beside Pitzer-HMW: one parameter per salt and a temperature rule (eq. 33) checked from 0 to 100 °C.",
+          "text": "Goldberg, R. N.; Nuttall, R. L. (1978). Evaluated activity and osmotic coefficients for aqueous solutions: The alkaline earth metal halides. J. Phys. Chem. Ref. Data 7(1), 263–310.",
+          "doi": "10.1063/1.555569",
+          "note": "Table 20: the evaluated coefficients of CaCl₂.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1002/aic.690190216: author, title, container, volume, pages and year matched (electrolyte-engineering EduTool)",
-            "date": "2026-12-14"
+            "evidence": "api.crossref.org/works/10.1063/1.555569: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Goldberg, R. N. (1981). Evaluated activity and osmotic coefficients for aqueous solutions: thirty-six uni-bivalent electrolytes. J. Phys. Chem. Ref. Data 10(3), 671–764.",
+          "doi": "10.1063/1.555646",
+          "note": "The evaluated coefficients of Na₂SO₄, p. 695.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555646: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Pitzer, K. S. (1973). Thermodynamics of electrolytes. I. Theoretical basis and general equations. J. Phys. Chem. 77, 268-277.",
+          "doi": "10.1021/j100621a026",
+          "note": "The general equations of the Pitzer model.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/j100621a026: author, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Chen, C.-C.; Britt, H. I.; Boston, J. F.; Evans, L. B. (1982). Local composition model for excess Gibbs energy of electrolyte systems. Part I: Single solvent, single completely dissociated electrolyte systems. AIChE J. 28(4), 588–596.",
+          "note": "The equations of the eNRTL model, and in Table 1 (p. 592) the two numbers of NaCl that the catalogue carries.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Articles/Electrolytes/chen1982-local-composition-electrolyte-part1.pdf read: title, authors, AIChE J. Vol. 28 No. 4, July 1982, pages 588-596 (page headers 590-593 seen); not checked on Crossref (electrolyte-models review) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Staples, B. R.; Nuttall, R. L. (1977). The activity and osmotic coefficients of aqueous calcium chloride at 298.15 K. J. Phys. Chem. Ref. Data 6(2), 385–408.",
+          "doi": "10.1063/1.555551",
+          "note": "Table 2, p. 395: the isopiestic molalities of Stokes for CaCl₂ against NaCl, with the osmotic coefficients of both.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555551: authors, title, journal, volume, pages and year matched; the article was read (srd.nist.gov), Table 2 on the page image (record carried from isopiestic-method, C1047, 2026-12-23; not re-read)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Stokes, R. H. (1945). A thermodynamic study of bivalent metal halides in aqueous solution. Part XIII. Properties of calcium chloride solutions up to high concentrations at 25°. Trans. Faraday Soc. 41, 637–641.",
+          "doi": "10.1039/tf9454100637",
+          "note": "The weighings of CaCl₂ beyond the last row of its table.  Its values are taken as tabulated by Staples and Nuttall.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1039/tf9454100637: author, title, journal, volume, pages and year; the article was not read (record carried from isopiestic-method, C1047, 2026-12-23; not re-read)",
+            "date": "2026-12-23"
           }
         }
       ]
@@ -6912,7 +6907,7 @@
         },
         {
           "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
-          "note": "Textbook treatment of the vapour-liquid-liquid equilibrium of a binary with a miscibility gap (the three-phase temperature at fixed pressure); cited as the place to read further, not as the source of any number of the page.",
+          "note": "Textbook treatment of the vapor-liquid-liquid equilibrium of a binary with a miscibility gap (the three-phase temperature at fixed pressure); cited as the place to read further, not as the source of any number of the page.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to steam-distillation, C674, 2026-12-20: the record is what was checked; the text was not re-read for this chapter)",
@@ -7252,6 +7247,411 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1080/02786828508959066: authors, title, container, volume, issue, pages and year matched; the equations are those the engine implements and docs/theoryGuide.tex sec:cyclone states; paper not read for this page; its measured curves are in the paper only",
             "date": "2026-12-23"
+          }
+        }
+      ]
+    },
+    "calorimetry": {
+      "references": [
+        {
+          "text": "Furukawa, G. T.; McCoskey, R. E.; King, G. J. (1951). Calorimetric properties of benzoic acid from 0° to 410° K. J. Res. Natl. Bur. Stand. 47(4), 256–261.",
+          "doi": "10.6028/jres.047.032",
+          "note": "Table 1: heat capacity and entropy from 0 to 410 K; heat of fusion and triple point; heat of combustion, entropies of the elements, and the enthalpy, entropy and Gibbs energy of formation. Benzoic acid as the standard of combustion calorimetry.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.6028/jres.047.032: authors, title, journal, volume, pages and year matched; the article was read (archive.org, jresv47n4p256), Table 1 against its page image",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Berg, B. A.; Muguruma, C.; Okamoto, Y. (2007). Residual entropy of ordinary ice from multicanonical simulations. Phys. Rev. B 75, 092202.",
+          "doi": "10.1103/PhysRevB.75.092202",
+          "note": "Eq. (4) quotes the residual entropy measured by Giauque and Stout, 0.82 ± 0.05 cal/(mol K), and Pauling's value beside it.",
+          "verified": {
+            "method": "web",
+            "evidence": "arXiv cond-mat/0609211, whose record gives the DOI, journal, volume and article number; the preprint was read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Giauque, W. F.; Stout, J. W. (1936). The Entropy of Water and the Third Law of Thermodynamics. The Heat Capacity of Ice from 15 to 273°K. J. Am. Chem. Soc. 58(7), 1144–1150.",
+          "doi": "10.1021/ja01298a023",
+          "note": "The measurement of the residual entropy of ice; its value is taken as quoted by Berg, Muguruma and Okamoto.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01298a023: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Pauling, L. (1935). The Structure and Entropy of Ice and of Other Crystals with Some Randomness of Atomic Arrangement. J. Am. Chem. Soc. 57(12), 2680–2684.",
+          "doi": "10.1021/ja01315a102",
+          "note": "The count that gives R ln(3/2).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01315a102: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Clayton, J. O.; Giauque, W. F. (1932). The Heat Capacity and Entropy of Carbon Monoxide. Heat of Vaporization. Vapor Pressures of Solid and Liquid. Free Energy to 5000°K. From Spectroscopic Data. J. Am. Chem. Soc. 54(7), 2610–2626.",
+          "doi": "10.1021/ja01346a004",
+          "note": "The disorder of the crystal of carbon monoxide; the chapter quotes the count R ln 2 and no measured value.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01346a004: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Knowlton, J. W.; Rossini, F. D. (1949). Heats of combustion and formation of cyclopropane. J. Res. Natl. Bur. Stand. 43(2), 113–115.",
+          "doi": "10.6028/jres.043.013",
+          "note": "Heat of combustion of gaseous cyclopropane at 25 °C and its enthalpy of formation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.6028/jres.043.013: authors, title, journal, volume, pages and year matched; the article was read (archive.org, jresv43n2p113)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Kistiakowsky, G. B.; Ruhoff, J. R.; Smith, H. A.; Vaughan, W. E. (1936). Heats of Organic Reactions. III. Hydrogenation of Some Higher Olefins. J. Am. Chem. Soc. 58(1), 137–145.",
+          "doi": "10.1021/ja01292a042",
+          "note": "Heat of hydrogenation of cyclohexene at 355 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01292a042: authors, title, journal, volume, pages and year matched; the value was read in the NIST Chemistry WebBook, which lists it under this article",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Kistiakowsky, G. B.; Ruhoff, J. R.; Smith, H. A.; Vaughan, W. E. (1936). Heats of Organic Reactions. IV. Hydrogenation of Some Dienes and of Benzene. J. Am. Chem. Soc. 58(1), 146–153.",
+          "doi": "10.1021/ja01292a043",
+          "note": "Heats of hydrogenation of benzene and of 1,3-cyclohexadiene at 355 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01292a043: authors, title, journal, volume, pages and year matched; the values were read in the NIST Chemistry WebBook, which lists them under this article",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Long, B.; Li, J.; Zhang, R.; Wan, L. (2010). Solubility of benzoic acid in acetone, 2-propanol, acetic acid and cyclohexane: Experimental measurement and thermodynamic modeling. Fluid Phase Equilib. 297(1), 113–120.",
+          "doi": "10.1016/j.fluid.2010.06.021",
+          "note": "The four measured solubility series, read from the data of the chapter on solid-liquid pairs.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter sle-pair, verified there by crossref on 2026-11-11; the same data file is read here",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Nagamachi, M. Y.; Francesconi, A. Z. (2006). Measurement and correlation of excess molar enthalpy for (1,2-propanediol, or 1,3-propanediol, or 1,4-butanediol + water) at the temperatures (298.15, 323.15, and 343.15) K. J. Chem. Thermodyn. 38, 461–466.",
+          "doi": "10.1016/j.jct.2005.06.018",
+          "note": "Heats of mixing of ethanol + water at 298.15 and 323.15 K, measured to test the calorimeter.",
+          "verified": {
+            "method": "web",
+            "evidence": "NIST/TRC ThermoML record j.jct.2005.06.018: title, journal, volume, pages, year and the two values read there",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Brandt, S.; Horstmann, S.; Steinigeweg, S.; Gmehling, J. (2014). Phase equilibria and excess properties for binary systems in reactive distillation processes. Part II. Ethyl acetate synthesis. Fluid Phase Equilib. 376, 48–54.",
+          "doi": "10.1016/j.fluid.2014.05.031",
+          "note": "Heats of mixing of ethanol + water at 333.15, 363.15 and 383.15 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.fluid.2014.05.031: authors, title, journal, volume, pages and year matched; the values were read in the NIST/TRC ThermoML record",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Page 1: heat of ionization of water at 25 °C and infinite dilution, 13 345 cal/mol.",
+          "verified": {
+            "method": "web",
+            "evidence": "the anchor of the case neutralisation01_hcl_naoh_heat, which quotes the value and the page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Larson, A. T.; Dodge, R. L. (1923). The Ammonia Equilibrium. J. Am. Chem. Soc. 45(12), 2918–2930.",
+          "doi": "10.1021/ja01665a017",
+          "note": "Table II, 10 atm: the equilibrium constant from 325 to 500 °C, and the largest error its authors allow.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01665a017: authors, title, journal, volume, pages and year matched; the article was read in a scanned volume (archive.org), the table in two independent scans",
+            "date": "2026-12-23"
+          }
+        }
+      ]
+    },
+    "isopiestic-method": {
+      "references": [
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "Section 3: the methods of measurement and which of them see the water; section 3.2: the isopiestic ratio and its standards; section 4: how cells and isopiestic ratios are joined; pp. 1066 and 1067: the ranges of the series on NaCl; Table 16: the evaluated coefficients.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, journal, volume, pages and year matched; the article was read (srd.nist.gov), pp. 1066 and 1067 on the page image",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Staples, B. R.; Nuttall, R. L. (1977). The activity and osmotic coefficients of aqueous calcium chloride at 298.15 K. J. Phys. Chem. Ref. Data 6(2), 385–408.",
+          "doi": "10.1063/1.555551",
+          "note": "Table 2, p. 395: the isopiestic molalities of Stokes for CaCl₂ against NaCl, with the osmotic coefficients of both.  Also the vapor pressure of water used and the correction for the non-ideal vapor.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555551: authors, title, journal, volume, pages and year matched; the article was read (srd.nist.gov), Table 2 on the page image",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Stokes, R. H. (1945). A thermodynamic study of bivalent metal halides in aqueous solution. Part XIII. Properties of calcium chloride solutions up to high concentrations at 25°. Trans. Faraday Soc. 41, 637–641.",
+          "doi": "10.1039/tf9454100637",
+          "note": "The weighings of Example 4.  Checked by catalogue; its values are taken as tabulated by Staples and Nuttall.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1039/tf9454100637: author, title, journal, volume, pages and year; the article was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Meng, L.; Gruszkiewicz, M. S.; Deng, T.; Guo, Y.; Li, D. (2019). Isopiestic measurements of thermodynamic properties for the aqueous system LiBr–CaBr₂–H₂O at 373.15 K. J. Chem. Thermodyn. 129, 83–91.",
+          "doi": "10.1016/j.jct.2018.09.018",
+          "note": "A modern apparatus with the balance inside the vessel: evacuation, transfer of water, and the time to equilibrium in concentrated and in dilute solutions.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.jct.2018.09.018: authors, title, journal, volume, pages and year matched; the accepted manuscript was read (osti.gov, 1490618)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Archer, D. G. (1992). Thermodynamic Properties of the NaCl+H₂O System. II. Thermodynamic Properties of NaCl(aq), NaCl⋅2H₂O(cr), and Phase Equilibria. J. Phys. Chem. Ref. Data 21(4), 793–829.",
+          "doi": "10.1063/1.555915",
+          "note": "Section 4.2.2: why sodium chloride can be fitted from absolute measurements alone and serve as an isopiestic standard.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555915: authors, title, journal, volume, pages and year matched; the section was read (srd.nist.gov)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Robinson, R. A.; Sinclair, D. A. (1934). The Activity Coefficients of the Alkali Chlorides and of Lithium Iodide in Aqueous Solution from Vapor Pressure Measurements. J. Am. Chem. Soc. 56(9), 1830–1835.",
+          "doi": "10.1021/ja01324a003",
+          "note": "An early series by the method, one of those listed for NaCl by Hamer and Wu.  Checked by catalogue.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1021/ja01324a003: authors, title, journal, volume, pages and year; the article was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Bousfield, W. R. (1918). Iso-piestic solutions. Trans. Faraday Soc. 13, 401.",
+          "doi": "10.1039/tf9181300401",
+          "note": "An early use of the word isopiestic for solutions of equal vapor pressure.  Checked by catalogue.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1039/tf9181300401: author, title, journal, volume, first page and year; the article was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Hall, D. L.; Sterner, S. M.; Bodnar, R. J. (1988). Freezing point depression of NaCl-KCl-H₂O solutions. Econ. Geol. 83(1), 197–202.",
+          "doi": "10.2113/gsecongeo.83.1.197",
+          "note": "Eq. (2): the curve through the measured freezing points, which the case fpd01_nacl_freezing carries.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2113/gsecongeo.83.1.197: authors, title, journal, volume, pages and year matched; the values are those shipped with the case",
+            "date": "2026-12-23"
+          }
+        }
+      ]
+    },
+    "excess-properties": {
+      "references": [
+        {
+          "text": "Nagamachi, M. Y.; Francesconi, A. Z. (2006). Measurement and correlation of excess molar enthalpy for (1,2-propanediol, or 1,3-propanediol, or 1,4-butanediol + water) at the temperatures (298.15, 323.15, and 343.15) K. J. Chem. Thermodyn. 38, 461–466.",
+          "doi": "10.1016/j.jct.2005.06.018",
+          "note": "Heats of mixing of ethanol + water at 298.15 and 323.15 K.",
+          "verified": {
+            "method": "web",
+            "evidence": "trc.nist.gov/ThermoML/10.1016/j.jct.2005.06.018.json fetched: authors, journal and year matched; the two values are those the chapter calorimetry read there",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Brandt, S.; Horstmann, S.; Steinigeweg, S.; Gmehling, J. (2014). Phase equilibria and excess properties for binary systems in reactive distillation processes. Part II. Ethyl acetate synthesis. Fluid Phase Equilib. 376, 48–54.",
+          "doi": "10.1016/j.fluid.2014.05.031",
+          "note": "Heats of mixing of ethanol + water at 333.15, 363.15 and 383.15 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter calorimetry, verified there by crossref on 2026-12-23; the same values are read here from calorimetryFacts.ts",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "International Organization of Legal Metrology (1973). International Alcoholometric Tables. International Recommendation R 22. OIML, Paris.",
+          "note": "Table I, pp. 24 and 25: densities at 25 °C of water, of ethanol and of the mixture with 72 % of ethanol by mass, from which the excess volume is taken.",
+          "verified": {
+            "method": "official",
+            "evidence": "www.oiml.org/en/files/pdf_r/r022-e75.pdf fetched; Table I read on the page images at 25 °C: 997.04 (0 %), 858.54 (72 %) and 784.95 kg/m3 (100 %)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Renon, H.; Prausnitz, J. M. (1968). Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal 14(1), 135–144.",
+          "doi": "10.1002/aic.690140124",
+          "note": "The equation of gᴱ used in this chapter.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/renon1968-nrtl.pdf, p. 139 read (recommended alpha_12 and tabulated alphas); Crossref 10.1002/aic.690140124 matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
+          "note": "The excess functions, their relations by derivatives and the partial molar form: the chapter on fugacities in liquid mixtures; verified as an edition only, no page cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "two-electrolyte-rulers": {
+      "references": [
+        {
+          "text": "Thomsen, K.; Rasmussen, P.; Gani, R. (1996). Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems. Chemical Engineering Science 51(14), 3675–3683.",
+          "doi": "10.1016/0009-2509(95)00418-1",
+          "note": "The set of 1996: its species, its pairs, its window of temperature and its limits of molality.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(95)00418-1: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Thomsen, K.; Rasmussen, P. (1999). Modeling of vapor–liquid–solid equilibrium in gas–aqueous electrolyte systems. Chemical Engineering Science 54(12), 1787–1802.",
+          "doi": "10.1016/s0009-2509(99)00019-6",
+          "note": "The set of 1999.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/s0009-2509(99)00019-6: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "García, A. V.; Thomsen, K.; Stenby, E. H. (2006). Prediction of mineral scale formation in geothermal and oilfield operations using the Extended UNIQUAC model. Part II. Carbonate-scaling minerals. Geothermics 35(3), 239–284.",
+          "doi": "10.1016/j.geothermics.2006.03.001",
+          "note": "The set of 2006.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.geothermics.2006.03.001: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "The tables of NaCl and KCl at 25 °C.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter electrolyte-models, verified there by crossref on 2026-11-12; the same rows are read here",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Archer, D. G. (1992). Thermodynamic Properties of the NaCl+H₂O System. II. Thermodynamic Properties of NaCl(aq), NaCl⋅2H₂O(cr), and Phase Equilibria. J. Phys. Chem. Ref. Data 21(4), 793–829.",
+          "doi": "10.1063/1.555915",
+          "note": "Tables 9 and 10: NaCl at 0, 25, 50 and 100 °C, the rows shipped with the case euniquac01_nacl_thomsen1996 and, at 0 °C, with archer01_nacl_cold_to_hot.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter isopiestic-method, verified there by crossref on 2026-12-23",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Snipes, H. P.; Manly, C.; Ensor, D. D. (1975). Heats of dilution of aqueous electrolytes. Temperature dependence. Journal of Chemical & Engineering Data 20(3), 287–291.",
+          "doi": "10.1021/je60066a027",
+          "note": "Table V: activity coefficients of KCl at 40, 60 and 80 °C.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter electrolyte-temperature, verified there by crossref on 2026-12-14; the same rows are read here",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Heats of dilution of NaOH and of NaCl at 25 °C.",
+          "verified": {
+            "method": "web",
+            "evidence": "the rows shipped with the cases euniquac01_nacl_thomsen1996 and euniquac02_naoh_ions_thomsen1996, which name the table; the edition is that of the chapter calorimetry",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Esteso, M. A.; Gonzalez-Diaz, O. M.; Hernandez-Luis, F. F.; Fernandez-Merida, L. (1989). Activity coefficients for NaCl in ethanol-water mixtures at 25 °C. Journal of Solution Chemistry 18(3), 277–288.",
+          "doi": "10.1007/bf00652989",
+          "note": "Table I: the rows of the case enrtl_mixed_nacl_ethanol_esteso.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf00652989: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Olsson, J.; Jernqvist, Å.; Aly, G. (1997). Thermophysical properties of aqueous NaOH−H₂O solutions at high concentrations. International Journal of Thermophysics 18(3), 779–793.",
+          "doi": "10.1007/bf02575133",
+          "note": "The formulation of NaOH-water.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/bf02575133: authors, title, journal, volume, issue, pages and year matched (two-electrolyte-rulers EduTool)",
+            "date": "2026-12-24"
+          }
+        }
+      ]
+    },
+    "electrolyte-property-ledger": {
+      "references": [
+        {
+          "text": "Thomsen, K.; Rasmussen, P.; Gani, R. (1996). Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems. Chemical Engineering Science 51(14), 3675–3683.",
+          "doi": "10.1016/0009-2509(95)00418-1",
+          "note": "The extended UNIQUAC function and the parameter set of the chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(95)00418-1 answers: issue 14, July 1996; authors, title and pages as in the source line of the set's record",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Thomsen, K. (2005). Modeling electrolyte solutions with the extended universal quasichemical (UNIQUAC) model. Pure Appl. Chem. 77(3), 531–542.",
+          "doi": "10.1351/pac200577030531",
+          "note": "The change of the zero of an ion to infinite dilution and the change from mole fraction to molality.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1351/pac200577030531: author, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Thomsen, K. (2009). Electrolyte Solutions: Thermodynamics, Crystallization, Separation methods. Technical University of Denmark.",
+          "doi": "10.11581/dtu:00000073",
+          "note": "Table 5.3: water activity, osmotic coefficient and mean activity coefficient of NaCl at 25 °C, the tabulated points of the chapter.",
+          "verified": {
+            "method": "web",
+            "evidence": "doi.org record of 10.11581/dtu:00000073: author, title, year and publisher matched; the rows are those of the dataset thomsen2009_table5_3.dat of euniquac01_nacl_thomsen1996",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Relative enthalpy of NaCl at 25 °C from heats of dilution, the measured points of Example 4.",
+          "verified": {
+            "method": "web",
+            "evidence": "the rows are those of the dataset parker1965_phiL_nacl.dat of euniquac01_nacl_thomsen1996, which quotes the table and the page",
+            "date": "2026-12-24"
           }
         }
       ]

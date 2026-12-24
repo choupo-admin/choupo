@@ -1,0 +1,118 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  MEASURED relative apparent molal enthalpy  Phi_L(m)  at 25 C
+  NaOH(aq) and NaCl(aq) -- the calorimetric REFIT + AAD target of the
+  electrolyte-enthalpy build (docs/electrolyte-enthalpy-spec.md, slices 2-3).
+
+  PRIMARY SOURCE (public domain, acquired 2026-06-11, transcribed from the
+  scanned tables by visual read -- SPOT-CHECK before design use):
+    Parker, V. B., "Thermal Properties of Aqueous Uni-univalent Electrolytes",
+    NSRDS-NBS 2 (1965), Table XIV A (pp. 55-56), US-gov public domain.
+    https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds2.pdf
+    (local copy: bin/curate/refs/nbsnsrds2.pdf, gitignored)
+
+  UNITS: phiL in thermochemical cal/mol AS PUBLISHED (1 cal_th = 4.184 J).
+  Phi_L -> 0 at infinite dilution (the asymmetric reference anchor).
+  Sign: positive = heat RELEASED on dilution from m to infinite dilution.
+
+  (X2 copy for euniquac02_naoh_ions_thomsen1996: the naoh series only, with its unit
+  declared for the ionActivity op; digits unchanged.)
+
+  The shape is the lesson: NaOH rises to ~+121 at m~0.28, dips NEGATIVE
+  (-22 at m~3), recrosses zero at m~4, then climbs steeply (+4,260 at
+  m~22) -- no anchored-tau model reproduces this; it must be FITTED.
+
+  Form: converted 2026-12-24 to the columns + data grid with citation and sha256;
+  every number is unchanged (checked as a multiset).  The unit of phiL stays
+  the published one, declared in the columns and by `phiLUnit`.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "V. B. Parker, Thermal Properties of Aqueous Uni-univalent Electrolytes, NSRDS-NBS 2 (1965)";
+    location      "Table XIV A, pp. 55-56 (smoothed best values; Phi_L in cal/mol, thermochemical)";
+    reviewStatus  transcribed;
+    citation      "V. B. Parker (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2, National Bureau of Standards.";
+    sha256        "9f6b958db41f7fae1b07f22c3f4173d86ef1fd997841e475865249aa2985eefd";   // of parker1965-thermal-properties-uni-univalent-electrolytes.pdf (Choupo-Literature/Handbooks-DataCompilations)
+}
+
+system ( water NaOH );   // the salt in water
+
+temperature 298.15;   // K, the 25 C isotherm (validity 273 to 308 K: the T-extension needs Cp_phi, Table VI)
+
+phiLUnit "cal/mol";   // as published; the op converts at 4.184 J/cal_th
+
+columns
+(
+    { name m;    unit mol/kg; }   // molality
+    { name phiL; unit cal/mol; }   // relative apparent molal enthalpy, as published
+);
+
+data
+(
+    0.000111  5
+    0.000555  11
+    0.00111   15
+    0.00278   23
+    0.00555   32
+    0.00793   38
+    0.01110   44
+    0.01388   49
+    0.01850   55
+    0.02775   65
+    0.03700   72
+    0.05000   81
+    0.05551   84
+    0.0617    87
+    0.0694    90
+    0.0793    95
+    0.0925    99
+    0.1000    101
+    0.1110    104
+    0.1388    110
+    0.1850    116
+    0.2000    117
+    0.2775    121
+    0.3700    118
+    0.5000    115
+    0.5551    112
+    0.7401    99
+    1.0000    78
+    1.1101    67
+    1.3877    44
+    1.5000    36
+    1.8502    13
+    2.0000    4
+    2.2202    -4
+    2.5000    -14
+    2.7753    -20
+    3.0000    -22
+    3.5000    -16
+    3.7004    -10
+    4.0000    0
+    4.5000    26
+    4.6255    34
+    5.0000    61
+    5.5506    112
+    5.8427    142
+    6.0000    161
+    6.1674    181
+    6.5301    229
+    6.9383    289
+    7.0000    299
+    7.4008    364
+    7.9295    457
+    8.0000    469
+    8.5394    575
+    9.0000    672
+    9.2510    727
+    10.0000   903
+    10.0920   926
+    11.1012   1178
+    12.3346   1513
+    13.8765   1955
+    15.0000   2290
+    15.8589   2543
+    17.0788   2903
+    18.5020   3307
+    20.0000   3722
+    22.2024   4260
+);

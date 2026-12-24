@@ -7024,6 +7024,65 @@ gamma--phi with Raoult's law declared, so the relative volatility $(y_B/x_B)/(y_
 pair with an azeotrope has a composition at which the range is zero.  The case read is \code{props/thermo/boil01\_binary\_isobaric\_charge}:
 \code{flashSpec} by pressure and vapour fraction at 0, 0.25, 0.5, 0.75 and 1 and by pressure and enthalpy below and above the range, for benzene and toluene at 101\,325~Pa.
 
+\subsection{What measured heat says about molecules}\label{sec:calorimetry-molecules}
+The EduTool \emph{Calorimetry: what measured heat says about molecules} (C1040) takes one kind of heat per section and asks what it reveals of
+the molecule.  The relations below are those of the page; the engine supplies heat capacities, reaction enthalpies and entropies, heats of
+vaporization, activity coefficients and the heats of neutralization, recorded by \file{bin/curate/c1040\_calorimetry\_rows.py}, and the measured values
+come from the sources cited.
+
+\paragraph{Heat capacity and motions.}  With translation and rotation fully active, the ideal-gas heat capacity at constant pressure is
+\begin{equation}
+  \frac{C_p}{R} = \frac{3}{2} + 1 + r + \sum_{j=1}^{m} w_j(T), \qquad 0 \le w_j \le 1,
+  \label{eq:cal-motions}
+\end{equation}
+where $r$ is $0$ for an atom, $1$ for a linear and $3/2$ for a nonlinear molecule of $N$ atoms, and the number of vibrations $m$ is $3N-5$ or $3N-6$.  The page
+obtains the sum over the vibrations by difference from the $C_p$ of the record (\code{propertyScan1D}, key \code{Cp\_ig}), between 300 and 1000~K.  It resolves no single
+vibration; in ethane one of the eighteen is a hindered rotation.  Hydrogen, whose rotation is quantized up to room temperature, is left out.
+
+\paragraph{Entropy from heat, and residual entropy.}  From the third law,
+\begin{equation}
+  s(T) = \int_0^{T_t} \frac{C}{T'}\,\mathrm{d}T' + \frac{\Hfus}{T_t} + \int_{T_t}^{T} \frac{C}{T'}\,\mathrm{d}T',
+  \qquad s_\mathrm{res} = R\ln W .
+  \label{eq:cal-third-law}
+\end{equation}
+The page sums trapezia of $C/T$ over the measured table of benzoic acid~\cite{FurukawaMcCoskeyKing1951} and adds $C/3$ at the lowest tabulated temperature, where $C\propto T^3$; it recovers
+the tabulated entropy at 298.16~K within its uncertainty.  A crystal that keeps $W$ arrangements per molecule falls short of the spectroscopic
+entropy by $s_\mathrm{res}$: $W=2$ for carbon monoxide~\cite{ClaytonGiauque1932} and $W=3/2$ for ice~\cite{Pauling1935}.  The measured residual of
+ice~\cite{GiauqueStout1936} is quoted from a later article~\cite{BergMugurumaOkamoto2007}.
+
+\paragraph{Formation, strain and stabilization.}  The enthalpy of formation of a hydrocarbon follows from its heat of combustion by Hess's law,
+\begin{equation}
+  \Delta_\mathrm{f}H = n_\mathrm{C}\,\Delta_\mathrm{f}H_{\mathrm{CO_2}} + \tfrac12 n_\mathrm{H}\,\Delta_\mathrm{f}H_{\mathrm{H_2O(l)}} - \Delta_\mathrm{c}H ,
+  \label{eq:cal-combustion}
+\end{equation}
+shown on cyclopropane~\cite{KnowltonRossini1949}, whose record takes its $\Delta_\mathrm{f}H$ from that same measurement: the agreement checks the cycle and is no independent test.  The strain energy of a ring is
+minus the enthalpy of the group-conserving reaction $(\mathrm{CH_2})_n + n\,\mathrm{C_2H_6} \to n\,\mathrm{C_3H_8}$ at 298.15~K.  The stabilization of benzene is
+three times the heat of hydrogenation of cyclohexene less that of benzene, both to cyclohexane in the gas at 355~K, computed with \code{reactionGibbs} and set beside the calorimetry of
+Kistiakowsky et al.~\cite{KistiakowskyIII1936,KistiakowskyIV1936}.  The reference chosen for the strain (propane and ethane) moves it by a few kJ/mol, so the small negative value of cyclohexane is zero within the method.
+
+\paragraph{Phase changes.}  With the heat of fusion constant below the melting point, the ideal solubility and the activity coefficient of a solid at saturation are
+\begin{equation}
+  \ln x_\mathrm{id} = -\frac{\Hfus}{R}\left(\frac1T - \frac1{T_t}\right), \qquad \gamma = \frac{x_\mathrm{id}}{x},
+  \label{eq:cal-ideal-solubility}
+\end{equation}
+where the heat-capacity term is dropped.  The entropy of vaporization at the normal boiling point is $\Delta S_\mathrm{vap} = \Hvap/T_b$, with $T_b$ and $\Hvap$ from
+\code{propertyPoint} at 1~atm; acetic acid is priced with its vapour as a mixture of monomer and dimer.
+
+\paragraph{Mixing and neutralization.}  The Gibbs--Helmholtz relation gives the excess enthalpy from the activity coefficients,
+\begin{equation}
+  h^\mathrm{E} = -R\,T^2 \left(\frac{\partial (g^\mathrm{E}/RT)}{\partial T}\right)_{P,x}, \qquad \frac{g^\mathrm{E}}{RT} = \sum_i x_i \ln\gamma_i ,
+  \label{eq:cal-gibbs-helmholtz}
+\end{equation}
+evaluated as a central difference over 2~K on the NRTL pair of ethanol and water, which was fitted to bubble temperatures and to the measured heats~\cite{NagamachiFrancesconi2006,BrandtEtAl2014} together.  An
+isothermal mixer of the engine adds $h^\mathrm{E}$ to the liquid enthalpy only when every pair of the package is flagged \code{calorimetricFit}
+(\file{src/thermo/ThermoPackage.cpp}:2526); this pair is not.  The heats of neutralization are the duty of \code{neutralisation01\_hcl\_naoh\_heat}, as
+shipped and with a weak acid or a weak base in place of one feed (Section~\ref{sec:reactive-reaction-heat}), against the heat of ionization of water~\cite{Parker1965}.  Complete dissociation of the strong
+acid and base is an assumption of that package; the equality of the measured heats is the evidence for it.
+
+\paragraph{An equilibrium constant from thermal data.}  $\Delta G = \Delta H - T\Delta S$ and $\ln K = -\Delta G/RT$ from \code{reactionGibbs}, for $\tfrac12\mathrm{N_2}+\tfrac32\mathrm{H_2}\to\mathrm{NH_3}$ between ideal gases at 1~bar, are compared with
+the constants measured at 10~atm by Larson and Dodge~\cite{LarsonDodge1923}, converted from atm$^{-1}$ to bar$^{-1}$.  The constants computed lie 3 to 9~per cent above the measured ones, 0.2 to 0.5~kJ/mol in $\Delta G$; the fugacity coefficients at 10~atm are neglected.  The
+entropies of the three gases on the records are tabulated values, prepared for the most part from spectra; benzoic acid is the example that rests on heat alone.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 
@@ -7652,6 +7711,55 @@ The activity coefficient is the composition derivative:
 Pick a model for $\Gex$, do the derivative, and you have an activity
 model. That is what NRTL, Wilson, UNIQUAC and friends are: each is one
 choice of $\Gex(\xv, T)$.
+
+\subsection{The excess properties that follow from \texorpdfstring{$\Gex$}{GE}}\label{sec:excess-properties-from-gamma}
+The EduTool \emph{Excess properties: what one Gibbs function gives an energy balance} takes one state, equal moles of ethanol and water at
+298.15~K and 1~atm, and draws one property after another from the same function.  This section states the relations, what the engine evaluates and
+what a flowsheet counts today.
+
+\paragraph{The relations.}  An excess property is the property of the mixture less that of the ideal solution of the same liquids at the same
+temperature, pressure and composition.  With $g^E$ the excess Gibbs energy of one mole and $x$ the composition,
+\begin{equation}
+  \frac{g^E}{\Rgas T}=\sum_i x_i\ln\gamma_i ,\qquad
+  \ln\gamma_1=\frac{g^E}{\Rgas T}+(1-x_1)\,\frac{\partial (g^E/\Rgas T)}{\partial x_1},\qquad
+  \ln\gamma_2=\frac{g^E}{\Rgas T}-x_1\,\frac{\partial (g^E/\Rgas T)}{\partial x_1},
+  \label{eq:excess-tangent}
+\end{equation}
+so the two activity coefficients of a binary mixture are the heights of the tangent to $g^E/\Rgas T$ at $x_1=1$ and $x_1=0$.  With temperature and pressure,
+\begin{equation}
+  h^E=\left[\frac{\partial(g^E/T)}{\partial(1/T)}\right]_{P,x},\quad
+  s^E=-\left(\frac{\partial g^E}{\partial T}\right)_{P,x}=\frac{h^E-g^E}{T},\quad
+  c_P^E=\left(\frac{\partial h^E}{\partial T}\right)_{P,x},\quad
+  v^E=\left(\frac{\partial g^E}{\partial P}\right)_{T,x}.
+  \label{eq:excess-slopes}
+\end{equation}
+The heat is the slope of $g^E/T$ and not of $g^E$: the slope of $g^E$ against $T$ is $-s^E$.
+
+\paragraph{As implemented.}  Every activity model inherits
+\[ h^E=-\Rgas T^2\,\frac{(g^E/\Rgas T)_{T+\delta}-(g^E/\Rgas T)_{T-\delta}}{2\delta},\qquad \delta=0.05~\mathrm{K}, \]
+from \code{ActivityModel::excessEnthalpy} (\file{src/thermo/activityCoefficient/ActivityModel.H}:95).  The enthalpy of a liquid adds it only when every
+pair of the model carries \code{calorimetricFit true;} (\file{src/thermo/ThermoPackage.cpp}:2526); the entropy adds $h^E/T-\Rgas\sum_i x_i\ln\gamma_i$ with
+the same condition on $h^E$ (\file{src/thermo/ThermoPackage.cpp}:3206).  Without the flag the run prints that $h^E$ is omitted
+(\file{src/thermo/ResolvedView.cpp}:690), the enthalpy is that of ideal mixing, and the entropy carries $-g^E/T$, so that $g=h-Ts$ stays the function of
+the phase equilibrium.  No NRTL, Wilson or UNIQUAC record carries the flag today.  NRTL, Wilson and UNIQUAC are written in $T$ and $x$, so
+$v^E=0$ for every pair because the model is silent on pressure; the liquid volume is the sum by mole fraction
+(\file{src/thermo/ResolvedView.cpp}:591).
+
+\paragraph{The state of the chapter.}  On the pair record \file{NRTL/ethanol-water.dat} (Renon and Prausnitz~\cite{Renon}) the engine gives
+$\gamma=1.3070$ for ethanol and $1.3645$ for water, hence $g^E=+717.0$~J/mol, $h^E=-425.7$~J/mol, $Ts^E=-1142.7$~J/mol, $s^E=-3.83$~J/(mol\,K) and a mean
+$c_P^E$ of $+13.9$~J/(mol\,K) between 25 and 50~\textdegree C.  The calorimeter gives $-391\pm11$~J/mol at 25~\textdegree C
+\cite{NagamachiFrancesconi2006}, and with the value at 50~\textdegree C a mean $c_P^E$ of $11.3$~J/(mol\,K).  The densities of the alcoholometric tables
+\cite{OIMLR22} give $v^E=-1.07$~cm$^3$/mol, 2.8~\% of the volume.  Near equal moles the entropy term $-Ts^E$, taken with the measured heats
+\cite{NagamachiFrancesconi2006,BrandtEtAl2014}, is 155~\% of $g^E$ at 25~\textdegree C, 60~\% at 90~\textdegree C and 33~\% at 110~\textdegree C.
+
+\paragraph{In a flowsheet.}  An adiabatic mixer fed with equal moles of the two liquids at 298.15~K returns 298.15~K, with the omission printed; the
+balance with $h^E$ and $c_P^E$, done on the page, gives a rise of 4.0~K from the model and 3.7~K from the measured heats.
+
+\paragraph{Validity.}  Each derivative asks more of the fit.  The pair was fitted to 256 bubble temperatures between 307 and 373~K and to 83 measured
+heats: at 298.15~K its $g^E$ is an extrapolation of 9~K, and its agreement in $h^E$ is not an independent test.  Its header records that a fit to the bubble
+temperatures alone gave $h^E=+298$~J/mol at this state with a smaller mean error in temperature (0.317 against 0.353~K).  At a mole fraction of ethanol of 0.15 the
+model gives $-512$~J/mol where $-770$ was measured.  The rows are recorded by \file{bin/curate/c1050\_excess\_rows.py}; halving its step of 1~K moves
+$h^E$ by less than 0.1~J/mol.
 
 \subsection{Ideal solution}
 
@@ -10213,6 +10321,47 @@ as the speciation of the engine follows them (Parkhurst and Appelo, 2013); measu
 Case: \code{composition02\_nacl\_dilute}.  Chapter: \code{tool=ionic-solutions} of the EduTools Guide.
 
 % ---------------------------------------------------------------------
+\subsection{The isopiestic method and the origin of measured activity coefficients}\label{sec:isopiestic-method}
+
+The activity coefficients to which the models of Sections~\ref{ch:electrolytes}, \ref{ch:enrtl} and~\ref{ch:pitzer-hmw} are fitted come, for most salts above about $0.1$~mol/kg, from the
+\emph{isopiestic method}, the subject of the EduTool \emph{The isopiestic method: where electrolyte data come from} (C1046).  Open dishes with weighed amounts of several salts and water stand on a block of metal in an evacuated vessel at
+constant temperature.  Water passes through the vapor until the activity of the water,
+\begin{equation}\label{eq:iso-activity}
+a_\mathrm{w} = \frac{P}{P^{\mathrm{sat}}},
+\end{equation}
+is the same in every dish; weighing then gives the molalities.  With the osmotic coefficient of equation~\eqref{eq:phi-def}, equality of $a_\mathrm{w}$ between a reference salt r and the salt under study reads
+\begin{equation}\label{eq:iso-ratio}
+\nu_\mathrm{r}\,m_\mathrm{r}\,\phi_\mathrm{r} = \nu\,m\,\phi
+\qquad\Longrightarrow\qquad
+\phi = \frac{\nu_\mathrm{r}\,m_\mathrm{r}}{\nu\,m}\,\phi_\mathrm{r} .
+\end{equation}
+The method is relative: a relative error in $\phi_\mathrm{r}$ passes unchanged to $\phi$.  Sodium chloride, potassium chloride, calcium chloride and sulfuric acid are the usual references \cite{HamerWu1972}; sodium chloride can be fixed from absolute
+measurements alone, vapor pressures and freezing points among them \cite{Archer1992}.
+
+\paragraph{From the solvent to the solute.}
+At constant temperature and pressure the Gibbs--Duhem relation, $n_\mathrm{w}\,\mathrm{d}\ln a_\mathrm{w} + \nu\,n_\mathrm{s}\,\mathrm{d}\ln(m\gamma_\pm) = 0$, with equation~\eqref{eq:phi-def} gives
+\begin{equation}\label{eq:iso-gibbs-duhem}
+\ln\gamma_\pm = \phi - 1 + \int_0^{m}\frac{\phi-1}{m'}\,\mathrm{d}m'
+             = \phi - 1 + \int_0^{\sqrt{m}}\frac{2\,(\phi-1)}{x}\,\mathrm{d}x, \qquad x=\sqrt{m'} .
+\end{equation}
+In the first form the integrand diverges at zero molality, since $\phi-1$ is proportional to $\sqrt{m}$ there; in the second it starts at the finite value $-2A_\phi$ for a 1--1 salt, with $A_\phi$ the
+Debye--H\"uckel parameter of equation~\eqref{eq:pitzer-phi}.  Data that begin at $0.1$~mol/kg must be completed below by the limiting law or by the voltage of a cell with electrodes reversible to both ions of a 1--1 salt,
+\begin{equation}\label{eq:iso-emf}
+E = E^{\circ} - \frac{2\,R\,T}{F}\,\ln\!\left(m\,\gamma_\pm\right),
+\end{equation}
+which gives $\gamma_\pm$ with no integral.
+
+\paragraph{Numbers and checks.}
+The script \file{bin/curate/c1046\_isopiestic\_rows.py} runs \code{ionActivity} (\code{pitzerHMW}, the catalogue's pairs) and records the molalities of KCl and CaCl$_2$ at the water activity of NaCl, each confirmed by a second run at the
+molality found.  The osmotic coefficient from equation~\eqref{eq:iso-ratio} is then an identity.  A measurement is met in the 29 weighings of Stokes for CaCl$_2$ against NaCl, as tabulated by Staples and Nuttall \cite{StaplesNuttall1977}: the
+engine places CaCl$_2$ within 0.7~\% of the weighed molality.  Equation~\eqref{eq:iso-gibbs-duhem}, integrated by trapezia on the engine's $\phi$, returns the engine's own $\gamma_\pm$ to better than one part in a million, which checks that
+$\phi$ and $\gamma_\pm$ come from one Gibbs energy.
+
+\paragraph{Validity.}
+The vapor is taken as an ideal gas in equation~\eqref{eq:iso-activity}; for CaCl$_2$ at 25~\textdegree C the correction is about 0.1~\% of $\phi$ \cite{StaplesNuttall1977}.  Equations~\eqref{eq:iso-ratio} and~\eqref{eq:iso-gibbs-duhem} hold for a single salt fully counted
+as $\nu$ ions, at any molality.  Engine: \file{src/propertyOps/AqueousIonActivity.cpp}.  Cases read: \code{fpd01\_nacl\_freezing}, \code{electrolyteFit01\_nacl}, \code{pitzer\_gamma\_hamer\_wu}.  Chapter: \code{tool=isopiestic-method} of the EduTools Guide.
+
+% ---------------------------------------------------------------------
 
 \subsection{From equations to a result: the residual, the iteration, its order, the tolerance and the uncertainty of a measurement}\label{sec:equations-to-result}
 
@@ -10253,12 +10402,13 @@ differences are the page's declared arithmetic.
 \emph{ion}}\label{ch:enrtl}
 
 \begin{whatyoulllearn}
-Pitzer's $\phi(I)$ (\S\ref{ch:electrolytes}) gives the deviation of the
-\emph{solvent} --- the osmotic pressure that throttles an RO membrane.
-But an evaporator, a crystalliser, or a drowning-out precipitator needs
-the deviation of the \emph{salt}: the mean ionic activity coefficient
-$\gamma_\pm$, which fixes the boiling-point rise and the supersaturation
-ratio.  This chapter derives the \emph{electrolyte-NRTL} (eNRTL) model
+A water near 25\,\textdegree C, where the question is scaling, osmotic
+pressure or pH, runs on Pitzer's equations (\S\ref{ch:electrolytes}).  The
+model of this chapter is for two other kinds of solution: a mixed solvent, as
+in a drowning-out crystalliser, and the amine solutions that take CO$_2$ out
+of a gas.  Both models give the water activity and the mean ionic activity
+coefficient $\gamma_\pm$, so that one salt can be run on either
+(Section~\ref{sec:electrolyte-pitzer-enrtl}).  This chapter derives the \emph{electrolyte-NRTL} (eNRTL) model
 of Chen, Song and Evans~\cite{ChenSongEvans1982,ChenEvans1986}, the
 natural extension of the molecular NRTL of \S\ref{ch:activity} to a
 solution of ions.  Its premise is a clean
@@ -10274,31 +10424,35 @@ data to AAD~1.8\,\%.
 
 \subsection{Why a second electrolyte model?}
 
-The Pitzer osmotic model of \S\ref{ch:electrolytes} answers exactly one
-question --- \emph{what is the water activity $a_w$?} --- and answers it
-beautifully (NaCl $\phi$ to $<0.2$\,\%).  That is all an RO designer
-needs, because the flux is set by $\Delta\pi \propto -\ln a_w$.  But
-move to a process that \emph{concentrates} or \emph{precipitates} the
-salt and the governing quantity flips to the salt's own activity:
+Because the solvent may change.
 
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item an \textbf{evaporator} raises the boiling point by
-        $\propto -\ln a_w$, but the duty and the achievable
-        concentration are bounded by where the salt \emph{saturates},
-        i.e.\ by $\gamma_\pm$;
-  \item a \textbf{crystalliser} nucleates when the activity product
-        $(\gamma_\pm m)^{\nu}$ exceeds $K_{sp}$ --- the driving force is
-        $\gamma_\pm$, not $m$;
-  \item a \textbf{drowning-out} (antisolvent) precipitator works
-        \emph{because} adding ethanol drops the dielectric constant,
-        which \emph{raises} $\gamma_\pm$ and so the supersaturation ---
-        an effect with no counterpart in a single-solvent model.
+  \item \textbf{Waters near 25~\textdegree C.}  Membranes, scaling and
+        natural waters ask for the osmotic pressure, for the solids that
+        can form and for the pH, with several salts present at once.
+        Pitzer (\S\ref{ch:electrolytes}, \S\ref{ch:pitzer-hmw}) answers with
+        both $a_w$ and $\gamma_\pm$, from virial coefficients fitted
+        ion pair by ion pair, together with the solubility constants.  It is
+        the most precise model of the engine where it has data: water as the
+        only solvent, near 25~\textdegree C, to about 6~mol/kg.  Davies is its
+        dilute end.  This parameter set is kept as it is.
+  \item \textbf{Mixed solvents.}  A drowning-out precipitator adds
+        ethanol, which lowers the dielectric constant,
+        \emph{raises} $\gamma_\pm$ and with it the supersaturation.
+        Pitzer's virial coefficients are tied to molality in pure water;
+        eNRTL lives on the mole-fraction scale and takes the permittivity of
+        the mixture (\S\ref{sec:enrtl-mixed}).
+  \item \textbf{Amine gas treating.}  An amine is a molecule, part of the
+        solvent, and it reacts with CO$_2$ to ions.  Molecules and ions need
+        one expression, and the published sets for monoethanolamine are
+        written in eNRTL; a case names the set
+        (\code{activityModel \{ ionic eNRTL; set Zhang2011; \}}, cases
+        \code{mea01\_austgen1989} and \code{mea03\_zhang2011}).
 \end{itemize}
 
-eNRTL supplies $\gamma_\pm$ \emph{and} $a_w$ from one consistent
-excess-Gibbs surface, and --- unlike Pitzer, whose virial coefficients
-are tied to molality in pure water --- it lives on the mole-fraction
-scale, so it extends naturally to the mixed solvent.  In Choupo it is
+For one salt in water eNRTL has two parameters.  Every such record of the
+catalogue holds at 298.15\,K, and a run at another temperature announces that
+it has left the span of the record.  In Choupo it is
 the \code{activity \{ model eNRTL; \}} sub-model of the same electrolyte
 slot that carries Pitzer
 (\code{src/thermo/electrolyte/ENRTLSingleSalt.H}).
@@ -11007,7 +11161,7 @@ solvent--solvent equilibria were not fitted in the ternaries.
 
 \begin{tutoriallink}
 \file{tutorials/props/electrolyte/mea01\_austgen1989} --- the operation
-\code{loadedSolvent} (\S\ref{op:loadedSolvent} of the Properties Guide), the
+\code{loadedSolvent} (Properties Guide, operations reference, \code{loadedSolvent}), the
 Jou and Kim comparisons above, and the README's tables.
 \end{tutoriallink}
 
@@ -11088,6 +11242,111 @@ Zhang, Que and Chen (2011), Tables 8 and 10; Boettinger et al.\ (2008), Table~3.
 \code{loadedSolvent} operation on this set, with the \code{speciesPoints}
 comparison; the README gives every row and the stand-ins.
 \end{tutoriallink}
+
+
+\subsection{Pitzer and eNRTL on one solution}\label{sec:electrolyte-pitzer-enrtl}
+The two models were kept for different work and overlap in one place: a single salt in water at 25~\textdegree C.
+
+\paragraph{What each model is for.}
+Pitzer (\S\ref{ch:electrolytes} for one salt, \S\ref{ch:pitzer-hmw} for a mixture), with Davies for dilute waters, serves speciation, scaling and osmotic pressure: water only, to about
+6~mol/kg, and near 25~\textdegree C unless the pair carries temperature terms (that of NaCl is held to measurements from 0 to 100~\textdegree C by \code{archer01\_nacl\_cold\_to\_hot}).  The set of pair and mixing parameters is kept as it is.  eNRTL (\S\ref{ch:enrtl}) serves mixed solvents (\S\ref{sec:enrtl-mixed}) and amine gas treating.  The Edwards truncation (\S\ref{ch:edwards}) serves NH$_3$, CO$_2$ and H$_2$S dissolved in
+water without an amine.  Two very concentrated mixtures have a formulation of their own: that of LiBr--water is found by the engine from the exact set of components (\S\ref{sec:dedicated-formulation}), and that of NaOH--water is named by the case
+(\code{OlssonNaOH}, \S\ref{sec:olsson-naoh}).  Extended UNIQUAC joins them for mixtures of common ions over temperature; \S\ref{sec:two-electrolyte-rulers} sets all of them side by side and orders the choice.
+
+\paragraph{Doors.}
+For one salt on a grid of molalities Pitzer is evaluated by \code{ionActivity} with \code{model pitzerHMW} (\file{src/propertyOps/AqueousIonActivity.H}), and eNRTL by \code{electrolyteActivity} on a package that declares
+\code{activityModel \{ model eNRTL; \}} (\file{src/propertyOps/ElectrolytePackageActivity.H}).  Both write $m$, $\gamma_\pm$, $\phi$ and $a_w$, and both run in one case.  With the evaluated values as reference, the deviation of a model and
+the difference of the two models are
+\begin{equation}
+  \delta = 100\left(\frac{\gamma_\pm}{\gamma_\pm^{\mathrm{meas}}}-1\right), \qquad
+  \Delta = 100\left(\frac{\gamma_\pm^{\mathrm{eNRTL}}}{\gamma_\pm^{\mathrm{Pitzer}}}-1\right).
+  \label{eq:pitzer-enrtl-deviation}
+\end{equation}
+For any true value at least one of the two models is off by half of their difference or more.  The converse fails: the two can agree and share an error, because both were fitted to tables of the same kind
+\cite{HamerWu1972}.
+
+\paragraph{Validity.}
+Every single-salt eNRTL record of the catalogue holds at 298.15~K.  Away from it the engine scales $\tau$ by $298.15/T$ and announces the pair as outside its span; a comparison of the two models is therefore made at 25~\textdegree C only.  Records regressed by this
+project also declare a range of molality (CaCl$_2$: 0.1 to 2~mol/kg; Na$_2$SO$_4$: 0.1 to 1.75~mol/kg).  The run announces a temperature outside the span of a record; a molality outside its range passes in silence.  Beyond the data the two forms separate, because the virial terms of Pitzer grow with $m$ and $m^2$ while the local-composition term levels off.
+For CaCl$_2$ the isopiestic weighings of Stokes (\S\ref{sec:isopiestic-method}) reach beyond the range of the eNRTL record and follow Pitzer \cite{StaplesNuttall1977}.
+
+\paragraph{Refit.}
+The catalogue aims at breadth with reasonable starting values.  A case refits either model to its own table with \code{electrolyteFit} (\file{src/propertyOps/ElectrolyteFit.H}; case \code{electrolyteFit01\_nacl}).  The residuals are
+$\ln\gamma_\pm$ and $\phi$ with equal weight, at one temperature, and \code{heldOut \{ every 4; offset 3; \}} keeps rows aside.  These rows come from the same source: they test the interpolation and validate nothing else.
+
+\paragraph{Enthalpy.}
+The heat of dilution is the temperature slope of the same activity coefficient, $(\partial\ln\gamma_\pm/\partial T)_{P,m}=-\bar L_2/(\nu R T^2)$.  The enthalpy of a \emph{speciated} package on Pitzer omits it; the run prints the omitted
+amount and does not add it (\S\ref{sec:aqueous-caloric-speciated}).  On a set of extended UNIQUAC the same package includes it (\S\ref{sec:extended-uniquac-package}).  A single-salt package whose pair record carries a calorimetric fit includes it (\S\ref{sec:aqueous-caloric}).  An eNRTL package has no such fit: its records
+hold one temperature.
+
+\paragraph{Source and page.}
+The EduTool \emph{Pitzer and eNRTL on one solution} (\code{tool=electrolyte-side-by-side}) runs four salts with both models and prints the deviations.
+
+\subsection{Choosing an electrolyte model: the two rulers}\label{sec:two-electrolyte-rulers}
+Two properties separate the electrolyte models of the engine: the distance from the measured table of one salt, and the number of salts, mixtures and temperatures that one collection of numbers serves.
+
+\paragraph{What each model stores.}
+Pitzer (\S\ref{ch:pitzer-hmw}) keeps one record per cation--anion pair ($\beta^{(0)}$, $\beta^{(1)}$, $\beta^{(2)}$, $C^\phi$, some with functions of temperature), fitted to that salt, and mixing terms between ions of one sign.  A pair without a record stops a run of one
+salt by name (\file{src/thermo/electrolyte/SaltFromCatalogue.H}:675); in the multi-ion kernel its coefficients stay at zero (\file{src/thermo/electrolyte/PitzerHMW.cpp}:151).
+Extended UNIQUAC (\S\ref{sec:extended-uniquac}) keeps $r_i$ and $q_i$ per species and two numbers per \emph{pair} of species,
+\begin{equation}
+  u_{ij}(T) = u^0_{ij} + u^t_{ij}\,(T - 298.15~\mathrm{K})
+  \label{eq:rulers-uij}
+\end{equation}
+(\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:260).  A set of $N$ species is \emph{closed}: all $N(N+1)/2$ pairs are printed, or the set is refused as it is read (line 186).  Every cation--anion pair of a set was fitted to data on that salt; a mixture of ions inside the set asks for no further number,
+and an ion outside it stops the run by name (line 244).  eNRTL (\S\ref{ch:enrtl}) keeps two $\tau$ per salt and solvent, and a missing pair stops the run (\file{SaltFromCatalogue.H}:999).
+
+\begin{center}\small
+\begin{tabular}{lrrrl}
+\toprule
+Set & Species & Pairs & Window, K & Source \\
+\midrule
+\code{Thomsen1996} & 8 & 36 & 273.15--383.15 & \cite{Thomsen1996EUQ} \\
+\code{Thomsen1999} & 15 & 120 & 273.15--383.15 & \cite{Thomsen1999EUQ} \\
+\code{Garcia2006} & 13 & 91 & 273.15--383.15 & \cite{Garcia2006EUQ} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The species include water.  The pairs of \code{Thomsen1996} are of four kinds: eleven fixed by convention, six of an ion with water, eight of opposite sign and eleven of one sign.  Every one of them carries the same digits in \code{Thomsen1999}.  \code{Thomsen1999} and \code{Garcia2006} have 45 in common, and 21 of these differ.
+Each set is one solution of one regression, so no pair is carried from one to another.
+
+\paragraph{Comparison on measured rows.}
+Each entry is the mean of $|\delta|$, with $\delta$ of Eq.~(\ref{eq:pitzer-enrtl-deviation}), of the mean ionic activity coefficient, in per cent.  Both models are evaluated by \code{ionActivity} on the same rows.
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+Salt and source & $t$, \textdegree C & Rows & Pitzer & \code{Thomsen1996} \\
+\midrule
+NaCl, Hamer and Wu \cite{HamerWu1972} & 25 & 23 & 0.07 & 2.65 \\
+KCl, Hamer and Wu \cite{HamerWu1972} & 25 & 20 & 0.13 & 1.94 \\
+NaCl, Archer \cite{Archer1992} & 0 & 5 & 1.1 & 2.3 \\
+ & 25 & 5 & 0.2 & 1.9 \\
+ & 50 & 5 & 0.2 & 1.9 \\
+ & 100 & 5 & 0.3 & 2.3 \\
+KCl, Snipes et al.\ \cite{Snipes1975} & 40 & 3 & 0.6 & 2.2 \\
+ & 60 & 3 & 2.7 & 2.1 \\
+ & 80 & 3 & 5.6 & 2.1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For NaCl Pitzer is the closer at every temperature.  For KCl the order changes between 40 and 60~\textdegree C.  The equations are the same for both salts; the Na--Cl record was fitted over temperature, and that of K--Cl takes its temperature slopes from heats of dilution measured at 25~\textdegree C.  The window belongs to the
+record of the pair.  Tables of one salt are smoothed, and some of these data entered the fits, so the entries measure closeness and are no blind test.
+
+\paragraph{Where a run speaks.}
+A temperature outside the window of a set is announced and the model still answers (\file{ExtendedUNIQUAC.cpp}:467); a Pitzer record that declares \code{TvalidLo} and \code{TvalidHi} announces likewise, and a record that declares none is silent.  The limits of molality of \code{Thomsen1996} (OH$^-$: 6~mol/kg) are
+read by the reactive package and by the membrane module (\code{domainNote}, line 517); \code{ionActivity} does not print them.  Against the heats of dilution of NaOH \cite{Parker1965} the mean deviation is 65~J/mol from 1 to 6~mol/kg and 3256~J/mol above.  The formulation of NaOH--water (\S\ref{sec:olsson-naoh}) serves that range.
+A package on a set takes water as its only solvent, one liquid and no solid (\file{src/thermo/ThermoPackageBuilder.cpp}:1204).
+
+\paragraph{Heat of mixing.}
+The derivative of the same function gives the enthalpy (\S\ref{sec:extended-uniquac-package}), so a speciated package on a set carries the heat of mixing in its liquid.  In \code{euniquac03\_nacl\_kcl\_heater} it takes 5.3 of the 102.6~kW.
+
+\paragraph{The order of the questions.}
+The choice is a path, and the first ``yes'' leaves it: an amine that absorbs CO$_2$, eNRTL; a second solvent, eNRTL (\S\ref{sec:enrtl-mixed}); dissolved NH$_3$, CO$_2$ or H$_2$S in water, the Edwards truncation (\S\ref{ch:edwards}); water with LiBr or NaOH alone at high concentration, the formulation of that mixture
+(\S\ref{sec:dedicated-formulation}, \S\ref{sec:olsson-naoh}); a temperature away from 25~\textdegree C or a heat, with every ion in one set, extended UNIQUAC; the same with an ion outside the sets, or one concentrated salt, the record of the salt decides; every other water, Pitzer, with Davies below
+0.1~mol/kg.
+
+\paragraph{Source and page.}
+The EduTool \emph{Choosing an electrolyte model: the two rulers} (\code{tool=two-electrolyte-rulers}) draws these rows; \file{bin/curate/c1049\_ruler\_rows.py} records them.
 
 
 % =====================================================================
@@ -12262,8 +12521,8 @@ single-salt $\partial\beta/\partial T$ calorimetric slots).
 \emph{The water factor below 0\,\textdegree C.}\label{sec:aphi-below-zero}
 Above 273.15\,K $A_\phi(T)/A_\phi(25\,^\circ\mathrm{C})$
 is the curated quintic of Silvester \& Pitzer~\cite{SilvesterPitzer1977} (Table~II,
-0--300\,\textdegree C), and every electrolyte kernel (Davies, Pitzer, Bromley,
-Meissner, eNRTL, Edwards) reads it.  Between 238.15 and 273.15\,K the same
+0--300\,\textdegree C), and every electrolyte kernel (Davies, Pitzer,
+eNRTL, Edwards) reads it.  Between 238.15 and 273.15\,K the same
 factor is the water of Archer \& Wang~\cite{ArcherWang1990},
 \begin{equation}\label{eq:aphi-archer-wang}
 A_\phi=\frac{e^3\,(2\pi N_A\rho)^{1/2}}{3\,(4\pi\,\varepsilon\,\varepsilon_0 k_B T)^{3/2}},
@@ -12484,334 +12743,365 @@ binaries, $\theta/\psi$ ternaries and $E_\theta$ pairs.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
-\section{Bromley's engineering model on one excess-Gibbs
-surface}\label{sec:bromley-engineering}
+\section{Retired electrolyte models: Bromley and Meissner}\label{sec:retired-electrolyte-models}
+\label{sec:bromley-engineering}\label{sec:bromley-temperature}%
+\label{sec:electrolyte-side-by-side}\label{sec:meissner-q}%
 
-Pitzer's expansion (\S\ref{ch:pitzer-hmw}) is the rigorous rung of the
-electrolyte ladder and is paid for by three to six parameters per pair.
-Bromley's 1973 correlation~\cite{Bromley1973} is the \emph{engineering}
-rung: one number $B$ per salt, or none at all when it is built from the two
-ions, at $25\,^\circ$C, to a stated ionic strength.  It is registered as
-\code{model bromley;} and, as a per-ion model of the speciation family, it
-also drives the property operation \code{ionActivity}.
+Until 2026-12-23 Choupo carried two one-parameter-per-salt correlations of
+the mean ionic activity coefficient: Bromley's equation~\cite{Bromley1973}
+(\code{model bromley;}) and Meissner's reduced activity coefficient
+$q$~\cite{Meissner1980} (\code{model meissner;}), with the Pitzer/Bromley
+side-by-side table (\code{compareWith bromley;}).  They were removed by
+decision of the owner, on two grounds.  Measured on the same NaCl data
+against Pitzer (\S\ref{ch:pitzer-hmw}) and eNRTL, they erred eight to eleven
+times more in the osmotic coefficient and three to four times more in the
+heat of dilution.  And neither is an excess-Gibbs function from which a heat
+of mixing and a heat capacity can be derived, which is what an energy
+balance on an electrolyte needs.
 
-\paragraph{In a flowsheet (C698 S4).}
-Since C698 S4 \code{ionic bromley;} is accepted by a flowsheet's reactive
-\code{electrolyteGammaPhi} package beside \code{davies} and
-\code{pitzerHMW}; the twin cases
-\code{membrane30\_ro\_ion\_basis\_pitzer} and
-\code{membrane30\_ro\_ion\_basis\_bromley} differ in that one word.  The
-entropy is priced from the same excess-Gibbs surface, but the heat of
-dilution is \emph{omitted} from $H$ (it is printed as \code{omittedL}, not
-added), and for Bromley its sign is unreliable.  The run says so in the
-engine's own words: ``the heat of dilution is NOT in H (omittedL, the
-Gibbs-Helmholtz residual of the solution part); bromley's temperature slope
-is a CORRELATION of activity data (Bromley eq.~33, Meissner-Kusik-Tester),
-not calorimetry: the sign of omittedL is not reliable''.
-
-\paragraph{Single salt (Bromley's equations).}
-For a salt of charges $z_+, z_-$ (written $z_+z_-$ for $|z_+z_-|$) at ionic
-strength $I=\tfrac12\sum_i m_i z_i^2$ (mol/kg), Bromley's working equation
-(eq.~(4) of the paper) is
-%
-\begin{equation}
-  \log_{10}\gamma_\pm = -\frac{A\,z_+z_-\sqrt I}{1+\sqrt I}
-    + \frac{(0.06+0.6B)\,z_+z_-\,I}{\bigl(1+\tfrac{1.5}{z_+z_-}I\bigr)^2}
-    + B\,I ,
-  \label{eq:bromley4}
-\end{equation}
-%
-with $A=0.511$ at $25\,^\circ$C.  His osmotic coefficient, derived from
-\eqref{eq:bromley4} by the Gibbs--Duhem relation (eq.~(5)--(7)), is
-%
-\begin{equation}
-  1-\phi = \ln 10\left[ A\,z_+z_-\frac{\sqrt I}{3}\,\sigma(\sqrt I)
-    - (0.06+0.6B)\,z_+z_-\frac I2\,\psi(aI) - \frac{B I}{2}\right],
-  \quad a=\frac{1.5}{z_+z_-},
-  \label{eq:bromley5}
-\end{equation}
-%
-with $\sigma(x)=\tfrac{3}{x^3}\bigl[1+x-\tfrac1{1+x}-2\ln(1+x)\bigr]$ and
-$\psi(x)=\tfrac2x\bigl[\tfrac{1+2x}{(1+x)^2}-\tfrac{\ln(1+x)}{x}\bigr]$.
-When a salt has no $B$ of its own, Bromley's ion additivity (eq.~(14))
-builds it from two ion values and a product of two correction terms,
-%
-\begin{equation}
-  B = B_+ + B_- + \delta_+\delta_- ,
-  \label{eq:bromley14}
-\end{equation}
-%
-with $B_i,\delta_i$ from his Table~2.  The paper says to use Table~2 only
-when the salt is absent from Table~1.
-
-\paragraph{The mixture surface is this project's construction.}
-Bromley's multicomponent equations (16)--(22) average the pair terms with a
-weight $\bar Z^2$, $\bar Z=\tfrac12(|z_c|+|z_a|)$.  They are not
-Gibbs--Duhem exact (the paper calls them accurate ``if $B$ is a slowly
-varying function of $I$'') and give no osmotic coefficient, whereas the
-speciation kernel needs, from \emph{one} function, every $\ln\gamma_i$ and
-$\phi$ (the water activity and the caloric door both read them).  Choupo
-therefore \emph{defines} the mixture as a single excess-Gibbs surface per
-kilogram of water.  \textbf{This surface is not printed by Bromley}; it is
-built so that a single salt returns \eqref{eq:bromley4} and
-\eqref{eq:bromley5} exactly:
-%
-\begin{align}
-  \frac{G^{\mathrm{ex}}}{w\,RT} &= g_{\mathrm{DH}}(I)
-     + \sum_{c}\sum_{a} m_c m_a\,\theta_{ca}(I),
-  \label{eq:bromley-surface}\\
-  g_{\mathrm{DH}}(I) &= -2\,a_\varphi\left[I-2\sqrt I+2\ln(1+\sqrt I)\right],
-  \qquad a_\varphi=\ln 10\,A ,\nonumber\\
-  \theta_{ca}(I) &= \frac{2\bar Z_{ca}^2}{I^2}\int_0^I
-     \ln\gamma^{\mathrm{SR}}_{\pm,ca}(I')\,\mathrm dI' ,
-  \nonumber
-\end{align}
-%
-where $\ln\gamma^{\mathrm{SR}}_{\pm,ca}$ is the pair's own
-\eqref{eq:bromley4} without its Debye--H\"uckel term.  The derivation is
-one line: for one salt $G/(wRT)=\nu m\,I^{-1}\!\int_0^I\ln\gamma_\pm\,\mathrm dI'$
-and $\nu_c\nu_a m^2 = I^2/(z_cz_a\bar Z^2)$.  For \eqref{eq:bromley4} the
-integral is closed,
-%
-\begin{equation}
-  \theta_{ca}= 2\bar Z^2\ln 10\Bigl[(0.06+0.6B)\,z_cz_a\,K(aI)+\tfrac B2\Bigr],
-  \quad K(x)=\frac{\ln(1+x)+\frac1{1+x}-1}{x^2},
-  \label{eq:bromley-theta}
-\end{equation}
-%
-($K$ is evaluated by its series below $x=0.05$) and Bromley's $\bar Z^2$
-weighting falls out of the construction instead of being assumed.  Every
-per-ion quantity then follows from the same $G$:
-%
-\begin{align}
-  \ln\gamma_i &= \tfrac{z_i^2}{2}\Bigl[g_{\mathrm{DH}}'
-      + \sum_c\sum_a m_cm_a\,\theta_{ca}'\Bigr] + \sum_{j}m_j\,\theta_{ij},\\
-  \phi-1 &= \frac{I g_{\mathrm{DH}}' - g_{\mathrm{DH}}
-      + \sum_c\sum_a m_cm_a(\theta_{ca}+I\theta_{ca}')}{\sum_i m_i},
-\end{align}
-%
-the sum over $j$ running over the ions of opposite sign (like-sign pairs
-carry no term, as in Bromley: ``ignore interactions between like charged
-species'').  The result is Gibbs--Duhem exact by construction.  It differs
-from Bromley's printed (16)--(22) by the $\theta'$ term, the ionic-strength
-derivative of the pair function, which he neglects; for a single salt the
-two coincide.
-
-\paragraph{Where $B$ comes from: a precedence, announced.}
-For each (cation, anion) the model takes, in order, (1)~a pair record
-\file{data/standards/parameters/Bromley/pairs/<cation>-<anion>.dat}
-(Bromley's Table~1, fitted to that salt); (2)~\eqref{eq:bromley14} from the
-two ion records \file{.../ions/<ion>.dat} (Table~2), announced as \emph{not
-a fitted salt}; (3)~ESTIMATED, $B=0$, announced by name.  The origin of each
-pair is printed once per run; nothing is silent.  The record key
-\code{complexes ( ... );} has the same meaning as in the Pitzer pair
-records.
-
-\paragraph{Validity.}
-Bromley states strong, nearly completely ionised salts to $I\le 6$\,mol/kg,
-with an average maximum error in $\gamma_\pm$ of $5.1$\,\% over the salts with
-data to that range (AIChE J.\ 19, p.~314); he warns against extrapolating
-beyond $I=6$, and the correlation is poor for divalent-metal sulfates,
-sulfuric acid, zinc and cadmium halides, and erratic for nitrates.  The temperature and
-ion-association extensions of the paper are described next.
-
-\paragraph{Temperature: $B(T)$ by eq.~(33).}\label{sec:bromley-temperature}
-Bromley gives no tabulated temperature constants; for a salt without data at
-$t$ he prescribes (eq.~(33), after Meissner, Kusik \& Tester 1972) that
-$\log\Gamma_t(I{=}10)=[1-0.0050\,(t-25)]\,\log\Gamma_{25}(I{=}10)$,
-and that $B$ at $t$ be determined from \eqref{eq:bromley4}.  Because
-\eqref{eq:bromley4} is linear in $B$ the determination is closed form.  With
-$s=\sqrt{10}/(1+\sqrt{10})$, $k=10/(1+15/z_+z_-)^2$ and
-$A(T)=0.511\,f_{\mathrm{DH}}(T)$,
-%
-\begin{equation}
-  B(T)=\frac{[1-0.005\,(t-25)]\,\log\Gamma_{25}(10)
-      + A(T)\,z_+z_-\,s - 0.06\,z_+z_-\,k - \mathcal E_{34}(10)}
-     {0.6\,z_+z_-\,k+10},
-  \label{eq:bromley-BT}
-\end{equation}
-%
-where $\log\Gamma_{25}(10)$ is \eqref{eq:bromley4} (plus the eq.~(34) term
-$\mathcal E_{34}$ of a bivalent sulfate, zero otherwise) at $I=10$ with
-$B_{25}$ and $A=0.511$.  $f_{\mathrm{DH}}(T)$ is the engine's Debye--H\"uckel
-factor (\file{src/thermo/electrolyte/SolventProperties.H}, the one the Pitzer
-slope $A_\varphi(T)$ uses through \file{PitzerForm.H}); it is exactly $1$ at
-$25\,^\circ$C, so $B(298.15\,\mathrm K)=B_{25}$ to round-off (verified: the
-$25\,^\circ$C curves of the Hamer--Wu case are byte-identical before and
-after).  $B(T)$ is cached per temperature.  \emph{Implemented exactly as
-printed; nothing else of eq.~(31)--(32) is used} (those need four constants
-per salt, none tabulated).  Validity: $0$--$100\,^\circ$C is the range
-checked here (a temperature outside it is announced); the rule is a
-correlation of \emph{activity} data, so the heat of dilution implied by its
-$\partial\ln\gamma_\pm/\partial T$ has the wrong sign against calorimetry
-(about $-0.0011$\,K$^{-1}$ for NaCl at 1\,m, against $+0.0004$ measured):
-use it for $\gamma_\pm$ and $a_w$, not for enthalpies.
-
-\paragraph{Bivalent sulfates: eq.~(34).}
-For 2--2 salts (strong ion association) Bromley adds to the right side of
-\eqref{eq:bromley4}
-$-E\,\alpha\sqrt I\,[1-\exp(-\alpha\sqrt I)]$ (in $\log_{10}$) with
-$\alpha=70$; $B$ and $E$ of the nine sulfates are his Table~4
-(\file{parameters/Bromley/sulfates/}, fitted to Pitzer's data to 4\,m).
-The term enters the surface through its own closed-form integral
-($u=\sqrt{I'}$: $\int_0^I\alpha\sqrt{I'}(1-e^{-\alpha\sqrt{I'}})\mathrm dI'
-=2\alpha\int_0^{\sqrt I}u^2(1-e^{-\alpha u})\mathrm du$), so the surface stays
-Gibbs--Duhem exact.  Eq.~(35) (unsymmetrical salts) is not implemented.
-$E$ is held constant with temperature.
-
-\paragraph{Measured against temperature.}
-The case \code{bromley\_kcl\_temperature\_anchor} compares KCl at $40$, $60$,
-$80\,^\circ$C and $1$, $2$, $4$\,mol/kg with Snipes, Manly \&
-Ensor~\cite{Snipes1975} (Table~V): errors $-1.5$ to $-3.6$\,\%, nine
-\code{anchor} rows at 6\,\%.  Bromley's $B$ is a $25\,^\circ$C fit and the
-rule comes from vapour pressures, so the data test the claim of the family.
-NaCl against the tree's Pitzer pair (Silvester \& Pitzer temperature
-function), 1/3/6\,m: $+4.7/+12.1/+10.5$\,\% at $0\,^\circ$C,
-$-3.0/-4.6/-6.6$\,\% at $50$, $-5.0/-6.7/-3.6$\,\% at $100\,^\circ$C.
-MgSO$_4$ at $25\,^\circ$C through \eqref{eq:bromley4}+eq.~(34) against the
-Pitzer-based column of the same table, 0.1--2\,m: $-3.2$ to $+2.0$\,\%.
-
-\paragraph{What the engine measures.}
-The case \code{bromley\_gamma\_hamer\_wu} compares the model with the NBS
-tables of Hamer \& Wu~\cite{HamerWu1972} (CaCl$_2$: Goldberg \&
-Nuttall) with nothing refitted.  Average absolute deviation in $\gamma_\pm$
-(golden): NaCl $0.57$\,\%, KCl $0.11$\,\%, LiCl $1.92$\,\%, CaCl$_2$
-$1.54$\,\% (Pitzer on NaCl in the same case: $0.11$\,\%).  Each
-\code{ionActivity} run also prints three identity checks, gated at
-$10^{-8}$: the model against \eqref{eq:bromley4} (\code{dev\_bromley\_eq4},
-$\sim10^{-16}$), against \eqref{eq:bromley5} (\code{dev\_bromley\_eq5},
-$\sim10^{-15}$) and a finite-difference Gibbs--Duhem test of the surface on a
-four-ion mixture (\code{dev\_bromley\_gibbsDuhem}, $\sim10^{-12}$).  They prove the
-implementation of the surface, not the physics: the physics is the
-comparison with the tables.
-
-\paragraph{Source.} Bromley, L.~A., ``Thermodynamic properties of strong
-electrolytes in aqueous solutions'', \emph{AIChE J.}\ \textbf{19} (1973)
-313--320.  The surface \eqref{eq:bromley-surface} and the closed form
-\eqref{eq:bromley-theta} are this project's.
-
-\subsection{Pitzer and Bromley on the same state, side by side}\label{sec:electrolyte-side-by-side}
-A state priced by Pitzer-HMW can be read through the engineering rung without
-changing the run: the operation says \code{compareWith bromley;} (on
-\code{speciate} or \code{scalingScan}) and the report prints, once per reported
-state, one table (\file{src/thermo/electrolyte/SideBySide.cpp}).  For each
-cation--anion pair that carries more than $1$\,\% of the ionic strength $I$ it
-lists $\gamma_\pm$ from each family on the same speciated molalities, the
-difference in per cent (Bromley against Pitzer), and the water activity of
-each family.  A pair marked \code{*} has its Bromley $B$ estimated from
-eq.~\eqref{eq:bromley4}, not taken from a fitted salt.
-
-Two rules are printed, not applied.  A WARNING is raised when a pair above
-$1$\,\% of $I$ differs by more than $25$\,\%.  A temperature sentence is
-printed when a Pitzer pair record's temperature window does not reach the run's
-$T$: the slopes of that pair are then extrapolated, and Bromley is the only
-family with a stated temperature rule (eq.~(33), \eqref{eq:bromley-BT}).
-Pitzer remains the reference inside both domains; the table is a reading and
-moves no number of the run.  Nothing is printed when the model is not
-\code{pitzerHMW} or when a major pair has no Bromley value.
-
-The comparison is opt-in because reading the Bromley records is a pinned
-consumption: a case that asks pins the records it reads, a case that did not
-ask never reads them (a default read broke a strictly pinned case).  The case
-\code{pitzer\_vs\_bromley\_side\_by\_side} runs CaCl$_2$ at $1$\,mol/kg: at
-$25\,^\circ$C the Ca--Cl pair differs by $+1.2$\,\% and no sentence is printed;
-at $60\,^\circ$C it differs by $+4.0$\,\% and the sentence fires (the Pitzer
-Ca--Cl slopes are fitted for $5$--$45\,^\circ$C); NaCl at $60\,^\circ$C differs
-by $-3.7$\,\% with no sentence, the Na--Cl record carrying the Silvester and
-Pitzer temperature functions to $300\,^\circ$C.  The differences sit inside the
-engineering band of the family (\S\ref{sec:bromley-engineering}); they are a
-reading, not a validation of either.
+What remains: Pitzer HMW (\S\ref{ch:pitzer-hmw}), with Davies for dilute
+water speciation; eNRTL; and the dedicated formulations of single systems.
+A case that still declares \code{bromley} or \code{meissner} (as an
+\code{ionActivity} model, a speciation \code{activityModel}, an
+\code{ionic} word of a reactive package or a package
+\code{aqueousProperties} model), or \code{compareWith}, is refused with a
+sentence that names the model as retired and says what to declare instead;
+nothing is substituted for it.  The code, the parameter records and the
+cases that taught the two models are in the repository's history.
 
 % ---------------------------------------------------------------------
-\section{Meissner's reduced activity coefficient (the $q$ method)}\label{sec:meissner-q}
 
-Meissner's method~\cite{Meissner1980,KusikMeissner1978} is the second
-\emph{engineering} rung beside Bromley's, selected by \code{model meissner;}
-(op \code{ionActivity}, or \code{activityModel meissner;} as a per-ion model).
-It is wider in ionic strength (to saturation, $I\sim15$\,mol/kg) and looser
-(CaCl$_2$ against the NBS table: $9$\,\% in $\gamma_\pm$ here), and it is
-\emph{not} one excess-Gibbs surface.
+% ---------------------------------------------------------------------
+\section{The extended UNIQUAC model of Thomsen: one excess Gibbs function
+for ions and water}\label{sec:extended-uniquac}
 
-\paragraph{Single salt.}  With the reduced activity coefficient
-$\Gamma=\gamma_\pm^{1/(z_+z_-)}$ and the salt's single parameter $q$,
+The extended UNIQUAC model~\cite{Thomsen1996EUQ,Thomsen2005EUQ} is selected by
+\code{model extendedUNIQUAC/Thomsen1996;} (op \code{ionActivity}; registered as
+a per-ion aqueous activity model under its SET-bound key only, the shape of
+\code{eNRTL/Austgen1989}).  It is a Debye--H\"uckel term plus the standard
+UNIQUAC term, with ion-specific volume and surface parameters $r_i$, $q_i$ and
+interaction energies linear in temperature; activities, the water activity
+and the heat of mixing all come from the ONE excess Gibbs function below.  The
+heat of mixing is taken at each temperature, so an enthalpy difference carries
+the model's share of the heat capacity; no operation prints that share alone.  Every equation is the papers' and is cited where it is used.
+
+\paragraph{The function.}  On the mole-fraction scale over water ($w$) and
+every ion~\cite[Appendix, eqs.~A1--A8]{Thomsen1996EUQ}:
+\begin{align}
+  \frac{G^{E,C}}{RT} &= \sum_i x_i\ln\frac{\phi_i}{x_i}
+     - \frac{z}{2}\sum_i q_i x_i\ln\frac{\phi_i}{\theta_i},\qquad
+     \phi_i=\frac{x_ir_i}{\sum_l x_lr_l},\quad
+     \theta_i=\frac{x_iq_i}{\sum_l x_lq_l},\label{eq:euq-comb}\\
+  \frac{G^{E,R}}{RT} &= -\sum_i x_iq_i\ln\Bigl(\sum_k\theta_k\psi_{ki}\Bigr),
+     \qquad \psi_{kl}=\exp\Bigl(-\frac{u_{kl}-u_{ll}}{T}\Bigr),\quad
+     u_{kl}=u^0_{kl}+u^t_{kl}(T-298.15),\label{eq:euq-res}\\
+  \frac{G^{E,DH}}{RT} &= -x_wM_w\frac{4A}{b^3}\Bigl[\ln(1+b\sqrt I)
+     - b\sqrt I + \tfrac12 b^2 I\Bigr],\qquad
+     I=\frac{\tfrac12\sum_i x_iz_i^2}{x_wM_w},\label{eq:euq-dh}
+\end{align}
+with $z=10$, $b=1.5$\,(kg/mol)$^{1/2}$, $u_{kl}=u_{lk}$, and the
+Debye--H\"uckel parameter on the natural-log basis
+$A=1.131+1.335\times10^{-3}(T-273.15)+1.164\times10^{-5}(T-273.15)^2$
+(eq.~A8, stated for $273.15\le T\le383.15$\,K).  The ionic strength is on
+the TRUE water of the solution~\cite[eq.~7]{Thomsen2005EUQ}.
+
+\paragraph{Activity coefficients and their reference states.}  Water is
+symmetric ($\gamma_w\to1$ pure); an ion is unsymmetric ($\gamma_i^*\to1$ at
+infinite dilution in water).  The UNIQUAC parts are symmetric and are divided
+by their values at $x_w=1$~\cite[eqs.~8,~9,~17,~18]{Thomsen2005EUQ},
+\cite[eqs.~6.68--6.69]{Thomsen2009Compendium}:
+\begin{align}
+  \ln\gamma_i^C &= \ln\frac{\phi_i}{x_i}+1-\frac{\phi_i}{x_i}
+     -\frac z2q_i\Bigl[\ln\frac{\phi_i}{\theta_i}+1-\frac{\phi_i}{\theta_i}\Bigr],
+  \qquad
+  \ln\gamma_i^R = q_i\Bigl[1-\ln\sum_k\theta_k\psi_{ki}
+     -\sum_j\frac{\theta_j\psi_{ij}}{\sum_l\theta_l\psi_{lj}}\Bigr],\\
+  \ln\gamma_i^{C,\infty} &= \ln\frac{r_i}{r_w}+1-\frac{r_i}{r_w}
+     -\frac z2q_i\Bigl[\ln\frac{r_iq_w}{r_wq_i}+1-\frac{r_iq_w}{r_wq_i}\Bigr],
+  \qquad
+  \ln\gamma_i^{R,\infty} = q_i\bigl[1-\ln\psi_{wi}-\psi_{iw}\bigr],\\
+  \ln\gamma_i^* &= \ln\gamma_i^C-\ln\gamma_i^{C,\infty}
+     +\ln\gamma_i^R-\ln\gamma_i^{R,\infty}
+     -z_i^2\frac{A\sqrt I}{1+b\sqrt I},\label{eq:euq-ion}\\
+  \ln\gamma_w &= \ln\gamma_w^C+\ln\gamma_w^R
+     +M_w\frac{2A}{b^3}\Bigl[1+b\sqrt I-\frac1{1+b\sqrt I}
+     -2\ln(1+b\sqrt I)\Bigr].\label{eq:euq-water}
+\end{align}
+
+\paragraph{What the solver receives.}  The speciation kernel speaks molality.
+The molal activity coefficient is $\gamma_i^{(m)}=\gamma_i^*\,x_w$
+\cite[eq.~4]{Thomsen2005EUQ}, and the water activity $a_w=x_w\gamma_w$ is
+handed over as the osmotic coefficient $\phi=-\ln a_w/(M_w\sum_im_i)$, so that
+the solver's $a_w=\exp(-M_w\phi\sum m)$ IS $x_w\gamma_w$.  $M_w=18.015\times
+10^{-3}$\,kg/mol is the frame's value (the papers print none).  The
+Debye--H\"uckel term is the model's own extended form with $b=1.5$ and the
+paper's polynomial $A$, not the Pitzer--Debye--H\"uckel term of the virial
+kernels: the parameters were fitted with it.
+
+\paragraph{The same mathematics as the molecular UNIQUAC, not the same
+code.}  Equations for $\gamma^C$, $\gamma^R$ are those of
+\code{src/thermo/activityCoefficient/UNIQUAC.cpp}, whose
+$\tau_{ij}=\exp(-A_{ij}/T)$ is $\psi_{ij}$ with
+$A_{ij}=(u^0_{ij}-u^0_{jj})+(u^t_{ij}-u^t_{jj})(T-298.15)$.  The code is not
+shared: the molecular class resolves pairs from a catalogue, gives an absent
+pair an announced ideal default and writes the pair audit, and an ion set must
+refuse all three.  The electrolyte model adds the unsymmetric references, the
+Debye--H\"uckel term and the molal conversion.
+
+\paragraph{The enthalpy.}  The partial molal relative enthalpy is
+$L_i=-RT^2\,\partial\ln\gamma_i/\partial T$, the relative enthalpy
+$L=\sum_in_iL_i$ and the apparent relative molal enthalpy of a salt
+$L_\phi=L/n_s$~\cite[eqs.~6, 9]{Thomsen1996EUQ}.  The derivatives are
+analytic: the combinatorial part has none; $\mathrm d\psi_{kl}/\mathrm dT=
+\psi_{kl}[-(u^t_{kl}-u^t_{ll})/T+(u_{kl}-u_{ll})/T^2]$; the Debye--H\"uckel
+terms carry $\mathrm dA/\mathrm dT$.
+
+\paragraph{The set (\code{data/standards/parameters/ExtendedUNIQUAC/Thomsen1996}).}
+$r$, $q$ of water and of H$^+$, Na$^+$, K$^+$, Cl$^-$, SO$_4^{2-}$, NO$_3^-$,
+OH$^-$ from Table~1 (p.~3678), $u^0$ and $u^t$ of every pair from Tables~2--3
+(p.~3679) of~\cite{Thomsen1996EUQ}, read from page images in both orientations
+and checked against Thomsen's thesis~\cite{Thomsen1997Thesis} (Tables~1--3 of
+section~5.7), which reprints the same digits.  H$^+$ is the reference ion: its
+$q=10^{-15}$ and energies of $10^5$ (water) and $10^{10}$ (ions) switch its
+UNIQUAC terms off.  NOT in the set: CO$_3^{2-}$ and HCO$_3^-$ (their
+interactions are withheld in the paper, Tables~2--3 print `*'), every other
+ion and every molecule, refused by name; the standard-state heat capacities of
+Table~1 (not read: the model gives excess properties only).  Window: 0--110\,$^\circ$C
+(p.~3680); HCl, HNO$_3$ and OH$^-$ are regarded fully dissociated below 6, 2
+and 6\,mol/kg (p.~3675), announced beyond.
+
+\paragraph{Closed sets, never mixed.}  The records live in
+\code{data/standards/parameters/ExtendedUNIQUAC/<set>/} (\code{set.dat},
+\code{species.dat}, \code{interactions.dat}) and the model key names the set:
+\code{extendedUNIQUAC/Thomsen1996}, \code{extendedUNIQUAC/Thomsen1999},
+\code{extendedUNIQUAC/Garcia2006}, \code{extendedUNIQUAC/Leal2025}.  A set is
+CLOSED: it is the species, the
+$r$, $q$ and the pair energies $u^0_{kl}$, $u^t_{kl}$ of ONE paper, read
+together, and a species or a pair the set does not print is refused by name,
+never borrowed from another set.  The reason is that the papers re-fit one
+another's pairs: Thomsen and Rasmussen~\cite{Thomsen1999EUQ} state that the
+parameters of the ammonium and bicarbonate ions had to be re-evaluated, and
+Garcia, Thomsen and Stenby~\cite{Garcia2006EUQ} reprint pairs of the earlier
+work with their own digits (Na$^+$--H$_2$O $u^0$ 733.2863 against 733.286;
+OH$^-$--CO$_3^{2-}$ $u^t$ 2.7496 against 2.5176) and re-fit those with
+CO$_2$(aq).  A pair taken from one paper and the rest from another belongs to
+no fit and reproduces neither.  Measured on the records: every pair and the
+common $r$, $q$ of Thomsen1996 are in Thomsen1999 with IDENTICAL numbers, so
+on H, Na, K, Cl, SO$_4$, NO$_3$, OH the two sets give the same curves (NaCl
+and KCl, byte-identical); of the pairs that Garcia2006 shares with
+Thomsen1999, about half are identical and the rest differ, and its $r$, $q$ are rounded to
+two decimals, so no salt of Garcia2006 is numerically that of Thomsen1996
+(NaCl at 1\,mol/kg: $\gamma_\pm$ 0.62966 against 0.62903).  Each set carries the
+same fixed definition of the model ($z=10$, $b=1.5$, the polynomial $A$ above),
+because neither paper prints one and both use that of~\cite{Thomsen1996EUQ};
+the set says so in its \code{set.dat}.
+
+\begin{description}
+\item[Thomsen1996] water and seven ions, every pair printed; 0--110\,$^\circ$C.
+  CO$_3^{2-}$, HCO$_3^-$ withheld by the paper.
+\item[Thomsen1999~\cite{Thomsen1999EUQ}] fifteen species, every pair (Tables 9--10,
+  p.~1797): the 1996 ions plus NH$_4^+$, HSO$_4^-$, HCO$_3^-$, CO$_3^{2-}$,
+  NH$_2$COO$^-$ and the solutes NH$_3$ and CO$_2$.  $r$, $q$ of six species
+  from Table~8 (p.~1796), of the other nine from the thesis table
+  \cite{Thomsen1997Thesis}, which the paper points to (p.~1789).  0--110\,$^\circ$C
+  (p.~1787); HCl 6, HNO$_3$ 2, OH$^-$ 6\,mol/kg (p.~1790).
+\item[Garcia2006~\cite{Garcia2006EUQ}] thirteen species, every pair (Tables 2--4,
+  pp.~243--245): water, CO$_2$(aq), H$^+$, Na$^+$, Ca$^{2+}$, Ba$^{2+}$,
+  Sr$^{2+}$, Mg$^{2+}$, OH$^-$, Cl$^-$, SO$_4^{2-}$, CO$_3^{2-}$, HCO$_3^-$; NO K$^+$,
+  NH$_4^+$ or NO$_3^-$.  The paper fits 0--250\,$^\circ$C and 1--1000\,bar; the
+  model carries the polynomial $A$ of 273.15--383.15\,K only, so the set is
+  served on that window and announced as extrapolated above it.  The pressure
+  parameters of its Table~5 (they correct the solubility products, not the
+  activities) are not carried.
+\item[Leal2025~\cite{Leal2025EUQ}] water, CO$_2$(aq) and the ions of Garcia2006
+  plus HSO$_4^-$, every pair (Tables 1--2, pp.~19--20), and the formation
+  properties of all of them and of the solids (\S\ref{sec:set-solids}).  The
+  Mg$^{2+}$--Ca$^{2+}$ interaction is printed 1 and 1, a placeholder (155.2324
+  and 5.1921 in Garcia2006): solutions with both ions are not covered.
+\end{description}
+
+\paragraph{What is refused, and why.}  A species with no engine species record
+has no charge the engine can verify, and none is guessed: NH$_3$(aq) and the
+carbamate NH$_2$COO$^-$ keep their $r$, $q$ and every interaction in
+\code{Thomsen1999} as printed and are refused by name when an operation asks
+for them.  CO$_2$(aq) (charge 0) is served, as an unsymmetric solute without
+its own Debye--H\"uckel term, as the papers treat it~\cite[p.~1788]{Thomsen1999EUQ}.
+Every species outside a set is refused for that set.  Neither the vapour phase nor
+any pressure dependence is served by a set.  A complex of two set ions
+that the set does not carry (CaOH$^+$, CaSO$_4$(aq)) is not formed: the
+association is in the pair energies, and the log names it.
+
+\paragraph{The solids of a parameter set.}\label{sec:set-solids}
+A solubility constant is valid only with the activity coefficients it was
+derived with.  So a set of parameters brings its own, and there is one rule for
+every activity model.  The component record keeps a solid's identity and the
+stoichiometry of its dissolution; the set's \file{solids.dat} keeps the
+constant.  A model that reads the catalogue tree (Davies, Pitzer--HMW with no
+set) uses the catalogue's constants.  An open set replaces those it carries.  A
+CLOSED set prices its own solids and no other: a solid it does not carry gets no
+saturation index, is named in the log, and is refused by name when the case asks
+for it.  A closed set with no \file{solids.dat} prices none; Thomsen1996,
+Thomsen1999 and Garcia2006 are in that state.
+
+Leal2025~\cite{Leal2025EUQ} prints formation properties (Table~3,
+pp.~21--22), from which the constant is formed.  With
+$\Delta M=\sum_i\nu_i M_i-M_{\mathrm{solid}}$ over the ions and the water of the
+reaction, for $M=G,H,a,b,c$, and $C_p=a+bT+c/(T-\Theta)$,
+$\Theta=200$\,K, $T_r=298.15$\,K:
+\begin{multline*}
+\ln K(T)=-\frac{\Delta G}{RT_r}+\frac1R\Bigl[\bigl(\Delta H-\Delta a\,T_r
+-\tfrac{\Delta b}{2}T_r^2\bigr)\Bigl(\frac1{T_r}-\frac1T\Bigr)
++\Delta a\ln\frac{T}{T_r}+\frac{\Delta b}{2}(T-T_r)\\
++\Delta c\Bigl(\frac{L}{\Theta}-\frac{L}{T}
+-\frac1\Theta\ln\frac{T}{T_r}\Bigr)\Bigr],\qquad
+L=\ln\frac{T-\Theta}{T_r-\Theta}.
+\end{multline*}
+This is the exact integral of $\partial\ln K/\partial T=\Delta H(T)/RT^2$, so the
+constant and its heat come from the same numbers.  At 25\,$^\circ$C, $\log_{10}K$
+is 1.578 for halite, $-4.387$ for gypsum, $-4.150$ for anhydrite, $-9.910$ for
+barite and $-6.575$ for celestite.  The loader recomputes each and refuses a
+record that does not return it, one whose $a,b,c$ do not return the printed
+$C_p$ at 25\,$^\circ$C, and a solid whose ion has no standard state.  The other
+solids of the table are withheld with a reason each: some rows are placeholders or
+misprints, the rest have not been compared with a measurement.
+
+The paper adds a pressure term, $\alpha(P-P_r)+\beta(P-P_r)^2$ in $\ln K$, with
+$P$ in bar and $P_r=1$\,bar.  $\alpha$ and $\beta$ are carried and NOT applied,
+because the speciation has no pressure; the log says so.  Nor is the heat of
+crystallisation built from the set's numbers: a flowsheet package on an extended
+UNIQUAC set refuses an admitted solid.
+
+The witness \code{euniquac05\_halite\_gypsum\_leal2025} dissolves halite and gypsum
+in pure water with nothing fitted.  Halite against Farelo et al.\ (1993,
+293--362\,K): mean deviation 0.27\,\%, worst 0.52\,\% at 362\,K.  Gypsum against
+the compilation of the CRC Handbook (0--100\,$^\circ$C): mean 1.6\,\%, worst
+$-4.4$\,\% at 100\,$^\circ$C.  Anhydrite, barite and celestite are not compared
+with a measurement there.
+
+\paragraph{A salt is not predicted from its ions.}
+The model has $r$ and $q$ PER SPECIES plus two numbers, $u^0$ and $u^t$, PER
+PAIR of species.  A salt is therefore not the sum of two ions: it needs the
+cation--anion pair and each ion--water pair, and the cation--cation and
+anion--anion pairs of every other ion present.  Each set prints every pair of
+its own species, so any salt of its ions is computable, in the mixtures too.  A salt
+with an ion outside the set (K$^+$ in Garcia2006, Ca$^{2+}$ in Thomsen1999) is
+NOT computable from the $r$, $q$ of that ion taken from elsewhere: its pairs
+with the set's species do not exist, and no combining rule fills them (the
+molecular UNIQUAC's ideal default for an absent pair is refused here).  Making
+such a salt computable needs a measurement to fit its two numbers per pair
+against, not a rule.
+
+\paragraph{The witness and the self-test.}
+\code{tutorials/props/electrolyte/euniquac01\_nacl\_thomsen1996}: NaCl at
+25\,$^\circ$C against Table~5.3 of~\cite{Thomsen2009Compendium} (AAD 1.87\,\%
+in $\gamma_\pm$, 1.29\,\% in $\phi$; the model is 4\,\% low in $\gamma_\pm$ at
+1\,mol/kg -- the published set's own deviation), $L_\phi$ against Parker
+(AAD 54.5\,J/mol), and 50 and 100\,$^\circ$C against Archer's evaluation
+(1.9 and 2.3\,\% in $\gamma_\pm$).  No paper of the set prints NaCl values
+calculated with the model.  The witness
+\code{euniquac04\_nacl\_kcl\_thomsen1999\_garcia2006} runs NaCl with the three
+sets and KCl with the two Thomsen sets at 25\,$^\circ$C against Hamer and
+Wu~\cite{HamerWu1972}: NaCl $\gamma_\pm$ AAD 2.65\,\% (Thomsen1996 and
+Thomsen1999, identical) and 2.66\,\% (Garcia2006), $\phi$ 1.62 and 1.63\,\%;
+KCl $\gamma_\pm$ 1.94\,\%, $\phi$ 1.46\,\% (both Thomsen sets).  The
+alkaline-earth ions of Garcia2006 and the ammonium and carbonate species of
+Thomsen1999 have no activity table in the tutorials and are not anchored by it.  Every op prints four identities: the limiting law
+(ln$\gamma_\pm$ and $\phi-1$ against $-|z_+z_-|A\sqrt I$ and its third,
+extrapolated to $I=0$; $10^{-5}$), Gibbs--Duhem over water and the seven ions
+($10^{-9}$), each $\ln\gamma$ as the derivative of $nG^*/RT$ ($10^{-7}$), and the
+analytic $L$ against $-RT^2\,\partial(nG^*/RT)/\partial T$ by finite difference
+($10^{-10}$).
+
+\paragraph{In a reactive electrolyte package: the heat of mixing enters
+the enthalpy.}\label{sec:extended-uniquac-package}
+A case chooses the set as the ionic activity model of its electrolyte
+package, \code{activityModel \{ ionic extendedUNIQUAC; set Thomsen1996; \}}.
+The set is a parameter family of a per-ion model on the molal tree network
+(the shape of a Pitzer set), not a set-owned network on true water: the
+speciation solves the tree's reactions with the set's $\gamma_j$ and its
+$a_w=x_w\gamma_w$.  The set's species are water and free ions only
+(\code{complexes ( );} in \code{set.dat}), so a curated complex of two of its
+ions (HCl(aq), HSO$_4^-$, NaSO$_4^-$, \dots) is not formed beside it -- the
+rule the Pitzer pair records already follow.  A molecular
+backbone, a second liquid or an admitted solid is refused on this model.
+
+ONE RULE, named after no model, decides whether the liquid enthalpy carries
+the heat of mixing: it is added when the activity model in use supplies the
+temperature derivative of its own excess Gibbs energy for every interaction
+in the solution; otherwise it stays an announced omission
+(\code{omittedL} of the caloric door, sec.~\ref{sec:aqueous-caloric-speciated}).
+Here every $u_{kl}$ carries its $u^t_{kl}$ and $A(T)$ its slope, so at the
+solved state of each liquid
 \begin{equation}
-  \Gamma_0=\bigl[1+B\,(1+0.1I)^q-B\bigr]\,\Gamma^{*},\qquad
-  B=0.75-0.065\,q,
-  \label{eq:meissner-gamma0}
+  H_\ell \;=\; H_\ell^{\text{rungs}} + H_{\text{rx}}
+  \;+\; \underbrace{\Big(-RT^2\!\!\sum_{j\in\{w\}\cup\text{species}}\! n_j
+  \frac{\partial\ln\gamma_j}{\partial T}\Big)}_{L,\ \text{eq.~(9) of the set}},
 \end{equation}
+on the same species and the same $\gamma_j$ the speciation solved with; the
+run log says so (\code{[reaction heats] the heat of mixing IS in the liquid
+enthalpy ...}).  The energy-balance column \code{aqueousReactions\_kW} reads
+$H_{\text{rx}}+L$, as it reads $H_{\text{rx}}+H^{\text{ex}}$ on an eNRTL set.
+The entropy door builds $G$ from the same $\gamma_j$, so its
+Gibbs--Helmholtz residual \code{omittedL} measures what is left.  Pitzer-HMW
+and Davies packages are unchanged: their kernels expose no such
+derivative here, and their enthalpy omits $L$ as before.
+
+Witnesses.  \code{tutorials/props/electrolyte/euniquac02\_naoh\_ions\_thomsen1996}:
+the heat of dilution of NaOH from Na$^+$ and OH$^-$ alone at 25\,$^\circ$C
+against Parker~\cite{Parker1965} over his whole table (0.000111--22.2
+mol/kg): AAD 66.5\,J/mol to 1\,mol/kg, 64.7\,J/mol from 1 to 6\,mol/kg, and
+3256\,J/mol above 6\,mol/kg, the set's own OH$^-$ limit -- the model follows
+the hump, the dip below zero near 3\,mol/kg and the recrossing, and falls
+short of the steep rise beyond 6\,mol/kg (about $-32$\,\% at 6.9\,mol/kg,
+$-60$\,\% at 22\,mol/kg).  \code{tutorials/steady/thermo/euniquac03\_nacl\_kcl\_heater}:
+a 2\,mol/kg NaCl, 1\,mol/kg KCl brine speciated at 25\,$^\circ$C and heated
+with 102.6\,kW to 75\,$^\circ$C; $L=-5116$\,J per kg of water at the inlet,
+the heater closes at 100.00\,\%, and the same duty on Pitzer-HMW (no $L$)
+leaves the brine 2.7\,K hotter.
+
+\subsection{From one excess function to the properties of an equipment}\label{sec:electrolyte-property-ledger}
+The EduTool \emph{From one function to an equipment: the property ledger of a brine} takes one state, 1~mol of NaCl per kg of water at 298.15~K, on the set
+\code{extendedUNIQUAC/Thomsen1996}~\cite{Thomsen1996EUQ,Thomsen2005EUQ}, and writes each property that a unit operation reads beside its origin.  This section states the relations as evaluated, per kg of
+water, and the numbers of the page.
+
+\paragraph{What the function gives.}  On the molality scale, with the ideal dilute solution ($\gamma_j=1$, $\phi=1$) as the ideal, the excess Gibbs energy of a salt of
+$\nu$ ions at molality $m$ is
 \begin{equation}
-  \log\Gamma^{*}=-\frac{A\sqrt I}{1+C\sqrt I},\qquad
-  C=1+0.055\,q\,e^{-0.023I^3},\quad A=0.5107 .
-  \label{eq:meissner-gstar}
+  G^E=\Rgas T\,\nu m\left[\ln\gamma_\pm+1-\phi\right],\qquad \ln a_w=-\phi\,\nu m M_w ,
+  \label{eq:ledger-ge}
 \end{equation}
-The engine reproduces the printed KCl value $0.55571$ at $80\,^\circ$C and
-$4$\,mol/kg to $8\times10^{-7}$ (\code{dev\_meissner\_kcl80\_4m}).
-
-\paragraph{Temperature.}  Meissner's rule, eq.~(5) of~\cite{Meissner1980},
+the term \code{excessG} of the caloric door (\file{src/thermo/AqueousCaloric.cpp}:395).  Its slopes are
 \begin{equation}
-  q_t=q_{25}\Bigl[1-0.0027\,\frac{t-25}{z_+z_-}\Bigr],\quad t\ \text{in}\ ^\circ\text{C},
-  \label{eq:meissner-qT}
+  L=\left[\frac{\partial(G^E/T)}{\partial(1/T)}\right]_{P,m}=mL_\phi,\qquad
+  S^E=\frac{L-G^E}{T},\qquad
+  C_P^E=\left(\frac{\partial L}{\partial T}\right)_{P,m},\qquad
+  V^E=\left(\frac{\partial G^E}{\partial P}\right)_{T,m}=0 .
+  \label{eq:ledger-slopes}
 \end{equation}
-is stated for $25$--$120\,^\circ$C (it gives $q_{100}=5.33$, $2.61$, $0.35$ for HCl,
-MgCl$_2$, Al$_2$(SO$_4$)$_3$; \code{dev\_meissner\_q100\_tableIII}).  Where a salt
-carries the cubic $q=a+bT+cT^2+dT^3$ of Cisternas \&
-Galleguillos~\cite{CisternasGalleguillos1989} ($T$ in K; eleven salts: KCl, KBr,
-LiCl, NaOH, NaBr, NaCl, BaCl$_2$, CdBr$_2$, CdCl$_2$, ZnCl$_2$, ZnI$_2$) and $T$ is
-inside the window that cubic was fitted on, the cubic is \emph{preferred}, with the
-true Debye--H\"uckel slope $A(T)$ it was fitted with; elsewhere eq.~\eqref{eq:meissner-qT}
-acts and a $T$ outside $25$--$120\,^\circ$C is announced as an extrapolation.  Each
-choice is printed once per pair in the run.  The printed KOH cubic contradicts the
-paper's own isotherms and is not carried.
+$L$ is \code{ExtendedUNIQUAC::relativeEnthalpy} (\file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:433), an analytic derivative.  No operation prints $C_P^E$: the chapter takes it as the difference of two rows of $L$, and a heater
+carries it through $L(T_2)-L(T_1)$.  $V^E$ is zero because the function holds no pressure.  The part of $\ln\gamma_\pm$ that belongs to the charges is $-A\sqrt{I}/(1+b\sqrt{I})$ (eq.~\ref{eq:euq-ion}); the page draws it from the constants of the set and
+draws the rest, the UNIQUAC terms with $\ln x_w$, by difference.
 
-\paragraph{The sign finding.}  For NaCl, KCl, KBr, NaBr, BaCl$_2$ and NaOH the
-measured $q$ \emph{rises} with temperature where eq.~\eqref{eq:meissner-qT} makes it
-fall (NaCl: $2.22$, $2.69$, $2.70$ at $25$, $60$, $100\,^\circ$C against the rule's
-$2.23$, $2.02$, $1.78$; at $25\,^\circ$C $\partial\ln\gamma_\pm/\partial T$ is
-$-0.0004$ to $-0.0020$\,K$^{-1}$ by the rule against $+0.0004$ to $+0.0016$ by the
-calorimetric Pitzer set).  The activity stays inside a $25$\,\% band because the
-effect is small, but an enthalpy $-RT^2\partial(\ldots)/\partial T$ derived from the
-rule would have the wrong sign.  Hence \textbf{the caloric door (enthalpy and
-entropy from the activity model) refuses \code{meissner} by name}.
+\paragraph{What it does not give.}  The properties of the liquid add the pure water, the standard state of each ion and ideal dilution,
+\begin{align}
+  H&=n_wh_w+\sum_j n_jh_j^\circ+L, \label{eq:ledger-h}\\
+  S&=n_ws_w+\sum_j n_js_j^\circ+\Rgas\sum_j n_j\left(1-\ln m_j\right)+S^E,\qquad
+  V=n_wv_w+\sum_j n_jv_j^\circ+V^E,
+  \label{eq:ledger-sv}
+\end{align}
+with $h_j^\circ(T)=h_j^\circ(298.15)+c_{P,j}^\circ(T-298.15)$ from the record of the ion, one heat capacity at every temperature.  The engine builds $H$ and $G$ and takes $S=(H-G)/T$
+(\file{src/thermo/AqueousCaloric.cpp}:379); the sum in eq.~(\ref{eq:ledger-sv}) is the same number written by origin.
 
-\paragraph{Mixtures, per ion.}  With $I_j=\tfrac12 m_jz_j^2$ and each cation--anion
-pair's $\Gamma_{0,ij}$ evaluated at the \emph{total} $I$ with the pair's own
-$q(T)$, the Kusik--Meissner split (handbook eq.~5.28) is
-\begin{equation}
-  \ln\gamma_i=z_i^2\ln10\sum_j V_{ij}\frac{I_j}{I}\log\Gamma_{0,ij},\qquad
-  V_{ij}=\frac{(z_i+z_j)^2}{2z_iz_j},
-  \label{eq:meissner-split}
-\end{equation}
-$j$ over the ions of opposite sign.  For one salt it returns
-$\ln\gamma_\pm=z_+z_-\ln\Gamma_0$ exactly (\code{dev\_meissner\_split},
-$\sim10^{-16}$).  Absent from the tables, a pair is ESTIMATED with $q=0$ and
-announced by name.
+\paragraph{The brine of the chapter.}  $\gamma_\pm=0.6290$, $\phi=0.9232$, $a_w=0.9673$, $G^E=-1917.8$~J, $L=-196.9$~J, $S^E=+5.77$~J/K and a mean $C_P^E$ of $+42.1$~J/K between 25 and 50~\textdegree C, all per kg of water.  The tables
+of~\cite{Thomsen2009Compendium} give $\gamma_\pm=0.657$ and $\phi=0.9355$, and Parker~\cite{Parker1965} gives $L_\phi=-96$~J/mol.  A flowsheet on the set gives a difference of entropy between this brine and pure water of 137.9~J/K,
+which is $115.5+16.6+5.8$ from ions, dilution and $S^E$.
 
-\paragraph{Water activity.}  For one salt the osmotic coefficient is the
-Gibbs--Duhem integral, eq.~(6) of~\cite{Meissner1980} (the paper prints $\log$; the
-derivation gives $\ln$),
-\begin{equation}
-  \nu m\,\phi=\frac{2I}{z_+z_-}+2\int_0^I I'\,d\ln\Gamma_0 ,
-  \label{eq:meissner-gd}
-\end{equation}
-evaluated by parts and a Gauss--Legendre quadrature in $\sqrt I$; it is tested
-against a finite difference of the model (\code{dev\_meissner\_gibbsDuhem},
-$\sim10^{-12}$).  In a mixture the water activity is the \emph{separate}
-correlation of handbook eq.~(5.31), $\sum m\,\phi=\sum_{ij}W_{ij}\Phi_{ij}(I)$,
-$W_{ij}=(I_iI_j/I^2)(z_i+z_j)^2/(z_iz_j)$, residue omitted; it is not the
-Gibbs--Duhem partner of eq.~\eqref{eq:meissner-split}, and the run says so.
+\paragraph{Four equipments.}  A heater from 25 to 50~\textdegree C asks for 103.29~kJ, of which $+104.49$ is water, $-2.25$ the heat capacity of the ions and $+1.05$ the change of $L$.  A flash at 1~atm to 3~mol/kg boils at 376.40~K, 3.28~K above
+pure water, where $a_wP^{\mathrm{sat}}=0.8907\times113.77$~kPa.  The osmotic pressure $\Pi=-(\Rgas T/v_w)\ln a_w$ is 45.6~bar at 1~mol/kg, against 49.4~bar with $\phi=1$.  At the measured solubility, 6.144~mol/kg, the set gives
+$(m\gamma_\pm)^2=37.6$ beside $K_\mathrm{sp}=10^{1.57}=37.2$ of the record of the solid.  A mixer held at 298.15~K that blends 5 and 0.1~mol/kg takes in 3836~J per kg of water of one feed, which is the change of $L$ alone.
 
-\paragraph{Validity.}  Each salt's $q$ was checked up to the maximum-$I$ class
-printed with it ($3$--$4$, $4.5$--$6$, $9$ or $15$\,mol/kg); the run announces a pair
-whose class is exceeded.  Meissner \& Tester report $18$\,\% average deviation when
-one point at $I=2$ locates the curve and it is extrapolated to $9$ over $59$ salts;
-$q$ itself is known to about $\pm0.1$--$0.3$.  Against the NBS tables at $25\,^\circ$C
-the case \code{meissner\_q\_curves} measures NaCl $2.1$\,\% and CaCl$_2$ $9.2$\,\% in
-$\gamma_\pm$.  Parameters: $129$ records under
-\file{data/standards/parameters/Meissner/pairs} (Zemaitis et al.\ 1986, Appendix 4.3, from
-Kusik \& Meissner 1978; Meissner 1980 Table III; Cisternas \& Galleguillos 1989
-Tables 2--3), each citing its table and page.  The one-salt equations are Meissner's;
-the quadrature, the per-ion extension to a speciation state and the refusal are this
-project's.
+\paragraph{Validity.}  The set holds from 273.15 to 383.15~K.  Its $\gamma_\pm$ is 4~\% low at 1~mol/kg and 25~\textdegree C, and its $L$ there is 101~J per kg of water below the measured one.  On this set a spiral-wound module, an admitted solid and
+a mixer without a given temperature stop with a message, so the osmotic pressure and the saturation above are arithmetic on the activities of the set.  The rows are recorded by \file{bin/curate/c1050\_ledger\_rows.py}.
 
 % ---------------------------------------------------------------------
 \section{Molecular solutes in a Pitzer expansion: the Edwards
@@ -26807,7 +27097,7 @@ pressures are drawn on a logarithmic axis against $1/T$ and against $T_b/T$, onl
 constants of the case's Arrhenius law at two temperatures ten kelvin apart is a quotient of two engine rows; it falls with temperature at one
 activation energy.  The overall coefficient is the reciprocal of the sum of the three resistances of the exchanger, shown beside the engine's value;
 the film coefficients of a gas and of a liquid are drawn on one logarithmic bar.  The cost rule is drawn as the relative cost against the relative
-size by the function of Section~\ref{sec:plant-cost}, with an exponent the page declares and no price.  Validity: the gas is ideal where the
+size by the function of the EduTool \code{plant-cost}, with an exponent the page declares and no price.  Validity: the gas is ideal where the
 pressure is changed on the page; liquid diffusivities are at infinite dilution; the record's viscosity law holds inside its window; the curves of
 the vapour pressure are a recorded run, not golden rows.  Cases:
 \code{tutorials/props/transport/headNumbers01\_water\_nitrogen\_20C}, \code{headNumbers02\_fluid\_map\_20C},
@@ -26842,7 +27132,15 @@ temperature and pressure, where the reference equation returns one.  The referen
 percentage is formed between the two bases.  The two forms of UNIFAC on four isomeric butanols (\code{unifacDortmund02}) are a statement of logic.
 Two decisions are told apart by the golden rows of the exchanger with two correlations for the tube-side Nusselt number
 (\code{hxWorkflow2}, \code{hxWorkflow2b}) and of the decanter whose UNIQUAC pair is scaled in four steps (\code{vlle01}, \code{vlle13} to
-\code{vlle16}): the duty moves by a few per cent, the second liquid disappears.  Validity: the deviations are those of one pair, one
+\code{vlle16}): the duty moves by a few per cent, the second liquid disappears.
+
+For an electrolyte solution the choice follows from what the solution is for.  A water near 25~\textdegree C whose question is scaling, osmotic pressure or pH takes
+Pitzer, with Davies as its dilute end (Chapter~\ref{ch:electrolytes}).  A mixed solvent and an amine solution that absorbs CO$_2$ take eNRTL
+(Chapter~\ref{ch:enrtl}).  Volatile weak electrolytes in water take the Edwards truncation (Chapter~\ref{ch:edwards}).  LiBr--water and NaOH--water have formulations of
+their own (Section~\ref{sec:dedicated-formulation}, Section~\ref{sec:olsson-naoh}).  A single salt in water at another temperature or at high concentration is decided by its record: a Pitzer pair that carries
+temperature terms, inside their window, or an eNRTL record at 298.15\,K.  A case refits either to its own measurements (\code{electrolyteFit}).
+
+Validity: the deviations are those of one pair, one
 pressure and one set of measured points; the costs are counts of one run; the Davies comparison is not a score against a measurement.
 Cases: \code{compare\_vle\_etoh\_water}, \code{cosmoSAC03\_ethanol\_water\_predictive}, \code{olefins01}, \code{olefins03}, \code{olefins04},
 \code{davies01\_band\_edge}, \code{eosLadder01}, \code{eosLadder02}, \code{unifacDortmund02\_butanol\_water\_gamma\_infinity},
@@ -27478,6 +27776,130 @@ ed.\ (2007), ch.~10 (successive substitution, its rate near the critical
 point, second-order finish); Whitson \& Michelsen, \emph{Fluid Phase
 Equilib.}\ 53 (1989) 51 (the negative flash).
 
+\subsection{One volatile component: the split as one equation}
+\label{sec:flash-one-volatile}
+
+When the feed carries exactly one component $v$ with $K_v>0$ and every
+other present component is nonvolatile ($K_j=0$), the vapour is pure $v$
+and the liquid keeps the nonvolatiles in their feed ratio.  With
+$s\equiv x_v$,
+\begin{equation}
+  x_v = s,\qquad x_j = z_j\,\frac{1-s}{1-z_v}\ (j\ne v),\qquad
+  \frac{V}{F} = \frac{z_v - s}{1-s},
+  \label{eq:flash-one-volatile-state}
+\end{equation}
+and the equal-fugacity equations reduce to the bubble condition of that
+liquid at the flash's $T$ and $P$:
+\begin{equation}
+  f(s) \;=\; \ln K_v\!\left(T,P,\mathbf{x}(s),\mathbf{e}_v\right) + \ln s \;=\; 0 .
+  \label{eq:flash-one-volatile}
+\end{equation}
+$|f|$ is exactly the residual $r$ of
+Section~\ref{sec:flash-equilibrium-residual} (the nonvolatiles have no
+vapour term).  The $K$ is the package's own, through the one door every
+$K$ of the flash goes through; the equation holds no chemistry.
+
+\paragraph{Why the loop can fail here.}  The substitution
+$x_v \leftarrow z_v/(1+V(K_v(\mathbf{x})-1))$ has, at fixed $V$, the slope
+$-\,\mathrm{d}\ln K_v/\mathrm{d}\ln x_v$ at its fixed point.  When the
+volatile's activity coefficient falls steeply with its own mole fraction,
+$|\mathrm{d}\ln\gamma_v/\mathrm{d}\ln x_v|>1$, the fixed point repels and the
+iterates leave towards a liquid the package may refuse (measured on
+LiBr--water at 7.4~kPa, 363.15~K: the first substitution step asked for
+84.3~wt\,\% LiBr, outside the formulation's 0--75~wt\,\%).
+
+\paragraph{The bracket.}  $f(z_v)>0$ is the feed liquid above its bubble
+point.  From $a=z_v$ the search steps down in $s$ (1\,\% of $z_v$, doubled
+after each accepted trial with $f>0$) until $f<0$, then closes the bracket
+by Illinois regula falsi to $|f|<0.1\,\mathrm{fugacityTol}$.  A trial the
+package refuses is the \emph{edge} of the search: bisection walks the gap
+between the last accepted trial and the refused one; if the root lies
+beyond it, the flash is published NOT converged with the package's own
+sentence and the last accepted liquid --- never a number, never a crash.
+
+\paragraph{When it runs.}  Only where the substitution loop has already
+failed: the package refused one of its trial states, or the loop fell back
+to one liquid three times while the phase test said a split exists, or its
+pass budget ran out.  Every flash the loop solves keeps its path and its
+numbers (seven cases of different kinds compared before and after: every
+report byte-identical).  The log says when the route is taken
+(\code{[flash] ... one volatile component}).
+
+\paragraph{The adiabatic flash above the edge.}  At fixed $P$ a stable
+liquid's bubble temperature rises with its nonvolatile content, so a trial
+$T$ at which the root of \eqref{eq:flash-one-volatile} lies beyond the
+package's concentrated edge is above every equilibrium state of the feed
+the package accepts (the flag \code{aboveAcceptedStates}).  The
+$(P,H)$ and $(P,S)$ searches read it only when their seed trial is refused:
+the seed walks down (10~K, doubling) to an accepted trial, bisection locates
+the edge to $10^{-6}$~K, and the window's top becomes the highest accepted
+$T$ (said in the unit's notes).
+
+\paragraph{The heater, and every reader of a stream's equilibrium (C776 S3c).}
+\label{sec:flash-one-volatile-heater}
+A stream's equilibrium at $(T,P,\mathbf{z})$ is asked of one home,
+\code{flashState::equilibriumAt} (\code{flash/StreamEquilibrium.H}); the
+heater's Newton on $H(T_{\text{out}})=H_{\text{in}}+Q$, the exchanger, the
+evaporator, the column and the flowsheet's inlet pass all read it.  It
+answered only for a package that registers a phase object of type vapour.
+A package assembled from a ready activity model and an equation of state
+(the single-salt electrolyte packages) registers no phase objects at all,
+yet carries the vapour model its flash uses; it was read as having no
+vapour, and every reader priced the stream on the liquid it carried.
+Measured: a heater at 7.4~kPa on the libr02 feed with
+$Q=78.87979237$~kW published a liquid at 468.540591666~K, energy closed,
+nothing said.  The rule now: a package has a vapour when it registers a
+phase of type vapour, or when it registers no phase object and carries a
+vapour model (\code{flashState::hasVapourToResolve}).  A package that
+declares its phases and none of them a vapour is unchanged.  The same
+heater now reaches $T_{\text{out}}=363.149999999$~K, $V/F=0.150445091363$
+(the isothermal flash: 363.15~K, $0.15044509138$), energy residual
+$1.3\times10^{-9}$~kW, $S_{\text{gen}}=4.454514$~W/K as the flash.
+
+\emph{A trial beyond the accepted states.}  When the root of
+\eqref{eq:flash-one-volatile} at a trial $T$ lies beyond the package's edge
+(\code{aboveAcceptedStates}), every accepted equilibrium of the feed lies
+at a lower $T$, so the heater's search reads that trial as the high side of
+its bracket ($f>0$; never a number published) instead of pricing a liquid
+without its vapour.  If the answer itself lies there --- the duty would
+leave a boiling liquid outside the package's window --- the heater refuses
+with the package's sentence (``no outlet state to publish ... beyond the
+states the thermo package accepts''); so does an inlet whose own
+equilibrium lies there.  The search is framed as a trial (core/Advisory.H):
+what its trial states raise is listed as the solver's path, and only the
+state read back at $T_{\text{out}}$ speaks for the outlet.
+
+\emph{The same rule where the question is asked} (C776 S4).  Two more
+readers kept the old test until 2026-12-23 and read
+\code{hasVapourToResolve} now: the isothermal flash's own pricing of its
+FEED (the split it subtracts from the outlet to get the duty) and the
+pure-fluid saturation proximity (the condenser's and the evaporator's
+saturated outlets are priced on their producer's side, as on every other
+package).  A third, the declared-phase verdict on an authored inlet, keeps
+the old test: moved, it refuses six electrolyte evaporator tutorials
+whose authored heating steam lies 1.1--1.5~K below their own package's
+saturation temperature, a contradiction it never saw on this kind of
+package; their data are to be put right first.  Measured
+on the libr02 feed brought to the flash's own state (363.15~K, 7.4~kPa, an
+identity operation): before, the flash priced the boiling feed as a liquid
+and printed $Q=61.917$~kW, the energy report (which already resolved the
+feed) a 100\,\% residual and a second-law alarm of $-170.5$~W/K; after,
+$Q=-7\times10^{-10}$~kW, residual $-7\times10^{-10}$~kW, $S_{\text{gen}}
+=1.9\times10^{-9}$~W/K.  Every electrolyte flowsheet tutorial run before
+and after the two readers moved: every report and converged file
+byte-identical (the LiBr witnesses included).
+
+\paragraph{Validity.}  Exactly one volatile component present, a
+vapour--liquid phase set, and a package whose $K_v$ is continuous in $s$
+inside what it accepts.  Implemented in
+\code{unitOperations/flash/SingleVolatileSplit.H} and
+\code{IsothermalFlash.cpp}; the $(P,H)$ edge in \code{SpecifiedFlash.cpp}.
+Witness \code{tutorials/steady/flash/libr02\_generator\_preheat}.  Method:
+regula falsi with the Illinois modification (the value kept at an end that
+survives two steps running is halved); the rate argument for the
+substitution is Michelsen \& Mollerup (2007), ch.~10, as in
+Section~\ref{sec:flash-equilibrium-residual}.
+
 \subsection{The state of lowest Gibbs energy}
 \label{sec:flash-gibbs-descent}
 
@@ -27847,7 +28269,7 @@ step abandoned.
 
 Not covered: a liquid that splits on its bubble line and three-phase regions
 (the line is traced as computed; the tangent-plane certificate of
-section~\ref{sec:eos-tangent-plane} is what refuses such a point); PC-SAFT,
+section~\ref{sec:saturationStabilityCertificate} is what refuses such a point); PC-SAFT,
 whose density root carries noise above the corrector's $10^{-9}$ (measured:
 the line is not traced at that tolerance, and at $10^{-6}$ it is traced with
 maxima that are not to be trusted).
@@ -28733,11 +29155,10 @@ The page takes $T_\mathrm{g}$ (400.3~K) and $T_0$ (308.15~K) from the supply tem
 \paragraph{The pump against the compressor.}  The compressor does $\dot W = \dot m (h_\mathrm{out} - h_\mathrm{in})$ on a vapour; the pump, on the same mass of liquid across the
 same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperations/rotating/Pump.cpp}), a work smaller by about the ratio of the two specific volumes.  The ratio of the
 two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
-\paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds lithium bromide in water as a Pitzer pair at 25~$^\circ$C without temperature terms
-(\file{data/standards/parameters/Pitzer/pairs/Li-Br.dat}) and ammonia in water as a Henry constant fitted to the dilute end between 273 and 373~K
-(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37).  A chiller works far outside both, so the chapter draws the machine and computes no heat ratio of one.  The
-ratio it shows, 0.70 for a single-stage machine driven by hot water at 190~$^\circ$F (87.8~$^\circ$C), is a quotation of DOE/EE-1608, Table~2, at the conditions of that document.  The requests for the two models are named to the engine session (lithium bromide and water over the range of a chiller;
-ammonia and water at generator conditions).
+\paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds a formulation of lithium bromide in water from 273 to 500~K and to 75~\% LiBr by mass, found by
+the engine from the set of components (Section~\ref{sec:dedicated-formulation}); the case \code{libr04\_single\_effect\_chiller} closes a single-effect machine on it.  Ammonia in water is a Henry constant fitted to the dilute end between 273 and 373~K
+(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37), far from the conditions of a generator.  The chapter draws the machine and runs the refrigerant half only.  The
+ratio it shows, 0.70 for a single-stage machine driven by hot water at 190~$^\circ$F (87.8~$^\circ$C), is a quotation of DOE/EE-1608, Table~2, at the conditions of that document.
 \paragraph{The steam jet.}  The ejector of Section~\ref{sec:laval-nozzle} is a one-dimensional model of a dry perfect gas with assumed efficiencies; its function returns the
 entrainment ratio $\omega$ that reaches the compression ratio of the run.  The heat ratio is the mixed product
 \begin{equation}
@@ -30261,7 +30682,10 @@ being incrementally aligned to the same shape.
 \subsection{The exact boiling-point rise of an electrolyte liquor}\label{sec:evap-exact-bpe}
 
 When the package carries an electrolyte model, the rise is not $K_b\,m$:
-it comes from the water activity $a_w(m,T)$ the model returns.  The
+it comes from the water activity $a_w(m,T)$ the model returns.  A package
+whose components are the ions gives $a_w$ from its own speciation of the liquor
+(\S\ref{sec:extended-uniquac-package}), with the ionic activity model the case
+chose; the witness is \code{euniquac06\_nacl\_evaporator}.  The
 liquor at $T_{\!\text{boil}}$ boils at the pressure its water exerts,
 $a_w\,P^{\text{sat}}(T_{\!\text{boil}})$ (the salt is not volatile and the
 vapour is ideal), and pure water boils at that same pressure at
@@ -30492,6 +30916,277 @@ IAPWS-95 polynomial and the bench is to be re-read when the goldens are
 re-recorded).
 Single-effect witness: \code{evaporator11\_naoh\_olsson\_50wt} rates
 Geankoplis's Example 32.4-3 (20 $\to$ 50\,wt\,\%).
+
+\subsection{Dedicated formulations: found from the exact component set}\label{sec:dedicated-formulation}
+
+A case chooses a GENERAL model for its liquid (an electrolyte package such
+as Pitzer, an activity-coefficient model, an equation of state).  Some
+mixtures also have a formulation fitted to that mixture alone, more
+accurate inside its window than any general model can be; the first is
+Patek and Klomfar's LiBr--water (Sec.~\ref{sec:patek-libr}).  The case
+never names such a formulation.  When the package is built the engine
+forms the set of its components, sorted case-insensitively and joined by
+hyphens --- \code{LiBr-water}, the file name the solution tier already
+uses for a set (the density laws of \file{parameters/solution/}) ---
+and reads
+\file{parameters/solution/<set>.dat}.  If that record carries
+\begin{verbatim}
+dedicatedFormulation { model PatekLiBr; }
+\end{verbatim}
+the named kernel is loaded once from \file{parameters/<model>/<set>.dat}
+(its coefficients, citation, window and the paper's check values, held at
+load) and the run announces it:
+\begin{verbatim}
+[dedicated formulation] {LiBr, water}: PatekLiBr -- <citation>
+[dedicated formulation]     valid <window>; registered ..., coefficients ...
+\end{verbatim}
+The rule is one lookup keyed by the exact set: a third component, or a
+missing one, makes another file name and finds nothing; nothing depends on
+the state, and no salt has a branch of its own in the code.  A case that
+wants the general model alone writes \code{dedicatedFormulation off;} at
+the top level of \file{constant/thermoPhysPropDict}: the registration is
+then announced as switched off.  A consumer asks the package for the
+formulation by kernel; a package whose set is not the registered one, or
+that switched it off, is refused, and the sentence names the components
+the registered set has and the package lacks (or the switch).
+
+\paragraph{The flowsheet adapter (C776 S3).}\label{sec:dedicated-flowsheet}
+The lookup runs BEFORE the package's route is assembled.  When the route is
+the single-salt electrolyte adapter (\code{electrolyteGammaPhi} with
+\code{activityModel \{ model Pitzer; \}} or \code{eNRTL}), the formulation
+found answers that package's three flowsheet questions and the general
+model is not consulted for them; the run says so on a third
+\code{[dedicated formulation]} line.  With $n_w$ mol of water and $n_s$ mol
+of salt, $x$ the salt's mole fraction and $m$ its molality:
+\begin{align}
+  a_w(T,x) &= \frac{p(T,x)}{p_s(T)}\quad\text{(Eq.~\ref{eq:patek-p}, the paper's own definition)},
+  \qquad y_w P = a_w\,P^{\rm sat}_w(T),
+  \label{eq:dedicated-aw}\\
+  H &= n_w\,h_w(T) + n_s\bigl[\Phi_H(T,m)+B_h\bigr],
+  \label{eq:dedicated-h}\\
+  S &= n_w\,s_w(T) + n_s\bigl[\Phi_S(T,m)+B_s\bigr],
+  \label{eq:dedicated-s}
+\end{align}
+with $h_w$, $s_w$ the ENGINE's liquid water (the same leg a pure-water
+stream takes, so at $n_s=0$ the solution IS the engine's water),
+$\Phi_H$, $\Phi_S$ the formulation's apparent molar quantities and $B_h$,
+$B_s$ the salt's constants on the engine datum
+(Eqs.~\ref{eq:patek-phih}--\ref{eq:patek-bs}).  The salt is
+non-volatile ($K=0$); the vapour is the engine's water vapour, its entropy
+carrying $-R\ln(p/p^\circ)$.  No ideal-mixing term is added to
+Eq.~\ref{eq:dedicated-s}: the formulation's $s(T,x)$ is the whole entropy
+of the solution.  $P^{\rm sat}_w$ is the water record's equation, the same
+as the formulation's $p_s$, so the package's bubble pressure is the paper's
+$p(T,x)$.  The enthalpy enters every balance on the elements datum (the
+salt is on the formation surface); $B_h$ and $B_s$ cancel wherever the salt
+is conserved.  The mean ionic activity coefficient is NOT answered (the
+formulation does not give it): a unit that needs it (a saturation, a
+$K_{sp}$) is refused by name.
+
+\emph{The window.}  The formulation answers over its whole published window
+(273.16--500~K, 0--75\,wt\,\%, above Boryta's crystallisation line,
+Sec.~\ref{sec:patek-libr}) and a state outside it is REFUSED with a sentence
+that names the window and the state; it is never handed to the general
+model.  Table~9 of the paper prints one state above its own window
+($x=0.4$, 76.3\,wt\,\%): the package refuses it.
+
+\emph{Measured} (\file{test/libr\_package\_check.cpp},
+\file{docs/design/libr-water-patek2006.md} Sec.~6.3): the package's bubble
+pressure (the engine's one bubble-pressure home) reproduces Table~9's five
+in-window values within 0.69 of the last printed digit; an isothermal flash
+(\code{libr02\_generator\_preheat}) and an adiabatic mixer
+(\code{libr03\_absorber\_mixer}) close their mass and energy balances on
+the engine's own report, and their duty, outlet temperature and entropy
+generation do not move when $B_h$ is moved by 10~kJ/mol.
+
+\emph{A generator that boils} (C776 S3b).  With one volatile and a water
+activity this steep in $x$ the flash's substitution
+$x_w \leftarrow P/(\gamma_w(x_w)P^{\rm sat}_w)$ repels; the flash then solves
+the split as one equation in the liquid composition
+(Section~\ref{sec:flash-one-volatile}).  \code{libr02\_generator\_preheat}
+boils 1000~kg/h of 57~wt\,\% solution at 7.4~kPa and 363.15~K into
+82.48~kg/h of water vapour and 917.52~kg/h of 62.12~wt\,\% strong solution,
+duty 78.88~kW; a heater on the pumped liquid plus an adiabatic flash to
+7.4~kPa reaches the same state.
+
+\emph{The density} (C776 S4).\label{sec:dedicated-density}  The
+formulation carries its own density equation (Eq.~\ref{eq:patek-rho});
+the liquid-density door (\code{liquidProperty}) now reads it for the set
+that IS the package's $\{$salt, solvent$\}$ when the package found a
+dedicated formulation, ahead of any solution law or mixing rule:
+\begin{equation}
+  v(T,x) = \frac{1}{\rho(T,x)},\qquad
+  \rho_{\rm mass} = \frac{x\,M_s + (1-x)\,M_w}{v},
+  \label{eq:dedicated-density}
+\end{equation}
+$\rho(T,x)$ the formulation's molar density of the solution
+(Eq.~\ref{eq:patek-rho}), $M_s$, $M_w$ the component records' molar masses
+(so that a pump's $v=M_{\rm mix}/\rho_{\rm mass}$ is the formulation's
+molar volume exactly).  The state passes the formulation's own door first
+(window and crystallisation line); outside it the request is a typed
+refusal with the formulation's sentence, never another method.  The
+equation is at the solution's vapour--liquid equilibrium and carries no
+pressure term, as a solution record's law; its stated accuracy is the
+paper's (Table~5, RMS 0.44\,\%).  Until this slice the door refused the set
+(``no method applies'') and a pump could not lift the solution.  With a
+volume, the solute's pressure term of the liquid enthalpy is priced where
+the solvent alone is a liquid at $(T,P)$ (it is not at the generator: the
+water alone would boil there, and the term is left out and said); at the
+chiller's pressures (at most 7.4~kPa against the water's reference
+3.17~kPa) it is about 0.03~J per mole of solution, below every printed
+digit of a duty.  It moves the two earlier witnesses by that much and no more:
+\code{libr02} $Q$ 78.87979237 $\to$ 78.88259958~kW ($+3.6\times10^{-5}$),
+\code{libr03} $T_{\text{out}}$ 346.6615464 $\to$ 346.6598988~K and
+$S_{\text{gen}}$ 5.881409 $\to$ 5.879050~W/K (20~kPa, the larger pressure
+difference).
+
+\emph{A whole machine} (C776 S4).  \code{libr04\_single\_effect\_chiller}
+closes a single-effect chiller from these pieces alone: an absorber (a
+mixer at a declared temperature), the solution pump, a solution heat
+exchanger (a one-inlet mixer and a heater joined by a heat wire), the
+generator (an isothermal flash), condenser, two valves and evaporator,
+one tear.  The cycle's first law closes on the engine's report to
+$7\times10^{-8}$ of the energy exchanged, every unit makes non-negative
+entropy, the COP (0.7085) lies below the Carnot bound of its three
+temperature levels (1.094), and moving $B_h$, $B_s$ moves no duty,
+temperature, flow or concentration (the case's README and the design note,
+Sec.~6.6, carry the numbers and the sensitivities).
+
+\subsection{Aqueous lithium bromide: the \texttt{PatekLiBr} model}\label{sec:patek-libr}
+
+The working pair of an absorption chiller is aqueous LiBr near
+60\,wt\,\%, a few kelvin above its crystallisation line.  The model
+\code{PatekLiBr} is the formulation of Patek and
+Klomfar\cite{PatekKlomfar2006}: vapour pressure, density, isobaric heat
+capacity, enthalpy and entropy of the solution at vapour--liquid
+equilibrium as EXPLICIT functions of $T$ and the LiBr mole fraction $x$,
+273~K (or the crystallisation line) to 500~K, 0--75\,wt\,\%.  It is the
+dedicated formulation of the set $\{$LiBr, water$\}$, found by the engine
+from a case's components (Sec.~\ref{sec:dedicated-formulation}); the
+operation \code{saltSolutionTables} evaluates it, and a flowsheet package
+of exactly those components answers from it
+(Sec.~\ref{sec:dedicated-flowsheet}).  Coefficients, window, crystallisation
+points and the paper's check values are one record,
+\file{data/standards/parameters/PatekLiBr/LiBr-water.dat}; the reading and
+the measurements below are in \file{docs/design/libr-water-patek2006.md}.
+
+\paragraph{The equations, as implemented.}  Per mole of solution, with
+$u=1-T/T_c$, $T_c=647.096$~K, $T_0=221$~K (Eqs.~(1)--(5), p.~568; Tables
+4--8, pp.~572--573):
+\begin{align}
+  p(T,x) &= p_s(\theta),\qquad
+  \theta = T-\sum_i a_i x^{m_i}(0.4-x)^{n_i}(T/T_c)^{t_i},
+  \label{eq:patek-p}\\
+  \rho(T,x) &= (1-x)\,\rho'(T)+\rho_c\sum_i a_i x^{m_i}(T/T_c)^{t_i},
+  \label{eq:patek-rho}\\
+  Y(T,x) &= (1-x)\,Y'(T)+Y_c\sum_i a_i x^{m_i}(0.4-x)^{n_i}\Bigl(\frac{T_c}{T-T_0}\Bigr)^{t_i},
+  \qquad Y=c_p,\,h,\,s .
+  \label{eq:patek-y}
+\end{align}
+The primed quantities are the saturated pure liquid (Sec.~5, pp.~575--576):
+$p_s$ is the IAPWS saturation equation, read from the tree's water record
+(\file{components/water.dat} \code{vaporPressure}, the same equation and
+numbers; the model refuses reducing constants that differ);
+$\rho'$, $h'$, $s'$ have the form $Y_c[1+\sum\alpha_i u^{\beta_i}]$ and
+$c_p'=c_{p,t}\sum\alpha_i u^{\beta_i}(T/T_t)^{\gamma_i}$.  The mass fraction
+and per-kg values follow from $M_{\mathrm{LiBr}}=0.08685$ and
+$M_w=0.018015268$~kg/mol (Eqs.~(6)--(8)).
+
+\paragraph{Datum.}  The water's is IAPWS-95 ($u=s=0$ for the saturated
+liquid at the triple point, p.~576); the solution's linear term in
+composition is fixed so that $h=s=0$ at $w=0.50$, 273.15~K (p.~571).  This
+is NOT the engine's element datum, and the operation \code{saltSolutionTables}
+still reports on it.
+
+\paragraph{The salt on the engine's datum.}  The engine's datum is the
+elements at 298.15~K, 0.1~MPa, with third-law entropies.  The water legs of
+a balance are always the engine's own water; the formulation contributes
+only the SALT's apparent molar quantities, per mole of LiBr, $m$ the
+molality on the record's $M_w$:
+\begin{align}
+  \Phi_H(T,m) &= \frac{h(T,x)-(1-x)\,h'(T)}{x}
+   = h_c\sum_i a_i x^{m_i-1}(0.4-x)^{n_i}\Bigl(\frac{T_c}{T-T_0}\Bigr)^{t_i},
+  \label{eq:patek-phih}\\
+  \Phi_S(T,m) &= \frac{s(T,x)-(1-x)\,s'(T)}{x}\qquad(\text{same form, } s_c,\ \text{Table 8}),
+  \label{eq:patek-phis}
+\end{align}
+finite at $m=0$ because every term of Tables 7--8 carries $x^{m_i}$ with
+$m_i\ge1$ (held at load).  A solution of $n_s$ mol LiBr in $n_w$ mol water is
+\begin{equation}
+  H = n_w h_w(T) + n_s\,[\Phi_H(T,m)+B_h],\qquad
+  S = n_w s_w(T) + n_s\,[\Phi_S(T,m)+B_s],
+  \label{eq:patek-engine}
+\end{equation}
+$h_w,s_w$ the engine's water, $B_h,B_s$ constants of the salt, computed at
+load from the record's \code{saltDatum} and \code{anchors}, never stored.
+$B_h$: at an NBS dilution row (Wagman et al., J.\ Phys.\
+Chem.\ Ref.\ Data 11 (1982) Suppl.~2, p.~2-293) the apparent enthalpy of
+formation of LiBr in $n$ H$_2$O is $\Phi_{H,\text{engine}}$, so
+$B_h=\Delta_fH(n)-\Phi_H(298.15\,\mathrm{K},m(n))$.  The anchor is the most
+concentrated row printed, $n=3.25$ ($m=17.08$~mol/kg, 59.73\,wt\,\%, 3.14~K
+above the crystallisation line):
+$B_h=-385\,233.0-6708.8=-391\,941.8$~J/mol.  Against every other row of the
+NBS and Parker\cite{Parker1965} tables the residual is at most 4.12~kJ/kg of solution,
+inside the formulation's $\pm10$~kJ/kg; per mole of salt the dilute end is
+10.4~kJ/mol off (the formulation's sums are polynomial in $x$ and cannot
+follow the Debye--H\"uckel $\sqrt{m}$ of $\Phi_L$).
+$B_s$, at the same state, on the third-law scale ($\nu=2$, $m^\circ=1$~mol/kg):
+\begin{equation}
+  \Phi_{S,\text{engine}}(T,m) = S^\circ(\mathrm{ai}) + \frac{\Phi_L(m)}{T}
+    - \nu R\ln\frac{m\gamma_\pm}{m^\circ} + \nu R\,\phi,\qquad
+  B_s=\Phi_{S,\text{engine}}-\Phi_S(298.15\,\mathrm{K},m),
+  \label{eq:patek-bs}
+\end{equation}
+from $\Phi_G=G^\circ(\mathrm{ai})+\nu RT[\ln(m\gamma_\pm/m^\circ)-\phi]$
+and $\Phi_H=H^\circ(\mathrm{ai})+\Phi_L$.  $S^\circ(\mathrm{ai})=95.8$~J/(mol\,K)
+and $\Phi_L=\Delta_fH(n)-\Delta_fH(\mathrm{ai})=14\,808.0$~J/mol are the
+NBS rows; $\gamma_\pm$ and $\phi$ are Hamer and Wu's Table~10\cite{HamerWu1972}
+(p.~1064), an EVALUATED table (their smoothing equation at round
+molalities, not a measurement), $\ln\gamma_\pm$ and $\phi$ interpolated
+linearly in $m$ between the printed rows at 17 and 18~mol/kg
+($\gamma_\pm=268.9$, $\phi=4.134$).  Then $\Phi_{S,\text{engine}}=73.99$,
+$\Phi_S=-2.38$ and
+\[
+  B_s = 76.38\pm0.22~\text{J/(mol\,K)},
+\]
+the $\pm0.22$ the printed digits ($\phi$ to 0.01, $\gamma_\pm$ to 1,
+$S^\circ$ to 0.1) and the interpolation (linear against quadratic through
+three rows), added; the formulation's own entropy accuracy,
+$\pm0.03$~kJ/(kg\,K), is $\pm4.36$~J/(mol\,K) per mole of salt at this
+state.  In any balance that conserves the salt both constants cancel
+(\file{test/libr\_patek\_check.cpp} (I): an absorber's duty and entropy
+generation are the same with $B=0$ and with the anchored values to
+$10^{-13}$ relative); they act where LiBr changes phase or meets another
+model of the same salt.  At the anchor the formulation's water activity
+(Eq.~\ref{eq:patek-p}, $a_w=p/p_s$) implies $\phi=4.071$ against Hamer and
+Wu's 4.134, a difference 1.8 times what the stated 2.1\,\% RMS in $p$
+allows ($\pm0.034$), printed by the test, not held.  Not yet carried: the
+NBS H$_2$O(l) row (so that the NBS water equals the engine's water at
+298.15~K is a check, not a statement; it moves $B_h$ only); the 0.1~MPa vs
+saturation pressure difference of the liquid (of order 1~J/mol); and no
+flowsheet package selects the model yet.
+
+\paragraph{Crystallisation.}  Below the line the solution is not a liquid.
+The line is Boryta's measured points\cite{Boryta1970} (30, 45.20--70.08\,wt\,\%,
+$-53.6$ to 102.0$^\circ$C), interpolated linearly in $w$.  A state colder
+than the line is refused with the margin in kelvin; inside, the margin
+$T-T_{\text{cryst}}(w)$ is returned with the properties (a lower bound below
+the first point); beyond the last point no margin can be stated and the
+state is refused, although the formulation reaches 75\,wt\,\%.
+
+\paragraph{What it is held to.}  At every load the record's copy of Table~9
+(p.~573; 30 values at six states) is reproduced, each within one unit of
+its last printed digit, or the record is refused (worst: $p$ at $x=0.05$,
+450~K, 0.69 of a digit).  Stated accuracy (Tables 4--8, Sec.~4): $p$ RMS
+2.1\,\%, $\rho$ 0.44\,\%, $c_p$ 0.98\,\%, $h$ $\pm10$~kJ/kg, $s$
+$\pm0.03$~kJ/(kg\,K).  The paper's own water fits against IAPWS-95,
+273.16--500~K (\file{test/libr\_patek\_check.cpp}): $c_p'$ within
+0.056\,\% (stated 0.08), but $h'$ off by 0.41~kJ/kg at 422~K and $s'$ by
+0.0015~kJ/(kg\,K) at 376~K, beyond the stated 0.33 and 0.001.  Table~9 is
+computed with these fits, so they are kept as printed; the excess is a
+twenty-fifth of the solution's own stated uncertainty.
+Bench: \code{props/electrolyte/libr01\_patek\_absorption} (absorber,
+40$^\circ$C and 60\,wt\,\%: $p=0.664$~kPa, margin 17.41~K).
 
 % ---------------------------------------------------------------------
 \section{Liquid-liquid equilibrium by Gibbs minimisation}\label{ch:lle-gibbs}
@@ -42890,7 +43585,7 @@ decide it says and does not default.
 \paragraph{Process nozzles.}  One row per line that ends on the item (marks N1, N2, \dots, in the
 order the layout publishes the item's pipes), with the service (the layout's port word: feed, vapour,
 liquid, suction, discharge, \dots), the direction, the stream and the line sheet.  The nominal size is
-the line's (\S\ref{sec:line-list} of the Design Guide); where the item publishes a criterion of its own for
+the line's (Design Guide, \emph{The line list: one sheet for every routed pipe}); where the item publishes a criterion of its own for
 that port (the separator drum's \code{d\_nozzle\_<port>}, from the $\rho v^2$ limit and clearances of
 \S\ref{sec:drum-sizing}) it is turned into a nominal size by the \emph{same} table of the case (the
 smallest size whose inside diameter, at its lightest declared schedule, is at least the diameter asked)
@@ -52667,6 +53362,10 @@ specification) is not where the modelling effort goes.
         integrates $H^{\text{ig}}$, a liquid uses $H^L$ --- the same
         datum on both sides, so a combustor reaching $>1000$\,K is fine.
         A target outlet temperature is a DesignSpec on $Q$, not a spec.
+        Each trial is the stream's own equilibrium at $(T,P,\mathbf{z})$, so
+        a heater boils what it heats, a one-volatile solution on an
+        electrolyte package included; past the package's accepted states it
+        refuses by name (Section~\ref{sec:flash-one-volatile-heater}).
   \item[Saturation \& adiabatic flash]\phantomsection\label{ch:bubble-dew-ref}
         \code{bubbleT} solves $\sum_i K_i(T)\,x_i = 1$ for the bubble
         temperature; \code{dewT} solves $\sum_i y_i/K_i(T) = 1$ for the
@@ -53500,9 +54199,41 @@ Geological Survey Bulletin 2131 (1995).
   of Nitrogen for Temperatures from 63.151 to 1000\,K and Pressures to
   2200\,MPa, \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 29 (2000) 1361--1433.
 
+\bibitem{FurukawaMcCoskeyKing1951} Furukawa, G. T., McCoskey, R. E., \& King, G. J., ``Calorimetric properties of benzoic acid from 0$^\circ$ to 410$^\circ$~K'', \emph{J.\ Res.\ Natl.\ Bur.\ Stand.}, 47(4), 256--261 (1951). Table~1 and the thermochemical values of the text.
+
+\bibitem{ClaytonGiauque1932} Clayton, J. O., \& Giauque, W. F., ``The Heat Capacity and Entropy of Carbon Monoxide'', \emph{J.\ Am.\ Chem.\ Soc.}, 54(7), 2610--2626 (1932).
+
+\bibitem{Pauling1935} Pauling, L., ``The Structure and Entropy of Ice and of Other Crystals with Some Randomness of Atomic Arrangement'', \emph{J.\ Am.\ Chem.\ Soc.}, 57(12), 2680--2684 (1935).
+
+\bibitem{GiauqueStout1936} Giauque, W. F., \& Stout, J. W., ``The Entropy of Water and the Third Law of Thermodynamics. The Heat Capacity of Ice from 15 to 273$^\circ$K.'', \emph{J.\ Am.\ Chem.\ Soc.}, 58(7), 1144--1150 (1936). The residual entropy is taken as quoted in~\cite{BergMugurumaOkamoto2007}.
+
+\bibitem{BergMugurumaOkamoto2007} Berg, B. A., Muguruma, C., \& Okamoto, Y., ``Residual entropy of ordinary ice from multicanonical simulations'', \emph{Phys.\ Rev.\ B}, 75, 092202 (2007). Eq.~(4).
+
+\bibitem{KnowltonRossini1949} Knowlton, J. W., \& Rossini, F. D., ``Heats of combustion and formation of cyclopropane'', \emph{J.\ Res.\ Natl.\ Bur.\ Stand.}, 43(2), 113--115 (1949).
+
+\bibitem{KistiakowskyIII1936} Kistiakowsky, G. B., Ruhoff, J. R., Smith, H. A., \& Vaughan, W. E., ``Heats of Organic Reactions. III. Hydrogenation of Some Higher Olefins'', \emph{J.\ Am.\ Chem.\ Soc.}, 58(1), 137--145 (1936). Value read in the NIST Chemistry WebBook.
+
+\bibitem{KistiakowskyIV1936} Kistiakowsky, G. B., Ruhoff, J. R., Smith, H. A., \& Vaughan, W. E., ``Heats of Organic Reactions. IV. Hydrogenation of Some Dienes and of Benzene'', \emph{J.\ Am.\ Chem.\ Soc.}, 58(1), 146--153 (1936). Values read in the NIST Chemistry WebBook.
+
+\bibitem{NagamachiFrancesconi2006} Nagamachi, M. Y., \& Francesconi, A. Z., ``Measurement and correlation of excess molar enthalpy for (1,2-propanediol, or 1,3-propanediol, or 1,4-butanediol + water) at the temperatures (298.15, 323.15, and 343.15)~K'', \emph{J.\ Chem.\ Thermodyn.}, 38, 461--466 (2006). Ethanol + water at 298.15 and 323.15~K, read in the ThermoML record.
+
+\bibitem{BrandtEtAl2014} Brandt, S., Horstmann, S., Steinigeweg, S., \& Gmehling, J., ``Phase equilibria and excess properties for binary systems in reactive distillation processes. Part II. Ethyl acetate synthesis'', \emph{Fluid Phase Equilib.}, 376, 48--54 (2014). Ethanol + water at 333.15, 363.15 and 383.15~K, read in the ThermoML record.
+
+\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
+Uni-univalent Electrolytes}, National Standard Reference Data Series
+NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
+(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
+$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
+are regressed and the \code{calorimetricFit} gate is evaluated.
+
+\bibitem{LarsonDodge1923} Larson, A. T., \& Dodge, R. L., ``The Ammonia Equilibrium'', \emph{J.\ Am.\ Chem.\ Soc.}, 45(12), 2918--2930 (1923). Tables~I and~II.
+
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.
+
+\bibitem{OIMLR22} International Organization of Legal Metrology, \emph{International Alcoholometric Tables}, International Recommendation R~22, Paris
+(1973). Table~I: density of ethanol--water mixtures by mass fraction and temperature; the row of 25~\textdegree C read on pp.~24 and 25.
 
 \bibitem{Abrams1975} Abrams, D. S., \& Prausnitz, J. M., ``Statistical
 Thermodynamics of Liquid Mixtures: A New Expression for the Excess Gibbs
@@ -53557,6 +54288,27 @@ short-range virial corrections.
 
 \bibitem{millero1971} Millero, F. J. (1971).  The molal volumes of electrolytes.  \emph{Chem. Rev.} 71(2), 147--176.
 
+\bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
+Coefficients and Mean Activity Coefficients of Uni-univalent
+Electrolytes in Water at 25\,\textdegree C'', \emph{J. Phys. Chem. Ref.
+Data}, 1(4), 1047--1100 (1972). The NaCl $\gamma_\pm(m)$ and $\phi(m)$
+reference data the eNRTL kernel is validated against (AAD 1.8\,\% /
+1.4\,\%, \S\ref{ch:enrtl}).
+
+\bibitem{Archer1992} Archer, D. G., ``Thermodynamic Properties of the
+NaCl + H$_2$O System.\ II.\ Thermodynamic Properties of NaCl(aq),
+NaCl$\cdot$2H$_2$O(cr), and Phase Equilibria'', \emph{J.\ Phys.\ Chem.\
+Ref.\ Data}, 21(4), 793--829 (1992), DOI 10.1063/1.555915.  A critical
+fit of the NaCl--water system, 250 to 600\,K; its Tables~9 (osmotic
+coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
+reference against which the eNRTL temperature statement of
+\S\ref{ch:enrtl} was measured.
+
+\bibitem{StaplesNuttall1977} Staples, B. R., \& Nuttall, R. L., ``The activity
+and osmotic coefficients of aqueous calcium chloride at 298.15~K'', \emph{J.\ Phys.\
+Chem.\ Ref.\ Data}, 6(2), 385--408 (1977), DOI 10.1063/1.555551.  Table~2, p.~395:
+the isopiestic molalities of Stokes (1945) for CaCl$_2$ against NaCl.
+
 \bibitem{ChenSongEvans1982} Chen, C.-C., Britt, H. I., Boston, J. F.,
 \& Evans, L. B., ``Local Composition Model for Excess Gibbs Energy of
 Electrolyte Systems'', \emph{AIChE J.}, 28(4), 588--596 (1982). The
@@ -53575,15 +54327,6 @@ fitted temperature form that Choupo does not implement
 unsymmetric-reference local-composition equations the
 \code{ENRTLSingleSalt} kernel implements.
 
-\bibitem{Archer1992} Archer, D. G., ``Thermodynamic Properties of the
-NaCl + H$_2$O System.\ II.\ Thermodynamic Properties of NaCl(aq),
-NaCl$\cdot$2H$_2$O(cr), and Phase Equilibria'', \emph{J.\ Phys.\ Chem.\
-Ref.\ Data}, 21(4), 793--829 (1992), DOI 10.1063/1.555915.  A critical
-fit of the NaCl--water system, 250 to 600\,K; its Tables~9 (osmotic
-coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
-reference against which the eNRTL temperature statement of
-\S\ref{ch:enrtl} was measured.
-
 \bibitem{SilvesterPitzer1977} Silvester, L. F., \& Pitzer, K. S.,
 ``Thermodynamics of Electrolytes. 8.\ High-Temperature Properties,
 Including Enthalpy and Heat Capacity, with Application to Sodium
@@ -53595,13 +54338,6 @@ the relative apparent molar enthalpy $L_\phi$ is obtained by
 Gibbs--Helmholtz; carried per pair in the
 \file{parameters/Pitzer/pairs/} records and fitted by
 \code{bin/curate/fit\_lphi\_pitzer.py}.
-
-\bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
-Coefficients and Mean Activity Coefficients of Uni-univalent
-Electrolytes in Water at 25\,\textdegree C'', \emph{J. Phys. Chem. Ref.
-Data}, 1(4), 1047--1100 (1972). The NaCl $\gamma_\pm(m)$ and $\phi(m)$
-reference data the eNRTL kernel is validated against (AAD 1.8\,\% /
-1.4\,\%, \S\ref{ch:enrtl}).
 
 \bibitem{SongChen2009} Song and Chen, \emph{Ind.\ Eng.\ Chem.\ Res.}\
 \textbf{48}, 7788, 2009, DOI \texttt{10.1021/ie9004578}.  The
@@ -53627,6 +54363,27 @@ monoethanolamine solution (Table~2), the measurement of
 \textbf{46}, 5803, 2007.  Heat of absorption of carbon dioxide in
 monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions
 (Table~1, uncertainty $\pm2.2$\,\% of the molar heat, p.~5806).
+
+\bibitem{Thomsen1996EUQ} Thomsen, K., Rasmussen, P., Gani, R., Correlation
+  and prediction of thermal properties and phase behaviour for a class of
+  aqueous electrolyte systems, \emph{Chem.\ Eng.\ Sci.} \textbf{51} (1996)
+  3675--3683.
+
+\bibitem{Thomsen1999EUQ} Thomsen, K., Rasmussen, P., Modeling of
+  vapor--liquid--solid equilibrium in gas--aqueous electrolyte systems,
+  \emph{Chem.\ Eng.\ Sci.} \textbf{54} (1999) 1787--1802.
+  doi:10.1016/S0009-2509(99)00019-6.
+
+\bibitem{Garcia2006EUQ} Garcia, A. V., Thomsen, K., Stenby, E. H., Prediction
+  of mineral scale formation in geothermal and oilfield operations using the
+  Extended UNIQUAC model. Part II. Carbonate-scaling minerals,
+  \emph{Geothermics} \textbf{35} (2006) 239--284.
+  doi:10.1016/j.geothermics.2006.03.001.
+
+\bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
+Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
+MgCl$_2$ and Na$_2$SO$_4$ at 40 and 60\,\textdegree C, the independent
+calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
 
 \bibitem{Teas1968} Teas, J. P., ``Graphic Analysis of Resin Solubilities'',
 \emph{J. Paint Technol.}, 40 (516), 19--25 (1968).  The origin of the
@@ -53697,16 +54454,24 @@ for H$_2$O ice Ih'', \emph{J.\ Phys.\ Chem.\ Ref.\ Data}, 35, 1021--1047
 electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
 313--320.
 
-\bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
-Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
-MgCl$_2$ and Na$_2$SO$_4$ at 40 and 60\,\textdegree C, the independent
-calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
-
 \bibitem{Meissner1980} Meissner, H. P., ``Prediction of activity coefficients of strong electrolytes in aqueous systems'', in \emph{Thermodynamics of Aqueous Systems with Industrial Applications}, ACS Symp.\ Ser.\ \textbf{133} (1980), ch.~25, p.~495ff.
 
-\bibitem{KusikMeissner1978} Kusik, C. L., \& Meissner, H. P., \emph{AIChE Symp.\ Ser.}\ \textbf{173} (74) (1978) 14 (the analytic curve and the revised mixing rule, as printed in~\cite{Meissner1980}).
+\bibitem{Thomsen2005EUQ} Thomsen, K., Modeling electrolyte solutions with the
+  extended universal quasichemical (UNIQUAC) model, \emph{Pure Appl.\ Chem.}
+  \textbf{77} (2005) 531--542.
 
-\bibitem{CisternasGalleguillos1989} Cisternas, L. A., \& Galleguillos, H. R., ``Effects of temperature on activity coefficients in aqueous electrolyte solutions'', \emph{AIChE J.}\ \textbf{35} (1989) 1215--1218.
+\bibitem{Thomsen1997Thesis} Thomsen, K., \emph{Aqueous electrolytes: model
+  parameters and process simulation}, Ph.D.\ thesis, Department of Chemical
+  Engineering, Technical University of Denmark, 1997.
+
+\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
+  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
+  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
+  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
+
+\bibitem{Thomsen2009Compendium} Thomsen, K., \emph{Electrolyte Solutions:
+  Thermodynamics, Crystallization, Separation methods}, DTU Chemical
+  Engineering, 2009.
 
 \bibitem{Edwards1978} Edwards, T. J., Maurer, G., Newman, J. and
 Prausnitz, J. M., ``Vapor-Liquid Equilibria in Multicomponent Aqueous
@@ -53723,13 +54488,6 @@ the per-channel ionic activities, shared verbatim with the electrolyte
 speciation stack (Chapter~\ref{ch:electrolytes}).
 
 \bibitem{Parkhurst2013} Parkhurst, D. L. and Appelo, C. A. J., ``Description of Input and Examples for PHREEQC Version~3 --- A Computer Program for Speciation, Batch-Reaction, One-Dimensional Transport, and Inverse Geochemical Calculations'', U.S.\ Geological Survey Techniques and Methods, book~6, chap.~A43 (2013). The public-domain speciation engine whose mass-action databases (\file{phreeqc.dat}) Choupo's \file{speciation.dat} catalogue is derived from, and whose charge-balance percent-error convention (Eq.~\ref{eq:percent-error}) and charge-balance pH closure the speciation solver follows.
-
-\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
-Uni-univalent Electrolytes}, National Standard Reference Data Series
-NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
-(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
-$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
-are regressed and the \code{calorimetricFit} gate is evaluated.
 
 \bibitem{MalmbergMaryott1956} Malmberg, C. G., \& Maryott, A. A.,
 ``Dielectric Constant of Water from 0\textdegree\ to 100\textdegree
@@ -54364,6 +55122,17 @@ publication allowed.
 pp.~1348--1350 of the 5th edition).  The linear, Freundlich and Langmuir forms,
 the log--log and $1/q$ against $1/c$ plots, and the batch balance whose plot
 against $c$ meets the isotherm.
+
+\bibitem{PatekKlomfar2006} Patek, J., \& Klomfar, J.,
+``A computationally effective formulation of the thermodynamic properties of
+LiBr--H$_2$O solutions from 273 to 500 K over full composition range'',
+\emph{Int.\ J.\ Refrig.}, 29, 566--578 (2006), doi:10.1016/j.ijrefrig.2005.10.007.
+The coefficients of the \code{PatekLiBr} model (Eqs.~(1)--(5), (28)--(32)).
+
+\bibitem{Boryta1970} Boryta, D.~A., ``Solubility of lithium bromide in water
+between $-50$ and $+100^\circ$C (45 to 70\,\% lithium bromide)'',
+\emph{J.\ Chem.\ Eng.\ Data}, 15(1), 142--144 (1970).  The crystallisation
+line of the \code{PatekLiBr} model.
 
 \bibitem{HenleySeader} Henley, E. J., Seader, J. D., \& Roper, D. K.,
 \emph{Separation Process Principles}, 3rd ed., Wiley, 2011. Chapters

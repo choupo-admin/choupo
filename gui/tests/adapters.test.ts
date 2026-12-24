@@ -291,13 +291,13 @@ describe("MockAdapter", () => {
     expect(chunks.join("")).toBe(result.log);
   });
 
-  it("respects an abort signal: returns status=error with a cancelled note in the log", async () => {
+  it("respects an abort signal: returns status=error with a canceled note in the log", async () => {
     const adapter = new MockAdapter(0);
     const ctrl = new AbortController();
     ctrl.abort();   // pre-aborted: should bail on the very first line
     const result = await adapter.run(emptyCase, () => {}, ctrl.signal);
     expect(result.status).toBe("error");
-    expect(result.log).toContain("cancelled");
+    expect(result.log).toContain("canceled");
   });
 });
 

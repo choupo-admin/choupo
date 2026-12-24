@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 177,
+      "chapterCount": 181,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -81,6 +81,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -171,6 +177,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -269,16 +281,22 @@
           "href": "/app/?workspace=methods&tool=bjerrum"
         },
         {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
+        },
+        {
           "tool": "electrolyte-models",
           "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Pitzer and eNRTL side by side",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -293,10 +311,16 @@
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -1263,7 +1287,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 44,
+      "chapterCount": 48,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1294,6 +1318,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -1384,6 +1414,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -1482,16 +1518,22 @@
           "href": "/app/?workspace=methods&tool=bjerrum"
         },
         {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
+        },
+        {
           "tool": "electrolyte-models",
           "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Pitzer and eNRTL side by side",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -1506,10 +1548,16 @@
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -1547,7 +1595,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1578,6 +1626,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -1659,7 +1713,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 14,
+      "chapterCount": 15,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1708,6 +1762,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -1849,12 +1909,12 @@
         "mixtures"
       ],
       "line": null,
-      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Ten chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, the excess properties that one Gibbs function gives, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "entry": "mixture-equilibrium",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "mixture-equilibrium",
@@ -1873,6 +1933,12 @@
           "label": "Local composition",
           "why": "Three excess Gibbs energy models built on one local-composition relation.",
           "href": "/app/?workspace=methods&tool=local-composition"
+        },
+        {
+          "tool": "excess-properties",
+          "label": "Excess properties",
+          "why": "Heat, entropy, heat capacity and volume of mixing as the slopes of one Gibbs function, and the equipment that reads each.",
+          "href": "/app/?workspace=methods&tool=excess-properties"
         },
         {
           "tool": "unifac-theory",
@@ -2010,7 +2076,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 11,
       "chapters": [
         {
           "tool": "ionic-solutions",
@@ -2025,16 +2091,22 @@
           "href": "/app/?workspace=methods&tool=bjerrum"
         },
         {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
+        },
+        {
           "tool": "electrolyte-models",
           "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Pitzer and eNRTL side by side",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -2049,10 +2121,16 @@
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         },
         {
           "tool": "salt-mixing",
@@ -2080,13 +2158,19 @@
         "electrolyte-model-choice"
       ],
       "line": null,
-      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, what an equipment reads from one model, and last the choice for a given task.",
       "entry": "electrolyte-models",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 7,
       "chapters": [
+        {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
+        },
         {
           "tool": "electrolyte-models",
           "label": "Equations and the 25 °C tables",
@@ -2094,10 +2178,10 @@
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Pitzer and eNRTL side by side",
+          "why": "Both models on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -2112,10 +2196,16 @@
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
+          "tool": "electrolyte-property-ledger",
+          "label": "Properties for a unit",
+          "why": "One brine, one function: the rows that a heater, an evaporator, a membrane and a crystallizer read, and the rows that come from elsewhere.",
+          "href": "/app/?workspace=methods&tool=electrolyte-property-ledger"
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "label": "Which model to choose",
+          "why": "Fineness on one salt against reach over many: Pitzer, extended UNIQUAC, eNRTL and the formulations of one mixture, and the questions that choose.",
+          "href": "/app/?workspace=methods&tool=two-electrolyte-rulers"
         }
       ],
       "toWrite": [],
@@ -5312,6 +5402,12 @@
       "referencedFrom": []
     },
     {
+      "id": "calorimetry",
+      "home": "thermodynamics",
+      "family": "thermodynamics",
+      "referencedFrom": []
+    },
+    {
       "id": "what-is-temperature",
       "home": "thermodynamics",
       "family": "thermodynamics",
@@ -5409,6 +5505,12 @@
     },
     {
       "id": "local-composition",
+      "home": "mixtures",
+      "family": "mixtures",
+      "referencedFrom": []
+    },
+    {
+      "id": "excess-properties",
       "home": "mixtures",
       "family": "mixtures",
       "referencedFrom": []
@@ -5658,19 +5760,31 @@
       ]
     },
     {
+      "id": "isopiestic-method",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
       "id": "electrolyte-models",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []
     },
     {
-      "id": "electrolyte-engineering",
+      "id": "electrolyte-temperature",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []
     },
     {
-      "id": "electrolyte-temperature",
+      "id": "two-electrolyte-rulers",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-property-ledger",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []

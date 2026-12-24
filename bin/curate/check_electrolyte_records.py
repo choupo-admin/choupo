@@ -34,15 +34,6 @@ POPS = [
    "parameters/Pitzer/lambda", "parameters/Pitzer/zeta"], None,
   [("recordType electrolyteMixingParameter", "recordType"),
    (r'source\s+"', "a source citation")], 45),
- ("bromley-pairs", "none", ["parameters/Bromley/pairs"], None,
-  [("recordType bromleyPairParameters", "recordType"),
-   (r"\bB\s+[-+0-9.]", "a B value"), (r'source\s+"|Source:', "a source citation")], 20),
- ("meissner-pairs", "none", ["parameters/Meissner/pairs"], None,
-  [("recordType meissnerPairParameters", "recordType"),
-   (r"\bq25\s+[-+0-9.]", "a q25 value"), (r'source\s+"|Source:', "a source citation")], 100),
- ("bromley-ions", "none", ["parameters/Bromley/ions"], None,
-  [("recordType bromleyIonParameters", "recordType"),
-   (r'source\s+"|Source:', "a source citation")], 10),
  ("eNRTL", "enrtl.dat", ["parameters/eNRTL"], None,
   [("recordType electrolyteNRTLParameters", "recordType"),
    (r"\btau_m_ca\b", "tau_m_ca"), (r"\btau_ca_m\b", "tau_ca_m"),
@@ -86,6 +77,83 @@ for label, mono, dirs, select, required, floor in POPS:
         fails.append(f"{label}: only {n} record(s) scanned (floor {floor})"
                      " -- collapsed scan")
     counts[label] = n
+
+# --- extended UNIQUAC arm (X2, authorised 2026-12-23) ---------------------
+# A set directory parameters/ExtendedUNIQUAC/<set>/ holds three records read
+# together.  Per record: its recordType, its set's convention and a citation
+# (set.dat a `source`, species/interactions a `table` with its page); species
+# rows carry r and q; EVERY interaction row carries u0 and ut (the temperature
+# term) and names only species the species record has.  Two in-memory
+# sabotages (a row without ut, a row naming a species outside the set) must
+# each be refused by name.
+EUQ_KINDS = {"set.dat": "extendedUNIQUACSet", "species.dat": "extendedUNIQUACSpecies",
+             "interactions.dat": "extendedUNIQUACInteractions"}
+NUMRE = r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
+
+
+def euq_problems(texts, where):
+    out = []
+    for n, rt in EUQ_KINDS.items():
+        t = texts.get(n)
+        if t is None:
+            out.append(f"{where}/{n}: MISSING")
+            continue
+        if not re.search(r"recordType\s+" + rt + r"\s*;", t):
+            out.append(f"{where}/{n}: missing recordType {rt}")
+        if not re.search(r"(?m)^\s*convention\s+\S+\s*;", t):
+            out.append(f"{where}/{n}: missing convention")
+        cite = (r'source\s+"' if n == "set.dat" else r'(?m)^\s*table\s+"[^"]*p\.\s*\d+')
+        if not re.search(cite, t):
+            out.append(f"{where}/{n}: missing a source citation")
+    if "species.dat" not in texts or "interactions.dat" not in texts:
+        return out
+    names = set()
+    for row in re.findall(r"\{([^{}]*\bname\s+[^{}]*)\}", texts["species.dat"]):
+        nm = re.search(r"\bname\s+(\S+?)\s*;", row).group(1)
+        names.add(nm)
+        if not (re.search(r"\br\s+" + NUMRE + r"\s*;", row) and re.search(r"\bq\s+" + NUMRE + r"\s*;", row)):
+            out.append(f"{where}/species.dat: {nm} missing r or q")
+    for row in re.findall(r"\{([^{}]*\bi\s+[^{}]*)\}", texts["interactions.dat"]):
+        i = re.search(r"\bi\s+(\S+?)\s*;", row)
+        j = re.search(r"\bj\s+(\S+?)\s*;", row)
+        if not i or not j:
+            continue
+        pr = f"{i.group(1)}-{j.group(1)}"
+        if not re.search(r"\bu0\s+" + NUMRE + r"\s*;", row):
+            out.append(f"{where}/interactions.dat: {pr} missing u0")
+        if not re.search(r"\but\s+" + NUMRE + r"\s*;", row):
+            out.append(f"{where}/interactions.dat: {pr} missing ut (the temperature term)")
+        for x in (i.group(1), j.group(1)):
+            if x not in names:
+                out.append(f"{where}/interactions.dat: {pr} names {x}, not a species of the set")
+    return out
+
+
+euq_root = std / "parameters/ExtendedUNIQUAC"
+euq_sets = [d for d in sorted(euq_root.iterdir()) if d.is_dir()] if euq_root.is_dir() else []
+if not euq_sets:
+    fails.append("extendedUNIQUAC: no set directory under data/standards/parameters/ExtendedUNIQUAC"
+                 " -- collapsed scan")
+for d in euq_sets:
+    tx = {n: (d / n).read_text(encoding="utf-8", errors="replace")
+          for n in EUQ_KINDS if (d / n).exists()}
+    fails.extend(euq_problems(tx, f"parameters/ExtendedUNIQUAC/{d.name}"))
+counts["extendedUNIQUAC-set"] = len(euq_sets)
+if euq_sets:
+    d0 = euq_sets[0]
+    base = {n: (d0 / n).read_text(encoding="utf-8", errors="replace") for n in EUQ_KINDS}
+    for label, old, new, want in (
+            ("a row without ut", r"(\{ i Na;\s+j H2O;\s+u0\s+\S+;)\s+ut\s+\S+;", r"\1",
+             "missing ut"),
+            # the foreign label is one no set can carry (not a chemical name),
+            # so the negative holds whichever sets exist.
+            ("a row naming a species outside the set", r"pairs\s*\(", "pairs\n(\n    { i __noSuchSpecies__; j H2O; u0 100; ut 1; }",
+             "not a species of the set")):
+        t = dict(base)
+        t["interactions.dat"] = re.sub(old, new, t["interactions.dat"], count=1)
+        if t["interactions.dat"] == base["interactions.dat"] \
+                or not any(want in e for e in euq_problems(t, "sabotage")):
+            fails.append(f"(EUQ-self) sabotage '{label}' was not refused -- the gate cannot fail")
 
 # minerals: the retired kind stays retired
 if (std / "electrolyte/minerals.dat").exists():

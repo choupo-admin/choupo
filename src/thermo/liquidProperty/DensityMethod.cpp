@@ -19,6 +19,7 @@
 #include "MassWithoutVolume.H"
 #include "Measured.H"
 #include "SolutionLaw.H"
+#include "DedicatedDensity.H"
 #include "PureFluidLeaf.H"
 #include "RecordVolumeLeaf.H"
 #include "thermo/ThermoPackage.H"
@@ -82,6 +83,8 @@ void DensityMethod::registerBuiltins()
         { return std::make_unique<IdealMixing>(b); });
     registerType("solutionLaw", [](const Binding& b)
         { return std::make_unique<SolutionLaw>(b); });
+    registerType("dedicatedFormulation", [](const Binding& b)
+        { return std::make_unique<DedicatedDensity>(b); });
     registerType("measured", [](const Binding& b)
         { return std::make_unique<Measured>(b); });
     //  The forms a solution record's law may take (SolutionLaw.H).

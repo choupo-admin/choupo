@@ -83,7 +83,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
 n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \ln K_j(T)`,
     where: [
       { sym: "\\dot G", means: "the total Gibbs energy flow of the outlet mixture, the function the Gibbs reactor "
-        + "minimises", unit: "J/s" },
+        + "minimizes", unit: "J/s" },
       { sym: "T", means: "the temperature of the reactor and of the stream that leaves it", unit: "K" },
       { sym: "P", means: "the reactor pressure", unit: "Pa" },
       { sym: "n", means: "the vector of outlet molar flows, one entry per species", unit: "mol/s" },

@@ -57,37 +57,7 @@ Selection& selection()
     return s;
 }
 
-//  `lnK { form <word>; coefficients ( ... ); }` as printed (D6): the form is
-//  checked here, converted only by toner32ToAnalytic (SpeciationSolver.H).
-void readPrintedLnK(const DictPtr& host, const std::string& where, PitzerSet::Solid& s)
-{
-    if (!host->found("lnK"))
-        throw std::runtime_error("Pitzer set: " + where + " carries no `lnK { form ...;"
-            " coefficients ( ... ); }` -- a solid of a set is its constant");
-    const DictPtr k = host->subDict("lnK");
-    s.form = k->lookupWord("form");
-    s.coefficients = k->lookupList("coefficients");
-    if (s.form != "toner2017eq32")
-        throw std::runtime_error("Pitzer set: " + where + " `lnK { form " + s.form
-            + "; }` is not a known printed form (legal: toner2017eq32)");
-    if (s.coefficients.size() != 6)
-        throw std::runtime_error("Pitzer set: " + where + " toner2017eq32 needs six"
-            " coefficients a0..a5 as printed, found "
-            + std::to_string(s.coefficients.size()));
-    s.source = host->lookupWordOrDefault("source", "");
-}
-
 } // namespace
-
-const PitzerSet::Solid* PitzerSet::solid(const std::string& phase) const
-{
-    auto it = solids.find(phase);
-    if (it != solids.end()) return &it->second;
-    for (const auto& [k, s] : solids)
-        if (std::find(s.aliases.begin(), s.aliases.end(), phase) != s.aliases.end())
-            return &s;
-    return nullptr;
-}
 
 DictPtr PitzerSet::pair(const std::string& cation, const std::string& anion) const
 {
@@ -221,41 +191,10 @@ std::shared_ptr<const PitzerSet> PitzerSet::load(const std::string& setName,
         readPrintedLnK(d->subDict("ice"), where + " ice", s->ice);
     }
     //  D3 (slice L1b): <set>/solids.dat, the set's solids by catalogue name.
-    {
-        const fs::path sf = fs::path(s->dir) / "solids.dat";
-        if (fs::exists(sf))
-        {
-            const DictPtr& sd = parsedOnce(sf);
-            const std::string sw = sf.string();
-            if (sd->lookupWordOrDefault("recordType", "") != "pitzerSetSolids")
-                throw std::runtime_error("Pitzer set " + setName + ": " + sw
-                    + " is not `recordType pitzerSetSolids;`");
-            const std::string conv = sd->lookupWordOrDefault("convention", "");
-            if (conv != s->convention)
-                throw std::runtime_error("Pitzer set " + setName + " [R-P2]: " + sw
-                    + " carries `convention " + conv + ";`, not the set's `convention "
-                    + s->convention + ";`");
-            s->hasSolids = true;
-            std::set<std::string> seen;
-            const DictPtr sol = sd->subDict("solids");
-            for (const auto& k : sol->keys())
-            {
-                PitzerSet::Solid x;
-                x.name = k;
-                const DictPtr e = sol->subDict(k);
-                if (e->found("aliases")) x.aliases = e->lookupWordList("aliases");
-                readPrintedLnK(e, sw + " solid " + k, x);
-                std::vector<std::string> names = x.aliases;
-                names.push_back(k);
-                for (const auto& n : names)
-                    if (!seen.insert(n).second)
-                        throw std::runtime_error("Pitzer set " + setName + ": " + sw
-                            + " names the solid '" + n + "' twice (as a key or an"
-                              " alias) -- one solid, one constant");
-                s->solids.emplace(k, std::move(x));
-            }
-        }
-    }
+    s->solids.kind   = "Pitzer set";
+    s->solids.set    = setName;
+    s->solids.closed = s->closed;
+    readSetSolids(fs::path(s->dir) / "solids.dat", "pitzerSetSolids", s->convention, s->solids);
 
     for (const char* kind : kMemberKinds)
     {
@@ -302,6 +241,9 @@ std::shared_ptr<const PitzerSet> PitzerSet::load(const std::string& setName,
     if (s->pairs_.empty())
         throw std::runtime_error("Pitzer set " + setName + ": " + s->dir
             + "/pairs/ holds no pair record -- a set without a binary is not a set");
+
+    s->solids.ions = s->ions_;
+    s->solids.ions.insert(s->admits_.begin(), s->admits_.end());
 
     std::shared_ptr<const PitzerSet> out = s;
     memo.emplace(memoKey, out);

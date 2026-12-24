@@ -211,6 +211,22 @@ struct Searcher
                 + ").");
         return fs;
     }
+
+    //  C776 S3b: asked ONLY after `flashAt` refused a trial.  True when the
+    //  isothermal flash says the trial T lies above every equilibrium state of
+    //  this feed the package accepts at P (FlashSolution::aboveAcceptedStates,
+    //  the one-volatile route at the package's concentrated edge).
+    bool aboveAccepted(scalar T, scalar P)
+    {
+        FlashInput in; in.F = 1.0; in.T = T; in.P = P; in.z = z;
+        try
+        {
+            const FlashSolution fs = flashDiscardingSupercriticalSplit(
+                in, thermo, spec.flash, discarded);
+            return !fs.converged && fs.aboveAcceptedStates;
+        }
+        catch (const std::exception&) { rethrowHardRefusal(); return false; }
+    }
 };
 
 //  The saturation temperature (at P) or pressure (at T) of a pure stream, from
@@ -601,7 +617,63 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
                         : (Tsat ? (legL ? *Tsat - 1.0 : *Tsat + 1.0)
                                 : defaultTseed(thermo, z));
             seed = std::clamp(seed, wLo, wHi);
-            rawInitial = f(seed);
+            //  THE PACKAGE'S EDGE ABOVE THE SEED (C776 S3b).  When the seed
+            //  trial is refused and the isothermal flash says the seed lies
+            //  above every equilibrium state the package accepts at this P
+            //  (a liquid let down from a temperature where its equilibrium
+            //  liquid would leave the package's window), H and S still
+            //  increase with T, so the root is BELOW: the seed walks down
+            //  (10 K, doubling) to an accepted trial, bisection locates the
+            //  edge to 1e-6 K, and the window's top becomes the highest
+            //  accepted T.  Said in the notes.  Any other refusal stands.
+            try { rawInitial = f(seed); }
+            catch (const std::exception&)
+            {
+                rethrowHardRefusal();
+                if (!srch.aboveAccepted(seed, P)) throw;
+                const scalar seed0 = seed;
+                scalar Te = seed, Ta = NaN, fa = NaN, step = 10.0;
+                int probes = 1;
+                auto accepted = [&](scalar Tq, scalar& fq) -> bool
+                {
+                    ++probes;
+                    try { fq = f(Tq); return true; }
+                    catch (const std::exception&)
+                    {
+                        rethrowHardRefusal();
+                        if (!srch.aboveAccepted(Tq, P)) throw;
+                        return false;
+                    }
+                };
+                while (!std::isfinite(Ta))
+                {
+                    const scalar Tq = std::max(wLo, Te - step);
+                    scalar fq = NaN;
+                    if (accepted(Tq, fq)) { Ta = Tq; fa = fq; break; }
+                    if (Tq <= wLo)
+                        refuse(pair, "every trial down to the window's bottom T = "
+                            + num(wLo) + " K lies above the equilibrium states the"
+                            " package accepts at P = " + num(P) + " Pa.");
+                    Te = Tq; step *= 2.0;
+                }
+                while (Te - Ta > 1.0e-6)
+                {
+                    const scalar Tm = 0.5 * (Ta + Te);
+                    scalar fm = NaN;
+                    if (accepted(Tm, fm)) { Ta = Tm; fa = fm; } else Te = Tm;
+                }
+                wHi = Ta;
+                seed = Ta;
+                rawInitial = fa;
+                st.notes.push_back("specifiedFlash " + std::string(specPairWord(pair))
+                    + ": the seed T = " + num(seed0) + " K lies above every"
+                      " equilibrium state of this feed the package accepts at P = "
+                    + num(P) + " Pa (the isothermal flash's one-volatile route met"
+                      " the package's edge there); the window's top was lowered"
+                      " to the highest accepted T = " + num(Ta) + " K (edge"
+                      " located to 1e-6 K in " + std::to_string(probes)
+                    + " trials) and the search ran below it.");
+            }
             const Bracket b = bracketIncreasing(f, seed, 10.0, wLo, wHi);
             if (!b.found)
                 refuse(pair, std::string("the specified ")

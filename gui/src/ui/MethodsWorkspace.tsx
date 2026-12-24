@@ -360,9 +360,6 @@ const ElectrolyteSideBySideTool = lazy(() =>
 const ElectrolyteTemperatureTool = lazy(() =>
   import("./methods/ElectrolyteTemperatureTool.js")
     .then((m) => ({ default: m.ElectrolyteTemperatureTool })));
-const ElectrolyteEngineeringTool = lazy(() =>
-  import("./methods/ElectrolyteEngineeringTool.js")
-    .then((m) => ({ default: m.ElectrolyteEngineeringTool })));
 const ElectrolyteParameterSetsTool = lazy(() =>
   import("./methods/ElectrolyteParameterSetsTool.js")
     .then((m) => ({ default: m.ElectrolyteParameterSetsTool })));
@@ -519,6 +516,21 @@ const ColdFromHeatTool = lazy(() =>
 const MachineStagesTool = lazy(() =>
   import("./methods/MachineStagesTool.js")
     .then((m) => ({ default: m.MachineStagesTool })));
+const ElectrolytePropertyLedgerTool = lazy(() =>
+  import("./methods/ElectrolytePropertyLedgerTool.js")
+    .then((m) => ({ default: m.ElectrolytePropertyLedgerTool })));
+const ExcessPropertiesTool = lazy(() =>
+  import("./methods/ExcessPropertiesTool.js")
+    .then((m) => ({ default: m.ExcessPropertiesTool })));
+const TwoElectrolyteRulersTool = lazy(() =>
+  import("./methods/TwoElectrolyteRulersTool.js")
+    .then((m) => ({ default: m.TwoElectrolyteRulersTool })));
+const CalorimetryTool = lazy(() =>
+  import("./methods/CalorimetryTool.js")
+    .then((m) => ({ default: m.CalorimetryTool })));
+const IsopiesticMethodTool = lazy(() =>
+  import("./methods/IsopiesticMethodTool.js")
+    .then((m) => ({ default: m.IsopiesticMethodTool })));
 const FreezeDryingTool = lazy(() =>
   import("./methods/FreezeDryingTool.js")
     .then((m) => ({ default: m.FreezeDryingTool })));
@@ -872,7 +884,6 @@ export function MethodsWorkspace() {
               : tool === "column-network" ? <ColumnNetworkTool />
               : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
               : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
-              : tool === "electrolyte-engineering" ? <ElectrolyteEngineeringTool />
               : tool === "electrolyte-parameter-sets" ? <ElectrolyteParameterSetsTool />
               : tool === "electrolyte-temperature" ? <ElectrolyteTemperatureTool />
               : tool === "electrolyte-side-by-side" ? <ElectrolyteSideBySideTool />
@@ -910,6 +921,11 @@ export function MethodsWorkspace() {
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
+              : tool === "calorimetry" ? <CalorimetryTool />
+              : tool === "excess-properties" ? <ExcessPropertiesTool />
+              : tool === "electrolyte-property-ledger" ? <ElectrolytePropertyLedgerTool />
+              : tool === "two-electrolyte-rulers" ? <TwoElectrolyteRulersTool />
+              : tool === "isopiestic-method" ? <IsopiesticMethodTool />
               : tool === "freeze-drying" ? <FreezeDryingTool />
               : tool === "crystallization" ? <CrystallizationTool />
               : tool === "water-network" ? <WaterNetworkTool />

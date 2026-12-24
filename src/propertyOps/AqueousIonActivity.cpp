@@ -31,11 +31,11 @@ License
 
 #include "propertyOps/AqueousIonActivity.H"
 
+#include "core/Advisory.H"
 #include "propertyOps/EvidencePartition.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/electrolyte/AqueousActivity.H"
-#include "thermo/electrolyte/Bromley.H"
-#include "thermo/electrolyte/Meissner.H"
+#include "thermo/electrolyte/ExtendedUNIQUAC.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 
 #include <cmath>
@@ -68,6 +68,21 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
     const int nu = nuc + nua;
 
     auto model = electrolyte::AqueousActivity::New(modelName);
+    //  The one salt asked about must be in the model's own records: with no
+    //  record its coefficients count as zero, and the answer is the
+    //  long-range term alone (Al2(SO4)3 at 1 mol/kg gave a_w = 1.057).
+    if (model->needsPairRecord() && !model->pairComplexes(cation, anion).hasRecord)
+        throw std::runtime_error("ionActivity: the model " + modelName + " has no"
+            " parameter record for the pair " + cation + "-" + anion + ", so it has"
+            " no answer for this salt.  Remedy: a record of the pair with its"
+            " source, or another model that covers both ions.");
+    //  A model whose excess Gibbs function carries its own temperature
+    //  dependence (extended UNIQUAC) also gives L_phi, the apparent relative
+    //  molal enthalpy, from the SAME function: one more column and the
+    //  self-test.  Every other model's output is unchanged.
+    const auto* euq = dynamic_cast<const electrolyte::ExtendedUNIQUAC*>(model.get());
+    auto Lphi = [&](scalar m) -> scalar
+    { return euq->apparentRelativeEnthalpy(T, cation, nuc, anion, nua, m); };
 
     scalar mFrom = 0.1, mTo = 6.0;
     std::size_t n = 30;
@@ -81,7 +96,7 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
     }
 
     struct Pt { scalar gamma, phi, aw; };
-    auto at = [&](scalar m) -> Pt
+    auto stateAt = [&](scalar m)
     {
         electrolyte::IonState st;
         st.name = { cation, anion };
@@ -89,27 +104,56 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         st.molality = { nuc * m, nua * m };
         st.I = 0.5 * (nuc * m * zc * zc + nua * m * za * za);
         st.T = T;
+        return st;
+    };
+    auto at = [&](scalar m) -> Pt
+    {
+        const electrolyte::IonState st = stateAt(m);
         auto ar = model->evaluate(st, T);
+        //  A charge-only model (Davies) gives gamma(z) and no gamma by name.
+        auto lnGamma = [&](const std::string& ion, scalar z)
+        { return std::log(ar.gammaNamed ? ar.gammaNamed(ion, z) : ar.gamma(z)); };
         Pt p;
-        p.gamma = std::exp((nuc * std::log(ar.gammaNamed(cation, zc))
-                          + nua * std::log(ar.gammaNamed(anion, -za))) / nu);
+        p.gamma = std::exp((nuc * lnGamma(cation, zc) + nua * lnGamma(anion, -za)) / nu);
         p.phi = ar.osmotic ? ar.osmotic() : 1.0;
         p.aw  = std::exp(-18.015e-3 * p.phi * nu * m);
         return p;
     };
+
+    //  What the answer is worth, said before the table: a model with no
+    //  osmotic coefficient, and the most concentrated state against the
+    //  windows the model states (ionic strength, and its set's own).
+    auto say = [&](const std::string& text)
+    {
+        AdvisoryLog::instance().add("model", "warning", "ionActivity", text);
+        if (verbosity >= 1) std::cout << "  [ionActivity] " << text << "\n";
+    };
+    {
+        const electrolyte::IonState top = stateAt(std::max(mFrom, mTo));
+        if (!model->evaluate(top, T).osmotic)
+            say("the model " + modelName + " gives no osmotic coefficient: phi = 1 and"
+                " the water activity that follows from it are the ideal values");
+        const auto domain = model->validityDomain();
+        if (domain.beyond(top.I)) say(domain.sentence(top.I));
+        const std::string note = model->domainNote(top);
+        if (!note.empty()) say(note);
+    }
 
     const std::string outFile = dict->subDict("output")->lookupWord("file");
     records::refuseStandardsWrite("ionActivity", "file", outFile);
     std::ofstream csv(outFile);
     if (!csv.is_open())
         throw std::runtime_error("ionActivity: cannot open output file");
-    csv << "m,gamma_pm,phi,a_w\n" << std::scientific << std::setprecision(8);
+    csv << "m,gamma_pm,phi,a_w" << (euq ? ",Lphi_Jmol" : "") << "\n"
+        << std::scientific << std::setprecision(8);
     const scalar dm = (n > 1) ? (mTo - mFrom) / static_cast<scalar>(n - 1) : 0.0;
     for (std::size_t k = 0; k < n; ++k)
     {
         const scalar m = mFrom + dm * static_cast<scalar>(k);
         const Pt p = at(m);
-        csv << m << "," << p.gamma << "," << p.phi << "," << p.aw << "\n";
+        csv << m << "," << p.gamma << "," << p.phi << "," << p.aw;
+        if (euq) csv << "," << Lphi(m);
+        csv << "\n";
     }
 
     EvidencePartition::refuseOnNonFittingOp(dict, "ionActivity",
@@ -148,17 +192,51 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         }
         if (verbosity >= 2)
             std::cout << EvidencePartition::comparisonCaveat() << "\n";
-        scalar gSum = 0.0, pSum = 0.0;
-        int gN = 0, pN = 0;
+        scalar gSum = 0.0, pSum = 0.0, lSum = 0.0;
+        int gN = 0, pN = 0, lN = 0;
+        //  phiL rows (measured L_phi) are read only for a model that gives
+        //  L_phi; the dataset names their unit (`phiLUnit "cal/mol";`, the
+        //  thermochemical calorie, 4.184 J, or "J/mol").
+        scalar lUnit = 0.0;
+        std::string lWord;
+        if (euq && ds->found("phiLUnit"))
+        {
+            lWord = ds->lookupWord("phiLUnit");
+            if (lWord == "cal/mol")     lUnit = 4.184;
+            else if (lWord == "J/mol")  lUnit = 1.0;
+            else throw std::runtime_error("ionActivity: phiLUnit '" + lWord
+                + "' is neither \"cal/mol\" nor \"J/mol\"");
+        }
+        //  X2: `bands ( 1 6 );` splits the L_phi comparison at those
+        //  molalities (Lphi_AAD_band<k>_Jmol, k = 0 below the first edge) and
+        //  prints every row; absent, nothing of this is computed or said.
+        std::vector<scalar> edges;
+        if (v->found("bands")) edges = v->lookupList("bands");
+        std::vector<scalar> bSum(edges.size() + 1, 0.0), bN(edges.size() + 1, 0.0);
         for (const auto& e : pts)
         {
             const scalar m = e->lookupScalar("m");   // mol/kg (the datasets' unit)
             if (m < mFrom || m > mTo) continue;
+            if (lUnit > 0.0 && !edges.empty() && e->found("phiL"))
+            {
+                const scalar meas = lUnit * e->lookupScalarIn("phiL", Dims::molarEnergy, lWord), mod = Lphi(m);
+                std::size_t k = 0;
+                while (k < edges.size() && m > edges[k]) ++k;
+                bSum[k] += std::fabs(mod - meas);
+                bN[k]   += 1.0;
+                if (verbosity >= 1)
+                    std::cout << "  L_phi row  m " << std::setprecision(6) << m
+                              << "  measured " << std::fixed << std::setprecision(1) << meas
+                              << "  model " << mod << "  dev " << (mod - meas)
+                              << " J/mol\n" << std::defaultfloat;
+            }
             const Pt p = at(m);
             if (e->found("gamma"))
             { const scalar x = e->lookupScalar("gamma"); gSum += std::fabs(p.gamma - x) / x; ++gN; }
             if (e->found("phi"))
             { const scalar x = e->lookupScalar("phi");   pSum += std::fabs(p.phi - x) / x;   ++pN; }
+            if (lUnit > 0.0 && e->found("phiL"))
+            { lSum += std::fabs(Lphi(m) - lUnit * e->lookupScalarIn("phiL", Dims::molarEnergy, lWord)); ++lN; }
         }
         if (gN > 0)
         {
@@ -182,6 +260,34 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
                           << ": AAD " << std::fixed << std::setprecision(2)
                           << diag_["phi_AAD_pct"] << " % over " << pN << " points\n";
         }
+
+        for (std::size_t k = 0; k < bN.size() && !edges.empty(); ++k)
+            if (bN[k] > 0.0)
+            {
+                const std::string key = "Lphi_AAD_band" + std::to_string(k) + "_Jmol";
+                diag_[key] = bSum[k] / bN[k];
+                diag_["Lphi_nMeas_band" + std::to_string(k)] = bN[k];
+                if (verbosity >= 1)
+                    std::cout << "  L_phi band " << k << " ("
+                              << (k == 0 ? std::string("m <= ") + std::to_string(edges[0])
+                                         : std::string("m > ") + std::to_string(edges[k - 1])
+                                           + (k < edges.size() ? " to " + std::to_string(edges[k])
+                                                               : std::string()))
+                              << " mol/kg): AAD " << std::fixed << std::setprecision(1)
+                              << diag_[key] << " J/mol over " << bN[k] << " points\n"
+                              << std::defaultfloat;
+            }
+        if (lN > 0)
+        {
+            diag_["Lphi_AAD_abs_Jmol"] = lSum / lN;
+            diag_["Lphi_nMeas"]        = scalar(lN);
+            if (verbosity >= 1)
+                std::cout << "  L_phi COMPARISON (" << modelName << ") vs "
+                          << v->lookupWord("dataset")
+                          << (v->found("series") ? " [" + v->lookupWord("series") + "]" : std::string())
+                          << ": AAD " << std::fixed << std::setprecision(1)
+                          << diag_["Lphi_AAD_abs_Jmol"] << " J/mol over " << lN << " points\n";
+        }
     }
 
     diag_["gamma_pm_1m"] = at(1.0).gamma;
@@ -189,20 +295,15 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
     diag_["phi_1m"]      = at(1.0).phi;
     diag_["aw_1m"]       = at(1.0).aw;
 
-    if (modelName == "bromley")
+    if (euq)
     {
-        const auto chk = electrolyte::Bromley::verify(verbosity);
-        diag_["dev_bromley_eq4"]        = chk.devEq4;
-        diag_["dev_bromley_eq5"]        = chk.devEq5;
-        diag_["dev_bromley_gibbsDuhem"] = chk.devGD;
-    }
-    if (modelName == "meissner")
-    {
-        const auto chk = electrolyte::Meissner::verify(verbosity);
-        diag_["dev_meissner_split"]       = chk.devSplit;
-        diag_["dev_meissner_gibbsDuhem"]  = chk.devGD;
-        diag_["dev_meissner_kcl80_4m"]    = chk.devKCl;
-        diag_["dev_meissner_q100_tableIII"] = chk.devQ100;
+        diag_["Lphi_1m_Jmol"] = Lphi(1.0);
+        diag_["Lphi_3m_Jmol"] = Lphi(3.0);
+        const auto chk = euq->verify(verbosity);
+        diag_["dev_euq_DHLL"]        = chk.devDHLL;
+        diag_["dev_euq_gibbsDuhem"]  = chk.devGibbsDuhem;
+        diag_["dev_euq_partialMolar"] = chk.devPartial;
+        diag_["dev_euq_enthalpyFD"]  = chk.devEnthalpy;
     }
     return 0;
 }

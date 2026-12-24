@@ -5,9 +5,13 @@ The witness of the EduTool **Reaction enthalpy and temperature**
 N₂ + 3 H₂ → 2 NH₃ (ideal gases at 1 bar) at seven temperatures, from
 298.15 K to 800 K, on the formation surface of the catalogue records.
 
+## Run it
+
 ```bash
 runCase .
 ```
+
+## What the run gives
 
 | T | ΔH° per mole of reaction | per mole of NH₃ |
 |---|---|---|
@@ -19,6 +23,8 @@ The degree sign fixes the **standard state** (1 bar, each species in its
 reference phase), not the temperature: tables are printed at 298.15 K by
 convention. A converter running at 700–800 K releases about 16 % more heat
 per mole of ammonia than the 25 °C value says.
+
+## Records
 
 `constant/` is copied whole from
 [`landscape06_nitrogen_fixation_routes`](../landscape06_nitrogen_fixation_routes),

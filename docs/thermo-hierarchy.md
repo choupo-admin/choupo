@@ -51,7 +51,7 @@ Pair parameter catalogues sit WITH their model: `parameters/<MODEL>/`,
 - **liquid, molecular**: Gᴱ symmetric — ideal ✓ · Wilson ✓ · NRTL ✓ · UNIFAC ✓
   (· UNIQUAC/Dortmund ☐)
 - **liquid, electrolyte**: Gᵉˣ asymmetric (molality) — Pitzer ✓ · eNRTL ✓
-  (· Debye-Hückel/Davies/Bromley as teaching rungs ☐)
+  (· Debye-Hückel/Davies as teaching rungs ☐)
 - **solid**: pure-phase μ(T) per declared form
 - reference correlations: Antoine ✓ AmbroseWalton ✓ (Wagner/LeeKesler ☐) ·
   Rackett ✓ (COSTALD ☐) · Cp polynomial ✓ (Shomate/NASA7 ☐) · surface tension ☐

@@ -1,0 +1,92 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  MEASURED relative apparent molal enthalpy  Phi_L(m)  at 25 C, NaCl(aq):
+  the NaCl series of tutorials/props/electrolyte/pitzer01_nacl/constant/
+  experiments/phiL_25C_parker1965.dat, copied unchanged (the case is
+  self-contained); the NaOH series of that file is not needed here.
+
+  PRIMARY SOURCE (public domain, acquired 2026-06-11, transcribed from the
+  scanned tables by visual read -- SPOT-CHECK before design use):
+    Parker, V. B., "Thermal Properties of Aqueous Uni-univalent Electrolytes",
+    NSRDS-NBS 2 (1965), Table XIV A (pp. 55-56), US-gov public domain.
+    https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds2.pdf
+    (local copy: bin/curate/refs/nbsnsrds2.pdf, gitignored)
+
+  UNITS: phiL in thermochemical cal/mol AS PUBLISHED (1 cal_th = 4.184 J).
+  Phi_L -> 0 at infinite dilution (the asymmetric reference anchor).
+  Sign: positive = heat RELEASED on dilution from m to infinite dilution.
+
+  Form: converted 2026-12-24 to the columns + data grid with citation and sha256;
+  every number is unchanged (checked as a multiset).  The unit of phiL stays
+  the published one, declared in the columns and by `phiLUnit`.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "V. B. Parker, Thermal Properties of Aqueous Uni-univalent Electrolytes, NSRDS-NBS 2 (1965)";
+    location      "Table XIV A, pp. 55-56 (smoothed best values; Phi_L in cal/mol, thermochemical)";
+    reviewStatus  transcribed;
+    citation      "V. B. Parker (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2, National Bureau of Standards.";
+    sha256        "9f6b958db41f7fae1b07f22c3f4173d86ef1fd997841e475865249aa2985eefd";   // of parker1965-thermal-properties-uni-univalent-electrolytes.pdf (Choupo-Literature/Handbooks-DataCompilations)
+}
+
+system ( water NaCl );   // the salt in water
+
+temperature 298.15;   // K, the 25 C isotherm (validity 273 to 308 K: the T-extension needs Cp_phi, Table VI)
+
+phiLUnit "cal/mol";   // as published; the op converts at 4.184 J/cal_th
+
+columns
+(
+    { name m;    unit mol/kg; }   // molality
+    { name phiL; unit cal/mol; }   // relative apparent molal enthalpy, as published
+);
+
+data
+(
+    0.000111  5
+    0.000555  11
+    0.00111   14
+    0.00278   22
+    0.00555   31
+    0.00793   37
+    0.01110   42
+    0.01388   46
+    0.01850   51
+    0.02775   59
+    0.03700   64
+    0.05000   71
+    0.05551   73
+    0.0617    75
+    0.0694    78
+    0.0793    80
+    0.0925    83
+    0.1000    84
+    0.1110    85
+    0.1388    87
+    0.1850    88
+    0.2000    87
+    0.2775    83
+    0.3700    74
+    0.5000    57
+    0.5551    49
+    0.7401    20
+    1.0000    -23
+    1.1101    -41
+    1.3877    -85
+    1.5000    -104
+    1.8502    -156
+    2.0000    -172
+    2.2202    -207
+    2.5000    -242
+    2.7753    -274
+    3.0000    -299
+    3.5000    -349
+    3.7004    -367
+    4.0000    -390
+    4.5000    -423
+    4.6255    -430
+    5.0000    -449
+    5.5506    -469
+    5.8427    -476
+    6.0000    -479
+    6.1674    -480
+);

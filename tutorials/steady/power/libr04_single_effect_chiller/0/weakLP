@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The tear: the weak solution leaving the absorber, 1 kg/s at w(LiBr) =
+  0.579 (system/flowsheetDict says where each number comes from).  The loop
+  returns every kilogram of LiBr and of water it takes, so this stream is
+  also the machine's charge of solution.
+\*---------------------------------------------------------------------------*/
+componentMassFlows
+{
+    LiBr     2084.4 kg/h;
+    water    1515.6 kg/h;
+}
+
+T               313.15 K;
+P               872.5748611 Pa;

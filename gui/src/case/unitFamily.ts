@@ -169,7 +169,7 @@ export const SYMBOLS: readonly UnitSymbolSpec[] = [
     //  Vessel with the calandria at the base and vapour off the top.
     path: VESSEL + " M18 30h12 M18 34h12" + " M3 20h5" + TOP_NOZZLE
         + BOTTOM_NOZZLE },
-  { cls: "CoolingTower", label: "cooling tower (mechanical draught)",
+  { cls: "CoolingTower", label: "cooling tower (mechanical draft)",
     //  A FAN over packing.  Not the natural-draught hyperboloid.
     path: "M12 18h24v20H12z M24 18V10 M15 10h18 M16 26h16 M16 32h16"
         + " M3 24h9 M36 30h9" },
@@ -251,7 +251,7 @@ export const SYMBOLS: readonly UnitSymbolSpec[] = [
     path: "M10 12h28v9H10z M10 21l6 12h16l6-12"
         + " M16 21v9a2 2 0 004 0v-9 M25 21v9a2 2 0 004 0v-9"
         + " M3 16h7" + TOP_NOZZLE + " M24 33v12" },
-  { cls: "Crystalliser", label: "crystalliser",
+  { cls: "Crystalliser", label: "crystallizer",
     //  An agitated vessel carrying CRYSTALS: the population is the point.
     path: VESSEL + " M24 8v12 M19 20h10"
         + " M19 30l3-3 3 3-3 3z M27 34l2.5-2.5 2.5 2.5-2.5 2.5z"
@@ -372,7 +372,7 @@ export const SYMBOLS: readonly UnitSymbolSpec[] = [
   //  and that is hardware rather than a solution mode.
   { cls: "BatchReactor", label: "batch reactor",
     path: VESSEL + " M24 8v14 M18 22h12 M18 28h12" + BATCH_NOZZLES },
-  { cls: "BatchCrystalliser", label: "batch crystalliser",
+  { cls: "BatchCrystalliser", label: "batch crystallizer",
     //  Closed, well mixed, and carrying the CRYSTAL population that is its
     //  whole subject (the dynamic sibling of the steady MSMPR).
     path: VESSEL + " M24 8v12 M19 20h10"
@@ -506,7 +506,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   convectiveDryer: "ConvectiveDryer",
   evaporativeDryer: "EvaporativeDryer",
   coolingTower: "CoolingTower",
-  crystalliser: "Crystalliser",
+  crystalliser: "Crystalliser",   // as written in the class list above: a class name, not a label
   compressor: "Compressor",
   turbine: "Turbine",
   pump: "Pump",

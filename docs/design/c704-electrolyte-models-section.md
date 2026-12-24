@@ -1,3 +1,5 @@
+Superseded in part on 2026-12-23 (C1047): the engineering-family chapter was withdrawn and model choice is by track; see BACKLOG C1047.
+
 # C704 -- EduTools section "Electrolyte models: which model, where, and how wrong"
 
 Design, 2026-12-14.  Request: Vítor, 2026-12-13, through the Main session

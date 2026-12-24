@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  euniquac04_nacl_kcl_thomsen1999_garcia2006 --- two later parameter sets of
+  the extended UNIQUAC model, beside the 1996 set, on NaCl and KCl at 25 C.
+
+  Sets (records under data/standards/parameters/ExtendedUNIQUAC/<set>):
+    Thomsen1996 -- Thomsen, Rasmussen & Gani, Chem. Eng. Sci. 51 (1996) 3675-3683.
+    Thomsen1999 -- Thomsen & Rasmussen, Chem. Eng. Sci. 54 (1999) 1787-1802
+                   (Tables 8-10; r, q of the 1996 ions from the 1997 thesis).
+    Garcia2006  -- Garcia, Thomsen & Stenby, Geothermics 35 (2006) 239-284
+                   (r, q printed to 2 decimals; energies re-printed).
+  Each operation reads ONE set; nothing is mixed between sets.
+
+  1. NaCl, 0.1-6 mol/kg, with each of the three sets; KCl, 0.1-4.5 mol/kg,
+     with Thomsen1996 and Thomsen1999 (Garcia2006 has no K+).
+  2. All against Hamer & Wu, J. Phys. Chem. Ref. Data 1 (1972) 1047-1100,
+     Table 16 (NaCl, 23 rows) and Table 28 (KCl, 20 rows), recommended
+     values: constant/experiments/Na-Cl.dat (copied unchanged from
+     tutorials/props/electrolyte/electrolyteFit01_nacl) and K-Cl.dat (rows of
+     data/curation/electrolytes/K-Cl unchanged; citation, sha256 and
+     subject added as the NaCl file of the same transcription has them).  Nothing is fitted
+     here, so no row is held out: every row is a comparison.
+  3. On the ions H, Na, K, Cl, SO4, NO3, OH the 1999 set carries the 1996
+     numbers (all 36 pairs and the r, q identical): the NaCl and KCl curves of
+     the two sets are the same numbers.  Garcia2006 differs from Thomsen1999
+     in its rounded r, q and in 21 of the 45 pairs the two sets share; the
+     README states by how much on NaCl.
+  Every op also runs the model's self-test (dev_euq_*) on the species of
+  its own set.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name nacl25_thomsen1996;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1996;
+        cation Na;   anion Cl;
+        temperature 298.15;
+        molality { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/Na-Cl.dat"; }
+        output { file nacl25_thomsen1996.csv; }
+    }
+    {
+        name nacl25_thomsen1999;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1999;
+        cation Na;   anion Cl;
+        temperature 298.15;
+        molality { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/Na-Cl.dat"; }
+        output { file nacl25_thomsen1999.csv; }
+    }
+    {
+        name nacl25_garcia2006;
+        type ionActivity;
+        model extendedUNIQUAC/Garcia2006;
+        cation Na;   anion Cl;
+        temperature 298.15;
+        molality { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/Na-Cl.dat"; }
+        output { file nacl25_garcia2006.csv; }
+    }
+    {
+        name kcl25_thomsen1996;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1996;
+        cation K;   anion Cl;
+        temperature 298.15;
+        molality { from 0.1; to 4.5; n 45; }
+        validation { dataset "constant/experiments/K-Cl.dat"; }
+        output { file kcl25_thomsen1996.csv; }
+    }
+    {
+        name kcl25_thomsen1999;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1999;
+        cation K;   anion Cl;
+        temperature 298.15;
+        molality { from 0.1; to 4.5; n 45; }
+        validation { dataset "constant/experiments/K-Cl.dat"; }
+        output { file kcl25_thomsen1999.csv; }
+    }
+);

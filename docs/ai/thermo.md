@@ -713,6 +713,11 @@ a second, different set; R-P4 an unknown set.  Not `PairSets.H` (molecular pair 
 Set solids (L1b): `<Name>/solids.dat` (`recordType pitzerSetSolids;`, one block per solid with `aliases`,
 `lnK { form toner2017eq32; coefficients (a0 ... a5); }`, `source`): a solid takes the set's constant by
 catalogue name or alias; a closed set is closed over solids (a catalogue solid it does not own leaves the run).
+One rule for every model (`AqueousActivity::setSolids`): no set = catalogue constants; open set = replaces its own;
+CLOSED set = its own solids only, the rest named in the log and refused by name if asked for.  Extended UNIQUAC sets are
+closed: `Thomsen1996`, `Thomsen1999`, `Garcia2006` ship no solids.dat and price NO solid; `Leal2025` serves halite,
+gypsum, anhydrite, barite, celestite from printed G, H, Cp(T) (`form formationProperties;`), at 1 bar (alpha, beta
+carried, not applied).  Theory Guide `sec:set-solids`, case `euniquac05_halite_gypsum_leal2025`.
 eq 32 of Toner and Catling (a0 + a1 (1/T-1/Tr) + a2 ln(T/Tr) + a3 (T-Tr) + a4 (T^2-Tr^2) + a5 (1/T^2-1/Tr^2),
 Tr 298.15 K) is converted exactly by ONE loader into the analytic log10 K form (A3=a1/ln10, A4=a2,
 A2=a3/ln10, A6=a4/ln10, A5=a5/ln10, A1 carries every Tr constant).  Closed network: `complexes ( );` (none
@@ -766,6 +771,95 @@ package prices the water itself on the IAPWS-95 liquid Cp polynomial (to
 enthalpy, Gibbs-Helmholtz gap); evaporator:
 `tutorials/steady/evaporation/evaporator11_naoh_olsson_50wt`.  Theory Guide
 `sec:olsson-naoh`.
+
+**Lithium bromide-water, props level: `PatekLiBr` (C776 M3, 2026-12-23).**
+The working pair of an absorption chiller is on the formulation of Patek &
+Klomfar, Int. J. Refrig. 29 (2006) 566: vapour pressure, density, cp, h and s
+of LiBr(aq) from 273 to 500 K and 0 to 75 wt %, with the paper's own water
+equations, record `data/standards/parameters/PatekLiBr/LiBr-water.dat`; the
+paper's Table 9 is reproduced at every load (a record or code change that
+moves it is refused there).  The crystallisation line is Boryta, J. Chem. Eng.
+Data 15 (1970) 142 (30 measured points to 70.08 wt %); a state below it, or
+above 70.08 wt %, is refused by name with the margin in K.  It is reached
+ONLY through the props operation `saltSolutionTables` (isosteres, the
+crystallisation line, single states), which reads it from the package as the
+set's DEDICATED FORMULATION (next paragraph), and a flowsheet package of
+exactly {LiBr, water} answers from it (C776 S3, next paragraph;
+`docs/design/libr-water-patek2006.md` Sec. 6.3).  Tell a user
+two things: h and s are on the paper's datum (solution h = s = 0 at w 0.50,
+273.15 K), not the engine's element datum; and the paper's water h' and s'
+exceed its stated deviation from IAPWS-95 in places (0.41 kJ/kg at 422 K),
+shipped as printed.  The class (not yet the operation) also puts the salt on
+the engine datum: `PatekLiBr::PhiH/PhiS` (apparent molar, per mol LiBr) plus
+`Bh()` = -391941.8 J/mol (NBS 1982 dilution row n 3.25) and `Bs()` =
+76.38 +- 0.22 J/(mol K) (NBS S(ai), PhiL; Hamer & Wu 1972 Table 10 gamma+-
+and phi, an evaluated table, interpolated at 17.08 mol/kg), both computed at
+load from the record's `saltDatum` (design note Sec. 5).  Bench:
+`tutorials/props/electrolyte/libr01_patek_absorption`.  Theory Guide
+`sec:patek-libr`.
+
+**Dedicated formulations are found from the exact component set (C776 S2,
+2026-12-23).**  A case chooses a GENERAL model; it never names a
+formulation written for one mixture.  At package build
+(`ThermoPackageBuilder::buildV2`, `src/thermo/DedicatedFormulation.{H,cpp}`)
+the engine sorts the components case-insensitively into the solution tier's
+set name (`LiBr-water`), reads `parameters/solution/<set>.dat`, and if it
+carries `dedicatedFormulation { model <kernel>; }` loads
+`parameters/<kernel>/<set>.dat` once and prints `[dedicated formulation]`
+lines (citation, window, records).  One lookup, no per-salt branch; never
+chosen by state.  `dedicatedFormulation off;` at the top of
+`constant/thermoPhysPropDict` switches it off (announced).  A consumer calls
+`ThermoPackage::dedicatedFormulation(kernel, who)`; outside the set or
+switched off it is refused, naming the missing components or the switch.
+Registered today: {LiBr, water} -> `PatekLiBr`.  Since C776 S3 the lookup
+runs BEFORE the route is assembled and, on the single-salt electrolyte
+route (`electrolyteGammaPhi` + Pitzer or eNRTL), the formulation ANSWERS
+the package (a third `[dedicated formulation]` line says so): a_w =
+p(T,x)/p_s(T) (Eq. 1; LiBr non-volatile, the vapour the engine's water), H =
+n_w h_w + n_s (Phi_H + B_h), S = n_w s_w + n_s (Phi_S + B_s), h_w and s_w
+the engine's liquid water (zero salt IS the engine's water); the salt is on
+the formation surface, so flash, mixer and heater duties are on the
+elements datum and B_h, B_s cancel where LiBr is conserved.  A state
+outside 273.16-500 K, 0-75 wt % or below Boryta's line is REFUSED, naming
+the window and the state, never handed to Pitzer; gamma_pm is refused (a
+saturation or Ksp unit cannot run on it).  Measured: the package's bubble
+pressure reproduces Table 9 within 0.69 of the last digit
+(`test/libr_package_check.cpp`); witnesses
+`tutorials/steady/flash/libr02_generator_preheat` (isothermal flash with
+duty) and `tutorials/steady/flash/libr03_absorber_mixer` (adiabatic mixer
+absorbing vapour).  A BOILING LiBr solution (C776 S3b): libr02 is a real
+generator (7.4 kPa, 363.15 K: 82.48 kg/h vapour, 62.12 wt % strong
+solution, 78.88 kW).  The flash's substitution repels on this steep a_w(x),
+so the flash solves the one-volatile split as ONE equation in the liquid
+composition, by a bracket from the feed (Theory Guide
+`sec:flash-one-volatile`); a heater on the pumped liquid plus an
+adiabaticFlash reaches the same state, and so does a `heater` at the
+generator's pressure (C776 S3c, `sec:flash-one-volatile-heater`: 363.15 K,
+V/F 0.150445 with Q 78.88 kW).  Before S3c the heater did not boil on ANY
+package without phase objects (the single-salt electrolyte packages):
+`flashState::equilibriumAt` answered only where `phasesOfType("vapor")` was
+non-empty, so it priced the carried liquid (468.54 K, silent).  Now
+`flashState::hasVapourToResolve`: a vapour phase object, OR no phase object
+and a vapour model.  A heater whose duty leaves a boiling liquid outside the
+package's window refuses by name ("no outlet state to publish").  C776 S4:
+the isothermal flash's FEED split and `pureSaturationProximity` read the
+same predicate (a boiling feed to a flash on such a package was priced as a
+liquid: 61.92 kW for an identity operation, now 0); `declaredPhaseVerdict`
+keeps the old test (moved, it refuses six evaporator tutorials whose
+authored steam is 1.1-1.5 K subcooled on their own package -- data owed).
+The liquid-DENSITY door reads the dedicated formulation for the set that IS
+the package's {salt, solvent} (method `dedicatedFormulation.PatekLiBr`,
+`src/thermo/liquidProperty/DedicatedDensity.H`; Theory Guide
+`sec:dedicated-density`): a pump lifts the solution, and the solute's
+pressure term of the liquid enthalpy is priced.  The whole machine:
+`tutorials/steady/power/libr04_single_effect_chiller` (absorber = mixer at
+T, pump, exchanger = one-inlet mixer + heater + heat wire, generator =
+isothermalFlash, phaseChanger condenser/evaporator, two valves, one tear;
+COP 0.7085, Carnot 1.094).  `heatExchanger` and `phaseChanger(outletT)`
+cannot carry this solution (component liquid cp; LiBr has none).  If
+a user asks "how do I pick
+the LiBr formulation": declare `components ( LiBr water )`; there is nothing
+to pick.  Theory Guide `sec:dedicated-formulation`.
 
 **The evaporator's boiling-point rise is exact (C377 b).**  With an
 electrolyte package the evaporator solves a_w(m,T_b) Psat_w(T_b) =

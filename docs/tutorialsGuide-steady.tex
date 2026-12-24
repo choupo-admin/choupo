@@ -9449,6 +9449,84 @@ A leaf carries `type` + `operation` (the unit) + `boundary` (its interface) + `s
 \end{tutgolden}
 
 \clearpage
+\tutentry{libr02\_generator\_preheat}{tutorials/steady/flash/libr02\_generator\_preheat}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (generator) at (0.0,-0.0) {\textbf{generator}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(generator.west)+(-1.05,0.00)$) -- ($(generator.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {weak};
+  \draw[->] ($(generator.east)+(0,-0.17)$) -- ($(generator.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(generator.east)+(0,0.17)$) -- ($(generator.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapour};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{LiBr-water generator: an isothermal flash at 7.4 kPa and 363.15 K boils a 57 wt \% LiBr solution into water vapour and a strong solution and computes the duty; the package answers from the dedicated formulation of \{LiBr, water\}}
+\begin{tutnarrative}
+The generator of a single-effect LiBr-water chiller. The weak solution (57 wt \% LiBr, 60 C) is held at the condenser pressure 7.4 kPa and 363.15 K (90 C), above its bubble temperature: it BOILS. ONE isothermal flash: pure water vapour leaves on `vapour`, the strong solution on `liquid`, and the flash computes the duty. Water is the only volatile component, so the flash solves the split as one equation in the liquid composition (the bubble condition at T and P), by a bracket from the feed; the log says so in its `[flash] ... one volatile component` line. The unit holds no chemistry: the water activity, the liquid enthalpy and the entropy come from the dedicated formulation of \{LiBr, water\}, found by the engine (constant/thermoPhysPropDict names only Pitzer). (The case keeps its first name; it was a preheat before the flash could boil it.)
+
+\end{tutnarrative}
+\tutreadme{What this witnesses (C776 S3, 2026-12-23): a flowsheet package whose components are exactly ( LiBr water ) answers from the formulation dedicated to that set (Patek \& Klomfar, Int. J. Refrig. 29 (2006) 566), found by the engine at load. constant/thermoPhysPropDict names only the general model (Pitzer); the run prints three [dedicated formulation] lines: the citation, the window, and what it answers. The unit is the ordinary isothermalFlash; it holds no chemistry.}
+\tutreadme{The numbers: 1000 kg/h of weak solution (570 kg/h LiBr, 57 wt \%) at 60 $^\circ$C enters the generator of a single-effect chiller at the condenser pressure 7.4 kPa and is held at 363.15 K (90 $^\circ$C), above its bubble temperature: it boils. Water vapour leaves on vapour (4.578 kmol/h, 82.48 kg/h, pure water), the strong solution on liquid (917.52 kg/h at 62.12 wt \%, x\_water = 0.74613), V/F = 0.150445, and the duty is Q = 78.88 kW on the elements datum. The energy report closes it (100.00 \%, residual -6.7e-9 kW), the mass balance closes (100 \%), and the entropy generated with the heat received at 363.15 K is 4.4545 W/K.}
+\tutreadme{How the flash finds it. Water is the only volatile component. The flash's usual composition loop (successive substitution x\_w <- z\_w / (1 + V (K\_w(x) - 1))) repels here: the water activity of LiBr solution falls so steeply with concentration that its first step asked the package for 84.3 wt \%, outside the formulation's window, and the package refused it. The flash then solves the split as what it is with one volatile: ONE equation in the liquid composition, the bubble condition K\_w x\_w = 1 at 363.15 K and 7.4 kPa with a pure water vapour, by a bracket that starts from the feed and never asks for a state the package does not accept. The log says so in one line ([flash] ... one volatile component (water) ..., 8 K evaluations, max = 4.6e-10). The unit holds no chemistry.}
+\tutreadme{The same state another way (scratch, measured in C776 S3b, before the liquid density came from the formulation). A heater on the pumped weak solution (1000 kPa, duty 78.78 kW: the generator's 78.88 kW less the 0.098 kW the liquid already holds at 1000 kPa) gives a liquid at 468.54 K; an adiabaticFlash to 7.4 kPa reaches 363.150004 K and V/F 0.1504451 (the heater's own tolerance). Its first trial, at 468.54 K, lies above every state the package accepts at 7.4 kPa (the equilibrium liquid would pass Boryta's last measured point, 70.08 wt \%); the (P, H) search lowers its window's top to 381.647 K and solves below it, and says so. (At 1000 kPa that 468.54 K liquid IS the equilibrium: the solution boils there only at a higher temperature.) A heater at 7.4 kPa with the generator's 78.88 kW reaches the generator's own state, 363.15 K and V/F 0.150445 (Theory Guide sec:flash-one-volatile-heater); with a duty that would leave the liquid beyond Boryta's line it refuses, naming the package's window.}
+\tutreadme{B\_h does not act here. The salt's enthalpy constant B\_h (the NBS anchor of the record) shifts every LiBr-bearing stream by n\_s B\_h; LiBr is conserved, so it cancels. Measured on a scratch copy of the record with the anchor row moved by +10 kJ/mol (B\_h -391942 $\to$ -381942 J/mol): H of the feed moved by 18.23 kW, Q stayed 78.87979237 kW, V/F 0.15044509138 and S\_gen 4.454514 W/K, every printed digit.}
+\tutreadme{Where it stops. Above about 381.6 K at 7.4 kPa the liquid in equilibrium would lie beyond what the formulation accepts (0-75 wt \%, above Boryta's crystallisation line, measured to 70.08 wt \%). The flash then publishes NOT converged with the package's own sentence (measured at 400 K): never a number, never a crash.}
+\begin{tutgolden}
+\goldrow{stream}{liquid}{F}{0.00718168674867}
+\goldrow{stream}{liquid}{T}{363.15}
+\goldrow{stream}{vapour}{F}{0.00127178303392}
+\goldrow{stream}{vapour}{T}{363.15}
+\goldrow{stream}{weak}{F}{0.00845346978259}
+\goldrow{stream}{weak}{T}{333.15}
+\goldrow{kpi}{generator}{F\_alpha}{0.00718168674867}
+\goldrow{kpi}{generator}{F\_beta}{0.00127178303392}
+\goldrow{kpi}{generator}{F\_in}{0.00845346978259}
+\goldrow{kpi}{generator}{P}{7400}
+\goldrow{kpi}{generator}{Q}{78879.79237}
+\goldrow{kpi}{generator}{Q\_kW}{78.87979237}
+\goldrow{kpi}{generator}{T}{363.15}
+\goldrow{kpi}{generator}{V\_over\_F}{0.15044509138}
+\goldmore{12}
+\end{tutgolden}
+
+\clearpage
+\tutentry{libr03\_absorber\_mixer}{tutorials/steady/flash/libr03\_absorber\_mixer}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (absorber) at (0.0,-0.0) {\textbf{absorber}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(absorber.west)+(-1.05,-0.17)$) -- ($(absorber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {strong};
+  \draw[->] ($(absorber.west)+(-1.05,0.17)$) -- ($(absorber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {vapour};
+  \draw[->] ($(absorber.east)+(0,0.00)$) -- ($(absorber.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {weak};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{LiBr-water absorption in an adiabatic mixer: water vapour dissolves in a 60 wt \% LiBr solution and heats it; the package answers from the dedicated formulation of \{LiBr, water\}}
+\begin{tutnarrative}
+Absorption as an ADIABATIC MIXER: a strong LiBr solution (60 wt \%, 45 C) and water vapour (70 C) at 20 kPa become one liquid. The heat of absorption (condensation plus dilution) stays in the liquid and raises its temperature; the mixer finds the outlet from the enthalpy balance and the phase test, both the package's. The unit holds no chemistry: the water activity, the liquid enthalpy and the entropy come from the dedicated formulation of \{LiBr, water\}, found by the engine (constant/ thermoPhysPropDict names only Pitzer).
+
+\end{tutnarrative}
+\tutreadme{What this witnesses (C776 S3, 2026-12-23): the same package as libr02\_generator\_preheat --- components exactly ( LiBr water ), the general model Pitzer named, the dedicated formulation of the set found by the engine --- on an adiabatic mixer. The mixer finds its outlet from the enthalpy balance and the phase test, both the package's; it holds no chemistry.}
+\tutreadme{The numbers: a strong solution (600 kg/h LiBr, 400 kg/h water, 60 wt \%) at 45 $^\circ$C and 20 kg/h of water vapour at 70 $^\circ$C, both at 20 kPa (phase gas; on the vapour inlet), become one liquid at 346.66 K (73.5 $^\circ$C), 58.8 wt \%. The 28.5 K rise is the heat of absorption -- condensation on the engine's water plus the dilution enthalpy Phi\_H of the formulation -- held in the liquid. The outlet is below its bubble pressure at 20 kPa (a\_w of the formulation), so no vapour is left.}
+\tutreadme{Balances on the engine's report: mass 100 \%; energy residual 1e-11 kW (no duty, so no percentage); entropy generated 5.88 W/K (the vapour's entropy carries its pressure term).}
+\tutreadme{B\_h and B\_s do not act here. On a scratch copy of the record with the NBS anchor moved by +10 kJ/mol (B\_h -391942 $\to$ -381942 J/mol, and B\_s 76.38 $\to$ 109.92 J/(mol K) with it), T\_out stayed 346.661546432 K and S\_gen 5.881409 W/K: LiBr is conserved.}
+\tutreadme{The flash slice (C776 S3b) did not move it. The one-volatile route of the isothermal flash (Theory Guide sec:flash-one-volatile) runs only where the flash's own loop fails; this mixer's outlet is one liquid below its bubble pressure, so its path is unchanged: run before and after the slice, every report file byte-identical (the log differs only in the run id, the timing and the commit stamp). Its partner libr02 now boils.}
+\tutreadme{The density slice (C776 S4) moved it, by the solute's pressure term. The liquid-density door now reads the formulation's own density, so the solute's share of v (1 - alpha T) dP in the liquid enthalpy is priced (Theory Guide sec:dedicated-density): T\_out 346.6615464 $\to$ 346.6598988 K, S\_gen 5.881409 $\to$ 5.879050 W/K; every number quoted above keeps its printed digits.}
+\begin{tutgolden}
+\goldrow{stream}{strong}{F}{0.0080868498032}
+\goldrow{stream}{strong}{T}{318.15}
+\goldrow{stream}{vapour}{F}{0.000308384987819}
+\goldrow{stream}{vapour}{T}{343.15}
+\goldrow{stream}{weak}{F}{0.00839523479102}
+\goldrow{stream}{weak}{T}{346.661546432}
+\goldrow{kpi}{absorber}{F\_out}{0.00839523479102}
+\goldrow{kpi}{absorber}{P\_out}{20000}
+\goldrow{kpi}{absorber}{T\_out}{346.661546432}
+\goldrow{kpi}{absorber}{n\_in}{2}
+\goldrow{kpi}{absorber}{vf}{0}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-2565.4814045}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{0}
+\goldrow{boundary}{global}{H\_products\_kW}{-2565.4814045}
+\goldmore{1}
+\end{tutgolden}
+
+\clearpage
 \tutentry{marcilla01\_lls\_tie\_triangle}{tutorials/steady/flash/marcilla01\_lls\_tie\_triangle}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -15466,46 +15544,6 @@ WHAT IS DECLARED, where it comes from (README for the arithmetic): A\_w = 25.0 L
 \end{tutgolden}
 
 \clearpage
-\tutentry{membrane30\_ro\_ion\_basis\_bromley}{tutorials/steady/membranes/membrane30\_ro\_ion\_basis\_bromley}
-\begin{tutscheme}
-\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (HPpump) at (0.0,-0.0) {\textbf{HPpump}\\[-1pt]{\tiny pump}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (RO1) at (2.9,-0.0) {\textbf{RO1}\\[-1pt]{\tiny spiralWoundModule}};
-  \draw[->] ($(HPpump.west)+(-1.05,0.00)$) -- ($(HPpump.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {seawater};
-  \draw[->] (HPpump) -- (RO1) node[midway, above, font=\tiny] {hpFeed};
-  \draw[->] ($(RO1.east)+(0,-0.17)$) -- ($(RO1.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {brine};
-  \draw[->] ($(RO1.east)+(0,0.17)$) -- ($(RO1.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {perm1};
-\end{tikzpicture}
-\end{tutscheme}
-\tutwhat{A small ion-basis reverse-osmosis stage (six seawater ions on Bromley, a pump and one spiral-wound bank): the same stage as membrane30\_ro\_ion\_basis\_pitzer under the engineering ionic model (Bromley 1973), to compare with its Pitzer-HMW twin}
-\begin{tutnarrative}
-ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820E-400 elements (the manufacturer's case study of swro01\_campoDalias, ASSUMED rejections and geometry as there), the six major ions as components, Bromley (engineering family) as the activity model. Its twin membrane30\_ro\_ion\_basis\_pitzer changes ONE word (`ionic pitzerHMW;`). Pressure and vessel count are chosen here for a recovery near 45 \%, not solved against a document.
-
-\end{tutnarrative}
-\tutreadme{One seawater reverse-osmosis stage on the ION basis: six major ions (Na, K, Mg, Ca, Cl, SO4) as components at 1/1000 of the Campo de Dalias intake (swro01\_campoDalias, Table 2, charge closed on chloride), a high-pressure pump (56 bar, eta 0.85) and one bank of TM820E-400 elements (2 vessels x 7 elements, constant rejection tied to chloride, ASSUMED as in swro01). The activity model is Bromley (1973), the engineering family: one ionic bromley; line, pair records from data/standards/parameters/Bromley/.}
-\tutreadme{Its twin is membrane30\_ro\_ion\_basis\_pitzer: the SAME flowsheet, the one word in constant/thermoPhysPropDict that names the ionic model is the only difference. The membrane's osmotic pressure is the package's (-R T ln a\_w / v\_w), so the model reaches the module through a\_w.}
-\tutreadme{The two families agree on recovery to 0.07 points and on the entropy generated to 0.5 \%: at seawater strength both price a\_w within the engineering band. Bromley is NOT a substitute where Pitzer's mixing terms matter (high ionic strength, strong asymmetric mixtures); the case shows only that the engineering family runs a flowsheet.}
-\tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added); for bromley the run says its temperature slope is a correlation of activity data (eq. 33, Meissner-Kusik-Tester), not calorimetry, and the sign of omittedL is not reliable.}
-\tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced); the Bromley pair set is announced pair by pair in the run (fitted salt values; sulfates by Table 4).}
-\begin{tutgolden}
-\goldrow{stream}{brine}{F}{0.0803928093957}
-\goldrow{stream}{brine}{T}{298.49476531}
-\goldrow{stream}{hpFeed}{F}{0.147146755434}
-\goldrow{stream}{hpFeed}{T}{298.49476531}
-\goldrow{stream}{perm1}{F}{0.0667539460386}
-\goldrow{stream}{perm1}{T}{298.49476531}
-\goldrow{stream}{seawater}{F}{0.147146755434}
-\goldrow{stream}{seawater}{T}{298.15}
-\goldrow{kpi}{HPpump}{F}{0.147146755434}
-\goldrow{kpi}{HPpump}{P\_in}{100000}
-\goldrow{kpi}{HPpump}{P\_out}{5600000}
-\goldrow{kpi}{HPpump}{T\_in}{298.15}
-\goldrow{kpi}{HPpump}{T\_out}{298.49476531}
-\goldrow{kpi}{HPpump}{W\_hydraulic}{14434.9614183}
-\goldmore{175}
-\end{tutgolden}
-
-\clearpage
 \tutentry{membrane30\_ro\_ion\_basis\_pitzer}{tutorials/steady/membranes/membrane30\_ro\_ion\_basis\_pitzer}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -15517,16 +15555,16 @@ ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820
   \draw[->] ($(RO1.east)+(0,0.17)$) -- ($(RO1.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {perm1};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{A small ion-basis reverse-osmosis stage (six seawater ions on Pitzer-HMW, a pump and one spiral-wound bank): the witness that the engineering ionic model (bromley) runs the same flowsheet; the twin case is membrane30\_ro\_ion\_basis\_bromley}
+\tutwhat{A small ion-basis reverse-osmosis stage: six seawater ions on Pitzer-HMW, a pump and one spiral-wound bank, the membrane's osmotic pressure from the package's water activity}
 \begin{tutnarrative}
-ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820E-400 elements (the manufacturer's case study of swro01\_campoDalias, ASSUMED rejections and geometry as there), the six major ions as components, Pitzer-HMW as the activity model. Its twin membrane30\_ro\_ion\_basis\_bromley changes ONE word (`ionic bromley;`). Pressure and vessel count are chosen here for a recovery near 45 \%, not solved against a document.
+ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820E-400 elements (the manufacturer's case study of swro01\_campoDalias, ASSUMED rejections and geometry as there), the six major ions as components, Pitzer-HMW as the activity model. Pressure and vessel count are chosen here for a recovery near 45 \%, not solved against a document.
 
 \end{tutnarrative}
 \tutreadme{One seawater reverse-osmosis stage on the ION basis: six major ions (Na, K, Mg, Ca, Cl, SO4) as components at 1/1000 of the Campo de Dalias intake (swro01\_campoDalias, Table 2, charge closed on chloride), a high-pressure pump (56 bar, eta 0.85) and one bank of TM820E-400 elements (2 vessels x 7 elements, constant rejection tied to chloride, ASSUMED as in swro01). The activity model is Pitzer-HMW (ionic pitzerHMW;).}
-\tutreadme{Its twin is membrane30\_ro\_ion\_basis\_bromley: the SAME flowsheet, the one word in constant/thermoPhysPropDict that names the ionic model is the only difference. The membrane's osmotic pressure is the package's (-R T ln a\_w / v\_w), so the model reaches the module through a\_w.}
-\tutreadme{The two families agree on recovery to 0.07 points and on the entropy generated to 0.5 \%: at seawater strength both price a\_w within the engineering band. Bromley is NOT a substitute where Pitzer's mixing terms matter (high ionic strength, strong asymmetric mixtures); the case shows only that the engineering family runs a flowsheet.}
-\tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added); for bromley the run says its temperature slope is a correlation of activity data (eq. 33, Meissner-Kusik-Tester), not calorimetry, and the sign of omittedL is not reliable.}
-\tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced); the Bromley pair set is announced pair by pair in the run (fitted salt values; sulfates by Table 4).}
+\tutreadme{The membrane's osmotic pressure is the package's (-R T ln a\_w / v\_w), so the activity model reaches the module through a\_w.}
+\tutreadme{Until 2026-12-23 this case had a twin on the Bromley model; that model was retired from Choupo (git history keeps the twin).}
+\tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added).}
+\tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced).}
 \begin{tutgolden}
 \goldrow{stream}{brine}{F}{0.0802693650356}
 \goldrow{stream}{brine}{T}{298.495058169}
@@ -17188,6 +17226,62 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 \goldrow{stream}{vapourHP}{F}{0.0555092978074}
 \goldrow{stream}{vapourHP}{T}{529.624890549}
 \goldmore{109}
+\end{tutgolden}
+
+\clearpage
+\tutentry{libr04\_single\_effect\_chiller}{tutorials/steady/power/libr04\_single\_effect\_chiller}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (solutionPump) at (185.6,-0.0) {\textbf{solutionPump}\\[-1pt]{\tiny pump}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (shxCold) at (188.5,-0.0) {\textbf{shxCold}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (generator) at (191.4,-0.0) {\textbf{generator}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (shxHot) at (194.3,-0.0) {\textbf{shxHot}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (solutionValve) at (197.2,-0.0) {\textbf{solutionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (194.3,-1.7) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (refrigerantValve) at (197.2,-1.7) {\textbf{refrigerantValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (200.1,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (absorber) at (203.0,-0.0) {\textbf{absorber}\\[-1pt]{\tiny mixer}};
+  \draw[->, dashed] (absorber.south) .. controls +(0,-1.0) and +(0,-1.0) .. (solutionPump.south) node[midway, below, font=\tiny] {weakLP};
+  \draw[->] (solutionPump) -- (shxCold) node[midway, above, font=\tiny] {weakHP};
+  \draw[->] (shxCold) -- (generator) node[midway, above, font=\tiny] {weakWarm};
+  \draw[->] (generator) -- (shxHot) node[midway, above, font=\tiny] {strongHot};
+  \draw[->] (shxHot) -- (solutionValve) node[midway, above, font=\tiny] {strongCool};
+  \draw[->] (generator) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+  \draw[->] (condenser) -- (refrigerantValve) node[midway, above, font=\tiny] {liquidHP};
+  \draw[->] (refrigerantValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (solutionValve) -- (absorber) node[midway, above, font=\tiny] {strongLP};
+  \draw[->] (evaporator) -- (absorber) node[midway, above, font=\tiny] {vapourLP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Single-effect LiBr-water absorption chiller as one flowsheet: absorber (a mixer at a declared temperature), solution pump, solution heat exchanger (two units joined by a heat wire), generator (an isothermal flash), condenser, two expansion valves and evaporator, closed by one tear; the package answers from the dedicated formulation of \{LiBr, water\}, which the case never names.}
+\begin{tutnarrative}
+Properties mode (`runCase <case> props`): the three states of the solution the flowsheet cannot judge itself, read at the formulation's own door (saltSolutionTables, point). Each T and w is the flowsheet run's printed result (the stream table of Process mode), typed with its digits; w = m(LiBr) / m(stream).
+
+absorberOutlet 313.15 K, w 0.579: the weak solution's vapour pressure against P\_evap = 872.5748611 Pa -- below it, the absorber's outlet is a liquid that can still absorb. generatorOutlet 363.15 K, w of strongHot: its vapour pressure must be P\_cond = 7384.427487 Pa (the flash's equilibrium). shxStrongOutlet T and w of strongCool: the coldest strong solution of the machine, and its margin to the crystallisation line (Boryta 1970, the formulation's record).
+
+\end{tutnarrative}
+\tutreadme{The problem. A hot-water-fired single-effect absorption chiller: water is the refrigerant, an aqueous lithium bromide solution the absorbent. Water evaporates at 5 degC under vacuum and takes the cold load; the strong solution absorbs that vapour in the absorber (the "compressor" of the machine is a liquid that sucks vapour); the solution pump lifts the weak solution to the condenser pressure; the generator boils water out of it with hot water at about 95 degC; the condenser turns that vapour back into liquid at 40 degC; two valves close the loops. A solution heat exchanger hands the strong solution's heat to the weak solution on its way to the generator.}
+\tutreadme{The case is ONE flowsheet of existing units, closed by one tear (weakLP, the absorber outlet; every loop of the machine passes through it). The package's components are exactly ( LiBr water ) and the case names only the general model (Pitzer): the engine finds the formulation dedicated to \{LiBr, water\} (Patek \& Klomfar 2006) and the package answers the water activity, the enthalpy, the entropy and the density of the solution from it. No unit holds chemistry and no file of the case names the formulation.}
+\tutreadme{Where each number of the specification comes from (also in system/flowsheetDict): the two pressures are the saturation pressures of water at 5 and 40 degC from the steamTables operation of heatPump02\_water\_vacuum\_cycle (IAPWS-IF97), typed with their printed digits; the two temperatures themselves, the absorber outlet 313.15 K, the generator 363.15 K, the weak solution out of the exchanger 343.15 K, the pump efficiency 0.75 and the flow of 1 kg/s of weak solution are ASSUMED design choices. The weak concentration w(LiBr) = 0.579 is DERIVED: this package's absorber equilibrium at (313.15 K, 872.5748611 Pa) is w = 0.578046 (an isothermal flash of a dilute charge, scratch, x\_water = 0.7787080421), taken 0.1 wt \% richer so that the absorber outlet is a liquid below its bubble pressure. This is not a published machine and nothing here is validated against one: the checks are internal (the balances, the second law, the Carnot bound, the formulation's window).}
+\tutreadme{The state of every stream (from the stream table; w = mass fraction of LiBr, page arithmetic from the published compositions):}
+\tutreadme{The strong solution flashes a little in its valve (0.84 \% of its moles), as it does in a real machine; the vapour leaving the generator is superheated pure water (363.15 K at the condenser pressure). The condensing and evaporating temperatures are the package's water (IAPWS-95) at the two IF97 pressures, 1.7 mK and 0.7 mK from 313.15 and 278.15 K.}
+\tutreadme{$\ast$ generator 225.83 kW, condenser -170.91 kW, evaporator 160.01 kW, absorber -214.93 kW $\ast$ solution pump 5.214 W (v = 1.99943e-05 m3/mol, the formulation's own density); the solution heat exchanger moves 59.10 kW $\ast$ COP = 160.008 / 225.832 = 0.7085 (page arithmetic of two engine duties; the pump adds 5 W to 225 832 W and does not move the fourth digit). The Carnot bound of the three temperature levels, heat in at 363.15 K, rejected at 313.148 K, taken in at 278.151 K: (1 - 313.148/363.15) x 278.151 / (313.148 - 278.151) = 1.094; the cycle runs at 0.65 of it.}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.00379141260828}
+\goldrow{stream}{liquidHP}{T}{313.148265368}
+\goldrow{stream}{strongCool}{F}{0.0262451290313}
+\goldrow{stream}{strongCool}{T}{329.181854036}
+\goldrow{stream}{strongHot}{F}{0.0262451290313}
+\goldrow{stream}{strongHot}{T}{363.15}
+\goldrow{stream}{strongLP}{F}{0.0262451290313}
+\goldrow{stream}{strongLP}{T}{322.586145155}
+\goldrow{stream}{twoPhaseLP}{F}{0.00379141260828}
+\goldrow{stream}{twoPhaseLP}{T}{278.150733441}
+\goldrow{stream}{vapourHP}{F}{0.00379141260828}
+\goldrow{stream}{vapourHP}{T}{363.15}
+\goldrow{stream}{vapourLP}{F}{0.00379141260828}
+\goldrow{stream}{vapourLP}{T}{278.150733441}
+\goldmore{138}
 \end{tutgolden}
 
 \clearpage
@@ -21989,6 +22083,76 @@ Before the 2026-08-09 heater fix the sensible inversion happened to track the gl
 \goldrow{kpi}{speciator}{K\_ethanol}{0.180718623606}
 \goldrow{kpi}{speciator}{K\_water}{0.0728450581125}
 \goldmore{43}
+\end{tutgolden}
+
+\clearpage
+\tutentry{euniquac03\_nacl\_kcl\_heater}{tutorials/steady/thermo/euniquac03\_nacl\_kcl\_heater}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heater) at (0.0,-0.0) {\textbf{heater}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(heater.west)+(-1.05,0.00)$) -- ($(heater.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(heater.east)+(0,0.00)$) -- ($(heater.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {hotBrine};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Extended UNIQUAC (Thomsen 1996 set) as the ionic activity model of a reactive electrolyte package: a NaCl-KCl brine speciated at 25 C and heated to 75 C, the heat of mixing in the liquid enthalpy and the heater's energy balance closing on the engine's report}
+\tutreadme{What it is. The extended UNIQUAC set of Thomsen, Rasmussen \& Gani (1996) chosen as the ionic activity model of a reactive electrolyte package (activityModel \{ ionic extendedUNIQUAC; set Thomsen1996; \}), the ions Na, K and Cl as flowsheet components. A brine of 2 mol NaCl and 1 mol KCl per kg of water is speciated at 25 C and heated with a fixed duty to about 75 C. The liquid enthalpy carries the heat of mixing L = -R T\textasciicircum{}2 sum n\_j d ln gamma\_j/dT of the same excess Gibbs function the speciation used; the run log says so. Tier: witness.}
+\tutreadme{The network is the tree's less the complexes of two ions of the set (HCl(aq) here): the set carries free ions only (complexes ( );). Five aqueous species are solved (Na, K, Cl, H, OH). The same duty on Pitzer-HMW, whose package omits L, leaves the brine at 350.87 K: the heat of mixing takes 2.7 K of the 50 K.}
+\tutreadme{Theory Guide sec:extended-uniquac (paragraph sec:extended-uniquac-package).}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0307802777778}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{hotBrine}{F}{0.0307802777778}
+\goldrow{stream}{hotBrine}{T}{348.136231933}
+\goldrow{kpi}{heater}{F}{0.0307802777778}
+\goldrow{kpi}{heater}{P}{100000}
+\goldrow{kpi}{heater}{Q}{102600}
+\goldrow{kpi}{heater}{Q\_kW}{102.6}
+\goldrow{kpi}{heater}{Q\_per\_mol}{3333.30325154}
+\goldrow{kpi}{heater}{T\_in}{298.15}
+\goldrow{kpi}{heater}{T\_out}{348.136231933}
+\goldrow{kpi}{heater}{aqueousReactions\_kW}{5.33106984264}
+\goldrow{kpi}{heater}{dT}{49.9862319332}
+\goldrow{kpi}{heater}{vf\_out}{0}
+\goldmore{9}
+\end{tutgolden}
+
+\clearpage
+\tutentry{euniquac06\_nacl\_evaporator}{tutorials/steady/thermo/euniquac06\_nacl\_evaporator}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evap) at (0.0,-0.0) {\textbf{evap}\\[-1pt]{\tiny evaporator}};
+  \draw[->] ($(evap.west)+(-1.05,-0.17)$) -- ($(evap.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed};
+  \draw[->] ($(evap.west)+(-1.05,0.17)$) -- ($(evap.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {saturatedSteam};
+  \draw[->] ($(evap.east)+(0,-0.34)$) -- ($(evap.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {concentrated};
+  \draw[->] ($(evap.east)+(0,0.00)$) -- ($(evap.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {vapour};
+  \draw[->] ($(evap.east)+(0,0.34)$) -- ($(evap.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {condensate};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A single-effect evaporator on a NaCl brine written in its ions: the boiling-point rise from the water activity of the extended UNIQUAC set (Thomsen 1996), checked against an isothermal flash of the same feed}
+\begin{tutnarrative}
+/ flowsheetDict A single-effect evaporator on a brine written in its IONS. The boiling-point rise comes from the water activity of the package's own speciation (extended UNIQUAC, set Thomsen1996), not from the ideal K\_b $\ast$ m.
+
+\end{tutnarrative}
+\tutreadme{What it is. A brine of 1 mol NaCl per kg of water, with Na and Cl as flowsheet components, is concentrated in a single-effect evaporator heated by saturated steam at 1.35 bar. The package is the reactive electrolyte package on the extended UNIQUAC set of Thomsen, Rasmussen \& Gani (1996). The boiling-point rise comes from the water activity of the package's own speciation: a\_w(liquor, T) Psat(T) = Psat(T - BPE). Tier: witness.}
+\tutreadme{An isothermal flash of the same feed at the vessel's temperature and pressure solves the phase split by another route, the coupled speciation and vapour-liquid Newton. It gives an evaporated fraction of 0.53903, against 0.53923 here (0.04 \%).}
+\tutreadme{The liquor holds 4.53 mol of dissolved ions per kg of water, 2.27 mol/kg of salt. The ideal law K\_b m on the same ions gives 0.5129 x 4.532 = 2.324 K, 0.15 K more than the model. Before 2026-12-24 the unit used that law on any package written in ions, with nothing said.}
+\tutreadme{Theory Guide sec:extended-uniquac (paragraph sec:extended-uniquac-package).}
+\begin{tutgolden}
+\goldrow{stream}{concentrated}{F}{0.012513018463}
+\goldrow{stream}{concentrated}{T}{363.067152}
+\goldrow{stream}{condensate}{F}{0.0180555555556}
+\goldrow{stream}{condensate}{T}{381.368}
+\goldrow{stream}{feed}{F}{0.02715675}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{saturatedSteam}{F}{0.0180555555556}
+\goldrow{stream}{saturatedSteam}{T}{381.368}
+\goldrow{stream}{vapour}{F}{0.014643731537}
+\goldrow{stream}{vapour}{T}{363.067152}
+\goldrow{kpi}{evap}{A}{20}
+\goldrow{kpi}{evap}{A\_m2}{20}
+\goldrow{kpi}{evap}{BPE}{2.17836438819}
+\goldrow{kpi}{evap}{F\_conc}{0.012513018463}
+\goldmore{29}
 \end{tutgolden}
 
 \clearpage

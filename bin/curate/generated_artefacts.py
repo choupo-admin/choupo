@@ -393,6 +393,31 @@ ENTRIES = [
        [PY, "bin/curate/c1030_figure_rows.py", "--check"], "build",
        note="C1030: recorded native runs behind the figures of five chapters: the glass column with six packings (glass-adsorber), the held-out differences of curate02 (property-data-sources), the pipe of dimensionless-groups at six flows, two temperatures and two diameters; ammonia01_synthesis_loop at three purge fractions (recycle-and-purge) "
             "and H_ig, S_ig along the shift reaction (reaction-equilibrium); needs the built engine"),
+    _e("calorimetryTable", ["gui/src/ui/methods/calorimetryTable.json"],
+       [PY, "bin/curate/c1040_calorimetry_rows.py"],
+       [PY, "bin/curate/c1040_calorimetry_rows.py", "--check"], "build",
+       note="C1040: heat capacities, reaction enthalpies, heats of vaporization, activity coefficients and heats of neutralization "
+            "read by the chapter calorimetry; needs the built engine"),
+    _e("excessPropertiesTable", ["gui/src/ui/methods/excessPropertiesTable.json"],
+       [PY, "bin/curate/c1050_excess_rows.py"],
+       [PY, "bin/curate/c1050_excess_rows.py", "--check"], "build",
+       note="C1050: activity coefficients of ethanol + water with the excess functions taken from them, the pure liquids and two adiabatic mixers "
+            "read by the chapter excess-properties; needs the built engine"),
+    _e("twoElectrolyteRulersTable", ["gui/src/ui/methods/twoElectrolyteRulersTable.json"],
+       [PY, "bin/curate/c1049_ruler_rows.py"],
+       [PY, "bin/curate/c1049_ruler_rows.py", "--check"], "build",
+       note="C1049: NaCl, KCl, NaOH and LiCl on Pitzer and on extended UNIQUAC beside measured rows, the pairs of the three sets, and the lines "
+            "with which runs announce or stop, read by the chapter two-electrolyte-rulers; needs the built engine"),
+    _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
+       [PY, "bin/curate/c1050_ledger_rows.py"],
+       [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",
+       note="C1050: activities, heats and small flowsheets of NaCl + water on extendedUNIQUAC/Thomsen1996, with the records they are read beside, "
+            "read by the chapter electrolyte-property-ledger; needs the built engine"),
+    _e("isopiesticTable", ["gui/src/ui/methods/isopiesticTable.json"],
+       [PY, "bin/curate/c1046_isopiestic_rows.py"],
+       [PY, "bin/curate/c1046_isopiestic_rows.py", "--check"], "build",
+       note="C1046: water activities, osmotic and activity coefficients of NaCl, KCl and CaCl2, their isopiestic molalities, freezing points "
+            "and a Pitzer fit read by the chapter isopiestic-method; needs the built engine"),
     _e("freezeDryingTable", ["gui/src/ui/methods/freezeDryingTable.json"],
        [PY, "bin/curate/c1034_freeze_drying_rows.py"],
        [PY, "bin/curate/c1034_freeze_drying_rows.py", "--check"], "build",

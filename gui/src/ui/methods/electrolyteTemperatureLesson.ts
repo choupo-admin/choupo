@@ -19,7 +19,8 @@
   Gibbs-Helmholtz route for an activity coefficient and for a solubility
   constant, what the catalogue carries, one measured anchor (KCl at 40, 60 and
   80 C against Snipes, Manly and Ensor), a pair outside its window, and the
-  solid whose standard state carries the rest.  Every number is an engine run
+  solid whose standard state carries the rest.  The activity model is Pitzer
+  throughout (C1047).  Every number is an engine run
   of the page or a count of the files of the tree; none is written here.
 
   Sources read for this chapter: the Theory Guide sections
@@ -35,18 +36,19 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 export const ET_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
   { file: "src/thermo/electrolyte/PitzerSingleSalt.H", line: 72, contains: "tCorrelationForm linearSlopes" },
   { file: "src/thermo/PairAudit.H", line: 362, contains: '(above ? "ABOVE" : "BELOW")' },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1586, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1608, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
+  { file: "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H", line: 118, contains: '"TvalidHi", 573.15' },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1668, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1690, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
   { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
 ];
 
 export const ET_OPENING =
   "A model of an electrolyte solution is fitted at one temperature, almost always 25 °C, and "
   + "its reach in temperature is whatever someone measured besides. The activity coefficient reaches "
-  + "a temperature through an integral of an excess enthalpy; a solubility constant through an "
+  + "a temperature through an integral of an {@excess-enthalpy|excess enthalpy}; a solubility constant through an "
   + "integral of a heat of solution. This chapter follows both routes in the engine: what the "
-  + "catalogue of Pitzer records carries, how three models compare with measured activity coefficients of "
-  + "KCl at 40, 60 and 80 °C, what the engine says when a pair of ions is used outside the window "
+  + "catalogue of Pitzer records carries, how far the Pitzer record of KCl stands from measured activity coefficients "
+  + "at 40, 60 and 80 °C, what the engine says when a pair of ions is used outside the window "
   + "of its record, and how gypsum and anhydrite change places while the Ca-SO4 coefficients "
   + "stay at their 25 °C values.";
 
@@ -62,9 +64,7 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "carries that enthalpy in one of two forms: linear slopes of \\(\\beta^{(0)}\\), "
       + "\\(\\beta^{(1)}\\) and \\(C^{\\phi}\\) in T, fitted to calorimetric data around 25 °C, or "
       + "a series in T over a wide range. A record with neither keeps its 25 °C parameters at "
-      + "every T; the {@debye-huckel-limiting-law|Debye-Hückel} slope of the solvent follows T for every record. Bromley and "
-      + "Meissner carry T through a rule of their own (Bromley's equation (33), Meissner's "
-      + "q(T)), fitted to activity data and not to calorimetry.",
+      + "every T; the {@debye-huckel-limiting-law|Debye-Hückel} slope of the solvent follows T for every record.",
     formula: String.raw`\left(\frac{\partial \ln\gamma_\pm}{\partial T}\right)_{P,m} = -\frac{\bar L_2}{\nu R T^{2}}, \qquad \ln\gamma_\pm(T) = \ln\gamma_\pm(T_0) - \int_{T_0}^{T}\frac{\bar L_2}{\nu R T'^{2}}\,\mathrm{d}T'`,
     where: [
       { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the salt on the molality scale" },
@@ -85,41 +85,49 @@ export const ET_STEPS: readonly LessonStep[] = [
     body: "The records of the catalogue are the only source of temperature dependence a Pitzer run "
       + "has. The table counts them from the files themselves: how many records exist, how many "
       + "carry any temperature dependence, in which form, and how many declare the temperature span "
-      + "of their data. A record without a span is used at any temperature without a sentence "
-      + "from the engine; a record with one makes the engine say so on leaving it. The counts "
-      + "change when the catalogue does; the page reads the directory and types none of them.",
+      + "of their data. A record with a declared span makes the engine say so on leaving it, "
+      + "and so does a record with parameters at 25 °C only. A record with slopes and no declared span is given a default "
+      + "window from 0 to 300 °C, and the engine stays silent inside it. The counts "
+      + "change when the catalogue does; the page reads the directory and types none of them.\n\n"
+      + "The Pitzer records are the set for waters near 25 °C: scaling, osmotic pressure, natural "
+      + "waters. The eNRTL records of single salts in the standards hold at 25 °C, and a run at another "
+      + "temperature announces that it has left their span.",
     note: "In the engine: the span is announced by the validity note the activity kernels share "
       + "(src/thermo/PairAudit.H, line 362), which names the pair, the temperature "
-      + "of the run and the distance to the span.",
+      + "of the run and the distance to the span. The span of a record, declared or default, is set in "
+      + "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H (lines 113 to 120).",
   },
   {
     n: 3,
     title: "KCl at 40, 60 and 80 °C against measurement",
     body: "Snipes, Manly and Ensor (1975) derived activity coefficients of KCl from their own measured "
       + "heats of dilution, at 40, 60 and 80 °C. These are the temperature anchor of the section: "
-      + "three molalities at each temperature, in the tree as a transcribed table. The three "
-      + "families are run at the molalities of the rows and the engine scores each run by the mean "
-      + "absolute deviation of the activity coefficient, gamma_AAD_pct. The result separates a "
-      + "model's name from its data: the Pitzer-HMW record of KCl, accurate at 25 °C, carries "
-      + "linear slopes fitted around 25 °C and no declared span, and its deviation grows with "
-      + "temperature until it is the largest of the three at 80 °C, while the engine prints "
-      + "no sentence about the pair. Bromley and Meissner carry rules fitted to activity data "
-      + "over a temperature range of their own. No temperature range is declared "
-      + "for this record; the page shows the state as it is.",
-    note: "In the engine: each family is one ionActivity operation with a validation block "
+      + "three molalities at each temperature, in the tree as a transcribed table. The Pitzer record of KCl is run at the "
+      + "molalities of the rows, and the engine scores each run by the mean "
+      + "absolute deviation of the activity coefficient, gamma_AAD_pct.\n\n"
+      + "The record is accurate at 25 °C. It carries linear slopes fitted to heats of dilution at 25 °C and no "
+      + "declared span, and its deviation grows with every step in temperature. The direction of the "
+      + "error is visible in the rows. Between 40 and 80 °C the measured coefficient falls at each molality; at 2 and 4 mol/kg the "
+      + "calculated one rises, because slopes that stay constant in T keep the direction they had at 25 °C. "
+      + "The engine prints no sentence about the pair: with no declared limit it takes the default window, and 80 °C lies inside. "
+      + "A model is accurate where its data are, and its name says nothing on where that is.",
+    note: "In the engine: each temperature is one ionActivity operation with a validation block "
       + "(src/propertyOps/AqueousIonActivity.H, line 48), scored on the rows of the measured table; "
-      + "the table is the one of the published case bromley_kcl_temperature_anchor.",
+      + "the table is the transcribed Table V of the paper.",
   },
   {
     n: 4,
     title: "A pair outside its window",
     body: "A Pitzer record that declares the span of its data makes the engine announce the "
       + "extrapolation, once per run, with the pair, the temperature and the distance to the span. "
-      + "The figure puts Pitzer-HMW beside Bromley for one salt over the temperature range of "
-      + "Bromley's rule; the shaded part lies beyond the span the engine states for the Pitzer "
-      + "record of the pair. Where the two families part, at least one of them is off by half of "
-      + "the difference or more, and the difference says nothing on which: neither is measured here, since the tree holds no "
-      + "activity coefficient of these salts away from 25 °C apart from KCl.",
+      + "The figure draws the activity coefficient of one salt over temperature; the shaded part lies beyond the "
+      + "span the engine states for the record of the pair. The curve crosses the edge of the span without a kink: "
+      + "nothing in the number shows where the data end, and only the declaration does.\n\n"
+      + "The window has a second side. Slopes are fitted to heats of dilution up to some molality, and a record can state it. "
+      + "The slopes of calcium chloride come from dilute solutions, so at 1 mol/kg they are extrapolated in "
+      + "molality at every temperature, inside the span as well as beyond it. Sodium chloride is the other case: its "
+      + "record carries functions of T fitted over a wide range, every temperature of the figure lies "
+      + "inside, and the curve turns.",
     note: "In the engine: the sentence is the same validity note (src/thermo/PairAudit.H, line 362); "
       + "it is printed the first time the pair is used outside its span in a run, so the page "
       + "starts a run of its own for the temperature chosen.",
@@ -148,6 +156,8 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "anchored on the 25 °C constant is line 1608. The Theory Guide section sec:ksp-two-layer "
       + "carries the Gibbs-Helmholtz argument, and the tutorial ksp_temperature runs the calcite, "
       + "gypsum and halite indices from 10 to 80 °C.",
+    leadsTo: { tool: "electrolyte-property-ledger", toolLabel: "Properties for a unit", stepTitle: "Four equipments come to the ledger",
+      body: "That section puts the constant of the solid beside the coefficient of the salt, and does the same for a heater, an evaporator and a membrane." },
   },
 ];
 
@@ -156,9 +166,9 @@ export const ET_LIMITS: readonly LessonLimit[] = [
     id: "three-points",
     title: "One anchor, three molalities",
     body: "The measured KCl table has three molalities at each temperature. It anchors the "
-      + "temperature behavior of one salt in the 1-1 family and measures it nowhere else: the "
-      + "tree holds no measured activity coefficient of a 2-1 salt away from 25 °C, so in the "
-      + "window figure neither family is judged right.",
+      + "temperature behavior of one 1-1 salt. The other salts of the window figure stand there "
+      + "without a measurement away from 25 °C, so the figure "
+      + "shows how far each record is declared to reach, not how accurate it is.",
   },
   {
     id: "no-solubility-data",
@@ -170,10 +180,9 @@ export const ET_LIMITS: readonly LessonLimit[] = [
   {
     id: "above-range",
     title: "Above 100 °C",
-    body: "Bromley's rule is checked by the engine from 0 to 100 °C and Meissner's q states 25 to "
-      + "120 °C. Above that a third family, Helgeson's extended Debye-Hückel with a standard "
-      + "state for ions at high temperature, is the usual choice at moderate molality. The "
-      + "page draws the families the engine runs and no curve for that one.",
+    body: "The figures of the activity coefficient stop at 100 °C. Above that, at moderate molality, Helgeson's extended "
+      + "Debye-Hückel equation with a standard state for ions at high temperature is the usual "
+      + "choice. The page draws what the engine runs, and that model is named here without a curve.",
   },
   {
     id: "equilibrium-ceiling",

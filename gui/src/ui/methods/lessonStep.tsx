@@ -280,7 +280,12 @@ export function LessonStepView(
       {titled && (numbered
         ? <Title order={5}>{step.n} · {step.title}</Title>
         : <Title order={5}>{step.title}</Title>)}
-      <Text size="sm" mt={4}><TexText text={step.body} /></Text>
+      {/* A blank line in the body is a paragraph break.  HTML folds it into a
+          space, so each paragraph is drawn as its own block; a body of one
+          paragraph draws exactly what was drawn before. */}
+      {step.body.split(/\n{2,}/).map((para, i) => (
+        <Text key={i} size="sm" mt={i === 0 ? 4 : 8}><TexText text={para} /></Text>
+      ))}
       {step.derivation && step.derivation.length > 0 && (
         <Box my={8} px="sm" py={8}
           style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>

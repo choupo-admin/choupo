@@ -1072,7 +1072,7 @@ export const SINES_LIMITS: readonly LessonLimit[] = [
       + "model keeps the whole volume sold.  A customer that stops buying "
       + "therefore costs the discount on its tonnes and no volume, and a "
       + "case in which the volume itself is lost is represented by a lower "
-      + "utilisation." },
+      + "utilization." },
   { id: "one-spread",
     title: "Constant spread",
     body: "The spread is constant over the life; the published series shows "

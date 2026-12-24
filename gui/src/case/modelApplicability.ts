@@ -291,8 +291,8 @@ export function refusalAdvice(raw: string, state: { activity: string; eos: strin
       next: "Pick the viscosity correlation the record holds: the picker lists each correlation with the reason it is off." };
   if ((m = s.match(/^Component '(.+?)': no 'vaporPressure' block/)))
     return { raw,
-      plain: `${m[1]} has no vapour-pressure law in its record (it is a solid or an involatile species), and every property evaluated through the saturation pressure needs one.`,
-      next: "Pick a volatile component, or a property that does not touch the vapour pressure." };
+      plain: `${m[1]} has no vapor-pressure law in its record (it is a solid or an involatile species), and every property evaluated through the saturation pressure needs one.`,
+      next: "Pick a volatile component, or a property that does not touch the vapor pressure." };
   if ((m = s.match(/Dictionary '.*?' \(.*?([A-Za-z0-9_]+)\.dat\): missing scalar entry '(.+?)'/)))
     return { raw,
       plain: `The record of ${m[1]} has no ${m[2]}, which every property of this scan reads.`,
@@ -304,7 +304,7 @@ export function refusalAdvice(raw: string, state: { activity: string; eos: strin
   if ((m = s.match(/ThermoPackage::Cp_ig: component '(.+?)' has no idealGasHeatCapacity block/)))
     return { raw,
       plain: `${m[1]} has no ideal-gas heat-capacity law in its record.`,
-      next: "Pick a gas or vapour component, or a different property." };
+      next: "Pick a gas or vapor component, or a different property." };
   if (/the liquid does not boil even at/.test(s))
     return { raw,
       plain: "At this temperature the liquid's bubble pressure is below the solver's floor of 0.01 bar, so there is no bubble-pressure curve to draw.",
@@ -312,7 +312,7 @@ export function refusalAdvice(raw: string, state: { activity: string; eos: strin
   if (/standardThermochemistry.*missing scalar entry/.test(s))
     return { raw,
       plain: "This property needs the formation enthalpy and entropy of the component, and its record has none.",
-      next: "Pick a component whose record carries `standardThermochemistry`, or a property that does not need it (vapour pressure, liquid density)." };
+      next: "Pick a component whose record carries `standardThermochemistry`, or a property that does not need it (vapor pressure, liquid density)." };
   if (/^shadow:/.test(s))
     return { raw,
       plain: "A component record shipped with the case shadows the catalogue record of the same name without saying what it is.",

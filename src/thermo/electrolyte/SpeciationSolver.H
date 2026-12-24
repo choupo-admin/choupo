@@ -203,6 +203,23 @@ struct KTcorrection
 //  it; ColdChem.dat prints it).  Defined beside setAnalyticK.
 void toner32ToAnalytic(const std::vector<double>& a, KTcorrection& kt, double& logK25);
 
+struct SetSolids;      // SetSolids.H
+struct SetSolid;
+
+//  THE CONSTANT OF A SET'S SOLID, ONE FUNCTION: dispatches on the printed form
+//  (SetSolids.H).  `masters` and `nuWater` are the catalogue's dissolution
+//  reaction.  toner2017eq32 goes to the loader above.  formationProperties:
+//  D_r = sum nu (ions, water) - solid for G, H, a, b, c, and
+//    ln K = -DG/(R Tr) + (1/R) [ (DH - a Tr - b/2 Tr^2)(1/Tr - 1/T)
+//           + a ln(T/Tr) + b/2 (T - Tr)
+//           + c (L/Th - L/T - ln(T/Tr)/Th) ],  L = ln((T - Th)/(Tr - Th)),
+//  the exact integral of Cp = a + b T + c/(T - Th).  The a, b and DH terms are
+//  the engine's analytic form exactly; the c term goes in kt.extraLog10.  A
+//  state the record does not carry, or a `check` it does not meet, is refused.
+void setSolidToAnalytic(const SetSolids& set, const SetSolid& s,
+                        const std::vector<std::pair<std::string, double>>& masters,
+                        double nuWater, KTcorrection& kt, double& logK25);
+
 //  THE SOLVENT'S IDENTITY (C1015): SolventIdentity.H, its one loader
 //  SolventIdentity::load (defined in SpeciationSolver.cpp).
 
@@ -268,7 +285,7 @@ struct MineralEntry
     std::string sameSolidAs;
     std::string constantOf;
     //  low-T D3: an IDENTITY-ONLY phase (no `equilibrium` in its record), a
-    //  mineral only under a Pitzer set whose solids.dat owns it.
+    //  mineral only under a set whose solids.dat owns it.
     bool        identityOnly = false;
 };
 
@@ -589,6 +606,12 @@ public:
     //  its G is the G whose equilibrium the solver found.  Read only.
     const AqueousActivity& activity() const { return *activity_; }
     const std::vector<MineralEntry>&       minerals()  const { return minerals_;  }
+    //  Under a set closed over solids, the sentence a refusal gives for a phase
+    //  the set does not carry (SetSolids.H); empty otherwise.
+    std::string whyNotPriced(const std::string& mineral) const;
+    //  Every ion a catalogue solid's dissolution names, priced here or not: a
+    //  closed set drops a solid's constant, and its ions stay masters.
+    const std::set<std::string>& dissolutionMasters() const { return dissolutionMasters_; }
     const std::vector<GasEntry>&           gases()     const { return gases_;     }
 
     //  The charge of a master's model-species record (case overlay /
@@ -671,6 +694,7 @@ public:
 private:
     std::vector<SpeciationReaction> reactions_;
     std::vector<MineralEntry>       minerals_;
+    std::set<std::string>           dissolutionMasters_;
     SolventIdentity                 solvent_;   // C1015: SolventIdentity::load(set_)
     std::vector<GasEntry>           gases_;     // optional `gases` section
     //  C697: network records NOT activated because the activity model's
@@ -693,15 +717,16 @@ private:
         std::string solid, phase, pair;
         double logK = 0.0, logKcatalogue = 0.0;
         std::vector<std::string> masters;
-        //  low-T D3: a Pitzer set's own solid (pair empty): the set, the
+        //  low-T D3: a set's own solid (pair empty): the set's label, the
         //  set's name for it when it differs (starkeyite for leonhardite),
         //  and whether the catalogue had a constant at all (an identity-only
         //  hydrate has none).
         std::string set, alias;
         bool        catalogueHad = true;
+        std::string form;                   // the printed form (SetSolids.H)
     };
     std::vector<SetConstant>        setConstants_;
-    //  low-T D4/D3 under a closed Pitzer set: the network's complexes the set
+    //  low-T D4/D3 under a closed set: the network's complexes the set
     //  does not admit, and the catalogue solids within the set's ions that it
     //  does not own (each said once in the run header); the count of the
     //  other catalogue solids, which carry an ion foreign to the set.

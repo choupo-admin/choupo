@@ -95,7 +95,7 @@ export interface ParsedField {
 const SCALAR_FIELDS: { kind: ScalarKind; label: string; group: FieldGroup }[] = [
   { kind: "T", label: "Temperature", group: "Stream state" },
   { kind: "P", label: "Pressure", group: "Stream state" },
-  { kind: "vf", label: "Vapour fraction", group: "Stream state" },
+  { kind: "vf", label: "Vapor fraction", group: "Stream state" },
   { kind: "pH", label: "pH (speciation)", group: "Stream state" },
   { kind: "F", label: "Molar flow", group: "Flows" },
   { kind: "F_mass", label: "Mass flow", group: "Flows" },

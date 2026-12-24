@@ -72,7 +72,7 @@ const ROADED: PlantLayout = {
 
 describe("the roads in the scene (C90)", () => {
   const scene = layoutScene(ROADED)!;
-  it("carries each centre line at grade in three.js coordinates, and the engine's length", () => {
+  it("carries each center line at grade in three.js coordinates, and the engine's length", () => {
     expect(scene.roads.map((r) => r.road)).toEqual(["entrance", "main", "island"]);
     const main = scene.roads[1]!;
     expect(main.points).toEqual([[-12, 0, 22], [28, 0, 22], [28, 0, -16]]);
@@ -140,7 +140,7 @@ describe("the rack's portals give way to a road under the rack (drawing)", () =>
 describe("the road table (C90)", () => {
   it("quotes the engine's totals and the case's own declarations", () => {
     const v = roadSummary(ROADED)!;
-    expect(v.headline).toMatch(/^3 roads, 154 m of centre line, 906 m² paved/);
+    expect(v.headline).toMatch(/^3 roads, 154 m of center line, 906 m² paved/);
     expect(v.headline).toMatch(/2 connected networks, reached from gate/);
     expect(v.notes.join(" ")).toMatch(/Headroom 5\.0 m and access within 15\.0 m.*hose reach/);
     expect(v.notes.join(" ")).toMatch(/Closed to traffic: zone 1/);
@@ -170,7 +170,7 @@ describe("the exported page's sections and controls (C90, C91)", () => {
   });
   it("the Roads section carries the engine's headline", () => {
     expect(html).toMatch(/<summary>Roads <span class="dim">· 154 m, 906 m² paved<\/span><\/summary>/);
-    expect(html).toContain("3 roads, 154 m of centre line");
+    expect(html).toContain("3 roads, 154 m of center line");
   });
   it("a Full screen button and the view's drag handle", () => {
     expect(html).toContain(`id="${EXPORT_IDS.full}"`);

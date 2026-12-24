@@ -43,7 +43,7 @@ export const SALT_MIXING_OPENING =
   + "solubility product, the common-ion effect, the Pitzer mixing terms, "
   + "their estimation, the error of a value fitted at one temperature "
   + "when applied at another, the eutonic point and a cooling "
-  + "crystallisation.";
+  + "crystallization.";
 
 export const SALT_MIXING_STEPS: readonly LessonStep[] = [
   {
@@ -152,7 +152,10 @@ K_{\mathrm{sp},M} &= m_M\,(m_M + m_N)\;\gamma_M\,\gamma_X
       + "differs from that prediction by θ and ψ. For two ions of the same "
       + "charge the higher-order electrostatic term vanishes, so θ is the "
       + "whole cation-cation term. The activity coefficients follow by "
-      + "differentiating the mixing part of the excess Gibbs energy.",
+      + "differentiating the mixing part of the excess Gibbs energy.\n\n"
+      + "The mixing terms of the catalogue belong to its set for waters near "
+      + "25 °C, which is closed, so a new mixture is fitted in the case that "
+      + "needs it, from its own data.",
     formula: String.raw`\begin{aligned}
 \ln\gamma_M ={}& F + m_X\left(2B_{MX} + Z C_{MX}\right) + S_C
  + m_N\left(2\theta_{MN} + m_X\,\psi_{MNX}\right)\\

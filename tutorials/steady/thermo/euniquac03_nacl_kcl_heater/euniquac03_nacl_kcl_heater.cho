@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Extended UNIQUAC (Thomsen 1996 set) as the ionic activity model of a reactive electrolyte package: a NaCl-KCl brine speciated at 25 C and heated to 75 C, the heat of mixing in the liquid enthalpy and the heater's energy balance closing on the engine's report";
+verbosity     3;
+tier          witness;
+
+reports
+{
+    streamTable {}
+}
