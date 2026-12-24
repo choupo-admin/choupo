@@ -709,10 +709,11 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "alarms-diagnosis", title: "Alarms and diagnosis",
-          intro: "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, and the reconciliation of redundant measurements with the balances.",
+          intro: "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, the quality of a product lot by lot, and the reconciliation of redundant measurements with the balances.",
           children: [
             { tool: "operator-panels", label: "Panels and alarms", why: "Panel elements, display forms and alarm limits on an engine-run batch rig." },
             { tool: "fault-diagnosis", label: "Faults", why: "Limits, residuals, redundancy, reconciliation and control charts for plant faults." },
+            { tool: "quality-control", label: "Capability and charts", why: "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see." },
             { tool: "data-reconciliation", label: "Reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
           ],
         },
@@ -804,6 +805,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "sle-pair", why: "NRTL pair fitted to the solubility of a solid." },
             { tool: "database-to-parameters", why: "Regress an NRTL pair on measured bubble points, and grade it." },
             { tool: "salt-mixing", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },
+            { tool: "quality-control", why: "What a sample of a few lots says, and random inputs sent through a model against slopes." },
             { tool: "data-reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
           ],
         },

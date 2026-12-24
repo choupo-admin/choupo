@@ -56198,6 +56198,25 @@ Regulatory Commission, Washington, DC (2020).
 handling}, Chemicals Sheet No.~6 (CHIS6), printed and published by the
 Health and Safety Executive (March 2000).
 
+\bibitem{Kane1986} Kane, V. E., ``Process capability indices,''
+\emph{Journal of Quality Technology} \textbf{18}(1), 41--52 (1986),
+doi:10.1080/00224065.1986.11978984.
+
+\bibitem{Bissell1990} Bissell, A. F., ``How reliable is your capability
+index?,'' \emph{Applied Statistics} \textbf{39}(3), 331--340 (1990),
+doi:10.2307/2347383.
+
+\bibitem{Shewhart1926} Shewhart, W. A., ``Quality control charts,''
+\emph{Bell System Technical Journal} \textbf{5}(4), 593--603 (1926),
+doi:10.1002/j.1538-7305.1926.tb00125.x.
+
+\bibitem{Shewhart1930} Shewhart, W. A., ``Economic quality control of
+manufactured product,'' \emph{Bell System Technical Journal} \textbf{9}(2),
+364--389 (1930), doi:10.1002/j.1538-7305.1930.tb00373.x.
+
+\bibitem{Montgomery2009} Montgomery, D. C., \emph{Introduction to Statistical
+Quality Control}, 6th ed., Wiley, Hoboken (2009), Section~5.3.
+
 \bibitem{ShampineReichelt1997} Shampine and Reichelt, \emph{SIAM J.\
 Sci.\ Comput.}\ \textbf{18}, 1, 1997.  The ``ode23s'' embedded 2(3)
 Rosenbrock pair Choupo's \code{Rosenbrock23} implements
@@ -58878,6 +58897,152 @@ moved; it does not say the element is wrong.  At constant current the
 current density never moves, and that is a statement about the mode of
 operation.  Deciding what a fact means is the student's part of the
 exercise.
+\end{pitfall}
+
+% ---------------------------------------------------------------------
+\section{Scattered inputs, capability and control charts}\label{sec:quality-control-capability}
+
+A plant repeats one recipe and no two lots are equal.  This section holds the
+equations of the EduTool \emph{Quality control}, which samples a small reactor
+with scattered inputs and asks three questions of the lots: do they meet the
+limit of the customer, which input makes the bad ones, and has the process
+changed?  The engine supplies one steady run per lot.  The statistics are
+arithmetic on the recorded runs, not a function of the engine.
+
+\paragraph{The process that is sampled.}  The case is
+\code{steady/reactors/pfr02\_reversible\_wgs}, the shift reaction
+$\mathrm{CO}+\mathrm{H_2O}\rightleftharpoons\mathrm{CO_2}+\mathrm{H_2}$ in an
+isothermal plug-flow reactor,
+\begin{equation}
+\frac{dF_i}{dV} \;=\; \nu_i\,r,
+\qquad
+r \;=\; k\,\prod_j C_j^{\,n_j} \;-\; \frac{k}{K_c}\prod_{\nu_j>0} C_j^{\,\nu_j},
+\qquad
+C_j \;=\; \frac{F_j}{Q},
+\label{eq:qc-reactor}
+\end{equation}
+where $F_i$ is a molar flow, $V$ the volume passed, $\nu_i$ a stoichiometric
+coefficient, $n_j$ an order of the forward rate, $k=A\exp(-E_a/RT)$ the rate
+constant and $Q$ the local volumetric flow.  The equilibrium constant on
+concentrations, $K_c(T)$, comes from the formation data of the components, so
+the reverse constant is $k/K_c$ and the profile relaxes to equilibrium
+(\code{PFR.cpp:355-370} and \code{:399-410}).  The rate constant of the case is
+illustrative.  The quality of a lot is the mole percentage of CO in the dry
+product, $y = 100\,F_{\mathrm{CO}}/(F_{\mathrm{CO}}+F_{\mathrm{CO_2}}+F_{\mathrm{H_2}})$.
+
+Against temperature $y$ is a valley.  When cold the reaction does not finish and $y$
+falls with $T$; when hot the gas reaches equilibrium, and $y$ rises with $T$
+because the reaction is exothermic.  Each lot draws four independent Gaussian inputs,
+$x_k=\bar x_k+\sigma_k z_k$: temperature $537\pm6$~K, steam flow $\pm0.5\,\%$,
+pressure $\pm1\,\%$ and catalyst activity (a factor on $A$) $\pm5\,\%$.  These
+scatters are declared, not measured.  The proposals are compared on the same
+$z_k$, so two sets differ by the change alone.
+
+\paragraph{Mean, scatter and capability.}  From $n$ lots,
+\begin{equation}
+\bar y=\frac1n\sum_{i=1}^{n}y_i,
+\qquad
+s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(y_i-\bar y)^2},
+\qquad
+e_{\bar y}=\frac{s}{\sqrt n},
+\qquad
+e_s\approx\frac{s}{\sqrt{2(n-1)}},
+\label{eq:qc-estimators}
+\end{equation}
+the last for Gaussian lots.  With an upper limit $U$ and a lower limit $L$ of the
+customer the capability indices are \cite{Kane1986}
+\begin{equation}
+C_p=\frac{U-L}{6s},
+\qquad
+C_{pk}=\min\!\left(\frac{U-\bar y}{3s},\,\frac{\bar y-L}{3s}\right).
+\label{eq:qc-capability}
+\end{equation}
+An impurity has only $U$; then $C_{pk}$ is the first term alone and $C_p$ does not
+exist.  An index estimated from $n$ lots has the standard error \cite{Bissell1990}
+\begin{equation}
+e_C\;\approx\;\sqrt{\frac{1}{9n}+\frac{C_{pk}^2}{2(n-1)}},
+\label{eq:qc-bissell}
+\end{equation}
+which for $C_{pk}=0.94$ and $n=25$ is $0.15$.  The share of lots beyond $U$ is
+$1-\Phi(3C_{pk})$, with $\Phi$ the distribution function of the unit Gaussian,
+\emph{only if the lots are Gaussian}.  The lots of this reactor are not: with
+$C_{pk}=0.91$ the formula gives 13 bad lots in 4000, and 51 were counted.
+
+\paragraph{Propagation of scatter.}  Expanded to first order at the set point,
+independent inputs add their variances; at the bottom of a valley the slope of one
+input is zero and its bend $c$, the rise of $y$ for one standard deviation, is what remains:
+\begin{equation}
+s^2\approx\sum_k\left(\frac{\partial y}{\partial x_k}\,\sigma_k\right)^{\!2}
+\quad\text{(on a slope)},
+\qquad
+y=y_0+c\,z^2
+\;\Rightarrow\;
+\bar y=y_0+c,\quad s=\sqrt2\,c
+\quad\text{(in a valley)}.
+\label{eq:qc-propagation}
+\end{equation}
+The second pair follows from the moments of the Gaussian, $\langle z^2\rangle=1$ and
+$\langle z^4\rangle=3$.  Such lots have skewness $\sqrt8$: a tail on one side only.  At
+550~K the reactor stands on a slope, and the first form gives $0.254$ where the lots
+have $0.257\,\%$~CO.  At 537~K it gives $0.137$ against $0.183$ and has no tail.  With
+the temperature moving alone, $c=0.075$ predicts a mean shift of $0.075$ and
+$s=0.106$; the lots have $0.080$ and $0.118$, because the cold wall is steeper than a
+parabola.  The two sides of the valley also cancel in the correlation coefficient of $y$
+with $T$, which is $-0.05$, although 49 of the 51 bad lots ran more than 9~K away from the set point.
+
+\paragraph{The factors of the control charts.}  A control chart compares new points with limits
+that come from the process itself \cite{Shewhart1926,Shewhart1930}.  Lots are grouped by $m$,
+and the average $\bar y$ and the range $R$ (largest minus smallest) of each group are plotted.
+In units of the standard deviation the range of $m$ Gaussian values has the density
+\begin{equation}
+f_m(r)=m(m-1)\int_{-\infty}^{\infty}\varphi(x)\,\varphi(x+r)\,
+\bigl[\Phi(x+r)-\Phi(x)\bigr]^{m-2}dx,
+\label{eq:qc-range-density}
+\end{equation}
+with $\varphi$ the density of the unit Gaussian: one value at $x$, one at $x+r$ and the
+others between them.  Its first two moments are all that the factors need,
+\begin{equation}
+d_2=\int_0^\infty r\,f_m\,dr,
+\quad
+d_3=\sqrt{\int_0^\infty r^2f_m\,dr-d_2^2},
+\quad
+A_2=\frac{3}{d_2\sqrt m},
+\quad
+D_{3},D_{4}=\max\!\left(0,\,1\mp\frac{3d_3}{d_2}\right).
+\label{eq:qc-factors}
+\end{equation}
+The scatter of single lots is estimated as $\hat\sigma=\bar R/d_2$, the limits of the
+averages are $\bar{\bar y}\pm A_2\bar R$ and those of the ranges $D_3\bar R$ and
+$D_4\bar R$.  For $m=5$ the integrals give $d_2=2.326$, $d_3=0.864$, $A_2=0.577$,
+$D_3=0$ and $D_4=2.114$.  Single lots have no range; the difference between neighbors takes its
+place with $m=2$, and the limits are $\bar y\pm3\,\bar R/1.128$.
+
+\paragraph{Run length.}  If a point falls outside with probability $p$, independently of the
+others, the mean number of points up to a signal is \cite{Montgomery2009}
+\begin{equation}
+\mathrm{ARL}=\frac1p,
+\qquad
+p=1-\Phi\!\left(3-\delta\sqrt m\right)+\Phi\!\left(-3-\delta\sqrt m\right),
+\label{eq:qc-arl}
+\end{equation}
+where $\delta$ is the shift of the mean in standard deviations of single lots.  Without a
+shift this is 370 points; with $\delta=1$ it is 44 single lots or 6.3 averages of four.  The tail of
+the reactor shortens the first number: its single lots give a false alarm every 105.
+
+\paragraph{Correcting noise.}  An operator who moves the set point by minus the last deviation
+$d_{i-1}$ makes $y_i=\bar y+d_i-d_{i-1}$.  The two deviations are independent, so
+\begin{equation}
+s_{\mathrm{corr}}^2=2\,s^2 .
+\label{eq:qc-tampering}
+\end{equation}
+Four hundred engine runs, each with the steam set by the lot before, gave a factor of $1.86$.
+
+\begin{pitfall}
+\textbf{The ranking belongs to the declared scatters.}  With the scatters above, a temperature
+held twice as well leaves 1 bad lot in 4000 and one percent more steam leaves 11, although the
+second has the higher $C_{pk}$ (1.36 against 1.28).  With twice the scatter in the steam the
+better steam loop comes first.  Neither result is a property of shift reactors, and no
+number of this section is validated against a plant.
 \end{pitfall}
 
 % ====================================================================

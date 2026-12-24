@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 185,
+      "chapterCount": 186,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -963,6 +963,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "quality-control",
+          "label": "Capability and charts",
+          "why": "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see.",
+          "href": "/app/?workspace=methods&tool=quality-control"
         },
         {
           "tool": "data-reconciliation",
@@ -4594,7 +4600,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "tank-response",
@@ -4631,6 +4637,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "quality-control",
+          "label": "Capability and charts",
+          "why": "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see.",
+          "href": "/app/?workspace=methods&tool=quality-control"
         },
         {
           "tool": "data-reconciliation",
@@ -4792,12 +4804,12 @@
         "alarms-diagnosis"
       ],
       "line": null,
-      "intro": "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, and the reconciliation of redundant measurements with the balances.",
+      "intro": "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, the quality of a product lot by lot, and the reconciliation of redundant measurements with the balances.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "operator-panels",
@@ -4810,6 +4822,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "quality-control",
+          "label": "Capability and charts",
+          "why": "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see.",
+          "href": "/app/?workspace=methods&tool=quality-control"
         },
         {
           "tool": "data-reconciliation",
@@ -5241,6 +5259,10 @@
         {
           "tool": "salt-mixing",
           "why": "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility."
+        },
+        {
+          "tool": "quality-control",
+          "why": "What a sample of a few lots says, and random inputs sent through a model against slopes."
         },
         {
           "tool": "data-reconciliation",
@@ -6048,6 +6070,14 @@
       "home": "alarms-diagnosis",
       "family": "alarms-diagnosis",
       "referencedFrom": []
+    },
+    {
+      "id": "quality-control",
+      "home": "alarms-diagnosis",
+      "family": "alarms-diagnosis",
+      "referencedFrom": [
+        "regression-validation"
+      ]
     },
     {
       "id": "loop-placement",

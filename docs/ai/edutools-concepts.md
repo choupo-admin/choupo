@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 385 concepts, each with one home section, and 1743 links to them from the prose of 183 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 389 concepts, each with one home section, and 1746 links to them from the prose of 184 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -155,7 +155,7 @@ There are 385 concepts, each with one home section, and 1743 links to them from 
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 15 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 5 chapters |
-| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 15 chapters |
+| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 16 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 3 chapters |
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
 | Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
@@ -238,6 +238,10 @@ There are 385 concepts, each with one home section, and 1743 links to them from 
 | Isolation valve (`isolation-valve`) | - | `freeze-drying`: Rate of pressure rise with the valve shut (`step=rate-of-pressure-rise-with-the-valve-shut`) | 1 chapters |
 | Pressure rise test (`pressure-rise-test`) | - | `freeze-drying`: Rate of pressure rise with the valve shut (`step=rate-of-pressure-rise-with-the-valve-shut`) | 0 chapters |
 | Nitrogen bleed (`inert-gas-bleed`) | inert gas bleed | `freeze-drying`: Chamber pressure set by a nitrogen bleed (`step=chamber-pressure-set-by-a-nitrogen-bleed`) | 0 chapters |
+| Specification limit (`specification-limit`) | specification limits | `quality-control`: Two kinds of limits (`step=two-kinds-of-limits`) | 0 chapters |
+| Process capability index (`process-capability-index`) | process capability, capability index, capability indices | `quality-control`: Capability in one number (`step=capability-in-one-number`) | 0 chapters |
+| Monte Carlo sampling (`monte-carlo-sampling`) | - | `quality-control`: Scatter goes through the process (`step=scatter-goes-through-the-process`) | 0 chapters |
+| Correlation coefficient (`correlation-coefficient`) | correlation coefficients | `quality-control`: Which input makes the failures? (`step=which-input-makes-the-failures`) | 1 chapters |
 | Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
@@ -266,7 +270,7 @@ There are 385 concepts, each with one home section, and 1743 links to them from 
 | Percent excess (`percent-excess`) | excess of B, excess reactant | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
 | Yield (`yield`) | yield of the desired product, yield of B, yield of D | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
 | Selectivity (`selectivity`) | selectivity of B, selectivity of D, overall selectivity, instantaneous selectivity | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 2 chapters |
-| Plug-flow reactor (`plug-flow-reactor`) | plug flow reactor | `reactor-balances`: Plug-flow reactor (`step=plug-flow-reactor`) | 4 chapters |
+| Plug-flow reactor (`plug-flow-reactor`) | plug flow reactor | `reactor-balances`: Plug-flow reactor (`step=plug-flow-reactor`) | 5 chapters |
 | Kirchhoff's relation (`kirchhoff-relation`) | Kirchhoff relation | `reaction-enthalpy`: Kirchhoff's relation (`step=kirchhoff-s-relation`) | 1 chapters |
 | van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 17 chapters |
 | Characteristic drying curve (`characteristic-drying-curve`) | - | `drying`: Falling-rate period (`step=falling-rate-period`) | 3 chapters |

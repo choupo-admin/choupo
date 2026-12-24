@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 185 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 186 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -189,6 +189,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Frequency response (Bode diagram) (`bode`, C): Frequency response of loops: Bode diagram, crossover frequencies, stability margins.
 - Operator panels and alarms (`operator-panels`, C): Panel elements, display forms and alarm limits on an engine-run batch rig.
 - Fault detection and diagnosis (`fault-diagnosis`, C): Limits, residuals, redundancy, reconciliation and control charts for plant faults.
+- Quality control (`quality-control`, C): Why lots differ, which input makes the bad ones, and what helps.
 - Data reconciliation, and how Bayes helps (`data-reconciliation`, A): Reconciled plant flows, gross-error tests and priors, from the engine.
 
 ### 8. Process safety
@@ -251,7 +252,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Layout and materials: `materials`, `plant-layout`, `gmp-layout`.
 - Costs and risk: `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `chemical-competition`, `patent-expiry`, `ip-strategy`, `sines-pta`.
 - Loops: `loop-placement`, `column-control`.
-- Alarms and diagnosis: `operator-panels`, `fault-diagnosis`, `data-reconciliation`.
+- Alarms and diagnosis: `operator-panels`, `fault-diagnosis`, `quality-control`, `data-reconciliation`.
 - Fire and dispersion: `pool-fire`, `stack-dispersion`.
 - Properties and estimation: `property-origins`, `property-data-sources`, `property-trust`.
 - Regression and validation: `least-squares`, `sentence-to-decision`, `choosing-a-model`.

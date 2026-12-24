@@ -428,6 +428,11 @@ ENTRIES = [
        [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
        note="C417: equilibria, rates, adiabatic beds, a self-heated gauze and the quench of NO for six routes, copies of shipped cases, "
             "read by the chapter operating-window; needs the built engine"),
+    _e("qualityControlTable", ["gui/src/ui/methods/qualityControlTable.json"],
+       [PY, "bin/curate/c416_quality_rows.py"],
+       [PY, "bin/curate/c416_quality_rows.py", "--check"], "build",
+       note="C416: some 22 000 lots of the shift reactor pfr02_reversible_wgs with four declared random inputs, one run each, read by the "
+            "chapter quality-control; --check runs a sample of the lots and every curve again and says how many; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

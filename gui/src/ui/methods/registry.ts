@@ -67,6 +67,7 @@ export type MethodToolId =
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
+  | "quality-control"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1730,6 +1731,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  the nearest real destination is the dynamic tank's mass balance, which
     //  the page's tank example is.
     theory: "ch:dyn-tank",
+  },
+  //  C416 (2026-12-24): a running process judged lot by lot; four declared random inputs sent through pfr02_reversible_wgs, one
+  //  native run per lot, recorded by bin/curate/c416_quality_rows.py.
+  {
+    id: "quality-control", level: "core",
+    blurb: "Why lots differ, which input makes the bad ones, and what helps.",
+    label: "Quality control",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Quality control of a running process on 4000 simulated lots of a shift reactor whose temperature, steam flow, pressure and catalyst scatter: mean and standard deviation and what five lots are worth; the customer's limit against the control limits; the capability indices and why an index does not give the share of bad lots when the tail is not Gaussian; the scatter of the inputs sent through a curved process by Monte Carlo sampling against slopes and squares; which input makes the variance and which makes the failures; four remedies compared by the lots they save; averages and ranges charts with their factors computed; average run length; a slow loss of catalyst seen on a chart; and why correcting after every lot doubles the variance.  Ten worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:quality-control-capability",
+    fedBy: "gui/src/ui/methods/qualityControlTable.json (bin/curate/c416_quality_rows.py: some 22 000 runs of steady/reactors/pfr02_reversible_wgs)",
   },
   //  COMMISSIONED (DEV.md 4c C204; scope decided by the architect): where to
   //  put a control loop.  The ENGINE runs the shipped two-loop reactor

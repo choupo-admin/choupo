@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 385,
-  "linkCount": 1743,
-  "chapterCount": 183,
+  "conceptCount": 389,
+  "linkCount": 1746,
+  "chapterCount": 184,
   "concepts": [
     {
       "id": "exact-differential",
@@ -5568,6 +5568,10 @@
           "marks": 1
         },
         {
+          "tool": "quality-control",
+          "marks": 1
+        },
+        {
           "tool": "fast-and-slow",
           "marks": 1
         },
@@ -8863,6 +8867,67 @@
       "linkedFrom": []
     },
     {
+      "id": "specification-limit",
+      "name": "Specification limit",
+      "terms": [
+        "specification limit",
+        "specification limits"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "two-kinds-of-limits",
+      "title": "Two kinds of limits",
+      "linkedFrom": []
+    },
+    {
+      "id": "process-capability-index",
+      "name": "Process capability index",
+      "terms": [
+        "process capability",
+        "capability index",
+        "capability indices"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "capability-in-one-number",
+      "title": "Capability in one number",
+      "linkedFrom": []
+    },
+    {
+      "id": "monte-carlo-sampling",
+      "name": "Monte Carlo sampling",
+      "terms": [
+        "Monte Carlo sampling"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "scatter-goes-through-the-process",
+      "title": "Scatter goes through the process",
+      "linkedFrom": []
+    },
+    {
+      "id": "correlation-coefficient",
+      "name": "Correlation coefficient",
+      "terms": [
+        "correlation coefficient",
+        "correlation coefficients"
+      ],
+      "not": [],
+      "tool": "quality-control",
+      "toolLabel": "Quality control",
+      "key": "which-input-makes-the-failures",
+      "title": "Which input makes the failures?",
+      "linkedFrom": [
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "relative-gain-array",
       "name": "Relative gain array",
       "terms": [
@@ -9691,6 +9756,10 @@
       "key": "plug-flow-reactor",
       "title": "Plug-flow reactor",
       "linkedFrom": [
+        {
+          "tool": "quality-control",
+          "marks": 1
+        },
         {
           "tool": "levenspiel",
           "marks": 1
@@ -15783,6 +15852,10 @@
           "in": "Estimation of θ and ψ from a measured branch"
         },
         {
+          "concept": "correlation-coefficient",
+          "in": "Estimation of θ and ψ from a measured branch"
+        },
+        {
           "concept": "ph",
           "in": "AlCl₃"
         }
@@ -17245,6 +17318,21 @@
         {
           "concept": "lagrange-multiplier",
           "in": "Data reconciliation"
+        }
+      ]
+    },
+    {
+      "tool": "quality-control",
+      "label": "Quality control",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "plug-flow-reactor",
+          "in": "Two lots are never equal"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "Scatter goes through the process"
         }
       ]
     },
