@@ -810,6 +810,6 @@ Acceptance (the four of rule §3): Theory Guide paragraphs with labels; the chap
    defines `core` so.  The siblings keep theirs.
 5. **The steam rule stays** (doubt 1), marked as an assumption.
 6. **No renaming of files that work.**  `optimizersMinlpFacts.ts`, `optimizersMinlpTable.json` and
-   `c1001_minlp_runs.py` keep their names in this item; a rename is a mechanical commit of the architect's at the end.
+   `c1001_minlp_runs.py` keep their names.
 7. **Two builders.**  A: slices 1, 2 and 4.  B: slice 3 (recorder, facts, the figures F7, F8a, F8b, F9 in a file of
    their own), mounted after A's page exists.
