@@ -268,7 +268,7 @@ struct MineralEntry
     std::string sameSolidAs;
     std::string constantOf;
     //  low-T D3: an IDENTITY-ONLY phase (no `equilibrium` in its record), a
-    //  mineral only under a Pitzer set whose solids.dat owns it.
+    //  mineral only under a set whose solids.dat owns it.
     bool        identityOnly = false;
 };
 
@@ -589,6 +589,12 @@ public:
     //  its G is the G whose equilibrium the solver found.  Read only.
     const AqueousActivity& activity() const { return *activity_; }
     const std::vector<MineralEntry>&       minerals()  const { return minerals_;  }
+    //  Under a set closed over solids, the sentence a refusal gives for a phase
+    //  the set does not carry (SetSolids.H); empty otherwise.
+    std::string whyNotPriced(const std::string& mineral) const;
+    //  Every ion a catalogue solid's dissolution names, priced here or not: a
+    //  closed set drops a solid's constant, and its ions stay masters.
+    const std::set<std::string>& dissolutionMasters() const { return dissolutionMasters_; }
     const std::vector<GasEntry>&           gases()     const { return gases_;     }
 
     //  The charge of a master's model-species record (case overlay /
@@ -671,6 +677,7 @@ public:
 private:
     std::vector<SpeciationReaction> reactions_;
     std::vector<MineralEntry>       minerals_;
+    std::set<std::string>           dissolutionMasters_;
     SolventIdentity                 solvent_;   // C1015: SolventIdentity::load(set_)
     std::vector<GasEntry>           gases_;     // optional `gases` section
     //  C697: network records NOT activated because the activity model's
@@ -693,7 +700,7 @@ private:
         std::string solid, phase, pair;
         double logK = 0.0, logKcatalogue = 0.0;
         std::vector<std::string> masters;
-        //  low-T D3: a Pitzer set's own solid (pair empty): the set, the
+        //  low-T D3: a set's own solid (pair empty): the set's label, the
         //  set's name for it when it differs (starkeyite for leonhardite),
         //  and whether the catalogue had a constant at all (an identity-only
         //  hydrate has none).
@@ -701,7 +708,7 @@ private:
         bool        catalogueHad = true;
     };
     std::vector<SetConstant>        setConstants_;
-    //  low-T D4/D3 under a closed Pitzer set: the network's complexes the set
+    //  low-T D4/D3 under a closed set: the network's complexes the set
     //  does not admit, and the catalogue solids within the set's ions that it
     //  does not own (each said once in the run header); the count of the
     //  other catalogue solids, which carry an ion foreign to the set.

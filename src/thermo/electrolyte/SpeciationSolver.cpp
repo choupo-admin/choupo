@@ -1142,6 +1142,8 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
         }
     }
 
+    //  The activity model's parameter set and its solids (null: the tree).
+    const SetSolids* const own = activity_->setSolids();
     {
         // The mineral kind is now per-file under standards/chemistry/mineralSolubility/
         // (the monolith electrolyte/minerals.dat is gone).  Dual leg, mirroring the
@@ -1231,10 +1233,10 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                     {
                         auto ph = sps->subDict(phase);
                         //  A phase with no `equilibrium` is IDENTITY ONLY
-                        //  (low-T D3: a hydrate whose constant only a Pitzer
+                        //  (low-T D3: a hydrate whose constant only a parameter
                         //  set holds): a mineral only under a set that owns
                         //  it, so a default run never sees it.
-                        const bool setOwns = pitzerSet_ && pitzerSet_->solid(phase);
+                        const bool setOwns = own && own->solid(phase);
                         if (!ph->found("equilibrium") && !setOwns) continue;
                         const DictPtr rxn = ph->found("dissolutionReaction")
                             ? ph->subDict("dissolutionReaction") : ph;
@@ -1316,29 +1318,34 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
             base->kt     = v.kt;       base->source = v.source;
             base->constantOf = v.mineral;
         }
-        //  A PITZER SET OWNS ITS SOLIDS' CONSTANTS (low-T D3).  Every solid of
-        //  the set's solids.dat, whatever its number of masters, takes the
-        //  set's constant (eq 32 through toner32ToAnalytic, the one loader):
-        //  keyed by the catalogue's phase name or by an alias (the set's own
-        //  name, starkeyite for leonhardite).  The stoichiometry stays the
-        //  catalogue component's.  A set solid with no catalogue phase has no
-        //  stoichiometry and refuses.  A CLOSED set is closed over solids: a
-        //  catalogue solid it does not own leaves the run (said once).
-        if (pitzerSet_ && pitzerSet_->hasSolids)
+        //  A SET OWNS ITS SOLIDS' CONSTANTS (low-T D3; one rule for every
+        //  activity model, SetSolids.H).  The model answers setSolids().  Null:
+        //  it reads the catalogue tree, and nothing below runs.  Else every
+        //  solid of the set's solids.dat, whatever its number of masters, takes
+        //  the set's constant: keyed by the catalogue's phase name or by an
+        //  alias (the set's own name, starkeyite for leonhardite).  The
+        //  stoichiometry stays the catalogue component's.  A set solid with no
+        //  catalogue phase has no stoichiometry and refuses.  A CLOSED set is
+        //  closed over solids: a catalogue solid it does not own, and every
+        //  one when it declares no solids.dat, leaves the run (said once): no
+        //  catalogue constant is priced against its liquid.
+        for (const auto& m : minerals_)
+            for (const auto& mm : m.masters) dissolutionMasters_.insert(mm.first);
+        if (own)
         {
             std::set<std::string> found;
             for (auto& m : minerals_)
             {
-                const PitzerSet::Solid* ss = pitzerSet_->solid(m.mineral);
+                const SetSolid* ss = own->solid(m.mineral);
                 if (!ss || !m.sameSolidAs.empty()) continue;
                 if (!found.insert(ss->name).second)
-                    throw std::runtime_error("speciation: Pitzer set "
-                        + pitzerSet_->name + " solid '" + ss->name + "' matches two"
+                    throw std::runtime_error("speciation: " + own->label()
+                        + " solid '" + ss->name + "' matches two"
                           " catalogue phases (by name and by alias); one solid, one"
                           " constant -- remove the alias or the duplicate phase.");
                 SetConstant sc;
                 sc.solid = m.mineral;   sc.phase = ss->name;
-                sc.set   = pitzerSet_->name;
+                sc.set   = own->label();
                 sc.alias = (ss->name != m.mineral) ? ss->name : std::string();
                 if (sc.alias.empty())
                     for (const auto& al : ss->aliases)
@@ -1349,54 +1356,38 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                 m.hasDH = false;  m.dH = 0.0;  m.dHmark = DatumMark{};
                 m.kt    = KTcorrection{};
                 toner32ToAnalytic(ss->coefficients, m.kt, m.logK25);
-                m.source     = "Pitzer set " + pitzerSet_->name + " solids.dat"
+                m.source     = own->label() + " solids.dat"
                              + (ss->source.empty() ? "" : ": " + ss->source);
-                m.constantOf = pitzerSet_->name;
+                m.constantOf = own->set;
                 sc.logK      = m.logK25;
                 setConstants_.push_back(std::move(sc));
             }
-            for (const auto& [k, ss] : pitzerSet_->solids)
+            for (const auto& [k, ss] : own->solids)
                 if (!found.count(k))
-                    throw std::runtime_error("speciation: Pitzer set "
-                        + pitzerSet_->name + " owns the solid '" + k + "', but no"
+                    throw std::runtime_error("speciation: " + own->label()
+                        + " owns the solid '" + k + "', but no"
                           " catalogue component has a solid phase of that name or of"
                           " its aliases -- the set holds the constant, the component"
                           " holds the stoichiometry (an identity-only record:"
                           " formula and `dissolutionReaction`, no `equilibrium`).");
-            if (pitzerSet_->closed)
+            if (own->closed)
             {
                 std::vector<MineralEntry> kept;
                 for (auto& m : minerals_)
                 {
-                    if (pitzerSet_->solid(m.mineral) && m.sameSolidAs.empty())
+                    if (own->solid(m.mineral) && m.sameSolidAs.empty())
                     {
                         kept.push_back(std::move(m));
                         continue;
                     }
-                    bool inside = true;
+                    bool inside = m.sameSolidAs.empty();
                     for (const auto& mm : m.masters)
-                        if (!pitzerSet_->admitsIon(mm.first)) { inside = false; break; }
-                    if (inside && m.sameSolidAs.empty())
-                        setExcludedSolids_.push_back(m.mineral);
-                    else
-                        ++setExcludedForeign_;
+                        if (!own->admitsIon(mm.first)) { inside = false; break; }
+                    if (inside) setExcludedSolids_.push_back(m.mineral);
+                    else        ++setExcludedForeign_;
                 }
                 minerals_ = std::move(kept);
             }
-        }
-        else if (pitzerSet_ && pitzerSet_->closed)
-        {
-            //  A closed set with no solids.dat owns no solid: no catalogue
-            //  constant is priced against its liquid (each said once).
-            for (const auto& m : minerals_)
-            {
-                bool inside = m.sameSolidAs.empty();
-                for (const auto& mm : m.masters)
-                    if (!pitzerSet_->admitsIon(mm.first)) { inside = false; break; }
-                if (inside) setExcludedSolids_.push_back(m.mineral);
-                else        ++setExcludedForeign_;
-            }
-            minerals_.clear();
         }
         if (caseLocal && thermoAnnounce())
             std::cerr << "[overlay] minerals: case-local " << cl.string()
@@ -1490,6 +1481,13 @@ std::vector<ExchangeReaction> SpeciationSolver::loadExchangeNetwork() const
                   << " ECLIPSES the standard catalogue (network taken whole, "
                   << net.size() << " half-reactions)\n";
     return net;
+}
+
+std::string SpeciationSolver::whyNotPriced(const std::string& mineral) const
+{
+    const SetSolids* own = activity_->setSolids();
+    if (!own || !own->closed || own->solid(mineral)) return {};
+    return own->whyNotPriced(mineral);
 }
 
 double SpeciationSolver::mineralMW(const std::string& mineral) const
@@ -2105,12 +2103,12 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 std::cout << "\n";
             }
         }
-        if (pitzerSet_ && pitzerSet_->closed
+        if (const SetSolids* own = activity_->setSolids(); own && own->closed
             && (!setExcludedSolids_.empty() || setExcludedForeign_ > 0))
         {
-            std::cout << "  [chemistry] Pitzer set " << pitzerSet_->name
+            std::cout << "  [chemistry] " << own->label()
                       << " is closed over solids: "
-                      << (pitzerSet_->hasSolids ? "a catalogue solid it does not own"
+                      << (own->declared ? "a catalogue solid it does not own"
                                                 : "it declares no solids.dat, so a"
                                                   " catalogue solid")
                       << " is not priced against its liquid";
@@ -2133,8 +2131,8 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             {
                 std::ostringstream os;
                 os << std::fixed << std::setprecision(4)
-                   << "  [chemistry] SI_" << sc.solid << " is on the constant of the"
-                      " Pitzer set " << sc.set
+                   << "  [chemistry] SI_" << sc.solid << " is on the constant of the "
+                   << sc.set
                    << (sc.alias.empty() ? std::string()
                                         : " (the set's name: " + sc.alias + ")")
                    << ": log K(25 C) " << sc.logK << ", eq 32 through"
@@ -2409,6 +2407,8 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             for (const auto& m : minerals_) if (m.mineral == nm) { me = &m; break; }
             if (!me)
             {
+                if (const std::string why = whyNotPriced(nm); !why.empty())
+                    throw std::runtime_error("equilibrate: " + why + ".");
                 std::ostringstream avail;
                 for (const auto& m : minerals_) avail << " " << m.mineral;
                 throw std::runtime_error("equilibrate: mineral '" + nm

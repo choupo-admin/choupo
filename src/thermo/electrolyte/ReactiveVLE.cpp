@@ -856,13 +856,10 @@ ReactiveVLE::masterComposition(const std::string& species) const
     //  and the engine refused the very `speciation` block it had written
     //  ("Master 'Na': the components carry 1.495e-04 kmol/s, the block
     //  declares 1.130e-04" -- the halite alone).  The mineral's masters ARE
-    //  masters; naming them is no new physics.
-    for (const auto& m : spec_->minerals())
-        for (const auto& [mm, nu] : m.masters)
-        {
-            (void)nu;
-            if (mm == species) return {{ species, 1.0 }};
-        }
+    //  masters; naming them is no new physics.  Read from the catalogue's
+    //  reactions, not from the priced solids: a set closed over solids may
+    //  price none (SetSolids.H), and Na and Cl are masters all the same.
+    if (spec_->dissolutionMasters().count(species)) return {{ species, 1.0 }};
     return {};
 }
 

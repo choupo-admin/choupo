@@ -184,6 +184,14 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
                     + a.first + "-" + c.first + " -- a missing interaction is refused, never"
                       " a zero.");
 
+    //  The solids of the set.  Closed: the ions it can price are its own.
+    solids_.kind = "extended UNIQUAC set";
+    solids_.set  = set;
+    for (const auto& p : sp_)
+        if (p.first != water_ && p.second.refused.empty()) solids_.ions.insert(p.first);
+    readSetSolids(records::resolveRecord("parameters/ExtendedUNIQUAC/" + set + "/solids.dat"),
+                  "extendedUNIQUACSolids", set + "-x", solids_);
+
     pHScale_ = "free H+ activity on the extended UNIQUAC single-ion scale of "
                + set + ", anchored on H+ (its UNIQUAC terms switched off, so its gamma"
                " is the Debye-Hueckel term; Thomsen, Rasmussen & Gani 1996 p. 3676)";

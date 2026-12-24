@@ -113,6 +113,8 @@ namespace electrolyte {
 // is a double sum over EVERY other ion, keyed by the (cation,anion) pair params
 // in pairs.dat, so the model must know WHICH ions are present, not just their
 // charges.  S1 left `name` empty (Davies-only); S2 fills it.
+struct SetSolids;      // the solids of a parameter set (SetSolids.H)
+
 struct IonState
 {
     std::vector<std::string> name;  // species identity (parallel to molality)
@@ -261,6 +263,12 @@ public:
     virtual PairComplexes pairComplexes(const std::string& /*cation*/,
                                         const std::string& /*anion*/) const
     { return {}; }
+
+    //  THE SOLIDS OF THE MODEL'S PARAMETER SET (SetSolids.H): the constants
+    //  that go with these activity coefficients.  Null (the default): the
+    //  model reads the catalogue tree and the catalogue's constants serve.
+    //  A closed set prices its own solids and no other.
+    virtual const SetSolids* setSolids() const { return nullptr; }
 
     //  THE HEAT OF MIXING (X2; sec:extended-uniquac).  One rule, named after
     //  no model: the relative enthalpy of the solution enters the liquid
