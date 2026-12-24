@@ -34,9 +34,9 @@ export const SBS_CITATIONS: readonly { file: string; line: number; contains: str
   { file: "src/propertyOps/ElectrolytePackageActivity.H", line: 24, contains: "selects a propertyPackage, the builder assembles a ThermoPackage" },
   { file: "src/propertyOps/ElectrolyteFit.H", line: 70, contains: "heldOut { every N; offset k; }" },
   { file: "src/thermo/electrolyte/ENRTLSingleSalt.H", line: 94, contains: "tau_m_ca * (298.15 / T)" },
-  { file: "src/thermo/DedicatedFormulation.cpp", line: 156, contains: 'const std::string reg = "parameters/solution/" + setFile' },
-  { file: "src/thermo/AqueousCaloric.cpp", line: 427, contains: "dilution in it (printed as omittedL, not added)" },
-  { file: "src/thermo/AqueousCaloric.cpp", line: 788, contains: "ON (calorimetric fit)" },
+  { file: "src/thermo/DedicatedFormulation.cpp", line: 157, contains: 'const std::string reg = "parameters/solution/" + setFile' },
+  { file: "src/thermo/AqueousCaloric.cpp", line: 431, contains: "dilution in it (printed as omittedL, not added)" },
+  { file: "src/thermo/AqueousCaloric.cpp", line: 792, contains: "ON (calorimetric fit)" },
 ];
 
 export const SBS_TITLE = "Pitzer and eNRTL on one solution";

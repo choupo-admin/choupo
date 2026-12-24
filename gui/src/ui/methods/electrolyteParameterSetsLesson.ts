@@ -31,7 +31,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 /** The source lines this lesson cites, each with a fragment it must contain
  *  (held by tests/electrolyteParameterSets.test.ts). */
 export const EP_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1031, contains: "legacy = true;" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1091, contains: "legacy = true;" },
   { file: "data/standards/parameters/Pitzer/pairs/Ca-SO4.dat", line: 25, contains: "complexes ( );" },
   { file: "data/standards/parameters/Pitzer/pairs/Ca-SO4.dat", line: 32, contains: "solidPhases ( gypsumAppelo2015 anhydriteAppelo2015 );" },
   { file: "data/standards/components/gypsum.dat", line: 28, contains: "sameSolidAs gypsum;" },
