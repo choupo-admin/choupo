@@ -247,7 +247,7 @@ export const EPL_STEPS: readonly LessonStep[] = [
       { sym: "l", means: "Second species of the pair." },
     ],
     leadsTo: { tool: "two-electrolyte-rulers", toolLabel: "Which model to choose", stepTitle: "What numbers does each ruler hold?",
-      body: "That chapter draws every pair of the set, sets this model beside Pitzer, eNRTL and the formulations of one mixture, and asks which one a task needs." },
+      body: "That chapter draws every pair of the set, sets this model beside the others of the engine, and asks which one a task needs." },
   },
 ];
 

@@ -7616,7 +7616,7 @@
     "electrolyte-property-ledger": {
       "references": [
         {
-          "text": "Thomsen, K.; Rasmussen, P.; Gani, R. (1996). Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems. Chem. Eng. Sci. 51(14), 3675–3683.",
+          "text": "Thomsen, K.; Rasmussen, P.; Gani, R. (1996). Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems. Chemical Engineering Science 51(14), 3675–3683.",
           "doi": "10.1016/0009-2509(95)00418-1",
           "note": "The extended UNIQUAC function and the parameter set of the chapter.",
           "verified": {

@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 312 records already exist
+## 1. Why an index, when 313 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 312 design records, **227 state a rejected alternative and 85 do not** —
+- Of 313 design records, **229 state a rejected alternative and 84 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -411,8 +411,9 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1010-heat-pump-glass-3d.md`](../design/c1010-heat-pump-glass-3d.md) | DESIGN | yes | **2026-12-20, C1010 DESIGNED and REVIEWED, not built** -- a typical vapour-compression heat pump as an augmented-glass 3D scene: one pure scene mounted in two chapters on their own runs (`heat-pump-cycle` ammonia, `cold-from-heat` water), no fluid toggle; both cases to 1 kg/s; COP and the condenser's desuperheat/subcool split are page arithmetic in one facts home, marked page; engine requests E1-E3 (review `docs/reviews/2026-12-20-c1010-design-review.md`, decisions R1-R13 in section 10) |
 | [`c1011-refrigerant-choice.md`](../design/c1011-refrigerant-choice.md) | DESIGN | yes | **2026-12-20, C1011 DESIGNED and REVIEWED, not built** -- which refrigerants the law allows and why some are energetically better: the EU fluorinated-gases regulation read from the consolidated text with its corrigenda into one dated JSON (gate check_dated_readings, nightly check_law_currency); the energy comparison by engine runs of one cycle over the catalogue fluids, blocked on engine defect E1 (two saturation temperatures at one pressure on a cubic); the law half lands first (decisions R1-R14 in section 10) |
 | [`c1012-optimisation-kkt-global-networks.md`](../design/c1012-optimisation-kkt-global-networks.md) | DESIGN | yes | **2026-12-20, C1012 DESIGNED and REVIEWED, not built** -- the KKT conditions shown on the engine's own certificate, a pooling problem with named carrier streams whose two optima the engine certifies today, McCormick relaxation and branch-and-bound as labelled page arithmetic under six conditions, heat-exchanger networks by the sequential route on three cases and a water-use network; engine requests ordered E9, E12, E3, E2a, E2b, E1, E10, E6, E8, E5, E4 (decisions R1-R11 in section 10) |
-| [`c1049-two-rulers.md`](../design/c1049-two-rulers.md) | DESIGN | no | **2026-12-24, C1049 DESIGNED, not built** -- the EduTool chapter on choosing an electrolyte model (Pitzer the fine ruler, extended UNIQUAC the coarse one, eNRTL for other solvents and amines, dedicated formulations): eight sections, seven figures possible from the branch build/extended-uniquac, three waiting for the engine, and five facts of the order that the branch qualifies |
-| [`c1050-properties-from-one-function.md`](../design/c1050-properties-from-one-function.md) | DESIGN | yes | **2026-12-24, C1050 DESIGNED and ACCEPTED, not built** -- how every property a unit operation needs comes out of one excess Gibbs function: a general chapter on ethanol-water (engine of main), then a chapter on one brine with extended UNIQUAC; rejected: one chapter on extended UNIQUAC alone, and an interactive page that follows one number |
+| [`c1049-two-rulers.md`](../design/c1049-two-rulers.md) | DESIGN | yes | **2026-12-24, C1049 DESIGNED and BUILT the same day** (`two-electrolyte-rulers`) -- the EduTool chapter on choosing an electrolyte model (Pitzer the fine ruler, extended UNIQUAC the coarse one, eNRTL for other solvents and amines, dedicated formulations): eight sections, seven figures possible from the branch build/extended-uniquac, three waiting for the engine, and five facts of the order that the branch qualifies |
+| [`c1050-properties-from-one-function.md`](../design/c1050-properties-from-one-function.md) | DESIGN | yes | **2026-12-24, C1050 DESIGNED, ACCEPTED and BUILT the same day** (`excess-properties`, `electrolyte-property-ledger`) -- how every property a unit operation needs comes out of one excess Gibbs function: a general chapter on ethanol-water (engine of main), then a chapter on one brine with extended UNIQUAC; rejected: one chapter on extended UNIQUAC alone, and an interactive page that follows one number |
+| [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
 
 ### Historical
@@ -466,7 +467,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**85 of 312 records state no rejected alternative.**  For a FORUM or a STUDY
+**84 of 313 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
