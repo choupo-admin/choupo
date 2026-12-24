@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/12Propanediol.dat"
         {
             type          imported;
-            sha256        "c409c477e38149f45b6c4c595b27e4671838a2523b549c821d773f9e8e4745bb";
-            computationalSha256 "6d69cedf35f359bb82b9f96b941054fed9693709ceac08352ab43dba5c2cfc43";
+            sha256        "9bbbb4a7cbedff9f9676c68d94a634f2380345777fa29ba2e7dae0eb0fef2e4b";
+            computationalSha256 "d871c2c0469e98ffe069e0fa7db336cc5856acdeea11db32fbcfe292ecc0e0f9";
             origin        "data/standards/components/12Propanediol.dat";
-            originSha256  "05fa18c3ed58adca9c2cf0b10321be55c8ec74d0815208903d50188c09899fb4";
+            originSha256  "e2d104ab8807c8fc66bf192513815838625638e2e7de60b813722bdc12e94273";
             release       Choupo-2608;
         }
         "components/cyclohexane.dat"
         {
             type          imported;
-            sha256        "6e9c77d143be165e7f62c31dfda1de7fc130983a69186068273126f2bb968285";
-            computationalSha256 "04364dec902d4e12d65dadb6aa208108b37ad08210b3ec980b8e4ef259f64cdc";
+            sha256        "04a27ddb2e536a6bc6fcb8b6867b5cdceeb1bc12ac58e1805c4038130472c859";
+            computationalSha256 "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
             origin        "data/standards/components/cyclohexane.dat";
-            originSha256  "0115ae582f156445955d331ea388b9ac1a51f226207a24f74fe9ab3cc14b4d69";
+            originSha256  "6d87032b0d852c7bc802ddf010b655331b0ab82d32333253a683f1f883647ded";
             release       Choupo-2608;
         }
         "parameters/NRTL/12Propanediol-cyclohexane.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/12Propanediol-cyclohexane.dat"
         {
             type          imported;
-            sha256        "6ca747754b93e447398514432ba8a318c4c2acbbc6ffd609de5bb444a4320c12";
-            computationalSha256 "e1b608b58b5d539f480e9f955161be0d8e2dd9be112970d4c32155b9996ed60f";
+            sha256        "8be694ff155d5da238c59c3df3d9a42f3e1a8a1a2f45f0e8700eb9d1eb30c2e7";
+            computationalSha256 "642cb4d419288021a56f74eac8d8cb60f85b0403a652fa9437541b0e5c3d7a6b";
             origin        "data/standards/parameters/UNIQUAC/12Propanediol-cyclohexane.dat";
-            originSha256  "41db77020f53082a934b279c95993b18beeb6dbd167f73c3a3005d21b7b07dbc";
+            originSha256  "65e8251b00eb240f4e555ce2aeec2d04d34c7f4a8f50574dced8ca0a5783167d";
             release       Choupo-2608;
         }
         "parameters/Wilson/12Propanediol-cyclohexane.dat"
         {
             type          imported;
-            sha256        "3257845544e1f985c102aa0a745a574abed271b841144a3047c3cef8a85f32d5";
-            computationalSha256 "b2f205dd3ee8cf11982b3357c80600941482d41311e8c04a2cb4d2e7e27c0cea";
+            sha256        "f542325ccd684ab5b11e51bc828a5b1b73bd9b17cf059d707dc2531d4360f65f";
+            computationalSha256 "62485c57f13165483307dc52a35ff66823557a1651fa23894cf0ab26057b139c";
             origin        "data/standards/parameters/Wilson/12Propanediol-cyclohexane.dat";
-            originSha256  "797ff66244c16716b2d5e2e23c0564de71f2f4fbad3bf5d3120558c14982665a";
+            originSha256  "bdc41d385361ac265539d8ce4ceb271e5108650a47aae91369aebca719b1a7d1";
             release       Choupo-2608;
         }
     }

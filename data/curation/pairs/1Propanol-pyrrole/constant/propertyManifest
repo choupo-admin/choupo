@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/1Propanol.dat"
         {
             type          imported;
-            sha256        "13f21aa546fa0847052f0158a65b23979145b7033a791e9508d9410ef9684e8b";
-            computationalSha256 "95cecd58a68b3db6dc9e540a083c8a167127cf8781e836662598dcc0ebbe0b7d";
+            sha256        "43bf55428ba6864881acdcb95faca6823696e275f9932ed9389885561e0961cf";
+            computationalSha256 "83aa2d2c18ed33fbfb5d2041f42287595dd246725ae75242ae5a0c1dd88710ea";
             origin        "data/standards/components/1Propanol.dat";
-            originSha256  "c195e55f4a94e4a58aca3703d644f362c546f295ca510a80bf926ae0c53ecff7";
+            originSha256  "1855d84eb488df732a03a5c349c9e6b51266026ddaebcdcc38f9886c73545759";
             release       Choupo-2608;
         }
         "components/pyrrole.dat"
         {
             type          imported;
-            sha256        "c77f91d1f3d077c6018793f73e5ca763d8e08416e19bb5cbc42ba80f7ac87c6c";
-            computationalSha256 "583f36ca82f9d9f09735f35422e187885ad926d00c5f1b1e1949ecdf83b11671";
+            sha256        "c1995b2b09245084db5ca2765acc130b8355708ad592162d4708fe3764d8996b";
+            computationalSha256 "41ae1e580b99b606b0b37b6d38bcaf3dd3b424141d165bb9a30e964f1abb2c7a";
             origin        "data/standards/components/pyrrole.dat";
-            originSha256  "834edcaffe6097db0cc047fd31294b88bd7fb5d09f9bf23ed36b668cfc8412f5";
+            originSha256  "2f4ff2bfddcba55eddbe8ff14fe5af62cfd63177837dda528c9783a5c2f34a24";
             release       Choupo-2608;
         }
         "parameters/NRTL/1Propanol-pyrrole.dat"
@@ -55,10 +55,10 @@ propertyManifest
         "parameters/Wilson/1Propanol-pyrrole.dat"
         {
             type          imported;
-            sha256        "3208b41b358edce2b711e59e0fb96875ce4cb45502228b7aa53c298b5f0049b9";
-            computationalSha256 "2c6f87082c535311a314fa7ae9d0eea743c5dee18303f392a2c285190c146ff1";
+            sha256        "bca0080222a811f8c8ada58b8b0f2343acb625e7ce57a725d2861767951b09fd";
+            computationalSha256 "123da94f03df2580a1820c3234a35830ce7bd3e8987bca582e7bb30969444456";
             origin        "data/standards/parameters/Wilson/1Propanol-pyrrole.dat";
-            originSha256  "360103c9f886209ff0075c2907b9b45f5d720df6d5b543815ff0795899df22e0";
+            originSha256  "5f4b36b39b5e98c47237af9510e1eac9fdd531826b164233069d64a332c32778";
             release       Choupo-2608;
         }
     }

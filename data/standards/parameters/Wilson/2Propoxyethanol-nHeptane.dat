@@ -19,7 +19,7 @@
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
   its fitting pipeline (the NRTL case's own evidence and kept points, the
   max |T_model - T| over the kept points, graded 1 / 2 / 4 K -- DEV.md 4c C285, C294;
-  THIS fit: severe in-sample, 2.2357 K; one liquid across its
+  THIS fit: severe in-sample, 2.2403 K; one liquid across its
   validity span), and NO HUMAN HAS REVIEWED IT.  The engine says so on every
   run that reads it, and voices a warning or a severe grade beside it.
   Nothing was held out: the `validation {}` block says so, and the
@@ -44,8 +44,8 @@ parameters
 {
     i           nHeptane;
     j           2Propoxyethanol;
-    A_ij        543.01625749;   // J/mol
-    A_ji        6294.58899986;   // J/mol
+    A_ij        579.64676227;   // J/mol
+    A_ji        6257.81586616;   // J/mol
 }
 
 provenance
@@ -58,13 +58,13 @@ provenance
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
     fitGrade      severe;   // DEV.md 4c C285 (C294): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxTemperatureError_K 2.2357;
-    fitGradeIdealMaxTemperatureError_K 20.7535;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 2.2357 K < 20.7535 K
+    fitGradeMaxTemperatureError_K 2.2403;
+    fitGradeIdealMaxTemperatureError_K 20.7535;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 2.2403 K < 20.7535 K
     promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-12";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -83,11 +83,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          301.13958645;
-    rms_K         0.95261223;
+    chi2          301.52358900;
+    rms_K         0.95173371;
     nDataPoints   30;
     identifiable  true;
-    maxAbsCorr    0.88255019;
+    maxAbsCorr    0.88245348;
 
     validity
     {
@@ -118,8 +118,8 @@ curation
     outliersDropped 2;
     pointsKept      30;
     noBubblePoint   0;
-    maxAbsError     2.2357 K;
-    meanAbsError    0.6547 K;
+    maxAbsError     2.2403 K;
+    meanAbsError    0.6550 K;
     acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
     gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
     grade           severe;

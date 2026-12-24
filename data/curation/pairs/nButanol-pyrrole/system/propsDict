@@ -88,10 +88,10 @@
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
   not argued). Beside fit_nrtl's max |dT| 0.287 K (clean) on the same
-  kept points. fit_wilson: A_ij = 537.9, A_ji = 1059.1 J/mol over 22 kept
+  kept points. fit_wilson: A_ij = 769.3, A_ji = 828.2 J/mol over 22 kept
   points: max |dT| 0.283 K, mean 0.117 K, graded clean -> accepted;
-  fit_wilson_start2 lands on the same pair (537.9, 1059.1). PROMOTED on
-  2026-11-11 into data/standards/parameters/Wilson/nButanol-pyrrole.dat
+  fit_wilson_start2 lands on the same pair (769.3, 828.2). PROMOTED on
+  2026-12-24 into data/standards/parameters/Wilson/nButanol-pyrrole.dat
   as reviewStatus autoPromoted, review by none, because: fit grade clean
   -- max |dT| 0.283 K over the 22 kept points, one liquid across the
   validity span. UNIQUAC: not fitted -- pyrrole carries no UNIQUAC r and

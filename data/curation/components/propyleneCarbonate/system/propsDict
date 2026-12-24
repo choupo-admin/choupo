@@ -1,0 +1,162 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  propyleneCarbonate -- the vapour pressure of propyleneCarbonate, REFITTED to
+  measurements (DEV.md 4c C281 and C283).  Written by `bin/choupo-curate vp
+  propyleneCarbonate`; everything above the RESULT paragraph is the DECLARATION,
+  committed before any fit ran, so it can be read against the result.
+
+  WHY.  The catalogue record carried an Antoine copied from the import
+  database, and the laboratories below agree with each other against it.  Here a three-parameter Antoine is fitted to EVERY
+  usable laboratory's measurements of it.
+
+  STUDIES (one per article, extracted by `choupo-thermoml extract-vp`; ranked
+  by points, ties by DOI):
+      10.1021/acs.jced.7b00578         70 pts  278.19-362.53 K  Pokorny; Stejfa; Fulem; Cervinka et al.
+      10.1021/je049950g                25 pts  348.15-473.15 K  Nasirzadeh; Neueder; Kunz
+      10.1021/je034173q                19 pts  459.85-513.25 K  Chernyak; Clements
+      10.1016/j.fluid.2008.03.013      18 pts  298.4-344.9 K  Verevkin; Toktonov; Chernyak; Schaffner et al.
+      10.1021/je100803e                 7 pts  407.97-485.91 K  Mathuni; Kim; Park
+  SET ASIDE BY NAME:
+      10.1016/j.jct.2014.07.004: 6 pressure points, set aside in system/curationDict
+      10.1021/acs.jced.5b00064: 1 pressure point(s), fewer than 5
+
+  FIT AND GRADED ACCEPTANCE (DEV.md 4c C285, Vitor 2026-11-10; the evidence,
+  objective and outliers of C283; declared before the fit).
+  EVIDENCE: every study above is fitted; none is held out (C283 amended:
+  laboratories disagree with each other by more than they claim, so the
+  test is agreement across all of them, not one laboratory's claimed
+  precision).  OBJECTIVE: `objective { method twoStage; }` -- least
+  squares in log10 P for a first estimate, then the LARGEST relative error in
+  P, (P_model - P)/P, over the kept points minimised from it (Vitor's
+  practice, C280); both answers kept.  OUTLIERS: after the least-squares
+  stage a point with a relative P error above 15 % (three times
+  the acceptance) is DISCARDED BY NAME (its study DOI, T and P), listed in
+  the result and the record, and the fit repeated without it, once
+  (`outliers { maxRelativeError 15 percent; }`).  ACCEPTANCE,
+  GRADED, the DEFAULT of C285: the maximum relative P error over all kept
+  points is graded clean up to 5 %, warning up to
+  10 %, severe up to 20 % and refused above; where the
+  normal-boiling-point condition below applies, the absolute gap is graded
+  clean up to 1 K, warning up to 2 K, severe up to
+  4 K and refused above.  The fit's grade is the WORSE of the
+  two.  A clean, warning or severe fit is ACCEPTED and promoted (autoPromoted,
+  humanReviewed false) with `fitGrade <grade>;` and the deciding numbers in
+  its provenance entry, which the component loader voices on every run that
+  uses it (a warning or a severe grade); a refused one is not promoted.  This
+  case's `system/curationDict` declares the acceptance (these same limits); a case
+  that needs another acceptance declares it there, with its reason.  The
+  AmbroseWalton curve's errors on the same points are reported beside the
+  fit's, as information.
+
+  EVIDENCE DECLARED in system/curationDict: a study has at least 5
+  point(s) (the default is 5); set aside by name:
+  10.1016/j.jct.2014.07.004. Reason: it states an expanded uncertainty of
+  about 90 % at 327-353 K and lies 10 to 17 % above three other
+  laboratories that agree within 6 % there (10.1021/acs.jced.7b00578,
+  10.1016/j.fluid.2008.03.013, 10.1021/je049950g)
+
+  NORMAL BOILING POINT: the record's Tb 514.9 K is one of the points fitted (constant/normalBoilingPoint.dat: Tb, 101.325 kPa), because the laboratories stop short of it and an Antoine fitted to them alone is free there.  The curve's error at Tb is therefore graded with the others, as a pressure, and the temperature criterion does not apply.
+
+  EARLIER FITS, SUPERSEDED BY THIS DECLARATION
+  @@EARLIER-BEGIN@@
+  C285, every study of 5 points or more: WHAT THE RUN FOUND (pinned in
+  `expected`; measured, not argued). Objective twoStage. Antoine
+  log10(Psat/bar) = 4.464177 - 2031.6373/(T + -61.3527), in-sample R2
+  0.999800 over 145 kept points, 278.19-514.9 K (10.1021/acs.jced.7b00578
+  70/70 kept; 10.1021/je049950g 25/25 kept; 10.1021/je034173q 19/19 kept;
+  10.1016/j.fluid.2008.03.013 18/18 kept; 10.1021/je100803e 7/7 kept;
+  10.1016/j.jct.2014.07.004 5/6 kept). Relative error in P over the kept
+  points: mean 3.5299 %, max 10.6117 %; AmbroseWalton on the same points:
+  mean 43.0817 %, max 72.2192 %. Outliers discarded:
+  10.1016/j.jct.2014.07.004 T=327.12 K P=57 Pa err=17.86 %. Its own
+  normal boiling point (101.325 kPa): 517.03 K. PROMOTABLE by
+  `bin/choupo-curate vp propyleneCarbonate --promote`: fit grade severe
+  under the DEFAULT graded acceptance of DEV.md 4c C285 (no
+  system/curationDict), 6 studies, 145 points kept, 1 discarded as
+  outliers; max relative error 10.61 % (mean 3.53 %), grade severe
+  (limits 5 / 10 / 20 %); Tb inside the kept points' range, normal
+  boiling point 517.03 K, +2.13 K from the record's Tb 514.9 K (reported,
+  not a condition); AmbroseWalton on the same points mean 43.08 % / max
+  72.22 %
+  @@EARLIER-END@@
+
+  NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
+  series by DOI, NIST URL and sha256; `bin/choupo-curate fetch` regenerates
+  them into constant/archiveExtracts/ (gitignored).
+
+  RESULT
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
+  Objective twoStage. Antoine log10(Psat/bar) = 4.526381 - 2057.7498/(T +
+  -59.2532), in-sample R2 0.999878 over 140 kept points, 278.19-514.9 K
+  (10.1021/acs.jced.7b00578 70/70 kept; 10.1021/je049950g 25/25 kept;
+  10.1021/je034173q 19/19 kept; 10.1016/j.fluid.2008.03.013 18/18 kept;
+  10.1021/je100803e 7/7 kept). Relative error in P over the kept points:
+  mean 3.2147 %, max 5.5361 %; AmbroseWalton on the same points: mean
+  43.0202 %, max 72.2192 %. Outliers discarded: none. Its own normal
+  boiling point (101.325 kPa): 514.44 K. PROMOTED on 2026-12-24 into
+  data/standards/components/propyleneCarbonate.dat as reviewStatus
+  autoPromoted, review by none, because: fit grade warning under the
+  graded acceptance declared in system/curationDict (the default limits
+  of DEV.md 4c C285, unchanged), 5 studies, 140 points kept, 0 discarded
+  as outliers; max relative error 5.536 % (mean 3.215 %), grade warning
+  (limits 5 / 10 / 20 %); Tb inside the kept points' range, normal
+  boiling point 514.44 K, -0.46 K from the record's Tb 514.9 K (reported,
+  not a condition); AmbroseWalton on the same points mean 43.02 % / max
+  72.22 %
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name       fit_antoine;
+        type       vaporPressureFit;
+        component  propyleneCarbonate;
+
+        evidence
+        (
+            {
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-acs.jced.7b00578.dat";
+                identity  { doi "10.1021/acs.jced.7b00578"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je049950g.dat";
+                identity  { doi "10.1021/je049950g"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je034173q.dat";
+                identity  { doi "10.1021/je034173q"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-j.fluid.2008.03.013.dat";
+                identity  { doi "10.1016/j.fluid.2008.03.013"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je100803e.dat";
+                identity  { doi "10.1021/je100803e"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/normalBoilingPoint.dat";
+                role      fit;
+            }
+        );
+
+        objective  { method twoStage; }
+        outliers   { maxRelativeError 15 percent; }
+
+        output     { file fit_antoine.csv; }
+    }
+);

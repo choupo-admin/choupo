@@ -19,7 +19,7 @@
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
   its fitting pipeline (the NRTL case's own evidence and kept points, the
   max |P_model - P|/P over the kept points, graded 5 / 10 / 20 % -- DEV.md 4c C285, C294;
-  THIS fit: warning in-sample, 6.1955 %; one liquid across its
+  THIS fit: clean in-sample, 2.8506 %, CAPPED at warning by C300 (singleTemperature and singleLaboratory); one liquid across its
   validity span), and NO HUMAN HAS REVIEWED IT.  The engine says so on every
   run that reads it, and voices a warning or a severe grade beside it.
   Nothing was held out: the `validation {}` block says so, and the
@@ -44,10 +44,10 @@ parameters
 {
     i           ethylPropionate;
     j           2Ethoxyethanol;
-    a_ij        413.38508359;
+    a_ij        -11.55245669;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        -218.44704663;
+    a_ji        82.83717142;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -62,12 +62,13 @@ provenance
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
     fitGrade      warning;   // DEV.md 4c C285 (C294): max |P_model - P|/P over the kept points, graded 5 / 10 / 20 %
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxRelativeError_pct 6.1955;
+    fitGradeCap   ( singleTemperature singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
+    fitGradeMaxRelativeError_pct 2.8506;
     promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-11";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -81,21 +82,21 @@ provenance
             system    "ethylPropionate + 2Ethoxyethanol";
         }
     );
-    fingerprint "3dcdd059c765270b";   // of the declaration, frozen before the fit
+    fingerprint "91f6296a470be8bf";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.04569324;
-    rms_rel       0.04664621;
-    nDataPoints   21;
+    chi2          0.00849858;
+    rms_rel       0.01965450;
+    nDataPoints   22;
     identifiable  true;
-    maxAbsCorr    0.99031431;
+    maxAbsCorr    0.99801771;
 
     validity
     {
         temperature { min 313.15 K; max 313.15 K; }
-        pressure    { min 3129 Pa; max 10267 Pa; }
+        pressure    { min 2437 Pa; max 10267 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
 }
@@ -120,14 +121,14 @@ curation
     residual        P_bubble;
     residualScale   relative;   // (P_model - P)/P at each point's stated T
     outlierLimit_pct 20;   // the NRTL least-squares stage's, reused
-    outliersDropped 1;
-    pointsKept      21;
+    outliersDropped 0;
+    pointsKept      22;
     noBubblePoint   0;
-    maxRelError_pct 6.1955;
-    meanRelError_pct 4.2331;
+    maxRelError_pct 2.8506;
+    meanRelError_pct 1.7723;
     acceptance      graded;   // max relative pressure error over the kept points, DEV.md 4c C285 (C291)
     gradeLimits_pct (5 10 20);   // upper limits of clean / warning / severe; above, refused
-    grade           warning;
+    grade           clean;
     oneLiquid       true;   // arm (f) on this model's own equation over the validity span
     temperatures    1;   // distinct stated temperatures in the kept evidence
     laboratories    1;   // distinct articles in the kept evidence

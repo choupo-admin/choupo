@@ -59,11 +59,11 @@
   OUTLIERS DISCARDED AFTER THE LEAST-SQUARES STAGE:
   @@OUTLIERS-BEGIN@@
       4 point(s) of 60: doi 10.1016/j.tca.2016.12.010 row 5: x 0.0513, P
-      13.320 kPa, T 423.29 K, dT +3.94 K; doi 10.1016/j.tca.2016.12.010
-      row 9: x 0.0710, P 13.320 kPa, T 418.85 K, dT +4.63 K; doi
+      13.320 kPa, T 423.29 K, dT +3.34 K; doi 10.1016/j.tca.2016.12.010
+      row 9: x 0.0710, P 13.320 kPa, T 418.85 K, dT +4.11 K; doi
       10.1016/j.tca.2016.12.010 row 13: x 0.1016, P 13.320 kPa, T 412.93
-      K, dT +4.70 K; doi 10.1016/j.tca.2016.12.010 row 17: x 0.2109, P
-      13.320 kPa, T 394.17 K, dT +4.02 K
+      K, dT +4.28 K; doi 10.1016/j.tca.2016.12.010 row 17: x 0.2109, P
+      13.320 kPa, T 394.17 K, dT +3.87 K
   @@OUTLIERS-END@@
 
   @@MODELS-BEGIN@@
@@ -80,33 +80,36 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 1 / 2 / 4 K (max
   |T_model - T|), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: FITTED (r and q written afterwards into the components by
-  bin/curate/uniquac_rq_from_groups.py, C325; declared here after the Wilson fit). Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: FITTED. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dT| 3.061 K (severe) on the same
-  kept points. fit_uniquac: a_ij = -152.3, a_ji = 124.4 K over 56 kept
-  points: max |dT| 5.179 K, mean 2.025 K, graded refused -> notAccepted;
-  fit_uniquac_start2 lands on the same pair (-152.3, 124.4). NOT
-  PROMOTABLE: fit grade refused -- max |dT| 5.179 K over the 56 kept
+  not argued). Beside fit_nrtl's max |dT| 3.001 K (severe) on the same
+  kept points. fit_uniquac: a_ij = -153.5, a_ji = 125.4 K over 56 kept
+  points: max |dT| 5.172 K, mean 2.044 K, graded refused -> notAccepted;
+  fit_uniquac_start2 lands on the same pair (-153.5, 125.4). NOT
+  PROMOTABLE: fit grade refused -- max |dT| 5.172 K over the 56 kept
+  points. fit_wilson: A_ij = 6723.7, A_ji = -7530.4 J/mol over 56 kept
+  points: max |dT| 4.032 K, mean 0.790 K, graded refused -> notAccepted;
+  fit_wilson_start2 lands on the same pair (6723.7, -7530.4). NOT
+  PROMOTABLE: fit grade refused -- max |dT| 4.032 K over the 56 kept
   points.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = -612.2 K, b_ji = 458.3 K over 56 kept points of 1
-  laboratories (4 discarded): max |dT| 3.061 K, mean 0.785 K, graded
+  fit_nrtl: b_ij = -616.3 K, b_ji = 461.0 K over 56 kept points of 1
+  laboratories (4 discarded): max |dT| 3.001 K, mean 0.760 K, graded
   severe (limits 1 / 2 / 4 K) -> accepted. fit_nrtl_start2 lands on A
-  DIFFERENT pair (2153.6, -908.5). PROMOTED on 2026-11-12 into
+  DIFFERENT pair (2162.3, -910.2). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/1Decanol-morpholine.dat as reviewStatus
-  autoPromoted, review by none, because: fit grade severe -- max |dT|
-  3.061 K over the 56 kept points, one liquid across the validity span;
-  BEATS THE IDEAL MIXTURE (C334): 3.0606 K against ideal 15.8161 K
+  autoPromoted, humanReviewed false, regraded in place by the C286
+  re-run, because: fit grade severe -- max |dT| 3.001 K over the 56 kept
+  points (limits 1 / 2 / 4 K), one liquid across the validity span
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this
@@ -237,126 +240,6 @@ operations
     }
     // @@C294-OPS-BEGIN@@ -- UNIQUAC and Wilson on the NRTL fit's own evidence (DEV.md 4c C294)
     {
-        name        fit_wilson;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij;  initial 0;  min -30000;  max 30000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji;  initial 0;  min -30000;  max 30000; }
-        );
-
-        thermo   // the model, as a fragment of the case's system (C294)
-        {
-            equilibrium
-            {
-                liquid
-                {
-                    activityModel
-                    {
-                        model Wilson;
-                        binaryParameters   // the FIT'S starting point
-                        {
-                            morpholine-1Decanol { i morpholine; j 1Decanol; A_ij 0; A_ji 0; }
-                        }
-                    }
-                    standardState pureLiquid;
-                }
-            }
-        }
-
-        evidence
-        (
-            {
-                dataset  "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
-                role     fit;
-                discard  ( 5 9 13 17 );   // the NRTL fit's outliers, reused: decided once (C294)
-            }
-        );
-
-        objective { method twoStage;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble;
-            components  ( morpholine 1Decanol );
-            weighting   uncertainty;
-        }
-
-        options
-        {
-            maxIter      80;
-            tolerance    1.0e-6;
-            fdStep       1.0e-4;
-            lambda0      1.0e-3;
-        }
-
-        output
-        {
-            fit_log    fit_history_wilson.csv;
-            parity     parity_wilson.csv;
-            proposal   1Decanol-morpholine.Wilson.proposal.dat;
-        }
-    }
-    {
-        name        fit_wilson_start2;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij;  initial 4000;  min -30000;  max 30000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji;  initial -2000;  min -30000;  max 30000; }
-        );
-
-        thermo   // the model, as a fragment of the case's system (C294)
-        {
-            equilibrium
-            {
-                liquid
-                {
-                    activityModel
-                    {
-                        model Wilson;
-                        binaryParameters   // the FIT'S starting point
-                        {
-                            morpholine-1Decanol { i morpholine; j 1Decanol; A_ij 0; A_ji 0; }
-                        }
-                    }
-                    standardState pureLiquid;
-                }
-            }
-        }
-
-        evidence
-        (
-            {
-                dataset  "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
-                role     fit;
-                discard  ( 5 9 13 17 );   // the NRTL fit's outliers, reused: decided once (C294)
-            }
-        );
-
-        objective { method twoStage;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble;
-            components  ( morpholine 1Decanol );
-            weighting   uncertainty;
-        }
-
-        options
-        {
-            maxIter      80;
-            tolerance    1.0e-6;
-            fdStep       1.0e-4;
-            lambda0      1.0e-3;
-        }
-
-        output
-        {
-            parity     parity_wilson_start2.csv;
-        }
-    }
-    {
         name        fit_uniquac;
         type        fitParameters;
 
@@ -476,20 +359,128 @@ operations
             parity     parity_uniquac_start2.csv;
         }
     }
+    {
+        name        fit_wilson;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij;  initial 0;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji;  initial 0;  min -30000;  max 30000; }
+        );
+
+        thermo   // the model, as a fragment of the case's system (C294)
+        {
+            equilibrium
+            {
+                liquid
+                {
+                    activityModel
+                    {
+                        model Wilson;
+                        binaryParameters   // the FIT'S starting point
+                        {
+                            morpholine-1Decanol { i morpholine; j 1Decanol; A_ij 0; A_ji 0; }
+                        }
+                    }
+                    standardState pureLiquid;
+                }
+            }
+        }
+
+        evidence
+        (
+            {
+                dataset  "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
+                role     fit;
+                discard  ( 5 9 13 17 );   // the NRTL fit's outliers, reused: decided once (C294)
+            }
+        );
+
+        objective { method twoStage;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble;
+            components  ( morpholine 1Decanol );
+            weighting   uncertainty;
+        }
+
+        options
+        {
+            maxIter      80;
+            tolerance    1.0e-6;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            fit_log    fit_history_wilson.csv;
+            parity     parity_wilson.csv;
+            proposal   1Decanol-morpholine.Wilson.proposal.dat;
+        }
+    }
+    {
+        name        fit_wilson_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij;  initial 4000;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji;  initial -2000;  min -30000;  max 30000; }
+        );
+
+        thermo   // the model, as a fragment of the case's system (C294)
+        {
+            equilibrium
+            {
+                liquid
+                {
+                    activityModel
+                    {
+                        model Wilson;
+                        binaryParameters   // the FIT'S starting point
+                        {
+                            morpholine-1Decanol { i morpholine; j 1Decanol; A_ij 0; A_ji 0; }
+                        }
+                    }
+                    standardState pureLiquid;
+                }
+            }
+        }
+
+        evidence
+        (
+            {
+                dataset  "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
+                role     fit;
+                discard  ( 5 9 13 17 );   // the NRTL fit's outliers, reused: decided once (C294)
+            }
+        );
+
+        objective { method twoStage;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble;
+            components  ( morpholine 1Decanol );
+            weighting   uncertainty;
+        }
+
+        options
+        {
+            maxIter      80;
+            tolerance    1.0e-6;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            parity     parity_wilson_start2.csv;
+        }
+    }
     // @@C294-OPS-END@@
     // @@C294-READBACK-BEGIN@@ -- each model's record, read as the catalogue reads it
-    {
-        name        txy_wilson;
-        type        propertyScan1D;
-        vary        { variable x[morpholine];  from 0.0;  to 1.0;  n 101; }
-        state       { P 94.9 kPa;  composition { morpholine 0.5;  1Decanol 0.5; } }
-        thermo
-        {
-            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
-        }
-        properties  ( T_bubble  y_eq_morpholine );
-        output      { file txy_wilson.csv; }
-    }
     {
         name        txy_uniquac;
         type        propertyScan1D;
@@ -501,6 +492,18 @@ operations
         }
         properties  ( T_bubble  y_eq_morpholine );
         output      { file txy_uniquac.csv; }
+    }
+    {
+        name        txy_wilson;
+        type        propertyScan1D;
+        vary        { variable x[morpholine];  from 0.0;  to 1.0;  n 101; }
+        state       { P 94.9 kPa;  composition { morpholine 0.5;  1Decanol 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
+        }
+        properties  ( T_bubble  y_eq_morpholine );
+        output      { file txy_wilson.csv; }
     }
     // @@C294-READBACK-END@@
 );

@@ -215,8 +215,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ij  16300;   // +/- 4200 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ji  -4375;   // +/- 83 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ij  16200;   // +/- 4200 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ji  -4233;   // +/- 83 (1 sigma, from the fit)
     }
 
     evidence
@@ -261,8 +261,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ij  16300;   // +/- 4200 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ji  -4375;   // +/- 83 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ij  16200;   // +/- 4200 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.12Propanediol-13Butanediol.A_ji  -4233;   // +/- 83 (1 sigma, from the fit)
     }
 
     evidence

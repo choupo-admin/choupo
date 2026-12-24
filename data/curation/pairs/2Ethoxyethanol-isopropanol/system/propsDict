@@ -76,42 +76,43 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 1 / 2 / 4 K (max
   |T_model - T|), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: FITTED. Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: FITTED. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dT| 0.749 K (clean) on the same
-  kept points. fit_uniquac: a_ij = -169.4, a_ji = 245.0 K over 12 kept
-  points: max |dT| 0.753 K, mean 0.227 K, graded clean -> accepted;
-  fit_uniquac_start2 lands on the same pair (-169.4, 245.0). PROMOTED on
-  2026-11-11 into
+  not argued). Beside fit_nrtl's max |dT| 0.896 K (clean) on the same
+  kept points. fit_uniquac: a_ij = -213.7, a_ji = 333.6 K over 12 kept
+  points: max |dT| 0.826 K, mean 0.281 K, graded clean -> accepted;
+  fit_uniquac_start2 lands on the same pair (-213.7, 333.6). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/2Ethoxyethanol-isopropanol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
-  max |dT| 0.753 K over the 12 kept points, one liquid across the
-  validity span. fit_wilson: A_ij = 3444.4, A_ji = -2115.3 J/mol over 12
-  kept points: max |dT| 0.754 K, mean 0.231 K, graded clean -> accepted;
-  fit_wilson_start2 lands on the same pair (3444.4, -2115.3). PROMOTED on
-  2026-11-11 into
+  max |dT| 0.826 K over the 12 kept points, one liquid across the
+  validity span. fit_wilson: A_ij = 4816.5, A_ji = -2638.1 J/mol over 12
+  kept points: max |dT| 0.755 K, mean 0.243 K, graded clean -> accepted;
+  fit_wilson_start2 lands on the same pair (4816.5, -2638.1). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/Wilson/2Ethoxyethanol-isopropanol.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
-  max |dT| 0.754 K over the 12 kept points, one liquid across the
+  max |dT| 0.755 K over the 12 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = -274.0 K, b_ji = 458.2 K over 12 kept points of 1
-  laboratories (0 discarded): max |dT| 0.749 K, mean 0.222 K, graded
+  fit_nrtl: b_ij = -345.0 K, b_ji = 616.9 K over 12 kept points of 1
+  laboratories (0 discarded): max |dT| 0.896 K, mean 0.320 K, graded
   clean (limits 1 / 2 / 4 K) -> accepted. fit_nrtl_start2 lands on the
-  same pair (-274.0, 458.2). PROMOTED on 2026-11-11 into
+  same pair (-345.0, 616.9). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/2Ethoxyethanol-isopropanol.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade clean --
-  max |dT| 0.749 K over the 12 kept points (limits 1 / 2 / 4 K), one
-  liquid across the validity span
+  reviewStatus autoPromoted, humanReviewed false, regraded in place by
+  the C286 re-run, because: fit grade clean -- max |dT| 0.896 K over the
+  12 kept points (limits 1 / 2 / 4 K), one liquid across the validity
+  span
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this

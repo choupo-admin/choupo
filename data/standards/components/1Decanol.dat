@@ -20,7 +20,7 @@ humanReviewed false;
 MW          158.2850;      // kg/kmol, from the formula (IUPAC standard atomic weights)
 Tc          679.129055;      // K, Joback ESTIMATE (provenance.Tc)
 Pc          22.9811307;      // bar, Joback ESTIMATE (provenance.Pc)
-omega       0.682499;      // [-] (provenance.omega)
+omega       0.682990;      // [-] (provenance.omega)
 Tb          502.95;      // K, measured (provenance.Tb)
 
 standardThermochemistry
@@ -34,8 +34,8 @@ vaporPressure
     model         Antoine;
     // log10(Psat [bar]) = A - B / (T[K] + C), FITTED by bin/choupo-curate vp to
     // measured vapour pressures -- see provenance.vaporPressure
-    coefficients  (2.621320601  679.0944529  -244.5979715);
-    Trange        (469.23  496.88);   // the fit's own span; outside it the engine announces the extrapolation
+    coefficients  (3.990909615  1468.59861  -134.8479597);
+    Trange        (469.23  502.95);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
 Vliq        1.910364e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
@@ -298,20 +298,20 @@ provenance
     vaporPressure
     {
         origin        fitted;
-        method        "vaporPressureFit (three-parameter Antoine; objective twoStage: least squares in log10 P, then the largest relative error in P minimised from it; every usable study fitted, outliers above 15 % discarded by name)";
+        method        "vaporPressureFit (three-parameter Antoine; objective twoStage: least squares in log10 P, then the largest relative error in P minimised from it; every usable study fitted, with the record's Tb as one point at 101.325 kPa, outliers above 15 % discarded by name)";
         methodVersion "choupoProps Choupo-dev";
         fittedInCase  "data/curation/components/1Decanol";
         reviewStatus  autoPromoted;
-        humanReviewed false;
-        fitGrade      warning;   // DEV.md 4c C285: the worse of the grades below
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C285: the worse of the grades below
         fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-        fitGradeMaxRelativeError_pct 0.889673;   // grade clean
-        fitGradeBoilingPointGap_K    1.2800;   // grade warning (Tb outside the kept points' range)
+        fitGradeMaxRelativeError_pct 1.021204;   // grade clean
         promotedBy    "bin/choupo-curate vp --promote";
-        promotedDate  "2026-11-10";
+        promotedDate  "2026-12-24";
         reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
         reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
         uncertainty   "the fit's maximum relative error over every kept measurement, below";
+        notes         "Refitted 2026-12-24: the laboratory alone (469-497 K) let C run to -244.6 K and the curve gave about 1/300 of the measured pressure at 310-330 K; the record's Tb is now fitted beside it. Independent checks, not fitted: 10.1016/j.tca.2016.12.010 at 436.6 K, +0.0 %; heat of vaporisation at 489 K 53.6 kJ/mol against the 53.9 the NIST WebBook lists (listing read, not the source). Extrapolated to 298.15 K it gives 0.99 Pa, 20 % below the 1.24 Pa of Rev. Sci. Instrum. 97 (2026) 035201 (preprint arXiv:2508.10932, read). The points at 308-323 K of 10.1021/je030168a and 10.1016/j.jct.2003.09.009 are one group's, one or two digits, and about 30 to 70 % below that source: not used";
         replaces      "model AmbroseWalton (a corresponding-states estimate from Tc, Pc, omega); `bin/choupo-curate revert <component>` restores it";
         evidence
         (
@@ -325,20 +325,27 @@ provenance
                 pointsDropped 0;
                 provenance measured;
             }
+            {
+                role      fit;
+                dataset   "constant/normalBoilingPoint.dat";   // (Tb, 101.325 kPa); its source is provenance.Tb
+                pointsKept    1;
+                pointsDropped 0;
+                provenance literature;
+            }
         );
         acceptance
         {
             rule        "the default of DEV.md 4c C285 (graded): max relative error in P over the kept points 5 / 10 / 20 %, and |Tnb - Tb| 1 / 2 / 4 K where Tb lies outside their range, are the upper limits of clean / warning / severe; above, refused; the grade is the worse of the two";
             verdict     accepted;
             studies     1;
-            pointsKept  13;
+            pointsKept  14;
             pointsDropped 0;
             dropped     "none";
-            aad_pct     0.477306;   // the fitted Antoine, every kept point
-            max_pct     0.889673;
-            awAad_pct   0.679554;   // the AmbroseWalton curve it replaces, the same points
-            awMax_pct   1.302822;
-            Tnb_fit     504.2300;   // K, the fitted curve at 101.325 kPa
+            aad_pct     0.743115;   // the fitted Antoine, every kept point
+            max_pct     1.021204;
+            awAad_pct   0.711523;   // the AmbroseWalton curve it replaces, the same points
+            awMax_pct   1.192331;
+            Tnb_fit     503.3618;   // K, the fitted curve at 101.325 kPa
         }
     }
     liquidViscosity

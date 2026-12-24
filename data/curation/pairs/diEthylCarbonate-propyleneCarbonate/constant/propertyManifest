@@ -21,44 +21,44 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/diEthylCarbonate.dat"
         {
             type          imported;
-            sha256        "86baa50f61fe431c4078e3dd55efb3ee800736d6590c65afa2363ad325d977d3";
-            computationalSha256 "027e1f9813fc4774c3bee30becf628772b14ff4126f08ca66e36b303fba34c32";
+            sha256        "19ec0f3bc04a2d8fa179aa9318e140d997ead1cf53bf006803cc5a9cdabb54bb";
+            computationalSha256 "cef6b5b86036cad63df24b9475992f43eef68d40a3deb9ed656828ca3dfec949";
             origin        "data/standards/components/diEthylCarbonate.dat";
-            originSha256  "862ba0c41d14829128140cfb33804e3e42ea61abaebadb7f6adc8a891195ca27";
+            originSha256  "50d4152a4dedaa0bfd99626a2471bcfee5f8e2703f0974f8702ad33c181d37a3";
             release       Choupo-2608;
         }
         "components/propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "dff290f5f0a67412204102e13e6df1c294db9a32393911daddd541e7da60a016";
-            computationalSha256 "e9a88afe48fdd87c256bf3d916c367093364e965988f8b978dc57197d1755551";
+            sha256        "34495f370ea9a84961bf3ab47196b96bcc8d73b6f1cdf5d98b3caad49a0527f1";
+            computationalSha256 "8bdf884f0735c5721b799e9f70f5828635853d426513b0defb01b499eaa61262";
             origin        "data/standards/components/propyleneCarbonate.dat";
-            originSha256  "03d8dd4c781629ba8231f4463db44bbd3407945ab353f8f6fdc6db4fca8c36e0";
+            originSha256  "1c4b52ee6a26759c568e941aca71eede340106fc552390bd6526b3a3c0d725d9";
             release       Choupo-2608;
         }
         "parameters/NRTL/diEthylCarbonate-propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "48d33c728a95c3a9f0e67654385ed943749d3fe99a43079e4b2bf11d5c72fe25";
-            computationalSha256 "434061468912ae7d46f8261a0db513f094aaa1b9c2d4bd642b81924a63400b42";
+            sha256        "33d5a4ea468c65eb277647109eec0f9c143c7c020941ae4bed915a5fff653a11";
+            computationalSha256 "44a68778ca3d177bf5cd6e9a206b02914b46aeb8d2c339b4168f8bfd2a84ecea";
             origin        "data/standards/parameters/NRTL/diEthylCarbonate-propyleneCarbonate.dat";
-            originSha256  "12ab278e2bc5f106c7365764a6ba72e9809c9c9458619cdcaf2bc437918e337d";
+            originSha256  "cbee96ab842652b6d7d60e7f53992df1f09db7a878acca7deef80080393f41d2";
             release       Choupo-2608;
         }
         "parameters/Wilson/diEthylCarbonate-propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "70760fbb508f28987fd8386e409a171ea5f266bf6d587102169634d6edaf7d39";
-            computationalSha256 "0ae35f70a15b31b2e682192e7d4624cce123fd0346217a8473c465443253cb77";
+            sha256        "a1010111abdeb2ed3d64c750432c694990c23e2e249a2420aee7133cd5455d59";
+            computationalSha256 "6654096c5f939458282eec1d2b839914dfc68d28d8d3c8c78e4acb3ca6346a12";
             origin        "data/standards/parameters/Wilson/diEthylCarbonate-propyleneCarbonate.dat";
-            originSha256  "219b231c14811efe0ddd0e1288dadfbb793e7ac3cefa62739ff15fce458d991c";
+            originSha256  "5c2b869f951db5d8138e1d924bf25c8b42bb8c09af766e119f7800202f1477f4";
             release       Choupo-2608;
         }
     }

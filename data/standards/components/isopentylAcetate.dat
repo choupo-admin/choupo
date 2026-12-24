@@ -43,7 +43,7 @@ vaporPressure
     Trange        (368.15  416.45);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
-Vliq        1.479876e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
+Vliq        1.500532e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
 
 idealGasHeatCapacity
 {
@@ -179,13 +179,13 @@ provenance
     Vliq
     {
         origin        fitted;
-        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to every measured liquid mass density at or below 200 kPa; least squares in the relative density error, then its largest value minimised";
+        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to the measured liquid mass densities at or below 200 kPa and 0.9 Tc; the median of the laboratories' medians";
         fittedBy      "bin/curate/c287_new_components.py";
         reviewStatus  autoPromoted;
         review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
         fitGrade      clean;   // DEV.md 4c C285 limits 5 / 10 / 20 %
         fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-        fitGradeMaxRelativeError_pct 2.066565;
+        fitGradeMaxRelativeError_pct 2.979861;
         reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
         reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
         evidence
@@ -198,7 +198,7 @@ provenance
             { doi "10.1021/acs.jced.9b00396"; articleSha256 "411a928b55756ced908ac004c2ff09672ac630e7962d5309d2833a5ebad240bd"; pointsKept 4; pointsDropped 0; provenance measured; }
             { doi "10.1021/acs.jced.9b00430"; articleSha256 "72df180b4a951cd8c4a3904f56dc29cb1b9601743dce8267f38565299440cb71"; pointsKept 1; pointsDropped 0; provenance measured; }
             { doi "10.1021/je0340248"; articleSha256 "dc0f2ae4bd7caae08fb912fe96f89335e7d9b61611f5e08a3dfd6e2ef33512da"; pointsKept 4; pointsDropped 0; provenance measured; }
-            { doi "10.1021/je050001c"; articleSha256 "d62bb9517b1406f7ac2e3797b7c6b9b5718c88c3d8a33a3a8d354909c1032ee4"; pointsKept 11; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je050001c"; articleSha256 "d62bb9517b1406f7ac2e3797b7c6b9b5718c88c3d8a33a3a8d354909c1032ee4"; pointsKept 9; pointsDropped 2; provenance measured; }
             { doi "10.1021/je050170x"; articleSha256 "6b173e98c838572621e5fb505852d79aa49f69a521e1777cc0fa72a93256cc8c"; pointsKept 8; pointsDropped 0; provenance measured; }
             { doi "10.1021/je050389b"; articleSha256 "57769a3201fae0a0f99aa207513a7ebad8079228536a760a3f01b1986b8e02bc"; pointsKept 4; pointsDropped 0; provenance measured; }
             { doi "10.1021/je0601208"; articleSha256 "098cc280826fddd727e44819a96aa865374b05abf52aaef526b2a1183d61bb77"; pointsKept 1; pointsDropped 0; provenance measured; }
@@ -208,14 +208,14 @@ provenance
         );
         acceptance
         {
-            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory fitted, points beyond 15 % after the least-squares stage discarded by name (C283 amended)";
+            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory read, points above 0.9 Tc or more than 3 % from the laboratories' median discarded by name";
             verdict     accepted;
             studies     15;
-            pointsKept  48;
-            pointsDropped 0;
-            dropped     "none";
-            aad_pct     1.304352;
-            max_pct     2.066565;
+            pointsKept  46;
+            pointsDropped 2;
+            dropped     "10.1021/je050001c T=338.15 K rho=854.05 err -3.1 %; 10.1021/je050001c T=343.15 K rho=851.07 err -3.4 %";
+            aad_pct     0.447064;
+            max_pct     2.979861;
             Trange      (288.15 358.15);   // K, the kept points
         }
     }

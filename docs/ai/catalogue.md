@@ -26,4 +26,4 @@ The engine finds a record by its name, and you never copy a parameter value.
 | Equations of state and design names | [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md) | SRK, Peng-Robinson and Lee-Kesler-Ploecker kij, reference (Helmholtz) equations, utilities, materials, packings, membranes, adsorbents |
 
 Counts: 661 components (234 without UNIFAC groups), 251 aqueous species.
-Pairs: NRTL 794; UNIQUAC 374; Wilson 790; Henry constants (solute-solvent) 488; SRK kij 1; Peng-Robinson kij 1; Lee-Kesler-Ploecker kij 131; eNRTL (cation-anion) 48; Solution records (solute-solvent) 14.
+Pairs: NRTL 794; UNIQUAC 375; Wilson 790; Henry constants (solute-solvent) 488; SRK kij 1; Peng-Robinson kij 1; Lee-Kesler-Ploecker kij 131; eNRTL (cation-anion) 48; Solution records (solute-solvent) 14.

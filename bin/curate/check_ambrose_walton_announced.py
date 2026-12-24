@@ -79,27 +79,44 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EXE = ROOT / "choupoProps"
 THRESHOLD_K = 1.0            # the engine's tbGapAnnounce_K (stated default)
-AW_MAX = 32                  # arm (e): 48 at step 1, 47 after C281 step 2, 41 after step 3 (C283),
-                             # 32 after C285 (sixteen promoted under the graded acceptance)
+AW_MAX = 25                  # arm (e): 48 at step 1, 47 after C281 step 2, 41 after step 3 (C283),
+                             # 32 after C285 (sixteen promoted under the graded acceptance),
+                             # 25 after the seven fits that read the record's Tb as a point
 
 # Parent-commit (19933c63f) values, printed by its build before the change.
+#  glycerol and mNitrotoluene carry a fitted Antoine now, so their constants of that
+#  build are written here and probed as case-local estimates.
+FIXTURES = {   # name: (Tc K, Pc bar, omega, Tb K)
+    "awGlycerol": (850.0, 66.6, 1.544133, 563.15),
+    "awMNitrotoluene": (734.0, 38.0, 0.491987, 504.0),
+}
+
+
+def fixture_text(name):
+    """The maleicAcid record under another name, with the constants of FIXTURES."""
+    t = (ROOT / "data/standards/components/maleicAcid.dat").read_text()
+    for k, v in zip(("Tc", "Pc", "omega", "Tb"), FIXTURES[name]):
+        t = re.sub(r"(?m)^%s\s.*$" % k, "%s  %.10g;" % (k, v), t, count=1)
+    return re.sub(r"(?m)^name\s.*$", "name %s;" % name, t, count=1)
+
+
 PARENT = [
-    ("glycerol", 400.0, 0.0483367885341),
-    ("glycerol", 500.0, 202.806319695),
-    ("glycerol", 600.0, 22836.8464307),
+    ("awGlycerol", 400.0, 0.0483367885341),
+    ("awGlycerol", 500.0, 202.806319695),
+    ("awGlycerol", 600.0, 22836.8464307),
     ("maleicAcid", 400.0, 67.624607047),
     ("maleicAcid", 500.0, 12196.1455868),
     ("maleicAcid", 600.0, 244278.819412),
     #  diethylethanolamine was the third component until C281 step 3 promoted
     #  its fitted Antoine (DEV.md 4c C283); diButylCarbonate took its place
-    #  until DEV.md 4c C285 promoted it (fitGrade severe); mNitrotoluene, still
-    #  AmbroseWalton (its fit is refused, Tnb 22 K from Tb), takes it now.  Its
+    #  until DEV.md 4c C285 promoted it (fitGrade severe); mNitrotoluene
+    #  took it, and stays here as a fixture since its own fit was promoted.  Its
     #  three values are this build's: the AmbroseWalton source is unchanged
     #  since the parent commit, and the arm also holds them to the published
     #  equations at 1e-9.
-    ("mNitrotoluene", 350.0, 250.736156580),
-    ("mNitrotoluene", 400.0, 3254.34439995),
-    ("mNitrotoluene", 450.0, 21218.4183522),
+    ("awMNitrotoluene", 350.0, 250.736156580),
+    ("awMNitrotoluene", 400.0, 3254.34439995),
+    ("awMNitrotoluene", 450.0, 21218.4183522),
 ]
 
 C = {
@@ -257,8 +274,9 @@ def main():
                                % (len(names), len(gap), len(names) - len(gap)))
 
         # ---- (b) consistent vs inconsistent probe --------------------------
-        mkcase(td / "two", ["methylIsobutylEther", "glycerol"],
-               [("glycerol", 500.0)])
+        mkcase(td / "two", ["methylIsobutylEther", "awGlycerol"],
+               [("awGlycerol", 500.0)],
+               local={"awGlycerol": fixture_text("awGlycerol")})
         rc, lines, j, out = run(td / "two")
         if rc != 0 or j is None:
             fail.append("(b) the two-component probe did not run (exit %d)" % rc)
@@ -267,7 +285,7 @@ def main():
             e = [l for l in lines if EST.match(l)]
             if len(e) != 2:
                 fail.append("(b) %d estimate lines (want 2)" % len(e))
-            if len(g) != 1 or not g[0].startswith("[psat-estimate] glycerol:"):
+            if len(g) != 1 or not g[0].startswith("[psat-estimate] awGlycerol:"):
                 fail.append("(b) gap lines %r (want exactly one, glycerol's)" % g)
             adv = j.get("advisories", [])
             aw = [a for a in adv if "Ambrose-Walton" in a["message"]
@@ -276,9 +294,9 @@ def main():
                      and "ESTIMATE" in a["message"]}
             gap_j = [a for a in aw if a["category"] == "validity"
                      and "normal boiling point" in a["message"]]
-            if est_j != {"component 'glycerol'", "component 'methylIsobutylEther'"}:
+            if est_j != {"component 'awGlycerol'", "component 'methylIsobutylEther'"}:
                 fail.append("(b) JSON estimate advisories for %s" % sorted(est_j))
-            if len(gap_j) != 1 or gap_j[0]["locus"] != "component 'glycerol'":
+            if len(gap_j) != 1 or gap_j[0]["locus"] != "component 'awGlycerol'":
                 fail.append("(b) JSON gap advisories %r (want one, glycerol)" % gap_j)
             if not any(f.startswith("(b)") for f in fail):
                 checked.append("(b) the consistent component prints only the "
@@ -288,7 +306,8 @@ def main():
         # ---- (c) no number moved --------------------------------------------
         pts = [(c, T) for c, T, _ in PARENT]
         comps = sorted({c for c, _ in pts})
-        mkcase(td / "num", comps, pts)
+        mkcase(td / "num", comps, pts,
+               local={n: fixture_text(n) for n in FIXTURES})
         rc, lines, j, out = run(td / "num")
         if rc != 0 or j is None:
             fail.append("(c) the number probe did not run (exit %d)" % rc)
@@ -298,6 +317,8 @@ def main():
                 fail.append("(c) %d Psat values found, want %d" % (len(vals), len(PARENT)))
             else:
                 by = {r[0]: r for r in recs}
+                by.update({n: (n, Tc, Pc * 1e5, w, Tb)
+                           for n, (Tc, Pc, w, Tb) in FIXTURES.items()})
                 for (c, T, ref), (cn, v) in zip(PARENT, vals):
                     v = float(v)
                     _, Tc, Pc, w, _ = by[c]
@@ -312,10 +333,10 @@ def main():
                                "parent commit's build and the published equations")
 
         # ---- (d) no Tb declared -> estimate line only -----------------------
-        src = (ROOT / "data/standards/components/glycerol.dat").read_text()
+        src = fixture_text("awGlycerol")
         notb = re.sub(r"(?m)^Tb\s.*\n", "", src)
         if notb == src:
-            fail.append("(d) could not strip Tb from the glycerol record")
+            fail.append("(d) could not strip Tb from the fixture")
         else:
             # a DIFFERENT name: a case-local record of a catalogue name overlays
             # field by field and would keep the catalogue's Tb.

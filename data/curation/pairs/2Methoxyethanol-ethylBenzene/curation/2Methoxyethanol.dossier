@@ -215,8 +215,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ij  4853;   // +/- 76 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ji  1220;   // +/- 72 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ij  4772;   // +/- 76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ji  1300;   // +/- 73 (1 sigma, from the fit)
     }
 
     evidence
@@ -261,8 +261,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ij  4853;   // +/- 76 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ji  1220;   // +/- 72 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ij  4772;   // +/- 76 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-ethylBenzene.A_ji  1300;   // +/- 73 (1 sigma, from the fit)
     }
 
     evidence

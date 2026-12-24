@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/12Propanediol.dat"
         {
             type          imported;
-            sha256        "c409c477e38149f45b6c4c595b27e4671838a2523b549c821d773f9e8e4745bb";
-            computationalSha256 "6d69cedf35f359bb82b9f96b941054fed9693709ceac08352ab43dba5c2cfc43";
+            sha256        "9bbbb4a7cbedff9f9676c68d94a634f2380345777fa29ba2e7dae0eb0fef2e4b";
+            computationalSha256 "d871c2c0469e98ffe069e0fa7db336cc5856acdeea11db32fbcfe292ecc0e0f9";
             origin        "data/standards/components/12Propanediol.dat";
-            originSha256  "05fa18c3ed58adca9c2cf0b10321be55c8ec74d0815208903d50188c09899fb4";
+            originSha256  "e2d104ab8807c8fc66bf192513815838625638e2e7de60b813722bdc12e94273";
             release       Choupo-2608;
         }
         "components/13Butanediol.dat"
         {
             type          imported;
-            sha256        "c2bdf083a29c9df95ba45a8cac8b948aab39f2418b92367468307077458e6e60";
-            computationalSha256 "e67e88cfb00260bd6433dcbc90b3d227efae374ff9f600e673e0625de158a4ba";
+            sha256        "36e9fe26646d58f8bf4f878b658203c9dd2347b742c77ec6431471ea23d873b1";
+            computationalSha256 "3c2d8a5bbf5ec07cd1787cc90b3629d31cbe5593d46fb34d8a3a8b812f29e4c5";
             origin        "data/standards/components/13Butanediol.dat";
-            originSha256  "1c5a5904bb45a30a419d9819b244f7a3b3dac838ad3861f7d50765cfbab9333a";
+            originSha256  "a440ba12006858a134482cf59e37468e61650eda48e65afae86592abddc3af44";
             release       Choupo-2608;
         }
         "parameters/NRTL/12Propanediol-13Butanediol.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/12Propanediol-13Butanediol.dat"
         {
             type          imported;
-            sha256        "7f612a155c0078de227e4987302e50c0f4311d8fec008d2bed483c4a807f7d3c";
-            computationalSha256 "6ab320bd02ba6401077541c699c2c0c65698900b01a096f91440a27bba270e72";
+            sha256        "a72b42a6ec69d0da6b9c85268a5af6414c97ff389b2a1dcc1f2c6166cd47be6e";
+            computationalSha256 "1f04224b8513f4d78562f4fd1163d7a8ed4f0e25f3a4470dd16c17c1af27da30";
             origin        "data/standards/parameters/UNIQUAC/12Propanediol-13Butanediol.dat";
-            originSha256  "d12dfa65cea15f214a819602844590208955eec3cc2e1bf31a53d174b4cc5add";
+            originSha256  "c43eb30d44fbcc1a6cb1074e477d76442c720bfd8fedb1d3bb8af9d96497416e";
             release       Choupo-2608;
         }
         "parameters/Wilson/12Propanediol-13Butanediol.dat"
         {
             type          imported;
-            sha256        "777e30c4a07ec8fdb76b5abcf7231d181420a754c1ba5105dfd053a7ad75d8ce";
-            computationalSha256 "bf6d4c5ffd4f04f971205d7159c19036dc9149b7f2475b67ba4b7c41be954988";
+            sha256        "1324f522c78d8b597ef885627e894d65dc1cb35e356b6db2660061ab311f01d1";
+            computationalSha256 "72de178048554551874c6f343514d6243a6be4f60d80cfcfe5b6ac4c05a79856";
             origin        "data/standards/parameters/Wilson/12Propanediol-13Butanediol.dat";
-            originSha256  "89d6397cea93ffdfa3623cbbad7b32b280a1cef31363f698645d9dacdcb0dcd7";
+            originSha256  "d050dad144bb240395de2b490478c665a06e4da63de1f9d90a30ae2b84842867";
             release       Choupo-2608;
         }
     }

@@ -143,8 +143,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ij  -2420;   // +/- 110 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ji  -110;   // +/- 140 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ij  -2500;   // +/- 110 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ji  -30;   // +/- 140 (1 sigma, from the fit)
     }
 
     evidence
@@ -199,8 +199,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ij  30000;   // +/- 610000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ji  -5570;   // +/- 170 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ij  30000;   // +/- 620000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Methoxyethanol-dimethylSulfoxide.A_ji  -5480;   // +/- 170 (1 sigma, from the fit)
     }
 
     evidence

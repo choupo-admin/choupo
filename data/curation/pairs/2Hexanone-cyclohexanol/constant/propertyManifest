@@ -21,35 +21,35 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Hexanone.dat"
         {
             type          imported;
-            sha256        "b9925ae9faa67d63f4d5bbbe53e1dfd75b1189d06121a94a3e5b6bf0253b8659";
-            computationalSha256 "48ce490bfb6bd9d307ae7d38dd600d77191d39237f88e89db60c4e38ae7d7a7a";
+            sha256        "8a42200b47cdce943a2e408c83aaa576009f46d758b781e8080e0fa0cf94aea9";
+            computationalSha256 "c9b3d187fa4f804d6edc17681a6b3923bac81f55b4c8db183e3023ea8b174247";
             origin        "data/standards/components/2Hexanone.dat";
-            originSha256  "1e347265d87915ca85e7071fd137bcfb1511a36a4be55d50423b717d5195ec28";
+            originSha256  "518137b275ab7e077364e22782c8f1cc8352dae6e254a958aa895ebe05bdc0e1";
             release       Choupo-2608;
         }
         "components/cyclohexanol.dat"
         {
             type          imported;
-            sha256        "3c9cead065db65543e96540b80cb1ba3041ee4e8c1071b5e766121b2ee1b3fe1";
-            computationalSha256 "b1856a873dcf014735d8d2d3db0fbc5d549adc9b1d2832299d4a087245147478";
+            sha256        "0cb9c5c9bd3a5a43fbf50066101858541aa8466083484ad895f0b79922c67b63";
+            computationalSha256 "b6fa96d5aa4777ca2745e568ff78b130e71cc56ef708a696f588a1b17eb53872";
             origin        "data/standards/components/cyclohexanol.dat";
-            originSha256  "c8eeb5ea1ecb29e834819e666e144cd1006f883ff1119eeb7f7d31bc9ac53392";
+            originSha256  "72dd82e1165d1cd76a2c71153b0ab4d638a318dd60a1372a0403098479683e82";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Hexanone-cyclohexanol.dat"
         {
             type          imported;
-            sha256        "157f45c1a11b046266d66f948c382dfc49f5c3530733eb40eafe4dc9bf3f2070";
-            computationalSha256 "c740f654a360e4c16099c3a6fe938385e6b97e7087d091e2b861397711c1240a";
+            sha256        "5a63d335e1352851a5159af3b717d4642889c0d21c5ed55604673f828ed9f325";
+            computationalSha256 "098841434074438987f2b7cc5237d1a8e356b647c41f18b64b229d1aa86aafdf";
             origin        "data/standards/parameters/NRTL/2Hexanone-cyclohexanol.dat";
-            originSha256  "8b7776e5dfcefbae5cd933447685d8a1dbfc07751d4d1237befa4fc56b8bebe2";
+            originSha256  "26dd6a20bb09a967e2a0c99ecb78d3a357befb38df3f716a527830f0d20eb1ec";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/2Hexanone-cyclohexanol.dat"
         {
             type          imported;
-            sha256        "4e2fcfdb3c94b3e3b1150092cc1ac40b69c99065ae9b3a688a22349b2090fe6b";
-            computationalSha256 "42d7927760dbc61b7419eaa45af8c8f928e34da986f319192a997fcbf9b77d71";
+            sha256        "e3f086b18eb108a7623aa8bf93218d1a3a96f599b4c5e719f4ab2ffc47d2d90c";
+            computationalSha256 "1da7c5785c028afbb218de7e71b77da47139b303b9217482958ba981171e5152";
             origin        "data/standards/parameters/UNIQUAC/2Hexanone-cyclohexanol.dat";
-            originSha256  "ba37cc521922202edd16574418f55f9ca27ae7f0ca6edd6c7f1289209713413a";
+            originSha256  "18716ffba5a99d11d0f7b0da7dff1948815e93cbd278d0dc8acd8b7dce47de69";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Hexanone-cyclohexanol.dat"
         {
             type          imported;
-            sha256        "4171566a685430fcaa22e228e1d45e0ea6f966bb811066971df57dc21cc22b3c";
-            computationalSha256 "ed6e3f2167518c3db2354859fed21c811cc0fdc38185065503f77f9081f2d858";
+            sha256        "14beb3b70ce8b581b1d9c8658593b601e9d362d8ceb418591d684dea4abd852e";
+            computationalSha256 "4ea7acc55bf0481773922310902f055481bd8c53dd083192b8c2bd19ff638e08";
             origin        "data/standards/parameters/Wilson/2Hexanone-cyclohexanol.dat";
-            originSha256  "627436db372a04b03060cf5763ebe5d7417666b494dd3c28197cb93a49eddd94";
+            originSha256  "20edb373003e4f46b5d01d6e4ee6e0d6c8d2103bd8914e36a681c7fbb736c921";
             release       Choupo-2608;
         }
     }

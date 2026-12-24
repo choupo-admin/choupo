@@ -123,8 +123,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ij  2000;   // +/- 58000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ji  -2000;   // +/- 39000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ij  2000;   // +/- 57000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ji  -2000;   // +/- 38000 (1 sigma, from the fit)
     }
 
     evidence
@@ -169,8 +169,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ij  2000;   // +/- 58000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ji  -2000;   // +/- 39000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ij  2000;   // +/- 57000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.diEthylCarbonate-isopentylAcetate.A_ji  -2000;   // +/- 38000 (1 sigma, from the fit)
     }
 
     evidence

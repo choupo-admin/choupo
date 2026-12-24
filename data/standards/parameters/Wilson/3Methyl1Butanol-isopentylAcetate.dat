@@ -44,8 +44,8 @@ parameters
 {
     i           3Methyl1Butanol;
     j           isopentylAcetate;
-    A_ij        1668.50704416;   // J/mol
-    A_ji        -804.33752476;   // J/mol
+    A_ij        1715.43149249;   // J/mol
+    A_ji        -851.23466251;   // J/mol
 }
 
 provenance
@@ -61,10 +61,10 @@ provenance
     fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
     fitGradeMaxTemperatureError_K 0.0682;
     promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-11";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -84,11 +84,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          0.00706141;
-    rms_K         0.03855662;
+    chi2          0.00705621;
+    rms_K         0.03854241;
     nDataPoints   19;
     identifiable  true;
-    maxAbsCorr    0.99846028;
+    maxAbsCorr    0.99845611;
 
     validity
     {

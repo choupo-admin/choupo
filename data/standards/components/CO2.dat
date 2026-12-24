@@ -48,6 +48,10 @@ vaporPressure
     model         Antoine;
     coefficients  (6.81228   1301.679   -3.494);
     Trange        (154  204);
+    // SUBLIMATION curve (solid CO2).  It is NOT the vapour pressure of the liquid: read above
+    // the triple point (216.6 K) it is +40 % at 230 K, +177 % at 270 K and +308 % at 300 K
+    // against 17 laboratories that agree (e.g. 10.1016/j.fluid.2018.02.009,
+    // 10.1016/j.jct.2018.06.022).  The numbers are unchanged (compared 2026-12-24).
 }
 
 idealGasHeatCapacity

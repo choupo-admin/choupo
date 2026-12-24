@@ -1,0 +1,114 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      propyleneCarbonate;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       vapourPressure;
+    operation      fit_antoine;   // type vaporPressureFit
+    model          "Antoine  log10(Psat[bar]) = A - B/(T + C)";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        A  4.52638091867;
+        B  2057.74976864;
+        C  -59.2532257408;
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ac0558da6267934d";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-acs.jced.7b00578.dat";
+            doi       "10.1021/acs.jced.7b00578";
+            sha256    "45411acb027bc6d7d357eb8695cd737fa5add13754c1c8347bc1dc2c5e9d6315";
+            provenance measured;
+            archiveFile "acs.jced.7b00578.xml";
+            system    "propyleneCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je049950g.dat";
+            doi       "10.1021/je049950g";
+            sha256    "2ddb114f1000eeb68a83b1a1774764d8bc28c20ba23a636c3c04777f6fb4eb4d";
+            provenance measured;
+            archiveFile "je049950g.xml";
+            system    "propyleneCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je034173q.dat";
+            doi       "10.1021/je034173q";
+            sha256    "5011cb292128f8e093e36d157b3d5e25d95bb3cafd24afc1f6b56ef4edf5bf60";
+            provenance measured;
+            archiveFile "je034173q.xml";
+            system    "propyleneCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-j.fluid.2008.03.013.dat";
+            doi       "10.1016/j.fluid.2008.03.013";
+            sha256    "c81e2640ede669d90a9a1c7103df2c14cad812f06076a098f8bff007366a6824";
+            provenance measured;
+            archiveFile "j.fluid.2008.03.013.xml";
+            system    "propyleneCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je100803e.dat";
+            doi       "10.1021/je100803e";
+            sha256    "ddf304812c4562713d4eed3173c86032fb293351f31bdf898e89a56685edaafd";
+            provenance measured;
+            archiveFile "je100803e.xml";
+            system    "propyleneCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/normalBoilingPoint.dat";
+            identity  none;    // declares no DOI or hash -- it cannot take part in the cross-role identity check
+            provenance literature;
+            system    "propyleneCarbonate";
+        }
+        );
+
+        domain
+        {
+            coordinate  K;
+            fit         { min 278.19; max 514.9; n 140; }
+        }
+    }
+
+    metrics
+    {
+        r2InSample        0.999877561769;   // the model reproducing the points it was FITTED to
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

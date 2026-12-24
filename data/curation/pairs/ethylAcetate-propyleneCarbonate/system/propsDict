@@ -59,8 +59,8 @@
   OUTLIERS DISCARDED AFTER THE LEAST-SQUARES STAGE:
   @@OUTLIERS-BEGIN@@
       2 point(s) of 22: doi 10.1021/acs.jced.7b01107 row 1: x 0.0300, P
-      101.300 kPa, T 468.60 K, dT -7.32 K; doi 10.1021/acs.jced.7b01107
-      row 2: x 0.0330, P 101.300 kPa, T 461.10 K, dT -3.41 K
+      101.300 kPa, T 468.60 K, dT -7.75 K; doi 10.1021/acs.jced.7b01107
+      row 2: x 0.0330, P 101.300 kPa, T 461.10 K, dT -3.80 K
   @@OUTLIERS-END@@
 
   @@MODELS-BEGIN@@
@@ -77,43 +77,42 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 1 / 2 / 4 K (max
   |T_model - T|), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: NOT FITTED -- propyleneCarbonate carries no UNIQUAC r and q
-  (no tabulated value, and no UNIFAC groups to sum them from,
-  bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted; nothing
-  is estimated silently. Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: NOT FITTED -- propyleneCarbonate carries no
+  UNIQUAC r and q (no tabulated value, and no UNIFAC groups to sum them
+  from, bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted;
+  nothing is estimated silently. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dT| 2.148 K (severe) on the same
-  kept points. fit_wilson: A_ij = 3084.5, A_ji = -303.6 J/mol over 20
-  kept points: max |dT| 2.230 K, mean 0.389 K, graded severe -> accepted;
-  fit_wilson_start2 lands on the same pair (3084.5, -303.6). PROMOTED on
-  2026-11-12 into
+  not argued). Beside fit_nrtl's max |dT| 2.227 K (severe) on the same
+  kept points. fit_wilson: A_ij = 2988.8, A_ji = -267.7 J/mol over 20
+  kept points: max |dT| 2.303 K, mean 0.397 K, graded severe -> accepted;
+  fit_wilson_start2 lands on the same pair (2988.8, -267.7). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/Wilson/ethylAcetate-propyleneCarbonate.dat as
   reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dT| 2.230 K over the 20 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 2.2299 K against ideal
-  24.1866 K. UNIQUAC: not fitted -- propyleneCarbonate carries no UNIQUAC
-  r and q (no tabulated value, and no UNIFAC groups to sum them from,
-  bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted; nothing
-  is estimated silently.
+  max |dT| 2.303 K over the 20 kept points, one liquid across the
+  validity span. UNIQUAC: not fitted -- propyleneCarbonate carries no
+  UNIQUAC r and q (no tabulated value, and no UNIFAC groups to sum them
+  from, bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted;
+  nothing is estimated silently.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = -202.5 K, b_ji = 548.4 K over 20 kept points of 1
-  laboratories (2 discarded): max |dT| 2.148 K, mean 0.392 K, graded
+  fit_nrtl: b_ij = -197.1 K, b_ji = 535.7 K over 20 kept points of 1
+  laboratories (2 discarded): max |dT| 2.227 K, mean 0.391 K, graded
   severe (limits 1 / 2 / 4 K) -> accepted. fit_nrtl_start2 lands on the
-  same pair (-202.5, 548.4). PROMOTED on 2026-11-12 into
+  same pair (-197.1, 535.7). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/ethylAcetate-propyleneCarbonate.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dT| 2.148 K over the 20 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 2.1477 K against ideal
-  24.1866 K
+  reviewStatus autoPromoted, humanReviewed false, regraded in place by
+  the C286 re-run, because: fit grade severe -- max |dT| 2.227 K over the
+  20 kept points (limits 1 / 2 / 4 K), one liquid across the validity
+  span
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this

@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ij  524;   // +/- 50 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ji  -211;   // +/- 23 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ij  217.0;   // +/- 5.9 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ji  -5.7;   // +/- 4.6 (1 sigma, from the fit)
     }
 
     evidence
@@ -76,98 +76,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ij  524;   // +/- 50 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ji  -211;   // +/- 23 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "4a24a9f26441b195";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/methylAcetate-2Ethoxyethanol-bubbleP-je0255628-b6.dat";
-            doi       "10.1021/je0255628";
-            sha256    "7dc1d629e300ed5bc0e18e0a6d17d36bb886995b830117cc20aba081b96ac0e0";
-            provenance measured;
-            archiveFile "je0255628.xml";
-            system    "methylAcetate + 2Ethoxyethanol";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.0381; max 0.9698; n 19; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.P_bubble;
-    operation      fit_wilson;   // type fitParameters
-    model          "binary pair, relative bubble-P residual at fixed T";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ij  -600;   // +/- 180 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ji  3360;   // +/- 540 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "4a24a9f26441b195";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/methylAcetate-2Ethoxyethanol-bubbleP-je0255628-b6.dat";
-            doi       "10.1021/je0255628";
-            sha256    "7dc1d629e300ed5bc0e18e0a6d17d36bb886995b830117cc20aba081b96ac0e0";
-            provenance measured;
-            archiveFile "je0255628.xml";
-            system    "methylAcetate + 2Ethoxyethanol";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.0381; max 0.9698; n 19; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.P_bubble;
-    operation      fit_wilson_start2;   // type fitParameters
-    model          "binary pair, relative bubble-P residual at fixed T";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ij  -600;   // +/- 180 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ji  3360;   // +/- 540 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ij  217.0;   // +/- 5.9 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.b_ji  -5.7;   // +/- 4.6 (1 sigma, from the fit)
     }
 
     evidence
@@ -211,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ij  238;   // +/- 38 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ji  -121;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ij  25.6;   // +/- 3.1 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ji  45.1;   // +/- 3.2 (1 sigma, from the fit)
     }
 
     evidence
@@ -256,8 +166,98 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ij  238;   // +/- 38 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ji  -121;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ij  25.6;   // +/- 3.1 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.a_ji  45.1;   // +/- 3.2 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4a24a9f26441b195";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylAcetate-2Ethoxyethanol-bubbleP-je0255628-b6.dat";
+            doi       "10.1021/je0255628";
+            sha256    "7dc1d629e300ed5bc0e18e0a6d17d36bb886995b830117cc20aba081b96ac0e0";
+            provenance measured;
+            archiveFile "je0255628.xml";
+            system    "methylAcetate + 2Ethoxyethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0381; max 0.9698; n 19; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.P_bubble;
+    operation      fit_wilson;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ij  736;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ji  1081;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4a24a9f26441b195";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylAcetate-2Ethoxyethanol-bubbleP-je0255628-b6.dat";
+            doi       "10.1021/je0255628";
+            sha256    "7dc1d629e300ed5bc0e18e0a6d17d36bb886995b830117cc20aba081b96ac0e0";
+            provenance measured;
+            archiveFile "je0255628.xml";
+            system    "methylAcetate + 2Ethoxyethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0381; max 0.9698; n 19; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.P_bubble;
+    operation      fit_wilson_start2;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ij  736;   // +/- 20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylAcetate-2Ethoxyethanol.A_ji  1081;   // +/- 27 (1 sigma, from the fit)
     }
 
     evidence

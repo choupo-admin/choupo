@@ -21,35 +21,35 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-12";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Butoxyethanol.dat"
         {
             type          imported;
-            sha256        "e0b20a5458eeec587e892da72fb093476c5590c4210c15b65759f60b7e8df7f7";
-            computationalSha256 "6e805f1c8b119c2b37b895aa830574380001f88ef7fb0e60fdb15878bc126ae9";
+            sha256        "78f38e7f6a6f8b66ff87f654541d5b8cc66d80b6eff48f49cf71dd4a53cd8ca2";
+            computationalSha256 "7c1bfe18425e458495196f30f85d498ec8c95104798e4746e6462e8e629a5972";
             origin        "data/standards/components/2Butoxyethanol.dat";
-            originSha256  "67af8ab618caf74dce40375dd4477e13e6ff0a78c9f46b985e68cd4a2d3eb3f8";
+            originSha256  "f1a9920e56a2ab43ad74711888af8bcab6430d9a794e115c42dec141db617d59";
             release       Choupo-2608;
         }
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "d82bf8355592c1070b648e59b8b4c34fcb359ec94e2359a1603e2572e3c31a33";
+            computationalSha256 "9660f43077308897be7a8acba18e67c0f3e5f92bb2c8c02568f44474cf339130";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "8b1c66acd05ccedf50b2feca19e27a55c6f3317902bea2f2237b4c20eaeeba23";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Butoxyethanol-2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "b7516db105e83c2f37a0bd8e42881d61c989c13adc5c4b5bcd99927cdf7a5d8b";
-            computationalSha256 "b12463448badc81a2b658668463f3fe32a076ae07403d8b37f814a85af0c522d";
+            sha256        "28c402a052155d4bb0a0dba93a1b8d539b1a462b69a74d373d2177c4743b5606";
+            computationalSha256 "5bf321bf62799f317c57d934df8c6ac7f171ca31870317fcc7d67dada519cda6";
             origin        "data/standards/parameters/NRTL/2Butoxyethanol-2Ethoxyethanol.dat";
-            originSha256  "3002919eb46f5d6b3fa6cae19bd63e8d29f8a5bf8e9c1307af18303fe09adce4";
+            originSha256  "9619dfad46b2515e37233057e9884dce307f9896b451d23f45af1404ac69acfe";
             release       Choupo-2608;
         }
         "parameters/UNIFAC/groups.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/2Butoxyethanol-2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0c9cc0d8fb9705eb07fbec236decba41b296eb59507accc63a95fabeeecc3ab2";
-            computationalSha256 "256ad0ab8b396ee890549328376beee662e09f31d4cedce3c353df924aa54794";
+            sha256        "342854bcb3c5cb8094a0a236f57e1ac68b10eba16d2c7fa8e6e1662dc5bd31c6";
+            computationalSha256 "f0221ee80e9ecb69a0dc21bb7d8d8a0ae02bb53093820d6bb0afc053869299a1";
             origin        "data/standards/parameters/UNIQUAC/2Butoxyethanol-2Ethoxyethanol.dat";
-            originSha256  "cd04990445a1e6f2b27a544c1a3790a1fa1d0339e9479a0a0e5da25883d532dd";
+            originSha256  "4051ffd84182f1d1d7d9e369a1d49ea666ddd147fc48fcbb4a932eaa0a291325";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Butoxyethanol-2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0d213b99be807fc580b3ca2ad505df6301ca70c74429ee9b5ba89b56ef52ac4a";
-            computationalSha256 "db4b8048eb96e1d3c90b2485245030998ffd319348f91cfe733525720689b610";
+            sha256        "1a531cc500eaf69888c715bd9ce11db64cee81c0a57b6c76fe976ec6dd154532";
+            computationalSha256 "fe02e9d38eab046d9d93b23e12804d116f825296618ec9eafaf05081b7cd0b0f";
             origin        "data/standards/parameters/Wilson/2Butoxyethanol-2Ethoxyethanol.dat";
-            originSha256  "f80ec07b2edd4cf8572c216fdbb707ddc522675562ef968b99b6a83af38d3b5d";
+            originSha256  "be8bf6317435ec516428e50611d8777e2a1f06f62032929d45876537caa71ac4";
             release       Choupo-2608;
         }
     }
