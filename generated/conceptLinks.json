@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 381,
-  "linkCount": 1709,
+  "linkCount": 1712,
   "chapterCount": 180,
   "concepts": [
     {
@@ -1454,6 +1454,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        },
+        {
           "tool": "steam-distillation",
           "marks": 1
         },
@@ -1823,6 +1827,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
           "tool": "two-electrolyte-rulers",
           "marks": 1
         },
@@ -1832,6 +1840,10 @@
         },
         {
           "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
           "marks": 1
         },
         {
@@ -15636,6 +15648,10 @@
         {
           "concept": "vant-hoff-equation",
           "in": "The solid carries the rest"
+        },
+        {
+          "concept": "uniquac",
+          "in": "Two solids against measurement, from 0 to 100 °C"
         }
       ]
     },
@@ -15810,6 +15826,10 @@
           "in": "Two ways to write one attraction"
         },
         {
+          "concept": "activity-coefficient",
+          "in": "Gypsum in NaCl"
+        },
+        {
           "concept": "debye-huckel-limiting-law",
           "in": "Gypsum in NaCl"
         },
@@ -15820,6 +15840,10 @@
         {
           "concept": "molality",
           "in": "Gypsum in NaCl"
+        },
+        {
+          "concept": "uniquac",
+          "in": "Measured solubility"
         },
         {
           "concept": "solubility-product",

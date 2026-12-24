@@ -109,7 +109,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Gypsum in NaCl",
     body: "Gypsum dissolves more in a salt solution than in water, because the ionic strength "
-      + "lowers the activity coefficients of Ca and SO4, and there is a maximum at a few mol/kg "
+      + "lowers the {@activity-coefficient|activity coefficients} of Ca and SO4, and there is a maximum at a few mol/kg "
       + "after which the water activity falls and the solubility with it. A model that counts the "
       + "association twice puts the whole curve at a much higher level and almost flat over the upper "
       + "half of the range, with its maximum far from where the single count puts it. Davies, a "
@@ -159,7 +159,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     body: "Start in pure water at 25 °C, where a handbook gives the solubility of gypsum. The table sets the states of this chapter beside "
       + "it. State A is far off: one measurement finds the double count. State C and Davies are both within about 1 %, so the same "
       + "measurement cannot choose between them.\n\n"
-      + `A fifth model joins here, the extended UNIQUAC set Leal2025. Its record brings the pairs of the ions and the constants of its solids from one paper. In water it is `
+      + `A fifth model joins here, the extended {@uniquac|UNIQUAC} set Leal2025. Its record brings the pairs of the ions and the constants of its solids from one paper. In water it is `
       + `${Math.abs(deviation(WATER_25, "set")).toFixed(1)} % from the handbook, as good as state C. Yet its constant for gypsum is ${CONSTANT_RATIO.toFixed(2)} times the one of state C. Neither is wrong. `
       + `The activity coefficient of the set is larger too, ${COEFFICIENT_RATIO.toFixed(2)} times the other, and in the solubility the two nearly cancel. Exchange the constants between the two models and the answer is `
       + `${n0(off(CROSSED.setConstant, WATER_25.measured))} % too high on one and ${n0(off(CROSSED.pitzerConstant, WATER_25.measured))} % too low on the other. A constant and its coefficients are one piece.\n\n`

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 381 concepts, each with one home section, and 1709 links to them from the prose of 180 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 381 concepts, each with one home section, and 1712 links to them from the prose of 180 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -62,13 +62,13 @@ There are 381 concepts, each with one home section, and 1709 links to them from 
 | Residual of a fitted point (`fit-residual`) | residual of point k | `database-to-parameters`: Objective function (`step=objective-function`) | 1 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 10 chapters |
-| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 24 chapters |
+| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 25 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 18 chapters |
 | Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 5 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 6 chapters |
 | Wilson equation (`wilson-equation`) | Wilson | `local-composition`: Wilson equation (`step=wilson-equation`) | 7 chapters |
 | NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 17 chapters |
-| UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 13 chapters |
+| UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 15 chapters |
 | Excess property (`excess-property`) | excess properties | `excess-properties`: What the word excess means (`step=what-the-word-excess-means`) | 1 chapters |
 | Excess enthalpy (`excess-enthalpy`) | excess enthalpies | `excess-properties`: The slope with temperature gives the heat of mixing (`step=the-slope-with-temperature-gives-the-heat-of-mixing`) | 8 chapters |
 | Excess entropy (`excess-entropy`) | - | `excess-properties`: What is left is the entropy (`step=what-is-left-is-the-entropy`) | 2 chapters |

@@ -167,7 +167,7 @@ export const ET_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Two solids against measurement, from 0 to 100 °C",
     body: "Two measured curves test the route of the last section. Gypsum comes from a handbook, from 0 to 100 °C. Halite was measured by Farelo, von Brachel and Offermann (1993), "
-      + `from 20 to 89 °C. Each solid is run in water on two models. One is the Pitzer set of this chapter. The other is the extended UNIQUAC set Leal2025, in which the pairs and the solids all follow T.\n\n`
+      + `from 20 to 89 °C. Each solid is run in water on two models. One is the Pitzer set of this chapter. The other is the extended {@uniquac|UNIQUAC} set Leal2025, in which the pairs and the solids all follow T.\n\n`
       + `At 25 °C both models are within 1 % of the measurements. Then they part. At 100 °C the Pitzer answer for gypsum is ${n0(deviation(GYP, "pitzer"))} % low, and that of the set ${n0(deviation(GYP, "set"))} %. `
       + `For halite at ${n0(celsius(HAL.T))} °C the Pitzer answer is ${n0(deviation(HAL, "pitzer"))} % high, and that of the set ${n1(deviation(HAL, "set"))} %.\n\n`
       + "Where does the error sit? The solubility is the root of the constant divided by the activity coefficient, so the change from 25 °C to the hot end is a product of two factors, and the table shows both. "
