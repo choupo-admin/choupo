@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -599,6 +599,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "How a single-effect absorption chiller on water and lithium bromide works, state by state: why a warm salt solution takes vapor from cold water; the ten states of the loop; the salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; what the solution heat exchanger saves and the surface it needs; the lowest generator temperature, where no vapor leaves, and the highest, where the strong solution crystallizes; the entropy made in each device as cold lost; and the choice of generator temperature and exchanger.  Eight worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:absorption-chiller-single-effect",
     fedBy: "gui/src/ui/methods/absorptionChillerTable.json (bin/curate/c1061_chiller_rows.py: runs of steady/power/libr04_single_effect_chiller and saltSolutionTables)",
+  },
+  {
+    id: "operating-window", level: "core",
+    blurb: "Six routes, four questions: what sets their temperature and pressure.",
+    label: "Operating windows",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Why ammonia, nitric acid, sulfuric acid, methanol, ethylene oxide and cumene plants run at such different temperatures and pressures, by four questions asked of any reaction: how far equilibrium lets it go, how fast it gets there, what else the feed can become, and how much heat it makes.  Main reactions compared by the logarithm of the equilibrium constant; what pressure buys for ammonia, methanol and sulfur trioxide; the best temperature of ammonia synthesis against conversion; products that equilibrium rejects and a catalyst makes; staged beds, the self-heated gauze and cooled tubes; the quench as a race between cooling and reaction; six cards with the published windows.  Ten worked examples, four problems with solutions and a quiz.",
+    theory: "sec:operating-windows-of-routes",
+    fedBy: "gui/src/ui/methods/operatingWindowTable.json (bin/curate/c417_window_rows.py: reactionGibbs, gibbsMap, rateLawBench, gibbsReactor, equilibriumReactor and batchReactor on copies of shipped cases)",
   },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the

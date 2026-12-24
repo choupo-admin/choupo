@@ -246,6 +246,7 @@ export const CURRICULUM_TREE: TreeNode =
           seeAlso: [
             { tool: "approach-to-equilibrium", why: "The Gibbs reactor, the temperature approach and its sign." },
             { tool: "route-screening", why: "Screening routes to a product, cheapest filter first." },
+            { tool: "operating-window", why: "What equilibrium, rate, rivals and heat leave open for the temperature and pressure of a route." },
           ],
         },
         {
@@ -358,6 +359,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
             { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
             { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
+            { tool: "operating-window", label: "Operating windows", why: "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each." },
           ],
           seeAlso: [
             { tool: "reaction-enthalpy", why: "Standard reaction enthalpy at any temperature: Kirchhoff and the engine." },
@@ -587,6 +589,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "tree-of-chemistry", why: "Commodity chemicals as one graph of routes from eleven roots." },
+            { tool: "operating-window", why: "Once the route is chosen: at which temperature and pressure it can run." },
           ],
         },
         {

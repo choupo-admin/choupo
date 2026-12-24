@@ -7832,6 +7832,100 @@
           }
         }
       ]
+    },
+    "operating-window": {
+      "references": [
+        {
+          "text": "U.S. Environmental Protection Agency. Compilation of Air Pollutant Emission Factors, AP-42, 5th ed., Volume I, Section 8.1, Synthetic Ammonia (1993, reformatted 1995).",
+          "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.1_synthetic_ammonia.pdf",
+          "note": "Pressure range, iron oxide catalyst and recycled synthesis gas of the ammonia card.",
+          "verified": {
+            "method": "official",
+            "evidence": "the section was read at www.epa.gov: section number, title and dates on its pages, and the printed 13,800 to 34,500 kPa",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency. Compilation of Air Pollutant Emission Factors, AP-42, 5th ed., Volume I, Section 8.8, Nitric Acid (1998).",
+          "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.8_nitric_acid.pdf",
+          "note": "Gauze temperature, yield, cooling and pressures of the nitric acid card, printed in degrees Fahrenheit and psia.",
+          "verified": {
+            "method": "official",
+            "evidence": "the section was read at www.epa.gov: section number, title and date on its pages, and every quoted range",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency. Compilation of Air Pollutant Emission Factors, AP-42, 5th ed., Volume I, Section 8.10, Sulfuric Acid (1993, reformatted 1995).",
+          "url": "https://www.epa.gov/sites/default/files/2020-09/documents/8.10_sulfuric_acid.pdf",
+          "note": "Catalyst, the 98 % conversion at 430 °C, and the conversions with one and two absorptions.",
+          "verified": {
+            "method": "official",
+            "evidence": "the section was read at www.epa.gov: section number, title and dates on its pages, and every quoted number",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency (1986). Locating and Estimating Air Emissions from Sources of Ethylene Oxide. EPA-450/4-84-007L.",
+          "url": "https://www.epa.gov/sites/default/files/2020-11/documents/ethylene_oxide.pdf",
+          "note": "Temperature, pressure, exit composition and the share of ethylene that burns.",
+          "verified": {
+            "method": "official",
+            "evidence": "the parts quoted were read at www.epa.gov: title, report number and date on its cover, and every quoted range",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "U.S. Environmental Protection Agency (1998). Locating and Estimating Air Emissions from Sources of Benzene. EPA-454/R-98-011.",
+          "url": "https://www.epa.gov/sites/default/files/2020-11/documents/benzene_pt1.pdf",
+          "note": "Section 5.3: cumene over solid phosphoric acid with at least four moles of benzene per mole of propylene.",
+          "verified": {
+            "method": "official",
+            "evidence": "the parts quoted were read at www.epa.gov: title, report number and date on its cover, and section 5.3",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Liu, G.; Hagelin-Weaver, H.; Welt, B. (2023). A Concise Review of Catalytic Synthesis of Methanol from Synthesis Gas. Waste 1(1), 228–248.",
+          "doi": "10.3390/waste1010015",
+          "note": "Temperature, pressure and conversion per pass of the methanol card; open access.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.3390/waste1010015: authors, title, journal, volume, pages and year matched; the article was read on the publisher's page",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Shamiri, A.; Aliabadi, N. (2021). Modeling and performance improvement of an industrial ammonia synthesis reactor. Chemical Engineering Journal Advances 8, 100177.",
+          "doi": "10.1016/j.ceja.2021.100177",
+          "note": "The measured ammonia converter: pressure, bed temperatures and the ammonia at its exit.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ceja.2021.100177: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Dyson, D. C.; Simon, J. M. (1968). A Kinetic Expression with Diffusion Correction for Ammonia Synthesis on Industrial Catalyst. Ind. Eng. Chem. Fundam. 7(4), 605–610.",
+          "doi": "10.1021/i160028a013",
+          "note": "The rate law behind the hill of ammonia synthesis.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i160028a013: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Glarborg, P.; Miller, J. A.; Ruscic, B.; Klippenstein, S. J. (2018). Modeling nitrogen chemistry in combustion. Progress in Energy and Combustion Science 67, 31–68.",
+          "doi": "10.1016/j.pecs.2018.01.002",
+          "note": "Review of how NO forms and disappears in flames.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.pecs.2018.01.002: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        }
+      ]
     }
   }
 }

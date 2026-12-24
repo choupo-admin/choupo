@@ -1166,6 +1166,18 @@ criterion $B > 4\gamma/(\gamma - 4)$ for one first-order reaction.  The engine f
 bisecting each sign change, so two roots closer than one cell are not resolved, which a limit states.  Five worked examples, four
 optional problems, the limits and the references.
 
+\subsection*{Operating windows \quad(\code{tool=operating-window})}\label{sec:edu-operating-window}
+A handbook chapter (C417, with C218), live, placed after \emph{Stability} in the reactors branch.  It asks why ammonia, nitric acid, sulfuric acid, methanol, ethylene oxide and cumene plants run at such different temperatures and pressures.  The answer
+is built from four questions asked of any reaction: how far, how fast, what else, how much heat.  Nine sections are readings across several routes, never one section per route; a route stands whole only on its card in section 8.  The readings: a hand
+example and a schematic of a window; the logarithm of the equilibrium constant of seven reactions; what pressure buys for ammonia, methanol and sulfur trioxide, real gas beside ideal gas; the hill of the net rate of ammonia synthesis; three products
+that equilibrium rejects, and the excess of benzene in cumene; adiabatic beds of sulfur dioxide with and without absorption, the gauze that heats itself, and the heat of the rival in ethylene oxide; the quench of NO as a race of two times; six cards;
+and what the readings do not price.  Ten worked examples, seven figures, four problems with solutions, a quiz of seven.  Two controls choose recorded rows: the pressure of the line of best temperature (150, 200, 300~atm) and the cooling rate (100 to
+$10^6$~K/s).  Each card takes its equation and its family from the record of the route and prints a published window only where a document prints it.  The page starts no run: \file{operatingWindowTable.json} holds native runs on copies of eight shipped cases,
+written by \file{bin/curate/c417\_window\_rows.py}.  Only ammonia has a rate law, and nothing on the page is validated against a plant.
+Theory: Theory Guide, \emph{Operating windows: four readings of a route} (\theorydest{sec:operating-windows-of-routes}) and \emph{Cooling against reaction: the quench} (\theorydest{sec:quench-two-times}).
+\declaredanchor{sec:operating-windows-of-routes}
+\declaredanchor{sec:quench-two-times}
+
 \subsection*{The Thermodynamics family \quad(\code{family=thermodynamics})}
 State, laws and properties is read as one family of five chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ State, laws and properties): \emph{System, state and balances} (\code{thermodynamic-system}), \emph{Temperature} (\code{what-is-temperature}), \emph{Thermometer validation} (\code{thermometer-trust}), \emph{Entropy} (\code{what-is-entropy}) and \emph{Experiments in thermodynamics} (\code{thermo-experiments}); the order is a suggestion, not a lock.  The reading path of the same name
 (\code{path=thermodynamics}) is a separate list and is unchanged.

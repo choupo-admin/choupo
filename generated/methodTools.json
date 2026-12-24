@@ -699,6 +699,7 @@
         "approach-to-equilibrium",
         "limiting-reactant",
         "vanheerden",
+        "operating-window",
         "thiele",
         "methane-assembly"
       ],
@@ -728,7 +729,8 @@
             "reactor-ladder",
             "approach-to-equilibrium",
             "limiting-reactant",
-            "vanheerden"
+            "vanheerden",
+            "operating-window"
           ]
         },
         {
@@ -1769,6 +1771,12 @@
           "href": "/app/?workspace=methods&tool=vanheerden"
         },
         {
+          "tool": "operating-window",
+          "label": "Operating windows",
+          "why": "Why six routes run at such different temperatures and pressures: equilibrium, rate, rivals and heat, then a card for each.",
+          "href": "/app/?workspace=methods&tool=operating-window"
+        },
+        {
           "tool": "thiele",
           "label": "Pellet",
           "why": "Diffusion and reaction in a catalyst pellet: Thiele modulus and effectiveness factor.",
@@ -2511,8 +2519,8 @@
       ]
     }
   ],
-  "liveTools": 183,
-  "registryTools": 183,
+  "liveTools": 184,
+  "registryTools": 184,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2666,6 +2674,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=absorption-chiller"
+    },
+    {
+      "id": "operating-window",
+      "label": "Operating windows",
+      "blurb": "Six routes, four questions: what sets their temperature and pressure.",
+      "level": "core",
+      "discipline": "Reaction engineering",
+      "teaches": "Why ammonia, nitric acid, sulfuric acid, methanol, ethylene oxide and cumene plants run at such different temperatures and pressures, by four questions asked of any reaction: how far equilibrium lets it go, how fast it gets there, what else the feed can become, and how much heat it makes.  Main reactions compared by the logarithm of the equilibrium constant; what pressure buys for ammonia, methanol and sulfur trioxide; the best temperature of ammonia synthesis against conversion; products that equilibrium rejects and a catalyst makes; staged beds, the self-heated gauze and cooled tubes; the quench as a race between cooling and reaction; six cards with the published windows.  Ten worked examples, four problems with solutions and a quiz.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=operating-window"
     },
     {
       "id": "thermo-experiments",

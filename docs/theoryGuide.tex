@@ -34372,6 +34372,51 @@ survives unnoticed in a copied case file is the classic silent-fudge
 accident.
 \end{intuition}
 
+\subsection{Operating windows: four readings of a route}\label{sec:operating-windows-of-routes}
+The EduTool \emph{Operating windows} (C417) asks the same four questions of six routes: how far equilibrium lets the reaction go, how fast it gets there, what else the feed can become, and how much heat it
+releases.  Its numbers are native runs of copies of shipped cases, stored by \file{bin/curate/c417\_window\_rows.py}; the operating windows it quotes are those printed in public documents and named on the page.
+\paragraph{How far.}  For a reaction with stoichiometric coefficients $\nu_i$ ($-$), standard enthalpy $\Delta H^\circ$ (J/mol) and entropy $\Delta S^\circ$ (J/(mol\,K)) at the temperature $T$ (K),
+\begin{equation}
+  \ln K = -\frac{\Delta H^\circ - T \Delta S^\circ}{R\,T}, \qquad \frac{\mathrm{d}\ln K}{\mathrm{d}(1/T)} = -\frac{\Delta H^\circ}{R}, \qquad
+  K_y = K \left(\frac{P}{P^\circ}\right)^{-\Delta\nu}, \label{eq:window-lnk}
+\end{equation}
+with $R$ the gas constant, $P^\circ = 1$~bar, $K_y$ the constant in mole fractions of an ideal gas and $\Delta\nu = \sum_i \nu_i$.  The first form is what \code{reactionGibbs} evaluates (\file{src/propertyOps/ReactionGibbs.cpp}).  The temperature
+at which $\ln K = 0$ is read by the chapter on a straight line in $1/T$ between two rows: 409~K for methanol, 456~K for ammonia, 669~K for cumene, 762~K for NO$_2$ and 1052~K for SO$_3$.  Compositions of ideal gas come from \code{gibbsMap}
+(\file{src/propertyOps/GibbsMapOp.cpp}), ammonia at 1 to 300~bar and methanol at 50 to 100~bar from \code{gibbsReactor} with the Soave--Redlich--Kwong equation.  At 450~$^\circ$C and 200~bar the mole fraction of ammonia is 0.2736, against 0.2546 for an ideal gas; the
+expression of $K_y$ with the first is 1.28 times that with the second, which is the ratio of fugacity coefficients.  Where methanol condenses (225~$^\circ$C at 80 and 100~bar, 237.5~$^\circ$C at 100~bar) a reactor with one outlet refuses the run and
+the chapter draws no point.
+\paragraph{How the rows are held.}  The recorder computes $\sum_i \nu_i \ln(y_i P/P^\circ)$ from every ideal-gas composition and stops when it differs from the $\ln K$ of \code{reactionGibbs} by more than 0.01.  The flag \code{converged} of the map is not enough: for
+benzene, propylene, cumene and \emph{p}-diisopropylbenzene at 500~K and 10~bar the operation reports convergence on a composition that misses the constant by about one unit of $\ln K$.  Those maps are therefore recorded at 1~bar, where all cells hold.
+\paragraph{How fast.}  Only ammonia has a rate law among the six.  The law of Dyson and Simon~\cite{DysonSimon1968} (Section~\ref{sec:converter-shell}) is evaluated by \code{rateLawBench} (\file{src/propertyOps/RateLawBench.cpp}) against temperature at a fixed conversion $X$
+of nitrogen from a feed of three H$_2$ to one N$_2$.  Written as $r = r_\mathrm{f}(1 - Q/K)$, with $r_\mathrm{f}$ the forward rate (kmol/(m$^3$\,h)) and $Q$ the reaction quotient, the net rate has a maximum: $r_\mathrm{f}$ grows with $T$ and, for an exothermic reaction,
+$Q/K$ grows toward one.  At 200~atm the maximum is 357~kmol/(m$^3$\,h) at 815~K for $X = 0.15$ and 39.2 at 726~K for $X = 0.30$.  The rate is intrinsic, without the effectiveness factor.
+\paragraph{What else.}  A list of allowed reactions states what a catalyst does.  The chapter compares the equilibrium of the wanted reaction alone with that of all reactions: ethylene oxide at 600~K, NO from ammonia at 1100~K, methanol at 525~K and 50~bar.  In each
+the product survives only under the restriction.  Selectivity itself needs measured rates, which none of these runs has.
+\paragraph{How much heat.}  In a bed without cooling the enthalpy of the outlet equals that of the inlet, so
+\begin{equation}
+  \Delta T = \frac{n_0\, X\, (-\Delta H)}{\sum_i n_i c_{p,i}} , \label{eq:window-rise}
+\end{equation}
+with $n_0$ the reactant fed (mol), $n_i$ and $c_{p,i}$ the amounts and molar heat capacities (J/(mol\,K)) of the outlet.  The engine does not use Eq.~\eqref{eq:window-rise}; \code{gibbsReactor} with \code{mode adiabatic} searches for the temperature at which the equilibrium
+gas has the enthalpy of its feed.  A gas with 10~\% of SO$_2$ and 11~\% of O$_2$ at 1.2~bar gives $\Delta T/X = 291$~K and conversions of 0.689, 0.929, 0.977 and 0.988 after four beds; with the SO$_3$ removed before the fourth, 0.9997.  The temperature of an insulated
+ammonia gauze is the zero of the duty $H_\mathrm{out} - H_\mathrm{in}$ of \code{equilibriumReactor}, 871~$^\circ$C by linear interpolation between runs at 1100 and 1150~K.
+\paragraph{Validity.}  Equilibrium, not reactors, for five routes of six; ideal gas at 1 to 10~bar in every map.  The inlet temperatures of the SO$_2$ beds are chosen.  No number is held to a plant; the documents quoted by the page describe plants of the 1980s and 1990s.
+
+\subsection{Cooling against reaction: the quench}\label{sec:quench-two-times}
+A product of high temperature survives cooling when the gas passes through each temperature faster than the product decomposes there.  With a cooling rate $\beta$ (K/s) the time spent in an interval $\Delta T$ is
+\begin{equation}
+  t_\mathrm{cool} = \Delta T/\beta , \label{eq:window-quench}
+\end{equation}
+and the composition is frozen below the temperature at which the time of the reaction exceeds $t_\mathrm{cool}$.  The chapter shows it for NO in the burnt gas of \code{nox01\_zeldovich\_postflame} at 1~atm, on the mechanism of that case.  \code{batchReactor} is isothermal or
+adiabatic (\file{src/unitOperations/batch/BatchReactor.cpp}) and has no temperature programme, so the cooling from 2500 to 1300~K is a staircase of twelve isothermal holds, each started from the end of the one before.  The time to form half of the final NO grows
+from 8.9~ms at 2500~K to 314~s at 1700~K, by a factor between 7 and 30 for each 200~K.
+\paragraph{The share kept.}  It is counted per atom of nitrogen,
+\begin{equation}
+  s = \frac{y_\mathrm{NO}\, n}{y_\mathrm{NO,0}\, n_0} , \label{eq:window-share}
+\end{equation}
+with $y_\mathrm{NO}$ the mole fraction and $n$ the moles of gas (mol), and the subscript 0 for the gas at 2500~K.  The mole fraction alone misleads: in the fastest cooling it rises by 0.8~\%, because radicals recombine and the gas loses 1.1~\% of its moles, while $s = 0.997$.
+For $\beta = 10^6$, $10^5$, $10^4$, $10^3$ and $10^2$~K/s the shares are 0.997, 0.983, 0.884, 0.626 and 0.422, and below 1800~K none of them changes by more than 0.4~\%.
+\paragraph{Validity.}  One gas, one pressure and one mechanism; steps of 100~K in place of a ramp.  The runs at a single temperature start with 2~\% of NO and the radicals of the gas at 2125~K, so their first instants show the relaxation of the radicals.
+
 % ---------------------------------------------------------------------
 \section{Distillation column, Wang-Henke bubble-point}\label{ch:distillation}
 
