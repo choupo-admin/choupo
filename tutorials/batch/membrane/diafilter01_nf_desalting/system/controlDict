@@ -31,6 +31,7 @@
   ODE form, so the stiff sweep owns the stepping from there.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoBatch;
 description   "Constant-volume NF diafiltration: NaCl washed out of an MgSO4 retentate, with the OBSERVED rejection published beside the constant-R washout law it violates";
 

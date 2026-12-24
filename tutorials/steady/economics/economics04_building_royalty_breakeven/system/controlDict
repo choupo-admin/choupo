@@ -33,6 +33,7 @@
   the case's declarations.
 \*---------------------------------------------------------------------------*/
 
+tier          witness;
 application   choupoSolve;
 description   "Economic extensions: a building priced by room grade, the two break-evens, a royalty with a patent window, three working-capital methods";
 

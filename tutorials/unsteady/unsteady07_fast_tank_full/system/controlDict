@@ -6,6 +6,7 @@
 |      \\|//   U nits         |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSemiContinuous;
 description   "Two tanks in series, a big one and a small one, BOTH integrated in time: the outlet after a step in the feed, the full model the reduced twin unsteady08 is compared with";
 

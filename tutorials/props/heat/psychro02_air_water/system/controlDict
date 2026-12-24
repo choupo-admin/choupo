@@ -31,6 +31,7 @@
                          of the water evaporated, so their slope is set by
                          Hvap/cp of the moist air, not by geometry.
 */
+tier          tutorial;
 application   choupoProps;
 description   "Psychrometric chart with dry AIR as the carrier (the textbook object): saturation, RH, adiabatic-saturation and true wet-bulb families at 101.325 kPa, Lewis ~ 0.851 -- the case-local air component deliberately shadows the catalogue mixture alias";
 verbosity     3;

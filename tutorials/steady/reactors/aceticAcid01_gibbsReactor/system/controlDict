@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "ACETIC ACID FROM CO + METHANOL -- a basic Gibbs-reactor tutorial. One gibbsReactor with the six species of the carbonylation chemistry (CO, methanol, acetic acid, dimethyl ether, methyl acetate, water) at 460 K and 30 bar, detuned by a 10 K approach to equilibrium. Thermodynamic ceiling only: no catalyst, no rate law.";
 verbosity     2;

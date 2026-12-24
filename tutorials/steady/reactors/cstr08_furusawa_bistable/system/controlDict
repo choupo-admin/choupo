@@ -11,6 +11,7 @@
   numbers come from: the header of system/flowsheetDict.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "Adiabatic CSTR, propylene-oxide hydration (Furusawa, Nishimura & Miyauchi 1969): the energy-balance scan finds three steady states";
 verbosity     3;

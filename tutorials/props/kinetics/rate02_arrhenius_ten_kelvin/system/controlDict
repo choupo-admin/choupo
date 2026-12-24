@@ -20,6 +20,6 @@
   checking itself.  See README.md section 4 for the comparison.
 \*---------------------------------------------------------------------------*/
 application  choupoProps;
-tier         tutorial;
+tier         witness;
 description  "How much faster does a reaction run when it is ten kelvin warmer? An Arrhenius law written in the case (Ea 50 kJ/mol) put on the rate-law bench at 298.15, 308.15, 600 and 610 K: the ratio of the two rates is the law's own arithmetic, 1.92 near room temperature and 1.18 near 600 K, so the rule that a rate doubles every ten kelvin is one point of a surface.";
 verbosity    3;

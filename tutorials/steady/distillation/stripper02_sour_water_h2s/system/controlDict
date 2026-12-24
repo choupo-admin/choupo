@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-tier         tutorial;
+tier         witness;
 description   "The three-family sour water: CO2 strips overhead while H2S concentrates downward and the pH FALLS -- the selectivity lesson the two-family stripper cannot teach.";
 
 verbosity     3;

@@ -24,8 +24,8 @@
     "runnableCases": 935,
     "regressionChecks": 885,
     "byTier": {
-      "witness": 829,
-      "tutorial": 89,
+      "witness": 823,
+      "tutorial": 95,
       "showcase": 17
     }
   },

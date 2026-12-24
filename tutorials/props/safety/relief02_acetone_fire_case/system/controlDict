@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          witness;
 application  choupoProps;
 description  "An acetone drum in a pool fire: the boiling temperature at the relieving pressure, the latent heat there, and the vapour's Z and Cp/Cv -- the fluid properties the fire-case relief load and the gas sizing equation need, computed by the engine rather than typed in";
 verbosity    2;

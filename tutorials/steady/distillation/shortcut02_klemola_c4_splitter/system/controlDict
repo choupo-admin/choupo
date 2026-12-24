@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Shortcut (FUG) of the Klemola C4 splitter feed: refused, a non-key boils between the keys";
 

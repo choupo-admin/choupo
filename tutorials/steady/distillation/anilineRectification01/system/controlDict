@@ -10,7 +10,7 @@
   anilineRectification01 -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Aniline plant, finishing column: the dewatering column bottoms rectified at 0.4 bar in a 20-stage full-MESH column, aniline overhead, nitrobenzene to the bottoms. See README.";
 

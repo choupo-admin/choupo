@@ -16,6 +16,7 @@
   deltaT 0.01 s makes the RK4 truncation error << the 1e-8 gate.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoBatch;
 description   "Closed isothermal Henry-limit uptake (linear isotherm): the coupled gas+solid system is LINEAR and the run must match q(t) = q_inf*(1 - exp(-k_eff t)) to 1e-8";
 

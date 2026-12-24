@@ -22,7 +22,7 @@
   and RK4 is stable to 2.78 times it.
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoCtrl;
 description   "Fed-batch of S. cerevisiae CEN.PK113-7D on glucose, the seven balances and the rate laws of Mazzoleni et al. 2015 (Table 4 parameters, nothing fitted): 17 h of batch, then an exponential glucose feed of 0.16 1/h to 49 h in a variable-volume vessel";
 verbosity     2;

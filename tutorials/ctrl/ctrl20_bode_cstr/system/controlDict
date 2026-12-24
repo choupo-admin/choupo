@@ -18,6 +18,7 @@
   system/flowsheetDict header.  Run log: log.choupoCtrl.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoCtrl;
 description   "Bode table of the LTI mixing tank: outer frequency sweep (one datum, lockstep mirror) over the engine frequency-response fit; anchors are the exact first-order closed forms at each point.";
 

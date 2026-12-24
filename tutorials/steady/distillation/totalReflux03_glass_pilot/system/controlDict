@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "The pilot glass column at total reflux: benzene/toluene, no feed and no product, plate efficiency computed from the internals, overall efficiency from the end compositions";
 verbosity     3;

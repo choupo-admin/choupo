@@ -2726,7 +2726,16 @@ def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
                            f"a full integrate: `bin/integrate {label}`")
             labelled.append((name, argv))
     gates = sorted(set(plan["gates"]) | stems | {"check_doc_references"})
-    late = build_reason(wt, delta, dict(plan, cases=cases), conflicted, reg)
+    #  the build is decided on what is about to RUN, not on the delta alone:
+    #  a base-failed gate that solves a case, or a base-failed runTests row,
+    #  needs the engine even when the delta is empty (2026-12-23, lote 50: a
+    #  gate red on a time limit could not be re-run -- the stale binaries had
+    #  been removed and the build skipped -- and the whole 2 h 20 ran again).
+    late = build_reason(wt, delta, dict(plan, cases=cases, gates=gates),
+                        conflicted, reg)
+    if not late and labelled:
+        late = (f"the base run's failed check `{labelled[0][0]}` is re-run "
+                "through bin/runTests")
     if late:
         make_all(wt, o, logdir, verdict, f"--amend: {late}")
     observed, cache = {}, None

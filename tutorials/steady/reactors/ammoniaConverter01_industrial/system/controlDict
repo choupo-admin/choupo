@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application  choupoSolve;
 description  "INDUSTRIAL VALIDATION -- A THREE-BED AMMONIA CONVERTER, NOTHING TUNED. The converter of Shamiri and Aliabadi (2021): 85.9 atm, 300 000 Nm3/h, adiabatic beds of 12.7, 22 and 32 m3, the measured bed inlet temperatures imposed, and the Dyson and Simon (1968) rate law with its own effectiveness factor. The law was fitted at 150-300 atm on another catalyst and it is too slow here: it makes about two thirds of the measured ammonia. The README holds the measured values beside the calculated ones, and the checks on the published data.";
 verbosity    3;

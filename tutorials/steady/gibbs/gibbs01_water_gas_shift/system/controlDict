@@ -10,6 +10,7 @@
   Meta-control for the water-gas shift Gibbs reactor.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "Gibbs reactor: water-gas shift CO + H2O <-> CO2 + H2 at 800 K";
 

@@ -10,7 +10,7 @@
   adiabaticFlash02_wet_water_letdown -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic flash, IF97 water 450 K 20 bar -> 1 bar: the outlet lies inside the saturation plateau";
 

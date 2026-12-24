@@ -54,6 +54,7 @@
   stays byte-stable.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "Spray dryer: 40 wt% sugar solution -> powder (rotary atomiser, Ranz-Marshall)";
 

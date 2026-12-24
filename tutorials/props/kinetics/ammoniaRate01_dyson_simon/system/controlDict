@@ -20,6 +20,6 @@
   checking itself.  See README.md section 4 -- they agree to 0.63 %.
 \*---------------------------------------------------------------------------*/
 application  choupoProps;
-tier         tutorial;
+tier         witness;
 description  "The ammonia synthesis rate of Dyson & Simon (1968), WRITTEN in the case (constant/reactions, `type expression`, every constant with its unit and equation number) and put on the rate-law bench: Eq 19's pseudo-homogeneous rate, Eq 39's effectiveness factor as a declared table over Table I's three pressures, Eq 40, a declared 150-300 atm window and an announced pressure interpolation; the paper's anchors are held by a gate on every case's copy of the law. It locates the LOCUS OF MAXIMUM RATE at three conversions and shows it descending -- the curve ammonia03_quench_converter zigzags about -- and evaluates the rate at that converter's own bed states.";
 verbosity    3;

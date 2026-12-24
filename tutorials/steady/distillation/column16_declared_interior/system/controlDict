@@ -10,7 +10,7 @@
   column16_declared_interior -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "A column that starts from the interior declared in 0/";
 

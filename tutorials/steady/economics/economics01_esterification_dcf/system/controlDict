@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "Esterification plant: CAPEX (Turton) -> OPEX (COM_d) -> discounted-cash-flow appraisal (NPV/IRR/payback)";
 

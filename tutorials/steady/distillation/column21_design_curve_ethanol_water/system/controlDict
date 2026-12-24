@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "One point of a design curve: ethanol/water column at fixed purities, reflux found by a designSpec";
 verbosity     3;

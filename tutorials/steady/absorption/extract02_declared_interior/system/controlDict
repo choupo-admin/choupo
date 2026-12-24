@@ -10,7 +10,7 @@
   extract02_declared_interior -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "An extraction cascade that starts from the interior declared in 0/";
 

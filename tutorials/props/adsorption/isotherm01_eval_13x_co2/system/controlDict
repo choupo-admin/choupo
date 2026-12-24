@@ -20,6 +20,7 @@
           physics in partialPressurePa (vs the catalogue's bar) evaluates
           identically to 1e-12 -- see constant/ for the twin.
     A failed gate FAILS the run; the golden `expected` pins the KPIs.  */
+tier          tutorial;
 application   choupoProps;
 description   "Adsorption isotherm bench: CO2/zeolite13X q(T,p) grid + Henry/saturation/pin/unit-invariance gates";
 verbosity     3;

@@ -6,7 +6,7 @@
 |      \\|//   U nits         |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application   choupoCtrl;
 description   "Water tank with a manipulated outflow and a PI level controller: the inflow steps +50 % at 600 s, the integrating level is brought back to the 2.0 m setpoint (P-only would settle 0.05 m off)";
 

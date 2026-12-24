@@ -7,6 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "Declared pathways: one syngas, three equilibria -- Gibbs over every species, a declared reaction subset (methanation excluded), and the complete reaction set";
 verbosity     3;

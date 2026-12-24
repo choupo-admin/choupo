@@ -6,6 +6,7 @@
 |      \\|//   U nits         |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSemiContinuous;
 description   "The same two tanks with the small one replaced by its quasi-steady relation (a storageTank wrapped as quasiSteady, outlet = inlet): the reduced model of unsteady07";
 

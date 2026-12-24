@@ -10,7 +10,7 @@
   adiabaticFlash06_if97_heavy_trace -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic flash of a liquid, IAPWS-IF97 water with 1e-4 ethylene glycol, 1.2 -> 1 bar across the Psat band of pure water";
 

@@ -10,7 +10,7 @@
   adiabaticFlash07_bubble_point_stall -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic flash of a liquid at 373.0 K and 1.2 bar flashed to 1 bar, one hair of vapour (bubble-point side), generic water with 1e-4 ethylene glycol, 1.2 -> 1 bar: the (P,H) search stalls on the steep enthalpy and the bisection rescue closes it";
 

@@ -10,7 +10,7 @@
   ctrl24_tank_two_feeds_step -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoCtrl;
 description   "The dynamic twin of tank01_two_feeds: the tank with its holdup; ethanol in feed B steps up and the outlet composition answers with a time constant of holdup over throughput";
 

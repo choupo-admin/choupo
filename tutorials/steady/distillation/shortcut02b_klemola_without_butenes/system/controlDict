@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Shortcut (FUG) design of the Klemola C4 splitter with the three butenes removed";
 

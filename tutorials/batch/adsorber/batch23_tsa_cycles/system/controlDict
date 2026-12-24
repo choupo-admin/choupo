@@ -16,6 +16,7 @@
   the A6 question, made visible with today's grammar.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoBatch;
 description   "Toward A6: three hand-declared TSA cycles (cold load / 400 K purge) in one campaign -- eleven ledgered feed amendments, balances closed, final KPIs at the cycle boundary; the CSS verdict machinery stays a named proposal";
 

@@ -176,7 +176,7 @@ EXCLUSIONS = [
     _e("not-a-code-kind-config",
        "plain lists and configuration inside a code root (dotfiles, host "
        "names, file lists): not a code kind",
-       patterns=["*/.gitignore", "gui/src/ui/methods/*.layoutDict", "site/CNAME",
+       patterns=["*/.gitignore", "gui/.npmrc", "gui/src/ui/methods/*.layoutDict", "site/CNAME",
                  "site/analytics.conf", "site/frozenApps.txt", "site/featuredTools.txt",
                  "site/teachTools.txt", "etc/knownOpenEnergyClosure.txt",
                  "bin/curate/recording_platform.txt",

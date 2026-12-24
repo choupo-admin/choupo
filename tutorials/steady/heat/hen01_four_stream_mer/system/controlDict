@@ -17,7 +17,7 @@
   of the hand design.
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Sequential HEN design: the four-stream problem wired as the maximum-energy-recovery network (dTmin 20 K)";
 

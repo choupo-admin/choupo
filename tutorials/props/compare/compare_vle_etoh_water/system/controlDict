@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoProps;
 description   "Ethanol/water T-x-y at 1 atm: ideal vs NRTL model curves OVERLAID with measured VLE data --- see the data, pick the model";
 

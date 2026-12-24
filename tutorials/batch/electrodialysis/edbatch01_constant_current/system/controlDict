@@ -23,6 +23,7 @@
   i exceeds i_lim and therefore carries the step as its resolution.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoBatch;
 description   "Batch recirculating electrodialysis at constant current: the limiting current falls with the depleting diluate until i crosses it";
 
