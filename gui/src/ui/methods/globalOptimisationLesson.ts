@@ -203,7 +203,7 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
       { sym: "\\pi^{*}", means: "the best profit of the blend the case allows, unknown", unit: "money/h" },
       { sym: "\\underline\\pi", means: "the profit of the best converged engine run, a feasible blend", unit: "money/h" },
     ],
-    note: "The relaxation rewrites the balances of the flowsheet as a linear program. Its two incumbents are "
+    note: "The relaxation rewrites the balances of the flowsheet as a linear program. Its two {@incumbent|incumbents} are "
       + "checked against the streams of the Choupo runs.",
   },
   {

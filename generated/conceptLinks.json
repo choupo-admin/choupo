@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 375,
-  "linkCount": 1701,
+  "conceptCount": 381,
+  "linkCount": 1707,
   "chapterCount": 180,
   "concepts": [
     {
@@ -385,7 +385,7 @@
         },
         {
           "tool": "minlp",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "how-many-phases",
@@ -438,7 +438,12 @@
       "toolLabel": "Local optima and a bound",
       "key": "the-envelope-of-one-product",
       "title": "The envelope of one product",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "optimality-gap",
@@ -453,7 +458,12 @@
       "toolLabel": "Local optima and a bound",
       "key": "the-relaxation-of-the-whole-instance-bounds-the-profit-from-above",
       "title": "The relaxation of the whole instance bounds the profit from above",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "minlp",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "branch-and-bound",
@@ -6009,6 +6019,7 @@
         "work recovery",
         "exergy recovery",
         "recovery boiler",
+        "recovery unit",
         "recovery factor",
         "recovery toy",
         "recovery ratio of the membrane",
@@ -10392,8 +10403,8 @@
       "not": [],
       "tool": "minlp",
       "toolLabel": "Integer decisions (MINLP)",
-      "key": "what-a-mixed-integer-nonlinear-program-is",
-      "title": "What a mixed-integer nonlinear program is",
+      "key": "mixed-integer-nonlinear-program-the-kinds-of-decision",
+      "title": "Mixed-integer nonlinear program: the kinds of decision",
       "linkedFrom": [
         {
           "tool": "column-network",
@@ -10417,8 +10428,8 @@
       "not": [],
       "tool": "minlp",
       "toolLabel": "Integer decisions (MINLP)",
-      "key": "what-a-mixed-integer-nonlinear-program-is",
-      "title": "What a mixed-integer nonlinear program is",
+      "key": "mixed-integer-nonlinear-program-the-kinds-of-decision",
+      "title": "Mixed-integer nonlinear program: the kinds of decision",
       "linkedFrom": [
         {
           "tool": "global-optimisation",
@@ -10444,14 +10455,96 @@
       "not": [],
       "tool": "minlp",
       "toolLabel": "Integer decisions (MINLP)",
-      "key": "a-continuous-stand-in-the-relaxation",
-      "title": "A continuous stand-in: the relaxation",
+      "key": "the-relaxed-problem-gives-a-bound",
+      "title": "The relaxed problem gives a bound",
       "linkedFrom": [
         {
           "tool": "optimizers",
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "incumbent",
+      "name": "Incumbent",
+      "terms": [
+        "incumbent design",
+        "best design in hand"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "branch-and-bound-by-hand",
+      "title": "Branch and bound by hand",
+      "linkedFrom": [
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "binary-variable",
+      "name": "Binary variable",
+      "terms": [
+        "binary variable",
+        "binary variables",
+        "0-1 variable"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": [
+        {
+          "tool": "column-network",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "fixed-charge",
+      "name": "Fixed charge",
+      "terms": [
+        "fixed charge",
+        "fixed charges"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": []
+    },
+    {
+      "id": "big-m-constraint",
+      "name": "Big-M limit",
+      "terms": [
+        "big-M limit",
+        "big-M constraint",
+        "big-M"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
+      "title": "Yes-or-no decisions: the binary variable and the big-M limit",
+      "linkedFrom": []
+    },
+    {
+      "id": "outer-approximation",
+      "name": "Outer approximation",
+      "terms": [
+        "outer approximation",
+        "outer-approximation"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "a-nonlinear-case-evaporator-effects-by-a-tree-and-by-outer-approximation",
+      "title": "A nonlinear case: evaporator effects, by a tree and by outer approximation",
+      "linkedFrom": []
     },
     {
       "id": "integer-enumeration",
@@ -10463,8 +10556,8 @@
       "not": [],
       "tool": "minlp",
       "toolLabel": "Integer decisions (MINLP)",
-      "key": "searching-several-integer-variables",
-      "title": "Searching several integer variables",
+      "key": "the-integer-space-of-a-column-every-pair-and-a-walk-over-the-pairs",
+      "title": "The integer space of a column: every pair, and a walk over the pairs",
       "linkedFrom": []
     },
     {
@@ -10478,8 +10571,27 @@
       "not": [],
       "tool": "minlp",
       "toolLabel": "Integer decisions (MINLP)",
-      "key": "searching-several-integer-variables",
-      "title": "Searching several integer variables",
+      "key": "the-integer-space-of-a-column-every-pair-and-a-walk-over-the-pairs",
+      "title": "The integer space of a column: every pair, and a walk over the pairs",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "superstructure",
+      "name": "Superstructure",
+      "terms": [
+        "superstructure",
+        "superstructures"
+      ],
+      "not": [],
+      "tool": "minlp",
+      "toolLabel": "Integer decisions (MINLP)",
+      "key": "the-column-of-1993-a-superstructure-and-its-relaxation",
+      "title": "The column of 1993: a superstructure and its relaxation",
       "linkedFrom": [
         {
           "tool": "optimizers",
@@ -12429,6 +12541,10 @@
         {
           "concept": "active-constraint",
           "in": "Two starts, two certified answers"
+        },
+        {
+          "concept": "incumbent",
+          "in": "The relaxation of the whole instance bounds the profit from above"
         },
         {
           "concept": "convergence-criterion",
@@ -17609,6 +17725,10 @@
           "in": "Recycle convergence"
         },
         {
+          "concept": "binary-variable",
+          "in": "Recycle convergence"
+        },
+        {
           "concept": "integer-variable",
           "in": "Recycle convergence"
         }
@@ -19169,6 +19289,10 @@
           "in": "Column design by relaxation: stages as a continuous variable"
         },
         {
+          "concept": "superstructure",
+          "in": "Column design by relaxation: stages as a continuous variable"
+        },
+        {
           "concept": "global-optimum",
           "in": "Column design by relaxation: stages as a continuous variable"
         },
@@ -19205,23 +19329,35 @@
     {
       "tool": "minlp",
       "label": "Integer decisions (MINLP)",
-      "homes": 5,
+      "homes": 11,
       "marks": [
         {
           "concept": "equilibrium-stage",
-          "in": "Why half a tray cannot be simulated"
+          "in": "Mixed-integer nonlinear program: the kinds of decision"
         },
         {
-          "concept": "branch-and-bound",
-          "in": "Searching several integer variables"
-        },
-        {
-          "concept": "purity",
-          "in": "The column of 1993: how much of the space was visited"
+          "concept": "optimality-gap",
+          "in": "The relaxed problem gives a bound"
         },
         {
           "concept": "global-optimum",
-          "in": "What the end of a run certifies"
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "convex-relaxation",
+          "in": "The relaxed problem gives a bound"
+        },
+        {
+          "concept": "branch-and-bound",
+          "in": "Branch and bound by hand"
+        },
+        {
+          "concept": "purity",
+          "in": "The integer space of a column: every pair, and a walk over the pairs"
         },
         {
           "concept": "local-optimum",

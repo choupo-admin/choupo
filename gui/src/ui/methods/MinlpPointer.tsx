@@ -36,20 +36,20 @@ import { Anchor, Box, Text } from "@mantine/core";
 
 import { jumpWithReturn } from "./ConceptLink.js";
 import { chapterSlug } from "./chapters.js";
-import { MINLP_STEPS } from "./minlpLesson.js";
+import { MINLP_STEPS, PROBLEMS_TITLE } from "./minlpLesson.js";
 
-/** What the reader looks for, the section of `minlp` that holds it, and the old address in `optimizers`. */
+/** What the reader looks for, the section of `minlp` that holds it (0 is the last one, recall and problems), and the old address in `optimizers`. */
 export const MINLP_POINTERS: readonly { about: string; to: number; old: string }[] = [
-  { about: "what the class of problem is", to: 1, old: "what-a-mixed-integer-nonlinear-program-is" },
+  { about: "what the class of problem is", to: 2, old: "what-a-mixed-integer-nonlinear-program-is" },
   { about: "a column written with 12.5 stages", to: 2, old: "why-half-a-tray-cannot-be-simulated" },
-  { about: "the relaxed problem", to: 3, old: "a-continuous-stand-in-the-relaxation" },
-  { about: "the search over several integers (optim17)", to: 4, old: "searching-several-integer-variables" },
-  { about: "the column of 1993 (optim14)", to: 5, old: "the-column-of-1993-how-much-of-the-space-was-visited" },
-  { about: "what the last line of a run proves", to: 6, old: "what-the-end-of-a-run-certifies" },
-  { about: "recall questions", to: 7, old: "recall-and-what-the-integer-answers-are-worth" },
+  { about: "the relaxed problem and its bound", to: 3, old: "a-continuous-stand-in-the-relaxation" },
+  { about: "the search over several integers (optim17)", to: 7, old: "searching-several-integer-variables" },
+  { about: "the column of 1993 (optim14)", to: 8, old: "the-column-of-1993-how-much-of-the-space-was-visited" },
+  { about: "what the last line of a run proves", to: 9, old: "what-the-end-of-a-run-certifies" },
+  { about: "recall questions and problems", to: 0, old: "recall-and-what-the-integer-answers-are-worth" },
 ];
 
-export const pointerTitle = (to: number): string => MINLP_STEPS.find((s) => s.n === to)!.title;
+export const pointerTitle = (to: number): string => (to === 0 ? PROBLEMS_TITLE : MINLP_STEPS.find((s) => s.n === to)!.title);
 
 export function MinlpPointer(): JSX.Element {
   return (

@@ -51,7 +51,7 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
       { id: "purity", name: "Purity", terms: ["purity", "purities"],
         not: ["purity of the water", "water purity"] },
       { id: "recovery", name: "Recovery", terms: ["recovery", "recoveries"],
-        not: ["heat recovery", "energy recovery", "solvent recovery", "pressure recovery", "waste heat recovery", "heat-recovery", "recovery of heat", "recovery of energy", "work recovery", "exergy recovery", "recovery boiler", "recovery factor", "recovery toy", "recovery ratio of the membrane", "recovery of the solvent"] },
+        not: ["heat recovery", "energy recovery", "solvent recovery", "pressure recovery", "waste heat recovery", "heat-recovery", "recovery of heat", "recovery of energy", "work recovery", "exergy recovery", "recovery boiler", "recovery unit", "recovery factor", "recovery toy", "recovery ratio of the membrane", "recovery of the solvent"] },
     ],
     body: "The system of a separation is the whole equipment, with one feed entering and the products leaving; the first "
       + "question is what the products must be.  The purity of a product is the mole fraction of the wanted component in "

@@ -619,7 +619,7 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
     n: 16,
     title: "Column design by relaxation: stages as a continuous variable",
     body: "The number of stages is an integer, and the enumeration of optim06 pays one whole optimization per value.  {@continuous-relaxation|Relaxation} makes the count "
-      + "a real number.  A column of N stages becomes a superstructure: the liquid returned from the condenser may enter at any of the first few "
+      + "a real number.  A column of N stages becomes a {@superstructure|superstructure}: the liquid returned from the condenser may enter at any of the first few "
       + "stages by shares c_k, and the stages above the return are dry.  Returned all at stage 1, all N stages work; returned all at stage 2, "
       + "N - 1 work.  Returned in halves at stages 1 and 2 of a 14-stage superstructure, "
       + `${RC.half.toFixed(1)} stages work.  A feed is spread the same way over its candidate stages.  The shares are continuous variables, `

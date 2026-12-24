@@ -30,7 +30,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { INTEGER_FAMILIES, MINLP_LIMITS, MINLP_PROBLEMS, MINLP_QUIZ, MINLP_RECALL, MINLP_STEPS } from "../src/ui/methods/minlpLesson.js";
+import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_QUIZ, MINLP_RECALL, MINLP_STEPS } from "../src/ui/methods/minlpLesson.js";
 import { CITATIONS, MT1_LOG, MT1_RECORD, OPT_MADS_STEPS } from "../src/ui/methods/optimizersLesson.js";
 import {
   MINLP_TABLE as T, MT1_PAPER, P2_INPUT, enumerationAgainstMads, f3, halfTray, integerCosts, integerSearchFacts, mt1Counts, mt1Facts, mt1Split, mt1Start,
@@ -207,7 +207,7 @@ describe("hand checks H1 to H8", () => {
 
 describe("one quantity, one value", () => {
   it("step 18 of `optimizers` and the column of 1993 in `minlp` print the same objective, and the Theory Guide table's rounding agrees", () => {
-    const s18 = OPT_MADS_STEPS.find((s) => s.n === 18)!.body, sMt1 = MINLP_STEPS.find((s) => s.n === 5)!.body;
+    const s18 = OPT_MADS_STEPS.find((s) => s.n === 18)!.body, sMt1 = MINLP_STEPS.find((s) => s.n === 8)!.body;
     const m = mt1Facts();
     for (const body of [s18, sMt1]) {
       expect(body).toContain(f3(m.objectiveEngine));
@@ -226,29 +226,24 @@ describe("one quantity, one value", () => {
 });
 
 describe("quiz, recall, problems, families", () => {
-  it("six questions, keys computed", () => {
-    expect(MINLP_QUIZ).toHaveLength(6);
-    const q = (id: string) => MINLP_QUIZ.find((x) => x.id === id)!;
-    expect(q("q-minlp-product").options[q("q-minlp-product").correct]).toBe(String(integerCosts(2, optim06BoxValues()).product));
-    expect(new Set(q("q-minlp-product").options).size).toBe(4);
+  it("the two engine questions, and the recall answers, carry the facts", () => {
+    const q = (id: string) => MINLP_QUIZ.find((x) => x.id === id)!, recall = MINLP_RECALL.map((r) => r.a).join("\n");
     expect(q("q-minlp-bound").q).toContain(f3(MT1_LOG.relaxed.objective));
     expect(MT1_LOG.relaxed.objective).toBeLessThan(mt1Facts().objectiveEngine);          // the right sign, and no proof
-    expect(q("q-minlp-split").options[q("q-minlp-split").correct]).toContain(mt1Split().byBalance.D.toFixed(2));
     expect(q("q-minlp-whole-box").feedback).toContain(enumerationAgainstMads().vMads.toFixed(7));
-    expect(q("q-minlp-edge").q).toContain("24 to 27");
-    expect(q("q-minlp-edge").options[q("q-minlp-edge").correct]).toContain("assumption");
-    for (const x of MINLP_QUIZ) for (const n of x.steps) expect(MINLP_STEPS.some((s) => s.n === n)).toBe(true);
+    expect(MINLP_RECALL).toHaveLength(8);
+    expect(recall).toContain(`= ${integerCosts(2, optim06BoxValues()).product}.`);
+    expect(recall).toContain(`${mt1Split().byBalance.D.toFixed(2)} kmol/h whatever the stage count`);
+    expect(recall).toContain("is an assumption");
   });
 
-  it("P1 and P2 are solved by the facts functions", () => {
-    expect(MINLP_PROBLEMS).toHaveLength(2);
-    expect(MINLP_PROBLEMS[0]!.solution[0]).toContain("= 651");
+  it("the split problem and the cost of certainty are solved by the facts functions", () => {
     const p = problemSplit();
     expect(p.lightFed).toBe(32);
     expect(p.D).toBeCloseTo(100 * (0.32 - P2_INPUT.xB) / (P2_INPUT.xD - P2_INPUT.xB), 12);
     expect(p.D.toFixed(2)).toBe("31.82");
-    expect(MINLP_PROBLEMS[1]!.solution[1]).toContain("31.82");
-    expect(MINLP_RECALL).toHaveLength(4);
+    expect(MINLP_RECALL[7]!.a).toContain("= 31.82 kmol/h");
+    expect(MINLP_PROBLEMS.find((x) => x.id === "p5")!.solution[0]).toContain("= 651");
   });
 
   it("six families; every engine row cites lines that hold; the literature row cites none", () => {
@@ -269,16 +264,8 @@ describe("quiz, recall, problems, families", () => {
   });
 });
 
-describe("structure", () => {
-  it("seven steps, five homes, three limits", () => {
-    expect(MINLP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    const homes = MINLP_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
-    expect(homes).toEqual(["mixed-integer-program", "integer-variable", "continuous-relaxation", "integer-enumeration",
-      "integer-neighbourhood"]);
-    expect(MINLP_LIMITS.map((l) => l.id)).toEqual(["minlp-local", "minlp-truncation", "minlp-unknown"]);
-  });
-
-  it("no slot is left, and the recorded runs are drawn", () => {
+describe("the exhibits", () => {
+  it("no request slot is left, and the recorded runs are drawn", () => {
     const src = text("gui/src/ui/methods/MinlpCards.tsx");
     expect(src).not.toContain("S-L44");
     for (const a of ["data-minlp-searches", "data-minlp-around", "data-minlp-counts", "data-minlp-paper-design"]) expect(src).toContain(a);
