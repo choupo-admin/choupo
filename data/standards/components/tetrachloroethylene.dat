@@ -272,7 +272,7 @@ provenance
         method        "NASA/TP-2002-211556 appendix D, p. 87, entry C2CL4, a1..a7 of the 200-1000 K and 1000-6000 K intervals, as printed";
         source        "McBride, B.J.; Zehe, M.J.; Gordon, S. NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species. NASA/TP-2002-211556 (2002)";
         licence       publicDomain;
-        uncertainty   "not quantified by the source; Joback's estimate is 3 to 5 % lower from 298 to 800 K";
+        uncertainty   "not quantified by the source; Joback's estimate is 2.5 to 4.3 % lower from 298 to 800 K";
         reviewStatus  interim;
     }
 }

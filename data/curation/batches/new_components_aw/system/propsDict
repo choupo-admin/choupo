@@ -164,7 +164,7 @@ operations
     {
         name        smoke_2Methylpyridine;
         type        propertyScan1D;
-        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        vary        { variable T;  from 353 K;  to 441 K;  n 3; }
         state       { P 1 bar;  composition { 2Methylpyridine 1.0; } }
         properties  ( Psat_2Methylpyridine  Cp_liquid_2Methylpyridine  rho_liquid_2Methylpyridine );
         output      { file smoke_2Methylpyridine.csv; }

@@ -185,7 +185,7 @@ D = {
                low="3.746258300e+04 -8.481775630e+02 1.009156110e+01 1.845463613e-02 -2.390899444e-05 1.514828257e-08 -3.841119320e-12",
                high="-3.001315659e+05 -1.132407598e+03 1.683072470e+01 -3.288792490e-04 7.220907030e-08 -8.245332690e-12 3.810112780e-16",
                method="NASA/TP-2002-211556 appendix D, p. 87, entry C2CL4, a1..a7 of the 200-1000 K and 1000-6000 K intervals, as printed",
-               uncertainty="not quantified by the source; Joback's estimate is 3 to 5 % lower from 298 to 800 K"),
+               uncertainty="not quantified by the source; Joback's estimate is 2.5 to 4.3 % lower from 298 to 800 K"),
     src={"Tb": dict(method="measured in three articles: 394.15, 394.15 and 394.45 K",
                     doi="10.1021/je020065c; 10.1016/j.tca.2007.08.008; 10.1016/j.jct.2004.11.013"),
          "Tc": dict(uncertainty="+-5 K"),
@@ -632,9 +632,10 @@ def write_case():
         g = " ".join(f"{{ group {x}; count {k}; }}" for x, k in d["joback"])
         ops += (f"    {{\n        name        joback_{n};\n        type        estimateComponent;\n"
                 f"        component   {n};\n        groups      ( {g} );\n    }}\n")
-    for n in D:
+    for n, d in D.items():
+        lo, hi = d.get("Trange", (300, 340))     # a curve from one point is scanned inside its stated window
         ops += (f"    {{\n        name        smoke_{n};\n        type        propertyScan1D;\n"
-                "        vary        { variable T;  from 300 K;  to 340 K;  n 3; }\n"
+                f"        vary        {{ variable T;  from {lo} K;  to {hi} K;  n 3; }}\n"
                 f"        state       {{ P 1 bar;  composition {{ {n} 1.0; }} }}\n"
                 f"        properties  ( Psat_{n}  Cp_liquid_{n}  rho_liquid_{n} );\n"
                 f"        output      {{ file smoke_{n}.csv; }}\n    }}\n")
