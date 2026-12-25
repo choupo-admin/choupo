@@ -486,3 +486,34 @@ finding is accepted; these decisions replace the sections they contradict.
   the scene's prediction uses `LessonDoc.predictions`; one `KnobPanel`
   state (the scene reads it, it does not own a second); the tint ramp is
   decided on the first still.
+
+## 11. The scene on water, and the volume beside it (2026-12-25)
+
+S3 for `cold-from-heat`, after R2, R11 and R13.
+
+* **What is mounted.**  The scene of `heat-pump-cycle` in the second section,
+  on water.  `HP_DIALS` gives each fluid its dials (ammonia in bar, water in
+  kPa, 4 and 12 full scale); nothing else of the scene knows the fluid.
+* **Recorded states, not live ones.**  R10 asked for a chained saturation case
+  and live knobs.  Replaced: `bin/curate/c1010_cold_water_rows.py` stores
+  sixteen pairs of temperatures (evaporating 278.15 to 293.15 K, condensing
+  303.15 to 318.15 K, steps of 5 K) on water AND on ammonia, each row in the
+  shape of a run result, so the page reads it with the functions it uses on a
+  live run.  The knobs step through the rows and the scene follows the hand.
+  Reason: the comparison needs a second fluid at the same temperatures, which a
+  live page would pay with four engine runs a step.
+* **The volume has its own picture.**  The loop is not to scale and cannot be
+  made so: at the size at which the compressor is legible the ammonia pipe would
+  be a hair or the water pipe wider than the machine.  `vaporVolume3d` draws
+  only the two suction pipes (one vapor speed, 20 m/s, assumed) and the cube of
+  the vapor of one second, both at 1 to 5, beside a ruler of 1 m.  It opens after
+  a prediction (3, 30, 300 or 3000 times).
+* **Same cold, not same mass.**  R11 fixed 1 kg/s for both fluids.  The scene of
+  the loop keeps it; the comparison uses 100 kW of cold, because a buyer asks for
+  cold.  The ratio is 278 at 278.15 / 313.15 K (605 for the same mass) and 175 to
+  285 over the table.
+* **Found while comparing.**  The two compressors take almost the same power
+  (20.5 and 19.4 kW): vacuum costs size, not power.  The text says so.
+* Not done: a real suction line under vacuum is sized by its pressure drop, and
+  the comparison uses one speed for both; the scenes were seen in a headless
+  browser at 1280 and 390 px, not on a graphics card.

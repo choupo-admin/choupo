@@ -383,6 +383,11 @@ ENTRIES = [
        [PY, "bin/curate/c1011_fluid_runs.py", "--check"], "build",
        note="C1011 L2/L3: recorded native runs of the working-fluid cycle cases (refrigerantNN_*) and heatPump01; "
             "needs the built engine"),
+    _e("coldWaterTable", ["gui/src/ui/methods/coldWaterTable.json"],
+       [PY, "bin/curate/c1010_cold_water_rows.py"],
+       [PY, "bin/curate/c1010_cold_water_rows.py", "--check"], "build",
+       note="C1010: recorded native runs of the cycle on water (heatPump02) and on ammonia (heatPump01) at sixteen pairs of "
+            "temperatures, read by the glass machine of the chapter cold-from-heat; needs the built engines"),
     _e("crystallizationTable", ["gui/src/ui/methods/crystallizationTable.json"],
        [PY, "bin/curate/c1033_crystallization_rows.py"],
        [PY, "bin/curate/c1033_crystallization_rows.py", "--check"], "build",

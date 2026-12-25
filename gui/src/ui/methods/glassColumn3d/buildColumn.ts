@@ -29,6 +29,7 @@ import {
 } from "./sceneParams.js";
 import { arc, fan, rect, stroke, type Pt } from "./schematicShapes.js";
 import { flowArrows, type FlowArrow } from "./arrows.js";
+import { buildTag, declutterTags, makeParts } from "../experiments/glass3dParts.js";
 
 const RO = DRAW.ri + DRAW.wall;
 const RC_I = 0.046, RC_O = 0.05;          // condenser tube, inner and outer radius
@@ -40,25 +41,30 @@ const css = (T3: typeof import("three"), n: number) => new T3.Color(n).getStyle(
 /** The room and stand for a column of n plates. */
 export function columnRoom(layout: ColumnLayout): RoomOptions {
   const ys = layout.y;
-  const pick = [0.25, 0.5, 0.8].map((f) => ys[Math.min(ys.length - 1, Math.floor(f * ys.length))]! - 0.14);
-  return { benchY: 0, height: 6.4, stand: { outerRadius: RO, clampYs: pick, rodTop: ys[0]! + 0.3 } };
+  const pick = [0.25, 0.5, 0.8].map((f) => ys[Math.min(ys.length - 1, Math.floor(f * ys.length))]! - 0.14 * layout.fine);
+  return { benchY: 0, height: 6.4, stand: { outerRadius: RO, clampYs: pick, rodTop: ys[0]! + layout.head.cone + 0.03 } };
 }
 
-export function columnCamera(layout: ColumnLayout, view: "whole" | "upper" | "plate" | "head" | "flask", plate = 4) {
-  const top = layout.y[0]! + 0.85;
+export function columnCamera(layout: ColumnLayout, view: "whole" | "upper" | "plate" | "head" | "flask", plate = 4,
+  //  a narrow picture, and the schematic whose labels stand wider than the glass: only the closely drawn column moves for them
+  o: { narrow?: boolean; labels?: boolean } = {}) {
+  const near = layout.fine < 0.5, narrow = near && o.narrow === true, minAspect = near ? { minAspect: 0.56 } : {};
+  const top = layout.y[0]! + layout.head.top + 0.08;
   if (view === "plate") {
-    const y = layout.y[Math.min(plate, layout.nPlates) - 1]!;
-    return { position: [0.35, y + 0.12, 0.85] as [number, number, number], target: [0.0, y - 0.01 + 0.07, 0] as [number, number, number], fov: 28, far: 30 };
+    //  closely drawn plates: nearer, but never so near that the shell is wider than a narrow picture
+    const y = layout.y[Math.min(plate, layout.nPlates) - 1]!, k = Math.max(narrow ? 1.15 : 0.75, layout.fine);
+    return { position: [0.35 * k, y + 0.12 * k, 0.85 * k] as [number, number, number], target: [0.0, y + 0.06 * layout.fine, 0] as [number, number, number], fov: 28, far: 30, ...minAspect };
   }
   if (view === "head") return { position: [0.5, top - 0.3, 1.6] as [number, number, number], target: [-0.05, top - 0.45, 0] as [number, number, number], fov: 30, far: 30 };
   if (view === "flask") return { position: [0.5, 0.45, 1.5] as [number, number, number], target: [0, 0.3, 0] as [number, number, number], fov: 30, far: 30 };
   if (view === "upper") {
     // head, condenser and about the top three plates, at a size a 4:3 frame can read
-    const span = Math.min(top + 0.15, 1.7), yc = top + 0.1 - span / 2;
-    return { position: [0.7, yc + 0.2, span / (2 * Math.tan((28 / 2) * Math.PI / 180)) * 1.02] as [number, number, number], target: [0, yc, 0] as [number, number, number], fov: 28, far: 40 };
+    const span = Math.min(top + 0.15, near ? 0.95 : 1.7), yc = top + 0.1 - span / 2;
+    return { position: [0.7, yc + 0.2, span / (2 * Math.tan((28 / 2) * Math.PI / 180)) * 1.02] as [number, number, number], target: [0, yc, 0] as [number, number, number], fov: 28, far: 40, ...minAspect };
   }
   const h = top + 0.15, cy = h / 2 - 0.05;
-  return { position: [0.7, cy + 0.25, h / (2 * Math.tan((28 / 2) * Math.PI / 180)) * 1.02] as [number, number, number], target: [0, cy, 0] as [number, number, number], fov: 28, far: 40 };
+  const back = narrow && o.labels ? 1.32 : 1, x = narrow ? (o.labels ? 0.09 : 0.06) : 0;
+  return { position: [x + 0.7 * back, cy + 0.25 * back, h / (2 * Math.tan((28 / 2) * Math.PI / 180)) * 1.02 * back] as [number, number, number], target: [x, cy, 0] as [number, number, number], fov: 28, far: 40, ...minAspect };
 }
 
 export const COLUMN_LIGHT = (layout: ColumnLayout) => ({
@@ -83,12 +89,13 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   const addOpaque = (o: T.Object3D) => { kit.scene.add(o); sceneObjs.push(o); return o; };
   const v2 = (r: number, y: number) => new T3.Vector2(r, y);
   const tint0 = kit.ramp(0.5);
-  const yBot = 0.33, yTop = yP[0]! + 0.2, yCone = yTop + 0.07, yCond = yCone + 0.5;
+  const fine = layout.fine, joint = Math.sqrt(fine), small = joint, plateT = DRAW.plateT * Math.max(0.5, fine);
+  const yBot = 0.33, yTop = yP[0]! + layout.head.shell, yCone = yP[0]! + layout.head.cone, yCond = yP[0]! + layout.head.top;
 
   // ------------------------------------------------------------ wall: column, cone, condenser jacket
   const inner = [v2(DRAW.ri, yBot), v2(DRAW.ri, yTop), v2(RC_I, yCone), v2(RC_I, yCond), v2(RC_O + 0.006, yCond),
     v2(RC_O + 0.006, yCond - 0.012), v2(RC_O, yCond - 0.022), v2(RC_O, yCone), v2(RO, yTop)];
-  for (const y of yP) inner.push(v2(RO, y + 0.03), v2(RO + 0.0055, y + 0.02), v2(RO + 0.007, y + 0.012), v2(RO + 0.007, y - 0.012), v2(RO + 0.0055, y - 0.02), v2(RO, y - 0.03));
+  for (const y of yP) inner.push(...([[0, 0.03], [0.0055, 0.02], [0.007, 0.012], [0.007, -0.012], [0.0055, -0.02], [0, -0.03]] as const).map(([dr, dy]) => v2(RO + dr * joint, y + dy * fine)));
   inner.push(v2(RO, yBot + 0.03), v2(RO + 0.006, yBot + 0.012), v2(RO + 0.007, yBot + 0.004), v2(RO + 0.006, yBot), v2(DRAW.ri, yBot));
   const wall = kit.see(new T3.Mesh(keep(new T3.LatheGeometry(inner, 96)), M.glassSkin("wall")), 10);
   wall.castShadow = false;
@@ -111,7 +118,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   const rIn = DRAW.ri - 0.0004, a0 = Math.acos(c / rIn);
   const plateShape = new T3.Shape(); plateShape.absarc(0, 0, rIn, a0, Math.PI * 2 - a0, false); plateShape.closePath();
   for (const [x, z] of holeSpots) { const h = new T3.Path(); h.absarc(x, z, DRAW.holeR, 0, Math.PI * 2, true); plateShape.holes.push(h); }
-  const plateGeo = keep(new T3.ExtrudeGeometry(plateShape, { depth: DRAW.plateT, bevelEnabled: false, curveSegments: 12 }));
+  const plateGeo = keep(new T3.ExtrudeGeometry(plateShape, { depth: plateT, bevelEnabled: false, curveSegments: 12 }));
   plateGeo.rotateX(Math.PI / 2);
   const deckShape = new T3.Shape(); deckShape.absarc(0, 0, DRAW.ri - 0.0006, a0, Math.PI * 2 - a0, false); deckShape.closePath();
   const deckGeo = keep(new T3.ExtrudeGeometry(deckShape, { depth: 1, bevelEnabled: false, curveSegments: 48 })); deckGeo.rotateX(-Math.PI / 2);
@@ -125,9 +132,9 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   const liqMats: T.MeshPhysicalMaterial[] = [];
   const surfMeshes: T.Mesh[] = [], menisci: T.Mesh[] = [], dcSurf: T.Mesh[] = [];
   const liqMeshes: T.Mesh[] = [], dcMeshes: T.Mesh[] = [], filmMeshes: T.Mesh[] = [], bands: T.Mesh[] = [];
-  const menGeo = keep(new T3.TorusGeometry(DRAW.ri - 0.0016, 0.0022, 8, 72, Math.PI * 2 - 2 * a0));
+  const menGeo = keep(new T3.TorusGeometry(DRAW.ri - 0.0016, 0.0022 * small, 8, 72, Math.PI * 2 - 2 * a0));
   menGeo.rotateZ(a0); menGeo.rotateX(-Math.PI / 2); menGeo.scale(1, 0.5, 1);
-  const bandGeo = keep(new T3.TorusGeometry(RO + 0.0078, 0.0012, 10, 96));
+  const bandGeo = keep(new T3.TorusGeometry(RO + 0.007 * joint + 0.0008, fine < 0.5 ? 0.0022 : 0.0012, 10, 96));
   const bandMats: T.MeshBasicMaterial[] = [];
   //  A flooded plate is marked by SHAPE as well as colour (design 3.2: "shape and a hatched band, not colour alone"):
   //  a band of diagonal dark stripes round the glass over the whole flooded spacing, shown only where the engine's
@@ -150,7 +157,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     const plate = new T3.Mesh(plateGeo, plateSkin);
     plate.position.y = yP[j - 1]!; plate.scale.set(s, 1, -1);
     kit.see(plate, 1); kit.pickable(plate, `stage:${j}`);
-    const lowY = j < n ? yP[j]! + DRAW.clearance : yBot - 0.02;
+    const lowY = j < n ? yP[j]! + DRAW.clearance * fine : yBot - 0.02;
     const topY = yP[j - 1]! + (weir ?? 0.025);
     const apron = new T3.Mesh(unitBox, tubeSkin);
     apron.scale.set(0.003, topY - lowY, apronLen); apron.position.set(s * (c + 0.0015), (topY + lowY) / 2, 0); kit.see(apron, 2);
@@ -165,12 +172,12 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     const dsf = new T3.Mesh(dcGeo, lm); dsf.scale.set(s, 1e-4, 1); kit.see(dsf, 3); dcSurf.push(dsf);
     const film = new T3.Mesh(unitBox, lm); film.scale.set(1e-4, 1e-4, apronLen * 0.96); kit.see(film, 3);
     filmMeshes.push(film);
-    const bm = M.legendBand(tint0.clone()); bm.transparent = true; bm.opacity = 0.5; bandMats.push(bm);
+    const bm = M.legendBand(tint0.clone()); bm.transparent = true; bm.opacity = fine < 0.5 ? 0.85 : 0.5; bandMats.push(bm);
     const band = new T3.Mesh(bandGeo, bm); band.rotation.x = Math.PI / 2; band.position.y = yP[j - 1]! - 0.004; kit.scene.add(band); sceneObjs.push(band);
     band.layers.set(1); band.renderOrder = 20;
     bands.push(band);
-    const hatchH = (j === 1 ? 0.2 : layout.spacing) - 0.07;
-    const hatch = new T3.Mesh(hatchGeo, hatchMat); hatch.scale.y = hatchH; hatch.position.y = yP[j - 1]! + 0.035 + hatchH / 2;
+    const hatchH = (j === 1 ? layout.head.shell : layout.spacing) - 0.07 * fine;
+    const hatch = new T3.Mesh(hatchGeo, hatchMat); hatch.scale.y = hatchH; hatch.position.y = yP[j - 1]! + 0.035 * fine + hatchH / 2;
     hatch.visible = false; hatch.renderOrder = 21; kit.scene.add(hatch); sceneObjs.push(hatch); hatch.layers.set(1); hatches.push(hatch);
     //  three bodies of the froth's height, 0.62 and 0.3 of it: denser at the liquid, thinning to the top
     for (let q = 0; q < HAZE_LAYERS.length; q++) { const haze = new T3.Mesh(deckGeo, hazeMat); haze.scale.set(s, 1e-4, 1); haze.visible = false; kit.see(haze, 5); hazes.push(haze); }
@@ -220,7 +227,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     constructor(private r: number, private y0: number, private y1: number, private turns: number) { super(); }
     override getPoint(t: number, out = new T3.Vector3()) { const a = t * this.turns * 2 * Math.PI; return out.set(this.r * Math.cos(a), this.y0 + (this.y1 - this.y0) * t, this.r * Math.sin(a)); }
   }
-  const COIL = { r: 0.029, y0: yCone + 0.06, y1: yCond - 0.05, turns: 7, tube: 0.0042 };
+  const COIL = { r: 0.029, y0: yCone + 0.06, y1: yCond - 0.05, turns: Math.round(7 * (yCond - yCone) / 0.5), tube: 0.0042 };
   const helix = new Helix(COIL.r, COIL.y0, COIL.y1, COIL.turns);
   const coil = kit.see(new T3.Mesh(keep(new T3.TubeGeometry(helix, 420, COIL.tube, 8)), M.glassSkin("tube")), 4);
   const stubs = [[yCond - 0.05, 1], [yCone + 0.06, -1]] as const;
@@ -248,7 +255,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     const mesh = new T3.Mesh(mk(radius), skin); kit.see(mesh, order);
     return { mesh, rebuild(r: number) { mesh.geometry.dispose(); mesh.geometry = mk(Math.max(1e-4, r)); } };
   };
-  const yRef = yP[0]! + 0.1, yDist = 0.38;
+  const yRef = yP[0]! + layout.head.reflux, yDist = 0.38;
   const refluxPts: Array<[number, number, number]> = [[0, yCone + 0.04, 0], [-0.24, yCone + 0.04, 0], [-0.24, yRef, 0], [-RO + 0.004, yRef, 0]];
   //  at total reflux the take-off line ends at its shut valve, empty, and there is no receiver and no bottoms line
   const total = scene0.totalReflux;
@@ -303,6 +310,13 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     return { x: r * Math.cos(a), z: r * Math.sin(a), ph: rng(), v: 0.18 + 0.1 * rng(), r: 0.0025 + 0.003 * rng(), k: rng() };
   });
 
+  // ------------------------------------------------------------ the number of each stage, beside the glass (fixed size on screen)
+  const P = makeParts(kit);
+  const numbers = Array.from({ length: n + 1 }, (_, i) => {
+    const t = buildTag(kit, P, { x: i < n ? -(RO + 0.035) : -(FLASK.r + 0.05), y: i < n ? yP[i]! + (weir ?? 0) / 2 : cy + 0.06, fov: 28, px: 12, fg: 0x000000 });
+    t.set(String(i + 1)); return t;
+  });
+
   // ------------------------------------------------------------ the schematic: its own flat drawing
   const sch = buildSchematic(kit, scene0, layout, disposables);
 
@@ -330,7 +344,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
         surfMeshes[i]!.position.y = yP[i]! + lq - 0.0015; surfMeshes[i]!.scale.set(sd, 0.0015, 1); surfMeshes[i]!.visible = lq > 0;
         menisci[i]!.position.y = yP[i]! + lq; menisci[i]!.scale.set(sd, 1, 1); menisci[i]!.visible = lq > 0;
         // downcomer: backup above the plate below (the engine's, as a fraction of the spacing)
-        const lowY = j < n ? yP[j]! + DRAW.clearance : yBot - 0.02;
+        const lowY = j < n ? yP[j]! + DRAW.clearance * fine : yBot - 0.02;
         const topY = yP[i]! + lq;
         const level = Math.min(topY - 0.002, Math.max(lowY + 0.004, (j < n ? yP[j]! : lowY) + at(s, K.backup(j)) * layout.spacing));
         dcMeshes[i]!.position.y = lowY; dcMeshes[i]!.scale.set(sd, Math.max(1e-4, level - lowY - 0.0015), 1);
@@ -345,7 +359,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
         for (let q = 0; q < capB; q++) {
           const p = bub[i * capB + q]!, idx = i * capB + q;
           if (q >= act || lq <= 0) { bubbles.set(idx, 0, 0, 0, 0, 0, 0); continue; }
-          const fr = (p.ph + t * p.v * (0.5 + speed) / Math.max(lq, 0.01)) % 1, r = (0.0016 + 0.0016 * fr) * p.s;
+          const fr = (p.ph + t * p.v * (0.5 + speed) / Math.max(lq, 0.01)) % 1, r = (0.0016 + 0.0016 * fr) * p.s * small;
           bubbles.set(idx, sd * p.x + 0.0012 * fr * Math.sin(p.w + 19 * t), yP[i]! + 0.001 + fr * (lq - 0.001), p.z + 0.0012 * fr * Math.cos(p.w + 17 * t), r, r * (1 - 0.25 * fr), r);
           nb++;
         }
@@ -353,10 +367,10 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
         //  engine's flood approach: the share of the free height, touching the plate above at 1; above 1 a share
         //  of the cells rises as drops through the plate above (carry-over).  The top plate's ceiling is the head.
         const approach = at(s, K.approach(j));
-        const ceiling = j === 1 ? yTop - yP[0]! - 0.012 : layout.spacing - DRAW.plateT;
+        const ceiling = j === 1 ? yTop - yP[0]! - 0.012 : layout.spacing - plateT;
         const top = frothTop(approach, lq, ceiling), carry = FROTH_LAW.entrainShare * frothLaw(approach).entrain;
-        const rise = j === 1 ? 0.07 : 0.55 * layout.spacing, squeeze = j === 1 ? 0.45 : 1;
-        const fa = Math.round(capF * fi), grow = 1 + 0.8 * frothLaw(approach).fill;
+        const rise = j === 1 ? 0.35 * layout.head.shell : 0.55 * layout.spacing, squeeze = j === 1 ? 0.45 : 1;
+        const fa = Math.round(capF * fi), grow = small * (1 + 0.8 * frothLaw(approach).fill);
         HAZE_LAYERS.forEach((share, q) => {
           const hz = hazes[i * HAZE_LAYERS.length + q]!; hz.visible = lq > 0 && fi > 0 && top - lq > 0.002 && w.schematic < 0.99;
           hz.position.y = yP[i]! + lq; hz.scale.set(sd * 0.985, Math.max(1e-4, (top - lq) * share), 0.985);
@@ -419,11 +433,16 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
       }
       beads.flush();
       sch.update(s);
+      //  the schematic writes the number in its own label
+      numbers.forEach((q, i) => q.set(String(i + 1)));
+      if (w.schematic > 0.01) numbers.forEach((q) => { q.sprite.visible = false; });
+      else declutterTags(kit, P);
     },
     dispose() {
       sch.dispose();
       sceneObjs.forEach((o) => kit.scene.remove(o));
       disposables.forEach((d) => d.dispose());
+      P.disposables.forEach((d) => d.dispose());
     },
   };
 }
@@ -433,7 +452,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
 function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, disposables: Array<{ dispose(): void }>) {
   const { THREE: T3, materials: M } = kit;
   const n = layout.nPlates, yP = layout.y, c = layout.chord, side = layout.side, ri = DRAW.ri;
-  const weir = layout.weir ?? 0.03, yBot = 0.33, yTop = yP[0]! + 0.2, yCone = yTop + 0.07, yCond = yCone + 0.5;
+  const weir = layout.weir ?? 0.03, yBot = 0.33, yTop = yP[0]! + layout.head.shell, yCone = yP[0]! + layout.head.cone, yCond = yP[0]! + layout.head.top;
   const cy = FLASK.cy, R0 = FLASK.r;
   const keep = <X extends { dispose(): void }>(x: X) => (disposables.push(x), x);
   const flat = (tris: number[], mat: T.Material, order: number) => {
@@ -443,7 +462,7 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
     kit.scene.add(m); kit.schematicOnly(m); objs.push(m); return m;
   };
   const objs: T.Object3D[] = [];
-  const INK = 0.007;
+  const INK = 0.007 * Math.max(0.5, layout.fine), turns = Math.round(7 * (yCond - yCone) / 0.5);
   const paper = M.schematicFill(0xe8eef2, 1), liquidFill = M.schematicFill(0xb4d3ea, 1), ink = M.schematicFill(0x1b2430, 1);
   const feedArrow = M.schematicFill(0x2f8f5b, 1), liqArrow = M.schematicFill(0x1f6fb5, 1), vapArrow = M.schematicFill(0xd9822b, 1);
 
@@ -463,16 +482,16 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   // plates (ink lines with the downcomer gap), weirs, aprons
   const lines: number[] = [...silTris];
   for (let j = 1; j <= n; j++) {
-    const s = side[j - 1]!, y = yP[j - 1]!, lowY = j < n ? yP[j]! + DRAW.clearance : yBot;
+    const s = side[j - 1]!, y = yP[j - 1]!, lowY = j < n ? yP[j]! + DRAW.clearance * layout.fine : yBot;
     const xa = -s * ri, xb = s * c;
     lines.push(...stroke([[xa, y], [xb, y]], INK));
     lines.push(...stroke([[xb, y + weir], [xb, lowY]], INK * 0.8));
   }
   // coil as a zigzag of smooth strokes, the dividing funnel, the take-off lines
   const coilPts: Pt[] = [];
-  for (let i = 0; i <= 140; i++) { const u = i / 140; coilPts.push([0.03 * Math.sin(u * 7 * 2 * Math.PI), yCone + 0.06 + u * (yCond - yCone - 0.11)]); }
+  for (let i = 0; i <= 140; i++) { const u = i / 140; coilPts.push([0.03 * Math.sin(u * turns * 2 * Math.PI), yCone + 0.06 + u * (yCond - yCone - 0.11)]); }
   lines.push(...stroke(coilPts, INK * 0.9));
-  const yRef = yP[0]! + 0.1;
+  const yRef = yP[0]! + layout.head.reflux;
   lines.push(...stroke([[0, yCone + 0.04], [-0.24, yCone + 0.04], [-0.24, yRef], [-ri, yRef]], INK * 0.9));
   if (!scene.totalReflux) {
     lines.push(...stroke([[0, yCone + 0.04], [0.3, yCone + 0.04]], INK * 0.9));
@@ -493,7 +512,7 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
     const key = on.join(","); if (key === floodKey) return; floodKey = key;
     const tris: number[] = [];
     for (const j of on) {
-      const y0 = yP[j - 1]! + weir, y1 = j === 1 ? yTop - 0.01 : yP[j - 2]! - 0.008;
+      const y0 = yP[j - 1]! + weir, y1 = j === 1 ? yTop - 0.01 : yP[j - 2]! - 0.008 * layout.fine;
       for (let k = -ri - (y1 - y0); k < ri; k += 0.045) {
         // the 45 degree line x = k + (y - y0), cut to the box [-ri, ri] x [y0, y1]
         const ya = Math.max(y0, y0 + (-ri - k)), yb = Math.min(y1, y0 + (ri - k));
@@ -540,21 +559,23 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   };
   //  Legible at 900 px on a tall column (review G7 row 27): the letter height grows with the height the whole-column
   //  view must frame (about 28 mm of letter per metre of frame, 0.11 m on a short one), and the text stands to the left of the glass.
-  const stageLabelH = Math.max(0.11, 0.028 * (n * DRAW.spacing + 1.4));
+  //  Closely drawn plates: a letter that fits between two of them, the same for every label of the drawing.
+  const close = 0.88 * layout.spacing, stageLabelH = Math.min(close, Math.max(0.11, 0.028 * (n * layout.spacing + 1.4))), flowH = Math.min(close, 0.11);
+  const near = layout.fine < 0.5, xD = near ? 0.12 : 0.33, xR = near ? 0.17 : 0.34, xB = near ? 0.17 : 0.33;
   const stageLabels = scene.plates.map((p) => {
     const y = p.isReboiler ? cy : yP[p.stage - 1]!;
     return label(plateLabel(p), -0.14, y, stageLabelH, "right");
   });
-  const lC = label("", 0.12, yCond - 0.06, 0.11, "left"), lR = label("", 0.34, cy + 0.07, 0.11, "left");
-  const lRef = label("", -0.27, (yRef + yCone + 0.04) / 2, 0.11, "right"), lD = label("", 0.33, yCone + 0.08, 0.11, "left"), lB = label("", 0.33, cy - 0.1, 0.11, "left");
-  const lFeed = label("", 0.3, yP[Math.max(0, scene.plates.findIndex((p) => p.isFeed))]! + 0.12, 0.11, "left");
+  const lC = label("", 0.12, yCond - 0.06, flowH, "left"), lR = label("", xR, cy + 0.07, flowH, "left");
+  const lRef = label("", -0.27, (yRef + yCone + 0.04) / 2, flowH, "right"), lD = label("", xD, yCone + 0.08, flowH, "left"), lB = label("", xB, cy - 0.1, flowH, "left");
+  const lFeed = label("", 0.3, yP[Math.max(0, scene.plates.findIndex((p) => p.isFeed))]! + 0.4 * layout.spacing, flowH, "left");
 
   return {
     update(s: ColumnState) {
       // plate liquid and downcomer backup fills
       const tris: number[] = [];
       for (let j = 1; j <= n; j++) {
-        const sd = side[j - 1]!, y = yP[j - 1]!, lowY = j < n ? yP[j]! + DRAW.clearance : yBot;
+        const sd = side[j - 1]!, y = yP[j - 1]!, lowY = j < n ? yP[j]! + DRAW.clearance * layout.fine : yBot;
         tris.push(...rect(Math.min(-sd * ri, sd * c), y, Math.max(-sd * ri, sd * c), y + weir));
         const level = Math.min(y + weir, (j < n ? yP[j]! : lowY) + at(s, K.backup(j)) * layout.spacing);
         tris.push(...rect(Math.min(sd * c, sd * ri), lowY, Math.max(sd * c, sd * ri), Math.max(lowY + 0.004, level)));

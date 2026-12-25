@@ -588,11 +588,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  steam jet through the Laval chapter's own ejector function.
   {
     id: "cold-from-heat", level: "intro",
-    blurb: "Steam can make cold: absorption, the steam jet, and their costs.",
+    blurb: "Cold from steam, and why water vapor needs a huge compressor.",
     label: "Cold from heat",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; that machine in glass with two temperatures to move, and the volume of vapor it takes in beside an ammonia machine of the same cold, at one scale after a prediction; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
     theory: "sec:cold-from-heat",
   },
   //  C1061 (2026-12-24): the machine that cold-from-heat draws, closed state by state on libr04_single_effect_chiller; rows
@@ -1364,7 +1364,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   {
     id: "glass-column", level: "core",
-    blurb: "Plates, flows and temperatures of a distillation column, drawn in 3D.",
+    blurb: "A distillation column in 3D: whole, plate by plate, and as numbers.",
     label: "The glass column: a distillation column seen from inside",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],

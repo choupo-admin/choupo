@@ -29326,6 +29326,16 @@ The page takes $T_\mathrm{g}$ (400.3~K) and $T_0$ (308.15~K) from the supply tem
 \paragraph{The pump against the compressor.}  The compressor does $\dot W = \dot m (h_\mathrm{out} - h_\mathrm{in})$ on a vapour; the pump, on the same mass of liquid across the
 same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperations/rotating/Pump.cpp}), a work smaller by about the ratio of the two specific volumes.  The ratio of the
 two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
+\paragraph{The volume of vapour, and the size of the machine.}  For a cold $\dot Q_\mathrm{e}$ (kW), with $q_\mathrm{e}$ the cold per kg of refrigerant (kJ/kg) and $\rho_\mathrm{V}$ the density of the
+saturated vapour at the compressor inlet (kg/m$^3$), the volume flow the compressor takes in and the diameter $D$ (m) of a suction pipe with vapour speed $u$ (m/s) are
+\begin{equation}
+  \dot V = \frac{\dot Q_\mathrm{e}}{q_\mathrm{e}\,\rho_\mathrm{V}}, \qquad D = \sqrt{\frac{4\,\dot V}{\pi\,u}} . \label{eq:cold-suction-volume}
+\end{equation}
+Between 5 and 40~$^\circ$C and for 100~kW of cold, the runs give $q_\mathrm{e} = 2343$~kJ/kg and $\rho_\mathrm{V} = 0.00680$~kg/m$^3$ for water, 1077~kJ/kg and 4.113~kg/m$^3$ for ammonia: 6.28~m$^3$/s against 0.0226~m$^3$/s, a ratio of
+278.  At $u = 20$~m/s the pipes are 632 and 37.9~mm wide.  The ratio follows from the vapour pressures: an ideal vapour has $\rho_\mathrm{V} = pM/(RT)$, so the density ratio is $(515.6/0.8726)(17.03/18.02) = 559$, and 605 with the
+compressibility of ammonia vapour (0.92); the larger $q_\mathrm{e}$ of water gives back a factor 2.18.  The shaft works are 20.5 and 19.4~kW, so vacuum costs size and not power.  With the evaporator at 20~$^\circ$C the water machine takes in
+2.44~m$^3$/s.  The chapter shows the loop as a glass machine and the two suction lines at one drawing scale, on sixteen pairs of temperatures stored by \file{bin/curate/c1010\_cold\_water\_rows.py}.  Validity: saturated vapour at the inlet, one
+isentropic efficiency (0.75) and no pressure drop.  In a real line under vacuum the drop matters most, because 0.1~kPa is a ninth of the inlet pressure.
 \paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds a formulation of lithium bromide in water from 273 to 500~K and to 75~\% LiBr by mass, found by
 the engine from the set of components (Section~\ref{sec:dedicated-formulation}); the case \code{libr04\_single\_effect\_chiller} closes a single-effect machine on it.  Ammonia in water is a Henry constant fitted to the dilute end between 273 and 373~K
 (\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37), far from the conditions of a generator.  The chapter draws the machine and runs the refrigerant half only;
@@ -48512,6 +48522,9 @@ case the derived $V_N$ equals the published boil-up to $10^{-9}$ relative.
 full-MESH column of \file{column06\_fullMESH}, rated at a declared diameter with the
 property dictionary of \file{column09\_tray\_hydraulics}; every number of the glass
 figure is one that case publishes.  \file{tutorials/steady/distillation/column36\_glass\_pilot} is its laboratory-pilot size (0.18\,m bore), the case of the 3D glass column.
+The page draws both with one scale for the bore $D$, the plate spacing $S$ and the weir: 1 to 1 for the pilot, 1 to 7.5 for the industrial column.  Their shapes differ
+because $S/D$ does: $0.30/0.18 = 1.67$ against $0.50/1.35 = 0.37$.  The spacing is set by the froth and the backup in the downcomer, which grow
+little with the diameter, while the bore follows the vapor flow.
 \end{tutoriallink}
 
 \section{The column as a system: the balances that hold for every variant}\label{sec:column-system}

@@ -69,6 +69,7 @@ path = [
   "gui/src/ui/methods/gasLineRecorded.json",
   "gui/src/ui/methods/figureRowsRecorded.json",
   "gui/src/ui/methods/refrigerantCyclesTable.json",
+  "gui/src/ui/methods/coldWaterTable.json",
   "gui/src/ui/methods/exchangerRatingRecorded.json",
   "gui/src/ui/methods/crystallizationTable.json",
   "gui/src/ui/methods/calorimetryTable.json",

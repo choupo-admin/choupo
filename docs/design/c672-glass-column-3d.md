@@ -570,3 +570,34 @@ column:
   real laboratory with a white wall; a bright rim needs a darker backdrop.
 * Nobody has seen it move on a GPU: bubble speed and wobble are untested by
   eye.
+
+## 13. One drawing scale, and the whole view of the industrial column (2026-12-25)
+
+Sections 7 and 11 let the bore and the plate spacing carry two scales: every
+shell was drawn 0.18 m wide and every spacing 0.30 m.  For the industrial
+column (1.35 m bore, 0.50 m spacing) that is 1 to 7.5 across and 1 to 1.67
+along.  Seen in a browser at 1280 px, the whole view was a thread 20 px wide:
+"Whole column" existed, and nothing could be read in it.
+
+* **Decision.**  `columnLayout` takes ONE scale from the bore (drawn 0.18 m over
+  declared) and carries spacing, weir and downcomer level with it.  The pilot
+  stays at 1 to 1, unchanged.  The industrial column is drawn at 1 to 7.5:
+  spacing 66.7 mm, weir 6.67 mm.  Parts with no declared length (joints,
+  bubbles, clearances, arrow gaps) shrink with the spacing (`layout.fine`); the
+  head is shorter (`layout.head`).  The flask and the head follow no scale and
+  the page says so.
+* **Reading it.**  Every stage carries its number beside the glass, at a fixed
+  size on the screen; the numbers thin out when they would touch.  The
+  industrial column opens on the whole view, 640 px high.  "Close view, plate N"
+  is always there (the plate last clicked, else the feed plate); before, a way
+  to a plate existed only after a click on one.
+* **Narrow page.**  The camera of the closely drawn column no longer steps back
+  for a tall picture, and stands further back in the schematic, whose labels are
+  wider than the glass; the ramp legend stands above the picture instead of over
+  the head.
+* **A defect found on the way.**  On the low quality tier the liquid kept the
+  colour it was built with, so on a phone every plate of a column was one green.
+  `createMaterialKit().setWeights` now moves the tint of the skin that stands for
+  the liquid (`gui/src/ui/glassLab/materials.ts`); test in `glassLab.test.ts`.
+* Seen in a headless browser with a software rasteriser at 1280 and 390 px, in
+  the augmented and schematic modes.  Not seen on a graphics card or a telephone.

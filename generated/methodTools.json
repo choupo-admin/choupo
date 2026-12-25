@@ -2742,10 +2742,10 @@
     {
       "id": "cold-from-heat",
       "label": "Cold from heat",
-      "blurb": "Steam can make cold: absorption, the steam jet, and their costs.",
+      "blurb": "Cold from steam, and why water vapor needs a huge compressor.",
       "level": "intro",
       "discipline": "Thermodynamics",
-      "teaches": "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+      "teaches": "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; that machine in glass with two temperatures to move, and the volume of vapor it takes in beside an ammonia machine of the same cold, at one scale after a prediction; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
       "origins": [
         "engine",
         "page",
@@ -3608,7 +3608,7 @@
     {
       "id": "glass-column",
       "label": "The glass column: a distillation column seen from inside",
-      "blurb": "Plates, flows and temperatures of a distillation column, drawn in 3D.",
+      "blurb": "A distillation column in 3D: whole, plate by plate, and as numbers.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
       "teaches": "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapor composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state; the same pilot at total reflux, where each setting of the heater adds a run to a table and the end compositions give the overall efficiency of the plates.",

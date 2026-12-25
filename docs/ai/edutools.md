@@ -34,7 +34,7 @@ Level after each id: I = introductory, A = advanced; no letter = core.
 - Stages (`machine-stages`): Compressor and turbine split into stages, with and without cooling.
 - Boiler, condenser, deaerator (`steam-cycle-equipment`): Boiler, condenser and deaerator read as flowsheets of recorded runs.
 - How a heat pump works (`heat-pump-cycle`, I): Why a change of pressure moves heat uphill, and what it costs.
-- Cold from heat (`cold-from-heat`, I): Steam can make cold: absorption, the steam jet, and their costs.
+- Cold from heat (`cold-from-heat`, I): Cold from steam, and why water vapor needs a huge compressor.
 - Absorption chiller (`absorption-chiller`): Hot water in, cold out: one chiller and its two walls.
 - Roots of a cubic equation of state (`two-roots`): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
 - PC-SAFT equation of state (`pcsaft-theory`, A): Residual Helmholtz energy: chains, dispersion, association, roots.
@@ -114,7 +114,7 @@ Level after each id: I = introductory, A = advanced; no letter = core.
 - Cooling towers (Merkel) (`merkel`): Range, approach, wet bulb and the Merkel number of a cooling tower.
 - The column as a system (`column-system`): Balances of feed, products, reflux and duties that hold for every column.
 - Equilibrium flash (`flash-operating-line`): Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.
-- The glass column: a distillation column seen from inside (`glass-column`): Plates, flows and temperatures of a distillation column, drawn in 3D.
+- The glass column: a distillation column seen from inside (`glass-column`): A distillation column in 3D: whole, plate by plate, and as numbers.
 - Distillation (McCabe-Thiele) (`mccabe`): Equilibrium stages of a binary column by the McCabe-Thiele construction.
 - Ponchon-Savarit method (`ponchon-savarit`): Enthalpy-concentration diagram, difference points, stages and minimum reflux.
 - Shortcut column design (FUG) (`fug`): Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.

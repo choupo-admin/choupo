@@ -27,27 +27,27 @@ function transpose(tris: number[]): number[] {
 }
 
 export function flowArrows(layout: ColumnLayout, s: ColumnState, feedStage: number, feedFlow: number, yCone: number): FlowArrow[] {
-  const n = layout.nPlates, yP = layout.y, c = layout.chord, ri = DRAW.ri, weir = layout.weir ?? 0.03;
+  const f = layout.fine, n = layout.nPlates, yP = layout.y, c = layout.chord, ri = DRAW.ri, weir = layout.weir ?? 0.03;
   const yBot = 0.33, yReb = 0.23;   // just above the sump liquid: the arrow must be as long as its neighbours
   const mf = Math.max(1e-9, s.Lmax, s.Vmax, feedFlow, s.boilup);
   const out: FlowArrow[] = [];
   const dcW = ri - c;
   for (let j = 1; j <= n; j++) {
     const sd = layout.side[j - 1]!, y = yP[j - 1]!;
-    const lowY = j < n ? yP[j]! + DRAW.clearance : yBot;
+    const lowY = j < n ? yP[j]! + DRAW.clearance * f : yBot;
     const L = at(s, K.L(j)), w = arrowWidth(L, mf, ARROW_SCALE_MAX);
     const x = sd * (c + ri) / 2;
-    const a = verticalArrow(x, y + weir - 0.015, lowY + 0.015, w, dcW * 0.95);
+    const a = verticalArrow(x, y + weir - 0.015 * f, lowY + 0.015 * f, w, dcW * 0.95);
     out.push({ kind: "liquid", stage: j, flow: L, width: w, tris: a.tris, x });
     // vapour LEAVING stage j+1 climbs to plate j; for the last plate it is the reboiler's boil-up
     const V = j < n ? at(s, K.V(j + 1)) : s.boilup;
     const wv = arrowWidth(V, mf, ARROW_SCALE_MAX);
-    const yFrom = j < n ? yP[j]! + 0.03 : yReb, yTo = y - 0.04;
+    const yFrom = j < n ? yP[j]! + 0.03 * f : yReb, yTo = y - 0.04 * f;
     out.push({ kind: "vapour", stage: j + 1, flow: V, width: wv, tris: verticalArrow(0, yFrom, yTo, wv).tris, x: 0 });
   }
   const V1 = at(s, K.V(1)), w1 = arrowWidth(V1, mf, ARROW_SCALE_MAX);
-  out.push({ kind: "vapour", stage: 1, flow: V1, width: w1, tris: verticalArrow(0, yP[0]! + 0.05, yCone + 0.02, w1).tris, x: 0 });
-  const wf = arrowWidth(feedFlow, mf, ARROW_SCALE_MAX), yf = yP[Math.max(0, feedStage - 1)]! + 0.05;
+  out.push({ kind: "vapour", stage: 1, flow: V1, width: w1, tris: verticalArrow(0, yP[0]! + 0.05 * f, yCone + 0.02, w1).tris, x: 0 });
+  const wf = arrowWidth(feedFlow, mf, ARROW_SCALE_MAX), yf = yP[Math.max(0, feedStage - 1)]! + 0.05 * f;
   const fa = verticalArrow(yf, ri + 0.2, ri + 0.005, wf);   // built along x, then turned about the diagonal
   out.push({ kind: "feed", stage: feedStage, flow: feedFlow, width: wf, tris: transpose(fa.tris), x: ri + 0.1 });
   return out;
