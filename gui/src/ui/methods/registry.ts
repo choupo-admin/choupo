@@ -66,6 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "gas-emissions" | "operating-window"
   | "what-is-entropy" | "chemical-network" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "operating-window"
   | "quality-control" | "layers-of-protection"
@@ -610,6 +611,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "How the treatment of a liquid effluent is put together, on the waste water of an aniline plant: the list of streams that leave a plant; chemical oxygen demand from a balanced equation; the efficiency a limit asks for, and why dilution changes nothing; recovery before treatment and the usual order of the steps; neutralization and its narrow window; stripping with the stripping factor, the cooling of the water and the water that evaporates; precipitation and settling with a calcium balance; the biological basin, washout, sludge age, the settler, and the load shared between oxygen and sludge; and the route chosen for that water.  Eleven worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:effluent-treatment-train",
     fedBy: "gui/src/ui/methods/effluentTreatmentTable.json (bin/curate/c206_effluent_rows.py: nine plants, neutralisation01, stripper01, flash16, thickener01 and an aerated basin on choupoCtrl)",
+  },
+  {
+    id: "gas-emissions", level: "core",
+    blurb: "Which step takes a waste gas to its limit, and what remains.",
+    label: "Gas emissions",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How the gases that leave a plant are taken to a level in milligrams, on the purge of a benzene plant and the solvent gas of an acetone plant: product, fuel or waste; the normal cubic meter, dry gas and the correction to a reference oxygen level derived from an air balance; the destruction that a level asks of a flame, with its air, temperature, heat and carbon dioxide; a lean vent, bought fuel, returned heat and the explosive limit; the ceiling and the clock of thermal nitrogen oxides; ammonia injection, its window and its slip; condensing a solvent, with the work of cold and the question of ice; washing ammonia out in a packed bed; dust; and the train chosen for each gas.  Eleven worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:gas-emissions-stack",
+    fedBy: "gui/src/ui/methods/gasEmissionsTable.json (bin/curate/c206_gas_rows.py: two plants, gibbs05, nox01, nox02, packedAbsorber02, cyclone01, bagFilter01, tsa01 and a flash of the acetone gas)",
   },
   {
     id: "absorption-chiller", level: "core",

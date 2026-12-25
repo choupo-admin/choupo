@@ -34708,6 +34708,33 @@ with $y_\mathrm{NO}$ the mole fraction and $n$ the moles of gas (mol), and the s
 For $\beta = 10^6$, $10^5$, $10^4$, $10^3$ and $10^2$~K/s the shares are 0.997, 0.983, 0.884, 0.626 and 0.422, and below 1800~K none of them changes by more than 0.4~\%.
 \paragraph{Validity.}  One gas, one pressure and one mechanism; steps of 100~K in place of a ramp.  The runs at a single temperature start with 2~\% of NO and the radicals of the gas at 2125~K, so their first instants show the relaxation of the radicals.
 
+\subsection{A waste gas on its way to the stack}\label{sec:gas-emissions-stack}
+The EduTool \emph{Gas emissions} (C206) follows the purge of the benzene plant \code{plant/hda} and the flash gas of \code{plant/acetonePlant} to the levels of one European decision\cite{EU20222427}.  Its rows are native runs stored by
+\file{bin/curate/c206\_gas\_rows.py}; what the engine does not compute is arithmetic of the page, named here.  Symbols: $c$ a concentration in dry gas (mg/Nm$^3$); $O$ the oxygen of the dry gas (vol~\%); $\lambda$ the air ratio, air supplied over air just enough; $\dot n$ molar flows (kmol/h);
+$\eta$ the part destroyed; $r$ the part of the heat that an exchanger returns.
+\paragraph{Reference state.}  A normal cubic meter is taken at 273.15~K and 101.3~kPa, 22.414~Nm$^3$/kmol, with the water taken out: $c = 10^6\,\dot m/(22.414\,\dot n_\mathrm{dry})$ for $\dot m$ in kg/h.
+\paragraph{Reference oxygen.}  Dry flue gas $V_0$ from just enough air holds no oxygen, and extra air $A$ brings 21~\% of its volume, so $O = 21\,A/(V_0 + A)$ and $V_0 + A = 21\,V_0/(21 - O)$.  The mass of pollutant stays, hence
+\begin{equation}
+  c_\mathrm{ref} = c\,\frac{21 - O_\mathrm{ref}}{21 - O} . \label{eq:gas-reference-oxygen}
+\end{equation}
+Seven runs of a \code{conversionReactor} (\file{src/unitOperations/reactor/ConversionReactor.cpp}, four declared combustion reactions) with $\lambda$ from 1.2 to 4 read 0.396 to 0.111~mg/Nm$^3$ and return one value at 3~\%, 0.4147~mg/Nm$^3$, within $10^{-4}$ of it.  The 99.99~\% of benzene destroyed in them is declared in the case.
+\paragraph{The destruction asked for.}  With $c_0$ the concentration if nothing were destroyed, $\eta = 1 - c_\mathrm{level}/c_0$: 90.3~kg/h of benzene in the dry gas at $\lambda = 2.5$ is 1810~mg/Nm$^3$, and 1~mg/Nm$^3$ asks for 99.945~\%.  The engine carries no kinetics for benzene in air.  Temperatures quoted for the destruction are those of the EPA manual\cite{EPAOxidizers2017}: 1350~$^\circ$F for
+99.99~\% of benzene in 1~s, calculated, and 1600~$^\circ$F with 0.75~s for 98~\% in the field.
+\paragraph{Flame temperature and heat.}  A \code{gibbsReactor} with \code{mode adiabatic} (\file{src/unitOperations/reactor/GibbsReactor.cpp}) finds $T$ from $H_\mathrm{out}(T) = H_\mathrm{in}$ over nine gases: 1497~K at $\lambda = 2$, 1287~K at 2.5, 954~K at 4.  Below $\lambda = 2$ the path leaves the 1500~K to which the heat capacities
+(\file{src/thermo/heatCapacity/PolynomialCp.cpp}) are fitted, and no such run is shown.  By hand, with the mean heat capacity read from the run at $\lambda = 2.5$, the run at 3 comes out at 1140~K against 1143.
+\paragraph{A lean vent.}  Heat to hold 1000~kmol/h of air with $g$ grams of acetone per normal cubic meter at 1073~K: $\dot Q = 6718 - 170.5\,g$~kW from five runs.  With heat returned,
+\begin{equation}
+  \dot Q = \dot Q_\mathrm{gas}\,(1 - r) - b\,g , \qquad g_\mathrm{self} = \frac{\dot Q_\mathrm{gas}}{b}\,(1 - r) , \label{eq:gas-lean-vent}
+\end{equation}
+39.4~g/Nm$^3$ without an exchanger and 2.0 with $r = 0.95$.  The lower explosive limit of acetone, 2.5~\% by volume\cite{NIOSHAcetone}, is 64.8~g/Nm$^3$; streams are generally kept below a quarter of it\cite{EPAOxidizers2017}.
+\paragraph{Nitrogen oxides: two bounds.}  The ceiling is equilibrium, $y_\mathrm{NO} = \exp(-\Delta G^\circ/RT)\,(y_\mathrm{N_2} y_\mathrm{O_2})^{1/2}$, with $\Delta G^\circ = 77.8$~kJ/mol at 1000~K\cite{JANAFNO}: 28~ppm by hand and 29 in the run.  The clock is the post-flame gas of \code{nox01\_zeldovich\_postflame} held at constant temperature with no radicals at the start:
+1~s makes $5\times10^{-5}$~ppm at 1300~K and 80~\% of the ceiling at 2125~K.  Neither is the emission of a burner, and the page prints none.  Ammonia injection is read from the seventeen vessels of \code{nox02\_millerbowman\_denox}\cite{MillerBowman1989}: the least oxide at 1225~K leaves 183~ppm of ammonia, and 1275~K leaves 41~ppm of oxides and 0.3 of ammonia.
+\paragraph{Condensing a solvent.}  One \code{isothermalFlash} (\file{src/unitOperations/flash/IsothermalFlash.cpp}) of the acetone gas on the plant's own package.  Between runs $\ln c$ is taken linear in $1/T$; 20~mg of carbon per normal cubic meter is reached at 177~K and 2.63~bar, where acetone freezes.  Least work of the cold is $\dot Q_\mathrm{c}(T_0/T - 1)$ with $T_0 = 298$~K.
+The flash has no ice.  The page compares the partial pressure of water over the liquid of the run with the vapor pressure of ice from a sublimation enthalpy of 51.06~kJ/mol: the ratio is 0.43 at 273~K, 0.49 at 253~K and 0.96 at 183~K, so the condensate rich in acetone may keep its water liquid by a margin that closes, while liquid that is mostly water, or a wall colder than the gas, freezes.
+\paragraph{Washing and dust.}  Six runs of the packed absorber with its energy solved (Section~\ref{sec:packedAbsorberEnergy}): each meter of bed divides the ammonia by 7.3 to 8.1, and 4.9~m bring 38\,900 to 2~mg/Nm$^3$.  Dust: \file{src/unitOperations/separation/BagFilter.cpp} and Section~\ref{sec:cyclone}.
+\paragraph{Validity.}  Flames are equilibria; destruction by a flame, prompt oxides, oxides from nitrogen in a fuel, catalysts, biofilters, flares and carbon beds for solvents are not modeled.  Nothing in the chapter is compared with a measured stack.
+
+
 % ---------------------------------------------------------------------
 \section{Distillation column, Wang-Henke bubble-point}\label{ch:distillation}
 
@@ -55952,6 +55979,19 @@ against $c$ meets the isotherm.
 
 \bibitem{HuberIborraCorma2006} Huber, G.~W., Iborra, S.\ and Corma, A., ``Synthesis of transportation fuels from biomass: chemistry, catalysts, and engineering,'' \emph{Chem.\ Rev.} \textbf{106}(9) (2006) 4044--4098.
 
+\bibitem{EU20222427} European Commission, Commission Implementing Decision (EU) 2022/2427 of 6 December 2022 establishing the best available techniques (BAT) conclusions for common waste gas management and treatment systems in the chemical sector,
+\emph{Official Journal of the European Union} L~318 (12.12.2022) 157.  Read in the HTML text of EUR-Lex on 2026-12-25.
+
+\bibitem{EPAOxidizers2017} Sorrels, J.\ L., Baynham, A., Randall, D.\ and Hancy, C., Incinerators and Oxidizers, Chapter~2 of Section~3.2 in \emph{EPA Air Pollution Control Cost Manual}, 7th ed., U.S.\ Environmental Protection Agency, November 2017.  Section~2.2 and Table~2.2 were read.
+
+\bibitem{NIOSHAcetone} National Institute for Occupational Safety and Health, \emph{Pocket Guide to Chemical Hazards}: Acetone, Centers for Disease Control and Prevention, page reviewed on 30 October 2019.
+
+\bibitem{JANAFNO} Chase, M.\ W., \emph{NIST-JANAF Thermochemical Tables}, 4th ed., 1998, table N-005, nitrogen oxide.  Read at \url{janaf.nist.gov} on 2026-12-25.
+
+\bibitem{MillerBowman1989} Miller, J. A., \& Bowman, C. T., ``Mechanism and modeling of
+nitrogen chemistry in combustion'', \emph{Prog.\ Energy Combust.\ Sci.}\ \textbf{15} (1989) 287--338,
+doi:10.1016/0360-1285(89)90017-8.
+
 \bibitem{HenleySeader} Henley, E. J., Seader, J. D., \& Roper, D. K.,
 \emph{Separation Process Principles}, 3rd ed., Wiley, 2011. Chapters
 4--7 cover the equilibrium-stage methods used in this simulator
@@ -56909,10 +56949,6 @@ Problems}, 2nd ed., Springer, 1996.
 \bibitem{Sandu1997} Sandu, A., et al., ``Benchmarking stiff ODE solvers
 for atmospheric chemistry problems'', \emph{Atmos.\ Environ.}\
 \textbf{31}, 3151 (1997).
-
-\bibitem{MillerBowman1989} Miller, J. A., \& Bowman, C. T., ``Mechanism and modeling of
-nitrogen chemistry in combustion'', \emph{Prog.\ Energy Combust.\ Sci.}\ \textbf{15} (1989) 287--338,
-doi:10.1016/0360-1285(89)90017-8.
 
 \bibitem{AmestoyDavisDuff1996} Amestoy, P. R., Davis, T. A., \& Duff, I. S.,
 ``An Approximate Minimum Degree Ordering Algorithm'', \emph{SIAM Journal on

@@ -1372,6 +1372,14 @@ Rows are marked engine, page, reference or assumption.  The page starts no run: 
 Theory: Theory Guide, \emph{The treatment train of a liquid effluent} (\theorydest{sec:effluent-treatment-train}).
 \declaredanchor{sec:effluent-treatment-train}
 
+\subsection*{Gas emissions \quad(\code{tool=gas-emissions})}\label{sec:edu-gas-emissions}
+A handbook chapter (C206), live, the second of the node \emph{Effluents and emissions}.  It takes two gases, the purge of the benzene plant and the solvent gas of the acetone plant, to the levels of one European decision, and asks which step does it, what each kilogram costs and what new stream is left.  Nine sections: product, fuel or waste; the normal cubic meter and the
+reference oxygen, with the correction derived from an air balance; the destruction that a level asks of a flame, with its air, heat and carbon dioxide; a lean vent, bought fuel, returned heat and the explosive limit; the ceiling and the clock of nitrogen oxides; ammonia injection and its slip; condensing a solvent, the work of cold and the question of ice; washing ammonia out; and
+dust with the decision for each gas.  Eleven worked examples, nine figures, four problems with solutions, a quiz of seven and the limits.  Two controls choose recorded runs: the air ratio, from 1.2 to 4, and the temperature of the vessel with ammonia, from 1100 to 1500~K.
+Rows are marked engine, page, reference or assumption.  The page starts no run: \file{gasEmissionsTable.json} holds native runs written by \file{bin/curate/c206\_gas\_rows.py}.  The destruction of benzene shown in the example on oxygen is declared in the case, and the page says so beside each such number; for nitrogen oxides it gives two bounds and no emission.  Nothing on the page is compared with a measured stack.
+Theory: Theory Guide, \emph{A waste gas on its way to the stack} (\theorydest{sec:gas-emissions-stack}).
+\declaredanchor{sec:gas-emissions-stack}
+
 
 \subsection*{How a heat pump works \quad(\code{tool=heat-pump-cycle})}\label{sec:edu-heat-pump-cycle}
 A handbook chapter on the vapour-compression machine (C776, slices A1 to A3), live.  It starts with the one

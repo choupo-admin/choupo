@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 200,
+      "chapterCount": 201,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -885,6 +885,12 @@
           "label": "Liquid effluents",
           "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
           "href": "/app/?workspace=methods&tool=effluent-treatment"
+        },
+        {
+          "tool": "gas-emissions",
+          "label": "Gas emissions",
+          "why": "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves.",
+          "href": "/app/?workspace=methods&tool=gas-emissions"
         },
         {
           "tool": "calculated-to-bought",
@@ -4406,7 +4412,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 25,
+      "chapterCount": 26,
       "chapters": [
         {
           "tool": "product-to-investment",
@@ -4455,6 +4461,12 @@
           "label": "Liquid effluents",
           "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
           "href": "/app/?workspace=methods&tool=effluent-treatment"
+        },
+        {
+          "tool": "gas-emissions",
+          "label": "Gas emissions",
+          "why": "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves.",
+          "href": "/app/?workspace=methods&tool=gas-emissions"
         },
         {
           "tool": "calculated-to-bought",
@@ -4700,13 +4712,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 1,
+      "chapterCount": 2,
       "chapters": [
         {
           "tool": "effluent-treatment",
           "label": "Liquid effluents",
           "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
           "href": "/app/?workspace=methods&tool=effluent-treatment"
+        },
+        {
+          "tool": "gas-emissions",
+          "label": "Gas emissions",
+          "why": "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves.",
+          "href": "/app/?workspace=methods&tool=gas-emissions"
         }
       ],
       "toWrite": [],
@@ -4734,6 +4752,22 @@
         {
           "tool": "stack-dispersion",
           "why": "What arrives at the ground from a stack."
+        },
+        {
+          "tool": "stiff-chemistry",
+          "why": "Fast and slow reactions together, as in the nitrogen oxides of a flame."
+        },
+        {
+          "tool": "breakthrough",
+          "why": "A bed that takes a weak vapor out of a large gas."
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "why": "What the heat of a furnace is worth, and what cold costs."
+        },
+        {
+          "tool": "overpressure",
+          "why": "The relief that sends a gas to a flare."
         }
       ]
     },
@@ -5946,7 +5980,13 @@
     {
       "id": "effluent-treatment",
       "home": "effluents-emissions",
-      "family": null,
+      "family": "effluents-emissions",
+      "referencedFrom": []
+    },
+    {
+      "id": "gas-emissions",
+      "home": "effluents-emissions",
+      "family": "effluents-emissions",
       "referencedFrom": []
     },
     {
@@ -6031,7 +6071,8 @@
       "home": "equations",
       "family": "equations",
       "referencedFrom": [
-        "reaction-mechanisms"
+        "reaction-mechanisms",
+        "effluents-emissions"
       ]
     },
     {
@@ -6510,7 +6551,8 @@
       "home": "energy-integration",
       "family": "energy-integration",
       "referencedFrom": [
-        "heat"
+        "heat",
+        "effluents-emissions"
       ]
     },
     {
@@ -6841,7 +6883,9 @@
       "id": "breakthrough",
       "home": "adsorption",
       "family": "adsorption",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "lub-scaleup",
@@ -7047,7 +7091,9 @@
       "id": "overpressure",
       "home": "overpressure-relief",
       "family": null,
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "pool-fire",

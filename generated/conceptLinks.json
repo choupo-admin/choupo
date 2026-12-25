@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 445,
-  "linkCount": 1877,
-  "chapterCount": 198,
+  "conceptCount": 450,
+  "linkCount": 1884,
+  "chapterCount": 199,
   "concepts": [
     {
       "id": "exact-differential",
@@ -926,6 +926,79 @@
       "toolLabel": "Liquid effluents",
       "key": "oxygen-or-sludge-the-load-goes-somewhere",
       "title": "Oxygen or sludge: the load goes somewhere",
+      "linkedFrom": []
+    },
+    {
+      "id": "normal-cubic-meter",
+      "name": "Normal cubic meter",
+      "terms": [
+        "normal cubic meter",
+        "normal cubic meters"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "a-milligram-in-which-cubic-meter",
+      "title": "A milligram in which cubic meter?",
+      "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reference-oxygen",
+      "name": "Reference oxygen level",
+      "terms": [
+        "reference oxygen level",
+        "reference oxygen"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "a-milligram-in-which-cubic-meter",
+      "title": "A milligram in which cubic meter?",
+      "linkedFrom": []
+    },
+    {
+      "id": "air-ratio",
+      "name": "Air ratio",
+      "terms": [
+        "air ratio"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "a-milligram-in-which-cubic-meter",
+      "title": "A milligram in which cubic meter?",
+      "linkedFrom": []
+    },
+    {
+      "id": "thermal-nox",
+      "name": "Thermal nitrogen oxide",
+      "terms": [
+        "thermal nitrogen oxide",
+        "thermal nitrogen oxides"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "nitrogen-oxides-a-ceiling-and-a-clock",
+      "title": "Nitrogen oxides: a ceiling and a clock",
+      "linkedFrom": []
+    },
+    {
+      "id": "ammonia-slip",
+      "name": "Ammonia slip",
+      "terms": [
+        "ammonia slip"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "ammonia-takes-the-oxide-out-in-a-narrow-window",
+      "title": "Ammonia takes the oxide out, in a narrow window",
       "linkedFrom": []
     },
     {
@@ -3988,6 +4061,10 @@
           "marks": 1
         },
         {
+          "tool": "gas-emissions",
+          "marks": 1
+        },
+        {
           "tool": "absorption-chiller",
           "marks": 1
         },
@@ -5891,6 +5968,10 @@
       "key": "the-equilibrium-constant-from-the-chemical-potentials",
       "title": "The equilibrium constant from the chemical potentials",
       "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        },
         {
           "tool": "operating-window",
           "marks": 1
@@ -9079,6 +9160,10 @@
       "title": "Regeneration and the cycle",
       "linkedFrom": [
         {
+          "tool": "gas-emissions",
+          "marks": 1
+        },
+        {
           "tool": "syngas",
           "marks": 1
         },
@@ -9159,6 +9244,10 @@
       "key": "differential-balance-and-the-transfer-unit",
       "title": "Differential balance and the transfer unit",
       "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        },
         {
           "tool": "stages-to-hardware",
           "marks": 1
@@ -13607,7 +13696,12 @@
       "toolLabel": "Cyclones for removing dust from a gas",
       "key": "gas-flow-and-dimensions-of-a-cyclone",
       "title": "Gas flow and dimensions of a cyclone",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "cyclone-cut-size",
@@ -13663,7 +13757,12 @@
       "toolLabel": "Cyclones for removing dust from a gas",
       "key": "bag-filter-after-the-cyclone",
       "title": "Bag filter after the cyclone",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "friction-factor",
@@ -14358,6 +14457,41 @@
         {
           "concept": "steady-state",
           "in": "A tank that grows its own catalyst"
+        }
+      ]
+    },
+    {
+      "tool": "gas-emissions",
+      "label": "Gas emissions",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "normal-cubic-meter",
+          "in": "How much must the flame destroy?"
+        },
+        {
+          "concept": "working-capacity",
+          "in": "A weak gas burns bought fuel"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "Nitrogen oxides: a ceiling and a clock"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "Condense the solvent: the last percent is the coldest"
+        },
+        {
+          "concept": "transfer-unit",
+          "in": "Wash it: every meter leaves an eighth"
+        },
+        {
+          "concept": "bag-filter",
+          "in": "Dust, and the decision for each gas"
+        },
+        {
+          "concept": "gas-cyclone",
+          "in": "Dust, and the decision for each gas"
         }
       ]
     },

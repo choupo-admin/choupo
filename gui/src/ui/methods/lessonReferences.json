@@ -8984,6 +8984,80 @@
           }
         }
       ]
+    },
+    "gas-emissions": {
+      "references": [
+        {
+          "text": "European Commission (2022). Commission Implementing Decision (EU) 2022/2427 of 6 December 2022 establishing the best available techniques (BAT) conclusions, under Directive 2010/75/EU of the European Parliament and of the Council on industrial emissions, for common waste gas management and treatment systems in the chemical sector. Official Journal of the European Union L 318, 12.12.2022, p. 157.",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022D2427",
+          "note": "Every level of the chapter, the order of the steps, the reference oxygen of 3 % for furnaces and none for other sources, and the temperature window of ammonia.",
+          "verified": {
+            "method": "official",
+            "evidence": "EUR-Lex HTML text opened (OJ L 318/157): reference conditions 273,15 K and 101,3 kPa dry; reference oxygen 3 dry vol-% for process furnaces, no correction for other sources; benzene <0,5-1, TVOC <1-20 mg C, dust <1-5, NOx of thermal oxidation 5-130, NH3 2-10 mg/Nm3; ammonia slip <0,5-8; SNCR window 800-1000 C",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Sorrels, J. L.; Baynham, A.; Randall, D.; Hancy, C. (2017). Incinerators and Oxidizers. Chapter 2 of Section 3.2 in EPA Air Pollution Control Cost Manual, 7th edition. U.S. Environmental Protection Agency.",
+          "url": "https://www.epa.gov/sites/default/files/2017-12/documents/oxidizersincinerators_chapter2_7theditionfinal.pdf",
+          "note": "The temperatures quoted for the destruction of benzene and for units in the field, the quarter of the explosive limit, and the units that run without fuel.",
+          "verified": {
+            "method": "official",
+            "evidence": "epa.gov PDF opened: Table 2.2 (benzene, 99.99 % in 1 s, 1,350 F, theoretical), section 2.2.2 (1600 F and 0.75 s for 98 % from field tests; mixing), section 2.2 (streams generally diluted below 25 % LEL, 25-50 % with monitors; self-sustaining above 3 to 10 % of the LEL)",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "National Institute for Occupational Safety and Health (2019). NIOSH Pocket Guide to Chemical Hazards: Acetone. Centers for Disease Control and Prevention.",
+          "url": "https://www.cdc.gov/niosh/npg/npgd0004.html",
+          "note": "The lower explosive limit of acetone in air, 2.5 % by volume, and its freezing point, −140 °F.",
+          "verified": {
+            "method": "official",
+            "evidence": "cdc.gov page opened: Lower Explosive Limit 2.5%, Freezing Point -140°F; page last reviewed October 30, 2019",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Chase, M. W. (1998). NIST-JANAF Thermochemical Tables, 4th edition: Nitrogen Oxide (NO), table N-005. National Institute of Standards and Technology.",
+          "url": "https://janaf.nist.gov/tables/N-005.html",
+          "note": "The Gibbs energy of formation of nitrogen oxide at 1000 K, used by hand in Example 6.",
+          "verified": {
+            "method": "official",
+            "evidence": "janaf.nist.gov table N-005 opened: delta-f G at 1000 K = 77.775 kJ/mol",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Miller, J. A.; Bowman, C. T. (1989). Mechanism and modeling of nitrogen chemistry in combustion. Prog. Energy Combust. Sci. 15(4), 287–338.",
+          "doi": "10.1016/0360-1285(89)90017-8",
+          "note": "The mechanism and the experiment behind the seventeen vessels of Example 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0360-1285(89)90017-8: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-11-22"
+          }
+        },
+        {
+          "text": "Glarborg, P.; Miller, J. A.; Ruscic, B.; Klippenstein, S. J. (2018). Modeling nitrogen chemistry in combustion. Progress in Energy and Combustion Science 67, 31–68.",
+          "doi": "10.1016/j.pecs.2018.01.002",
+          "note": "The rate constants of nitrogen oxide behind the clock of Example 6.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.pecs.2018.01.002: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
+          "doi": "10.1205/026387699526520",
+          "note": "The correlation of the packed bed in Example 9.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
     }
   }
 }

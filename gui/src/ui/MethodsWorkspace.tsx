@@ -549,6 +549,9 @@ const OperatingWindowTool = lazy(() =>
 const ColumnConvergenceTool = lazy(() =>
   import("./methods/ColumnConvergenceTool.js")
     .then((m) => ({ default: m.ColumnConvergenceTool })));
+const GasEmissionsTool = lazy(() =>
+  import("./methods/GasEmissionsTool.js")
+    .then((m) => ({ default: m.GasEmissionsTool })));
 const EffluentTreatmentTool = lazy(() =>
   import("./methods/EffluentTreatmentTool.js")
     .then((m) => ({ default: m.EffluentTreatmentTool })));
@@ -1026,6 +1029,7 @@ export function MethodsWorkspace() {
               : tool === "cold-from-heat" ? <ColdFromHeatTool />
               : tool === "operating-window" ? <OperatingWindowTool />
               : tool === "effluent-treatment" ? <EffluentTreatmentTool />
+              : tool === "gas-emissions" ? <GasEmissionsTool />
               : tool === "absorption-chiller" ? <AbsorptionChillerTool />
               : tool === "steam-distillation" ? <SteamDistillationTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
