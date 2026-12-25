@@ -62,6 +62,7 @@ describe("the tree covers the live tools exactly once", () => {
     expect(live.length).toBe(201);
     expect(live.length).toBe(201);
     expect(live.length).toBe(201);
+    expect(live.length).toBe(201);
     expect(idx.duplicates).toEqual([]);
     for (const t of live) expect(idx.homeOf.has(t), t).toBe(true);
   });

@@ -63,7 +63,7 @@ export type MethodToolId =
   | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "steam-distillation" | "levenspiel"
   | "vanheerden" | "drying" | "hunter-nash" | "column-control" | "thiele"
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
-  | "thermometer-trust" | "property-trust" | "property-data-sources"
+  | "thermometer-trust" | "property-trust" | "property-data-sources" | "networks-in-thermodynamics"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "gas-emissions" | "operating-window"
@@ -613,6 +613,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     fedBy: "gui/src/ui/methods/effluentTreatmentTable.json (bin/curate/c206_effluent_rows.py: nine plants, neutralisation01, stripper01, flash16, thickener01 and an aerated basin on choupoCtrl)",
   },
   {
+    //  NETWORKS INSIDE THERMODYNAMICS (2026-12-25, BACKLOG C1075): one predicted
+    //  pair judged in the units of a design, and a neural network built by
+    //  hand and placed inside the Gibbs-Duhem relation.  Fourth chapter of
+    //  "Properties and estimation".
+    id: "networks-in-thermodynamics", level: "core",
+    blurb: "A neural network by hand, and one predicted pair put on trial.",
+    label: "Networks inside thermodynamics",
+    discipline: "Property data & parameters", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "What a neural network is, for a reader who knows activity coefficients and has never seen one, and how far one published prediction can be trusted in a design: a decanter of ethyl acetate and water without a measured pair; a declared tolerance of 2 K and 15 % of each mass fraction, and what it costs; how much a pair of two fitted numbers can hold, on 1-butanol and water; hinges added into a bent line; one function placed as the excess Gibbs energy so that the Gibbs-Duhem relation holds for any network; one step of training by the chain rule; a molecule turned into numbers as groups, as a graph and as a line of text; the published methods with their own scores; and what the engine does today with two liquids that its catalogue of pairs does not list.",
+    theory: "sec:networks-inside-thermodynamics",
+    fedBy: "gui/src/ui/methods/networksInThermodynamicsTable.json (bin/curate/c1075_network_rows.py: runs of copies of props/compare/aniline01_water_lle and props/curation/curate14_nrtl_butanol_water; literature rows with their pages)",
     id: "gas-emissions", level: "core",
     blurb: "Which step takes a waste gas to its limit, and what remains.",
     label: "Gas emissions",

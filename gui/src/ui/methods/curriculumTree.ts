@@ -223,6 +223,7 @@ export const CURRICULUM_TREE: TreeNode =
               ],
               seeAlso: [
                 { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
+                { tool: "networks-in-thermodynamics", why: "A predicted pair where none was measured: what a neural network is, and how far one prediction holds." },
               ],
             },
           ],
@@ -857,11 +858,12 @@ export const CURRICULUM_TREE: TreeNode =
         { tool: "equations-to-result", label: "From equations to a result", why: "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables." },
         {
           id: "property-estimation", title: "Properties and estimation",
-          intro: "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
+          intro: "Where a property number comes from, which source to take it from, whether a set of data is consistent, and what a prediction is worth where nothing was measured.",
           children: [
             { tool: "property-origins", label: "Origins", why: "Measured, correlated and estimated property values" },
             { tool: "property-data-sources", label: "Sources", why: "Where property data come from, their licenses, and a held-out fit." },
             { tool: "property-trust", label: "Consistency", why: "Consistency tests of property records and measured equilibrium data." },
+            { tool: "networks-in-thermodynamics", label: "Networks", why: "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin." },
           ],
           seeAlso: [
             { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },

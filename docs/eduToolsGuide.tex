@@ -2620,6 +2620,27 @@ Clapeyron equation.  A binary measured set is tested by recovering $\gamma_i$ fr
 residual and Herington's area test, run live on the ethanol--water data of the bundled case \code{compare\_vle\_etoh\_water}.  Seven
 problems, three of them numerical.
 
+\subsection*{Networks inside thermodynamics \quad(\code{tool=networks-in-thermodynamics})}\label{sec:edu-networks-in-thermodynamics}
+A handbook chapter (C1075), live, the fourth of \emph{Properties and estimation}, written for a reader who knows activity coefficients and has never seen a
+neural network.  Its question is a decanter of ethyl acetate and water for which the catalogue holds no pair: what is a prediction worth, counted in the
+boiling temperature and in the mass per cent of each layer, and how is such a prediction built?  Nine sections: the decanter and three ways out; a declared
+tolerance of 2~K and 15~\% of each mass fraction, with what it costs in a reboiler and in a stripper; how much a pair of two fitted numbers can hold, on
+1-butanol and water; hinges added into a bent line; one function placed as the excess Gibbs energy, so that the Gibbs--Duhem relation holds for any network;
+one step of training by the chain rule; a molecule turned into numbers as groups, as a graph and as a line of text; the published methods with their own
+scores, each figure with its page; and what the engine does today without a pair.  Ten worked examples, of which those on the hinges, on the two activity
+coefficients from one line, on the training step and on the graph of ethyl acetate are done with a pocket calculator.  Eight figures: the predicted pair
+against the evaluated solubilities, the boiling curve and the water layer of 1-butanol and water, two hinges and their sum, a curve followed by two, four and
+eight hinges, the area test for a model inside the relation and for one outside it, the squared error against the adjustable number, ethyl acetate as groups,
+as a graph and as text, and the errors of the pair against the tolerance.  Two controls: the pair of 1-butanol and water (three fits of two numbers and the
+catalogue's record of five), and one number of a two-formula model that leaves the Gibbs--Duhem relation.  Four problems with worked solutions, a quiz of
+seven and the limits close the page.
+Rows are marked engine, page or reference.  The page starts no run: \file{networksInThermodynamicsTable.json} holds native runs of copies of
+\code{props/compare/aniline01\_water\_lle} and of \code{props/curation/curate14\_nrtl\_butanol\_water}, written by \file{bin/curate/c1075\_network\_rows.py}, and the
+evaluated solubilities as literature rows with their pages.  The miniature network is page arithmetic.  The typed pair is a network's prediction in a converted
+form; the network itself was not run, and one pair of liquids ranks no method.
+Theory: Theory Guide, \emph{A network inside the Gibbs--Duhem relation, and one predicted pair judged} (\theorydest{sec:networks-inside-thermodynamics}).
+\declaredanchor{sec:networks-inside-thermodynamics}
+
 \subsection*{Fitting and testing a binary pair: from a request to a decision \quad(\code{tool=sentence-to-decision})}\label{sec:edu-sentence-to-decision}
 A handbook chapter on one request, \emph{fit NRTL for methanol--water at 1\,atm and tell me if I can use it for a column at 0.5--1\,atm},
 on the shipped case \code{curate04\_nrtl\_methanol\_water}, with the engine run in the browser at once.  The figure of the engine's

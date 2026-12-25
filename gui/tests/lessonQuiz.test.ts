@@ -82,6 +82,7 @@ import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnCon
 import { EFFLUENT_QUIZ, EFFLUENT_STEPS } from "../src/ui/methods/effluentTreatmentLesson.js";
 import { EMISSION_QUIZ, EMISSION_STEPS } from "../src/ui/methods/gasEmissionsLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
+import { NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
 import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
@@ -759,6 +760,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "absorption-chiller": {
     quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",
     file: "src/ui/methods/AbsorptionChillerTool.tsx",
+  },
+  "networks-in-thermodynamics": {
+    quiz: NETWORKS_QUIZ, quizName: "NETWORKS_QUIZ", lesson: NETWORKS_STEPS, lessonName: "NETWORKS_STEPS",
+    file: "src/ui/methods/NetworksInThermodynamicsTool.tsx",
   },
   "layers-of-protection": {
     quiz: LAYERS_QUIZ, quizName: "LAYERS_QUIZ", lesson: LAYERS_STEPS, lessonName: "LAYERS_STEPS",

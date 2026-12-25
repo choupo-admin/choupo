@@ -429,6 +429,12 @@ ENTRIES = [
        note="C206: streams that leave nine plants, pH against the caustic dose, the ammonia stripper, aniline at its boiling point, a calcium balance "
             "and an aerated basin over nine sludge ages, read by the chapter effluent-treatment; --check does not re-run the slow plants, whose "
             "stream flows it holds to their goldens; needs the built engine"),
+    _e("networksInThermodynamicsTable", ["gui/src/ui/methods/networksInThermodynamicsTable.json"],
+       [PY, "bin/curate/c1075_network_rows.py"],
+       [PY, "bin/curate/c1075_network_rows.py", "--check"], "build",
+       note="C1075: ethyl acetate + water on a typed UNIQUAC pair, without a pair, ideal and on the two group methods, beside the "
+            "recommended solubilities typed from their pages; four NRTL pairs of 1-butanol + water scored on the measured files of "
+            "curate14, read by the chapter networks-in-thermodynamics; needs the built engine"),
     _e("gasEmissionsTable", ["gui/src/ui/methods/gasEmissionsTable.json"],
        [PY, "bin/curate/c206_gas_rows.py"],
        [PY, "bin/curate/c206_gas_rows.py", "--check"], "build",

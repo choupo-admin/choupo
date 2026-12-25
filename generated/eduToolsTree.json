@@ -5634,7 +5634,7 @@
         "property-estimation"
       ],
       "line": null,
-      "intro": "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
+      "intro": "Where a property number comes from, which source to take it from, whether a set of data is consistent, and what a prediction is worth where nothing was measured.",
       "entry": null,
       "sequence": false,
       "lookup": false,
