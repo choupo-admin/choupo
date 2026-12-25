@@ -273,7 +273,7 @@
     },
     "check_component_name_hint": {
       "exit": 0,
-      "claim": "check_component_name_hint: OK -- 485 of 661 names carry an internal capital and none collide when folded, so a case-only miss has exactly one candidate; `ethylbenzene` behaves; `nButan` behaves; `methylglyoxalate` behaves; the happy path is unmoved.  NOT COVERED: species, parameter pairs, assets and utilities have no such hint; whether the catalogue's mixed conventions (`ethylBenzene` beside `1234Tetramethylbenzene`) SHOULD be regularised is a curation question this gate does not touch; and the containment filter is crude, not a spelling corrector -- a transposition or a dropped interior letter finds nothing and the message does not pretend otherwise.",
+      "claim": "check_component_name_hint: OK -- 495 of 674 names carry an internal capital and none collide when folded, so a case-only miss has exactly one candidate; `ethylbenzene` behaves; `nButan` behaves; `methylglyoxalate` behaves; the happy path is unmoved.  NOT COVERED: species, parameter pairs, assets and utilities have no such hint; whether the catalogue's mixed conventions (`ethylBenzene` beside `1234Tetramethylbenzene`) SHOULD be regularised is a curation question this gate does not touch; and the containment filter is crude, not a spelling corrector -- a transposition or a dropped interior letter finds nothing and the message does not pretend otherwise.",
       "seconds": 8.6
     },
     "check_composite_limits": {
@@ -323,7 +323,7 @@
     },
     "check_cosmo_scrub": {
       "exit": 0,
-      "claim": "cosmo-scrub: OK -- 360 external references (no values shipped), 483 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (11163 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
+      "claim": "cosmo-scrub: OK -- 360 external references (no values shipped), 483 open-licence profiles; 0 restricted values in the public tree; every variant-\"2002\" set names VT-2005 or a SYNTHETIC surrogate, every LVPP-HFTZVP-2018 set carries the engine's protocol, and no VT2005 set is installed (11175 records enumerated; an absent or collapsed scan root REFUSES).  NOT checked: a `source` string that lies about where its numbers came from, and whether a profile was really built under the protocol it declares (check_cosmo_lvpp_selection holds the shipped ones by result).",
       "seconds": 0.8
     },
     "check_cost_provenance": {
@@ -468,7 +468,7 @@
     },
     "check_duplicate_keys": {
       "exit": 0,
-      "claim": "check_duplicate_keys: OK -- each of 15573 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
+      "claim": "check_duplicate_keys: OK -- each of 15585 TRACKED dict file(s) declares each key once (standards, tutorials, design drafts); NOT judged: data/local/ and untracked files",
       "seconds": 5.5
     },
     "check_duty_inversion": {
@@ -748,7 +748,7 @@
     },
     "check_gas_only": {
       "exit": 0,
-      "claim": "check_gas_only: OK -- a gas-only species stays in the vapour: flash23's OH leaves whole in the offgas, the 330 K condensate holds it at 1.0e-15 (cap trace <= 1e-12); a bubble point of the feed is refused by name; a `role nonvolatile` OH (the pre-C458 record) is seen; the roles on disk are the formula's (233 gasOnly of 893); a gasData species is refused where a liquid is asked, by name; VLLE keeps OH wholly in the vapour; a 5e-7 trace is carried, 2e-6 refused; an overlay of a table species and a non-positive SRI W are refused by name",
+      "claim": "check_gas_only: OK -- a gas-only species stays in the vapour: flash23's OH leaves whole in the offgas, the 330 K condensate holds it at 1.0e-15 (cap trace <= 1e-12); a bubble point of the feed is refused by name; a `role nonvolatile` OH (the pre-C458 record) is seen; the roles on disk are the formula's (233 gasOnly of 892); a gasData species is refused where a liquid is asked, by name; VLLE keeps OH wholly in the vapour; a 5e-7 trace is carried, 2e-6 refused; an overlay of a table species and a non-positive SRI W are refused by name",
       "seconds": 1.4
     },
     "check_gate_selftest": {
@@ -808,7 +808,7 @@
     },
     "check_golden_bands": {
       "exit": 0,
-      "claim": "check_golden_bands: OK -- all 216474 golden row(s) have a class (condition 4133, count 8470, direct 155916, noise_roundoff 852, objective 43095, parameter 776, residual_boundary 105, residual_charge 238, residual_closure 589, residual_energy_closure 39, residual_hx 30, residual_identity 90, residual_identity_books 54, residual_ledger 39, residual_mass_abs 116, residual_newton 35, residual_pore 215, residual_saturation 625, zero_balance 38, zero_dH 30, zero_duty 978, zero_pressure_drop 11); the 2175 closure-residual row(s) carry the absolute form on disk (23 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
+      "claim": "check_golden_bands: OK -- all 216682 golden row(s) have a class (condition 4133, count 8470, direct 156124, noise_roundoff 852, objective 43095, parameter 776, residual_boundary 105, residual_charge 238, residual_closure 589, residual_energy_closure 39, residual_hx 30, residual_identity 90, residual_identity_books 54, residual_ledger 39, residual_mass_abs 116, residual_newton 35, residual_pore 215, residual_saturation 625, zero_balance 38, zero_dH 30, zero_duty 978, zero_pressure_drop 11); the 2175 closure-residual row(s) carry the absolute form on disk (23 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
       "seconds": 318.9
     },
     "check_golden_comparator": {
@@ -933,7 +933,7 @@
     },
     "check_ion_pins": {
       "exit": 0,
-      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 2265 component record(s) scanned (data/standards/components + every tutorial constant/components) the 83 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
+      "claim": "check_ion_pins: OK -- 3 dissolution anchor(s) (NaOH, NaCl, KCl) reproduce the aqueous ion tier to within 0.2 kJ/mol, and of 2278 component record(s) scanned (data/standards/components + every tutorial constant/components) the 83 carrying dissolutionEnthalpy declare no second, component-level standardThermochemistry block.  NOT CHECKED: whether any ion hfAq or solid Hf is RIGHT -- the anchors validate the arithmetic that relates them, never the published values; and the anchors above reach 4 ion(s) only, so an ion no anchor touches is unvalidated here.",
       "seconds": 0.1
     },
     "check_iteration_budgets": {
@@ -1178,7 +1178,7 @@
     },
     "check_origin_vocabulary": {
       "exit": 0,
-      "claim": "check_origin_vocabulary: OK -- 280 `origin <word>;` forms in 124 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
+      "claim": "check_origin_vocabulary: OK -- 292 `origin <word>;` forms in 125 prose files all use a KNOWN word (16 words imported from check_origin_census, never copied), or one of 2 word(s) pinned in debt_registry with a stated exit (citedHeuristic, teachingSurrogate), or one of 6 sites exempt BY NAME (5 deliberate quotations, 1 English sentence).  SCANNED: docs, src, bin, gui/src, gui/schemas and the root *.md, every text file, read as one string so a line-wrapped form is seen.  NOT CHECKED: records under data/ (the census's domain) and case-local records under tutorials/ (nobody's); the engine's tolerance in core/Origin.H; whether a word is TRUE of its value; the backtick prose form with no semicolon.",
       "seconds": 1.8
     },
     "check_overlay_aad_pinned": {
@@ -1528,7 +1528,7 @@
     },
     "check_review_status": {
       "exit": 0,
-      "claim": "check_review_status: OK -- 455 standard record(s) declare `reviewStatus interim` in a PARSED field (none in a banner only); the sealed cavett01_recycle_train voices all 7 of the ones it mirrors, with the remedy named, and a case with no interim record stays silent",
+      "claim": "check_review_status: OK -- 468 standard record(s) declare `reviewStatus interim` in a PARSED field (none in a banner only); the sealed cavett01_recycle_train voices all 7 of the ones it mirrors, with the remedy named, and a case with no interim record stays silent",
       "seconds": 0.8
     },
     "check_rodas4_order": {
@@ -1538,7 +1538,7 @@
     },
     "check_rowlinson_bondi": {
       "exit": 0,
-      "claim": "check_rowlinson_bondi: OK -- the departure reproduces Poling Eq. 6-8.4 from an independent transcription; the Tr >= 1 pole refuses by name rather than returning a large number; a missing ideal-gas Cp refuses naming the departure and both remedies; the window announces outside and stays quiet inside.  MEASURED against 163 curated liquid-Cp components over 812 points: AAD 8.3 %, median 2.8 % -- excellent for non-polar (neopentane, siloxanes, n-alkanes ~1 %) and POOR for hydrogen-bonding (methanol, ethanol, water 30-70 %), pinned at BOTH ends so neither a regression nor a comparison that stopped comparing passes.  NOT CHECKED: whether the correlation is good enough for any particular process (a sensitivity question, not a receipt), and the structural flag that could warn on an -OH molecule is NOT wired.",
+      "claim": "check_rowlinson_bondi: OK -- the departure reproduces Poling Eq. 6-8.4 from an independent transcription; the Tr >= 1 pole refuses by name rather than returning a large number; a missing ideal-gas Cp refuses naming the departure and both remedies; the window announces outside and stays quiet inside.  MEASURED against 176 curated liquid-Cp components over 877 points: AAD 8.3 %, median 2.8 % -- excellent for non-polar (neopentane, siloxanes, n-alkanes ~1 %) and POOR for hydrogen-bonding (methanol, ethanol, water 30-70 %), pinned at BOTH ends so neither a regression nor a comparison that stopped comparing passes.  NOT CHECKED: whether the correlation is good enough for any particular process (a sensitivity question, not a receipt), and the structural flag that could warn on an -OH molecule is NOT wired.",
       "seconds": 1.0
     },
     "check_rrho_thermo": {
@@ -1868,7 +1868,7 @@
     },
     "check_unifac_gaps": {
       "exit": 0,
-      "claim": "check_unifac_gaps: OK -- 1024 of 1980 directed main-group pairs in play are absent, affecting 15404 of 99235 binary combinations (15.5 %); announced exactly once on the console; replayed in the caveat block; compare_vle_etoh_water stays silent; the announcement names the missing main-group pairs, the components carrying them, the athermal meaning of the a=0 fallback, and Hansen (1991) as where the gap actually is.  NOT COVERED: any a_mn VALUE against its primary (the table was imported wholesale and is read as given), whether UNIFAC is right where the table IS complete, and how large the error from an athermal pair actually is -- that would need measured data for a system nobody has parameters for, which is the same gap one level down.  Original/VLE table only: UnifacLLE and Modified UNIFAC are not implemented.",
+      "claim": "check_unifac_gaps: OK -- 1066 of 2070 directed main-group pairs in play are absent, affecting 16759 of 105111 binary combinations (15.9 %); announced exactly once on the console; replayed in the caveat block; compare_vle_etoh_water stays silent; the announcement names the missing main-group pairs, the components carrying them, the athermal meaning of the a=0 fallback, and Hansen (1991) as where the gap actually is.  NOT COVERED: any a_mn VALUE against its primary (the table was imported wholesale and is read as given), whether UNIFAC is right where the table IS complete, and how large the error from an athermal pair actually is -- that would need measured data for a system nobody has parameters for, which is the same gap one level down.  Original/VLE table only: UnifacLLE and Modified UNIFAC are not implemented.",
       "seconds": 0.1
     },
     "check_unifac_key": {
@@ -1948,7 +1948,7 @@
     },
     "check_vliq_datum": {
       "exit": 0,
-      "claim": "check_vliq_datum: OK -- 536 records carry `Vliq`, 22 state its temperature as `VliqT`, 503 state one in the `Vliq` comment and agree with the key; 4 unresolved pinned by name (H2O2, HCHO, HCN, NO2); the engine refuses `VliqT 50 Pa;` (run on a scratch copy).  NOT CHECKED: whether a stated temperature is right, case-local sealed copies, prose away from the `Vliq` line.",
+      "claim": "check_vliq_datum: OK -- 549 records carry `Vliq`, 22 state its temperature as `VliqT`, 516 state one in the `Vliq` comment and agree with the key; 4 unresolved pinned by name (H2O2, HCHO, HCN, NO2); the engine refuses `VliqT 50 Pa;` (run on a scratch copy).  NOT CHECKED: whether a stated temperature is right, case-local sealed copies, prose away from the `Vliq` line.",
       "seconds": 0.1
     },
     "check_vlle_fallback": {
@@ -2068,7 +2068,7 @@
     },
     "check_psat_derivatives": {
       "exit": 0,
-      "claim": "check_psat_derivatives: OK -- analytic d ln Psat/dT equals a 6th-order central difference of the value, relative < 1e-8, every record's law over its Trange and both continuations (AmbroseWalton 25 records/600 points 2.7e-12; AmbroseWalton:continued 25 records/158 points 6.3e-13; Antoine 516 records/12384 points 5.1e-12; Antoine:continued 516 records/6192 points 7.7e-13; Helmholtz 5 records/200 points 7.9e-12; IF97-region4 1 records/400 points 1.3e-11; Wagner 2 records/48 points 1.9e-12; Wagner:continued 2 records/24 points 4.5e-13)",
+      "claim": "check_psat_derivatives: OK -- analytic d ln Psat/dT equals a 6th-order central difference of the value, relative < 1e-8, every record's law over its Trange and both continuations (AmbroseWalton 25 records/600 points 2.7e-12; AmbroseWalton:continued 25 records/158 points 6.3e-13; Antoine 516 records/12384 points 5.1e-12; Antoine:continued 516 records/6192 points 7.7e-13; Helmholtz 5 records/200 points 7.9e-12; IF97-region4 1 records/400 points 1.3e-11; Wagner 15 records/360 points 1.9e-12; Wagner:continued 15 records/180 points 5.4e-13)",
       "seconds": 8.7
     },
     "check_pseudo_transient": {
@@ -2113,7 +2113,7 @@
     },
     "check_reach": {
       "exit": 0,
-      "claim": "check_reach: OK -- 7 pin(s) held on synthetic diffs; I1 held over 2216 case(s)",
+      "claim": "check_reach: OK -- 7 pin(s) held on synthetic diffs; I1 held over 2217 case(s)",
       "seconds": 172.1
     },
     "check_ai_manual_sizes": {
@@ -2213,7 +2213,7 @@
     },
     "check_phase_transitions": {
       "exit": 0,
-      "claim": "check_phase_transitions: OK -- arm (c): 2265 records read, 769 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 3981 (record, phase, T) points, 804 refused by name, 941 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1236 V-L points on 426 volatiles: 12 within 1.0 J/mol, 1224 KNOWN_OPEN pinned; 2 records against the real vapour, 1 of their points KNOWN_OPEN with the vapour pressure's share and the rest pinned apart; 0 S-L triple points read; (a, copies) 165 stale case copies in 4 pinned groups, 4 copies carry the datum and are judged; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 1084 phase heat capacities positive over their scanned range; (f) 3 dissolution crystals: H against the records, G against logK25 where there is one, S(298.15 K) printed and bounded at 2.0 J/(mol K).  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
+      "claim": "check_phase_transitions: OK -- arm (c): 2278 records read, 769 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 4048 (record, phase, T) points, 827 refused by name, 954 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1260 V-L points on 434 volatiles: 12 within 1.0 J/mol, 1248 KNOWN_OPEN pinned; 2 records against the real vapour, 1 of their points KNOWN_OPEN with the vapour pressure's share and the rest pinned apart; 0 S-L triple points read; (a, copies) 165 stale case copies in 4 pinned groups, 4 copies carry the datum and are judged; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 1110 phase heat capacities positive over their scanned range; (f) 3 dissolution crystals: H against the records, G against logK25 where there is one, S(298.15 K) printed and bounded at 2.0 J/(mol K).  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
       "seconds": 11.0
     },
     "check_optimisation_answers": {
@@ -2273,7 +2273,7 @@
     },
     "check_psat_at_boiling_point": {
       "exit": 0,
-      "claim": "check_psat_at_boiling_point: OK -- 451 records give 1 atm at their own Tb within 5 %, 19 named exceptions, 7 with a Tb that says it is nominal",
+      "claim": "check_psat_at_boiling_point: OK -- 464 records give 1 atm at their own Tb within 5 %, 19 named exceptions, 7 with a Tb that says it is nominal",
       "seconds": 0.2
     }
   }

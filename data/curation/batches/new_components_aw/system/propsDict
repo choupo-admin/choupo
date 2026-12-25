@@ -1,0 +1,204 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  new_components_aw -- the 13 components written by bin/curate/components_aw.py
+  (this case: `bin/curate/components_aw.py case`).
+  1. One estimateComponent per component, from the Joback groups its record
+     declares: the ideal-gas heat capacity the record carries, and the critical
+     pressure where the record says ESTIMATED.  The Joback Tb, Tc and formation
+     values printed beside them are NOT in the records.
+  2. One propertyScan1D per component, 300-340 K at 1 bar: vapour pressure,
+     liquid heat capacity, liquid density.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        joback_fluorobenzene;
+        type        estimateComponent;
+        component   fluorobenzene;
+        groups      ( { group arCH; count 5; } { group arC; count 1; } { group F; count 1; } );
+    }
+    {
+        name        joback_pyrrolidine;
+        type        estimateComponent;
+        component   pyrrolidine;
+        groups      ( { group rCH2; count 4; } { group rNH; count 1; } );
+    }
+    {
+        name        joback_methylNButylEther;
+        type        estimateComponent;
+        component   methylNButylEther;
+        groups      ( { group CH3; count 2; } { group CH2; count 3; } { group ether; count 1; } );
+    }
+    {
+        name        joback_1Butanamine;
+        type        estimateComponent;
+        component   1Butanamine;
+        groups      ( { group CH3; count 1; } { group CH2; count 3; } { group NH2; count 1; } );
+    }
+    {
+        name        joback_2Butanamine;
+        type        estimateComponent;
+        component   2Butanamine;
+        groups      ( { group CH3; count 2; } { group CH2; count 1; } { group CH; count 1; } { group NH2; count 1; } );
+    }
+    {
+        name        joback_2MethylpropanoicAcid;
+        type        estimateComponent;
+        component   2MethylpropanoicAcid;
+        groups      ( { group CH3; count 2; } { group CH; count 1; } { group acid; count 1; } );
+    }
+    {
+        name        joback_ethylAcrylate;
+        type        estimateComponent;
+        component   ethylAcrylate;
+        groups      ( { group eCH2; count 1; } { group eCH; count 1; } { group CH2; count 1; } { group CH3; count 1; } { group ester; count 1; } );
+    }
+    {
+        name        joback_methylAcrylate;
+        type        estimateComponent;
+        component   methylAcrylate;
+        groups      ( { group eCH2; count 1; } { group eCH; count 1; } { group CH3; count 1; } { group ester; count 1; } );
+    }
+    {
+        name        joback_2Methylpyridine;
+        type        estimateComponent;
+        component   2Methylpyridine;
+        groups      ( { group CH3; count 1; } { group arCH; count 4; } { group arC; count 1; } { group reN; count 1; } );
+    }
+    {
+        name        joback_26Dimethylpyridine;
+        type        estimateComponent;
+        component   26Dimethylpyridine;
+        groups      ( { group CH3; count 2; } { group arCH; count 3; } { group arC; count 2; } { group reN; count 1; } );
+    }
+    {
+        name        joback_tetrachloroethylene;
+        type        estimateComponent;
+        component   tetrachloroethylene;
+        groups      ( { group eC; count 2; } { group Cl; count 4; } );
+    }
+    {
+        name        joback_butylEthylEther;
+        type        estimateComponent;
+        component   butylEthylEther;
+        groups      ( { group CH3; count 2; } { group CH2; count 4; } { group ether; count 1; } );
+    }
+    {
+        name        joback_cyclopentylMethylEther;
+        type        estimateComponent;
+        component   cyclopentylMethylEther;
+        groups      ( { group CH3; count 1; } { group ether; count 1; } { group rCH2; count 4; } { group rCH; count 1; } );
+    }
+    {
+        name        smoke_fluorobenzene;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { fluorobenzene 1.0; } }
+        properties  ( Psat_fluorobenzene  Cp_liquid_fluorobenzene  rho_liquid_fluorobenzene );
+        output      { file smoke_fluorobenzene.csv; }
+    }
+    {
+        name        smoke_pyrrolidine;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { pyrrolidine 1.0; } }
+        properties  ( Psat_pyrrolidine  Cp_liquid_pyrrolidine  rho_liquid_pyrrolidine );
+        output      { file smoke_pyrrolidine.csv; }
+    }
+    {
+        name        smoke_methylNButylEther;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { methylNButylEther 1.0; } }
+        properties  ( Psat_methylNButylEther  Cp_liquid_methylNButylEther  rho_liquid_methylNButylEther );
+        output      { file smoke_methylNButylEther.csv; }
+    }
+    {
+        name        smoke_1Butanamine;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { 1Butanamine 1.0; } }
+        properties  ( Psat_1Butanamine  Cp_liquid_1Butanamine  rho_liquid_1Butanamine );
+        output      { file smoke_1Butanamine.csv; }
+    }
+    {
+        name        smoke_2Butanamine;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { 2Butanamine 1.0; } }
+        properties  ( Psat_2Butanamine  Cp_liquid_2Butanamine  rho_liquid_2Butanamine );
+        output      { file smoke_2Butanamine.csv; }
+    }
+    {
+        name        smoke_2MethylpropanoicAcid;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { 2MethylpropanoicAcid 1.0; } }
+        properties  ( Psat_2MethylpropanoicAcid  Cp_liquid_2MethylpropanoicAcid  rho_liquid_2MethylpropanoicAcid );
+        output      { file smoke_2MethylpropanoicAcid.csv; }
+    }
+    {
+        name        smoke_ethylAcrylate;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { ethylAcrylate 1.0; } }
+        properties  ( Psat_ethylAcrylate  Cp_liquid_ethylAcrylate  rho_liquid_ethylAcrylate );
+        output      { file smoke_ethylAcrylate.csv; }
+    }
+    {
+        name        smoke_methylAcrylate;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { methylAcrylate 1.0; } }
+        properties  ( Psat_methylAcrylate  Cp_liquid_methylAcrylate  rho_liquid_methylAcrylate );
+        output      { file smoke_methylAcrylate.csv; }
+    }
+    {
+        name        smoke_2Methylpyridine;
+        type        propertyScan1D;
+        vary        { variable T;  from 353 K;  to 441 K;  n 3; }
+        state       { P 1 bar;  composition { 2Methylpyridine 1.0; } }
+        properties  ( Psat_2Methylpyridine  Cp_liquid_2Methylpyridine  rho_liquid_2Methylpyridine );
+        output      { file smoke_2Methylpyridine.csv; }
+    }
+    {
+        name        smoke_26Dimethylpyridine;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { 26Dimethylpyridine 1.0; } }
+        properties  ( Psat_26Dimethylpyridine  Cp_liquid_26Dimethylpyridine  rho_liquid_26Dimethylpyridine );
+        output      { file smoke_26Dimethylpyridine.csv; }
+    }
+    {
+        name        smoke_tetrachloroethylene;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { tetrachloroethylene 1.0; } }
+        properties  ( Psat_tetrachloroethylene  Cp_liquid_tetrachloroethylene  rho_liquid_tetrachloroethylene );
+        output      { file smoke_tetrachloroethylene.csv; }
+    }
+    {
+        name        smoke_butylEthylEther;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { butylEthylEther 1.0; } }
+        properties  ( Psat_butylEthylEther  Cp_liquid_butylEthylEther  rho_liquid_butylEthylEther );
+        output      { file smoke_butylEthylEther.csv; }
+    }
+    {
+        name        smoke_cyclopentylMethylEther;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { cyclopentylMethylEther 1.0; } }
+        properties  ( Psat_cyclopentylMethylEther  Cp_liquid_cyclopentylMethylEther  rho_liquid_cyclopentylMethylEther );
+        output      { file smoke_cyclopentylMethylEther.csv; }
+    }
+);
