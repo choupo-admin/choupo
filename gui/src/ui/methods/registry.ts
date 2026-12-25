@@ -2517,7 +2517,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "Drops, flooding, diameter and height of a liquid-liquid extractor.",
     label: "Extractor hardware",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption", "reference"],
+    origins: ["engine", "page", "reference", "assumption"],
     teaches: "How a number of ideal extraction stages becomes a machine: the recovery of acetic acid against the stage count and what the model never asks; which of the two liquids to disperse; the speed of one drop by Stokes' law and by a full drag law; holdup, slip and the characteristic velocity, held to seven measured runs of a stirred column; flooding as the top of a curve, derived, with the flow ratio as a control; a diameter that is a range of 1.0 to 2.3 m until a pilot column is run; the trade between surface and capacity when the rotor turns faster; stage efficiency, HETS and interfacial tension from open reports; and the settling time that decides between a column and a row of mixer-settlers.  Nine worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:extractor-hardware-read",
     fedBy: "gui/src/ui/methods/extractorHardwareTable.json (bin/curate/c218_extractor_rows.py: 17 runs of choupoSolve and choupoProps on copies of a shipped case, ten measured runs, and the page's arithmetic of the vessel)",
