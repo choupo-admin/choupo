@@ -1,0 +1,559 @@
+/*---------------------------------------------------------------------------*\
+  1Pentanol + nNonane -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair 1Pentanol nNonane --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  1Pentanol (CAS 71-41-0, InChIKey AMQJEAYHLZJPGS-UHFFFAOYSA-N)
+  + nNonane (CAS 111-84-2, InChIKey BKIMMITUMNQMOS-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1021/acs.jced.8b00680 44 pts, 377.9-390.2 K
+      10.1021/je0502905 22 pts, 368.5-406.2 K
+      10.1021/je060237w 9 pts, 405.9-412.7 K HELD OUT
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.fluid.2004.12.013 18 pts, 298.15-298.15 K, 86 to 694
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: minimum at 40 kPa, x_1Pentanol 0.493,
+  377.93 K (the lowest or highest measured point, doi 10.1021/acs.jced.8b00680).
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is 0.3, or the better of 0.2 and
+  0.47 if that lowers chi2 by 20 %; chosen before the acceptance.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  18.12 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol)
+  = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL (data/standards/parameters/NRTL/1Pentanol-nNonane.dat): bubble
+      mean 0.755 K, 95th percentile 1.849 K, max 2.122 K; heats mean 152
+      J/mol, max 232 J/mol
+      UNIQUAC (data/standards/parameters/UNIQUAC/1Pentanol-nNonane.dat):
+      bubble mean 0.767 K, 95th percentile 1.878 K, max 2.175 K; heats
+      mean 63 J/mol, max 224 J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and 95th percentile by no more than 0.30 K (never above 4 K); heats
+  mean down by 30 % and by 20 J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from 298.1 to 412.7 K; both starts on one chi2 (1 %) or on one
+  curve (0.02 K, 5 J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.1033 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   1Pentanol-nNonane.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 261.3579379;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 282.7340257;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 261.3579379; b_ji 282.7340257; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.1033 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.1033 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 261.3579379;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 282.7340257;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 261.3579379; b_ji 282.7340257; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.1033 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.1033 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 261.3579379;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 282.7340257;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 261.3579379; b_ji 282.7340257; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.1033 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47_start2.csv;
+        }
+    }
+    {
+        name        fit_uniquac;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.0941 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.2840 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac.csv;
+            proposal   1Pentanol-nNonane.UNIQUAC.proposal.dat;
+        }
+    }
+    {
+        name        fit_uniquac_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij;  initial -50.32140719;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji;  initial 168.2627397;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij -50.32140719; a_ji 168.2627397; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";  role validation; }
+            { dataset "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.0941 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.2840 K) plus 0.1 K, over their mean T (407.98 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Pentanol nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   18.12;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 694 J/mol) = 34.7 J/mol, times sqrt(18 heats / 66 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[1Pentanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { 1Pentanol 0.5;  nNonane 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_1Pentanol );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[1Pentanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { 1Pentanol 0.5;  nNonane 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij 0; a_ji 0; b_ij 261.3579379; b_ji 282.7340257; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_1Pentanol );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[1Pentanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { 1Pentanol 0.5;  nNonane 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_1Pentanol );
+        output      { file txy_nrtl.csv; }
+    }
+    {
+        name        txy_uniquac_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[1Pentanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { 1Pentanol 0.5;  nNonane 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { 1Pentanol-nNonane { i 1Pentanol; j nNonane; a_ij -50.32140719; a_ji 168.2627397; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_1Pentanol );
+        output      { file txy_uniquac_boilingOnly.csv; }
+    }
+    {
+        name        txy_uniquac;
+        type        propertyScan1D;
+        vary        { variable x[1Pentanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { 1Pentanol 0.5;  nNonane 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model UNIQUAC; } } } }
+        properties  ( T_bubble  y_eq_1Pentanol );
+        output      { file txy_uniquac.csv; }
+    }
+);
+
+experimental
+(
+    {
+        name      largestStudy;
+        component 1Pentanol;
+        kind      txy;
+        models    ( txy_ideal  txy_nrtl_boilingOnly  txy_nrtl  txy_uniquac_boilingOnly  txy_uniquac );
+        dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+        source    "fitted: doi 10.1021/acs.jced.8b00680";
+    }
+);
