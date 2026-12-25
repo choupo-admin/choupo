@@ -1,0 +1,404 @@
+/*---------------------------------------------------------------------------*\
+  toluene + dimethylSulfoxide -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair toluene dimethylSulfoxide --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  toluene (CAS 108-88-3, InChIKey YXFVVABEGXRONW-UHFFFAOYSA-N)
+  + dimethylSulfoxide (CAS 67-68-5, InChIKey IAZDPXIOMUYVGZ-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1016/j.fluid.2014.04.025 9 pts, 384.7-454.4 K
+      10.1016/j.fluid.2007.08.001 1 pts, 384.6-454.1 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      doi 10.1016/j.fluid.2014.04.025 row 2 (x 0.0239, 101.30 kPa, 450.22
+      K): +3.31 K
+      doi 10.1016/j.fluid.2014.04.025 row 3 (x 0.0321, 101.30 kPa, 446.65
+      K): +3.82 K
+      doi 10.1016/j.fluid.2014.04.025 row 4 (x 0.0514, 101.30 kPa, 439.23
+      K): +4.76 K
+      doi 10.1016/j.fluid.2014.04.025 row 5 (x 0.0974, 101.30 kPa, 427.14
+      K): +4.64 K
+      doi 10.1016/j.fluid.2007.08.001 row 1 (x 0.0478, 95.30 kPa, 454.05
+      K): -11.39 K
+      doi 10.1016/j.fluid.2007.08.001 row 2 (x 0.0722, 95.30 kPa, 450.45
+      K): -14.97 K
+      doi 10.1016/j.fluid.2007.08.001 row 3 (x 0.2264, 95.30 kPa, 430.75
+      K): -21.48 K
+      doi 10.1016/j.fluid.2007.08.001 row 4 (x 0.3522, 95.30 kPa, 417.85
+      K): -18.58 K
+      doi 10.1016/j.fluid.2007.08.001 row 5 (x 0.4709, 95.30 kPa, 408.05
+      K): -14.34 K
+      doi 10.1016/j.fluid.2007.08.001 row 6 (x 0.6163, 95.30 kPa, 398.45
+      K): -8.98 K
+      doi 10.1016/j.fluid.2007.08.001 row 7 (x 0.8007, 95.30 kPa, 389.15
+      K): -3.36 K
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.fluid.2007.10.017 16 pts, 298.15-298.15 K, 134 to 765
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: none.
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is 0.3, or the better of 0.2 and
+  0.47 if that lowers chi2 by 20 %; chosen before the acceptance.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  48.37 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 765 J/mol)
+  = 38.2 J/mol, times sqrt(16 heats / 10 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL
+      (data/standards/parameters/NRTL/dimethylSulfoxide-toluene.dat):
+      bubble mean 0.688 K, 95th percentile 1.635 K, max 1.904 K; heats
+      mean 201 J/mol, max 307 J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and 95th percentile by no more than 0.30 K (never above 4 K); heats
+  mean down by 30 % and by 20 J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from 298.1 to 454.4 K; both starts on one chi2 (1 %) or on one
+  curve (0.02 K, 5 J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { toluene-dimethylSulfoxide { i toluene; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";  role fit;  discard  ( 2 3 4 5 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";  role fit;  discard  ( 1 2 3 4 5 6 7 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b12.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( toluene dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   48.37;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 765 J/mol) = 38.2 J/mol, times sqrt(16 heats / 10 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   dimethylSulfoxide-toluene.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ij;  initial 521.9732551;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ji;  initial -1.12635215;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { toluene-dimethylSulfoxide { i toluene; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 521.9732551; b_ji -1.12635215; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";  role fit;  discard  ( 2 3 4 5 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";  role fit;  discard  ( 1 2 3 4 5 6 7 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b12.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( toluene dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   48.37;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 765 J/mol) = 38.2 J/mol, times sqrt(16 heats / 10 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { toluene-dimethylSulfoxide { i toluene; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";  role fit;  discard  ( 2 3 4 5 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";  role fit;  discard  ( 1 2 3 4 5 6 7 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b12.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( toluene dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   48.37;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 765 J/mol) = 38.2 J/mol, times sqrt(16 heats / 10 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ij;  initial 521.9732551;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ji;  initial -1.12635215;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { toluene-dimethylSulfoxide { i toluene; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 521.9732551; b_ji -1.12635215; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";  role fit;  discard  ( 2 3 4 5 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";  role fit;  discard  ( 1 2 3 4 5 6 7 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b12.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( toluene dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   48.37;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 765 J/mol) = 38.2 J/mol, times sqrt(16 heats / 10 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { toluene-dimethylSulfoxide { i toluene; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";  role fit;  discard  ( 2 3 4 5 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";  role fit;  discard  ( 1 2 3 4 5 6 7 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b12.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( toluene dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   48.37;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 765 J/mol) = 38.2 J/mol, times sqrt(16 heats / 10 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ij;  initial 521.9732551;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.toluene-dimethylSulfoxide.b_ji;  initial -1.12635215;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { toluene-dimethylSulfoxide { i toluene; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 521.9732551; b_ji -1.12635215; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";  role fit;  discard  ( 2 3 4 5 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";  role fit;  discard  ( 1 2 3 4 5 6 7 ); }
+            { dataset "constant/archiveExtracts/toluene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b12.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( toluene dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   48.37;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 765 J/mol) = 38.2 J/mol, times sqrt(16 heats / 10 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[toluene];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { toluene 0.5;  dimethylSulfoxide 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_toluene );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[toluene];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { toluene 0.5;  dimethylSulfoxide 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { toluene-dimethylSulfoxide { i toluene; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 521.9732551; b_ji -1.12635215; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_toluene );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[toluene];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { toluene 0.5;  dimethylSulfoxide 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_toluene );
+        output      { file txy_nrtl.csv; }
+    }
+);
+
+experimental
+(
+    {
+        name      largestStudy;
+        component toluene;
+        kind      txy;
+        models    ( txy_ideal  txy_nrtl_boilingOnly  txy_nrtl );
+        dataset   "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";
+        source    "fitted: doi 10.1016/j.fluid.2014.04.025";
+    }
+);

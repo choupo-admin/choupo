@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  constant/archiveDatasets -- WHERE the measurements of cyclohexane-morpholine
+  come from, and how to regenerate them.  NO MEASURED POINT IS IN THIS TREE
+  (Vitor, 2026-11-10: the measured series are not copied; only the fitted
+  parameters are kept).  `bin/choupo-curate fetch <case>` writes each
+  dataset into constant/archiveExtracts/ (gitignored): the article file is taken from
+  the local ThermoML cache when it holds it, else from the NIST URL below,
+  and BOTH sha256 sums are checked -- a mismatch refuses, an unreachable
+  NIST is reported NOT RUN, never a pass.
+\*-----------------------------------------------------------------------------*/
+
+recordType    archiveDatasets;
+
+archive
+{
+    tarball   "ThermoML.v2020-09-30.tgz";
+    doi       "10.18434/mds2-2422";
+    note      "the finding aid; each article file is also served one by one at the NIST URL";
+}
+
+datasets
+(
+    {
+        file          "constant/archiveExtracts/cyclohexane-morpholine-bubble-j.fluid.2010.04.008.dat";
+        role          fit;
+        doi           "10.1016/j.fluid.2010.04.008";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2010.04.008.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2010.04.008.json";
+        articleFile   "j.fluid.2010.04.008.xml";
+        articleSha256 "4d2d35a1031c66c181c043c6fc4e834f90410a57f7fca95e2fba800de6a8625d";
+        block         1;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 1 --interior-only --into <dir>";
+        sha256        "3fb9c21bb6b3961cbe797a13cfcd21a4f013d2de9da139ba5209076d0b4f4d76";
+        identity
+        {
+            cyclohexane    { cas "110-82-7"; inchiKey "XDTMQSROBMDMFD-UHFFFAOYSA-N"; }
+            morpholine     { cas "110-91-8"; inchiKey "YNAVUWVOSKDBBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/cyclohexane-morpholine-HE-je9010097-b0.dat";
+        role          fit;
+        extractor     excessEnthalpy;
+        doi           "10.1021/je9010097";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je9010097.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je9010097.json";
+        articleFile   "je9010097.xml";
+        articleSha256 "239fc3205318f4f199f017f6d2a653c52074cb98d27e19e3d6accdf9767bb796";
+        block         0;
+        xOf           cyclohexane;
+        tMin          270;
+        tMax          416.86;
+        extract       "bin/choupo-thermoml extract-he <article file> --block 0 --x-of cyclohexane --tmin 270 --tmax 416.86 --into <dir>";
+        sha256        "1af4a38a0c7560245b9c6ecd0db9d0c28cfce9dc171cac07c96e7432c31afa45";
+        identity
+        {
+            cyclohexane    { cas "110-82-7"; inchiKey "XDTMQSROBMDMFD-UHFFFAOYSA-N"; }
+            morpholine     { cas "110-91-8"; inchiKey "YNAVUWVOSKDBBP-UHFFFAOYSA-N"; }
+        }
+    }
+);

@@ -1,0 +1,375 @@
+/*---------------------------------------------------------------------------*\
+  methanol + dimethylSulfoxide -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair methanol dimethylSulfoxide --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  methanol (CAS 67-56-1, InChIKey OKKJLVBELUTLKV-UHFFFAOYSA-N)
+  + dimethylSulfoxide (CAS 67-68-5, InChIKey IAZDPXIOMUYVGZ-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1016/j.fluid.2015.08.014 18 pts, 338.4-460.4 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.tca.2006.10.025 18 pts, 303.15-303.15 K, -433 to 9 J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: none.
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is 0.3, or the better of 0.2 and
+  0.47 if that lowers chi2 by 20 %; chosen before the acceptance.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  21.65 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 433 J/mol)
+  = 21.7 J/mol, times sqrt(18 heats / 18 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL
+      (data/standards/parameters/NRTL/dimethylSulfoxide-methanol.dat):
+      bubble mean 0.800 K, 95th percentile 1.543 K, max 1.602 K; heats
+      mean 280 J/mol, max 446 J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and 95th percentile by no more than 0.30 K (never above 4 K); heats
+  mean down by 30 % and by 20 J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from 303.1 to 460.4 K; both starts on one chi2 (1 %) or on one
+  curve (0.02 K, 5 J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-dimethylSulfoxide { i methanol; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   21.65;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 433 J/mol) = 21.7 J/mol, times sqrt(18 heats / 18 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   dimethylSulfoxide-methanol.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij;  initial -61.80518052;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji;  initial -269.255986;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-dimethylSulfoxide { i methanol; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -61.80518052; b_ji -269.255986; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   21.65;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 433 J/mol) = 21.7 J/mol, times sqrt(18 heats / 18 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-dimethylSulfoxide { i methanol; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   21.65;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 433 J/mol) = 21.7 J/mol, times sqrt(18 heats / 18 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij;  initial -61.80518052;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji;  initial -269.255986;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-dimethylSulfoxide { i methanol; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -61.80518052; b_ji -269.255986; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   21.65;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 433 J/mol) = 21.7 J/mol, times sqrt(18 heats / 18 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-dimethylSulfoxide { i methanol; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   21.65;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 433 J/mol) = 21.7 J/mol, times sqrt(18 heats / 18 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ij;  initial -61.80518052;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylSulfoxide.b_ji;  initial -269.255986;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-dimethylSulfoxide { i methanol; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -61.80518052; b_ji -269.255986; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-dimethylSulfoxide-HE-j.tca.2006.10.025-b17.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   21.65;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 433 J/mol) = 21.7 J/mol, times sqrt(18 heats / 18 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  dimethylSulfoxide 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  dimethylSulfoxide 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-dimethylSulfoxide { i methanol; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -61.80518052; b_ji -269.255986; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  dimethylSulfoxide 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_nrtl.csv; }
+    }
+);
+
+experimental
+(
+    {
+        name      largestStudy;
+        component methanol;
+        kind      txy;
+        models    ( txy_ideal  txy_nrtl_boilingOnly  txy_nrtl );
+        dataset   "constant/archiveExtracts/methanol-dimethylSulfoxide-bubble-j.fluid.2015.08.014.dat";
+        source    "fitted: doi 10.1016/j.fluid.2015.08.014";
+    }
+);

@@ -1,0 +1,502 @@
+/*---------------------------------------------------------------------------*\
+  ethylAcetate + nNonane -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair ethylAcetate nNonane --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  ethylAcetate (CAS 141-78-6, InChIKey XEKOWRVHYACXOJ-UHFFFAOYSA-N)
+  + nNonane (CAS 111-84-2, InChIKey BKIMMITUMNQMOS-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1021/je100832h 24 pts, 350.7-420.0 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.jct.2003.11.008 19 pts, 318.15-318.15 K, 247 to 1706
+      J/mol
+      10.1021/je100832h 18 pts, 291.15-291.15 K, 307 to 1742 J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: none.
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is 0.3, or the better of 0.2 and
+  0.47 if that lowers chi2 by 20 %; chosen before the acceptance.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  108.1 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 1742
+  J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL (data/standards/parameters/NRTL/ethylAcetate-nNonane.dat):
+      bubble mean 0.291 K, 95th percentile 0.651 K, max 0.651 K; heats
+      mean 876 J/mol, max 1233 J/mol
+      UNIQUAC
+      (data/standards/parameters/UNIQUAC/ethylAcetate-nNonane.dat):
+      bubble mean 0.257 K, 95th percentile 0.631 K, max 0.631 K; heats
+      mean 1023 J/mol, max 1458 J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and 95th percentile by no more than 0.30 K (never above 4 K); heats
+  mean down by 30 % and by 20 J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from 291.1 to 420.0 K; both starts on one chi2 (1 %) or on one
+  curve (0.02 K, 5 J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   ethylAcetate-nNonane.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 205.8713195;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 89.85349235;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 205.8713195; b_ji 89.85349235; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 205.8713195;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 89.85349235;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 205.8713195; b_ji 89.85349235; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 205.8713195;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 89.85349235;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 205.8713195; b_ji 89.85349235; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47_start2.csv;
+        }
+    }
+    {
+        name        fit_uniquac;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac.csv;
+            proposal   ethylAcetate-nNonane.UNIQUAC.proposal.dat;
+        }
+    }
+    {
+        name        fit_uniquac_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ij;  initial -93.14772628;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.a_ji;  initial 206.0648791;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-nNonane.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij -93.14772628; a_ji 206.0648791; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-j.jct.2003.11.008-b36.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethylAcetate-nNonane-HE-je100832h-b36.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethylAcetate nNonane );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   108.1;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1742 J/mol) = 87.1 J/mol, times sqrt(37 heats / 24 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.32 kPa;  composition { ethylAcetate 0.5;  nNonane 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_ethylAcetate );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.32 kPa;  composition { ethylAcetate 0.5;  nNonane 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij 0; a_ji 0; b_ij 205.8713195; b_ji 89.85349235; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_ethylAcetate );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.32 kPa;  composition { ethylAcetate 0.5;  nNonane 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_ethylAcetate );
+        output      { file txy_nrtl.csv; }
+    }
+    {
+        name        txy_uniquac_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.32 kPa;  composition { ethylAcetate 0.5;  nNonane 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { ethylAcetate-nNonane { i ethylAcetate; j nNonane; a_ij -93.14772628; a_ji 206.0648791; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_ethylAcetate );
+        output      { file txy_uniquac_boilingOnly.csv; }
+    }
+    {
+        name        txy_uniquac;
+        type        propertyScan1D;
+        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.32 kPa;  composition { ethylAcetate 0.5;  nNonane 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model UNIQUAC; } } } }
+        properties  ( T_bubble  y_eq_ethylAcetate );
+        output      { file txy_uniquac.csv; }
+    }
+);
+
+experimental
+(
+    {
+        name      largestStudy;
+        component ethylAcetate;
+        kind      txy;
+        models    ( txy_ideal  txy_nrtl_boilingOnly  txy_nrtl  txy_uniquac_boilingOnly  txy_uniquac );
+        dataset   "constant/archiveExtracts/ethylAcetate-nNonane-bubble-je100832h.dat";
+        source    "fitted: doi 10.1021/je100832h";
+    }
+);

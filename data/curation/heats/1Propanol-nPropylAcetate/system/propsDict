@@ -1,0 +1,494 @@
+/*---------------------------------------------------------------------------*\
+  1Propanol + nPropylAcetate -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair 1Propanol nPropylAcetate --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  1Propanol (CAS 71-23-8, InChIKey BDERNNFJNOPAEC-UHFFFAOYSA-N)
+  + nPropylAcetate (CAS 109-60-4, InChIKey YKYONYBAUNKHLG-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1016/j.fluid.2017.05.012 15 pts, 367.8-373.2 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.fluid.2014.08.022 21 pts, 313.15-313.15 K, 278 to 1482
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: minimum at 101 kPa, x_1Propanol 0.611,
+  367.80 K (the lowest or highest measured point, doi 10.1016/j.fluid.2017.05.012).
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is 0.3, or the better of 0.2 and
+  0.47 if that lowers chi2 by 20 %; chosen before the acceptance.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  87.68 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 1482
+  J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL (data/standards/parameters/NRTL/1Propanol-nPropylAcetate.dat):
+      bubble mean 0.158 K, 95th percentile 0.304 K, max 0.397 K; heats
+      mean 706 J/mol, max 1102 J/mol
+      UNIQUAC
+      (data/standards/parameters/UNIQUAC/1Propanol-nPropylAcetate.dat):
+      bubble mean 0.158 K, 95th percentile 0.304 K, max 0.397 K; heats
+      mean 697 J/mol, max 1086 J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and 95th percentile by no more than 0.30 K (never above 4 K); heats
+  mean down by 30 % and by 20 J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from 313.1 to 373.2 K; both starts on one chi2 (1 %) or on one
+  curve (0.02 K, 5 J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   1Propanol-nPropylAcetate.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 222.4741345;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 7.4274013;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 222.4741345; b_ji 7.4274013; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 222.4741345;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 7.4274013;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 222.4741345; b_ji 7.4274013; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 222.4741345;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 7.4274013;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 222.4741345; b_ji 7.4274013; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47_start2.csv;
+        }
+    }
+    {
+        name        fit_uniquac;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac.csv;
+            proposal   1Propanol-nPropylAcetate.UNIQUAC.proposal.dat;
+        }
+    }
+    {
+        name        fit_uniquac_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ij;  initial 34.17808414;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.a_ji;  initial 25.26514025;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1Propanol-nPropylAcetate.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 34.17808414; a_ji 25.26514025; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1Propanol-nPropylAcetate-HE-j.fluid.2014.08.022-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1Propanol nPropylAcetate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   87.68;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1482 J/mol) = 74.1 J/mol, times sqrt(21 heats / 15 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[1Propanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101 kPa;  composition { 1Propanol 0.5;  nPropylAcetate 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_1Propanol );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[1Propanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101 kPa;  composition { 1Propanol 0.5;  nPropylAcetate 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 0; a_ji 0; b_ij 222.4741345; b_ji 7.4274013; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_1Propanol );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[1Propanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101 kPa;  composition { 1Propanol 0.5;  nPropylAcetate 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_1Propanol );
+        output      { file txy_nrtl.csv; }
+    }
+    {
+        name        txy_uniquac_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[1Propanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101 kPa;  composition { 1Propanol 0.5;  nPropylAcetate 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { 1Propanol-nPropylAcetate { i 1Propanol; j nPropylAcetate; a_ij 34.17808414; a_ji 25.26514025; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_1Propanol );
+        output      { file txy_uniquac_boilingOnly.csv; }
+    }
+    {
+        name        txy_uniquac;
+        type        propertyScan1D;
+        vary        { variable x[1Propanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101 kPa;  composition { 1Propanol 0.5;  nPropylAcetate 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model UNIQUAC; } } } }
+        properties  ( T_bubble  y_eq_1Propanol );
+        output      { file txy_uniquac.csv; }
+    }
+);
+
+experimental
+(
+    {
+        name      largestStudy;
+        component 1Propanol;
+        kind      txy;
+        models    ( txy_ideal  txy_nrtl_boilingOnly  txy_nrtl  txy_uniquac_boilingOnly  txy_uniquac );
+        dataset   "constant/archiveExtracts/1Propanol-nPropylAcetate-bubble-j.fluid.2017.05.012.dat";
+        source    "fitted: doi 10.1016/j.fluid.2017.05.012";
+    }
+);

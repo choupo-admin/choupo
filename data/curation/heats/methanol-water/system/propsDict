@@ -1,0 +1,468 @@
+/*---------------------------------------------------------------------------*\
+  methanol + water -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair methanol water --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+  SEEN BEFORE: the tool was tested on this pair before the rule took this form.
+
+  IDENTITY.  methanol (CAS 67-56-1, InChIKey OKKJLVBELUTLKV-UHFFFAOYSA-N)
+  + water (CAS 7732-18-5, InChIKey XLYOFNOQVPJJNP-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1016/j.jct.2009.11.020 54 pts, 297.4-361.2 K
+      10.1021/je300613v 28 pts, 314.1-358.1 K
+      10.1021/acs.jced.5b00849 16 pts, 339.2-371.9 K HELD OUT
+      10.1021/je200341c 13 pts, 338.4-372.0 K
+      10.1016/j.tca.2017.12.010 12 pts, 339.1-371.9 K
+      10.1016/j.jct.2019.01.004 11 pts, 338.5-366.1 K HELD OUT
+      10.1016/j.jct.2019.05.005 10 pts, 338.5-369.5 K
+      10.1021/acs.jced.9b00306 9 pts, 338.9-371.1 K
+      10.1016/j.fluid.2009.10.002 5 pts, 335.6-357.4 K HELD OUT
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.jct.2005.03.012 140 pts, 323.15-377.47 K, -718 to -89
+      J/mol
+      10.1016/j.tca.2006.02.028 11 pts, 298.15-298.15 K, -850 to -241
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: none.
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is 0.3, or the better of 0.2 and
+  0.47 if that lowers chi2 by 20 %; chosen before the acceptance.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  46.53 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 850 J/mol)
+  = 42.5 J/mol, times sqrt(151 heats / 126 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL (data/standards/parameters/NRTL/methanol-water.dat): bubble
+      mean 0.583 K, 95th percentile 1.827 K, max 2.610 K; heats mean 697
+      J/mol, max 1199 J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and 95th percentile by no more than 0.30 K (never above 4 K); heats
+  mean down by 30 % and by 20 J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from 297.4 to 377.5 K; both starts on one chi2 (1 %) or on one
+  curve (0.02 K, 5 J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-water { i methanol; j water; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.2574 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   46.53;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 850 J/mol) = 42.5 J/mol, times sqrt(151 heats / 126 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   methanol-water.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij;  initial 146.3695709;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji;  initial 61.39688271;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-water { i methanol; j water; a_ij 0; a_ji 0; b_ij 146.3695709; b_ji 61.39688271; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.2574 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   46.53;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 850 J/mol) = 42.5 J/mol, times sqrt(151 heats / 126 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-water { i methanol; j water; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.2574 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   46.53;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 850 J/mol) = 42.5 J/mol, times sqrt(151 heats / 126 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij;  initial 146.3695709;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji;  initial 61.39688271;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-water { i methanol; j water; a_ij 0; a_ji 0; b_ij 146.3695709; b_ji 61.39688271; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.2574 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   46.53;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 850 J/mol) = 42.5 J/mol, times sqrt(151 heats / 126 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-water { i methanol; j water; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.2574 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   46.53;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 850 J/mol) = 42.5 J/mol, times sqrt(151 heats / 126 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ij;  initial 146.3695709;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-water.b_ji;  initial 61.39688271;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-water { i methanol; j water; a_ij 0; a_ji 0; b_ij 146.3695709; b_ji 61.39688271; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";  role validation; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";  role fit; }
+        );
+
+        acceptance
+        {
+            maxAAD  0.2574 percent;
+            origin  "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
+        }
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   46.53;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 850 J/mol) = 42.5 J/mol, times sqrt(151 heats / 126 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 95.3 kPa;  composition { methanol 0.5;  water 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 95.3 kPa;  composition { methanol 0.5;  water 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-water { i methanol; j water; a_ij 0; a_ji 0; b_ij 146.3695709; b_ji 61.39688271; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 95.3 kPa;  composition { methanol 0.5;  water 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_nrtl.csv; }
+    }
+);
+
+experimental
+(
+);

@@ -1,0 +1,524 @@
+/*---------------------------------------------------------------------------*\
+  methanol + ethylLactate -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair methanol ethylLactate --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  methanol (CAS 67-56-1, InChIKey OKKJLVBELUTLKV-UHFFFAOYSA-N)
+  + ethylLactate (CAS 97-64-3, InChIKey LZCLXQDLBQLTDK-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1016/j.fluid.2015.12.029 58 pts, 317.6-405.1 K
+      10.1021/je900481e 7 pts, 338.7-420.6 K
+  SET ASIDE:
+      - doi 10.1021/acs.jced.7b00185 block 7: only 2 interior point(s) (<
+      5)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      doi 10.1016/j.fluid.2015.12.029 row 5 (x 0.1055, 93.32 kPa, 401.49
+      K): -5.06 K
+      doi 10.1016/j.fluid.2015.12.029 row 6 (x 0.1055, 101.30 kPa, 405.09
+      K): -6.01 K
+      doi 10.1021/je900481e row 3 (x 0.0570, 101.33 kPa, 405.06 K): +3.95
+      K
+      doi 10.1021/je900481e row 4 (x 0.0860, 101.33 kPa, 397.35 K): +5.48
+      K
+      doi 10.1021/je900481e row 5 (x 0.1030, 101.33 kPa, 393.60 K): +5.95
+      K
+      doi 10.1021/je900481e row 6 (x 0.1120, 101.33 kPa, 391.42 K): +6.49
+      K
+      doi 10.1021/je900481e row 7 (x 0.1220, 101.33 kPa, 389.35 K): +6.80
+      K
+      doi 10.1021/je900481e row 8 (x 0.1430, 101.33 kPa, 385.72 K): +6.94
+      K
+      doi 10.1021/je900481e row 9 (x 0.1810, 101.33 kPa, 380.23 K): +6.74
+      K
+      doi 10.1021/je900481e row 10 (x 0.2030, 101.33 kPa, 377.15 K):
+      +6.85 K
+      doi 10.1021/je900481e row 11 (x 0.2310, 101.33 kPa, 374.07 K):
+      +6.42 K
+      doi 10.1021/je900481e row 12 (x 0.2480, 101.33 kPa, 372.51 K):
+      +6.00 K
+      doi 10.1021/je900481e row 13 (x 0.3600, 101.33 kPa, 362.65 K):
+      +4.87 K
+      doi 10.1021/je900481e row 14 (x 0.4190, 101.33 kPa, 359.24 K):
+      +3.63 K
+      doi 10.1021/je900481e row 15 (x 0.4780, 101.33 kPa, 355.81 K):
+      +3.01 K
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.jct.2018.07.013 11 pts, 298.15-298.15 K, -158 to -11
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: none.
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is 0.3, or the better of 0.2 and
+  0.47 if that lowers chi2 by 20 %; chosen before the acceptance.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  8.228 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol)
+  = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL (data/standards/parameters/NRTL/ethylLactate-methanol.dat):
+      bubble mean 0.865 K, 95th percentile 1.842 K, max 3.035 K; heats
+      mean 164 J/mol, max 275 J/mol
+      UNIQUAC
+      (data/standards/parameters/UNIQUAC/ethylLactate-methanol.dat):
+      bubble mean 0.949 K, 95th percentile 2.036 K, max 3.004 K; heats
+      mean 167 J/mol, max 279 J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and 95th percentile by no more than 0.30 K (never above 4 K); heats
+  mean down by 30 % and by 20 J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from 298.1 to 420.6 K; both starts on one chi2 (1 %) or on one
+  curve (0.02 K, 5 J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   ethylLactate-methanol.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial -263.920144;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 168.9286085;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij -263.920144; b_ji 168.9286085; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha20_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial -263.920144;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 168.9286085;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij -263.920144; b_ji 168.9286085; alpha 0.2; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha20_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha47_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial -263.920144;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 168.9286085;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij -263.920144; b_ji 168.9286085; alpha 0.47; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha47_start2.csv;
+        }
+    }
+    {
+        name        fit_uniquac;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac.csv;
+            proposal   ethylLactate-methanol.UNIQUAC.proposal.dat;
+        }
+    }
+    {
+        name        fit_uniquac_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ij;  initial 185.688637;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.a_ji;  initial -86.15826779;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-ethylLactate.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 185.688637; a_ji -86.15826779; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-j.fluid.2015.12.029.dat";  role fit;  discard  ( 5 6 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-bubble-je900481e.dat";  role fit;  discard  ( 3 4 5 6 7 8 9 10 11 12 13 14 15 ); }
+            { dataset "constant/archiveExtracts/methanol-ethylLactate-HE-j.jct.2018.07.013-b26.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methanol ethylLactate );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   8.228;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 158 J/mol) = 20.0 J/mol, times sqrt(11 heats / 65 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  ethylLactate 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  ethylLactate 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 0; a_ji 0; b_ij -263.920144; b_ji 168.9286085; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  ethylLactate 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_nrtl.csv; }
+    }
+    {
+        name        txy_uniquac_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  ethylLactate 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { methanol-ethylLactate { i methanol; j ethylLactate; a_ij 185.688637; a_ji -86.15826779; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_uniquac_boilingOnly.csv; }
+    }
+    {
+        name        txy_uniquac;
+        type        propertyScan1D;
+        vary        { variable x[methanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { methanol 0.5;  ethylLactate 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model UNIQUAC; } } } }
+        properties  ( T_bubble  y_eq_methanol );
+        output      { file txy_uniquac.csv; }
+    }
+);
+
+experimental
+(
+);
