@@ -173,6 +173,8 @@ DECLARED = [
      "src/thermo/ThermoPackageBuilder.cpp", 963, "parameters/OlssonNaOH/NaOH-water.dat"),
     ("NRTL", "feeds", "activity:NRTL", "", "src/thermo/activityCoefficient/NRTL.cpp", 104, '"NRTL"'),
     ("UNIQUAC", "feeds", "activity:UNIQUAC", "", "src/thermo/activityCoefficient/UNIQUAC.cpp", 86, '"UNIQUAC"'),
+    ("UNIQUAC-predicted-HANNA", "feeds", "activity:UNIQUAC", "the predicted tier: read only for a pair no record holds",
+     "src/thermo/PredictedPairs.H", 48, '"parameters/UNIQUAC-predicted-HANNA.dat"'),
     ("Wilson", "feeds", "activity:Wilson", "", "src/thermo/activityCoefficient/Wilson.cpp", 77, '"Wilson"'),
     ("UNIFAC", "feeds", "activity:UNIFAC", "", "src/thermo/activityCoefficient/UNIFAC.cpp", 61,
      '"parameters/UNIFAC/groups.dat"'),
@@ -547,6 +549,8 @@ def tdep(fam, f, text):
         return nonzero(f, "parameters.b_ij", "parameters.b_ji")
     if fam == "UNIQUAC":
         return nonzero(f, "parameters.b_ij", "parameters.b_ji", "parameters.c_ij", "parameters.c_ji")
+    if fam == "UNIQUAC-predicted-HANNA":
+        return True   # every row is a + bT (+ cT^2), fitted over 5 isotherms
     if fam in ("Wilson", "SRK", "PengRobinson", "LKP", "solution", "UNIFAC"):
         return False
     if fam == "Henry":
