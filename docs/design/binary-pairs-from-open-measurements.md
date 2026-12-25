@@ -1394,7 +1394,7 @@ both, for any pair the catalogue already holds; `pairs --with-heats
 --list|--declare|--run [--only ...]` does several.  The rule and its numbers are
 that file's docstring and constants; each case under `data/curation/heats/`
 carries its declaration, written and committed before the fit.  Nothing is
-promoted: `--promote` refuses, because no gate arm holds this rule yet.
+promoted until section 14.4: `--promote` refused while no gate arm held this rule.
 
 ### 14.1 The pilot, under the first rule
 
@@ -1483,7 +1483,7 @@ article, and the two refusals are among those 3.
 **Full run: 139 pairs, 192 fits** (the 12 of the blind test, the 12 of the pilot
 declared again, the 2 tool pairs, 113 more).  One line a fit in
 `data/curation/heats/heats-table.csv` (`pairs --with-heats --table`); the full
-account of each is in its case.  Nothing is promoted.
+account of each is in its case.  Nothing was promoted by the run (see 14.4).
 
 | | fits | accepted | heats mean, J/mol (median) | bubble mean, K (median) |
 |---|---|---|---|---|
@@ -1543,3 +1543,35 @@ percentile over 1 K and the mean heat error over the pair's heat scale
 | ethylAcetate-nDecane, NRTL | 2.26 -> 1.11 | 1075 -> 130 |
 | acetone-ethanol, NRTL | 1.41 -> 1.42 | 530 -> 11 |
 | 2Pentanol-nHexane, UNIQUAC | 3.54 -> 0.56 | 201 -> 71 |
+
+### 14.4 Promotion and the gate that holds it (lote 56, 2026-12-25)
+
+`bin/choupo-curate pairs --with-heats --promote` moves each accepted record into
+the catalogue OVER the record it was judged against: `reviewStatus autoPromoted`,
+`review { by none; }`, `promotedBy` the command, `calorimetricFit true;` in its
+parameters, and `replacesRecordOf` in its curation block naming the case that
+fitted the old record (the git history keeps that record; its case still
+regresses it, and its sealed copy there is recognised as a sealed copy).  The
+header says what the record was fitted to and, where an article was held out,
+which and what it gave; otherwise that the acceptance is in-sample.  A record
+that holds named sets (benzene-ethanol) has only its preferred set replaced.
+
+`bin/curate/check_regressed_pairs.py` arm (s) holds every record of this rule,
+catalogue and case-local, NRTL and UNIQUAC (the UNIQUAC temperature term b
+included), equal to what its case regresses now, the case to the rule, and the
+catalogue record to its promotion and its mark; a probe refuses sixteen wrong
+records by name.
+
+The cases that read a promoted record were then run (nine cases pin five of
+the records).  Two pairs moved a measured anchor of such a case away and were
+taken back, accepted by the rule but not promoted (`TAKEN_BACK` in
+pairs_heats.py): methanol-water NRTL (AAD of the vapour composition on the
+held-out series 10.1021/je200341c, 0.0123 -> 0.0133, while its bubble
+temperatures came closer) and ethanol-ethylAcetate NRTL (bubble temperature
+AAD on curate07's fitted series, 0.058 -> 0.141 K).
+
+**The heat of mixing turns on only for NRTL.**  The engine's switch
+(`calorimetricFit()`, src/thermo/activityCoefficient/NRTL.H) is true only when
+every pair of an NRTL mixture carries the mark.  UNIQUAC has no such switch:
+its promoted records carry the mark, and the liquid enthalpy of a UNIQUAC
+mixture stays ideal until the model reads it.
