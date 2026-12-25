@@ -8708,6 +8708,15 @@
         }
       ]
     },
+    "effluent-treatment": {
+      "references": [
+        {
+          "text": "European Commission (2016). Commission Implementing Decision (EU) 2016/902 of 30 May 2016 establishing best available techniques (BAT) conclusions, under Directive 2010/75/EU of the European Parliament and of the Council, for common waste water and waste gas treatment/management systems in the chemical sector. Official Journal of the European Union L 152, 9.6.2016, 23–42.",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016D0902",
+          "note": "The limits of Example 2, the loads from which they apply, the condition of 90 % removal, and the advice against dilution.",
+          "verified": {
+            "method": "official",
+            "evidence": "eur-lex.europa.eu HTML opened: section 3.4, Table 1 (COD 30-100 mg/l, above 10 t/yr; TSS 5,0-35 mg/l, above 3,5 t/yr), its note on COD up to 300 mg/l at 90 % abatement with a low-loaded biological step or nitrification, yearly averages, and the text on pretreatment close to the source to avoid dilution",
     "biorefinery-reactions": {
       "references": [
         {
@@ -8721,6 +8730,12 @@
           }
         },
         {
+          "text": "Moore, L. (2020). #4: Introduction to Activated Sludge Biokinetics. Training slides, October 2020. Oak Ridge National Laboratory, U.S. Department of Energy Better Plants Program.",
+          "url": "https://bptraining.ornl.gov/wp-content/uploads/2021/09/04-Introduction-to-Activated-Sludge-Biokinetics.pdf",
+          "note": "Slide 12: the typical growth values of sewage at 20 °C used in Examples 8 to 11.  Slide 9: the formula for what is left.  Slide 13: the usual concentration of organisms in the tank.  Slide 18: the grams of oxygen for each gram of organisms.",
+          "verified": {
+            "method": "official",
+            "evidence": "bptraining.ornl.gov PDF opened: slide 12 (mu_max 5.0 1/d, range 2-10; Ks 60 mg/L BOD5, 25-100; ke 0.08 1/d, 0.05-0.15; Y 0.6 VSS/BOD5, 0.4-0.8), slide 9 (effluent substrate), slide 13 (1500-3000 mg/L complete mix), slide 18 (the oxygen balance, with 0.67 BOD5 per ultimate demand and 1.42 g O2 per g VSS)",
           "text": "Thornton, W. M. (1917). The relation of oxygen to the heat of combustion of organic compounds. The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 33(194), 196–203.",
           "doi": "10.1080/14786440208635627",
           "note": "An early paper on the heat of combustion per unit of oxygen, the band of section 3.",
@@ -8731,6 +8746,12 @@
           }
         },
         {
+          "text": "Wang, J.-L.; Mao, Z.-Y.; Wu, W.-Z. (2003). Microbial Degradation of Aniline by Bacterial Consortium. Biomedical and Environmental Sciences 16, 398–404.",
+          "url": "https://www.besjournal.com/fileSWYXYHJKX/journal/article/swyxyhjkx/2003/4/PDF/bes200304011.pdf",
+          "note": "A culture from the sludge of a chemical plant that degraded aniline up to 500 mg/L, quoted for the aniline water.",
+          "verified": {
+            "method": "official",
+            "evidence": "besjournal.com PDF opened, first page with the abstract read: consortium isolated from activated sludge treating chemical waste water, growth at 50-500 mg/L of aniline, effective degradation up to 500 mg/L; the rest of the paper was not read",
           "text": "Roels, J. A. (1980). Application of macroscopic principles to microbial metabolism. Biotechnology and Bioengineering 22(12), 2457–2514.",
           "doi": "10.1002/bit.260221202",
           "note": "Balances of elements and of the degree of reduction applied to microorganisms.",
@@ -8741,6 +8762,32 @@
           }
         },
         {
+          "text": "Lawrence, A. W.; McCarty, P. L. (1970). Unified Basis for Biological Treatment Design and Operation. Journal of the Sanitary Engineering Division 96(3), 757–778.",
+          "doi": "10.1061/jsedai.0001126",
+          "note": "The classic paper that made the age of the sludge the design variable of a biological basin; a place to read further.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1061/jsedai.0001126: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Herbert, D.; Elsworth, R.; Telling, R. C. (1956). The Continuous Culture of Bacteria; a Theoretical and Experimental Study. Journal of General Microbiology 14(3), 601–622.",
+          "doi": "10.1099/00221287-14-3-601",
+          "note": "The steady state of a stirred culture and its washout, for further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1099/00221287-14-3-601: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Mazzoleni, S.; Landi, C.; Cartenì, F.; de Alteriis, E.; Giannino, F.; Paciello, L.; Parascandola, P. (2015). A novel process-based model of microbial growth: self-inhibition in Saccharomyces cerevisiae aerobic fed-batch cultures. Microbial Cell Factories 14(1).",
+          "doi": "10.1186/s12934-015-0295-4",
+          "note": "The fed-batch case whose records of substances counted by mass the biological basin reuses; none of its growth values are used here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1186/s12934-015-0295-4: authors, title, journal, volume, issue and year matched; cited in the case ctrl23",
           "text": "Buswell, A. M.; Mueller, H. F. (1952). Mechanism of Methane Fermentation. Industrial & Engineering Chemistry 44(3), 550–552.",
           "doi": "10.1021/ie50507a033",
           "note": "The stoichiometry of methane fermentation in section 7.",

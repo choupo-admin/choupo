@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 196,
+      "chapterCount": 197,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -873,6 +873,12 @@
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
+        },
+        {
+          "tool": "effluent-treatment",
+          "label": "Liquid effluents",
+          "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
+          "href": "/app/?workspace=methods&tool=effluent-treatment"
         },
         {
           "tool": "calculated-to-bought",
@@ -4360,7 +4366,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 23,
+      "chapterCount": 24,
       "chapters": [
         {
           "tool": "product-to-investment",
@@ -4403,6 +4409,12 @@
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
+        },
+        {
+          "tool": "effluent-treatment",
+          "label": "Liquid effluents",
+          "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
+          "href": "/app/?workspace=methods&tool=effluent-treatment"
         },
         {
           "tool": "calculated-to-bought",
@@ -4625,6 +4637,57 @@
         {
           "tool": "what-is-exergy",
           "why": "Exergy of heat and of a stream, its destruction, second-law efficiency."
+        }
+      ]
+    },
+    {
+      "id": "effluents-emissions",
+      "title": "Effluents and emissions",
+      "path": [
+        "edutools",
+        "design-economics",
+        "effluents-emissions"
+      ],
+      "line": null,
+      "intro": "What leaves a plant beside its product, how much of it a river or the air may receive, and which treatment steps bring it there, in which order.",
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "effluent-treatment",
+          "label": "Liquid effluents",
+          "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
+          "href": "/app/?workspace=methods&tool=effluent-treatment"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": [
+        {
+          "tool": "water-network",
+          "why": "Water that is never taken in never has to be cleaned."
+        },
+        {
+          "tool": "sour-water",
+          "why": "A stripper in which ammonia and acid gases hold one another as ions."
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "why": "The settler and the thickener behind every step that makes a solid."
+        },
+        {
+          "tool": "cyclones",
+          "why": "Dust taken out of a gas before it leaves."
+        },
+        {
+          "tool": "reactive-absorption",
+          "why": "A gas washed with a liquid that reacts with it."
+        },
+        {
+          "tool": "stack-dispersion",
+          "why": "What arrives at the ground from a stack."
         }
       ]
     },
@@ -5786,7 +5849,9 @@
       "id": "water-network",
       "home": "energy-integration",
       "family": "energy-integration",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "global-optimisation",
@@ -5812,6 +5877,12 @@
       "id": "cold-from-heat",
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
+      "referencedFrom": []
+    },
+    {
+      "id": "effluent-treatment",
+      "home": "effluents-emissions",
+      "family": null,
       "referencedFrom": []
     },
     {
@@ -5979,7 +6050,8 @@
       "family": "electrolyte-solutions",
       "referencedFrom": [
         "distillation",
-        "absorption-extraction"
+        "absorption-extraction",
+        "effluents-emissions"
       ]
     },
     {
@@ -6120,7 +6192,9 @@
       "id": "reactive-absorption",
       "home": "absorption-extraction",
       "family": "absorption-extraction",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "reaction-equilibrium",
@@ -6903,7 +6977,9 @@
       "id": "stack-dispersion",
       "home": "fire-dispersion",
       "family": "fire-dispersion",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "bund",
@@ -7045,13 +7121,17 @@
       "id": "solid-liquid-separation",
       "home": "solid-liquid-separation",
       "family": "solid-liquid-separation",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "cyclones",
       "home": "gas-solid-separation",
       "family": null,
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "gas-line",

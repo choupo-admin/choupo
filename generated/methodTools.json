@@ -1034,6 +1034,7 @@
         "heat-exchanger-network",
         "water-network",
         "column-exergy-heat-pump",
+        "effluent-treatment",
         "calculated-to-bought",
         "materials",
         "plant-layout",
@@ -1078,6 +1079,14 @@
             "heat-exchanger-network",
             "water-network",
             "column-exergy-heat-pump"
+          ]
+        },
+        {
+          "id": "effluents-emissions",
+          "title": "Effluents and emissions",
+          "entry": "effluent-treatment",
+          "tools": [
+            "effluent-treatment"
           ]
         },
         {
@@ -2623,8 +2632,8 @@
       ]
     }
   ],
-  "liveTools": 196,
-  "registryTools": 196,
+  "liveTools": 197,
+  "registryTools": 197,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2763,6 +2772,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=cold-from-heat"
+    },
+    {
+      "id": "effluent-treatment",
+      "label": "Liquid effluents",
+      "blurb": "One waste water followed from plant to river, step by step.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "How the treatment of a liquid effluent is put together, on the waste water of an aniline plant: the list of streams that leave a plant; chemical oxygen demand from a balanced equation; the efficiency a limit asks for, and why dilution changes nothing; recovery before treatment and the usual order of the steps; neutralization and its narrow window; stripping with the stripping factor, the cooling of the water and the water that evaporates; precipitation and settling with a calcium balance; the biological basin, washout, sludge age, the settler, and the load shared between oxygen and sludge; and the route chosen for that water.  Eleven worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=effluent-treatment"
     },
     {
       "id": "absorption-chiller",
