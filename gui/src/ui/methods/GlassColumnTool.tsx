@@ -81,9 +81,9 @@ export function columnGrips(l: ColumnLayout): readonly GripSpec[] {
   const spec = (id: string) => COLUMN_KNOBS.find((k) => k.id === id)!;
   const r = spec("refluxRatio"), f = spec("feedStage");
   return [
-    { id: "refluxRatio", label: "reflux ratio", unit: "", min: r.min, max: r.max, step: r.step, part: { kind: "wheel", at: [-0.24, l.y[0]! + 0.205, 0.03], r: 0.04, turns: 1 }, labelAt: "below" },
+    { id: "refluxRatio", label: "reflux ratio", unit: "", min: r.min, max: r.max, step: r.step, part: { kind: "wheel", at: [-0.24, l.y[0]! + (l.head.reflux + l.head.cone + 0.04) / 2, 0.03], r: 0.04, turns: 1 }, labelAt: "left" },
     { id: "feedStage", label: "feed on", unit: "", min: f.min, max: l.nPlates, step: 1, show: (v) => `stage ${v}`,
-      part: { kind: "slide", from: [0.17, l.y[f.min - 1]! + 0.12, 0.02], to: [0.17, l.y[l.nPlates - 1]! + 0.12, 0.02] }, labelAt: "right" },
+      part: { kind: "slide", from: [0.17, l.y[f.min - 1]! + 0.4 * l.spacing, 0.02], to: [0.17, l.y[l.nPlates - 1]! + 0.4 * l.spacing, 0.02] }, labelAt: "right" },
   ];
 }
 
@@ -106,13 +106,15 @@ export function GlassColumnView({ model, hyd, soundRef, operate }: {
 }): JSX.Element {
   const scene = useMemo(() => columnScene3d(model, hyd), [model, hyd]);
   const specs = useMemo(() => (scene.totalReflux ? totalRefluxGrips() : columnGrips(columnLayout(scene))), [scene]);
+  //  the column at total reflux is read from flask to head; the industrial one is wide enough, for its height, to be read whole
+  const whole = scene.totalReflux || columnLayout(scene).fine < 0.5;
   const figure = (
     <GlassColumn model={model}
       {...(hyd.traySpacing_m !== undefined ? { traySpacing_mm: hyd.traySpacing_m * 1000 } : {})}
       {...(hyd.weirHeight_m !== undefined ? { weirHeight_mm: hyd.weirHeight_m * 1000 } : {})} />
   );
   return (
-    <GlassColumn3D scene={scene} fallback={figure} height={560} {...(scene.totalReflux ? { view: "whole" as const } : {})} {...(operate ? { grips: { specs, ...operate } } : {})} {...(soundRef ? { soundRef } : {})} />
+    <GlassColumn3D scene={scene} fallback={figure} height={whole && !scene.totalReflux ? 640 : 560} {...(whole ? { view: "whole" as const } : {})} {...(operate ? { grips: { specs, ...operate } } : {})} {...(soundRef ? { soundRef } : {})} />
   );
 }
 

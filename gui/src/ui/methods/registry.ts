@@ -1364,7 +1364,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   {
     id: "glass-column", level: "core",
-    blurb: "Plates, flows and temperatures of a distillation column, drawn in 3D.",
+    blurb: "A distillation column in 3D: whole, plate by plate, and as numbers.",
     label: "The glass column: a distillation column seen from inside",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],

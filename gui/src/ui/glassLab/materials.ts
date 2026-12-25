@@ -96,7 +96,12 @@ export function createMaterialKit(THREE: Three, tier: Tier) {
     m.attenuationColor.set(LIQUID.realColour).lerp(tint, aug);
     m.attenuationDistance = Math.exp(Math.log(LIQUID.realDistance) * (1 - aug) + Math.log(LIQUID.augDistance) * aug);
     if (m.transmission > 0 || m.userData.transmissive) m.transmission = 1 - sch;
-    else m.opacity = 1 - sch;
+    else {
+      m.opacity = 1 - sch;
+      //  the tinted skin of the low tier follows the liquid's colour too (it kept the colour it was built with: every plate of a
+      //  column was one green on a phone)
+      (m.userData.uTint as { value: T.Color } | undefined)?.value.set(LIQUID.realColour).lerp(tint, aug);
+    }
   }
 
   const kit = {

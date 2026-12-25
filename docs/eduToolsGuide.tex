@@ -346,6 +346,10 @@ same mixture (\code{column35\_glass\_column}, fifteen stages), or the pilot at t
 of the more volatile component in its liquid, the arrow widths of the schematic proportional to the molar flows, a click on a plate opening
 its card with $T$, $x$, $y$, $L$, $V$ and the plate's rating, every row naming its origin (engine or page).  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
 WebGL2 the page draws the two-and-a-half-dimensional figure of the same model.
+\emph{Views and scale.}  \emph{Whole column} shows every plate in one picture, numbered from the top; \emph{Close view} goes to one plate (the one last
+clicked, or the feed plate) and \emph{Head and top plates} to the condenser and the reflux.  One drawing scale sets the bore, the plate spacing, the weir and the
+downcomer level: 1 to 1 for the pilot (0.18~m bore, plates 0.30~m apart), 1 to 7.5 for the industrial column (1.35~m bore, plates 0.50~m apart), which therefore
+appears in its own, squatter proportions and opens on the whole view.  The scale is written above the picture.
 \emph{The pilot at total reflux} (C1023, case \code{steady/distillation/totalReflux03\_glass\_pilot}, Theory Guide \code{sec:total-reflux}) is the experiment that measures
 the efficiency of the plates: the distillate line ends at a shut valve, there is no feed, no receiver and no bottoms line, and the three controls are the boil-up,
 the number of stages and the benzene in the flask.  Each run adds a row to the table of the last section: the liquids of the top and the bottom plate, the
@@ -362,8 +366,8 @@ condensate film on the condenser coil (its thickness and the number and speed of
 the case's reference duty; a drawing scale), the thickness of the
 reflux and distillate streams, the liquid level in the flask, the condenser coil, the picture of a flooded plate (a hatched band over its
 spacing, the word in the schematic's label, and a note that says that
-$x$, $y$ and $T$ are still those of an ideal stage), the drawing scale of the industrial column (its 1.35~m bore drawn as 0.18~m glass,
-said above the picture) and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
+$x$, $y$ and $T$ are still those of an ideal stage), the size of the head, the flask and the lines beside the industrial
+column, and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
 \emph{Sound} is off until the reader turns it on.  Its rates and levels follow engine numbers through the mappings of
 \file{gui/src/ui/glassLab/soundMap.ts}: the bubbling of plate $j$ follows $V_j/V_\mathrm{max}$ (rate up to 40 events per second, level the
 square of that ratio), a flooded plate sounds at full level and an octave lower, boiling follows the reboiler duty $Q_R$ against a reference
