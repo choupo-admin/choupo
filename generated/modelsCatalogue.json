@@ -1347,9 +1347,9 @@
       },
       {
         "key": "conventions",
-        "name": "Versioned convention profiles (identity of a parameterisation)",
+        "name": "Versioned convention profiles (identity of a parameterisation; the prediction ruler)",
         "source": "data/standards/conventions/",
-        "count": 4,
+        "count": 5,
         "since": "Choupo-2612"
       },
       {
