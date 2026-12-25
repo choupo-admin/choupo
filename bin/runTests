@@ -8149,6 +8149,20 @@ PYEOF
     fi
     rm -f /tmp/psatrange.$$
 
+    # A record's vapour-pressure curve must give 1 atm at the record's own Tb.
+    # Glycerol's gave 0.052 and ozone's 4.3: each number sat a few lines from
+    # the one that contradicted it, and nothing compared them.  Known misses are
+    # named in the gate with a reason and a largest value; a stale name fails.
+    if gate_exec "$ROOT/bin/curate/check_psat_at_boiling_point.py" > /tmp/psattb.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "psat-at-boiling-point-gate" "$(head -1 /tmp/psattb.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_psat_at_boiling_point.py)\n" "psat-at-boiling-point-gate"
+        cat /tmp/psattb.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/psattb.$$
+
     # Ambrose-Walton announced gate (2026-11-10, DEV.md 4c C281 step 1).  The
     # 48 catalogue records that declare `model AmbroseWalton` mark the estimate
     # only in a comment; the model now announces that its pressure is a

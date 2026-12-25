@@ -18,16 +18,31 @@
 
   CALCIUM AND MAGNESIUM TOGETHER ARE NOT COVERED.  The Mg++-Ca++ interaction
   is printed as u0 = 1, ut = 1: a placeholder.  The same authors' fitted values
-  are 155.2324 and 5.1921 (set Garcia2006, Tables 3-4).  A solution with both
+  are 155.2324 and 5.1921 (Garcia et al. 2006, below).  A solution with both
   ions runs on the printed pair, its activities are not a prediction of
   the model, and the run says so (`placeholderPairs` below); one with either
   ion alone is not affected.
 
-  AGAINST Garcia2006, the pairs both sets have agree to the printed rounding
-  except: every H+ pair (1e9 here, 1e10 there; both switch the pair off),
-  Mg++-Ca++ (above), the ut of Mg++-SO4-- (3.3276 here, 2.2791 there), and
-  CO3---Mg++ and HCO3--Mg++ (u0 99 here, 100 there).  HSO4- is new: with it the
-  set carries a calcium sulfate solution, which Garcia2006 refuses.
+  AGAINST THE 2006 PAPER of the same group (Garcia, Thomsen & Stenby, Geothermics
+  35 (2006) 239-284, doi 10.1016/j.geothermics.2006.03.001; Choupo carried it as a
+  set until 2026-12-24): its 91 pairs are all here and agree to the printed
+  rounding, except three on Mg++, for which neither paper gives a reason:
+    Mg++-CO2(aq)   u0 -581.8011 here, -581.2 there;
+    Mg++-SO4--     ut 3.3276 here, 2.2791 there;
+    Mg++-Ca++      1 and 1 here, 155.2324 and 5.1921 there (above);
+  the H+ pairs (1e9 here, 1e10 there; both switch the pair off); and CO3---Mg++
+  and HCO3--Mg++ (u0 99 here, 100 there).  HSO4- is new: with it the set carries a
+  calcium sulfate solution, which the 2006 paper does not.
+  MgSO4 at 100 C is poor on both: against Yang et al., J. Chem. Eng. Data 61
+  (2016) 3157 (doi 10.1021/acs.jced.6b00239), 13 points, the osmotic coefficient
+  is 23 % off on average here, 30 % there, 14 % on set Choupo2026.
+
+  GYPSUM IN NaCl COMES OUT ABOUT HALF TOO SOLUBLE.  Against Zen, J. Petrology 6
+  (1965) 124-164 (doi 10.1093/petrology/6.1.124), Table 8, at 35 C, the 14
+  measured rows above 1 mol/kg of NaCl (1.0 to 6.2) all lie below the set: it is
+  22 to 93 % high, 53 % on average.  The cause is not known.  In pure water it is
+  right (case euniquac05_halite_gypsum_leal2025).  For gypsum in a chloride brine
+  use the Pitzer model.
 
   THE MOLECULAR SOLUTE CO2(aq) is a solute of the model on the ions'
   unsymmetric convention, with no Debye-Hueckel term of its own (charge 0).
@@ -84,7 +99,7 @@ placeholderPairs
 (
     {
         species ( Mg Ca );
-        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921, set Garcia2006";
+        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921 (Garcia, Thomsen & Stenby, Geothermics 35 (2006) 239, Tables 3-4)";
     }
 );
 

@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ij  -610;   // +/- 260 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ji  460;   // +/- 520 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ij  -620;   // +/- 260 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ji  460;   // +/- 510 (1 sigma, from the fit)
     }
 
     evidence
@@ -76,98 +76,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ij  2150;   // +/- 150 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ji  -909;   // +/- 11 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "720d373d4222c58c";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
-            doi       "10.1016/j.tca.2016.12.010";
-            sha256    "d9788983949993ad29104e6a463dc03ffb9f0b7c081471139a42cfbdcf5bc2bc";
-            provenance measured;
-            archiveFile "j.tca.2016.12.010.xml";
-            system    "morpholine + 1Decanol";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.03; max 0.9731; n 56; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.T_bubble;
-    operation      fit_wilson;   // type fitParameters
-    model          "Wilson binary pair, bubble-T residual at fixed P";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij  6000;   // +/- 1600 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji  -7200;   // +/- 650 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "720d373d4222c58c";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
-            doi       "10.1016/j.tca.2016.12.010";
-            sha256    "d9788983949993ad29104e6a463dc03ffb9f0b7c081471139a42cfbdcf5bc2bc";
-            provenance measured;
-            archiveFile "j.tca.2016.12.010.xml";
-            system    "morpholine + 1Decanol";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.03; max 0.9731; n 56; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.T_bubble;
-    operation      fit_wilson_start2;   // type fitParameters
-    model          "Wilson binary pair, bubble-T residual at fixed P";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij  6000;   // +/- 1600 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji  -7200;   // +/- 650 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ij  2160;   // +/- 150 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.b_ji  -910;   // +/- 11 (1 sigma, from the fit)
     }
 
     evidence
@@ -211,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ij  -150;   // +/- 310 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ji  120;   // +/- 420 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ij  -150;   // +/- 300 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ji  130;   // +/- 420 (1 sigma, from the fit)
     }
 
     evidence
@@ -256,8 +166,98 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ij  -150;   // +/- 310 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ji  120;   // +/- 420 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ij  -150;   // +/- 300 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.a_ji  130;   // +/- 420 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "720d373d4222c58c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
+            doi       "10.1016/j.tca.2016.12.010";
+            sha256    "d9788983949993ad29104e6a463dc03ffb9f0b7c081471139a42cfbdcf5bc2bc";
+            provenance measured;
+            archiveFile "j.tca.2016.12.010.xml";
+            system    "morpholine + 1Decanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.03; max 0.9731; n 56; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij  6700;   // +/- 2400 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji  -7530;   // +/- 870 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "720d373d4222c58c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/morpholine-1Decanol-bubble-j.tca.2016.12.010.dat";
+            doi       "10.1016/j.tca.2016.12.010";
+            sha256    "d9788983949993ad29104e6a463dc03ffb9f0b7c081471139a42cfbdcf5bc2bc";
+            provenance measured;
+            archiveFile "j.tca.2016.12.010.xml";
+            system    "morpholine + 1Decanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.03; max 0.9731; n 56; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson_start2;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ij  6700;   // +/- 2400 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.morpholine-1Decanol.A_ji  -7530;   // +/- 870 (1 sigma, from the fit)
     }
 
     evidence

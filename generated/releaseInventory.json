@@ -7,7 +7,7 @@
     "aqueousSpecies": 251,
     "nrtlPairs": 794,
     "wilsonPairs": 790,
-    "uniquacPairs": 374,
+    "uniquacPairs": 379,
     "henryPairs": 488,
     "pitzerPairs": 177,
     "enrtlPairs": 48,
@@ -30,17 +30,17 @@
     }
   },
   "curationTraces": {
-    "cases": 1035,
-    "regressionChecks": 1030,
+    "cases": 1040,
+    "regressionChecks": 1035,
     "byOrigin": {
       "pairs": 854,
-      "components": 103,
+      "components": 108,
       "batches": 7,
       "electrolytes": 68,
       "mixing": 3
     }
   },
   "totals": {
-    "mixtureParameterRecords": 2671
+    "mixtureParameterRecords": 2676
   }
 }

@@ -31,6 +31,7 @@ vaporPressure
     coefficients  (4.018869925  1504.341897  -101.9839548);
     Trange        (287.1  478.18);   // the fit's own span; outside it the engine announces the extrapolation
 }
+Vliq        1.883301e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
 HvapTb      42427.3;      // J/mol at Tb  [ChemSep eqno 106]
 
 idealGasHeatCapacity
@@ -151,6 +152,35 @@ provenance
             awAad_pct   10.866079;   // the AmbroseWalton curve it replaces, the same points
             awMax_pct   27.248088;
             Tnb_fit     476.8368;   // K, the fitted curve at 101.325 kPa
+        }
+    }
+    Vliq
+    {
+        origin        fitted;
+        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to the measured liquid mass densities at or below 200 kPa and 0.9 Tc; the median of the laboratories' medians";
+        fittedBy      "bin/curate/c287_new_components.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C285 limits 5 / 10 / 20 %
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 0.000000;
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+        evidence
+        (
+            { doi "10.1021/acs.jced.6b00517"; articleSha256 "46b268a0f01c7631c1edc996105125bbbb0a70f05ab8baa63b5601cbe38d2f5b"; pointsKept 1; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory read, points above 0.9 Tc or more than 3 % from the laboratories' median discarded by name";
+            verdict     accepted;
+            studies     1;
+            pointsKept  1;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     0.000000;
+            max_pct     0.000000;
+            measuredAt  298.15;   // K: ONE measurement -- the parameter reproduces it exactly and the grade says nothing about its temperature dependence
         }
     }
 }

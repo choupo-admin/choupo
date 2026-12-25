@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      diisopropanolamine;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       vapourPressure;
+    operation      fit_antoine;   // type vaporPressureFit
+    model          "Antoine  log10(Psat[bar]) = A - B/(T + C)";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        A  3.15636707527;
+        B  999.813084554;
+        C  -208.265185439;
+    }
+
+    evidence
+    {
+        partitionFingerprint  "b2f421f44c27cacb";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropanolamine-vapourPressure-j.fluid.2012.11.009.dat";
+            doi       "10.1016/j.fluid.2012.11.009";
+            sha256    "442fc1df540c1014772fdbe7b9162f37de247ae419a90587fc17bf33b8944b6b";
+            provenance measured;
+            archiveFile "j.fluid.2012.11.009.xml";
+            system    "diisopropanolamine";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropanolamine-vapourPressure-je101259r.dat";
+            doi       "10.1021/je101259r";
+            sha256    "3963c4cf50d9b279a449dc923dd5a4301188be5d3ddeb2ee32ea2dd4eaecd626";
+            provenance measured;
+            archiveFile "je101259r.xml";
+            system    "diisopropanolamine";
+        }
+        {
+            role      fit;
+            dataset   "constant/normalBoilingPoint.dat";
+            identity  none;    // declares no DOI or hash -- it cannot take part in the cross-role identity check
+            provenance literature;
+            system    "diisopropanolamine";
+        }
+        );
+
+        domain
+        {
+            coordinate  K;
+            fit         { min 409.6; max 521.9; n 53; }
+        }
+    }
+
+    metrics
+    {
+        r2InSample        0.994696814801;   // the model reproducing the points it was FITTED to
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

@@ -415,7 +415,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `components/CO.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L48: // polynomial -- individual literature value, primary re-citation pending)
 * `components/CO2.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
-    * L57: // polynomial -- individual literature value, primary re-citation pending)
+    * L61: // polynomial -- individual literature value, primary re-citation pending)
 * `components/CS2.dat` -- **reviewStatus interim**
 * `components/CaCl2.dat` -- *detected by TEXT MARKER only* (structured metadata pending)
     * L10: primary re-citation pending (IST review).  The VALUE is kept (physically
@@ -2411,8 +2411,12 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/UNIQUAC/2Chlorobutane-cyclohexane.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/2Chlorobutane-nHeptane.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/2Chlorobutane-toluene.dat` -- **reviewStatus autoPromoted**
+* `parameters/UNIQUAC/2Ethoxyethanol-carbonTetrachloride.dat` -- **reviewStatus autoPromoted**
+* `parameters/UNIQUAC/2Ethoxyethanol-chloroform.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/2Ethoxyethanol-diNPropylEther.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/2Ethoxyethanol-dichloromethane.dat` -- **reviewStatus autoPromoted**
+* `parameters/UNIQUAC/2Ethoxyethanol-diisopropylEther.dat` -- **reviewStatus autoPromoted**
+* `parameters/UNIQUAC/2Ethoxyethanol-dimethylSulfoxide.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/2Ethoxyethanol-ethylAcetate.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/2Ethoxyethanol-ethylBenzene.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/2Ethoxyethanol-ethylPropionate.dat` -- **reviewStatus autoPromoted**
@@ -2537,6 +2541,7 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `parameters/UNIQUAC/diNPropylEther-nHeptane.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/dichloromethane-nHexane.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/diethylSuccinate-ethanol.dat` -- **reviewStatus autoPromoted**
+* `parameters/UNIQUAC/diisopropanolamine-mCresol.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/ethanol-ethylHexanoate.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/ethanol-ethylPropionate.dat` -- **reviewStatus autoPromoted**
 * `parameters/UNIQUAC/ethanol-ethylTertPentylEther.dat` -- **reviewStatus autoPromoted**
@@ -4481,4 +4486,4 @@ mega-wave.  A record with `reviewStatus interim;` is not promotable.
 * `thermoTables/RRHO-computed/HOCN.dat` -- **reviewStatus interim**
 * `thermoTables/RRHO-computed/NNH.dat` -- **reviewStatus interim**
 
-Totals: 4171 record(s) with structured review metadata, 30 detected by text marker only (legacy fallback -- migrate on touch/review).
+Totals: 4176 record(s) with structured review metadata, 30 detected by text marker only (legacy fallback -- migrate on touch/review).

@@ -71,4 +71,72 @@ datasets
             2Ethoxyethanol { cas "110-80-5"; inchiKey "ZNQVEEAIQZEUHB-UHFFFAOYSA-N"; }
         }
     }
+    {
+        file          "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je0255628.dat";
+        role          fit;   // informational: the operation declares it
+        doi           "10.1021/je0255628";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je0255628.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je0255628.json";
+        articleFile   "je0255628.xml";
+        articleSha256 "7dc1d629e300ed5bc0e18e0a6d17d36bb886995b830117cc20aba081b96ac0e0";
+        extractor     vapourPressure;
+        inchiKey      "ZNQVEEAIQZEUHB-UHFFFAOYSA-N";
+        extract       "bin/choupo-thermoml extract-vp <article file> --inchikey ZNQVEEAIQZEUHB-UHFFFAOYSA-N --into <dir>";
+        sha256        "a8a4fe1f4f2f00a0db280f64a6bcc5675659b3867b1b2284cd828f1d4e4d3334";
+        identity
+        {
+            2Ethoxyethanol { cas "110-80-5"; inchiKey "ZNQVEEAIQZEUHB-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je025566c.dat";
+        role          fit;   // informational: the operation declares it
+        doi           "10.1021/je025566c";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je025566c.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je025566c.json";
+        articleFile   "je025566c.xml";
+        articleSha256 "d4d208e9b33eeba94acafc540387dbf4487aeebc45e174786e4cfb5cffe91e1e";
+        extractor     vapourPressure;
+        inchiKey      "ZNQVEEAIQZEUHB-UHFFFAOYSA-N";
+        extract       "bin/choupo-thermoml extract-vp <article file> --inchikey ZNQVEEAIQZEUHB-UHFFFAOYSA-N --into <dir>";
+        sha256        "af65a8f0c1ab00fae79a86591c2bb839b59e1b2f5933dc394a4f3b8c0e175175";
+        identity
+        {
+            2Ethoxyethanol { cas "110-80-5"; inchiKey "ZNQVEEAIQZEUHB-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je034153o.dat";
+        role          fit;   // informational: the operation declares it
+        doi           "10.1021/je034153o";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je034153o.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je034153o.json";
+        articleFile   "je034153o.xml";
+        articleSha256 "2dde3b1eb81cd9f47cb0dca71f1248384d32ee8552ea15e3976666b30f7cc576";
+        extractor     vapourPressure;
+        inchiKey      "ZNQVEEAIQZEUHB-UHFFFAOYSA-N";
+        extract       "bin/choupo-thermoml extract-vp <article file> --inchikey ZNQVEEAIQZEUHB-UHFFFAOYSA-N --into <dir>";
+        sha256        "bd471a1f9014b80522dde9042537fd2198111ac25c83bb21003d22341c0408eb";
+        identity
+        {
+            2Ethoxyethanol { cas "110-80-5"; inchiKey "ZNQVEEAIQZEUHB-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je200565u.dat";
+        role          fit;   // informational: the operation declares it
+        doi           "10.1021/je200565u";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je200565u.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je200565u.json";
+        articleFile   "je200565u.xml";
+        articleSha256 "066ff6e6856860a89b9b585fda582536b662bc5759fd2e4f7f882c598ad6c61f";
+        extractor     vapourPressure;
+        inchiKey      "ZNQVEEAIQZEUHB-UHFFFAOYSA-N";
+        extract       "bin/choupo-thermoml extract-vp <article file> --inchikey ZNQVEEAIQZEUHB-UHFFFAOYSA-N --into <dir>";
+        sha256        "9cbdcb774c109c6304152a3da6a251744b475e51519fd0fe9126742fe6f82181";
+        identity
+        {
+            2Ethoxyethanol { cas "110-80-5"; inchiKey "ZNQVEEAIQZEUHB-UHFFFAOYSA-N"; }
+        }
+    }
 );

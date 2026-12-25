@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ij  0;   // +/- 2900 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ji  0;   // +/- 3000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ij  -100;   // +/- 1500 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ji  100;   // +/- 1700 (1 sigma, from the fit)
     }
 
     evidence
@@ -76,98 +76,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ij  627;   // +/- 68 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ji  -431;   // +/- 30 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "784430ee755831ca";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/cyclopentanol-cyclohexanol-bubble-acs.jced.8b00929.dat";
-            doi       "10.1021/acs.jced.8b00929";
-            sha256    "bd35ac362a39f6c424a08b5ae248462f92c9bdcf8a79d243ec6ec3f36e1eb08d";
-            provenance measured;
-            archiveFile "acs.jced.8b00929.xml";
-            system    "cyclopentanol + cyclohexanol";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.0794; max 0.8862; n 36; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.T_bubble;
-    operation      fit_wilson;   // type fitParameters
-    model          "Wilson binary pair, bubble-T residual at fixed P";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ij  -2180;   // +/- 210 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ji  3990;   // +/- 620 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "784430ee755831ca";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/cyclopentanol-cyclohexanol-bubble-acs.jced.8b00929.dat";
-            doi       "10.1021/acs.jced.8b00929";
-            sha256    "bd35ac362a39f6c424a08b5ae248462f92c9bdcf8a79d243ec6ec3f36e1eb08d";
-            provenance measured;
-            archiveFile "acs.jced.8b00929.xml";
-            system    "cyclopentanol + cyclohexanol";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.0794; max 0.8862; n 36; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.T_bubble;
-    operation      fit_wilson_start2;   // type fitParameters
-    model          "Wilson binary pair, bubble-T residual at fixed P";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ij  -2180;   // +/- 210 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ji  3990;   // +/- 620 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ij  625;   // +/- 84 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.b_ji  -433;   // +/- 38 (1 sigma, from the fit)
     }
 
     evidence
@@ -211,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ij  0;   // +/- 10000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ji  0;   // +/- 10000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ij  -20;   // +/- 970 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ji  0;   // +/- 1000 (1 sigma, from the fit)
     }
 
     evidence
@@ -256,8 +166,98 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ij  0;   // +/- 10000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ji  0;   // +/- 10000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ij  -20;   // +/- 970 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.a_ji  0;   // +/- 1000 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "784430ee755831ca";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/cyclopentanol-cyclohexanol-bubble-acs.jced.8b00929.dat";
+            doi       "10.1021/acs.jced.8b00929";
+            sha256    "bd35ac362a39f6c424a08b5ae248462f92c9bdcf8a79d243ec6ec3f36e1eb08d";
+            provenance measured;
+            archiveFile "acs.jced.8b00929.xml";
+            system    "cyclopentanol + cyclohexanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0794; max 0.8862; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ij  800;   // +/- 5800 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ji  -900;   // +/- 5200 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "784430ee755831ca";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/cyclopentanol-cyclohexanol-bubble-acs.jced.8b00929.dat";
+            doi       "10.1021/acs.jced.8b00929";
+            sha256    "bd35ac362a39f6c424a08b5ae248462f92c9bdcf8a79d243ec6ec3f36e1eb08d";
+            provenance measured;
+            archiveFile "acs.jced.8b00929.xml";
+            system    "cyclopentanol + cyclohexanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0794; max 0.8862; n 36; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson_start2;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ij  800;   // +/- 5800 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclopentanol-cyclohexanol.A_ji  -900;   // +/- 5200 (1 sigma, from the fit)
     }
 
     evidence

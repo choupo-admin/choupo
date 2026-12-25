@@ -31,13 +31,13 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ij  0;   // +/- 18000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ji  0;   // +/- 11000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ij  -182;   // +/- 54 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ji  -177;   // +/- 52 (1 sigma, from the fit)
     }
 
     evidence
     {
-        partitionFingerprint  "742481e7ef219614";   // frozen before the fit
+        partitionFingerprint  "4298ffb997de65b3";   // frozen before the fit
 
         datasets
         (
@@ -56,7 +56,7 @@ properties
         domain
         {
             coordinate  x1;
-            fit         { min 0.1593; max 0.9594; n 21; }
+            fit         { min 0.0538; max 0.9594; n 23; }
         }
     }
 
@@ -77,13 +77,13 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ij  0;   // +/- 18000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ji  0;   // +/- 11000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ij  1379;   // +/- 81 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.b_ji  -914;   // +/- 17 (1 sigma, from the fit)
     }
 
     evidence
     {
-        partitionFingerprint  "742481e7ef219614";   // frozen before the fit
+        partitionFingerprint  "4298ffb997de65b3";   // frozen before the fit
 
         datasets
         (
@@ -102,7 +102,99 @@ properties
         domain
         {
             coordinate  x1;
-            fit         { min 0.1593; max 0.9594; n 21; }
+            fit         { min 0.0538; max 0.9594; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.a_ij  -310;   // +/- 770 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.a_ji  300;   // +/- 1500 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4298ffb997de65b3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/mCresol-diisopropanolamine-bubble-acs.jced.7b00827.dat";
+            doi       "10.1021/acs.jced.7b00827";
+            sha256    "cff1dc53c6a96e79e940e474dd68195052f0bc599a6b4138846653ee11a416a4";
+            provenance measured;
+            archiveFile "acs.jced.7b00827.xml";
+            system    "mCresol + diisopropanolamine";
+            pressure  "20000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0538; max 0.9594; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.a_ij  -310;   // +/- 770 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.a_ji  300;   // +/- 1500 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4298ffb997de65b3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/mCresol-diisopropanolamine-bubble-acs.jced.7b00827.dat";
+            doi       "10.1021/acs.jced.7b00827";
+            sha256    "cff1dc53c6a96e79e940e474dd68195052f0bc599a6b4138846653ee11a416a4";
+            provenance measured;
+            archiveFile "acs.jced.7b00827.xml";
+            system    "mCresol + diisopropanolamine";
+            pressure  "20000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0538; max 0.9594; n 23; }
         }
     }
 
@@ -123,13 +215,13 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.A_ij  -2000;   // +/- 18000 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.A_ji  2000;   // +/- 38000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.A_ij  -530;   // +/- 250 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.A_ji  -2360;   // +/- 260 (1 sigma, from the fit)
     }
 
     evidence
     {
-        partitionFingerprint  "742481e7ef219614";   // frozen before the fit
+        partitionFingerprint  "4298ffb997de65b3";   // frozen before the fit
 
         datasets
         (
@@ -148,7 +240,53 @@ properties
         domain
         {
             coordinate  x1;
-            fit         { min 0.1593; max 0.9594; n 21; }
+            fit         { min 0.0538; max 0.9594; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson_start2;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.A_ij  30000;   // +/- 250000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.mCresol-diisopropanolamine.A_ji  -7100;   // +/- 190 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4298ffb997de65b3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/mCresol-diisopropanolamine-bubble-acs.jced.7b00827.dat";
+            doi       "10.1021/acs.jced.7b00827";
+            sha256    "cff1dc53c6a96e79e940e474dd68195052f0bc599a6b4138846653ee11a416a4";
+            provenance measured;
+            archiveFile "acs.jced.7b00827.xml";
+            system    "mCresol + diisopropanolamine";
+            pressure  "20000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0538; max 0.9594; n 23; }
         }
     }
 

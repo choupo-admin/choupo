@@ -83,4 +83,6 @@ sources the fit did not see is in the header of
   chloride brine the Pitzer model is the accurate choice.
 - Calcium and magnesium together: the pair is a placeholder in both sets, and the log says so.  The
   MgCl2 rows contain both ions, so they test the sets with that placeholder in.
+- Hot brines.  Above 110 C Choupo2026 is wrong for CaCl2 and MgCl2 (its `set.dat` gives the numbers);
+  use Leal2025 there.
 - Which solid is stable.  Each operation lets out only the solid that was measured.

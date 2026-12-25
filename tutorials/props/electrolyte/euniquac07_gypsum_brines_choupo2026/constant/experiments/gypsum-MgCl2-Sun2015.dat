@@ -6,6 +6,7 @@ provenance
 {
     source        "J. Sun, L. Wang and G. Yu, Effects of Na, Ca, Mg, and Al chloride salts on dissolution and phase stability of calcium sulfate dihydrate in aqueous solutions at 278.15 K to 308.15 K, J. Chem. Eng. Data 60 (2015) 2559-2566; values taken from the NIST ThermoML Archive file of the article, not from its pages";
     location      "ThermoML file of the article, CaSO4 + MgCl2 + H2O at 298.15 K";
+    sha256        "a8560fe92b94f0d991778cc819546e9c1f5628908a9b5db53cbc967c782c7c35";   // the ThermoML XML of the article, 10.1021/acs.jced.5b00005
     reviewStatus  transcribed;
     citation      "J. Sun, L. Wang and G. Yu (2015). Effects of Na, Ca, Mg, and Al chloride salts on dissolution and phase stability of calcium sulfate dihydrate in aqueous solutions at 278.15 K to 308.15 K. J. Chem. Eng. Data 60, 2559-2566. doi:10.1021/acs.jced.5b00005";
 }

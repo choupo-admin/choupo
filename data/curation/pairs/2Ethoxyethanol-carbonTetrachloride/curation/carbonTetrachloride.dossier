@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ij  501;   // +/- 48 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ji  -112;   // +/- 24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ij  392;   // +/- 40 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ji  -8;   // +/- 25 (1 sigma, from the fit)
     }
 
     evidence
@@ -76,8 +76,98 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ij  501;   // +/- 48 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ji  -112;   // +/- 24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ij  392;   // +/- 40 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.b_ji  -8;   // +/- 25 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "1871d3dd7fb26316";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/carbonTetrachloride-2Ethoxyethanol-bubbleP-je034153o-b4.dat";
+            doi       "10.1021/je034153o";
+            sha256    "2dde3b1eb81cd9f47cb0dca71f1248384d32ee8552ea15e3976666b30f7cc576";
+            provenance measured;
+            archiveFile "je034153o.xml";
+            system    "carbonTetrachloride + 2Ethoxyethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0846; max 0.9724; n 20; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.P_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.a_ij  145;   // +/- 24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.a_ji  -27;   // +/- 18 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "1871d3dd7fb26316";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/carbonTetrachloride-2Ethoxyethanol-bubbleP-je034153o-b4.dat";
+            doi       "10.1021/je034153o";
+            sha256    "2dde3b1eb81cd9f47cb0dca71f1248384d32ee8552ea15e3976666b30f7cc576";
+            provenance measured;
+            archiveFile "je034153o.xml";
+            system    "carbonTetrachloride + 2Ethoxyethanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0846; max 0.9724; n 20; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.P_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.a_ij  145;   // +/- 24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.a_ji  -27;   // +/- 18 (1 sigma, from the fit)
     }
 
     evidence
@@ -121,8 +211,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ij  -380;   // +/- 150 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ji  4050;   // +/- 440 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ij  420;   // +/- 160 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ji  2970;   // +/- 300 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +256,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ij  -380;   // +/- 150 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ji  4050;   // +/- 440 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ij  420;   // +/- 160 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.carbonTetrachloride-2Ethoxyethanol.A_ji  2970;   // +/- 300 (1 sigma, from the fit)
     }
 
     evidence

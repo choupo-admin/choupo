@@ -43,6 +43,16 @@
     MgCl2, heat, 25 - 80 C (fitted)        13 - 18         6
     MgSO4, heat, 25 C (fitted)               50           21
     MgSO4, heat, 40 - 80 C (fitted)          17           12
+  ABOVE 110 C THIS SET IS WRONG FOR CaCl2 AND MgCl2.  Median error of the osmotic
+  coefficient, 1 to 5 mol/kg, this set and Leal2025, against Holmes 1978 (all
+  the points above 110 C) and Yang 2016:
+    CaCl2   95 - 110 C   0.04      0.06        MgCl2   95 - 110 C   0.19   0.09
+    CaCl2  130 - 160 C   0.41      0.07        MgCl2  130 - 160 C   0.37   0.10
+    CaCl2  160 - 200 C   2.4       0.01        MgCl2  160 - 200 C   0.69   0.11
+  At 170 C a CaCl2 solution even gets a water activity above 1.  The refitted
+  slopes ut carry heats measured to 80 C and nothing above.  For a hot chloride
+  brine use Leal2025, itself extrapolated there.
+
   Single points are off by 40 % and more.  For an accurate gypsum or anhydrite
   solubility in a chloride brine use the Pitzer model.
 
@@ -102,7 +112,7 @@ placeholderPairs
 (
     {
         species ( Mg Ca );
-        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921, set Garcia2006";
+        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921 (Garcia, Thomsen & Stenby, Geothermics 35 (2006) 239, Tables 3-4)";
     }
 );
 
@@ -112,7 +122,7 @@ placeholderPairs
 windows
 {
     Trange       ( 273.15 383.15 );    // K
-    TrangeSource "the measurements of the refit, 0 to 110 C; the A law is stated to 383.15 K";
+    TrangeSource "the measurements of the refit, 0 to 110 C; above it the activities of CaCl2 and MgCl2 are wrong, use Leal2025 there";
 }
 
 // every species of Tables 1-2 other than water (the members of the set)

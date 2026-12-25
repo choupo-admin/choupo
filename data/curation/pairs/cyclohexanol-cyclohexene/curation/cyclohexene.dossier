@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ij  486;   // +/- 79 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ji  -119;   // +/- 47 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ij  530;   // +/- 83 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ji  -145;   // +/- 47 (1 sigma, from the fit)
     }
 
     evidence
@@ -76,8 +76,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ij  486;   // +/- 79 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ji  -119;   // +/- 47 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ij  530;   // +/- 83 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.b_ji  -145;   // +/- 47 (1 sigma, from the fit)
     }
 
     evidence
@@ -121,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ij  112;   // +/- 54 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ji  -27;   // +/- 45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ij  144;   // +/- 60 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ji  -53;   // +/- 46 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ij  112;   // +/- 54 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ji  -27;   // +/- 45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ij  144;   // +/- 60 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.a_ji  -53;   // +/- 46 (1 sigma, from the fit)
     }
 
     evidence
@@ -211,8 +211,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ij  -190;   // +/- 300 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ji  3340;   // +/- 590 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ij  -370;   // +/- 310 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ji  3690;   // +/- 660 (1 sigma, from the fit)
     }
 
     evidence
@@ -256,8 +256,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ij  -190;   // +/- 300 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ji  3340;   // +/- 590 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ij  -370;   // +/- 310 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.cyclohexene-cyclohexanol.A_ji  3690;   // +/- 660 (1 sigma, from the fit)
     }
 
     evidence

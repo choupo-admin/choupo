@@ -209,6 +209,14 @@ std::string retiredActivityModelRefusal(const std::string& name)
     std::string low;
     for (char c : name)
         low += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    if (low == "extendeduniquac/garcia2006")
+        return "the parameter set '" + name + "' is RETIRED (removed from Choupo on"
+            " 2026-12-24): its paper is not under an open licence, and Leal et al."
+            " (2025, CC BY 4.0) print the same 91 pairs, a few of those on"
+            " magnesium with another value.  Nothing is substituted for it."
+            "  Declare instead `extendedUNIQUAC/Leal2025`, or"
+            " `extendedUNIQUAC/Choupo2026` where the solution holds calcium or"
+            " magnesium.  (docs: sec:extended-uniquac)";
     if (low != "bromley" && low != "meissner") return {};
     return "the aqueous activity model '" + name + "' is RETIRED (removed from"
         " Choupo on 2026-12-23): measured on the same NaCl data against Pitzer"
@@ -271,8 +279,6 @@ void AqueousActivity::registerBuiltins()
                  []{ return std::make_unique<ExtendedUNIQUAC>("Thomsen1996"); });
     registerType("extendedUNIQUAC/Thomsen1999",
                  []{ return std::make_unique<ExtendedUNIQUAC>("Thomsen1999"); });
-    registerType("extendedUNIQUAC/Garcia2006",
-                 []{ return std::make_unique<ExtendedUNIQUAC>("Garcia2006"); });
     registerType("extendedUNIQUAC/Leal2025",
                  []{ return std::make_unique<ExtendedUNIQUAC>("Leal2025"); });
     registerType("extendedUNIQUAC/Choupo2026",

@@ -7,6 +7,7 @@ componentes novos e binarios").
 
     bin/curate/c287_new_components.py plan
     bin/curate/c287_new_components.py write <name>... | all  [--provisional]
+    bin/curate/c287_new_components.py vliq <record>...    (Vliq alone, any record)
 
 SLICE 2 (DEV.md 4c C292): CANDIDATES2 / ESTIMATED are the compounds whose archive
 carries NO measured critical constant.  Tc and Pc are ESTIMATED by Joback (the
@@ -43,12 +44,10 @@ AND critical constants, it writes data/standards/components/<name>.dat:
   * Vliq       FITTED: the one parameter of the engine's OWN liquid density
                (ThermoPackage::density, liquid branch: V(T) = Vliq
                Rackett(T)/Rackett(298.15 K) with the record's Tc, Pc, omega)
-               to every measured liquid density at or below 200 kPa, every
-               laboratory (C283 amended): least squares in the relative
-               density error, points beyond 15 % discarded by name and the
-               least squares repeated once, then the largest relative error
-               minimised (closed form for one parameter); graded on that
-               maximum, clean / warning / severe / refused at 5 / 10 / 20 %
+               to the measured liquid densities at or below 200 kPa and 0.9 Tc:
+               the median of the laboratories' medians, points more than 3 %
+               from it discarded by name; graded on the largest relative error,
+               the limits being clean / warning / severe / refused at 5 / 10 / 20 %
                (C285).  `fitGrade` in its provenance entry.
   * liquidHeatCapacity  FITTED: a polynomial in T (degree 2 with >= 6 points
                over >= 30 K, 1 with >= 3 over >= 10 K, else a constant) to
@@ -680,6 +679,17 @@ GRADES = ("clean", "warning", "severe", "refused")
 LIMITS = pg.CLASS_A_PCT      # class A (C336): the ONE home is property_grades.py
 P_MAX_KPA = 200.0
 RACKETT_TREF = 298.15
+VLIQ_TR_MAX = 0.90          # the anchored Rackett form is judged below this fraction of Tc
+VLIQ_OUTLIER_PCT = 3.0      # a liquid density further than this from the laboratories' median is dropped by name
+VLIQ_METHOD = ("one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) "
+               "with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to the measured liquid "
+               f"mass densities at or below {P_MAX_KPA:g} kPa and {VLIQ_TR_MAX:g} Tc; the median of the laboratories' medians")
+VLIQ_RULE = ("the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / "
+             "warning / severe up to 5 / 10 / 20 %); every laboratory read, points above "
+             f"{VLIQ_TR_MAX:g} Tc or more than {VLIQ_OUTLIER_PCT:g} % from the laboratories' median discarded by name")
+FIT_RULE = ("the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / "
+            "warning / severe up to 5 / 10 / 20 %); every laboratory fitted, points beyond 15 % after the "
+            "least-squares stage discarded by name (C283 amended)")
 #  STATED DEFAULT (DEV.md 4c C287): omega is read off the fitted Antoine at
 #  0.7 Tc only when 0.7 Tc lies within this distance of the fitted range;
 #  beyond it the component is HELD, not written (see HELD).
@@ -742,6 +752,8 @@ RE_PROP = R(r"<Property>(.*?)</Property>"); RE_PN = R(r"<ePropName>([^<]+)</ePro
 RE_PNUM = R(r"<nPropNumber>(\d+)</nPropNumber>"); RE_PPH = R(r"<ePropPhase>([^<]+)</ePropPhase>")
 RE_VAR = R(r"<Variable>(.*?)</Variable>"); RE_VNUM = R(r"<nVarNumber>(\d+)</nVarNumber>")
 RE_VT = R(r"<VariableType>\s*<\w+>([^<]+)</\w+>")
+RE_CON = R(r"<Constraint>(.*?)</Constraint>"); RE_CT = R(r"<ConstraintType>\s*<\w+>([^<]+)</\w+>")
+RE_CVAL = R(r"<nConstraintValue>([^<]+)</nConstraintValue>")
 RE_NV = R(r"<NumValues>(.*?)</NumValues>"); RE_VV = R(r"<VariableValue>(.*?)</VariableValue>")
 RE_PV = R(r"<PropertyValue>(.*?)</PropertyValue>")
 RE_VVAL = R(r"<nVarValue>([^<]+)</nVarValue>"); RE_PVAL = R(r"<nPropValue>([^<]+)</nPropValue>")
@@ -800,8 +812,13 @@ def harvest(keys):
                 m, vt = RE_VNUM.search(v), RE_VT.search(v)
                 if m and vt:
                     vars_[m.group(1)] = vt.group(1)
+            fixed = {}      # one value for the whole block: without it a 20 MPa series read as "no pressure stated"
+            for x in RE_CON.findall(b):
+                ct, val = RE_CT.search(x), RE_CVAL.search(x)
+                if ct and val:
+                    fixed[ct.group(1)] = float(val.group(1))
             for nv in RE_NV.findall(b):
-                vv = {}
+                vv = dict(fixed)
                 for x in RE_VV.findall(nv):
                     m, val = RE_VNUM.search(x), RE_VVAL.search(x)
                     if m and val and m.group(1) in vars_:
@@ -857,27 +874,39 @@ def rackett(T, Tc, Pc_Pa, omega):
 
 
 def fit_vliq(rows, MW, Tc, Pc_bar, omega):
-    """The one parameter of V(T) = Vliq R(T)/R(298.15).  With u = 1/Vliq the
-    relative density error is u a_i - 1, a_i = MW/(1000 f_i rho_i): least
-    squares u = sum a / sum a^2; minimax u = 2/(min a + max a)."""
+    """The one parameter of V(T) = Vliq R(T)/R(298.15).  Each point gives its own
+    Vliq = MW/(1000 rho f(T)); the answer is the median of the laboratories'
+    medians, so one bad article cannot move it.  Left out, by name: a point above
+    VLIQ_TR_MAX Tc (the form fails towards the critical point) and one more than
+    VLIQ_OUTLIER_PCT from that median.
+
+    Until 2026-12-24 the largest error was minimised instead.  One article then
+    set the constant: hexafluorobenzene was 11 % light (points at 0.98 Tc),
+    dichloromethane 6 % dense (one article at 1489 +- 100 kg/m3)."""
     pts = [r for r in rows if r["T"] is not None and (r["P"] is None or r["P"] <= P_MAX_KPA)
            and r["T"] < Tc]
     if not pts:
         return None
     f = lambda T: rackett(T, Tc, Pc_bar * 1e5, omega) / rackett(RACKETT_TREF, Tc, Pc_bar * 1e5, omega)
-    a = [MW / (1000.0 * f(r["T"]) * r["val"]) for r in pts]
-    u = sum(a) / sum(x * x for x in a)
-    keep = [i for i, x in enumerate(a) if abs(u * x - 1.0) * 100 <= OUTLIER_PCT]
-    dropped = [pts[i] | {"err": 100 * (u * a[i] - 1)} for i in range(len(pts)) if i not in keep]
-    if dropped:
-        ak = [a[i] for i in keep]
-        u = sum(ak) / sum(x * x for x in ak)
-    ak = [a[i] for i in keep]
-    u_mm = 2.0 / (min(ak) + max(ak))
-    errs = [abs(u_mm * x - 1.0) * 100 for x in ak]
+    own = [MW / (1000.0 * r["val"] * f(r["T"])) for r in pts]
+
+    def centre(idx):
+        per = collections.defaultdict(list)
+        for i in idx:
+            per[pts[i]["doi"]].append(own[i])
+        return median([median(v) for v in per.values()])
+
+    err = lambda i, V: 100 * (own[i] / V - 1.0)      # of the calculated density
+    cold = [i for i in range(len(pts)) if pts[i]["T"] <= VLIQ_TR_MAX * Tc]
+    if not cold:
+        return None
+    V = centre(cold)
+    keep = [i for i in cold if abs(err(i, V)) <= VLIQ_OUTLIER_PCT]
+    V = centre(keep)
+    errs = [abs(err(i, V)) for i in keep]
     kept = [pts[i] for i in keep]
-    return {"value": 1.0 / u_mm, "valueLS": 1.0 / u, "max": max(errs),
-            "aad": sum(errs) / len(errs), "kept": kept, "dropped": dropped,
+    return {"value": V, "max": max(errs), "aad": sum(errs) / len(errs), "kept": kept,
+            "dropped": [pts[i] | {"err": err(i, V)} for i in range(len(pts)) if i not in keep],
             "Tmin": min(r["T"] for r in kept), "Tmax": max(r["T"] for r in kept)}
 
 
@@ -1031,7 +1060,7 @@ def ev_list(rows_by_doi, sha, kept_count, drop_count, ind="            "):
     return out
 
 
-def fit_entry(key, fit, sha, method, unit_word):
+def fit_entry(key, fit, sha, method, unit_word, rule=FIT_RULE):
     kc = collections.Counter(r["doi"] for r in fit["kept"])
     dc = collections.Counter(r["doi"] for r in fit["dropped"])
     dois = set(kc) | set(dc)
@@ -1051,7 +1080,7 @@ def fit_entry(key, fit, sha, method, unit_word):
             '        reuse         "Choupo\'s own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";\n'
             "        evidence\n        (\n" + ev_list(dois, sha, kc, dc) + "        );\n"
             "        acceptance\n        {\n"
-            '            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory fitted, points beyond 15 % after the least-squares stage discarded by name (C283 amended)";\n'
+f'            rule        "{rule}";\n'
             "            verdict     accepted;\n"
             f"            studies     {len(dois)};\n"
             f"            pointsKept  {len(fit['kept'])};\n"
@@ -1480,10 +1509,7 @@ provenance
                       "; boiling temperatures reported at 100 - 102.5 kPa") if Tb else "") \
     + omega_entry \
     + fit_entry("Vliq", rho, sha,
-                "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) "
-                "with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to every measured "
-                f"liquid mass density at or below {P_MAX_KPA:g} kPa; least squares in the relative density error, "
-                "then its largest value minimised", "rho") \
+VLIQ_METHOD, "rho", VLIQ_RULE) \
     + (fit_entry("liquidHeatCapacity", cp, sha,
                 f"polynomial of degree {cp['deg']} in T fitted to every measured liquid isobaric heat capacity "
                 f"at or below {P_MAX_KPA:g} kPa (specific values converted with MW); least squares in the "
@@ -1667,9 +1693,52 @@ def upgrade_record(old, new, name):
     return out
 
 
+def refit_vliq(names):
+    """`vliq <record> ...`: Vliq alone, on any catalogue record, from the archive.
+    Every other line of the record stays."""
+    ident = json.loads((CACHE / "identity.json").read_text())["byInchiKey"]
+    keys = {n: k for k, v in ident.items() for n in v if n in names}
+    for n in names:
+        if n not in keys:
+            refuse(f"{n}: no InChIKey in the identity index")
+    data, sha = harvest(set(keys.values()))
+    for n in names:
+        p = STD / f"{n}.dat"
+        t = p.read_text()
+        num = lambda k: float(re.search(rf"^{k}\s+([-+0-9.eE]+)\s*;", t, re.M).group(1))
+        if re.search(r"^VliqT\s", t, re.M):
+            refuse(f"{n}: its Vliq belongs to a stated temperature (VliqT)")
+        fit = fit_vliq(data[keys[n]]["rho"], num("MW"), num("Tc"), num("Pc"), num("omega"))
+        if fit is None:
+            refuse(f"{n}: no measured liquid density at or below {P_MAX_KPA:g} kPa and {VLIQ_TR_MAX:g} Tc")
+        line = f"Vliq        {fit['value']:.6e};      // m3/mol at 25 C, FITTED (provenance.Vliq)"
+        m = re.search(r"^Vliq\s+([-+0-9.eE]+)\s*;[^\n]*", t, re.M)
+        old = m.group(1) if m else "none"
+        if m:
+            t = t[:m.start()] + line + t[m.end():]
+        else:
+            t = re.sub(r"^HvapTb\s", lambda h: line + "\n" + h.group(0), t, count=1, flags=re.M)
+        if line not in t:
+            refuse(f"{n}: no Vliq and no HvapTb line to write beside")
+        entry = fit_entry("Vliq", fit, sha, VLIQ_METHOD, "rho", VLIQ_RULE)
+        m = re.search(r"^    Vliq\n    \{\n.*?^    \}\n", t, re.M | re.S)
+        if m:
+            t = t[:m.start()] + entry + t[m.end():]
+        else:
+            m = re.search(r"^provenance\n\{\n.*?^\}", t, re.M | re.S)
+            t = t[:m.end() - 1] + entry + t[m.end() - 1:]
+        p.write_text(t)
+        print(f"{n:<24} Vliq {old} -> {fit['value']:.6e}  mean {fit['aad']:.2f} % max {fit['max']:.2f} % "
+              f"({grade(fit['max'])})  {fit['Tmin']:g}-{fit['Tmax']:g} K  points {len(fit['kept'])} kept "
+              f"{len(fit['dropped'])} dropped, {len({r['doi'] for r in fit['kept']})} articles")
+    return 0
+
+
 def main(argv):
     if argv and argv[0] == "case":
         return write_c309_case()
+    if len(argv) > 1 and argv[0] == "vliq":
+        return refit_vliq(argv[1:])
     if not argv or argv[0] not in ("plan", "write"):
         print(__doc__)
         return 2

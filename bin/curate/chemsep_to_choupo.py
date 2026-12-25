@@ -524,6 +524,11 @@ def parse_components(xml_path: Path, report: list, write: bool,
                     emitted.add('Vliq')
             except (TypeError, ValueError, ZeroDivisionError):
                 pass
+        if 'Vliq' not in emitted:
+            #  Seven records carry no density correlation.  Left unsaid, the engine
+            #  fell back to bare Rackett, 3 % (methylPhenylCarbonate) to 16 %
+            #  (diPhenylCarbonate) off the measured density.
+            body += ['', '// GAP: no liquid density correlation; the engine falls back to bare Rackett.']
 
         #  LATENT HEAT AT Tb -- the input the Hildebrand parameter and every
         #  Watson-slope enthalpy leg are derived from.

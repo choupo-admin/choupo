@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-12";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Methoxyethanol.dat"
         {
             type          imported;
-            sha256        "45ed71ba96d41aae2e54fadea97c736727e1d8a5eb945dddb261b86a47acf3e8";
-            computationalSha256 "627a45ea86d8b1b13284c00f93100d356dbfb646d40b8102bcaf4efc83e51015";
+            sha256        "740ae875cc9438a8ad3eb338352022d1b13145a3f8ee812588b2b69a1a74e4ac";
+            computationalSha256 "dca065240013645c3d3ded2f7ee73653154ed237bb765d04bed355d6d16ea4ae";
             origin        "data/standards/components/2Methoxyethanol.dat";
-            originSha256  "3cb143ff0f17c455dedd66e2193480b3db5682765d7f6895073788c4bd0a3bae";
+            originSha256  "d788a700daa8d238a87676b0090df8ea266cd554d82a817ba824bcf9c9d18e77";
             release       Choupo-2608;
         }
         "components/dimethylSulfoxide.dat"
         {
             type          imported;
-            sha256        "17f9b99ac0c913e567614c63c159770bbc0a1913df97026d01fffbe3b04cf774";
-            computationalSha256 "d843f0b7b938772a1d29d5515b33b2c59fadc96f846788d5aded7916bf16c994";
+            sha256        "5032d2eff84242c9092486d10ab5743afebdf17e7d1768d2beae560aa16bae3e";
+            computationalSha256 "5ea27edececabb46a2f7233890f97e47ad87e65ada5c0a895f887f7c074b1804";
             origin        "data/standards/components/dimethylSulfoxide.dat";
-            originSha256  "a9b5f0fee39f8c1914eedda69137802495adf06e015450e16ae426392208ba86";
+            originSha256  "6eb67914ffc07bc7009cf731667b368fade697ac51fc42c32f643a4c3c2b175a";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Methoxyethanol-dimethylSulfoxide.dat"
@@ -55,10 +55,10 @@ propertyManifest
         "parameters/Wilson/2Methoxyethanol-dimethylSulfoxide.dat"
         {
             type          imported;
-            sha256        "94838929b159f1fa91f313495088e0fd71220db265544a031a15448362d83196";
-            computationalSha256 "d136dc70ad144ed781a036bc6b7f35fde045db543e1f6c10cad41774815b916d";
+            sha256        "5dcdd973811d850fc5f0f610e8f4eaf21295ec69f26489268681fde4e24e0134";
+            computationalSha256 "3c69a8b98db93b0968aadd464638186285db03c6a0ac78a97cce1d7931cff712";
             origin        "data/standards/parameters/Wilson/2Methoxyethanol-dimethylSulfoxide.dat";
-            originSha256  "c19d629e96373ed2ba0b10a94e12e4e906462ca708c0ed4bcc2bfa0492ff0773";
+            originSha256  "14701edef9447ea4cffc84f2095bf1497a71c5c4ad55da64081e8aab6ae0c8eb";
             release       Choupo-2608;
         }
     }

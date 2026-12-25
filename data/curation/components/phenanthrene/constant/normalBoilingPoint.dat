@@ -1,0 +1,27 @@
+/*--------------------------------------------------------------------------*\
+  The normal boiling point the catalogue record of phenanthrene declares, written as
+  ONE saturation point so the fit can read it beside the measurements.  Not a
+  new value: the record's Tb is its home, and its source is there
+  (provenance.Tb).  Written by bin/choupo-curate vp --tb-datum.
+\*--------------------------------------------------------------------------*/
+
+property     vapourPressure;
+compound     phenanthrene;
+system       ( phenanthrene );
+
+provenance
+{
+    source       literature;
+    citation     "the record's own Tb, data/standards/components/phenanthrene.dat";
+}
+
+columns
+(
+    { name T;     unit K;   }
+    { name Psat;  unit kPa; }
+);
+
+data
+(
+    610.03  101.325
+);

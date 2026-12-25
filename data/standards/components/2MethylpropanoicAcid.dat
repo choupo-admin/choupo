@@ -131,6 +131,7 @@ provenance
         reviewReason  "the measurements are read from the archive's transcription, not from the articles";
         uncertainty   "mean error 2.25 %, largest 6.18 %, on 13 points of 2 article(s), 375.21-426.16 K";
         notes         "the vapour of a carboxylic acid is partly dimer; this is the total pressure over the pure liquid, whatever the vapour contains";
+        notes         "the vapour pressure comes from one laboratory, and no measured heat of vaporisation was available to confirm it";
         evidence
         (
             { doi "10.1016/j.fluid.2014.04.026"; articleSha256 "71faf4d2cc2a3b25f0719e2e6c8d32c6a2e1d37e3216d5d080e57b6a1d021d74"; pointsKept 2; pointsDropped 0; provenance measured; }

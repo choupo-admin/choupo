@@ -377,7 +377,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "bin/curate/pairs_c283.py", line: 94, contains: "GRADE_K" },
   { file: "bin/curate/pairs_c283.py", line: 155, contains: "def cap_grade" },
   { file: "bin/curate/pairs_c283.py", line: 170, contains: "NOT_PROMOTED_GRADES" },
-  { file: "docs/design/binary-pairs-from-open-measurements.md", line: 1335, contains: "Rule 3 (severe records out" },
+  { file: "docs/design/binary-pairs-from-open-measurements.md", line: 1385, contains: "Rule 3 (severe records out" },
   { file: "bin/curate/check_regressed_pairs.py", line: 38, contains: "ONE LIQUID WHERE THE EVIDENCE SAYS ONE" },
   { file: "docs/design/from-a-database-to-binary-parameters.md", line: 189, contains: "Review is not validation" },
   { file: "src/propertyOps/FitParameters.cpp", line: 422, contains: "\"P_bubble\"" },

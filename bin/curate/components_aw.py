@@ -62,6 +62,8 @@ P7, P9, P10 = C.IUPAC_PARTS["P7"], C.IUPAC_PARTS["P9"], C.IUPAC_PARTS["P10"]
 #  cites the article without its title.
 W18 = ("Wilson, L.C.; Jasperson, L.V.; VonNiederhausern, D.; Giles, N.F.; Ihmels, C. "
        "J. Chem. Eng. Data 63 (2018) 3408-3417, the authors' own measurements", "10.1021/acs.jced.8b00298")
+VP_ONE_LAB = ("the vapour pressure comes from one laboratory, and no measured heat of vaporisation "
+              "was available to confirm it")
 DH = ("Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen "
       "Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159", "10.1063/1.555927")
 
@@ -84,7 +86,8 @@ D = {
     label="butyl methyl ether, 1-methoxybutane", smiles="CCCCOC",
     joback=[("CH3", 2), ("CH2", 3), ("ether", 1)],
     unifac=[("CH3", 1), ("CH2", 3), ("CH3O", 1)], Tc=512.7, Pc=3.37, crit=P7,
-    gas=(-258.1, 387.5, None, "75FEN/HAR (dHf)"), liq=-290.6, cpl=(192.72, "75AND/MAR"), sEstimated=True),
+    gas=(-258.1, 387.5, None, "75FEN/HAR (dHf)"), liq=-290.6, cpl=(192.72, "75AND/MAR"), sEstimated=True,
+    vliqNote="the liquid density comes from one laboratory (one article); no second source was found to compare it with"),
  "1Butanamine": dict(key="HQABUPZFAYXKJW-UHFFFAOYSA-N", formula="C4H11N", cas="109-73-9",
     label="1-butanamine, butylamine", smiles="CCCCN", joback=[("CH3", 1), ("CH2", 3), ("NH2", 1)],
     unifac=[("CH3", 1), ("CH2", 2), ("CH2NH2", 1)], Tc=531.9, Pc=4.20, crit=P9,
@@ -98,17 +101,17 @@ D = {
     label="2-methylpropanoic acid, isobutyric acid", smiles="CC(C)C(=O)O",
     joback=[("CH3", 2), ("CH", 1), ("acid", 1)],
     unifac=[("CH3", 2), ("CH", 1), ("COOH", 1)], Tc=605.0, Pc=3.70, crit=P7, cpl=None,
-    noGas="the review has no group value for the gas entropy (C-(H)(CO)(C)2)", dimer=True),
+    noGas="the review has no group value for the gas entropy (C-(H)(CO)(C)2)", dimer=True, vpOneLab=True),
  "ethylAcrylate": dict(key="JIGUQPWFLRLWPJ-UHFFFAOYSA-N", formula="C5H8O2", cas="140-88-5",
     label="ethyl propenoate, ethyl acrylate", smiles="C=CC(=O)OCC",
     joback=[("eCH2", 1), ("eCH", 1), ("CH2", 1), ("CH3", 1), ("ester", 1)],
     unifac=[("CH3", 1), ("CH2", 1), ("CH2=CH", 1), ("COO", 1)], Tc=555.2, Pc=3.71, crit=W18,
-    u=(2.0, 0.10), cpl=None, noGas="no gas entropy was found that a measurement supports"),
+    u=(2.0, 0.10), cpl=None, noGas="no gas entropy was found that a measurement supports", vpOneLab=True),
  "methylAcrylate": dict(key="BAPJBEWLBFYGME-UHFFFAOYSA-N", formula="C4H6O2", cas="96-33-3",
     label="methyl propenoate, methyl acrylate", smiles="C=CC(=O)OC",
     joback=[("eCH2", 1), ("eCH", 1), ("CH3", 1), ("ester", 1)],
     unifac=[("CH3", 1), ("CH2=CH", 1), ("COO", 1)], Tc=532.7, Pc=3.99, crit=W18,
-    u=(2.6, 0.14), cpl=(161.5, "79FUC"), noGas="no gas entropy was found that a measurement supports"),
+    u=(2.6, 0.14), cpl=(161.5, "79FUC"), noGas="no gas entropy was found that a measurement supports", vpOneLab=True),
 }
 
 
@@ -376,10 +379,12 @@ provenance
         "Ambrose-Walton with one fitted parameter, omega, by least squares in ln P; the coefficients are c0 + omega c1 + omega^2 c2 of Poling et al., 5th ed., Eq. 7-2.7",
         mx, aad, pts,
         ('        notes         "the vapour of a carboxylic acid is partly dimer; this is the total pressure over the pure liquid, whatever the vapour contains";\n'
-         if d.get("dimer") else "")) + fitted(
+         if d.get("dimer") else "")
+        + (f'        notes         "{VP_ONE_LAB}";\n' if d.get("vpOneLab") else "")) + fitted(
         "Vliq",
         "median over every measured liquid density at or below 200 kPa of the one parameter of the engine's density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega",
-        max(rerr), sum(rerr) / len(rerr), rho) + cple + f"""    idealGasHeatCapacity
+        max(rerr), sum(rerr) / len(rerr), rho,
+        f'        notes         "{d["vliqNote"]}";\n' if "vliqNote" in d else "") + cple + f"""    idealGasHeatCapacity
     {{
         origin           estimated;
         method           "Joback";

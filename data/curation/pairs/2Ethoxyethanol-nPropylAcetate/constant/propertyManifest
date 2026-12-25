@@ -21,53 +21,53 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-12";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Ethoxyethanol.dat"
         {
             type          imported;
-            sha256        "0b7ecb49920f6b53fdfdd5833eec28ebd57f446c44aa65e53fc982857d80093d";
-            computationalSha256 "5955f830963288748eece85ecea04f20c410c4ac0e2f65c944fee74acba96858";
+            sha256        "d82bf8355592c1070b648e59b8b4c34fcb359ec94e2359a1603e2572e3c31a33";
+            computationalSha256 "9660f43077308897be7a8acba18e67c0f3e5f92bb2c8c02568f44474cf339130";
             origin        "data/standards/components/2Ethoxyethanol.dat";
-            originSha256  "98e5caef249c63cbb2cd7b95d48e9e54cf81cb40ddeacbf7a1845271d8fc0c6a";
+            originSha256  "8b1c66acd05ccedf50b2feca19e27a55c6f3317902bea2f2237b4c20eaeeba23";
             release       Choupo-2608;
         }
         "components/nPropylAcetate.dat"
         {
             type          imported;
-            sha256        "91cd5e346bca8e6b8db7a1915a806aaad9e649005d5356a20012641d0772ab49";
-            computationalSha256 "0dfc1d7ba287cc3381044e3de2b4ff794e95be5cd2d46d7d68b4af578c2cb441";
+            sha256        "abd2a98c96c391b4e0a031f17a53ae9ae30ed692c3be62955a236446eedfb1ad";
+            computationalSha256 "87590bc193716b13f2b09fff2e22717afe30b88c2a98892ce5290c81fb01fc1b";
             origin        "data/standards/components/nPropylAcetate.dat";
-            originSha256  "a183c20043ebf1088570a75520f5b017faa297d140f8e5848f5d58a6af27e817";
+            originSha256  "7b3c5f8a12223c0c82f1337b139070a80f68ad23e824e8b7748cfb11788cb3ca";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Ethoxyethanol-nPropylAcetate.dat"
         {
             type          imported;
-            sha256        "8799397339ef48857ece8868dcbbecf41c1ae05f664fe8ea396a8d2c7775acea";
-            computationalSha256 "6442a7253d488a77555ef38ea065c45f351ad5520924ea1a0d43446446a24ded";
+            sha256        "264b30619bcec413eaa4926a7bd4ee9beb1e549d292593c081dc172afb615430";
+            computationalSha256 "fd057d1c025b849da4fc7c77f2f808410a7a796ca9dc29a7f7ecb79251292616";
             origin        "data/standards/parameters/NRTL/2Ethoxyethanol-nPropylAcetate.dat";
-            originSha256  "cc5aa8a1cf1414dba1c7f5324abe07f8c34f040f7ac44a07ae2f141f48e5e8cf";
+            originSha256  "49c04c5db08fe3c848af06e364aa4fe215578bdafb7598e74d0936997d16aa03";
             release       Choupo-2608;
         }
         "parameters/UNIQUAC/2Ethoxyethanol-nPropylAcetate.dat"
         {
             type          imported;
-            sha256        "40a4f25ae38920c3d0c785af7810a1c66d545ec8a077ea68ebfd97cf6a48e2fe";
-            computationalSha256 "58b8a28cb19921dbdf4cdcd2865350af9c9d3fff6b0509c4b256236f5179b80b";
+            sha256        "5ad70116d623ff3b3833bd837b7571ad5ee3899c82e980769459879b022d74b3";
+            computationalSha256 "7a1973fc4a0a8c76687e16353181e570318e82bf47244acb0f6ad3b968fda439";
             origin        "data/standards/parameters/UNIQUAC/2Ethoxyethanol-nPropylAcetate.dat";
-            originSha256  "5418eec4c91a339ace26558f31a091c8b14bbc75a67e3df5c704c59887e85a02";
+            originSha256  "0aedeb1495c819da7c0935428dbeede81b4fe529747979cc95eb7cf786107958";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Ethoxyethanol-nPropylAcetate.dat"
         {
             type          imported;
-            sha256        "5059494c5a84e2413e8ed3d3b9b581d7c240a1d62f7c41e7432b8809f6e3ca03";
-            computationalSha256 "a60ca2d343475913a00bb35f32b113d60e1ee79f9cd748f4a7f86f570638f094";
+            sha256        "8e1dccfe132e99b66cea12cc9ad2e8de4b0dbc3f432936f3505086df5ee7577e";
+            computationalSha256 "1e1ce0db520cfd018a298ce67b7dad128e6b0086aeeb3ec29d13024fa5205fb2";
             origin        "data/standards/parameters/Wilson/2Ethoxyethanol-nPropylAcetate.dat";
-            originSha256  "6af7517d7cfaa40a8a00cddd0508e6251978006d76ae6a0f01054c2224ec7c04";
+            originSha256  "b4290bf35465373cb8512ddf8c00e3a15d28f840f1a755169da8ff602be47e8a";
             release       Choupo-2608;
         }
     }

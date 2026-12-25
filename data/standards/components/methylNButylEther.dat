@@ -202,6 +202,7 @@ provenance
         fitGradeMaxRelativeError_pct 0.0533;
         reviewReason  "the measurements are read from the archive's transcription, not from the articles";
         uncertainty   "mean error 0.02 %, largest 0.05 %, on 11 points of 1 article(s), 283.15-333.15 K";
+        notes         "the liquid density comes from one laboratory (one article); no second source was found to compare it with";
         evidence
         (
             { doi "10.1016/j.fluid.2016.02.009"; articleSha256 "b69f1aed103f9c70609d76052e3b5f2c4ae483ea079217ec157c1f2872268afc"; pointsKept 11; pointsDropped 0; provenance measured; }

@@ -88,17 +88,17 @@
   kept points. fit_uniquac: a_ij = 332.9, a_ji = -53.1 K over 23 kept
   points: max |dT| 0.714 K, mean 0.359 K, graded clean -> accepted;
   fit_uniquac_start2 lands on the same pair (332.9, -53.1). PROMOTED on
-  2026-11-11 into
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/2Methoxyethanol-cyclohexene.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.714 K over the 23 kept points, one liquid across the
-  validity span. fit_wilson: A_ij = 1261.4, A_ji = 7425.7 J/mol over 23
-  kept points: max |dT| 1.034 K, mean 0.274 K, graded warning ->
-  accepted; fit_wilson_start2 lands on the same pair (1261.4, 7425.7).
-  PROMOTED on 2026-11-11 into
+  validity span. fit_wilson: A_ij = 1338.2, A_ji = 7343.4 J/mol over 23
+  kept points: max |dT| 1.029 K, mean 0.271 K, graded warning ->
+  accepted; fit_wilson_start2 lands on the same pair (1338.2, 7343.4).
+  PROMOTED on 2026-12-24 into
   data/standards/parameters/Wilson/2Methoxyethanol-cyclohexene.dat as
   reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dT| 1.034 K over the 23 kept points, one liquid across the
+  -- max |dT| 1.029 K over the 23 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 

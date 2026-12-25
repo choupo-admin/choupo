@@ -123,8 +123,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ij  -480;   // +/- 180 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ji  4470;   // +/- 170 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ij  -530;   // +/- 180 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ji  4520;   // +/- 170 (1 sigma, from the fit)
     }
 
     evidence
@@ -169,8 +169,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ij  -480;   // +/- 180 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ji  4470;   // +/- 170 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ij  -530;   // +/- 180 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopentylAcetate-dimethylSulfoxide.A_ji  4520;   // +/- 170 (1 sigma, from the fit)
     }
 
     evidence

@@ -2270,6 +2270,11 @@
       "exit": 0,
       "claim": "check_lesson_internal_talk: OK 90934 pieces of reader text, no request code, backlog id, slice name, script path or 'waits for a source' (13 allowed with a reason).  NOT checked: clarity, engine keywords, 'golden' and 'page', comments, fedBy, text loaded from data files, the guides.",
       "seconds": 3.0
+    },
+    "check_psat_at_boiling_point": {
+      "exit": 0,
+      "claim": "check_psat_at_boiling_point: OK -- 450 records give 1 atm at their own Tb within 5 %, 20 named exceptions, 7 with a Tb that says it is nominal",
+      "seconds": 0.2
     }
   }
 }

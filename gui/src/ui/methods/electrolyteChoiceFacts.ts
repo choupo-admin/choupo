@@ -69,7 +69,7 @@ export const REACH: readonly ReachRow[] = [
   } },
   { id: "concentration", task: "High concentration", cells: {
     pitzer: c("held", `To about 6 mol/kg; NaCl to ${last} mol/kg.  Beyond, silence.`, "pitzer_gamma_hamer_wu"),
-    set: c("held", "To 6 mol/kg.  Caustic soda beyond it goes far off, in silence.", "euniquac04_nacl_kcl_thomsen1999_garcia2006", "euniquac02_naoh_ions_thomsen1996"),
+    set: c("held", "To 6 mol/kg.  Caustic soda beyond it goes far off, in silence.", "euniquac04_nacl_kcl_thomsen1999", "euniquac02_naoh_ions_thomsen1996"),
     enrtl: c("held", "To the last row that each record was fitted to.  Beyond, silence.", "electrolyteFit01_nacl"),
     own: c("one", "The reason these exist: NaOH-water past 20 mol/kg, LiBr-water to its solid.", "olsson01_naoh_high_concentration", "libr01_patek_absorption"),
   } },

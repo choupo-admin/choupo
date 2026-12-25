@@ -88,14 +88,14 @@
   kept points. fit_uniquac: a_ij = -53.4, a_ji = 260.0 K over 16 kept
   points: max |dT| 0.322 K, mean 0.202 K, graded clean -> accepted;
   fit_uniquac_start2 lands on the same pair (-53.4, 260.0). PROMOTED on
-  2026-11-11 into
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/2Methoxyethanol-ethylBenzene.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.322 K over the 16 kept points, one liquid across the
-  validity span. fit_wilson: A_ij = 4852.7, A_ji = 1219.6 J/mol over 16
+  validity span. fit_wilson: A_ij = 4771.7, A_ji = 1300.2 J/mol over 16
   kept points: max |dT| 0.231 K, mean 0.129 K, graded clean -> accepted;
-  fit_wilson_start2 lands on the same pair (4852.7, 1219.6). PROMOTED on
-  2026-11-11 into
+  fit_wilson_start2 lands on the same pair (4771.7, 1300.2). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/Wilson/2Methoxyethanol-ethylBenzene.dat as
   reviewStatus autoPromoted, review by none, because: fit grade clean --
   max |dT| 0.231 K over the 16 kept points, one liquid across the

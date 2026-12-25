@@ -144,6 +144,7 @@ provenance
         fitGradeMaxRelativeError_pct 0.9211;
         reviewReason  "the measurements are read from the archive's transcription, not from the articles";
         uncertainty   "mean error 0.39 %, largest 0.92 %, on 15 points of 1 article(s), 278.15-348.15 K";
+        notes         "the vapour pressure comes from one laboratory, and no measured heat of vaporisation was available to confirm it";
         evidence
         (
             { doi "10.1021/je301333b"; articleSha256 "b9a217f64cadefcd0dd8da8bb047bc20bc02d06186c34d402b46298101823033"; pointsKept 15; pointsDropped 0; provenance measured; }

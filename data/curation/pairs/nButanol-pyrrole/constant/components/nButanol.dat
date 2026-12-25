@@ -31,6 +31,26 @@ standardThermochemistry
 {
     dHf_298   -274600.0;        // J/mol  -- ideal-gas reference
     s_298     363.620;         // J/(mol·K)  -- third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  52.84 kJ/mol = 52.82 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 184.51-563 K)
+    //  + 0.01 from it to the ideal gas, Psat (T dB/dT - B), Psat 885.1 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1021/je034197x,
+    //  doi:10.1021/je200011e
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   52840;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value -326477; tolerance 1585; }       // J/mol
+        }
+    }
 }
 vaporPressure
 {
@@ -48,9 +68,21 @@ idealGasHeatCapacity
 
 liquidHeatCapacity
 {
-    model         polynomial;
-    coefficients  (177.0);          // ~177 J/(mol·K) average near 25 °C
-    Trange        (280  390);
+    model         NASA7;
+    // Cp/R = a1 + a2 T + a3 T^2 + a4 T^3, Zabransky RECOMMENDED (provenance.liquidHeatCapacity)
+    // Supplement II (2010), "Parameters of cubic spline polynomials (42.13.3)", p. 013103-213, type p:
+    //   188.2-310.0 K (II):  A1 = 1.450 02+1, A2 = 2.954 83,    A3 = -2.45761,  A4 = 7.480 81-1
+    //   310.0-390.0 K (III): A1 = 1.839 00+2, A2 = -1.609 80+2, A3 = 5.042 46+1, A4 = -4.938 18
+    // The third segment, 390.0-466.6 K (V), is not carried: Tb (390.81 K) lies 0.81 K past
+    // the second, which the engine announces as an extrapolation of a C2-continuous spline.
+    // NASA7 holds two cubic segments of the spline in Cp/R; a_k = A_k / 100^(k-1), exact, a5 = 0.
+    // The engine multiplies by its R (8.314462618), the review's is 8.31451: 6 ppm, far
+    // inside the uncertainty level, so the printed A's are kept unscaled.
+    low      ( 14.5002   0.0295483  -2.45761e-4    7.48081e-7   0 );
+    high     ( 183.900  -1.60980     5.04246e-3   -4.93818e-6   0 );
+    Tlow     188.2;
+    Tcommon  310.0;
+    Thigh    390.0;
 }
 
 uniquac
@@ -65,6 +97,7 @@ groups
 {
     joback ( { group CH3; count 1; } { group CH2; count 3; } { group OH; count 1; } );
     unifac ( { group CH3; count 1; } { group CH2; count 3; } { group OH; count 1; } );
+    unifacDortmund ( { group CH3; count 1; } { group CH2; count 3; } { group OH_p; count 1; } );   // C408 (c): S 1-propanol, Table III p. 182-183
 }
 
 // ---- Aqueous-speciation FACTS (substance-level, classifier-read) ----
@@ -107,5 +140,99 @@ cosmo
                1.688668     1.746368     0.419845     0.000000     0.000000     0.000000
                0.000000     0.000000     0.000000
         );
+    }
+}
+
+surfaceTension
+{
+    A     0.05274249648;
+    B     0;
+    Tc    563.05;
+    n     1.047144045;
+    Tmin  283.15;
+    Tmax  333.2;
+}
+
+//  HANSEN solubility-parameter triple (DEV.md 4c C428 (b); a model's fact about
+//  the pure liquid, read by `hansenMixture` and the Explorer's solvent lens).
+//  Hansen 1967 thesis, Table 2.1 row 5 "n-Butanol", revised placements:
+//  delta_d = 7.81, delta_p = 2.8, delta_h = 7.7 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    15975.2;        // Pa^0.5   = 7.81 (cal/cm3)^0.5, thesis Table 2.1 row 5
+    dP    5727.4;        // Pa^0.5   = 2.8
+    dH    15750.2;        // Pa^0.5   = 7.7
+    Tref  298.15 K;       // adopted: the thesis prints no temperature beside Table 2.1
+}
+
+provenance
+{
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "Zabransky et al. recommended isobaric heat capacity, two segments of their cubic spline (Eq. 19, C/R = sum_j A(j+1) (T/100)^j): 188.2-310.0 K A1 = 1.45002e1, A2 = 2.95483, A3 = -2.45761, A4 = 7.48081e-1; 310.0-390.0 K A1 = 1.83900e2, A2 = -1.60980e2, A3 = 5.04246e1, A4 = -4.93818; held as the engine's NASA7 form in Cp/R with a_k = A_k / 100^(k-1); the third segment (390.0-466.6 K, level V) is not carried, Tb lies 0.81 K beyond 390.0 K (DEV.md 4c C536)";
+        source        "Zabransky, M.; Ruzicka, V.; Domalski, E.S.; et al. Heat Capacity of Liquids: Critical Review and Recommended Values. Supplement II. J. Phys. Chem. Ref. Data 39 (2010) 013103, Table 42.13.3 (parameters of cubic spline polynomials, type p), p. 013103-213";
+        doi           "10.1063/1.3182831";
+        uncertainty   "level II (below 0.3 %) over 188.2-310.0 K and III (below 0.5 %) over 310.0-390.0 K, the evaluators' assignment";
+        transcribedBy "hand-transcribed from the PDF and read back against the page image (C536, 2026-12-21)";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the review's parameter table and read back once against the page image; not yet read back by a human";
+    }
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1967 thesis, Table 2.1 row 5 (n-Butanol), revised placements; (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The Three Dimensional Solubility Parameter and Solvent Diffusion Coefficient, doctoral dissertation, Danish Technical Press, Copenhagen (1967), Table 2.1 (pages 18-19), row 5; no DOI";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-10-21; Tref 298.15 K adopted, the thesis states no temperature beside the table";
+    }
+    surfaceTension
+    {
+        origin        fitted;
+        method        "least squares on ln sigma of sigma/(N/m) = A tau^n, tau = 1 - T/Tc (A, n; B = 0; Tc the record's own), then the largest relative error minimised; every laboratory the archive holds for the pure liquid at <= 200 kPa; points beyond 15 % after the first stage discarded by name";
+        fittedBy      "bin/curate/transport_fit.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
+        fitGradeMaxRelativeError_pct 2.681037;
+        Trange        (283.15 333.2);   // K, the kept points -- outside it the engine announces an extrapolation
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree (DEV.md 4c C328)";
+        evidence
+        (
+                { doi "10.1016/j.fluid.2015.03.040"; articleSha256 "aafcac987d98a7c0e274e7a80af0ecf7df9acf02c029667b9c2bf741004271ea"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2011.10.013"; articleSha256 "105c8e0ba0946e2af6a699a87b91253f87a7d0fb172d53767bceced30bfb8be9"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2013.04.009"; articleSha256 "d4e7fcc6168a8d3984a48d9f9884f68fb1cc4e966655f491a5ab6e0b3274b837"; pointsKept 5; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2013.04.015"; articleSha256 "1acb7464119df183aafb3b3f3eb236862e6844b6b3cd7fbe65f30ee75fda68be"; pointsKept 3; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2019.03.014"; articleSha256 "96844ae157bc6fe12808189c27bb2bf298d7409fdd2a692bfd14ac99d07d0e75"; pointsKept 5; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je034053i"; articleSha256 "58002216e63149d757731207284eae199c294d28508ea8c856b89d1a207c9ebe"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je049807n"; articleSha256 "c88020c674db106d115bd26d87661820718526ccd1230d776d938fcc090e989e"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je049955d"; articleSha256 "aff3676a3f5f5e9c7868500d7c25df386abdcece1c9b8fe3502814b49629ab12"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je0500431"; articleSha256 "6ac718c4e5ee6f79b51a06c978fe46f63c1603cdd2538ee23c27760574372bb7"; pointsKept 7; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je050519g"; articleSha256 "34f63043a57a854ef49d720f1fe02e2067b14e70edc25747ae33150b979ddf22"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je060179e"; articleSha256 "998a3e8ee04ad3d25374987ee1fd152d02add8b406efcad5e8f0455d88820c3b"; pointsKept 5; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je100177u"; articleSha256 "16b87f3726867144e5387e849debfe17d00faee5894cba52d2a114adee15b10c"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je700215z"; articleSha256 "04b0dd82e89d20c525af6feb85ca13bfb2c9afd397cbd4661bf189968327f7e4"; pointsKept 7; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je700621d"; articleSha256 "7be0b22cb951066c39109cfa1473cb58abc377fcd68649a43aab9c7ed9cd96e7"; pointsKept 1; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            verdict     accepted;
+            studies     14;
+            pointsKept  40;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     1.223587;
+            max_pct     2.681037;
+        }
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (52.82 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.01 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
     }
 }

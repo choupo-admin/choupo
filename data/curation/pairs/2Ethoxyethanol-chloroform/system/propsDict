@@ -52,8 +52,8 @@
 
   OUTLIERS DISCARDED AFTER THE LEAST-SQUARES STAGE:
   @@OUTLIERS-BEGIN@@
-      1 point(s) of 21: doi 10.1021/je034153o row 1: x 0.0302, T 303.15
-      K, P 1.396 kPa, dP/P +35.6 %
+      none: every one of the 21 points lies within 20 % after the
+      least-squares stage.
   @@OUTLIERS-END@@
 
   @@MODELS-BEGIN@@
@@ -70,44 +70,44 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 5 / 10 / 20 % (max
   |P_model - P|/P), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: NOT FITTED -- chloroform carries no UNIQUAC r and q (no
-  tabulated value, and no UNIFAC groups to sum them from,
-  bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted; nothing
-  is estimated silently. Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: FITTED. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dP|/P 10.393 % (severe) on the same
-  kept points. fit_wilson: A_ij = 4050.1, A_ji = -4050.1 J/mol over 20
-  kept points: max |dP|/P 6.807 %, mean 4.197 %, graded warning ->
-  accepted; fit_wilson_start2 lands on the same pair (4050.1, -4050.1).
-  PROMOTED on 2026-11-11 into
-  data/standards/parameters/Wilson/2Ethoxyethanol-chloroform.dat as
+  not argued). Beside fit_nrtl's max |dP|/P 5.635 % (warning) on the same
+  kept points. fit_uniquac: a_ij = -203.2, a_ji = 203.2 K over 21 kept
+  points: max |dP|/P 8.279 %, mean 4.690 %, graded warning -> accepted;
+  fit_uniquac_start2 lands on A DIFFERENT pair (1081.9, -370.0). PROMOTED
+  on 2026-12-24 into
+  data/standards/parameters/UNIQUAC/2Ethoxyethanol-chloroform.dat as
   reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dP|/P 6.807 % over the 20 kept points, one liquid across the
-  validity span. UNIQUAC: not fitted -- chloroform carries no UNIQUAC r
-  and q (no tabulated value, and no UNIFAC groups to sum them from,
-  bin/curate/uniquac_rq_from_groups.py) -- UNIQUAC is not fitted; nothing
-  is estimated silently.
+  -- max |dP|/P 8.279 % over the 21 kept points, one liquid across the
+  validity span. fit_wilson: A_ij = 3210.0, A_ji = -3210.0 J/mol over 21
+  kept points: max |dP|/P 4.096 %, mean 2.493 %, graded clean ->
+  accepted; fit_wilson_start2 lands on the same pair (3210.0, -3210.1).
+  PROMOTED on 2026-12-24 into
+  data/standards/parameters/Wilson/2Ethoxyethanol-chloroform.dat as
+  reviewStatus autoPromoted, review by none, because: fit grade clean --
+  max |dP|/P 4.096 % over the 21 kept points, one liquid across the
+  validity span.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = -509.3 K, b_ji = 419.4 K over 20 kept points of 1
-  block(s), 1 laboratory(ies), 1 temperature(s) (1 discarded): max |dP|/P
-  10.39 %, mean 6.59 %, graded severe -> accepted. fit_nrtl_start2 lands
-  on A DIFFERENT pair (1889.2, -626.7). PROMOTED on 2026-11-12 into
+  fit_nrtl: b_ij = -384.6 K, b_ji = 322.8 K over 21 kept points of 1
+  block(s), 1 laboratory(ies), 1 temperature(s) (0 discarded): max |dP|/P
+  5.63 %, mean 2.94 %, graded warning -> accepted. fit_nrtl_start2 lands
+  on A DIFFERENT pair (1258.5, -595.9). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/2Ethoxyethanol-chloroform.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dP|/P 10.39 % over the 20 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 10.3930 % against ideal
-  81.0722 % SINGLE TEMPERATURE: b/T was fitted at one temperature; its
-  extrapolation is untested. SINGLE LABORATORY: one article's data,
-  nothing to cross-check it.
+  reviewStatus autoPromoted, review by none, because: fit grade warning
+  -- max |dP|/P 5.63 % over the 21 kept points (limits 5 / 10 / 20 %),
+  one liquid across the validity span SINGLE TEMPERATURE: b/T was fitted
+  at one temperature; its extrapolation is untested. SINGLE LABORATORY:
+  one article's data, nothing to cross-check it.
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these temperatures in this
@@ -133,7 +133,6 @@ operations
             {
                 dataset  "constant/archiveExtracts/chloroform-2Ethoxyethanol-bubbleP-je034153o-b5.dat";
                 role     fit;
-                discard  ( 1 );   // C291 outliers, by name in the header
             }
         );
 
@@ -174,7 +173,6 @@ operations
             {
                 dataset  "constant/archiveExtracts/chloroform-2Ethoxyethanol-bubbleP-je034153o-b5.dat";
                 role     fit;
-                discard  ( 1 );   // C291 outliers, by name in the header
             }
         );
 
@@ -212,6 +210,122 @@ operations
     }
     // @@C294-OPS-BEGIN@@ -- UNIQUAC and Wilson on the NRTL fit's own evidence (DEV.md 4c C294)
     {
+        name        fit_uniquac;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.chloroform-2Ethoxyethanol.a_ij;  initial 0;  min -3000;  max 3000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.chloroform-2Ethoxyethanol.a_ji;  initial 0;  min -3000;  max 3000; }
+        );
+
+        thermo   // the model, as a fragment of the case's system (C294)
+        {
+            equilibrium
+            {
+                liquid
+                {
+                    activityModel
+                    {
+                        model UNIQUAC;
+                        binaryParameters   // the FIT'S starting point
+                        {
+                            chloroform-2Ethoxyethanol { i chloroform; j 2Ethoxyethanol; a_ij 0; a_ji 0; }
+                        }
+                    }
+                    standardState pureLiquid;
+                }
+            }
+        }
+
+        evidence
+        (
+            {
+                dataset  "constant/archiveExtracts/chloroform-2Ethoxyethanol-bubbleP-je034153o-b5.dat";
+                role     fit;
+            }
+        );
+
+        objective { method twoStage;  scale { P_bubble relative; } }
+        residual
+        {
+            kind        P_bubble;
+            components  ( chloroform 2Ethoxyethanol );
+        }
+
+        options
+        {
+            maxIter      80;
+            tolerance    1.0e-6;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            fit_log    fit_history_uniquac.csv;
+            parity     parity_uniquac.csv;
+            proposal   2Ethoxyethanol-chloroform.UNIQUAC.proposal.dat;
+        }
+    }
+    {
+        name        fit_uniquac_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.chloroform-2Ethoxyethanol.a_ij;  initial 300;  min -3000;  max 3000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.chloroform-2Ethoxyethanol.a_ji;  initial -150;  min -3000;  max 3000; }
+        );
+
+        thermo   // the model, as a fragment of the case's system (C294)
+        {
+            equilibrium
+            {
+                liquid
+                {
+                    activityModel
+                    {
+                        model UNIQUAC;
+                        binaryParameters   // the FIT'S starting point
+                        {
+                            chloroform-2Ethoxyethanol { i chloroform; j 2Ethoxyethanol; a_ij 0; a_ji 0; }
+                        }
+                    }
+                    standardState pureLiquid;
+                }
+            }
+        }
+
+        evidence
+        (
+            {
+                dataset  "constant/archiveExtracts/chloroform-2Ethoxyethanol-bubbleP-je034153o-b5.dat";
+                role     fit;
+            }
+        );
+
+        objective { method twoStage;  scale { P_bubble relative; } }
+        residual
+        {
+            kind        P_bubble;
+            components  ( chloroform 2Ethoxyethanol );
+        }
+
+        options
+        {
+            maxIter      80;
+            tolerance    1.0e-6;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            parity     parity_uniquac_start2.csv;
+        }
+    }
+    {
         name        fit_wilson;
         type        fitParameters;
 
@@ -245,7 +359,6 @@ operations
             {
                 dataset  "constant/archiveExtracts/chloroform-2Ethoxyethanol-bubbleP-je034153o-b5.dat";
                 role     fit;
-                discard  ( 1 );   // the NRTL fit's outliers, reused: decided once (C294)
             }
         );
 
@@ -305,7 +418,6 @@ operations
             {
                 dataset  "constant/archiveExtracts/chloroform-2Ethoxyethanol-bubbleP-je034153o-b5.dat";
                 role     fit;
-                discard  ( 1 );   // the NRTL fit's outliers, reused: decided once (C294)
             }
         );
 
@@ -331,6 +443,18 @@ operations
     }
     // @@C294-OPS-END@@
     // @@C294-READBACK-BEGIN@@ -- each model's record, read as the catalogue reads it
+    {
+        name        txy_uniquac;
+        type        propertyScan1D;
+        vary        { variable x[chloroform];  from 0.0;  to 1.0;  n 101; }
+        state       { P 17.761 kPa;  composition { chloroform 0.5;  2Ethoxyethanol 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC; /* no inline pair: the case's own record */ } } }
+        }
+        properties  ( T_bubble  y_eq_chloroform );
+        output      { file txy_uniquac.csv; }
+    }
     {
         name        txy_wilson;
         type        propertyScan1D;

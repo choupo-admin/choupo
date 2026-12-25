@@ -59,7 +59,7 @@
   OUTLIERS DISCARDED AFTER THE LEAST-SQUARES STAGE:
   @@OUTLIERS-BEGIN@@
       1 point(s) of 29: doi 10.1021/je049902w row 5: x 0.1460, P 101.400
-      kPa, T 403.30 K, dT -3.13 K
+      kPa, T 403.30 K, dT -3.07 K
   @@OUTLIERS-END@@
 
   @@MODELS-BEGIN@@
@@ -76,45 +76,43 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 1 / 2 / 4 K (max
   |T_model - T|), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: FITTED. Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: FITTED. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dT| 2.028 K (severe) on the same
-  kept points. fit_uniquac: a_ij = 111.6, a_ji = -26.7 K over 28 kept
-  points: max |dT| 2.021 K, mean 1.022 K, graded severe -> accepted;
-  fit_uniquac_start2 lands on the same pair (111.6, -26.7). PROMOTED on
-  2026-11-12 into
+  not argued). Beside fit_nrtl's max |dT| 2.063 K (severe) on the same
+  kept points. fit_uniquac: a_ij = 144.4, a_ji = -52.8 K over 28 kept
+  points: max |dT| 2.050 K, mean 1.076 K, graded severe -> accepted;
+  fit_uniquac_start2 lands on the same pair (144.4, -52.8). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/cyclohexanol-cyclohexene.dat as
   reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dT| 2.021 K over the 28 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 2.0206 K against ideal
-  13.4974 K. fit_wilson: A_ij = -194.2, A_ji = 3338.8 J/mol over 28 kept
-  points: max |dT| 2.047 K, mean 1.034 K, graded severe -> accepted;
-  fit_wilson_start2 lands on the same pair (-194.2, 3338.8). PROMOTED on
-  2026-11-12 into
+  max |dT| 2.050 K over the 28 kept points, one liquid across the
+  validity span. fit_wilson: A_ij = -366.4, A_ji = 3690.6 J/mol over 28
+  kept points: max |dT| 2.088 K, mean 1.088 K, graded severe -> accepted;
+  fit_wilson_start2 lands on the same pair (-366.4, 3690.6). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/Wilson/cyclohexanol-cyclohexene.dat as
   reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dT| 2.047 K over the 28 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 2.0475 K against ideal
-  13.4974 K.
+  max |dT| 2.088 K over the 28 kept points, one liquid across the
+  validity span.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = 486.4 K, b_ji = -119.2 K over 28 kept points of 1
-  laboratories (1 discarded): max |dT| 2.028 K, mean 1.036 K, graded
+  fit_nrtl: b_ij = 530.5 K, b_ji = -145.2 K over 28 kept points of 1
+  laboratories (1 discarded): max |dT| 2.063 K, mean 1.086 K, graded
   severe (limits 1 / 2 / 4 K) -> accepted. fit_nrtl_start2 lands on the
-  same pair (486.4, -119.2). PROMOTED on 2026-11-12 into
+  same pair (530.5, -145.2). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/cyclohexanol-cyclohexene.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade severe --
-  max |dT| 2.028 K over the 28 kept points, one liquid across the
-  validity span; BEATS THE IDEAL MIXTURE (C334): 2.0280 K against ideal
-  13.4974 K
+  reviewStatus autoPromoted, humanReviewed false, regraded in place by
+  the C286 re-run, because: fit grade severe -- max |dT| 2.063 K over the
+  28 kept points (limits 1 / 2 / 4 K), one liquid across the validity
+  span
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these pressures and in this
