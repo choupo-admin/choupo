@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 423,
-  "linkCount": 1843,
-  "chapterCount": 193,
+  "conceptCount": 424,
+  "linkCount": 1845,
+  "chapterCount": 194,
   "concepts": [
     {
       "id": "exact-differential",
@@ -7407,6 +7407,10 @@
           "marks": 1
         },
         {
+          "tool": "plant-historian",
+          "marks": 1
+        },
+        {
           "tool": "letdown",
           "marks": 1
         },
@@ -9288,6 +9292,10 @@
           "marks": 1
         },
         {
+          "tool": "plant-historian",
+          "marks": 1
+        },
+        {
           "tool": "column-design",
           "marks": 1
         },
@@ -9442,6 +9450,20 @@
       "toolLabel": "Freeze drying: where the vapor goes",
       "key": "chamber-pressure-set-by-a-nitrogen-bleed",
       "title": "Chamber pressure set by a nitrogen bleed",
+      "linkedFrom": []
+    },
+    {
+      "id": "process-historian",
+      "name": "Process historian",
+      "terms": [
+        "process historian",
+        "plant historian"
+      ],
+      "not": [],
+      "tool": "plant-historian",
+      "toolLabel": "Plant historian",
+      "key": "a-record-is-not-a-snapshot",
+      "title": "A record is not a snapshot",
       "linkedFrom": []
     },
     {
@@ -18500,6 +18522,21 @@
         {
           "concept": "lagrange-multiplier",
           "in": "Data reconciliation"
+        }
+      ]
+    },
+    {
+      "tool": "plant-historian",
+      "label": "Plant historian",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "Two questions for every change"
+        },
+        {
+          "concept": "residual",
+          "in": "A balance needs a window, and a baseline"
         }
       ]
     },

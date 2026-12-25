@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 423 concepts, each with one home section, and 1843 links to them from the prose of 193 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 424 concepts, each with one home section, and 1845 links to them from the prose of 194 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -209,7 +209,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
-| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 48 chapters |
+| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 49 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 7 chapters |
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 7 chapters |
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 30 chapters |
@@ -252,7 +252,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 4 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 3 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 2 chapters |
-| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 16 chapters |
+| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 17 chapters |
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
 | Isentropic temperature exponent (`isentropic-temperature-exponent`) | - | `compression`: Isentropic work and head (`step=isentropic-work-and-head`) | 1 chapters |
@@ -260,6 +260,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Isolation valve (`isolation-valve`) | - | `freeze-drying`: Rate of pressure rise with the valve shut (`step=rate-of-pressure-rise-with-the-valve-shut`) | 1 chapters |
 | Pressure rise test (`pressure-rise-test`) | - | `freeze-drying`: Rate of pressure rise with the valve shut (`step=rate-of-pressure-rise-with-the-valve-shut`) | 0 chapters |
 | Nitrogen bleed (`inert-gas-bleed`) | inert gas bleed | `freeze-drying`: Chamber pressure set by a nitrogen bleed (`step=chamber-pressure-set-by-a-nitrogen-bleed`) | 0 chapters |
+| Process historian (`process-historian`) | plant historian | `plant-historian`: A record is not a snapshot (`step=a-record-is-not-a-snapshot`) | 0 chapters |
 | Specification limit (`specification-limit`) | specification limits | `quality-control`: Two kinds of limits (`step=two-kinds-of-limits`) | 0 chapters |
 | Process capability index (`process-capability-index`) | process capability, capability index, capability indices | `quality-control`: Capability in one number (`step=capability-in-one-number`) | 0 chapters |
 | Monte Carlo sampling (`monte-carlo-sampling`) | - | `quality-control`: Scatter goes through the process (`step=scatter-goes-through-the-process`) | 0 chapters |

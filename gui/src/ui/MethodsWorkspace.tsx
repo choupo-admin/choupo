@@ -168,6 +168,8 @@ const CompressionTool = lazy(() =>
   import("./methods/CompressionTool.js").then((m) => ({ default: m.CompressionTool })));
 const DryerSelectionTool = lazy(() =>
   import("./methods/DryerSelectionTool.js").then((m) => ({ default: m.DryerSelectionTool })));
+const PlantHistorianTool = lazy(() =>
+  import("./methods/PlantHistorianTool.js").then((m) => ({ default: m.PlantHistorianTool })));
 const PlantTestTool = lazy(() =>
   import("./methods/PlantTestTool.js").then((m) => ({ default: m.PlantTestTool })));
 const LoopInstrumentsTool = lazy(() =>
@@ -844,6 +846,7 @@ export function MethodsWorkspace() {
               : tool === "compression" ? <CompressionTool />
               : tool === "dryer-selection" ? <DryerSelectionTool />
               : tool === "fault-diagnosis" ? <FaultDiagnosisTool />
+              : tool === "plant-historian" ? <PlantHistorianTool />
               : tool === "quality-control" ? <QualityControlTool />
               : tool === "layers-of-protection" ? <LayersOfProtectionTool />
               : tool === "plant-test" ? <PlantTestTool />
