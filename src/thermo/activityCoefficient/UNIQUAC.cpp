@@ -235,7 +235,8 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
               predictedtier::describeError(err("excessEnthalpyError"), "excess enthalpy") },
             predictedtier::standingSentence(h.verdict),
             win.str(), "`predictedPairs refuse;` in the activityModel block",
-            h.familyDict });
+            h.familyDict,
+            "constant/parameters/UNIQUAC/" + key + ".dat (fitParameters writes one)" });
         return true;
     };
     std::vector<std::string> idealDefaulted;

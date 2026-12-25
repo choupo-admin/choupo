@@ -69,22 +69,26 @@ home, is listed in `generated/pairs/<MODEL>.md` (`bin/curate/gen_pair_list.py`).
 
 ## The ruler: everything enters, the error decides the warning
 
-Vítor, 2026-12-25: everything enters the tier, each group carries its error,
-and the engine WARNS when that error is above his ruler.  The ruler has one
-home, `data/standards/conventions/PredictionRuler-v1.dat`: a system's mean
-error within 2 K in temperature and 15 % relative in each mass fraction of
-0.01 or more, its maximum within twice that; below 0.01 a mean of 25 % and a
-maximum of 50 % (the 25 % mean is the coordinator's reading of the owner's
-pattern).  The pair table states figures over the fractions of 0.01 and
-above only, so the trace band judges a member that states trace figures.  A predicted value is always announced as a
-prediction (an `info` advisory and the `[predicted]` block); it is flagged
-with a `warning` besides when its group's figures in the ruler's units
-(`bubbleTemperatureError { mean; max; }`, `massFractionError { mean; max; }`)
-exceed a limit OR are unknown.  For the pair table those figures are, per
-family, medians over the measured binary systems scored with the table's
-own pairs; 125 of 188 families have them.  The one exception to
-"everything": a pair whose stored form gets the number of liquid phases
-wrong stays out, because no error figure warns of a split that is not there.
+Vítor, 2026-12-25 (confirmed in its common-sense form): everything enters
+the tier, each group carries its error, and the engine judges it on ONE
+ruler, `data/standards/conventions/PredictionRuler-v1.dat`: temperature
+2 K; composition, per component, 15 % relative or 0.005 absolute in mass
+fraction, whichever is larger; salts in water 5 % in the osmotic coefficient
+and 15 % in solubility; heats 10 % with a floor of 100 J/mol; liquid density
+3 %.  Judged on typical error: the mean within the ruler and nine points in
+ten within twice it.  Levels: green (within) prints nothing beyond
+"prediction"; yellow (up to twice) a WARNING; red (above twice) a STRONG
+WARNING naming the case-local record to tune; not verified (no figure) a
+WARNING.  The record also states that a model is never asked for more than
+the laboratories agree among themselves, that use outside the validated
+window is a warning whatever the error inside, and that the reference
+fluids of utilities and cycles are outside it.  For the pair table the
+figures are, per family, medians over the measured binary systems scored
+with the table's own pairs (temperature and mass fractions of 0.01 and
+above): 81 families green, 28 yellow, 16 red, 63 not verified.  The one
+exception to "everything": a pair whose stored form gets the number of
+liquid phases wrong stays out, because no error figure warns of a split
+that is not there.
 
 ## What every member does (the contract)
 
@@ -93,8 +97,9 @@ wrong stays out, because no error figure warns of a split that is not there.
   `methodVersion`, `source`, `doi`, `licence`, `reviewStatus`.
 * Its error figures are `<quantity>Error { median; p90; unit; systems;
   basis; graded; }` blocks, and its validity is a window.
-* Its group may carry the ruler-unit blocks; `announce()` holds them to the
-  ruler and warns when they exceed it or are absent.
+* Its group may carry figures in the ruler's quantities (`<quantity>Error
+  { mean; p90; unit; systems; }`); `announce()` judges them on the ruler
+  (`judgeAgainstRuler`, one line per quantity it maps) and prints the level.
 * A run that reads it calls `predictedtier::announce()`: the `[predicted]`
   block (subject, method, source, typical error, window, "a measured or
   fitted record, when one arrives, wins", how to refuse) and the same

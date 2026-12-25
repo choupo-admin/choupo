@@ -23,6 +23,7 @@
 #include "core/Dictionary.H"
 #include "thermo/RecordResolver.H"
 
+#include <algorithm>
 #include <filesystem>
 #include <iostream>
 #include <memory>
@@ -84,6 +85,7 @@ struct Notice
     std::string window;      // "280-428.15 K"
     std::string refuse;      // how a case refuses this kind
     DictPtr     figures;     // the group's block holding the ruler-unit errors
+    std::string tune;        // where a case puts its own record to tune it
 };
 
 //  THE RULER (data/standards/conventions/PredictionRuler-v1.dat, its one
@@ -103,91 +105,55 @@ inline DictPtr ruler()
     return r;
 }
 
-//  The ruler as a run prints it, from its record: "mean <= 2 K and 15 %, max
-//  <= 4 K and 30 %".
-inline std::string rulerText()
+//  How a group's figures stand against the ruler.  The figure blocks a
+//  member states and the ruler quantity each is held to (a later member adds
+//  its own line here: heats, liquid density, osmotic coefficient ...).
+struct RulerJudgement
 {
-    const DictPtr r = ruler();
-    if (!r) return "not available";
-    auto get = [&](const char* q, const char* k) {
-        std::ostringstream o;
-        if (r->found(q) && r->subDict(q)->found(k)) o << r->subDict(q)->lookupScalar(k);
-        else o << "?";
-        return o.str();
+    std::string level;      // green | yellow | red | notVerified
+    std::string detail;     // "bubble temperature mean 0.97 K, p90 3.1 K (72 systems) against 2 K"
+};
+
+inline RulerJudgement judgeAgainstRuler(const DictPtr& figures)
+{
+    struct Q { const char* fig; const char* rule; const char* key; const char* label; const char* unit; };
+    static const Q qs[] = {
+        { "bubbleTemperatureError", "temperature", "tolerance", "bubble temperature", "K" },
+        { "massFractionError",      "composition", "relative",  "mass fraction",      "%" },
     };
-    std::string s = "mean <= " + get("bubbleTemperature", "mean") + " K and " + get("massFraction", "mean")
-         + " %, max <= " + get("bubbleTemperature", "max") + " K and " + get("massFraction", "max") + " %";
-    if (r->found("traceMassFraction"))
-        s += "; below " + get("traceMassFraction", "below") + " in mass fraction "
-           + get("traceMassFraction", "mean") + " % and " + get("traceMassFraction", "max") + " %";
-    return s;
-}
-
-//  A group's errors in the ruler's units, as a run prints them.
-inline std::string rulerFigures(const DictPtr& figures)
-{
-    std::string s;
-    for (const auto& [blk, label] : { std::pair<const char*, const char*>{ "bubbleTemperatureError", "bubble temperature" },
-                                      std::pair<const char*, const char*>{ "massFractionError", "mass fraction" } })
-    {
-        std::ostringstream o;
-        if (figures && figures->found(blk))
-        {
-            const DictPtr e = figures->subDict(blk);
-            const std::string u = e->lookupWordOrDefault("unit", "") == "percent" ? "%" : e->lookupWordOrDefault("unit", "");
-            o << label << " mean " << e->lookupScalarOrDefault("mean", 0.0) << " " << u
-              << ", max " << e->lookupScalarOrDefault("max", 0.0) << " " << u;
-            if (e->found("systems"))
-                o << " (" << static_cast<long>(e->lookupScalar("systems")) << " systems)";
-        }
-        else
-            o << label << " unknown";
-        s += (s.empty() ? "" : "; ") + o.str();
-    }
-    return s;
-}
-
-//  The ruler's findings for one group's figures: empty when every quantity
-//  the ruler names is known and within it; otherwise one phrase per
-//  quantity that exceeds it or is unknown.  The figures' blocks share the
-//  ruler's names: `bubbleTemperatureError` against `bubbleTemperature`,
-//  `massFractionError` against `massFraction`, each `{ mean; max; }`.
-inline std::vector<std::string> rulerFindings(const DictPtr& figures)
-{
-    std::vector<std::string> out;
+    RulerJudgement j{ "notVerified", "" };
     const DictPtr r = ruler();
-    if (!r) { out.push_back("the ruler record is not available"); return out; }
-    struct Q { const char* rule; const char* fig; const char* label; const char* unit; bool required; };
-    for (const Q q : { Q{ "bubbleTemperature", "bubbleTemperatureError", "bubble temperature", "K", true },
-                       Q{ "massFraction", "massFractionError", "mass fraction", "%", true },
-                       Q{ "traceMassFraction", "traceMassFractionError", "trace mass fraction", "%", false } })
+    if (!r) { j.detail = "the ruler record is not available"; return j; }
+    const DictPtr jd = r->found("judgement") ? r->subDict("judgement") : DictPtr{};
+    const double kMean = jd ? jd->lookupScalarOrDefault("mean", 1.0) : 1.0;
+    const double kP90  = jd ? jd->lookupScalarOrDefault("p90", 2.0) : 2.0;
+    const double kRed  = jd ? jd->lookupScalarOrDefault("red", 2.0) : 2.0;
+    double worst = -1.0;
+    for (const Q& q : qs)
     {
-        if (!r->found(q.rule)) continue;
-        const DictPtr lim = r->subDict(q.rule);
-        if (!figures || !figures->found(q.fig))
-        {
-            //  The trace band judges only a member that states trace
-            //  figures; its absence is not an unknown (the record says why).
-            if (!q.required) continue;
-            out.push_back(std::string(q.label) + " error unknown");
-            continue;
-        }
+        if (!figures || !figures->found(q.fig) || !r->found(q.rule)) continue;
         const DictPtr e = figures->subDict(q.fig);
-        for (const char* k : { "mean", "max" })
+        const double R = r->subDict(q.rule)->lookupScalarOrDefault(q.key, 0.0);
+        if (!(R > 0.0) || !e->found("mean")) continue;
+        const double m = e->lookupScalar("mean");
+        double ratio = m / (kMean * R);
+        std::ostringstream o;
+        o << q.label << " mean " << m << " " << q.unit;
+        if (e->found("p90"))
         {
-            if (!lim->found(k)) continue;
-            const double L = lim->lookupScalar(k);
-            if (!e->found(k)) { out.push_back(std::string(q.label) + " " + k + " unknown"); continue; }
-            const double v = e->lookupScalar(k);
-            if (v > L)
-            {
-                std::ostringstream o;
-                o << q.label << " " << k << " " << v << " " << q.unit << " > " << L << " " << q.unit;
-                out.push_back(o.str());
-            }
+            const double p = e->lookupScalar("p90");
+            ratio = std::max(ratio, p / (kP90 * R));
+            o << ", 90th percentile " << p << " " << q.unit;
         }
+        if (e->found("systems"))
+            o << " (" << static_cast<long>(e->lookupScalar("systems")) << " systems)";
+        o << " against " << R << " " << q.unit;
+        j.detail += (j.detail.empty() ? "" : "; ") + o.str();
+        worst = std::max(worst, ratio);
     }
-    return out;
+    if (worst < 0.0) return j;
+    j.level = worst <= 1.0 ? "green" : (worst <= kRed ? "yellow" : "red");
+    return j;
 }
 
 //  A verdict word of a predicted table, as the sentence a run prints.
@@ -215,11 +181,10 @@ inline void announce(const Notice& n)
     for (const auto& e : n.errors)
         if (!e.empty()) errs += (errs.empty() ? "" : "; ") + e;
     const std::string locus = n.kind + " " + n.subject;
-    //  Always announced as a prediction (info); a WARNING besides when the
-    //  group's error exceeds the ruler or is unknown.
-    const std::vector<std::string> beyond = rulerFindings(n.figures);
-    std::string why;
-    for (const auto& b : beyond) why += (why.empty() ? "" : "; ") + b;
+    //  Always announced as a prediction (info).  The ruler's level adds:
+    //  green nothing; yellow a WARNING; red a STRONG WARNING naming where to
+    //  tune; notVerified a WARNING (conventions/PredictionRuler-v1.dat).
+    const RulerJudgement rj = judgeAgainstRuler(n.figures);
     const std::string rulerName = ruler() ? ruler()->lookupWordOrDefault("name", "") : std::string("the ruler");
     if (!AdvisoryLog::instance().add("provenance", "info", locus,
             "PREDICTED, not measured or fitted (" + n.file + ", " + n.group
@@ -228,9 +193,18 @@ inline void announce(const Notice& n)
             + "; window " + n.window
             + "; a measured or fitted record, when one arrives, wins"))
         return;
-    if (!beyond.empty())
-        AdvisoryLog::instance().add("provenance", "warning", locus + " (ruler)",
-            "prediction not shown to be within " + rulerName + ": " + why);
+    std::string rulerLine;
+    if (rj.level == "yellow")
+        rulerLine = "WARNING (" + rulerName + ", yellow): typical error up to twice the ruler -- " + rj.detail;
+    else if (rj.level == "red")
+        rulerLine = "STRONG WARNING (" + rulerName + ", red): typical error above twice the ruler -- "
+                  + rj.detail + ".  Tune it with records local to the case"
+                  + (n.tune.empty() ? std::string() : ": " + n.tune);
+    else if (rj.level == "notVerified")
+        rulerLine = "WARNING (" + rulerName + ", not verified): nothing to check it against"
+                  + (rj.detail.empty() ? std::string() : " (" + rj.detail + ")");
+    if (!rulerLine.empty())
+        AdvisoryLog::instance().add("provenance", "warning", locus + " (ruler)", rulerLine);
     std::cout << "  [predicted] " << locus << ": NO measured or fitted record"
                  " exists, so this is a PREDICTION, read from " << n.file << ".\n"
               << "      method: " << field("method") << "\n"
@@ -241,11 +215,7 @@ inline void announce(const Notice& n)
               << (errs.empty() ? std::string("not graded (no measured system)") : errs)
               << ".  Optimistic: the model was very probably trained on the"
                  " data that graded it.\n"
-              << "      in the ruler's units (" << rulerName << ": " << rulerText()
-              << "): " << rulerFigures(n.figures) << ".\n"
-              << (beyond.empty()
-                  ? "      within " + rulerName + " for its group.\n"
-                  : "      WARNING: not shown to be within " + rulerName + ": " + why + ".\n")
+              << (rulerLine.empty() ? std::string() : "      " + rulerLine + ".\n")
               << "      window: " << n.window
               << " (a use outside it is announced).\n"
               << "      A measured or fitted record, when one arrives, wins."

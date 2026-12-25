@@ -22,10 +22,10 @@ propertyManifest
     {
         "components/ethylAcetate.dat"  "c2e97d6f300530ee026d076fe2bec9a1db1999396fc1924c3b73aa7613aac488";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
-        "conventions/PredictionRuler-v1.dat"  "3e7dfc4926c226ade2f4a25ec507ca51ba2c3b721dae28fbd6b2d002036bf0ae";
+        "conventions/PredictionRuler-v1.dat"  "4f085edeb702e41c337fe899a570766af769c0b6b85e923989f932d2e011e15c";
         "parameters/Henry/"  "relevant:b489f839f8d27e698a486385bb6c24a579f5a490995acc5478eb2eb64ce859e0";
         "parameters/Henry/ethylAcetate-water.dat"  "790654433c4113c22b84bd0b6b2cc1e3b61f98b40bdb47221ffc64a73551cff8";
-        "parameters/UNIQUAC-predicted-HANNA.dat"  "f94fec9b284fae38aa4f0cbc40017ccb3dcdccf56449c1825e3f565345317a17";
+        "parameters/UNIQUAC-predicted-HANNA.dat"  "d2263aa7d312fd0e63ae44b4ac9b7f5037c23de63343435b09a0b55f80424aac";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }
 }

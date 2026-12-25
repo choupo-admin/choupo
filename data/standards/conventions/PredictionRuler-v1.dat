@@ -1,30 +1,47 @@
 /*--------------------------------*- Choupo -*--------------------------------*\
-  conventions/PredictionRuler-v1.dat -- the RULER a prediction of the
-  predicted tier is held to (Vítor, 2026-12-25), its ONE home.
+  conventions/PredictionRuler-v1.dat -- the RULER a predicted value is held
+  to (Vítor, 2026-12-25, confirmed in its common-sense form), its ONE home.
 
-  For the broad tier of predicted values (docs/design/predicted-tier.md):
-  against measured equilibria, a system's MEAN error is within 2 K in
-  temperature and within 15 % relative in each mass fraction of 0.01 or
-  more (each component, each phase), and its MAXIMUM within twice that
-  (4 K, 30 %).  A component below 0.01 in mass fraction is held to a mean
-  of 25 % and a maximum of 50 %.  The owner's words for the trace band are
-  "below 0.01 accept a 50 % maximum error"; the 25 % mean is the
-  coordinator's reading of his pattern (maximum twice the mean).
+  THE RULER, per quantity (the blocks below):
+    * temperature: 2 K;
+    * composition, per component: 15 % relative or 0.005 absolute in mass
+      fraction, whichever is larger;
+    * salts in water: 5 % in the osmotic coefficient (water activity) and
+      15 % in solubility;
+    * heats: 10 % relative, with a floor of 100 J/mol;
+    * liquid density: 3 %.
 
-  The pair table's figures (massFractionError) are computed over the
-  fractions of 0.01 and above; it states no trace figure, so the trace band
-  is applied only by a member that carries `traceMassFractionError { mean;
-  max; }`, and its absence is not flagged.
+  JUDGED ON TYPICAL ERROR, not on the single worst point: a group of
+  predictions is within the ruler when its MEAN error is within the ruler
+  and nine points in ten (the 90th percentile) are within twice it.  A
+  group's figures are the median, over its measured systems, of each
+  system's mean and 90th percentile.
 
-  How it is applied (src/thermo/PredictedTier.H).  A predicted value is
-  ALWAYS announced as a prediction.  It is additionally flagged with a
-  WARNING when the typical error its table states for its group (a
-  family's `bubbleTemperatureError { mean; max; }` and `massFractionError
-  { mean; max; }`: the median over the group's measured systems of each
-  system's mean and of each system's maximum) exceeds a limit below, or
-  when that error is not known.  The ruler changes no number.
+  THREE LEVELS, and one more (src/thermo/PredictedTier.H):
+    green        within the ruler: nothing is printed beyond "prediction";
+    yellow       up to twice the ruler: a WARNING;
+    red          above twice the ruler: a STRONG WARNING that says to tune
+                 with records local to the case;
+    notVerified  nothing to check it against: treated as a WARNING.
+  A group's level is the worst over the quantities it states.
 
-  Once published this profile NEVER changes -- a different ruler mints -v2.
+  TWO FURTHER RULES, as text:
+    * a model is never asked for more than the laboratories agree among
+      themselves: where sources disagree by more than the ruler, their
+      spread is the tolerance;
+    * anything used outside its validated window of temperature or
+      composition is a WARNING, whatever its error inside (a predicted pair
+      used outside its window is announced by the pair span guard).
+
+  OUT OF SCOPE: the reference fluids of utilities and cycles (water and
+  steam, refrigerants, cryogens on their rigorous dedicated formulations).
+
+  NOTE on composition for the predicted-pairs table: its figures are
+  relative errors over the mass fractions of 0.01 and above; the 0.005
+  absolute floor is looser than 15 % only below 0.033, so judging those
+  figures on the relative limit alone is conservative.
+
+  Once released this profile NEVER changes -- a different ruler mints -v2.
 \*-----------------------------------------------------------------------------*/
 recordType    conventionProfile;
 schemaVersion 1;
@@ -32,27 +49,22 @@ schemaVersion 1;
 name          PredictionRuler-v1;
 purpose       predictionAccuracy;
 
-bubbleTemperature
-{
-    mean      2;      // K, a system's mean |T_calc - T_meas|
-    max       4;      // K, a system's largest |T_calc - T_meas|
-}
+temperature             { tolerance 2;    unit K; }
+composition             { relative  15;   absolute 0.005;   basis massFraction; }   // whichever is larger
+osmoticCoefficient      { relative  5; }    // salts in water (water activity)
+solubility              { relative  15; }   // salts in water
+heat                    { relative  10;   floor 100;   unit J/mol; }
+liquidDensity           { relative  3; }
 
-massFraction
+judgement
 {
-    mean      15;     // percent, a system's mean |w_calc - w_meas| / w_meas, each component and phase, w_meas >= 0.01
-    max       30;     // percent, its largest
-}
-
-traceMassFraction     // a component below 0.01 in mass fraction
-{
-    below     0.01;
-    mean      25;     // percent
-    max       50;     // percent
+    mean      1;      // the mean error within 1 x the ruler
+    p90       2;      // nine points in ten within 2 x the ruler
+    red       2;      // figures above 2 x these limits are red
 }
 
 provenance
 {
     origin        assumed;
-    method        "the project owner's acceptance ruler for predicted values, stated 2026-12-25";
+    method        "the project owner's acceptance ruler for predicted values, stated and confirmed 2026-12-25";
 }
