@@ -7,6 +7,7 @@
     bin/choupo-curate pairs --with-heats --list
     bin/choupo-curate pairs --with-heats --declare [--only A-B ...]
     bin/choupo-curate pairs --with-heats --run     [--only A-B ...] [--json FILE]
+    bin/choupo-curate pairs --with-heats --table CSV --json FILE [FILE ...]
 
 WHY.  A pair fitted to bubble temperatures with a_ij = a_ji = 0 has one number
 per direction for two facts: g^E at the boiling point and its slope with
@@ -18,9 +19,9 @@ and heats fix its slope.  The engine has the residual (`kind T_bubble+HE`).
 THE RULE, one for every pair (docs/design/binary-pairs-from-open-measurements.md
 section 14; every number below is a constant of this file):
 
-  1. FREE: NRTL a_ij, a_ji, b_ij, b_ji with alpha 0.30 fixed; UNIQUAC a_ij, a_ji,
-     b_ij, b_ji (c = 0).  A second NRTL fit frees alpha in ALPHA; it is taken only
-     if it converges inside, is identifiable, cuts chi2 by ALPHA_GAIN and is accepted.
+  1. FREE: a_ij, a_ji, b_ij, b_ji; UNIQUAC c = 0.  NRTL alpha is one of ALPHAS,
+     never free: 0.30 unless the best other value cuts the lowest chi2 reached at
+     0.30 by ALPHA_GAIN.  Chosen on chi2 alone, then judged as it is.
   2. BUBBLE EVIDENCE: pairs_c283.plan (every usable laboratory) and its 3 K
      outlier stage (NRTL, two parameters, bubble only), decided before this fit.
   3. HEATS: liquid-phase, directly measured excess molar enthalpy in a mole
@@ -31,6 +32,10 @@ section 14; every number below is a constant of this file):
   5. WEIGHTS: dT/U per point; dH/sigma, sigma = max(SIGMA_MIN, SIGMA_FRAC of the
      peak) x sqrt(N_heats/N_bubble) -- the two properties have an equal say.
   6. ACCEPTANCE against the catalogue record on the same points: see `judge`.
+     The points the outlier stage set aside are never fitted and are judged.
+
+The rule took this form on 2026-12-25 after the 12 pilot pairs had been fitted
+under a first one (section 14 keeps both); SEEN names the pairs seen before.
 
 NOTHING IS PROMOTED: a pair case under data/curation/heats/ carries its record
 (`interim`) and its verdict; the catalogue record is not touched.
@@ -54,14 +59,21 @@ import curation_roots  # noqa: E402
 cc, crp, Refused, refuse = pc.cc, pc.crp, pc.Refused, pc.refuse
 
 MODELS = ("NRTL", "UNIQUAC")
-ALPHA0, ALPHA, ALPHA_GAIN = 0.30, (0.20, 0.47), 0.20
+ALPHA0, ALPHAS, ALPHA_GAIN = 0.30, (0.30, 0.20, 0.47), 0.20
 HE_PMAX_KPA, HE_TMIN, HE_DT = 2000.0, 270.0, 20.0
 SIGMA_MIN, SIGMA_FRAC = 20.0, 0.05
 HOLD_EVERY = 3
 SAME_ROWS = 0.8
-D_MEAN_K, D_MAX_K, MAX_K = 0.10, 0.30, pc.GRADE_K[-1]
+D_MEAN_K, D_P95_K, MAX_K = 0.10, 0.30, pc.GRADE_K[-1]
 HE_DROP, HE_DROP_MIN = 0.30, 20.0
-SAME_CHI2 = 0.01
+SAME_CHI2, SAME_K, SAME_J = 0.01, 0.02, 5.0
+SEEN = {s: "one of the 12 pilot pairs, fitted before the rule took this form" for s in (
+    "isopropanol-water", "methylDiEthanolAmine-water", "224Trimethylpentane-nButanol", "ethanol-ethylAcetate",
+    "ethylBenzene-monochlorobenzene", "1122Tetrachloroethane-dimethylSulfoxide", "dimethylCarbonate-methanol",
+    "diNButylEther-nButanol", "nHeptane-nPropylAcetate", "benzene-ethanol", "2Methyl2Butanol-methanol",
+    "14Dioxane-cyclohexane")}
+SEEN.update({s: "the tool was tested on this pair before the rule took this form"
+             for s in ("nButanol-nHeptane", "methanol-water")})
 AZEO_K = 0.15
 RULE = "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)"
 MARK = "THE RULE OF PAIRS WITH HEATS"
@@ -202,15 +214,15 @@ def thermo_fragment(c1, c2, model, vals):
 """
 
 
-def fit_op(name, pl, model, start, bub, held, hts, sigma, origin, free_alpha=False,
-           band=None, score=False, proposal=None, parity=None):
+def fit_op(name, pl, model, start, bub, held, hts, sigma, origin, band=None,
+           score=False, proposal=None, parity=None):
     """One `kind T_bubble+HE` operation.  `score`: no iteration, the engine only
     computes the residuals of the parameters given."""
     c1, c2 = pl["c1"], pl["c2"]
-    keys = KEYS + (("alpha",) if model == "NRTL" and (free_alpha or score) else ())
+    keys = KEYS + (("alpha",) if model == "NRTL" and score else ())
     par = ""
     for k in keys:
-        lo, hi = ((0.01, 1.0) if score else ALPHA) if k == "alpha" else BOUNDS[model][k[0]]
+        lo, hi = (0.01, 1.0) if k == "alpha" else BOUNDS[model][k[0]]
         v = start.get(k, ALPHA0 if k == "alpha" else 0.0)
         par += f"            {{ path  {_path(c1, c2, k)};  initial {v:.10g};  min {lo:g};  max {hi:g}; }}\n"
     ev = ""
@@ -323,11 +335,20 @@ def score(pl, model, vals):
     return {"T": T, "H": H}
 
 
+def p95(v):
+    """The 95th percentile, linear between the order statistics."""
+    v = sorted(v)
+    h = 0.95 * (len(v) - 1)
+    k = min(int(h), len(v) - 2)
+    return v[k] + (h - k) * (v[k + 1] - v[k]) if len(v) > 1 else v[0]
+
+
 def tstat(sc, studies):
+    """(mean, max, points, 95th percentile) of |dT|."""
     v = [abs(x) for s in studies for x in sc["T"].get(s["doi"], [])]
     if any(x != x for x in v):
-        return float("inf"), float("inf"), len(v)
-    return (sum(v) / len(v), max(v), len(v)) if v else (None, None, 0)
+        return float("inf"), float("inf"), len(v), float("inf")
+    return (sum(v) / len(v), max(v), len(v), p95(v)) if v else (None, None, 0, None)
 
 
 def hstat(sc, arts):
@@ -353,6 +374,40 @@ def splits(pl, model, vals):
         if cut:
             out.append(T)
     return out
+
+
+def heat_curve(pl, model, vals, T):
+    """h^E (J/mol) at x = 0.01 ... 0.99: -R T^2 d(g/RT)/dT of the equation the
+    splits are judged with, by a central difference of 0.01 K."""
+    def g(T):
+        if model == "UNIQUAC":
+            comps = {c: (pc.COMP / f"{c}.dat").read_text() for c in (pl["c1"], pl["c2"])}
+            return crp.model_gmix(dict(vals, i=pl["c1"], j=pl["c2"], c_ij=0.0, c_ji=0.0), "UNIQUAC", comps, T)
+        t12, t21 = vals["a_ij"] + vals["b_ij"] / T, vals["a_ji"] + vals["b_ji"] / T
+        al = vals.get("alpha", ALPHA0)
+        G12, G21 = math.exp(-al * t12), math.exp(-al * t21)
+        return lambda x: x * (1 - x) * (t21 * G21 / (x + (1 - x) * G21) + t12 * G12 / (1 - x + x * G12))
+    lo, hi = g(T - 0.01), g(T + 0.01)
+    return [-crp.R_GAS * T * T * (hi(k / 100) - lo(k / 100)) / 0.02 for k in range(1, 100)]
+
+
+def curve_gap(pl, model, v1, v2):
+    """(K, J/mol): the largest difference between the curves of two parameter
+    sets, whatever the parameters are: the bubble curve at the pressure of the
+    largest series, h^E at the lowest, middle and highest heat temperature."""
+    P = pc._pressure(pl["studies"][0])
+    sc, rc, out, _ = run_ops(pl, [scan_op("c1", pl, model, P, v1), scan_op("c2", pl, model, P, v2)])
+    A, B = csv_rows(sc / "c1.csv"), csv_rows(sc / "c2.csv")
+    if rc or len(A) != 101 or len(B) != 101:
+        return float("inf"), float("inf")
+    T = sorted(r[0] for a in pl["heatFit"] + pl["heatHeld"] for h in a["sets"] for r in h["rows"])
+    try:
+        dH = max(abs(p - q) for t in {T[0], T[len(T) // 2], T[-1]}
+                 for p, q in zip(heat_curve(pl, model, v1, t), heat_curve(pl, model, v2, t)))
+    except (OverflowError, ValueError, ZeroDivisionError):
+        dH = float("inf")
+    dT = max(abs(p[1] - q[1]) for p, q in zip(A, B))
+    return (dT if dT == dT else float("inf")), (dH if dH == dH else float("inf"))
 
 
 # --------------------------------------------------------------------------
@@ -494,6 +549,7 @@ def plan(a, b, work, models=None, heats_only=False):
     rowsH = [r for a_ in pl["heatFit"] for h in a_["sets"] for r in h["rows"]]
     peak = max(abs(r[2]) for r in rowsH)
     s0 = max(SIGMA_MIN, SIGMA_FRAC * peak)
+    pl["heatScale"] = s0
     pl["sigma"] = s0 * math.sqrt(len(rowsH) / nT)
     pl["origin"] = (f"max({SIGMA_MIN:g} J/mol, {100 * SIGMA_FRAC:g} % of the largest fitted |H^E|, "
                     f"{peak:.0f} J/mol) = {s0:.1f} J/mol, times sqrt({len(rowsH)} heats / {nT} bubble "
@@ -540,14 +596,16 @@ def judge(pl, model, vals, fit):
          "heatHeld": (hstat(b, pl["heatHeld"]), hstat(a, pl["heatHeld"])),
          "splits": (splits(pl, model, pl["before"][model][1]), splits(pl, model, vals)),
          "azeo": None, "discarded": None}
-    if pl["discards"]:           # said, never judged: what the fit does with them
+    if pl["discards"]:           # never fitted, judged: the fit may not be worse on them
         n["discarded"] = tuple(discarded(pl, model, v) for v in (pl["before"][model][1], vals))
     bad = []
-    (bm, bx, _), (am, ax, _) = n["bubble"]
+    (bm, _, _, b95), (am, _, _, a95) = n["bubble"]
     if not am <= bm + D_MEAN_K:
         bad.append("bubbleMean")
-    if not (ax <= bx + D_MAX_K and ax <= MAX_K):
-        bad.append("bubbleMax")
+    if not (a95 <= b95 + D_P95_K and a95 <= MAX_K):
+        bad.append("bubbleP95")
+    if n["discarded"] and not n["discarded"][1][0] <= n["discarded"][0][0]:
+        bad.append("discardedWorse")
     if not heat_better(n["heat"][0][0], n["heat"][1][0]):
         bad.append("heats")
     if pl["bubHeld"] and not n["bubbleHeld"][1][0] <= n["bubbleHeld"][0][0] + D_MEAN_K:
@@ -631,14 +689,15 @@ def declaration(pl):
     for m, (rel, _) in pl["before"].items():
         s = pl["scoreBefore"][m]
         t, h = tstat(s, pl["studies"]), hstat(s, pl["heatFit"] + pl["heatHeld"])
-        bef.append(f"{m} ({rel}): bubble mean {t[0]:.3f} K, max {t[1]:.3f} K; heats mean "
-                   f"{h[0]:.0f} J/mol, max {h[1]:.0f} J/mol")
+        bef.append(f"{m} ({rel}): bubble mean {t[0]:.3f} K, 95th percentile {t[3]:.3f} K, max "
+                   f"{t[1]:.3f} K; heats mean {h[0]:.0f} J/mol, max {h[1]:.0f} J/mol")
     z = pl["azeo"]
+    seen = SEEN.get(curation_roots.pair_stem(c1, c2))
     return f"""  @@DECLARATION-BEGIN@@
   {MARK} (bin/curate/pairs_heats.py; docs/design/
   binary-pairs-from-open-measurements.md section 14).  Everything between these
   marks was written BEFORE the joint fit ran.
-
+{'' if not seen else f"  SEEN BEFORE: {seen}." + chr(10)}
   IDENTITY.  {c1} (CAS {pl['ident'][c1][1]}, InChIKey {pl['ident'][c1][2]})
   + {c2} (CAS {pl['ident'][c2][1]}, InChIKey {pl['ident'][c2][2]}), joined to
   the archive by InChIKey, never by name.
@@ -656,18 +715,19 @@ def declaration(pl):
 {_list([f"- {t}: {w}" for t, w in pl["heatAside"]])}
   AZEOTROPE IN THE BOILING DATA: {'none.' if not z else f"{z['kind']} at {z['P']:g} kPa, x_{c1} {z['x']:.3f},"}
 {'' if not z else f"  {z['T']:.2f} K (the lowest or highest measured point, doi {z['doi']})." + chr(10)}
-  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha {ALPHA0:g}; a second fit frees it in
-  {ALPHA[0]:g}-{ALPHA[1]:g} and is taken only if it converges inside, is identifiable, lowers
-  chi2 by {100 * ALPHA_GAIN:g} % and is accepted.  UNIQUAC c = 0.
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha is {ALPHA0:g}, or the better of {ALPHAS[1]:g} and
+  {ALPHAS[2]:g} if that lowers chi2 by {100 * ALPHA_GAIN:g} %; chosen before the acceptance.  UNIQUAC c = 0.
   WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
 {cc.wrap(f"{pl['sigma']:.4g} J/mol = " + pl['origin'] + '.')}
   THE CATALOGUE RECORD ON THESE SAME POINTS (before):
 {_list(bef)}
   ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
-  {D_MEAN_K:.2f} K and max by no more than {D_MAX_K:.2f} K (never above {MAX_K:g} K); heats mean down by
-  {100 * HE_DROP:g} % and by {HE_DROP_MIN:g} J/mol; the held-out articles by the same limits; one liquid
-  at nine temperatures from {pl['span'][0]:.1f} to {pl['span'][1]:.1f} K; both starts on one chi2; a
-  measured azeotrope still there.  Otherwise the catalogue record stands.
+  {D_MEAN_K:.2f} K and 95th percentile by no more than {D_P95_K:.2f} K (never above {MAX_K:g} K); heats
+  mean down by {100 * HE_DROP:g} % and by {HE_DROP_MIN:g} J/mol; the held-out articles by the same limits on
+  their means; the discarded points no worse in the mean; one liquid at nine
+  temperatures from {pl['span'][0]:.1f} to {pl['span'][1]:.1f} K; both starts on one chi2 ({100 * SAME_CHI2:g} %) or on one
+  curve ({SAME_K:g} K, {SAME_J:g} J/mol); a measured azeotrope still there.  Otherwise the
+  catalogue record stands.
   @@DECLARATION-END@@
 """
 
@@ -722,19 +782,28 @@ def proposal_name(stem, m):
     return f"{stem}.proposal.dat" if m == "NRTL" else f"{stem}.{m}.proposal.dat"
 
 
+def fit_names(m):
+    """{operation: alpha}: two starts at every alpha the rule allows."""
+    if m != "NRTL":
+        return {f"fit_{m.lower()}": None, f"fit_{m.lower()}_start2": None}
+    return {f"fit_nrtl{'' if al == ALPHA0 else f'_alpha{100 * al:.0f}'}{s}": al for al in ALPHAS for s in ("", "_start2")}
+
+
 def model_ops(pl, m, best=None, only=None):
-    """fit_<m>, fit_<m>_start2 and, for NRTL, fit_nrtl_alpha.  `best`: which one
-    writes the proposal (the record's)."""
+    """The fits of `fit_names`: from zero, and (start2) from the catalogue's
+    parameters.  `best`: which one writes the proposal (the record's)."""
     stem = curation_roots.pair_stem(pl["c1"], pl["c2"])
-    zero, cat, low = dict.fromkeys(KEYS, 0.0), pl["before"][m][1], m.lower()
-    cat = {k: cat[k] for k in KEYS}
-    todo = [(f"fit_{low}", zero, False), (f"fit_{low}_start2", cat, False)]
-    if m == "NRTL":
-        todo.append(("fit_nrtl_alpha", cat, True))
-    return "".join(fit_op(n, pl, m, s, pl["bubFit"], pl["bubHeld"], pl["heatFit"], pl["sigma"],
-                          pl["origin"], free_alpha=fa, band=pl["band"].get(m),
-                          proposal=proposal_name(stem, m) if n == (best or f"fit_{low}") else None)
-                   for n, s, fa in todo if only is None or n in only)
+    cat = pl["before"][m][1]
+    out = ""
+    for nm, al in fit_names(m).items():
+        if only is None or nm in only:
+            start = {k: cat[k] if nm.endswith("_start2") else 0.0 for k in KEYS}
+            if al is not None:
+                start["alpha"] = al
+            out += fit_op(nm, pl, m, start, pl["bubFit"], pl["bubHeld"], pl["heatFit"], pl["sigma"],
+                          pl["origin"], band=pl["band"].get(m),
+                          proposal=proposal_name(stem, m) if nm == (best or f"fit_{m.lower()}") else None)
+    return out
 
 
 def declare(pl):
@@ -772,11 +841,11 @@ def committed(case):
             and cc.EXTRACTS not in p.relative_to(case).as_posix()]
 
 
-def equation(m, free_alpha):
+def equation(m, alpha):
     if m == "NRTL":
         return ("tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij), Renon & Prausnitz "
                 "direction (src/thermo/activityCoefficient/NRTL.cpp); a_ij, a_ji, b_ij, b_ji"
-                + (" and alpha fitted" if free_alpha else " fitted, alpha 0.30 fixed"))
+                f" fitted, alpha {alpha:.2f} fixed (one of {', '.join(f'{x:.2f}' for x in sorted(ALPHAS))})")
     return ("tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T) [a in K], Abrams & Prausnitz "
             "(src/thermo/activityCoefficient/UNIQUAC.cpp); r and q each component's own record; "
             "a_ij, a_ji, b_ij, b_ji fitted, c = 0")
@@ -784,7 +853,9 @@ def equation(m, free_alpha):
 
 def nums(pl, n):
     """The before -> after sentence of the header and of the record."""
-    f = lambda p, u, d: f"{p[0][0]:.{d}f} -> {p[1][0]:.{d}f} {u} (max {p[0][1]:.{d}f} -> {p[1][1]:.{d}f})"
+    f = lambda p, u, d: (f"{p[0][0]:.{d}f} -> {p[1][0]:.{d}f} {u} ("
+                         + (f"95th percentile {p[0][3]:.{d}f} -> {p[1][3]:.{d}f}, " if len(p[0]) > 3 else "")
+                         + f"max {p[0][1]:.{d}f} -> {p[1][1]:.{d}f})")
     s = (f"mean |dT| {f(n['bubble'], 'K', 3)} over {n['bubble'][1][2]} bubble points of "
          f"{len(pl['studies'])} article(s); mean |dH| {f(n['heat'], 'J/mol', 0)} over "
          f"{n['heat'][1][2]} heats of {len(pl['heatFit']) + len(pl['heatHeld'])} article(s)")
@@ -803,15 +874,16 @@ def nums(pl, n):
     return s
 
 
-def curation_block(pl, m, n, bad, free_alpha):
+def curation_block(pl, m, n, bad, alpha):
     r = lambda v, d=4: "none" if v is None else f"{v:.{d}f}"
     L = [("rule", f'"{RULE}"'), ("activityModel", m), ("residual", '"T_bubble+HE"'),
-         ("objective", "leastSquares"), ("alphaFree", str(free_alpha).lower()),
+         ("objective", "leastSquares"), ("alphaFree", "false"),
          ("sigmaHE", f"{pl['sigma']:.4g} J/mol"),
          ("outliersDropped", sum(map(len, pl["discards"].values()))),
          ("bubbleArticles", len(pl["studies"])), ("bubbleArticlesHeldOut", len(pl["bubHeld"])),
          ("bubblePoints", n["bubble"][1][2]),
          ("meanAbsError", r(n["bubble"][1][0]) + " K"), ("meanAbsErrorBefore", r(n["bubble"][0][0]) + " K"),
+         ("p95AbsError", r(n["bubble"][1][3]) + " K"), ("p95AbsErrorBefore", r(n["bubble"][0][3]) + " K"),
          ("maxAbsError", r(n["bubble"][1][1]) + " K"), ("maxAbsErrorBefore", r(n["bubble"][0][1]) + " K")]
     if pl["bubHeld"]:
         L += [("heldOutMeanAbsError", r(n["bubbleHeld"][1][0]) + " K"),
@@ -824,13 +896,16 @@ def curation_block(pl, m, n, bad, free_alpha):
     if pl["heatHeld"]:
         L += [("heldOutHeatMeanAbsError", r(n["heatHeld"][1][0], 1) + " J/mol"),
               ("heldOutHeatMeanAbsErrorBefore", r(n["heatHeld"][0][0], 1) + " J/mol")]
+    if n["discarded"]:
+        L += [("discardedMeanAbsError", r(n["discarded"][1][0]) + " K"),
+              ("discardedMeanAbsErrorBefore", r(n["discarded"][0][0]) + " K")]
     L += [("oneLiquid", str(not n["splits"][1]).lower()),
           ("acceptance", "againstCatalogueRecord"),
           ("failed", f"( {' '.join(bad)} )"), ("verdict", "notAccepted" if bad else "accepted")]
     return "curation\n{\n" + "".join(f"    {k:<30} {v};\n" for k, v in L) + "}\n"
 
 
-def record_text(pl, m, prop, case_rel, n, bad, free_alpha):
+def record_text(pl, m, prop, case_rel, n, bad, alpha):
     c1, c2 = pl["c1"], pl["c2"]
     stem = curation_roots.pair_stem(c1, c2)
     hdr = f"""/*---------------------------------------------------------------------------*\\
@@ -842,7 +917,7 @@ def record_text(pl, m, prop, case_rel, n, bad, free_alpha):
   ThermoML Archive located them.  No measured point is in this record or this tree.
   The parameters are Choupo's own work.
 
-{cc.wrap("EQUATION: " + equation(m, free_alpha) + ".  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own vapour-pressure records.")}
+{cc.wrap("EQUATION: " + equation(m, alpha) + ".  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own vapour-pressure records.")}
 
 {cc.wrap("CATALOGUE RECORD -> THIS FIT, same points: " + nums(pl, n) + ".")}
 
@@ -859,19 +934,57 @@ pair {{ i {c1}; j {c2}; }}
 
 """
     rec = cc.record_from_proposal(prop, hdr, cc.case_record_fields(case_rel))
-    return rec.rstrip("\n") + "\n\n" + curation_block(pl, m, n, bad, free_alpha)
+    return rec.rstrip("\n") + "\n\n" + curation_block(pl, m, n, bad, alpha)
 
 
-def fitted(js, name, pl, free_alpha):
+def fitted(js, name, pl, alpha):
     d = (cc.op_result(js, name) or {}).get("diagnostics", {})
-    keys = KEYS + (("alpha",) if free_alpha else ())
-    vals = {k: d.get(_path(pl["c1"], pl["c2"], k)) for k in keys}
-    ok = d.get("converged") == 1 and not d.get("params_at_bound") and None not in vals.values()
-    if not free_alpha:
-        vals["alpha"] = ALPHA0
-    return {"ok": ok, "vals": vals, "chi2": d.get("chi2"), "corr": d.get("max_abs_corr"),
-            "identifiable": d.get("identifiable") == 1, "bound": d.get("params_at_bound"),
-            "converged": d.get("converged"), "verdict": d}
+    vals = {k: d.get(_path(pl["c1"], pl["c2"], k)) for k in KEYS}
+    known = None not in vals.values() and all(math.isfinite(v) for v in vals.values())
+    ok = d.get("converged") == 1 and not d.get("params_at_bound") and known
+    if alpha is not None:
+        vals["alpha"] = alpha
+    return {"ok": ok, "known": known, "vals": vals, "alpha": alpha, "chi2": d.get("chi2"),
+            "corr": d.get("max_abs_corr"), "converged": d.get("converged")}
+
+
+def choose(pl, m, fits):
+    """(the operation kept or None, the sentences that say why): the lower chi2
+    of the two starts at each alpha, then the alpha, on chi2 alone."""
+    note, best, low = "", {}, {}
+    for al in dict.fromkeys(f["alpha"] for f in fits.values()):
+        two = [q for q in fits if fits[q]["alpha"] == al]
+        known = [fits[q]["chi2"] for q in two if fits[q]["known"] and fits[q]["chi2"] is not None]
+        low[al] = min(known) if known else None
+        good = [q for q in two if fits[q]["ok"]]
+        if good:
+            c = min(fits[q]["chi2"] for q in good)
+            best[al] = next(q for q in good if fits[q]["chi2"] <= (1 + SAME_CHI2) * c)
+        note += "".join(f"{q} {'ran to a bound' if fits[q]['converged'] == 1 else 'did not converge'} "
+                        "and is removed.  " for q in two if not fits[q]["ok"])
+    if m != "NRTL":
+        return best.get(None), note
+    ref, pick = low[ALPHA0], best.get(ALPHA0)
+    other = [q for al, q in best.items() if al != ALPHA0]
+    for q in other:
+        note += (f"alpha {fits[q]['alpha']:.2f}: chi2 {fits[q]['chi2']:.4g} against "
+                 f"{'none' if ref is None else f'{ref:.4g}'} at {ALPHA0:.2f}.  ")
+    if other:
+        q = min(other, key=lambda o: fits[o]["chi2"])
+        if ref is None or fits[q]["chi2"] <= (1 - ALPHA_GAIN) * ref:
+            pick = q
+    return pick, note
+
+
+def starts(pl, m, fits, best):
+    """(agree, K, J/mol): the two starts at the alpha kept, on one chi2 or one curve."""
+    o = next(q for q in fits if q != best and fits[q]["alpha"] == fits[best]["alpha"])
+    if not fits[o]["known"]:
+        return False, None, None
+    dT, dH = curve_gap(pl, m, fits[best]["vals"], fits[o]["vals"])
+    a, b = fits[best]["chi2"], fits[o]["chi2"]
+    chi = fits[o]["ok"] and max(a, b) <= (1 + SAME_CHI2) * min(a, b)
+    return chi or (dT < SAME_K and dH < SAME_J), dT, dH
 
 
 def run(case, pl):
@@ -888,42 +1001,25 @@ def run(case, pl):
     for p in (pl["work"] / "extracts").glob("*.dat"):
         if p.name in keep:
             shutil.copy(p, case / cc.EXTRACTS / p.name)
-    res = {"pair": [pl["c1"], pl["c2"]], "case": cc.label(case), "models": {}}
+    res = {"pair": [pl["c1"], pl["c2"]], "case": cc.label(case), "models": {}, "heatScale": pl["heatScale"],
+           "azeo": pl["azeo"], "articles": [len(pl["bubFit"]), len(pl["bubHeld"]), len(pl["heatFit"]), len(pl["heatHeld"])]}
     ops, texts = "", []
     for m in pl["before"]:
-        low = m.lower()
-        names = [f"fit_{low}", f"fit_{low}_start2"] + (["fit_nrtl_alpha"] if m == "NRTL" else [])
         fits = {}
-        for nm in names:      # one operation a run: one that fails cannot stop another
+        for nm, al in fit_names(m).items():      # one operation a run: one that fails cannot stop another
             _, _, _, js = run_ops(pl, [model_ops(pl, m, only=(nm,))])
-            fits[nm] = fitted(js, nm, pl, nm == "fit_nrtl_alpha")
-        base = [nm for nm in names[:2] if fits[nm]["ok"]]
-        note = "".join(f"{nm} {'ran to a bound' if fits[nm]['converged'] == 1 else 'did not converge'}"
-                       + (f" (alpha {fits[nm]['vals']['alpha']:.3f})" if fits[nm]["vals"].get("alpha") else "")
-                       + " and is removed.  " for nm in names if not fits[nm]["ok"])
-        if not base:
-            res["models"][m] = {"accepted": False, "failed": ["noConvergence"]}
+            fits[nm] = fitted(js, nm, pl, al)
+        best, note = choose(pl, m, fits)
+        if best is None:
+            res["models"][m] = {"accepted": False, "failed": ["noConvergence"],
+                                "n": {k: (v, None) for k, v in (("bubble", tstat(pl["scoreBefore"][m], pl["studies"])),
+                                      ("heat", hstat(pl["scoreBefore"][m], pl["heatFit"] + pl["heatHeld"])))}}
             texts.append(f"{m}: NOT ACCEPTED (noConvergence): the catalogue record stands.  " + note)
             continue
-        low2 = min(fits[q]["chi2"] for q in base)
-        best = next(q for q in base if fits[q]["chi2"] <= (1 + SAME_CHI2) * low2)
-        fits[best]["same"] = len(base) == 2 and all(fits[q]["chi2"] <= (1 + SAME_CHI2) * low2 for q in base)
-        n, bad = judge(pl, m, fits[best]["vals"], fits[best])
-        fixed = {"n": n, "failed": bad}
-        free = False
-        if m == "NRTL" and fits["fit_nrtl_alpha"]["ok"]:
-            fa = fits["fit_nrtl_alpha"]
-            fa["same"] = True      # started from the catalogue's parameters; judged on its own chi2
-            n2, bad2 = judge(pl, m, fa["vals"], fa)
-            gain = 1 - fa["chi2"] / fits[best]["chi2"]
-            free = fa["identifiable"] and gain >= ALPHA_GAIN and not bad2
-            note += (f"alpha free: {fa['vals']['alpha']:.3f}, chi2 {-100 * gain:+.0f} %, "
-                     f"{'passes' if not bad2 else 'fails ' + ' '.join(bad2)}, "
-                     f"{'TAKEN' if free else 'not taken'}; {nums(pl, n2)}.  ")
-            res["alpha"] = {"alpha": fa["vals"]["alpha"], "gain": gain, "failed": bad2, "taken": free,
-                            "n": n2}
-            if free:
-                best, n, bad = "fit_nrtl_alpha", n2, bad2
+        same, gapT, gapH = starts(pl, m, fits, best)
+        note += ("The other start gave no parameters.  " if gapT is None else
+                 f"The two starts: curves within {gapT:.3f} K and {gapH:.1f} J/mol.  ")
+        n, bad = judge(pl, m, fits[best]["vals"], {"same": same})
         f = fits[best]
         sc, rc, out, js = run_ops(pl, [model_ops(pl, m, best=best, only=(best,))])
         prop = sc / proposal_name(stem, m)
@@ -931,15 +1027,16 @@ def run(case, pl):
             refuse(f"{best} of {rel} exited {rc} / wrote no proposal: {out[-600:]}")
         rp = case / "constant" / "parameters" / m / f"{stem}.dat"
         rp.parent.mkdir(parents=True, exist_ok=True)
-        rp.write_text(record_text(pl, m, prop.read_text(), rel, n, bad, free))
-        ops += model_ops(pl, m, best=best, only=[nm for nm in names if fits[nm]["ok"]])
+        rp.write_text(record_text(pl, m, prop.read_text(), rel, n, bad, f["alpha"]))
+        ops += model_ops(pl, m, best=best, only=[nm for nm in fits if fits[nm]["ok"]])
         v = f["vals"]
         texts.append(f"{m}: {'NOT ACCEPTED (' + ', '.join(bad) + '): the catalogue record stands' if bad else 'ACCEPTED'}.  "
                      f"{best}: a_ij {v['a_ij']:.4f}, a_ji {v['a_ji']:.4f}, b_ij {v['b_ij']:.4f}, b_ji "
                      f"{v['b_ji']:.4f}" + (f", alpha {v['alpha']:.3f}" if m == "NRTL" else "")
                      + f"; largest correlation {f['corr']:.3f}.  Catalogue record -> this fit: {nums(pl, n)}.  " + note)
         res["models"][m] = {"accepted": not bad, "failed": bad, "vals": v, "corr": f["corr"], "best": best,
-                            "n": n, "alphaFree": free, "fixed": fixed}
+                            "n": n, "alpha": f["alpha"], "gapK": gapT, "gapJ": gapH,
+                            "fits": {q: {k: v for k, v in g.items() if k != "vals"} for q, g in fits.items()}}
     if not ops:
         pd.write_text(props_text(pl, "".join(model_ops(pl, m) for m in pl["before"]), "  ".join(texts)))
         return res
@@ -1004,6 +1101,44 @@ def one(a, b, mode, models=None):
         shutil.rmtree(work, ignore_errors=True)
 
 
+TABLE = ("pair", "model", "seenBefore", "verdict", "failed", "alpha",
+         "bubbleArticlesFitted", "bubbleArticlesHeldOut", "heatArticlesFitted", "heatArticlesHeldOut",
+         "bubblePoints", "bubbleMeanBefore_K", "bubbleMean_K", "bubbleP95Before_K", "bubbleP95_K",
+         "bubbleMaxBefore_K", "bubbleMax_K", "heatPoints", "heatMeanBefore_Jmol", "heatMean_Jmol", "heatScale_Jmol",
+         "heldOutBubbleMeanBefore_K", "heldOutBubbleMean_K", "heldOutHeatMeanBefore_Jmol", "heldOutHeatMean_Jmol",
+         "discardedPoints", "discardedMeanBefore_K", "discardedMean_K", "splitsBefore", "splits",
+         "azeotropeMeasured", "azeotropeBefore", "azeotrope", "startsGap_K", "startsGap_Jmol", "maxCorrelation")
+
+
+def table(files, dest):
+    """One line a fit, from the outcomes `--run --json` wrote."""
+    import csv
+    rows = []
+    for r in (r for f in files for r in json.loads(Path(f).read_text())):
+        for m, q in r.get("models", {}).items() if isinstance(r.get("models"), dict) else ():
+            n = q.get("n", {})
+            two = lambda k, i, d: ["" if s is None or s[i] is None else f"{s[i]:.{d}f}" for s in n.get(k) or (None, None)]
+            az = lambda z: "" if not z else "none" if not z[0] else f"{z[0]} x {z[1]:.3f} {z[2]:.2f} K"
+            z, zz = r["azeo"], n.get("azeo") or (None, None)
+            sp = n.get("splits") or (None, None)
+            fx = lambda k, d: "" if q.get(k) is None else f"{q[k]:.{d}f}"
+            stem = curation_roots.pair_stem(*r["pair"])
+            rows.append(dict(zip(TABLE, [stem, m, "yes" if stem in SEEN else "no",
+                "accepted" if q["accepted"] else "notAccepted", " ".join(q["failed"]), fx("alpha", 2), *r["articles"],
+                n["bubble"][0][2], *two("bubble", 0, 3), *two("bubble", 3, 3), *two("bubble", 1, 3), n["heat"][0][2],
+                *two("heat", 0, 1), f"{r['heatScale']:.1f}", *two("bubbleHeld", 0, 3), *two("heatHeld", 0, 1),
+                (n.get("discarded") or ((0, 0, 0),))[0][2], *two("discarded", 0, 3),
+                *("" if s is None else len(s) for s in sp),
+                az(z and (z["kind"], z["x"], z["T"])), az(zz[0]), az(zz[1]), fx("gapK", 4), fx("gapJ", 2), fx("corr", 4)],
+                strict=True)))
+    rows.sort(key=lambda r: (r["pair"], r["model"]))
+    with open(dest, "w", newline="") as f:
+        w = csv.DictWriter(f, TABLE, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
 def commit_declarations(cases):
     cc.git(["add", "--"] + [str(p) for c in cases for p in committed(c)])
     cc.git(["commit", "-q", "-m", f"Pairs with heats of mixing: {len(cases)} declaration(s), before any fit"])
@@ -1025,7 +1160,8 @@ def main(argv):
     for f in ("list", "declare", "run", "promote"):
         q.add_argument("--" + f, action="store_true")
     q.add_argument("--only", nargs="*", help="record stems, e.g. isopropanol-water")
-    q.add_argument("--json", help="write the outcome here")
+    q.add_argument("--json", nargs="+", help="write the outcome here; with --table, read these")
+    q.add_argument("--table", metavar="CSV", help="write one line a fit from the --json outcomes, run nothing")
     for s in (p, q):
         s.add_argument("--no-commit", action="store_true")
     a = ap.parse_args(argv)
@@ -1049,6 +1185,9 @@ def main(argv):
         except Refused as ex:
             cc.say("choupo-curate: REFUSED\n  " + str(ex))
             return 1
+    if a.table:
+        cc.say(f"{len(table(a.json, a.table))} fits -> {a.table}")
+        return 0
     todo = [c for c in candidates() if not a.only or c[0] in a.only]
     for s in set(a.only or []) - {c[0] for c in todo}:
         cc.say(f"[{s}] no catalogue pair with an excess-enthalpy block")
@@ -1076,7 +1215,7 @@ def main(argv):
         cc.say(f"[{stem}] {r['outcome'][:260]}  ({r['seconds']} s)")
         out.append(r)
         if a.json:
-            Path(a.json).write_text(json.dumps(out, indent=1, default=str))
+            Path(a.json[0]).write_text(json.dumps(out, indent=1, default=str))
     if done and not a.no_commit:
         commit_declarations(done)
     cc.say(f"{len(out)} pair(s): " + ", ".join(f"{sum(1 for r in out if r['outcome'].startswith(w))} {w}" for w in

@@ -1396,6 +1396,8 @@ that file's docstring and constants; each case under `data/curation/heats/`
 carries its declaration, written and committed before the fit.  Nothing is
 promoted: `--promote` refuses, because no gate arm holds this rule yet.
 
+### 14.1 The pilot, under the first rule
+
 The pilot, catalogue record -> joint fit on the same points (all of them, the
 held-out articles included).  `held out`: the articles no fit saw.
 
@@ -1442,3 +1444,31 @@ What the pilot shows about the rule:
 These limits were set before the fits and have not been changed after them.
 A pair whose only records come from bubble pressures cannot use this rule: the
 engine has no residual with bubble pressures and heats together.
+
+### 14.2 The rule as amended after the pilot (2026-12-25)
+
+Four changes, decided after the 12 results of 14.1 had been seen and written here
+before any further fit.  Everything else in the rule stays.
+
+* **The discarded points are judged.**  The points the outlier stage sets aside are
+  still never fitted; a pair is refused (`discardedWorse`) if their mean |dT| is
+  higher after the joint fit than under the catalogue record.  No margin.
+* **The bubble maximum is judged by the 95th percentile** (linear between order
+  statistics, all kept points): up by no more than 0.30 K, never above 4 K
+  (`bubbleP95`).  The worst point is reported, not judged.
+* **Two starts agree on one chi2 (1 %) or on one curve**: less than 0.02 K apart in
+  bubble temperature (101 compositions at the pressure of the largest series) and
+  less than 5 J/mol in heat (99 compositions at the lowest, middle and highest
+  heat temperature), whatever the parameters do.  A second start that ended on a
+  bound or stopped early is compared by its curve; the fit kept must be converged
+  and off every bound.
+* **alpha is 0.20, 0.30 or 0.47, never free.**  Two starts at each.  The better of
+  0.20 and 0.47 is taken only if its chi2 is at most 0.80 of the lowest chi2
+  reached at 0.30.  The choice is made on chi2 alone; every test, the false split
+  included, is applied to the value taken, with no falling back.
+
+Because the changes answer the 12 pilot pairs, those pairs cannot test them.  The
+test is 12 other pairs, drawn blind: every qualifying pair less the 12 and less
+the two the tool was tried on (nButanol-nHeptane, methanol-water), ordered by the
+sha256 of the record stem, the first 12.  A pair passes only if every record it
+holds is accepted; fewer than 8 of 12 stops the work.
