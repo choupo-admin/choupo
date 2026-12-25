@@ -56639,6 +56639,17 @@ dynamics of distillation processes---I'', \emph{Chemical Engineering Science}
 curve equation and the classification of its singular points
 (Eq.~\ref{eq:residue-curve}).
 
+\bibitem{EU2016902} European Commission, Commission Implementing Decision (EU) 2016/902 of 30 May 2016 establishing best available techniques (BAT) conclusions for common waste water and waste gas
+treatment/management systems in the chemical sector, \emph{Official Journal of the European Union} L~152 (9.6.2016) 23--42.  Section 3.4, Tables 1 and 2, read in the HTML text of EUR-Lex on 2026-12-25.
+
+\bibitem{LawrenceMcCarty1970} Lawrence, A.\ W.\ and McCarty, P.\ L., Unified Basis for Biological Treatment Design and Operation, \emph{Journal of the Sanitary Engineering Division} \textbf{96}(3) (1970) 757--778, doi:10.1061/jsedai.0001126.
+Matched by record; the text was not read.
+
+\bibitem{Moore2020} Moore, L., \emph{\#4: Introduction to Activated Sludge Biokinetics}, training slides, Oak Ridge National Laboratory, U.S.\ Department of Energy Better Plants Program, October 2020.  Slide 12
+(growth values), slides 9 and 13 (effluent and volume), slide 18 (oxygen).
+
+\bibitem{WangAniline2003} Wang, J.-L., Mao, Z.-Y.\ and Wu, W.-Z., Microbial Degradation of Aniline by Bacterial Consortium, \emph{Biomedical and Environmental Sciences} \textbf{16} (2003) 398--404.  The abstract was read.
+
 \bibitem{SundaresanKrishnaswamy1978} Sundaresan, K. R., \& Krishnaswamy,
 P. R., ``Estimation of time delay, time constant parameters in time,
 frequency, and Laplace domains'', \emph{Can.\ J.\ Chem.\ Eng.}\
@@ -58392,6 +58403,42 @@ PID on $T_{\mathrm{jacket}}$ with $K_p = 4$, $K_i = 0.04$, $K_d = 0$
 drives $T$ to 350\,K and holds it to within $10^{-4}$\,K at
 $t = 1500$\,s.
 \end{tutoriallink}
+
+\subsection{The treatment train of a liquid effluent}\label{sec:effluent-treatment-train}
+The EduTool \emph{Liquid effluents} (C206) follows the waste water of the aniline plant \code{plant/aniline01\_gas\_phase} through the usual treatment steps.  Its rows are native runs stored by
+\file{bin/curate/c206\_effluent\_rows.py}; what the engine does not compute is arithmetic of the page, named here.  Symbols: $c$ a concentration of oxygen demand (mg/L); $\dot V$ the water (m$^3$/h); $\dot L$, $\dot G$ liquid and gas (kmol/h);
+$K$ the ratio $y/x$ at equilibrium; $S$ the stripping factor; $N$ ideal stages; $s$, $x$ the oxygen demand of substrate and organisms in the basin (mg/L); $\theta$ the residence time, which is the sludge age when no settler returns organisms (d).
+\paragraph{Oxygen demand and the limit.}  The chemical oxygen demand of a known substance follows from its combustion with the nitrogen left as ammonia, C$_6$H$_7$N + 7\,O$_2$ $\to$ 6\,CO$_2$ + 2\,H$_2$O + NH$_3$: 2.405~g/g for aniline.
+The part to remove is $1 - c_\mathrm{limit}/c_\mathrm{in}$, and the load is $\dot V c$, which dilution leaves unchanged.  The plant sends 5025~kg/h with 200~kg/h of aniline, 481~kg/h of oxygen demand at 95\,400~mg/L; at 100~mg/L, the upper end of the range in the European decision\cite{EU2016902},
+99.9~\% has to go.
+\paragraph{Neutralization.}  Runs of \code{neutralisation01\_hcl\_naoh\_heat} with the caustic flow changed.  With $c_\mathrm{salt}$ the salt formed at the full dose, a strong acid at a pH below 7 is short of the part $10^{-\mathrm{pH}}/c_\mathrm{salt}$ of its dose: the window from pH 6 to 9 is
+0.040~\% of the dose at 0.0276~mol/L.  The heat of the run is 56.4~kJ/mol (Parker\cite{Parker1965} for its anchor).
+\paragraph{Stripping.}  \code{Stripper} with a heat balance on every stage (\file{src/unitOperations/separation/KremserStageEnergy.H}) against the constant-$K$ equation of Kremser,
+\begin{equation}
+  S = \frac{K \dot G}{\dot L}, \qquad \frac{x_\mathrm{out}}{x_\mathrm{in}} = \frac{S - 1}{S^{N+1} - 1} . \label{eq:effluent-kremser}
+\end{equation}
+At $\dot G/\dot L = 1$ and $N = 6$ the equation leaves $3\times10^{-4}$ of the ammonia and the run $2\times10^{-2}$, because the water cools from 330 to 313~K.  The unit holds the solvent in the liquid; a gas saturated at the 315.6~K of its exit would carry 9.5~kmol/h of water, whose evaporation takes
+2.4 times the heat that the ammonia took.  For the aniline water $K$ is read in an \code{isothermalFlash} on the plant's UNIQUAC pair at the bubble point: 3.45 at 372.6~K and 0.331 at 40~$^\circ$C and 1~atm.  With open steam that is condensed and whose water layer returns to the top of the tower, the liquid is feed plus steam,
+\begin{equation}
+  S = \frac{K \dot G}{\dot F + \dot G} \;\Rightarrow\; \dot G = \frac{S \dot F}{K - S} , \label{eq:effluent-open-steam}
+\end{equation}
+which gives 3.7~t/h of steam at $S = 1.5$, 9 stages to one percent of the strength and 15 to the limit.
+\paragraph{Precipitation.}  \code{flash16\_calcite\_precipitation}: 30.00~mol/h of calcium enter, 12.37 stay dissolved and 17.63 leave as calcite.
+\paragraph{The aerated basin.}  A \code{dynamicCSTR} of constant volume (Section~\ref{ch:dyn-cstr}) without a settler, run to rest, with growth and decay as two laws of \code{type expression} over substances counted by mass, as in Section~\ref{sec:fedbatch-mazzoleni}.  All three are counted in oxygen demand, so that growth reads
+$s \to Y\,x + (1 - Y)\,\mathrm{O_2}$ and decay $x \to \mathrm{O_2}$:
+\begin{equation}
+  r_\mathrm{growth} = \frac{\mu_\mathrm{max}}{Y}\,\frac{s}{K_s + s}\,x , \qquad r_\mathrm{decay} = k_d\,x . \label{eq:effluent-monod}
+\end{equation}
+At rest the organisms grow as fast as they leave, $\mu_\mathrm{max} s/(K_s + s) - k_d = 1/\theta$, hence
+\begin{equation}
+  s = \frac{K_s (1 + k_d \theta)}{\theta(\mu_\mathrm{max} - k_d) - 1}, \qquad x = \frac{Y (s_0 - s)}{1 + k_d \theta}, \qquad \frac{1}{\theta_\mathrm{min}} = \mu_\mathrm{max}\frac{s_0}{K_s + s_0} - k_d , \label{eq:effluent-sludge-age}
+\end{equation}
+in which $s$ does not depend on the feed $s_0$\cite{LawrenceMcCarty1970}.  The nine runs return Eq.~\eqref{eq:effluent-sludge-age} within $10^{-5}$ of its value.  Growth values: the typical ones for sewage at 20~$^\circ$C of a training course\cite{Moore2020}, $\mu_\mathrm{max} = 5.0$~d$^{-1}$, $K_s = 60$~mg/L of BOD$_5$, $k_d = 0.08$~d$^{-1}$,
+$Y = 0.6$~g of volatile solids per g of BOD$_5$, turned into oxygen units with BOD$_5$ = 0.67 of the ultimate demand and 1.42~g of oxygen per g of volatile solids: $K_s = 89.6$~mg/L and $Y = 0.571$.  Washout stands at 0.240~d for a feed of 500~mg/L; at 5~d 5.31~mg/L are left.  In a vessel that keeps its total moles, a substance counted as one kilomole per kilogram displaces water, so
+the feed is written with a constant sum of moles and the residence time is then exact.
+\paragraph{The settler} is arithmetic of the page: the organisms of a run, divided by 1.42, held at 2500~mg/L.  At 5~d and 100~m$^3$/h, 12\,000~m$^3$ become 680.
+\paragraph{Validity.}  One degradable substrate, oxygen in excess, no nitrification, no inhibition, no inert solids; the growth values are not those of aniline.  The $K$ of aniline rests on a pair fitted to liquid-liquid data and on a vapor-pressure equation extended below 420.7~K.  A culture taken from the sludge of a chemical plant degraded aniline up to
+500~mg/L\cite{WangAniline2003}; the plant's water holds about 40\,000.  Nothing in the chapter is compared with a treatment plant.
 
 % ---------------------------------------------------------------------
 \section{The steady storage tank: inventory without a transformation}\label{sec:storage-tank}

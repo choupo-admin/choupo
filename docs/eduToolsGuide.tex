@@ -1325,6 +1325,14 @@ A handbook chapter of the optimisation family.  Three water-using operations wit
 Theory: Theory Guide, \emph{Water-using operations with a fixed contaminant load: the least fresh water} (\theorydest{sec:water-network}).
 \declaredanchor{sec:water-network}
 
+\subsection*{Liquid effluents \quad(\code{tool=effluent-treatment})}\label{sec:edu-effluent-treatment}
+A handbook chapter (C206), live, the first of the node \emph{Effluents and emissions} of the branch on design and economics.  It follows one water, the 5~t/h with four percent of aniline that leave the aniline plant, and asks which treatment steps bring it to the limit, in which order and at what cost.  Nine sections: the streams that leave a
+plant; the oxygen demand, the efficiency that a limit asks for and why dilution changes nothing; recovery before treatment and the order of the steps; neutralization and its narrow window; stripping, with the cooling of the water and the water that evaporates; precipitation and settling with a calcium balance; the biological basin, washout and sludge age; the load shared between oxygen and
+sludge; and the route chosen for the aniline water.  Eleven worked examples, nine figures, four problems with solutions, a quiz of seven and the limits.  Two controls choose recorded runs: the dose of caustic soda for two acids, and the sludge age from 0.2 to 20 days.
+Rows are marked engine, page, reference or assumption.  The page starts no run: \file{effluentTreatmentTable.json} holds native runs written by \file{bin/curate/c206\_effluent\_rows.py}.  The steam for the aniline water, the settler and the last chart are page arithmetic; the growth values are typical ones for sewage and the limits those of one European decision.  Nothing on the page is validated against a treatment plant.
+Theory: Theory Guide, \emph{The treatment train of a liquid effluent} (\theorydest{sec:effluent-treatment-train}).
+\declaredanchor{sec:effluent-treatment-train}
+
 
 \subsection*{How a heat pump works \quad(\code{tool=heat-pump-cycle})}\label{sec:edu-heat-pump-cycle}
 A handbook chapter on the vapour-compression machine (C776, slices A1 to A3), live.  It starts with the one

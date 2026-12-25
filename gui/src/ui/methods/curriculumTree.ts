@@ -644,6 +644,22 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
           ],
         },
+        //  C206: two chapters share this node, the liquid effluents and the gas emissions; the second joins when it is live.
+        {
+          id: "effluents-emissions", title: "Effluents and emissions",
+          intro: "What leaves a plant beside its product, how much of it a river or the air may receive, and which treatment steps bring it there, in which order.",
+          children: [
+            { tool: "effluent-treatment", label: "Liquid effluents", why: "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need." },
+          ],
+          seeAlso: [
+            { tool: "water-network", why: "Water that is never taken in never has to be cleaned." },
+            { tool: "sour-water", why: "A stripper in which ammonia and acid gases hold one another as ions." },
+            { tool: "solid-liquid-separation", why: "The settler and the thickener behind every step that makes a solid." },
+            { tool: "cyclones", why: "Dust taken out of a gas before it leaves." },
+            { tool: "reactive-absorption", why: "A gas washed with a liquid that reacts with it." },
+            { tool: "stack-dispersion", why: "What arrives at the ground from a stack." },
+          ],
+        },
         {
           id: "sizing-selection", title: "Sizing and commercial selection",
           children: [

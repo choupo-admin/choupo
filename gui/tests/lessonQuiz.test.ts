@@ -77,6 +77,7 @@ import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnConvergenceLesson.js";
+import { EFFLUENT_QUIZ, EFFLUENT_STEPS } from "../src/ui/methods/effluentTreatmentLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
@@ -735,6 +736,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "column-convergence": {
     quiz: CONVERGENCE_QUIZ, quizName: "CONVERGENCE_QUIZ", lesson: CONVERGENCE_STEPS, lessonName: "CONVERGENCE_STEPS",
     file: "src/ui/methods/ColumnConvergenceTool.tsx",
+  },
+  "effluent-treatment": {
+    quiz: EFFLUENT_QUIZ, quizName: "EFFLUENT_QUIZ", lesson: EFFLUENT_STEPS, lessonName: "EFFLUENT_STEPS",
+    file: "src/ui/methods/EffluentTreatmentTool.tsx",
   },
   "absorption-chiller": {
     quiz: CHILLER_QUIZ, quizName: "CHILLER_QUIZ", lesson: CHILLER_STEPS, lessonName: "CHILLER_STEPS",

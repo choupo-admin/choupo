@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "operating-window"
   | "quality-control" | "layers-of-protection"
   | "plant-test"
   | "loop-instruments"
@@ -597,6 +597,16 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   //  C1061 (2026-12-24): the machine that cold-from-heat draws, closed state by state on libr04_single_effect_chiller; rows
   //  recorded by bin/curate/c1061_chiller_rows.py.
+  {
+    id: "effluent-treatment", level: "core",
+    blurb: "One waste water followed from plant to river, step by step.",
+    label: "Liquid effluents",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How the treatment of a liquid effluent is put together, on the waste water of an aniline plant: the list of streams that leave a plant; chemical oxygen demand from a balanced equation; the efficiency a limit asks for, and why dilution changes nothing; recovery before treatment and the usual order of the steps; neutralization and its narrow window; stripping with the stripping factor, the cooling of the water and the water that evaporates; precipitation and settling with a calcium balance; the biological basin, washout, sludge age, the settler, and the load shared between oxygen and sludge; and the route chosen for that water.  Eleven worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:effluent-treatment-train",
+    fedBy: "gui/src/ui/methods/effluentTreatmentTable.json (bin/curate/c206_effluent_rows.py: nine plants, neutralisation01, stripper01, flash16, thickener01 and an aerated basin on choupoCtrl)",
+  },
   {
     id: "absorption-chiller", level: "core",
     blurb: "Hot water in, cold out: one chiller and its two walls.",

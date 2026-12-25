@@ -418,6 +418,12 @@ ENTRIES = [
        [PY, "bin/curate/c546_convergence_rows.py", "--check"], "build",
        note="C546: the iterates, attempts and verdicts of rigorous columns (column02, 03, 22, 25, 29, 29b, 30 with a word or a rate changed), read by "
             "the chapter column-convergence; --check compares within bands (counts 2, march steps 5 %); needs the built engine and the hook CHOUPO_COLUMN_FREEZE"),
+    _e("effluentTreatmentTable", ["gui/src/ui/methods/effluentTreatmentTable.json"],
+       [PY, "bin/curate/c206_effluent_rows.py"],
+       [PY, "bin/curate/c206_effluent_rows.py", "--check"], "build",
+       note="C206: streams that leave nine plants, pH against the caustic dose, the ammonia stripper, aniline at its boiling point, a calcium balance "
+            "and an aerated basin over nine sludge ages, read by the chapter effluent-treatment; --check does not re-run the slow plants, whose "
+            "stream flows it holds to their goldens; needs the built engine"),
     _e("absorptionChillerTable", ["gui/src/ui/methods/absorptionChillerTable.json"],
        [PY, "bin/curate/c1061_chiller_rows.py"],
        [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",

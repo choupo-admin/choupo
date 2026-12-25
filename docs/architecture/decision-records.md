@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 328 records already exist
+## 1. Why an index, when 329 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 328 design records, **232 state a rejected alternative and 96 do not** —
+- Of 329 design records, **232 state a rejected alternative and 97 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -422,6 +422,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c546-column-convergence.md`](../design/c546-column-convergence.md) | DESIGN | no | **2026-12-24, C546 DESIGNED and BUILT the same day** -- a chapter `column-convergence` on recorded iterates of shipped columns: the rows of a stage and their norm, sweeps against Newton, the temperature front that stalls column22 while its norm falls, the four starts, what a declared start changes, a floor and the specification behind it, a converged column refused for two liquids.  Measured while building: what orders 34 starts is the distance the front has to move, not the initial norm nor the side of D = Fz; the design's side rule is withdrawn in its last section. |
 | [`c1062-identification.md`](../design/c1062-identification.md) | DESIGN | no | **2026-12-24, C1062 DESIGNED** -- a chapter `plant-test` on the reactor of `ctrl17_step_reaction_curve`: a step test read by ruler, two crossings and a fit, three tuning rules and the loop closed with each, a sample line that upsets the old settings, a test of 127 pulses, tests spoiled by a restless feed, and the gain at other states. No engine change; its last section says what the build changed. |
 | [`c1065-reactive-absorption.md`](../design/c1065-reactive-absorption.md) | DESIGN | no | **2026-12-24, C1065 DESIGNED and BUILT the same day** -- a chapter `reactive-absorption` on the shipped CO2 and caustic tower: capacity and rate as two ideas, the share of the gas film, the film with its two ends and the reaction depth, Ha by hand, the limit of the hydroxide supply, the balance along the bed, what 90 % costs, and twelve measured runs as a bound that names no cause and validates nothing. No engine change; its last section says what the build measured differently. |
+| [`c206-effluents.md`](../design/c206-effluents.md) | DESIGN | no | **2026-12-25, C206 DESIGNED; its first chapter BUILT the same day** -- a chapter `effluent-treatment` that follows the waste water of the aniline plant through the usual steps: oxygen demand and limit, recovery before treatment, neutralization, stripping, a solid, a biological basin on `choupoCtrl`, and the route chosen; the second chapter (`gas-emissions`) is sketched. No engine change; its last section says what the build changed. |
 | [`c1062-momentum.md`](../design/c1062-momentum.md) | DESIGN | no | **2026-12-24, C1062 (momentum) DESIGNED and BUILT the same day** -- a chapter `velocity-profile` on one tube with four liquids: the linear shear stress, the flow curve, the profile by three rings and then as an integral closed on the engine's mean and plug velocities, the effective viscosity, and the viscous sublayer estimated from the wall stress. No turbulent profile is drawn. No engine change; its last section says what the build changed. |
 | [`c1062-instrumentation.md`](../design/c1062-instrumentation.md) | DESIGN | no | **2026-12-24, C1062 (2 of 2) DESIGNED and BUILT the same day** -- a chapter `loop-instruments` on the reactor of `ctrl17_step_reaction_curve` with its temperature loop: a pocket, a tube, a pocket that loses heat, noise, a filter, a long sample time and a jacket at its limit, one change at a time, the panel set beside the reactor. The engine has no sensor model, so small vessels stand for the instruments. No engine change; its last section says what the build changed. |
 | [`c1062-heat-transfer.md`](../design/c1062-heat-transfer.md) | DESIGN | no | **2026-12-24, C1062 (2 of 2) DESIGNED and BUILT the same day** -- a chapter `film-coefficient` for the empty node of heat transfer: two exchangers with one kind of tube, the coefficient as a conductivity over an equivalent still layer, the price of a faster flow, the film that controls, condensing and boiling films, two correlations on one exchanger, and a pipe and a coated wire in a room by hand arithmetic. No engine change; its last section says what the build changed. |
@@ -482,7 +483,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**96 of 328 records state no rejected alternative.**  For a FORUM or a STUDY
+**97 of 329 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
