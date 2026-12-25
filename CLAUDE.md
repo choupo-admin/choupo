@@ -161,7 +161,11 @@ by two variables; a case is self-contained.  Detail: `docs/ai/case-layout.md`.
 
 `data/standards/` is frozen and curated (the engine refuses to write there);
 `data/local/` is private.  Precedence `case > standards > local >
-idealDefault`; a local value is announced UNVERIFIED.  Cite the PRIMARY; no
+predicted > idealDefault`; a local value is announced UNVERIFIED.  The
+predicted tier (a published model's values, one table per kind in
+`data/standards`, `docs/design/predicted-tier.md`) is read only when no record
+exists, announced on every run, and loses to an ideal pair the case authorises
+by name.  Cite the PRIMARY; no
 third-party databank values; a NonCommercial compilation is never a value's
 origin.  Sample data (isotherms, kinetics) lives in the case.  Papers:
 `~/Choupo-Literature` (read `INDEX.md` before asking for one).
