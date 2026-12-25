@@ -47,6 +47,9 @@ import {
   AbsorptionFigure, BoundPlot, CarnotPairFigure, EjectorFigure, LiftFigure, RejectedHeatFigure, ThreeMachinesFigure,
 } from "./ColdFromHeatFigures.js";
 
+import { ColdWaterMachine, VaporVolumes, useColdKnobs } from "./ColdWaterGlass.js";
+import { volumePrediction } from "./coldWaterGlassFacts.js";
+
 export const COLD_THEORY_LABEL = "sec:cold-from-heat";
 
 const g3 = sig(3), g4 = sig(4), g5 = sig(5);
@@ -287,7 +290,7 @@ function Problems({ r, busy, err }: { r: RunResult | null; busy: boolean; err: s
 
 // ---- the chapter ---------------------------------------------------------------------------
 
-export type ColdParts = Record<"machines" | "bound" | "water" | "absorption" | "heatRatio" | "jet" | "compare" | "problems", React.ReactNode>;
+export type ColdParts = Record<"machines" | "bound" | "glass" | "volumes" | "water" | "absorption" | "heatRatio" | "jet" | "compare" | "problems", React.ReactNode>;
 
 export function coldBlocks(parts: ColdParts): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
@@ -296,7 +299,7 @@ export function coldBlocks(parts: ColdParts): LessonBlock[] {
   const first = section("bound", 1, bench(parts.bound));
   return [
     //  the three machines stand before the first paragraph: it reads them
-    { ...first, pieces: [bench(parts.machines), ...first.pieces] }, section("water", 2, bench(parts.water)), section("absorption", 3, bench(parts.absorption)),
+    { ...first, pieces: [bench(parts.machines), ...first.pieces] }, section("water", 2, bench(parts.glass), { kind: "predict", id: volumePrediction().id, children: parts.volumes }, bench(parts.water)), section("absorption", 3, bench(parts.absorption)),
     section("heat-ratio", 4, bench(parts.heatRatio)), section("jet", 5, bench(parts.jet)), section("compare", 6, bench(parts.compare)),
     { id: "problems", title: "Open problems", pieces: [bench(parts.problems)] },
   ];
@@ -309,6 +312,7 @@ export function ColdFromHeatTool({ run: given }: { run?: RunResult | null } = {}
   const busy = !injected && liveRun.busy;
   const err = injected ? null : liveRun.err;
   const t = boundTemperatures(r);
+  const [knobs, setKnob] = useColdKnobs();
   const doc: LessonDoc = {
     form: "handbook",
     title: "Cold from heat",
@@ -324,9 +328,12 @@ export function ColdFromHeatTool({ run: given }: { run?: RunResult | null } = {}
     steps: COLD_STEPS,
     quiz: COLD_QUIZ,
     limits: COLD_LIMITS,
+    predictions: [volumePrediction()],
     blocks: coldBlocks({
       machines: <ThreeMachinesFigure />,
       bound: <Stack gap="md"><CarnotPairFigure r={r} /><BoundCard r={r} busy={busy} /><BoundPlot r={r} /></Stack>,
+      glass: <ColdWaterMachine k={knobs} set={setKnob} />,
+      volumes: <VaporVolumes k={knobs} set={setKnob} />,
       water: <Stack gap="md"><LiftFigure r={r} /><WaterCard r={r} busy={busy} /></Stack>,
       absorption: <Stack gap="md"><AbsorptionFigure /><AbsorptionBox /></Stack>,
       heatRatio: <HeatRatioCard r={r} busy={busy} />,
