@@ -21,44 +21,53 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-12";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/diisopropanolamine.dat"
         {
             type          imported;
-            sha256        "c2ec9cbb21efcdb834976486f14b39c90c4c875ef9842089adef8c43f9588a49";
-            computationalSha256 "e7c55a34c9543ee21a02421bd49b4031e5343165906066546d0634148aa847e6";
+            sha256        "474a3f21bfe0161dd121d11bc76f55fc57390104e6802f6961b6674eec5a865c";
+            computationalSha256 "51ef2b497e6319cd090d277be0b4ba367eef542a04129b584c8f211e7c6f09ca";
             origin        "data/standards/components/diisopropanolamine.dat";
-            originSha256  "e78e3ae9f478afcbfa263495710222d183165c28e0cddba9308b12d81d226a3f";
+            originSha256  "b2c01e7a248d2809d12a4839a11aed9a1c258c1a148a0a8f935746842ae1bb87";
             release       Choupo-2608;
         }
         "components/mCresol.dat"
         {
             type          imported;
-            sha256        "d1e5e6f593eb8b235a4f10546f6760356d7c7b5406f6503a74cdcddc8121ef92";
-            computationalSha256 "7d77407ef5cbbd0d6de9e1463068a820b32e3adc6dd691e917966af5d8fcf5be";
+            sha256        "0893d8238953664fb0dc732a15fad152a3c9fcd9920946e4bbe4bca865c2fb15";
+            computationalSha256 "b8072c8689fae5d4a86507f2c6851680223f366bec281111b99a5780842ed41e";
             origin        "data/standards/components/mCresol.dat";
-            originSha256  "8d8f5546a810c7ea24e054ecfd2ae719218d46eefd851cc388397a0711dacb28";
+            originSha256  "d48dd3aa7468d1646b63c01844ebed0364d924207d004f5fb70d0d569fdf17c9";
             release       Choupo-2608;
         }
         "parameters/NRTL/diisopropanolamine-mCresol.dat"
         {
             type          imported;
-            sha256        "2d8331580c245a8d1f004973621575efb2695e985df261760f446ae3f40441df";
-            computationalSha256 "b2b228dbe09db30a60f8f00fbc90caac617657c3e6a6f57fa86d3c2270dc1c1d";
+            sha256        "bc74f17ec86736403afe87c1bccf7cf13e4629d8a93ea6306fb22a6f218cd0df";
+            computationalSha256 "9d2bfdbd996c7f2e42fdf796311c93db3e1a89ca4cbb8aae09f8e887d2d21860";
             origin        "data/standards/parameters/NRTL/diisopropanolamine-mCresol.dat";
-            originSha256  "45dc29151f63655144829967db4c5d02b1b7546ba1828474b2a7c08811958bc3";
+            originSha256  "850722b387276195bb8fdfaee660de423ba9cebc87972e30eb8dd29adfe73dbd";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/diisopropanolamine-mCresol.dat"
+        {
+            type          imported;
+            sha256        "0b970f9258a216f044a6441f7a4f80c0d14bc0cccf9d93dfc8fe7c9557a61d68";
+            computationalSha256 "122c666968c27b7696a00e32b2e6c0f00b6cf992089787004cbcad3afd180efa";
+            origin        "data/standards/parameters/UNIQUAC/diisopropanolamine-mCresol.dat";
+            originSha256  "566cba25e46ad7299d281ffba8e58c77f5525cb35de323c9b09f5092dd971262";
             release       Choupo-2608;
         }
         "parameters/Wilson/diisopropanolamine-mCresol.dat"
         {
             type          imported;
-            sha256        "bc54015e9d2e1ceaf6fb3e1f76784e2ee4d6691ecf45ed227be783c1959c1da4";
-            computationalSha256 "a00b37678700bce4b3305603509625fcc65466865a9510b9aa5c73fa26e29556";
+            sha256        "72bdc21266041c0f26929195e27acf47f23ed1fd23223c2d621813bc894cf142";
+            computationalSha256 "bb38d176d4a3d328ac88f79d803c135109eca787fc4aac222cbd47b5e036d132";
             origin        "data/standards/parameters/Wilson/diisopropanolamine-mCresol.dat";
-            originSha256  "7f7e5e17a8d82268c11663a9d4b94d3258bb9644602b0bc4e73686e0e1eae4b4";
+            originSha256  "3d9f53d60d62aa24394a8e184fd58092e0e8664f46a38c9f12b9e6df53c667e3";
             release       Choupo-2608;
         }
     }

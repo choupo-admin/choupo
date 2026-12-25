@@ -20,7 +20,7 @@
   its fitting pipeline (every laboratory fitted to the bubble pressure, outliers beyond
   20 % discarded by name, max |P_model - P|/P over the kept points GRADED
   clean / warning / severe at 5 / 10 / 20 % -- DEV.md 4c C283 amended, C285, C291;
-  THIS fit: severe in-sample, 12.9975 %; one liquid across its validity span), and NO
+  THIS fit: severe in-sample, 13.0217 %; one liquid across its validity span), and NO
   HUMAN HAS REVIEWED IT.  The engine says so on every run that reads it, and
   voices a warning or a severe grade beside it.
   CAUTION: this record rests on ONE temperature and ONE laboratory.
@@ -47,9 +47,9 @@ parameters
     i           dichloromethane;
     j           2Ethoxyethanol;
     a_ij        0.00000000;
-    b_ij        -300.22612030;
+    b_ij        -282.32762339;
     a_ji        0.00000000;
-    b_ji        262.45458953;
+    b_ji        249.00651736;
     alpha       0.30000000;
 }
 
@@ -63,13 +63,13 @@ provenance
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
     fitGrade      severe;   // DEV.md 4c C285 (C291): max |P_model - P|/P over the kept points, graded 5 / 10 / 20 %
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxRelativeError_pct 12.9975;
-    fitGradeIdealMaxRelativeError_pct 48.9174;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 12.9975 % < 48.9174 %
+    fitGradeMaxRelativeError_pct 13.0217;
+    fitGradeIdealMaxRelativeError_pct 45.3637;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 13.0217 % < 45.3637 %
     promotedBy    "bin/curate/pairs_px.py promote";
-    promotedDate  "2026-11-12";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -83,21 +83,21 @@ provenance
             system    "dichloromethane + 2Ethoxyethanol";
         }
     );
-    fingerprint "9e9ddb6c2aa6c83f";   // of the declaration, frozen before the fit
+    fingerprint "98a46cf23ce079d3";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.18422547;
-    rms_rel       0.09366238;
-    nDataPoints   21;
+    chi2          0.19241408;
+    rms_rel       0.09352056;
+    nDataPoints   22;
     identifiable  false;
-    maxAbsCorr    0.99999877;
+    maxAbsCorr    0.99999908;
 
     validity
     {
         temperature { min 303.15 K; max 303.15 K; }
-        pressure    { min 4110 Pa; max 68720 Pa; }
+        pressure    { min 2403 Pa; max 68720 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
 }
@@ -120,11 +120,11 @@ curation
     residual        P_bubble;
     residualScale   relative;   // (P_model - P)/P at each point's stated T
     outlierLimit_pct 20;   // |P_model - P|/P after the least-squares stage
-    outliersDropped 1;
-    pointsKept      21;
+    outliersDropped 0;
+    pointsKept      22;
     noBubblePoint   0;
-    maxRelError_pct 12.9975;
-    meanRelError_pct 8.2832;
+    maxRelError_pct 13.0217;
+    meanRelError_pct 8.3157;
     acceptance      graded;   // max relative pressure error over the kept points, DEV.md 4c C285 (C291)
     gradeLimits_pct (5 10 20);   // upper limits of clean / warning / severe; above, refused
     grade           severe;

@@ -176,7 +176,6 @@ is commissioned.
 - **C262** -- Depósito de casos de estudo autocontidos da comunidade (asked 2026-11-09).
 - **C340** -- Bioprocessos: célula como componente, O2, caso fermentativo, biorrefinaria (asked 2026-11-12).
 - **C412** -- Escolha de testes por assinatura de modelo (asked 2026-11-16).
-- **C417** -- Vias reacionais orgânicas e inorgânicas em EduTools com questionários (asked 2026-11-16).
 - **C418** -- Áreas ainda não cobertas: bioprocesso, lamas ativadas, LCA e outros (asked 2026-11-16).
 - **C422** -- Lei de propriedade como rede neuronal ajustada (asked 2026-11-18).
 
@@ -203,7 +202,6 @@ Long programmes with no slice planned during the consolidation; each keeps its r
 - **C403** Difusividades próprias para 54 iões e ácido bórico
 - **C406** Especiação hidroalcoólica para vinho surrogate
 - **C408** Atacar o que falta de propriedades hoje
-- **C416** EduTool de controlo de qualidade
 - **C425** Componentes não convencionais (sólidos, carvão): lacuna da arquitetura
 - **C456** Linha de olefinas: sete artigos primários, um gate cada (encomenda via sessão da nuvem)
 - **C473** Choupo mais rápido do que o Cantera na cinética de lote
@@ -211,7 +209,6 @@ Long programmes with no slice planned during the consolidation; each keeps its r
 - **C507** Espaço para tirar o feixe do permutador no layout
 - **C513** Enchimentos aleatórios correntes e uma correlação para eles
 - **C522** Método de pontos interiores da casa (Choupo-IP)
-- **C523** EduTool: o perfil ótimo de temperatura
 
 ### Moved from the backlog, 06-12 (Vítor: "sim")
 

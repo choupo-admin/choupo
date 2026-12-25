@@ -1460,6 +1460,58 @@ AW_PROV = ("    vaporPressure\n    {\n        origin        predictive;\n"
            '        notes         "computed from ChemSep Tc/Pc/omega";\n    }\n')
 
 
+#  THE RECORD'S Tb AS A DATUM (--tb-datum).  A laboratory that measured far below
+#  the boiling point leaves a three-parameter Antoine free there, and C285 then
+#  refuses the fit on its extrapolated normal boiling point.  Tb is itself a
+#  measured saturation point, (Tb, 101.325 kPa): with --tb-datum it is fitted
+#  beside the measurements, from this case file.  The kept range then reaches Tb,
+#  so the curve's error there is graded as a pressure, by the same limits.
+VP_TB_FILE = "constant/normalBoilingPoint.dat"
+
+
+def vp_tb_text(comp, Tb):
+    return f"""/*--------------------------------------------------------------------------*\\
+  The normal boiling point the catalogue record of {comp} declares, written as
+  ONE saturation point so the fit can read it beside the measurements.  Not a
+  new value: the record's Tb is its home, and its source is there
+  (provenance.Tb).  Written by bin/choupo-curate vp --tb-datum.
+\\*--------------------------------------------------------------------------*/
+
+property     vapourPressure;
+compound     {comp};
+system       ( {comp} );
+
+provenance
+{{
+    source       literature;
+    citation     "the record's own Tb, data/standards/components/{comp}.dat";
+}}
+
+columns
+(
+    {{ name T;     unit K;   }}
+    {{ name Psat;  unit kPa; }}
+);
+
+data
+(
+    {Tb:.10g}  101.325
+);
+"""
+
+
+def vp_law_text(text):
+    """The vaporPressure block of a record, comment-stripped, on one line."""
+    b = crp.block(crp.strip_comments(text), "vaporPressure") or ""
+    return " ".join(b.split())
+
+
+def vp_is_import(text):
+    """An Antoine copied from the import database: nobody fitted or read it here."""
+    m = re.search(r"\n    vaporPressure\n    \{\n.*?\n    \}\n", text, re.S)
+    return bool(m) and "ChemSep database import (Antoine" in m.group(0)
+
+
 def aw_psat_kPa(T, rec_text):
     """The AmbroseWalton curve the record declares, from its own Tc, Pc and
     omega, through check_ambrose_walton_announced's independent Python
@@ -1534,11 +1586,12 @@ def antoine_Tnb(A, B, C, P_kPa=101.325):
     return B / (A - math.log10(P_kPa / 100.0)) - C
 
 
-def vp_plan(name, work):
+def vp_plan(name, work, tb_datum=False, over_import=False):
     comp, cas, key = identity(name)
     rp = vp_record(comp)
     text = rp.read_text()
-    if not vp_is_aw(text) and not vp_promoted_here(text):
+    if not vp_is_aw(text) and not vp_promoted_here(text) \
+            and not (over_import and vp_is_import(text)):
         refuse(f"{comp}: its vaporPressure is not `model AmbroseWalton` (nor a curve "
                "this mode promoted) -- this mode "
                "replaces a corresponding-states estimate and never overwrites a curve "
@@ -1548,6 +1601,7 @@ def vp_plan(name, work):
                    if any(c.get("inchikey") == key for c in e.get("compounds", []))}.values(),
                   key=lambda e: e["doi"])
     studies, aside = [], []
+    decl_ev = vp_evidence(vp_case_dir(comp))
     for e in arts:
         xml = cache_root() / (e["doi"] + ".xml")
         if not xml.exists():
@@ -1559,15 +1613,18 @@ def vp_plan(name, work):
                 aside.append((e["doi"], why))
             continue
         ds = read_vp_dataset(out)
-        if ds["n"] < MIN_INTERIOR:
-            aside.append((e["doi"], f"{ds['n']} pressure point(s), fewer than {MIN_INTERIOR}"))
+        if e["doi"] in decl_ev["aside"]:
+            aside.append((e["doi"], f"{ds['n']} pressure points, set aside in {VP_CURATION_DICT}"))
+            continue
+        if ds["n"] < decl_ev["min"]:
+            aside.append((e["doi"], f"{ds['n']} pressure point(s), fewer than {decl_ev['min']}"))
             continue
         studies.append(dict(ds, doi=e["doi"], path=out, xml=xml,
                             authors=e.get("authors", []),
                             Tmin=min(ds["T"]), Tmax=max(ds["T"])))
     studies.sort(key=lambda s: (-s["n"], s["doi"]))
     pl = {"comp": comp, "cas": cas, "key": key, "studies": studies, "aside": aside,
-          "Tb": record_Tb(text)}
+          "Tb": record_Tb(text), "evidence": decl_ev}
     if not studies:
         pl["why"] = "no usable study"
         return pl
@@ -1585,6 +1642,18 @@ def vp_plan(name, work):
         "OUTSIDE that range, the fitted Antoine's own normal boiling point (P = 101.325 "
         "kPa) is GRADED by its absolute gap to it (the temperature limits of the "
         "acceptance below); inside it, the gap is reported and is not a condition")
+    pl["law"] = vp_law_text(text)
+    pl["was_aw"] = vp_is_aw(text) or not vp_is_import(text)
+    here = vp_case_dir(comp)
+    pl["tb_datum"] = bool(tb_datum or (here and (here / VP_TB_FILE).exists()))
+    if pl["tb_datum"]:
+        if Tb is None:
+            refuse(f"{comp}: --tb-datum, and the record declares no Tb")
+        pl["tb_rule"] = (
+            f"the record's Tb {Tb:g} K is one of the points fitted ({VP_TB_FILE}: Tb, 101.325 "
+            "kPa), because the laboratories stop short of it and an Antoine fitted to them "
+            "alone is free there.  The curve's error at Tb is therefore graded with the "
+            "others, as a pressure, and the temperature criterion does not apply")
     return pl
 
 
@@ -1661,6 +1730,14 @@ def vp_props_text(pl, case_name, earlier=None, window=None):
                         "The grade is computed on the fitted points; the record's Trange is "
                         "the window actually fitted, so the engine announces an extrapolation "
                         "beyond it.  Reason: " + window["reason"]) + "\n")
+    ev_decl = pl.get("evidence") or {}
+    if ev_decl.get("reason"):
+        accept_sent = f"case's `{VP_CURATION_DICT}` declares the acceptance (these same limits)"
+        window_par += "\n" + wrap(
+            f"EVIDENCE DECLARED in {VP_CURATION_DICT}: a study has at least {ev_decl['min']} "
+            f"point(s) (the default is {MIN_INTERIOR})"
+            + (f"; set aside by name: {', '.join(ev_decl['aside'])}" if ev_decl["aside"] else "")
+            + ".  Reason: " + ev_decl["reason"]) + "\n"
     earlier_par = ("" if not earlier else
                    "\n  EARLIER FITS, SUPERSEDED BY THIS DECLARATION\n  @@EARLIER-BEGIN@@\n"
                    + wrap(earlier) + "\n  @@EARLIER-END@@\n")
@@ -1676,6 +1753,17 @@ def vp_props_text(pl, case_name, earlier=None, window=None):
                 role      fit;
             }}
 """ for st in pl["studies"])
+    if pl.get("tb_datum"):
+        ev += f"""            {{
+                dataset   "{VP_TB_FILE}";
+                role      fit;
+            }}
+"""
+    was = ("carried `vaporPressure {{ model AmbroseWalton; }}`,\n"
+           "  a corresponding-states ESTIMATE from Tc, Pc and omega that never reads the\n"
+           "  record's own Tb (C279 measured a median 19.6 % AAD over the 25 such records\n"
+           "  with archive data).").replace("{{", "{").replace("}}", "}") if pl.get("was_aw", True) else (
+           "carried an Antoine copied from the import\n  database, and the laboratories below agree with each other against it.")
     return f"""/*--------------------------------*- Choupo -*--------------------------------*\\
 |       \\|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
 |      \\\\|//   H eat-transfer |  Version:  Choupo-dev                         |
@@ -1690,10 +1778,7 @@ def vp_props_text(pl, case_name, earlier=None, window=None):
   {comp}`; everything above the RESULT paragraph is the DECLARATION,
   committed before any fit ran, so it can be read against the result.
 
-  WHY.  The catalogue record carried `vaporPressure {{ model AmbroseWalton; }}`,
-  a corresponding-states ESTIMATE from Tc, Pc and omega that never reads the
-  record's own Tb (C279 measured a median 19.6 % AAD over the 25 such records
-  with archive data).  Here a three-parameter Antoine is fitted to EVERY
+  WHY.  The catalogue record {was}  Here a three-parameter Antoine is fitted to EVERY
   usable laboratory's measurements of it.
 
   STUDIES (one per article, extracted by `choupo-thermoml extract-vp`; ranked
@@ -1776,6 +1861,8 @@ def vp_write_case(pl):
     case_rel = case.relative_to(ROOT).as_posix()
     (case / "system").mkdir(parents=True)
     (case / "constant").mkdir()
+    if pl.get("tb_datum"):
+        (case / VP_TB_FILE).write_text(vp_tb_text(comp, pl["Tb"]))
     (case / f"{case.name}.cho").write_text("")
     (case / "system" / "controlDict").write_text(
         f"""/*  {name}: the vapour pressure of {comp} refitted as an Antoine to MEASURED
@@ -1851,6 +1938,12 @@ def vp_run(case):
                         "left": nl, "T": kT, "P": kP})
         kept_T += kT; kept_P += kP
         n_left += nl
+    if (case / VP_TB_FILE).exists():
+        ds = read_vp_dataset(case / VP_TB_FILE)
+        kept_T += ds["T"]; kept_P += ds["P"]
+        if record_Tb(rec) != ds["T"][0]:
+            return None, (f"{label(case)}: {VP_TB_FILE} holds {ds['T'][0]} K, the record's Tb "
+                          f"is {record_Tb(rec)} K")
     if win and n_left != int(d.get("n_window_left_out", -1)):
         return None, (f"{label(case)}: the tool counts {n_left} points left out of the "
                       f"window, the engine {d.get('n_window_left_out')} -- the window "
@@ -1891,6 +1984,25 @@ def vp_dropped(txt):
 
 
 VP_P_UNITS_kPa = {"Pa": 1e-3, "kPa": 1.0, "MPa": 1e3, "bar": 100.0, "mbar": 0.1, "atm": 101.325}
+
+
+def vp_evidence(case):
+    """What the case declares about its studies in system/curationDict, `evidence {
+    minPoints <n>; setAside ( "<doi>" ... ); reason "..."; }`: the fewest points a
+    study may have (MIN_INTERIOR when absent) and the studies set aside by name,
+    with the reason -- {"min", "aside", "reason"}."""
+    p = case / VP_CURATION_DICT if case else None
+    b = crp.block(crp.strip_comments(p.read_text()), "evidence") if p and p.exists() else None
+    if b is None:
+        return {"min": MIN_INTERIOR, "aside": [], "reason": None}
+    n = re.search(r"\bminPoints\s+(\d+)\s*;", b)
+    a = re.search(r"\bsetAside\s*\(([^)]*)\)\s*;", b)
+    rs = re.search(r'reason\s+"([^"]+)"\s*;', b)
+    if not (n or a) or not rs:
+        refuse(f"{p.relative_to(ROOT)}: `evidence` declares `minPoints <n>;` and/or `setAside "
+               "( \"<doi>\" );`, and its `reason \"...\";`")
+    return {"min": int(n.group(1)) if n else MIN_INTERIOR,
+            "aside": re.findall(r'"([^"]+)"', a.group(1)) if a else [], "reason": rs.group(1)}
 
 
 def vp_window(case):
@@ -2111,6 +2223,41 @@ def vp_redeclare(pl, no_commit):
     pd = case / "system" / "propsDict"
     old = pd.read_text()
     win = vp_window(case)
+    if VP_RULE_MARK in old and pl.get("tb_datum") and not (case / VP_TB_FILE).exists():
+        have = {(d["doi"], d["sha256"]) for d in (parse_decl(case) or [])}
+        now = {(st["doi"], sha_file(st["path"])) for st in pl["studies"]}
+        if have != now:
+            refuse(f"--redeclare: {label(case)} declares the studies {sorted(have)} and the "
+                   f"extraction rules give {sorted(now)} now -- --tb-datum adds the record's "
+                   "Tb only; the evidence is never re-partitioned")
+        m = re.search(r"@@RESULT-BEGIN@@(.*?)@@RESULT-END@@", old, re.S)
+        prev = " ".join(m.group(1).split()) if m else "(no result recorded)"
+        before = earlier_of(case)
+        (case / VP_TB_FILE).write_text(vp_tb_text(pl["comp"], pl["Tb"]))
+        pd.write_text(vp_props_text(pl, label(case),
+            (before.rstrip(". ") + ".  THEN " if before else "")
+            + "C285, the laboratories alone, without the record's Tb: " + prev, win))
+        return case
+    if VP_RULE_MARK in old and pl["evidence"]["reason"] and "EVIDENCE DECLARED in" not in old:
+        have = {(d["doi"], d["sha256"]) for d in (parse_decl(case) or [])}
+        now = {(st["doi"], sha_file(st["path"])) for st in pl["studies"]}
+        lost = {d for d, _ in have - now} - set(pl["evidence"]["aside"])
+        if lost:
+            refuse(f"--redeclare: {label(case)} loses {sorted(lost)}, which its `evidence` "
+                   "does not set aside by name")
+        m = re.search(r"@@RESULT-BEGIN@@(.*?)@@RESULT-END@@", old, re.S)
+        prev = " ".join(m.group(1).split()) if m else "(no result recorded)"
+        before = earlier_of(case)
+        pd.write_text(vp_props_text(pl, label(case),
+            (before.rstrip(". ") + ".  THEN " if before else "")
+            + f"C285, every study of {MIN_INTERIOR} points or more: " + prev, win))
+        (case / DECL).write_text(vp_decl_text(pl, case.relative_to(ROOT).as_posix()))
+        (case / EXTRACTS).mkdir(parents=True, exist_ok=True)
+        for old_x in (case / EXTRACTS).glob("*.dat"):
+            old_x.unlink()
+        for st in pl["studies"]:
+            shutil.copy(st["path"], case / EXTRACTS / st["path"].name)
+        return case
     if VP_RULE_MARK in old:
         if win is None or win["op"] in old:
             refuse(f"--redeclare: {label(case)} already declares the C285 graded acceptance"
@@ -2173,7 +2320,7 @@ def vp_main(a):
         return vp_promote(a.component)
     work = Path(tempfile.mkdtemp(prefix="choupo-curate-vp-"))
     try:
-        pl = vp_plan(a.component, work)
+        pl = vp_plan(a.component, work, a.tb_datum, a.over_import)
         say(f"choupo-curate vp {pl['comp']}  (InChIKey {pl['key']})")
         say(f"  usable studies {len(pl['studies'])}; set aside {len(pl['aside'])}")
         for d, w in pl["aside"]:
@@ -2258,6 +2405,11 @@ def vp_prov(rf, case, decl):
                + (f"                pointsLeftOut {st['left']};\n" if rf.get("window") else "")
                + "                provenance measured;\n"
                "            }\n")
+    if (case / VP_TB_FILE).exists():
+        ev += ("            {\n                role      fit;\n"
+               f'                dataset   "{VP_TB_FILE}";   // (Tb, 101.325 kPa); its source is provenance.Tb\n'
+               "                pointsKept    1;\n                pointsDropped 0;\n"
+               "                provenance literature;\n            }\n")
     acc = rf["acceptance"]
     lims = lambda v, u: " / ".join(f"{x:g}" for x in v) + f" {u}"
     acc_txt = ((f"the default of DEV.md 4c C285 (graded): " if not rf.get("acceptance_declared")
@@ -2290,6 +2442,8 @@ def vp_prov(rf, case, decl):
     scope_txt = ("every usable study fitted inside the declared window (DEV.md 4c C367: "
                  "provenance window), the points outside it left out and reported"
                  if w else "every usable study fitted")
+    if (case / VP_TB_FILE).exists():
+        scope_txt += ", with the record's Tb as one point at 101.325 kPa"
     return ("    vaporPressure\n    {\n"
             "        origin        fitted;\n"
             f'        method        "vaporPressureFit (three-parameter Antoine; objective {rf["objective"]}: {VP_OBJ_WORDS.get(rf["objective"], "unstated")}; {scope_txt}, outliers above {VP_OUTLIER_PCT:g} % discarded by name)";\n'
@@ -2329,7 +2483,8 @@ def vp_promote(name):
                f"`bin/choupo-curate vp {comp}` first")
     rp = vp_record(comp)
     text = rp.read_text()
-    if not vp_is_aw(text) or AW_BLOCK not in text or AW_PROV not in text:
+    imported = vp_is_import(text)
+    if not imported and (not vp_is_aw(text) or AW_BLOCK not in text or AW_PROV not in text):
         refuse(f"{rp.relative_to(ROOT)}: its vaporPressure is not the AmbroseWalton "
                "block this mode replaces (or its provenance entry is not the one it "
                "expects) -- never overwritten")
@@ -2340,9 +2495,21 @@ def vp_promote(name):
     if not ok:
         refuse(f"{comp}: {reason}")
     decl = parse_decl(case)
-    new = text.replace(AW_BLOCK, vp_block(rf), 1)
-    new = new.replace(AW_PROV, vp_prov(rf, case, decl), 1)
-    new = new.replace(AW_BANNER,
+    prov = vp_prov(rf, case, decl)
+    old_block, old_prov, old_banner = AW_BLOCK, AW_PROV, AW_BANNER
+    if imported:
+        old_block = re.search(r"^vaporPressure\n\{\n.*?\n\}\n", text, re.S | re.M).group(0)
+        old_prov = re.search(r"\n(    vaporPressure\n    \{\n.*?\n    \}\n)", text, re.S).group(1)
+        old_banner = ("  Critical constants and Psat (Antoine, eqno 10) are source data.\n"
+                      "  The vapour pressure is the database's own, not an estimate.\n")
+        prov = re.sub(r'        replaces      "[^"]*";\n', lambda _:
+                      f'        replaces      "the Antoine imported from ChemSep v8.3 ({vp_law_text(text)})";\n',
+                      prov, count=1)
+        prov = prov.replace("// the AmbroseWalton curve it replaces, the same points",
+                            "// the AmbroseWalton estimate from Tc, Pc, omega, the same points")
+    new = text.replace(old_block, vp_block(rf), 1)
+    new = new.replace(old_prov, prov, 1)
+    new = new.replace(old_banner,
                       "  Critical constants are source data.  Psat is an Antoine FITTED by\n"
                       "  bin/choupo-curate vp to measured vapour pressures (DEV.md 4c C281;\n"
                       "  provenance.vaporPressure): reviewStatus autoPromoted, NOT human-reviewed.\n",
@@ -2366,6 +2533,9 @@ def vp_revert(comp):
     if crp.word(crp.strip_comments(ent), "promotedBy") != VP_PROMOTED_BY:
         refuse(f"{rp.relative_to(ROOT)}: its vapour pressure was not promoted by this "
                "mode -- revert restores ONLY what `vp --promote` replaced")
+    if "imported from ChemSep" in ent:
+        refuse(f"{rp.relative_to(ROOT)}: this curve replaced an imported Antoine, which the "
+               "entry's `replaces` prints -- restore the record from git, never to an estimate")
     case = ROOT / crp.word(crp.strip_comments(ent), "fittedInCase")
     new = re.sub(r"^vaporPressure\n\{\n.*?\n\}\n", lambda _: AW_BLOCK, text,
                  count=1, flags=re.S | re.M)
@@ -2403,6 +2573,11 @@ def main():
                    help="C281 step 3: rewrite an existing case's declaration with the "
                         "declared objective (same partition and band, refused "
                         "otherwise), commit it, then fit")
+    v.add_argument("--tb-datum", action="store_true",
+                   help="fit the record's Tb as one more point at 101.325 kPa (the "
+                        "laboratories stop short of it)")
+    v.add_argument("--over-import", action="store_true",
+                   help="allow a record whose Antoine was copied from the import database")
     f = sp.add_parser("fetch", help="regenerate a case's extracts")
     f.add_argument("case")
     r = sp.add_parser("revert", help="remove a record this tool promoted")

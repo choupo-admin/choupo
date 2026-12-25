@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      1Phenylnaphthalene;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       vapourPressure;
+    operation      fit_antoine;   // type vaporPressureFit
+    model          "Antoine  log10(Psat[bar]) = A - B/(T + C)";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        A  4.78392069959;
+        B  2574.74817609;
+        C  -70.8181475664;
+    }
+
+    evidence
+    {
+        partitionFingerprint  "6ba6ca2839bc3805";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Phenylnaphthalene-vapourPressure-j.jct.2014.01.006.dat";
+            doi       "10.1016/j.jct.2014.01.006";
+            sha256    "e1ce04dc5049e1ec46ab60c6918293a5905e0c4ed0acab7708ae22362fce68c3";
+            provenance measured;
+            archiveFile "j.jct.2014.01.006.xml";
+            system    "1Phenylnaphthalene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Phenylnaphthalene-vapourPressure-j.tca.2014.05.033.dat";
+            doi       "10.1016/j.tca.2014.05.033";
+            sha256    "18524a0d8c94f860a71f9afc842d0bc2128c23489ff41ae8cc9da564241e2f62";
+            provenance measured;
+            archiveFile "j.tca.2014.05.033.xml";
+            system    "1Phenylnaphthalene";
+        }
+        );
+
+        domain
+        {
+            coordinate  K;
+            fit         { min 318.5; max 630.2; n 46; }
+        }
+    }
+
+    metrics
+    {
+        r2InSample        0.999897960371;   // the model reproducing the points it was FITTED to
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

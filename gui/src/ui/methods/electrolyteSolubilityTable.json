@@ -1,0 +1,311 @@
+{
+ "_comment": "RECORDED native runs and records by bin/curate/c1060_solubility_rows.py; --check re-runs. Do not edit.",
+ "gypsum": {
+  "rows": [
+   {
+    "T": 273.15,
+    "measured": 0.012803,
+    "pitzer": {"s": 0.0135692, "logK": -4.6277, "gamma": 0.3579, "siAnhydrite": -0.684},
+    "set": {"s": 0.0131276, "logK": -4.5007, "gamma": 0.4282, "siAnhydrite": -0.519}
+   },
+   {
+    "T": 283.15,
+    "measured": 0.014057,
+    "pitzer": {"s": 0.0144391, "logK": -4.6041, "gamma": 0.3456, "siAnhydrite": -0.543},
+    "set": {"s": 0.0137967, "logK": -4.4347, "gamma": 0.4396, "siAnhydrite": -0.403}
+   },
+   {
+    "T": 293.15,
+    "measured": 0.014868,
+    "pitzer": {"s": 0.0149395, "logK": -4.5979, "gamma": 0.3364, "siAnhydrite": -0.411},
+    "set": {"s": 0.0147844, "logK": -4.3968, "gamma": 0.4285, "siAnhydrite": -0.291}
+   },
+   {
+    "T": 298.15,
+    "measured": 0.015089,
+    "pitzer": {"s": 0.015054, "logK": -4.6006, "gamma": 0.3328, "siAnhydrite": -0.349},
+    "set": {"s": 0.0151639, "logK": -4.3866, "gamma": 0.4227, "siAnhydrite": -0.236}
+   },
+   {
+    "T": 303.15,
+    "measured": 0.01531,
+    "pitzer": {"s": 0.0150825, "logK": -4.6068, "gamma": 0.3298, "siAnhydrite": -0.289},
+    "set": {"s": 0.0154431, "logK": -4.3817, "gamma": 0.4174, "siAnhydrite": -0.182}
+   },
+   {
+    "T": 313.15,
+    "measured": 0.015458,
+    "pitzer": {"s": 0.0149024, "logK": -4.6288, "gamma": 0.3255, "siAnhydrite": -0.174},
+    "set": {"s": 0.0156952, "logK": -4.3856, "gamma": 0.4089, "siAnhydrite": -0.077}
+   },
+   {
+    "T": 323.15,
+    "measured": 0.015236,
+    "pitzer": {"s": 0.0144468, "logK": -4.6623, "gamma": 0.323, "siAnhydrite": -0.065},
+    "set": {"s": 0.0155681, "logK": -4.4055, "gamma": 0.4029, "siAnhydrite": 0.025}
+   },
+   {
+    "T": 333.15,
+    "measured": 0.014794,
+    "pitzer": {"s": 0.0137699, "logK": -4.7059, "gamma": 0.3223, "siAnhydrite": 0.039},
+    "set": {"s": 0.0151205, "logK": -4.4387, "gamma": 0.3993, "siAnhydrite": 0.124}
+   },
+   {
+    "T": 343.15,
+    "measured": 0.014204,
+    "pitzer": {"s": 0.012927, "logK": -4.7584, "gamma": 0.3232, "siAnhydrite": 0.137},
+    "set": {"s": 0.0144212, "logK": -4.4834, "gamma": 0.3976, "siAnhydrite": 0.221}
+   },
+   {
+    "T": 353.15,
+    "measured": 0.01354,
+    "pitzer": {"s": 0.0119708, "logK": -4.8187, "gamma": 0.3256, "siAnhydrite": 0.232},
+    "set": {"s": 0.0135388, "logK": -4.538, "gamma": 0.3977, "siAnhydrite": 0.314}
+   },
+   {
+    "T": 363.15,
+    "measured": 0.01273,
+    "pitzer": {"s": 0.0109487, "logK": -4.8858, "gamma": 0.3295, "siAnhydrite": 0.324},
+    "set": {"s": 0.0125367, "logK": -4.6011, "gamma": 0.3994, "siAnhydrite": 0.405}
+   },
+   {
+    "T": 373.15,
+    "measured": 0.011993,
+    "pitzer": {"s": 0.00990188, "logK": -4.9589, "gamma": 0.3349, "siAnhydrite": 0.413},
+    "set": {"s": 0.0114696, "logK": -4.6716, "gamma": 0.4025, "siAnhydrite": 0.494}
+   }
+  ],
+  "curve": [
+   {
+    "T": 273.15,
+    "pitzer": {"s": 0.0135692, "logK": -4.6277, "gamma": 0.3579, "siAnhydrite": -0.684},
+    "set": {"s": 0.0131276, "logK": -4.5007, "gamma": 0.4282, "siAnhydrite": -0.519}
+   },
+   {
+    "T": 278.15,
+    "pitzer": {"s": 0.01405, "logK": -4.6136, "gamma": 0.3513, "siAnhydrite": -0.612},
+    "set": {"s": 0.0133122, "logK": -4.4638, "gamma": 0.4405, "siAnhydrite": -0.461}
+   },
+   {
+    "T": 283.15,
+    "pitzer": {"s": 0.0144391, "logK": -4.6041, "gamma": 0.3456, "siAnhydrite": -0.543},
+    "set": {"s": 0.0137967, "logK": -4.4347, "gamma": 0.4396, "siAnhydrite": -0.403}
+   },
+   {
+    "T": 288.15,
+    "pitzer": {"s": 0.0147354, "logK": -4.599, "gamma": 0.3406, "siAnhydrite": -0.476},
+    "set": {"s": 0.0143172, "logK": -4.4126, "gamma": 0.4345, "siAnhydrite": -0.347}
+   },
+   {
+    "T": 293.15,
+    "pitzer": {"s": 0.0149395, "logK": -4.5979, "gamma": 0.3364, "siAnhydrite": -0.411},
+    "set": {"s": 0.0147844, "logK": -4.3968, "gamma": 0.4285, "siAnhydrite": -0.291}
+   },
+   {
+    "T": 298.15,
+    "pitzer": {"s": 0.015054, "logK": -4.6006, "gamma": 0.3328, "siAnhydrite": -0.349},
+    "set": {"s": 0.0151639, "logK": -4.3866, "gamma": 0.4227, "siAnhydrite": -0.236}
+   },
+   {
+    "T": 303.15,
+    "pitzer": {"s": 0.0150825, "logK": -4.6068, "gamma": 0.3298, "siAnhydrite": -0.289},
+    "set": {"s": 0.0154431, "logK": -4.3817, "gamma": 0.4174, "siAnhydrite": -0.182}
+   },
+   {
+    "T": 308.15,
+    "pitzer": {"s": 0.0150301, "logK": -4.6163, "gamma": 0.3274, "siAnhydrite": -0.23},
+    "set": {"s": 0.0156194, "logK": -4.3815, "gamma": 0.4128, "siAnhydrite": -0.129}
+   },
+   {
+    "T": 313.15,
+    "pitzer": {"s": 0.0149024, "logK": -4.6288, "gamma": 0.3255, "siAnhydrite": -0.174},
+    "set": {"s": 0.0156952, "logK": -4.3856, "gamma": 0.4089, "siAnhydrite": -0.077}
+   },
+   {
+    "T": 318.15,
+    "pitzer": {"s": 0.0147057, "logK": -4.6442, "gamma": 0.324, "siAnhydrite": -0.119},
+    "set": {"s": 0.0156758, "logK": -4.3937, "gamma": 0.4056, "siAnhydrite": -0.025}
+   },
+   {
+    "T": 323.15,
+    "pitzer": {"s": 0.0144468, "logK": -4.6623, "gamma": 0.323, "siAnhydrite": -0.065},
+    "set": {"s": 0.0155681, "logK": -4.4055, "gamma": 0.4029, "siAnhydrite": 0.025}
+   },
+   {
+    "T": 328.15,
+    "pitzer": {"s": 0.0141325, "logK": -4.683, "gamma": 0.3224, "siAnhydrite": -0.013},
+    "set": {"s": 0.0153802, "logK": -4.4205, "gamma": 0.4008, "siAnhydrite": 0.075}
+   },
+   {
+    "T": 333.15,
+    "pitzer": {"s": 0.0137699, "logK": -4.7059, "gamma": 0.3223, "siAnhydrite": 0.039},
+    "set": {"s": 0.0151205, "logK": -4.4387, "gamma": 0.3993, "siAnhydrite": 0.124}
+   },
+   {
+    "T": 338.15,
+    "pitzer": {"s": 0.0133658, "logK": -4.7311, "gamma": 0.3225, "siAnhydrite": 0.088},
+    "set": {"s": 0.0147979, "logK": -4.4597, "gamma": 0.3982, "siAnhydrite": 0.173}
+   },
+   {
+    "T": 343.15,
+    "pitzer": {"s": 0.012927, "logK": -4.7584, "gamma": 0.3232, "siAnhydrite": 0.137},
+    "set": {"s": 0.0144212, "logK": -4.4834, "gamma": 0.3976, "siAnhydrite": 0.221}
+   },
+   {
+    "T": 348.15,
+    "pitzer": {"s": 0.01246, "logK": -4.7876, "gamma": 0.3242, "siAnhydrite": 0.185},
+    "set": {"s": 0.0139987, "logK": -4.5096, "gamma": 0.3975, "siAnhydrite": 0.268}
+   },
+   {
+    "T": 353.15,
+    "pitzer": {"s": 0.0119708, "logK": -4.8187, "gamma": 0.3256, "siAnhydrite": 0.232},
+    "set": {"s": 0.0135388, "logK": -4.538, "gamma": 0.3977, "siAnhydrite": 0.314}
+   },
+   {
+    "T": 358.15,
+    "pitzer": {"s": 0.0114652, "logK": -4.8514, "gamma": 0.3274, "siAnhydrite": 0.279},
+    "set": {"s": 0.0130491, "logK": -4.5686, "gamma": 0.3984, "siAnhydrite": 0.36}
+   },
+   {
+    "T": 363.15,
+    "pitzer": {"s": 0.0109487, "logK": -4.8858, "gamma": 0.3295, "siAnhydrite": 0.324},
+    "set": {"s": 0.0125367, "logK": -4.6011, "gamma": 0.3994, "siAnhydrite": 0.405}
+   },
+   {
+    "T": 368.15,
+    "pitzer": {"s": 0.0104261, "logK": -4.9216, "gamma": 0.332, "siAnhydrite": 0.369},
+    "set": {"s": 0.0120082, "logK": -4.6355, "gamma": 0.4008, "siAnhydrite": 0.45}
+   },
+   {
+    "T": 373.15,
+    "pitzer": {"s": 0.00990188, "logK": -4.9589, "gamma": 0.3349, "siAnhydrite": 0.413},
+    "set": {"s": 0.0114696, "logK": -4.6716, "gamma": 0.4025, "siAnhydrite": 0.494}
+   }
+  ]
+ },
+ "halite": {
+  "rows": [
+   {"T": 293.1, "measured": 6.1343, "pitzer": {"s": 6.06712, "logK": 1.5584, "gamma": 0.9913}, "set": {"s": 6.13583, "logK": 1.5628, "gamma": 0.9852}},
+   {"T": 297.6, "measured": 6.136, "pitzer": {"s": 6.0821, "logK": 1.5688, "gamma": 1.0007}, "set": {"s": 6.15323, "logK": 1.5764, "gamma": 0.998}},
+   {"T": 302.0, "measured": 6.1605, "pitzer": {"s": 6.10382, "logK": 1.5786, "gamma": 1.0085}, "set": {"s": 6.17245, "logK": 1.5878, "gamma": 1.008}},
+   {"T": 304.3, "measured": 6.178, "pitzer": {"s": 6.11787, "logK": 1.5836, "gamma": 1.012}, "set": {"s": 6.18333, "logK": 1.5931, "gamma": 1.0123}},
+   {"T": 307.8, "measured": 6.1894, "pitzer": {"s": 6.14272, "logK": 1.5911, "gamma": 1.0167}, "set": {"s": 6.20091, "logK": 1.6003, "gamma": 1.0178}},
+   {"T": 311.5, "measured": 6.2072, "pitzer": {"s": 6.17345, "logK": 1.5988, "gamma": 1.0207}, "set": {"s": 6.22082, "logK": 1.6068, "gamma": 1.0222}},
+   {"T": 313.9, "measured": 6.2168, "pitzer": {"s": 6.1958, "logK": 1.6038, "gamma": 1.0228}, "set": {"s": 6.23443, "logK": 1.6105, "gamma": 1.0244}},
+   {"T": 318.1, "measured": 6.2457, "pitzer": {"s": 6.2394, "logK": 1.6122, "gamma": 1.0256}, "set": {"s": 6.25953, "logK": 1.616, "gamma": 1.0268}},
+   {"T": 321.5, "measured": 6.264, "pitzer": {"s": 6.27885, "logK": 1.6189, "gamma": 1.027}, "set": {"s": 6.28101, "logK": 1.6197, "gamma": 1.0276}},
+   {"T": 323.4, "measured": 6.2801, "pitzer": {"s": 6.30251, "logK": 1.6225, "gamma": 1.0274}, "set": {"s": 6.29345, "logK": 1.6215, "gamma": 1.0276}},
+   {"T": 327.8, "measured": 6.309, "pitzer": {"s": 6.36168, "logK": 1.6309, "gamma": 1.0277}, "set": {"s": 6.32343, "logK": 1.6247, "gamma": 1.0266}},
+   {"T": 333.7, "measured": 6.3573, "pitzer": {"s": 6.45068, "logK": 1.6417, "gamma": 1.0262}, "set": {"s": 6.3661, "logK": 1.6275, "gamma": 1.0229}},
+   {"T": 338.1, "measured": 6.38, "pitzer": {"s": 6.52429, "logK": 1.6495, "gamma": 1.0238}, "set": {"s": 6.39967, "logK": 1.6284, "gamma": 1.0187}},
+   {"T": 339.2, "measured": 6.3867, "pitzer": {"s": 6.54367, "logK": 1.6514, "gamma": 1.023}, "set": {"s": 6.40829, "logK": 1.6285, "gamma": 1.0174}},
+   {"T": 344.4, "measured": 6.4233, "pitzer": {"s": 6.6406, "logK": 1.6604, "gamma": 1.0185}, "set": {"s": 6.4502, "logK": 1.6281, "gamma": 1.0104}},
+   {"T": 349.9, "measured": 6.4709, "pitzer": {"s": 6.75289, "logK": 1.6695, "gamma": 1.0122}, "set": {"s": 6.49652, "logK": 1.6264, "gamma": 1.0012}},
+   {"T": 353.3, "measured": 6.4986, "pitzer": {"s": 6.82745, "logK": 1.675, "gamma": 1.0075}, "set": {"s": 6.52611, "logK": 1.6248, "gamma": 0.9948}},
+   {"T": 358.0, "measured": 6.5385, "pitzer": {"s": 6.93719, "logK": 1.6825, "gamma": 1.0001}, "set": {"s": 6.56815, "logK": 1.6217, "gamma": 0.9849}},
+   {"T": 362.1, "measured": 6.5715, "pitzer": {"s": 7.03947, "logK": 1.6888, "gamma": 0.9928}, "set": {"s": 6.60581, "logK": 1.6183, "gamma": 0.9755}}
+  ],
+  "curve": [
+   {"T": 288.15, "pitzer": {"s": 6.05947, "logK": 1.5466, "gamma": 0.9792}, "set": {"s": 6.11956, "logK": 1.5451, "gamma": 0.9679}},
+   {"T": 293.15, "pitzer": {"s": 6.06725, "logK": 1.5585, "gamma": 0.9914}, "set": {"s": 6.13601, "logK": 1.5629, "gamma": 0.9853}},
+   {"T": 298.15, "pitzer": {"s": 6.08444, "logK": 1.57, "gamma": 1.0018}, "set": {"s": 6.15551, "logK": 1.578, "gamma": 0.9993}},
+   {"T": 303.15, "pitzer": {"s": 6.11062, "logK": 1.5811, "gamma": 1.0103}, "set": {"s": 6.17782, "logK": 1.5905, "gamma": 1.0103}},
+   {"T": 308.15, "pitzer": {"s": 6.14544, "logK": 1.5918, "gamma": 1.0171}, "set": {"s": 6.20274, "logK": 1.6009, "gamma": 1.0183}},
+   {"T": 313.15, "pitzer": {"s": 6.18861, "logK": 1.6022, "gamma": 1.0222}, "set": {"s": 6.23012, "logK": 1.6094, "gamma": 1.0238}},
+   {"T": 318.15, "pitzer": {"s": 6.23996, "logK": 1.6123, "gamma": 1.0256}, "set": {"s": 6.25984, "logK": 1.6161, "gamma": 1.0268}},
+   {"T": 323.15, "pitzer": {"s": 6.29933, "logK": 1.6221, "gamma": 1.0274}, "set": {"s": 6.2918, "logK": 1.6212, "gamma": 1.0277}},
+   {"T": 328.15, "pitzer": {"s": 6.36665, "logK": 1.6315, "gamma": 1.0277}, "set": {"s": 6.32588, "logK": 1.6249, "gamma": 1.0265}},
+   {"T": 333.15, "pitzer": {"s": 6.44192, "logK": 1.6407, "gamma": 1.0264}, "set": {"s": 6.362, "logK": 1.6273, "gamma": 1.0234}},
+   {"T": 338.15, "pitzer": {"s": 6.52516, "logK": 1.6496, "gamma": 1.0238}, "set": {"s": 6.40006, "logK": 1.6284, "gamma": 1.0186}},
+   {"T": 343.15, "pitzer": {"s": 6.61649, "logK": 1.6582, "gamma": 1.0198}, "set": {"s": 6.43995, "logK": 1.6283, "gamma": 1.0122}},
+   {"T": 348.15, "pitzer": {"s": 6.71605, "logK": 1.6666, "gamma": 1.0144}, "set": {"s": 6.48157, "logK": 1.6271, "gamma": 1.0043}},
+   {"T": 353.15, "pitzer": {"s": 6.82407, "logK": 1.6748, "gamma": 1.0078}, "set": {"s": 6.52479, "logK": 1.6249, "gamma": 0.9951}},
+   {"T": 358.15, "pitzer": {"s": 6.94083, "logK": 1.6827, "gamma": 0.9999}, "set": {"s": 6.56951, "logK": 1.6216, "gamma": 0.9846}},
+   {"T": 363.15, "pitzer": {"s": 7.06667, "logK": 1.6904, "gamma": 0.9908}, "set": {"s": 6.6156, "logK": 1.6173, "gamma": 0.9729}},
+   {"T": 368.15, "pitzer": {"s": 7.20203, "logK": 1.6979, "gamma": 0.9807}, "set": {"s": 6.66291, "logK": 1.6121, "gamma": 0.9602}}
+  ]
+ },
+ "brine": {
+  "T": 308.15,
+  "curve": [
+   {"nacl": 0, "pitzer": 0.0150301, "set": 0.0156194, "davies": 0.0155521},
+   {"nacl": 0.05, "pitzer": 0.0191084, "set": 0.0208036, "davies": 0.0199597},
+   {"nacl": 0.1, "pitzer": 0.0220154, "set": 0.0248042, "davies": 0.0228618},
+   {"nacl": 0.25, "pitzer": 0.0283719, "set": 0.0343566, "davies": 0.0281522},
+   {"nacl": 0.5, "pitzer": 0.035741, "set": 0.0467825, "davies": 0.032114},
+   {"nacl": 0.75, "pitzer": 0.0411702, "set": 0.0567215, "davies": 0.0334256},
+   {"nacl": 1, "pitzer": 0.0453964, "set": 0.0647735, "davies": 0.0334261},
+   {"nacl": 1.5, "pitzer": 0.051349, "set": 0.0763405, "davies": 0.0314831},
+   {"nacl": 2, "pitzer": 0.0548844, "set": 0.083268, "davies": 0.0283912},
+   {"nacl": 2.5, "pitzer": 0.0566677, "set": 0.0869285, "davies": 0.025008},
+   {"nacl": 3, "pitzer": 0.0571568, "set": 0.0883612, "davies": 0.0217753},
+   {"nacl": 3.5, "pitzer": 0.0566978, "set": 0.0883164, "davies": 0.018914},
+   {"nacl": 4, "pitzer": 0.05556, "set": 0.0873199, "davies": 0.0165107},
+   {"nacl": 5, "pitzer": 0.0520413, "set": 0.0838045, "davies": 0.0130637},
+   {"nacl": 6.2, "pitzer": 0.0468924, "set": 0.078655, "davies": 0.0108608}
+  ],
+  "zen": [
+   {"nacl": 0.0, "measured": 0.0161598, "pitzer": 0.0150301, "set": 0.0156194},
+   {"nacl": 0.0, "measured": 0.0167475, "pitzer": 0.0150301, "set": 0.0156194},
+   {"nacl": 0.0, "measured": 0.0177024, "pitzer": 0.0150301, "set": 0.0156194},
+   {"nacl": 0.0, "measured": 0.0193918, "pitzer": 0.0150301, "set": 0.0156194},
+   {"nacl": 0.0, "measured": 0.0196122, "pitzer": 0.0150301, "set": 0.0156194},
+   {"nacl": 0.0, "measured": 0.0204936, "pitzer": 0.0150301, "set": 0.0156194},
+   {"nacl": 0.00273785, "measured": 0.0174086, "pitzer": 0.0153195, "set": 0.0159672},
+   {"nacl": 0.00290897, "measured": 0.0291612, "pitzer": 0.0153371, "set": 0.0159885},
+   {"nacl": 0.00718686, "measured": 0.0170413, "pitzer": 0.0157636, "set": 0.0165079},
+   {"nacl": 0.0106092, "measured": 0.0199794, "pitzer": 0.0160867, "set": 0.0169062},
+   {"nacl": 0.0123203, "measured": 0.0168944, "pitzer": 0.0162429, "set": 0.0171002},
+   {"nacl": 0.0172827, "measured": 0.0193183, "pitzer": 0.0166786, "set": 0.017646},
+   {"nacl": 0.0201916, "measured": 0.0199794, "pitzer": 0.0169232, "set": 0.0179554},
+   {"nacl": 0.0203628, "measured": 0.0250477, "pitzer": 0.0169374, "set": 0.0179734},
+   {"nacl": 0.0205339, "measured": 0.0178493, "pitzer": 0.0169515, "set": 0.0179914},
+   {"nacl": 0.0244695, "measured": 0.0212281, "pitzer": 0.0172703, "set": 0.018398},
+   {"nacl": 0.0302875, "measured": 0.0188042, "pitzer": 0.0177213, "set": 0.0189787},
+   {"nacl": 0.0326831, "measured": 0.0201998, "pitzer": 0.0179007, "set": 0.0192115},
+   {"nacl": 0.0552704, "measured": 0.0206405, "pitzer": 0.01945, "set": 0.0212616},
+   {"nacl": 0.0898357, "measured": 0.0249008, "pitzer": 0.0214755, "set": 0.0240438},
+   {"nacl": 0.0927447, "measured": 0.0235787, "pitzer": 0.0216322, "set": 0.0242637},
+   {"nacl": 0.129706, "measured": 0.0297488, "pitzer": 0.0234858, "set": 0.0269156},
+   {"nacl": 0.17334, "measured": 0.0287204, "pitzer": 0.0254212, "set": 0.0297846},
+   {"nacl": 0.17796, "measured": 0.0267372, "pitzer": 0.0256135, "set": 0.0300753},
+   {"nacl": 0.228782, "measured": 0.0188042, "pitzer": 0.0276016, "set": 0.03314},
+   {"nacl": 0.262834, "measured": 0.0303364, "pitzer": 0.0288232, "set": 0.0350769},
+   {"nacl": 0.297741, "measured": 0.0337887, "pitzer": 0.0300002, "set": 0.0369814},
+   {"nacl": 0.436687, "measured": 0.0358455, "pitzer": 0.0341073, "set": 0.043911},
+   {"nacl": 0.543463, "measured": 0.0423094, "pitzer": 0.0367934, "set": 0.0486641},
+   {"nacl": 0.558693, "measured": 0.0388571, "pitzer": 0.0371501, "set": 0.0493071},
+   {"nacl": 0.659993, "measured": 0.0367269, "pitzer": 0.039378, "set": 0.0533804},
+   {"nacl": 0.714921, "measured": 0.0451741, "pitzer": 0.040491, "set": 0.0554491},
+   {"nacl": 0.91872, "measured": 0.0456148, "pitzer": 0.0441313, "set": 0.0623423},
+   {"nacl": 0.997433, "measured": 0.050022, "pitzer": 0.0453579, "set": 0.0646993},
+   {"nacl": 1.02173, "measured": 0.0475981, "pitzer": 0.0457185, "set": 0.0653948},
+   {"nacl": 1.20311, "measured": 0.0575878, "pitzer": 0.0481641, "set": 0.0701341},
+   {"nacl": 1.44935, "measured": 0.0509769, "pitzer": 0.0508701, "set": 0.0754059},
+   {"nacl": 1.56742, "measured": 0.0430439, "pitzer": 0.0519488, "set": 0.0775114},
+   {"nacl": 1.74418, "measured": 0.0542089, "pitzer": 0.0533295, "set": 0.0802102},
+   {"nacl": 1.75411, "measured": 0.0562656, "pitzer": 0.0533992, "set": 0.0803467},
+   {"nacl": 2.15349, "measured": 0.0590569, "pitzer": 0.0555943, "set": 0.0846848},
+   {"nacl": 2.47861, "measured": 0.0574409, "pitzer": 0.0566208, "set": 0.0868238},
+   {"nacl": 3.12868, "measured": 0.0584692, "pitzer": 0.0571173, "set": 0.0884664},
+   {"nacl": 4.08778, "measured": 0.0600852, "pitzer": 0.0553067, "set": 0.0870758},
+   {"nacl": 5.94405, "measured": 0.0483326, "pitzer": 0.0480164, "set": 0.0797695},
+   {"nacl": 6.16598, "measured": 0.0462759, "pitzer": 0.0470418, "set": 0.0788028},
+   {"nacl": 6.16752, "measured": 0.0408403, "pitzer": 0.047035, "set": 0.0787961},
+   {"nacl": 6.20431, "measured": 0.0518584, "pitzer": 0.0468734, "set": 0.0786363}
+  ]
+ },
+ "heats": {
+  "H2O": {"H": -285.83, "Cp": 75.323},
+  "Ca": {"H": -542.83, "Cp": -32.809},
+  "SO4": {"H": -909.27, "Cp": -267.755},
+  "Na": {"H": -240.12, "Cp": 35.767},
+  "Cl": {"H": -167.159, "Cp": -126.166},
+  "gypsum": {"H": -2026.294, "Cp": 186.02},
+  "halite": {"H": -411.958, "Cp": 45.131}
+ },
+ "lines": {
+  "constant": "[chemistry] SI_gypsum is on the constant of the extended UNIQUAC set Leal2025: log K(25 C) -4.3866, from the formation G, H and Cp(T) of its solids.dat; not the catalogue's -4.5500.",
+  "closed": "[chemistry] extended UNIQUAC set Leal2025 is closed over solids: a catalogue solid it does not own is not priced against its liquid; within its ions: aragonite, calcite, thenardite, nahcolite, artinite, bischofite, bloedite, burkeite, portlandite, dolomite, epsomite, gaylussite, glauberite, hexahydrite, huntite, kieserite, labile_S, leonhardite, magnesite, brucite, mirabilite, natron, nesquehonite, pentahydrite, pirssonite, strontianite, trona, witherite (38 other catalogue solid(s) carry an ion foreign to the set)"
+ }
+}

@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ij  186;   // +/- 45 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ji  276;   // +/- 52 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ij  128;   // +/- 38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ji  340;   // +/- 48 (1 sigma, from the fit)
     }
 
     evidence
@@ -77,100 +77,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ij  186;   // +/- 45 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ji  276;   // +/- 52 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "f69036ce4d52f65a";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/1Decanol-nTetradecane-bubble-acs.jced.8b00680.dat";
-            doi       "10.1021/acs.jced.8b00680";
-            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
-            provenance measured;
-            archiveFile "acs.jced.8b00680.xml";
-            system    "1Decanol + nTetradecane";
-            pressure  "40000.000000 Pa";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.011; max 0.994; n 44; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.T_bubble;
-    operation      fit_wilson;   // type fitParameters
-    model          "Wilson binary pair, bubble-T residual at fixed P";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ij  4260;   // +/- 330 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ji  30;   // +/- 220 (1 sigma, from the fit)
-    }
-
-    evidence
-    {
-        partitionFingerprint  "f69036ce4d52f65a";   // frozen before the fit
-
-        datasets
-        (
-        {
-            role      fit;
-            dataset   "constant/archiveExtracts/1Decanol-nTetradecane-bubble-acs.jced.8b00680.dat";
-            doi       "10.1021/acs.jced.8b00680";
-            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
-            provenance measured;
-            archiveFile "acs.jced.8b00680.xml";
-            system    "1Decanol + nTetradecane";
-            pressure  "40000.000000 Pa";
-        }
-        );
-
-        domain
-        {
-            coordinate  x1;
-            fit         { min 0.011; max 0.994; n 44; }
-        }
-    }
-
-    metrics
-    {
-        //  r2InSample: not computed by this operation (it reports chi-square).
-        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
-        //  in-sample -- and must not be read as an external check.
-    }
-}
-
-{
-    property       binaryVLE.T_bubble;
-    operation      fit_wilson_start2;   // type fitParameters
-    model          "Wilson binary pair, bubble-T residual at fixed P";
-    verdict        validationRefused;
-    refusal        "No independent experimental evidence remains after fitting.";
-
-    fittedParameters
-    {
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ij  4260;   // +/- 330 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ji  30;   // +/- 220 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ij  128;   // +/- 38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.b_ji  340;   // +/- 48 (1 sigma, from the fit)
     }
 
     evidence
@@ -215,8 +123,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ij  -69;   // +/- 21 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ji  137;   // +/- 26 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ij  -94;   // +/- 16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ji  168;   // +/- 22 (1 sigma, from the fit)
     }
 
     evidence
@@ -261,8 +169,100 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ij  -69;   // +/- 21 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ji  137;   // +/- 26 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ij  -94;   // +/- 16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.a_ji  168;   // +/- 22 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f69036ce4d52f65a";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Decanol-nTetradecane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Decanol + nTetradecane";
+            pressure  "40000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.011; max 0.994; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ij  4350;   // +/- 300 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ji  -70;   // +/- 200 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "f69036ce4d52f65a";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Decanol-nTetradecane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Decanol + nTetradecane";
+            pressure  "40000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.011; max 0.994; n 44; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson_start2;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ij  3840;   // +/- 280 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Decanol-nTetradecane.A_ji  270;   // +/- 210 (1 sigma, from the fit)
     }
 
     evidence

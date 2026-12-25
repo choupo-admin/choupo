@@ -19,7 +19,7 @@
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
   its fitting pipeline (the NRTL case's own evidence and kept points, the
   max |T_model - T| over the kept points, graded 1 / 2 / 4 K -- DEV.md 4c C285, C294;
-  THIS fit: warning in-sample, 1.0102 K; one liquid across its
+  THIS fit: clean in-sample, 0.6404 K, CAPPED at warning by C300 (singleLaboratory); one liquid across its
   validity span), and NO HUMAN HAS REVIEWED IT.  The engine says so on every
   run that reads it, and voices a warning or a severe grade beside it.
   Nothing was held out: the `validation {}` block says so, and the
@@ -44,8 +44,8 @@ parameters
 {
     i           12Propanediol;
     j           propyleneCarbonate;
-    A_ij        3691.18762022;   // J/mol
-    A_ji        1363.18741541;   // J/mol
+    A_ij        2581.46464037;   // J/mol
+    A_ji        2203.77684875;   // J/mol
 }
 
 provenance
@@ -58,12 +58,13 @@ provenance
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
     fitGrade      warning;   // DEV.md 4c C285 (C294): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxTemperatureError_K 1.0102;
+    fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
+    fitGradeMaxTemperatureError_K 0.6404;
     promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-11";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -83,11 +84,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          32.72476810;
-    rms_K         0.56630621;
+    chi2          12.26030616;
+    rms_K         0.34662804;
     nDataPoints   18;
     identifiable  true;
-    maxAbsCorr    0.93653897;
+    maxAbsCorr    0.94213637;
 
     validity
     {
@@ -118,11 +119,11 @@ curation
     outliersDropped 0;
     pointsKept      18;
     noBubblePoint   0;
-    maxAbsError     1.0102 K;
-    meanAbsError    0.4872 K;
+    maxAbsError     0.6404 K;
+    meanAbsError    0.2846 K;
     acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
     gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           warning;
+    grade           clean;
     oneLiquid       true;   // arm (f) on this model's own equation over the validity span
     temperatures    18;   // distinct stated temperatures in the kept evidence
     laboratories    1;   // distinct articles in the kept evidence

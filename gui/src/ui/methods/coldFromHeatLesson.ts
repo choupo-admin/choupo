@@ -20,7 +20,8 @@
   THE TASK, in one sentence: answer "can steam make cold?" with a yes and the two
   ways, price what the engine can price (the compressor against the pump on water
   at vacuum, the steam of a jet through the Laval chapter's ejector function) and
-  draw, without a number, what it runs no case of (an absorption machine).
+  draw, without a number, the absorption machine, which the chapter
+  `absorption-chiller` (C1061) closes state by state.
 
   THE ANSWER COMES FIRST (decision 8 of the design): step 1 says yes and names the
   two ways before any device is drawn.
@@ -30,13 +31,11 @@
   utility record, or the return of the Laval chapter's own ejector function; the
   heat ratio of the jet and the reversible bound are page arithmetic in
   coldFromHeatFacts.ts.  The heat ratio of an absorption machine is a QUOTATION
-  (ABSORPTION_QUOTE there): the page runs no chiller
-  (step 3 names the records of the two working pairs and the tutorial that closes one).
+  (ABSORPTION_QUOTE there): the machine itself is run in `absorption-chiller`, where
+  step 3 and the box under its figure lead (the box names the records of the two pairs).
 
-  STATUS: live in its reduced form (slice B1).  The lithium bromide
-  formulation (M3) landed with libr04_single_effect_chiller; the complete form
-  waits for a slice on it and for an ejector unit (M5); B2 and B3
-  replace the drawing and the perfect-gas entrainment when they land.
+  STATUS: live.  The absorption half has its own chapter since C1061; an ejector
+  unit (M5) would replace the perfect-gas entrainment of the steam jet.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep } from "./lessonStep.js";
@@ -47,7 +46,7 @@ export const COLD_OPENING = "A plant with low-pressure steam to spare in summer 
   + "heat can make cold.  It can, in two ways, and both are the vapor-compression machine of the heat-pump chapter with the "
   + "compressor, the expensive device, replaced by something that runs on heat.  The chapter says what the best such machine "
   + "could reach between three temperatures, runs the water half of the machine on the engine to show why the compressor is "
-  + "the expensive part and a pump is not, draws the absorption machine and quotes its ratio from a reference, and prices the steam "
+  + "the expensive part and a pump is not, draws the absorption machine, which the next chapter closes state by state, and prices the steam "
   + "jet through the ejector model of the chapter on the Laval nozzle.";
 
 export const COLD_STEPS: readonly LessonStep[] = [
@@ -145,6 +144,8 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "crosses back through a valve after giving its vapor to the condenser.  The two green lines meet in the heat exchanger because one leaves the "
       + "generator hot and the other has to arrive there hot.  The box under the figure says what the engine can calculate of this half.",
     note: "The next section quotes the heat ratio of a typical machine; the limits say why the page quotes it.",
+    leadsTo: { tool: "absorption-chiller", toolLabel: "Absorption chiller", stepTitle: "Once around the loop",
+      body: "That chapter runs one machine on water and lithium bromide: every temperature, flow and heat, and what limits the generator." },
   },
   {
     n: 4,
@@ -224,7 +225,7 @@ export const COLD_LIMITS: readonly { id: string; title: string; body: string }[]
     id: "absorption-drawn",
     title: "Absorption is drawn and quoted on this page",
     body: "The heat ratio of the absorption machine is a typical value from a reference, at the conditions of that reference.  The engine holds a "
-      + "formulation of lithium bromide in water over the working range of a chiller, and a tutorial closes a machine on it; this page runs the refrigerant "
+      + "formulation of lithium bromide in water over the working range of a chiller, and the next chapter closes a machine on it; this page runs the refrigerant "
       + "half only.  Ammonia in water stands in the catalogue as a dilute {@henry-law|Henry constant}, far from the conditions of a generator.",
   },
   {

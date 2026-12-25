@@ -109,7 +109,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "dissociation makes moles, so that pressure holds the CO₂ together.  Thermal NO formation is "
       + "endothermic and mole-conserving: a rising curve that pressure hardly moves.  The Gibbs reactor "
       + "never forms \\(K\\); it minimizes \\(G\\).  The relations above are the shortest route to the two "
-      + "signs, not the computation.",
+      + "signs, not the computation.  The chapter on {@operating-window|operating windows} sets these two signs beside the rate, the rival reactions and the heat of six industrial routes.",
     formula: String.raw`\left(\frac{\partial \ln K}{\partial T}\right)_P = \frac{\Delta_r H}{R\,T^{2}}
 \qquad\qquad K_y = K \left(\frac{P}{P^\circ}\right)^{-\Delta\nu}`,
     where: [

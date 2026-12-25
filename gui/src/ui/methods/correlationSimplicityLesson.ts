@@ -264,7 +264,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
     title: "Fully rough flow: complete similarity in Re",
     body: "At high Re in a rough pipe the friction factor stops depending on Re and "
       + "depends on \\(\\varepsilon/D\\) alone: the curves of the Moody plane are flat, "
-      + "and the local slope tends to zero (Example 4).  The viscous sublayer has "
+      + "and the local slope tends to zero (Example 4).  The {@viscous-sublayer|viscous sublayer} has "
       + "become thinner than the roughness elements, the drag is the form drag of "
       + "the roughness, and viscosity, the only place Re came from, no longer "
       + "matters.  In Barenblatt's terms (Scaling, Self-Similarity, and Intermediate "
@@ -389,7 +389,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       + "describes; at Pr of order one the similarity solution of the layer equations "
       + "has no exact power in Pr, and \\(0.332\\,\\mathrm{Pr}^{1/3}\\) is the classical "
       + "fit to it, exact at Pr = 1, where 0.332 is the wall-shear constant of the "
-      + "velocity profile, and 2 % low in the large-Pr limit, whose coefficient is "
+      + "{@velocity-profile|velocity profile}, and 2 % low in the large-Pr limit, whose coefficient is "
       + "0.339 (Blasius, Boundary layers in fluids with little friction; Pohlhausen, "
       + "Heat exchange between solid bodies and fluids with small friction and small "
       + "heat conduction).  The relation holds for the laminar, external, flat-plate "

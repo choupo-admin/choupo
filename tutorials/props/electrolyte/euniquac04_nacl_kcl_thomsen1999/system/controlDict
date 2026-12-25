@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Extended UNIQUAC, the sets Thomsen1999 and Leal2025 beside Thomsen1996: NaCl and KCl at 25 C against Hamer & Wu 1972; Thomsen1999 gives the 1996 numbers identically, Leal2025 (its own printed digits) differs; the model's self-test";
+tier          witness;
+verbosity     3;

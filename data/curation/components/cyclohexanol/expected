@@ -1,0 +1,21 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    fit_antoine            A                4.85116156677      1e-4
+diag    fit_antoine            B                1697.84012998      1e-4
+diag    fit_antoine            C                -82.6638875989     1e-4
+diag    fit_antoine            R2               0.99990511894      1e-4
+diag    fit_antoine            dHvap_kJ_per_mol 49.5998706847      1e-4
+diag    fit_antoine            minimax_evaluations 693                1e-4
+diag    fit_antoine            minimax_max_scaled_final 0.030199050407     1e-4
+diag    fit_antoine            minimax_max_scaled_start 0.0505168135536    1e-4
+diag    fit_antoine            n_heldout        0                  1e-4
+diag    fit_antoine            n_outliers_dropped 1                  1e-4
+diag    fit_antoine            n_points         21                 1e-4
+diag    fit_antoine            objective_method 2                  1e-4
+diag    fit_antoine            relErr_max_fit_pct 3.0199050407       1e-4
+diag    fit_antoine            relErr_max_fit_pct_leastSquares 5.05168135536      1e-4
+diag    fit_antoine            relErr_mean_fit_pct 2.20790998313      1e-4
+diag    fit_antoine            relErr_mean_fit_pct_leastSquares 0.941791218693     1e-4
+verdict fit_antoine            verdict          validationRefused  exact

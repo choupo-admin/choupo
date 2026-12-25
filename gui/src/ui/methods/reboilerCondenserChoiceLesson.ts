@@ -88,7 +88,7 @@ export const RC_STEPS: readonly LessonStep[] = [
       + "Nucleate boiling is boiling in which vapor forms at nucleation sites on the hot wall; its heat-transfer coefficient rises steeply with the heat {@flux|flux}.  "
       + "The engine computes it for one plain tube from the reduced pressure alone (Mostinski's law, with Palen's pressure function chosen for design), "
       + "then corrects it for the bundle, whose rising vapor stirs the pool, and for the mixture, which boils worse than its components; "
-      + "a natural-convection term is added, and the case declares it.  Definition. The critical heat flux is the flux above which a vapor blanket "
+      + "a {@free-convection|natural-convection} term is added, and the case declares it.  Definition. The critical heat flux is the flux above which a vapor blanket "
       + "replaces the liquid at the wall and the coefficient collapses; the design is held under it, and a bundle's ceiling is lower than a single tube's.  "
       + "The shell of the kettle is wider than the bundle because the vapor must leave the pool surface without carrying liquid: the engine sizes that shell for "
       + "disengagement and prints which diameter is which.  A second law, Rohsenow's, needs a surface constant taken from another fluid on another metal, and the "

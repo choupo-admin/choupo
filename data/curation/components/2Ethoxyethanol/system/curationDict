@@ -1,0 +1,18 @@
+/*---------------------------------------------------------------------------*\
+  2Ethoxyethanol -- the curation declaration of this case's vapour-pressure fit
+  (bin/choupo-curate vp).  It lowers the shortest study accepted; the graded
+  acceptance is the default of DEV.md 4c C285, written out.
+\*---------------------------------------------------------------------------*/
+
+evidence
+{
+    minPoints  3;
+    reason     "below 345 K the only measurements are studies of three and four points, from laboratories independent of each other, which agree within 3 % where they meet (303-308 K).  Without them the Antoine followed the scatter of 345-408 K: C ran to 2973 K, and the curve was 62 to 87 % high at 290-330 K";
+}
+
+acceptance
+{
+    maxRelativeError     (5 10 20) percent;
+    maxTemperatureError  (1 2 4) K;
+    reason               "the default limits of DEV.md 4c C285, unchanged";
+}

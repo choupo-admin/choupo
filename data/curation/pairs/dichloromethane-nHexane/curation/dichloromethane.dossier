@@ -215,8 +215,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ij  4061;   // +/- 90 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ji  -694;   // +/- 82 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ij  3916;   // +/- 90 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ji  -550;   // +/- 82 (1 sigma, from the fit)
     }
 
     evidence
@@ -261,8 +261,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ij  4061;   // +/- 90 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ji  -694;   // +/- 82 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ij  3916;   // +/- 90 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dichloromethane-nHexane.A_ji  -550;   // +/- 82 (1 sigma, from the fit)
     }
 
     evidence

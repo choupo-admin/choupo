@@ -2,8 +2,9 @@
   Component: nAminoethylPiperazine  (CAS 140-31-8)
   PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
   pure-component data under Artistic License 2.0.
-  Critical constants are source data; Psat is an explicitly
-  estimated Ambrose-Walton corresponding-states closure.
+  Critical constants are source data.  Psat is an Antoine FITTED by
+  bin/choupo-curate vp to measured vapour pressures (DEV.md 4c C281;
+  provenance.vaporPressure): reviewStatus autoPromoted, NOT human-reviewed.
 \*---------------------------------------------------------------------------*/
 
 name        nAminoethylPiperazine;
@@ -24,7 +25,11 @@ standardThermochemistry
 
 vaporPressure
 {
-    model AmbroseWalton;  // [origin=estimated method=Ambrose-Walton]
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C), FITTED by bin/choupo-curate vp to
+    // measured vapour pressures -- see provenance.vaporPressure
+    coefficients  (4.221423746  1667.22336  -97.8808788);
+    Trange        (295.7  495.15);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
 Vliq        0.000132257;      // m3/mol at 25 C  [ChemSep eqno 105]
@@ -159,10 +164,54 @@ provenance
     }
     vaporPressure
     {
-        origin        predictive;
-        method        "Ambrose-Walton corresponding states";
-        methodVersion "choupo-aw-1989";
-        uncertainty   "not quantified; validate against saturation data";
-        notes         "computed from ChemSep Tc/Pc/omega";
+        origin        fitted;
+        method        "vaporPressureFit (three-parameter Antoine; objective twoStage: least squares in log10 P, then the largest relative error in P minimised from it; every usable study fitted, with the record's Tb as one point at 101.325 kPa, outliers above 15 % discarded by name)";
+        methodVersion "choupoProps Choupo-dev";
+        fittedInCase  "data/curation/components/nAminoethylPiperazine";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C285: the worse of the grades below
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 4.471293;   // grade clean
+        promotedBy    "bin/choupo-curate vp --promote";
+        promotedDate  "2026-12-24";
+        reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+        uncertainty   "the fit's maximum relative error over every kept measurement, below";
+        replaces      "model AmbroseWalton (a corresponding-states estimate from Tc, Pc, omega); `bin/choupo-curate revert <component>` restores it";
+        evidence
+        (
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/nAminoethylPiperazine-vapourPressure-j.jct.2009.09.003.dat";
+                doi       "10.1016/j.jct.2009.09.003";
+                sha256    "bc51866beda25e78748495ba86efe031cfff70794701346289ba98f2107504c0";
+                articleSha256 "c640d7edba1a863321a4e553b53af0caeb53909bcd6921be507a448183f31fb5";
+                pointsKept    22;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/normalBoilingPoint.dat";   // (Tb, 101.325 kPa); its source is provenance.Tb
+                pointsKept    1;
+                pointsDropped 0;
+                provenance literature;
+            }
+        );
+        acceptance
+        {
+            rule        "the default of DEV.md 4c C285 (graded): max relative error in P over the kept points 5 / 10 / 20 %, and |Tnb - Tb| 1 / 2 / 4 K where Tb lies outside their range, are the upper limits of clean / warning / severe; above, refused; the grade is the worse of the two";
+            verdict     accepted;
+            studies     1;
+            pointsKept  23;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     2.396176;   // the fitted Antoine, every kept point
+            max_pct     4.471293;
+            awAad_pct   13.962302;   // the AmbroseWalton curve it replaces, the same points
+            awMax_pct   20.851382;
+            Tnb_fit     493.3598;   // K, the fitted curve at 101.325 kPa
+        }
     }
 }

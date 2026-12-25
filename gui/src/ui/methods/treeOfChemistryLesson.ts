@@ -62,7 +62,7 @@ export const TREE_STEPS: readonly LessonStep[] = [
       + "element. The graph is read in three ways: backwards from a product to its roots (depth), forwards from a "
       + "root to everything reachable from it (dependants), and root by root, the incumbent routes beside the "
       + "transition routes (replacement). Production volumes are carried only for the five figures the IEA publishes, "
-      + "each with its source.",
+      + "each with its source. The chapter on {@operating-window|operating windows} asks at which temperature and pressure six of these routes can run.",
     note: "In the engine. The graph is data, not a unit operation: it is read from data/standards/routes/ by "
       + "src/case/chemistryGraph.ts, and every substance takes its molar mass from its component record or, for a "
       + "substance without a record, from its formula and the atomic-weight table of src/thermo/AtomicWeights.cpp.",

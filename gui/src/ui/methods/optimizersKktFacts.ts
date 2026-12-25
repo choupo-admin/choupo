@@ -77,7 +77,7 @@ export function multiplierOf(id: string, path: string): { lambda: number; g: num
   return { lambda: m.lambda, g: m.g, active: m.active };
 }
 
-/** Step 27: the five lines of the certificate of the shipped run, each with its tolerance where the engine prints one. */
+/** Step 21: the five lines of the certificate of the shipped run, each with its tolerance where the engine prints one. */
 export function certificateRows(id = "shipped"): { condition: string; quantity: string; value: number; tol: string; holds: boolean }[] {
   const c = convergedOf(id).certificate;
   return [
@@ -89,17 +89,17 @@ export function certificateRows(id = "shipped"): { condition: string; quantity: 
   ];
 }
 
-/** Step 28: each constraint of a run with its printed multiplier, its value and their product (page). */
+/** Step 22: each constraint of a run with its printed multiplier, its value and their product (page). */
 export function complementarityRows(id = "shipped"): { path: string; g: number; lambda: number; product: number; active: boolean }[] {
   return convergedOf(id).multipliers.map((m) => {
     if (m.g === undefined) throw new Error("constraint value absent");
     return { path: m.path, g: m.g, lambda: m.lambda, product: m.lambda * m.g, active: m.active };
   });
 }
-/** Step 28: the largest |lambda g| of the rows, the page's reading of the engine's complementarity line. */
+/** Step 22: the largest |lambda g| of the rows, the page's reading of the engine's complementarity line. */
 export const largestProduct = (id = "shipped"): number => Math.max(...complementarityRows(id).map((r) => Math.abs(r.product)));
 
-/** Step 29: a decision variable that sits on its declared bound (the engine prints no multiplier row for it). */
+/** Step 23: a decision variable that sits on its declared bound (the engine prints no multiplier row for it). */
 export function variablesOnBounds(id = "shipped"): { path: string; value: number; bound: "min" | "max"; limit: number }[] {
   const r = convergedOf(id);
   const out: { path: string; value: number; bound: "min" | "max"; limit: number }[] = [];
@@ -113,7 +113,7 @@ export function variablesOnBounds(id = "shipped"): { path: string; value: number
   return out;
 }
 
-/** Step 30: the price over a step between two converged runs, two ways.  The objective is maximised, so the
+/** Step 24: the price over a step between two converged runs, two ways.  The objective is maximised, so the
  *  optimal value rises with the limit: the slope is +lambda. */
 export function priceOver(from: string, to: string): {
   dLimit: number; dObjective: number; slope: number; lambdaFrom: number; lambdaTo: number; lambdaMean: number;
@@ -127,7 +127,7 @@ export function priceOver(from: string, to: string): {
     nModsFrom: a.nMods, nModsTo: b.nMods };
 }
 
-/** Step 30 and the quiz: the objective predicted at a recorded limit from the shipped run, by the shipped multiplier
+/** Step 24 and the quiz: the objective predicted at a recorded limit from the shipped run, by the shipped multiplier
  *  alone and by the mean of the multipliers at the two ends; both against the recorded run. */
 export function prediction(to: string, from = "shipped"): {
   dLimit: number; byShipped: number; byMean: number; run: number; errShipped: number; errMean: number;
@@ -139,7 +139,7 @@ export function prediction(to: string, from = "shipped"): {
   return { dLimit, byShipped, byMean, run: b.objective, errShipped: byShipped - b.objective, errMean: byMean - b.objective };
 }
 
-/** Step 31: the plateau of the constraint around a whole element.  `level` is the value the constraint holds across
+/** Step 25: the plateau of the constraint around a whole element.  `level` is the value the constraint holds across
  *  the flat stretch; `flat` the module counts that show it to every printed digit; `rising` the first count past it. */
 export function plateauAt(whole: number): {
   whole: number; level: number; flat: PlainRun[]; before: PlainRun; rising: PlainRun; recoveryAtStart: number;
@@ -155,7 +155,7 @@ export function plateauAt(whole: number): {
     gainAtLastFlat: flat[flat.length - 1]!.water_recovery - start.water_recovery, gainAtRising: rising.water_recovery - start.water_recovery };
 }
 
-/** Step 31: the backward step across the plateau of element 6, split into the price part and the rest.
+/** Step 25: the backward step across the plateau of element 6, split into the price part and the rest.
  *  The limits -0.01 and 0 straddle the plateau's level; the rest lies between the two gains of `plateauAt(6)`. */
 export function backwardStep(): {
   dLimit: number; dObjective: number; slope: number; pricePart: number; rest: number; excessPercent: number;
@@ -169,14 +169,14 @@ export function backwardStep(): {
     excessPercent: 100 * (dObjective / dLimit / lambdaMean - 1), levelBetweenLimits: a.limit < p.level && p.level < b.limit, lambdaMean };
 }
 
-/** Step 31: the price over a step that stays on one smooth piece (both limits below the plateau's level). */
+/** Step 25: the price over a step that stays on one smooth piece (both limits below the plateau's level). */
 export const insidePiece = (): ReturnType<typeof priceOver> & { level: number; below: boolean } => {
   const p = priceOver("minus006", "minus004");
   const lvl = plateauAt(6).level;
   return { ...p, level: lvl, below: Math.max(convergedOf("minus006").limit, convergedOf("minus004").limit) < lvl };
 };
 
-/** Step 31: the +0.02 to +0.05 step against the trapezoid of its end multipliers (it crosses the second whole element). */
+/** Step 25: the +0.02 to +0.05 step against the trapezoid of its end multipliers (it crosses the second whole element). */
 export function secondPlateauStep(): { dObjective: number; trapezoid: number; missed: number; whole: number; level: number; crosses: boolean } {
   const a = convergedOf("plus002"), b = convergedOf("plus005");
   const la = multiplierOf("plus002", CALCITE).lambda, lb = multiplierOf("plus005", CALCITE).lambda;

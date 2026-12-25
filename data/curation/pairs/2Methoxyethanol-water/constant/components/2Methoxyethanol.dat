@@ -6,8 +6,8 @@
   locates (the articles are the sources; their DOIs are in provenance).
   UPGRADED by DEV.md 4c C309 (2026-11-11): Tc and Pc replaced by the IUPAC
   recommended value (critically evaluated measurements; citation in
-  provenance) and omega re-derived from them.  Nothing else refitted: Vliq
-  is the C292 fit, made with the Joback Tc/Pc, kept as it was.
+  provenance) and omega re-derived from them.  Vliq refitted
+  2026-12-24 with these constants (provenance.Vliq).
   MEASURED: Tb.  FITTED: vapour pressure (bin/choupo-curate vp),
   Vliq, liquid Cp.  DERIVED: omega (from the fitted vapour pressure).
   ESTIMATED (Joback): ideal-gas Cp, dHf_298; s_298 derived from Joback's
@@ -43,7 +43,7 @@ vaporPressure
     Trange        (336.18  416.6);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
-Vliq        7.726155e-05;      // m3/mol at 25 C, FITTED (provenance.Vliq)
+Vliq        7.916760e-05;      // m3/mol at 25 C, FITTED (provenance.Vliq)
 
 idealGasHeatCapacity
 {
@@ -86,8 +86,27 @@ surfaceTension
     Tmax  393.17;
 }
 
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row C01 "2-Methoxyethanol":
+//  delta_d = 7.9, delta_p = 4.5, delta_h = 8.0 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    16159.3;        // Pa^0.5   = 7.9 (cal/cm3)^0.5, Table I row C01
+    dP    9204.7;        // Pa^0.5   = 4.5
+    dH    16363.9;        // Pa^0.5   = 8.0
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
 provenance
 {
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row C01 (2-Methoxyethanol); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row C01; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
     uniquac
     {
         origin        definition;
@@ -152,13 +171,13 @@ provenance
     Vliq
     {
         origin        fitted;
-        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to every measured liquid mass density at or below 200 kPa; least squares in the relative density error, then its largest value minimised";
+        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to the measured liquid mass densities at or below 200 kPa and 0.9 Tc; the median of the laboratories' medians";
         fittedBy      "bin/curate/c287_new_components.py";
         reviewStatus  autoPromoted;
-        humanReviewed false;
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
         fitGrade      clean;   // DEV.md 4c C285 limits 5 / 10 / 20 %
         fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-        fitGradeMaxRelativeError_pct 3.204350;
+        fitGradeMaxRelativeError_pct 1.234228;
         reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
         reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
         evidence
@@ -207,14 +226,14 @@ provenance
         );
         acceptance
         {
-            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory fitted, points beyond 15 % after the least-squares stage discarded by name (C283 amended)";
+            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory read, points above 0.9 Tc or more than 3 % from the laboratories' median discarded by name";
             verdict     accepted;
             studies     41;
             pointsKept  173;
             pointsDropped 0;
             dropped     "none";
-            aad_pct     1.840928;
-            max_pct     3.204350;
+            aad_pct     0.206228;
+            max_pct     1.234228;
             Trange      (283.15 393.17);   // K, the kept points
         }
     }
@@ -361,7 +380,7 @@ provenance
         fittedBy      "bin/curate/transport_fit.py";
         reviewStatus  autoPromoted;
         review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
-        fitGrade      clean;   // DEV.md 4c C285 limits 5 / 10 / 20 % on the max relative error
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
         fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
         fitGradeMaxRelativeError_pct 1.151030;
         Trange        (298.15 393.17);   // K, the kept points -- outside it the engine announces an extrapolation

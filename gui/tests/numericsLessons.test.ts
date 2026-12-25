@@ -298,7 +298,7 @@ describe("the three tools are registered and shelved", () => {
     expect(shelf).toEqual(
       [...ids.filter((i) => i !== "least-squares"), "element-potential",
         "linear-algebra-without-pain",
-        "relaxation", "stiff-chemistry", "optimizers", "quasi-newton", "interior-point",
+        "relaxation", "stiff-chemistry", "optimizers", "minlp", "quasi-newton", "interior-point",
         "equations-to-result", "global-optimisation", "water-network"].sort());   //  C1012 S4 and S6, 2026-12-21
   });
 

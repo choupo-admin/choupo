@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Gypsum in NaCl solutions at 25 C, five of the measured points of Marshall &
+  Slusher (1966), Table I.  The whole table took part in the refit of the set
+  Choupo2026: these rows are NOT independent of that set.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "W. L. Marshall and R. Slusher, Thermodynamics of calcium sulfate dihydrate in aqueous sodium chloride solutions, 0-110 deg, J. Phys. Chem. 70 (1966) 4015-4027";
+    location      "Table I, rows at 25 deg";
+    reviewStatus  transcribed;
+    citation      "W. L. Marshall and R. Slusher (1966). Thermodynamics of calcium sulfate dihydrate in aqueous sodium chloride solutions, 0-110 deg. J. Phys. Chem. 70, 4015-4027. doi:10.1021/j100884a044";
+    sha256        "ccb6d48162400b6b3aafbc503cfebc905989f548f2a6ab83eb49190a379dc653";   // of the copy the rows were read from
+}
+
+system ( water CaSO4 NaCl );
+
+columns
+(
+    { name m_NaCl; unit mol/kg; }    // brine, mol per kg of water
+    { name m_CaSO4; unit mol/kg; }  // calcium sulfate dissolved, mol per kg of water
+);
+
+data
+(
+    0.548    0.0372
+    1.005    0.0457
+    2.024    0.054
+    4.125    0.056
+    6.13     0.0489
+);

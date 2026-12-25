@@ -21,44 +21,44 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/nPropylAcetate.dat"
         {
             type          imported;
-            sha256        "a4d98fa4268bc6a1079db72228e5677659b26a284e8bfa1fc380997fb7497afc";
-            computationalSha256 "62c9f54d2619d78e353dc006b570baf675a5c74819e7cbe941efd2470c427b46";
+            sha256        "abd2a98c96c391b4e0a031f17a53ae9ae30ed692c3be62955a236446eedfb1ad";
+            computationalSha256 "87590bc193716b13f2b09fff2e22717afe30b88c2a98892ce5290c81fb01fc1b";
             origin        "data/standards/components/nPropylAcetate.dat";
-            originSha256  "3ce435dbe5ebc3156e7a873351092b8814732d50e2fdd06e3684bba46a480d33";
+            originSha256  "7b3c5f8a12223c0c82f1337b139070a80f68ad23e824e8b7748cfb11788cb3ca";
             release       Choupo-2608;
         }
         "components/propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "dff290f5f0a67412204102e13e6df1c294db9a32393911daddd541e7da60a016";
-            computationalSha256 "e9a88afe48fdd87c256bf3d916c367093364e965988f8b978dc57197d1755551";
+            sha256        "34495f370ea9a84961bf3ab47196b96bcc8d73b6f1cdf5d98b3caad49a0527f1";
+            computationalSha256 "8bdf884f0735c5721b799e9f70f5828635853d426513b0defb01b499eaa61262";
             origin        "data/standards/components/propyleneCarbonate.dat";
-            originSha256  "03d8dd4c781629ba8231f4463db44bbd3407945ab353f8f6fdc6db4fca8c36e0";
+            originSha256  "1c4b52ee6a26759c568e941aca71eede340106fc552390bd6526b3a3c0d725d9";
             release       Choupo-2608;
         }
         "parameters/NRTL/nPropylAcetate-propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "23014198f783357bed35c6b652c0673d6b0d146259ef2120655cc7b40b70a0f5";
-            computationalSha256 "0a59e74008d418bb011a240b4661488a63b46acdc2ec43f168c87a8e08b62bed";
+            sha256        "b08005eb5b8cd0944c96097c6eb428e8f479b4b6695ab1de786c9ef30dd97fe4";
+            computationalSha256 "94e5d0d1b25be276c16f3a5ee03d8fe68c4395ca3e671b32668d91d202d61375";
             origin        "data/standards/parameters/NRTL/nPropylAcetate-propyleneCarbonate.dat";
-            originSha256  "06bcb465524240d49216164cf6010af5a61752cbc455db71e3390a97059e6241";
+            originSha256  "83fdeef02872ed7b3ae9ad684eac9466187a401125c653cc184b00e54bd53f3a";
             release       Choupo-2608;
         }
         "parameters/Wilson/nPropylAcetate-propyleneCarbonate.dat"
         {
             type          imported;
-            sha256        "1d4edb2e91569ac8df254ca8f774f77ce1e269ddd6506ab2ecddc5f3361ab9fc";
-            computationalSha256 "85a9aae3db4e19187f94d723aaf87c251d60483a3aa92892adf45f3e1b14b6a9";
+            sha256        "02473cdb57c391d9cfe1b498196cda109e81612ae327805ab6562072310f98a9";
+            computationalSha256 "451ac20ae882b20f5219ffa452861f09aebc0ff907f3c5a3b3e51682fb0ccedc";
             origin        "data/standards/parameters/Wilson/nPropylAcetate-propyleneCarbonate.dat";
-            originSha256  "53292b311a3e7563df14692330bfdf99e9fc70ad7570b957db8f68f10f5359e7";
+            originSha256  "7b70b134a4f716208bd6071b20420d03e33140d52b288180cf19fea7ae0edb63";
             release       Choupo-2608;
         }
     }

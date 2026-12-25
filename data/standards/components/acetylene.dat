@@ -8,6 +8,7 @@
   against NASA TM-4513 (McBride-Gordon-Reno 1993); constants (Tc, Pc,
   omega, Tb, Antoine) are individual literature values -- primary
   re-citation pending (IST review).
+  NO NORMAL BOILING POINT: at 1 atm the solid sublimes.  Tb is nominal.
 \*---------------------------------------------------------------------------*/
 
 name        acetylene;
@@ -18,7 +19,7 @@ MW          26.038;           // kg/kmol
 Tc          308.30;            // K
 Pc          61.40;             // bar
 omega       0.190;             // [-]
-Tb          188.40;            // K  (sublimation point at 1 atm; metastable liquid above 192 K)
+Tb          188.40;            // K, nominal: not a boiling point (sublimation point at 1 atm; the liquid exists above 192 K)
 HvapTb      16700;             // J/mol
 Vliq        4.20e-5;           // m^3/mol
 VliqT       188.40;      // K -- the anchor temperature of Vliq: NOT a liquid state (188.40 K is the 1 atm SUBLIMATION point, see Tb)

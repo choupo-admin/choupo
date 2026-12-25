@@ -52,7 +52,7 @@
   AmbroseWalton curve's errors on the same points are reported beside the
   fit's, as information.
 
-  NORMAL BOILING POINT: the record's Tb 613 K is judged against the range of the KEPT points (all studies span 365-515 K before any outlier is discarded): if Tb lies OUTSIDE that range, the fitted Antoine's own normal boiling point (P = 101.325 kPa) is GRADED by its absolute gap to it (the temperature limits of the acceptance below); inside it, the gap is reported and is not a condition.
+  NORMAL BOILING POINT: the record's Tb 613 K is one of the points fitted (constant/normalBoilingPoint.dat: Tb, 101.325 kPa), because the laboratories stop short of it and an Antoine fitted to them alone is free there.  The curve's error at Tb is therefore graded with the others, as a pressure, and the temperature criterion does not apply.
 
   EARLIER FITS, SUPERSEDED BY THIS DECLARATION
   @@EARLIER-BEGIN@@
@@ -70,21 +70,13 @@
   system/curationDict): 1 studies, 54 points kept, 1 discarded as
   outliers; max relative error 12.15 % (mean 4.856 %) against 5 %;
   AmbroseWalton on the same points mean 49.43 % / max 83.32 %; the record
-  keeps AmbroseWalton
-  @@EARLIER-END@@
-
-  NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
-  series by DOI, NIST URL and sha256; `bin/choupo-curate fetch` regenerates
-  them into constant/archiveExtracts/ (gitignored).
-
-  RESULT
-  @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  Objective twoStage. Antoine log10(Psat/bar) = 6.379786 - 3486.4829/(T +
-  -59.3907), in-sample R2 0.999017 over 54 kept points, 365-515 K
-  (10.1016/j.tca.2018.05.007 54/55 kept). Relative error in P over the
-  kept points: mean 4.8557 %, max 12.1496 %; AmbroseWalton on the same
-  points: mean 49.4296 %, max 83.3204 %. Outliers discarded:
+  keeps AmbroseWalton. THEN C285, the laboratories alone, without the
+  record's Tb: WHAT THE RUN FOUND (pinned in `expected`; measured, not
+  argued). Objective twoStage. Antoine log10(Psat/bar) = 6.379786 -
+  3486.4829/(T + -59.3907), in-sample R2 0.999017 over 54 kept points,
+  365-515 K (10.1016/j.tca.2018.05.007 54/55 kept). Relative error in P
+  over the kept points: mean 4.8557 %, max 12.1496 %; AmbroseWalton on
+  the same points: mean 49.4296 %, max 83.3204 %. Outliers discarded:
   10.1016/j.tca.2018.05.007 T=465 K P=511.6 Pa err=18.34 %. Its own
   normal boiling point (101.325 kPa): 606.37 K. NOT PROMOTED by the
   DEFAULT graded acceptance of DEV.md 4c C285 (no system/curationDict):
@@ -94,6 +86,30 @@
   boiling point 606.37 K, -6.63 K from the record's Tb 613 K, grade
   refused (limits 1 / 2 / 4 K); AmbroseWalton on the same points mean
   49.43 % / max 83.32 %; the record keeps AmbroseWalton
+  @@EARLIER-END@@
+
+  NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
+  series by DOI, NIST URL and sha256; `bin/choupo-curate fetch` regenerates
+  them into constant/archiveExtracts/ (gitignored).
+
+  RESULT
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
+  Objective twoStage. Antoine log10(Psat/bar) = 6.071782 - 3246.4919/(T +
+  -73.1552), in-sample R2 0.999088 over 55 kept points, 365-613 K
+  (10.1016/j.tca.2018.05.007 54/55 kept). Relative error in P over the
+  kept points: mean 4.9886 %, max 12.8016 %; AmbroseWalton on the same
+  points: mean 48.9226 %, max 83.3204 %. Outliers discarded:
+  10.1016/j.tca.2018.05.007 T=465 K P=511.6 Pa err=17.77 %. Its own
+  normal boiling point (101.325 kPa): 608.34 K. PROMOTED on 2026-12-24
+  into data/standards/components/triethanolamine.dat as reviewStatus
+  autoPromoted, review by none, because: fit grade severe under the
+  DEFAULT graded acceptance of DEV.md 4c C285 (no system/curationDict), 1
+  studies, 55 points kept, 1 discarded as outliers; max relative error
+  12.8 % (mean 4.989 %), grade severe (limits 5 / 10 / 20 %); Tb inside
+  the kept points' range, normal boiling point 608.34 K, -4.66 K from the
+  record's Tb 613 K (reported, not a condition); AmbroseWalton on the
+  same points mean 48.92 % / max 83.32 %
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -109,6 +125,10 @@ operations
             {
                 dataset   "constant/archiveExtracts/triethanolamine-vapourPressure-j.tca.2018.05.007.dat";
                 identity  { doi "10.1016/j.tca.2018.05.007"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/normalBoilingPoint.dat";
                 role      fit;
             }
         );

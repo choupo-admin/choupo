@@ -40,14 +40,12 @@ import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 import {
-  CITATIONS, DECISION_ROWS, MINLP_GROUP_TITLE, MT1_PARAS, OPT_OPENING, OPTIM06, PARALLEL_PARAS, RELAX_PARAS, RUN_ROWS, SEARCH_PARAS, SHADOW_CHECK,
+  CITATIONS, DECISION_ROWS, MT1_PARAS, OPT_OPENING, OPTIM06, PARALLEL_PARAS, RELAX_PARAS, RUN_ROWS, SEARCH_PARAS, SHADOW_CHECK,
 } from "./optimizersLesson.js";
 import {
   Mt1Card, ParallelCard, PollBlocksFigure, RelaxationCard, RelaxationFigure, SearchCard, SearchFigure, TrickCards,
 } from "./OptimizersRelaxationFigures.js";
-import {
-  CertifiesCard, HalfTrayCard, IntegerFamiliesCard, IntegerSearchCard, MinlpCasesCard, MinlpProblemsCard, MinlpRecallCard, Mt1StripCard, RelaxationStartCard,
-} from "./OptimizersMinlpCards.js";
+import { MinlpPointer } from "./MinlpPointer.js";
 import { KktCertificateCard, KktComplementarityCard, KktLocalCard, KktPriceCard, KktProblemCard, KktStationarityCard } from "./OptimizersKktCards.js";
 import { KKT_GROUP_TITLE } from "./optimizersKktLesson.js";
 import {
@@ -768,24 +766,16 @@ export function OptimizersTool(): JSX.Element {
       pieces: [...MT1_PARAS.map(para), { kind: "step", n: 18 }, group("optim14, the MT1 problem of 1993", <Mt1Card />)] },
     { id: "group-tricks", title: titleOf(19),
       pieces: [{ kind: "step", n: 19 }, bench(<TrickCards />)] },
-    //  C1001: the group on integer decisions, after the tricks of the relaxation.
-    { id: "minlp-what", title: titleOf(20),
-      pieces: [{ kind: "heading", title: MINLP_GROUP_TITLE }, { kind: "step", n: 20 }, bench(<MinlpCasesCard />)] },
-    section("minlp-half-tray", 21, bench(<HalfTrayCard />)),
-    section("minlp-relaxation", 22, bench(<RelaxationStartCard />)),
-    section("minlp-search", 23, bench(<IntegerFamiliesCard />), bench(<IntegerSearchCard />)),
-    section("minlp-mt1", 24, bench(<Mt1StripCard />)),
-    section("minlp-certifies", 25, bench(<CertifiesCard />),
-      { kind: "check", ids: ["q-minlp-product", "q-minlp-edge", "q-minlp-bound", "q-minlp-split", "q-minlp-share", "q-minlp-whole-box"] }),
-    section("minlp-recall", 26, bench(<MinlpRecallCard />), bench(<MinlpProblemsCard />)),
-    //  C1012 S1: the group on the optimality conditions, after the group on integer decisions.
-    { id: "kkt-conditions", title: titleOf(27),
-      pieces: [{ kind: "heading", title: KKT_GROUP_TITLE }, { kind: "step", n: 27 }, bench(<KktCertificateCard />)] },
-    section("kkt-complementarity", 28, bench(<KktComplementarityCard />)),
-    section("kkt-stationarity", 29, bench(<KktStationarityCard />)),
-    section("kkt-price", 30, bench(<KktPriceCard />)),
-    section("kkt-local", 31, bench(<KktLocalCard />)),
-    section("kkt-certifies", 32, bench(<KktProblemCard />),
+    //  C1059: the integer decisions have their own chapter; the pointer keeps their seven old addresses.
+    section("integer-decisions", 20, bench(<MinlpPointer />)),
+    //  C1012 S1: the group on the optimality conditions, the last group before the selection of a method.
+    { id: "kkt-conditions", title: titleOf(21),
+      pieces: [{ kind: "heading", title: KKT_GROUP_TITLE }, { kind: "step", n: 21 }, bench(<KktCertificateCard />)] },
+    section("kkt-complementarity", 22, bench(<KktComplementarityCard />)),
+    section("kkt-stationarity", 23, bench(<KktStationarityCard />)),
+    section("kkt-price", 24, bench(<KktPriceCard />)),
+    section("kkt-local", 25, bench(<KktLocalCard />)),
+    section("kkt-certifies", 26, bench(<KktProblemCard />),
       { kind: "check", ids: ["q-kkt-slack", "q-kkt-predict", "q-kkt-backward", "q-kkt-bound", "q-kkt-certifies"] }),
     section("selection", 7,
       bench(<Example n={7} title="Selection by the shape of the problem"><SelectionExample /></Example>),

@@ -18,7 +18,7 @@
 
   Every number drawn here is read through optimizersKktFacts.ts: native SQP
   runs of copies of optim04 (origin: engine), and sums, quotients and
-  means of them (origin: page).  Step 29's last box is a NAMED SLOT: the
+  means of them (origin: page).  Step 23's last box is a NAMED SLOT: the
   gradients and the bound multipliers wait for the engine.  A run that stopped
   is drawn as stopped, with no objective.
 \*---------------------------------------------------------------------------*/
@@ -62,7 +62,7 @@ function Slot({ id, title, children }: { id: string; title: string; children: Re
 
 const Cell = ({ children }: { children: React.ReactNode }): JSX.Element => <Table.Td>{children}</Table.Td>;
 
-// ---- step 27: the five lines of the certificate ----------------------------------------------------------------
+// ---- step 21: the five lines of the certificate ----------------------------------------------------------------
 
 export function KktCertificateCard(): JSX.Element {
   const rows = certificateRows();
@@ -85,7 +85,7 @@ export function KktCertificateCard(): JSX.Element {
   );
 }
 
-// ---- step 28: the two rows ------------------------------------------------------------------------------------
+// ---- step 22: the two rows ------------------------------------------------------------------------------------
 
 export function KktComplementarityCard(): JSX.Element {
   const rows = complementarityRows();
@@ -104,7 +104,7 @@ export function KktComplementarityCard(): JSX.Element {
   );
 }
 
-// ---- step 29: stationarity, what is printed, and the slot ------------------------------------------------------------
+// ---- step 23: stationarity, what is printed, and the slot ------------------------------------------------------------
 
 export function KktStationarityCard(): JSX.Element {
   const run = convergedOf("shipped"), b = variablesOnBounds()[0]!;
@@ -130,7 +130,7 @@ export function KktStationarityCard(): JSX.Element {
   );
 }
 
-// ---- step 30: the five recorded limits ---------------------------------------------------------------------------
+// ---- step 24: the five recorded limits ---------------------------------------------------------------------------
 
 export function KktPriceCard(): JSX.Element {
   const order = ["minus001", "shipped", "plus001", "plus002", "plus005"];
@@ -160,7 +160,7 @@ export function KktPriceCard(): JSX.Element {
   );
 }
 
-// ---- step 31: the plateau, the jump and the stopped run -----------------------------------------------------------------
+// ---- step 25: the plateau, the jump and the stopped run -----------------------------------------------------------------
 
 export function KktLocalCard(): JSX.Element {
   const b = backwardStep(), p6 = plateauAt(6), p7 = plateauAt(7), inside = insidePiece(), second = secondPlateauStep();
@@ -209,7 +209,7 @@ function StoppedBox(): JSX.Element {
   );
 }
 
-// ---- step 32: the problem --------------------------------------------------------------------------------------------
+// ---- step 26: the problem --------------------------------------------------------------------------------------------
 
 export function KktProblemCard(): JSX.Element {
   return (

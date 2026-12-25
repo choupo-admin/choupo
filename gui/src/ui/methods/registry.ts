@@ -65,8 +65,16 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
+  | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
+  | "quality-control" | "layers-of-protection"
+  | "plant-test"
+  | "loop-instruments"
+  | "diffusion-and-films"
+  | "velocity-profile"
+  | "condensing-through-air"
+  | "film-coefficient"
+  | "reactive-absorption"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -75,7 +83,7 @@ export type MethodToolId =
   | "sour-water" | "rules-of-thumb" | "bode"
   | "tear-streams" | "relaxation" | "wegstein" | "active-set-qp" | "lub-scaleup"
   | "linear-algebra-without-pain"
-  | "membrane-separation" | "batch-membrane" | "uf-virtual-lab" | "approach-to-equilibrium" | "equilibrium-landscapes"
+  | "membrane-separation" | "batch-membrane" | "uf-virtual-lab" | "approach-to-equilibrium" | "optimal-temperature" | "equilibrium-landscapes"
   | "declared-pathways" | "reactor-ladder" | "route-screening"
   | "least-squares" | "element-potential" | "limiting-reactant"
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
@@ -86,14 +94,13 @@ export type MethodToolId =
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
   | "adsorption-isotherms" | "isopiestic-method" | "electrolyte-models" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "electrolyte-property-ledger" | "two-electrolyte-rulers" | "electrolyte-side-by-side" | "batch-adsorption" | "chromatography"
-  | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
+  | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based" | "column-convergence"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry"
-  | "filter-press-cycle"
   | "particle-size-milling"
   | "solid-liquid-separation"
   | "cyclones"
@@ -587,6 +594,28 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
     theory: "sec:cold-from-heat",
+  },
+  //  C1061 (2026-12-24): the machine that cold-from-heat draws, closed state by state on libr04_single_effect_chiller; rows
+  //  recorded by bin/curate/c1061_chiller_rows.py.
+  {
+    id: "absorption-chiller", level: "core",
+    blurb: "Hot water in, cold out: one chiller and its two walls.",
+    label: "Absorption chiller",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How a single-effect absorption chiller on water and lithium bromide works, state by state: why a warm salt solution takes vapor from cold water; the ten states of the loop; the salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; what the solution heat exchanger saves and the surface it needs; the lowest generator temperature, where no vapor leaves, and the highest, where the strong solution crystallizes; the entropy made in each device as cold lost; and the choice of generator temperature and exchanger.  Eight worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:absorption-chiller-single-effect",
+    fedBy: "gui/src/ui/methods/absorptionChillerTable.json (bin/curate/c1061_chiller_rows.py: runs of steady/power/libr04_single_effect_chiller and saltSolutionTables)",
+  },
+  {
+    id: "operating-window", level: "core",
+    blurb: "Six routes, four questions: what sets their temperature and pressure.",
+    label: "Operating windows",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Why ammonia, nitric acid, sulfuric acid, methanol, ethylene oxide and cumene plants run at such different temperatures and pressures, by four questions asked of any reaction: how far equilibrium lets it go, how fast it gets there, what else the feed can become, and how much heat it makes.  Main reactions compared by the logarithm of the equilibrium constant; what pressure buys for ammonia, methanol and sulfur trioxide; the best temperature of ammonia synthesis against conversion; products that equilibrium rejects and a catalyst makes; staged beds, the self-heated gauze and cooled tubes; the quench as a race between cooling and reaction; six cards with the published windows.  Ten worked examples, four problems with solutions and a quiz.",
+    theory: "sec:operating-windows-of-routes",
+    fedBy: "gui/src/ui/methods/operatingWindowTable.json (bin/curate/c417_window_rows.py: reactionGibbs, gibbsMap, rateLawBench, gibbsReactor, equilibriumReactor and batchReactor on copies of shipped cases)",
   },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the
@@ -1165,6 +1194,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
     theory: "sec:packing-correlations-chapter",
   },
+  //  C1065 (2026-12-24): CO2 absorbed by caustic soda in a packed tower, from the film to the height of the bed; rows by
+  //  bin/curate/c1065_reactive_rows.py on copies of packedAbsorber05 and on the twelve cases of packedAbsorber06.
+  {
+    id: "reactive-absorption", level: "advanced",
+    blurb: "A gas that reacts in the liquid film, and its tower.",
+    label: "Reactive absorption",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Absorption with chemical reaction in a packed column, solved along the bed: why water ends saturated and caustic soda does not (capacity) and why the reaction in the film speeds up the transfer (rate); where the resistance sits; the film thickness, the reaction depth and the two clocks of the film; the Hatta number from four numbers and the enhancement factor on every recorded cell; the limit set by the supply of hydroxide; gas, hydroxide and enhancement along the bed with the balance closed; the height or the hydroxide that 90 % costs; twelve measured runs of a laboratory column beside the model, as a bound and not a validation; and the three situations in which the reaction does not help.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:reactive-absorption-read",
+    fedBy: "gui/src/ui/methods/reactiveAbsorptionTable.json (bin/curate/c1065_reactive_rows.py: runs of packedAbsorber05_CO2_NaOH_reactive, packedAbsorber06_tontiwachwuthikul_T01 to T12 and the props operation reactiveFilm)",
+  },
   //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
   //  C747 P5 (2026-12-19): the entry chapter of the node "Chemical equilibrium" of Thermodynamics.
   //  How far a reaction goes at fixed temperature and pressure: the extent, the slope of the Gibbs
@@ -1229,6 +1270,55 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The balance on a differential volume, the three molecular flux laws of momentum, heat and a species with their coefficients at one state, the species and heat balances of a catalyst sphere as the engine solves them, the boundary conditions, and the flux at a surface read as a transfer coefficient and a layer thickness; three open problems with worked solutions.",
     theory: "sec:local-balance",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Mass transfer".  Distance and time of diffusion, the size of D in gases and
+  //  liquids, its estimates held to measurements, and the film thickness D/k; rows by bin/curate/c1062_diffusion_rows.py.
+  {
+    id: "diffusion-and-films", level: "core",
+    blurb: "How far molecules diffuse, and how thin a flow makes the way.",
+    label: "Diffusion and films",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Molecular diffusion and the film that a flow leaves at a surface: the random walk and why the distance grows with the square root of time; why the diffusivity is near 1e-5 m2/s in a gas and 1e-9 in a liquid, and how it moves with temperature, pressure, viscosity and the size of the molecule; why pressure changes D and not the flux for the same mole fractions; the correlations of Fuller and of Wilke and Chang held to measured gas and liquid pairs, with the cases where they fail; a mixture with more than one D; the film thickness D/k on two packings and in a stirred cell, different for each solute in one flow; the film, penetration and boundary-layer pictures told apart by the exponent of D; and the wall of a membrane.  Ten worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:diffusion-and-films",
+    fedBy: "gui/src/ui/methods/diffusionFilmsTable.json (bin/curate/c1062_diffusion_rows.py: 20 runs of choupoProps on copies of shipped cases)",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Momentum".  One tube, four liquids, native runs of the pipe unit; the profile
+  //  between wall and axis is the recorder's integral, closed on the engine's mean and plug velocities.
+  {
+    id: "velocity-profile", level: "core",
+    blurb: "Shear stress and velocity across a tube, for three kinds of liquid.",
+    label: "Velocity profiles",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How fast a liquid moves between the wall and the middle of a tube, and what that costs in pressure: the shear stress as a straight line across the tube for any fluid, the flow curve of a Newtonian, a shear-thinning and a yield-stress liquid, the velocity profile as the sum of the shear rates from the wall inward, first by three rings by hand and then as an integral; the parabola, the flattened profile and the plug; the pressure below which a clay slurry stands still; the effective viscosity of Metzner and Reed against the apparent one; and the thin viscous sublayer of a turbulent flow estimated from the wall stress.  Ten worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:velocity-profile-from-stress",
+    fedBy: "gui/src/ui/methods/velocityProfileTable.json (bin/curate/c1062_profile_rows.py: runs of steady/hydraulics/pipe01, pipe04 to pipe08 and copies)",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Simultaneous transport".  Steam that condenses through air: the condensation
+  //  curve by engine runs, the balance at the surface of the condensate by the page (no unit of the engine has it), its film
+  //  held to a measurement, and the wet bulb as the same balance; rows by bin/curate/c1062_condensing_rows.py.
+  {
+    id: "condensing-through-air", level: "core",
+    blurb: "Why a little air spoils a condenser, and when it hardly matters.",
+    label: "Condensing through air",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Heat and mass through one gas film: pure steam on a tube, where nothing stands before the surface; the condensation curve of steam with air at 0.1 and 1 bar and the air that collects as the steam leaves; the richer layer of air at the surface and its logarithm; the balance of two fluxes that fixes the interface temperature, solved by the page; what 1 % of air costs behind four gas films, from 1.4 % of the flux to 78 % at 0.1 bar, with the uncertainty of the diffusivity; film thicknesses read from measured heat fluxes in a closed vessel and along a plate; the local flux down a bundle; the wet bulb as the same balance turned round, where the film cancels; and the vent, the cold corner and the ejector.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:condensing-through-air",
+    fedBy: "gui/src/ui/methods/condensingThroughAirTable.json (bin/curate/c1062_condensing_rows.py: 153 runs of choupoSolve and choupoProps on copies of shipped cases, and the page's balance)",
+  },
+  //  C1062 (2026-12-24): the chapter of the node "Heat transfer".  Two exchangers with the same tubes, one with a gas; a condenser and a
+  //  boiler; and a pipe in a room, which is hand arithmetic of the recorder, for the engine has no free convection and no radiation.
+  {
+    id: "film-coefficient", level: "core",
+    blurb: "What a film coefficient is, and the price of raising one.",
+    label: "Film coefficients",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Where the heat gets stuck between two fluids and what it costs to free it: the shares of two films and a wall in two exchangers with the same tubes, one with water on both sides and one with nitrogen; the film coefficient as a conductivity over the thickness of an equivalent still layer, and the Nusselt number as the count of such layers across the tube; why a gas film is 66 times poorer than a water film; what a faster flow buys in film coefficient and costs in pressure drop and power; why only the film that controls is worth changing, and when the tube material is felt; films made by condensing and by boiling, whose coefficients move in opposite directions with the temperature difference; how the difference between two accepted correlations passes into the overall coefficient and the heat; and, by hand calculation, a steam pipe in a room with free convection, radiation, insulation and the critical radius of a coated wire.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:film-coefficients-compared",
+    fedBy: "gui/src/ui/methods/filmCoefficientTable.json (bin/curate/c1062_film_rows.py: 47 runs of copies of steady/heat and props cases)",
   },
   //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
   //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and
@@ -1491,6 +1581,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates) and which model to choose.",
     theory: "ch:ratebased",
   },
+  //  C546 (2026-12-24): how the Newton of a rigorous column converges and why it stalls, on recorded
+  //  iterates of shipped columns (column02, 22, 25, 29).  Record: docs/design/c546-column-convergence.md.
+  {
+    id: "column-convergence", level: "advanced", blurb: "Why a column solver stalls, and what to declare so it finishes.",
+    label: "Column convergence: watching the solver work",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "The residuals of a stage model and their norm, sweeps against Newton, the jump when the energy balances join, the temperature front that carries the difficulty of a sharp split, the four starts the engine tries, what a declared start changes, how to read a flat or a falling norm, and why a converged column can still be rejected.",
+    theory: "sec:column-convergence-read",
+  },
   //  C535 DRYING PILOT, slice S5 (2026-12-05): the family's first chapter.  The
   //  student predicts which of two equally wet towels dries first, then the
   //  engine dries two trays of wet sugar in two air streams (the interim of
@@ -1698,6 +1798,41 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  the nearest real destination is the dynamic tank's mass balance, which
     //  the page's tank example is.
     theory: "ch:dyn-tank",
+  },
+  //  C416 (2026-12-24): a running process judged lot by lot; four declared random inputs sent through pfr02_reversible_wgs, one
+  //  native run per lot, recorded by bin/curate/c416_quality_rows.py.
+  {
+    id: "quality-control", level: "core",
+    blurb: "Why lots differ, which input makes the bad ones, and what helps.",
+    label: "Quality control",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Quality control of a running process on 4000 simulated lots of a shift reactor whose temperature, steam flow, pressure and catalyst scatter: mean and standard deviation and what five lots are worth; the customer's limit against the control limits; the capability indices and why an index does not give the share of bad lots when the tail is not Gaussian; the scatter of the inputs sent through a curved process by Monte Carlo sampling against slopes and squares; which input makes the variance and which makes the failures; four remedies compared by the lots they save; averages and ranges charts with their factors computed; average run length; a slow loss of catalyst seen on a chart; and why correcting after every lot doubles the variance.  Ten worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:quality-control-capability",
+    fedBy: "gui/src/ui/methods/qualityControlTable.json (bin/curate/c416_quality_rows.py: some 22 000 runs of steady/reactors/pfr02_reversible_wgs)",
+  },
+  //  C1062 (2026-12-24): identification and tuning on the reactor of ctrl17; native runs recorded by bin/curate/c1062_identification_rows.py,
+  //  whose helpers (bin/curate/c1062_loops.py) write, run and judge a closed loop.
+  {
+    id: "plant-test", level: "core",
+    blurb: "One step on a plant, three numbers, and controller settings to judge.",
+    label: "Test and tune",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Identification of a process for control on a jacketed stirred reactor: a step test with the loop open read with a ruler, by two crossings and by a fit; gain, time constant and apparent dead time, and the second lag that the dead time hides; the settings of Ziegler and Nichols, Cohen and Coon and internal model control, what each rule was made for, and the loop closed with each through a setpoint change and a colder feed; the same test and loops through a sample line of 60 s, where the old settings make a swing that grows; a test with 127 small pulses and the average that recovers the step response; 31 tests spoiled by a restless feed and the check for rest that stops them; and the gain at other steps and states.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:plant-test-closed-loop",
+    fedBy: "gui/src/ui/methods/plantTestTable.json (bin/curate/c1062_identification_rows.py: some 430 runs of copies of ctrl/ctrl17_step_reaction_curve)",
+  },
+  //  C1062 (2026-12-24): the instrument inside the loop, on the reactor of plant-test; native runs recorded by bin/curate/c1062_instrument_rows.py.
+  {
+    id: "loop-instruments", level: "core",
+    blurb: "How a pocket, noise and a filter spoil a loop.",
+    label: "Loop instruments",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What stands between a process and its controller, on one temperature loop of a jacketed stirred reactor and one change at a time: a thermometer pocket as a first-order lag that makes the reactor swing and hides part of the swing; the same residence time as a tube, where the loop never settles; less gain, a phase margin by hand and derivative action as remedies; a pocket that loses heat, whose steady error the loop moves into the product; noise that the controller turns into movement of the jacket and of the reactor; a filter as one more lag, which calms the reading and not the plant; the sample time; and a jacket at its limit, with integral windup.  Nine worked examples, two controls, four problems with solutions and a quiz of seven.",
+    theory: "sec:instrument-in-loop",
+    fedBy: "gui/src/ui/methods/loopInstrumentsTable.json (bin/curate/c1062_instrument_rows.py: some 50 runs of copies of ctrl/ctrl17_step_reaction_curve)",
   },
   //  COMMISSIONED (DEV.md 4c C204; scope decided by the architect): where to
   //  put a control loop.  The ENGINE runs the shipped two-loop reactor
@@ -1992,6 +2127,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "Gibbs-energy minimization with element balances and element potentials; the reactor models by the data available; the temperature approach, with chemistry evaluated at T plus or minus ΔT while enthalpy, saturation pressure and the energy balance stay at T; the sign assigned by the engine from the thermicity, plus for exothermic and minus for endothermic; the restrictions of one empirical, global parameter; the fractional approach and the effectiveness factor; Gibbs beds in series; published approach values; each relation as the engine's gibbsReactor evaluates it, with worked examples on two engine runs.",
     theory: "sec:gibbs-maps",
+  },
+  //  C523 (2026-12-24): the temperature program of consecutive reactions, and how an optimizer's answer is tested; rows
+  //  recorded by bin/curate/c523_temperature_rows.py.
+  {
+    id: "optimal-temperature", level: "core",
+    blurb: "Hot first, then cool: why, and how to test an optimizer's answer.",
+    label: "Temperature program",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Which temperatures along a tube give the most B when A turns into B and B into C: the best single temperature; the part of the reacting A that is kept as B, and why the entrance should be hot and the exit cool; the tube cut into pieces, one temperature each, optimized by the engine; the nesting rule and the yield of very many pieces; the runs that three optimizers need; how an answer that ends with the word converged is shown to be wrong without knowing the right one, and how it is repaired; equal and reversed activation energies; the falling program of a reversible exothermic reaction; the same program as a batch recipe.",
+    theory: "sec:optimal-temperature-program",
+    fedBy: "gui/src/ui/methods/optimalTemperatureTable.json (bin/curate/c523_temperature_rows.py: runs of steady/reactors/pfr03_series_selectivity cut into pieces, of pfr02_reversible_wgs, of a batch recipe and of ctrl/ctrl16_williams_otto_optimal)",
   },
   //  COMMISSIONED 2026-10-02 (DEV.md 4c, C31): the tabulated reaction
   //  enthalpy is a 25 C number and no reactor runs there -- "isso é
@@ -2443,12 +2590,22 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  arrives at a design, and on the linear-solves path after the page whose
   //  QP every SQP step solves.
   {
-    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; integer variables (MINLP).",
+    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; one integer enumerated.",
     label: "Optimization of a flowsheet",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Optimization of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimization with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993, and integer decisions, with optim17, whose two integers are searched by neighborhood and exhaustively.",
+    teaches: "Optimization of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimization with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993. Integer decisions have a chapter of their own.",
     theory: "ch:sqp",
+  },
+  //  C1059 (2026-12-24; docs/design/c1059-minlp-chapter.md): the integer decisions left `optimizers` for a chapter that
+  //  starts from a problem solved by hand.
+  {
+    id: "minlp", level: "core", blurb: "Whole-number and yes-or-no decisions: rounding, bounds, the search tree, proof.",
+    label: "Integer decisions (MINLP)",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Optimization with whole-number and yes-or-no decisions, from the beginning. Two sizes of reactor in a hall show why rounding a fractional answer fails; the relaxed problem gives a bound; branch and bound solves the example in five small problems; a binary variable, a fixed charge and the big-M limit write the choice of a recovery unit; the number of effects of an evaporator is found by a tree and by outer approximation. Then the engine's recorded runs: the 550 columns of optim17 and the walk over them, the column problem of 1993 (optim14) with its superstructure and relaxation, and what the last line of each run proves. A quiz of seven and worked problems.",
+    theory: "sec:minlp-what-is-certified",
   },
   //  COMMISSIONED 2026-12-07 (DEV.md 4c C641), the owner: "esse e um algoritmo importante ... Eu quero entender
   //  tudo so indo la".  The first chapter written to the plain-words rule (C652 addenda 3 and 4): the walker in
@@ -2564,6 +2721,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Inherent safety and layers of protection as a handbook chapter with a live engine: Gall beside Kletz, Flixborough and Bhopal; Stoessel's cooling-failure scenario on a fictitious reaction (accumulation, MTSR, technical limit as a bubble point, T_D24, the five criticality classes); a batch and a dosed reactor, the class of a scenario against the class of the process, the margin along the run; a dosing vessel that bounds a feed failure; a 150 bar and a 50 bar ammonia loop with volumetric flow, a partial inventory and, at 50 bar, about four times as much ammonia in the recycle stream; each relation as the engine evaluates it, with nine worked examples.",
     theory: "ch:batch-adiabatic",
+  },
+  //  C1062 (2026-12-24): one reactor that loses its cooling, followed from the deviation to the frequency; copies of batch26 and
+  //  batch27, recorded by bin/curate/c1062_layers_rows.py.
+  {
+    id: "layers-of-protection", level: "core",
+    blurb: "Deviation, time for each layer, independence and the arithmetic of protection.",
+    label: "Layers of protection",
+    discipline: "Process safety", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Scenarios and layers of protection on one reactor that loses its cooling: guide words on two lines of the drawing and the deviations they give; the scenario as a clock, from the failure to the alarm, the trip setting and the boiling point; the three tests of a layer, in time (the last useful stop of the feed at five dosing rates, and why a trip on the feed protects no batch), large enough (a quench by the first law, whose final temperature does not depend on its instant) and independent (one thermometer for three devices); the frequency of the cause times the probabilities of failure on demand, first on the UK regulator's worked tank overfill and then on seven ladders of the reactor; a trip that sleeps, its test interval, two trips with a common cause and the safety integrity levels; and why the relief valve is last.  Ten worked examples, four problems with solutions and a quiz of seven.  All frequencies are declared.",
+    theory: "sec:layers-of-protection",
+    fedBy: "gui/src/ui/methods/layersOfProtectionTable.json (bin/curate/c1062_layers_rows.py: runs of copies of batch26_cooling_failure, batch27_semibatch_dosing, bubble01_reaction_mass_boiling_point and ctrl25_tank_imposed_outflow_step)",
   },
   //  COMMISSIONED 2026-10-11 (DEV.md 4c C61): "E depois outro sobre design
   //  de sistemas para lidar com a sobre pressão".  A CONSTRUCTION beside the

@@ -19,7 +19,7 @@
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
   its fitting pipeline (the NRTL case's own evidence and kept points, the
   max |P_model - P|/P over the kept points, graded 5 / 10 / 20 % -- DEV.md 4c C285, C294;
-  THIS fit: clean in-sample, 4.1751 %, CAPPED at warning by C300 (singleTemperature and singleLaboratory); one liquid across its
+  THIS fit: clean in-sample, 3.7478 %, CAPPED at warning by C300 (singleTemperature and singleLaboratory); one liquid across its
   validity span), and NO HUMAN HAS REVIEWED IT.  The engine says so on every
   run that reads it, and voices a warning or a severe grade beside it.
   Nothing was held out: the `validation {}` block says so, and the
@@ -44,8 +44,8 @@ parameters
 {
     i           carbonTetrachloride;
     j           2Ethoxyethanol;
-    A_ij        -382.91289521;   // J/mol
-    A_ji        4045.38838366;   // J/mol
+    A_ij        419.21107764;   // J/mol
+    A_ji        2972.29654685;   // J/mol
 }
 
 provenance
@@ -59,12 +59,12 @@ provenance
     fitGrade      warning;   // DEV.md 4c C285 (C294): max |P_model - P|/P over the kept points, graded 5 / 10 / 20 %
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
     fitGradeCap   ( singleTemperature singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxRelativeError_pct 4.1751;
+    fitGradeMaxRelativeError_pct 3.7478;
     promotedBy    "bin/choupo-curate pairs --models --promote";
-    promotedDate  "2026-11-11";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -83,11 +83,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.01606501;
-    rms_rel       0.02834167;
+    chi2          0.01507658;
+    rms_rel       0.02745595;
     nDataPoints   20;
     identifiable  true;
-    maxAbsCorr    0.94264245;
+    maxAbsCorr    0.94418336;
 
     validity
     {
@@ -120,8 +120,8 @@ curation
     outliersDropped 0;
     pointsKept      20;
     noBubblePoint   0;
-    maxRelError_pct 4.1751;
-    meanRelError_pct 2.4906;
+    maxRelError_pct 3.7478;
+    meanRelError_pct 2.4889;
     acceptance      graded;   // max relative pressure error over the kept points, DEV.md 4c C285 (C291)
     gradeLimits_pct (5 10 20);   // upper limits of clean / warning / severe; above, refused
     grade           clean;

@@ -152,7 +152,7 @@ function AbsorptionBox(): JSX.Element {
         A chiller holds lithium bromide at about half the mass of the solution between about thirty and a hundred degrees Celsius, and a
         generator holds ammonia in water at a large fraction of ammonia at high pressure.  The first pair is inside its record, and the
         tutorial steady/power/libr04_single_effect_chiller closes a single-effect machine on it.  The second lies outside the range of its fit.
-        This chapter keeps to the drawing and to the heat ratio quoted in the next section.
+        The chapter on the absorption chiller follows that machine state by state.
       </Text>
     </Box>
   );

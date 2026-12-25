@@ -156,7 +156,7 @@ Read in this tree: C300 rules 1, 2 and 4 are implemented
 (`src/thermo/FitGrade.H`, `pairs_c283.py:149`, `ReviewRecord.cpp`); rule 3
 applies to NEW promotions (`pairs_c283.py:164`, `NOT_PROMOTED_GRADES`), but
 the 17 severe NRTL records promoted before it are still in the default
-catalogue (`binary-pairs-from-open-measurements.md:1335`, "measured, not
+catalogue (`binary-pairs-from-open-measurements.md:1385`, "measured, not
 done").  The page says exactly that; the brief's sentence "severe leaves the
 default catalogue" is true of new fits only.
 

@@ -70,38 +70,44 @@
   the records' Vliq. Two starts each. Each model gets its own record
   (constant/parameters/<MODEL>/), its own grade at 5 / 10 / 20 % (max
   |P_model - P|/P), its own one-liquid test (arm f), `fitGradeBasis
-  inSample`, the C300 cap and `review { by none; }`; a severe or refused
-  grade, or a split, is not promoted. The three in-sample residuals are
-  published side by side, never used to choose a model for the student.
-  UNIQUAC: FITTED (r and q written afterwards into the components by
-  bin/curate/uniquac_rq_from_groups.py, C325; declared here after the Wilson fit). Wilson: FITTED.
+  inSample`, the C300 cap and `review { by none; }`; a refused grade, or
+  a split, is not promoted (C333: severe stays). The three in-sample
+  residuals are published side by side, never used to choose a model for
+  the student. UNIQUAC: FITTED. Wilson: FITTED.
   @@MODELS-END@@
 
   @@MODELS-RESULT-BEGIN@@
   WHAT THE UNIQUAC AND WILSON FITS FOUND (pinned in `expected`; measured,
-  not argued). Beside fit_nrtl's max |dP|/P 7.178 % (warning) on the same
-  kept points. fit_uniquac: a_ij = 439.5, a_ji = -216.7 K over 20 kept
-  points: max |dP|/P 7.588 %, mean 4.937 %, graded warning -> accepted;
-  fit_uniquac_start2 lands on the same pair (439.5, -216.7). PROMOTED on
-  2026-11-11 into
+  not argued). Beside fit_nrtl's max |dP|/P 0.299 % (clean) on the same
+  kept points. fit_uniquac: a_ij = 69.7, a_ji = -2.4 K over 20 kept
+  points: max |dP|/P 0.300 %, mean 0.166 %, graded clean -> accepted;
+  fit_uniquac_start2 lands on the same pair (69.7, -2.4). PROMOTED on
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/2Ethoxyethanol-ethylAcetate.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dP|/P 7.588 % over the 20 kept points, one liquid across the
+  reviewStatus autoPromoted, review by none, because: fit grade clean --
+  max |dP|/P 0.300 % over the 20 kept points, one liquid across the
+  validity span. fit_wilson: A_ij = 405.4, A_ji = 1494.9 J/mol over 20
+  kept points: max |dP|/P 0.255 %, mean 0.124 %, graded clean ->
+  accepted; fit_wilson_start2 lands on the same pair (405.4, 1494.9).
+  PROMOTED on 2026-12-24 into
+  data/standards/parameters/Wilson/2Ethoxyethanol-ethylAcetate.dat as
+  reviewStatus autoPromoted, review by none, because: fit grade clean --
+  max |dP|/P 0.255 % over the 20 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  fit_nrtl: b_ij = 784.7 K, b_ji = -315.8 K over 20 kept points of 1
+  fit_nrtl: b_ij = 199.5 K, b_ji = 21.9 K over 20 kept points of 1
   block(s), 1 laboratory(ies), 1 temperature(s) (0 discarded): max |dP|/P
-  7.18 %, mean 4.64 %, graded warning -> accepted. fit_nrtl_start2 lands
-  on the same pair (784.7, -315.8). PROMOTED on 2026-11-11 into
+  0.30 %, mean 0.17 %, graded clean -> accepted. fit_nrtl_start2 lands on
+  the same pair (199.5, 21.9). PROMOTED on 2026-12-24 into
   data/standards/parameters/NRTL/2Ethoxyethanol-ethylAcetate.dat as
-  reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dP|/P 7.18 % over the 20 kept points (limits 5 / 10 / 20 %),
-  one liquid across the validity span SINGLE TEMPERATURE: b/T was fitted
-  at one temperature; its extrapolation is untested. SINGLE LABORATORY:
-  one article's data, nothing to cross-check it.
+  reviewStatus autoPromoted, review by none, because: fit grade clean --
+  max |dP|/P 0.30 % over the 20 kept points (limits 5 / 10 / 20 %), one
+  liquid across the validity span SINGLE TEMPERATURE: b/T was fitted at
+  one temperature; its extrapolation is untested. SINGLE LABORATORY: one
+  article's data, nothing to cross-check it.
   @@RESULT-END@@
 
   WHAT IS NOT CLAIMED.  The pair is correct at these temperatures in this
@@ -203,122 +209,6 @@ operations
         output      { file txy_nrtl.csv; }
     }
     // @@C294-OPS-BEGIN@@ -- UNIQUAC and Wilson on the NRTL fit's own evidence (DEV.md 4c C294)
-    {
-        name        fit_wilson;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ij;  initial 0;  min -30000;  max 30000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ji;  initial 0;  min -30000;  max 30000; }
-        );
-
-        thermo   // the model, as a fragment of the case's system (C294)
-        {
-            equilibrium
-            {
-                liquid
-                {
-                    activityModel
-                    {
-                        model Wilson;
-                        binaryParameters   // the FIT'S starting point
-                        {
-                            ethylAcetate-2Ethoxyethanol { i ethylAcetate; j 2Ethoxyethanol; A_ij 0; A_ji 0; }
-                        }
-                    }
-                    standardState pureLiquid;
-                }
-            }
-        }
-
-        evidence
-        (
-            {
-                dataset  "constant/archiveExtracts/ethylAcetate-2Ethoxyethanol-bubbleP-je0255628-b7.dat";
-                role     fit;
-            }
-        );
-
-        objective { method twoStage;  scale { P_bubble relative; } }
-        residual
-        {
-            kind        P_bubble;
-            components  ( ethylAcetate 2Ethoxyethanol );
-        }
-
-        options
-        {
-            maxIter      80;
-            tolerance    1.0e-6;
-            fdStep       1.0e-4;
-            lambda0      1.0e-3;
-        }
-
-        output
-        {
-            fit_log    fit_history_wilson.csv;
-            parity     parity_wilson.csv;
-            proposal   2Ethoxyethanol-ethylAcetate.Wilson.proposal.dat;
-        }
-    }
-    {
-        name        fit_wilson_start2;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ij;  initial 4000;  min -30000;  max 30000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ji;  initial -2000;  min -30000;  max 30000; }
-        );
-
-        thermo   // the model, as a fragment of the case's system (C294)
-        {
-            equilibrium
-            {
-                liquid
-                {
-                    activityModel
-                    {
-                        model Wilson;
-                        binaryParameters   // the FIT'S starting point
-                        {
-                            ethylAcetate-2Ethoxyethanol { i ethylAcetate; j 2Ethoxyethanol; A_ij 0; A_ji 0; }
-                        }
-                    }
-                    standardState pureLiquid;
-                }
-            }
-        }
-
-        evidence
-        (
-            {
-                dataset  "constant/archiveExtracts/ethylAcetate-2Ethoxyethanol-bubbleP-je0255628-b7.dat";
-                role     fit;
-            }
-        );
-
-        objective { method twoStage;  scale { P_bubble relative; } }
-        residual
-        {
-            kind        P_bubble;
-            components  ( ethylAcetate 2Ethoxyethanol );
-        }
-
-        options
-        {
-            maxIter      80;
-            tolerance    1.0e-6;
-            fdStep       1.0e-4;
-            lambda0      1.0e-3;
-        }
-
-        output
-        {
-            parity     parity_wilson_start2.csv;
-        }
-    }
     {
         name        fit_uniquac;
         type        fitParameters;
@@ -435,20 +325,124 @@ operations
             parity     parity_uniquac_start2.csv;
         }
     }
+    {
+        name        fit_wilson;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ij;  initial 0;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ji;  initial 0;  min -30000;  max 30000; }
+        );
+
+        thermo   // the model, as a fragment of the case's system (C294)
+        {
+            equilibrium
+            {
+                liquid
+                {
+                    activityModel
+                    {
+                        model Wilson;
+                        binaryParameters   // the FIT'S starting point
+                        {
+                            ethylAcetate-2Ethoxyethanol { i ethylAcetate; j 2Ethoxyethanol; A_ij 0; A_ji 0; }
+                        }
+                    }
+                    standardState pureLiquid;
+                }
+            }
+        }
+
+        evidence
+        (
+            {
+                dataset  "constant/archiveExtracts/ethylAcetate-2Ethoxyethanol-bubbleP-je0255628-b7.dat";
+                role     fit;
+            }
+        );
+
+        objective { method twoStage;  scale { P_bubble relative; } }
+        residual
+        {
+            kind        P_bubble;
+            components  ( ethylAcetate 2Ethoxyethanol );
+        }
+
+        options
+        {
+            maxIter      80;
+            tolerance    1.0e-6;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            fit_log    fit_history_wilson.csv;
+            parity     parity_wilson.csv;
+            proposal   2Ethoxyethanol-ethylAcetate.Wilson.proposal.dat;
+        }
+    }
+    {
+        name        fit_wilson_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ij;  initial 4000;  min -30000;  max 30000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-2Ethoxyethanol.A_ji;  initial -2000;  min -30000;  max 30000; }
+        );
+
+        thermo   // the model, as a fragment of the case's system (C294)
+        {
+            equilibrium
+            {
+                liquid
+                {
+                    activityModel
+                    {
+                        model Wilson;
+                        binaryParameters   // the FIT'S starting point
+                        {
+                            ethylAcetate-2Ethoxyethanol { i ethylAcetate; j 2Ethoxyethanol; A_ij 0; A_ji 0; }
+                        }
+                    }
+                    standardState pureLiquid;
+                }
+            }
+        }
+
+        evidence
+        (
+            {
+                dataset  "constant/archiveExtracts/ethylAcetate-2Ethoxyethanol-bubbleP-je0255628-b7.dat";
+                role     fit;
+            }
+        );
+
+        objective { method twoStage;  scale { P_bubble relative; } }
+        residual
+        {
+            kind        P_bubble;
+            components  ( ethylAcetate 2Ethoxyethanol );
+        }
+
+        options
+        {
+            maxIter      80;
+            tolerance    1.0e-6;
+            fdStep       1.0e-4;
+            lambda0      1.0e-3;
+        }
+
+        output
+        {
+            parity     parity_wilson_start2.csv;
+        }
+    }
     // @@C294-OPS-END@@
     // @@C294-READBACK-BEGIN@@ -- each model's record, read as the catalogue reads it
-    {
-        name        txy_wilson;
-        type        propertyScan1D;
-        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
-        state       { P 16.969 kPa;  composition { ethylAcetate 0.5;  2Ethoxyethanol 0.5; } }
-        thermo
-        {
-            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
-        }
-        properties  ( T_bubble  y_eq_ethylAcetate );
-        output      { file txy_wilson.csv; }
-    }
     {
         name        txy_uniquac;
         type        propertyScan1D;
@@ -460,6 +454,18 @@ operations
         }
         properties  ( T_bubble  y_eq_ethylAcetate );
         output      { file txy_uniquac.csv; }
+    }
+    {
+        name        txy_wilson;
+        type        propertyScan1D;
+        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
+        state       { P 16.969 kPa;  composition { ethylAcetate 0.5;  2Ethoxyethanol 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
+        }
+        properties  ( T_bubble  y_eq_ethylAcetate );
+        output      { file txy_wilson.csv; }
     }
     // @@C294-READBACK-END@@
 );

@@ -22,6 +22,7 @@ Tc          755.0001;        // K        [CoolProp EOS]
 Pc          13.49958;        // bar      [CoolProp EOS]
 omega       0.91032;        // [-]      [CoolProp EOS]
 Tb          602.2689;        // K  normal boiling [CoolProp]
+Vliq        3.138513e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq); a solid there: the liquid measured from 308 K, extrapolated
 HvapTb      56786.6;        // J/mol  at Tb     [CoolProp]
 
 vaporPressure
@@ -137,6 +138,37 @@ provenance
             dropped     "none";
             aad_pct     2.817657;
             max_pct     4.065760;
+        }
+    }
+    Vliq
+    {
+        origin        fitted;
+        method        "one-parameter fit of the engine's own liquid density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega (ThermoPackage::density, liquid branch), to the measured liquid mass densities at or below 200 kPa and 0.9 Tc; the median of the laboratories' medians";
+        fittedBy      "bin/curate/c287_new_components.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C285 limits 5 / 10 / 20 %
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 0.234780;
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+        evidence
+        (
+            { doi "10.1021/je100042c"; articleSha256 "92f271664a2023b27fbdee360873285acd388374992987e5ccaf93bbb3a15045"; pointsKept 12; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je400122k"; articleSha256 "6adccc8c81992f9cdd1977f3360bd92a8953a2dbcb42480886bbd43017e58d16"; pointsKept 8; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je8003854"; articleSha256 "6eae4a1424ac722a65cc1c70b301b5cc5aa3f42fdc6c5e6da63a8c2bff5cae6b"; pointsKept 7; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            rule        "the default graded acceptance of DEV.md 4c C285 on the max relative error over the kept points (clean / warning / severe up to 5 / 10 / 20 %); every laboratory read, points above 0.9 Tc or more than 3 % from the laboratories' median discarded by name";
+            verdict     accepted;
+            studies     3;
+            pointsKept  27;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     0.083142;
+            max_pct     0.234780;
+            Trange      (308.15 383.15);   // K, the kept points
         }
     }
 }

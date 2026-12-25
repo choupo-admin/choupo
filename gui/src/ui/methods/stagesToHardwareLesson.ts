@@ -231,7 +231,8 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "{@enhancement-factor|enhancement factor} at the same places, and their ratio. When the ratio is "
       + "near one, the enhancement is that of a reaction finished in the film, and the device must provide "
       + "interfacial area. The case beside it asks for the slow regime, where the bulk liquid reacts and the "
-      + "liquid volume matters. That case does not run, and its description is quoted.",
+      + "liquid volume matters. That case does not run, and its description is quoted. "
+      + "The chapter on {@reactive-absorption|reactive absorption} works out both numbers by hand.",
     note: "The slow regime needs a device with a large liquid volume, which the packed bed model does not "
       + "describe.",
     leadsTo: {

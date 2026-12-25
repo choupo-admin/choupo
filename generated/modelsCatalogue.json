@@ -1363,7 +1363,7 @@
         "key": "parameters.UNIQUAC",
         "name": "UNIQUAC binary-interaction pairs (public catalogue)",
         "source": "data/standards/parameters/UNIQUAC/",
-        "count": 374,
+        "count": 379,
         "since": "Choupo-2612"
       },
       {

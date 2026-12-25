@@ -60,3 +60,4 @@ stages-to-hardware	packing-instead-of-trays-a-height-and-a-diameter	effective-in
 pump-system	friction-factor-and-fittings	semi-empirical-correlation	D2	other-equation	no	the Darcy-Weisbach equation, which the home prints as its example; the concept is the split between form and fitted numbers, not this equation
 correlation-simplicity	reduction-in-the-number-of-variables	semi-empirical-correlation	D2	other-equation	no	f = Phi(Re, eps/D), which the home prints as its example; the concept is the split between form and fitted numbers, not this equation
 isopiestic-method	from-two-molalities-to-an-osmotic-coefficient	osmotic-coefficient	D2	restated	no	the isopiestic ratio follows from the definition ln a_w = -nu m M_w phi written for two dishes; marked
+logic-and-measurement	a-correlation	film-coefficient	D2	other-equation	no	1/U as the sum of three resistances, which the home prints beside the definition of h; the section uses it to pass a doubt in U on to the duty

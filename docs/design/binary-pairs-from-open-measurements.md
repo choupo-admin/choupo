@@ -845,6 +845,56 @@ recomputed refused, on its -5.23 K gap); the P limits tightened to 5 / 6 / 7 %
 in the gate (five records caught as refused, the P branch); the loader's line
 suppressed (caught, 18 failures: nine records, console and JSON).
 
+### 10.2 The record's Tb is a saturation point too (2026-12-24)
+
+Eight fits were refused above on the temperature criterion alone: the laboratory measured
+far below the boiling point, and a three-parameter Antoine is free where nothing holds
+it.  The record then kept an Ambrose-Walton curve that missed the same measurements by 13
+to 100 %.  Two remedies, both on the datum the curve had ignored, the record's own Tb:
+
+- **A fit reads Tb as one more point.**  `bin/choupo-curate vp <c> --redeclare --tb-datum`
+  writes (Tb, 101.325 kPa) to `constant/normalBoilingPoint.dat` and lists it in the
+  evidence with `role fit`.  The kept range then reaches Tb, so the error there is graded
+  as a pressure by the limits of section 10.1; objective, outlier rule and limits are
+  unchanged.  Seven are promoted: nPentylAcetate, mNitrotoluene, nAminoethylPiperazine and
+  pyrene clean, glycerol and phenanthrene warning, triethanolamine severe.  Independent
+  check: eight nPentylAcetate points at 380-423 K, set aside because each series has fewer
+  than five, are reproduced within about 2 %; the fit without Tb misses them by 55-80 %.
+  nEicosane keeps its estimate: its two laboratories disagree by 25-30 %.
+- **An estimate takes its omega from Tb.**  `bin/curate/omega_from_boiling_point.py` writes
+  the omega for which Ambrose-Walton gives 1 atm at Tb, for six records whose imported
+  omega contradicted Tb, Tc and Pc.  It is still an estimate and the engine says so.
+
+Neither applies where Tb is not a boiling point.  Maleic, phthalic and terephthalic acids,
+trinitrotoluene and the 2,4- and 2,6-dinitrotoluenes decompose or sublime first; their
+headers and `provenance.Tb` say so and their curves are unchanged.
+
+`--over-import` lets `vp` replace an Antoine copied from the import database when the
+laboratories agree against it: diisopropanolamine (two series and a third laboratory's point
+33-47 % above the import) and 1Phenylnaphthalene (a 0.1 % ebulliometric series, 7 %).
+Declarations and fits of this section were written together, after exploratory fits, not
+the declaration first.
+
+### 10.3 The liquid volume: the median of the laboratories (2026-12-24)
+
+The anchored Rackett form, V(T) = Vliq R(T)/R(298.15 K), follows every measured liquid
+of the catalogue to about 1 % below 0.9 Tc.  What was wrong was the constant.
+
+- **The fit minimised the largest error**, so one article could set it: hexafluorobenzene
+  was 11 % light because of points at 0.98 Tc, dichloromethane 6 % dense because of one
+  article at 1489 +- 100 kg/m3 where seven others agree on 1326.  Vliq is now the median of the
+  laboratories' medians; points above 0.9 Tc, or more than 3 % from it, are dropped by name
+  (`bin/curate/c287_new_components.py vliq <record>...`).  Nine records were off by more
+  than 1 % and are refitted; the other seventy keep theirs.
+- **Five records had no Vliq** and ran on bare Rackett, 3 to 34 % off: methylPalmitate,
+  methylStearate and three carbonates.  They are fitted the same way.  The import now
+  writes a GAP line when its source gives no density correlation.
+- **A Wilson pair carries both volumes in its equation**, so the 33 pairs of those records
+  were refitted with them.  No grade moved.  NRTL and UNIQUAC do not read Vliq.
+
+The pair diisopropanolamine-mCresol, refitted on the vapour pressure of section 10.2: NRTL
+2.54 to 0.88 K, Wilson 2.49 to 0.88 K, and the two points once discarded are kept again.
+
 ## 11. Pairs in bulk, on every laboratory (2026-11-10, DEV.md 4c C283 amended, C284)
 
 ### 11.1 The rule, as built

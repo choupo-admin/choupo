@@ -14,14 +14,14 @@
 
 /*---------------------------------------------------------------------------*\
   optimizersKktLesson -- the group "Optimality conditions (KKT)" of the chapter
-  `optimizers`: steps 27 to 32 (BACKLOG C1012, slice S1; design
+  `optimizers`: steps 21 to 26 (BACKLOG C1012, slice S1; design
   docs/design/c1012-optimisation-kkt-global-networks.md section 1 and the
   architect's decisions R1-R11 of its section 10).
 
   Every number below is read through optimizersKktFacts.ts: SQP runs of
   copies of optim04 parsed from what the engine prints, and plain runs
   of the same copy (origin: engine), with the sums, quotients and means of
-  them (origin: page).  Step 29 is a NAMED SLOT: the objective gradient and the
+  them (origin: page).  Step 23 is a NAMED SLOT: the objective gradient and the
   bound multipliers are not printed yet (requests E1 and E2a of the design),
   and the step shows what is printed.  A run that stopped is shown as stopped:
   its objective is never read.
@@ -50,18 +50,18 @@ const STOPPED = runOf("minus002");
 const PRED5 = prediction("plus005");
 
 export const KKT_GROUP_TITLE = "Optimality conditions (KKT)";
-/** The first step number of the group; the earlier groups end at 26. */
-export const KKT_FIRST_STEP = 27;
+/** The first step number of the group; the earlier sections end at 20. */
+export const KKT_FIRST_STEP = 21;
 
 export const OPT_KKT_STEPS: readonly LessonStep[] = [
   {
-    n: 27,
+    n: 21,
     title: "The Lagrangian and the four conditions",
     defines: [
       { id: "kkt-conditions", name: "KKT conditions",
         terms: ["KKT conditions", "Karush-Kuhn-Tucker conditions", "Karush-Kuhn-Tucker"], not: ["KKT system", "KKT multiplier", "KKT multipliers"] },
     ],
-    body: "The KKT conditions of Karush, Kuhn and Tucker are the four conditions that hold together at a local optimum of a problem with equality rows h and inequality rows g (Nocedal and Wright, chapter 12): "
+    body: "The KKT conditions of Karush, Kuhn and Tucker are the four conditions that hold together at a {@local-optimum|local optimum} of a problem with equality rows h and inequality rows g (Nocedal and Wright, chapter 12): "
       + "the gradient of the Lagrangian vanishes (stationarity), every row is satisfied (primal feasibility), the multiplier of an inequality is not negative (dual feasibility), "
       + "and a row that is slack carries a zero multiplier (complementarity).  The engine writes every inequality with the constant on the left, g at most zero: "
       + "an upper limit is g = response - limit, a lower limit g = limit - response, and an equality is divided by its {@convergence-criterion|tolerance}.  "
@@ -87,7 +87,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     note: "Nocedal and Wright, section 18.1 for the conditions of a constrained problem; the five lines are printed at src/outerDriver/OptimizationDriver.cpp:2075-2091 and computed at src/solver/SQP.cpp:1251-1270.  The multiplier rows of the table are the rows the engine prints at :1849-1861.  The symbol mapping (λ, μ) is stated here once.",
   },
   {
-    n: 28,
+    n: 22,
     title: "Complementarity read on a run",
     defines: [
       { id: "complementary-slackness", name: "Complementary slackness",
@@ -108,7 +108,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     note: "OptimizationDriver.cpp:2034-2047 prints the multiplier rows and marks the active ones; the complementarity number is max |μ g| (SQP.cpp:1251-1270).  The constraint values are the last row of the history CSV the run writes (the columns g[...]).",
   },
   {
-    n: 29,
+    n: 23,
     title: "Stationarity as a vector sum",
     defines: [
       { id: "stationarity-condition", name: "Stationarity condition",
@@ -129,7 +129,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     note: "The sign of a bound multiplier follows the row of the QP that carries it (SQP.cpp:1251-1258: the row r contributes its multiplier times its sign to component j).  The interior-point method prints its active bounds with their multipliers (OptimizationDriverIP.cpp:477-491).",
   },
   {
-    n: 30,
+    n: 24,
     title: "The multiplier is a price",
     body: `A multiplier says how fast the optimal value moves with the right-hand side of its row.  The case maximizes, so relaxing the calcite limit raises the maximum, and the slope is +μ.  `
       + `Four more runs of the same case, each with the limit moved and everything else as shipped, are in the table; each prints its own multiplier.  `
@@ -149,7 +149,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     note: "For a minimization the optimal value falls as the limit is relaxed, and the slope is -μ (Theory Guide, eq:sensitivity of sec:sqp-shadow).  The step uses printed numbers only: the objective and the multiplier of each run's own certificate.",
   },
   {
-    n: 31,
+    n: 25,
     title: "The price is local",
     body: `A price holds on the smooth piece of the response that the optimum rides on.  The step backward from the shipped limit to the one ${f4(Math.abs(BACK.dLimit))} below it gives a slope of ${f4(BACK.slope)}, ${BACK.excessPercent.toFixed(0)} % above the mean multiplier ${f4(BACK.lambdaMean)} of its two ends.  `
       + `The cause is in the response.  The calcite row is a maximum over the elements of the vessel, and the case marches the last element at a fraction of its length.  Plain runs of the case with the optimizer removed and the feed pressure at its minimum (the table) `
@@ -162,10 +162,10 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     note: "The reading of the maximum over elements is the page's, from the plain runs: the table shows the flat constraint and the rising recovery, and the engine prints no sentence about it.  The jump is a property of the case's membrane vessel, not a defect of the multiplier; a price says nothing across a change of the active element.",
   },
   {
-    n: 32,
+    n: 26,
     title: "What the certificate says, and what it leaves open",
     body: `A run that prints the five lines has found a first-order point: stationary, feasible, with multipliers of the right sign and complementary.  Three statements stay open.  `
-      + "First, the point is local: the conditions hold at every local minimum, at a saddle point and at a local maximum of a nonconvex problem alike, and a second point of the same problem may print its own certificate with another objective (the section on what the end of a run certifies).  "
+      + "First, the point is local: the conditions hold at every local minimum, at a saddle point and at a local maximum of a nonconvex problem alike, and a second point of the same problem may print its own certificate with another objective (the chapter Local optima and a bound shows such a pair).  "
       + `Second, the curvature is not read: the matrix the SQP stores is a damped quasi-Newton approximation kept positive definite by construction (src/solver/SQP.cpp:888-893 and :1623-1625), so it cannot witness that the point is a minimum.  `
       + `Third, a run that stopped carries no certificate.  The run at limit ${f4(STOPPED.limit)} ends with status ${STOPPED.status.toLowerCase()} after ${STOPPED.iterations} iterations; the engine prints "${T.sentences.noCertificate.text}" and its returned point is ${String(STOPPED.returnedPoint).toLowerCase()}.  `
       + "The table holds no objective for it: the line the engine prints as the best objective of such a run is the value at an iterate that may violate a constraint, and a reader takes it for a result.  "
@@ -218,7 +218,7 @@ export const OPT_KKT_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: `A slack row exerts no force at the optimum, so μ g = 0 forces μ = 0: the engine prints ${f4(SLACK.lambda)} for it, while the active row, at g = ${sci(ACTIVE.g, 2)}, prints ${f4(ACTIVE.lambda)}.  A negative multiplier would violate dual feasibility.`,
-    steps: [28],
+    steps: [22],
     origins: ["engine"],
   },
   {
@@ -227,7 +227,7 @@ export const OPT_KKT_QUIZ: readonly QuizQuestion[] = [
     options: Q2.options,
     correct: Q2.correct,
     feedback: `${f5(SHIPPED.objective)} + ${f4(PRED.dLimit)} x (${f4(multiplierOf("shipped", CALCITE).lambda)} + ${f4(multiplierOf("plus002", CALCITE).lambda)}) / 2 = ${f5(PRED.byMean)}; the run gives ${f5(PRED.run)}.  The case maximizes, so relaxing the limit adds μ per unit; the shipped multiplier alone gives ${f5(PRED.byShipped)}.`,
-    steps: [30],
+    steps: [24],
     origins: ["engine", "page"],
   },
   {
@@ -241,7 +241,7 @@ export const OPT_KKT_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: `Both runs converged with a certificate.  The plain runs show the constraint flat at ${sci(P6.level, 4)} from ${P6.flat[0]!.nMods.toFixed(2)} to ${P6.flat[P6.flat.length - 1]!.nMods.toFixed(2)} modules while the recovery rises: a limit straddling that value lets the optimum slide along the plateau for free.  The price holds on a piece, here ${f5(INSIDE.slope)} against ${f5(INSIDE.lambdaMean)}.`,
-    steps: [31],
+    steps: [25],
     origins: ["engine", "page"],
   },
   {
@@ -255,7 +255,7 @@ export const OPT_KKT_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The solver adds the active bound's multiplier into the gradient of the Lagrangian (SQP.cpp:1251-1258) and drops it from what it returns (:1108-1110).  The certificate's stationarity number covers all three terms; the printed rows show one multiplier.",
-    steps: [29],
+    steps: [23],
     origins: ["engine"],
   },
   {
@@ -269,7 +269,7 @@ export const OPT_KKT_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "The conditions are first-order.  They hold at local minima, saddle points and local maxima of a nonconvex problem alike, and the stored curvature is a quasi-Newton approximation kept positive definite, so it cannot say which.  A run that stopped prints no certificate at all.",
-    steps: [32],
+    steps: [26],
     origins: ["engine", "page"],
   },
 ];

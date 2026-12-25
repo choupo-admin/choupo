@@ -3,8 +3,9 @@
   Component: propyleneCarbonate  (CAS 108-32-7)
   PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
   pure-component data under Artistic License 2.0.
-  Critical constants are source data; Psat is an explicitly
-  estimated Ambrose-Walton corresponding-states closure.
+  Critical constants are source data.  Psat is an Antoine FITTED by
+  bin/choupo-curate vp to measured vapour pressures (DEV.md 4c C281;
+  provenance.vaporPressure): reviewStatus autoPromoted, NOT human-reviewed.
 \*---------------------------------------------------------------------------*/
 
 name        propyleneCarbonate;
@@ -26,10 +27,10 @@ standardThermochemistry
 vaporPressure
 {
     model         Antoine;
-    // log10(Psat [bar]) = A - B / (T[K] + C)
-    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
-    coefficients  (4.487162957  1977.125629  -73.662);
-    Trange        (471.91  690.66);
+    // log10(Psat [bar]) = A - B / (T[K] + C), FITTED by bin/choupo-curate vp to
+    // measured vapour pressures -- see provenance.vaporPressure
+    coefficients  (4.526380919  2057.749769  -59.25322574);
+    Trange        (278.19  514.9);   // the fit's own span; outside it the engine announces the extrapolation
 }
 
 Vliq        8.52769e-05;      // m3/mol at 25 C  [ChemSep eqno 105]
@@ -93,8 +94,27 @@ source
     review        { state pending; reviewer unassigned; }
 }
 
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row E07 "Propylene carbonate":
+//  delta_d = 9.83, delta_p = 8.8, delta_h = 2.0 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    20107.1;        // Pa^0.5   = 9.83 (cal/cm3)^0.5, Table I row E07
+    dP    18000.2;        // Pa^0.5   = 8.8
+    dH    4091.0;        // Pa^0.5   = 2.0
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
 provenance
 {
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row E07 (Propylene carbonate); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row E07; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
     MW
     {
         origin        literature;
@@ -137,11 +157,96 @@ provenance
     }
     vaporPressure
     {
-        origin        predictive;
-        method        "Ambrose-Walton corresponding states";
-        methodVersion "choupo-aw-1989";
-        uncertainty   "not quantified; validate against saturation data";
-        notes         "computed from ChemSep Tc/Pc/omega";
+        origin        fitted;
+        method        "vaporPressureFit (three-parameter Antoine; objective twoStage: least squares in log10 P, then the largest relative error in P minimised from it; every usable study fitted, with the record's Tb as one point at 101.325 kPa, outliers above 15 % discarded by name)";
+        methodVersion "choupoProps Choupo-dev";
+        fittedInCase  "data/curation/components/propyleneCarbonate";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+        fitGrade      warning;   // DEV.md 4c C285: the worse of the grades below
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 5.536086;   // grade warning
+        promotedBy    "bin/choupo-curate vp --promote";
+        promotedDate  "2026-12-24";
+        reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+        uncertainty   "the fit's maximum relative error over every kept measurement, below";
+        notes         "Refitted 2026-12-24: the imported curve, declared from 472 K, was 40 % low at 280 K and 20 % low at 350 K. Two independent laboratories agree within 6 % at 298-345 K (10.1021/acs.jced.7b00578, 10.1016/j.fluid.2008.03.013) and a third joins at 348 K. Heat of vaporisation at 298 K 61.5 kJ/mol, as the NIST WebBook lists from transpiration (listing read, not the source)";
+        replaces      "the Antoine imported from ChemSep v8.3 (model Antoine; coefficients (4.487162957 1977.125629 -73.662); Trange (471.91 690.66);)";
+        evidence
+        (
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-acs.jced.7b00578.dat";
+                doi       "10.1021/acs.jced.7b00578";
+                sha256    "a2b6398770969ca4c25b09ca972894426a062b0718a2f54a2675e77df4ef595d";
+                articleSha256 "45411acb027bc6d7d357eb8695cd737fa5add13754c1c8347bc1dc2c5e9d6315";
+                pointsKept    70;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je049950g.dat";
+                doi       "10.1021/je049950g";
+                sha256    "b2ade506c6ba6b4c0cf23ebdd671e5b3396caa3b22c4787e3f0d838cba421df0";
+                articleSha256 "2ddb114f1000eeb68a83b1a1774764d8bc28c20ba23a636c3c04777f6fb4eb4d";
+                pointsKept    25;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je034173q.dat";
+                doi       "10.1021/je034173q";
+                sha256    "684a54d56ce25c7ab2f58916ae69df7957cb6fed4bb65d8688a7f3bce122b650";
+                articleSha256 "5011cb292128f8e093e36d157b3d5e25d95bb3cafd24afc1f6b56ef4edf5bf60";
+                pointsKept    19;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-j.fluid.2008.03.013.dat";
+                doi       "10.1016/j.fluid.2008.03.013";
+                sha256    "20fc1ab072ca22109bac888273a113ad2cc329c20cfdef82bb7310b2aa1bd9c0";
+                articleSha256 "c81e2640ede669d90a9a1c7103df2c14cad812f06076a098f8bff007366a6824";
+                pointsKept    18;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/archiveExtracts/propyleneCarbonate-vapourPressure-je100803e.dat";
+                doi       "10.1021/je100803e";
+                sha256    "efc2a46270c8c29a9114e0a9dbe8c58c1dded53d532e21cd6b998346f8bf008d";
+                articleSha256 "ddf304812c4562713d4eed3173c86032fb293351f31bdf898e89a56685edaafd";
+                pointsKept    7;
+                pointsDropped 0;
+                provenance measured;
+            }
+            {
+                role      fit;
+                dataset   "constant/normalBoilingPoint.dat";   // (Tb, 101.325 kPa); its source is provenance.Tb
+                pointsKept    1;
+                pointsDropped 0;
+                provenance literature;
+            }
+        );
+        acceptance
+        {
+            rule        "declared in system/curationDict (reason: the default limits of DEV.md 4c C285, unchanged): max relative error in P over the kept points 5 / 10 / 20 %, and |Tnb - Tb| 1 / 2 / 4 K where Tb lies outside their range, are the upper limits of clean / warning / severe; above, refused; the grade is the worse of the two";
+            verdict     accepted;
+            studies     5;
+            pointsKept  140;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     3.214665;   // the fitted Antoine, every kept point
+            max_pct     5.536086;
+            awAad_pct   43.020227;   // the AmbroseWalton estimate from Tc, Pc, omega, the same points
+            awMax_pct   72.219242;
+            Tnb_fit     514.4407;   // K, the fitted curve at 101.325 kPa
+        }
     }
 }
 

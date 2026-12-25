@@ -1,0 +1,18 @@
+/*---------------------------------------------------------------------------*\
+  propyleneCarbonate -- the curation declaration of this case's vapour-pressure fit
+  (bin/choupo-curate vp).  It sets one study aside by name; the graded
+  acceptance is the default of DEV.md 4c C285, written out.
+\*---------------------------------------------------------------------------*/
+
+evidence
+{
+    setAside   ( "10.1016/j.jct.2014.07.004" );
+    reason     "it states an expanded uncertainty of about 90 % at 327-353 K and lies 10 to 17 % above three other laboratories that agree within 6 % there (10.1021/acs.jced.7b00578, 10.1016/j.fluid.2008.03.013, 10.1021/je049950g)";
+}
+
+acceptance
+{
+    maxRelativeError     (5 10 20) percent;
+    maxTemperatureError  (1 2 4) K;
+    reason               "the default limits of DEV.md 4c C285, unchanged";
+}

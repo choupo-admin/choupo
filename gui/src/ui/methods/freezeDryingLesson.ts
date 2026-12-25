@@ -54,7 +54,7 @@ export const FD_STEPS: readonly LessonStep[] = [
       + "supply the heat of sublimation.  A short, wide duct with a valve joins the chamber to the condenser, a vessel with coils colder than the "
       + "product, on which the vapor turns back into ice.  The vacuum pump draws from the far end of the condenser.  At the start the vessels are "
       + "full of air, and the pump brings them down to the working pressure.  While the product dries, the pump removes the "
-      + "non-condensable gas, the gas that stays a gas at the coils: air that leaks in and nitrogen "
+      + "{@non-condensable-gas|non-condensable gas}, the gas that stays a gas at the coils: air that leaks in and nitrogen "
       + "that is let in on purpose.  The water stops at the coils.  It leaves the machine later, when "
       + "the coils are warmed and their ice melts.  Along the way the pressure falls step by step, from the ice in the product to the "
       + "ice on the coils.",

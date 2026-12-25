@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Methoxyethanol.dat"
         {
             type          imported;
-            sha256        "45ed71ba96d41aae2e54fadea97c736727e1d8a5eb945dddb261b86a47acf3e8";
-            computationalSha256 "627a45ea86d8b1b13284c00f93100d356dbfb646d40b8102bcaf4efc83e51015";
+            sha256        "740ae875cc9438a8ad3eb338352022d1b13145a3f8ee812588b2b69a1a74e4ac";
+            computationalSha256 "dca065240013645c3d3ded2f7ee73653154ed237bb765d04bed355d6d16ea4ae";
             origin        "data/standards/components/2Methoxyethanol.dat";
-            originSha256  "3cb143ff0f17c455dedd66e2193480b3db5682765d7f6895073788c4bd0a3bae";
+            originSha256  "d788a700daa8d238a87676b0090df8ea266cd554d82a817ba824bcf9c9d18e77";
             release       Choupo-2608;
         }
         "components/isopropanol.dat"
         {
             type          imported;
-            sha256        "1d2cd015fb92886a9ff57473efcd1b8b8399c0db14df16056f6b4e7f41417a3d";
-            computationalSha256 "6b71a304e15a7bd72cccc98edae61265a75a73516bab6ba0aba5a3b4ea5ae1dc";
+            sha256        "35eabfb04f61b9bfe2636f7f79826f99a433e84b96c33047dbb860a14c63d6ad";
+            computationalSha256 "a5bc1c15db064b2c72f51edf817d4f4ac67eb3a9bf9d2dd0797d7ebd6ea0ffa0";
             origin        "data/standards/components/isopropanol.dat";
-            originSha256  "0b7c68a64e289e03c57e59d22924394920fc2bfc69d44fbbb11a74712d453af1";
+            originSha256  "15396dfcb6220072ff518483282754a6b80a46d990665b6b4c06e7e39ab19e27";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Methoxyethanol-isopropanol.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/2Methoxyethanol-isopropanol.dat"
         {
             type          imported;
-            sha256        "7cf147ddc9e35a9a10023f37086b17498755b7a84c963fd4ac65d2c17a272516";
-            computationalSha256 "a32e9f1286eaf9838a7151e1328ebd5bda5e90318520f1657ebffe75d64cb17d";
+            sha256        "ccb87ddbd8568077a9452d9b869610b253c842342d66ef056e9da9c6cc0e382b";
+            computationalSha256 "695373c3ce4e5a93ee72a6e6fc7f2bd03f83d5ec6de07596d1931eb7bf4a09bc";
             origin        "data/standards/parameters/UNIQUAC/2Methoxyethanol-isopropanol.dat";
-            originSha256  "5b3910447e2ece3db4ea24a7dab0506c503b92ddb763f94747e5d669f62baab8";
+            originSha256  "a0ab2f438f18ee5056204d16aed8d3cad4c4213148547da1d41c522db37e4097";
             release       Choupo-2608;
         }
         "parameters/Wilson/2Methoxyethanol-isopropanol.dat"
         {
             type          imported;
-            sha256        "a62c3fd1a4703b00bb3cbecd2a2a6029779609e0253d9e1c13b9d9f66e88cdfd";
-            computationalSha256 "9b43c277cf4d85201460e4eec7a77c8b0aed06626a735501c556810f689fea12";
+            sha256        "e5e937b6d74c50558de0eff50f3d4c2e21b8cd6607b0c6e1ad79e1e9712809d3";
+            computationalSha256 "b9e4cf280d6dc7034cbc8e567a6ea79db100904bdae83bddecdb586c68d22587";
             origin        "data/standards/parameters/Wilson/2Methoxyethanol-isopropanol.dat";
-            originSha256  "1780b513f372c9a381f6821bfbc18bd359108f008082e74dd4b3a7ddf9177d06";
+            originSha256  "a30436e67991b5fc1d80bbc0fd879c61d9b684d6d78edda30ab7c5d4e79b3a7d";
             release       Choupo-2608;
         }
     }

@@ -170,7 +170,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "can be removed or made smaller, and then how to protect against "
       + "what remains.  This is not an argument against protection layers.  "
       + "Once the hazard has been made as small as the process allows, "
-      + "independent protection layers are still needed for the hazard that "
+      + "{@independent-protection-layer|independent protection layers} are still needed for the hazard that "
       + "remains; in the words of Amyotte, Khan and Kletz (2009), \"the "
       + "hierarchy of controls does not invalidate the usefulness of "
       + "engineered and procedural safety measures\".  What the order "
@@ -562,6 +562,8 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "there to act on.  The continuous reactor's half of this picture "
       + "(heat generated against heat removed, and the three steady states "
       + "of a cooled CSTR) is the subject of the Van Heerden diagram.",
+    leadsTo: { tool: "layers-of-protection", toolLabel: "Layers of protection", stepTitle: "Is the action in time?",
+      body: "That section follows the same dosed reactor and asks how many minutes are left to stop the feed." },
   },
   {
     n: 14,

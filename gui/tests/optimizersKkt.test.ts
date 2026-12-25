@@ -25,7 +25,7 @@
   backward step is flagged by the plateau of the constraint, whose level lies
   between its two limits, and its remainder lies in the bracket of the jump
   (R4).  (5) The quiz keys are the computed values.  (6) The home of
-  `kkt-conditions` moved to step 27 and the QP chapter links forward.
+  `kkt-conditions` moved to step 21 and the QP chapter links forward.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -212,8 +212,8 @@ describe("quiz, problem, homes", () => {
     expect(KKT_PROBLEM.solution[2]).toContain(plateauAt(7).gainAtLastFlat.toFixed(5));
   });
 
-  it("steps 27 to 32 follow step 26, carry the symbols once, and the five-number sentence agrees", () => {
-    expect(OPT_KKT_STEPS.map((s) => s.n)).toEqual([27, 28, 29, 30, 31, 32]);
+  it("steps 21 to 26 follow step 20, carry the symbols once, and the five-number sentence agrees", () => {
+    expect(OPT_KKT_STEPS.map((s) => s.n)).toEqual([21, 22, 23, 24, 25, 26]);
     expect(OPT_KKT_STEPS[0]!.body).toContain("λ for an equality row and μ for an inequality row");
     expect(OPT_STEPS.length).toBeGreaterThan(0);
     const gives = text("gui/src/ui/methods/optimizersLesson.ts");
@@ -222,7 +222,7 @@ describe("quiz, problem, homes", () => {
     expect(certificateRows()).toHaveLength(5);
   });
 
-  it("the home of kkt-conditions is step 27, the QP chapter links to it, and lagrange-multiplier carries 'shadow price'", () => {
+  it("the home of kkt-conditions is step 21, the QP chapter links to it, and lagrange-multiplier carries 'shadow price'", () => {
     expect(OPT_KKT_STEPS[0]!.defines!.map((d) => d.id)).toContain("kkt-conditions");
     expect(JSON.stringify(QP_STEPS)).not.toContain('"id":"kkt-conditions"');
     expect(QP_STEPS[0]!.body).toContain("{@kkt-conditions|");

@@ -137,7 +137,8 @@ const VERDICT: Readonly<Record<ChoiceUse, (a: ChoiceAnswers) => ChoiceVerdict>> 
       "Every fitted pair of a closed set carries its own temperature term, so the salts and their mixtures move together from 0 to 110 °C, "
         + "and the heat of mixing enters the enthalpy of the liquid.  The case euniquac03_nacl_kcl_heater declares it.",
       "For one salt, compare first with its Pitzer record: where the record was fitted over the temperatures of the task, as that of NaCl was, it is the closer of the two.",
-      "A package on a set stops if solids are declared.  A question about scaling stays with Pitzer and with the temperatures its records hold.",
+      "A package on a set stops if solids are declared.  A question about scaling stays with Pitzer and with the temperatures its records hold.  "
+        + "One set, Leal2025, prices five solids in a single speciate operation; in sodium chloride its gypsum lies about half above the measurements.",
     ],
     seeTool: "two-electrolyte-rulers",
   }),

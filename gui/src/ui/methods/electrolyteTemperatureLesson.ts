@@ -30,6 +30,10 @@
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
+import { HEAT, HEAT_CP, SPAN, celsius, deviation, exchangeC, topC } from "./electrolyteSolubilityFacts.js";
+
+const GYP = SPAN.gypsum.hot, HAL = SPAN.halite.hot;
+const n0 = (v: number): string => Math.abs(v).toFixed(0), n1 = (v: number): string => Math.abs(v).toFixed(1);
 
 /** The source lines this lesson cites, each with a fragment it must contain
  *  (held by tests/electrolyteTemperature.test.ts). */
@@ -50,7 +54,7 @@ export const ET_OPENING =
   + "catalogue of Pitzer records carries, how far the Pitzer record of KCl stands from measured activity coefficients "
   + "at 40, 60 and 80 °C, what the engine says when a pair of ions is used outside the window "
   + "of its record, and how gypsum and anhydrite change places while the Ca-SO4 coefficients "
-  + "stay at their 25 °C values.";
+  + "stay at their 25 °C values. The last section puts gypsum and halite beside their measured solubilities up to 100 °C.";
 
 export const ET_STEPS: readonly LessonStep[] = [
   {
@@ -152,12 +156,40 @@ export const ET_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "absolute temperature", unit: "K" },
       { sym: "T_0", means: "reference temperature of the constant, 298.15 K" },
     ],
-    note: "In the engine: the constant-enthalpy form is SpeciationSolver.cpp line 1586; the analytic form "
-      + "anchored on the 25 °C constant is line 1608. The Theory Guide section sec:ksp-two-layer "
+    note: "In the engine: the constant-enthalpy form is SpeciationSolver.cpp line 1668; the analytic form "
+      + "anchored on the 25 °C constant is line 1690. The Theory Guide section sec:ksp-two-layer "
       + "carries the Gibbs-Helmholtz argument, and the tutorial ksp_temperature runs the calcite, "
       + "gypsum and halite indices from 10 to 80 °C.",
     leadsTo: { tool: "electrolyte-property-ledger", toolLabel: "Properties for a unit", stepTitle: "Four equipments come to the ledger",
       body: "That section puts the constant of the solid beside the coefficient of the salt, and does the same for a heater, an evaporator and a membrane." },
+  },
+  {
+    n: 6,
+    title: "Two solids against measurement, from 0 to 100 °C",
+    body: "Two measured curves test the route of the last section. Gypsum comes from a handbook, from 0 to 100 °C. Halite was measured by Farelo, von Brachel and Offermann (1993), "
+      + `from 20 to 89 °C. Each solid is run in water on two models. One is the Pitzer set of this chapter. The other is the extended {@uniquac|UNIQUAC} set Leal2025, in which the pairs and the solids all follow T.\n\n`
+      + `At 25 °C both models are within 1 % of the measurements. Then they part. At 100 °C the Pitzer answer for gypsum is ${n0(deviation(GYP, "pitzer"))} % low, and that of the set ${n0(deviation(GYP, "set"))} %. `
+      + `For halite at ${n0(celsius(HAL.T))} °C the Pitzer answer is ${n0(deviation(HAL, "pitzer"))} % high, and that of the set ${n1(deviation(HAL, "set"))} %.\n\n`
+      + "Where does the error sit? The solubility is the root of the constant divided by the activity coefficient, so the change from 25 °C to the hot end is a product of two factors, and the table shows both. "
+      + "For gypsum both factors miss: the constant of the Pitzer set falls faster than that of the other, and its coefficient, with parameters kept at 25 °C, misses a gain of 5 %. "
+      + "For halite nearly the whole difference is in the constant. The coefficient of NaCl was fitted over this range, but the constant beside it moves with one heat of dissolution, the value of 25 °C.\n\n"
+      + `A heat of dissolution changes with temperature, because the ions and the solid have different heat capacities. In the set it starts at ${HEAT.gypsum.toFixed(1)} kJ/mol for gypsum and falls with every degree. `
+      + `Where it passes through zero, the constant has its maximum, and beyond it the constant falls. The set puts the largest constant of gypsum near ${topC("gypsum", "set", "logK")} °C, and the largest solubility at ${topC("gypsum", "set", "s")} °C, as measured. `
+      + "That is why a surface hotter than this collects gypsum: the water in contact with it holds less.",
+    formula: String.raw`\frac{S(T)}{S(T_0)} = \sqrt{\frac{K_{sp}(T)}{K_{sp}(T_0)}}\;\frac{\gamma_\pm(T_0)}{\gamma_\pm(T)}, \qquad \Delta H^{\circ}(T) = \Delta H^{\circ}(T_0) + \Delta C_p^{\circ}\,(T-T_0)`,
+    where: [
+      { sym: "S", means: "solubility of the solid in water; for gypsum the activity of water, within 0.1 % of 1, is left out", unit: "mol/kg" },
+      { sym: "K_{sp}", means: "solubility constant of the solid" },
+      { sym: "\\gamma_\\pm", means: "mean ionic activity coefficient of the salt at saturation" },
+      { sym: "\\Delta H^{\\circ}", means: "standard enthalpy of dissolution", unit: "J/mol" },
+      { sym: "\\Delta C_p^{\\circ}", means: `heat capacity of the ions and water less that of the solid, ${HEAT_CP.gypsum.toFixed(0).replace("-", "−")} J/(mol K) for gypsum in the set at 25 °C`, unit: "J/(mol K)" },
+      { sym: "T", means: "absolute temperature", unit: "K" },
+      { sym: "T_0", means: "reference temperature, 298.15 K" },
+    ],
+    note: "In the engine: the record of halite carries a constant enthalpy of dissolution; the solids of the set carry a heat capacity as a function of T, and their constants come from its exact integral. "
+      + "Theory Guide, 'The solids of a parameter set'.",
+    leadsTo: { tool: "electrolyte-parameter-sets", toolLabel: "Parameter sets and solubility", stepTitle: "Measured solubility",
+      body: "The better model of this section is the worse one there: with sodium chloride in the water, the set gives half as much gypsum again as was measured." },
   },
 ];
 
@@ -171,11 +203,11 @@ export const ET_LIMITS: readonly LessonLimit[] = [
       + "shows how far each record is declared to reach, not how accurate it is.",
   },
   {
-    id: "no-solubility-data",
-    title: "No measured solubility in the tree",
-    body: "The solubility of gypsum and anhydrite against temperature is the engine's answer and "
-      + "is not compared with a measured curve: the tree holds no such data. The page shows "
-      + "where the temperature behavior comes from, not that it is right.",
+    id: "measured-solids",
+    title: "How far the measured solubilities reach",
+    body: "The handbook row of gypsum is a compilation, in pure water. "
+      + `Above ${n0(exchangeC("set"))} °C on the set and ${n0(exchangeC("pitzer"))} °C on Pitzer anhydrite is the stable solid, and gypsum lasts there only because anhydrite forms slowly. Zen (1965) computed 46 °C for the exchange from thermal data, with an uncertainty of 25 °C, so the heats alone do not choose between the two. `
+      + "The anhydrite of the section before it, and everything above 100 °C, is the engine's answer without a measurement beside it.",
   },
   {
     id: "above-range",
@@ -199,8 +231,10 @@ export const ET_LIMITS: readonly LessonLimit[] = [
  *  figure does not draw). */
 export type EtProblem =
   | { n: 1; title: string; salt: "CaCl2"; tc: number; m: number }
-  | { n: 2; title: string; tc: number };
+  | { n: 2; title: string; tc: number }
+  | { n: 3; title: string };
 export const ET_PROBLEMS: readonly EtProblem[] = [
   { n: 1, title: "A pair beyond its span", salt: "CaCl2", tc: 70, m: 2.5 },
   { n: 2, title: "Which solid, and how much dissolves", tc: 120 },
+  { n: 3, title: "Where a constant has its maximum" },
 ];

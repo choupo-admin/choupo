@@ -1,0 +1,248 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  MinlpCards -- the exhibits of the chapter `minlp` that show the engine's runs
+  (BACKLOG C1001 and C1059; design docs/design/c1059-minlp-chapter.md).
+
+  Every number drawn here is read through optimizersMinlpFacts.ts: golden rows
+  of six shipped cases and the recorded runs of the generator (origin:
+  engine), sums, ratios and counts of them (origin: page), the column of the
+  1993 paper (origin: reference).
+\*---------------------------------------------------------------------------*/
+
+import { Box, Stack, Table, Text, Title } from "@mantine/core";
+
+import { OriginMark } from "./origin.js";
+import type { EngineRun } from "./origin.js";
+import { Cites } from "./OptimizersRelaxationFigures.js";
+import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_RECALL } from "./minlpLesson.js";
+import {
+  MINLP_CASE_DIR, MINLP_GENERATOR, MINLP_RECORD_COMMIT, MINLP_TABLE as T, MT1_PAPER, enumerationAgainstMads, f3, integerCosts, integerSearchFacts, mt1Counts,
+  mt1Facts, mt1Split, mt1Visited, optim06BoxValues, thousands,
+} from "./optimizersMinlpFacts.js";
+
+const BORDER = "1px solid var(--mantine-color-default-border)";
+const CARD = { border: BORDER, borderRadius: 6 } as const;
+
+const recorded = (c: string): EngineRun => ({ mode: "recorded", case: "steady/optimisation/" + c, commit: MINLP_RECORD_COMMIT });
+const golden = (names: string): string => `stored results of ${names} (${MINLP_CASE_DIR}<case>/expected), read by ${MINLP_GENERATOR}`;
+
+function Frame({ id, title, children }: { id: string; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-minlp-card={id}>
+      <Title order={5}>{title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+// ---- section 2: four cases, split into their two kinds of decision ------------------------------------------
+
+export function MinlpCasesCard(): JSX.Element {
+  const c = mt1Counts(), g = T.golden, d6 = T.declared.optim06, m = mt1Facts(), q = integerSearchFacts(), r17 = T.declared.optim17.variables.refluxRatio;
+  const rows = [
+    { id: "optim06", kind: "count", method: "sqp, the integer enumerated", integer: `stage count in ${d6.nStagesMin}..${d6.nStagesMax}`, continuous: `reflux ratio in [${d6.refluxMin}, ${d6.refluxMax}]`,
+      result: `${g.optim06.nStages} stages, R ${g.optim06.R.toFixed(4)}` },
+    { id: "optim07", kind: "count", method: "mads, one run", integer: `stage count in ${d6.nStagesMin}..${d6.nStagesMax}`, continuous: `reflux ratio in [${d6.refluxMin}, ${d6.refluxMax}]`,
+      result: `${g.optim07.nStages} stages, R ${g.optim07.R.toFixed(4)}` },
+    { id: "optim14", kind: "count and two positions", method: "columnRelaxation", integer: `stage count in ${c.stageCountMin}..${c.stageCountMax} and the stage of each of ${c.feedCandidates.length} feeds`,
+      continuous: "reflux ratio and distillate rate", result: `${m.nStages} stages, feed on stage ${m.feedStageTop} from the top, R ${m.R.toFixed(4)}` },
+    { id: "optim17", kind: "count and position", method: "sqp, the integers searched", integer: `stage count in ${q.stages.min}..${q.stages.max} and feed stage in ${q.feeds.min}..${q.feeds.max}`,
+      continuous: `reflux ratio in [${r17.min}, ${r17.max}]`, result: `${g.optim17.nStages} stages, feed on stage ${g.optim17.feedStage} from the top, R ${g.optim17.R.toFixed(4)}` },
+  ];
+  return (
+    <Frame id="cases" title="Four shipped cases as mixed-integer programs">
+      <OriginMark of={["engine", "page"]} note={golden("optim06, optim07, optim14 and optim17") + "; the boxes are the cases' own outerDict and flowsheetDict lists; the count of columns is the page's enumeration by the engine's rule"} />
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-cases="">
+          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>integer decisions y</Table.Th><Table.Th>kind</Table.Th><Table.Th>continuous decisions x</Table.Th><Table.Th>method declared</Table.Th><Table.Th>stored result</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{rows.map((r) => (
+            <Table.Tr key={r.id}><Table.Td>{T.cases[r.id as "optim06"]}</Table.Td><Table.Td>{r.integer}</Table.Td><Table.Td>{r.kind}</Table.Td><Table.Td>{r.continuous}</Table.Td><Table.Td>{r.method}</Table.Td><Table.Td>{r.result}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" data-minlp-space="">
+        The integer space of optim14 as posed: a {c.nSuperstructure}-stage superstructure with the reflux on any of {c.refluxCandidates} candidate stages and each feed on any of {c.feedCandidates[0]}.
+        An ordinary column of N stages has N - 2 admissible positions for each feed, so the columns number 1 + 4 + 9 + ... + {(c.stageCountMax - 2) ** 2} = {thousands(c.columns)}
+        {" "}(closed form {c.stageCountMax - 2} x {c.stageCountMax - 1} x {2 * (c.stageCountMax - 2) + 1} / 6 = {thousands(c.byFormula)}).
+        The relaxation exchanges them for {c.relaxationVariables} continuous variables: {c.declaredVariables} declared, {c.refluxCandidates} reflux shares and {c.feedCandidates.join(" + ")} feed shares, as the run lists them.
+      </Text>
+      <Cites ids={["optim07", "optim14", "optim17", "relaxAdmissible"]} />
+    </Frame>
+  );
+}
+
+// ---- section 9: the families of search ---------------------------------------------------------------------------
+
+export function IntegerFamiliesCard(): JSX.Element {
+  const v = optim06BoxValues(), em = enumerationAgainstMads();
+  return (
+    <Frame id="families" title="Six families of search over integer variables">
+      <OriginMark of={["engine", "reference"]} note="the engine column quotes what the cited lines of the source do; the last row is literature (Biegler, Grossmann and Westerberg 1997; Viswanathan and Grossmann 1990, 1993)" />
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-families="">
+          <Table.Thead><Table.Tr><Table.Th>family</Table.Th><Table.Th>what it evaluates</Table.Th><Table.Th>cost in simulations</Table.Th><Table.Th>what its end states</Table.Th><Table.Th>in the engine</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{INTEGER_FAMILIES.map((r) => (
+            <Table.Tr key={r.id} data-minlp-family={r.id}><Table.Td>{r.family}</Table.Td><Table.Td>{r.evaluates}</Table.Td><Table.Td>{r.cost}</Table.Td><Table.Td>{r.certifies}</Table.Td><Table.Td>{r.engine}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <OriginMark of="page" note={`powers of the ${v} values of optim06's integer box; the ratio of two stored results`} />
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-costs="">
+          <Table.Thead><Table.Tr><Table.Th>integer variables p</Table.Th><Table.Th>exhaustive product, {v} values each</Table.Th><Table.Th>lattice neighbors of radius one</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{[1, 2, 3].map((p) => (
+            <Table.Tr key={p}><Table.Td>{p}</Table.Td><Table.Td>{integerCosts(p, v).product}</Table.Td><Table.Td>{integerCosts(p, v).neighbours}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" data-minlp-h6="">
+        One integer, both ends in the stored results: the enumeration (optim06) ends at V_strip {em.vEnumeration.toFixed(7)} kmol/s and one MADS run (optim07) at {em.vMads.toFixed(7)},
+        a ratio of {em.ratio.toFixed(5)}, on the same stage count.
+      </Text>
+      <Cites ids={["integer", "severalIntegers", "searchUpTo", "madsFloor", "madsAxial", "madsIntStop", "relaxCounts", "bayesRound"]} />
+    </Frame>
+  );
+}
+
+// ---- section 7: optim17 by both searches -------------------------------------------------------------------------------
+
+export function IntegerSearchCard(): JSX.Element {
+  const q = integerSearchFacts();
+  const runs = [{ id: "neighbourhood", word: "neighborhood (as shipped)", r: q.near }, { id: "exhaustive", word: "exhaustive", r: q.all }];
+  return (
+    <Frame id="integer-search" title="optim17: two integers, searched by neighborhood and exhaustively">
+      <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is the one in the case's stored results`} />
+      <Text size="sm">
+        Objective: the stage count plus {q.weightVstrip} times the stripping vapor in kmol/s, with at least {q.purity} of the light component in the distillate.
+        The {q.stagesValues} stage counts and {q.feedValues} feed stages make {q.combinations} combinations.
+      </Text>
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-searches="">
+          <Table.Thead><Table.Tr><Table.Th>integerSearch</Table.Th><Table.Th>combinations tried</Table.Th><Table.Th>simulations</Table.Th><Table.Th>solved</Table.Th><Table.Th>infeasible</Table.Th><Table.Th>no state</Table.Th><Table.Th>best design</Table.Th><Table.Th>objective</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{runs.map(({ id, word, r }) => (
+            <Table.Tr key={id}><Table.Td>{word}</Table.Td><Table.Td>{r.subproblems} of {r.combinations}</Table.Td><Table.Td>{thousands(r.simulations)}</Table.Td><Table.Td>{r.byStatus.solved}</Table.Td><Table.Td>{r.byStatus.infeasible}</Table.Td><Table.Td>{r.byStatus.failed}</Table.Td>
+              <Table.Td>{r.best.stages} stages, feed on stage {r.best.feed}, R {r.best.R.toFixed(4)}</Table.Td><Table.Td>{r.best.objective.toFixed(4)}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">How each run ends, as printed:</Text>
+      {runs.map(({ id, r }) => <Text key={id} size="xs" ff="monospace" data-minlp-claim={id}>{r.claim}</Text>)}
+      <Text size="sm" data-minlp-unknown="">
+        The exhaustive run also prints that {q.all.unknown} combinations gave no state, so their value is unknown and not worse.
+        Of these, {q.feedOutside} put the feed on the last stage or below it, where a column cannot be built.
+      </Text>
+      <Cites ids={["severalIntegers", "searchEvery", "searchNeighbours", "searchUnknown", "optim17"]} />
+    </Frame>
+  );
+}
+
+// ---- section 8: the numbers of the 1993 column ------------------------------------------------------------------------
+
+export function Mt1NumbersCard(): JSX.Element {
+  const c = mt1Counts(), m = mt1Facts(), v = mt1Visited(), s = mt1Split(), p = m.paperDesign;
+  return (
+    <Frame id="mt1-numbers" title="MT1: the numbers, and a check by hand">
+      <OriginMark of={["engine", "page", "reference"]} note={golden("optim14") + `; the counts run and skipped are those of its recorded run (${MINLP_GENERATOR}), around the relaxed count ${m.relaxed.nActive}; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI`} />
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-hand="">
+          <Table.Thead><Table.Tr><Table.Th>hand check</Table.Th><Table.Th>arithmetic</Table.Th><Table.Th>value</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>objective, as the engine counts</Table.Td><Table.Td>R + stages = {m.R.toFixed(4)} + {m.nStages}</Table.Td><Table.Td>{f3(m.objectiveEngine)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>objective, the paper's form</Table.Td><Table.Td>one less (the reboiler); paper {MT1_PAPER.objective}</Table.Td><Table.Td>{f3(m.objectivePaperForm)}, ratio {m.ratioToPaper.toFixed(4)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>distillate by the balance</Table.Td><Table.Td>{s.byBalance.F.toFixed(0)} x ({s.byBalance.z.toFixed(2)} - {s.xB}) / ({s.xD} - {s.xB})</Table.Td><Table.Td>{f3(s.byBalance.D)} kmol/h; stored result {s.goldenD.toFixed(4)}; paper {MT1_PAPER.distillate_kmol_h}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>distillate plus bottoms</Table.Td><Table.Td>stored D + stored B, in kmol/h</Table.Td><Table.Td>{s.goldenSum.toFixed(4)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>feed stages from the bottom</Table.Td><Table.Td>{m.feedsFromTop.map((f) => `${m.nStages} - ${f} + 1`).join("; ")}</Table.Td><Table.Td>{m.feedsFromBottom.join(" and ")}; paper {MT1_PAPER.feedsFromBottom.join(" and ")}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>neighborhood</Table.Td><Table.Td>{v.counts.length} counts x 3 x 3 feed positions, two starts each; {v.skipped} skipped</Table.Td><Table.Td>{v.tuples} columns, {v.ran} run, {v.optimisationsRun} optimizations</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>share of the posed space</Table.Td><Table.Td>{v.ran} / {thousands(c.columns)}</Table.Td><Table.Td>{v.percentOfSpace.toFixed(2)} %</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-counts="">
+          <Table.Thead><Table.Tr><Table.Th>stages</Table.Th><Table.Th>columns run</Table.Th><Table.Th>meet the purities</Table.Th><Table.Th>least R</Table.Th><Table.Th>least objective, engine form</Table.Th><Table.Th>column solves</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {v.rows.map((r) => (
+              <Table.Tr key={r.stages}><Table.Td>{r.stages}</Table.Td><Table.Td>{r.columns > 0 ? r.columns : `none; ${r.skipped} skipped`}</Table.Td><Table.Td>{r.columns > 0 ? r.feasible : "not known"}</Table.Td>
+                <Table.Td>{r.leastR === null ? "-" : r.leastR.toFixed(4)}</Table.Td><Table.Td>{r.leastR === null ? "-" : f3(r.leastR + r.stages)}</Table.Td><Table.Td>{thousands(r.solves)}</Table.Td></Table.Tr>
+            ))}
+            <Table.Tr data-minlp-paper-design=""><Table.Td>{p.stages} (the paper's design)</Table.Td><Table.Td>1, a run of its own</Table.Td><Table.Td>1</Table.Td><Table.Td>{p.R.toFixed(4)}</Table.Td><Table.Td>{f3(p.objectiveEngine)}</Table.Td><Table.Td>-</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        The last row is the paper's design, {MT1_PAPER.stages} stages with the feeds {MT1_PAPER.feedsFromBottom.join(" and ")} from the bottom, solved in the case's model, which has one pressure where the paper has four.
+        The paper prints R = {MT1_PAPER.reflux}.  Whether fewer than {MT1_PAPER.stages} trays are feasible in the paper's own model is not determined.
+      </Text>
+      <Cites ids={["relaxCounts", "relaxAdmissible", "relaxSkip"]} />
+    </Frame>
+  );
+}
+
+// ---- section 9: what the engine prints at the end -----------------------------------------------------------------------
+
+export function CertifiesCard(): JSX.Element {
+  return (
+    <Frame id="certifies" title="What the engine prints, and how the direct search stops">
+      <Box data-minlp-sentences="">
+        <OriginMark of="engine" note={`the sentences as the source prints them, read by ${MINLP_GENERATOR} from the lines named`} />
+        {[T.sentences.relaxedLocal, T.sentences.boundsNothing].map((s) => (
+          <Text size="xs" key={s.line}><Text span ff="monospace" size="xs">{s.file}:{s.line}</Text>: <Text span ff="monospace" size="xs">{s.text}</Text></Text>
+        ))}
+      </Box>
+      <Box p="xs" style={CARD} data-minlp-mads-floor="">
+        <OriginMark of="engine" note="the cited lines of src/solver/MADS.cpp; the count of lattice neighbors is the page's" />
+        <Text size="sm" fw={700}>MADS at the floor</Text>
+        <Text size="sm">
+          A poll is a set of directions and not the list of the 3 to the power p, less one, lattice neighbors.  Before the engine lets MADS stop it also tries one unit up and one unit down along each integer.
+          So no better point stands one unit away in a single integer; a better one may stand where two integers change together.
+        </Text>
+      </Box>
+      <Cites ids={["relaxLocal", "relaxBounds", "relaxReplay", "closure", "madsAxial", "madsIntStop"]} />
+    </Frame>
+  );
+}
+
+// ---- the last section: recall and the problems -----------------------------------------------------------------------------
+
+export function MinlpRecallCard(): JSX.Element {
+  return (
+    <Frame id="recall" title="Recall">
+      {MINLP_RECALL.map((r, i) => (
+        <Box key={i} data-minlp-recall={i + 1}>
+          <Text size="sm">{i + 1}. {r.q}</Text>
+          <details><summary style={{ cursor: "pointer" }}>Answer</summary><Text size="sm" mt={4}>{r.a}</Text></details>
+        </Box>
+      ))}
+    </Frame>
+  );
+}
+
+export function MinlpProblemsCard(): JSX.Element {
+  return (
+    <Frame id="problems" title="Problems, with worked solutions">
+      <OriginMark of={["engine", "page", "assumption"]} note="recorded runs of optim17 and optim14 (problems 4 and 5); trees, lists and costs by the page on the inputs declared for the reactors and the recovery unit; an equal cost for every continuous optimization (problem 5)" />
+      {MINLP_PROBLEMS.map((p, i) => (
+        <Box key={p.id} mt="xs" data-minlp-problem={p.id}>
+          <Text size="sm" fw={700}>Problem {i + 1}. {p.title}</Text>
+          <Text size="sm">{p.statement}</Text>
+          <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>{p.solution.map((s, k) => <Text size="sm" key={k}>{s}</Text>)}</Stack>
+          </details>
+        </Box>
+      ))}
+    </Frame>
+  );
+}
