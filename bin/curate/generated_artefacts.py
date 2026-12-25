@@ -465,6 +465,12 @@ ENTRIES = [
        note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
             "bounds on four of them, and one amine tower, read by the chapter reactive-absorption; the check re-runs ten of the 57 runs; "
             "needs the built engine"),
+    _e("chemicalNetworkTable", ["gui/src/ui/methods/chemicalNetworkTable.json"],
+       [PY, "bin/curate/c139_network_rows.py"],
+       [PY, "bin/curate/c139_network_rows.py", "--check"], "build",
+       note="C139: recipes of three shipped plants (the aniline plant read from its recorded output, never re-run) and of a cell, with "
+            "the yearly unit values, trade and energy prices of Eurostat, read by the chapter chemical-network; the public block is held "
+            "by its hash and fetched again only by --refresh-public; needs the built engine"),
     _e("diffusionFilmsTable", ["gui/src/ui/methods/diffusionFilmsTable.json"],
        [PY, "bin/curate/c1062_diffusion_rows.py"],
        [PY, "bin/curate/c1062_diffusion_rows.py", "--check"], "build",

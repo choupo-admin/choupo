@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 424,
-  "linkCount": 1843,
-  "chapterCount": 193,
+  "conceptCount": 427,
+  "linkCount": 1850,
+  "chapterCount": 194,
   "concepts": [
     {
       "id": "exact-differential",
@@ -2841,7 +2841,12 @@
       "toolLabel": "Competition",
       "key": "the-cost-curve-and-who-sets-the-price",
       "title": "The cost curve and who sets the price",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "operating-rate",
@@ -2960,7 +2965,12 @@
       "toolLabel": "Competition",
       "key": "which-market-a-plant-serves",
       "title": "Which market a plant serves",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "import-parity",
@@ -2993,7 +3003,12 @@
       "toolLabel": "Competition",
       "key": "which-market-a-plant-serves",
       "title": "Which market a plant serves",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "barrier-to-entry",
@@ -3024,6 +3039,53 @@
       "toolLabel": "Competition",
       "key": "barriers-to-entry",
       "title": "Barriers to entry",
+      "linkedFrom": []
+    },
+    {
+      "id": "chemical-network",
+      "name": "Chemical network",
+      "terms": [
+        "chemical network",
+        "chemical networks"
+      ],
+      "not": [],
+      "tool": "chemical-network",
+      "toolLabel": "Network",
+      "key": "a-plant-is-a-recipe",
+      "title": "A plant is a recipe",
+      "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "unit-value",
+      "name": "Sold unit value",
+      "terms": [
+        "sold unit value",
+        "sold unit values"
+      ],
+      "not": [],
+      "tool": "chemical-network",
+      "toolLabel": "Network",
+      "key": "a-price-walks-down-a-chain",
+      "title": "A price walks down a chain",
+      "linkedFrom": []
+    },
+    {
+      "id": "coupled-products",
+      "name": "Coupled products",
+      "terms": [
+        "coupled products",
+        "coupled product"
+      ],
+      "not": [],
+      "tool": "chemical-network",
+      "toolLabel": "Network",
+      "key": "two-products-from-one-current",
+      "title": "Two products from one current",
       "linkedFrom": []
     },
     {
@@ -5555,6 +5617,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "chemical-network",
           "marks": 1
         },
         {
@@ -9217,6 +9283,10 @@
           "marks": 2
         },
         {
+          "tool": "chemical-network",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         }
@@ -11576,7 +11646,12 @@
       "toolLabel": "Integer decisions (MINLP)",
       "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
       "title": "Yes-or-no decisions: the binary variable and the big-M limit",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "big-m-constraint",
@@ -15360,8 +15435,43 @@
           "in": "What decides the cost: feedstock, then scale"
         },
         {
+          "concept": "chemical-network",
+          "in": "Integration"
+        },
+        {
           "concept": "six-tenths-rule",
           "in": "Cost terms are the appraisal's"
+        }
+      ]
+    },
+    {
+      "tool": "chemical-network",
+      "label": "Network",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "A plant is a recipe"
+        },
+        {
+          "concept": "marginal-producer",
+          "in": "A price walks down a chain"
+        },
+        {
+          "concept": "fixed-charge",
+          "in": "The spread: what a link keeps"
+        },
+        {
+          "concept": "heat-pinch",
+          "in": "First inside the fence, then across it"
+        },
+        {
+          "concept": "delivered-cost",
+          "in": "What travels"
+        },
+        {
+          "concept": "netback",
+          "in": "What travels"
         }
       ]
     },

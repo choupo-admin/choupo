@@ -8707,6 +8707,100 @@
           }
         }
       ]
+    },
+    "chemical-network": {
+      "references": [
+        {
+          "text": "Stadtherr, M. A.; Rudd, D. F. (1976). Systems study of the petrochemical industry. Chemical Engineering Science 31(11), 1019–1028.",
+          "doi": "10.1016/0009-2509(76)87022-4",
+          "note": "The industry written as one linear network of processes; cited for the idea.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(76)87022-4: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Brinkmann, T.; Giner Santonja, G.; Schorcht, F.; Roudier, S.; Delgado Sancho, L. (2014). Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali. European Commission, Joint Research Centre, EUR 26844 EN.",
+          "doi": "10.2791/13138",
+          "note": "The electricity of membrane cells (section 3.3.4.3.4), the hydrogen sent to the air (Table 3.27) and the share of the chlorine used on the same or an adjacent site.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "title page, report number, ISBN 978-92-79-40945-5 and DOI read in the PDF; the sections quoted read there",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Eurostat (2026). Sold production, exports and imports (DS-059358), and Total production (DS-059359).",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-059358/default/table",
+          "note": "Every sold unit value, and the trade and production of section 7.",
+          "verified": {
+            "method": "official",
+            "evidence": "read through the public interface of the Comext dissemination service for the EU of 27 and the years 2019 to 2024; codes, flags and rounding bases stored with the values",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Eurostat (2026). EU trade since 1988 by HS2-4-6 and CN8 (DS-045409).",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
+          "note": "Trade of ammonia and of sulfuric acid, and the unit value of the ammonia that the EU imports.",
+          "verified": {
+            "method": "official",
+            "evidence": "read through the public interface of the Comext dissemination service for the EU of 27 against all countries outside it",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Eurostat (2026). Electricity prices for non-household consumers, half-yearly data (nrg_pc_205), and Gas prices for non-household consumers, half-yearly data (nrg_pc_203).",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+          "note": "The energy prices: the largest band of consumption, recoverable taxes left out.",
+          "verified": {
+            "method": "official",
+            "evidence": "read through the public interface of the dissemination service; the band and the tax setting are stored with the values",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Lieberman, M. B. (1991). Determinants of Vertical Integration: An Empirical Test. The Journal of Industrial Economics 39(5), 451–466.",
+          "doi": "10.2307/2098455",
+          "note": "Determinants of integration tested on chemical products.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2098455: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Chertow, M. R. (2000). Industrial Symbiosis: Literature and Taxonomy. Annual Review of Energy and the Environment 25(1), 313–337.",
+          "doi": "10.1146/annurev.energy.25.1.313",
+          "note": "How plants that share a site exchange what they do not need; further reading for section 6.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1146/annurev.energy.25.1.313: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Ehrenfeld, J.; Gertler, N. (1997). Industrial Ecology in Practice: The Evolution of Interdependence at Kalundborg. Journal of Industrial Ecology 1(1), 67–79.",
+          "doi": "10.1162/jiec.1997.1.1.67",
+          "note": "A real site where plants exchange steam and by-products; further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1162/jiec.1997.1.1.67: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Jacobsen, N. B. (2006). Industrial Symbiosis in Kalundborg, Denmark: A Quantitative Assessment of Economic and Environmental Aspects. Journal of Industrial Ecology 10(1–2), 239–255.",
+          "doi": "10.1162/108819806775545411",
+          "note": "The same site with figures; further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1162/108819806775545411: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        }
+      ]
     }
   }
 }

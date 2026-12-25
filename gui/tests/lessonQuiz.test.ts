@@ -68,6 +68,8 @@ import { CHOOSING_STEPS } from "../src/ui/methods/choosingAModelLesson.js";
 import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
+import { ChemicalNetworkTool } from "../src/ui/methods/ChemicalNetworkTool.js";
+import { NETWORK_QUIZ, NETWORK_STEPS } from "../src/ui/methods/chemicalNetworkLesson.js";
 import { ChemicalCompetitionTool } from "../src/ui/methods/ChemicalCompetitionTool.js";
 import { COMPETITION_QUIZ } from "../src/ui/methods/chemicalCompetitionQuiz.js";
 import { COMPETITION_STEPS } from "../src/ui/methods/chemicalCompetitionLesson.js";
@@ -653,6 +655,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "economics-from-zero": {
     quiz: EFZ_QUIZ, quizName: "EFZ_QUIZ", lesson: EFZ_STEPS, lessonName: "EFZ_STEPS",
     file: "src/ui/methods/EconomicsFromZeroTool.tsx", tool: EconomicsFromZeroTool,
+  },
+  "chemical-network": {
+    quiz: NETWORK_QUIZ, quizName: "NETWORK_QUIZ", lesson: NETWORK_STEPS, lessonName: "NETWORK_STEPS",
+    file: "src/ui/methods/ChemicalNetworkTool.tsx", tool: ChemicalNetworkTool,
   },
   "chemical-competition": {
     quiz: COMPETITION_QUIZ, quizName: "COMPETITION_QUIZ", lesson: COMPETITION_STEPS, lessonName: "COMPETITION_STEPS",

@@ -279,8 +279,8 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "come back to the buyer inside the price.  The break-even hydrogen price of the plant is the highest price at which the plant, at the declared product "
       + "price, still repays its capital; a producer whose hydrogen costs more than that is paying for a feedstock the plant cannot afford, and making the "
       + "hydrogen inside the fence is worth its capital only below it.  The table sets each producer's hydrogen cost beside that price (a page difference of two "
-      + "engine rows).  A site where several plants share utilities and feedstocks is a different object, the economics of a chemical "
-      + "network, which this chapter leaves out.",
+      + "engine rows).  A site where several plants share utilities and feedstocks is a different object, the economics of a "
+      + "{@chemical-network|chemical network}, which has a chapter of its own.",
     leadsTo: {
       tool: "plant-running-cost",
       toolLabel: "Operating cost and cash flow",

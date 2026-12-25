@@ -183,6 +183,12 @@ DOMAINS = [
      "the specific energy of the two mills of mill02_bond_crosscheck runs over the range of the recorded sweep (0.5 to 8 kWh/t, five "
      "native runs in particleSizeMillingTable.json): the solid leaves at most 34 K warmer, inside the 298 to 600 K window of the heat "
      "capacity of calcite, and the first-order rates are the limestone's published ones (C1033)", False),
+    (M + "chemicalNetworkFacts.ts", "gasPrice", 0.0, None,
+     "the gas inside a tonne of product is a recipe factor times the price, a line through zero with no upper bound; the knob runs 10 to 100 "
+     "EUR/MWh around the yearly means of 13.9 (2020) and 92.7 (2022) that Eurostat gives for the largest users (C139)", False),
+    (M + "chemicalNetworkFacts.ts", "causticPrice", 0.0, None,
+     "the money left after the electricity is linear in the price; the knob runs from 0, no buyer, to 800 EUR/t, above the 777 of 2022, and a "
+     "price below zero, paying for removal, is outside the chapter (C139)", False),
     (M + "chemicalCompetitionFacts.ts", "demand", 0.0, 3985.9,
      "the demand of the cost-curve chapter lies between zero and the production of the eight producers together, 3985.8 kt/yr "
      "(recorded in chemicalCompetitionTable.json); the knob runs 300 to 3900 kt/yr, and a demand above the production of the industry without producer B "

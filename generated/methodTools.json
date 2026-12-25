@@ -1038,6 +1038,7 @@
         "site-process-price",
         "demand-forecast",
         "chemical-competition",
+        "chemical-network",
         "patent-expiry",
         "ip-strategy",
         "sines-pta"
@@ -1110,6 +1111,7 @@
             "site-process-price",
             "demand-forecast",
             "chemical-competition",
+            "chemical-network",
             "patent-expiry",
             "ip-strategy",
             "sines-pta"
@@ -2328,7 +2330,7 @@
     {
       "id": "economics",
       "title": "Costs and risk",
-      "intro": "Eleven chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Twelve chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the network of plants that feed each other, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "href": "/app/?workspace=methods&family=economics",
       "steps": [
         {
@@ -2378,6 +2380,12 @@
           "label": "Competition",
           "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
           "href": "/app/?workspace=methods&tool=chemical-competition"
+        },
+        {
+          "tool": "chemical-network",
+          "label": "Network",
+          "why": "Recipes joined into a network, coupled products, shared sites and what travels.",
+          "href": "/app/?workspace=methods&tool=chemical-network"
         },
         {
           "tool": "patent-expiry",
@@ -2614,8 +2622,8 @@
       ]
     }
   ],
-  "liveTools": 195,
-  "registryTools": 195,
+  "liveTools": 196,
+  "registryTools": 196,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3212,6 +3220,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=chemical-competition"
+    },
+    {
+      "id": "chemical-network",
+      "label": "Network",
+      "blurb": "Plant recipes, a price along a chain, coupled products and what travels.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "The industry as recipes joined together: the feed that three shipped plants and one cell take for each tonne of product, set against the least of the reaction equation; a price that walks down a chain by the product of the recipe factors, from natural gas to ammonia and urea, set against the yearly unit values of public statistics; the spread that a link keeps, positive in three links and negative in the one from toluene to benzene; chlorine and caustic soda as coupled products, whose sum alone has a cost, with the plane of the two prices and the electricity line of four years; the year in which the caustic soda buyer leaves, on a price control with the hydrogen vented or burned; three plants side by side, first the heat inside one plant and then the hydrogen and steam that can cross the fence; the share of production that crosses the border against the boiling point; four placements of a cell room; four problems with worked solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=chemical-network"
     },
     {
       "id": "choosing-a-model",

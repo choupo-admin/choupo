@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 195,
+      "chapterCount": 196,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -945,6 +945,12 @@
           "label": "Competition",
           "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
           "href": "/app/?workspace=methods&tool=chemical-competition"
+        },
+        {
+          "tool": "chemical-network",
+          "label": "Network",
+          "why": "Recipes joined into a network, coupled products, shared sites and what travels.",
+          "href": "/app/?workspace=methods&tool=chemical-network"
         },
         {
           "tool": "patent-expiry",
@@ -4337,7 +4343,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 23,
+      "chapterCount": 24,
       "chapters": [
         {
           "tool": "product-to-investment",
@@ -4458,6 +4464,12 @@
           "label": "Competition",
           "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
           "href": "/app/?workspace=methods&tool=chemical-competition"
+        },
+        {
+          "tool": "chemical-network",
+          "label": "Network",
+          "why": "Recipes joined into a network, coupled products, shared sites and what travels.",
+          "href": "/app/?workspace=methods&tool=chemical-network"
         },
         {
           "tool": "patent-expiry",
@@ -4725,12 +4737,12 @@
         "economics"
       ],
       "line": null,
-      "intro": "Eleven chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Twelve chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the network of plants that feed each other, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "economics-from-zero",
@@ -4779,6 +4791,12 @@
           "label": "Competition",
           "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
           "href": "/app/?workspace=methods&tool=chemical-competition"
+        },
+        {
+          "tool": "chemical-network",
+          "label": "Network",
+          "why": "Recipes joined into a network, coupled products, shared sites and what travels.",
+          "href": "/app/?workspace=methods&tool=chemical-network"
         },
         {
           "tool": "patent-expiry",
@@ -5985,6 +6003,12 @@
     },
     {
       "id": "chemical-competition",
+      "home": "economics",
+      "family": "economics",
+      "referencedFrom": []
+    },
+    {
+      "id": "chemical-network",
       "home": "economics",
       "family": "economics",
       "referencedFrom": []

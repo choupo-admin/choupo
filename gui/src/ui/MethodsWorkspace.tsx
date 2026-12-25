@@ -516,6 +516,9 @@ const RecycleAndPurgeTool = lazy(() =>
 const TankResponseTool = lazy(() =>
   import("./methods/TankResponseTool.js")
     .then((m) => ({ default: m.TankResponseTool })));
+const ChemicalNetworkTool = lazy(() =>
+  import("./methods/ChemicalNetworkTool.js")
+    .then((m) => ({ default: m.ChemicalNetworkTool })));
 const ChemicalCompetitionTool = lazy(() =>
   import("./methods/ChemicalCompetitionTool.js")
     .then((m) => ({ default: m.ChemicalCompetitionTool })));
@@ -977,6 +980,7 @@ export function MethodsWorkspace() {
               : tool === "heat-exchanger-network" ? <HeatExchangerNetworkTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "chemical-competition" ? <ChemicalCompetitionTool />
+              : tool === "chemical-network" ? <ChemicalNetworkTool />
               : tool === "choosing-a-model" ? <ChoosingAModelTool />
               : tool === "orders-of-magnitude" ? <OrdersOfMagnitudeTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
