@@ -16,7 +16,9 @@
 
         <i>-<j> ( a_ij b_ij c_ij a_ji b_ji c_ji Tmin Tmax );
 
-    with i before j in byte order (the catalogue's file-name order).
+    with i before j in byte order (the catalogue's file-name order), inside a
+    family's `pairs { <verdict> { ... } }` block, the verdict saying how the
+    family's predictions did in tests against measurements.
 
     This header holds the pure lookup (no printing): the activity model
     announces the pair it took, refuses or authorises around it.  The file is
@@ -56,6 +58,7 @@ struct Hit
     double a_ji = 0, b_ji = 0, c_ji = 0;
     double Tmin = 0, Tmax = 0;        // K: the window of the conversion
     std::string family;               // the row's family key
+    std::string verdict;              // how its family did in tests (block name)
     DictPtr     familyDict;           // its error figures
     DictPtr     provenance;           // the table's provenance block
     std::string shown;                // the file as a run prints it
@@ -105,8 +108,18 @@ inline bool find(const std::string& model, const std::string& a,
     {
         const DictPtr fd = fams->subDict(fam);
         if (!fd->found("pairs")) continue;
-        const DictPtr pairs = fd->subDict("pairs");
-        if (!pairs->found(key)) continue;
+        //  Inside `pairs {}` the rows are grouped by how the family did in
+        //  tests (`better`, `noBetterThanUNIFAC`, `noBetterThanIdeal`,
+        //  `untested`): the block's name is the row's verdict.
+        const DictPtr blocks = fd->subDict("pairs");
+        DictPtr pairs;
+        std::string verdict;
+        for (const auto& vb : blocks->keys())
+        {
+            const DictPtr b = blocks->subDict(vb);
+            if (b->found(key)) { pairs = b; verdict = vb; break; }
+        }
+        if (!pairs) continue;
         const std::vector<scalar> v = pairs->lookupList(key);
         if (v.size() != 8)
             throw std::runtime_error(t.shown + ": predicted pair " + key
@@ -118,6 +131,7 @@ inline bool find(const std::string& model, const std::string& a,
         out.a_ji = v[3]; out.b_ji = v[4]; out.c_ji = v[5];
         out.Tmin = v[6]; out.Tmax = v[7];
         out.family     = fam;
+        out.verdict    = verdict;
         out.familyDict = fd;
         out.provenance = t.root->found("provenance")
                        ? t.root->subDict("provenance") : DictPtr{};

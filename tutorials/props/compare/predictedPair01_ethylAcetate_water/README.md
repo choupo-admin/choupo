@@ -26,6 +26,7 @@ and the run says so before anything else:
   [predicted] UNIQUAC pair ethylAcetate-water: NO measured or fitted record exists, so this is a PREDICTION, read from data/standards/parameters/UNIQUAC-predicted-HANNA.dat.
       method: HANNA excess Gibbs energy (neural network, SMILES + T + x), converted to UNIQUAC a + bT (+ cT^2) ...
       source: Hoffmann, Specht, Göttl, Burger, Mandt, Hasse & Jirasek, Nature Communications 17 (2026) 3485, doi:10.1038/s41467-026-71430-y
+      in tests: for this family the prediction beat the ideal solution and group contribution (UNIFAC).
       typical error (family esterCarbonate-water): bubble pressure 6 % (90th percentile 20.29 %), graded on its family (8 measured systems); ...
       window: 280-428.15 K (a use outside it is announced).
       A measured or fitted record, when one arrives, wins.  To refuse: `predictedPairs refuse;` in the activityModel block.

@@ -24,7 +24,7 @@ propertyManifest
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Henry/"  "relevant:b489f839f8d27e698a486385bb6c24a579f5a490995acc5478eb2eb64ce859e0";
         "parameters/Henry/ethylAcetate-water.dat"  "790654433c4113c22b84bd0b6b2cc1e3b61f98b40bdb47221ffc64a73551cff8";
-        "parameters/UNIQUAC-predicted-HANNA.dat"  "2dfd00125ca9f36816e814d27f6c02f9bfa647719dffc276ec928f7cd4c4d2e5";
+        "parameters/UNIQUAC-predicted-HANNA.dat"  "8e4738368cc8684fd3bb76ef2f9c90e5424319e8fd3662ab48835ec248e0aeb8";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }
 }

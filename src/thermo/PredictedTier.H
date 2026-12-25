@@ -78,9 +78,24 @@ struct Notice
     DictPtr     provenance;  // the table's provenance {} block
     std::string group;       // the error figures' group ("family esterCarbonate-water")
     std::vector<std::string> errors;   // describeError() phrases
+    std::string standing;    // how this kind did in tests, a plain sentence
     std::string window;      // "280-428.15 K"
     std::string refuse;      // how a case refuses this kind
 };
+
+//  A verdict word of a predicted table, as the sentence a run prints.
+inline std::string standingSentence(const std::string& verdict)
+{
+    if (verdict == "better")
+        return "for this family the prediction beat the ideal solution and group contribution (UNIFAC)";
+    if (verdict == "noBetterThanUNIFAC")
+        return "for this family the prediction was NO better than group contribution (UNIFAC)";
+    if (verdict == "noBetterThanIdeal")
+        return "for this family the prediction was NO better than an ideal mixture";
+    if (verdict == "untested")
+        return "NOT tested: no measured system of this kind";
+    return verdict;
+}
 
 //  THE words of the predicted tier: once per subject per run, on stdout and
 //  as a provenance warning that rides the result.
@@ -95,14 +110,19 @@ inline void announce(const Notice& n)
     const std::string locus = n.kind + " " + n.subject;
     if (!AdvisoryLog::instance().add("provenance", "warning", locus,
             "PREDICTED, not measured or fitted (" + n.file + ", " + n.group
-            + "): typical error " + errs + "; window " + n.window
+            + "): " + (n.standing.empty() ? "" : n.standing + "; ")
+            + "typical error " + (errs.empty() ? std::string("not graded") : errs)
+            + "; window " + n.window
             + "; a measured or fitted record, when one arrives, wins"))
         return;
     std::cout << "  [predicted] " << locus << ": NO measured or fitted record"
                  " exists, so this is a PREDICTION, read from " << n.file << ".\n"
               << "      method: " << field("method") << "\n"
               << "      source: " << field("source") << "\n"
-              << "      typical error (" << n.group << "): " << errs
+              << (n.standing.empty() ? std::string()
+                  : "      in tests: " + n.standing + ".\n")
+              << "      typical error (" << n.group << "): "
+              << (errs.empty() ? std::string("not graded (no measured system)") : errs)
               << ".  Optimistic: the model was very probably trained on the"
                  " data that graded it.\n"
               << "      window: " << n.window
