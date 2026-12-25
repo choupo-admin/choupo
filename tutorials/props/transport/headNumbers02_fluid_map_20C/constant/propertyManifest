@@ -25,7 +25,7 @@ propertyManifest
         "components/benzene.dat"  "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
         "components/chloroform.dat"  "362f4951319285a2de35f3ad7dc7f96819c8fb97072bd406397ed7d74105a604";
         "components/cyclohexane.dat"  "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
-        "components/ethyleneGlycol.dat"  "c79b902a31c5076db6deb917bc12694279aa3ee46dce7e18125ce59ae7be9ef0";
+        "components/ethyleneGlycol.dat"  "efc100a4c6de53077571baf09f219b0ca2adcb7127f32e89ddd10872c9c1a595";
         "components/methanol.dat"  "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";

@@ -22,7 +22,7 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/ALIASES"  "c341953e34718480b8215da2139b8c85cfc29e01092cc7398febddb473320ad0";
-        "components/H2O2.dat"  "88c40cfeccf3caebb75c941f14c1fa8139a64a74e3a99023096924fefce99425";
+        "components/H2O2.dat"  "47834ee5e3e5b7cbfe76aebe9a5c703112f72efdd12b726cfe48f1bd1896e2bf";
         "kinetics/"  "relevant:5830188e47052db99383550220241d960b433cedcace24c079bb340a8909e54d";
         "kinetics/H+H+M=H2+M/OConaire2004.dat"  "36d80979a3f908a4934de0b2d3417b6486692e0b16e81fe9f31e34a64ad3494d";
         "kinetics/H+H2O2=H2+HO2/OConaire2004.dat"  "b3cd19206a84c3c586a3649abbdcd1871528cee5be38d1ff90f8d02457e841e6";
