@@ -33560,6 +33560,65 @@ runnable analogue is the water/1-butanol gap of
 \code{extraction01\_waterButanol} promoted from a single decanter to a
 multistage column.
 
+\subsection{From ideal stages to a vessel: what the engine leaves to the designer}\label{sec:extractor-hardware-read}
+The cascade above returns two streams and a number of ideal stages.  It sizes no vessel.  When the operation block declares a height of
+one stage (\code{hets}, with its source in \code{hetsSource}), the unit prints
+\begin{equation}
+   H = N\,\mathrm{HETS}
+   \label{eq:extractor-height}
+\end{equation}
+and nothing else about the hardware.  The EduTool \code{extractor-hardware} takes the volume flows, densities and viscosities of the two
+liquids from the engine (cases \code{extract03\_acetic\_acid\_mibk\_perry} with every flow a hundred times larger, and copies of it) and does the
+rest itself.  \emph{Equations \eqref{eq:extractor-drop} to \eqref{eq:extractor-diameter} are not implemented in the engine}; they are worked by
+\file{bin/curate/c218\_extractor\_rows.py}.
+
+\paragraph{One drop.}  Buoyancy balances the drag of a hard sphere of diameter $d$ in a continuous phase of density $\rho_c$ and viscosity $\mu_c$:
+\begin{equation}
+   u = \sqrt{\frac{4\,g\,d\,\Delta\rho}{3\,C_D\,\rho_c}},\qquad C_D = \frac{24}{\mathrm{Re}}\left(1 + 0.15\,\mathrm{Re}^{0.687}\right),\qquad
+   \mathrm{Re} = \frac{\rho_c\,u\,d}{\mu_c} < 1000 .
+   \label{eq:extractor-drop}
+\end{equation}
+Circulation inside the drop and its deformation are left out.  A drop of $2$~mm of the solvent phase of the case rises at $70$~mm/s, where Stokes'
+law gives $410$.
+
+\paragraph{Many drops.}  With $V_d$ and $V_c$ the superficial velocities of the drops and of the continuous phase and $\varphi$ the holdup of the drops,
+the relation of Gayler, Roberts and Pratt, as given by Burkhart \cite{Burkhart1979}, is
+\begin{equation}
+   \frac{V_d}{\varphi} + \frac{V_c}{1-\varphi} = V_K\,(1-\varphi) .
+   \label{eq:extractor-slip}
+\end{equation}
+The characteristic velocity $V_K$ belongs to one pair of liquids in one machine at one agitation.  Burkhart names studies in which it was not constant,
+and one in which the relation failed because the drops wetted the plates.
+
+\paragraph{Flooding.}  At fixed $V_c$ the flow of drops $V_d(\varphi)$ of Equation~\eqref{eq:extractor-slip} has a maximum.  Setting
+$\partial V_d/\partial\varphi = 0$ gives
+\begin{equation}
+   V_{cf} = V_K\,(1-2\varphi_f)(1-\varphi_f)^2,\qquad V_{df} = 2\,V_K\,\varphi_f^2(1-\varphi_f),\qquad
+   \varphi_f = \frac{2}{3+\sqrt{1+8R}},\quad R = \frac{V_{cf}}{V_{df}} .
+   \label{eq:extractor-flood}
+\end{equation}
+The holdup at flooding depends on the ratio of the flows alone.  (The printed Equation~6.5 of the report carries the square on $\varphi$ in place of the
+bracket; the form here is the one that satisfies its Equation~6.6.)
+
+\paragraph{Cross-section.}  With the part $\beta$ of the flooding flow declared by the designer and $Q_d$ the volume flow of the drops,
+\begin{equation}
+   S = \frac{Q_d}{\beta\,V_{df}},\qquad D = \sqrt{4S/\pi} .
+   \label{eq:extractor-diameter}
+\end{equation}
+
+\paragraph{Held to measurements.}  Ten runs of a stirred column of $113$~mm with kerosene drops in a nitrate solution \cite{Torkaman2024} (CC~BY~4.0)
+give $V_K$ from their printed flows and holdups.  Seven of them share one rotor speed: one value, $18.0$~mm/s, returns their holdups within $10\,\%$.
+From $140$ to $200$ turns per minute $V_K$ falls from $25.9$ to $15.4$~mm/s while the surface of the drops grows from $103$ to $241$~m$^2$/m$^3$.
+No $V_K$ was found for methyl isobutyl ketone, water and acetic acid, so the chapter declares $100$, $50$ and $20$~mm/s, which give $1.0$, $1.4$ and
+$2.3$~m for $30$~t/h of the two liquids at half of flooding.  An independent route is Table~42 of Geier and Browne \cite{GeierBrowne1977}: the best
+results of seven test columns, $25$ to $305$~mm wide, with these very liquids.  They passed $10$ to $40$~t/h on each square meter, which is $1.0$ to $1.9$~m
+for the example, and they needed $0.056$ to $0.25$~m for one ideal stage.  The table does not give the ratio of the flows, and a wide column needs a
+greater height because the liquids also mix along it.
+
+\paragraph{Limits.}  No drop-size correlation is used; the drop diameter is declared.  The settling time of a mixer-settler is the rise time of
+Equation~\eqref{eq:extractor-drop} over a declared depth, without the time that drops need to join.  Interfacial tensions are read \cite{Ravandeh2025}, for two
+pairs of liquids at $20\,^{\circ}$C, because the engine holds none between two liquids.
+
 % ---------------------------------------------------------------------
 \section{Stoichiometric conversion reactor}\label{ch:conversion-reactor}
 
@@ -55757,6 +55816,24 @@ publication allowed.
 pp.~1348--1350 of the 5th edition).  The linear, Freundlich and Langmuir forms,
 the log--log and $1/q$ against $1/c$ plots, and the batch balance whose plot
 against $c$ meets the isotherm.
+
+\bibitem{Burkhart1979} Burkhart, L., \emph{Survey of simulation methods for modeling pulsed
+  sieve-plate extraction columns}, UCRL-15101, Ames Laboratory (1979).
+  \textsc{doi}: 10.2172/6037742.
+
+\bibitem{Torkaman2024} Torkaman, R., Rovais, M. R. A., Asadollahzadeh, M., Torab-Mostaedi, M.,
+  \& Saremi, M., ``Establishing forward mixing model to mass transfer overview in multi-impeller
+  agitated column for rare Earth extraction process,'' \emph{Scientific Reports} \textbf{14}, 4902 (2024).
+  \textsc{doi}: 10.1038/s41598-024-52961-0.
+
+\bibitem{GeierBrowne1977} Geier, R. G., \& Browne, L. M., \emph{Solvent extraction equipment
+  evaluation study. Part 1. Review of the literature}, BNWL-2186 (Pt.~1), Battelle Pacific
+  Northwest Laboratories (1977).  \textsc{doi}: 10.2172/7310396.
+
+\bibitem{Ravandeh2025} Ravandeh, A., \& Khooshechin, S., ``Prediction of drop size distribution and
+  mean drop size in an L-shaped pulsed packed column using artificial neural network (ANN) model and
+  semi-empirical correlation,'' \emph{Scientific Reports} \textbf{15}, 25903 (2025).
+  \textsc{doi}: 10.1038/s41598-025-10084-0.
 
 \bibitem{HenleySeader} Henley, E. J., Seader, J. D., \& Roper, D. K.,
 \emph{Separation Process Principles}, 3rd ed., Wiley, 2011. Chapters

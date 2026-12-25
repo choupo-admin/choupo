@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 328 records already exist
+## 1. Why an index, when 329 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 328 design records, **232 state a rejected alternative and 96 do not** —
+- Of 329 design records, **232 state a rejected alternative and 97 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -430,6 +430,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1062-heat-and-mass.md`](../design/c1062-heat-and-mass.md) | DESIGN | no | **2026-12-24, C1062 (2 of 2) DESIGNED and BUILT the same day** -- a chapter `condensing-through-air` for the empty node of simultaneous transport: the condensation curve of steam with air, the balance of two fluxes at the surface of the condensate (solved by the recorder, no unit of the engine has it), what 1 % of air costs behind four gas films at 0.1 and 1 bar, eight measured fluxes turned into film thicknesses, the wet bulb as the same balance where the film cancels, and the vent. No engine change; its last section says what the build changed. |
 | [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006, the last removed on 2026-12-24) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
+| [`c218-extractor-hardware.md`](../design/c218-extractor-hardware.md) | DESIGN | no | **2026-12-25, C218 and C219 DESIGNED and BUILT the same day** -- a chapter `extractor-hardware` after `hunter-nash`: from ideal extraction stages to a vessel, by the drop, the slip relation (held to seven measured runs of another pair of liquids), the flooding point, a diameter that stays a range (1.0 to 2.3 m, with the loads of seven test columns that ran with the same liquids as a second route), the height from read values, and the settler. The engine sizes no extractor; the arithmetic is the recorder's and each card says so. No engine change; its last section says what the build changed. |
 
 ### Historical
 
@@ -482,7 +483,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**96 of 328 records state no rejected alternative.**  For a FORUM or a STUDY
+**97 of 329 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

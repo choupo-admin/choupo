@@ -832,6 +832,7 @@
         "packing-correlations",
         "reactive-absorption",
         "hunter-nash",
+        "extractor-hardware",
         "adsorption-operation",
         "adsorption-isotherms",
         "batch-adsorption",
@@ -926,7 +927,8 @@
             "one-flux-many-units",
             "packing-correlations",
             "reactive-absorption",
-            "hunter-nash"
+            "hunter-nash",
+            "extractor-hardware"
           ]
         },
         {
@@ -2062,7 +2064,7 @@
     {
       "id": "absorption-extraction",
       "title": "Absorption and extraction",
-      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, liquid-liquid extraction on the triangular diagram, and the extractor as a machine.",
       "href": "/app/?workspace=methods&family=absorption-extraction",
       "steps": [
         {
@@ -2106,6 +2108,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         }
       ]
     },
@@ -2614,8 +2622,8 @@
       ]
     }
   ],
-  "liveTools": 195,
-  "registryTools": 195,
+  "liveTools": 196,
+  "registryTools": 196,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4824,6 +4832,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=hunter-nash"
+    },
+    {
+      "id": "extractor-hardware",
+      "label": "Extractor hardware",
+      "blurb": "Drops, flooding, diameter and height of a liquid-liquid extractor.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "How a number of ideal extraction stages becomes a machine: the recovery of acetic acid against the stage count and what the model never asks; which of the two liquids to disperse; the speed of one drop by Stokes' law and by a full drag law; holdup, slip and the characteristic velocity, held to seven measured runs of a stirred column; flooding as the top of a curve, derived, with the flow ratio as a control; a diameter that is a range of 1.0 to 2.3 m until a pilot column is run; the trade between surface and capacity when the rotor turns faster; stage efficiency, HETS and interfacial tension from open reports; and the settling time that decides between a column and a row of mixer-settlers.  Nine worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=extractor-hardware"
     },
     {
       "id": "thiele",

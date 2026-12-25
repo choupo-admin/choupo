@@ -224,7 +224,6 @@ KNOWN_UNCITED = {
     "ch:dyn-cstr",
     "ch:dyn-cstr-level",
     "ch:dyn-tank",
-    "ch:extractor",
     "ch:gentle",
     "ch:heat",
     "ch:ideal-mixing",

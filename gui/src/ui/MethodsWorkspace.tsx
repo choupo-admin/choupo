@@ -178,6 +178,8 @@ const DiffusionFilmsTool = lazy(() =>
   import("./methods/DiffusionFilmsTool.js").then((m) => ({ default: m.DiffusionFilmsTool })));
 const VelocityProfileTool = lazy(() =>
   import("./methods/VelocityProfileTool.js").then((m) => ({ default: m.VelocityProfileTool })));
+const ExtractorHardwareTool = lazy(() =>
+  import("./methods/ExtractorHardwareTool.js").then((m) => ({ default: m.ExtractorHardwareTool })));
 const CondensingThroughAirTool = lazy(() =>
   import("./methods/CondensingThroughAirTool.js").then((m) => ({ default: m.CondensingThroughAirTool })));
 const FilmCoefficientTool = lazy(() =>
@@ -870,6 +872,7 @@ export function MethodsWorkspace() {
               : tool === "drying" ? <DryingCurveTool />
               : tool === "breakthrough" ? <BreakthroughTool />
               : tool === "hunter-nash" ? <TieTriangleTool />
+              : tool === "extractor-hardware" ? <ExtractorHardwareTool />
               : tool === "column-control" ? <ColumnControlTool />
               : tool === "thiele" ? <ThielePelletTool />
               : tool === "fug" ? <FugShortcutTool />

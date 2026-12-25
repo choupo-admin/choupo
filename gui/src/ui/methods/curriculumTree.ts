@@ -493,6 +493,7 @@ export const CURRICULUM_TREE: TreeNode =
               ],
               seeAlso: [
                 { tool: "packing-correlations", why: "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height." },
+                { tool: "extractor-hardware", why: "The same step from stages to hardware for two liquids: drops, flooding, diameter and height of an extractor." },
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
                 { tool: "laval-nozzle", why: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector." },
                 { tool: "column-control", why: "Control structures of a two-product column and its temperature-sensing tray." },
@@ -501,7 +502,7 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "absorption-extraction", title: "Absorption and extraction",
-              intro: "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+              intro: "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, liquid-liquid extraction on the triangular diagram, and the extractor as a machine.",
               entry: "phase-contact",
               children: [
                 { tool: "phase-contact", label: "Contact", why: "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force." },
@@ -511,6 +512,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "packing-correlations", label: "Packings", why: "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height." },
                 { tool: "reactive-absorption", label: "Reactive absorption", why: "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model." },
                 { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
+                { tool: "extractor-hardware", label: "Extractor", why: "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers." },
               ],
               seeAlso: [
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },

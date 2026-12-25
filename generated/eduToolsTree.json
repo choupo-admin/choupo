@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 195,
+      "chapterCount": 196,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -681,6 +681,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         },
         {
           "tool": "adsorption-operation",
@@ -2928,7 +2934,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 60,
+      "chapterCount": 61,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -3145,6 +3151,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         },
         {
           "tool": "adsorption-operation",
@@ -3457,7 +3469,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 42,
+      "chapterCount": 43,
       "chapters": [
         {
           "tool": "column-system",
@@ -3602,6 +3614,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         },
         {
           "tool": "adsorption-operation",
@@ -3842,6 +3860,10 @@
           "why": "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height."
         },
         {
+          "tool": "extractor-hardware",
+          "why": "The same step from stages to hardware for two liquids: drops, flooding, diameter and height of an extractor."
+        },
+        {
           "tool": "sour-water",
           "why": "Speciation of H2S, CO2 and NH3 on each stage of a stripper."
         },
@@ -3869,12 +3891,12 @@
         "absorption-extraction"
       ],
       "line": null,
-      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, liquid-liquid extraction on the triangular diagram, and the extractor as a machine.",
       "entry": "phase-contact",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "phase-contact",
@@ -3917,6 +3939,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         }
       ],
       "toWrite": [],
@@ -6703,6 +6731,14 @@
       "family": "absorption-extraction",
       "referencedFrom": [
         "phase-equilibrium"
+      ]
+    },
+    {
+      "id": "extractor-hardware",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
+      "referencedFrom": [
+        "distillation"
       ]
     },
     {

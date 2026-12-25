@@ -481,6 +481,11 @@ ENTRIES = [
        [PY, "bin/curate/c1062_film_rows.py", "--check"], "build",
        note="C1062: two exchangers at several flows and wall materials, a condenser and a boiler at several temperatures, two correlations on one "
             "exchanger, and a pipe and a wire in a room by the recorder's hand arithmetic, read by the chapter film-coefficient; needs the built engine"),
+    _e("extractorHardwareTable", ["gui/src/ui/methods/extractorHardwareTable.json"],
+       [PY, "bin/curate/c218_extractor_rows.py"],
+       [PY, "bin/curate/c218_extractor_rows.py", "--check"], "build",
+       note="C218: extraction cascades of 2 to 10 stages and their liquids on copies of extract03, ten measured runs of holdup and drop size, "
+            "and the arithmetic of the vessel (drops, flooding, diameter, settler), read by the chapter extractor-hardware; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",

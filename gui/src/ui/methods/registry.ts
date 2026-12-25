@@ -73,6 +73,7 @@ export type MethodToolId =
   | "diffusion-and-films"
   | "velocity-profile"
   | "condensing-through-air"
+  | "extractor-hardware"
   | "film-coefficient"
   | "reactive-absorption"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
@@ -2436,6 +2437,19 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "(x1,x2,x3,region,kind,tieline_id) of props/scan/ternary03_lle_water_ethanol_benzene, and the "
       + "extractor's stage profile (xE_<comp>/xR_<comp>) and terminal-flow KPIs of "
       + "steady/absorption/extract01_ethanol_water_benzene, both run in the browser.",
+  },
+  //  C218, C219 (2026-12-25): from ideal extraction stages to a vessel.  The cascade and the liquids are engine runs; the engine
+  //  sizes no extractor, so drops, holdup, flooding, diameter and settler are the page's arithmetic, and the slip relation is held
+  //  to ten measured runs; rows by bin/curate/c218_extractor_rows.py.
+  {
+    id: "extractor-hardware", level: "core",
+    blurb: "Drops, flooding, diameter and height of a liquid-liquid extractor.",
+    label: "Extractor hardware",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption", "reference"],
+    teaches: "How a number of ideal extraction stages becomes a machine: the recovery of acetic acid against the stage count and what the model never asks; which of the two liquids to disperse; the speed of one drop by Stokes' law and by a full drag law; holdup, slip and the characteristic velocity, held to seven measured runs of a stirred column; flooding as the top of a curve, derived, with the flow ratio as a control; a diameter that is a range of 1.0 to 2.3 m until a pilot column is run; the trade between surface and capacity when the rotor turns faster; stage efficiency, HETS and interfacial tension from open reports; and the settling time that decides between a column and a row of mixer-settlers.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:extractor-hardware-read",
+    fedBy: "gui/src/ui/methods/extractorHardwareTable.json (bin/curate/c218_extractor_rows.py: 17 runs of choupoSolve and choupoProps on copies of a shipped case, ten measured runs, and the page's arithmetic of the vessel)",
   },
   //  THE ENGINE SHIPPED FIRST AND NOTHING DREW IT (2026-08-19).  The
   //  `thielePellet` property operation solved the pellet BVP and published the
