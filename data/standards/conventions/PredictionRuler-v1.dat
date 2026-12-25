@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  conventions/PredictionRuler-v1.dat -- the RULER a prediction of the
+  predicted tier is held to (Vítor, 2026-12-25), its ONE home.
+
+  For the broad tier of predicted values (docs/design/predicted-tier.md):
+  against measured equilibria, a system's MEAN error is within 2 K in
+  temperature and within 15 % relative in each mass fraction (each
+  component, each phase), and its MAXIMUM within twice that (4 K, 30 %).
+
+  How it is applied (src/thermo/PredictedTier.H).  A predicted value is
+  ALWAYS announced as a prediction.  It is additionally flagged with a
+  WARNING when the typical error its table states for its group (a
+  family's `bubbleTemperatureError { mean; max; }` and `massFractionError
+  { mean; max; }`: the median over the group's measured systems of each
+  system's mean and of each system's maximum) exceeds a limit below, or
+  when that error is not known.  The ruler changes no number.
+
+  Once published this profile NEVER changes -- a different ruler mints -v2.
+\*-----------------------------------------------------------------------------*/
+recordType    conventionProfile;
+schemaVersion 1;
+
+name          PredictionRuler-v1;
+purpose       predictionAccuracy;
+
+bubbleTemperature
+{
+    mean      2;      // K, a system's mean |T_calc - T_meas|
+    max       4;      // K, a system's largest |T_calc - T_meas|
+}
+
+massFraction
+{
+    mean      15;     // percent, a system's mean |w_calc - w_meas| / w_meas, each component and phase
+    max       30;     // percent, its largest
+}
+
+provenance
+{
+    origin        assumed;
+    method        "the project owner's acceptance ruler for predicted values, stated 2026-12-25";
+}

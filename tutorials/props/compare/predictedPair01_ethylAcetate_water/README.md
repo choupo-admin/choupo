@@ -28,11 +28,16 @@ and the run says so before anything else:
       source: Hoffmann, Specht, Göttl, Burger, Mandt, Hasse & Jirasek, Nature Communications 17 (2026) 3485, doi:10.1038/s41467-026-71430-y
       in tests: for this family the prediction beat the ideal solution and group contribution (UNIFAC).
       typical error (family esterCarbonate-water): bubble pressure 6 % (90th percentile 20.29 %), graded on its family (8 measured systems); ...
+      in the ruler's units (PredictionRuler-v1: mean <= 2 K and 15 %, max <= 4 K and 30 %): bubble temperature unknown; mass fraction unknown.
+      WARNING: not shown to be within PredictionRuler-v1: bubble temperature error unknown; mass fraction error unknown.
       window: 280-428.15 K (a use outside it is announced).
       A measured or fitted record, when one arrives, wins.  To refuse: `predictedPairs refuse;` in the activityModel block.
 ```
 
-The same sentence rides the result as a provenance warning, and the pair's
+The family has no system scored in the ruler's units (2 K, 15 % in mass
+fraction), so the pair is flagged with a WARNING besides the announcement:
+an unknown error is not taken as a small one.  The announcement rides the
+result as a provenance note and the WARNING as a provenance warning, and the pair's
 audit row reads `status predicted`, `origin predictive`, with the method and
 the window.  r and q come from the two component records (both group sums).
 

@@ -234,7 +234,8 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
             { predictedtier::describeError(err("bubblePressureError"), "bubble pressure"),
               predictedtier::describeError(err("excessEnthalpyError"), "excess enthalpy") },
             predictedtier::standingSentence(h.verdict),
-            win.str(), "`predictedPairs refuse;` in the activityModel block" });
+            win.str(), "`predictedPairs refuse;` in the activityModel block",
+            h.familyDict });
         return true;
     };
     std::vector<std::string> idealDefaulted;

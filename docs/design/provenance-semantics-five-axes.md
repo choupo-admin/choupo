@@ -317,7 +317,9 @@ blocks nested one level deeper —
 value it derives, and the form the Explorer's component inspector was taught to
 read on 2026-09-03.  Recounted at both depths:
 
-**census: 2430 direct + 7464 per-value = 9894 across 4357 files**
+**census: 2431 direct + 7464 per-value = 9895 across 4358 files**
+
+(recounted 2026-12-25, the prediction ruler `conventions/PredictionRuler-v1.dat` declares `origin assumed` as a direct child (+1 direct, +1 file); and, before it,
 
 (recounted 2026-12-25, the predicted tier: the predicted-pairs table `parameters/UNIQUAC-predicted-HANNA.dat` declares `origin predicted` as a direct child (+1 direct, +1 file), and sixty-nine component records gain a per-value `uniquac` entry, `origin predicted`, for r and q derived from structure (+69 per-value; four of them had no `provenance {}` block: +4 files); and, before it,
 

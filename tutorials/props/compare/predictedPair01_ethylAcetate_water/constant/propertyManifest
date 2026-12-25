@@ -22,9 +22,10 @@ propertyManifest
     {
         "components/ethylAcetate.dat"  "c2e97d6f300530ee026d076fe2bec9a1db1999396fc1924c3b73aa7613aac488";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+        "conventions/PredictionRuler-v1.dat"  "fe0e708c4bfe9e13c597819422a0da0645723687d58f4e00ce7fe4a2164871be";
         "parameters/Henry/"  "relevant:b489f839f8d27e698a486385bb6c24a579f5a490995acc5478eb2eb64ce859e0";
         "parameters/Henry/ethylAcetate-water.dat"  "790654433c4113c22b84bd0b6b2cc1e3b61f98b40bdb47221ffc64a73551cff8";
-        "parameters/UNIQUAC-predicted-HANNA.dat"  "8e4738368cc8684fd3bb76ef2f9c90e5424319e8fd3662ab48835ec248e0aeb8";
+        "parameters/UNIQUAC-predicted-HANNA.dat"  "fec6f8ee98e480d7657991b9a48bd9d9e49e19a852278ee66b8a2b3aa25630e0";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }
 }
