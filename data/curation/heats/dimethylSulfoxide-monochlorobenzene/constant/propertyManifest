@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/dimethylSulfoxide.dat"
+        {
+            type          imported;
+            sha256        "5032d2eff84242c9092486d10ab5743afebdf17e7d1768d2beae560aa16bae3e";
+            computationalSha256 "5ea27edececabb46a2f7233890f97e47ad87e65ada5c0a895f887f7c074b1804";
+            origin        "data/standards/components/dimethylSulfoxide.dat";
+            originSha256  "6eb67914ffc07bc7009cf731667b368fade697ac51fc42c32f643a4c3c2b175a";
+            release       Choupo-2608;
+        }
+        "components/monochlorobenzene.dat"
+        {
+            type          imported;
+            sha256        "0409d292f8878a9fbf4933f3e4a5a70c78b31a355e36b1ade7964c25529b1936";
+            computationalSha256 "bb28f80f15c5d19fdb38a10aaaf3581b60dcd7208a3ff61a0cb195d8d1fb5b23";
+            origin        "data/standards/components/monochlorobenzene.dat";
+            originSha256  "a3b6fc5e2d63d7a704a12587387f86a909055a8d7743ce272d5b2cc9590a4075";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/dimethylSulfoxide-monochlorobenzene.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

@@ -53,7 +53,21 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij 0.3330, a_ji
+  0.5179, b_ij 6.8776, b_ji 81.3348, alpha 0.470; largest correlation
+  0.971. Catalogue record -> this fit: mean |dT| 0.084 -> 0.038 K (95th
+  percentile 0.117 -> 0.068, max 0.117 -> 0.070) over 10 bubble points of
+  1 article(s); mean |dH| 290 -> 3 J/mol (max 428 -> 6) over 13 heats of
+  1 article(s); temperatures of nine that split the liquid 0 -> 0. alpha
+  0.20: chi2 0.5765 against 0.5142 at 0.30. alpha 0.47: chi2 0.3689
+  against 0.5142 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij -22.5967, a_ji 53.5937,
+  b_ij 0.0844, b_ji 0.1214; largest correlation 0.997. Catalogue record
+  -> this fit: mean |dT| 0.068 -> 0.052 K (95th percentile 0.096 ->
+  0.093, max 0.096 -> 0.095) over 10 bubble points of 1 article(s); mean
+  |dH| 208 -> 3 J/mol (max 308 -> 7) over 13 heats of 1 article(s);
+  temperatures of nine that split the liquid 0 -> 0. The two starts:
+  curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -102,7 +116,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   benzene-methylal.proposal.dat;
         }
     }
     {
@@ -283,6 +296,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha47.csv;
+            proposal   benzene-methylal.proposal.dat;
         }
     }
     {

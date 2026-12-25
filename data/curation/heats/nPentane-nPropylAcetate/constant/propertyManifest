@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/nPentane.dat"
+        {
+            type          imported;
+            sha256        "ba7df72d66164ca76be05e02b20d0d16db987b422cbbc3242620a81ae2d947ad";
+            computationalSha256 "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
+            origin        "data/standards/components/nPentane.dat";
+            originSha256  "476831bd5792820adfa67a9ee28db92d2e3c388e8bdee1b9ab5527ff61545579";
+            release       Choupo-2608;
+        }
+        "components/nPropylAcetate.dat"
+        {
+            type          imported;
+            sha256        "abd2a98c96c391b4e0a031f17a53ae9ae30ed692c3be62955a236446eedfb1ad";
+            computationalSha256 "87590bc193716b13f2b09fff2e22717afe30b88c2a98892ce5290c81fb01fc1b";
+            origin        "data/standards/components/nPropylAcetate.dat";
+            originSha256  "7b3c5f8a12223c0c82f1337b139070a80f68ad23e824e8b7748cfb11788cb3ca";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/nPentane-nPropylAcetate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/nPentane-nPropylAcetate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

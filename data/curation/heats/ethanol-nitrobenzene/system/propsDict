@@ -50,7 +50,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (bubbleMean, bubbleP95,
+  splitsOneLiquid, twoStartsDiffer): the catalogue record stands.
+  fit_nrtl_alpha47_start2: a_ij -3.1137, a_ji -0.4132, b_ij 749.0803,
+  b_ji 1405.0054, alpha 0.470; largest correlation 0.994. Catalogue
+  record -> this fit: mean |dT| 0.402 -> 0.876 K (95th percentile 0.619
+  -> 1.748, max 0.619 -> 1.777) over 13 bubble points of 1 article(s);
+  mean |dH| 2029 -> 26 J/mol (max 2612 -> 43) over 9 heats of 1
+  article(s); temperatures of nine that split the liquid 0 -> 2. alpha
+  0.20: chi2 176.1 against 21.29 at 0.30. alpha 0.47: chi2 16.29 against
+  21.29 at 0.30. The two starts: curves within 6.208 K and 346.9 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -99,7 +108,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   ethanol-nitrobenzene.proposal.dat;
         }
     }
     {
@@ -325,6 +333,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha47_start2.csv;
+            proposal   ethanol-nitrobenzene.proposal.dat;
         }
     }
     {

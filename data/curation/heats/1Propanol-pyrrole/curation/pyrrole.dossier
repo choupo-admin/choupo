@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      pyrrole;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ij  -3.09;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ji  1.93;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ij  1123;   // +/- 41 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ji  -521;   // +/- 68 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9005f1b8cf8c584c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-bubble-je3004194.dat";
+            doi       "10.1021/je3004194";
+            sha256    "41ca2327122fc9bf33e08a775a38fe4608c8dfc950b68ed867d512554fa420a1";
+            provenance measured;
+            archiveFile "je3004194.xml";
+            system    "pyrrole + 1Propanol";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-HE-j.fluid.2013.10.029-b13.dat";
+            doi       "10.1016/j.fluid.2013.10.029";
+            sha256    "677887c0d046d99c9b1bef648690af245277cbacea1dfa87adea33ffe1a5967f";
+            provenance measured;
+            archiveFile "j.fluid.2013.10.029.xml";
+            system    "pyrrole + 1Propanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0299; max 0.97; n 50; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ij  -3.09;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ji  1.93;   // +/- 0.30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ij  1123;   // +/- 41 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ji  -521;   // +/- 68 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9005f1b8cf8c584c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-bubble-je3004194.dat";
+            doi       "10.1021/je3004194";
+            sha256    "41ca2327122fc9bf33e08a775a38fe4608c8dfc950b68ed867d512554fa420a1";
+            provenance measured;
+            archiveFile "je3004194.xml";
+            system    "pyrrole + 1Propanol";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-HE-j.fluid.2013.10.029-b13.dat";
+            doi       "10.1016/j.fluid.2013.10.029";
+            sha256    "677887c0d046d99c9b1bef648690af245277cbacea1dfa87adea33ffe1a5967f";
+            provenance measured;
+            archiveFile "j.fluid.2013.10.029.xml";
+            system    "pyrrole + 1Propanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0299; max 0.97; n 50; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ij  -4.04;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ji  2.74;   // +/- 0.42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ij  1460;   // +/- 63 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ji  -810;   // +/- 96 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9005f1b8cf8c584c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-bubble-je3004194.dat";
+            doi       "10.1021/je3004194";
+            sha256    "41ca2327122fc9bf33e08a775a38fe4608c8dfc950b68ed867d512554fa420a1";
+            provenance measured;
+            archiveFile "je3004194.xml";
+            system    "pyrrole + 1Propanol";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-HE-j.fluid.2013.10.029-b13.dat";
+            doi       "10.1016/j.fluid.2013.10.029";
+            sha256    "677887c0d046d99c9b1bef648690af245277cbacea1dfa87adea33ffe1a5967f";
+            provenance measured;
+            archiveFile "j.fluid.2013.10.029.xml";
+            system    "pyrrole + 1Propanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0299; max 0.97; n 50; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ij  -4.04;   // +/- 0.31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ji  2.74;   // +/- 0.42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ij  1460;   // +/- 63 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ji  -810;   // +/- 96 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9005f1b8cf8c584c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-bubble-je3004194.dat";
+            doi       "10.1021/je3004194";
+            sha256    "41ca2327122fc9bf33e08a775a38fe4608c8dfc950b68ed867d512554fa420a1";
+            provenance measured;
+            archiveFile "je3004194.xml";
+            system    "pyrrole + 1Propanol";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-HE-j.fluid.2013.10.029-b13.dat";
+            doi       "10.1016/j.fluid.2013.10.029";
+            sha256    "677887c0d046d99c9b1bef648690af245277cbacea1dfa87adea33ffe1a5967f";
+            provenance measured;
+            archiveFile "j.fluid.2013.10.029.xml";
+            system    "pyrrole + 1Propanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0299; max 0.97; n 50; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ij  -2.35;   // +/- 0.12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ji  1.24;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ij  869;   // +/- 27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ji  -277;   // +/- 48 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9005f1b8cf8c584c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-bubble-je3004194.dat";
+            doi       "10.1021/je3004194";
+            sha256    "41ca2327122fc9bf33e08a775a38fe4608c8dfc950b68ed867d512554fa420a1";
+            provenance measured;
+            archiveFile "je3004194.xml";
+            system    "pyrrole + 1Propanol";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-HE-j.fluid.2013.10.029-b13.dat";
+            doi       "10.1016/j.fluid.2013.10.029";
+            sha256    "677887c0d046d99c9b1bef648690af245277cbacea1dfa87adea33ffe1a5967f";
+            provenance measured;
+            archiveFile "j.fluid.2013.10.029.xml";
+            system    "pyrrole + 1Propanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0299; max 0.97; n 50; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ij  -2.35;   // +/- 0.12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.a_ji  1.24;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ij  869;   // +/- 27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Propanol.b_ji  -277;   // +/- 48 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9005f1b8cf8c584c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-bubble-je3004194.dat";
+            doi       "10.1021/je3004194";
+            sha256    "41ca2327122fc9bf33e08a775a38fe4608c8dfc950b68ed867d512554fa420a1";
+            provenance measured;
+            archiveFile "je3004194.xml";
+            system    "pyrrole + 1Propanol";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/pyrrole-1Propanol-HE-j.fluid.2013.10.029-b13.dat";
+            doi       "10.1016/j.fluid.2013.10.029";
+            sha256    "677887c0d046d99c9b1bef648690af245277cbacea1dfa87adea33ffe1a5967f";
+            provenance measured;
+            archiveFile "j.fluid.2013.10.029.xml";
+            system    "pyrrole + 1Propanol";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0299; max 0.97; n 50; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

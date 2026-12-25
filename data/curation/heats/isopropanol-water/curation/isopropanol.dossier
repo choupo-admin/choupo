@@ -1,0 +1,1039 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      isopropanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ij  -1.840;   // +/- 0.077 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ji  5.69;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ij  598;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ji  -1133;   // +/- 55 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "efa6f4457478dbdc";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2017.02.005.dat";
+            doi       "10.1016/j.jct.2017.02.005";
+            sha256    "92b44d90896c814b6920d3dc41391cc18c29ecb274966b295e66d5d32758d7b5";
+            provenance measured;
+            archiveFile "j.jct.2017.02.005.xml";
+            system    "isopropanol + water";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00895.dat";
+            doi       "10.1021/acs.jced.8b00895";
+            sha256    "6b75c7780f82fce113b30d9be69f968c49cb63834ea5bb1e103c8f0f3f468120";
+            provenance measured;
+            archiveFile "acs.jced.8b00895.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00228.dat";
+            doi       "10.1021/acs.jced.8b00228";
+            sha256    "3426c3eec1ba440d0741f20c2758750c39938a5f4aa97250b7a74de2e5a9f665";
+            provenance measured;
+            archiveFile "acs.jced.8b00228.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2017.09.010.dat";
+            doi       "10.1016/j.fluid.2017.09.010";
+            sha256    "e12e54388a1268364dfb145ddf9626100861bc28435021b4a16ba05426b5abb3";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.010.xml";
+            system    "isopropanol + water";
+            pressure  "101000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.09.052.dat";
+            doi       "10.1016/j.fluid.2015.09.052";
+            sha256    "353afba9682e7f03366a69cc45d85ccbed8ebb0a05183481ac6add4c6993a2a6";
+            provenance measured;
+            archiveFile "j.fluid.2015.09.052.xml";
+            system    "isopropanol + water";
+            pressure  "94660.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2006.04.006.dat";
+            doi       "10.1016/j.jct.2006.04.006";
+            sha256    "3ae3f322ba4d20d4dbb646123889f6037a9eff7771ee9965fc52921d38aa7e21";
+            provenance measured;
+            archiveFile "j.jct.2006.04.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2016.10.001.dat";
+            doi       "10.1016/j.jct.2016.10.001";
+            sha256    "1e95cedb6cfb19c444a837f01e0a8c40c736a13688aaa550674a6a4e2cd9e78d";
+            provenance measured;
+            archiveFile "j.jct.2016.10.001.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b01116.dat";
+            doi       "10.1021/acs.jced.8b01116";
+            sha256    "04e4c4947a824559677af56d8e79931bed4f3053f9c5b35a674cc7b1155ea386";
+            provenance measured;
+            archiveFile "acs.jced.8b01116.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-HE-j.jct.2007.12.002-b0.dat";
+            doi       "10.1016/j.jct.2007.12.002";
+            sha256    "dc7434568f430714f95d20969c51c97d5c4d4e047c5d7c3c1a617b293713f352";
+            provenance measured;
+            archiveFile "j.jct.2007.12.002.xml";
+            system    "isopropanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2014.02.006.dat";
+            doi       "10.1016/j.fluid.2014.02.006";
+            sha256    "9e8073a3852f53a8bfb120ad542708bc742d2d149f4df27a0b624f71d489cd09";
+            provenance measured;
+            archiveFile "j.fluid.2014.02.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.11.034.dat";
+            doi       "10.1016/j.fluid.2015.11.034";
+            sha256    "10b3c003adb3b1e245f9acbb1c74df18ec853c9010a6b2a83eebfb9fe88494ee";
+            provenance measured;
+            archiveFile "j.fluid.2015.11.034.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-je7003808.dat";
+            doi       "10.1021/je7003808";
+            sha256    "0a4135586c208c25954d77a67310574e3186240b5b8f0d380df125f73b57ef02";
+            provenance measured;
+            archiveFile "je7003808.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.002; max 0.973; n 185; }
+            validation  { min 0.0009; max 0.992; n 62; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.20539;
+        acceptanceMaxAADPct 0.166;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4914 K) plus 0.1 K, over their mean T (356.21 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ij  -1.840;   // +/- 0.077 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ji  5.69;   // +/- 0.17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ij  598;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ji  -1133;   // +/- 55 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "efa6f4457478dbdc";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2017.02.005.dat";
+            doi       "10.1016/j.jct.2017.02.005";
+            sha256    "92b44d90896c814b6920d3dc41391cc18c29ecb274966b295e66d5d32758d7b5";
+            provenance measured;
+            archiveFile "j.jct.2017.02.005.xml";
+            system    "isopropanol + water";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00895.dat";
+            doi       "10.1021/acs.jced.8b00895";
+            sha256    "6b75c7780f82fce113b30d9be69f968c49cb63834ea5bb1e103c8f0f3f468120";
+            provenance measured;
+            archiveFile "acs.jced.8b00895.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00228.dat";
+            doi       "10.1021/acs.jced.8b00228";
+            sha256    "3426c3eec1ba440d0741f20c2758750c39938a5f4aa97250b7a74de2e5a9f665";
+            provenance measured;
+            archiveFile "acs.jced.8b00228.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2017.09.010.dat";
+            doi       "10.1016/j.fluid.2017.09.010";
+            sha256    "e12e54388a1268364dfb145ddf9626100861bc28435021b4a16ba05426b5abb3";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.010.xml";
+            system    "isopropanol + water";
+            pressure  "101000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.09.052.dat";
+            doi       "10.1016/j.fluid.2015.09.052";
+            sha256    "353afba9682e7f03366a69cc45d85ccbed8ebb0a05183481ac6add4c6993a2a6";
+            provenance measured;
+            archiveFile "j.fluid.2015.09.052.xml";
+            system    "isopropanol + water";
+            pressure  "94660.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2006.04.006.dat";
+            doi       "10.1016/j.jct.2006.04.006";
+            sha256    "3ae3f322ba4d20d4dbb646123889f6037a9eff7771ee9965fc52921d38aa7e21";
+            provenance measured;
+            archiveFile "j.jct.2006.04.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2016.10.001.dat";
+            doi       "10.1016/j.jct.2016.10.001";
+            sha256    "1e95cedb6cfb19c444a837f01e0a8c40c736a13688aaa550674a6a4e2cd9e78d";
+            provenance measured;
+            archiveFile "j.jct.2016.10.001.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b01116.dat";
+            doi       "10.1021/acs.jced.8b01116";
+            sha256    "04e4c4947a824559677af56d8e79931bed4f3053f9c5b35a674cc7b1155ea386";
+            provenance measured;
+            archiveFile "acs.jced.8b01116.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-HE-j.jct.2007.12.002-b0.dat";
+            doi       "10.1016/j.jct.2007.12.002";
+            sha256    "dc7434568f430714f95d20969c51c97d5c4d4e047c5d7c3c1a617b293713f352";
+            provenance measured;
+            archiveFile "j.jct.2007.12.002.xml";
+            system    "isopropanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2014.02.006.dat";
+            doi       "10.1016/j.fluid.2014.02.006";
+            sha256    "9e8073a3852f53a8bfb120ad542708bc742d2d149f4df27a0b624f71d489cd09";
+            provenance measured;
+            archiveFile "j.fluid.2014.02.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.11.034.dat";
+            doi       "10.1016/j.fluid.2015.11.034";
+            sha256    "10b3c003adb3b1e245f9acbb1c74df18ec853c9010a6b2a83eebfb9fe88494ee";
+            provenance measured;
+            archiveFile "j.fluid.2015.11.034.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-je7003808.dat";
+            doi       "10.1021/je7003808";
+            sha256    "0a4135586c208c25954d77a67310574e3186240b5b8f0d380df125f73b57ef02";
+            provenance measured;
+            archiveFile "je7003808.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.002; max 0.973; n 185; }
+            validation  { min 0.0009; max 0.992; n 62; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.20539;
+        acceptanceMaxAADPct 0.166;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4914 K) plus 0.1 K, over their mean T (356.21 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ij  -2.857;   // +/- 0.098 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ji  7.03;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ij  783;   // +/- 39 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ji  -1419;   // +/- 66 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "efa6f4457478dbdc";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2017.02.005.dat";
+            doi       "10.1016/j.jct.2017.02.005";
+            sha256    "92b44d90896c814b6920d3dc41391cc18c29ecb274966b295e66d5d32758d7b5";
+            provenance measured;
+            archiveFile "j.jct.2017.02.005.xml";
+            system    "isopropanol + water";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00895.dat";
+            doi       "10.1021/acs.jced.8b00895";
+            sha256    "6b75c7780f82fce113b30d9be69f968c49cb63834ea5bb1e103c8f0f3f468120";
+            provenance measured;
+            archiveFile "acs.jced.8b00895.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00228.dat";
+            doi       "10.1021/acs.jced.8b00228";
+            sha256    "3426c3eec1ba440d0741f20c2758750c39938a5f4aa97250b7a74de2e5a9f665";
+            provenance measured;
+            archiveFile "acs.jced.8b00228.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2017.09.010.dat";
+            doi       "10.1016/j.fluid.2017.09.010";
+            sha256    "e12e54388a1268364dfb145ddf9626100861bc28435021b4a16ba05426b5abb3";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.010.xml";
+            system    "isopropanol + water";
+            pressure  "101000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.09.052.dat";
+            doi       "10.1016/j.fluid.2015.09.052";
+            sha256    "353afba9682e7f03366a69cc45d85ccbed8ebb0a05183481ac6add4c6993a2a6";
+            provenance measured;
+            archiveFile "j.fluid.2015.09.052.xml";
+            system    "isopropanol + water";
+            pressure  "94660.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2006.04.006.dat";
+            doi       "10.1016/j.jct.2006.04.006";
+            sha256    "3ae3f322ba4d20d4dbb646123889f6037a9eff7771ee9965fc52921d38aa7e21";
+            provenance measured;
+            archiveFile "j.jct.2006.04.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2016.10.001.dat";
+            doi       "10.1016/j.jct.2016.10.001";
+            sha256    "1e95cedb6cfb19c444a837f01e0a8c40c736a13688aaa550674a6a4e2cd9e78d";
+            provenance measured;
+            archiveFile "j.jct.2016.10.001.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b01116.dat";
+            doi       "10.1021/acs.jced.8b01116";
+            sha256    "04e4c4947a824559677af56d8e79931bed4f3053f9c5b35a674cc7b1155ea386";
+            provenance measured;
+            archiveFile "acs.jced.8b01116.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-HE-j.jct.2007.12.002-b0.dat";
+            doi       "10.1016/j.jct.2007.12.002";
+            sha256    "dc7434568f430714f95d20969c51c97d5c4d4e047c5d7c3c1a617b293713f352";
+            provenance measured;
+            archiveFile "j.jct.2007.12.002.xml";
+            system    "isopropanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2014.02.006.dat";
+            doi       "10.1016/j.fluid.2014.02.006";
+            sha256    "9e8073a3852f53a8bfb120ad542708bc742d2d149f4df27a0b624f71d489cd09";
+            provenance measured;
+            archiveFile "j.fluid.2014.02.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.11.034.dat";
+            doi       "10.1016/j.fluid.2015.11.034";
+            sha256    "10b3c003adb3b1e245f9acbb1c74df18ec853c9010a6b2a83eebfb9fe88494ee";
+            provenance measured;
+            archiveFile "j.fluid.2015.11.034.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-je7003808.dat";
+            doi       "10.1021/je7003808";
+            sha256    "0a4135586c208c25954d77a67310574e3186240b5b8f0d380df125f73b57ef02";
+            provenance measured;
+            archiveFile "je7003808.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.002; max 0.973; n 185; }
+            validation  { min 0.0009; max 0.992; n 62; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.20784;
+        acceptanceMaxAADPct 0.166;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4914 K) plus 0.1 K, over their mean T (356.21 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ij  -2.857;   // +/- 0.098 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ji  7.03;   // +/- 0.20 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ij  783;   // +/- 39 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ji  -1419;   // +/- 66 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "efa6f4457478dbdc";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2017.02.005.dat";
+            doi       "10.1016/j.jct.2017.02.005";
+            sha256    "92b44d90896c814b6920d3dc41391cc18c29ecb274966b295e66d5d32758d7b5";
+            provenance measured;
+            archiveFile "j.jct.2017.02.005.xml";
+            system    "isopropanol + water";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00895.dat";
+            doi       "10.1021/acs.jced.8b00895";
+            sha256    "6b75c7780f82fce113b30d9be69f968c49cb63834ea5bb1e103c8f0f3f468120";
+            provenance measured;
+            archiveFile "acs.jced.8b00895.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00228.dat";
+            doi       "10.1021/acs.jced.8b00228";
+            sha256    "3426c3eec1ba440d0741f20c2758750c39938a5f4aa97250b7a74de2e5a9f665";
+            provenance measured;
+            archiveFile "acs.jced.8b00228.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2017.09.010.dat";
+            doi       "10.1016/j.fluid.2017.09.010";
+            sha256    "e12e54388a1268364dfb145ddf9626100861bc28435021b4a16ba05426b5abb3";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.010.xml";
+            system    "isopropanol + water";
+            pressure  "101000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.09.052.dat";
+            doi       "10.1016/j.fluid.2015.09.052";
+            sha256    "353afba9682e7f03366a69cc45d85ccbed8ebb0a05183481ac6add4c6993a2a6";
+            provenance measured;
+            archiveFile "j.fluid.2015.09.052.xml";
+            system    "isopropanol + water";
+            pressure  "94660.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2006.04.006.dat";
+            doi       "10.1016/j.jct.2006.04.006";
+            sha256    "3ae3f322ba4d20d4dbb646123889f6037a9eff7771ee9965fc52921d38aa7e21";
+            provenance measured;
+            archiveFile "j.jct.2006.04.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2016.10.001.dat";
+            doi       "10.1016/j.jct.2016.10.001";
+            sha256    "1e95cedb6cfb19c444a837f01e0a8c40c736a13688aaa550674a6a4e2cd9e78d";
+            provenance measured;
+            archiveFile "j.jct.2016.10.001.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b01116.dat";
+            doi       "10.1021/acs.jced.8b01116";
+            sha256    "04e4c4947a824559677af56d8e79931bed4f3053f9c5b35a674cc7b1155ea386";
+            provenance measured;
+            archiveFile "acs.jced.8b01116.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-HE-j.jct.2007.12.002-b0.dat";
+            doi       "10.1016/j.jct.2007.12.002";
+            sha256    "dc7434568f430714f95d20969c51c97d5c4d4e047c5d7c3c1a617b293713f352";
+            provenance measured;
+            archiveFile "j.jct.2007.12.002.xml";
+            system    "isopropanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2014.02.006.dat";
+            doi       "10.1016/j.fluid.2014.02.006";
+            sha256    "9e8073a3852f53a8bfb120ad542708bc742d2d149f4df27a0b624f71d489cd09";
+            provenance measured;
+            archiveFile "j.fluid.2014.02.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.11.034.dat";
+            doi       "10.1016/j.fluid.2015.11.034";
+            sha256    "10b3c003adb3b1e245f9acbb1c74df18ec853c9010a6b2a83eebfb9fe88494ee";
+            provenance measured;
+            archiveFile "j.fluid.2015.11.034.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-je7003808.dat";
+            doi       "10.1021/je7003808";
+            sha256    "0a4135586c208c25954d77a67310574e3186240b5b8f0d380df125f73b57ef02";
+            provenance measured;
+            archiveFile "je7003808.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.002; max 0.973; n 185; }
+            validation  { min 0.0009; max 0.992; n 62; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.20784;
+        acceptanceMaxAADPct 0.166;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4914 K) plus 0.1 K, over their mean T (356.21 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ij  -0.940;   // +/- 0.060 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ji  4.78;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ij  444;   // +/- 24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ji  -925;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "efa6f4457478dbdc";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2017.02.005.dat";
+            doi       "10.1016/j.jct.2017.02.005";
+            sha256    "92b44d90896c814b6920d3dc41391cc18c29ecb274966b295e66d5d32758d7b5";
+            provenance measured;
+            archiveFile "j.jct.2017.02.005.xml";
+            system    "isopropanol + water";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00895.dat";
+            doi       "10.1021/acs.jced.8b00895";
+            sha256    "6b75c7780f82fce113b30d9be69f968c49cb63834ea5bb1e103c8f0f3f468120";
+            provenance measured;
+            archiveFile "acs.jced.8b00895.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00228.dat";
+            doi       "10.1021/acs.jced.8b00228";
+            sha256    "3426c3eec1ba440d0741f20c2758750c39938a5f4aa97250b7a74de2e5a9f665";
+            provenance measured;
+            archiveFile "acs.jced.8b00228.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2017.09.010.dat";
+            doi       "10.1016/j.fluid.2017.09.010";
+            sha256    "e12e54388a1268364dfb145ddf9626100861bc28435021b4a16ba05426b5abb3";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.010.xml";
+            system    "isopropanol + water";
+            pressure  "101000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.09.052.dat";
+            doi       "10.1016/j.fluid.2015.09.052";
+            sha256    "353afba9682e7f03366a69cc45d85ccbed8ebb0a05183481ac6add4c6993a2a6";
+            provenance measured;
+            archiveFile "j.fluid.2015.09.052.xml";
+            system    "isopropanol + water";
+            pressure  "94660.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2006.04.006.dat";
+            doi       "10.1016/j.jct.2006.04.006";
+            sha256    "3ae3f322ba4d20d4dbb646123889f6037a9eff7771ee9965fc52921d38aa7e21";
+            provenance measured;
+            archiveFile "j.jct.2006.04.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2016.10.001.dat";
+            doi       "10.1016/j.jct.2016.10.001";
+            sha256    "1e95cedb6cfb19c444a837f01e0a8c40c736a13688aaa550674a6a4e2cd9e78d";
+            provenance measured;
+            archiveFile "j.jct.2016.10.001.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b01116.dat";
+            doi       "10.1021/acs.jced.8b01116";
+            sha256    "04e4c4947a824559677af56d8e79931bed4f3053f9c5b35a674cc7b1155ea386";
+            provenance measured;
+            archiveFile "acs.jced.8b01116.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-HE-j.jct.2007.12.002-b0.dat";
+            doi       "10.1016/j.jct.2007.12.002";
+            sha256    "dc7434568f430714f95d20969c51c97d5c4d4e047c5d7c3c1a617b293713f352";
+            provenance measured;
+            archiveFile "j.jct.2007.12.002.xml";
+            system    "isopropanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2014.02.006.dat";
+            doi       "10.1016/j.fluid.2014.02.006";
+            sha256    "9e8073a3852f53a8bfb120ad542708bc742d2d149f4df27a0b624f71d489cd09";
+            provenance measured;
+            archiveFile "j.fluid.2014.02.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.11.034.dat";
+            doi       "10.1016/j.fluid.2015.11.034";
+            sha256    "10b3c003adb3b1e245f9acbb1c74df18ec853c9010a6b2a83eebfb9fe88494ee";
+            provenance measured;
+            archiveFile "j.fluid.2015.11.034.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-je7003808.dat";
+            doi       "10.1021/je7003808";
+            sha256    "0a4135586c208c25954d77a67310574e3186240b5b8f0d380df125f73b57ef02";
+            provenance measured;
+            archiveFile "je7003808.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.002; max 0.973; n 185; }
+            validation  { min 0.0009; max 0.992; n 62; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.20183;
+        acceptanceMaxAADPct 0.166;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4914 K) plus 0.1 K, over their mean T (356.21 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ij  -0.940;   // +/- 0.060 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.a_ji  4.78;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ij  444;   // +/- 24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.isopropanol-water.b_ji  -925;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "efa6f4457478dbdc";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2017.02.005.dat";
+            doi       "10.1016/j.jct.2017.02.005";
+            sha256    "92b44d90896c814b6920d3dc41391cc18c29ecb274966b295e66d5d32758d7b5";
+            provenance measured;
+            archiveFile "j.jct.2017.02.005.xml";
+            system    "isopropanol + water";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00895.dat";
+            doi       "10.1021/acs.jced.8b00895";
+            sha256    "6b75c7780f82fce113b30d9be69f968c49cb63834ea5bb1e103c8f0f3f468120";
+            provenance measured;
+            archiveFile "acs.jced.8b00895.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b00228.dat";
+            doi       "10.1021/acs.jced.8b00228";
+            sha256    "3426c3eec1ba440d0741f20c2758750c39938a5f4aa97250b7a74de2e5a9f665";
+            provenance measured;
+            archiveFile "acs.jced.8b00228.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2017.09.010.dat";
+            doi       "10.1016/j.fluid.2017.09.010";
+            sha256    "e12e54388a1268364dfb145ddf9626100861bc28435021b4a16ba05426b5abb3";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.010.xml";
+            system    "isopropanol + water";
+            pressure  "101000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.09.052.dat";
+            doi       "10.1016/j.fluid.2015.09.052";
+            sha256    "353afba9682e7f03366a69cc45d85ccbed8ebb0a05183481ac6add4c6993a2a6";
+            provenance measured;
+            archiveFile "j.fluid.2015.09.052.xml";
+            system    "isopropanol + water";
+            pressure  "94660.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2006.04.006.dat";
+            doi       "10.1016/j.jct.2006.04.006";
+            sha256    "3ae3f322ba4d20d4dbb646123889f6037a9eff7771ee9965fc52921d38aa7e21";
+            provenance measured;
+            archiveFile "j.jct.2006.04.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.jct.2016.10.001.dat";
+            doi       "10.1016/j.jct.2016.10.001";
+            sha256    "1e95cedb6cfb19c444a837f01e0a8c40c736a13688aaa550674a6a4e2cd9e78d";
+            provenance measured;
+            archiveFile "j.jct.2016.10.001.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-acs.jced.8b01116.dat";
+            doi       "10.1021/acs.jced.8b01116";
+            sha256    "04e4c4947a824559677af56d8e79931bed4f3053f9c5b35a674cc7b1155ea386";
+            provenance measured;
+            archiveFile "acs.jced.8b01116.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-water-HE-j.jct.2007.12.002-b0.dat";
+            doi       "10.1016/j.jct.2007.12.002";
+            sha256    "dc7434568f430714f95d20969c51c97d5c4d4e047c5d7c3c1a617b293713f352";
+            provenance measured;
+            archiveFile "j.jct.2007.12.002.xml";
+            system    "isopropanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2014.02.006.dat";
+            doi       "10.1016/j.fluid.2014.02.006";
+            sha256    "9e8073a3852f53a8bfb120ad542708bc742d2d149f4df27a0b624f71d489cd09";
+            provenance measured;
+            archiveFile "j.fluid.2014.02.006.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-j.fluid.2015.11.034.dat";
+            doi       "10.1016/j.fluid.2015.11.034";
+            sha256    "10b3c003adb3b1e245f9acbb1c74df18ec853c9010a6b2a83eebfb9fe88494ee";
+            provenance measured;
+            archiveFile "j.fluid.2015.11.034.xml";
+            system    "isopropanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/isopropanol-water-bubble-je7003808.dat";
+            doi       "10.1021/je7003808";
+            sha256    "0a4135586c208c25954d77a67310574e3186240b5b8f0d380df125f73b57ef02";
+            provenance measured;
+            archiveFile "je7003808.xml";
+            system    "isopropanol + water";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.002; max 0.973; n 185; }
+            validation  { min 0.0009; max 0.992; n 62; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.20183;
+        acceptanceMaxAADPct 0.166;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4914 K) plus 0.1 K, over their mean T (356.21 K)";
+    }
+}
+
+);

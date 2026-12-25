@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/ethylAcetate.dat"
+        {
+            type          imported;
+            sha256        "51fbfa4455869a5ebd965390369a4a616a69aff47a6dfe016d3e7c12230e57e5";
+            computationalSha256 "c2e97d6f300530ee026d076fe2bec9a1db1999396fc1924c3b73aa7613aac488";
+            origin        "data/standards/components/ethylAcetate.dat";
+            originSha256  "6ffe0044ffb9fafb49a64e057f163576c0792b537a2cc40306dabac255e627c7";
+            release       Choupo-2608;
+        }
+        "components/nHeptane.dat"
+        {
+            type          imported;
+            sha256        "a98da68e575a410ca8248ca1655cc10e59e2d8d222a1fe8a2e1e06e8aaa0072e";
+            computationalSha256 "b768c94ff005a85f10431433827124115522dcb0a35e7acb4b6aa305f6079f0e";
+            origin        "data/standards/components/nHeptane.dat";
+            originSha256  "0e83ee0f5a38e0776f9fd0b67740ad67f36e2298938332d381d50c985cafc03f";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/ethylAcetate-nHeptane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/ethylAcetate-nHeptane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

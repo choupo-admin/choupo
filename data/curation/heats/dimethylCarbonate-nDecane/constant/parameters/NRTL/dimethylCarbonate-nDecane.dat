@@ -1,0 +1,138 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- dimethylCarbonate(i) + nDecane(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair dimethylCarbonate nDecane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.592 -> 1.343 K
+  (95th percentile 1.015 -> 3.193, max 1.096 -> 3.753) over 21 bubble
+  points of 1 article(s); mean |dH| 1147 -> 33 J/mol (max 1600 -> 92)
+  over 19 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 2.
+
+  NOT ACCEPTED (bubbleMean, bubbleP95, splitsOneLiquid): the catalogue
+  record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/dimethylCarbonate-nDecane`, then run the case; it
+  writes dimethylCarbonate-nDecane.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i dimethylCarbonate; j nDecane; }
+
+components  ( dimethylCarbonate  nDecane );
+model       NRTL;
+
+parameters
+{
+    i           dimethylCarbonate;
+    j           nDecane;
+    a_ij        -1.94083476;
+    b_ij        1284.89531992;
+    a_ji        -1.63839391;
+    b_ji        842.24616496;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/dimethylCarbonate-nDecane";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nDecane-bubble-je0301794.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nDecane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nDecane-HE-je0301794-b22.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nDecane";
+        }
+    );
+    fingerprint "99f8526a5261b859";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          90.28861627;
+    rms_K         1.61362763;
+    nDataPoints   40;
+    identifiable  true;
+    maxAbsCorr    0.97899453;
+
+    validity
+    {
+        temperature { min 318.15 K; max 440.54 K; }
+        pressure    { min 101300 Pa; max 101300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        114 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   21;
+    meanAbsError                   1.3434 K;
+    meanAbsErrorBefore             0.5922 K;
+    p95AbsError                    3.1928 K;
+    p95AbsErrorBefore              1.0147 K;
+    maxAbsError                    3.7527 K;
+    maxAbsErrorBefore              1.0959 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     19;
+    heatMeanAbsError               33.2 J/mol;
+    heatMeanAbsErrorBefore         1146.9 J/mol;
+    heatMaxAbsError                92.2 J/mol;
+    oneLiquid                      false;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( bubbleMean bubbleP95 splitsOneLiquid );
+    verdict                        notAccepted;
+}

@@ -1472,3 +1472,74 @@ test is 12 other pairs, drawn blind: every qualifying pair less the 12 and less
 the two the tool was tried on (nButanol-nHeptane, methanol-water), ordered by the
 sha256 of the record stem, the first 12.  A pair passes only if every record it
 holds is accepted; fewer than 8 of 12 stops the work.
+
+### 14.3 The blind test and the full run (2026-12-25)
+
+**Blind test: 10 of 12 pairs pass** (13 of 16 records).  Refused:
+1Pentanol-nNonane (both models, `heldOutBubble`) and ethyleneGlycol-water
+(`bubbleMean`, `bubbleP95`, `heldOutBubble`).  Only 3 of the 12 had a held-out
+article, and the two refusals are among those 3.
+
+**Full run: 139 pairs, 192 fits** (the 12 of the blind test, the 12 of the pilot
+declared again, the 2 tool pairs, 113 more).  One line a fit in
+`data/curation/heats/heats-table.csv` (`pairs --with-heats --table`); the full
+account of each is in its case.  Nothing is promoted.
+
+| | fits | accepted | heats mean, J/mol (median) | bubble mean, K (median) |
+|---|---|---|---|---|
+| all | 192 | 143 | 630 -> 30 | 0.243 -> 0.193 |
+| accepted | 143 | 143 | 606 -> 30 | 0.215 -> 0.156 |
+| NRTL | 127 | 89 | 635 -> 30 | 0.272 -> 0.225 |
+| UNIQUAC | 65 | 54 | 607 -> 29 | 0.186 -> 0.165 |
+| with a held-out article | 17 | 9 | 530 -> 40 | 0.550 -> 0.429 |
+| with none | 175 | 134 | 636 -> 28 | 0.231 -> 0.187 |
+
+98 pairs have every record accepted, 103 at least one.  Alpha taken: 0.30 for 96
+NRTL fits, 0.47 for 23, 0.20 for 8.
+
+| test | fits it failed | fits it failed alone |
+|---|---|---|
+| bubbleP95 | 21 | 8 |
+| bubbleMean | 17 | 5 |
+| twoStartsDiffer | 11 | 7 |
+| discardedWorse | 7 | 5 |
+| splitsOneLiquid | 6 | 2 |
+| heldOutBubble | 6 | 4 |
+| heats | 2 | 1 |
+| heldOutHeats | 1 | 0 |
+
+What the run shows, and what it does not:
+
+* **134 of the 143 accepted fits are in-sample verdicts**: no article was held out.
+  Where a bubble article was held out (13 fits) the median error on it rose from
+  0.474 to 0.682 K and 6 of the 13 failed on it; where a heat article was
+  (4 fits, 3 passed) it fell from 356 to 44 J/mol.  The median fall in the heats
+  above is mostly the error of a fit on its own data.
+* The 95th percentile accepted 7 fits that the old limit on the maximum would have
+  refused.  The curve floor accepted one (diNButylEther-oXylene, UNIQUAC, whose
+  second start stopped without converging and whose correlation the engine does not
+  compute, the problem being ill-conditioned).
+* methylDiEthanolAmine-water, which the first rule accepted, is refused by
+  `discardedWorse` (5.5 -> 6.8 K on the 13 points set aside).
+* The rule asks that a measured azeotrope survive, not that none be invented.  On
+  the curves of the largest series no accepted fit invents one: only
+  cyclohexane-tetrahydrofuran (NRTL) gains a minimum deeper than 0.05 K (0.07 K at x
+  0.06), and the measured points have it (339.04 K at x 0.07, too shallow for the
+  0.15 K the tool asks of a measured azeotrope).
+
+The ten accepted pairs that agree worst with the data, by the larger of the 95th
+percentile over 1 K and the mean heat error over the pair's heat scale
+(max(20 J/mol, 5 % of the peak)):
+
+| pair, model | bubble p95, K | heats mean, J/mol |
+|---|---|---|
+| 2Methyl2Butanol-methylTertButylEther, NRTL | 0.36 -> 0.34 | 414 -> 67 |
+| 1Propanol-ethylLactate, NRTL | 1.83 -> 2.02 | 411 -> 15 |
+| nButanol-nHeptane, UNIQUAC | 1.19 -> 1.13 | 253 -> 76 |
+| 244Trimethyl1Pentene-2Methyl2Propanol, UNIQUAC | 0.23 -> 0.25 | 332 -> 84 |
+| ethylFormate-nNonane, NRTL | 2.78 -> 1.60 | 934 -> 39 |
+| methanol-water, NRTL | 1.83 -> 1.46 | 697 -> 65 |
+| 1Pentanol-nHeptane, UNIQUAC | 1.39 -> 1.03 | 564 -> 60 |
+| ethylAcetate-nDecane, NRTL | 2.26 -> 1.11 | 1075 -> 130 |
+| acetone-ethanol, NRTL | 1.41 -> 1.42 | 530 -> 11 |
+| 2Pentanol-nHexane, UNIQUAC | 3.54 -> 0.56 | 201 -> 71 |

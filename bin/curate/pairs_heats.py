@@ -1033,7 +1033,8 @@ def run(case, pl):
         texts.append(f"{m}: {'NOT ACCEPTED (' + ', '.join(bad) + '): the catalogue record stands' if bad else 'ACCEPTED'}.  "
                      f"{best}: a_ij {v['a_ij']:.4f}, a_ji {v['a_ji']:.4f}, b_ij {v['b_ij']:.4f}, b_ji "
                      f"{v['b_ji']:.4f}" + (f", alpha {v['alpha']:.3f}" if m == "NRTL" else "")
-                     + f"; largest correlation {f['corr']:.3f}.  Catalogue record -> this fit: {nums(pl, n)}.  " + note)
+                     + ("; no correlation computed (ill-conditioned)" if f["corr"] is None else f"; largest correlation {f['corr']:.3f}")
+                     + f".  Catalogue record -> this fit: {nums(pl, n)}.  " + note)
         res["models"][m] = {"accepted": not bad, "failed": bad, "vals": v, "corr": f["corr"], "best": best,
                             "n": n, "alpha": f["alpha"], "gapK": gapT, "gapJ": gapH,
                             "fits": {q: {k: v for k, v in g.items() if k != "vals"} for q, g in fits.items()}}

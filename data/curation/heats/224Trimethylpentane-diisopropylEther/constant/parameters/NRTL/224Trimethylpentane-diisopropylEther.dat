@@ -1,0 +1,147 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- diisopropylEther(i) + 224Trimethylpentane(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair diisopropylEther 224Trimethylpentane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.950 -> 0.835 K
+  (95th percentile 1.670 -> 2.127, max 1.714 -> 2.264) over 28 bubble
+  points of 2 article(s); mean |dH| 152 -> 1 J/mol (max 225 -> 2) over 19
+  heats of 1 article(s); temperatures of nine that split the liquid 0 ->
+  0.
+
+  NOT ACCEPTED (bubbleP95): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/224Trimethylpentane-diisopropylEther`, then run the case; it
+  writes 224Trimethylpentane-diisopropylEther.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i diisopropylEther; j 224Trimethylpentane; }
+
+components  ( diisopropylEther  224Trimethylpentane );
+model       NRTL;
+
+parameters
+{
+    i           diisopropylEther;
+    j           224Trimethylpentane;
+    a_ij        -1.27935409;
+    b_ij        284.49839129;
+    a_ji        1.43175023;
+    b_ji        -262.70936425;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/224Trimethylpentane-diisopropylEther";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-224Trimethylpentane-bubble-j.fluid.2006.08.004.dat";
+            doi       "10.1016/j.fluid.2006.08.004";
+            sha256    "c3a918b682ac27088acb3ef773ba0203a90a86bccf99acb83efd395479ed77cd";
+            provenance measured;
+            archiveFile "j.fluid.2006.08.004.xml";
+            system    "diisopropylEther + 224Trimethylpentane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-224Trimethylpentane-bubble-j.fluid.2004.12.007.dat";
+            doi       "10.1016/j.fluid.2004.12.007";
+            sha256    "a400ca4b40655a0e0fbe85130779f864000e7cd037fd9603de36c033b476ba53";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.007.xml";
+            system    "diisopropylEther + 224Trimethylpentane";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-224Trimethylpentane-HE-je9001416-b4.dat";
+            doi       "10.1021/je9001416";
+            sha256    "df8a82480370f246da0ed9ed5793c97f1615749cb0508b24a5265af62e1c04e3";
+            provenance measured;
+            archiveFile "je9001416.xml";
+            system    "diisopropylEther + 224Trimethylpentane";
+        }
+    );
+    fingerprint "69fb41d390a48c46";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          362.49303560;
+    rms_K         1.06327173;
+    nDataPoints   47;
+    identifiable  false;
+    maxAbsCorr    0.94758223;
+
+    validity
+    {
+        temperature { min 303.15 K; max 368.15 K; }
+        pressure    { min 95960 Pa; max 101300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        16.48 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 2;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   28;
+    meanAbsError                   0.8354 K;
+    meanAbsErrorBefore             0.9498 K;
+    p95AbsError                    2.1271 K;
+    p95AbsErrorBefore              1.6704 K;
+    maxAbsError                    2.2644 K;
+    maxAbsErrorBefore              1.7143 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     19;
+    heatMeanAbsError               0.9 J/mol;
+    heatMeanAbsErrorBefore         151.9 J/mol;
+    heatMaxAbsError                1.7 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( bubbleP95 );
+    verdict                        notAccepted;
+}

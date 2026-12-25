@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/224Trimethylpentane.dat"
+        {
+            type          imported;
+            sha256        "8fb9bf521f4bf2064d29939ef5311ecfcdbef2faa5a568dbebd8a79e11ae167a";
+            computationalSha256 "dd6ffcb2c4c43337cfa1480642ed37c50f70bb4bb794ec4c2d2d4b82687c1130";
+            origin        "data/standards/components/224Trimethylpentane.dat";
+            originSha256  "b7a332e86637ab5c62afef97614e682fe609e2d6b3411b8dac1141d80e875bcb";
+            release       Choupo-2608;
+        }
+        "components/diisopropylEther.dat"
+        {
+            type          imported;
+            sha256        "990267d1736bf10e44b2487ebe8a766c3de39bf432db5e705c65ae7ccd21aa89";
+            computationalSha256 "3cbab968623f60cfa94a97f126e3460c2daa36e963a64bc6004641828edc3e40";
+            origin        "data/standards/components/diisopropylEther.dat";
+            originSha256  "f4f72c4e4844d7a8a2fdf258961af66d9f7aa8737ee25d600f3ed35239394296";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/224Trimethylpentane-diisopropylEther.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

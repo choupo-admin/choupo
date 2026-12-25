@@ -1,0 +1,481 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      benzene;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  -0.77;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  1.12;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  48;   // +/- 42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  -91;   // +/- 61 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  -0.77;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  1.12;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  48;   // +/- 42 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  -91;   // +/- 61 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  -1.07;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  1.46;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  69;   // +/- 55 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  -118;   // +/- 77 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  -1.07;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  1.46;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  69;   // +/- 55 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  -118;   // +/- 77 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  -0.532;   // +/- 0.076 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  0.83;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  31;   // +/- 31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  -68;   // +/- 48 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  -0.532;   // +/- 0.076 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  0.83;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  31;   // +/- 31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  -68;   // +/- 48 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  -100;   // +/- 2000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  100;   // +/- 1700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  0.2;   // +/- 9.9 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  -0.2;   // +/- 9.1 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ij  140;   // +/- 570 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.a_ji  -110;   // +/- 490 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ij  -0.1;   // +/- 2.7 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.benzene-nButylAcetate.b_ji  0.0;   // +/- 2.2 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "d07e3779fff8f6c3";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-bubble-je800915d.dat";
+            doi       "10.1021/je800915d";
+            sha256    "201b89a6ab7adecfd45e74868b6f7770c8f84d31cc174c0c41d44be657e19d69";
+            provenance measured;
+            archiveFile "je800915d.xml";
+            system    "benzene + nButylAcetate";
+            pressure  "101310.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/benzene-nButylAcetate-HE-j.fluid.2005.06.011-b14.dat";
+            doi       "10.1016/j.fluid.2005.06.011";
+            sha256    "be5932c8f8e81ccb52922dd10439f6dbf0bbf7502aee18ac99acb276d7e4f096";
+            provenance measured;
+            archiveFile "j.fluid.2005.06.011.xml";
+            system    "benzene + nButylAcetate";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0189; max 0.9501; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

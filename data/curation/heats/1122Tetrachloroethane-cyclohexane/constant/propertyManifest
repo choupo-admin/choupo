@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/1122Tetrachloroethane.dat"
+        {
+            type          imported;
+            sha256        "8ae6d9947645152ca4ce10abe10c18bfabd6a05bafac80edf0d29a05c2191fad";
+            computationalSha256 "2bceb50b3071c8942876cbc128d35a21e615462e0b99c1b2604d622147463a99";
+            origin        "data/standards/components/1122Tetrachloroethane.dat";
+            originSha256  "276649061631010c05491df0e65343e50fc02a7b41e97efb7498e2e188c14555";
+            release       Choupo-2608;
+        }
+        "components/cyclohexane.dat"
+        {
+            type          imported;
+            sha256        "04a27ddb2e536a6bc6fcb8b6867b5cdceeb1bc12ac58e1805c4038130472c859";
+            computationalSha256 "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
+            origin        "data/standards/components/cyclohexane.dat";
+            originSha256  "6d87032b0d852c7bc802ddf010b655331b0ab82d32333253a683f1f883647ded";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/1122Tetrachloroethane-cyclohexane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/1122Tetrachloroethane-cyclohexane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

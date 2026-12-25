@@ -56,7 +56,24 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij -0.5671,
+  a_ji -0.7072, b_ij 341.2210, b_ji 384.1986, alpha 0.470; largest
+  correlation 0.980. Catalogue record -> this fit: mean |dT| 0.018 ->
+  0.014 K (95th percentile 0.033 -> 0.033, max 0.037 -> 0.037) over 44
+  bubble points of 1 article(s); mean |dH| 513 -> 10 J/mol (max 703 ->
+  22) over 17 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 101.32 kPa: measured x 0.466, 366.61 K, x
+  0.482, 366.63 K -> x 0.482, 366.62 K. alpha 0.20: chi2 3.925 against
+  3.573 at 0.30. alpha 0.47: chi2 2.774 against 3.573 at 0.30. The two
+  starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED.
+  fit_uniquac: a_ij 52.4016, a_ji 99.6619, b_ij -0.2245, b_ji -0.0077;
+  largest correlation 0.999. Catalogue record -> this fit: mean |dT|
+  0.017 -> 0.015 K (95th percentile 0.034 -> 0.034, max 0.036 -> 0.039)
+  over 44 bubble points of 1 article(s); mean |dH| 533 -> 12 J/mol (max
+  725 -> 29) over 17 heats of 1 article(s); temperatures of nine that
+  split the liquid 0 -> 0; azeotrope at 101.32 kPa: measured x 0.466,
+  366.61 K, x 0.482, 366.63 K -> x 0.482, 366.62 K. The two starts:
+  curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -105,7 +122,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   ethylPropionate-nHeptane.proposal.dat;
         }
     }
     {
@@ -286,6 +302,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha47.csv;
+            proposal   ethylPropionate-nHeptane.proposal.dat;
         }
     }
     {

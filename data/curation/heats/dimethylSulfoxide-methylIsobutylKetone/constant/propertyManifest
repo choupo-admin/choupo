@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/dimethylSulfoxide.dat"
+        {
+            type          imported;
+            sha256        "5032d2eff84242c9092486d10ab5743afebdf17e7d1768d2beae560aa16bae3e";
+            computationalSha256 "5ea27edececabb46a2f7233890f97e47ad87e65ada5c0a895f887f7c074b1804";
+            origin        "data/standards/components/dimethylSulfoxide.dat";
+            originSha256  "6eb67914ffc07bc7009cf731667b368fade697ac51fc42c32f643a4c3c2b175a";
+            release       Choupo-2608;
+        }
+        "components/methylIsobutylKetone.dat"
+        {
+            type          imported;
+            sha256        "c5138f91ae82fa1e91bfc5032947b95438d6b287b6576ac3b50f101f7f36036c";
+            computationalSha256 "306f12fe9730de6369efebae05d506b83020b14d2fe863a55159ba4085385fa5";
+            origin        "data/standards/components/methylIsobutylKetone.dat";
+            originSha256  "9d954a644abc96c7d18a6ff2eb505658b1830baaf7c9114097472ecddd57f84f";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/dimethylSulfoxide-methylIsobutylKetone.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/isopropanol.dat"
+        {
+            type          imported;
+            sha256        "35eabfb04f61b9bfe2636f7f79826f99a433e84b96c33047dbb860a14c63d6ad";
+            computationalSha256 "a5bc1c15db064b2c72f51edf817d4f4ac67eb3a9bf9d2dd0797d7ebd6ea0ffa0";
+            origin        "data/standards/components/isopropanol.dat";
+            originSha256  "15396dfcb6220072ff518483282754a6b80a46d990665b6b4c06e7e39ab19e27";
+            release       Choupo-2608;
+        }
+        "components/nitrobenzene.dat"
+        {
+            type          imported;
+            sha256        "a9344767cd3bb85f1bedd5de930005f990d52cd6f04b84dec026843835cb359b";
+            computationalSha256 "33ff1745db67217143c0921d4dc1da1392a0c87ecc48b61e01b5d4ff6d3a2b4f";
+            origin        "data/standards/components/nitrobenzene.dat";
+            originSha256  "b37ddd909b18b7466db09c581398a5fc156ec396d5ef5377a728bd924fa600d0";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/isopropanol-nitrobenzene.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

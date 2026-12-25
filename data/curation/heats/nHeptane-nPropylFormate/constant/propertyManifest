@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/nHeptane.dat"
+        {
+            type          imported;
+            sha256        "a98da68e575a410ca8248ca1655cc10e59e2d8d222a1fe8a2e1e06e8aaa0072e";
+            computationalSha256 "b768c94ff005a85f10431433827124115522dcb0a35e7acb4b6aa305f6079f0e";
+            origin        "data/standards/components/nHeptane.dat";
+            originSha256  "0e83ee0f5a38e0776f9fd0b67740ad67f36e2298938332d381d50c985cafc03f";
+            release       Choupo-2608;
+        }
+        "components/nPropylFormate.dat"
+        {
+            type          imported;
+            sha256        "e12ac4b3d3b5e8a1a9e887128bc6a681d3f640387ff2a58fd519f9c053bdc6dc";
+            computationalSha256 "bb6b25a1159f4daad95a056361642ad0e0d40d0459d6300bd1c342debf8bdfbf";
+            origin        "data/standards/components/nPropylFormate.dat";
+            originSha256  "376bb53ef59f8645d3856414a9db82724e312a5add4098ef3df1fa07801c18e6";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/nHeptane-nPropylFormate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

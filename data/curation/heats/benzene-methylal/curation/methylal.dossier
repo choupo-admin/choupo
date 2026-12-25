@@ -1,0 +1,481 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      methylal;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  0.257;   // +/- 0.030 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  0.564;   // +/- 0.034 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  -13.1;   // +/- 5.3 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  95.0;   // +/- 6.4 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  0.257;   // +/- 0.030 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  0.564;   // +/- 0.034 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  -13.1;   // +/- 5.3 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  95.0;   // +/- 6.4 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  0.168;   // +/- 0.046 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  0.637;   // +/- 0.053 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  -36.3;   // +/- 8.1 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  118.2;   // +/- 9.8 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  0.168;   // +/- 0.046 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  0.637;   // +/- 0.053 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  -36.3;   // +/- 8.1 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  118.2;   // +/- 9.8 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  0.333;   // +/- 0.017 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  0.518;   // +/- 0.019 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  6.9;   // +/- 3.0 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  81.3;   // +/- 3.7 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  0.333;   // +/- 0.017 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  0.518;   // +/- 0.019 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  6.9;   // +/- 3.0 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  81.3;   // +/- 3.7 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  -22.6;   // +/- 4.3 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  53.6;   // +/- 4.9 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  0.084;   // +/- 0.025 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  0.121;   // +/- 0.027 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ij  -22.6;   // +/- 4.3 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.a_ji  53.6;   // +/- 4.9 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ij  0.084;   // +/- 0.025 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.methylal-benzene.b_ji  0.121;   // +/- 0.027 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "aecf04b670feb254";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-bubble-je049681u.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+            pressure  "95960.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methylal-benzene-HE-je049681u-b12.dat";
+            doi       "10.1021/je049681u";
+            sha256    "d519c60fbcb19891b0d34e3181e1724b3573e6532ffffc6e1777483cd6b85c5d";
+            provenance measured;
+            archiveFile "je049681u.xml";
+            system    "methylal + benzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0561; max 0.9471; n 23; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

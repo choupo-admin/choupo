@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/244Trimethyl1Pentene.dat"
+        {
+            type          imported;
+            sha256        "531068040a3f974f08d76fc697a44b8948174bdc19e8d42ffd964d877df39c12";
+            computationalSha256 "eaa70954e0275dc03f3364819b8c603d7462a8e7b560e72ee5afb9ecf0df4ee9";
+            origin        "data/standards/components/244Trimethyl1Pentene.dat";
+            originSha256  "caea7e09710164e58d84747d6a7b3c6929d023793f0066fc7a66094404117dc8";
+            release       Choupo-2608;
+        }
+        "components/2Butanol.dat"
+        {
+            type          imported;
+            sha256        "1b7011c2c761e1596f105cc49aade861c5ca6d82628e56cace4e10ae1bb9fc27";
+            computationalSha256 "d1c5aa6e03629bdbde1eee0288eab50c0c47c9c42f2e51e6f409fa4281605af8";
+            origin        "data/standards/components/2Butanol.dat";
+            originSha256  "1484fbfdd1bee34eb7690ad7065b4cb8567bf46731f65819dbe24290f8a4cd8f";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/244Trimethyl1Pentene-2Butanol.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

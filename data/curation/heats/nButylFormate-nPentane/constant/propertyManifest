@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/nButylFormate.dat"
+        {
+            type          imported;
+            sha256        "daeab9f1f8f833a07c30b4b07ac1f6483313ae30455a93eac1f306978bf9cab1";
+            computationalSha256 "888565ae0c88888e78e0a4b70ca49d452281c7c5166fc453c905544addb7ca20";
+            origin        "data/standards/components/nButylFormate.dat";
+            originSha256  "32312366b955b7b0ebbe199f897350ff44e6476bdd50a809de6a3c0fbfb52279";
+            release       Choupo-2608;
+        }
+        "components/nPentane.dat"
+        {
+            type          imported;
+            sha256        "ba7df72d66164ca76be05e02b20d0d16db987b422cbbc3242620a81ae2d947ad";
+            computationalSha256 "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
+            origin        "data/standards/components/nPentane.dat";
+            originSha256  "476831bd5792820adfa67a9ee28db92d2e3c388e8bdee1b9ab5527ff61545579";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/nButylFormate-nPentane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/nButylFormate-nPentane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

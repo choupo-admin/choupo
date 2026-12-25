@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/nButanol.dat"
+        {
+            type          imported;
+            sha256        "f0d04e2650ffb4c5e8700e7c44ae0dca9d6d5a8b34a2f0fefffd6dad1bb04476";
+            computationalSha256 "7632c16ed8d2b0e91aea9b9ae34f2dbdf472ffb04a5a379e1d1799b9d85c4179";
+            origin        "data/standards/components/nButanol.dat";
+            originSha256  "45c9618ac519bec59f75c903e26d93b27ac981e6f73ef84688cc2991bc60dcec";
+            release       Choupo-2608;
+        }
+        "components/tetrahydropyran.dat"
+        {
+            type          imported;
+            sha256        "67057d7ee18ae911b3084bd581ac3f22708992c4a2588668a60fdf1af354f1a9";
+            computationalSha256 "e70339425bcb49ffe195685ce2c719b8c041b6dc45437e4f772fe52003b5387d";
+            origin        "data/standards/components/tetrahydropyran.dat";
+            originSha256  "c1e04ede223611262b337d0b4abe3e1b68ef72469fc5e6e0ea1eb313a1de3e89";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/nButanol-tetrahydropyran.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

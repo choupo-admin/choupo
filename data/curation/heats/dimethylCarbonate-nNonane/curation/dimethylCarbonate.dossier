@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      dimethylCarbonate;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ij  -0.83;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ji  -2.13;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ij  927;   // +/- 74 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ji  840;   // +/- 44 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "91f92c3963f496ba";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-bubble-je0301794.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-HE-je0301794-b18.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0022; max 0.9778; n 54; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ij  -0.83;   // +/- 0.22 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ji  -2.13;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ij  927;   // +/- 74 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ji  840;   // +/- 44 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "91f92c3963f496ba";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-bubble-je0301794.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-HE-je0301794-b18.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0022; max 0.9778; n 54; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ij  -0.01;   // +/- 0.29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ji  -2.14;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ij  760;   // +/- 98 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ji  704;   // +/- 61 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "91f92c3963f496ba";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-bubble-je0301794.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-HE-je0301794-b18.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0022; max 0.9778; n 54; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ij  -0.01;   // +/- 0.29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ji  -2.14;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ij  760;   // +/- 98 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ji  704;   // +/- 61 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "91f92c3963f496ba";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-bubble-je0301794.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-HE-je0301794-b18.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0022; max 0.9778; n 54; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ij  -3.21;   // +/- 0.46 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ji  -3.32;   // +/- 0.33 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ij  1640;   // +/- 160 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ji  1460;   // +/- 130 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "91f92c3963f496ba";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-bubble-je0301794.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-HE-je0301794-b18.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0022; max 0.9778; n 54; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ij  -3.21;   // +/- 0.46 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.a_ji  -3.32;   // +/- 0.33 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ij  1640;   // +/- 160 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.dimethylCarbonate-nNonane.b_ji  1460;   // +/- 130 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "91f92c3963f496ba";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-bubble-je0301794.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/dimethylCarbonate-nNonane-HE-je0301794-b18.dat";
+            doi       "10.1021/je0301794";
+            sha256    "e071e6378997b241fc70b5936c14b49dfe36b765824dd2fec45863af4e8f107c";
+            provenance measured;
+            archiveFile "je0301794.xml";
+            system    "dimethylCarbonate + nNonane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0022; max 0.9778; n 54; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

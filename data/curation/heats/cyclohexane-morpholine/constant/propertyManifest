@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/cyclohexane.dat"
+        {
+            type          imported;
+            sha256        "04a27ddb2e536a6bc6fcb8b6867b5cdceeb1bc12ac58e1805c4038130472c859";
+            computationalSha256 "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
+            origin        "data/standards/components/cyclohexane.dat";
+            originSha256  "6d87032b0d852c7bc802ddf010b655331b0ab82d32333253a683f1f883647ded";
+            release       Choupo-2608;
+        }
+        "components/morpholine.dat"
+        {
+            type          imported;
+            sha256        "c2f488fe665f1ecaf14d6ea2954ddad2724231657326a4a23f6cec502d1d0f21";
+            computationalSha256 "71d072d2ae1aa6b3a878868cf2984a8caa8cbf1b6c97f3d299ba58c0b279f9ed";
+            origin        "data/standards/components/morpholine.dat";
+            originSha256  "0817d4353587f50cc8e9262cee7e3cbb15924f8a76d99ecacb84d4b693e73706";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/cyclohexane-morpholine.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/cyclohexane-morpholine.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

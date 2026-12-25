@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/1Pentanol.dat"
+        {
+            type          imported;
+            sha256        "37e54e07ce6592a417d5da11a5b84e4d62594213d164d483d867ed9a7857fab8";
+            computationalSha256 "2fb830c19c129d3de87aad4e9617e4a29e34ee884bfbc56d566431fb174d3ba3";
+            origin        "data/standards/components/1Pentanol.dat";
+            originSha256  "ab5af84a283d17b2c1831d7283898096bcc645749c6137979a8773b8db1ef6e1";
+            release       Choupo-2608;
+        }
+        "components/diEthylCarbonate.dat"
+        {
+            type          imported;
+            sha256        "19ec0f3bc04a2d8fa179aa9318e140d997ead1cf53bf006803cc5a9cdabb54bb";
+            computationalSha256 "cef6b5b86036cad63df24b9475992f43eef68d40a3deb9ed656828ca3dfec949";
+            origin        "data/standards/components/diEthylCarbonate.dat";
+            originSha256  "50d4152a4dedaa0bfd99626a2471bcfee5f8e2703f0974f8702ad33c181d37a3";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/1Pentanol-diEthylCarbonate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

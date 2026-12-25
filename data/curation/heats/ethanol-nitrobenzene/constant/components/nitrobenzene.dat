@@ -1,0 +1,216 @@
+// [imported] origin "data/standards/components/nitrobenzene.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: nitrobenzene  (CAS 98-95-3)
+  PROPOSAL TIER -- UNVERIFIED. Imported from ChemSep v8.3
+  pure-component data under Artistic License 2.0.
+  Critical constants and Psat (Antoine, eqno 10) are source data.
+  The vapour pressure is the database's own, not an estimate.
+\*---------------------------------------------------------------------------*/
+
+name        nitrobenzene;
+CAS         98-95-3;
+formula     C6H5NO2;      // counted from the ChemSep v8.3 structure formula "C6H5NO2" (derived 2026-09-03; reproduces MW to 0.001 %)
+reviewStatus interim;
+MW          123.1094;      // kg/kmol [origin=ChemSep v8.3]
+Tc          719;      // K [origin=ChemSep v8.3]
+Pc          44;      // bar; source Pa / 1e5 [origin=ChemSep v8.3]
+omega       0.449158;      // [-] [origin=ChemSep v8.3]
+Tb          483.95;      // K [origin=ChemSep v8.3]
+
+standardThermochemistry
+{
+    dHf_298   67500;        // J/mol   [ChemSep v8.3, ideal gas]
+    s_298     342.1;        // J/(mol.K)  third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  55.95 kJ/mol = 55.95 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 278.91-695.84 K)
+    //  + 0.00 from it to the ideal gas, Psat (T dB/dT - B), Psat 43.66 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of this record's own vapour pressure, 55.03.
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   55950;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of this record's vapour pressure
+            liquidHf298 { value 12469; tolerance 1678; }       // J/mol
+        }
+    }
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // converted EXACTLY from ChemSep eqno 10, Psat[Pa] = exp(a - b/(T+c))
+    coefficients  (4.293467618  1811.138278  -61.504);
+    Trange        (263.15  626.34);
+}
+
+Vliq        0.000102721;      // m3/mol at 25 C  [ChemSep eqno 105]
+HvapTb      43842.2;      // J/mol at Tb  [ChemSep eqno 106]
+
+idealGasHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    // ChemSep states J/(kmol.K); A and the exp are scaled to per-mole here.
+    coefficients  (112.71  -1114.3  7.022244721  -0.0013044  3.7699e-07);
+    Trange        (263.15  1500);
+}
+
+liquidHeatCapacity
+{
+    model         chemsepCp16;
+    // Cp [J/(mol.K)] = A + exp(B/T + C + D T + E T^2)
+    coefficients  (146.46  1160.6  -6.466405279  0.024575  -1.3049e-05);
+    Trange        (278.87  483.95);
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     -78.652;
+        B     4202;
+        C     10.37;
+        D     -9.1095e-06;
+        E     2;
+        Tmin  273.15;
+        Tmax  600;
+    }
+}
+
+liquidThermalConductivity
+{
+    chemsepEq16
+    {
+        A     0.11293;
+        B     -401.92;
+        C     1.2826;
+        D     -0.013207;
+        E     7.5932e-06;
+        Tmin  273.15;
+        Tmax  400;
+    }
+}
+solubilityParameter 22610;   // Pa^0.5  [ANCHOR, ChemSep v8.3 -- checked against, never used]
+
+source
+{
+    database      "ChemSep pure-component data v8.3";
+    authors       "Harry Kooijman; Ross Taylor";
+    license       "Artistic-2.0";
+    sourceFile    "chemsep1.xml";
+    sourceSha256  "78b3e0c6408ff35f3b75fb71a1fdd70bb8e967d8996b49452a4a9fa2dd567c76";
+    sourceRecord  "Nitrobenzene";
+    importedBy    "chemsep_to_choupo";
+    review        { state pending; reviewer unassigned; }
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (5 ACH + 1 ACNO2), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   4.0764;
+    q   3.1040;
+}
+
+groups
+{
+    unifac ( { group ACH; count 5; } { group ACNO2; count 1; } );   // derived from structure c1(N(=O)=O)ccccc1 by bin/curate/unifac_groups.py
+}
+
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row N06 "Nitrobenzene":
+//  delta_d = 8.60, delta_p = 6.0, delta_h = 2.0 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    17591.2;        // Pa^0.5   = 8.60 (cal/cm3)^0.5, Table I row N06
+    dP    12272.9;        // Pa^0.5   = 6.0
+    dH    4091.0;        // Pa^0.5   = 2.0
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 4.0764, q = sum nu_k Q_k = 3.1040 over the record's unifac groups (5 ACH + 1 ACNO2)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    unifacGroups
+    {
+        origin        definition;
+        method        "cut from the molecular structure c1(N(=O)=O)ccccc1 (atom count reproduces the record's formula) into 5 ACH + 1 ACNO2 by the rules of bin/curate/unifac_groups.py; no table of decompositions was consulted";
+        citation      "Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352 (the subgroup definitions, data/standards/parameters/UNIFAC/groups.dat)";
+        reviewStatus  interim;
+    }
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row N06 (Nitrobenzene); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row N06; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    MW
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Pc
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    omega
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    Tb
+    {
+        origin        literature;
+        method        "ChemSep database import";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporPressure
+    {
+        origin        literature;
+        method        "ChemSep database import (Antoine, eqno 10)";
+        methodVersion "chemsep-pcd-8.3";
+        uncertainty   "not quantified by source";
+        notes         "ChemSep v8.3 record; Artistic-2.0";
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (55.95 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.00 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
+    }
+}

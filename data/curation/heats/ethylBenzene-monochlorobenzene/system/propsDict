@@ -53,7 +53,15 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (twoStartsDiffer): the catalogue
+  record stands. fit_nrtl_start2: a_ij -0.0086, a_ji 0.0015, b_ij
+  264.7344, b_ji -217.6349, alpha 0.300; largest correlation 0.997.
+  Catalogue record -> this fit: mean |dT| 0.131 -> 0.118 K (95th
+  percentile 0.307 -> 0.365, max 0.377 -> 0.444) over 26 bubble points of
+  2 article(s); mean |dH| 54 -> 2 J/mol (max 80 -> 6) over 12 heats of 1
+  article(s); temperatures of nine that split the liquid 0 -> 0. alpha
+  0.20: chi2 3.3 against 3.323 at 0.30. alpha 0.47: chi2 3.367 against
+  3.323 at 0.30. The two starts: curves within 0.047 K and 1.2 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -103,7 +111,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   ethylBenzene-monochlorobenzene.proposal.dat;
         }
     }
     {
@@ -150,6 +157,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
+            proposal   ethylBenzene-monochlorobenzene.proposal.dat;
         }
     }
     {

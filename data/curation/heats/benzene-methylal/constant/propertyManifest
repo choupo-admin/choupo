@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/benzene.dat"
+        {
+            type          imported;
+            sha256        "bcb7ee28ca8065bbfc2ec618b9680967baa8ad8acba7e6001b3f9c1316401d35";
+            computationalSha256 "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
+            origin        "data/standards/components/benzene.dat";
+            originSha256  "80b50197a691f886aa8fc9cfea87392180f3d11a7a6d7e7807fc10bb0c76434a";
+            release       Choupo-2608;
+        }
+        "components/methylal.dat"
+        {
+            type          imported;
+            sha256        "bc832ee126099826b3ad97d542f2fdf910f451c0c016276eb363ba2227b22eaa";
+            computationalSha256 "c5eafb03e0dfa298ebe180eb7d79ca89d793f9efb7053b6574c3770d983e7a4f";
+            origin        "data/standards/components/methylal.dat";
+            originSha256  "dd7469e71dab9ede58bfea29ce4830dfbb1af8c36a301d9971c1c4f902ae8287";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/benzene-methylal.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/benzene-methylal.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

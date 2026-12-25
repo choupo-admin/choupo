@@ -1,0 +1,61 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/methanol.dat"
+        {
+            type          imported;
+            sha256        "71fc31217463a721a7755e4e2b3d3d5fd7060fd5da536051b357b7d5a9beee66";
+            computationalSha256 "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
+            origin        "data/standards/components/methanol.dat";
+            originSha256  "aaedca60d1591cc4c6cb3c5e5ea606fe02ceea229a25c8cbe2bbb0f45859e16f";
+            release       Choupo-2608;
+        }
+        "components/water.dat"
+        {
+            type          imported;
+            sha256        "879b157559a58da58ab70bc5752049558f407eec9919d5a6d39afa0b2ff34898";
+            computationalSha256 "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+            origin        "data/standards/components/water.dat";
+            originSha256  "481cbbf43313c6634ad9d6a3d14137c72c48cf6e7f07d34db6a94e0c880a7c8e";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/IAPWS95.dat"
+        {
+            type          imported;
+            sha256        "0bc0d23a31da5d1451c0fdfda180cf7b1bf82d81e8c940e727d5c46d6fd3f1cb";
+            computationalSha256 "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+            origin        "data/standards/parameters/Helmholtz/IAPWS95.dat";
+            originSha256  "e4a617a0e62d30562b500a830601fd0b96db0d510931f45d361bb3c5dc4eb207";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/methanol-water.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

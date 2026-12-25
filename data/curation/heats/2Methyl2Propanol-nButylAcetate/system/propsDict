@@ -55,7 +55,21 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha20: a_ij 0.8257, a_ji
+  -2.6626, b_ij 128.7548, b_ji 729.5369, alpha 0.200; largest correlation
+  0.995. Catalogue record -> this fit: mean |dT| 0.031 -> 0.049 K (95th
+  percentile 0.056 -> 0.107, max 0.056 -> 0.154) over 35 bubble points of
+  1 article(s); mean |dH| 1204 -> 22 J/mol (max 1697 -> 47) over 33 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
+  alpha 0.20: chi2 7.447 against 9.761 at 0.30. alpha 0.47: chi2 17.11
+  against 9.761 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij -5.1144, a_ji 194.6080,
+  b_ij 0.5753, b_ji -0.9147; largest correlation 0.997. Catalogue record
+  -> this fit: mean |dT| 0.034 -> 0.041 K (95th percentile 0.060 ->
+  0.086, max 0.060 -> 0.122) over 35 bubble points of 1 article(s); mean
+  |dH| 1253 -> 18 J/mol (max 1762 -> 46) over 33 heats of 1 article(s);
+  temperatures of nine that split the liquid 0 -> 0. The two starts:
+  curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -104,7 +118,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   2Methyl2Propanol-nButylAcetate.proposal.dat;
         }
     }
     {
@@ -195,6 +208,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha20.csv;
+            proposal   2Methyl2Propanol-nButylAcetate.proposal.dat;
         }
     }
     {

@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      tetrahydrofuran;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ij  -0.3;   // +/- 8.8 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ji  -1.1;   // +/- 6.3 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ij  300;   // +/- 2200 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ji  200;   // +/- 1600 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ff0fc3eb03fa31ea";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-bubble-j.fluid.2004.10.027.dat";
+            doi       "10.1016/j.fluid.2004.10.027";
+            sha256    "dedfec1f89c424222eb64267c206a4a687646def0a2f935f68318ea9398d71d6";
+            provenance measured;
+            archiveFile "j.fluid.2004.10.027.xml";
+            system    "tetrahydrofuran + nDecane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-HE-je020159m-b6.dat";
+            doi       "10.1021/je020159m";
+            sha256    "75536200fa591ac0c1335aa3d8e263cd5cdbdf0f297849aaec8187be436a8c49";
+            provenance measured;
+            archiveFile "je020159m.xml";
+            system    "tetrahydrofuran + nDecane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.95; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ij  -0.3;   // +/- 8.8 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ji  -1.1;   // +/- 6.3 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ij  300;   // +/- 2200 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ji  200;   // +/- 1600 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ff0fc3eb03fa31ea";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-bubble-j.fluid.2004.10.027.dat";
+            doi       "10.1016/j.fluid.2004.10.027";
+            sha256    "dedfec1f89c424222eb64267c206a4a687646def0a2f935f68318ea9398d71d6";
+            provenance measured;
+            archiveFile "j.fluid.2004.10.027.xml";
+            system    "tetrahydrofuran + nDecane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-HE-je020159m-b6.dat";
+            doi       "10.1021/je020159m";
+            sha256    "75536200fa591ac0c1335aa3d8e263cd5cdbdf0f297849aaec8187be436a8c49";
+            provenance measured;
+            archiveFile "je020159m.xml";
+            system    "tetrahydrofuran + nDecane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.95; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ij  0;   // +/- 11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ji  -1.1;   // +/- 8.1 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ij  400;   // +/- 2700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ji  100;   // +/- 2000 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ff0fc3eb03fa31ea";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-bubble-j.fluid.2004.10.027.dat";
+            doi       "10.1016/j.fluid.2004.10.027";
+            sha256    "dedfec1f89c424222eb64267c206a4a687646def0a2f935f68318ea9398d71d6";
+            provenance measured;
+            archiveFile "j.fluid.2004.10.027.xml";
+            system    "tetrahydrofuran + nDecane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-HE-je020159m-b6.dat";
+            doi       "10.1021/je020159m";
+            sha256    "75536200fa591ac0c1335aa3d8e263cd5cdbdf0f297849aaec8187be436a8c49";
+            provenance measured;
+            archiveFile "je020159m.xml";
+            system    "tetrahydrofuran + nDecane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.95; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ij  0;   // +/- 11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ji  -1.1;   // +/- 8.1 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ij  400;   // +/- 2700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ji  100;   // +/- 2000 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ff0fc3eb03fa31ea";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-bubble-j.fluid.2004.10.027.dat";
+            doi       "10.1016/j.fluid.2004.10.027";
+            sha256    "dedfec1f89c424222eb64267c206a4a687646def0a2f935f68318ea9398d71d6";
+            provenance measured;
+            archiveFile "j.fluid.2004.10.027.xml";
+            system    "tetrahydrofuran + nDecane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-HE-je020159m-b6.dat";
+            doi       "10.1021/je020159m";
+            sha256    "75536200fa591ac0c1335aa3d8e263cd5cdbdf0f297849aaec8187be436a8c49";
+            provenance measured;
+            archiveFile "je020159m.xml";
+            system    "tetrahydrofuran + nDecane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.95; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ij  -0.3;   // +/- 6.6 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ji  -1.1;   // +/- 4.5 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ij  200;   // +/- 1700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ji  200;   // +/- 1100 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ff0fc3eb03fa31ea";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-bubble-j.fluid.2004.10.027.dat";
+            doi       "10.1016/j.fluid.2004.10.027";
+            sha256    "dedfec1f89c424222eb64267c206a4a687646def0a2f935f68318ea9398d71d6";
+            provenance measured;
+            archiveFile "j.fluid.2004.10.027.xml";
+            system    "tetrahydrofuran + nDecane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-HE-je020159m-b6.dat";
+            doi       "10.1021/je020159m";
+            sha256    "75536200fa591ac0c1335aa3d8e263cd5cdbdf0f297849aaec8187be436a8c49";
+            provenance measured;
+            archiveFile "je020159m.xml";
+            system    "tetrahydrofuran + nDecane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.95; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ij  -0.3;   // +/- 6.6 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.a_ji  -1.1;   // +/- 4.5 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ij  200;   // +/- 1700 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.tetrahydrofuran-nDecane.b_ji  200;   // +/- 1100 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "ff0fc3eb03fa31ea";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-bubble-j.fluid.2004.10.027.dat";
+            doi       "10.1016/j.fluid.2004.10.027";
+            sha256    "dedfec1f89c424222eb64267c206a4a687646def0a2f935f68318ea9398d71d6";
+            provenance measured;
+            archiveFile "j.fluid.2004.10.027.xml";
+            system    "tetrahydrofuran + nDecane";
+            pressure  "95800.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/tetrahydrofuran-nDecane-HE-je020159m-b6.dat";
+            doi       "10.1021/je020159m";
+            sha256    "75536200fa591ac0c1335aa3d8e263cd5cdbdf0f297849aaec8187be436a8c49";
+            provenance measured;
+            archiveFile "je020159m.xml";
+            system    "tetrahydrofuran + nDecane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.05; max 0.95; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

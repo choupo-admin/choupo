@@ -1,0 +1,139 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- diisopropylEther(i) + ethanol(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair diisopropylEther ethanol --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.065 -> 0.051 K
+  (95th percentile 0.117 -> 0.166, max 0.170 -> 0.204) over 19 bubble
+  points of 1 article(s); mean |dH| 214 -> 6 J/mol (max 327 -> 24) over
+  19 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0; azeotrope at 101.3 kPa: measured x 0.705, 337.31 K, x 0.695,
+  337.38 K -> x 0.698, 337.35 K.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/diisopropylEther-ethanol`, then run the case; it
+  writes diisopropylEther-ethanol.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i diisopropylEther; j ethanol; }
+
+components  ( diisopropylEther  ethanol );
+model       NRTL;
+
+parameters
+{
+    i           diisopropylEther;
+    j           ethanol;
+    a_ij        -0.58779858;
+    b_ij        572.09424286;
+    a_ji        0.83337377;
+    b_ji        -170.22841452;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/diisopropylEther-ethanol";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-ethanol-bubble-j.fluid.2006.08.004.dat";
+            doi       "10.1016/j.fluid.2006.08.004";
+            sha256    "c3a918b682ac27088acb3ef773ba0203a90a86bccf99acb83efd395479ed77cd";
+            provenance measured;
+            archiveFile "j.fluid.2006.08.004.xml";
+            system    "diisopropylEther + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-ethanol-HE-je9001416-b0.dat";
+            doi       "10.1021/je9001416";
+            sha256    "df8a82480370f246da0ed9ed5793c97f1615749cb0508b24a5265af62e1c04e3";
+            provenance measured;
+            archiveFile "je9001416.xml";
+            system    "diisopropylEther + ethanol";
+        }
+    );
+    fingerprint "863f12b952fbd31e";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          4.28110603;
+    rms_K         0.07375799;
+    nDataPoints   38;
+    identifiable  true;
+    maxAbsCorr    0.98400923;
+
+    validity
+    {
+        temperature { min 303.15 K; max 348.29 K; }
+        pressure    { min 101300 Pa; max 101300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        23.55 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   19;
+    meanAbsError                   0.0512 K;
+    meanAbsErrorBefore             0.0653 K;
+    p95AbsError                    0.1660 K;
+    p95AbsErrorBefore              0.1167 K;
+    maxAbsError                    0.2042 K;
+    maxAbsErrorBefore              0.1696 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     19;
+    heatMeanAbsError               5.8 J/mol;
+    heatMeanAbsErrorBefore         213.9 J/mol;
+    heatMaxAbsError                24.2 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

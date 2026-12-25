@@ -51,7 +51,15 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (splitsOneLiquid): the catalogue
+  record stands. fit_nrtl: a_ij -3.7548, a_ji 1.5241, b_ij 1407.8978,
+  b_ji 266.9389, alpha 0.300; largest correlation 0.994. Catalogue record
+  -> this fit: mean |dT| 0.704 -> 0.743 K (95th percentile 1.280 ->
+  1.526, max 1.667 -> 2.082) over 13 bubble points of 1 article(s); mean
+  |dH| 1349 -> 73 J/mol (max 2109 -> 226) over 77 heats of 1 article(s);
+  temperatures of nine that split the liquid 2 -> 6. alpha 0.20: chi2
+  55.18 against 41.75 at 0.30. alpha 0.47: chi2 349.7 against 41.75 at
+  0.30. The two starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

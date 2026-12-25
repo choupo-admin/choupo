@@ -1,0 +1,361 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      nHexane;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ij  0.71;   // +/- 0.15 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ji  -1.12;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ij  -135;   // +/- 38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ji  413;   // +/- 35 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "0a8fe9362b2e00b5";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-bubble-j.fluid.2011.12.007.dat";
+            doi       "10.1016/j.fluid.2011.12.007";
+            sha256    "d343bb42db2da053efe91bba15e66df7201ffff93cc613066bcf28cb31a11606";
+            provenance measured;
+            archiveFile "j.fluid.2011.12.007.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-HE-j.tca.2010.03.028-b0.dat";
+            doi       "10.1016/j.tca.2010.03.028";
+            sha256    "93545127b3be77a088b41969b71ab9219749bed15cfd56174a971a78e99b83d5";
+            provenance measured;
+            archiveFile "j.tca.2010.03.028.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.041; max 0.9419; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ij  0.71;   // +/- 0.15 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ji  -1.12;   // +/- 0.13 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ij  -135;   // +/- 38 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ji  413;   // +/- 35 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "0a8fe9362b2e00b5";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-bubble-j.fluid.2011.12.007.dat";
+            doi       "10.1016/j.fluid.2011.12.007";
+            sha256    "d343bb42db2da053efe91bba15e66df7201ffff93cc613066bcf28cb31a11606";
+            provenance measured;
+            archiveFile "j.fluid.2011.12.007.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-HE-j.tca.2010.03.028-b0.dat";
+            doi       "10.1016/j.tca.2010.03.028";
+            sha256    "93545127b3be77a088b41969b71ab9219749bed15cfd56174a971a78e99b83d5";
+            provenance measured;
+            archiveFile "j.tca.2010.03.028.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.041; max 0.9419; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ij  1.19;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ji  -1.58;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ij  -282;   // +/- 54 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ji  551;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "0a8fe9362b2e00b5";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-bubble-j.fluid.2011.12.007.dat";
+            doi       "10.1016/j.fluid.2011.12.007";
+            sha256    "d343bb42db2da053efe91bba15e66df7201ffff93cc613066bcf28cb31a11606";
+            provenance measured;
+            archiveFile "j.fluid.2011.12.007.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-HE-j.tca.2010.03.028-b0.dat";
+            doi       "10.1016/j.tca.2010.03.028";
+            sha256    "93545127b3be77a088b41969b71ab9219749bed15cfd56174a971a78e99b83d5";
+            provenance measured;
+            archiveFile "j.tca.2010.03.028.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.041; max 0.9419; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ij  1.19;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ji  -1.58;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ij  -282;   // +/- 54 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ji  551;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "0a8fe9362b2e00b5";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-bubble-j.fluid.2011.12.007.dat";
+            doi       "10.1016/j.fluid.2011.12.007";
+            sha256    "d343bb42db2da053efe91bba15e66df7201ffff93cc613066bcf28cb31a11606";
+            provenance measured;
+            archiveFile "j.fluid.2011.12.007.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-HE-j.tca.2010.03.028-b0.dat";
+            doi       "10.1016/j.tca.2010.03.028";
+            sha256    "93545127b3be77a088b41969b71ab9219749bed15cfd56174a971a78e99b83d5";
+            provenance measured;
+            archiveFile "j.tca.2010.03.028.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.041; max 0.9419; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ij  0.351;   // +/- 0.097 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ji  -0.805;   // +/- 0.086 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ij  -27;   // +/- 25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ji  321;   // +/- 23 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "0a8fe9362b2e00b5";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-bubble-j.fluid.2011.12.007.dat";
+            doi       "10.1016/j.fluid.2011.12.007";
+            sha256    "d343bb42db2da053efe91bba15e66df7201ffff93cc613066bcf28cb31a11606";
+            provenance measured;
+            archiveFile "j.fluid.2011.12.007.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-HE-j.tca.2010.03.028-b0.dat";
+            doi       "10.1016/j.tca.2010.03.028";
+            sha256    "93545127b3be77a088b41969b71ab9219749bed15cfd56174a971a78e99b83d5";
+            provenance measured;
+            archiveFile "j.tca.2010.03.028.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.041; max 0.9419; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ij  0.351;   // +/- 0.097 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.a_ji  -0.805;   // +/- 0.086 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ij  -27;   // +/- 25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nHexane-tetrahydropyran.b_ji  321;   // +/- 23 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "0a8fe9362b2e00b5";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-bubble-j.fluid.2011.12.007.dat";
+            doi       "10.1016/j.fluid.2011.12.007";
+            sha256    "d343bb42db2da053efe91bba15e66df7201ffff93cc613066bcf28cb31a11606";
+            provenance measured;
+            archiveFile "j.fluid.2011.12.007.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nHexane-tetrahydropyran-HE-j.tca.2010.03.028-b0.dat";
+            doi       "10.1016/j.tca.2010.03.028";
+            sha256    "93545127b3be77a088b41969b71ab9219749bed15cfd56174a971a78e99b83d5";
+            provenance measured;
+            archiveFile "j.tca.2010.03.028.xml";
+            system    "nHexane + tetrahydropyran";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.041; max 0.9419; n 71; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

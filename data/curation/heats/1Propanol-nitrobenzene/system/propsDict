@@ -51,7 +51,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (splitsOneLiquid): the catalogue
+  record stands. fit_nrtl_alpha47: a_ij -3.2447, a_ji 0.2217, b_ij
+  980.7611, b_ji 896.6027, alpha 0.470; largest correlation 0.997.
+  Catalogue record -> this fit: mean |dT| 0.256 -> 0.211 K (95th
+  percentile 0.437 -> 0.620, max 0.437 -> 0.632) over 13 bubble points of
+  1 article(s); mean |dH| 2219 -> 35 J/mol (max 2819 -> 80) over 10 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 1.
+  alpha 0.20: chi2 17.96 against 15.41 at 0.30. alpha 0.47: chi2 3.768
+  against 15.41 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -100,7 +109,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   1Propanol-nitrobenzene.proposal.dat;
         }
     }
     {
@@ -281,6 +289,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha47.csv;
+            proposal   1Propanol-nitrobenzene.proposal.dat;
         }
     }
     {

@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/1Hexene.dat"
+        {
+            type          imported;
+            sha256        "8fca7aacd89898b7076ce7592cd9916c418270081b8a5d36e8a98a3b43f175d8";
+            computationalSha256 "13887eeb9b7916bef3bc6767f7b54d96d6fff9652fd0a58be1b5dccf5cdb121c";
+            origin        "data/standards/components/1Hexene.dat";
+            originSha256  "8d8308aa736059f0a993676d021bb77b19d1a5b8dabd3b2a7d6cb5208eba9a64";
+            release       Choupo-2608;
+        }
+        "components/2Pentanol.dat"
+        {
+            type          imported;
+            sha256        "5d2645c63d21a635bc20e477b097dbc05a98816b7c7e32a2e8ba9a7511a6fa5d";
+            computationalSha256 "805f39178f75a8c8089e2d1940466d14dd3b09456e4d9d7251c59b8987ac14f4";
+            origin        "data/standards/components/2Pentanol.dat";
+            originSha256  "b0289bd8a6090866ddf8397fddda7d9130023879674f4baf53d1bec7e5c3f26a";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/1Hexene-2Pentanol.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/1Hexene-2Pentanol.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

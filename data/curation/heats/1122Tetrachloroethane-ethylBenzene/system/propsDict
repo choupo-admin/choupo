@@ -56,7 +56,23 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (twoStartsDiffer): the catalogue
+  record stands. fit_nrtl_start2: a_ij -1.8137, a_ji 0.7977, b_ij
+  1069.8884, b_ji -661.2445, alpha 0.300; largest correlation 1.000.
+  Catalogue record -> this fit: mean |dT| 0.097 -> 0.111 K (95th
+  percentile 0.136 -> 0.155, max 0.136 -> 0.162) over 8 bubble points of
+  1 article(s); mean |dH| 326 -> 6 J/mol (max 448 -> 9) over 11 heats of
+  1 article(s); temperatures of nine that split the liquid 0 -> 0. alpha
+  0.20: chi2 0.5643 against 0.4149 at 0.30. alpha 0.47: chi2 0.3977
+  against 0.4149 at 0.30. The two starts: curves within 0.037 K and 16.9
+  J/mol. UNIQUAC: NOT ACCEPTED (twoStartsDiffer): the catalogue record
+  stands. fit_uniquac_start2: a_ij 544.1310, a_ji -326.1344, b_ij
+  -0.9294, b_ji 0.4044; largest correlation 0.999. Catalogue record ->
+  this fit: mean |dT| 0.097 -> 0.127 K (95th percentile 0.135 -> 0.167,
+  max 0.135 -> 0.173) over 8 bubble points of 1 article(s); mean |dH| 159
+  -> 6 J/mol (max 238 -> 13) over 11 heats of 1 article(s); temperatures
+  of nine that split the liquid 0 -> 0. The two starts: curves within
+  0.058 K and 21.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -105,7 +121,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   1122Tetrachloroethane-ethylBenzene.proposal.dat;
         }
     }
     {
@@ -151,6 +166,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
+            proposal   1122Tetrachloroethane-ethylBenzene.proposal.dat;
         }
     }
     {
@@ -376,7 +392,6 @@ operations
         output
         {
             parity     parity_fit_uniquac.csv;
-            proposal   1122Tetrachloroethane-ethylBenzene.UNIQUAC.proposal.dat;
         }
     }
     {
@@ -422,6 +437,7 @@ operations
         output
         {
             parity     parity_fit_uniquac_start2.csv;
+            proposal   1122Tetrachloroethane-ethylBenzene.UNIQUAC.proposal.dat;
         }
     }
     {

@@ -1,0 +1,228 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- methanol(i) + dimethylCarbonate(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair methanol dimethylCarbonate --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.47 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.289 -> 0.232 K
+  (95th percentile 0.922 -> 0.688, max 1.643 -> 2.157) over 244 bubble
+  points of 9 article(s); mean |dH| 606 -> 24 J/mol (max 984 -> 63) over
+  84 heats of 1 article(s); held-out bubble articles (3) 0.389 -> 0.355 K
+  (95th percentile 1.353 -> 1.482, max 1.643 -> 2.157); temperatures of
+  nine that split the liquid 0 -> 0; azeotrope at 101.3 kPa: measured x
+  0.839, 336.90 K, x 0.848, 336.68 K -> x 0.855, 336.80 K.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/dimethylCarbonate-methanol`, then run the case; it
+  writes dimethylCarbonate-methanol.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i methanol; j dimethylCarbonate; }
+
+components  ( methanol  dimethylCarbonate );
+model       NRTL;
+
+parameters
+{
+    i           methanol;
+    j           dimethylCarbonate;
+    a_ij        0.25965297;
+    b_ij        249.39311038;
+    a_ji        -2.04754683;
+    b_ji        860.56865596;
+    alpha       0.47000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/dimethylCarbonate-methanol";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je0601309.dat";
+            doi       "10.1021/je0601309";
+            sha256    "6ddd13da5f82956b17e5ae2526f704058dfcbf03b90e50716fb5a7cf3d47836d";
+            provenance measured;
+            archiveFile "je0601309.xml";
+            system    "methanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-acs.jced.7b00185.dat";
+            doi       "10.1021/acs.jced.7b00185";
+            sha256    "61bb3c09e1b45ee9f1f094e2f765842296864f1cac5f49d7b1fbc0263c3e13ca";
+            provenance measured;
+            archiveFile "acs.jced.7b00185.xml";
+            system    "methanol + dimethylCarbonate";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je301290c.dat";
+            doi       "10.1021/je301290c";
+            sha256    "d225bd23f96d879db7121212408c33e517c6ac4e5847ab9c300652e41e8fe48c";
+            provenance measured;
+            archiveFile "je301290c.xml";
+            system    "methanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-acs.jced.9b00068.dat";
+            doi       "10.1021/acs.jced.9b00068";
+            sha256    "83929ebdd41aa5dbd823461b5c67eac5f122cf49437401222c72f1072851fc2d";
+            provenance measured;
+            archiveFile "acs.jced.9b00068.xml";
+            system    "methanol + dimethylCarbonate";
+            pressure  "100170.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je200697m.dat";
+            doi       "10.1021/je200697m";
+            sha256    "cec556bba77475ee998a1995e56610dcca626d90f23abf960667429485e84b56";
+            provenance measured;
+            archiveFile "je200697m.xml";
+            system    "methanol + dimethylCarbonate";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je500443v.dat";
+            doi       "10.1021/je500443v";
+            sha256    "5f8d22cb2ac4b63d51911aff3eaa425d3310ad735a67b7cdd9ccf3f1b39019dd";
+            provenance measured;
+            archiveFile "je500443v.xml";
+            system    "methanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-HE-je050052+-b0.dat";
+            doi       "10.1021/je050052+";
+            sha256    "6ceca39c82af129441344920b47dfe48d5a485ce3073353351aa88238b079a97";
+            provenance measured;
+            archiveFile "je050052+.xml";
+            system    "methanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-j.jct.2012.05.002.dat";
+            doi       "10.1016/j.jct.2012.05.002";
+            sha256    "63f45f3e846c34eb1d7bcd362a9d60bdfcc276f3f4fcc528663ef22211ad49a7";
+            provenance measured;
+            archiveFile "j.jct.2012.05.002.xml";
+            system    "methanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je2005402.dat";
+            doi       "10.1021/je2005402";
+            sha256    "565330e289f0395b6b74dbf5998eded540645b582cf7cec78e5e70d34e64b517";
+            provenance measured;
+            archiveFile "je2005402.xml";
+            system    "methanol + dimethylCarbonate";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-j.fluid.2018.09.005.dat";
+            doi       "10.1016/j.fluid.2018.09.005";
+            sha256    "3ecf25fdf736f021cc00249a9f0470b7816c7e0890cc76f281ff294f15b2007a";
+            provenance measured;
+            archiveFile "j.fluid.2018.09.005.xml";
+            system    "methanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
+    );
+    fingerprint "6631f3a5b12580b6";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          86.25869819;
+    rms_K         0.25577571;
+    nDataPoints   265;
+    identifiable  true;
+    maxAbsCorr    0.97299477;
+
+    validity
+    {
+        temperature { min 298.15 K; max 357.40 K; }
+        pressure    { min 40000 Pa; max 101320 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validated;
+
+    heldOut
+    {
+        points      63;
+        aad_pct     0.106544;
+        aad_K       0.355276;
+        domain_x1   ( 0.040000 0.985000 );
+    }
+
+    acceptance
+    {
+        maxAAD      0.148200;   // per cent
+        origin      "the catalogue record's own mean error on the held-out articles (0.3890 K) plus 0.1 K, over their mean T (329.94 K)";
+    }
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        56.07 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 9;
+    bubbleArticlesHeldOut          3;
+    bubblePoints                   244;
+    meanAbsError                   0.2318 K;
+    meanAbsErrorBefore             0.2894 K;
+    p95AbsError                    0.6879 K;
+    p95AbsErrorBefore              0.9220 K;
+    maxAbsError                    2.1567 K;
+    maxAbsErrorBefore              1.6425 K;
+    heldOutMeanAbsError            0.3553 K;
+    heldOutMeanAbsErrorBefore      0.3890 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     84;
+    heatMeanAbsError               24.2 J/mol;
+    heatMeanAbsErrorBefore         606.3 J/mol;
+    heatMaxAbsError                63.4 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

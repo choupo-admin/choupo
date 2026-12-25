@@ -1,0 +1,137 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- cyclohexane(i) + morpholine(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair cyclohexane morpholine --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.271 -> 0.255 K
+  (95th percentile 0.513 -> 0.846, max 0.969 -> 1.233) over 24 bubble
+  points of 1 article(s); mean |dH| 836 -> 18 J/mol (max 1140 -> 33) over
+  9 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0.
+
+  NOT ACCEPTED (bubbleP95): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/cyclohexane-morpholine`, then run the case; it
+  writes cyclohexane-morpholine.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i cyclohexane; j morpholine; }
+
+components  ( cyclohexane  morpholine );
+model       NRTL;
+
+parameters
+{
+    i           cyclohexane;
+    j           morpholine;
+    a_ij        -1.38278959;
+    b_ij        826.49505811;
+    a_ji        -0.81568275;
+    b_ji        472.87021668;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/cyclohexane-morpholine";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/cyclohexane-morpholine-bubble-j.fluid.2010.04.008.dat";
+            doi       "10.1016/j.fluid.2010.04.008";
+            sha256    "4d2d35a1031c66c181c043c6fc4e834f90410a57f7fca95e2fba800de6a8625d";
+            provenance measured;
+            archiveFile "j.fluid.2010.04.008.xml";
+            system    "cyclohexane + morpholine";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/cyclohexane-morpholine-HE-je9010097-b0.dat";
+            doi       "10.1021/je9010097";
+            sha256    "239fc3205318f4f199f017f6d2a653c52074cb98d27e19e3d6accdf9767bb796";
+            provenance measured;
+            archiveFile "je9010097.xml";
+            system    "cyclohexane + morpholine";
+        }
+    );
+    fingerprint "65583aab3d314f48";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          54.42382026;
+    rms_K         0.39724198;
+    nDataPoints   33;
+    identifiable  false;
+    maxAbsCorr    0.99400578;
+
+    validity
+    {
+        temperature { min 308.15 K; max 396.86 K; }
+        pressure    { min 100000 Pa; max 100000 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        57.1 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   24;
+    meanAbsError                   0.2548 K;
+    meanAbsErrorBefore             0.2709 K;
+    p95AbsError                    0.8456 K;
+    p95AbsErrorBefore              0.5127 K;
+    maxAbsError                    1.2332 K;
+    maxAbsErrorBefore              0.9691 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     9;
+    heatMeanAbsError               17.6 J/mol;
+    heatMeanAbsErrorBefore         836.0 J/mol;
+    heatMaxAbsError                33.4 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( bubbleP95 );
+    verdict                        notAccepted;
+}

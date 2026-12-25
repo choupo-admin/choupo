@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/2Methyl2Propanol.dat"
+        {
+            type          imported;
+            sha256        "f6cdd33f93237662e6fe90ef27bfdaf77e39451953b5663a86545c07f0b0278c";
+            computationalSha256 "224e993788e641259563ec2edd0eefad46c1a05cb5abd101b24996081161cd40";
+            origin        "data/standards/components/2Methyl2Propanol.dat";
+            originSha256  "21e58c2a12a52243841386ce1efdb59e009c6d9a7a6c0b6bd047f7d086025225";
+            release       Choupo-2608;
+        }
+        "components/methylAcetate.dat"
+        {
+            type          imported;
+            sha256        "d0eaf660128374d36da8c0430ce78bf426abf8c452297fe533856b07bd0bdc93";
+            computationalSha256 "dcc8c7d515870eaeaa57636c3c264f2e41c6668723e73dc1ec15682986215700";
+            origin        "data/standards/components/methylAcetate.dat";
+            originSha256  "768d74668226c49f8f6fd134d8a7f08b526b31eabc727b1229c32f5914c36fae";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/2Methyl2Propanol-methylAcetate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/2Methyl2Propanol-methylAcetate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

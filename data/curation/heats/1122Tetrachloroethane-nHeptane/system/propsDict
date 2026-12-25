@@ -56,7 +56,22 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (bubbleMean): the catalogue
+  record stands. fit_nrtl: a_ij 1.3065, a_ji -2.5328, b_ij -123.4726,
+  b_ji 726.1273, alpha 0.300; largest correlation 0.989. Catalogue record
+  -> this fit: mean |dT| 0.181 -> 0.289 K (95th percentile 0.244 ->
+  0.428, max 0.244 -> 0.444) over 9 bubble points of 1 article(s); mean
+  |dH| 1641 -> 17 J/mol (max 2202 -> 40) over 14 heats of 1 article(s);
+  temperatures of nine that split the liquid 0 -> 0. alpha 0.20: chi2
+  15.41 against 14.78 at 0.30. alpha 0.47: chi2 14.12 against 14.78 at
+  0.30. The two starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC: NOT
+  ACCEPTED (bubbleMean): the catalogue record stands. fit_uniquac: a_ij
+  -38.2929, a_ji 171.0557, b_ij 0.7011, b_ji -0.8761; largest correlation
+  0.991. Catalogue record -> this fit: mean |dT| 0.179 -> 0.312 K (95th
+  percentile 0.239 -> 0.463, max 0.239 -> 0.481) over 9 bubble points of
+  1 article(s); mean |dH| 2347 -> 17 J/mol (max 3132 -> 41) over 14 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0. The
+  two starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

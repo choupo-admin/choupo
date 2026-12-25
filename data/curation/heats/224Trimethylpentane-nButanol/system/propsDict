@@ -62,7 +62,27 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij -1.1478,
+  a_ji 0.2848, b_ij 943.1087, b_ji 232.5683, alpha 0.470; largest
+  correlation 0.996. Catalogue record -> this fit: mean |dT| 0.550 ->
+  0.429 K (95th percentile 1.080 -> 1.021, max 1.327 -> 1.285) over 24
+  bubble points of 1 article(s); mean |dH| 211 -> 56 J/mol (max 395 ->
+  181) over 51 heats of 3 article(s); held-out heat articles (1) 219 ->
+  45 J/mol (max 376 -> 127); temperatures of nine that split the liquid 0
+  -> 0; azeotrope at 101.3 kPa: measured x 0.754, 367.30 K, x 0.733,
+  367.34 K -> x 0.745, 367.20 K. alpha 0.20: chi2 1194 against 1057 at
+  0.30. alpha 0.47: chi2 661.1 against 1057 at 0.30. The two starts:
+  curves within 0.000 K and 0.1 J/mol. UNIQUAC: NOT ACCEPTED (heats,
+  heldOutHeats, splitsOneLiquid): the catalogue record stands.
+  fit_uniquac: a_ij 324.0206, a_ji -97.9066, b_ij -0.1066, b_ji 0.0377;
+  largest correlation 0.988. Catalogue record -> this fit: mean |dT|
+  0.574 -> 0.582 K (95th percentile 1.092 -> 1.117, max 1.364 -> 1.486)
+  over 24 bubble points of 1 article(s); mean |dH| 83 -> 77 J/mol (max
+  286 -> 262) over 51 heats of 3 article(s); held-out heat articles (1)
+  76 -> 64 J/mol (max 160 -> 148); temperatures of nine that split the
+  liquid 0 -> 1; azeotrope at 101.3 kPa: measured x 0.754, 367.30 K, x
+  0.730, 367.33 K -> x 0.733, 367.23 K. The two starts: curves within
+  0.000 K and 0.2 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -112,7 +132,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   224Trimethylpentane-nButanol.proposal.dat;
         }
     }
     {
@@ -297,6 +316,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha47.csv;
+            proposal   224Trimethylpentane-nButanol.proposal.dat;
         }
     }
     {

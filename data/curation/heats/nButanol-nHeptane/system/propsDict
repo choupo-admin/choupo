@@ -55,7 +55,24 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij -0.9373,
+  a_ji 0.1199, b_ij 872.0721, b_ji 229.5435, alpha 0.470; largest
+  correlation 0.919. Catalogue record -> this fit: mean |dT| 0.683 ->
+  0.689 K (95th percentile 1.154 -> 1.059, max 1.312 -> 1.481) over 52
+  bubble points of 1 article(s); mean |dH| 153 -> 61 J/mol (max 302 ->
+  178) over 38 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 53.3 kPa: measured x 0.759, 349.00 K, x
+  0.800, 348.53 K -> x 0.810, 348.39 K. alpha 0.20: chi2 460.7 against
+  437.6 at 0.30. alpha 0.47: chi2 348.2 against 437.6 at 0.30. The two
+  starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED.
+  fit_uniquac: a_ij 321.0871, a_ji -92.0839, b_ij -0.1268, b_ji 0.0280;
+  largest correlation 0.991. Catalogue record -> this fit: mean |dT|
+  0.630 -> 0.667 K (95th percentile 1.191 -> 1.134, max 1.410 -> 1.319)
+  over 52 bubble points of 1 article(s); mean |dH| 253 -> 76 J/mol (max
+  421 -> 238) over 38 heats of 1 article(s); temperatures of nine that
+  split the liquid 0 -> 0; azeotrope at 53.3 kPa: measured x 0.759,
+  349.00 K, x 0.810, 348.34 K -> x 0.805, 348.53 K. The two starts:
+  curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -104,7 +121,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   nButanol-nHeptane.proposal.dat;
         }
     }
     {
@@ -285,6 +301,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha47.csv;
+            proposal   nButanol-nHeptane.proposal.dat;
         }
     }
     {

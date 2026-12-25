@@ -1,0 +1,361 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      toluene;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ij  0.6;   // +/- 3.2 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ji  -0.5;   // +/- 2.4 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ij  0;   // +/- 1100 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ji  -20;   // +/- 800 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "cc8393b28e499400";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-bubble-je020186c.dat";
+            doi       "10.1021/je020186c";
+            sha256    "42c372b090af0eedd09839822f60e727cbd35e444ec214ef4d1075f266e2aa46";
+            provenance measured;
+            archiveFile "je020186c.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-HE-je7002447-b10.dat";
+            doi       "10.1021/je7002447";
+            sha256    "43adb20f8e56a93f1d173b31c715a4f1119cccf2221f5e396b57e2ef65ee1766";
+            provenance measured;
+            archiveFile "je7002447.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0873; max 0.8844; n 34; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ij  -0.15;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ji  0.06;   // +/- 0.35 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ij  -204;   // +/- 48 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ji  283;   // +/- 64 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "cc8393b28e499400";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-bubble-je020186c.dat";
+            doi       "10.1021/je020186c";
+            sha256    "42c372b090af0eedd09839822f60e727cbd35e444ec214ef4d1075f266e2aa46";
+            provenance measured;
+            archiveFile "je020186c.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-HE-je7002447-b10.dat";
+            doi       "10.1021/je7002447";
+            sha256    "43adb20f8e56a93f1d173b31c715a4f1119cccf2221f5e396b57e2ef65ee1766";
+            provenance measured;
+            archiveFile "je7002447.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0873; max 0.8844; n 34; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ij  0.90;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ji  -0.69;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ij  56;   // +/- 67 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ji  -84;   // +/- 43 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "cc8393b28e499400";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-bubble-je020186c.dat";
+            doi       "10.1021/je020186c";
+            sha256    "42c372b090af0eedd09839822f60e727cbd35e444ec214ef4d1075f266e2aa46";
+            provenance measured;
+            archiveFile "je020186c.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-HE-je7002447-b10.dat";
+            doi       "10.1021/je7002447";
+            sha256    "43adb20f8e56a93f1d173b31c715a4f1119cccf2221f5e396b57e2ef65ee1766";
+            provenance measured;
+            archiveFile "je7002447.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0873; max 0.8844; n 34; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ij  -0.23;   // +/- 0.32 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ji  0.15;   // +/- 0.44 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ij  -252;   // +/- 62 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ji  333;   // +/- 80 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "cc8393b28e499400";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-bubble-je020186c.dat";
+            doi       "10.1021/je020186c";
+            sha256    "42c372b090af0eedd09839822f60e727cbd35e444ec214ef4d1075f266e2aa46";
+            provenance measured;
+            archiveFile "je020186c.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-HE-je7002447-b10.dat";
+            doi       "10.1021/je7002447";
+            sha256    "43adb20f8e56a93f1d173b31c715a4f1119cccf2221f5e396b57e2ef65ee1766";
+            provenance measured;
+            archiveFile "je7002447.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0873; max 0.8844; n 34; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ij  0.4;   // +/- 3.6 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ji  -0.3;   // +/- 2.7 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ij  -40;   // +/- 940 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ji  -20;   // +/- 710 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "cc8393b28e499400";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-bubble-je020186c.dat";
+            doi       "10.1021/je020186c";
+            sha256    "42c372b090af0eedd09839822f60e727cbd35e444ec214ef4d1075f266e2aa46";
+            provenance measured;
+            archiveFile "je020186c.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-HE-je7002447-b10.dat";
+            doi       "10.1021/je7002447";
+            sha256    "43adb20f8e56a93f1d173b31c715a4f1119cccf2221f5e396b57e2ef65ee1766";
+            provenance measured;
+            archiveFile "je7002447.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0873; max 0.8844; n 34; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ij  -0.10;   // +/- 0.18 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.a_ji  -0.01;   // +/- 0.27 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ij  -161;   // +/- 36 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.toluene-monochlorobenzene.b_ji  238;   // +/- 50 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "cc8393b28e499400";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-bubble-je020186c.dat";
+            doi       "10.1021/je020186c";
+            sha256    "42c372b090af0eedd09839822f60e727cbd35e444ec214ef4d1075f266e2aa46";
+            provenance measured;
+            archiveFile "je020186c.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-monochlorobenzene-HE-je7002447-b10.dat";
+            doi       "10.1021/je7002447";
+            sha256    "43adb20f8e56a93f1d173b31c715a4f1119cccf2221f5e396b57e2ef65ee1766";
+            provenance measured;
+            archiveFile "je7002447.xml";
+            system    "toluene + monochlorobenzene";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0873; max 0.8844; n 34; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

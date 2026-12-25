@@ -56,7 +56,21 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha20: a_ij 0.5263, a_ji
+  -1.7612, b_ij 407.4144, b_ji 511.2054, alpha 0.200; largest correlation
+  0.993. Catalogue record -> this fit: mean |dT| 1.203 -> 0.567 K (95th
+  percentile 2.258 -> 1.110, max 2.258 -> 1.501) over 19 bubble points of
+  1 article(s); mean |dH| 1075 -> 130 J/mol (max 1882 -> 233) over 91
+  heats of 2 article(s); temperatures of nine that split the liquid 0 ->
+  0. alpha 0.20: chi2 58.62 against 84.45 at 0.30. alpha 0.47: chi2 177.9
+  against 84.45 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij 83.0893, a_ji 129.7134,
+  b_ij -0.3135, b_ji 0.0560; largest correlation 0.998. Catalogue record
+  -> this fit: mean |dT| 0.980 -> 0.623 K (95th percentile 1.829 ->
+  1.293, max 1.829 -> 1.660) over 19 bubble points of 1 article(s); mean
+  |dH| 574 -> 110 J/mol (max 967 -> 221) over 91 heats of 2 article(s);
+  temperatures of nine that split the liquid 0 -> 0. The two starts:
+  curves within 0.000 K and 0.1 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -106,7 +120,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   ethylAcetate-nDecane.proposal.dat;
         }
     }
     {
@@ -199,6 +212,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha20.csv;
+            proposal   ethylAcetate-nDecane.proposal.dat;
         }
     }
     {

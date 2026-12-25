@@ -1,0 +1,239 @@
+// [imported] origin "data/standards/components/Dichloroethane.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Dichloroethane  (C2Cl2H4, CAS 107-06-2)
+  PROPOSAL TIER -- UNVERIFIED.  Imported from CoolProp 7.2.0 (MIT);
+  pure-fluid properties from the published reference EOS below.
+  Reference EOS: Thol-THESIS-2015
+  NOTE: formation properties (dHf, s_298) and group decompositions
+  are NOT provided by CoolProp -> omitted here (a gap, not fabricated).
+\*---------------------------------------------------------------------------*/
+
+name        Dichloroethane;
+
+//  Review state, MACHINE-READABLE (AP2, 2026-08-05).  This used to
+//  live only in the banner above, which the parser discards -- so the
+//  engine could not announce it and a run said nothing.
+reviewStatus   interim;
+reviewReason   importedFromCoolProp720_notCheckedAgainstPrimaries;
+formula     C2Cl2H4;
+CAS         107-06-2;
+
+MW          98.9590;        // kg/kmol  [CoolProp]
+Tc          561.5800;        // K        [CoolProp EOS]
+Pc          52.26121;        // bar      [CoolProp EOS]
+omega       0.26858;        // [-]      [CoolProp EOS]
+Tb          356.6496;        // K  normal boiling [CoolProp]
+HvapTb      32090.3;        // J/mol  at Tb     [CoolProp]
+Vliq        7.9463e-05;        // m3/mol @298K     [CoolProp]
+//  ANCHOR, never an input.  The engine DERIVES the Hildebrand
+//  parameter from HvapTb and Vliq (the tree stores no derivative);
+//  this is what ChemSep v8.3 computed independently, so the
+//  derivation has something to be wrong against.
+solubilityParameter 20260;   // Pa^0.5  [anchor, ChemSep v8.3, Artistic-2.0]
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)   -- fitted to CoolProp EOS
+    coefficients  (4.2921   1345.78   -42.854);
+    Trange        (252.71  550.35);
+}
+
+idealGasHeatCapacity
+{
+    model         polynomial;
+    // Cp [J/(mol.K)] = a0 + a1 T + a2 T^2 + a3 T^3   -- fitted to CoolProp cp0
+    coefficients  (70.2963  -0.00637583  0.000207322  -1.34632e-07);
+    Trange        (200  1000);
+}
+
+liquidHeatCapacity
+{
+    model         polynomial;
+    // Cp_liq [J/(mol.K)]   -- fitted to CoolProp saturated-liquid cp
+    coefficients  (194  -0.618063  0.00170318  -1.21592e-06);
+    Trange        (281  357);
+}
+
+triplePoint
+{
+    T   237.5200;
+    P   239.8683;
+}
+
+liquidViscosity
+{
+    chemsepEq101
+    {
+        A     128.4243413;
+        B     -5084.576848;
+        C     -20.80678073;
+        D     0;
+        E     0;
+        Tmin  288.15;
+        Tmax  318.15;
+    }
+}
+
+surfaceTension
+{
+    A     0.05640413712;
+    B     0;
+    Tc    561.58;
+    n     0.9471772007;
+    Tmin  293.15;
+    Tmax  313.15;
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (2 CH2Cl), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   2.9308;
+    q   2.5280;
+}
+
+groups
+{
+    unifac ( { group CH2Cl; count 2; } );   // derived from structure [Cl]CC[Cl] by bin/curate/unifac_groups.py
+}
+
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row H04 "Ethylene chloride":
+//  delta_d = 9.20, delta_p = 2.6, delta_h = 2.0 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    18818.4;        // Pa^0.5   = 9.20 (cal/cm3)^0.5, Table I row H04
+    dP    5318.3;        // Pa^0.5   = 2.6
+    dH    4091.0;        // Pa^0.5   = 2.0
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 2.9308, q = sum nu_k Q_k = 2.5280 over the record's unifac groups (2 CH2Cl)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    unifacGroups
+    {
+        origin        definition;
+        method        "cut from the molecular structure [Cl]CC[Cl] (atom count reproduces the record's formula) into 2 CH2Cl by the rules of bin/curate/unifac_groups.py; no table of decompositions was consulted";
+        citation      "Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352 (the subgroup definitions, data/standards/parameters/UNIFAC/groups.dat)";
+        reviewStatus  interim;
+    }
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row H04 (Ethylene chloride); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row H04; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    constants      "CoolProp 7.2.0 -- Thol-THESIS-2015";
+    vaporPressure  "Antoine fitted to CoolProp EOS saturation, AAD 0.63%";
+    idealGasCp     "polynomial fitted to CoolProp cp0, maxerr 2.32%";
+    liquidCp       "polynomial fitted to CoolProp sat-liquid cp, maxerr 0.00%";
+    triplePoint    "CoolProp reference EOS triple-point T,P";
+    liquidViscosity
+    {
+        origin        fitted;
+        method        "least squares on ln y of ln(mu/Pa.s) = A + B/T + C ln T (chemsepEq101 with D = 0), 3 parameter(s), then the largest relative error minimised; every laboratory the archive holds for the pure liquid at <= 200 kPa; points beyond 15 % after the first stage discarded by name";
+        fittedBy      "bin/curate/transport_fit.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
+        fitGradeMaxRelativeError_pct 3.423435;
+        Trange        (288.15 318.15);   // K, the kept points -- outside it the engine announces an extrapolation
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree (DEV.md 4c C327)";
+        evidence
+        (
+                { doi "10.1016/j.fluid.2015.06.041"; articleSha256 "4fb8177b38f53d0390d6b27cac327a95866f8aaf5f6a715432b4ceb09f98f053"; pointsKept 3; pointsDropped 0; provenance measured; }
+                { doi "10.1016/j.jct.2006.06.009"; articleSha256 "c2d7d9c6191792e0d288a1f5c6a914ac27aca82226c7c082996805069e45bbe2"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je0501890"; articleSha256 "8a6c81df095736c703aa1929e185c4130d9b419e017a2988070bd23641ab86de"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je100552a"; articleSha256 "1d1c37a74eb4bb25bdb19ec863dfd2195704b4388159d37d1967c2606f111f31"; pointsKept 4; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je900212d"; articleSha256 "23be66e3c4c8e3c0466a3cf9e0d62d55e000b885189c81812f4b8d01baaa4664"; pointsKept 6; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je900278v"; articleSha256 "156d1806c0d58a7dbcf602d69f26bc2bd9d1358763cd84769dbf853ffcb51326"; pointsKept 1; pointsDropped 0; provenance measured; }
+                { doi "10.1021/je900570e"; articleSha256 "3164701b1b97f92564ab7576cedaab896e9ed63888d2d4878cd5557880480ff5"; pointsKept 4; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            verdict     accepted;
+            studies     7;
+            pointsKept  20;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     1.576149;
+            max_pct     3.423435;
+        }
+    }
+    surfaceTension
+    {
+        origin        fitted;
+        method        "least squares on ln sigma of sigma/(N/m) = A tau^n, tau = 1 - T/Tc (A, n; B = 0; Tc the record's own), then the largest relative error minimised; every laboratory the archive holds for the pure liquid at <= 200 kPa; points beyond 15 % after the first stage discarded by name";
+        fittedBy      "bin/curate/transport_fit.py";
+        reviewStatus  autoPromoted;
+        review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
+        fitGrade      warning;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
+        fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
+        fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2
+        fitGradeMaxRelativeError_pct 0.116650;
+        Trange        (293.15 313.15);   // K, the kept points -- outside it the engine announces an extrapolation
+        reviewReason  "regressed by a machine from archive-transcribed measurements; not yet read back against the articles";
+        reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree (DEV.md 4c C328)";
+        evidence
+        (
+                { doi "10.1016/j.jct.2018.12.042"; articleSha256 "8b199618d74134df2752192dabc9cf23ebc4e0a713d059c78acf0dac1443e583"; pointsKept 5; pointsDropped 0; provenance measured; }
+        );
+        acceptance
+        {
+            verdict     accepted;
+            studies     1;
+            pointsKept  5;
+            pointsDropped 0;
+            dropped     "none";
+            aad_pct     0.087955;
+            max_pct     0.116650;
+        }
+    }
+}
+
+cosmo
+{
+    VT2005
+    {
+        model       COSMOSAC;
+        variant     "2002";
+        source      "VT-2005 sigma-profile database (Mullins et al., Ind. Eng. Chem. Res. 45 (2006) 4389; DFT-COSMO), file VT2005-0788-PROF.txt bundled in usnistgov/COSMOSAC; CAS 107-06-2";
+        licence     externalRestricted;   // VT-2005: redistribution NOT confirmed -- values NOT shipped
+        installed   false;                 // install your own copy: bin/choupo-import-cosmo (-> data/local/cosmo/VT2005/)
+    }
+    LVPP-HFTZVP-2018
+    {
+        model       COSMOSAC;
+        variant     "LVPP-HFTZVP-2018";
+        protocol    "LVPP-18.07 GAMESS HF/TZVP; r_av 1.4 A; f_decay 3.57; d in A; sigma = q/a";
+        source      "LVPP sigma-profile database release 18.07 (github.com/lvpp/sigma, asset HF_TZVP.zip, sha256 bd17aaeebb430641...), file 1,2-DICHLOROETHANE.gout; MIT License, Copyright (c) 2017 LVPP; cite Ferrarini, Flores, Muniz & Soares, AIChE J. 64 (2018) 3443, doi:10.1002/aic.16194, and doi:10.5281/zenodo.3613786; identity: InChIKey WSLDOOZREJYCGB-UHFFFAOYSA-N (full match); formula C2H4Cl2; resolved by thirdParty/thermoml/identity.json (PubChem and CACTUS agree)";
+        derivation  "segment areas, charges and the cavity volume are LVPP's (GAMESS HF/TZVP COSMO output); `area` is the sum of LVPP's segment areas as binned (GAMESS's printed cavity area agrees within its 2-decimal rounding); the 51-point profile is COMPUTED BY CHOUPO from LVPP's surface segments by bin/curate/lvpp_sigma_profile.py under the protocol above (Bell et al. 2020 Eq. 4 averaging, sigma = q/a, area split linearly between grid nodes)";
+        licence     MIT;
+        installed   true;
+        area        116.569926;   // sum of the profile below; GAMESS prints 116.57
+        volume      103.58;
+        sigmaProfile  (
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     3.794368    11.124834     6.735169
+               6.705546     3.418382     5.131419     2.329175     2.400217     1.812279
+               3.491360     9.254780     3.350255     3.345077    10.824395     7.767356
+               5.114369    18.637893    11.318908     0.014144     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000     0.000000     0.000000     0.000000
+               0.000000     0.000000     0.000000
+        );
+    }
+}

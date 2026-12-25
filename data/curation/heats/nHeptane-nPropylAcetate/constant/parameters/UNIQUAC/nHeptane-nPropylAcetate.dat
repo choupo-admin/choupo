@@ -1,0 +1,152 @@
+/*---------------------------------------------------------------------------*\
+  UNIQUAC binary interaction parameters --- nPropylAcetate(i) + nHeptane(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair nPropylAcetate nHeptane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T) [a in K],
+  Abrams & Prausnitz (src/thermo/activityCoefficient/UNIQUAC.cpp); r and
+  q each component's own record; a_ij, a_ji, b_ij, b_ji fitted, c = 0.
+  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.135 -> 0.093 K
+  (95th percentile 0.327 -> 0.272, max 0.410 -> 0.440) over 32 bubble
+  points of 1 article(s); mean |dH| 490 -> 25 J/mol (max 724 -> 57) over
+  46 heats of 3 article(s); held-out heat articles (1) 495 -> 41 J/mol
+  (max 695 -> 57); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 101.32 kPa: measured x 0.445, 367.05 K, x 0.432, 367.22 K
+  -> x 0.420, 367.12 K.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/nHeptane-nPropylAcetate`, then run the case; it
+  writes nHeptane-nPropylAcetate.UNIQUAC.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i nPropylAcetate; j nHeptane; }
+
+components  ( nPropylAcetate  nHeptane );
+model       UNIQUAC;
+
+parameters
+{
+    i           nPropylAcetate;
+    j           nHeptane;
+    a_ij        -2.25801860;
+    b_ij        -0.11987910;
+    c_ij        0.00000000;
+    a_ji        180.88114856;
+    b_ji        -0.14973566;
+    c_ji        0.00000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/nHeptane-nPropylAcetate";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nHeptane-bubble-je3011979.dat";
+            doi       "10.1021/je3011979";
+            sha256    "eff0ced76a511184daff418f2b586c5c3bca99e7e4230e70665bdfaa60fc20f3";
+            provenance measured;
+            archiveFile "je3011979.xml";
+            system    "nPropylAcetate + nHeptane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nHeptane-HE-j.jct.2003.11.008-b46.dat";
+            doi       "10.1016/j.jct.2003.11.008";
+            sha256    "b55a79abcbc7bb4ee75232dd39189fe77b8ac6b088a3e8a836546f82f4a28102";
+            provenance measured;
+            archiveFile "j.jct.2003.11.008.xml";
+            system    "nPropylAcetate + nHeptane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nPropylAcetate-nHeptane-HE-je060184i-b4.dat";
+            doi       "10.1021/je060184i";
+            sha256    "d7bfbaf0c6dae36c2bf49cea8f5a02307a952020530c1aa494d51e71104a075e";
+            provenance measured;
+            archiveFile "je060184i.xml";
+            system    "nPropylAcetate + nHeptane";
+        }
+    );
+    fingerprint "1022cf0e0ad9cd8f";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          39.51782250;
+    rms_K         0.13310716;
+    nDataPoints   64;
+    identifiable  true;
+    maxAbsCorr    0.99507860;
+
+    validity
+    {
+        temperature { min 298.15 K; max 373.98 K; }
+        pressure    { min 101320 Pa; max 101320 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  UNIQUAC;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        61.81 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   32;
+    meanAbsError                   0.0929 K;
+    meanAbsErrorBefore             0.1348 K;
+    p95AbsError                    0.2720 K;
+    p95AbsErrorBefore              0.3273 K;
+    maxAbsError                    0.4404 K;
+    maxAbsErrorBefore              0.4099 K;
+    heatArticles                   3;
+    heatArticlesHeldOut            1;
+    heatPoints                     46;
+    heatMeanAbsError               25.5 J/mol;
+    heatMeanAbsErrorBefore         490.4 J/mol;
+    heatMaxAbsError                56.5 J/mol;
+    heldOutHeatMeanAbsError        41.0 J/mol;
+    heldOutHeatMeanAbsErrorBefore  495.4 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

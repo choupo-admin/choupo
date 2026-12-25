@@ -1,0 +1,367 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      nitrobenzene;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ij  -1.627;   // +/- 0.020 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ji  4.15;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ij  215;   // +/- 10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ji  -361;   // +/- 24 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "360be6b44f7bfb79";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b16.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0725; max 0.9624; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ij  -1.627;   // +/- 0.020 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ji  4.15;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ij  215;   // +/- 10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ji  -361;   // +/- 24 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "360be6b44f7bfb79";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b16.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0725; max 0.9624; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ij  -2.329;   // +/- 0.027 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ji  5.10;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ij  254;   // +/- 12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ji  -420;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "360be6b44f7bfb79";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b16.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0725; max 0.9624; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ij  -2.329;   // +/- 0.027 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ji  5.10;   // +/- 0.14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ij  254;   // +/- 12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ji  -420;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "360be6b44f7bfb79";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b16.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0725; max 0.9624; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ij  -1.046;   // +/- 0.019 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ji  3.38;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ij  183.5;   // +/- 9.0 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ji  -309;   // +/- 26 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "360be6b44f7bfb79";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b16.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0725; max 0.9624; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ij  -0.553;   // +/- 0.042 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.a_ji  -13.4;   // +/- 1.2 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ij  233.1;   // +/- 7.1 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nitrobenzene-dimethylSulfoxide.b_ji  9670;   // +/- 510 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "360be6b44f7bfb79";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nitrobenzene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b16.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "nitrobenzene + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0725; max 0.9624; n 24; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

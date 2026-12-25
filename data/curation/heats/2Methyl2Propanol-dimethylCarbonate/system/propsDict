@@ -53,7 +53,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha20: a_ij -2.3178,
+  a_ji -0.8544, b_ij 843.0974, b_ji 573.4201, alpha 0.200; largest
+  correlation 0.996. Catalogue record -> this fit: mean |dT| 0.068 ->
+  0.050 K (95th percentile 0.098 -> 0.099, max 0.098 -> 0.115) over 9
+  bubble points of 1 article(s); mean |dH| 1480 -> 59 J/mol (max 2036 ->
+  123) over 36 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 95.8 kPa: measured x 0.620, 351.85 K, x
+  0.642, 351.79 K -> x 0.637, 351.80 K. alpha 0.20: chi2 2.702 against
+  5.203 at 0.30. alpha 0.47: chi2 19.27 against 5.203 at 0.30. The two
+  starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -102,7 +111,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   2Methyl2Propanol-dimethylCarbonate.proposal.dat;
         }
     }
     {
@@ -193,6 +201,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha20.csv;
+            proposal   2Methyl2Propanol-dimethylCarbonate.proposal.dat;
         }
     }
     {

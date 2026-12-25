@@ -51,7 +51,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.5878, a_ji
+  0.8334, b_ij 572.0942, b_ji -170.2284, alpha 0.300; largest correlation
+  0.984. Catalogue record -> this fit: mean |dT| 0.065 -> 0.051 K (95th
+  percentile 0.117 -> 0.166, max 0.170 -> 0.204) over 19 bubble points of
+  1 article(s); mean |dH| 214 -> 6 J/mol (max 327 -> 24) over 19 heats of
+  1 article(s); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 101.3 kPa: measured x 0.705, 337.31 K, x 0.695, 337.38 K
+  -> x 0.698, 337.35 K. alpha 0.20: chi2 5.155 against 4.281 at 0.30.
+  alpha 0.47: chi2 3.476 against 4.281 at 0.30. The two starts: curves
+  within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

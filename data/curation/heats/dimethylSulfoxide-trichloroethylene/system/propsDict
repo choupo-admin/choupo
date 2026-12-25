@@ -52,7 +52,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (twoStartsDiffer): the catalogue
+  record stands. fit_nrtl_start2: a_ij 0.1611, a_ji -1.5339, b_ij
+  -532.8895, b_ji 940.0219, alpha 0.300; largest correlation 1.000.
+  Catalogue record -> this fit: mean |dT| 0.485 -> 0.124 K (95th
+  percentile 0.716 -> 0.290, max 0.716 -> 0.326) over 8 bubble points of
+  1 article(s); mean |dH| 392 -> 48 J/mol (max 552 -> 101) over 14 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
+  alpha 0.20: chi2 26.1 against 26.26 at 0.30. alpha 0.47: chi2 24
+  against 26.26 at 0.30. The two starts: curves within 0.326 K and 5.2
+  J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -101,7 +110,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   dimethylSulfoxide-trichloroethylene.proposal.dat;
         }
     }
     {
@@ -147,6 +155,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
+            proposal   dimethylSulfoxide-trichloroethylene.proposal.dat;
         }
     }
     {

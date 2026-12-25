@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/ethylLactate.dat"
+        {
+            type          imported;
+            sha256        "79c4f1c97f75dc4ec937119949ce770034551577917afa63b138b1da41a890f3";
+            computationalSha256 "c6386877aaa0f1c74a01f73d2129b0b5c923e295484d7053705f3db3ff8babd5";
+            origin        "data/standards/components/ethylLactate.dat";
+            originSha256  "b93f582fa586f339045451dd914a31738b3003b2de5d1234330dee3c8a007d18";
+            release       Choupo-2608;
+        }
+        "components/methanol.dat"
+        {
+            type          imported;
+            sha256        "71fc31217463a721a7755e4e2b3d3d5fd7060fd5da536051b357b7d5a9beee66";
+            computationalSha256 "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
+            origin        "data/standards/components/methanol.dat";
+            originSha256  "aaedca60d1591cc4c6cb3c5e5ea606fe02ceea229a25c8cbe2bbb0f45859e16f";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/ethylLactate-methanol.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/ethylLactate-methanol.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

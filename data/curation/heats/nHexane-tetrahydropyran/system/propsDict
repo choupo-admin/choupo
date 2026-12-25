@@ -50,7 +50,15 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 0.7058, a_ji
+  -1.1210, b_ij -134.9113, b_ji 413.2213, alpha 0.300; largest
+  correlation 0.992. Catalogue record -> this fit: mean |dT| 0.191 ->
+  0.090 K (95th percentile 0.379 -> 0.261, max 0.389 -> 0.370) over 57
+  bubble points of 1 article(s); mean |dH| 224 -> 2 J/mol (max 326 -> 6)
+  over 14 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. alpha 0.20: chi2 37.41 against 38.36 at 0.30. alpha
+  0.47: chi2 39.08 against 38.36 at 0.30. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

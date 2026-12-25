@@ -54,7 +54,22 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.1539, a_ji
+  1.7407, b_ij 49.8978, b_ji -58.2842, alpha 0.300; largest correlation
+  0.995. Catalogue record -> this fit: mean |dT| 0.282 -> 0.145 K (95th
+  percentile 0.464 -> 0.407, max 0.464 -> 0.548) over 14 bubble points of
+  1 article(s); mean |dH| 702 -> 1 J/mol (max 1032 -> 1) over 15 heats of
+  1 article(s); temperatures of nine that split the liquid 0 -> 0. alpha
+  0.20: chi2 111.5 against 113.5 at 0.30. alpha 0.47: chi2 116 against
+  113.5 at 0.30. The two starts: curves within 0.000 K and 0.0 J/mol.
+  UNIQUAC: ACCEPTED. fit_uniquac: a_ij 36.2608, a_ji -23.3236, b_ij
+  0.0740, b_ji -0.1068; no correlation computed (ill-conditioned).
+  Catalogue record -> this fit: mean |dT| 0.392 -> 0.244 K (95th
+  percentile 0.571 -> 0.556, max 0.571 -> 0.629) over 14 bubble points of
+  1 article(s); mean |dH| 207 -> 2 J/mol (max 292 -> 3) over 15 heats of
+  1 article(s); temperatures of nine that split the liquid 0 -> 0.
+  fit_uniquac_start2 did not converge and is removed. The two starts:
+  curves within 0.000 K and 0.1 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -375,51 +390,6 @@ operations
         {
             parity     parity_fit_uniquac.csv;
             proposal   diNButylEther-oXylene.UNIQUAC.proposal.dat;
-        }
-    }
-    {
-        name        fit_uniquac_start2;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.diNButylEther-oXylene.a_ij;  initial 92.00159226;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.diNButylEther-oXylene.a_ji;  initial -91.28196618;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.diNButylEther-oXylene.b_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.diNButylEther-oXylene.b_ji;  initial 0;  min -30;  max 30; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model UNIQUAC;
-                binaryParameters { diNButylEther-oXylene { i diNButylEther; j oXylene; a_ij 92.00159226; a_ji -91.28196618; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/diNButylEther-oXylene-bubble-je100019r.dat";  role fit; }
-            { dataset "constant/archiveExtracts/diNButylEther-oXylene-HE-je100019r-b2.dat";  role fit; }
-        );
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( diNButylEther oXylene );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   20.7;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 68 J/mol) = 20.0 J/mol, times sqrt(15 heats / 14 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_uniquac_start2.csv;
         }
     }
     {

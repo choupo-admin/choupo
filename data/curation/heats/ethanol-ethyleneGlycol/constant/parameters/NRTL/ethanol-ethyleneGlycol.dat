@@ -1,0 +1,157 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- ethanol(i) + ethyleneGlycol(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair ethanol ethyleneGlycol --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.257 -> 0.272 K
+  (95th percentile 0.692 -> 0.697, max 1.434 -> 1.270) over 34 bubble
+  points of 2 article(s); mean |dH| 70 -> 33 J/mol (max 229 -> 101) over
+  74 heats of 2 article(s); temperatures of nine that split the liquid 0
+  -> 0.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/ethanol-ethyleneGlycol`, then run the case; it
+  writes ethanol-ethyleneGlycol.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i ethanol; j ethyleneGlycol; }
+
+components  ( ethanol  ethyleneGlycol );
+model       NRTL;
+
+parameters
+{
+    i           ethanol;
+    j           ethyleneGlycol;
+    a_ij        -1.07906050;
+    b_ij        423.28302544;
+    a_ji        1.07630339;
+    b_ji        -190.49944380;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/ethanol-ethyleneGlycol";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-ethyleneGlycol-bubble-acs.jced.6b00384.dat";
+            doi       "10.1021/acs.jced.6b00384";
+            sha256    "013420b4ac9ade5e7aa11e3508fb6ebfaf8dad602cee350988986840b7736d26";
+            provenance measured;
+            archiveFile "acs.jced.6b00384.xml";
+            system    "ethanol + ethyleneGlycol";
+            pressure  "101000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-ethyleneGlycol-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "ethanol + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-ethyleneGlycol-HE-je030207i-b15.dat";
+            doi       "10.1021/je030207i";
+            sha256    "a18a8d866ac8df187c4c5ba0841cbfc51729884dc75f4391ddcc5deaba49436f";
+            provenance measured;
+            archiveFile "je030207i.xml";
+            system    "ethanol + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-ethyleneGlycol-HE-j.tca.2005.01.064-b5.dat";
+            doi       "10.1016/j.tca.2005.01.064";
+            sha256    "38cd231535ead0060c4b22231aec53e6130e1e301baf28989da23165bf224ef5";
+            provenance measured;
+            archiveFile "j.tca.2005.01.064.xml";
+            system    "ethanol + ethyleneGlycol";
+        }
+    );
+    fingerprint "2d42ce2c7099a010";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          95.39106842;
+    rms_K         0.37422848;
+    nDataPoints   108;
+    identifiable  true;
+    maxAbsCorr    0.98810151;
+
+    validity
+    {
+        temperature { min 298.15 K; max 389.79 K; }
+        pressure    { min 101000 Pa; max 101300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        40.51 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 2;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   34;
+    meanAbsError                   0.2717 K;
+    meanAbsErrorBefore             0.2566 K;
+    p95AbsError                    0.6966 K;
+    p95AbsErrorBefore              0.6915 K;
+    maxAbsError                    1.2704 K;
+    maxAbsErrorBefore              1.4336 K;
+    heatArticles                   2;
+    heatArticlesHeldOut            0;
+    heatPoints                     74;
+    heatMeanAbsError               32.8 J/mol;
+    heatMeanAbsErrorBefore         69.9 J/mol;
+    heatMaxAbsError                101.4 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

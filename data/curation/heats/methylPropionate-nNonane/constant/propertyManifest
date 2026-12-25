@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/methylPropionate.dat"
+        {
+            type          imported;
+            sha256        "a91e9ecdd229939577fe52aa6cb4e27a81b1a9cfc1269424cf4551279a336f0c";
+            computationalSha256 "a4c2fa6a205be8e2cc9393c69bbd062fb2196af2450c6548b45ef45a4286b6a9";
+            origin        "data/standards/components/methylPropionate.dat";
+            originSha256  "78bbfc5b715bc7e8071dc1f1776890ed5c999fe75acc1f75c8030405903464ee";
+            release       Choupo-2608;
+        }
+        "components/nNonane.dat"
+        {
+            type          imported;
+            sha256        "5afb5e6945f9e9c4610cebc890b213c59ddb1c4f63fe0ed22ae979552dbf91e5";
+            computationalSha256 "933783248b6f7c09e0061b96c61f085db73e942d70839831d4c384b57786347d";
+            origin        "data/standards/components/nNonane.dat";
+            originSha256  "cb1660dc6b4727c0633cad244eb2e6c65533e063dd4c333060c0ca3b24d01288";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/methylPropionate-nNonane.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

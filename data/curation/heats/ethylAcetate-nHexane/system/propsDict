@@ -57,7 +57,24 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha20: a_ij -0.9616,
+  a_ji -0.2454, b_ij 422.9581, b_ji 330.5056, alpha 0.200; largest
+  correlation 0.997. Catalogue record -> this fit: mean |dT| 0.087 ->
+  0.057 K (95th percentile 0.153 -> 0.120, max 0.182 -> 0.123) over 22
+  bubble points of 1 article(s); mean |dH| 570 -> 56 J/mol (max 872 ->
+  141) over 71 heats of 2 article(s); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 101.32 kPa: measured x 0.356, 338.13 K, x
+  0.335, 338.19 K -> x 0.340, 338.17 K. alpha 0.20: chi2 21.7 against
+  31.04 at 0.30. alpha 0.47: chi2 63.96 against 31.04 at 0.30. The two
+  starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED.
+  fit_uniquac: a_ij 113.2241, a_ji 95.1961, b_ij -0.4647, b_ji 0.1851;
+  largest correlation 0.998. Catalogue record -> this fit: mean |dT|
+  0.086 -> 0.056 K (95th percentile 0.153 -> 0.123, max 0.181 -> 0.124)
+  over 22 bubble points of 1 article(s); mean |dH| 633 -> 51 J/mol (max
+  975 -> 127) over 71 heats of 2 article(s); temperatures of nine that
+  split the liquid 0 -> 0; azeotrope at 101.32 kPa: measured x 0.356,
+  338.13 K, x 0.335, 338.19 K -> x 0.338, 338.16 K. The two starts:
+  curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -107,7 +124,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   ethylAcetate-nHexane.proposal.dat;
         }
     }
     {
@@ -200,6 +216,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha20.csv;
+            proposal   ethylAcetate-nHexane.proposal.dat;
         }
     }
     {

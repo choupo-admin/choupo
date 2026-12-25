@@ -1,0 +1,138 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- nButylAcetate(i) + 2Methyl2Propanol(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair nButylAcetate 2Methyl2Propanol --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.20 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.031 -> 0.049 K
+  (95th percentile 0.056 -> 0.107, max 0.056 -> 0.154) over 35 bubble
+  points of 1 article(s); mean |dH| 1204 -> 22 J/mol (max 1697 -> 47)
+  over 33 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/2Methyl2Propanol-nButylAcetate`, then run the case; it
+  writes 2Methyl2Propanol-nButylAcetate.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i nButylAcetate; j 2Methyl2Propanol; }
+
+components  ( nButylAcetate  2Methyl2Propanol );
+model       NRTL;
+
+parameters
+{
+    i           nButylAcetate;
+    j           2Methyl2Propanol;
+    a_ij        0.82573009;
+    b_ij        128.75478555;
+    a_ji        -2.66260118;
+    b_ji        729.53693851;
+    alpha       0.20000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/2Methyl2Propanol-nButylAcetate";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-2Methyl2Propanol-bubble-je0497350.dat";
+            doi       "10.1021/je0497350";
+            sha256    "325ac7b566e0f982b9d7b134a65b05f8f3d5fcc0fd84a2e8115ffc0dbb38fc30";
+            provenance measured;
+            archiveFile "je0497350.xml";
+            system    "nButylAcetate + 2Methyl2Propanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylAcetate-2Methyl2Propanol-HE-je0497350-b21.dat";
+            doi       "10.1021/je0497350";
+            sha256    "325ac7b566e0f982b9d7b134a65b05f8f3d5fcc0fd84a2e8115ffc0dbb38fc30";
+            provenance measured;
+            archiveFile "je0497350.xml";
+            system    "nButylAcetate + 2Methyl2Propanol";
+        }
+    );
+    fingerprint "2399ec2a1c8fde58";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          7.44744593;
+    rms_K         0.05999914;
+    nDataPoints   68;
+    identifiable  false;
+    maxAbsCorr    0.99492825;
+
+    validity
+    {
+        temperature { min 299.15 K; max 396.14 K; }
+        pressure    { min 101300 Pa; max 101300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        89.03 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   35;
+    meanAbsError                   0.0487 K;
+    meanAbsErrorBefore             0.0312 K;
+    p95AbsError                    0.1074 K;
+    p95AbsErrorBefore              0.0561 K;
+    maxAbsError                    0.1541 K;
+    maxAbsErrorBefore              0.0561 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     33;
+    heatMeanAbsError               21.5 J/mol;
+    heatMeanAbsErrorBefore         1204.3 J/mol;
+    heatMaxAbsError                47.3 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

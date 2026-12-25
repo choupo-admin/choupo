@@ -1,0 +1,138 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- ethylBenzene(i) + dimethylCarbonate(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair ethylBenzene dimethylCarbonate --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.137 -> 0.108 K
+  (95th percentile 0.290 -> 0.210, max 0.334 -> 0.279) over 11 bubble
+  points of 1 article(s); mean |dH| 259 -> 7 J/mol (max 414 -> 21) over
+  19 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/dimethylCarbonate-ethylBenzene`, then run the case; it
+  writes dimethylCarbonate-ethylBenzene.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i ethylBenzene; j dimethylCarbonate; }
+
+components  ( ethylBenzene  dimethylCarbonate );
+model       NRTL;
+
+parameters
+{
+    i           ethylBenzene;
+    j           dimethylCarbonate;
+    a_ij        -0.72146165;
+    b_ij        187.18912445;
+    a_ji        0.64937659;
+    b_ji        175.46994708;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/dimethylCarbonate-ethylBenzene";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-bubble-acs.jced.7b00372.dat";
+            doi       "10.1021/acs.jced.7b00372";
+            sha256    "d7db373526dce14490ebc7cd7c42f771c4b2aae1013b5b3e8a930cd4d5a5a0a5";
+            provenance measured;
+            archiveFile "acs.jced.7b00372.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+            pressure  "93130.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylBenzene-dimethylCarbonate-HE-je020120h-b9.dat";
+            doi       "10.1021/je020120h";
+            sha256    "71bf3eb0107f008c3825280198cd32fde33ea7c62942c6faaf62b53896da29de";
+            provenance measured;
+            archiveFile "je020120h.xml";
+            system    "ethylBenzene + dimethylCarbonate";
+        }
+    );
+    fingerprint "040742365cdf4b20";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          2.17230749;
+    rms_K         0.12589831;
+    nDataPoints   30;
+    identifiable  true;
+    maxAbsCorr    0.99262635;
+
+    validity
+    {
+        temperature { min 298.15 K; max 395.26 K; }
+        pressure    { min 93130 Pa; max 93130 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        42.17 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   11;
+    meanAbsError                   0.1077 K;
+    meanAbsErrorBefore             0.1368 K;
+    p95AbsError                    0.2100 K;
+    p95AbsErrorBefore              0.2901 K;
+    maxAbsError                    0.2789 K;
+    maxAbsErrorBefore              0.3341 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     19;
+    heatMeanAbsError               7.1 J/mol;
+    heatMeanAbsErrorBefore         259.0 J/mol;
+    heatMaxAbsError                21.0 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

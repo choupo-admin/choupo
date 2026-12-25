@@ -51,7 +51,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (bubbleMean, bubbleP95): the
+  catalogue record stands. fit_nrtl: a_ij -1.9614, a_ji -1.8946, b_ij
+  856.1393, b_ji 913.9788, alpha 0.300; largest correlation 0.982.
+  Catalogue record -> this fit: mean |dT| 0.727 -> 1.627 K (95th
+  percentile 1.081 -> 3.124, max 1.081 -> 3.755) over 12 bubble points of
+  1 article(s); mean |dH| 2596 -> 93 J/mol (max 3420 -> 206) over 9 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
+  fit_nrtl_alpha47 did not converge and is removed. alpha 0.20: chi2
+  46.94 against 51.82 at 0.30. alpha 0.47: chi2 159 against 51.82 at
+  0.30. The two starts: curves within 0.001 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -236,51 +245,6 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha20_start2.csv;
-        }
-    }
-    {
-        name        fit_nrtl_alpha47;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.2Butanol-nitrobenzene.a_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.2Butanol-nitrobenzene.a_ji;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.2Butanol-nitrobenzene.b_ij;  initial 0;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.2Butanol-nitrobenzene.b_ji;  initial 0;  min -10000;  max 10000; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model NRTL;
-                binaryParameters { 2Butanol-nitrobenzene { i 2Butanol; j nitrobenzene; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.47; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/2Butanol-nitrobenzene-bubble-j.jct.2005.08.011.dat";  role fit; }
-            { dataset "constant/archiveExtracts/2Butanol-nitrobenzene-HE-j.jct.2014.09.001-b16.dat";  role fit; }
-        );
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( 2Butanol nitrobenzene );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   107.3;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 2478 J/mol) = 123.9 J/mol, times sqrt(9 heats / 12 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_nrtl_alpha47.csv;
         }
     }
     {

@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/dimethylCarbonate.dat"
+        {
+            type          imported;
+            sha256        "4e89c51bbdcffbcb8ca81c65b623cb963ae576fdc685c668ff69141657bbd6d7";
+            computationalSha256 "bf14ee62fa1c81ca273c85a107400f54197bdc70f07b3038ac566773a82f23b3";
+            origin        "data/standards/components/dimethylCarbonate.dat";
+            originSha256  "ffa836db0671d22257509f75c97158cb7eabcfe20bf07ada84b7efb5e6d438fb";
+            release       Choupo-2608;
+        }
+        "components/mXylene.dat"
+        {
+            type          imported;
+            sha256        "398e44e19aed1782c986beab9beeba48e7aca1bce7bfe2708d982ccfc4f7ead1";
+            computationalSha256 "8dc8ad33dd72524d5b383e7651a0414ffb55f0fb7d87c4c0e1f103e2caf7f06c";
+            origin        "data/standards/components/mXylene.dat";
+            originSha256  "d072822216980eaa41e4acced44b1746db97f37b4acb51d0c8d32717a3761a75";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/dimethylCarbonate-mXylene.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

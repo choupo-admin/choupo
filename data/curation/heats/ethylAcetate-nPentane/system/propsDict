@@ -54,7 +54,21 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.1889, a_ji
+  -0.1217, b_ij 500.9626, b_ji 251.6086, alpha 0.300; largest correlation
+  0.989. Catalogue record -> this fit: mean |dT| 0.446 -> 0.339 K (95th
+  percentile 1.023 -> 1.309, max 1.357 -> 1.830) over 23 bubble points of
+  1 article(s); mean |dH| 510 -> 15 J/mol (max 721 -> 61) over 15 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
+  alpha 0.20: chi2 21.24 against 20.76 at 0.30. alpha 0.47: chi2 19.91
+  against 20.76 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij 174.4524, a_ji 27.8919,
+  b_ij -0.5407, b_ji 0.2277; largest correlation 0.996. Catalogue record
+  -> this fit: mean |dT| 0.448 -> 0.342 K (95th percentile 1.027 ->
+  1.309, max 1.364 -> 1.831) over 23 bubble points of 1 article(s); mean
+  |dH| 495 -> 16 J/mol (max 697 -> 66) over 15 heats of 1 article(s);
+  temperatures of nine that split the liquid 0 -> 0. The two starts:
+  curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

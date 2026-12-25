@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/2Methyl2Propanol.dat"
+        {
+            type          imported;
+            sha256        "f6cdd33f93237662e6fe90ef27bfdaf77e39451953b5663a86545c07f0b0278c";
+            computationalSha256 "224e993788e641259563ec2edd0eefad46c1a05cb5abd101b24996081161cd40";
+            origin        "data/standards/components/2Methyl2Propanol.dat";
+            originSha256  "21e58c2a12a52243841386ce1efdb59e009c6d9a7a6c0b6bd047f7d086025225";
+            release       Choupo-2608;
+        }
+        "components/ethylPropionate.dat"
+        {
+            type          imported;
+            sha256        "cc3cbe89785a4f8fb55e918e5d13808ded7b9df497eb20634a2360007b44ea27";
+            computationalSha256 "00b448d7f79dd06c96983da65ba31c62dae54f00d296c53ffae73782b01ca5fc";
+            origin        "data/standards/components/ethylPropionate.dat";
+            originSha256  "e5b45c2a1c813552ba40fd6fdd6171a375ad6d2ea6032ba29cc97c90cf8f4bc2";
+            release       Choupo-2608;
+        }
+        "parameters/UNIQUAC/2Methyl2Propanol-ethylPropionate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

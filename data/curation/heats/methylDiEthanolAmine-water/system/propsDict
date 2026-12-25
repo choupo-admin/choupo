@@ -81,7 +81,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (discardedWorse): the catalogue
+  record stands. fit_nrtl_alpha20: a_ij -2.2203, a_ji 9.2029, b_ij
+  22.6790, b_ji -2075.1078, alpha 0.200; largest correlation 0.997.
+  Catalogue record -> this fit: mean |dT| 1.069 -> 0.629 K (95th
+  percentile 2.370 -> 1.492, max 2.394 -> 2.924) over 29 bubble points of
+  2 article(s); mean |dH| 1474 -> 59 J/mol (max 2016 -> 139) over 20
+  heats of 2 article(s); the 13 discarded points 5.53 -> 6.82 K (max 7.76
+  -> 9.39); temperatures of nine that split the liquid 0 -> 0. alpha
+  0.20: chi2 42.65 against 310.8 at 0.30. alpha 0.47: chi2 50.79 against
+  310.8 at 0.30. The two starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -132,7 +141,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   methylDiEthanolAmine-water.proposal.dat;
         }
     }
     {
@@ -227,6 +235,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_alpha20.csv;
+            proposal   methylDiEthanolAmine-water.proposal.dat;
         }
     }
     {

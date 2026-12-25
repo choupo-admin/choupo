@@ -1,0 +1,149 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- toluene(i) + dimethylSulfoxide(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair toluene dimethylSulfoxide --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.688 -> 0.710 K
+  (95th percentile 1.635 -> 1.845, max 1.904 -> 2.180) over 10 bubble
+  points of 2 article(s); mean |dH| 201 -> 18 J/mol (max 307 -> 36) over
+  16 heats of 1 article(s); the 11 discarded points 10.03 -> 10.18 K (max
+  22.62 -> 22.75); temperatures of nine that split the liquid 0 -> 0.
+
+  NOT ACCEPTED (discardedWorse): the catalogue record stands.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/dimethylSulfoxide-toluene`, then run the case; it
+  writes dimethylSulfoxide-toluene.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i toluene; j dimethylSulfoxide; }
+
+components  ( toluene  dimethylSulfoxide );
+model       NRTL;
+
+parameters
+{
+    i           toluene;
+    j           dimethylSulfoxide;
+    a_ij        0.89439248;
+    b_ij        185.64314765;
+    a_ji        -0.74631284;
+    b_ji        289.62340815;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/dimethylSulfoxide-toluene";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2014.04.025.dat";
+            doi       "10.1016/j.fluid.2014.04.025";
+            sha256    "c678b690c2379ca6cf1d462902fd22cfb08cceb8e24e435714819abf2008b90e";
+            provenance measured;
+            archiveFile "j.fluid.2014.04.025.xml";
+            system    "toluene + dimethylSulfoxide";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-dimethylSulfoxide-bubble-j.fluid.2007.08.001.dat";
+            doi       "10.1016/j.fluid.2007.08.001";
+            sha256    "c2a7c61167feece786b88d9a85f449ea166f2e80bd2c632328682a1cd7325fc2";
+            provenance measured;
+            archiveFile "j.fluid.2007.08.001.xml";
+            system    "toluene + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/toluene-dimethylSulfoxide-HE-j.fluid.2007.10.017-b12.dat";
+            doi       "10.1016/j.fluid.2007.10.017";
+            sha256    "60949b33ced356c20577c981149113be8ec67330818fb8530edbc65b6a58d0be";
+            provenance measured;
+            archiveFile "j.fluid.2007.10.017.xml";
+            system    "toluene + dimethylSulfoxide";
+        }
+    );
+    fingerprint "aac8ff7164c51335";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          137.35220211;
+    rms_K         0.96165193;
+    nDataPoints   26;
+    identifiable  true;
+    maxAbsCorr    0.98197825;
+
+    validity
+    {
+        temperature { min 298.15 K; max 454.45 K; }
+        pressure    { min 95300 Pa; max 101300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        48.37 J/mol;
+    outliersDropped                11;
+    bubbleArticles                 2;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   10;
+    meanAbsError                   0.7105 K;
+    meanAbsErrorBefore             0.6883 K;
+    p95AbsError                    1.8455 K;
+    p95AbsErrorBefore              1.6347 K;
+    maxAbsError                    2.1796 K;
+    maxAbsErrorBefore              1.9038 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     16;
+    heatMeanAbsError               18.3 J/mol;
+    heatMeanAbsErrorBefore         200.5 J/mol;
+    heatMaxAbsError                36.0 J/mol;
+    discardedMeanAbsError          10.1773 K;
+    discardedMeanAbsErrorBefore    10.0277 K;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         ( discardedWorse );
+    verdict                        notAccepted;
+}

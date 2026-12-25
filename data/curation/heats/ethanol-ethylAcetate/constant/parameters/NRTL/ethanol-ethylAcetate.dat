@@ -1,0 +1,221 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- ethylAcetate(i) + ethanol(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair ethylAcetate ethanol --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.244 -> 0.226 K
+  (95th percentile 1.158 -> 1.138, max 1.581 -> 1.694) over 110 bubble
+  points of 7 article(s); mean |dH| 627 -> 46 J/mol (max 1165 -> 119)
+  over 40 heats of 2 article(s); held-out bubble articles (2) 0.472 ->
+  0.500 K (95th percentile 1.244 -> 1.410, max 1.581 -> 1.694);
+  temperatures of nine that split the liquid 0 -> 0; azeotrope at 100
+  kPa: measured x 0.540, 344.71 K, x 0.540, 344.89 K -> x 0.540, 344.70
+  K.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/ethanol-ethylAcetate`, then run the case; it
+  writes ethanol-ethylAcetate.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i ethylAcetate; j ethanol; }
+
+components  ( ethylAcetate  ethanol );
+model       NRTL;
+
+parameters
+{
+    i           ethylAcetate;
+    j           ethanol;
+    a_ij        -2.72968947;
+    b_ij        1045.48682565;
+    a_ji        1.27032699;
+    b_ji        -221.69228675;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/ethanol-ethylAcetate";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je700322p.dat";
+            doi       "10.1021/je700322p";
+            sha256    "298b7d115299d4653d3bb7dd81d875afd231861d4c689f2c8eb3e3beb5460810";
+            provenance measured;
+            archiveFile "je700322p.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2005.07.010.dat";
+            doi       "10.1016/j.fluid.2005.07.010";
+            sha256    "23c8a585abd18c1cbce60330a71038a78a7f2e1c4a2345b84a6292781b9474ef";
+            provenance measured;
+            archiveFile "j.fluid.2005.07.010.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2017.09.016.dat";
+            doi       "10.1016/j.fluid.2017.09.016";
+            sha256    "c3972b98584837f281f099e18346752189bd734d164cee259e10059f7398c046";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.016.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je800175s.dat";
+            doi       "10.1021/je800175s";
+            sha256    "0f8931ade12b76b0719e0cf47af6ffb5abaa29641adc1bdb49fdc664256da18f";
+            provenance measured;
+            archiveFile "je800175s.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "77300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-HE-j.fluid.2014.05.031-b0.dat";
+            doi       "10.1016/j.fluid.2014.05.031";
+            sha256    "43d6532e6b4a981dfe5b3ca6e4858dc34d4c5ef5a29a4cf6ce1dfe03ed04e098";
+            provenance measured;
+            archiveFile "j.fluid.2014.05.031.xml";
+            system    "ethylAcetate + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-HE-je200595b-b0.dat";
+            doi       "10.1021/je200595b";
+            sha256    "612dbb47906d43108f52bf4ca45b2641d4849db649d619074663f2424c54be82";
+            provenance measured;
+            archiveFile "je200595b.xml";
+            system    "ethylAcetate + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2009.11.013.dat";
+            doi       "10.1016/j.fluid.2009.11.013";
+            sha256    "ff3fc93888d1f81f095d56de2dcffcc3e9eed376c795c66efb57179d210d6544";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.013.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je300886k.dat";
+            doi       "10.1021/je300886k";
+            sha256    "058f42843c761ea8b609d0458a5905aceeee4938841e244cf4f3f5daf3591757";
+            provenance measured;
+            archiveFile "je300886k.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101000.000000 Pa";
+        }
+    );
+    fingerprint "9363cd778677829c";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          166.59038271;
+    rms_K         0.19824993;
+    nDataPoints   122;
+    identifiable  false;
+    maxAbsCorr    0.96306706;
+
+    validity
+    {
+        temperature { min 298.15 K; max 363.15 K; }
+        pressure    { min 77300 Pa; max 101325 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validated;
+
+    heldOut
+    {
+        points      28;
+        aad_pct     0.143894;
+        aad_K       0.500130;
+        domain_x1   ( 0.001100 0.990900 );
+    }
+
+    acceptance
+    {
+        maxAAD      0.164500;   // per cent
+        origin      "the catalogue record's own mean error on the held-out articles (0.4725 K) plus 0.1 K, over their mean T (347.93 K)";
+    }
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        59.96 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 7;
+    bubbleArticlesHeldOut          2;
+    bubblePoints                   110;
+    meanAbsError                   0.2257 K;
+    meanAbsErrorBefore             0.2437 K;
+    p95AbsError                    1.1384 K;
+    p95AbsErrorBefore              1.1584 K;
+    maxAbsError                    1.6942 K;
+    maxAbsErrorBefore              1.5805 K;
+    heldOutMeanAbsError            0.5001 K;
+    heldOutMeanAbsErrorBefore      0.4725 K;
+    heatArticles                   2;
+    heatArticlesHeldOut            0;
+    heatPoints                     40;
+    heatMeanAbsError               46.5 J/mol;
+    heatMeanAbsErrorBefore         626.7 J/mol;
+    heatMaxAbsError                118.9 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

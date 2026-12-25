@@ -1,0 +1,61 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "chemistry/aceticAcid-dissolution.dat"
+        {
+            type          imported;
+            sha256        "a686b3d796362133a996e68667316eba2f26a3f14b8227b19f338503ee9ef01a";
+            computationalSha256 "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
+            origin        "data/standards/chemistry/aceticAcid-dissolution.dat";
+            originSha256  "7688b40c628a8d0c958eb67372d16f00fbe8b5ff6aae52d4b6710ac0ff333f14";
+            release       Choupo-2608;
+        }
+        "components/2Methyl2Propanol.dat"
+        {
+            type          imported;
+            sha256        "f6cdd33f93237662e6fe90ef27bfdaf77e39451953b5663a86545c07f0b0278c";
+            computationalSha256 "224e993788e641259563ec2edd0eefad46c1a05cb5abd101b24996081161cd40";
+            origin        "data/standards/components/2Methyl2Propanol.dat";
+            originSha256  "21e58c2a12a52243841386ce1efdb59e009c6d9a7a6c0b6bd047f7d086025225";
+            release       Choupo-2608;
+        }
+        "components/methylFormate.dat"
+        {
+            type          imported;
+            sha256        "13aaa8943a37ad64a1d50a1e7e9d794c1c08d95cd2e60cf0d03ec7e5a688ffb0";
+            computationalSha256 "93243742b2a6b700c676f90d85c818954faf5a8f00a74affb3d09b41165f2212";
+            origin        "data/standards/components/methylFormate.dat";
+            originSha256  "e8a5e4a9badc975ac096914bb997c295b47d690c1b369dc83a3bb1fa9366ec95";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/2Methyl2Propanol-methylFormate.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

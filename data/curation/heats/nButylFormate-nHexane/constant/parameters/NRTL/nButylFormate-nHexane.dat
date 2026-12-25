@@ -1,0 +1,138 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- nButylFormate(i) + nHexane(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair nButylFormate nHexane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.47 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.168 -> 0.174 K
+  (95th percentile 0.364 -> 0.443, max 0.398 -> 0.515) over 23 bubble
+  points of 1 article(s); mean |dH| 499 -> 27 J/mol (max 725 -> 73) over
+  29 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/nButylFormate-nHexane`, then run the case; it
+  writes nButylFormate-nHexane.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i nButylFormate; j nHexane; }
+
+components  ( nButylFormate  nHexane );
+model       NRTL;
+
+parameters
+{
+    i           nButylFormate;
+    j           nHexane;
+    a_ij        -0.75178807;
+    b_ij        333.80180220;
+    a_ji        -0.46528139;
+    b_ji        398.43037032;
+    alpha       0.47000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/nButylFormate-nHexane";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylFormate-nHexane-bubble-je060355j.dat";
+            doi       "10.1021/je060355j";
+            sha256    "bba746eeb35ea6aef15b23e8c9324b9c61d47c99fdd6decb9735500c22150490";
+            provenance measured;
+            archiveFile "je060355j.xml";
+            system    "nButylFormate + nHexane";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButylFormate-nHexane-HE-je060355j-b29.dat";
+            doi       "10.1021/je060355j";
+            sha256    "bba746eeb35ea6aef15b23e8c9324b9c61d47c99fdd6decb9735500c22150490";
+            provenance measured;
+            archiveFile "je060355j.xml";
+            system    "nButylFormate + nHexane";
+        }
+    );
+    fingerprint "6a4c68be15d5e0a2";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          11.71867483;
+    rms_K         0.22253210;
+    nDataPoints   52;
+    identifiable  true;
+    maxAbsCorr    0.98241253;
+
+    validity
+    {
+        temperature { min 291.15 K; max 378.49 K; }
+        pressure    { min 101320 Pa; max 101320 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        64.65 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   23;
+    meanAbsError                   0.1739 K;
+    meanAbsErrorBefore             0.1683 K;
+    p95AbsError                    0.4433 K;
+    p95AbsErrorBefore              0.3642 K;
+    maxAbsError                    0.5148 K;
+    maxAbsErrorBefore              0.3978 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     29;
+    heatMeanAbsError               27.4 J/mol;
+    heatMeanAbsErrorBefore         499.2 J/mol;
+    heatMaxAbsError                72.8 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}
