@@ -34,6 +34,8 @@ License
 #include "core/ThermoResolution.H"
 #include "thermo/PairAudit.H"
 #include "thermo/PairSets.H"
+#include "thermo/PredictedPairs.H"
+#include "thermo/PredictedTier.H"
 
 #include <algorithm>
 #include <cmath>
@@ -42,6 +44,7 @@ License
 #include <limits>
 #include <map>
 #include <memory>
+#include <sstream>
 #include <stdexcept>
 
 namespace Choupo {
@@ -182,6 +185,57 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
 
     // Phase 2: file lookup for any pair not yet covered.
     const std::string pairBase = dict->lookupWordOrDefault("binaryPairsBase", "");
+
+    //  THE PREDICTED TIER (thermo/PredictedPairs.H): a pair NO record holds at
+    //  any level is taken from the catalogue's one table of predicted pairs,
+    //  and the run says so.  Below every record, so a fitted record wins; not
+    //  for a pair the case itself authorises as ideal (its own choice for that
+    //  pair stands, and no case that ran before this tier existed moves); not
+    //  when the case refuses predictions (`predictedPairs refuse;`).
+    const std::string predictedMode = dict->lookupWordOrDefault("predictedPairs", "use");
+    if (predictedMode != "use" && predictedMode != "refuse")
+        throw std::runtime_error("UNIQUAC: `predictedPairs " + predictedMode
+            + ";` -- the word is `use` (the default) or `refuse`.");
+    auto takePredicted = [&](const std::string& ni, const std::string& nj) -> bool
+    {
+        if (predictedMode == "refuse") return false;
+        const auto& auth = ApproximationAuthorisation::instance();
+        if (auth.wasRead() && auth.authorisesIdealPair(ni, nj)) return false;
+        predictedpairs::Hit h;
+        if (!predictedpairs::find("UNIQUAC", ni, nj, h)) return false;
+
+        auto p = std::make_shared<Dictionary>("predicted");
+        p->insert("i", h.i);      p->insert("j", h.j);
+        p->insert("a_ij", h.a_ij); p->insert("b_ij", h.b_ij); p->insert("c_ij", h.c_ij);
+        p->insert("a_ji", h.a_ji); p->insert("b_ji", h.b_ji); p->insert("c_ji", h.c_ji);
+        applyPair(p, h.shown);
+
+        const std::string key = h.i + "-" + h.j;
+        std::ostringstream win;
+        win << h.Tmin << "-" << h.Tmax << " K";
+        const DictPtr prov = predictedtier::auditProvenance(h.provenance,
+            "temperature { min " + std::to_string(h.Tmin) + " K; max "
+            + std::to_string(h.Tmax) + " K; }");
+        PairResolution r{ "UNIQUAC", h.i, h.j, "predicted", h.shown,
+                          prov->lookupWordOrDefault("source", "") };
+        fillPairAudit(r, prov, key, true);
+        spanGuard_.add("UNIQUAC", findIndex(names, h.i), findIndex(names, h.j), key, r);
+        recordPair(std::move(r));
+
+        //  WHAT THE RUN SAYS (thermo/PredictedTier.H, the tier's one voice):
+        //  which pair, which method, its family's typical error and its
+        //  window, and that a fitted record wins.
+        auto err = [&](const char* blk) -> DictPtr {
+            return h.familyDict && h.familyDict->found(blk)
+                 ? h.familyDict->subDict(blk) : DictPtr{};
+        };
+        predictedtier::announce({ "UNIQUAC pair", key, h.shown, h.provenance,
+            "family " + h.family,
+            { predictedtier::describeError(err("bubblePressureError"), "bubble pressure"),
+              predictedtier::describeError(err("excessEnthalpyError"), "excess enthalpy") },
+            win.str(), "`predictedPairs refuse;` in the activityModel block" });
+        return true;
+    };
     std::vector<std::string> idealDefaulted;
     for (std::size_t i = 0; i < n_; ++i)
         for (std::size_t j = i + 1; j < n_; ++j)
@@ -190,6 +244,8 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
 
             const std::string fname = alphaPairFilename(names[i], names[j]);
             fs::path file = locatePairFile(fname, pairBase);
+            if (file.empty() && takePredicted(names[i], names[j]))
+                continue;
             if (file.empty())
             {
                 idealDefaulted.push_back(names[i] + "-" + names[j]);

@@ -126,6 +126,21 @@ static bool pairIsByName(const DictPtr& pd)
     return true;
 }
 
+//  The catalogue's predicted-pairs tier (thermo/PredictedPairs.H) is
+//  UNIQUAC's alone: `predictedPairs refuse;` in the activityModel block keeps
+//  a case off it (`use`, the default, needs no word).
+static void passPredictedPairs(const DictPtr& am, const DictPtr& activityDict)
+{
+    if (!am->found("predictedPairs")) return;
+    const std::string model = am->lookupWordOrDefault("model", "");
+    if (model != "UNIQUAC")
+        throw std::runtime_error("thermophysicalPropertySystem: activityModel"
+            " `predictedPairs` belongs to UNIQUAC (the catalogue's one"
+            " predicted-pairs table holds UNIQUAC pairs); this activity model"
+            " is " + model + ".");
+    activityDict->insert("predictedPairs", am->entryValue("predictedPairs"));
+}
+
 //  C433: the ONE place a declared pair becomes a record file.  `pd` is a
 //  `source` entry or a by-name entry.  A `source` equal to the file the
 //  cascade finds is REDUNDANT (announced once, so an old case runs); a
@@ -2699,10 +2714,11 @@ static DictPtr readActivityConfig(const DictPtr& v2, const DictPtr& holder,
         // -- refuse.
         for (const auto& k : am->keys())
             if (k != "model" && k != "source" && k != "binaryParameters"
-                && k != "ternaryTerms")
+                && k != "ternaryTerms" && k != "predictedPairs")
                 throw std::runtime_error("thermophysicalPropertySystem:"
                     " activityModel key '" + k + "' is not part of the"
                     " grammar (have: model / source / binaryParameters / ternaryTerms"
+                    " / predictedPairs"
                     + std::string(k == "pairs"
                         ? "; pairs are declared as binaryParameters"
                           " { <i>-<j> {...} }"
@@ -2713,6 +2729,7 @@ static DictPtr readActivityConfig(const DictPtr& v2, const DictPtr& holder,
         //  verbatim to the model, which alone reads them.
         if (am->found("ternaryTerms"))
             activityDict->insert("ternaryTerms", am->entryValue("ternaryTerms"));
+        passPredictedPairs(am, activityDict);
         if (am->found("binaryParameters"))
         {
             const fs::path repoRoot =
@@ -3049,6 +3066,7 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
         activityDict->insert("model", am->lookupWord("model"));
         if (am->found("ternaryTerms"))
             activityDict->insert("ternaryTerms", am->entryValue("ternaryTerms"));
+        passPredictedPairs(am, activityDict);
         if (!am->found("binaryParameters")) return activityDict;
         auto bp = am->subDict("binaryParameters");
         std::vector<DictPtr> pairDicts;
