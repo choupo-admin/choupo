@@ -332,6 +332,13 @@ ENTRIES = [
        [PY, "bin/curate/gen_llm_catalogue.py", "--check"], "pre",
        note="C580: the served list of component names and binary pairs, from "
             "data/standards/; check_capability_index holds it fresh in the suite"),
+    _e("pairLists", ["generated/pairs/NRTL.md", "generated/pairs/UNIQUAC.md",
+       "generated/pairs/Wilson.md"],
+       [PY, "bin/curate/gen_pair_list.py"],
+       [PY, "bin/curate/gen_pair_list.py", "--check"], "pre",
+       note="every pair the catalogue serves per activity model: origin, method, "
+            "window, typical error and home (fitted record or predicted table); "
+            "docs/design/predicted-tier.md"),
     _e("stagesToHardwareTable", ["gui/src/case/stagesToHardwareTable.json"],
        [PY, "bin/curate/c755_stages_table.py"],
        [PY, "bin/curate/c755_stages_table.py", "--check"], "pre",
