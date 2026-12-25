@@ -56,7 +56,18 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (bubbleMean, bubbleP95,
+  heldOutBubble): the catalogue record stands. fit_nrtl: a_ij 3.4901,
+  a_ji -1.2344, b_ij -438.4625, b_ji -95.7562, alpha 0.300; largest
+  correlation 0.998. Catalogue record -> this fit: mean |dT| 0.577 ->
+  1.027 K (95th percentile 2.170 -> 2.828, max 2.492 -> 3.269) over 72
+  bubble points of 3 article(s); mean |dH| 264 -> 30 J/mol (max 418 ->
+  52) over 13 heats of 1 article(s); held-out bubble articles (1) 0.428
+  -> 1.241 K (95th percentile 0.592 -> 2.616, max 0.614 -> 2.797); the 2
+  discarded points 3.12 -> 2.03 K (max 3.32 -> 2.05); temperatures of
+  nine that split the liquid 0 -> 0. alpha 0.20: chi2 94.35 against 81.71
+  at 0.30. alpha 0.47: chi2 69.19 against 81.71 at 0.30. The two starts:
+  curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

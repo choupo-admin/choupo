@@ -56,7 +56,24 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.8656, a_ji
+  0.9346, b_ij 841.4552, b_ji -202.3570, alpha 0.300; largest correlation
+  0.982. Catalogue record -> this fit: mean |dT| 0.235 -> 0.225 K (95th
+  percentile 0.466 -> 0.471, max 0.631 -> 0.645) over 32 bubble points of
+  1 article(s); mean |dH| 313 -> 28 J/mol (max 577 -> 143) over 50 heats
+  of 2 article(s); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 26.66 kPa: measured x 0.594, 367.98 K, x 0.613, 368.42 K
+  -> x 0.618, 367.93 K. alpha 0.20: chi2 113.7 against 106.9 at 0.30.
+  alpha 0.47: chi2 102.8 against 106.9 at 0.30. The two starts: curves
+  within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij
+  324.7056, a_ji -133.7799, b_ij -0.5216, b_ji 0.1985; largest
+  correlation 0.994. Catalogue record -> this fit: mean |dT| 0.231 ->
+  0.250 K (95th percentile 0.458 -> 0.509, max 0.621 -> 0.617) over 32
+  bubble points of 1 article(s); mean |dH| 313 -> 28 J/mol (max 549 ->
+  152) over 50 heats of 2 article(s); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 26.66 kPa: measured x 0.594, 367.98 K, x
+  0.615, 368.41 K -> x 0.623, 367.88 K. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

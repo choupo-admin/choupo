@@ -1,0 +1,649 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      1Pentanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  0.40;   // +/- 0.15 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  -0.54;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  -16;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  657;   // +/- 34 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "501f7da9018c5095";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.12031;
+        acceptanceMaxAADPct 0.1033;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  0.40;   // +/- 0.15 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  -0.54;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  -16;   // +/- 30 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  657;   // +/- 34 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "501f7da9018c5095";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.12031;
+        acceptanceMaxAADPct 0.1033;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  0.57;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  -0.68;   // +/- 0.25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  -155;   // +/- 45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  764;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "501f7da9018c5095";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.11791;
+        acceptanceMaxAADPct 0.1033;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  0.57;   // +/- 0.24 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  -0.68;   // +/- 0.25 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  -155;   // +/- 45 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  764;   // +/- 49 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "501f7da9018c5095";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.11791;
+        acceptanceMaxAADPct 0.1033;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  0.129;   // +/- 0.092 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  -0.686;   // +/- 0.086 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  158;   // +/- 19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  693;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "501f7da9018c5095";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.12166;
+        acceptanceMaxAADPct 0.1033;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  0.129;   // +/- 0.092 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  -0.686;   // +/- 0.086 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  158;   // +/- 19 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  693;   // +/- 27 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "501f7da9018c5095";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.12166;
+        acceptanceMaxAADPct 0.1033;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.3213 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  -76;   // +/- 12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  255;   // +/- 17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  -0.084;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  0.007;   // +/- 0.088 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9d99cf0ee76ec420";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.12132;
+        acceptanceMaxAADPct 0.0941;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.2840 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ij  -76;   // +/- 12 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.a_ji  255;   // +/- 17 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ij  -0.084;   // +/- 0.063 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1Pentanol-nNonane.b_ji  0.007;   // +/- 0.088 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9d99cf0ee76ec420";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-acs.jced.8b00680.dat";
+            doi       "10.1021/acs.jced.8b00680";
+            sha256    "24e5d0a547f0ece199cef88e38a33059d446a79066ec16e532dde61242113b94";
+            provenance measured;
+            archiveFile "acs.jced.8b00680.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "40000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je0502905.dat";
+            doi       "10.1021/je0502905";
+            sha256    "e0f66d8a57bd22c3405c111e448b7e3752f0731d0f6cc122669b916fe93ac206";
+            provenance measured;
+            archiveFile "je0502905.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-HE-j.fluid.2004.12.013-b1.dat";
+            doi       "10.1016/j.fluid.2004.12.013";
+            sha256    "565663016acd0311efeebd114f06ae9cdf3198ef903bd7911e50c8eb01e1e48c";
+            provenance measured;
+            archiveFile "j.fluid.2004.12.013.xml";
+            system    "1Pentanol + nNonane";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/1Pentanol-nNonane-bubble-je060237w.dat";
+            doi       "10.1021/je060237w";
+            sha256    "4080a9f392ed4ae1e0490702cfa32bae591f933e126e9704a5aec21edf9b01f1";
+            provenance measured;
+            archiveFile "je060237w.xml";
+            system    "1Pentanol + nNonane";
+            pressure  "101320.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.016; max 0.99; n 84; }
+            validation  { min 0.15; max 0.9; n 9; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.12132;
+        acceptanceMaxAADPct 0.0941;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.2840 K) plus 0.1 K, over their mean T (407.98 K)";
+    }
+}
+
+);

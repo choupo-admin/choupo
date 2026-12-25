@@ -1,0 +1,52 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/nButanol.dat"
+        {
+            type          imported;
+            sha256        "f0d04e2650ffb4c5e8700e7c44ae0dca9d6d5a8b34a2f0fefffd6dad1bb04476";
+            computationalSha256 "7632c16ed8d2b0e91aea9b9ae34f2dbdf472ffb04a5a379e1d1799b9d85c4179";
+            origin        "data/standards/components/nButanol.dat";
+            originSha256  "45c9618ac519bec59f75c903e26d93b27ac981e6f73ef84688cc2991bc60dcec";
+            release       Choupo-2608;
+        }
+        "components/pyrrole.dat"
+        {
+            type          imported;
+            sha256        "c1995b2b09245084db5ca2765acc130b8355708ad592162d4708fe3764d8996b";
+            computationalSha256 "41ae1e580b99b606b0b37b6d38bcaf3dd3b424141d165bb9a30e964f1abb2c7a";
+            origin        "data/standards/components/pyrrole.dat";
+            originSha256  "2f4ff2bfddcba55eddbe8ff14fe5af62cfd63177837dda528c9783a5c2f34a24";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/nButanol-pyrrole.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

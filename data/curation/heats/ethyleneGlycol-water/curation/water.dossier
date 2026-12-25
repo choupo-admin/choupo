@@ -1,0 +1,493 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      water;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ij  3.49;   // +/- 0.36 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ji  -1.23;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ij  -440;   // +/- 210 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ji  -96;   // +/- 86 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "fbcf955965ba02be";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.7b00945.dat";
+            doi       "10.1021/acs.jced.7b00945";
+            sha256    "7a094d2fcbf64ff45ed75e2fb055cd819d00874e7fa16d6e6ff8eadce98e8526";
+            provenance measured;
+            archiveFile "acs.jced.7b00945.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-HE-j.tca.2009.06.004-b0.dat";
+            doi       "10.1016/j.tca.2009.06.004";
+            sha256    "e977b2a7ca1fe3483587e3c865049752b66d247b0ab1878c5d2a14418ea819cf";
+            provenance measured;
+            archiveFile "j.tca.2009.06.004.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.6b00264.dat";
+            doi       "10.1021/acs.jced.6b00264";
+            sha256    "4f9d0dc0ecb5375f341dae495d5b01abdd1a0b783288839e298f3597fd195101";
+            provenance measured;
+            archiveFile "acs.jced.6b00264.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.999; n 79; }
+            validation  { min 0.1792; max 0.5845; n 6; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.29963;
+        acceptanceMaxAADPct 0.13;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4279 K) plus 0.1 K, over their mean T (406.19 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ij  3.49;   // +/- 0.36 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ji  -1.23;   // +/- 0.16 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ij  -440;   // +/- 210 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ji  -96;   // +/- 86 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "fbcf955965ba02be";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.7b00945.dat";
+            doi       "10.1021/acs.jced.7b00945";
+            sha256    "7a094d2fcbf64ff45ed75e2fb055cd819d00874e7fa16d6e6ff8eadce98e8526";
+            provenance measured;
+            archiveFile "acs.jced.7b00945.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-HE-j.tca.2009.06.004-b0.dat";
+            doi       "10.1016/j.tca.2009.06.004";
+            sha256    "e977b2a7ca1fe3483587e3c865049752b66d247b0ab1878c5d2a14418ea819cf";
+            provenance measured;
+            archiveFile "j.tca.2009.06.004.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.6b00264.dat";
+            doi       "10.1021/acs.jced.6b00264";
+            sha256    "4f9d0dc0ecb5375f341dae495d5b01abdd1a0b783288839e298f3597fd195101";
+            provenance measured;
+            archiveFile "acs.jced.6b00264.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.999; n 79; }
+            validation  { min 0.1792; max 0.5845; n 6; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.29963;
+        acceptanceMaxAADPct 0.13;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4279 K) plus 0.1 K, over their mean T (406.19 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ij  4.70;   // +/- 0.55 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ji  -1.99;   // +/- 0.29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ij  -630;   // +/- 310 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ji  -10;   // +/- 150 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "fbcf955965ba02be";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.7b00945.dat";
+            doi       "10.1021/acs.jced.7b00945";
+            sha256    "7a094d2fcbf64ff45ed75e2fb055cd819d00874e7fa16d6e6ff8eadce98e8526";
+            provenance measured;
+            archiveFile "acs.jced.7b00945.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-HE-j.tca.2009.06.004-b0.dat";
+            doi       "10.1016/j.tca.2009.06.004";
+            sha256    "e977b2a7ca1fe3483587e3c865049752b66d247b0ab1878c5d2a14418ea819cf";
+            provenance measured;
+            archiveFile "j.tca.2009.06.004.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.6b00264.dat";
+            doi       "10.1021/acs.jced.6b00264";
+            sha256    "4f9d0dc0ecb5375f341dae495d5b01abdd1a0b783288839e298f3597fd195101";
+            provenance measured;
+            archiveFile "acs.jced.6b00264.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.999; n 79; }
+            validation  { min 0.1792; max 0.5845; n 6; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.32981;
+        acceptanceMaxAADPct 0.13;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4279 K) plus 0.1 K, over their mean T (406.19 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha20_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ij  4.70;   // +/- 0.55 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ji  -1.99;   // +/- 0.29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ij  -630;   // +/- 310 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ji  -10;   // +/- 150 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "fbcf955965ba02be";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.7b00945.dat";
+            doi       "10.1021/acs.jced.7b00945";
+            sha256    "7a094d2fcbf64ff45ed75e2fb055cd819d00874e7fa16d6e6ff8eadce98e8526";
+            provenance measured;
+            archiveFile "acs.jced.7b00945.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-HE-j.tca.2009.06.004-b0.dat";
+            doi       "10.1016/j.tca.2009.06.004";
+            sha256    "e977b2a7ca1fe3483587e3c865049752b66d247b0ab1878c5d2a14418ea819cf";
+            provenance measured;
+            archiveFile "j.tca.2009.06.004.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.6b00264.dat";
+            doi       "10.1021/acs.jced.6b00264";
+            sha256    "4f9d0dc0ecb5375f341dae495d5b01abdd1a0b783288839e298f3597fd195101";
+            provenance measured;
+            archiveFile "acs.jced.6b00264.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.999; n 79; }
+            validation  { min 0.1792; max 0.5845; n 6; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.32982;
+        acceptanceMaxAADPct 0.13;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4279 K) plus 0.1 K, over their mean T (406.19 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ij  2.43;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ji  -0.649;   // +/- 0.074 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ij  -270;   // +/- 130 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ji  -154;   // +/- 43 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "fbcf955965ba02be";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.7b00945.dat";
+            doi       "10.1021/acs.jced.7b00945";
+            sha256    "7a094d2fcbf64ff45ed75e2fb055cd819d00874e7fa16d6e6ff8eadce98e8526";
+            provenance measured;
+            archiveFile "acs.jced.7b00945.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-HE-j.tca.2009.06.004-b0.dat";
+            doi       "10.1016/j.tca.2009.06.004";
+            sha256    "e977b2a7ca1fe3483587e3c865049752b66d247b0ab1878c5d2a14418ea819cf";
+            provenance measured;
+            archiveFile "j.tca.2009.06.004.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.6b00264.dat";
+            doi       "10.1021/acs.jced.6b00264";
+            sha256    "4f9d0dc0ecb5375f341dae495d5b01abdd1a0b783288839e298f3597fd195101";
+            provenance measured;
+            archiveFile "acs.jced.6b00264.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.999; n 79; }
+            validation  { min 0.1792; max 0.5845; n 6; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.25563;
+        acceptanceMaxAADPct 0.13;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4279 K) plus 0.1 K, over their mean T (406.19 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_alpha47_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        notValidated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ij  2.43;   // +/- 0.21 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.a_ji  -0.649;   // +/- 0.074 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ij  -270;   // +/- 130 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.water-ethyleneGlycol.b_ji  -154;   // +/- 43 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "fbcf955965ba02be";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.7b00945.dat";
+            doi       "10.1021/acs.jced.7b00945";
+            sha256    "7a094d2fcbf64ff45ed75e2fb055cd819d00874e7fa16d6e6ff8eadce98e8526";
+            provenance measured;
+            archiveFile "acs.jced.7b00945.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-je2008704.dat";
+            doi       "10.1021/je2008704";
+            sha256    "f24eca1286fb3d1fc4611eaf05bc771813d0dc41e81cf37c0c49b3ea9b871758";
+            provenance measured;
+            archiveFile "je2008704.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-HE-j.tca.2009.06.004-b0.dat";
+            doi       "10.1016/j.tca.2009.06.004";
+            sha256    "e977b2a7ca1fe3483587e3c865049752b66d247b0ab1878c5d2a14418ea819cf";
+            provenance measured;
+            archiveFile "j.tca.2009.06.004.xml";
+            system    "water + ethyleneGlycol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/water-ethyleneGlycol-bubble-acs.jced.6b00264.dat";
+            doi       "10.1021/acs.jced.6b00264";
+            sha256    "4f9d0dc0ecb5375f341dae495d5b01abdd1a0b783288839e298f3597fd195101";
+            provenance measured;
+            archiveFile "acs.jced.6b00264.xml";
+            system    "water + ethyleneGlycol";
+            pressure  "101300.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.02; max 0.999; n 79; }
+            validation  { min 0.1792; max 0.5845; n 6; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.25563;
+        acceptanceMaxAADPct 0.13;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4279 K) plus 0.1 K, over their mean T (406.19 K)";
+    }
+}
+
+);
