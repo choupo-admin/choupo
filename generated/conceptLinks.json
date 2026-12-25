@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 433,
-  "linkCount": 1857,
-  "chapterCount": 195,
+  "conceptCount": 436,
+  "linkCount": 1871,
+  "chapterCount": 196,
   "concepts": [
     {
       "id": "exact-differential",
@@ -799,6 +799,10 @@
       "title": "Absorption: dissolve, pump, boil out",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "absorption-chiller",
           "marks": 1
         },
@@ -926,6 +930,51 @@
       "toolLabel": "Liquid effluents",
       "key": "oxygen-or-sludge-the-load-goes-somewhere",
       "title": "Oxygen or sludge: the load goes somewhere",
+      "linkedFrom": []
+    },
+    {
+      "id": "neural-network",
+      "name": "Neural network",
+      "terms": [
+        "neural network",
+        "neural networks"
+      ],
+      "not": [],
+      "tool": "networks-in-thermodynamics",
+      "toolLabel": "Networks inside thermodynamics",
+      "key": "from-a-straight-line-to-a-bent-line",
+      "title": "From a straight line to a bent line",
+      "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "backpropagation",
+      "name": "Backpropagation",
+      "terms": [
+        "backpropagation"
+      ],
+      "not": [],
+      "tool": "networks-in-thermodynamics",
+      "toolLabel": "Networks inside thermodynamics",
+      "key": "one-step-of-training-by-hand",
+      "title": "One step of training, by hand",
+      "linkedFrom": []
+    },
+    {
+      "id": "overfitting",
+      "name": "Overfitting",
+      "terms": [
+        "overfitting"
+      ],
+      "not": [],
+      "tool": "networks-in-thermodynamics",
+      "toolLabel": "Networks inside thermodynamics",
+      "key": "one-step-of-training-by-hand",
+      "title": "One step of training, by hand",
       "linkedFrom": []
     },
     {
@@ -1357,6 +1406,10 @@
       "title": "Correlated values: vapor pressure and the acentric factor",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "open-molecular-tools",
           "marks": 1
         },
@@ -1407,6 +1460,10 @@
       "key": "area-test-of-herington",
       "title": "Area test of Herington",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "four-ways-mixture",
           "marks": 1
@@ -1542,6 +1599,10 @@
       "key": "the-activity-coefficient-and-the-excess-gibbs-energy",
       "title": "The activity coefficient and the excess Gibbs energy",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "calorimetry",
           "marks": 1
@@ -1866,6 +1927,10 @@
       "title": "NRTL equation",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "property-data-sources",
           "marks": 1
         },
@@ -1951,6 +2016,10 @@
       "key": "uniquac-equation",
       "title": "UNIQUAC equation",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "open-molecular-tools",
           "marks": 1
@@ -2153,6 +2222,10 @@
       "key": "activity-coefficient-by-group-contributions",
       "title": "Activity coefficient by group contributions",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "open-molecular-tools",
           "marks": 1
@@ -3151,6 +3224,10 @@
       "title": "What each family asks, and what the catalogue holds",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "property-data-sources",
           "marks": 1
         },
@@ -3185,6 +3262,10 @@
       "key": "what-each-family-asks-and-what-the-catalogue-holds",
       "title": "What each family asks, and what the catalogue holds",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "choosing-a-model",
           "marks": 1
@@ -3418,6 +3499,10 @@
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "networks-in-thermodynamics",
           "marks": 1
         },
         {
@@ -3713,6 +3798,10 @@
       "title": "What cannot vary independently",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "property-trust",
           "marks": 1
         },
@@ -3915,6 +4004,10 @@
         },
         {
           "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
+          "tool": "networks-in-thermodynamics",
           "marks": 1
         },
         {
@@ -5198,6 +5291,10 @@
       "key": "the-first-bubble-and-the-last-drop",
       "title": "The first bubble and the last drop",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "database-to-parameters",
           "marks": 1
@@ -14106,6 +14203,69 @@
         {
           "concept": "steady-state",
           "in": "A tank that grows its own catalyst"
+        }
+      ]
+    },
+    {
+      "tool": "networks-in-thermodynamics",
+      "label": "Networks inside thermodynamics",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "activity-coefficient",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "pair-parameter",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "neural-network",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "uniquac",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "absorption-refrigeration",
+          "in": "A tolerance, and what it costs"
+        },
+        {
+          "concept": "tie-line",
+          "in": "What two fitted numbers can hold"
+        },
+        {
+          "concept": "nrtl",
+          "in": "What two fitted numbers can hold"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "From a straight line to a bent line"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "One function, placed where thermodynamics wants it"
+        },
+        {
+          "concept": "herington-area-test",
+          "in": "One function, placed where thermodynamics wants it"
+        },
+        {
+          "concept": "unifac",
+          "in": "A molecule as numbers"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "A molecule as numbers"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "A molecule as numbers"
+        },
+        {
+          "concept": "predictive-model",
+          "in": "Without a pair: what the engine does today"
         }
       ]
     },

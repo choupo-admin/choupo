@@ -7761,6 +7761,85 @@ temperatures alone gave $h^E=+298$~J/mol at this state with a smaller mean error
 model gives $-512$~J/mol where $-770$ was measured.  The rows are recorded by \file{bin/curate/c1050\_excess\_rows.py}; halving its step of 1~K moves
 $h^E$ by less than 0.1~J/mol.
 
+\subsection{A network inside the Gibbs--Duhem relation, and one predicted pair judged}\label{sec:networks-inside-thermodynamics}
+The EduTool \emph{Networks inside thermodynamics} (C1075) answers two questions for a mixture with no measured pair: how a flexible fitted
+function can be placed so that it cannot break the Gibbs--Duhem relation, and what one published prediction is worth in the units of a design.  The
+engine holds no neural network and none was run; the chapter's miniature is arithmetic of the page, and its runs are native runs stored by
+\file{bin/curate/c1075\_network\_rows.py}.
+
+\paragraph{One function for both activity coefficients.}  Let $N(x_1)$ be any differentiable function and set, for a binary liquid,
+\begin{equation}
+  \frac{g^E}{\Rgas T}=x_1x_2\,N(x_1),\qquad x_2=1-x_1 . \label{eq:network-ge}
+\end{equation}
+The tangent rule of Eq.~\eqref{eq:excess-tangent}, with $(x_1x_2N)'=(x_2-x_1)N+x_1x_2N'$ and a dash for the derivative with respect to $x_1$, gives
+\begin{equation}
+  \ln\gamma_1=x_2^{2}\,(N+x_1N'),\qquad \ln\gamma_2=x_1^{2}\,(N-x_2N') . \label{eq:network-gammas}
+\end{equation}
+Each $\gamma_i$ is one in its own pure liquid whatever $N$ is.  Differentiating,
+\[ (\ln\gamma_1)'=-2x_2(N+x_1N')+x_2^{2}(2N'+x_1N''),\qquad (\ln\gamma_2)'=2x_1(N-x_2N')+x_1^{2}(2N'-x_2N''), \]
+and the weighted sum vanishes term by term:
+\begin{equation}
+  x_1(\ln\gamma_1)'+x_2(\ln\gamma_2)'=0\quad\text{for any }N . \label{eq:network-duhem}
+\end{equation}
+The relation holds by construction, at constant temperature and pressure; it says that the two coefficients agree with each other and nothing about
+their agreement with a measurement.  The first published network of this kind\cite{Specht2024} writes $g^E/\Rgas T$ as the output of the
+network times $x_1(1-x_1)$ times a factor that vanishes when the two molecules are the same; its successor\cite{Hoffmann2026} extends the form to
+any number of components and trains it also on heats of mixing and on liquid-liquid compositions.
+
+\paragraph{The other way, and its area.}  Two separate functions, $\ln\gamma_1=x_2^{2}(p+qx_1)$ and $\ln\gamma_2=x_1^{2}(r+sx_1)$, have four free
+numbers.  Eq.~\eqref{eq:network-gammas} with $N=a+bx_1$ gives $p=a$, $q=s=2b$, $r=a-b$, so the relation leaves two.  The area test of
+Section~\ref{ch:fitted-model-limits} reads, in closed form,
+\begin{equation}
+  \int_0^1\ln\frac{\gamma_1}{\gamma_2}\,\mathrm{d}x_1=\frac{p}{3}+\frac{q}{12}-\frac{r}{3}-\frac{s}{4}, \label{eq:network-area}
+\end{equation}
+which is zero when $r=p-q/2$ and $s=q$.  With $p=1.2$, $q=1.6$, $r=0.4$ it is $(1.6-s)/4$: $+0.150$ at $s=1.0$.  A model with a nonzero area returns
+one $\ln\gamma_1$ from its formula and another from its own $g^E=\Rgas T\sum_i x_i\ln\gamma_i$ through Eq.~\eqref{eq:excess-tangent}.
+
+\paragraph{One step of training.}  With $g^E/\Rgas T=a\,x_1x_2$ and one datum $\ln\gamma_1^\mathrm{meas}$ at $x_1$, the loss is
+$L=(a\,x_2^{2}-\ln\gamma_1^\mathrm{meas})^{2}$ and the chain rule gives $\mathrm{d}L/\mathrm{d}a=2\,(a\,x_2^{2}-\ln\gamma_1^\mathrm{meas})\,[x_1x_2+x_2(1-2x_1)]$; the
+bracket is the derivative of Eq.~\eqref{eq:network-gammas} with respect to $a$, so the differentiation of thermodynamics is one link of the chain.  A
+step is $a\leftarrow a-\eta\,\mathrm{d}L/\mathrm{d}a$.  With $x_1=0.3$, a datum of 0.60, $a=1.0$ and $\eta=2$: $L=0.0121$, $\mathrm{d}L/\mathrm{d}a=-0.1078$, $a=1.2156$,
+$L=1.9\times10^{-5}$.
+
+\paragraph{A molecule as numbers.}  Group contribution counts groups (Section~\ref{sec:unifac}).  A graph method gives each atom a list of numbers
+and lets every atom mix in those of its neighbors, round after round; the chapter's miniature is $h_i\leftarrow h_i+\frac{1}{n_i}\sum_j h_j$ over the
+$n_i$ neighbors of atom $i$, with the count of hydrogens as the one number, and for ethyl acetate it turns $(3,2,0,0,0,3)$ into $(5,3.5,1,1,0,3)$.
+A published method of this kind returns the three Antoine constants of a pure liquid\cite{HoffmannGrappa2025}.
+
+\paragraph{The declared tolerance.}  For a mixture without a dedicated formulation the project declares a mean error of 2~K in a boiling temperature
+and of 15~\% of each mass fraction, and twice that for any single point.  It is a choice of the project, taken from no source.  With
+$\mathrm{d}\ln P/\mathrm{d}T=0.0357$~K$^{-1}$ for the boiling two layers of ethyl acetate and water at 343.55~K, 2~K is 7.4~\% in pressure, hence about
+0.07 in $\ln\gamma$; 15~\% of a small solubility is $\ln 1.15=0.14$ in $\ln\gamma$ at infinite dilution.
+
+\paragraph{As implemented: what the runs are.}  A copy of \code{props/compare/aniline01\_water\_lle} with ethyl acetate and water carries a UNIQUAC
+pair typed in the case, of the form
+\[ \tau_{ij}=\exp\!\left[-\frac{a_{ij}+b_{ij}T+c_{ij}T^{2}}{T}\right] \]
+(\file{src/thermo/activityCoefficient/UNIQUAC.cpp}:96, 271): six numbers
+handed to the project as a network's prediction rewritten in that form.  What the engine does with such a case:
+\begin{itemize}
+\item a pair typed in the case is announced as not reviewed: \file{src/thermo/ThermoPackageBuilder.cpp}:100;
+\item without the pair the run is refused, with four ways out: \file{src/thermo/ApproximationAuthorisation.cpp}:68;
+\item the provenance word for a model's prediction stored as a value is \code{predictive}, \file{src/core/Origin.H}:63, and no pair record
+of the catalogue carries it today;
+\item the two layers come from \code{propertyScanBinary}: \file{src/propertyOps/PropertyScanBinary.cpp}:120.
+\end{itemize}
+The boiling temperature of two layers is found by the recorder, by Newton steps on $\ln P_\mathrm{bubble}$ of both layers of a scan; the two
+pressures agree within $10^{-4}$.
+
+\paragraph{The state of the chapter.}  Against the critical evaluation of the measured mutual solubilities\cite{GetzenHefterMaczynski1992} the typed
+pair gives 10.71 mass~\% of ester in the water layer at 298.15~K where $7.4\pm0.3$ is recommended ($+45$~\%; $+27$ to $+74$~\% from 273 to 343~K), and
+3.06 mass~\% of water in the ester layer where $3.16\pm0.08$ is recommended (mean 10~\%, largest 23~\%).  Its two layers boil at 343.65~K under 1~atm,
+against 343.55 and 343.40~K in two studies compiled in the same volume.  On the same case the engine's original group-contribution model gives 6.25
+and the modified one 7.70 mass~\% of ester in the water layer.  This is one pair of liquids in a converted form: it ranks no method.  For
+1-butanol and water, on the measured files of \code{props/curation/curate14\_nrtl\_butanol\_water} (38 tie lines from 23 files, and a series of 15
+bubble points at 101.3~kPa\cite{Lladosa2008}), an NRTL pair of two numbers fitted to the bubble points holds them within 0.14~K on average and puts
+1.80 mass~\% of butanol in the water layer at 298.15~K where 6.2 to 8.0 are measured; fitted to tie lines it misses the bubble points by 2.2~K on average and
+the water layer by 32~\% on average; the catalogue's record of five numbers gives 1.9~K, 6~\% and 4~\%.
+
+\paragraph{Validity.}  Ideal-gas vapor and no effect of pressure on the liquid, in every run.  The miniature proves the mechanism and not the accuracy
+of any published network.  The tie lines of 1-butanol and water were transcribed from an archive and not read back against the articles.  The share
+of mixtures that any method keeps inside the declared tolerance was not measured.
+
 \subsection{Ideal solution}
 
 If $\Gex = 0$, then $\gamma_i = 1$ for every component. Raoult's law:
@@ -54859,6 +54938,30 @@ Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 
 \bibitem{OIMLR22} International Organization of Legal Metrology, \emph{International Alcoholometric Tables}, International Recommendation R~22, Paris
 (1973). Table~I: density of ethanol--water mixtures by mass fraction and temperature; the row of 25~\textdegree C read on pp.~24 and 25.
+
+\bibitem{Specht2024} Specht, T., Nagda, M., Fellenz, S., Mandt, S., Hasse, H., \& Jirasek, F.,
+``HANNA: hard-constraint neural network for consistent activity coefficient prediction'',
+\emph{Chem.\ Sci.}, 15(47), 19777--19786 (2024), doi:10.1039/d4sc05115g.  The excess Gibbs energy written as a
+network's output times $x_1(1-x_1)$, so that the Gibbs--Duhem relation holds by construction.
+
+\bibitem{Hoffmann2026} Hoffmann, M., Specht, T., G\"ottl, Q., Burger, J., Mandt, S., Hasse, H., \& Jirasek, F.,
+``Thermodynamically consistent machine learning model for excess Gibbs energy'',
+\emph{Nat.\ Commun.}, 17, 3485 (2026), doi:10.1038/s41467-026-71430-y.  The same construction for any number of
+components, trained also on heats of mixing and on liquid-liquid compositions.
+
+\bibitem{HoffmannGrappa2025} Hoffmann, M., Hasse, H., \& Jirasek, F.,
+``GRAPPA---A hybrid graph neural network for predicting pure component vapor pressures'',
+\emph{Chem.\ Eng.\ J.\ Adv.}, 22, 100750 (2025), doi:10.1016/j.ceja.2025.100750.  A molecule read as a graph; the output
+is the three constants of the Antoine equation.
+
+\bibitem{GetzenHefterMaczynski1992} Getzen, F., Hefter, G., \& Maczynski, A.\ (eds.),
+\emph{Esters with Water. Part I: Esters 2-C to 6-C}, IUPAC Solubility Data Series, vol.~48, Pergamon Press, Oxford (1992).
+The critical evaluation of ethyl acetate with water by G.~T.~Hefter: Tables~2 and~3, pp.~63--67.
+
+\bibitem{Lladosa2008} Lladosa, E., Mont\'on, J.~B., Burguet, M.~C., \& Mu\~noz, R.,
+``Phase equilibrium for the esterification reaction of acetic acid + butan-1-ol at 101.3 kPa'',
+\emph{J.\ Chem.\ Eng.\ Data}, 53(1), 108--115 (2008), doi:10.1021/je700411p.  The bubble points of 1-butanol with water
+at 101.3~kPa held in the measured files of \code{curate14\_nrtl\_butanol\_water}.
 
 \bibitem{Abrams1975} Abrams, D. S., \& Prausnitz, J. M., ``Statistical
 Thermodynamics of Liquid Mixtures: A New Expression for the Excess Gibbs

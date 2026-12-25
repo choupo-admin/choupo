@@ -545,6 +545,9 @@ const ColumnConvergenceTool = lazy(() =>
 const EffluentTreatmentTool = lazy(() =>
   import("./methods/EffluentTreatmentTool.js")
     .then((m) => ({ default: m.EffluentTreatmentTool })));
+const NetworksInThermodynamicsTool = lazy(() =>
+  import("./methods/NetworksInThermodynamicsTool.js")
+    .then((m) => ({ default: m.NetworksInThermodynamicsTool })));
 const AbsorptionChillerTool = lazy(() =>
   import("./methods/AbsorptionChillerTool.js")
     .then((m) => ({ default: m.AbsorptionChillerTool })));
@@ -1017,6 +1020,7 @@ export function MethodsWorkspace() {
               : tool === "operating-window" ? <OperatingWindowTool />
               : tool === "effluent-treatment" ? <EffluentTreatmentTool />
               : tool === "absorption-chiller" ? <AbsorptionChillerTool />
+              : tool === "networks-in-thermodynamics" ? <NetworksInThermodynamicsTool />
               : tool === "steam-distillation" ? <SteamDistillationTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />

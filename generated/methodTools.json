@@ -1277,6 +1277,7 @@
         "property-origins",
         "property-data-sources",
         "property-trust",
+        "networks-in-thermodynamics",
         "least-squares",
         "sentence-to-decision",
         "choosing-a-model",
@@ -1308,7 +1309,8 @@
           "tools": [
             "property-origins",
             "property-data-sources",
-            "property-trust"
+            "property-trust",
+            "networks-in-thermodynamics"
           ]
         },
         {
@@ -2492,7 +2494,7 @@
     {
       "id": "property-estimation",
       "title": "Properties and estimation",
-      "intro": "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
+      "intro": "Where a property number comes from, which source to take it from, whether a set of data is consistent, and what a prediction is worth where nothing was measured.",
       "href": "/app/?workspace=methods&family=property-estimation",
       "steps": [
         {
@@ -2512,6 +2514,12 @@
           "label": "Consistency",
           "why": "Consistency tests of property records and measured equilibrium data.",
           "href": "/app/?workspace=methods&tool=property-trust"
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "label": "Networks",
+          "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
+          "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         }
       ]
     },
@@ -2632,8 +2640,8 @@
       ]
     }
   ],
-  "liveTools": 197,
-  "registryTools": 197,
+  "liveTools": 198,
+  "registryTools": 198,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2788,6 +2796,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=effluent-treatment"
+    },
+    {
+      "id": "networks-in-thermodynamics",
+      "label": "Networks inside thermodynamics",
+      "blurb": "A neural network by hand, and one predicted pair put on trial.",
+      "level": "core",
+      "discipline": "Property data & parameters",
+      "teaches": "What a neural network is, for a reader who knows activity coefficients and has never seen one, and how far one published prediction can be trusted in a design: a decanter of ethyl acetate and water without a measured pair; a declared tolerance of 2 K and 15 % of each mass fraction, and what it costs; how much a pair of two fitted numbers can hold, on 1-butanol and water; hinges added into a bent line; one function placed as the excess Gibbs energy so that the Gibbs-Duhem relation holds for any network; one step of training by the chain rule; a molecule turned into numbers as groups, as a graph and as a line of text; the published methods with their own scores; and what the engine does today with two liquids that its catalogue of pairs does not list.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
     },
     {
       "id": "absorption-chiller",

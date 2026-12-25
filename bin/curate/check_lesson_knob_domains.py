@@ -157,6 +157,10 @@ DOMAINS = [
     (M + "absorptionChillerFacts.ts", "generatorTemperature", 80.6, 99.0,
      "the generator temperature of libr04_single_effect_chiller: below 80.6 degC the weak solution does not boil at 7.384 kPa and at 99 degC the "
      "strong solution would leave the exchanger below its crystallization line; the knob runs over the eighteen recorded rows, 81 to 98 (C1061)", False),
+    (M + "networksInThermodynamicsFacts.ts", "directS", None, None,
+     "the number s of a two-formula model of ln gamma written for the page, ln gamma2 = x1^2 (r + s x1); it is page arithmetic on a miniature "
+     "model, any real value is a valid formula, and no property of a substance is computed from it; the knob runs 1.0 to 2.2 around the "
+     "1.6 at which the two forms of the page are the same model (C1075)", False),
     (M + "absorptionChillerFacts.ts", "exchangerEffectiveness", 0.0, 0.81,
      "the effectiveness of the solution exchanger with the generator at 90 degC: above about 0.81 the weak solution begins to boil in it and the "
      "strong solution would leave colder than the weak one enters; the knob runs over the eight recorded rows, 0.1 to 0.8 (C1061)", False),

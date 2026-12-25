@@ -8815,6 +8815,80 @@
           }
         }
       ]
+    },
+    "networks-in-thermodynamics": {
+      "references": [
+        {
+          "text": "Getzen, F.; Hefter, G.; Maczynski, A., editors (1992). Esters with Water. Part I: Esters 2-C to 6-C. IUPAC Solubility Data Series, volume 48. Pergamon Press, Oxford.",
+          "url": "https://srdata.nist.gov/solubility/IUPAC/SDS-48/SDS-48.pdf",
+          "note": "The critical evaluation of ethyl acetate with water by G. T. Hefter: Table 2 (pages 63 and 64) and Table 3 (pages 66 and 67) give the recommended and tentative solubilities of Example 1 with their uncertainties; pages 108 and 117 give the boiling temperature of the two layers.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the PDF of the volume at srdata.nist.gov/solubility/IUPAC/SDS-48 was opened and its pages 63 to 67, 108 and 117 read as page images (PDF pages 76 to 80 for the two tables); every value typed in the recorder was compared with the image",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Specht, T.; Nagda, M.; Fellenz, S.; Mandt, S.; Hasse, H.; Jirasek, F. (2024). HANNA: hard-constraint neural network for consistent activity coefficient prediction. Chemical Science 15(47), 19777–19786.",
+          "doi": "10.1039/d4sc05115g",
+          "note": "The first network of section 8: its measurements, its test set, its form of the excess Gibbs energy and its size.  The pages quoted in the chapter are those of its open preprint, arXiv 2407.18011.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/d4sc05115g: authors, title, journal, volume, issue, pages and year matched; the preprint arXiv:2407.18011 was read for the figures quoted, each with its page",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Hoffmann, M.; Specht, T.; Göttl, Q.; Burger, J.; Mandt, S.; Hasse, H.; Jirasek, F. (2026). Thermodynamically consistent machine learning model for excess Gibbs energy. Nature Communications 17, 3485.",
+          "doi": "10.1038/s41467-026-71430-y",
+          "note": "The second network of section 8, trained also on heats of mixing and on liquid layers: its measurements, its own scores and where its measurements lie.  The pages quoted are those of its open preprint, arXiv 2509.06484, version 2.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/s41467-026-71430-y: authors, title, journal, volume, article number and year matched; the preprint arXiv:2509.06484v2 was read for the figures quoted, and its Figure 2a from a rendered image of page 7",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Hoffmann, M.; Hasse, H.; Jirasek, F. (2025). GRAPPA—A hybrid graph neural network for predicting pure component vapor pressures. Chemical Engineering Journal Advances 22, 100750.",
+          "doi": "10.1016/j.ceja.2025.100750",
+          "note": "The method of sections 7 and 8 that reads a molecule as a graph and returns the constants of the Antoine equation.  The pages quoted are those of its open preprint, arXiv 2501.08729.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ceja.2025.100750: authors, title, journal, volume, article number and year matched; the preprint arXiv:2501.08729 was read for the figures quoted, each with its page",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Fredenslund, Aa.; Jones, R. L.; Prausnitz, J. M. (1975). Group-contribution estimation of activity coefficients in nonideal liquid mixtures. AIChE Journal 21(6), 1086–1099.",
+          "doi": "10.1002/aic.690210607",
+          "note": "The group-contribution method with the original table: the first way of section 7 and one of the two runs beside the predicted pair.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690210607: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit); the wording is that of the other lessons that cite it",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Gmehling, J.; Li, J.; Schiller, M. (1993). A modified UNIFAC model. 2. Present parameter matrix and results for different thermodynamic properties. Ind. Eng. Chem. Res. 32(1), 178–193.",
+          "doi": "10.1021/ie00013a024",
+          "note": "The group-contribution method with the modified table, the other run beside the predicted pair.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00013a024: authors, title, container, volume, issue and pages matched (open tools page); the wording is that of the other lesson that cites it",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Lladosa, E.; Montón, J. B.; Burguet, M. C.; Muñoz, R. (2008). Phase Equilibrium for the Esterification Reaction of Acetic Acid + Butan-1-ol at 101.3 kPa. Journal of Chemical & Engineering Data 53(1), 108–115.",
+          "doi": "10.1021/je700411p",
+          "note": "The fifteen boiling points of 1-butanol with water at 101.3 kPa of Example 4, as the measured files of the engine's case hold them; the article itself was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/je700411p: authors, title, journal, volume, issue and pages matched; the points are those of the file of the shipped case that names this DOI",
+            "date": "2026-12-25"
+          }
+        }
+      ]
     }
   }
 }

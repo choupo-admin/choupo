@@ -74,6 +74,7 @@ path = [
   "gui/src/ui/methods/crystallizationTable.json",
   "gui/src/ui/methods/calorimetryTable.json",
   "gui/src/ui/methods/absorptionChillerTable.json",
+  "gui/src/ui/methods/networksInThermodynamicsTable.json",
   "gui/src/ui/methods/effluentTreatmentTable.json",
   "gui/src/ui/methods/operatingWindowTable.json",
   "gui/src/ui/methods/columnConvergenceTable.json",
