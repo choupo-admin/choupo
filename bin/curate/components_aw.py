@@ -206,7 +206,7 @@ D = {
     notes={"Tc": "one measurement, Gonikberg and Zhulin 1959, 338 +-2 C, with decomposition observed",
            "Pc": "no measured value was found. The measured vapour pressures fit best near 4.40 MPa at this Tc. Tc and Pc go together: do not change one alone",
            "dHf_298": "Not used: -10.8 kJ/mol of Domalski and Hearing 1993, which rests on one combustion measurement of 1938 that this evaluation does not believe reliable, and -12.4 of the NIST-JANAF table",
-           "s_298": "third law: 343.0 from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar)",
+           "s_298": "third law: 343.0 from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar). The NASA Glenn coefficients (NASA/TP-2002-211556) give 341.03, and the same -24.2 kJ/mol for the enthalpy",
            "vaporPressure": "Three laboratories; nothing between 323 and 391 K. Over that gap the curve is within 1.8 % of the measurements of Polak et al. 1970 (10.1021/je60045a041), 301-381 K, read via the NIST WebBook",
            "HvapTb": "0.3 % above the heat measured near the boiling point by Mathews 1926 (10.1021/ja01414a002), read via the NIST WebBook",
            "Vliq": "two points, 1622.745 in 10.1021/je900278v and 1625.0 kg/m3 in 10.1016/j.jct.2005.12.009, repeat at 298.15 K their own groups' values of 293.15 K; the median does not depend on them",

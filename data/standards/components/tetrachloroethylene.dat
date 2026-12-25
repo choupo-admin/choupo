@@ -180,7 +180,7 @@ provenance
         origin        literature;
         method        "ideal-gas value at 298.15 K and 1 bar";
         source        "Chase, M.W., Jr. NIST-JANAF Thermochemical Tables, 4th ed. J. Phys. Chem. Ref. Data Monograph 9 (1998), table C-117, tetrachloroethene, ideal gas, read on the table's page at janaf.nist.gov";
-        notes         "third law: 343.0 from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar)";
+        notes         "third law: 343.0 from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar). The NASA Glenn coefficients (NASA/TP-2002-211556) give 341.03, and the same -24.2 kJ/mol for the enthalpy";
         reviewStatus  interim;
     }
     vaporPressure
