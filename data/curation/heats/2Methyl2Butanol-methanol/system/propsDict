@@ -53,7 +53,19 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 4.1417, a_ji
+  -3.5158, b_ij -1389.5431, b_ji 1169.6354, alpha 0.300; largest
+  correlation 0.994. Catalogue record -> this fit: mean |dT| 0.032 ->
+  0.033 K (max 0.088 -> 0.107) over 24 bubble points of 1 article(s);
+  mean |dH| 857 -> 49 J/mol (max 1263 -> 111) over 10 heats of 1
+  article(s); temperatures of nine that split the liquid 0 -> 0.
+  fit_nrtl_alpha did not converge (alpha 0.470) and is removed. UNIQUAC:
+  ACCEPTED. fit_uniquac: a_ij 1134.2628, a_ji -1376.8842, b_ij -3.6498,
+  b_ji 4.8470; largest correlation 0.991. Catalogue record -> this fit:
+  mean |dT| 0.027 -> 0.029 K (max 0.054 -> 0.072) over 24 bubble points
+  of 1 article(s); mean |dH| 1096 -> 48 J/mol (max 1594 -> 114) over 10
+  heats of 1 article(s); temperatures of nine that split the liquid 0 ->
+  0.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -148,52 +160,6 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
-        }
-    }
-    {
-        name        fit_nrtl_alpha;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-2Methyl2Butanol.a_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-2Methyl2Butanol.a_ji;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-2Methyl2Butanol.b_ij;  initial -20.06786856;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-2Methyl2Butanol.b_ji;  initial 18.44038732;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-2Methyl2Butanol.alpha;  initial 0.3;  min 0.2;  max 0.47; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model NRTL;
-                binaryParameters { methanol-2Methyl2Butanol { i methanol; j 2Methyl2Butanol; a_ij 0; a_ji 0; b_ij -20.06786856; b_ji 18.44038732; alpha 0.3; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/methanol-2Methyl2Butanol-bubble-je060476j.dat";  role fit; }
-            { dataset "constant/archiveExtracts/methanol-2Methyl2Butanol-HE-je101031j-b12.dat";  role fit; }
-        );
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( methanol 2Methyl2Butanol );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   40.92;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1268 J/mol) = 63.4 J/mol, times sqrt(10 heats / 24 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_nrtl_alpha.csv;
         }
     }
     {

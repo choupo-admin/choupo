@@ -1,0 +1,134 @@
+/*---------------------------------------------------------------------------*\
+  NRTL binary interaction parameters --- 1122Tetrachloroethane(i) + dimethylSulfoxide(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair 1122Tetrachloroethane dimethylSulfoxide --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem.  The
+  articles under `evidence` are the source of the measurements; the NIST/TRC
+  ThermoML Archive located them.  No measured point is in this record or this tree.
+  The parameters are Choupo's own work.
+
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed. FRAME: ideal-gas
+  vapour, no Poynting term, the catalogue's own vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.154 -> 0.145 K
+  (max 0.206 -> 0.292) over 8 bubble points of 1 article(s); mean |dH|
+  2221 -> 132 J/mol (max 3549 -> 296) over 21 heats of 1 article(s);
+  temperatures of nine that split the liquid 0 -> 0.
+
+  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
+  until this one replaces it.
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide`, then run the case; it
+  writes 1122Tetrachloroethane-dimethylSulfoxide.proposal.dat.
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair { i 1122Tetrachloroethane; j dimethylSulfoxide; }
+
+components  ( 1122Tetrachloroethane  dimethylSulfoxide );
+model       NRTL;
+
+parameters
+{
+    i           1122Tetrachloroethane;
+    j           dimethylSulfoxide;
+    a_ij        3.15388757;
+    b_ij        -973.97960427;
+    a_ji        0.48157295;
+    b_ji        -466.14480282;
+    alpha       0.30000000;
+}
+
+provenance
+{
+    origin        fitted;
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
+    methodVersion "choupoProps Choupo-dev";
+    fittedInCase  "data/curation/heats/1122Tetrachloroethane-dimethylSulfoxide";
+    reviewStatus  interim;
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
+
+    evidence
+    (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";
+            doi       "10.1021/je700408x";
+            sha256    "3d78661118c686c53bd1a7f5ce423b273308b755ecb37d9070f3c17b2823e998";
+            provenance measured;
+            archiveFile "je700408x.xml";
+            system    "1122Tetrachloroethane + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-HE-j.tca.2007.08.008-b14.dat";
+            doi       "10.1016/j.tca.2007.08.008";
+            sha256    "39a81dee3711e111eacc172f2206f97bcbe5cfa18927ea08ac42c0c6ffc218b7";
+            provenance measured;
+            archiveFile "j.tca.2007.08.008.xml";
+            system    "1122Tetrachloroethane + dimethylSulfoxide";
+        }
+    );
+    fingerprint "3a3f028fe90a65cb";   // of the declaration, frozen before the fit
+
+    //  IN-SAMPLE: the model reproducing the very points it was
+    //  fitted to.  It is NOT a validation; see the block below.
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          6.74603937;
+    rms_K         0.16188350;
+    nDataPoints   29;
+    identifiable  true;
+    maxAbsCorr    0.98681100;
+
+    validity
+    {
+        temperature { min 298.15 K; max 454.55 K; }
+        pressure    { min 95300 Pa; max 95300 Pa; }
+        note        "the span of the FIT evidence; outside it the pair is an extrapolation";
+    }
+}
+
+validation
+{
+    verdict     validationRefused;
+
+    heldOut     none;   // every declared dataset carried `role fit`
+
+    acceptance  none;   // no band was declared before the fit, so no
+                        // pass/fail may be read out of the residual above
+}
+
+curation
+{
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        285.6 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   8;
+    meanAbsError                   0.1447 K;
+    meanAbsErrorBefore             0.1539 K;
+    maxAbsError                    0.2920 K;
+    maxAbsErrorBefore              0.2059 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     21;
+    heatMeanAbsError               132.3 J/mol;
+    heatMeanAbsErrorBefore         2221.3 J/mol;
+    heatMaxAbsError                296.0 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
+}

@@ -1384,3 +1384,61 @@ After the migration (bin/curate/migrate_c300_grade_labels.py, idempotent):
 singleLaboratory).  Vapour pressures keep the C285 rule and gained the basis
 line only.  Rule 3 (severe records out of the default catalogue) is measured,
 not done: see DEV.md 4c C300.
+
+## 14. Boiling points and heats of mixing in one fit: the rule and its pilot (2026-12-25)
+
+A record fitted to bubble temperatures alone fixes g^E at the boiling point and
+leaves its slope with temperature, which is the heat of mixing, to chance.
+`bin/choupo-curate pair A B --with-heats` (`bin/curate/pairs_heats.py`) fits
+both, for any pair the catalogue already holds; `pairs --with-heats
+--list|--declare|--run [--only ...]` does several.  The rule and its numbers are
+that file's docstring and constants; each case under `data/curation/heats/`
+carries its declaration, written and committed before the fit.  Nothing is
+promoted: `--promote` refuses, because no gate arm holds this rule yet.
+
+The pilot, catalogue record -> joint fit on the same points (all of them, the
+held-out articles included).  `held out`: the articles no fit saw.
+
+| pair, model | bubble mean, K | bubble max, K | heats mean, J/mol | held out | verdict |
+|---|---|---|---|---|---|
+| isopropanol-water, NRTL | 0.59 -> 0.73 | 3.40 -> 3.01 | 337 -> 72 | bubble 0.49 -> 0.73 K | no: bubble mean |
+| methylDiEthanolAmine-water, NRTL | 1.07 -> 1.03 | 2.39 -> 2.53 | 1474 -> 212 | none | yes, but see below |
+| 224Trimethylpentane-nButanol, NRTL | 0.55 -> 0.54 | 1.33 -> 1.42 | 211 -> 76 | heats 219 -> 62 J/mol | yes |
+| 224Trimethylpentane-nButanol, UNIQUAC | 0.57 -> 0.58 | 1.36 -> 1.49 | 83 -> 77 | heats 76 -> 64 J/mol | no: little gain, a false split |
+| ethanol-ethylAcetate, NRTL | 0.24 -> 0.23 | 1.58 -> 1.69 | 627 -> 46 | bubble 0.47 -> 0.50 K | yes |
+| ethylBenzene-monochlorobenzene, NRTL | 0.13 -> 0.12 | 0.38 -> 0.44 | 54 -> 2 | none | no: two starts differ |
+| 1122Tetrachloroethane-dimethylSulfoxide, NRTL | 0.15 -> 0.15 | 0.21 -> 0.29 | 2221 -> 132 | none | yes |
+| dimethylCarbonate-methanol, NRTL | 0.29 -> 0.24 | 1.64 -> 2.22 | 606 -> 42 | bubble 0.39 -> 0.37 K | no: bubble max |
+| diNButylEther-nButanol, NRTL | 0.22 -> 0.26 | 0.90 -> 0.71 | 221 -> 39 | none | yes |
+| diNButylEther-nButanol, UNIQUAC | 0.22 -> 0.29 | 0.88 -> 0.72 | 281 -> 37 | none | yes |
+| nHeptane-nPropylAcetate, NRTL | 0.14 -> 0.09 | 0.41 -> 0.44 | 491 -> 25 | heats 494 -> 43 J/mol | yes |
+| nHeptane-nPropylAcetate, UNIQUAC | 0.14 -> 0.09 | 0.41 -> 0.44 | 490 -> 25 | heats 495 -> 41 J/mol | yes |
+| benzene-ethanol, NRTL | 0.14 -> 0.14 | 0.24 -> 0.30 | 175 -> 56 | none | yes |
+| benzene-ethanol, UNIQUAC | 0.12 -> 0.13 | 0.31 -> 0.27 | 352 -> 46 | none | yes |
+| 2Methyl2Butanol-methanol, NRTL | 0.03 -> 0.03 | 0.09 -> 0.11 | 857 -> 49 | none | yes |
+| 2Methyl2Butanol-methanol, UNIQUAC | 0.03 -> 0.03 | 0.05 -> 0.07 | 1096 -> 48 | none | yes |
+| 14Dioxane-cyclohexane, NRTL | 0.41 -> 0.40 | 2.02 -> 3.12 | 642 -> 19 | none | no: bubble max |
+| 14Dioxane-cyclohexane, UNIQUAC | 0.52 -> 0.40 | 2.04 -> 3.10 | 607 -> 21 | none | no: bubble max |
+
+Where a pair has fewer than three articles of a property nothing is held out:
+its verdict is in-sample and says how well the form can serve both properties,
+not how well it predicts.
+
+What the pilot shows about the rule:
+
+* isopropanol + water: NRTL with alpha 0.30 does not serve both within the limits.
+  Fixing alpha at 0.20 or 0.47 moves the fitted bubble mean by 0.02 K only.
+* methylDiEthanolAmine + water passes and should not be promoted.  The outlier
+  stage set aside 13 points of one laboratory, all at x 0.825 or more in the amine; the joint fit is worse on them (5.5 -> 7.7 K), which the rule says but
+  does not judge.  And alpha 0.30 is on a poor minimum: at 0.20 and at 0.47 the
+  same evidence gives less than a fifth of the chi2, though both starts agree at 0.30.
+* The free-alpha fit was never taken: on most pairs it runs to an end of its
+  range and stops without converging.
+* `bubbleMax` failed 14Dioxane-cyclohexane and dimethylCarbonate-methanol on
+  single points of one laboratory, while the mean and the 95th percentile fell.
+* `twoStartsDiffer` failed ethylBenzene-monochlorobenzene on 1 % of a chi2 that is
+  already close to nothing.
+
+These limits were set before the fits and have not been changed after them.
+A pair whose only records come from bubble pressures cannot use this rule: the
+engine has no residual with bubble pressures and heats together.

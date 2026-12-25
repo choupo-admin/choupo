@@ -51,7 +51,13 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 3.1539, a_ji 0.4816,
+  b_ij -973.9796, b_ji -466.1448, alpha 0.300; largest correlation 0.987.
+  Catalogue record -> this fit: mean |dT| 0.154 -> 0.145 K (max 0.206 ->
+  0.292) over 8 bubble points of 1 article(s); mean |dH| 2221 -> 132
+  J/mol (max 3549 -> 296) over 21 heats of 1 article(s); temperatures of
+  nine that split the liquid 0 -> 0. fit_nrtl_alpha ran to a bound (alpha
+  0.200) and is removed.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -146,52 +152,6 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
-        }
-    }
-    {
-        name        fit_nrtl_alpha;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ij;  initial -168.9917629;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ji;  initial 288.5727595;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.alpha;  initial 0.3;  min 0.2;  max 0.47; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model NRTL;
-                binaryParameters { 1122Tetrachloroethane-dimethylSulfoxide { i 1122Tetrachloroethane; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -168.9917629; b_ji 288.5727595; alpha 0.3; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";  role fit; }
-            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-HE-j.tca.2007.08.008-b14.dat";  role fit; }
-        );
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( 1122Tetrachloroethane dimethylSulfoxide );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   285.6;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 3526 J/mol) = 176.3 J/mol, times sqrt(21 heats / 8 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_nrtl_alpha.csv;
         }
     }
     {

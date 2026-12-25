@@ -58,7 +58,23 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.2807, a_ji
+  -0.8515, b_ij 209.6062, b_ji 491.6997, alpha 0.300; largest correlation
+  0.985. Catalogue record -> this fit: mean |dT| 0.135 -> 0.093 K (max
+  0.410 -> 0.440) over 32 bubble points of 1 article(s); mean |dH| 491 ->
+  25 J/mol (max 733 -> 63) over 46 heats of 3 article(s); held-out heat
+  articles (1) 494 -> 43 J/mol (max 700 -> 63); temperatures of nine that
+  split the liquid 0 -> 0; azeotrope at 101.32 kPa: measured x 0.445,
+  367.05 K, x 0.432, 367.22 K -> x 0.420, 367.12 K. fit_nrtl_alpha did
+  not converge (alpha 0.200) and is removed. UNIQUAC: ACCEPTED.
+  fit_uniquac: a_ij -2.2580, a_ji 180.8811, b_ij -0.1199, b_ji -0.1497;
+  largest correlation 0.995. Catalogue record -> this fit: mean |dT|
+  0.135 -> 0.093 K (max 0.410 -> 0.440) over 32 bubble points of 1
+  article(s); mean |dH| 490 -> 25 J/mol (max 724 -> 57) over 46 heats of
+  3 article(s); held-out heat articles (1) 495 -> 41 J/mol (max 695 ->
+  57); temperatures of nine that split the liquid 0 -> 0; azeotrope at
+  101.32 kPa: measured x 0.445, 367.05 K, x 0.432, 367.22 K -> x 0.420,
+  367.12 K.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -155,53 +171,6 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
-        }
-    }
-    {
-        name        fit_nrtl_alpha;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nHeptane.a_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nHeptane.a_ji;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nHeptane.b_ij;  initial 175.7057744;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nHeptane.b_ji;  initial 106.9957709;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.nPropylAcetate-nHeptane.alpha;  initial 0.3;  min 0.2;  max 0.47; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model NRTL;
-                binaryParameters { nPropylAcetate-nHeptane { i nPropylAcetate; j nHeptane; a_ij 0; a_ji 0; b_ij 175.7057744; b_ji 106.9957709; alpha 0.3; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/nPropylAcetate-nHeptane-bubble-je3011979.dat";  role fit; }
-            { dataset "constant/archiveExtracts/nPropylAcetate-nHeptane-HE-j.jct.2003.11.008-b46.dat";  role fit; }
-            { dataset "constant/archiveExtracts/nPropylAcetate-nHeptane-HE-je060184i-b4.dat";  role fit; }
-        );
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( nPropylAcetate nHeptane );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   61.81;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1236 J/mol) = 61.8 J/mol, times sqrt(32 heats / 32 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_nrtl_alpha.csv;
         }
     }
     {

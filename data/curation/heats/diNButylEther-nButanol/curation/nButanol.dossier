@@ -1,0 +1,321 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      nButanol;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij  0.86;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji  -1.65;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij  -135;   // +/- 26 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji  830;   // +/- 28 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4c159d1c382112ed";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";
+            doi       "10.1016/j.fluid.2006.06.017";
+            sha256    "d401b8185db8ece41d83c2d7aea8b9d6e3398e5a6e065d1eea7704065e51cb2f";
+            provenance measured;
+            archiveFile "j.fluid.2006.06.017.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";
+            doi       "10.1016/j.jct.2009.07.001";
+            sha256    "c3690f78821a744b447e8da730466ac6d89f0b1d936efed5e2d307d47b17b71d";
+            provenance measured;
+            archiveFile "j.jct.2009.07.001.xml";
+            system    "nButanol + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.011; max 0.9499; n 103; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij  0.86;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji  -1.65;   // +/- 0.10 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij  -135;   // +/- 26 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji  830;   // +/- 28 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4c159d1c382112ed";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";
+            doi       "10.1016/j.fluid.2006.06.017";
+            sha256    "d401b8185db8ece41d83c2d7aea8b9d6e3398e5a6e065d1eea7704065e51cb2f";
+            provenance measured;
+            archiveFile "j.fluid.2006.06.017.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";
+            doi       "10.1016/j.jct.2009.07.001";
+            sha256    "c3690f78821a744b447e8da730466ac6d89f0b1d936efed5e2d307d47b17b71d";
+            provenance measured;
+            archiveFile "j.jct.2009.07.001.xml";
+            system    "nButanol + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.011; max 0.9499; n 103; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij  -111.4;   // +/- 9.4 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji  343;   // +/- 14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij  0.071;   // +/- 0.041 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji  -0.387;   // +/- 0.055 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4c159d1c382112ed";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";
+            doi       "10.1016/j.fluid.2006.06.017";
+            sha256    "d401b8185db8ece41d83c2d7aea8b9d6e3398e5a6e065d1eea7704065e51cb2f";
+            provenance measured;
+            archiveFile "j.fluid.2006.06.017.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";
+            doi       "10.1016/j.jct.2009.07.001";
+            sha256    "c3690f78821a744b447e8da730466ac6d89f0b1d936efed5e2d307d47b17b71d";
+            provenance measured;
+            archiveFile "j.jct.2009.07.001.xml";
+            system    "nButanol + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.011; max 0.9499; n 103; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij  -111.4;   // +/- 9.4 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji  343;   // +/- 14 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij  0.071;   // +/- 0.041 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji  -0.387;   // +/- 0.055 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "4c159d1c382112ed";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";
+            doi       "10.1016/j.fluid.2006.06.017";
+            sha256    "d401b8185db8ece41d83c2d7aea8b9d6e3398e5a6e065d1eea7704065e51cb2f";
+            provenance measured;
+            archiveFile "j.fluid.2006.06.017.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";
+            doi       "10.1016/j.fluid.2009.06.015";
+            sha256    "cb50a78fe66a12d175c334bc68c86dc11c7a94b49be29a5e9238957ef2a1dcff";
+            provenance measured;
+            archiveFile "j.fluid.2009.06.015.xml";
+            system    "nButanol + diNButylEther";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";
+            doi       "10.1016/j.jct.2009.07.001";
+            sha256    "c3690f78821a744b447e8da730466ac6d89f0b1d936efed5e2d307d47b17b71d";
+            provenance measured;
+            archiveFile "j.jct.2009.07.001.xml";
+            system    "nButanol + diNButylEther";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.011; max 0.9499; n 103; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

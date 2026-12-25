@@ -1,0 +1,139 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      1122Tetrachloroethane;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ij  3.15;   // +/- 0.43 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ji  0.48;   // +/- 0.29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ij  -970;   // +/- 110 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ji  -466;   // +/- 83 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "3a3f028fe90a65cb";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";
+            doi       "10.1021/je700408x";
+            sha256    "3d78661118c686c53bd1a7f5ce423b273308b755ecb37d9070f3c17b2823e998";
+            provenance measured;
+            archiveFile "je700408x.xml";
+            system    "1122Tetrachloroethane + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-HE-j.tca.2007.08.008-b14.dat";
+            doi       "10.1016/j.tca.2007.08.008";
+            sha256    "39a81dee3711e111eacc172f2206f97bcbe5cfa18927ea08ac42c0c6ffc218b7";
+            provenance measured;
+            archiveFile "j.tca.2007.08.008.xml";
+            system    "1122Tetrachloroethane + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0378; max 0.9125; n 29; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ij  3.15;   // +/- 0.43 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ji  0.48;   // +/- 0.29 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ij  -970;   // +/- 110 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ji  -466;   // +/- 83 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "3a3f028fe90a65cb";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";
+            doi       "10.1021/je700408x";
+            sha256    "3d78661118c686c53bd1a7f5ce423b273308b755ecb37d9070f3c17b2823e998";
+            provenance measured;
+            archiveFile "je700408x.xml";
+            system    "1122Tetrachloroethane + dimethylSulfoxide";
+            pressure  "95300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-HE-j.tca.2007.08.008-b14.dat";
+            doi       "10.1016/j.tca.2007.08.008";
+            sha256    "39a81dee3711e111eacc172f2206f97bcbe5cfa18927ea08ac42c0c6ffc218b7";
+            provenance measured;
+            archiveFile "j.tca.2007.08.008.xml";
+            system    "1122Tetrachloroethane + dimethylSulfoxide";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0378; max 0.9125; n 29; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+);

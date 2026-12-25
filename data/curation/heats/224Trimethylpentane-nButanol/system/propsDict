@@ -60,7 +60,24 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.7899, a_ji
+  0.8359, b_ij 796.5989, b_ji -61.3856, alpha 0.300; largest correlation
+  0.991. Catalogue record -> this fit: mean |dT| 0.550 -> 0.539 K (max
+  1.327 -> 1.424) over 24 bubble points of 1 article(s); mean |dH| 211 ->
+  76 J/mol (max 395 -> 251) over 51 heats of 3 article(s); held-out heat
+  articles (1) 219 -> 62 J/mol (max 376 -> 155); temperatures of nine
+  that split the liquid 0 -> 0; azeotrope at 101.3 kPa: measured x 0.754,
+  367.30 K, x 0.733, 367.34 K -> x 0.738, 367.22 K. fit_nrtl_alpha did
+  not converge (alpha 0.470) and is removed. UNIQUAC: NOT ACCEPTED
+  (heats, heldOutHeats, splitsOneLiquid): the catalogue record stands.
+  fit_uniquac: a_ij 324.0206, a_ji -97.9066, b_ij -0.1066, b_ji 0.0377;
+  largest correlation 0.988. Catalogue record -> this fit: mean |dT|
+  0.574 -> 0.582 K (max 1.364 -> 1.486) over 24 bubble points of 1
+  article(s); mean |dH| 83 -> 77 J/mol (max 286 -> 262) over 51 heats of
+  3 article(s); held-out heat articles (1) 76 -> 64 J/mol (max 160 ->
+  148); temperatures of nine that split the liquid 0 -> 1; azeotrope at
+  101.3 kPa: measured x 0.754, 367.30 K, x 0.730, 367.33 K -> x 0.733,
+  367.23 K.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -157,53 +174,6 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
-        }
-    }
-    {
-        name        fit_nrtl_alpha;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nButanol.a_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nButanol.a_ji;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nButanol.b_ij;  initial 460.5673218;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nButanol.b_ji;  initial 285.7509257;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.224Trimethylpentane-nButanol.alpha;  initial 0.3;  min 0.2;  max 0.47; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model NRTL;
-                binaryParameters { 224Trimethylpentane-nButanol { i 224Trimethylpentane; j nButanol; a_ij 0; a_ji 0; b_ij 460.5673218; b_ji 285.7509257; alpha 0.3; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/224Trimethylpentane-nButanol-bubble-j.fluid.2018.07.027.dat";  role fit; }
-            { dataset "constant/archiveExtracts/224Trimethylpentane-nButanol-HE-j.fluid.2009.11.010-b1.dat";  role fit; }
-            { dataset "constant/archiveExtracts/224Trimethylpentane-nButanol-HE-j.fluid.2011.11.005-b9.dat";  role fit; }
-        );
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( 224Trimethylpentane nButanol );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   54.54;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 867 J/mol) = 43.3 J/mol, times sqrt(38 heats / 24 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_nrtl_alpha.csv;
         }
     }
     {

@@ -1,0 +1,57 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-25";
+    importerVersion    "3";
+    records
+    {
+        "components/benzene.dat"
+        {
+            type          imported;
+            sha256        "bcb7ee28ca8065bbfc2ec618b9680967baa8ad8acba7e6001b3f9c1316401d35";
+            computationalSha256 "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
+            origin        "data/standards/components/benzene.dat";
+            originSha256  "80b50197a691f886aa8fc9cfea87392180f3d11a7a6d7e7807fc10bb0c76434a";
+            release       Choupo-2608;
+        }
+        "components/ethanol.dat"
+        {
+            type          imported;
+            sha256        "ed8123d7e5515ac8a1cd1053a57fb873ba6cb2072eab103fb36131ead6c9e28b";
+            computationalSha256 "613f3a5538c12e23e38e697cf8e27222f8e922f9642546f107d7f39713c724fe";
+            origin        "data/standards/components/ethanol.dat";
+            originSha256  "f0f80ba0a0d5276c84060f4fb72f268e613290d1c9b9a0eb0093927376684a3a";
+            release       Choupo-2608;
+        }
+        "parameters/NRTL/benzene-ethanol.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+        "parameters/UNIQUAC/benzene-ethanol.dat"
+        {
+            type          adopted;
+            adoptedAt     "2026-12-25";
+        }
+    }
+}

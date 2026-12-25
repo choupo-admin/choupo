@@ -50,7 +50,14 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (twoStartsDiffer): the catalogue
+  record stands. fit_nrtl_start2: a_ij -0.0086, a_ji 0.0015, b_ij
+  264.7344, b_ji -217.6349, alpha 0.300; largest correlation 0.997.
+  Catalogue record -> this fit: mean |dT| 0.131 -> 0.118 K (max 0.377 ->
+  0.444) over 26 bubble points of 2 article(s); mean |dH| 54 -> 2 J/mol
+  (max 80 -> 6) over 12 heats of 1 article(s); temperatures of nine that
+  split the liquid 0 -> 0. fit_nrtl_alpha ran to a bound (alpha 0.200)
+  and is removed.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -100,7 +107,6 @@ operations
         output
         {
             parity     parity_fit_nrtl.csv;
-            proposal   ethylBenzene-monochlorobenzene.proposal.dat;
         }
     }
     {
@@ -147,53 +153,7 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
-        }
-    }
-    {
-        name        fit_nrtl_alpha;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-monochlorobenzene.a_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-monochlorobenzene.a_ji;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-monochlorobenzene.b_ij;  initial 319.822931;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-monochlorobenzene.b_ji;  initial -258.8570194;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.ethylBenzene-monochlorobenzene.alpha;  initial 0.3;  min 0.2;  max 0.47; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model NRTL;
-                binaryParameters { ethylBenzene-monochlorobenzene { i ethylBenzene; j monochlorobenzene; a_ij 0; a_ji 0; b_ij 319.822931; b_ji -258.8570194; alpha 0.3; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/ethylBenzene-monochlorobenzene-bubble-je020186c.dat";  role fit; }
-            { dataset "constant/archiveExtracts/ethylBenzene-monochlorobenzene-bubble-j.jct.2005.12.009.dat";  role fit; }
-            { dataset "constant/archiveExtracts/ethylBenzene-monochlorobenzene-HE-je7002447-b11.dat";  role fit; }
-        );
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( ethylBenzene monochlorobenzene );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   13.59;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 145 J/mol) = 20.0 J/mol, times sqrt(12 heats / 26 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_nrtl_alpha.csv;
+            proposal   ethylBenzene-monochlorobenzene.proposal.dat;
         }
     }
     {

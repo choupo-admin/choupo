@@ -59,7 +59,16 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (bubbleMax): the catalogue
+  record stands. fit_nrtl: a_ij 1.3218, a_ji -2.4182, b_ij -80.1196, b_ji
+  923.8149, alpha 0.300; largest correlation 0.980. Catalogue record ->
+  this fit: mean |dT| 0.289 -> 0.241 K (max 1.643 -> 2.218) over 244
+  bubble points of 9 article(s); mean |dH| 606 -> 42 J/mol (max 984 ->
+  116) over 84 heats of 1 article(s); held-out bubble articles (3) 0.389
+  -> 0.365 K (max 1.643 -> 2.218); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 101.3 kPa: measured x 0.839, 336.90 K, x
+  0.848, 336.68 K -> x 0.855, 336.82 K. fit_nrtl_alpha did not converge
+  (alpha 0.470) and is removed.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -182,66 +191,6 @@ operations
         output
         {
             parity     parity_fit_nrtl_start2.csv;
-        }
-    }
-    {
-        name        fit_nrtl_alpha;
-        type        fitParameters;
-
-        parameters
-        (
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylCarbonate.a_ij;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylCarbonate.a_ji;  initial 0;  min -30;  max 30; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylCarbonate.b_ij;  initial 401.3029276;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylCarbonate.b_ji;  initial 89.44438786;  min -10000;  max 10000; }
-            { path  equilibrium.liquid.activityModel.binaryParameters.methanol-dimethylCarbonate.alpha;  initial 0.3;  min 0.2;  max 0.47; }
-        );
-
-        thermo
-        {
-            equilibrium { liquid { activityModel { model NRTL;
-                binaryParameters { methanol-dimethylCarbonate { i methanol; j dimethylCarbonate; a_ij 0; a_ji 0; b_ij 401.3029276; b_ji 89.44438786; alpha 0.3; } } }
-                standardState pureLiquid; } }
-        }
-
-        evidence
-        (
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je0601309.dat";  role fit; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-acs.jced.7b00185.dat";  role fit; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je301290c.dat";  role fit; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-acs.jced.9b00068.dat";  role fit; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je200697m.dat";  role fit; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je500443v.dat";  role fit; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-j.jct.2012.05.002.dat";  role validation; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je2005402.dat";  role validation; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-j.fluid.2018.09.005.dat";  role validation; }
-            { dataset "constant/archiveExtracts/methanol-dimethylCarbonate-HE-je050052+-b0.dat";  role fit; }
-        );
-
-        acceptance
-        {
-            maxAAD  0.1482 percent;
-            origin  "the catalogue record's own mean error on the held-out articles (0.3890 K) plus 0.1 K, over their mean T (329.94 K)";
-        }
-
-        objective { method leastSquares;  scale { T_bubble absolute; } }
-        residual
-        {
-            kind        T_bubble+HE;
-            components  ( methanol dimethylCarbonate );
-            weighting   uncertainty;
-            excessEnthalpy
-            {
-                sigma   56.07;   // J/mol
-                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1646 J/mol) = 82.3 J/mol, times sqrt(84 heats / 181 bubble points): the two properties weigh the same";
-            }
-        }
-
-        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
-
-        output
-        {
-            parity     parity_fit_nrtl_alpha.csv;
         }
     }
     {

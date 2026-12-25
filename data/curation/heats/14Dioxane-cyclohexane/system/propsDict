@@ -58,7 +58,29 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND: not yet run.
+  WHAT THE RUN FOUND. NRTL: NOT ACCEPTED (bubbleMax): the catalogue
+  record stands. fit_nrtl: a_ij -0.2261, a_ji -1.4780, b_ij 334.0497,
+  b_ji 686.5460, alpha 0.300; largest correlation 0.981. Catalogue record
+  -> this fit: mean |dT| 0.411 -> 0.404 K (max 2.016 -> 3.118) over 49
+  bubble points of 2 article(s); mean |dH| 642 -> 19 J/mol (max 918 ->
+  57) over 19 heats of 2 article(s); the 1 discarded points 4.34 -> 5.27
+  K (max 4.34 -> 5.27); temperatures of nine that split the liquid 0 ->
+  0; azeotrope at 40 kPa: measured x 0.143, 325.16 K, x 0.163, 325.21 K
+  -> x 0.180, 324.86 K. alpha free: 0.219, chi2 -1 %, fails bubbleMax,
+  not taken; mean |dT| 0.411 -> 0.397 K (max 2.016 -> 3.102) over 49
+  bubble points of 2 article(s); mean |dH| 642 -> 21 J/mol (max 918 ->
+  65) over 19 heats of 2 article(s); the 1 discarded points 4.34 -> 5.26
+  K (max 4.34 -> 5.26); temperatures of nine that split the liquid 0 ->
+  0; azeotrope at 40 kPa: measured x 0.143, 325.16 K, x 0.163, 325.21 K
+  -> x 0.180, 324.87 K. UNIQUAC: NOT ACCEPTED (bubbleMax): the catalogue
+  record stands. fit_uniquac: a_ij 54.5624, a_ji 274.2203, b_ij -0.0934,
+  b_ji -0.4324; largest correlation 0.992. Catalogue record -> this fit:
+  mean |dT| 0.520 -> 0.395 K (max 2.041 -> 3.101) over 49 bubble points
+  of 2 article(s); mean |dH| 607 -> 21 J/mol (max 850 -> 67) over 19
+  heats of 2 article(s); the 1 discarded points 4.48 -> 5.26 K (max 4.48
+  -> 5.26); temperatures of nine that split the liquid 0 -> 0; azeotrope
+  at 40 kPa: measured x 0.143, 325.16 K, x 0.177, 324.91 K -> x 0.180,
+  324.87 K.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

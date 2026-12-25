@@ -1,0 +1,281 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      ethylAcetate;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.a_ij  -2.730;   // +/- 0.093 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.a_ji  1.27;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.b_ij  1045;   // +/- 31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.b_ji  -222;   // +/- 33 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9363cd778677829c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je700322p.dat";
+            doi       "10.1021/je700322p";
+            sha256    "298b7d115299d4653d3bb7dd81d875afd231861d4c689f2c8eb3e3beb5460810";
+            provenance measured;
+            archiveFile "je700322p.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2005.07.010.dat";
+            doi       "10.1016/j.fluid.2005.07.010";
+            sha256    "23c8a585abd18c1cbce60330a71038a78a7f2e1c4a2345b84a6292781b9474ef";
+            provenance measured;
+            archiveFile "j.fluid.2005.07.010.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2017.09.016.dat";
+            doi       "10.1016/j.fluid.2017.09.016";
+            sha256    "c3972b98584837f281f099e18346752189bd734d164cee259e10059f7398c046";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.016.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je800175s.dat";
+            doi       "10.1021/je800175s";
+            sha256    "0f8931ade12b76b0719e0cf47af6ffb5abaa29641adc1bdb49fdc664256da18f";
+            provenance measured;
+            archiveFile "je800175s.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "77300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-HE-j.fluid.2014.05.031-b0.dat";
+            doi       "10.1016/j.fluid.2014.05.031";
+            sha256    "43d6532e6b4a981dfe5b3ca6e4858dc34d4c5ef5a29a4cf6ce1dfe03ed04e098";
+            provenance measured;
+            archiveFile "j.fluid.2014.05.031.xml";
+            system    "ethylAcetate + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-HE-je200595b-b0.dat";
+            doi       "10.1021/je200595b";
+            sha256    "612dbb47906d43108f52bf4ca45b2641d4849db649d619074663f2424c54be82";
+            provenance measured;
+            archiveFile "je200595b.xml";
+            system    "ethylAcetate + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2009.11.013.dat";
+            doi       "10.1016/j.fluid.2009.11.013";
+            sha256    "ff3fc93888d1f81f095d56de2dcffcc3e9eed376c795c66efb57179d210d6544";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.013.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je300886k.dat";
+            doi       "10.1021/je300886k";
+            sha256    "058f42843c761ea8b609d0458a5905aceeee4938841e244cf4f3f5daf3591757";
+            provenance measured;
+            archiveFile "je300886k.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0151; max 0.975; n 122; }
+            validation  { min 0.0011; max 0.9909; n 28; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.14389;
+        acceptanceMaxAADPct 0.1645;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4725 K) plus 0.1 K, over their mean T (347.93 K)";
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_nrtl_start2;   // type fitParameters
+    model          "NRTL binary pair, bubble-T residual at fixed P";
+    verdict        validated;
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.a_ij  -2.730;   // +/- 0.093 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.a_ji  1.27;   // +/- 0.11 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.b_ij  1045;   // +/- 31 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-ethanol.b_ji  -222;   // +/- 33 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "9363cd778677829c";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je700322p.dat";
+            doi       "10.1021/je700322p";
+            sha256    "298b7d115299d4653d3bb7dd81d875afd231861d4c689f2c8eb3e3beb5460810";
+            provenance measured;
+            archiveFile "je700322p.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "100000.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2005.07.010.dat";
+            doi       "10.1016/j.fluid.2005.07.010";
+            sha256    "23c8a585abd18c1cbce60330a71038a78a7f2e1c4a2345b84a6292781b9474ef";
+            provenance measured;
+            archiveFile "j.fluid.2005.07.010.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2017.09.016.dat";
+            doi       "10.1016/j.fluid.2017.09.016";
+            sha256    "c3972b98584837f281f099e18346752189bd734d164cee259e10059f7398c046";
+            provenance measured;
+            archiveFile "j.fluid.2017.09.016.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je800175s.dat";
+            doi       "10.1021/je800175s";
+            sha256    "0f8931ade12b76b0719e0cf47af6ffb5abaa29641adc1bdb49fdc664256da18f";
+            provenance measured;
+            archiveFile "je800175s.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101320.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "77300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-HE-j.fluid.2014.05.031-b0.dat";
+            doi       "10.1016/j.fluid.2014.05.031";
+            sha256    "43d6532e6b4a981dfe5b3ca6e4858dc34d4c5ef5a29a4cf6ce1dfe03ed04e098";
+            provenance measured;
+            archiveFile "j.fluid.2014.05.031.xml";
+            system    "ethylAcetate + ethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-HE-je200595b-b0.dat";
+            doi       "10.1021/je200595b";
+            sha256    "612dbb47906d43108f52bf4ca45b2641d4849db649d619074663f2424c54be82";
+            provenance measured;
+            archiveFile "je200595b.xml";
+            system    "ethylAcetate + ethanol";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-j.fluid.2009.11.013.dat";
+            doi       "10.1016/j.fluid.2009.11.013";
+            sha256    "ff3fc93888d1f81f095d56de2dcffcc3e9eed376c795c66efb57179d210d6544";
+            provenance measured;
+            archiveFile "j.fluid.2009.11.013.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101325.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethylAcetate-ethanol-bubble-je300886k.dat";
+            doi       "10.1021/je300886k";
+            sha256    "058f42843c761ea8b609d0458a5905aceeee4938841e244cf4f3f5daf3591757";
+            provenance measured;
+            archiveFile "je300886k.xml";
+            system    "ethylAcetate + ethanol";
+            pressure  "101000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0151; max 0.975; n 122; }
+            validation  { min 0.0011; max 0.9909; n 28; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.14389;
+        acceptanceMaxAADPct 0.1645;   // DECLARED BEFORE the fit; part of the fingerprint
+        acceptanceOrigin  "the catalogue record's own mean error on the held-out articles (0.4725 K) plus 0.1 K, over their mean T (347.93 K)";
+    }
+}
+
+);
