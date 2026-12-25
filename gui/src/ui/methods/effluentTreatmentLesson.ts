@@ -129,8 +129,8 @@ export const EFFLUENT_STEPS: readonly LessonStep[] = [
       { sym: "x_\\mathrm{in}, x_\\mathrm{out}", means: "Mole fraction of the substance in the water that enters and leaves.", unit: "-" },
       { sym: "N", means: "Number of ideal stages.", unit: "-" },
     ],
-    leadsTo: { tool: "sour-water", toolLabel: "Sour-water stripping", stepTitle: "pH profile of a three-family stripper",
-      body: "That chapter solves a stripper in which ammonia and acid gases hold one another as ions, stage by stage." },
+    leadsTo: { tool: "gas-emissions", toolLabel: "Gas emissions", stepTitle: "Wash it: every meter leaves an eighth",
+      body: "The gas that leaves this stripper goes into that tower.  Water takes the ammonia out again, and the question of its use comes back." },
   },
   {
     n: 6,

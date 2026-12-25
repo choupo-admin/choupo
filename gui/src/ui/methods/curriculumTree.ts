@@ -644,12 +644,13 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
           ],
         },
-        //  C206: two chapters share this node, the liquid effluents and the gas emissions; the second joins when it is live.
+        //  C206: two chapters share this node, the liquid effluents and the gas emissions.
         {
           id: "effluents-emissions", title: "Effluents and emissions",
           intro: "What leaves a plant beside its product, how much of it a river or the air may receive, and which treatment steps bring it there, in which order.",
           children: [
             { tool: "effluent-treatment", label: "Liquid effluents", why: "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need." },
+            { tool: "gas-emissions", label: "Gas emissions", why: "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves." },
           ],
           seeAlso: [
             { tool: "water-network", why: "Water that is never taken in never has to be cleaned." },
@@ -658,6 +659,10 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "cyclones", why: "Dust taken out of a gas before it leaves." },
             { tool: "reactive-absorption", why: "A gas washed with a liquid that reacts with it." },
             { tool: "stack-dispersion", why: "What arrives at the ground from a stack." },
+            { tool: "stiff-chemistry", why: "Fast and slow reactions together, as in the nitrogen oxides of a flame." },
+            { tool: "breakthrough", why: "A bed that takes a weak vapor out of a large gas." },
+            { tool: "utilities-heat-quality", why: "What the heat of a furnace is worth, and what cold costs." },
+            { tool: "overpressure", why: "The relief that sends a gas to a flare." },
           ],
         },
         {

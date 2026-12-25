@@ -1026,6 +1026,7 @@
         "water-network",
         "column-exergy-heat-pump",
         "effluent-treatment",
+        "gas-emissions",
         "calculated-to-bought",
         "materials",
         "plant-layout",
@@ -1077,7 +1078,8 @@
           "title": "Effluents and emissions",
           "entry": "effluent-treatment",
           "tools": [
-            "effluent-treatment"
+            "effluent-treatment",
+            "gas-emissions"
           ]
         },
         {
@@ -2309,6 +2311,26 @@
       ]
     },
     {
+      "id": "effluents-emissions",
+      "title": "Effluents and emissions",
+      "intro": "What leaves a plant beside its product, how much of it a river or the air may receive, and which treatment steps bring it there, in which order.",
+      "href": "/app/?workspace=methods&family=effluents-emissions",
+      "steps": [
+        {
+          "tool": "effluent-treatment",
+          "label": "Liquid effluents",
+          "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
+          "href": "/app/?workspace=methods&tool=effluent-treatment"
+        },
+        {
+          "tool": "gas-emissions",
+          "label": "Gas emissions",
+          "why": "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves.",
+          "href": "/app/?workspace=methods&tool=gas-emissions"
+        }
+      ]
+    },
+    {
       "id": "layout-materials",
       "title": "Layout and materials",
       "intro": "Where each item of a plant stands and why, the materials, seals and gaskets of its equipment, and the rooms and air of a GMP interior.",
@@ -2623,8 +2645,8 @@
       ]
     }
   ],
-  "liveTools": 196,
-  "registryTools": 196,
+  "liveTools": 197,
+  "registryTools": 197,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2779,6 +2801,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=effluent-treatment"
+    },
+    {
+      "id": "gas-emissions",
+      "label": "Gas emissions",
+      "blurb": "Which step takes a waste gas to its limit, and what remains.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "How the gases that leave a plant are taken to a level in milligrams, on the purge of a benzene plant and the solvent gas of an acetone plant: product, fuel or waste; the normal cubic meter, dry gas and the correction to a reference oxygen level derived from an air balance; the destruction that a level asks of a flame, with its air, temperature, heat and carbon dioxide; a lean vent, bought fuel, returned heat and the explosive limit; the ceiling and the clock of thermal nitrogen oxides; ammonia injection, its window and its slip; condensing a solvent, with the work of cold and the question of ice; washing ammonia out in a packed bed; dust; and the train chosen for each gas.  Eleven worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=gas-emissions"
     },
     {
       "id": "absorption-chiller",

@@ -424,6 +424,11 @@ ENTRIES = [
        note="C206: streams that leave nine plants, pH against the caustic dose, the ammonia stripper, aniline at its boiling point, a calcium balance "
             "and an aerated basin over nine sludge ages, read by the chapter effluent-treatment; --check does not re-run the slow plants, whose "
             "stream flows it holds to their goldens; needs the built engine"),
+    _e("gasEmissionsTable", ["gui/src/ui/methods/gasEmissionsTable.json"],
+       [PY, "bin/curate/c206_gas_rows.py"],
+       [PY, "bin/curate/c206_gas_rows.py", "--check"], "build",
+       note="C206: the purge of hda burned with air, the oxygen correction, a lean vent, thermal NO against time, the acetone gas cooled, an ammonia "
+            "scrubber, dust and an adsorber, read by the chapter gas-emissions; the ammonia plant and nox02 are read from their goldens; needs the built engine"),
     _e("absorptionChillerTable", ["gui/src/ui/methods/absorptionChillerTable.json"],
        [PY, "bin/curate/c1061_chiller_rows.py"],
        [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",

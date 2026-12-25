@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 429 concepts, each with one home section, and 1853 links to them from the prose of 194 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 434 concepts, each with one home section, and 1860 links to them from the prose of 195 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -54,6 +54,11 @@ There are 429 concepts, each with one home section, and 1853 links to them from 
 | Sludge age (`sludge-age`) | - | `effluent-treatment`: A tank that grows its own catalyst (`step=a-tank-that-grows-its-own-catalyst`) | 0 chapters |
 | Monod equation (`monod-equation`) | Monod's equation | `effluent-treatment`: A tank that grows its own catalyst (`step=a-tank-that-grows-its-own-catalyst`) | 0 chapters |
 | Activated sludge (`activated-sludge`) | - | `effluent-treatment`: Oxygen or sludge: the load goes somewhere (`step=oxygen-or-sludge-the-load-goes-somewhere`) | 0 chapters |
+| Normal cubic meter (`normal-cubic-meter`) | normal cubic meters | `gas-emissions`: A milligram in which cubic meter? (`step=a-milligram-in-which-cubic-meter`) | 1 chapters |
+| Reference oxygen level (`reference-oxygen`) | reference oxygen | `gas-emissions`: A milligram in which cubic meter? (`step=a-milligram-in-which-cubic-meter`) | 0 chapters |
+| Air ratio (`air-ratio`) | - | `gas-emissions`: A milligram in which cubic meter? (`step=a-milligram-in-which-cubic-meter`) | 0 chapters |
+| Thermal nitrogen oxide (`thermal-nox`) | thermal nitrogen oxides | `gas-emissions`: Nitrogen oxides: a ceiling and a clock (`step=nitrogen-oxides-a-ceiling-and-a-clock`) | 0 chapters |
+| Ammonia slip (`ammonia-slip`) | - | `gas-emissions`: Ammonia takes the oxide out, in a narrow window (`step=ammonia-takes-the-oxide-out-in-a-narrow-window`) | 0 chapters |
 | Circulation ratio (`circulation-ratio`) | - | `absorption-chiller`: How much solution for a kilogram of vapor? (`step=how-much-solution-for-a-kilogram-of-vapor`) | 0 chapters |
 | Operating window (`operating-window`) | operating windows | `operating-window`: Four questions for any reaction (`step=four-questions-for-any-reaction`) | 4 chapters |
 | Equipartition of energy (`equipartition`) | equipartition | `calorimetry`: Heat capacity of a gas and the motions of its molecules (`step=heat-capacity-of-a-gas-and-the-motions-of-its-molecules`) | 0 chapters |
@@ -126,7 +131,7 @@ There are 429 concepts, each with one home section, and 1853 links to them from 
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 23 chapters |
-| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 42 chapters |
+| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 43 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 38 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
@@ -163,7 +168,7 @@ There are 429 concepts, each with one home section, and 1853 links to them from 
 | Reaction depth (`reaction-depth`) | - | `reactive-absorption`: Inside 8 micrometers (`step=inside-8-micrometers`) | 0 chapters |
 | Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 15 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 5 chapters |
-| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 17 chapters |
+| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 18 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 3 chapters |
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
 | Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
@@ -247,10 +252,10 @@ There are 429 concepts, each with one home section, and 1853 links to them from 
 | Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 16 chapters |
 | Adsorption isotherm (`adsorption-isotherm`) | adsorption isotherms | `adsorption-operation`: Capacity: the isotherm (`step=capacity-the-isotherm`) | 2 chapters |
 | Stoichiometric time (`stoichiometric-time`) | - | `adsorption-operation`: The fixed bed: the front and the stoichiometric time (`step=the-fixed-bed-the-front-and-the-stoichiometric-time`) | 4 chapters |
-| Working capacity (`working-capacity`) | - | `adsorption-operation`: Regeneration and the cycle (`step=regeneration-and-the-cycle`) | 2 chapters |
+| Working capacity (`working-capacity`) | - | `adsorption-operation`: Regeneration and the cycle (`step=regeneration-and-the-cycle`) | 3 chapters |
 | Absorption factor (`absorption-factor`) | absorption factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 2 chapters |
 | Stripping factor (`stripping-factor`) | stripping factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 4 chapters |
-| Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 6 chapters |
+| Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 7 chapters |
 | Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 7 chapters |
 | Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 22 chapters |
 | Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 8 chapters |
@@ -426,11 +431,11 @@ There are 429 concepts, each with one home section, and 1853 links to them from 
 | Disc stack (`disc-stack`) | disc stacks, disc-stack centrifuge | `solid-liquid-separation`: Sigma factor and the disc stack (`step=sigma-factor-and-the-disc-stack`) | 0 chapters |
 | Hydrocyclone (`hydrocyclone`) | hydrocyclones | `solid-liquid-separation`: Cut size and water split of a hydrocyclone (`step=cut-size-and-water-split-of-a-hydrocyclone`) | 1 chapters |
 | Water split of a hydrocyclone (`water-split`) | water split | `solid-liquid-separation`: Cut size and water split of a hydrocyclone (`step=cut-size-and-water-split-of-a-hydrocyclone`) | 0 chapters |
-| Gas cyclone (`gas-cyclone`) | gas cyclones | `cyclones`: Gas flow and dimensions of a cyclone (`step=gas-flow-and-dimensions-of-a-cyclone`) | 0 chapters |
+| Gas cyclone (`gas-cyclone`) | gas cyclones | `cyclones`: Gas flow and dimensions of a cyclone (`step=gas-flow-and-dimensions-of-a-cyclone`) | 1 chapters |
 | Cut size of a cyclone (`cyclone-cut-size`) | cut size of the cyclone | `cyclones`: Cut size from the flight of a particle (`step=cut-size-from-the-flight-of-a-particle`) | 0 chapters |
 | Grade efficiency (`grade-efficiency`) | grade-efficiency curve | `cyclones`: Grade efficiency by five models (`step=grade-efficiency-by-five-models`) | 0 chapters |
 | Inlet velocity heads (`inlet-velocity-heads`) | inlet velocity head | `cyclones`: Pressure drop and fan power (`step=pressure-drop-and-fan-power`) | 0 chapters |
-| Bag filter (`bag-filter`) | bag filters | `cyclones`: Bag filter after the cyclone (`step=bag-filter-after-the-cyclone`) | 0 chapters |
+| Bag filter (`bag-filter`) | bag filters | `cyclones`: Bag filter after the cyclone (`step=bag-filter-after-the-cyclone`) | 1 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 9 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 5 chapters |
