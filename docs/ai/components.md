@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (669 entries)
+## Components (674 entries)
 
 ### Volatile (curated for VLE)
 
@@ -255,6 +255,7 @@ level up.)
 | `24Dinitrotoluene` | 182.1335 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `25Dimethylhexane` | 114.2285 | (volatile) | 333-492 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `25Dinitrotoluene` | 182.1335 | (volatile) | 489-711 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `26Dimethylpyridine` | 107.1560 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `26Dinitrotoluene` | 182.1335 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Amino2Methyl1Propanol` | 89.1380 | fit | 293-452 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Butanamine` | 73.1390 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
@@ -291,6 +292,7 @@ level up.)
 | `2Methyloctane` | 128.2551 | (volatile) | 354-521 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Methylpropanal` | 72.10572 | (volatile) | 309-444 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2MethylpropanoicAcid` | 88.1060 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
+| `2Methylpyridine` | 93.1290 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Methyltetrahydrofuran` | 86.1340 | fit | 279-508 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `2Nitropropane` | 89.09318 | (volatile) | 363-529 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `2Pentanol` | 88.14818 | (volatile) | 333-484 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
@@ -355,6 +357,7 @@ level up.)
 | `bromine` | 159.808 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `bromobenzene` | 157.0079 | (volatile) | 403-603 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `butanal` | 72.10572 | (volatile) | 313-461 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `butylEthylEther` | 102.1770 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
 | `butylVinylEther` | 100.1589 | (volatile) | 331-480 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `carbonTetrachloride` | 153.8227 | (volatile) | 337-498 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `carbonylSulfide` | 60.0751 | (volatile) | 170-371 | ✓ | ✓ | — | — | — | — | ✓ |   |
@@ -383,6 +386,7 @@ level up.)
 | `cyclopentane` | 70.1329 | (volatile) | 230-501 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cyclopentanol` | 86.1340 | fit | 280-413 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `cyclopentanone` | 84.1180 | fit | 292-403 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
+| `cyclopentylMethylEther` | 100.1610 | (volatile) | ✓ | ✓ | ✓ | — | — | — | — | ✓ |   |
 | `cyclopropane` | 42.0810 | (volatile) | 274-391 | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `D2` | 4.0282 | (volatile) | 19-38 | ✓ | ✓ | ✓ | — | — | — | — |   |
 | `diButylCarbonate` | 174.2374 | fit | 287-478 | ✓ | — | ✓ | — | — | — | ✓ |   |
@@ -693,6 +697,7 @@ level up.)
 | `tertButylcyclohexane` | 140.2658 | (volatile) | 393-586 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `tertButylEthylEther` | 102.1748 | (volatile) | 310-454 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `tertButylMercaptan` | 90.18719 | (volatile) | 318-477 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
+| `tetrachloroethylene` | 165.8220 | (volatile) | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ |   |
 | `tetradecanoicAcid` | 228.3760 | fit | 298-585 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `tetraethyleneGlycol` | 194.2255 | (volatile) | 477-712 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |
 | `tetrahydrofuran` | 72.10572 | (volatile) | 328-483 | ✓ | ✓ | ✓ | — | — | — | ✓ | μ_L |

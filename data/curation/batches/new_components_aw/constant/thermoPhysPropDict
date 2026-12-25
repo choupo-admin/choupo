@@ -12,7 +12,7 @@
 recordType    thermophysicalPropertySystem;
 schemaVersion 1;
 
-components       ( fluorobenzene  pyrrolidine  methylNButylEther  1Butanamine  2Butanamine  2MethylpropanoicAcid  ethylAcrylate  methylAcrylate );
+components       ( fluorobenzene  pyrrolidine  methylNButylEther  1Butanamine  2Butanamine  2MethylpropanoicAcid  ethylAcrylate  methylAcrylate  2Methylpyridine  26Dimethylpyridine  tetrachloroethylene  butylEthylEther  cyclopentylMethylEther );
 
 equilibrium
 {

@@ -7,11 +7,12 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  new_components_aw -- the 8 components written by bin/curate/components_aw.py
+  new_components_aw -- the 13 components written by bin/curate/components_aw.py
   (this case: `bin/curate/components_aw.py case`).
   1. One estimateComponent per component, from the Joback groups its record
-     declares: the ideal-gas heat capacity the record carries.  The Joback Tb,
-     Tc, Pc and formation values printed beside it are NOT in the records.
+     declares: the ideal-gas heat capacity the record carries, and the critical
+     pressure where the record says ESTIMATED.  The Joback Tb, Tc and formation
+     values printed beside them are NOT in the records.
   2. One propertyScan1D per component, 300-340 K at 1 bar: vapour pressure,
      liquid heat capacity, liquid density.
 \*---------------------------------------------------------------------------*/
@@ -65,6 +66,36 @@ operations
         type        estimateComponent;
         component   methylAcrylate;
         groups      ( { group eCH2; count 1; } { group eCH; count 1; } { group CH3; count 1; } { group ester; count 1; } );
+    }
+    {
+        name        joback_2Methylpyridine;
+        type        estimateComponent;
+        component   2Methylpyridine;
+        groups      ( { group CH3; count 1; } { group arCH; count 4; } { group arC; count 1; } { group reN; count 1; } );
+    }
+    {
+        name        joback_26Dimethylpyridine;
+        type        estimateComponent;
+        component   26Dimethylpyridine;
+        groups      ( { group CH3; count 2; } { group arCH; count 3; } { group arC; count 2; } { group reN; count 1; } );
+    }
+    {
+        name        joback_tetrachloroethylene;
+        type        estimateComponent;
+        component   tetrachloroethylene;
+        groups      ( { group eC; count 2; } { group Cl; count 4; } );
+    }
+    {
+        name        joback_butylEthylEther;
+        type        estimateComponent;
+        component   butylEthylEther;
+        groups      ( { group CH3; count 2; } { group CH2; count 4; } { group ether; count 1; } );
+    }
+    {
+        name        joback_cyclopentylMethylEther;
+        type        estimateComponent;
+        component   cyclopentylMethylEther;
+        groups      ( { group CH3; count 1; } { group ether; count 1; } { group rCH2; count 4; } { group rCH; count 1; } );
     }
     {
         name        smoke_fluorobenzene;
@@ -129,5 +160,45 @@ operations
         state       { P 1 bar;  composition { methylAcrylate 1.0; } }
         properties  ( Psat_methylAcrylate  Cp_liquid_methylAcrylate  rho_liquid_methylAcrylate );
         output      { file smoke_methylAcrylate.csv; }
+    }
+    {
+        name        smoke_2Methylpyridine;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { 2Methylpyridine 1.0; } }
+        properties  ( Psat_2Methylpyridine  Cp_liquid_2Methylpyridine  rho_liquid_2Methylpyridine );
+        output      { file smoke_2Methylpyridine.csv; }
+    }
+    {
+        name        smoke_26Dimethylpyridine;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { 26Dimethylpyridine 1.0; } }
+        properties  ( Psat_26Dimethylpyridine  Cp_liquid_26Dimethylpyridine  rho_liquid_26Dimethylpyridine );
+        output      { file smoke_26Dimethylpyridine.csv; }
+    }
+    {
+        name        smoke_tetrachloroethylene;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { tetrachloroethylene 1.0; } }
+        properties  ( Psat_tetrachloroethylene  Cp_liquid_tetrachloroethylene  rho_liquid_tetrachloroethylene );
+        output      { file smoke_tetrachloroethylene.csv; }
+    }
+    {
+        name        smoke_butylEthylEther;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { butylEthylEther 1.0; } }
+        properties  ( Psat_butylEthylEther  Cp_liquid_butylEthylEther  rho_liquid_butylEthylEther );
+        output      { file smoke_butylEthylEther.csv; }
+    }
+    {
+        name        smoke_cyclopentylMethylEther;
+        type        propertyScan1D;
+        vary        { variable T;  from 300 K;  to 340 K;  n 3; }
+        state       { P 1 bar;  composition { cyclopentylMethylEther 1.0; } }
+        properties  ( Psat_cyclopentylMethylEther  Cp_liquid_cyclopentylMethylEther  rho_liquid_cyclopentylMethylEther );
+        output      { file smoke_cyclopentylMethylEther.csv; }
     }
 );

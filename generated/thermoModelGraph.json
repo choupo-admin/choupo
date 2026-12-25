@@ -9727,7 +9727,7 @@
   {"componentRecord":true,"id":"component:tertButylAcetate","kind":"component","label":"tertButylAcetate"},
   {"componentRecord":true,"id":"component:tertButylEthylEther","kind":"component","label":"tertButylEthylEther"},
   {"componentRecord":true,"id":"component:tertButylbenzene","kind":"component","label":"tertButylbenzene"},
-  {"componentRecord":false,"id":"component:tetrachloroethylene","kind":"component","label":"tetrachloroethylene"},
+  {"componentRecord":true,"id":"component:tetrachloroethylene","kind":"component","label":"tetrachloroethylene"},
   {"componentRecord":true,"id":"component:tetraethyleneGlycol","kind":"component","label":"tetraethyleneGlycol"},
   {"componentRecord":true,"id":"component:tetrahydrofuran","kind":"component","label":"tetrahydrofuran"},
   {"componentRecord":true,"id":"component:tetrahydropyran","kind":"component","label":"tetrahydropyran"},

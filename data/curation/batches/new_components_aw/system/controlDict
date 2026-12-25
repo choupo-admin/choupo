@@ -8,5 +8,5 @@
 \*-----------------------------------------------------------------------------*/
 
 application   choupoProps;
-description   "The 8 components of bin/curate/components_aw.py: their Joback heat capacities reproduced, and Psat, liquid Cp and liquid density evaluated";
+description   "The 13 components of bin/curate/components_aw.py: their Joback heat capacities reproduced, and Psat, liquid Cp and liquid density evaluated";
 verbosity     2;
