@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  UNIQUAC with NO pair declared and NO pair record at any level: the pair
+    ethylAcetate-water is read from the catalogue's predicted-pairs table,
+    data/standards/parameters/UNIQUAC-predicted-HANNA.dat, and the run prints
+    a [predicted] block naming the method, its family's typical error and the
+    temperature window.  `predictedPairs refuse;` in the activityModel block
+    would refuse it instead (and the run would stop: an unfitted pair is not
+    silently ideal).  r and q come from the two component records.  */
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components    ( ethylAcetate  water );
+
+equilibrium
+{
+    formulation gammaGamma;
+    liquid       { activityModel { model UNIQUAC; } }
+    liquidPhases ( { name liquid1; } { name liquid2; } );
+    vapour       { fugacityModel idealGas; }
+}

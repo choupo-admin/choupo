@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  predictedPair01_ethylAcetate_water -- a PREDICTED pair at work.
+  README.md has the question and the reading.
+
+  tie_298K, tie_343K: the engine's liquid-liquid split (common tangent on
+  g_mix) with the predicted pair.
+  hz_esterLayer, hz_waterLayer: the two layers of tie_343K (compositions
+  copied from its printout) priced as bubble points at 343.55 K.  A
+  heteroazeotrope boils where the SUM of both layers' partial pressures
+  reaches the system pressure; with two liquids in equilibrium both layers
+  give the SAME bubble pressure (the iso-activity check), and that pressure
+  is compared with the measured 101.325 kPa: Merriman (1913) found the
+  ethyl acetate + water azeotrope boiling at 70.38 C (343.53 K) at 760 mm.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name   tie_298K;
+        type   propertyScanBinary;
+        state  { T 298.15 K; P 101.325 kPa; }
+        grid   { n 41; }
+        feed   { water 0.5; }
+        output { file tie_298K.csv; }
+    }
+    {
+        name   tie_343K;
+        type   propertyScanBinary;
+        state  { T 343.55 K; P 101.325 kPa; }
+        grid   { n 41; }
+        feed   { water 0.5; }
+        output { file tie_343K.csv; }
+    }
+    {
+        name        hz_esterLayer;
+        type        propertyPoint;
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.810462; water 0.189538; } }
+        properties  ( P_bubble y_eqT_ethylAcetate );
+    }
+    {
+        name        hz_waterLayer;
+        type        propertyPoint;
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.0226373; water 0.9773627; } }
+        properties  ( P_bubble y_eqT_ethylAcetate );
+    }
+);

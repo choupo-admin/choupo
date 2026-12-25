@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*  predictedPair01_ethylAcetate_water: the catalogue holds NO fitted UNIQUAC
+    record for ethyl acetate + water, so the run takes the pair from the
+    catalogue's table of PREDICTED pairs (HANNA, Hoffmann et al., Nat. Commun.
+    2026) and says so.  Two liquids, and the heteroazeotrope's pressure at
+    343.55 K against the measured 101.325 kPa (Merriman 1913).  README.md.  */
+
+application   choupoProps;
+description   "ethyl acetate + water from the catalogue's predicted UNIQUAC pair (HANNA): two liquids, and the heteroazeotrope at 1 atm against Merriman 1913";
+verbosity     2;
