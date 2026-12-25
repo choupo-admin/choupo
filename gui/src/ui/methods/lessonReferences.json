@@ -8931,6 +8931,59 @@
           }
         }
       ]
+    },
+    "extractor-hardware": {
+      "references": [
+        {
+          "text": "Burkhart, L. (1979). Survey of simulation methods for modeling pulsed sieve-plate extraction columns. UCRL-15101, Ames Laboratory.",
+          "doi": "10.2172/6037742",
+          "note": "The slip relation of Gayler, Roberts and Pratt, the flooding point derived from it, where it fails, and the effect of the direction of transfer (section 6 of the report).  Open report.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the open PDF of OSTI read: printed pages 38 to 40 as pictures (equations 6.1 to 6.6, the factor 2.6 for water, acetone and toluene), pages 44 and 48 to 50 as text; title, author and year from api.crossref.org/works/10.2172/6037742; equation 6.5 is printed with the square inside the bracket, and the derivation gives (1 - 2e)(1 - e)^2, which is what equation 6.6 needs",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Geier, R. G.; Browne, L. M. (1977). Solvent extraction equipment evaluation study. Part 1. Review of the literature. BNWL-2186 (Pt. 1), Battelle Pacific Northwest Laboratories.",
+          "doi": "10.2172/7310396",
+          "note": "Test columns with methyl isobutyl ketone, water and acetic acid (Table 42), other heights of a stage, stage efficiencies, and the 50 % of capacity of section 6.  Open report.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the open PDF of OSTI; every number used was read again on the picture of its printed page: 5-2 (Table 42), 2-57 (2 to 4 in.), 2-61 (2.5 ft), 2-63 (5.5 to 12.5 ft), 2-64 (50 % of capacity), 3-2 (99 %), 3-21 (75 %), 5-3 (2 to 15 %); title, authors and year from api.crossref.org/works/10.2172/7310396",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Torkaman, R.; Rovais, M. R. A.; Asadollahzadeh, M.; Torab-Mostaedi, M.; Saremi, M. (2024). Establishing forward mixing model to mass transfer overview in multi-impeller agitated column for rare Earth extraction process. Scientific Reports 14, 4902.",
+          "doi": "10.1038/s41598-024-52961-0",
+          "note": "The ten measured runs of sections 4 and 7: Table 1.  Open access, CC BY 4.0.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/s41598-024-52961-0: authors, title, journal, volume 14, article 4902, year 2024 and the license CC BY 4.0 matched; Table 1 and the paragraph on the column (113 mm by 700 mm) read in the full text of PMC10901875",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Ravandeh, A.; Khooshechin, S. (2025). Prediction of drop size distribution and mean drop size in an L-shaped pulsed packed column using artificial neural network (ANN) model and semi-empirical correlation. Scientific Reports 15, 25903.",
+          "doi": "10.1038/s41598-025-10084-0",
+          "note": "Densities and interfacial tensions of toluene and water and of butyl acetate and water at 20 °C: Table 2.  Open access, CC BY 4.0.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/s41598-025-10084-0: authors, title, journal, volume 15, article 25903, year 2025 and the license CC BY 4.0 matched; Table 2 read in the full text of PMC12267646 and its row labels on their pictures (rho_c, rho_d, mu_c, mu_d, sigma)",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "A textbook treatment of extractors and of their stages.  Further reading; no number of it is used here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780070651760: title, '3d ed.', McGraw-Hill, 1980, author Robert Ewald Treybal (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 437 concepts, each with one home section, and 1866 links to them from the prose of 197 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 445 concepts, each with one home section, and 1877 links to them from the prose of 198 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -82,7 +82,7 @@ There are 437 concepts, each with one home section, and 1866 links to them from 
 | Excess entropy (`excess-entropy`) | - | `excess-properties`: What is left is the entropy (`step=what-is-left-is-the-entropy`) | 2 chapters |
 | Excess heat capacity (`excess-heat-capacity`) | - | `excess-properties`: The slope of the slope is a heat capacity (`step=the-slope-of-the-slope-is-a-heat-capacity`) | 1 chapters |
 | Excess volume (`excess-volume`) | - | `excess-properties`: The slope with pressure is a volume, and this model is silent on it (`step=the-slope-with-pressure-is-a-volume-and-this-model-is-silent-on-it`) | 2 chapters |
-| UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 9 chapters |
+| UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 10 chapters |
 | Activity coefficient at infinite dilution (`infinite-dilution-activity-coefficient`) | activity coefficients at infinite dilution, infinite-dilution activity coefficient, infinite-dilution activity coefficients | `unifac-theory`: Activity coefficient at infinite dilution (`step=activity-coefficient-at-infinite-dilution`) | 4 chapters |
 | Design heuristic (`design-heuristic`) | design heuristics, heuristic, heuristics, rule of thumb, rules of thumb | `rules-of-thumb`: Design heuristic (`step=design-heuristic`) | 12 chapters |
 | Operating line of a flash (`flash-line`) | operating line of the flash | `flash-operating-line`: Flash balance and operating line (`step=flash-balance-and-operating-line`) | 1 chapters |
@@ -122,7 +122,7 @@ There are 437 concepts, each with one home section, and 1866 links to them from 
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 20 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 2 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 1 chapters |
-| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 7 chapters |
+| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 8 chapters |
 | Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 30 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 20 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 12 chapters |
@@ -144,7 +144,7 @@ There are 437 concepts, each with one home section, and 1866 links to them from 
 | K-value (`k-value`) | K-values | `phases-in-contact`: Partial pressure and the K-value (`step=partial-pressure-and-the-k-value`) | 16 chapters |
 | Bubble point (`bubble-point`) | bubble temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 31 chapters |
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 12 chapters |
-| Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
+| Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 8 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 10 chapters |
 | Higher heating value (`higher-heating-value`) | higher heating values | `biorefinery-reactions`: Oxygen weighs and does not burn (`step=oxygen-weighs-and-does-not-burn`) | 0 chapters |
 | Van Krevelen diagram (`van-krevelen-diagram`) | van Krevelen plot | `biorefinery-reactions`: Three exits on one map (`step=three-exits-on-one-map`) | 0 chapters |
@@ -186,11 +186,11 @@ There are 437 concepts, each with one home section, and 1866 links to them from 
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
 | Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 17 chapters |
-| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 16 chapters |
+| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 17 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
-| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 22 chapters |
-| Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 2 chapters |
+| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 23 chapters |
+| Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 3 chapters |
 | Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 27 chapters |
 | Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
 | Fourier's law (`fouriers-law`) | Fourier's law of conduction | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
@@ -287,7 +287,7 @@ There are 437 concepts, each with one home section, and 1866 links to them from 
 | Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 7 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 5 chapters |
-| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 17 chapters |
+| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 18 chapters |
 | Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 4 chapters |
 | Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 9 chapters |
@@ -324,11 +324,19 @@ There are 437 concepts, each with one home section, and 1866 links to them from 
 | Breakthrough curve (`breakthrough-curve`) | breakthrough curves | `breakthrough`: Breakthrough curve (`step=breakthrough-curve`) | 2 chapters |
 | Archimedes number (`archimedes-number`) | - | `fluidised-beds`: Minimum fluidization velocity (`step=minimum-fluidization-velocity`) | 1 chapters |
 | Ergun equation (`ergun-equation`) | Ergun | `fluidised-beds`: Minimum fluidization velocity (`step=minimum-fluidization-velocity`) | 3 chapters |
-| Terminal velocity of a particle (`terminal-velocity`) | terminal velocity, terminal velocities | `fluidised-beds`: Terminal velocity and the regime boundaries (`step=terminal-velocity-and-the-regime-boundaries`) | 2 chapters |
+| Terminal velocity of a particle (`terminal-velocity`) | terminal velocity, terminal velocities | `fluidised-beds`: Terminal velocity and the regime boundaries (`step=terminal-velocity-and-the-regime-boundaries`) | 3 chapters |
 | Stage cut (`stage-cut`) | - | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 0 chapters |
 | Rejection (`rejection`) | observed rejection, intrinsic rejection, salt rejection | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 3 chapters |
 | Permeance (`permeance`) | permeances | `membrane-separation`: Flux, permeance and driving force (`step=flux-permeance-and-driving-force`) | 2 chapters |
 | Concentration polarization (`concentration-polarisation`) | - | `membrane-separation`: Concentration polarization: the wall is not the bulk (`step=concentration-polarization-the-wall-is-not-the-bulk`) | 2 chapters |
+| Dispersed phase and continuous phase (`dispersed-phase`) | dispersed phase, continuous phase | `extractor-hardware`: Which liquid becomes drops (`step=which-liquid-becomes-drops`) | 0 chapters |
+| Holdup of the drops (`drop-holdup`) | - | `extractor-hardware`: Many drops: holdup and slip (`step=many-drops-holdup-and-slip`) | 1 chapters |
+| Slip velocity (`slip-velocity`) | slip velocities | `extractor-hardware`: Many drops: holdup and slip (`step=many-drops-holdup-and-slip`) | 0 chapters |
+| Characteristic velocity of the drops (`characteristic-velocity`) | - | `extractor-hardware`: Many drops: holdup and slip (`step=many-drops-holdup-and-slip`) | 0 chapters |
+| Flooding of an extractor (`extractor-flooding`) | - | `extractor-hardware`: Flooding is the top of a curve (`step=flooding-is-the-top-of-a-curve`) | 0 chapters |
+| HETS (height equivalent to a theoretical stage) (`hets`) | HETS, height equivalent to a theoretical stage | `extractor-hardware`: Height: how much machine is one stage? (`step=height-how-much-machine-is-one-stage`) | 0 chapters |
+| Interfacial tension (`interfacial-tension`) | interfacial tensions | `extractor-hardware`: Height: how much machine is one stage? (`step=height-how-much-machine-is-one-stage`) | 0 chapters |
+| Mixer-settler (`mixer-settler`) | mixer-settlers | `extractor-hardware`: Settling, and the choice of the machine (`step=settling-and-the-choice-of-the-machine`) | 1 chapters |
 | Thiele modulus (`thiele-modulus`) | Thiele moduli | `thiele`: Thiele modulus (`step=thiele-modulus`) | 3 chapters |
 | Weisz modulus (`weisz-modulus`) | Weisz-Prater | `thiele`: Weisz modulus (`step=weisz-modulus`) | 1 chapters |
 | Frequency response (`frequency-response`) | - | `bode`: Frequency response of a linear system (`step=frequency-response-of-a-linear-system`) | 2 chapters |
@@ -424,7 +432,7 @@ There are 437 concepts, each with one home section, and 1866 links to them from 
 | Partition curve (`partition-curve`) | partition curves | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 2 chapters |
 | Cut size of a screen or classifier (`screen-cut-size`) | cut size of a screen, cut size of the screen, cut size of the classifier | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 0 chapters |
 | Circulating load (`circulating-load`) | circulating loads | `particle-size-milling`: Closed circuit and circulating load (`step=closed-circuit-and-circulating-load`) | 0 chapters |
-| Stokes' law (`stokes-law`) | Stokes's law | `solid-liquid-separation`: Settling velocity of one particle (`step=settling-velocity-of-one-particle`) | 3 chapters |
+| Stokes' law (`stokes-law`) | Stokes's law | `solid-liquid-separation`: Settling velocity of one particle (`step=settling-velocity-of-one-particle`) | 4 chapters |
 | Hindered settling (`hindered-settling`) | - | `solid-liquid-separation`: Hindered settling and the batch test (`step=hindered-settling-and-the-batch-test`) | 0 chapters |
 | Batch settling test (`batch-settling-test`) | batch settling tests, settling test | `solid-liquid-separation`: Hindered settling and the batch test (`step=hindered-settling-and-the-batch-test`) | 0 chapters |
 | Thickener (`thickener`) | thickeners | `solid-liquid-separation`: Area of a thickener (`step=area-of-a-thickener`) | 1 chapters |

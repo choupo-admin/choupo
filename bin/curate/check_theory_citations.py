@@ -223,7 +223,6 @@ KNOWN_UNCITED = {
     "ch:criticals",
     "ch:dyn-cstr-level",
     "ch:dyn-tank",
-    "ch:extractor",
     "ch:gentle",
     "ch:heat",
     "ch:ideal-mixing",

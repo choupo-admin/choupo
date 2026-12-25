@@ -91,6 +91,7 @@ import { BIOREFINERY_QUIZ, BIOREFINERY_STEPS } from "../src/ui/methods/biorefine
 import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
 import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
 import { CONDENSING_QUIZ, CONDENSING_STEPS } from "../src/ui/methods/condensingThroughAirLesson.js";
+import { EXTRACTOR_QUIZ, EXTRACTOR_STEPS } from "../src/ui/methods/extractorHardwareLesson.js";
 import { FILM_QUIZ, FILM_STEPS } from "../src/ui/methods/filmCoefficientLesson.js";
 import { QUALITY_QUIZ, QUALITY_STEPS } from "../src/ui/methods/qualityControlLesson.js";
 import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
@@ -793,6 +794,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "diffusion-and-films": {
     quiz: DIFFUSION_QUIZ, quizName: "DIFFUSION_QUIZ", lesson: DIFFUSION_STEPS, lessonName: "DIFFUSION_STEPS",
     file: "src/ui/methods/DiffusionFilmsTool.tsx",
+  },
+  "extractor-hardware": {
+    quiz: EXTRACTOR_QUIZ, quizName: "EXTRACTOR_QUIZ", lesson: EXTRACTOR_STEPS, lessonName: "EXTRACTOR_STEPS",
+    file: "src/ui/methods/ExtractorHardwareTool.tsx",
   },
   "condensing-through-air": {
     quiz: CONDENSING_QUIZ, quizName: "CONDENSING_QUIZ", lesson: CONDENSING_STEPS, lessonName: "CONDENSING_STEPS",

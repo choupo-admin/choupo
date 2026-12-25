@@ -509,7 +509,7 @@ Theory: Theory Guide, \emph{Reading a column's iterations} (\theorydest{sec:colu
 
 % ---------------------------------------------------------------------
 \subsection*{The Absorption and extraction family \quad(\code{family=absorption-extraction})}
-Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
+Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); \emph{Extractor hardware} (\code{extractor-hardware}) follows the last one and turns its stages into a vessel; the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
 
@@ -1007,6 +1007,21 @@ line, and the minimum solvent-to-feed ratio for the raffinate of the run, given 
 nearest the feed point.  Six problems, optional, come last, before the limits and the references.  Nothing waits for an answer, and
 every number carries its origin mark.
 \declaredanchor{sec:hunter-nash}
+
+\subsection*{Extractor hardware \quad(\code{tool=extractor-hardware})}\label{sec:edu-extractor-hardware}
+Every hour 10~t of water with 20~\% of acetic acid meet 20~t of methyl isobutyl ketone, and five ideal stages take out 99.5~\% of the acid.  The chapter
+asks how that becomes a machine.  Nine sections carry one worked example each: what the stage model never asks (the run with eight stages did not
+converge, and the figure shows the gap); which of the two liquids to turn into drops; one drop, by Stokes' law and by the full drag law; many
+drops, with the slip relation held to seven measured runs of a stirred column (another pair of liquids); flooding as the top of a curve, derived;
+a diameter that is a range, 1.0 to 2.3~m, with the loads of seven test columns that did run with these liquids as a second route (1.0 to
+1.9~m); the trade between surface and capacity when the rotor turns faster; height, from stage efficiencies and measured heights of a stage; and the
+settling time, the comparison of a column with a row of mixer-settlers, and a list of questions for a pilot plant.  Two controls choose a recorded
+row: the ratio of the flows (0.2 to 5) and the part of flooding (40 to 70~\%).  Four problems with worked solutions, a quiz of seven and the limits close the page.
+
+The engine gives the cascades, the densities and the viscosities.  It sizes no extractor, so drops, flooding, diameter and settlers are the page's own
+arithmetic, and each card says so.  The page starts no run: \file{extractorHardwareTable.json} is written by \file{bin/curate/c218\_extractor\_rows.py} (17~runs).
+Theory: Theory Guide, \emph{From ideal stages to a vessel: what the engine leaves to the designer} (\theorydest{sec:extractor-hardware-read}).
+\declaredanchor{sec:extractor-hardware-read}
 
 % ---------------------------------------------------------------------
 \subsection{Heat exchanger rating: effectiveness and NTU}\label{sec:edu-entu}
