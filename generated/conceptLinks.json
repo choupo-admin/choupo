@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 427,
-  "linkCount": 1847,
-  "chapterCount": 194,
+  "conceptCount": 433,
+  "linkCount": 1857,
+  "chapterCount": 195,
   "concepts": [
     {
       "id": "exact-differential",
@@ -846,6 +846,86 @@
       "toolLabel": "Cold from heat",
       "key": "the-steam-jet-an-ejector-for-a-compressor",
       "title": "The steam jet: an ejector for a compressor",
+      "linkedFrom": []
+    },
+    {
+      "id": "chemical-oxygen-demand",
+      "name": "Chemical oxygen demand",
+      "terms": [
+        "chemical oxygen demand"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-limit-counts-milligrams-a-river-counts-kilograms",
+      "title": "A limit counts milligrams, a river counts kilograms",
+      "linkedFrom": []
+    },
+    {
+      "id": "abatement-efficiency",
+      "name": "Abatement efficiency",
+      "terms": [
+        "abatement efficiency"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-limit-counts-milligrams-a-river-counts-kilograms",
+      "title": "A limit counts milligrams, a river counts kilograms",
+      "linkedFrom": []
+    },
+    {
+      "id": "washout",
+      "name": "Washout of organisms",
+      "terms": [
+        "washout of the organisms",
+        "washout of organisms"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-tank-that-grows-its-own-catalyst",
+      "title": "A tank that grows its own catalyst",
+      "linkedFrom": []
+    },
+    {
+      "id": "sludge-age",
+      "name": "Sludge age",
+      "terms": [
+        "sludge age"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-tank-that-grows-its-own-catalyst",
+      "title": "A tank that grows its own catalyst",
+      "linkedFrom": []
+    },
+    {
+      "id": "monod-equation",
+      "name": "Monod equation",
+      "terms": [
+        "Monod equation",
+        "Monod's equation"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-tank-that-grows-its-own-catalyst",
+      "title": "A tank that grows its own catalyst",
+      "linkedFrom": []
+    },
+    {
+      "id": "activated-sludge",
+      "name": "Activated sludge",
+      "terms": [
+        "activated sludge"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "oxygen-or-sludge-the-load-goes-somewhere",
+      "title": "Oxygen or sludge: the load goes somewhere",
       "linkedFrom": []
     },
     {
@@ -2162,6 +2242,10 @@
       "title": "Design heuristic",
       "linkedFrom": [
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "stages-to-hardware",
           "marks": 1
         },
@@ -2270,6 +2354,10 @@
           "marks": 1
         },
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "recycle-and-purge",
           "marks": 1
         },
@@ -2353,6 +2441,10 @@
         },
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "effluent-treatment",
           "marks": 1
         },
         {
@@ -3273,6 +3365,10 @@
       "title": "What a logarithmic scale hides, and what a balance does not prove",
       "linkedFrom": [
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "choosing-a-model",
           "marks": 1
         },
@@ -3815,6 +3911,10 @@
       "linkedFrom": [
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "effluent-treatment",
           "marks": 1
         },
         {
@@ -6071,6 +6171,10 @@
       "title": "pH as an activity",
       "linkedFrom": [
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "sour-water",
           "marks": 1
         },
@@ -6338,6 +6442,10 @@
           "marks": 1
         },
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "stages-to-hardware",
           "marks": 1
         },
@@ -6449,6 +6557,10 @@
       "key": "the-equilibrium-stage-and-the-departure-from-it",
       "title": "The equilibrium stage and the departure from it",
       "linkedFrom": [
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
         {
           "tool": "ponchon-savarit",
           "marks": 1
@@ -8918,6 +9030,10 @@
       "key": "absorption-factor-and-stripping-factor",
       "title": "Absorption factor and stripping factor",
       "linkedFrom": [
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
         {
           "tool": "packing-correlations",
           "marks": 1
@@ -13130,7 +13246,12 @@
       "toolLabel": "Settling, thickening and centrifuging",
       "key": "area-of-a-thickener",
       "title": "Area of a thickener",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "relative-centrifugal-force",
@@ -13938,6 +14059,53 @@
         {
           "concept": "saturation",
           "in": "Ideal exchangers"
+        }
+      ]
+    },
+    {
+      "tool": "effluent-treatment",
+      "label": "Liquid effluents",
+      "homes": 6,
+      "marks": [
+        {
+          "concept": "system-boundary",
+          "in": "What a plant sends out"
+        },
+        {
+          "concept": "logarithmic-scale",
+          "in": "What a plant sends out"
+        },
+        {
+          "concept": "recovery",
+          "in": "The first step is not a treatment"
+        },
+        {
+          "concept": "ph",
+          "in": "Neutralization: one mole for each mole"
+        },
+        {
+          "concept": "stripping-factor",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "thickener",
+          "in": "Turn it into a solid, then let it settle"
+        },
+        {
+          "concept": "steady-state",
+          "in": "A tank that grows its own catalyst"
         }
       ]
     },

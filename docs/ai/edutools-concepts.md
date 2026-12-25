@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 427 concepts, each with one home section, and 1847 links to them from the prose of 194 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 433 concepts, each with one home section, and 1857 links to them from the prose of 195 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -48,6 +48,12 @@ There are 427 concepts, each with one home section, and 1847 links to them from 
 | Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 3 chapters |
 | Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 1 chapters |
 | Steam-jet refrigeration (`steam-jet-refrigeration`) | steam jet refrigeration, steam jet machine | `cold-from-heat`: The steam jet: an ejector for a compressor (`step=the-steam-jet-an-ejector-for-a-compressor`) | 0 chapters |
+| Chemical oxygen demand (`chemical-oxygen-demand`) | - | `effluent-treatment`: A limit counts milligrams, a river counts kilograms (`step=a-limit-counts-milligrams-a-river-counts-kilograms`) | 0 chapters |
+| Abatement efficiency (`abatement-efficiency`) | - | `effluent-treatment`: A limit counts milligrams, a river counts kilograms (`step=a-limit-counts-milligrams-a-river-counts-kilograms`) | 0 chapters |
+| Washout of organisms (`washout`) | washout of the organisms | `effluent-treatment`: A tank that grows its own catalyst (`step=a-tank-that-grows-its-own-catalyst`) | 0 chapters |
+| Sludge age (`sludge-age`) | - | `effluent-treatment`: A tank that grows its own catalyst (`step=a-tank-that-grows-its-own-catalyst`) | 0 chapters |
+| Monod equation (`monod-equation`) | Monod's equation | `effluent-treatment`: A tank that grows its own catalyst (`step=a-tank-that-grows-its-own-catalyst`) | 0 chapters |
+| Activated sludge (`activated-sludge`) | - | `effluent-treatment`: Oxygen or sludge: the load goes somewhere (`step=oxygen-or-sludge-the-load-goes-somewhere`) | 0 chapters |
 | Circulation ratio (`circulation-ratio`) | - | `absorption-chiller`: How much solution for a kilogram of vapor? (`step=how-much-solution-for-a-kilogram-of-vapor`) | 0 chapters |
 | Operating window (`operating-window`) | operating windows | `operating-window`: Four questions for any reaction (`step=four-questions-for-any-reaction`) | 4 chapters |
 | Equipartition of energy (`equipartition`) | equipartition | `calorimetry`: Heat capacity of a gas and the motions of its molecules (`step=heat-capacity-of-a-gas-and-the-motions-of-its-molecules`) | 0 chapters |
@@ -78,13 +84,13 @@ There are 427 concepts, each with one home section, and 1847 links to them from 
 | Excess volume (`excess-volume`) | - | `excess-properties`: The slope with pressure is a volume, and this model is silent on it (`step=the-slope-with-pressure-is-a-volume-and-this-model-is-silent-on-it`) | 2 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 9 chapters |
 | Activity coefficient at infinite dilution (`infinite-dilution-activity-coefficient`) | activity coefficients at infinite dilution, infinite-dilution activity coefficient, infinite-dilution activity coefficients | `unifac-theory`: Activity coefficient at infinite dilution (`step=activity-coefficient-at-infinite-dilution`) | 4 chapters |
-| Design heuristic (`design-heuristic`) | design heuristics, heuristic, heuristics, rule of thumb, rules of thumb | `rules-of-thumb`: Design heuristic (`step=design-heuristic`) | 11 chapters |
+| Design heuristic (`design-heuristic`) | design heuristics, heuristic, heuristics, rule of thumb, rules of thumb | `rules-of-thumb`: Design heuristic (`step=design-heuristic`) | 12 chapters |
 | Operating line of a flash (`flash-line`) | operating line of the flash | `flash-operating-line`: Flash balance and operating line (`step=flash-balance-and-operating-line`) | 1 chapters |
 | Rachford-Rice equation (`rachford-rice-equation`) | Rachford-Rice, Rachford and Rice | `flash-operating-line`: Rachford-Rice equation (`step=rachford-rice-equation`) | 3 chapters |
-| System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 5 chapters |
+| System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 6 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 2 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
-| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 33 chapters |
+| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 34 chapters |
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 15 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 16 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 9 chapters |
@@ -113,14 +119,14 @@ There are 427 concepts, each with one home section, and 1847 links to them from 
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 20 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 2 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 1 chapters |
-| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 6 chapters |
+| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 7 chapters |
 | Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 30 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 20 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 12 chapters |
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 23 chapters |
-| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 41 chapters |
+| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 42 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 38 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
@@ -168,7 +174,7 @@ There are 427 concepts, each with one home section, and 1847 links to them from 
 | Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 14 chapters |
 | Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
 | Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
-| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 8 chapters |
+| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 9 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
 | EBITDA (`ebitda`) | - | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 1 chapters |
@@ -177,10 +183,10 @@ There are 427 concepts, each with one home section, and 1847 links to them from 
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
 | Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 17 chapters |
-| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
+| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 16 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
-| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 21 chapters |
+| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 22 chapters |
 | Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 2 chapters |
 | Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 27 chapters |
 | Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 2 chapters |
@@ -246,7 +252,7 @@ There are 427 concepts, each with one home section, and 1847 links to them from 
 | Stoichiometric time (`stoichiometric-time`) | - | `adsorption-operation`: The fixed bed: the front and the stoichiometric time (`step=the-fixed-bed-the-front-and-the-stoichiometric-time`) | 4 chapters |
 | Working capacity (`working-capacity`) | - | `adsorption-operation`: Regeneration and the cycle (`step=regeneration-and-the-cycle`) | 2 chapters |
 | Absorption factor (`absorption-factor`) | absorption factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 2 chapters |
-| Stripping factor (`stripping-factor`) | stripping factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 3 chapters |
+| Stripping factor (`stripping-factor`) | stripping factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 4 chapters |
 | Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 6 chapters |
 | Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 7 chapters |
 | Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 22 chapters |
@@ -417,7 +423,7 @@ There are 427 concepts, each with one home section, and 1847 links to them from 
 | Stokes' law (`stokes-law`) | Stokes's law | `solid-liquid-separation`: Settling velocity of one particle (`step=settling-velocity-of-one-particle`) | 3 chapters |
 | Hindered settling (`hindered-settling`) | - | `solid-liquid-separation`: Hindered settling and the batch test (`step=hindered-settling-and-the-batch-test`) | 0 chapters |
 | Batch settling test (`batch-settling-test`) | batch settling tests, settling test | `solid-liquid-separation`: Hindered settling and the batch test (`step=hindered-settling-and-the-batch-test`) | 0 chapters |
-| Thickener (`thickener`) | thickeners | `solid-liquid-separation`: Area of a thickener (`step=area-of-a-thickener`) | 0 chapters |
+| Thickener (`thickener`) | thickeners | `solid-liquid-separation`: Area of a thickener (`step=area-of-a-thickener`) | 1 chapters |
 | Relative centrifugal force (`relative-centrifugal-force`) | - | `solid-liquid-separation`: Radial acceleration and cut size of a tubular bowl (`step=radial-acceleration-and-cut-size-of-a-tubular-bowl`) | 0 chapters |
 | Cut size of a centrifuge (`centrifuge-cut-size`) | cut size of the centrifuge, cut size of a tubular bowl | `solid-liquid-separation`: Radial acceleration and cut size of a tubular bowl (`step=radial-acceleration-and-cut-size-of-a-tubular-bowl`) | 0 chapters |
 | Sigma factor (`sigma-factor`) | Sigma factors | `solid-liquid-separation`: Sigma factor and the disc stack (`step=sigma-factor-and-the-disc-stack`) | 0 chapters |
