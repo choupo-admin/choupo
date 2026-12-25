@@ -114,6 +114,14 @@ def predicted_sections(path):
                 p90 = word(e.group(1), "p90")
                 u = "%" if unit == "percent" else unit
                 errs.append(f"{label} {med} {u}" + (f" (p90 {p90} {u})" if p90 else ""))
+        for key, label in (("bubbleTemperatureError", "bubble T"),
+                           ("massFractionError", "mass fraction")):
+            e = re.search(key + r"\s*\{([^}]*)\}", body)
+            if e:
+                u = "%" if word(e.group(1), "unit") == "percent" else word(e.group(1), "unit")
+                errs.append(f"{label} mean {word(e.group(1), 'mean')} {u}, max {word(e.group(1), 'max')} {u}")
+            else:
+                errs.append(f"{label} unknown")
         pairs_at = re.search(r"\bpairs\s*\n", body).end()
         pairs, _ = block(body, pairs_at)
         for vm in re.finditer(r"^\s*(\w+)\s*\n\s*\{([^{}]*)\}", pairs, re.M):

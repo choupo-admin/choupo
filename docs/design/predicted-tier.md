@@ -67,6 +67,22 @@ pairs ( ethylAcetate-water ); reason "..."; } }`, which also wins over the
 table when the switch is not set.  Every pair each model can serve, with its
 home, is listed in `generated/pairs/<MODEL>.md` (`bin/curate/gen_pair_list.py`).
 
+## The ruler: everything enters, the error decides the warning
+
+Vítor, 2026-12-25: everything enters the tier, each group carries its error,
+and the engine WARNS when that error is above his ruler.  The ruler has one
+home, `data/standards/conventions/PredictionRuler-v1.dat`: a system's mean
+error within 2 K in temperature and 15 % relative in each mass fraction, its
+maximum within twice that.  A predicted value is always announced as a
+prediction (an `info` advisory and the `[predicted]` block); it is flagged
+with a `warning` besides when its group's figures in the ruler's units
+(`bubbleTemperatureError { mean; max; }`, `massFractionError { mean; max; }`)
+exceed a limit OR are unknown.  For the pair table those figures are, per
+family, medians over the measured binary systems scored with the table's
+own pairs; 125 of 188 families have them.  The one exception to
+"everything": a pair whose stored form gets the number of liquid phases
+wrong stays out, because no error figure warns of a split that is not there.
+
 ## What every member does (the contract)
 
 * Its table carries a `provenance {}` block on the five axes
@@ -74,6 +90,8 @@ home, is listed in `generated/pairs/<MODEL>.md` (`bin/curate/gen_pair_list.py`).
   `methodVersion`, `source`, `doi`, `licence`, `reviewStatus`.
 * Its error figures are `<quantity>Error { median; p90; unit; systems;
   basis; graded; }` blocks, and its validity is a window.
+* Its group may carry the ruler-unit blocks; `announce()` holds them to the
+  ruler and warns when they exceed it or are absent.
 * A run that reads it calls `predictedtier::announce()`: the `[predicted]`
   block (subject, method, source, typical error, window, "a measured or
   fitted record, when one arrives, wins", how to refuse) and the same

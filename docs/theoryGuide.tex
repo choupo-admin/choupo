@@ -8862,7 +8862,13 @@ $100\,|\ln(P_{\mathrm{calc}}/P_{\mathrm{meas}})|$, and the median of
 $|h^E_{\mathrm{calc}}-h^E_{\mathrm{meas}}|$) and each row sits under its
 family's verdict in tests: \code{better} (beat the ideal solution and UNIFAC),
 \code{noBetterThanUNIFAC}, \code{noBetterThanIdeal}, or \code{untested}; the
-run prints that verdict. Those figures are optimistic:
+run prints that verdict. Where measured binary systems were scored with the
+table's own pairs, a family also carries its error in the units of the
+owner's ruler (\file{data/standards/conventions/PredictionRuler-v1.dat}: a
+system's mean error within 2\,K in temperature and 15\,\% relative in each
+mass fraction, its maximum within twice that); a predicted pair is always
+announced as a prediction and is flagged with a WARNING when its family's
+figures exceed the ruler or are unknown. Those figures are optimistic:
 the model was very probably trained on the systems that graded it. A run
 that takes a predicted pair prints a \code{[predicted]} block naming the
 pair, the method, the source, the family's error and the window
