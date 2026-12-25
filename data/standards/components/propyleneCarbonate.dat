@@ -170,7 +170,7 @@ provenance
         reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
         reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
         uncertainty   "the fit's maximum relative error over every kept measurement, below";
-        notes         "Refitted 2026-12-24: the imported curve, declared from 472 K, was 40 % low at 280 K and 20 % low at 350 K. Two independent laboratories agree within 6 % at 298-345 K (10.1021/acs.jced.7b00578, 10.1016/j.fluid.2008.03.013) and a third joins at 348 K. Heat of vaporisation at 298 K 61.5 kJ/mol, as the NIST WebBook lists from transpiration (listing read, not the source)";
+        notes         "Refitted 2026-12-24: the imported curve, declared from 472 K, was 40 % low at 280 K and 20 % low at 350 K. Two independent laboratories agree within 6 % at 298-345 K (10.1021/acs.jced.7b00578, 10.1016/j.fluid.2008.03.013) and a third joins at 348 K. Its heat of vaporisation at 298 K, 61.5 kJ/mol, equals the one measured by transpiration found via NIST WebBook (the article was not read)";
         replaces      "the Antoine imported from ChemSep v8.3 (model Antoine; coefficients (4.487162957 1977.125629 -73.662); Trange (471.91 690.66);)";
         evidence
         (

@@ -300,7 +300,7 @@ provenance
         reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
         reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
         uncertainty   "the fit's maximum relative error over every kept measurement, below";
-        notes         "Refitted 2026-12-24: the fit to 346-408 K alone had C = 2973 K and was 62 to 87 % high at 290-330 K. Added: the short studies 10.1021/je034153o and 10.1021/je0255628 (303-313 K, independent, 3 % apart) and 10.1021/je025566c (333-353 K). C is free and came to a physical value; heat of vaporisation at 325 K 45.6 kJ/mol against the 47.4 the NIST WebBook lists for the study of 10.1021/je025566c's authors (listing read, not the source)";
+        notes         "Refitted 2026-12-24: the fit to 346-408 K alone had C = 2973 K and was 62 to 87 % high at 290-330 K. Added: the short studies 10.1021/je034153o and 10.1021/je0255628 (303-313 K, independent, 3 % apart) and 10.1021/je025566c (333-353 K). C is free and came to a physical value; its heat of vaporisation at 325 K, 45.6 kJ/mol, is 4 % below the one of 10.1021/je025566c's authors, found via NIST WebBook";
         replaces      "model AmbroseWalton (a corresponding-states estimate from Tc, Pc, omega); `bin/choupo-curate revert <component>` restores it";
         evidence
         (
