@@ -7,6 +7,7 @@
     bin/choupo-curate pairs --with-heats --list
     bin/choupo-curate pairs --with-heats --declare [--only A-B ...]
     bin/choupo-curate pairs --with-heats --run     [--only A-B ...] [--json FILE]
+    bin/choupo-curate pairs --with-heats --promote [--only A-B ...]
     bin/choupo-curate pairs --with-heats --table CSV --json FILE [FILE ...]
 
 WHY.  A pair fitted to bubble temperatures with a_ij = a_ji = 0 has one number
@@ -37,8 +38,13 @@ section 14; every number below is a constant of this file):
 The rule took this form on 2026-12-25 after the 12 pilot pairs had been fitted
 under a first one (section 14 keeps both); SEEN names the pairs seen before.
 
-NOTHING IS PROMOTED: a pair case under data/curation/heats/ carries its record
-(`interim`) and its verdict; the catalogue record is not touched.
+PROMOTION (lote 56): a pair case under data/curation/heats/ carries its record
+(`interim`) and its verdict.  `pairs --with-heats --promote [--only ...]` moves
+each ACCEPTED record into the catalogue OVER the record it was judged against
+(`autoPromoted`, review by none, `calorimetricFit true;`, `replacesRecordOf`
+the case that fitted the old one) and reseals the case; a refused fit is never
+promoted.  bin/curate/check_regressed_pairs.py arm (s) holds the promoted record
+equal to what its case regresses.
 """
 import importlib.machinery
 import importlib.util
@@ -50,6 +56,7 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1055,6 +1062,205 @@ def run(case, pl):
 
 
 # --------------------------------------------------------------------------
+#  promotion (lote 56, 2026-12-25): an accepted fit REPLACES the catalogue record
+# --------------------------------------------------------------------------
+PROMOTED_BY = "bin/choupo-curate pairs --with-heats --promote"
+TABLE_CSV = curation_roots.HEATS / "heats-table.csv"
+
+
+def _decl_articles(case):
+    """{"bubble": [(doi, held)], "heat": [(doi, held)]} from the declaration the
+    case froze before its fit (the article lists of `declaration`)."""
+    t = (case / "system" / "propsDict").read_text()
+    m = re.search(r"@@DECLARATION-BEGIN@@(.*?)@@DECLARATION-END@@", t, re.S)
+    s = " ".join(m.group(1).split()) if m else ""
+    out = {}
+    for key, a, b in (("bubble", "BUBBLE TEMPERATURES", "HEATS OF MIXING"),
+                      ("heat", "HEATS OF MIXING", "AZEOTROPE")):
+        i = s.find(a)
+        j = s.find(b, i + 1) if i >= 0 else -1
+        seg = s[i:j if j > 0 else None] if i >= 0 else ""
+        seg = seg.split(" SET ASIDE:")[0]
+        arts = re.split(r" (?=10\.\d{4,}/)", seg)[1:]
+        out[key] = [(x.split()[0], "HELD OUT" in x) for x in arts]
+    return out
+
+
+def run_counts():
+    """(accepted fits of the full run, of those with no held-out article), read
+    from the run's table -- generated, never copied."""
+    import csv
+    rows = [r for r in csv.DictReader(TABLE_CSV.open()) if r["verdict"] == "accepted"]
+    return len(rows), sum(1 for r in rows if r["bubbleArticlesHeldOut"] == "0"
+                          and r["heatArticlesHeldOut"] == "0")
+
+
+def promoted_text(text, case, m, old_case, counts):
+    """The catalogue form of an accepted case-local record of this rule."""
+    stem = case.name
+    rf = crp.strip_comments(text)
+    cur = crp.block(rf, "curation") or ""
+    par = crp.block(rf, "parameters") or ""
+    i, j = crp.word(par, "i"), crp.word(par, "j")
+    case_rel = case.relative_to(ROOT).as_posix()
+    arts = _decl_articles(case)
+    held = [(k, d) for k in ("bubble", "heat") for d, h in arts.get(k, []) if h]
+    hdr_old = text[:text.index("\\*---")]
+    keep = re.search(r"\n(  EQUATION:.*?)\n\n(  CATALOGUE RECORD -> THIS FIT.*?)\n\n", hdr_old, re.S)
+    if not keep:
+        refuse(f"{m} {stem}: the case-local header carries no EQUATION / CATALOGUE RECORD paragraph")
+    nacc, nnone = counts
+    if held:
+        hs = []
+        if any(k == "bubble" for k, _ in held):
+            hs.append(f"bubble temperatures of {', '.join(d for k, d in held if k == 'bubble')}: "
+                      f"mean |dT| {crp.word(cur, 'heldOutMeanAbsErrorBefore')} under the record it "
+                      f"replaces, {crp.word(cur, 'heldOutMeanAbsError')} under this one")
+        if any(k == "heat" for k, _ in held):
+            hs.append(f"heats of mixing of {', '.join(d for k, d in held if k == 'heat')}: mean "
+                      f"|dH| {crp.word(cur, 'heldOutHeatMeanAbsErrorBefore')} under the record it "
+                      f"replaces, {crp.word(cur, 'heldOutHeatMeanAbsError')} under this one")
+        ho = ("HELD OUT (whole articles, never fitted, not even at the end): " + "; ".join(hs) + ".")
+    else:
+        ho = ("NOTHING WAS HELD OUT: neither property had three articles.  Its acceptance is "
+              f"IN-SAMPLE, as for {nnone} of the {nacc} fits the full run accepted "
+              f"({TABLE_CSV.relative_to(ROOT).as_posix()}): it says how well the equation "
+              "serves both properties on its own data, not how well it predicts.")
+    cal = ("calorimetricFit true: the heats of mixing were fitted, so where EVERY pair of an "
+           "NRTL mixture carries the mark the liquid enthalpy takes h^E from this activity "
+           "model (src/thermo/ThermoPackage.cpp, H_liquid_formation)."
+           if m == "NRTL" else
+           "calorimetricFit true: the heats of mixing were fitted.  The engine's UNIQUAC does "
+           "not read the mark yet (only NRTL turns h^E on, src/thermo/activityCoefficient/"
+           "NRTL.H): the liquid enthalpy of a UNIQUAC mixture stays ideal.")
+    hdr = f"""/*---------------------------------------------------------------------------*\\
+  {m} binary interaction parameters --- {i}(i) + {j}(j)
+
+  FITTED BY CHOUPO (bin/choupo-curate pair {i} {j} --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
+
+{keep.group(1)}
+
+{keep.group(2)}
+
+{cc.wrap(ho)}
+
+  reviewStatus autoPromoted; review {{ by none; }}: PROMOTED AUTOMATICALLY by
+  `{PROMOTED_BY}` on {date.today().isoformat()}, because the rule accepted
+  it against the catalogue record on the same points (the `curation {{}}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  {old_case} (the git history keeps it; that case still regresses it).
+
+{cc.wrap(cal)}
+
+  REPRODUCE: `bin/choupo-curate fetch {case_rel}`, then run the case; it
+  writes {proposal_name(stem, m)}, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
+\\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+pair {{ i {i}; j {j}; }}
+
+"""
+    body = cc.body_of(text)
+    last = "alpha" if m == "NRTL" else "c_ji"
+    body, k = re.subn(r"(\nparameters\n\{\n(?:[^}]*\n)?    " + last + r"\s+[^;\n]+;\n)",
+                      lambda mm: mm.group(1) + "    calorimetricFit true;   // heats of mixing fitted (section 14)\n",
+                      body, count=1)
+    if k != 1:
+        refuse(f"{m} {stem}: no `{last}` line in its parameters block to mark")
+    body, k = re.subn(r"(\n    reviewStatus\s+)interim;",
+                      lambda mm: mm.group(1) + "autoPromoted;\n" + cc.REVIEW_NONE
+                      + f'    promotedBy    "{PROMOTED_BY}";\n'
+                      + f'    promotedDate  "{date.today().isoformat()}";', body, count=1)
+    if k != 1:
+        refuse(f"{m} {stem}: its record is not `reviewStatus interim`")
+    body, k = re.subn(r"(\ncuration\n\{\n)", lambda mm: mm.group(1)
+                      + f'    {"replacesRecordOf":<30} "{old_case}";\n', body, count=1)
+    if k != 1:
+        refuse(f"{m} {stem}: no curation block")
+    return hdr + body
+
+
+def promote_one(case, m, counts):
+    """Move the case's accepted record of model m into the catalogue, over the
+    record it was judged against; reseal the case.  Returns the destination."""
+    stem = case.name
+    rp = case / "constant" / "parameters" / m / f"{stem}.dat"
+    if not rp.exists():
+        refuse(f"{m} {stem}: no case-local record (not fitted, or promoted already)")
+    text = rp.read_text()
+    st = crp.strip_comments(text)
+    cur = crp.block(st, "curation") or ""
+    if crp.word(st, "reviewStatus") != "interim":
+        refuse(f"{m} {stem}: its record is not a case-local interim record")
+    if crp.word(cur, "rule") != RULE:
+        refuse(f"{m} {stem}: curation rule is not this tool's")
+    if crp.word(cur, "verdict") != "accepted" or re.sub(r"[()\s]", "", crp.word(cur, "failed") or "x"):
+        refuse(f"{m} {stem}: curation verdict `{crp.word(cur, 'verdict')}`, failed "
+               f"`{crp.word(cur, 'failed')}` -- only an accepted fit is promoted")
+    if crp.word(cur, "oneLiquid") != "true":
+        refuse(f"{m} {stem}: curation oneLiquid `{crp.word(cur, 'oneLiquid')}`")
+    if m == "NRTL":
+        split = crp.one_liquid_failures(crp.facts(text), stem)
+    else:
+        comps = {c: (case / "constant" / "components" / f"{c}.dat").read_text()
+                 for c in (crp.word(crp.block(st, "parameters"), "i"), crp.word(crp.block(st, "parameters"), "j"))}
+        split = crp.model_one_liquid_failures(crp.model_facts(text, m), m, comps, stem)
+    if split:
+        refuse(f"{m} {stem}: " + split[0])
+    dest = cc.STD_PARAMS / m / f"{stem}.dat"
+    if not dest.exists():
+        refuse(f"{dest.relative_to(ROOT)} does not exist -- this rule replaces a catalogue record, it adds none")
+    old = dest.read_text()
+    od = crp.strip_comments(old)
+    if crp.word(crp.block(od, "curation") or "", "rule") == RULE:
+        refuse(f"{dest.relative_to(ROOT)} is already a record of this rule")
+    old_case = crp.word(od, "fittedInCase") or "(a record that names no case)"
+    new = promoted_text(text, case, m, old_case, counts)
+    dest.write_text(new)
+    rp.unlink()
+    others = [f"parameters/{q}/{stem}.dat" for q in MODELS
+              if (case / "constant" / "parameters" / q / f"{stem}.dat").exists()]
+    try:
+        cc.seal(case, adopt=others)
+    except (SystemExit, Refused):
+        dest.write_text(old)
+        rp.write_text(text)
+        cc.seal(case, adopt=others + [f"parameters/{m}/{stem}.dat"])
+        raise
+    cc.mark_result(case, f"{m}: ACCEPTED.",
+                   f"{m}: ACCEPTED, PROMOTED on {date.today().isoformat()} into "
+                   f"{dest.relative_to(ROOT).as_posix()} (reviewStatus autoPromoted, review by none).")
+    return dest
+
+
+def promote_all(only=None):
+    import csv
+    counts = run_counts()
+    done, refused = [], []
+    for r in csv.DictReader(TABLE_CSV.open()):
+        if r["verdict"] != "accepted" or (only and r["pair"] not in only):
+            continue
+        try:
+            d = promote_one(curation_roots.HEATS / r["pair"], r["model"], counts)
+            done.append(d)
+            cc.say(f"[{r['pair']}] {r['model']}: PROMOTED {d.relative_to(ROOT)}")
+        except Refused as ex:
+            refused.append((r["pair"], r["model"], str(ex)))
+            cc.say(f"[{r['pair']}] {r['model']}: REFUSED {ex}")
+    cc.say(f"{len(done)} promoted, {len(refused)} refused")
+    return done, refused
+
+
+# --------------------------------------------------------------------------
 #  the commands
 # --------------------------------------------------------------------------
 def candidates():
@@ -1167,9 +1373,12 @@ def main(argv):
         s.add_argument("--no-commit", action="store_true")
     a = ap.parse_args(argv)
     if a.promote:
-        cc.say("choupo-curate: REFUSED\n  a pair with heats replaces no catalogue record yet: "
-               "check_regressed_pairs has no arm that holds this rule (section 14)")
-        return 1
+        if a.cmd == "pair":
+            only = [curation_roots.pair_stem(cc.identity(a.a)[0], cc.identity(a.b)[0])]
+        else:
+            only = a.only
+        _, refused = promote_all(only)
+        return 1 if refused else 0
     if a.cmd == "pair":
         try:
             if a.plan or not a.resume:

@@ -180,6 +180,34 @@ case-local one that did not earn promotion):
       fitGrade warning|SEVERE` on the console AND in the result JSON
       advisories); a clean grade, or a case-local record, voices nothing.
 
+  (s) A PAIR FITTED TO BUBBLE TEMPERATURES AND HEATS OF MIXING TOGETHER
+      (lote 56, 2026-12-25; docs/design/binary-pairs-from-open-measurements.md
+      section 14).  A record whose `curation {}` rule is that of bin/curate/
+      pairs_heats.py was fitted by `choupo-curate pair --with-heats` with a_ij,
+      a_ji, b_ij, b_ji free (NRTL tau = a + b/T, alpha one of 0.20 / 0.30 /
+      0.47; UNIQUAC tau = exp(-(a + b T)/T), c = 0 -- the temperature term the
+      old kind of arm (m) refuses is this kind's point).  Its case is fetched
+      and run; the proposal its kept fit writes must equal the record on i, j,
+      every parameter (alpha included; within the fit's own sigma, Aristotle's
+      rule), evidence, validity span, held-out verdict, chi2 and number of
+      points; the case must declare the rule, the fit that wrote the proposal
+      must be a `T_bubble+HE` residual that converged off every bound, and the
+      curation block must say T_bubble+HE, alpha fixed, and `accepted` exactly
+      when it names no failed test.  In the CATALOGUE it must further be
+      accepted, carry `calorimetricFit true;` in its parameters (the mark the
+      engine's h^E switch reads), `reviewStatus autoPromoted`, a review block,
+      `promotedBy` the heats promotion and `replacesRecordOf` the case of the
+      record it replaced, predict one liquid across its span (arm f, on the
+      model's own equation), and its case's run must voice autoPromoted.  The
+      superseded record's sealed copy in the case that fitted it is a SEALED
+      COPY (imported from the catalogue path, named by `replacesRecordOf`), not
+      an authored record.  PROBE: a promoted NRTL and a promoted UNIQUAC record
+      are held to their runs as shipped (no finding) and in eight wrong forms
+      (a b moved, UNIQUAC's b zeroed as the old kind had it, alpha moved, the
+      mark removed, the verdict flipped, interim in the catalogue, another
+      promotedBy, an evidence entry dropped): each must be refused by the test
+      that names it.
+
 WHAT IT DOES NOT CHECK.  Whether the measurements are RIGHT -- each dataset
 says `reviewStatus transcribedNotCheckedAgainstArticle`, and reading them
 back against the articles is a curator's act.  Whether the band was the right
@@ -1895,6 +1923,7 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
     done = []
     params = ROOT / "data" / "standards" / "parameters"
     n_def, rq_fails = urq.check()
+    sup = heats_superseded()
     fails.extend(rq_fails)
     for model in pc.MODELS:
         std = sorted((params / model).glob("*.dat")) if (params / model).is_dir() else []
@@ -1909,7 +1938,8 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
                  for p in sorted(r.rglob(f"constant/parameters/{model}/*.dat"))
                  if "curation" in p.read_text() and "fittedInCase" in p.read_text()]
         local = [p for p in local if names.get(p.name, "\0")
-                 != word(strip_comments(p.read_text()), "fittedInCase")]
+                 != word(strip_comments(p.read_text()), "fittedInCase")
+                 and not superseded_copy(p, model, sup)]      # arm (s): a sealed copy
         for rec_path in std + local:
             rec = strip_comments(rec_path.read_text())
             cur = block(rec, "curation")
@@ -2079,6 +2109,309 @@ def check_model_records(tmp, runs, fetched, fails, not_run):
     return done
 
 
+#  ARM (s), lote 56: pairs fitted to bubble temperatures AND heats of mixing.
+HEATS_RULE = ("bubble temperatures and heats of mixing in one fit "
+              "(binary-pairs-from-open-measurements.md, section 14)")
+HEATS_MODELS = ("NRTL", "UNIQUAC")
+HEATS_KEYS = {"NRTL": ("a_ij", "b_ij", "a_ji", "b_ji", "alpha"),
+              "UNIQUAC": ("a_ij", "b_ij", "c_ij", "a_ji", "b_ji", "c_ji")}
+HEATS_COUNT = {}
+
+
+def is_heats(rec_text):
+    cur = block(strip_comments(rec_text), "curation")
+    return cur is not None and word(cur, "rule") == HEATS_RULE
+
+
+def heats_superseded():
+    """{(model, file name): case} -- the case that fitted each catalogue record a
+    heats record replaced (its `replacesRecordOf`)."""
+    out = {}
+    params = ROOT / "data" / "standards" / "parameters"
+    for m in HEATS_MODELS:
+        for q in sorted((params / m).glob("*.dat")) if (params / m).is_dir() else []:
+            t = q.read_text()
+            if HEATS_RULE in t and is_heats(t):
+                old = word(block(strip_comments(t), "curation"), "replacesRecordOf")
+                if old:
+                    out[(m, q.name)] = old
+    return out
+
+
+def superseded_copy(p, model, sup):
+    """True when p is the sealed copy of a catalogue record a heats record
+    REPLACED, inside the case that fitted it: same name, its own fittedInCase
+    is that case, it lives there, and the case's manifest claims it `imported`
+    from the catalogue path.  A sealed copy, not an authored record."""
+    old = sup.get((model, p.name))
+    if not old or word(strip_comments(p.read_text()), "fittedInCase") != old:
+        return False
+    case = ROOT / old
+    try:
+        p.relative_to(case)
+    except ValueError:
+        return False
+    man = case / "constant" / "propertyManifest"
+    if not man.exists():
+        return False
+    ent = block(man.read_text(), f'"parameters/{model}/{p.name}"') or ""
+    return word(ent, "type") == "imported" and \
+        word(ent, "origin") == f"data/standards/parameters/{model}/{p.name}"
+
+
+def _op_writing(pd_text, prop_name):
+    """(name, text) of the operation of a propsDict whose output writes prop_name."""
+    t = strip_comments(pd_text)
+    for m in re.finditer(r"\bname\s+(\w+)\s*;(.*?)(?=\bname\s+\w+\s*;|\Z)", t, re.S):
+        if re.search(r"\bproposal\s+%s\s*;" % re.escape(prop_name), m.group(2)):
+            return m.group(1), m.group(2)
+    return None, ""
+
+
+def heats_failures(rec_text, model, case, out, prop_text, tag, in_std):
+    """Arm (s) on one record, against its case's run `out` and the proposal it
+    wrote.  A pure function of its arguments: the probe calls it on wrong
+    records."""
+    f = []
+    rec = strip_comments(rec_text)
+    cur = block(rec, "curation") or ""
+    par = block(rec, "parameters") or ""
+    if model == "NRTL":
+        rf, pf = facts(rec_text), facts(prop_text)
+        words = ("i", "j", "verdict", "evidence", "T", "P")
+        stats = ("points", "aad_pct", "maxAAD")
+    else:
+        rf, pf = model_facts(rec_text, model), model_facts(prop_text, model)
+        words, stats = ("i", "j", "verdict", "evidence", "T", "P"), ()
+    for k in words:
+        if rf[k] != pf[k]:
+            f.append(f"{tag}: `{k}` differs from what its case regresses now -- record "
+                     f"{rf[k]!r}, run {pf[k]!r}")
+    sigs = fit_sigmas(out)
+    for k in HEATS_KEYS[model]:
+        if drifted(rf.get(k), pf.get(k), sigs if k != "alpha" else ()):
+            f.append(f"{tag}: `{k}` = {rf.get(k)} in the record, {pf.get(k)} from its case -- "
+                     "the record has drifted from its evidence")
+    for k in stats:
+        if drifted(rf[k], pf[k]):
+            f.append(f"{tag}: `{k}` = {rf[k]} in the record, {pf[k]} from its case -- the "
+                     "record has drifted from its evidence")
+    rp, pp = block(rec, "provenance") or "", block(strip_comments(prop_text), "provenance") or ""
+    for k in ("chi2", "nDataPoints"):
+        if drifted(num(rp, k), num(pp, k)):
+            f.append(f"{tag}: provenance `{k}` {num(rp, k)}, its case's fit {num(pp, k)} -- the "
+                     "record has drifted from its evidence")
+    if model == "UNIQUAC" and any(num(par, k) not in (0.0, None) for k in ("c_ij", "c_ji")):
+        f.append(f"{tag}: c_ij / c_ji not zero -- the rule fits a and b, c = 0")
+    if model == "NRTL" and not any(close(num(par, "alpha"), a, 1e-9, 1e-9)
+                                   for a in (0.20, 0.30, 0.47)):
+        f.append(f"{tag}: alpha {num(par, 'alpha')} is not one of 0.20, 0.30, 0.47 (the rule)")
+    pd = (case / "system" / "propsDict").read_text()
+    if "THE RULE OF PAIRS WITH HEATS" not in pd:
+        f.append(f"{tag}: its case does not declare the rule of pairs with heats")
+    pname = f"{case.name}.proposal.dat" if model == "NRTL" else f"{case.name}.{model}.proposal.dat"
+    opn, opt = _op_writing(pd, pname)
+    m = re.search(r"<<<Choupo:result-begin>>>(.*?)<<<Choupo:result-end>>>", out, re.S)
+    try:
+        js = json.loads(m.group(1)) if m else {}
+    except json.JSONDecodeError:
+        js = {}
+    dg = next((o for o in js.get("operationResults", []) if o.get("name") == opn), {}) \
+        .get("diagnostics", {}) if opn else {}
+    if not opn or not re.search(r"\bkind\s+T_bubble\+HE\s*;", opt):
+        f.append(f"{tag}: no `kind T_bubble+HE` fit of its case writes {pname}")
+    elif dg.get("converged") != 1 or dg.get("params_at_bound"):
+        f.append(f"{tag}: the fit {opn} that wrote {pname} did not converge off every bound "
+                 f"(converged {dg.get('converged')}, at bound {dg.get('params_at_bound')})")
+    if word(cur, "residual") != "T_bubble+HE" or word(cur, "alphaFree") != "false" \
+            or word(cur, "activityModel") != model:
+        f.append(f"{tag}: curation residual / alphaFree / activityModel "
+                 f"`{word(cur, 'residual')}` / `{word(cur, 'alphaFree')}` / "
+                 f"`{word(cur, 'activityModel')}`, the rule's T_bubble+HE / false / {model}")
+    failed = re.sub(r"[()]", " ", word(cur, "failed") or "").split()
+    if word(cur, "verdict") != ("notAccepted" if failed else "accepted"):
+        f.append(f"{tag}: curation verdict `{word(cur, 'verdict')}` with failed tests "
+                 f"{failed or 'none'}")
+    status = word(rec, "reviewStatus")
+    if in_std:
+        if word(cur, "verdict") != "accepted" or failed:
+            f.append(f"{tag}: curation verdict `{word(cur, 'verdict')}` in the CATALOGUE -- only "
+                     "an accepted fit of the rule is promoted")
+        if word(par, "calorimetricFit") != "true":
+            f.append(f"{tag}: no `calorimetricFit true;` in its parameters -- its heats of "
+                     "mixing were fitted, and the mark is what the engine's h^E switch reads")
+        if status != "autoPromoted" or word(rec, "promotedBy") != \
+                "bin/choupo-curate pairs --with-heats --promote":
+            f.append(f"{tag}: a catalogue record of the rule must be `reviewStatus autoPromoted` "
+                     "promoted by `bin/choupo-curate pairs --with-heats --promote` (it reads "
+                     f"{status} / {word(rec, 'promotedBy')})")
+        f.extend(review_failures(rp, tag, "the record"))
+        if not word(cur, "replacesRecordOf"):
+            f.append(f"{tag}: curation names no `replacesRecordOf` -- the case of the record "
+                     "it replaced")
+        if word(cur, "oneLiquid") != "true":
+            f.append(f"{tag}: curation oneLiquid `{word(cur, 'oneLiquid')}` in the CATALOGUE")
+        if model != "NRTL":     # NRTL: arm (f) runs in the main loop
+            comps = {}
+            for c in (rf["i"], rf["j"]):
+                cp = case / "constant" / "components" / f"{c}.dat"
+                comps[c] = cp.read_text() if cp.exists() else ""
+            f.extend(model_one_liquid_failures(rf, model, comps, tag))
+    elif status != "interim":
+        f.append(f"{tag}: a case-local record of the rule must be `reviewStatus interim`")
+    return f
+
+
+def _run_named_case(tmp, runs, case_rel):
+    case = ROOT / case_rel
+    work = tmp / case_rel.replace("/", "__")
+
+    def _run():
+        if work.exists():
+            shutil.rmtree(work)
+        case_records.copytree(case, work)
+        for stale in work.glob("*.proposal.dat"):
+            stale.unlink()
+        p = subprocess.run([str(PROPS), "."], cwd=str(work),
+                           capture_output=True, text=True, timeout=1800)
+        return (p.returncode, p.stdout + p.stderr)
+    rc, out = _once(runs, case_rel, _run)
+    return work, rc, out
+
+
+def check_heats_uniquac(tmp, runs, fetched, fails, not_run, sup):
+    """Arm (s) for UNIQUAC records of the rule (NRTL ones go through the main
+    loop): reproduction, the rule, and in the catalogue the promotion."""
+    params = ROOT / "data" / "standards" / "parameters" / "UNIQUAC"
+    import curation_roots
+    std = [p for p in sorted(params.glob("*.dat")) if is_heats(p.read_text())]
+    names = {p.name: word(strip_comments(p.read_text()), "fittedInCase") for p in std}
+    local = [p for r in curation_roots.case_roots()
+             for p in sorted(r.rglob("constant/parameters/UNIQUAC/*.dat"))
+             if is_heats(p.read_text())
+             and names.get(p.name, "\0") != word(strip_comments(p.read_text()), "fittedInCase")]
+    done = []
+    for rec_path in std + local:
+        rec_text = rec_path.read_text()
+        rec = strip_comments(rec_text)
+        in_std = rec_path.parent == params
+        tag = rec_path.relative_to(ROOT).as_posix()
+        for k in PROMOTION_FIELDS:
+            if not word(rec, k):
+                fails.append(f"{tag}: no `{k}` -- a proposal moved, not promoted")
+        case_rel = word(rec, "fittedInCase")
+        if not case_rel or not (ROOT / case_rel / "system" / "propsDict").exists():
+            fails.append(f"{tag}: fittedInCase `{case_rel}` is not a case")
+            continue
+        case = ROOT / case_rel
+        code, msg = _once(fetched, case_rel, lambda: fetch_case(case))
+        if code == 2:
+            not_run.append(f"{tag}: {msg.splitlines()[-1] if msg else 'fetch could not run'}")
+            continue
+        if code != 0:
+            fails.append(f"{tag}: its case's datasets could not be regenerated: {msg[-300:]}")
+            continue
+        work, rc, out = _run_named_case(tmp, runs, case_rel)
+        if rc != 0:
+            fails.append(f"{tag}: its case {case_rel} exited {rc}")
+            continue
+        prop = work / f"{case.name}.UNIQUAC.proposal.dat"
+        if not prop.exists():
+            fails.append(f"{tag}: {case_rel} wrote no {prop.name}")
+            continue
+        fails.extend(heats_failures(rec_text, "UNIQUAC", case, out, prop.read_text(), tag, in_std))
+        rf = model_facts(rec_text, "UNIQUAC")
+        ns = (f"{rf['i']}-{rf['j']} (UNIQUAC)", f"{rf['j']}-{rf['i']} (UNIQUAC)")
+        st = word(rec, "reviewStatus")
+        said = [f"[unreviewed] pair {n}" + (": reviewStatus autoPromoted" if st == "autoPromoted" else "")
+                for n in ns]
+        if not any(s in out for s in said):
+            fails.append(f"{tag}: its case printed no `{said[0]}` line -- the engine does not "
+                         "voice it")
+        with COUNT_LOCK:
+            HEATS_COUNT[("UNIQUAC", in_std)] = HEATS_COUNT.get(("UNIQUAC", in_std), 0) + 1
+        done.append(f"UNIQUAC {rec_path.stem}")
+    return done
+
+
+def _set_param(text, key, value):
+    return re.sub(r"(\n    %s\s+)[^;\n]+;" % re.escape(key), lambda m: m.group(1) + value + ";",
+                  text, count=1)
+
+
+def check_heats_probe(tmp, runs, fails):
+    """Arm (s)'s sabotage probe: one promoted record of each model, as shipped and
+    in eight wrong forms, through heats_failures against its own case's run.
+    Returns how many wrong forms were refused by the test that names them."""
+    params = ROOT / "data" / "standards" / "parameters"
+    held = 0
+    for model in HEATS_MODELS:
+        recs = [p for p in sorted((params / model).glob("*.dat")) if is_heats(p.read_text())]
+        wit = None
+        for p in recs:
+            case_rel = word(strip_comments(p.read_text()), "fittedInCase")
+            r = runs.get(case_rel)
+            pn = (f"{Path(case_rel).name}.proposal.dat" if model == "NRTL"
+                  else f"{Path(case_rel).name}.{model}.proposal.dat")
+            work = tmp / case_rel.replace("/", "__")
+            if r and r[0] == 0 and (work / pn).exists():
+                wit = (p, ROOT / case_rel, r[1], (work / pn).read_text())
+                break
+        if wit is None:
+            fails.append(f"arm (s) probe: no promoted {model} record of the rule whose case ran "
+                         "-- the probe cannot run, so it must not pass")
+            continue
+        p, case, out, prop = wit
+        good = p.read_text()
+        tag = f"arm (s) probe {model} {p.stem}"
+        right = heats_failures(good, model, case, out, prop, tag, True)
+        if right:
+            fails.append(f"{tag}: the record AS SHIPPED is accused: {right[0][:200]}")
+            continue
+        par = block(strip_comments(good), "parameters")
+        b = num(par, "b_ij")
+        a = num(par, "alpha")
+        wrong = [("b_ij moved", _set_param(good, "b_ij", f"{b + (2000.0 if model == 'NRTL' else 20.0):.8f}"),
+                  "`b_ij`"),
+                 ("calorimetricFit removed", re.sub(r"\n    calorimetricFit[^\n]*", "", good, count=1),
+                  "calorimetricFit"),
+                 ("verdict notAccepted", re.sub(r"(\n    verdict\s+)accepted;", r"\1notAccepted;",
+                                                good.split("\ncuration\n")[0]) + "\ncuration\n"
+                  + re.sub(r"(\n    verdict\s+)accepted;", r"\1notAccepted;",
+                           good.split("\ncuration\n")[1], count=1), "curation verdict"),
+                 ("interim in the catalogue", re.sub(r"(\n    reviewStatus\s+)autoPromoted;",
+                                                     r"\1interim;", good, count=1), "autoPromoted"),
+                 ("another promotedBy", re.sub(r'(\n    promotedBy\s+)"[^"]*";',
+                                               r'\1"bin/choupo-curate pair --promote";', good, count=1),
+                  "autoPromoted"),
+                 ("an evidence entry dropped", re.sub(r"\n        \{\n            role[^}]*\}", "",
+                                                      good, count=1), "`evidence`")]
+        if model == "NRTL":
+            wrong.append(("alpha moved", _set_param(good, "alpha", "0.30000000" if not close(a, 0.30)
+                                                    else "0.47000000"), "`alpha`"))
+        else:
+            wrong.append(("b zeroed as the old kind", _set_param(_set_param(good, "b_ij", "0"),
+                                                                 "b_ji", "0"), "`b_"))
+        wrong.append(("an alpha or a c off the rule",
+                      _set_param(good, "alpha", "0.33000000") if model == "NRTL"
+                      else _set_param(good, "c_ij", "0.001"),
+                      "is not one of" if model == "NRTL" else "c_ij / c_ji not zero"))
+        for name, text, want in wrong:
+            if text == good:
+                fails.append(f"{tag} wrong form '{name}': the mutation changed nothing -- the "
+                             "probe no longer reaches its target")
+                continue
+            got = heats_failures(text, model, case, out, prop, tag, True)
+            if not got:
+                fails.append(f"{tag} wrong form '{name}': NOT refused -- the arm is vacuous")
+            elif not any(want in g for g in got):
+                fails.append(f"{tag} wrong form '{name}': refused, but not by the test that names "
+                             f"it ({want!r}): {got[0][:160]}")
+            else:
+                held += 1
+    return held
+
+
 def main():
     if not PROPS.exists():
         print("check_regressed_pairs: FAILED\n  choupoProps is not built -- "
@@ -2103,8 +2436,13 @@ def main():
     #  (curate16/17) of a pair a later C284/C286 case promoted would be taken
     #  for a copy and left unchecked (2026-11-10, C286).
     std_names = {p.name: word(strip_comments(p.read_text()), "fittedInCase") for p in std}
+    #  Arm (s): the sealed copy of a catalogue record a heats record REPLACED,
+    #  in the case that fitted it, is a sealed copy too (superseded_copy).
+    sup = heats_superseded()
+    superseded = [p for p in local if superseded_copy(p, "NRTL", sup)]
     local = [p for p in local
-             if std_names.get(p.name, "\0") != word(strip_comments(p.read_text()), "fittedInCase")]
+             if std_names.get(p.name, "\0") != word(strip_comments(p.read_text()), "fittedInCase")
+             and p not in superseded]
     fails, checked, stable_checked, ll_checked, c283_checked = [], [], [], [], []
     c291_checked = []
     not_run, fetched = [], {}
@@ -2140,7 +2478,8 @@ def main():
         cur = block(rec, "curation")
         c283 = cur is not None and "C283" in (word(cur, "rule") or "")
         c291 = cur is not None and "C291" in (word(cur, "rule") or "")
-        if in_std and (c283 or c291):
+        heats = cur is not None and word(cur, "rule") == HEATS_RULE     # arm (s)
+        if in_std and (c283 or c291 or heats):
             if word(cur, "verdict") != "accepted":
                 fails.append(f"{tag}: curation verdict `{word(cur, 'verdict')}` in "
                              "the CATALOGUE -- only an accepted fit (C283) is promoted")
@@ -2197,13 +2536,18 @@ def main():
                          "must declare `proposal`, or this gate is vacuous")
             return ret
         pf = facts(prop.read_text())
-        for k in ("i", "j", "verdict", "evidence", "T", "P"):
+        if heats:   # arm (s): the same reproduction, and the rule's own terms
+            fails.extend(heats_failures(rec_path.read_text(), "NRTL", case, out,
+                                        prop.read_text(), tag, in_std))
+            with COUNT_LOCK:
+                HEATS_COUNT[("NRTL", in_std)] = HEATS_COUNT.get(("NRTL", in_std), 0) + 1
+        for k in ("i", "j", "verdict", "evidence", "T", "P") if not heats else ():
             if rf[k] != pf[k]:
                 fails.append(f"{tag}: `{k}` differs from what its case regresses "
                              f"now -- record {rf[k]!r}, run {pf[k]!r}")
         sigs = fit_sigmas(out)
         for k in ("a_ij", "b_ij", "a_ji", "b_ji", "alpha", "points",
-                  "aad_pct", "maxAAD"):
+                  "aad_pct", "maxAAD") if not heats else ():
             if drifted(rf[k], pf[k], sigs if k in ("a_ij", "b_ij", "a_ji", "b_ji") else ()):
                 fails.append(f"{tag}: `{k}` = {rf[k]} in the record, {pf[k]} "
                              "from its case -- the record has drifted from its "
@@ -2257,6 +2601,8 @@ def main():
             c283_checked.extend(r[5])
             c291_checked.extend(r[6])
         model_done = check_model_records(tmp, runs, fetched, fails, not_run)
+        heats_uq = check_heats_uniquac(tmp, runs, fetched, fails, not_run, sup)
+        heats_probe = check_heats_probe(tmp, runs, fails)
         vp_done = check_vapour_pressures(tmp, fails, not_run, fetched)
         check_vp_grade_channel(tmp, fails)
         check_vp_window_negatives(tmp, fails)
@@ -2333,6 +2679,13 @@ def main():
           + "), oneLiquid on each model's own equation, r/q of `origin definition` equal to "
           "the UNIFAC group sum, and in the catalogue never refused (severe stays, C333), fitGrade/basis/cap by C300, "
           "voiced; "
+          f"{HEATS_COUNT.get(('NRTL', True), 0)} NRTL and {HEATS_COUNT.get(('UNIQUAC', True), 0)} "
+          "UNIQUAC catalogue record(s) fitted to bubble temperatures AND heats of mixing (arm s, "
+          f"{HEATS_COUNT.get(('UNIQUAC', False), 0)} UNIQUAC and {HEATS_COUNT.get(('NRTL', False), 0)} NRTL case-local "
+          f"beside them) equal what their cases regress, a and b both, accepted, marked "
+          f"calorimetricFit, autoPromoted and voiced, {len(superseded)} superseded NRTL record(s) "
+          f"sealed in the cases that fitted them, and the probe refused {heats_probe} of 16 "
+          "wrong forms by name; "
           f"{span_held} water pair(s) used BELOW their span announce it once "
           "per run, into the caveat block, say nothing inside it, and publish "
           "the same gammas as a span-less inline twin (arm g); "
