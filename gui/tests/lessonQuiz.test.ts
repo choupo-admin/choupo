@@ -550,6 +550,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "tree-of-chemistry": {
     quiz: TREE_QUIZ, quizName: "TREE_QUIZ", lesson: TREE_STEPS, lessonName: "TREE_STEPS",
     file: "src/ui/methods/TreeOfChemistryTool.tsx", tool: TreeOfChemistryTool,
+    maxQuestions: { n: 9, why: "C1075: the seven problems of the chapter keep their ids, and the section on the families of routes adds two" },
   },
   "patent-expiry": {
     quiz: PATENT_QUIZ, quizName: "PATENT_QUIZ", lesson: PATENT_STEPS, lessonName: "PATENT_STEPS",

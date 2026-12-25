@@ -2970,7 +2970,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Commodity chemicals as one directed graph of balanced routes from seven organic and four inorganic roots: the mass of each raw material behind a kilogram of product as a band (stoichiometric floor over the curator's yield), forced co-products from the equation, hydrogen per carbon atom derived from the stoichiometry, and the finding that the transition replaces the roots, not the leaves; one engine run (a conversion reactor on CO2 + 3 H2) sets the stoichiometry beside the records. Every yield band is the curator's estimate and is drawn as one.",
+    teaches: "Commodity chemicals as one directed graph of balanced routes from seven organic and four inorganic roots: the mass of each raw material behind a kilogram of product as a band (stoichiometric floor over the curator's yield), forced co-products from the equation, hydrogen per carbon atom derived from the stoichiometry, a filter by reaction family that shows what its routes share and the heat of each, and the finding that the transition replaces the roots, not the leaves; one engine run (a conversion reactor on CO2 + 3 H2) sets the stoichiometry beside the records. Every yield band is the curator's estimate and is drawn as one.",
     theory: "ch:balances",
   },
   //  COMMISSIONED 2026-11-02 (DEV.md 4c C195, the architect's scope after

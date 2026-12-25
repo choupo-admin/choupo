@@ -1,7 +1,7 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 423,
+  "conceptCount": 424,
   "linkCount": 1843,
   "chapterCount": 193,
   "concepts": [
@@ -12101,6 +12101,20 @@
       ]
     },
     {
+      "id": "reaction-family",
+      "name": "Reaction family",
+      "terms": [
+        "reaction family",
+        "reaction families"
+      ],
+      "not": [],
+      "tool": "tree-of-chemistry",
+      "toolLabel": "The tree of chemistry: a hundred products, eleven roots",
+      "key": "families-of-routes",
+      "title": "Families of routes",
+      "linkedFrom": []
+    },
+    {
       "id": "capital-cost",
       "name": "Capital cost",
       "terms": [
@@ -21689,8 +21703,8 @@
     },
     {
       "tool": "tree-of-chemistry",
-      "label": "tree-of-chemistry",
-      "homes": 0,
+      "label": "The tree of chemistry: a hundred products, eleven roots",
+      "homes": 1,
       "marks": [
         {
           "concept": "operating-window",

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 423 concepts, each with one home section, and 1843 links to them from the prose of 193 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 424 concepts, each with one home section, and 1843 links to them from the prose of 193 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -368,6 +368,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Corrosion allowance (`corrosion-allowance`) | corrosion allowances | `materials`: Shell wall and corrosion allowance (`step=shell-wall-and-corrosion-allowance`) | 1 chapters |
 | Stoichiometric gross margin (`gross-margin`) | gross margin, gross margins | `route-screening`: Stoichiometric gross margin (`step=stoichiometric-gross-margin`) | 3 chapters |
 | Atom economy (`atom-economy`) | - | `route-screening`: Atom economy (`step=atom-economy`) | 1 chapters |
+| Reaction family (`reaction-family`) | reaction families | `tree-of-chemistry`: Families of routes (`step=families-of-routes`) | 0 chapters |
 | Capital cost (`capital-cost`) | total capital investment | `plant-cost`: Fixed capital, working capital and the estimate class (`step=fixed-capital-working-capital-and-the-estimate-class`) | 7 chapters |
 | Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 1 chapters |
 | Working capital (`working-capital`) | - | `plant-cost`: Working capital (`step=working-capital`) | 6 chapters |
