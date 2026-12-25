@@ -115,8 +115,12 @@ inline std::string rulerText()
         else o << "?";
         return o.str();
     };
-    return "mean <= " + get("bubbleTemperature", "mean") + " K and " + get("massFraction", "mean")
+    std::string s = "mean <= " + get("bubbleTemperature", "mean") + " K and " + get("massFraction", "mean")
          + " %, max <= " + get("bubbleTemperature", "max") + " K and " + get("massFraction", "max") + " %";
+    if (r->found("traceMassFraction"))
+        s += "; below " + get("traceMassFraction", "below") + " in mass fraction "
+           + get("traceMassFraction", "mean") + " % and " + get("traceMassFraction", "max") + " %";
+    return s;
 }
 
 //  A group's errors in the ruler's units, as a run prints them.
@@ -153,14 +157,18 @@ inline std::vector<std::string> rulerFindings(const DictPtr& figures)
     std::vector<std::string> out;
     const DictPtr r = ruler();
     if (!r) { out.push_back("the ruler record is not available"); return out; }
-    struct Q { const char* rule; const char* fig; const char* label; const char* unit; };
-    for (const Q q : { Q{ "bubbleTemperature", "bubbleTemperatureError", "bubble temperature", "K" },
-                       Q{ "massFraction", "massFractionError", "mass fraction", "%" } })
+    struct Q { const char* rule; const char* fig; const char* label; const char* unit; bool required; };
+    for (const Q q : { Q{ "bubbleTemperature", "bubbleTemperatureError", "bubble temperature", "K", true },
+                       Q{ "massFraction", "massFractionError", "mass fraction", "%", true },
+                       Q{ "traceMassFraction", "traceMassFractionError", "trace mass fraction", "%", false } })
     {
         if (!r->found(q.rule)) continue;
         const DictPtr lim = r->subDict(q.rule);
         if (!figures || !figures->found(q.fig))
         {
+            //  The trace band judges only a member that states trace
+            //  figures; its absence is not an unknown (the record says why).
+            if (!q.required) continue;
             out.push_back(std::string(q.label) + " error unknown");
             continue;
         }

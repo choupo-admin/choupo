@@ -72,8 +72,11 @@ home, is listed in `generated/pairs/<MODEL>.md` (`bin/curate/gen_pair_list.py`).
 Vítor, 2026-12-25: everything enters the tier, each group carries its error,
 and the engine WARNS when that error is above his ruler.  The ruler has one
 home, `data/standards/conventions/PredictionRuler-v1.dat`: a system's mean
-error within 2 K in temperature and 15 % relative in each mass fraction, its
-maximum within twice that.  A predicted value is always announced as a
+error within 2 K in temperature and 15 % relative in each mass fraction of
+0.01 or more, its maximum within twice that; below 0.01 a mean of 25 % and a
+maximum of 50 % (the 25 % mean is the coordinator's reading of the owner's
+pattern).  The pair table states figures over the fractions of 0.01 and
+above only, so the trace band judges a member that states trace figures.  A predicted value is always announced as a
 prediction (an `info` advisory and the `[predicted]` block); it is flagged
 with a `warning` besides when its group's figures in the ruler's units
 (`bubbleTemperatureError { mean; max; }`, `massFractionError { mean; max; }`)

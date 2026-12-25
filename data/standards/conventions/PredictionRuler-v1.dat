@@ -4,8 +4,17 @@
 
   For the broad tier of predicted values (docs/design/predicted-tier.md):
   against measured equilibria, a system's MEAN error is within 2 K in
-  temperature and within 15 % relative in each mass fraction (each
-  component, each phase), and its MAXIMUM within twice that (4 K, 30 %).
+  temperature and within 15 % relative in each mass fraction of 0.01 or
+  more (each component, each phase), and its MAXIMUM within twice that
+  (4 K, 30 %).  A component below 0.01 in mass fraction is held to a mean
+  of 25 % and a maximum of 50 %.  The owner's words for the trace band are
+  "below 0.01 accept a 50 % maximum error"; the 25 % mean is the
+  coordinator's reading of his pattern (maximum twice the mean).
+
+  The pair table's figures (massFractionError) are computed over the
+  fractions of 0.01 and above; it states no trace figure, so the trace band
+  is applied only by a member that carries `traceMassFractionError { mean;
+  max; }`, and its absence is not flagged.
 
   How it is applied (src/thermo/PredictedTier.H).  A predicted value is
   ALWAYS announced as a prediction.  It is additionally flagged with a
@@ -31,8 +40,15 @@ bubbleTemperature
 
 massFraction
 {
-    mean      15;     // percent, a system's mean |w_calc - w_meas| / w_meas, each component and phase
+    mean      15;     // percent, a system's mean |w_calc - w_meas| / w_meas, each component and phase, w_meas >= 0.01
     max       30;     // percent, its largest
+}
+
+traceMassFraction     // a component below 0.01 in mass fraction
+{
+    below     0.01;
+    mean      25;     // percent
+    max       50;     // percent
 }
 
 provenance
