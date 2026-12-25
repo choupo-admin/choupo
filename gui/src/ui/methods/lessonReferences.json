@@ -8707,6 +8707,50 @@
           }
         }
       ]
+    },
+    "biorefinery-reactions": {
+      "references": [
+        {
+          "text": "Huber, G. W.; Iborra, S.; Corma, A. (2006). Synthesis of Transportation Fuels from Biomass: Chemistry, Catalysts, and Engineering. Chemical Reviews 106(9), 4044–4098.",
+          "doi": "10.1021/cr068360d",
+          "note": "A review of the routes from biomass to fuels, for further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/cr068360d: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Thornton, W. M. (1917). The relation of oxygen to the heat of combustion of organic compounds. The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 33(194), 196–203.",
+          "doi": "10.1080/14786440208635627",
+          "note": "An early paper on the heat of combustion per unit of oxygen, the band of section 3.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/14786440208635627: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Roels, J. A. (1980). Application of macroscopic principles to microbial metabolism. Biotechnology and Bioengineering 22(12), 2457–2514.",
+          "doi": "10.1002/bit.260221202",
+          "note": "Balances of elements and of the degree of reduction applied to microorganisms.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/bit.260221202: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Buswell, A. M.; Mueller, H. F. (1952). Mechanism of Methane Fermentation. Industrial & Engineering Chemistry 44(3), 550–552.",
+          "doi": "10.1021/ie50507a033",
+          "note": "The stoichiometry of methane fermentation in section 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50507a033: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        }
+      ]
     }
   }
 }

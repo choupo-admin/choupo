@@ -83,6 +83,7 @@ import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionL
 import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
 import { LOOP_INSTRUMENTS_QUIZ, LOOP_INSTRUMENTS_STEPS } from "../src/ui/methods/loopInstrumentsLesson.js";
 import { REACTIVE_QUIZ, REACTIVE_STEPS } from "../src/ui/methods/reactiveAbsorptionLesson.js";
+import { BIOREFINERY_QUIZ, BIOREFINERY_STEPS } from "../src/ui/methods/biorefineryReactionsLesson.js";
 import { DIFFUSION_QUIZ, DIFFUSION_STEPS } from "../src/ui/methods/diffusionFilmsLesson.js";
 import { PROFILE_QUIZ, PROFILE_STEPS } from "../src/ui/methods/velocityProfileLesson.js";
 import { CONDENSING_QUIZ, CONDENSING_STEPS } from "../src/ui/methods/condensingThroughAirLesson.js";
@@ -764,6 +765,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "quality-control": {
     quiz: QUALITY_QUIZ, quizName: "QUALITY_QUIZ", lesson: QUALITY_STEPS, lessonName: "QUALITY_STEPS",
     file: "src/ui/methods/QualityControlTool.tsx",
+  },
+  "biorefinery-reactions": {
+    quiz: BIOREFINERY_QUIZ, quizName: "BIOREFINERY_QUIZ", lesson: BIOREFINERY_STEPS, lessonName: "BIOREFINERY_STEPS",
+    file: "src/ui/methods/BiorefineryReactionsTool.tsx",
   },
   "reactive-absorption": {
     quiz: REACTIVE_QUIZ, quizName: "REACTIVE_QUIZ", lesson: REACTIVE_STEPS, lessonName: "REACTIVE_STEPS",

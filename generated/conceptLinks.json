@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 424,
-  "linkCount": 1843,
-  "chapterCount": 193,
+  "conceptCount": 427,
+  "linkCount": 1847,
+  "chapterCount": 194,
   "concepts": [
     {
       "id": "exact-differential",
@@ -1072,6 +1072,10 @@
         },
         {
           "tool": "pure-fluid-states",
+          "marks": 1
+        },
+        {
+          "tool": "biorefinery-reactions",
           "marks": 1
         },
         {
@@ -3357,6 +3361,10 @@
           "marks": 1
         },
         {
+          "tool": "biorefinery-reactions",
+          "marks": 1
+        },
+        {
           "tool": "reaction-equilibrium",
           "marks": 1
         },
@@ -5176,6 +5184,48 @@
       ]
     },
     {
+      "id": "higher-heating-value",
+      "name": "Higher heating value",
+      "terms": [
+        "higher heating value",
+        "higher heating values"
+      ],
+      "not": [],
+      "tool": "biorefinery-reactions",
+      "toolLabel": "Biorefinery reactions",
+      "key": "oxygen-weighs-and-does-not-burn",
+      "title": "Oxygen weighs and does not burn",
+      "linkedFrom": []
+    },
+    {
+      "id": "van-krevelen-diagram",
+      "name": "Van Krevelen diagram",
+      "terms": [
+        "van Krevelen diagram",
+        "van Krevelen plot"
+      ],
+      "not": [],
+      "tool": "biorefinery-reactions",
+      "toolLabel": "Biorefinery reactions",
+      "key": "three-exits-on-one-map",
+      "title": "Three exits on one map",
+      "linkedFrom": []
+    },
+    {
+      "id": "degree-of-reduction",
+      "name": "Degree of reduction",
+      "terms": [
+        "degree of reduction",
+        "degrees of reduction"
+      ],
+      "not": [],
+      "tool": "biorefinery-reactions",
+      "toolLabel": "Biorefinery reactions",
+      "key": "count-the-electrons",
+      "title": "Count the electrons",
+      "linkedFrom": []
+    },
+    {
       "id": "recycle-ratio",
       "name": "Recycle ratio",
       "terms": [
@@ -5559,6 +5609,10 @@
         },
         {
           "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "biorefinery-reactions",
           "marks": 1
         },
         {
@@ -10468,6 +10522,10 @@
       "key": "excess-yield-and-selectivity",
       "title": "Excess, yield and selectivity",
       "linkedFrom": [
+        {
+          "tool": "biorefinery-reactions",
+          "marks": 1
+        },
         {
           "tool": "levenspiel",
           "marks": 1
@@ -15736,6 +15794,29 @@
         {
           "concept": "frequency-response",
           "in": "Linear, at one operating point"
+        }
+      ]
+    },
+    {
+      "tool": "biorefinery-reactions",
+      "label": "Biorefinery reactions",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "yield",
+          "in": "The energy stays, the mass leaves"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "Buying hydrogen"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "What equilibrium would do"
+        },
+        {
+          "concept": "entropy",
+          "in": "Where the numbers come from"
         }
       ]
     },

@@ -464,6 +464,7 @@
       "dark": "#cd9cf0",
       "tools": [
         "process-formulation",
+        "biorefinery-reactions",
         "recycle-and-purge"
       ],
       "groups": [
@@ -473,6 +474,14 @@
           "entry": "process-formulation",
           "tools": [
             "process-formulation"
+          ]
+        },
+        {
+          "id": "balance-equations",
+          "title": "Mass, species, element and energy balances",
+          "entry": "biorefinery-reactions",
+          "tools": [
+            "biorefinery-reactions"
           ]
         },
         {
@@ -2614,8 +2623,8 @@
       ]
     }
   ],
-  "liveTools": 195,
-  "registryTools": 195,
+  "liveTools": 196,
+  "registryTools": 196,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3301,6 +3310,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=tank-response"
+    },
+    {
+      "id": "biorefinery-reactions",
+      "label": "Biorefinery reactions",
+      "blurb": "From sugar to fuel: what leaves with the oxygen, what stays.",
+      "level": "core",
+      "discipline": "Modeling & scale-up",
+      "teaches": "How a fuel is made from a sugar or a fat by taking its oxygen out: heating value per kilogram against oxygen; the three exits of oxygen (water, water with bought hydrogen, CO2) as directions on the map of hydrogen and oxygen per carbon, with the lever rule on carbon; the electron count of a molecule, its conservation and the band of heat per mole of electrons; why energy yields lie near 95 % while mass yields do not; the ceiling of the carbon yield without outside hydrogen and the acid that passes it; the hydrogen bill of a sugar and of a fat, with the CO2 of that hydrogen; the equilibrium of the atoms of sugar and water from charcoal to hydrogen, with and without solid carbon; which species have a heat of formation; and four numbers for choosing a route.  Nine worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=biorefinery-reactions"
     },
     {
       "id": "recycle-and-purge",

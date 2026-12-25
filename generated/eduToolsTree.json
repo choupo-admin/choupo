@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 195,
+      "chapterCount": 196,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -45,6 +45,12 @@
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "biorefinery-reactions",
+          "label": "Biorefinery reactions",
+          "why": "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy.",
+          "href": "/app/?workspace=methods&tool=biorefinery-reactions"
         },
         {
           "tool": "recycle-and-purge",
@@ -1246,13 +1252,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "process-formulation",
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "biorefinery-reactions",
+          "label": "Biorefinery reactions",
+          "why": "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy.",
+          "href": "/app/?workspace=methods&tool=biorefinery-reactions"
         },
         {
           "tool": "recycle-and-purge",
@@ -1290,13 +1302,20 @@
         "balance-equations"
       ],
       "line": null,
-      "intro": "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
+      "intro": "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering, and the balance of elements and electrons across a reaction is read here on the biorefinery.",
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "biorefinery-reactions",
+          "label": "Biorefinery reactions",
+          "why": "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy.",
+          "href": "/app/?workspace=methods&tool=biorefinery-reactions"
+        }
+      ],
       "toWrite": [],
       "seeAlso": []
     },
@@ -2151,6 +2170,10 @@
         {
           "tool": "approach-to-equilibrium",
           "why": "The Gibbs reactor, the temperature approach and its sign."
+        },
+        {
+          "tool": "biorefinery-reactions",
+          "why": "The atoms of sugar and water at equilibrium: charcoal, methane or hydrogen, and why yeast stops at ethanol."
         },
         {
           "tool": "route-screening",
@@ -4533,6 +4556,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "biorefinery-reactions",
+          "why": "Routes from sugar and fat to a fuel, compared by four numbers before any price."
+        },
+        {
           "tool": "tree-of-chemistry",
           "why": "Commodity chemicals as one graph of routes from eleven roots."
         },
@@ -6025,6 +6052,15 @@
       "family": null,
       "referencedFrom": [
         "balances"
+      ]
+    },
+    {
+      "id": "biorefinery-reactions",
+      "home": "balance-equations",
+      "family": null,
+      "referencedFrom": [
+        "chemical-equilibrium",
+        "process-synthesis"
       ]
     },
     {

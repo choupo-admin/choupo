@@ -688,6 +688,15 @@ component) close the chapter, each with its worked solution folded apart; it has
 Theory Guide, \emph{A process problem: boundary, streams, specifications and closure} (\theorydest{sec:process-formulation}).
 \declaredanchor{sec:process-formulation}
 
+\subsection*{Biorefinery reactions \quad(\code{tool=biorefinery-reactions})}\label{sec:edu-biorefinery-reactions}
+A handbook chapter (C215), live, in Mass, species, element and energy balances, and listed also under Chemical equilibrium and under Process synthesis.  A kilogram of sugar gives a third of the heat of a kilogram of hexane, because more than half of it is oxygen.  How can the oxygen leave, and what leaves with it?
+Nine sections with one worked example each: heat per kilogram against oxygen; the three exits of oxygen on the map of hydrogen and oxygen per carbon, with the lever rule on carbon; the electron count of a molecule and the heat per mole of electrons, a band of measured values and no law; the yields of
+mass, carbon and energy; the largest carbon yield without outside hydrogen; the hydrogen bill of a sugar and of a fat, with the CO$_2$ that comes with hydrogen made from methane; the equilibrium of the same atoms, from charcoal to hydrogen, with and without solid carbon; the quality of the heats of formation; and four numbers for
+choosing a route.  Controls choose the exit on the map, the hydrogen bought, the water and the solid carbon.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page or reference.
+The page starts no run: \file{biorefineryReactionsTable.json} holds native runs of \code{reactionGibbs} and \code{gibbsMap} on copies of \code{landscape06\_nitrogen\_fixation\_routes}, written by \file{bin/curate/c215\_biorefinery\_rows.py}.  Lactic and succinic acid are sums by hand from the heats of formation of their records.
+Theory: Theory Guide, \emph{Taking oxygen out of a sugar: atoms, electrons and heats} (\theorydest{sec:oxygen-removal-biorefinery}).
+\declaredanchor{sec:oxygen-removal-biorefinery}
+
 \subsection*{Recycle and purge \quad(\code{tool=recycle-and-purge})}\label{sec:edu-recycle-and-purge}
 The first chapter of the node \emph{Recycle, purge and bypass} of the branch \emph{Process formulation and balances}, written as a handbook
 chapter of five sections.  A flowsheet with a stream that returns has two boundaries: the outer one balances the fresh feed against the products,
