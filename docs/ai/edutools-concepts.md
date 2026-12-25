@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 423 concepts, each with one home section, and 1843 links to them from the prose of 193 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 426 concepts, each with one home section, and 1847 links to them from the prose of 194 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -54,7 +54,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Residual entropy of a crystal (`residual-entropy`) | entropy left in a crystal at 0 K, frozen disorder | `calorimetry`: Residual entropy and frozen disorder (`step=residual-entropy-and-frozen-disorder`) | 0 chapters |
 | Ring strain (`ring-strain`) | strain energy | `calorimetry`: Ring strain and the stability of benzene (`step=ring-strain-and-the-stability-of-benzene`) | 0 chapters |
 | Entropy generation (`entropy-generation`) | entropy generated, generation of entropy, entropy production | `what-is-entropy`: Entropy balance (`step=entropy-balance`) | 11 chapters |
-| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 28 chapters |
+| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 29 chapters |
 | Exergy (`exergy`) | - | `what-is-exergy`: Physical exergy of a stream (`step=physical-exergy-of-a-stream`) | 10 chapters |
 | Exergy destruction (`exergy-destruction`) | exergy destroyed, exergy is destroyed, destroyed exergy, lost work | `what-is-exergy`: Exergy destruction (`step=exergy-destruction`) | 3 chapters |
 | Compressibility factor (`compressibility-factor`) | compressibility factors | `thermometer-trust`: Gas thermometer and compressibility factor (`step=gas-thermometer-and-compressibility-factor`) | 10 chapters |
@@ -114,7 +114,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 2 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 1 chapters |
 | Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 6 chapters |
-| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 29 chapters |
+| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 30 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 20 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 12 chapters |
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
@@ -137,6 +137,9 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 12 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 7 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 10 chapters |
+| Higher heating value (`higher-heating-value`) | higher heating values | `biorefinery-reactions`: Oxygen weighs and does not burn (`step=oxygen-weighs-and-does-not-burn`) | 0 chapters |
+| Van Krevelen diagram (`van-krevelen-diagram`) | van Krevelen plot | `biorefinery-reactions`: Three exits on one map (`step=three-exits-on-one-map`) | 0 chapters |
+| Degree of reduction (`degree-of-reduction`) | degrees of reduction | `biorefinery-reactions`: Count the electrons (`step=count-the-electrons`) | 0 chapters |
 | Recycle ratio (`recycle-ratio`) | recycle ratios | `recycle-and-purge`: Two boundaries around one loop (`step=two-boundaries-around-one-loop`) | 0 chapters |
 | Single-pass conversion (`single-pass-conversion`) | conversion per pass, per-pass conversion | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 3 chapters |
 | Overall conversion (`overall-conversion`) | overall conversions | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 0 chapters |
@@ -155,7 +158,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Reactive absorption (`reactive-absorption`) | - | `reactive-absorption`: One tower, two liquids (`step=one-tower-two-liquids`) | 3 chapters |
 | Reaction depth (`reaction-depth`) | - | `reactive-absorption`: Inside 8 micrometers (`step=inside-8-micrometers`) | 0 chapters |
-| Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 15 chapters |
+| Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 16 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 5 chapters |
 | Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 17 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 3 chapters |
@@ -297,7 +300,7 @@ There are 423 concepts, each with one home section, and 1843 links to them from 
 | Limiting reactant (`limiting-reactant`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 10 chapters |
 | Conversion (`conversion`) | fractional conversion, conversion of the limiting reactant, conversion of A | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 5 chapters |
 | Percent excess (`percent-excess`) | excess of B, excess reactant | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
-| Yield (`yield`) | yield of the desired product, yield of B, yield of D | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 2 chapters |
+| Yield (`yield`) | yield of the desired product, yield of B, yield of D | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 3 chapters |
 | Selectivity (`selectivity`) | selectivity of B, selectivity of D, overall selectivity, instantaneous selectivity | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 2 chapters |
 | Plug-flow reactor (`plug-flow-reactor`) | plug flow reactor | `reactor-balances`: Plug-flow reactor (`step=plug-flow-reactor`) | 6 chapters |
 | Temperature program (`temperature-program`) | temperature programs | `optimal-temperature`: One temperature per piece (`step=one-temperature-per-piece`) | 0 chapters |

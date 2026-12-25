@@ -34535,6 +34535,38 @@ gas has the enthalpy of its feed.  A gas with 10~\% of SO$_2$ and 11~\% of O$_2$
 ammonia gauze is the zero of the duty $H_\mathrm{out} - H_\mathrm{in}$ of \code{equilibriumReactor}, 871~$^\circ$C by linear interpolation between runs at 1100 and 1150~K.
 \paragraph{Validity.}  Equilibrium, not reactors, for five routes of six; ideal gas at 1 to 10~bar in every map.  The inlet temperatures of the SO$_2$ beds are chosen.  No number is held to a plant; the documents quoted by the page describe plants of the 1980s and 1990s.
 
+\subsection{Taking oxygen out of a sugar: atoms, electrons and heats}\label{sec:oxygen-removal-biorefinery}
+The EduTool \emph{Biorefinery reactions} (C215) compares routes from glucose, glycerol and methyl oleate to fuels.  Its heats and equilibria are native runs on copies of \code{landscape06\_nitrogen\_fixation\_routes}, stored by
+\file{bin/curate/c215\_biorefinery\_rows.py}; the counts of atoms and electrons and the yields are arithmetic of the page.  Every heat is of pure species at 298.15~K.
+\paragraph{Heat of a declared reaction.}  With $\nu_i$ ($-$) the stoichiometric coefficients and $\varphi_i$ the phase declared for species $i$ (ideal gas, pure liquid or pure solid), \code{reactionGibbs} (\file{src/propertyOps/ReactionGibbs.cpp}) forms
+\begin{equation}
+  \Delta H_\mathrm{r} = \sum_i \nu_i\, h_i(T,\varphi_i), \qquad \Delta S_\mathrm{r} = \sum_i \nu_i\, s_i(T,\varphi_i), \qquad \Delta G_\mathrm{r} = \Delta H_\mathrm{r} - T\,\Delta S_\mathrm{r}, \label{eq:biorefinery-dh}
+\end{equation}
+with $h_i$ (J/mol) on the datum of the elements and $s_i$ (J/(mol\,K)) absolute.  A species whose record is given on the declared phase enters with its datum, without a heat capacity: crystalline glucose, graphite and the gases.  Liquid ethanol, butanol, acetic acid,
+furfural, glycerol, the alkanes and water are priced from the gas through the heat of vaporization at 298.15~K, and the run says so.  The higher heating value is $\mathrm{HHV} = -\Delta H_\mathrm{r}$ of the combustion to CO$_2$ gas and liquid water.
+For the fermentation $\mathrm{C_6H_{12}O_6 \to 2\,C_2H_6O + 2\,CO_2}$ the run gives $-67.3$~kJ/mol; the heats of formation of handbooks for liquid ethanol ($-277.6$) and CO$_2$ ($-393.5$) with the record of glucose ($-1274.6$) give $-67.6$.
+\paragraph{Electrons.}  One mole of $\mathrm{C}_a\mathrm{H}_b\mathrm{O}_c$ burns with $a + b/4 - c/2$ moles of O$_2$, each of which takes four electrons, so
+\begin{equation}
+  N_\mathrm{e} = 4a + b - 2c, \qquad \gamma = \frac{N_\mathrm{e}}{a} = 4 + r_\mathrm{H} - 2\,r_\mathrm{O}, \qquad r_\mathrm{H} = \frac{b}{a}, \quad r_\mathrm{O} = \frac{c}{a}. \label{eq:biorefinery-electrons}
+\end{equation}
+$N_\mathrm{e}$ is a linear combination of the atoms, hence $\sum_i \nu_i N_{\mathrm{e},i} = 0$ in every balanced reaction.  It is zero for CO$_2$ and water.  In the plane $(r_\mathrm{O}, r_\mathrm{H})$ a loss of water moves a point along $\mathrm{d}r_\mathrm{H}/\mathrm{d}r_\mathrm{O} = 2$, a
+line of constant $\gamma$.
+\paragraph{Carbon yield.}  Let $Y_\mathrm{C}$ be the carbon in the product over the carbon in the feed.  When the rest of the carbon leaves as CO$_2$ and no water leaves, the oxygen balance per carbon atom is $r_{\mathrm{O,F}} = Y_\mathrm{C}\,r_{\mathrm{O,P}} + 2(1 - Y_\mathrm{C})$, the lever rule between product and CO$_2$.
+In general, a product P that holds $Y_\mathrm{C}\gamma_\mathrm{P}$ electrons per carbon atom of the feed F, with $n_{\mathrm{H_2}}$ moles of hydrogen brought from outside per mole of feed of $a_\mathrm{F}$ carbon atoms, satisfies
+\begin{equation}
+  Y_\mathrm{C} \le \frac{\gamma_\mathrm{F} + 2\,n_{\mathrm{H_2}}/a_\mathrm{F}}{\gamma_\mathrm{P}}, \label{eq:biorefinery-ceiling}
+\end{equation}
+because no other product can hold a negative number of electrons.  For glucose the ceiling without hydrogen is 66.7~\% for ethanol, 63.2 for hexane, 50 for methane and 114.3 for succinic acid, which takes in CO$_2$.  The reaction $\mathrm{19\,C_6H_{12}O_6 \to 12\,C_6H_{14} + 42\,CO_2 + 30\,H_2O}$
+reaches the second.
+\paragraph{Energy yield.}  With $n_\mathrm{P}$ moles of product per mole of feed and no other product that burns, Hess's law gives $n_\mathrm{P}\mathrm{HHV_P}/\mathrm{HHV_F} = 1 + \Delta H_\mathrm{r}/\mathrm{HHV_F}$, an identity.  Without hydrogen from outside it equals the ratio of the two values of $\mathrm{HHV}/N_\mathrm{e}$.  The seventeen
+compounds of carbon and hydrogen of the chapter have $\mathrm{HHV}/N_\mathrm{e}$ between 106 and 121~kJ/mol.  This is a property of measured values and no law (an early paper on heats of combustion and oxygen is~\cite{Thornton1917}); CO (141.5), hydrogen (142.9) and graphite (98.4) lie outside.
+\paragraph{Equilibrium of the same atoms.}  \code{gibbsMap} (\file{src/propertyOps/GibbsMapOp.cpp}) minimizes the Gibbs energy of H$_2$, CO, CO$_2$, CH$_4$ and water as ideal gases, with graphite as a pure solid when it is in the list of species: the solid forms when its Gibbs energy
+$\mu_\mathrm{C}^\circ(T)$ is below $\lambda_\mathrm{C}$, the potential of carbon in the gas (\file{src/unitOperations/reactor/gibbsMethod/GibbsSolidPhase.cpp}).  The feed is $6\,\mathrm{CO} + 6\,\mathrm{H_2} + W\,\mathrm{H_2O}$, the atoms of one glucose with $W$ of water, at 1~bar from 400 to 1400~K and
+$W = 0$, 6 and 18; amounts follow from the mole fractions by the oxygen balance and are held to the balances of carbon and hydrogen.  Without graphite the result at 400~K and $W = 6$ is 3.00~CH$_4$ and 3.00~CO$_2$, the stoichiometry of methane fermentation~\cite{BuswellMueller1952}.  With graphite it is 2.83 of carbon.
+At 1000~K there are 8.15 of H$_2$, of the 12 that $N_\mathrm{e}/2$ allows.
+\paragraph{Validity.}  298.15~K for the heats, pure species, ideal gas in the maps, one product at complete conversion.  Solution effects, growth of cells and rates are outside.  Methyl oleate has an estimated heat of formation.  Balances of the same kind for microorganisms are reviewed by Roels~\cite{Roels1980} and
+the routes from biomass to fuels by Huber, Iborra and Corma~\cite{HuberIborraCorma2006}.  The records of the four papers were matched, and the papers were not read here.
+
 \subsection{Cooling against reaction: the quench}\label{sec:quench-two-times}
 A product of high temperature survives cooling when the gas passes through each temperature faster than the product decomposes there.  With a cooling rate $\beta$ (K/s) the time spent in an interval $\Delta T$ is
 \begin{equation}
@@ -55757,6 +55789,14 @@ publication allowed.
 pp.~1348--1350 of the 5th edition).  The linear, Freundlich and Langmuir forms,
 the log--log and $1/q$ against $1/c$ plots, and the batch balance whose plot
 against $c$ meets the isotherm.
+
+\bibitem{Thornton1917} Thornton, W.~M., ``The relation of oxygen to the heat of combustion of organic compounds,'' \emph{London, Edinburgh, and Dublin Philos.\ Mag.\ J.\ Sci.} \textbf{33}(194) (1917) 196--203.
+
+\bibitem{BuswellMueller1952} Buswell, A.~M.\ and Mueller, H.~F., ``Mechanism of methane fermentation,'' \emph{Ind.\ Eng.\ Chem.} \textbf{44}(3) (1952) 550--552.
+
+\bibitem{Roels1980} Roels, J.~A., ``Application of macroscopic principles to microbial metabolism,'' \emph{Biotechnol.\ Bioeng.} \textbf{22}(12) (1980) 2457--2514.
+
+\bibitem{HuberIborraCorma2006} Huber, G.~W., Iborra, S.\ and Corma, A., ``Synthesis of transportation fuels from biomass: chemistry, catalysts, and engineering,'' \emph{Chem.\ Rev.} \textbf{106}(9) (2006) 4044--4098.
 
 \bibitem{HenleySeader} Henley, E. J., Seader, J. D., \& Roper, D. K.,
 \emph{Separation Process Principles}, 3rd ed., Wiley, 2011. Chapters

@@ -122,8 +122,9 @@ export const CURRICULUM_TREE: TreeNode =
         { tool: "process-formulation", label: "Process formulation", why: "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet." },
         {
           id: "balance-equations", title: "Mass, species, element and energy balances",
-          intro: "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
+          intro: "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering, and the balance of elements and electrons across a reaction is read here on the biorefinery.",
           children: [
+            { tool: "biorefinery-reactions", label: "Biorefinery reactions", why: "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy." },
           ],
         },
         {
@@ -245,6 +246,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "approach-to-equilibrium", why: "The Gibbs reactor, the temperature approach and its sign." },
+            { tool: "biorefinery-reactions", why: "The atoms of sugar and water at equilibrium: charcoal, methane or hydrogen, and why yeast stops at ethanol." },
             { tool: "route-screening", why: "Screening routes to a product, cheapest filter first." },
             { tool: "operating-window", why: "What equilibrium, rate, rivals and heat leave open for the temperature and pressure of a route." },
           ],
@@ -625,6 +627,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "route-screening", label: "Route", why: "Screening routes to a product, cheapest filter first." },
           ],
           seeAlso: [
+            { tool: "biorefinery-reactions", why: "Routes from sugar and fat to a fuel, compared by four numbers before any price." },
             { tool: "tree-of-chemistry", why: "Commodity chemicals as one graph of routes from eleven roots." },
             { tool: "operating-window", why: "Once the route is chosen: at which temperature and pressure it can run." },
           ],

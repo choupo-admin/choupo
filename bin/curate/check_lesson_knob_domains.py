@@ -141,6 +141,9 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "biorefineryReactionsFacts.ts", "boughtHydrogen", 0.0, 7.0,
+     "moles of hydrogen bought per mole of glucose on the way to hexane: at 0 the sugar makes its own hydrogen and at 7 all six carbon atoms are in the "
+     "hexane, so more hydrogen would be left over; both ends are recorded reactions and between them they are mixed (C215)", False),
     (M + "cyclonesFacts.ts", "bodyDiameter", 0.0, None,
      "the body diameter of cyclone01 is a positive length; Lapple's law sets no other bound, and the knob runs 0.45 to 0.8 m, the range of the "
      "recorded sweep, where the inlet velocity goes from 40.5 to 12.8 m/s around the 18.3 m/s of the EPA fact sheet (C1033)", False),

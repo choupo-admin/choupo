@@ -75,6 +75,7 @@ export type MethodToolId =
   | "condensing-through-air"
   | "film-coefficient"
   | "reactive-absorption"
+  | "biorefinery-reactions"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -1110,6 +1111,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page"],
     teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
     theory: "sec:tank-response",
+  },
+  //  C215 (2026-12-25): the key reactions of a biorefinery as three ways of taking oxygen out of a sugar, tied by the electron
+  //  count; rows by bin/curate/c215_biorefinery_rows.py on copies of landscape06_nitrogen_fixation_routes.
+  {
+    id: "biorefinery-reactions", level: "core",
+    blurb: "From sugar to fuel: what leaves with the oxygen, what stays.",
+    label: "Biorefinery reactions",
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How a fuel is made from a sugar or a fat by taking its oxygen out: heating value per kilogram against oxygen; the three exits of oxygen (water, water with bought hydrogen, CO2) as directions on the map of hydrogen and oxygen per carbon, with the lever rule on carbon; the electron count of a molecule, its conservation and the band of heat per mole of electrons; why energy yields lie near 95 % while mass yields do not; the ceiling of the carbon yield without outside hydrogen and the acid that passes it; the hydrogen bill of a sugar and of a fat, with the CO2 of that hydrogen; the equilibrium of the atoms of sugar and water from charcoal to hydrogen, with and without solid carbon; which species have a heat of formation; and four numbers for choosing a route.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:oxygen-removal-biorefinery",
+    fedBy: "gui/src/ui/methods/biorefineryReactionsTable.json (bin/curate/c215_biorefinery_rows.py: reactionGibbs and gibbsMap runs on copies of props/gibbs/landscape06_nitrogen_fixation_routes)",
   },
   //  C747 (2026-12-20): the first chapter of the sub-node `recycle-purge-bypass`; golden rows of two shipped loops.
   {
