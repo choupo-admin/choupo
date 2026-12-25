@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2216,
+  "cases": 2217,
   "witnesses": 16,
   "validationOp": 13,
-  "anchored": 54
+  "anchored": 55
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24392,6 +24392,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/compare/predictedPair01_ethylAcetate_water": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "propertyScanBinary"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIQUAC"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure": {
    "application": "choupoProps",
    "ops": [
@@ -37623,6 +37640,7 @@
     "tutorials/props/compare/olefins02_ethane_ethylene_fredenslund1976",
     "tutorials/props/compare/olefins03_propane_propene_kij_fit_laurance1972",
     "tutorials/props/compare/olefins04_propane_propene_kij_zero_heldout_laurance1972",
+    "tutorials/props/compare/predictedPair01_ethylAcetate_water",
     "tutorials/props/compare/unifacDortmund01_ethanol_water_reduced_pressure",
     "tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity",
     "tutorials/props/curation/curate01_water_evidence_partition",
@@ -40650,6 +40668,7 @@
     "tutorials/batch/reactor/batch07_lhhw_methylAcetate",
     "tutorials/plant/aniline01_gas_phase",
     "tutorials/props/compare/aniline01_water_lle",
+    "tutorials/props/compare/predictedPair01_ethylAcetate_water",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
@@ -44010,6 +44029,7 @@
     "tutorials/props/compare/eosLadder01_water_methane_against_reference",
     "tutorials/props/compare/eosLadder02_co2_cubics_against_reference",
     "tutorials/props/compare/lkp02_n2_ch4_ar_112K",
+    "tutorials/props/compare/predictedPair01_ethylAcetate_water",
     "tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity",
     "tutorials/props/heat/table02_water_liquid_cp_points",
     "tutorials/props/hydraulics/letdown02_valve_fluid_properties",
@@ -44964,6 +44984,7 @@
    ],
    "propertyScanBinary": [
     "tutorials/props/compare/aniline01_water_lle",
+    "tutorials/props/compare/predictedPair01_ethylAcetate_water",
     "tutorials/props/scan/binary01_lle_water_nbutanol",
     "tutorials/props/scan/binary04_tangent_plane_water_nbutanol"
    ],
