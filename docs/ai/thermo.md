@@ -1703,7 +1703,19 @@ neglected — and which named slice will replace it.
 ## When Choupo refuses because a binary pair has no parameters
 
 If you declare NRTL, UNIQUAC or Wilson and a pair has no parameter record,
-that pair does **not** run the model you declared — it runs **ideal**.  Since
+that pair does **not** run the model you declared — it runs **ideal**.
+
+**UNIQUAC first looks in the predicted tier** (since 2026-12-25; Theory Guide
+`sec:uniquacPredictedPairs`): a UNIQUAC pair that no record holds at any level
+is taken from the catalogue's one table of predicted pairs,
+`data/standards/parameters/UNIQUAC-predicted-HANNA.dat` (HANNA's excess Gibbs
+energy, Hoffmann et al., Nat. Commun. 17 (2026) 3485, converted to UNIQUAC),
+and the run prints a `[predicted]` block: the pair, the method, the source,
+its family's typical error and the temperature window.  A fitted record, when
+one arrives, wins.  `activityModel { model UNIQUAC; predictedPairs refuse; }`
+keeps a case off the table; a pair the case authorises as ideal (below) stays
+ideal.  Only a UNIQUAC pair absent from the table too reaches the refusal
+below.  Witness `tutorials/props/compare/predictedPair01_ethylAcetate_water`.  Since
 2026-08-11 the engine refuses rather than announcing it and carrying on,
 because the problem solved would not be the problem you posed.
 

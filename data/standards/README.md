@@ -7,6 +7,12 @@ explicit provenance metadata in each file.
 
 > **VERIFIED tier only.** Everything in `data/standards/` is human-curated and
 > trusted. UNVERIFIED, machine-ingested or estimated data does **not** live here
+> (ONE declared exception, 2026-12-25: the predicted tier.  `parameters/
+> UNIQUAC-predicted-HANNA.dat` holds UNIQUAC pairs PREDICTED by a published
+> model, marked `origin predicted` with method, source and licence, and the
+> UNIQUAC r and q some component records carry are marked predicted from
+> structure; the engine reads them only below every measured or fitted record
+> and says so on every run that does)
 > — it lives in the sibling **[`../local/`](../local/)** tree, a *gitignored,
 > private* working tier the runtime reads when present (loud `[local] UNVERIFIED`
 > warning at load). The public `proposed/` tier was retired 2026-07-13. Resolution

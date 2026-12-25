@@ -317,7 +317,9 @@ blocks nested one level deeper —
 value it derives, and the form the Explorer's component inspector was taught to
 read on 2026-09-03.  Recounted at both depths:
 
-**census: 2429 direct + 7395 per-value = 9824 across 4352 files**
+**census: 2430 direct + 7464 per-value = 9894 across 4357 files**
+
+(recounted 2026-12-25, the predicted tier: the predicted-pairs table `parameters/UNIQUAC-predicted-HANNA.dat` declares `origin predicted` as a direct child (+1 direct, +1 file), and sixty-nine component records gain a per-value `uniquac` entry, `origin predicted`, for r and q derived from structure (+69 per-value; four of them had no `provenance {}` block: +4 files); and, before it,
 
 (recounted 2026-12-22, C536: the liquid heat capacities of six records (benzene, ethanol, methylAcetate, nButanol, nHexane, toluene) each state `origin literature` (Zábranský): +0 direct, +6 per-value, +1 file; and, before it,
 

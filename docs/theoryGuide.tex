@@ -8835,15 +8835,51 @@ Equations \eqref{eq:uniquac-comb} and \eqref{eq:uniquac-res} are exactly
 what \file{src/thermo/activityCoefficient/UNIQUAC.cpp} evaluates in
 \code{gamma()} --- read the two side by side.
 
-\paragraph{Parameter sources and the ideal default.} The two energies
-$(a_{ij}, a_{ji})$ per binary come from VLE regression (DECHEMA, or the
-parameter-estimation driver of Chapter~\ref{ch:lm}), supplied inline as
-\code{pairs (\dots)} or from a UNIQUAC pair catalogue
-(\file{constant/parameters/UNIQUAC/<a>-<b>.dat}, the same precedence
-NRTL and Wilson use). A binary with no parameters anywhere defaults to
-$a_{ij}=a_{ji}=0$, i.e.\ $\tau=1$ (ideal residual contribution), and the
-run \emph{announces} the defaulted pairs aloud --- the same
-no-silent-crutch hybrid as NRTL and Wilson.
+\paragraph{Parameter sources, the predicted tier and the ideal default.}
+\label{sec:uniquacPredictedPairs}
+The parameters $(a_{ij}, b_{ij}, c_{ij})$ and $(a_{ji}, b_{ji}, c_{ji})$ of a
+binary, with $\tau_{ij}=\exp[-(a_{ij}+b_{ij}T+c_{ij}T^2)/T]$
+(Eq.~\ref{eq:uniquac-tau}), come from a regression to measured equilibria
+(the parameter-estimation driver of Chapter~\ref{ch:lm}), typed inline in the
+case, or from a pair record found by name, nearest first: the node's and the
+case's \file{constant/parameters/UNIQUAC/<a>-<b>.dat}, the catalogue's
+\file{data/standards/parameters/UNIQUAC/}, the private \file{data/local/}.
+
+Below every record sits ONE table of \emph{predicted} pairs,
+\file{data/standards/parameters/UNIQUAC-predicted-HANNA.dat}
+(\code{src/thermo/PredictedPairs.H}). Its rows are the excess Gibbs energy of
+HANNA, a published, thermodynamically consistent neural-network model of
+$g^E$ that takes only the molecular structures, $T$ and $x$ (Hoffmann,
+Specht, G\"ottl, Burger, Mandt, Hasse \& Jirasek, Nature Communications 17
+(2026) 3485, doi:10.1038/s41467-026-71430-y; code and weights under the MIT
+licence), converted to the form above by least squares on $\ln\gamma$ over
+five isotherms between $T_{\min}$ and $T_{\max}$ and 21 compositions, with
+$r_i$, $q_i$ the components' own. Only pairs whose stored form beats the ideal
+solution and UNIFAC on its family's measured bubble pressures, and keeps
+HANNA's number of liquid phases, are in it; each family carries its typical
+error (median and 90th percentile of
+$100\,|\ln(P_{\mathrm{calc}}/P_{\mathrm{meas}})|$, and the median of
+$|h^E_{\mathrm{calc}}-h^E_{\mathrm{meas}}|$). Those figures are optimistic:
+the model was very probably trained on the systems that graded it. A run
+that takes a predicted pair prints a \code{[predicted]} block naming the
+pair, the method, the source, the family's error and the window
+$[T_{\min},T_{\max}]$ (a use outside it is announced by the same span guard
+as any pair record); a fitted record, when one arrives, wins because it is
+looked for first. The words are those of the predicted tier
+(\code{src/thermo/PredictedTier.H}), which any later kind of predicted record
+shares. Validity: the window and the families in the table; the two-liquid
+behaviour is HANNA's only where the conversion kept it. Witness:
+\file{tutorials/props/compare/predictedPair01\_ethylAcetate\_water}, two
+liquids, and the heteroazeotrope of ethyl acetate + water at 760 mm within
+0.4\,\% of Merriman's measured pressure.
+
+A case refuses the table with \code{predictedPairs refuse;} in the
+\code{activityModel} block. A pair no level and no table holds does NOT run
+as ideal unless the case authorises it by name
+(\code{approximations \{ idealBinaryPair \{ pairs (\dots); reason "\dots"; \} \}}):
+then $a=b=c=0$, $\tau=1$, the substitution is recorded as a declared
+divergence and announced; otherwise the run is refused. A pair the case
+authorises as ideal stays ideal even when the table holds it.
 
 \paragraph{Power and limit.}
 UNIQUAC needs only \emph{two} energy parameters per binary (vs three for
