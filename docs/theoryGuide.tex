@@ -27384,6 +27384,62 @@ and abstracts state.  Validity: the producers, the regions, the freight and the 
 and the tariff database were not read.
 Chapter: \code{tool=chemical-competition} of the EduTools Guide.
 
+\subsection{Chemical network: recipes, spreads, coupled products and shared sites}\label{sec:chemical-network-recipes-and-pairs}
+
+The chapter reads an industry as a set of recipes joined together.  The recipe of feed $i$ for product $j$ is the feed that crosses the fence of the
+plant over the product that leaves in its product stream,
+\begin{equation}\label{eq:cn-recipe}
+a_{ij}=\frac{\dot m_{i,\mathrm{in}}}{\dot m_{j,\mathrm{out}}}\;\ge\;\frac{\nu_i M_i}{\nu_j M_j},
+\end{equation}
+the right side being the least that the reaction equation asks.  The recipes are taken from the closed balances of \code{plant/aniline01\_gas\_phase},
+\code{plant/hda} and \code{plant/acetonePlant} (1.349 t of nitrobenzene for each tonne of aniline against a least of 1.322; 1.199 t of toluene for benzene against
+1.180; 1.352 t of isopropanol for acetone against 1.035, because 416 kg/h of acetone leave with the hydrogen), and from a conversion reactor that carries the
+overall cell reaction $2\,\mathrm{NaCl}+2\,\mathrm{H_2O}\rightarrow\mathrm{Cl_2}+2\,\mathrm{NaOH}+\mathrm{H_2}$.
+
+\emph{Costs along the network.}  With $A=(a_{ij})$ and $v_j$ everything that one tonne of $j$ costs outside the network, the costs obey
+\begin{equation}\label{eq:cn-cost}
+c_j=\sum_i a_{ij}\,c_i+v_j ,\qquad \mathbf c=(I-A^{\mathsf T})^{-1}\mathbf v=\bigl(I+A^{\mathsf T}+(A^{\mathsf T})^2+\dots\bigr)\mathbf v .
+\end{equation}
+Where no product returns as its own feed, $A$ is nilpotent once the products are put in order, the series ends, and a shock $\Delta c_i$ reaches a product at the end of a
+chain as the product of the recipes on the way.  A loop needs a spectral radius of $A$ below one, that is, a network that makes more than it consumes.  The idea of the
+petrochemical industry as one linear network is that of Stadtherr and Rudd~\cite{StadtherrRudd1976}; the page solves no optimization.  For natural gas taken as methane,
+$\mathrm{CH_4}+2\,\mathrm{H_2O}\rightarrow\mathrm{CO_2}+4\,\mathrm{H_2}$ and the gross heat of combustion from the formation enthalpies of the records give 30.7 kWh of gas
+in a kilogram of hydrogen, 5.53 MWh in a tonne of ammonia and 3.14 MWh in a tonne of urea.  This counts the feed alone, not the fuel of the reformer.
+
+\emph{Unit values.}  A price is stood for by a sold unit value, the value sold by the producers of the EU in a year over the quantity sold.  Eurostat rounds a total that would
+show one firm and states a base $b$; the true figure lies within one base on either side, so that
+\begin{equation}\label{eq:cn-band}
+\frac{V-b_V}{Q+b_Q}\;\le\;p\;\le\;\frac{V+b_V}{Q-b_Q} .
+\end{equation}
+The page leaves out a value whose upper bound is more than twice the lower and keeps two digits of the others that contain a rounded figure.  The spread of a link is
+\begin{equation}\label{eq:cn-spread}
+s_j=p_j-\sum_i a_{ij}\,p_i ,
+\end{equation}
+from which the link pays energy, labor and capital.  At sold unit values the spread from toluene to benzene is negative in every year with usable figures, both with the recipe of
+the shipped plant and with the least of the equation: the route is off, and it limits how far benzene can rise above toluene.
+
+\emph{Coupled products.}  Faraday's law fixes the ratio $r=2M_\mathrm{NaOH}/M_\mathrm{Cl_2}=1.128$ of caustic soda to chlorine and the electricity
+\begin{equation}\label{eq:cn-pair}
+w=\frac{2FU}{3600\,M_\mathrm{Cl_2}},\qquad p_\mathrm{Cl_2}+r\,p_\mathrm{NaOH}\;\ge\;w\,p_\mathrm{el}+v ,
+\end{equation}
+with $w$ in MWh/t, $U$ in V and $M$ in g/mol.  The standard potentials, 1.358 and $-0.828$ V, give $U=2.186$ V and $w=1.653$ MWh/t; the median membrane plant of the EU reference document uses about 2.6 MWh/t
+\cite{BrinkmannChlorAlkali2014}, the value of the page.  Only the sum of the two incomes is bounded by cost.  Any split of $w\,p_\mathrm{el}$ between the two products is a convention and leaves the profit
+unchanged.  The caustic price at which nothing is left after the electricity is $(w\,p_\mathrm{el}-p_\mathrm{Cl_2})/r$, about 50 EUR/t in 2024 and 130 EUR/t in 2022.
+
+\emph{A shared site.}  The aniline flowsheet raises 37.4 MW of steam from its reactor effluent and heats its feed with 38.4 MW of hot oil.  A direct exchange between the two leaves nothing of the first.
+With constant heat capacity flows $C_\mathrm{h}$ and $C_\mathrm{f}$ of effluent and feed, water that boils at $T_\mathrm{b}$, an approach $\Delta T$ and the duty $Q_\mathrm{c}$ of the plant's own columns, the steam that can leave is at most
+\begin{equation}\label{eq:cn-steam}
+Q_\mathrm{s}\le C_\mathrm{h}(T_\mathrm{h}-T_\mathrm{b}-\Delta T)-C_\mathrm{f}(T_\mathrm{f}-T_\mathrm{b})-Q_\mathrm{c}\approx 7.9\ \mathrm{MW},
+\end{equation}
+where the feed below $T_\mathrm{b}$ is left to the effluent below $T_\mathrm{b}+\Delta T$ and to the heat that the product cooler now rejects.  It is an upper bound for one steam level, not a design.
+The hydrogen of the acetone plant covers 6.4 \% of what the aniline and benzene plants need.
+
+\emph{Trade and place.}  The share that travels is exports plus imports over total production, sold or not.  Chlorine moved from place 1 to place 2 as dichloroethane gains $w\,\Delta p_\mathrm{el}$ and pays the freight $\tau$
+on $M_\mathrm{C_2H_4Cl_2}/M_\mathrm{Cl_2}=1.396$ tonnes, so the move breaks even at $\tau=w\,\Delta p_\mathrm{el}/1.396$.
+Validity: the plants are teaching designs; unit values are yearly means over grades and contracts and do not see what a site uses itself; the electricity is the mean price of one band of consumption; the freight and the
+saving on electricity are invented for the comparison; no spread contains capital.
+Chapter: \code{tool=chemical-network} of the EduTools Guide.
+
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
 
 Keep the accumulation term that the steady balance of Section~\ref{sec:process-formulation} drops.  For the moles $n$ held in a perfectly
@@ -55663,6 +55719,14 @@ Prentice-Hall, 1988.  Chapters 1--4 distinguish carefully between
 operator can change in real time) and \emph{design constraints}
 that live on a higher control layer.  Same conceptual split as
 Choupo's unit-op vs DesignSpec layering.
+
+\bibitem{StadtherrRudd1976} Stadtherr, M. A., \& Rudd, D. F. (1976).
+Systems study of the petrochemical industry.
+\emph{Chemical Engineering Science}, 31(11), 1019--1028.
+
+\bibitem{BrinkmannChlorAlkali2014} Brinkmann, T., Giner Santonja, G., Schorcht, F., Roudier, S., \& Delgado Sancho, L. (2014).
+\emph{Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali}.
+European Commission, Joint Research Centre, EUR 26844 EN.  doi:10.2791/13138.
 
 \bibitem{Colebrook1939} Colebrook, C. F., ``Turbulent Flow in Pipes,
 with Particular Reference to the Transition Region between the Smooth and

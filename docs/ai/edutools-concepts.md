@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 433 concepts, each with one home section, and 1857 links to them from the prose of 195 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 436 concepts, each with one home section, and 1864 links to them from the prose of 196 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -100,18 +100,21 @@ There are 433 concepts, each with one home section, and 1857 links to them from 
 | Commodity chemical (`commodity-chemical`) | commodity chemicals | `chemical-competition`: The same product, eight producers (`step=the-same-product-eight-producers`) | 0 chapters |
 | Cash cost (`cash-cost`) | cash costs | `chemical-competition`: Three costs of one producer (`step=three-costs-of-one-producer`) | 1 chapters |
 | Cost curve (`cost-curve`) | supply curve, cost curves | `chemical-competition`: The cost curve and who sets the price (`step=the-cost-curve-and-who-sets-the-price`) | 0 chapters |
-| Marginal producer (`marginal-producer`) | marginal producers | `chemical-competition`: The cost curve and who sets the price (`step=the-cost-curve-and-who-sets-the-price`) | 0 chapters |
+| Marginal producer (`marginal-producer`) | marginal producers | `chemical-competition`: The cost curve and who sets the price (`step=the-cost-curve-and-who-sets-the-price`) | 1 chapters |
 | Operating rate (`operating-rate`) | industry operating rate | `chemical-competition`: Capacity arrives in lumps (`step=capacity-arrives-in-lumps`) | 0 chapters |
 | Capacity cycle (`capacity-cycle`) | capacity cycles | `chemical-competition`: Capacity arrives in lumps (`step=capacity-arrives-in-lumps`) | 0 chapters |
 | Specialty chemical (`specialty-chemical`) | specialty chemicals, specialty product | `chemical-competition`: Commodity against specialty (`step=commodity-against-specialty`) | 0 chapters |
 | Vertical integration (`vertical-integration`) | backward integration, forward integration, integrated producer | `chemical-competition`: Integration (`step=integration`) | 0 chapters |
 | Take-or-pay (`take-or-pay`) | take or pay | `chemical-competition`: Contracts: who carries which risk (`step=contracts-who-carries-which-risk`) | 0 chapters |
 | Formula pricing (`formula-pricing`) | formula price, indexed price | `chemical-competition`: Contracts: who carries which risk (`step=contracts-who-carries-which-risk`) | 1 chapters |
-| Delivered cost (`delivered-cost`) | delivered costs, duty-paid cost | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 0 chapters |
+| Delivered cost (`delivered-cost`) | delivered costs, duty-paid cost | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 1 chapters |
 | Import parity (`import-parity`) | import price parity | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 1 chapters |
-| Netback (`netback`) | export parity | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 0 chapters |
+| Netback (`netback`) | export parity | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 1 chapters |
 | Barrier to entry (`barrier-to-entry`) | barriers to entry, entry barrier | `chemical-competition`: Barriers to entry (`step=barriers-to-entry`) | 0 chapters |
 | Experience curve (`experience-curve`) | learning curve | `chemical-competition`: Barriers to entry (`step=barriers-to-entry`) | 0 chapters |
+| Chemical network (`chemical-network`) | chemical networks | `chemical-network`: A plant is a recipe (`step=a-plant-is-a-recipe`) | 1 chapters |
+| Sold unit value (`unit-value`) | sold unit values | `chemical-network`: A price walks down a chain (`step=a-price-walks-down-a-chain`) | 0 chapters |
+| Coupled products (`coupled-products`) | coupled product | `chemical-network`: Two products from one current (`step=two-products-from-one-current`) | 0 chapters |
 | Model parameter (`model-parameter`) | model parameters | `choosing-a-model`: Two pans: what a model asks and what it gives (`step=two-pans-what-a-model-asks-and-what-it-gives`) | 0 chapters |
 | Pair parameter (`pair-parameter`) | pair parameters, binary interaction parameter | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 5 chapters |
 | Predictive model (`predictive-model`) | predictive models | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 2 chapters |
@@ -164,7 +167,7 @@ There are 433 concepts, each with one home section, and 1857 links to them from 
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Reactive absorption (`reactive-absorption`) | - | `reactive-absorption`: One tower, two liquids (`step=one-tower-two-liquids`) | 3 chapters |
 | Reaction depth (`reaction-depth`) | - | `reactive-absorption`: Inside 8 micrometers (`step=inside-8-micrometers`) | 0 chapters |
-| Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 16 chapters |
+| Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 17 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 5 chapters |
 | Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 17 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 3 chapters |
@@ -260,7 +263,7 @@ There are 433 concepts, each with one home section, and 1857 links to them from 
 | Overall mass-transfer coefficient (`overall-mass-transfer-coefficient`) | overall mass-transfer coefficients, overall mass transfer coefficient | `one-flux-many-units`: Overall coefficients (`step=overall-coefficients`) | 2 chapters |
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 4 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 3 chapters |
-| Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 2 chapters |
+| Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 3 chapters |
 | Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 16 chapters |
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
@@ -346,7 +349,7 @@ There are 433 concepts, each with one home section, and 1857 links to them from 
 | Continuous relaxation (`continuous-relaxation`) | relaxed problem | `minlp`: The relaxed problem gives a bound (`step=the-relaxed-problem-gives-a-bound`) | 1 chapters |
 | Incumbent (`incumbent`) | incumbent design, best design in hand | `minlp`: Branch and bound by hand (`step=branch-and-bound-by-hand`) | 1 chapters |
 | Binary variable (`binary-variable`) | binary variables, 0-1 variable | `minlp`: Yes-or-no decisions: the binary variable and the big-M limit (`step=yes-or-no-decisions-the-binary-variable-and-the-big-m-limit`) | 1 chapters |
-| Fixed charge (`fixed-charge`) | fixed charges | `minlp`: Yes-or-no decisions: the binary variable and the big-M limit (`step=yes-or-no-decisions-the-binary-variable-and-the-big-m-limit`) | 0 chapters |
+| Fixed charge (`fixed-charge`) | fixed charges | `minlp`: Yes-or-no decisions: the binary variable and the big-M limit (`step=yes-or-no-decisions-the-binary-variable-and-the-big-m-limit`) | 1 chapters |
 | Big-M limit (`big-m-constraint`) | big-M constraint, big-M | `minlp`: Yes-or-no decisions: the binary variable and the big-M limit (`step=yes-or-no-decisions-the-binary-variable-and-the-big-m-limit`) | 0 chapters |
 | Outer approximation (`outer-approximation`) | outer-approximation | `minlp`: A nonlinear case: evaporator effects, by a tree and by outer approximation (`step=a-nonlinear-case-evaporator-effects-by-a-tree-and-by-outer-approximation`) | 0 chapters |
 | Exhaustive enumeration (`integer-enumeration`) | integer enumeration | `minlp`: The integer space of a column: every pair, and a walk over the pairs (`step=the-integer-space-of-a-column-every-pair-and-a-walk-over-the-pairs`) | 0 chapters |
