@@ -30,6 +30,9 @@ vaporPressure
     // measured vapour pressures -- see provenance.vaporPressure
     coefficients  (6.497772204  3841.844562  67.02347872);
     Trange        (409.69  543.3);   // the fit's own span; outside it the engine announces the extrapolation
+    // Its laboratories scatter by 20 % at 410-490 K; at 520 K, where two of them and Tb agree, the
+    // curve is 10 % low; the single point below its range (10.1016/j.fluid.2010.08.026, 357 K,
+    // no uncertainty found) lies 26 % below it.  A refit with every laboratory does no better.  (2026-12-24)
 }
 
 Vliq        0.000115301;      // m3/mol at 25 C  [ChemSep eqno 105]

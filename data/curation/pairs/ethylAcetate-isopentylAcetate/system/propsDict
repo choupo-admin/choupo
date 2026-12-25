@@ -89,10 +89,17 @@
   kept points. fit_uniquac: a_ij = 527.4, a_ji = -275.8 K over 46 kept
   points: max |dT| 1.625 K, mean 0.557 K, graded warning -> accepted;
   fit_uniquac_start2 lands on the same pair (527.4, -275.8). PROMOTED on
-  2026-11-11 into
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/ethylAcetate-isopentylAcetate.dat as
   reviewStatus autoPromoted, review by none, because: fit grade warning
   -- max |dT| 1.625 K over the 46 kept points, one liquid across the
+  validity span. fit_wilson: A_ij = -1705.9, A_ji = 8757.2 J/mol over 46
+  kept points: max |dT| 1.334 K, mean 0.434 K, graded warning ->
+  accepted; fit_wilson_start2 lands on the same pair (-1705.9, 8757.2).
+  PROMOTED on 2026-12-24 into
+  data/standards/parameters/Wilson/ethylAcetate-isopentylAcetate.dat as
+  reviewStatus autoPromoted, review by none, because: fit grade warning
+  -- max |dT| 1.334 K over the 46 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 
@@ -472,18 +479,6 @@ operations
     // @@C294-OPS-END@@
     // @@C294-READBACK-BEGIN@@ -- each model's record, read as the catalogue reads it
     {
-        name        txy_wilson;
-        type        propertyScan1D;
-        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
-        state       { P 100 kPa;  composition { ethylAcetate 0.5;  isopentylAcetate 0.5; } }
-        thermo
-        {
-            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
-        }
-        properties  ( T_bubble  y_eq_ethylAcetate );
-        output      { file txy_wilson.csv; }
-    }
-    {
         name        txy_uniquac;
         type        propertyScan1D;
         vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
@@ -494,6 +489,18 @@ operations
         }
         properties  ( T_bubble  y_eq_ethylAcetate );
         output      { file txy_uniquac.csv; }
+    }
+    {
+        name        txy_wilson;
+        type        propertyScan1D;
+        vary        { variable x[ethylAcetate];  from 0.0;  to 1.0;  n 101; }
+        state       { P 100 kPa;  composition { ethylAcetate 0.5;  isopentylAcetate 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model Wilson; /* no inline pair: the case's own record */ } } }
+        }
+        properties  ( T_bubble  y_eq_ethylAcetate );
+        output      { file txy_wilson.csv; }
     }
     // @@C294-READBACK-END@@
 );

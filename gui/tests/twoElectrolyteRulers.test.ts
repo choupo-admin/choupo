@@ -83,7 +83,7 @@ const mean = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0) / v.
 
 describe("the recorded rows are those of the shipped cases", () => {
   it("25 C: the means and the values at 1 mol/kg are the goldens of euniquac04 and pitzer_gamma_hamer_wu", () => {
-    const c = "euniquac04_nacl_kcl_thomsen1999_garcia2006", name = (needle: RegExp): string => {
+    const c = "euniquac04_nacl_kcl_thomsen1999", name = (needle: RegExp): string => {
       const n = [...new Set(readFileSync(join(CASES.get(c)!, "expected"), "utf-8").split("\n").map((l) => l.trim().split(/\s+/)[1] ?? ""))].find((x) => needle.test(x));
       if (!n) throw new Error(`euniquac04: no operation ${needle}`);
       return n;

@@ -1,0 +1,28 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Gypsum in CaCl2 solutions at 25 C, three of the measured points of Sun et al.
+  (2015).  m_CaCl2 is the salt added; the calcium of the gypsum comes on top.
+  They took part in the refit of the set Choupo2026: NOT independent of it.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "J. Sun, L. Wang and G. Yu, Effects of Na, Ca, Mg, and Al chloride salts on dissolution and phase stability of calcium sulfate dihydrate in aqueous solutions at 278.15 K to 308.15 K, J. Chem. Eng. Data 60 (2015) 2559-2566; values taken from the NIST ThermoML Archive file of the article, not from its pages";
+    location      "ThermoML file of the article, CaSO4 + CaCl2 + H2O at 298.15 K";
+    sha256        "a8560fe92b94f0d991778cc819546e9c1f5628908a9b5db53cbc967c782c7c35";   // the ThermoML XML of the article, 10.1021/acs.jced.5b00005
+    reviewStatus  transcribed;
+    citation      "J. Sun, L. Wang and G. Yu (2015). Effects of Na, Ca, Mg, and Al chloride salts on dissolution and phase stability of calcium sulfate dihydrate in aqueous solutions at 278.15 K to 308.15 K. J. Chem. Eng. Data 60, 2559-2566. doi:10.1021/acs.jced.5b00005";
+}
+
+system ( water CaSO4 CaCl2 );
+
+columns
+(
+    { name m_CaCl2; unit mol/kg; }    // brine, mol per kg of water
+    { name m_CaSO4; unit mol/kg; }  // calcium sulfate dissolved, mol per kg of water
+);
+
+data
+(
+    0.101    0.0088
+    0.507    0.0074
+    2.113    0.0033
+);

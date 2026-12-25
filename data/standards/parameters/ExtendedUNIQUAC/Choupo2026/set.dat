@@ -1,0 +1,129 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Choupo2026/set.dat -- the extended UNIQUAC
+  parameter SET for calcium and magnesium waters: the set of Leal et al. (2025)
+  with SEVEN of its 105 interaction pairs refitted to published measurements by
+  the Choupo project (2026-12-24).  Everything else is that paper's, unchanged.
+
+  WHY.  On the published numbers gypsum in NaCl solutions comes out 42 to 71 %
+  from the measurements on average, and anhydrite in NaCl by a factor of 2 to 3.
+
+  WHAT WAS FITTED.  u0 and ut of Ca++ with H2O, Na+, Cl- and SO4--, and of Mg++
+  with H2O, Cl- and SO4-- : 14 numbers, by robust least squares, solubility,
+  activity and heat together, each family of data with the same weight.
+    Gypsum and anhydrite: Marshall & Slusher 1966 (10.1021/j100884a044); Sun et
+      al. 2015 (10.1021/acs.jced.5b00005; NaCl and CaCl2); Shukla et al. 2019
+      (10.1021/acs.jced.9b00354); Freyer & Voigt 2004
+      (10.1016/S0016-7037(03)00215-1; the 100 C points); Block & Waters 1968
+      (10.1021/je60038a011); Hill & Wills 1938 (10.1021/ja01274a037).
+    CaCl2: Guo 2013 (10.1016/j.jct.2013.03.021), Han 2018
+      (10.1021/acs.jced.8b00003), Yang 2016 (10.1021/acs.jced.6b00046), Partanen
+      2012 (10.1021/je300852v), Holmes 1978 (10.1016/0021-9614(78)90060-5).
+    MgCl2 and MgSO4: Snipes 1975 (J. Chem. Eng. Data 20, 287), Rard & Miller 1981
+      (10.1021/je00023a013), Ivanovic 2017 (10.1016/j.jct.2017.05.006), Yang 2016
+      (10.1021/acs.jced.6b00239), El Guendouzi 2007 (10.1021/je7002176), Guo 2017
+      and 2018 (10.1021/acs.jced.6b00952, 7b00459), Rouhi 2015
+      (10.1016/j.jct.2015.07.049), Jahani 2014 (10.1016/j.jct.2013.10.015).
+    Heats of dilution at 25 C: the NBS tables (Wagman et al. 1982, Tables 93-94);
+      MgCl2 and MgSO4 also at 40-80 C (Snipes 1975).
+
+  HOW FAR IT IS FROM MEASUREMENT, mean |deviation| in %.  "Unseen" = the set
+  refitted without that source, then compared with it.
+                                          Leal2025     this set
+    gypsum in NaCl, 0-110 C, unseen        42 - 71      11 - 18
+    gypsum in Na2SO4 + NaCl, unseen          55           14
+    gypsum in Na2SO4, unseen                 11           11 - 12
+    gypsum in CaCl2, unseen                  73           42
+    gypsum in MgCl2, never used              25           26
+    anhydrite in NaCl, 100 C, unseen      103 - 261      10 - 14
+    anhydrite in Na2SO4 + NaCl, unseen      108           13
+    anhydrite in Na2SO4, unseen            14 - 22       10 - 26
+    CaCl2, osmotic coefficient, unseen     4.6 - 5.6     4.4 - 7.3
+    CaCl2, heat, to 3 mol/kg (fitted)        12            3.5
+    CaCl2, heat, 3 - 5.6 mol/kg (fitted)      5            6
+    MgCl2, heat, 25 - 80 C (fitted)        13 - 18         6
+    MgSO4, heat, 25 C (fitted)               50           21
+    MgSO4, heat, 40 - 80 C (fitted)          17           12
+  ABOVE 110 C THIS SET IS WRONG FOR CaCl2 AND MgCl2.  Median error of the osmotic
+  coefficient, 1 to 5 mol/kg, this set and Leal2025, against Holmes 1978 (all
+  the points above 110 C) and Yang 2016:
+    CaCl2   95 - 110 C   0.04      0.06        MgCl2   95 - 110 C   0.19   0.09
+    CaCl2  130 - 160 C   0.41      0.07        MgCl2  130 - 160 C   0.37   0.10
+    CaCl2  160 - 200 C   2.4       0.01        MgCl2  160 - 200 C   0.69   0.11
+  At 170 C a CaCl2 solution even gets a water activity above 1.  The refitted
+  slopes ut carry heats measured to 80 C and nothing above.  For a hot chloride
+  brine use Leal2025, itself extrapolated there.
+
+  Single points are off by 40 % and more.  For an accurate gypsum or anhydrite
+  solubility in a chloride brine use the Pitzer model.
+
+  THE SOLIDS keep the constants of Leal2025.  Gypsum and anhydrite are the ones
+  tested here; halite, barite and celestite do not involve a refitted pair unless
+  calcium or magnesium is in the solution.
+
+  CALCIUM AND MAGNESIUM TOGETHER: the Mg++-Ca++ pair is still the paper's
+  placeholder (u0 = 1, ut = 1), and the run says so.
+
+  NOT IN THIS SET: K+, NO3-, NH4+ and the carbamate.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSet;
+schemaVersion 1;
+
+name         Choupo2026;
+model        extendedUNIQUAC;
+convention   Choupo2026-x;         // water symmetric, solutes unsymmetric (the model of 1996)
+
+source       "A. M. M. Leal, T. Tambach, D. Volpatto, X. Liang, P. L. Fosbøl, K. Thomsen, Using Reaktoro for mineral and gas solubility calculations with the Extended UNIQUAC model, Applied Geochemistry 180 (2025) 106274 (doi 10.1016/j.apgeochem.2024.106274), licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); seven interaction pairs changed by the Choupo project, 2026-12-24, by a fit to the published measurements named in the header";
+
+// the short citation the engine's messages give for this set
+citation     "Choupo 2026, after Leal et al. 2025";
+
+// the label the set uses for the solvent; every other label is an engine
+// species name (species/<name>.dat), whose record gives the charge
+solvent      H2O;
+
+// ---- fixed numbers of the model ------------------------------------------------
+// Printed on p. 19: b = 1.5 (kg/mol)^0.5 and the A law, eq. (18), the same
+// polynomial as set Thomsen1996.  z = 10 is the coordination number of the model.
+// The paper takes M_w = 0.018015268 kg/mol; the engine's frame is 0.018015.
+fixed
+{
+    z            10;
+    b            1.50;       // (kg/mol)^0.5
+    Tref         298.15;     // K: u = u0 + ut (T - 298.15)
+    debyeHuckelA
+    {
+        a0       1.131;
+        a1       1.335e-3;
+        a2       1.164e-5;
+        T0       273.15;
+        Trange   ( 273.15 383.15 );
+    }
+}
+
+// ---- complexes ---------------------------------------------------------------
+// No ion pair or complex beyond the species of the set (HSO4-, HCO3-, CO2(aq)
+// are species of the set): every other association is inside the energies.
+complexes    ( );
+
+// ---- placeholder pairs --------------------------------------------------------
+// Interactions the paper prints with a value that is not a fit.  They are used as
+// printed; a run whose solution holds both species says so.
+placeholderPairs
+(
+    {
+        species ( Mg Ca );
+        reason  "Leal et al. 2025, Table 2, prints u0 = 1 and ut = 1; the same authors' fitted values are 155.2324 and 5.1921 (Garcia, Thomsen & Stenby, Geothermics 35 (2006) 239, Tables 3-4)";
+    }
+);
+
+// ---- windows -----------------------------------------------------------------
+// The refit used measurements from 0 to 110 C, and the A law is stated for the
+// same range.  Announced as extrapolated above it, never refused.
+windows
+{
+    Trange       ( 273.15 383.15 );    // K
+    TrangeSource "the measurements of the refit, 0 to 110 C; above it the activities of CaCl2 and MgCl2 are wrong, use Leal2025 there";
+}
+
+// every species of Tables 1-2 other than water (the members of the set)
+ions        ( CO2aq HCO3 CO3 Na Mg Ca Ba Sr H Cl HSO4 SO4 OH );

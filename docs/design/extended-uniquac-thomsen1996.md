@@ -131,3 +131,44 @@ set needs a measurement to fit its pairs, not a combining rule.
 
 Not anchored: no ammonium or carbonate activity or osmotic table exists in the tutorials, and none for
 Ca, Mg, Ba, Sr; the witness covers only NaCl and KCl.
+
+## 2026-12-24: the set Garcia2006 removed
+
+Decided by the maintainer.  X3 above is kept as it was written.
+
+**Why.**  The paper (Garcia, Thomsen & Stenby, Geothermics 35 (2006) 239-284) is under all rights reserved
+and its tables were copied whole; Leal2025 is CC BY 4.0 and prints all 91 pairs.  Compared pair by pair:
+38 the same number, 37 equal to the printed rounding, 16 not:
+
+| pair | Garcia2006 | Leal2025 |
+|---|---|---|
+| Mg-CO2aq, u0 | -581.2 | -581.8011 |
+| Mg-SO4, ut | 2.2791 | 3.3276 |
+| Mg-Ca, u0 and ut | 155.2324 and 5.1921 | 1 and 1 (placeholder) |
+| Mg-CO3 and Mg-HCO3, u0 | 100 | 99 |
+| the 11 pairs of H+ with other than water and itself, u0 | 1e10 | 1e9 (both switch the pair off) |
+
+No paper gives a reason for the first three.  The r, q differ by rounding, except q of OH-: 8.88 against
+8.8171; the 2005 paper of the series prints 8.88171, a digit too many, and the 2006 one rounds it.
+
+**What is lost, measured.**  Osmotic coefficient of MgSO4, mean |deviation| in %:
+
+| measurement | T / C | points, mol/kg | Garcia2006 | Leal2025 | Choupo2026 |
+|---|---|---|---|---|---|
+| Yang et al. 2016 (10.1021/acs.jced.6b00239) | 100 | 13, 0.24-4.18 | 29.9 | 22.6 | 13.7 |
+| Tammann 1885-87, in Int. Critical Tables 3 (1928) 295 | 100 | 5, 1.0-4.3 | 25.6 | 19.3 | 15.8 |
+| Snipes et al. 1975 (10.1021/je60066a027) | 80 | 15, 0.1-2.0 | 23.6 | 20.9 | 11.7 |
+| Snipes et al. 1975 | 50 | 15, 0.1-2.0 | 13.9 | 13.0 | 10.2 |
+| Yang et al. 2016 | 50 | 14, 0.20-4.31 | 6.8 | 7.5 | 11.8 |
+
+Yang and Snipes were used in the Choupo2026 refit; Tammann was not.  Garcia2006 is the worst of the three
+wherever the temperature is high, and nowhere clearly better than both others (Yang at 50 C: 0.7 points
+from Leal2025).  For MgSO4 above 50 C none of the three is good.
+
+Calcium with magnesium: only Garcia2006 had a fitted pair.  No measured water activity of CaCl2 + MgCl2 at
+25 C was found, so its worth is not known.  At 0.5, 1 and 2 mol/kg of each salt the three sets differ by at
+most 0.006 in a_w (0.615, 0.618 and 0.612 at 2 mol/kg; Garcia2006, Leal2025, Choupo2026).
+
+**What a case sees.**  `extendedUNIQUAC/Garcia2006` is refused by name (`retiredActivityModelRefusal`),
+with Leal2025 and Choupo2026 as the sets to declare.  The case `euniquac04_nacl_kcl_thomsen1999_garcia2006`
+is now `euniquac04_nacl_kcl_thomsen1999` and runs Leal2025 on NaCl in its place.

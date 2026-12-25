@@ -97,7 +97,7 @@ diag    rung_water             H_R              0                1e-4
 diag    rung_water             H_ig             -239280.110337   1e-4
 diag    rung_water             H_real           -239280.110337   1e-4
 diag    rung_water             P                101325           1e-4
-diag    rung_water             Psat_water       101417.993818     1e-4
+diag    rung_water             Psat_water       101417.993818    1e-4
 diag    rung_water             S_R              0                1e-4
 diag    rung_water             S_ig             196.338860531    1e-4
 diag    rung_water             S_real           196.338860531    1e-4
@@ -162,7 +162,7 @@ diag    rung_glycerol          H_R              0                1e-4
 diag    rung_glycerol          H_ig             -543661.053287   1e-4
 diag    rung_glycerol          H_real           -543661.053287   1e-4
 diag    rung_glycerol          P                101325           1e-4
-diag    rung_glycerol          Psat_glycerol    5304.31809127    1e-4
+diag    rung_glycerol          Psat_glycerol    110480.687679    1e-4
 diag    rung_glycerol          S_R              0                1e-4
 diag    rung_glycerol          S_ig             487.799300462    1e-4
 diag    rung_glycerol          S_real           487.799300462    1e-4

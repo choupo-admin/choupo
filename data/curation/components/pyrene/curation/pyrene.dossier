@@ -31,14 +31,14 @@ properties
 
     fittedParameters
     {
-        A  4.30406708414;
-        B  2443.82866644;
-        C  -91.2423952632;
+        A  4.15511697784;
+        B  2364.19301909;
+        C  -95.5105825094;
     }
 
     evidence
     {
-        partitionFingerprint  "4a6584a97b45820f";   // frozen before the fit
+        partitionFingerprint  "c20a314e7a02d459";   // frozen before the fit
 
         datasets
         (
@@ -51,18 +51,25 @@ properties
             archiveFile "je800300x.xml";
             system    "pyrene";
         }
+        {
+            role      fit;
+            dataset   "constant/normalBoilingPoint.dat";
+            identity  none;    // declares no DOI or hash -- it cannot take part in the cross-role identity check
+            provenance literature;
+            system    "pyrene";
+        }
         );
 
         domain
         {
             coordinate  K;
-            fit         { min 298.15; max 510; n 23; }
+            fit         { min 298.15; max 667.95; n 24; }
         }
     }
 
     metrics
     {
-        r2InSample        0.999963763315;   // the model reproducing the points it was FITTED to
+        r2InSample        0.999943916848;   // the model reproducing the points it was FITTED to
         //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
         //  in-sample -- and must not be read as an external check.
     }

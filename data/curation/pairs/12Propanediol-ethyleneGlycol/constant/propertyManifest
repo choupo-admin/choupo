@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/12Propanediol.dat"
         {
             type          imported;
-            sha256        "19f646da5abc3ed78768c78d025eda829a7e7232094ed40bb9b801027b9f424d";
-            computationalSha256 "08456b107ad9a0eaddabc00c74a2feabce91b8385423818f41a83561b368b61a";
+            sha256        "9bbbb4a7cbedff9f9676c68d94a634f2380345777fa29ba2e7dae0eb0fef2e4b";
+            computationalSha256 "d871c2c0469e98ffe069e0fa7db336cc5856acdeea11db32fbcfe292ecc0e0f9";
             origin        "data/standards/components/12Propanediol.dat";
-            originSha256  "7de0215a01c9bcf9de9f73d9d43e169cff533558ff41fb7604b55093b896ac98";
+            originSha256  "e2d104ab8807c8fc66bf192513815838625638e2e7de60b813722bdc12e94273";
             release       Choupo-2608;
         }
         "components/ethyleneGlycol.dat"
         {
             type          imported;
-            sha256        "90ccbaaf3bce924c24126424206ef523e3a6377b4bac7bae6a4f55038ac55d7d";
-            computationalSha256 "535ebabab2b99be2309ed449cdea0a342ca26b3d0ae9cb5e0cc224f53589bb9c";
+            sha256        "1297b595e5595959368201716878ebe830d864539f050ea64c62f1f2944fc999";
+            computationalSha256 "c79b902a31c5076db6deb917bc12694279aa3ee46dce7e18125ce59ae7be9ef0";
             origin        "data/standards/components/ethyleneGlycol.dat";
-            originSha256  "409fc26748c4dd89998c0398c5023a4cc7143aeb481d53e119933d0d86b235d7";
+            originSha256  "5d349fe2464c65e4035f4da3ea74844d29e01517841b89996a45743bd48a4863";
             release       Choupo-2608;
         }
         "parameters/NRTL/12Propanediol-ethyleneGlycol.dat"
@@ -55,10 +55,10 @@ propertyManifest
         "parameters/Wilson/12Propanediol-ethyleneGlycol.dat"
         {
             type          imported;
-            sha256        "d0bebf1e7055a3099d871714377c7a8a3bb2851cf3cb386aa6f27f54b8001985";
-            computationalSha256 "42076e56ffcc4dc3ef7d4b27e4392108a5c07f435e3b74c711e5805c9e619a47";
+            sha256        "be72607caa1223833440f7ffa9cf5b81fbe67694e3bca53479673248342a5a51";
+            computationalSha256 "a6c8ec22296c2a923c85c3c67c6ba9508a15b792244b80bbd61639128261c715";
             origin        "data/standards/parameters/Wilson/12Propanediol-ethyleneGlycol.dat";
-            originSha256  "b3558a21bea907ac0f0e3548c09ce619028d4639fe236f146105c5143fe00080";
+            originSha256  "9be6378e4f75613c671ed0431abc85c946ebd439a573b22e27600b359a4b0b0f";
             release       Choupo-2608;
         }
     }

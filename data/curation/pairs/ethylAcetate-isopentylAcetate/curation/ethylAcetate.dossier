@@ -121,8 +121,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ij  -1746;   // +/- 47 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ji  8810;   // +/- 620 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ij  -1706;   // +/- 47 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ji  8760;   // +/- 620 (1 sigma, from the fit)
     }
 
     evidence
@@ -166,8 +166,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ij  -1746;   // +/- 47 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ji  8810;   // +/- 620 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ij  -1706;   // +/- 47 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.ethylAcetate-isopentylAcetate.A_ji  8760;   // +/- 620 (1 sigma, from the fit)
     }
 
     evidence

@@ -20,7 +20,7 @@
   its fitting pipeline (every laboratory fitted, outliers beyond 3 K
   discarded by name, max |T_model - T| over the kept points GRADED
   clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: clean in-sample, 0.8607 K, CAPPED at warning by C300 (singleLaboratory); one liquid
+  amended, C285, C286; THIS fit: warning in-sample, 1.0160 K; one liquid
   across its validity span), and NO HUMAN HAS REVIEWED IT.  The
   engine says so on every run that reads it, and voices a warning
   or a severe grade beside it.
@@ -48,9 +48,9 @@ parameters
     i           2Hexanone;
     j           cyclohexanol;
     a_ij        0.00000000;
-    b_ij        486.21484552;
+    b_ij        452.83432025;
     a_ji        0.00000000;
-    b_ji        -258.66156729;
+    b_ji        -232.95228112;
     alpha       0.30000000;
 }
 
@@ -64,13 +64,12 @@ provenance
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
     fitGrade      warning;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
     fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxTemperatureError_K 0.8607;
+    fitGradeMaxTemperatureError_K 1.0160;
     promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-11";
+    promotedDate  "2026-12-24";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -89,11 +88,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          53.93219998;
-    rms_K         0.47340253;
+    chi2          72.08779045;
+    rms_K         0.54873499;
     nDataPoints   21;
     identifiable  true;
-    maxAbsCorr    0.99522328;
+    maxAbsCorr    0.99574297;
 
     validity
     {
@@ -122,11 +121,11 @@ curation
     outliersDropped 0;
     pointsKept      21;
     noBubblePoint   0;
-    maxAbsError     0.8607 K;
-    meanAbsError    0.3739 K;
+    maxAbsError     1.0160 K;
+    meanAbsError    0.4088 K;
     acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
     gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           clean;
+    grade           warning;
     oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
     verdict         accepted;
 }

@@ -1,3 +1,4 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
@@ -122,23 +123,23 @@ diag    fit_uniquac_start2     rms              1.26507387349      1e-4
 diag    fit_uniquac_start2     t_crit95         2.16               1e-4
 diag    fit_uniquac_start2     weighted         1                  1e-4
 diag    fit_uniquac_start2     well_conditioned 1                  1e-4
-diag    fit_wilson             bubble_aad_fit   1.09720684616      1e-4
-diag    fit_wilson             bubble_max_fit   1.56241702726      1e-4
-diag    fit_wilson             chi2             2.15264914555      1e-4
-diag    fit_wilson             chi2_in_sample   2.15264914555      1e-4
-diag    fit_wilson             chi2_reduced     0.165588395811     1e-4
-diag    fit_wilson             cond_JtJ         3669.05709328      1e-4
+diag    fit_wilson             bubble_aad_fit   1.05878293702      1e-4
+diag    fit_wilson             bubble_max_fit   1.57516936112      1e-4
+diag    fit_wilson             chi2             2.08683634805      1e-4
+diag    fit_wilson             chi2_in_sample   2.08683634805      1e-4
+diag    fit_wilson             chi2_reduced     0.160525872927     1e-4
+diag    fit_wilson             cond_JtJ         2345.81293252      1e-4
 diag    fit_wilson             converged        1                  1e-4
 diag    fit_wilson             corr_computed    1                  1e-4
 diag    fit_wilson             dof              13                 1e-4
 diag    fit_wilson             identifiable     0                  1e-4
 diag    fit_wilson             invertible       1                  1e-4
 diag    fit_wilson             iter             8                  1e-4
-diag    fit_wilson             max_abs_corr     0.999650662526     1e-4
-diag    fit_wilson             max_abs_resid    1.56241702726      1e-4
+diag    fit_wilson             max_abs_corr     0.999640452607     1e-4
+diag    fit_wilson             max_abs_resid    1.57516936112      1e-4
 diag    fit_wilson             minimax_evaluations 1501               1e-4
-diag    fit_wilson             minimax_max_scaled_final 0.499174769092     1e-4
-diag    fit_wilson             minimax_max_scaled_start 0.515614125091     1e-4
+diag    fit_wilson             minimax_max_scaled_final 0.503248997162     1e-4
+diag    fit_wilson             minimax_max_scaled_start 0.51548116774      1e-4
 diag    fit_wilson             n_data           15                 1e-4
 diag    fit_wilson             n_heldout        0                  1e-4
 diag    fit_wilson             n_params         2                  1e-4
@@ -146,27 +147,27 @@ diag    fit_wilson             objective_binodal_relative 1                  1e-
 diag    fit_wilson             objective_method 2                  1e-4
 diag    fit_wilson             params_at_bound  0                  1e-4
 diag    fit_wilson             penalised_points 0                  1e-4
-diag    fit_wilson             rms              1.18880746609      1e-4
+diag    fit_wilson             rms              1.17035858639      1e-4
 diag    fit_wilson             t_crit95         2.16               1e-4
 diag    fit_wilson             weighted         1                  1e-4
 diag    fit_wilson             well_conditioned 1                  1e-4
-diag    fit_wilson_start2      bubble_aad_fit   0.97612608834      1e-4
-diag    fit_wilson_start2      bubble_max_fit   1.60037260435      1e-4
-diag    fit_wilson_start2      chi2             1.89447364425      1e-4
-diag    fit_wilson_start2      chi2_in_sample   1.89447364425      1e-4
-diag    fit_wilson_start2      chi2_reduced     0.145728741865     1e-4
-diag    fit_wilson_start2      cond_JtJ         2150.46048651      1e-4
+diag    fit_wilson_start2      bubble_aad_fit   1.06786656749      1e-4
+diag    fit_wilson_start2      bubble_max_fit   1.5716246256       1e-4
+diag    fit_wilson_start2      chi2             2.09468945204      1e-4
+diag    fit_wilson_start2      chi2_in_sample   2.09468945204      1e-4
+diag    fit_wilson_start2      chi2_reduced     0.161129957849     1e-4
+diag    fit_wilson_start2      cond_JtJ         2675.41747938      1e-4
 diag    fit_wilson_start2      converged        1                  1e-4
 diag    fit_wilson_start2      corr_computed    1                  1e-4
 diag    fit_wilson_start2      dof              13                 1e-4
 diag    fit_wilson_start2      identifiable     0                  1e-4
 diag    fit_wilson_start2      invertible       1                  1e-4
 diag    fit_wilson_start2      iter             14                 1e-4
-diag    fit_wilson_start2      max_abs_corr     0.999767572718     1e-4
-diag    fit_wilson_start2      max_abs_resid    1.60037260435      1e-4
+diag    fit_wilson_start2      max_abs_corr     0.999648528594     1e-4
+diag    fit_wilson_start2      max_abs_resid    1.5716246256       1e-4
 diag    fit_wilson_start2      minimax_evaluations 1501               1e-4
-diag    fit_wilson_start2      minimax_max_scaled_final 0.51130115155      1e-4
-diag    fit_wilson_start2      minimax_max_scaled_start 0.515614005123     1e-4
+diag    fit_wilson_start2      minimax_max_scaled_final 0.502116493803     1e-4
+diag    fit_wilson_start2      minimax_max_scaled_start 0.515481039666     1e-4
 diag    fit_wilson_start2      n_data           15                 1e-4
 diag    fit_wilson_start2      n_heldout        0                  1e-4
 diag    fit_wilson_start2      n_params         2                  1e-4
@@ -174,7 +175,7 @@ diag    fit_wilson_start2      objective_binodal_relative 1                  1e-
 diag    fit_wilson_start2      objective_method 2                  1e-4
 diag    fit_wilson_start2      params_at_bound  0                  1e-4
 diag    fit_wilson_start2      penalised_points 0                  1e-4
-diag    fit_wilson_start2      rms              1.1139848428       1e-4
+diag    fit_wilson_start2      rms              1.17263806         1e-4
 diag    fit_wilson_start2      t_crit95         2.16               1e-4
 diag    fit_wilson_start2      weighted         1                  1e-4
 diag    fit_wilson_start2      well_conditioned 1                  1e-4

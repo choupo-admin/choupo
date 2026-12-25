@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/2Methoxyethanol.dat"
         {
             type          imported;
-            sha256        "45ed71ba96d41aae2e54fadea97c736727e1d8a5eb945dddb261b86a47acf3e8";
-            computationalSha256 "627a45ea86d8b1b13284c00f93100d356dbfb646d40b8102bcaf4efc83e51015";
+            sha256        "740ae875cc9438a8ad3eb338352022d1b13145a3f8ee812588b2b69a1a74e4ac";
+            computationalSha256 "dca065240013645c3d3ded2f7ee73653154ed237bb765d04bed355d6d16ea4ae";
             origin        "data/standards/components/2Methoxyethanol.dat";
-            originSha256  "3cb143ff0f17c455dedd66e2193480b3db5682765d7f6895073788c4bd0a3bae";
+            originSha256  "d788a700daa8d238a87676b0090df8ea266cd554d82a817ba824bcf9c9d18e77";
             release       Choupo-2608;
         }
         "components/diisopropylEther.dat"
         {
             type          imported;
-            sha256        "eb464514c3bf8e1b9baac24c2cabbf87f3f73f18bf9fd3c0b64e216d525dec05";
-            computationalSha256 "a3c5d889d9351449dce1b964eb003484821018b9ea3f471dba2385725320424c";
+            sha256        "990267d1736bf10e44b2487ebe8a766c3de39bf432db5e705c65ae7ccd21aa89";
+            computationalSha256 "3cbab968623f60cfa94a97f126e3460c2daa36e963a64bc6004641828edc3e40";
             origin        "data/standards/components/diisopropylEther.dat";
-            originSha256  "bc41d3436aa97292e543cf51233c320aada5b1e30ce009e49fd64244f021e65b";
+            originSha256  "f4f72c4e4844d7a8a2fdf258961af66d9f7aa8737ee25d600f3ed35239394296";
             release       Choupo-2608;
         }
         "parameters/NRTL/2Methoxyethanol-diisopropylEther.dat"
@@ -55,10 +55,10 @@ propertyManifest
         "parameters/Wilson/2Methoxyethanol-diisopropylEther.dat"
         {
             type          imported;
-            sha256        "8d17cc7cfc97b5ab548e8abec5fc4eaf8c1fb1bdf6bb402a780a7a706b5b3944";
-            computationalSha256 "f5f27e7de54cfc5950d085353aabc7f3676c865ae19ed4a1bf5cf83a223be85f";
+            sha256        "634f210e837e3d4a039882f72eed93dd5e6f0fc27c2c1412370f913dcdfc0311";
+            computationalSha256 "42c03712052c2f0b9fadd9929f10d47109351064f2d516b95d1110b7116220dd";
             origin        "data/standards/parameters/Wilson/2Methoxyethanol-diisopropylEther.dat";
-            originSha256  "965da5d65c3c8faab66d875982fae870c7aedf678507adafa4f3b597f8f86d62";
+            originSha256  "8e59201646b2cce71cb950f6e278a119b4e35ba95333899f4a23a1f5a53e5a5a";
             release       Choupo-2608;
         }
     }

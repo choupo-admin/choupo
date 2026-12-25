@@ -20,7 +20,7 @@
   Fitted on EVERY laboratory with the NRTL fit's own kept points (C294), so
   the `validation {}` block says, truthfully, that nothing was held out;
   the acceptance is the `curation {}` block.
-  NOT PROMOTABLE: fit grade refused -- max |dT| 5.179 K over the 56 kept
+  NOT PROMOTABLE: fit grade refused -- max |dT| 5.172 K over the 56 kept
   points
 
   REPRODUCE: run data/curation/pairs/1Decanol-morpholine (after `bin/choupo-curate fetch` on it); its fit_uniquac
@@ -40,10 +40,10 @@ parameters
 {
     i           morpholine;
     j           1Decanol;
-    a_ij        -152.32929405;
+    a_ij        -153.51730884;
     b_ij        0.00000000;
     c_ij        0.00000000;
-    a_ji        124.38340792;
+    a_ji        125.35610824;
     b_ji        0.00000000;
     c_ji        0.00000000;
 }
@@ -57,7 +57,7 @@ provenance
     reviewStatus  interim;
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-24";
 
     evidence
     (
@@ -76,11 +76,11 @@ provenance
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          530.53727672;
-    rms_K         2.62817831;
+    chi2          532.86006157;
+    rms_K         2.63739624;
     nDataPoints   56;
     identifiable  false;
-    maxAbsCorr    0.99991962;
+    maxAbsCorr    0.99991850;
 
     validity
     {
@@ -111,8 +111,8 @@ curation
     outliersDropped 4;
     pointsKept      56;
     noBubblePoint   0;
-    maxAbsError     5.1790 K;
-    meanAbsError    2.0251 K;
+    maxAbsError     5.1715 K;
+    meanAbsError    2.0438 K;
     acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
     gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
     grade           refused;

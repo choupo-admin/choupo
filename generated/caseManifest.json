@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2210,
+  "cases": 2216,
   "witnesses": 16,
   "validationOp": 13,
-  "anchored": 53
+  "anchored": 54
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -336,6 +336,22 @@
    "hasGolden": true
   },
   "data/curation/components/1Pentanamine": {
+   "application": "choupoProps",
+   "ops": [
+    "vaporPressureFit"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/components/1Phenylnaphthalene": {
    "application": "choupoProps",
    "ops": [
     "vaporPressureFit"
@@ -719,6 +735,22 @@
    ],
    "hasGolden": true
   },
+  "data/curation/components/cyclohexanol": {
+   "application": "choupoProps",
+   "ops": [
+    "vaporPressureFit"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
   "data/curation/components/cyclopentanol": {
    "application": "choupoProps",
    "ops": [
@@ -928,6 +960,22 @@
    "hasGolden": true
   },
   "data/curation/components/diethylethanolamine": {
+   "application": "choupoProps",
+   "ops": [
+    "vaporPressureFit"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/components/diisopropanolamine": {
    "application": "choupoProps",
    "ops": [
     "vaporPressureFit"
@@ -1551,6 +1599,22 @@
    ],
    "hasGolden": true
   },
+  "data/curation/components/oNitrotoluene": {
+   "application": "choupoProps",
+   "ops": [
+    "vaporPressureFit"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
   "data/curation/components/pentanenitrile": {
    "application": "choupoProps",
    "ops": [
@@ -1600,6 +1664,22 @@
    "hasGolden": true
   },
   "data/curation/components/phenanthrene": {
+   "application": "choupoProps",
+   "ops": [
+    "vaporPressureFit"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "curationTrace"
+   ],
+   "hasGolden": true
+  },
+  "data/curation/components/propyleneCarbonate": {
    "application": "choupoProps",
    "ops": [
     "vaporPressureFit"
@@ -24849,7 +24929,7 @@
    ],
    "hasGolden": true
   },
-  "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006": {
+  "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999": {
    "application": "choupoProps",
    "ops": [
     "ionActivity"
@@ -24868,6 +24948,23 @@
   "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025": {
    "application": "choupoProps",
    "ops": [
+    "speciate"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity",
     "speciate"
    ],
    "thermo": {
@@ -36242,6 +36339,7 @@
     "data/curation/components/1Methoxy2PropylAcetate",
     "data/curation/components/1Octanol",
     "data/curation/components/1Pentanamine",
+    "data/curation/components/1Phenylnaphthalene",
     "data/curation/components/1Propoxy2Propanol",
     "data/curation/components/244Trimethyl1Pentene",
     "data/curation/components/2Amino2Methyl1Propanol",
@@ -36265,6 +36363,7 @@
     "data/curation/components/NMethyl13Diaminopropane",
     "data/curation/components/allylAlcohol",
     "data/curation/components/benzoBThiophene",
+    "data/curation/components/cyclohexanol",
     "data/curation/components/cyclopentanol",
     "data/curation/components/cyclopentanone",
     "data/curation/components/diButylCarbonate",
@@ -36279,6 +36378,7 @@
     "data/curation/components/diethyleneGlycolDiethylEther",
     "data/curation/components/diethyleneGlycolMonohexylEther",
     "data/curation/components/diethylethanolamine",
+    "data/curation/components/diisopropanolamine",
     "data/curation/components/dimethylSulfoxide",
     "data/curation/components/dimethylethanolamine",
     "data/curation/components/diphenylmethane",
@@ -36317,10 +36417,12 @@
     "data/curation/components/nHexylAcetate",
     "data/curation/components/nPentylAcetate",
     "data/curation/components/nPropylPropionate",
+    "data/curation/components/oNitrotoluene",
     "data/curation/components/pentanenitrile",
     "data/curation/components/pentanoicAcid",
     "data/curation/components/perfluorooctane",
     "data/curation/components/phenanthrene",
+    "data/curation/components/propyleneCarbonate",
     "data/curation/components/pyrene",
     "data/curation/components/pyrrole",
     "data/curation/components/squalane",
@@ -37559,8 +37661,9 @@
     "tutorials/props/electrolyte/estimatedSpecies01_announced",
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
-    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999",
     "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
+    "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026",
     "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
@@ -40682,6 +40785,7 @@
     "data/curation/components/1Methoxy2PropylAcetate",
     "data/curation/components/1Octanol",
     "data/curation/components/1Pentanamine",
+    "data/curation/components/1Phenylnaphthalene",
     "data/curation/components/1Propoxy2Propanol",
     "data/curation/components/244Trimethyl1Pentene",
     "data/curation/components/2Amino2Methyl1Propanol",
@@ -40705,6 +40809,7 @@
     "data/curation/components/NMethyl13Diaminopropane",
     "data/curation/components/allylAlcohol",
     "data/curation/components/benzoBThiophene",
+    "data/curation/components/cyclohexanol",
     "data/curation/components/cyclopentanol",
     "data/curation/components/cyclopentanone",
     "data/curation/components/diButylCarbonate",
@@ -40719,6 +40824,7 @@
     "data/curation/components/diethyleneGlycolDiethylEther",
     "data/curation/components/diethyleneGlycolMonohexylEther",
     "data/curation/components/diethylethanolamine",
+    "data/curation/components/diisopropanolamine",
     "data/curation/components/dimethylSulfoxide",
     "data/curation/components/dimethylethanolamine",
     "data/curation/components/diphenylmethane",
@@ -40757,10 +40863,12 @@
     "data/curation/components/nHexylAcetate",
     "data/curation/components/nPentylAcetate",
     "data/curation/components/nPropylPropionate",
+    "data/curation/components/oNitrotoluene",
     "data/curation/components/pentanenitrile",
     "data/curation/components/pentanoicAcid",
     "data/curation/components/perfluorooctane",
     "data/curation/components/phenanthrene",
+    "data/curation/components/propyleneCarbonate",
     "data/curation/components/pyrene",
     "data/curation/components/pyrrole",
     "data/curation/components/squalane",
@@ -41976,8 +42084,9 @@
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
-    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999",
     "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
+    "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
@@ -43561,7 +43670,8 @@
    "ionActivity": [
     "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/euniquac02_naoh_ions_thomsen1996",
-    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999_garcia2006",
+    "tutorials/props/electrolyte/euniquac04_nacl_kcl_thomsen1999",
+    "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026",
     "tutorials/props/electrolyte/pitzer_kcl_temperature_anchor"
    ],
    "isothermEval": [
@@ -44944,6 +45054,7 @@
     "tutorials/props/electrolyte/edwards02_table7_vle",
     "tutorials/props/electrolyte/edwards03_table8_vle",
     "tutorials/props/electrolyte/euniquac05_halite_gypsum_leal2025",
+    "tutorials/props/electrolyte/euniquac07_gypsum_brines_choupo2026",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
     "tutorials/props/electrolyte/goodsBuffers01_hepes_mes",
@@ -45015,6 +45126,7 @@
     "data/curation/components/1Methoxy2PropylAcetate",
     "data/curation/components/1Octanol",
     "data/curation/components/1Pentanamine",
+    "data/curation/components/1Phenylnaphthalene",
     "data/curation/components/1Propoxy2Propanol",
     "data/curation/components/244Trimethyl1Pentene",
     "data/curation/components/2Amino2Methyl1Propanol",
@@ -45038,6 +45150,7 @@
     "data/curation/components/NMethyl13Diaminopropane",
     "data/curation/components/allylAlcohol",
     "data/curation/components/benzoBThiophene",
+    "data/curation/components/cyclohexanol",
     "data/curation/components/cyclopentanol",
     "data/curation/components/cyclopentanone",
     "data/curation/components/diButylCarbonate",
@@ -45052,6 +45165,7 @@
     "data/curation/components/diethyleneGlycolDiethylEther",
     "data/curation/components/diethyleneGlycolMonohexylEther",
     "data/curation/components/diethylethanolamine",
+    "data/curation/components/diisopropanolamine",
     "data/curation/components/dimethylSulfoxide",
     "data/curation/components/dimethylethanolamine",
     "data/curation/components/diphenylmethane",
@@ -45090,10 +45204,12 @@
     "data/curation/components/nHexylAcetate",
     "data/curation/components/nPentylAcetate",
     "data/curation/components/nPropylPropionate",
+    "data/curation/components/oNitrotoluene",
     "data/curation/components/pentanenitrile",
     "data/curation/components/pentanoicAcid",
     "data/curation/components/perfluorooctane",
     "data/curation/components/phenanthrene",
+    "data/curation/components/propyleneCarbonate",
     "data/curation/components/pyrene",
     "data/curation/components/pyrrole",
     "data/curation/components/squalane",

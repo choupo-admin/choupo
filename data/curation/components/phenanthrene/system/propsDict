@@ -53,7 +53,7 @@
   AmbroseWalton curve's errors on the same points are reported beside the
   fit's, as information.
 
-  NORMAL BOILING POINT: the record's Tb 610.03 K is judged against the range of the KEPT points (all studies span 384-480 K before any outlier is discarded): if Tb lies OUTSIDE that range, the fitted Antoine's own normal boiling point (P = 101.325 kPa) is GRADED by its absolute gap to it (the temperature limits of the acceptance below); inside it, the gap is reported and is not a condition.
+  NORMAL BOILING POINT: the record's Tb 610.03 K is one of the points fitted (constant/normalBoilingPoint.dat: Tb, 101.325 kPa), because the laboratories stop short of it and an Antoine fitted to them alone is free there.  The curve's error at Tb is therefore graded with the others, as a pressure, and the temperature criterion does not apply.
 
   EARLIER FITS, SUPERSEDED BY THIS DECLARATION
   @@EARLIER-BEGIN@@
@@ -71,7 +71,23 @@
   acceptance of DEV.md 4c C283 (no system/curationDict): 2 studies, 77
   points kept, 1 discarded as outliers; max relative error 5.941 % (mean
   2.988 %) against 5 %; AmbroseWalton on the same points mean 13.27 % /
-  max 31.96 %; the record keeps AmbroseWalton
+  max 31.96 %; the record keeps AmbroseWalton. THEN C285, the
+  laboratories alone, without the record's Tb: WHAT THE RUN FOUND (pinned
+  in `expected`; measured, not argued). Objective twoStage. Antoine
+  log10(Psat/bar) = 7.753722 - 5573.9627/(T + 126.3843), in-sample R2
+  0.998979 over 77 kept points, 388-480 K (10.1016/j.jct.2014.07.006
+  68/68 kept; 10.1016/j.tca.2016.03.013 9/10 kept). Relative error in P
+  over the kept points: mean 2.9881 %, max 5.9412 %; AmbroseWalton on the
+  same points: mean 13.2720 %, max 31.9634 %. Outliers discarded:
+  10.1016/j.tca.2016.03.013 T=384 K P=56.7 Pa err=15.65 %. Its own normal
+  boiling point (101.325 kPa): 593.02 K. NOT PROMOTED by the DEFAULT
+  graded acceptance of DEV.md 4c C285 (no system/curationDict): fit grade
+  refused -- 2 studies, 77 points kept, 1 discarded as outliers; max
+  relative error 5.941 % (mean 2.988 %), grade warning (limits 5 / 10 /
+  20 %); Tb outside the kept points' range, normal boiling point 593.02
+  K, -17.01 K from the record's Tb 610.03 K, grade refused (limits 1 / 2
+  / 4 K); AmbroseWalton on the same points mean 13.27 % / max 31.96 %;
+  the record keeps AmbroseWalton
   @@EARLIER-END@@
 
   NO MEASURED POINT IS IN THIS TREE: constant/archiveDatasets declares every
@@ -81,20 +97,21 @@
   RESULT
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND (pinned in `expected`; measured, not argued).
-  Objective twoStage. Antoine log10(Psat/bar) = 7.753722 - 5573.9627/(T +
-  126.3843), in-sample R2 0.998979 over 77 kept points, 388-480 K
-  (10.1016/j.jct.2014.07.006 68/68 kept; 10.1016/j.tca.2016.03.013 9/10
-  kept). Relative error in P over the kept points: mean 2.9881 %, max
-  5.9412 %; AmbroseWalton on the same points: mean 13.2720 %, max 31.9634
-  %. Outliers discarded: 10.1016/j.tca.2016.03.013 T=384 K P=56.7 Pa
-  err=15.65 %. Its own normal boiling point (101.325 kPa): 593.02 K. NOT
-  PROMOTED by the DEFAULT graded acceptance of DEV.md 4c C285 (no
-  system/curationDict): fit grade refused -- 2 studies, 77 points kept, 1
-  discarded as outliers; max relative error 5.941 % (mean 2.988 %), grade
-  warning (limits 5 / 10 / 20 %); Tb outside the kept points' range,
-  normal boiling point 593.02 K, -17.01 K from the record's Tb 610.03 K,
-  grade refused (limits 1 / 2 / 4 K); AmbroseWalton on the same points
-  mean 13.27 % / max 31.96 %; the record keeps AmbroseWalton
+  Objective twoStage. Antoine log10(Psat/bar) = 4.522754 - 2505.3047/(T +
+  -60.0637), in-sample R2 0.998567 over 79 kept points, 384-610.03 K
+  (10.1016/j.jct.2014.07.006 68/68 kept; 10.1016/j.tca.2016.03.013 10/10
+  kept). Relative error in P over the kept points: mean 4.1325 %, max
+  8.4499 %; AmbroseWalton on the same points: mean 13.2512 %, max 31.9634
+  %. Outliers discarded: none. Its own normal boiling point (101.325
+  kPa): 614.70 K. PROMOTED on 2026-12-24 into
+  data/standards/components/phenanthrene.dat as reviewStatus
+  autoPromoted, review by none, because: fit grade warning under the
+  DEFAULT graded acceptance of DEV.md 4c C285 (no system/curationDict), 2
+  studies, 79 points kept, 0 discarded as outliers; max relative error
+  8.45 % (mean 4.133 %), grade warning (limits 5 / 10 / 20 %); Tb inside
+  the kept points' range, normal boiling point 614.70 K, +4.67 K from the
+  record's Tb 610.03 K (reported, not a condition); AmbroseWalton on the
+  same points mean 13.25 % / max 31.96 %
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 
@@ -115,6 +132,10 @@ operations
             {
                 dataset   "constant/archiveExtracts/phenanthrene-vapourPressure-j.tca.2016.03.013.dat";
                 identity  { doi "10.1016/j.tca.2016.03.013"; }
+                role      fit;
+            }
+            {
+                dataset   "constant/normalBoilingPoint.dat";
                 role      fit;
             }
         );

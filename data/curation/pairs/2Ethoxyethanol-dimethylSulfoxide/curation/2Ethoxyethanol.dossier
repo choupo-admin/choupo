@@ -31,8 +31,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ij  900;   // +/- 1400 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ji  -1010;   // +/- 410 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ij  -180;   // +/- 110 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ji  -150;   // +/- 110 (1 sigma, from the fit)
     }
 
     evidence
@@ -77,8 +77,100 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ij  900;   // +/- 1400 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ji  -1010;   // +/- 410 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ij  -180;   // +/- 110 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.b_ji  -150;   // +/- 110 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "3ff6c9896b53b2c9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Ethoxyethanol-dimethylSulfoxide-bubble-je4006739.dat";
+            doi       "10.1021/je4006739";
+            sha256    "362d563ba0bb10b6cb2fb866f6b620e17a022b64f6845306d8a3e118f3354a96";
+            provenance measured;
+            archiveFile "je4006739.xml";
+            system    "2Ethoxyethanol + dimethylSulfoxide";
+            pressure  "100000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0419; max 0.9318; n 12; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.a_ij  739;   // +/- 91 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.a_ji  -464;   // +/- 21 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "3ff6c9896b53b2c9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Ethoxyethanol-dimethylSulfoxide-bubble-je4006739.dat";
+            doi       "10.1021/je4006739";
+            sha256    "362d563ba0bb10b6cb2fb866f6b620e17a022b64f6845306d8a3e118f3354a96";
+            provenance measured;
+            archiveFile "je4006739.xml";
+            system    "2Ethoxyethanol + dimethylSulfoxide";
+            pressure  "100000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0419; max 0.9318; n 12; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_uniquac_start2;   // type fitParameters
+    model          "UNIQUAC binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.a_ij  739;   // +/- 91 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.a_ji  -464;   // +/- 21 (1 sigma, from the fit)
     }
 
     evidence
@@ -123,8 +215,54 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.A_ij  -6500;   // +/- 390 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.A_ji  3030;   // +/- 930 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.A_ij  -2350;   // +/- 500 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.A_ji  -310;   // +/- 500 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "3ff6c9896b53b2c9";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Ethoxyethanol-dimethylSulfoxide-bubble-je4006739.dat";
+            doi       "10.1021/je4006739";
+            sha256    "362d563ba0bb10b6cb2fb866f6b620e17a022b64f6845306d8a3e118f3354a96";
+            provenance measured;
+            archiveFile "je4006739.xml";
+            system    "2Ethoxyethanol + dimethylSulfoxide";
+            pressure  "100000.000000 Pa";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.0419; max 0.9318; n 12; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
+        //  in-sample -- and must not be read as an external check.
+    }
+}
+
+{
+    property       binaryVLE.T_bubble;
+    operation      fit_wilson_start2;   // type fitParameters
+    model          "Wilson binary pair, bubble-T residual at fixed P";
+    verdict        validationRefused;
+    refusal        "No independent experimental evidence remains after fitting.";
+
+    fittedParameters
+    {
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.A_ij  30000;   // +/- 570000 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.2Ethoxyethanol-dimethylSulfoxide.A_ji  -4800;   // +/- 230 (1 sigma, from the fit)
     }
 
     evidence

@@ -21,26 +21,26 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-11";
+    importedAt         "2026-12-24";
     importerVersion    "3";
     records
     {
         "components/dichloromethane.dat"
         {
             type          imported;
-            sha256        "b8783ee2fc6a551d7289f9204aac5d1978edff6eec61b9c03677abda4da2a679";
-            computationalSha256 "db652ed78ab67a1c63e3745f372cd7e9f47e081d6a3caf3fdfc8dd08f7034c50";
+            sha256        "1131fb225b221dba99be3c22facc289632e1911b1d0f2d1c3d99b2fd03065486";
+            computationalSha256 "35d25be02ef2aa6a0d60f416b0bad5cbc4b4b1ec522f186b901dd05fbc9c6182";
             origin        "data/standards/components/dichloromethane.dat";
-            originSha256  "0f35222ac2105f02df21450bb857e60cc5d15bdcbbe5b981a491e24f2261dcbc";
+            originSha256  "a9346b80389fe1f621f3051b9f28a9403e145969d3f89145bdcbfd064aab6ed7";
             release       Choupo-2608;
         }
         "components/nHexane.dat"
         {
             type          imported;
-            sha256        "21c74d8d3e29050dc993812dd30b2cd64cbeefd036bc8d367abd6ee25436fc55";
-            computationalSha256 "7aa52217b06fd08229d256e222efda0ade6a6599a73899eae054b7a50a3da8de";
+            sha256        "ff19ef7341dc0bfb15b49ed6d028f0c5df82ae6e1b8678008448192d916e1329";
+            computationalSha256 "f45add506781ad9c3858755da807a69ff3cf2cd50461c9242eb15e255935e01f";
             origin        "data/standards/components/nHexane.dat";
-            originSha256  "f37d7199cc0bb8577ba1a79797185a9cf0e9b65f2ecce764f079a3f480ddb81c";
+            originSha256  "efbf99b1fd00ced80732103fe7f4abf26485a7be0be35f923d66c7f9a6ed8bfe";
             release       Choupo-2608;
         }
         "parameters/NRTL/dichloromethane-nHexane.dat"
@@ -73,19 +73,19 @@ propertyManifest
         "parameters/UNIQUAC/dichloromethane-nHexane.dat"
         {
             type          imported;
-            sha256        "175ae1a0d0e8994d74485b1a4146380bf962ceb33ef31f4214aeb0cc965880a2";
-            computationalSha256 "ea1e93135d8d3e861a56a148a02a07ba4e5eebdcb11ac96f848182a2e94cb606";
+            sha256        "88b93c23dd8afd5bf43d20dc31f9d7b23360c6f007064617d98c9e38e6b8b6b9";
+            computationalSha256 "cb20555291e41367d0805f17295695b731ef77dceaa0395cfe89782b5a1be0dc";
             origin        "data/standards/parameters/UNIQUAC/dichloromethane-nHexane.dat";
-            originSha256  "a9d1fe55a3445b23a22ecb3043cadaf9103194b776b81afa9054ce4caf24fab6";
+            originSha256  "2506050ed8d733f371de2a8ff5dd25ccfb21bd2a6e08349076fa84f7861ae956";
             release       Choupo-2608;
         }
         "parameters/Wilson/dichloromethane-nHexane.dat"
         {
             type          imported;
-            sha256        "f34e390ce890150bceadcfd8967bae624d42bfd11d1677f34c141404abd74b6c";
-            computationalSha256 "3cf5aa8e9ca158a5f40769ba648c61ef74cfed3d1cfa72f2fd792bbfd3e0ae4a";
+            sha256        "237c8cec691ead13bc7d077897a52fd293cbe8ed950d35f91458201dd8bc93ef";
+            computationalSha256 "0b7661ddc4891abd348a6fd6c8c07e1862052f21309e8eedaf07c39e833e55bd";
             origin        "data/standards/parameters/Wilson/dichloromethane-nHexane.dat";
-            originSha256  "fb59ada2ea22bd4e685a19f5135a8e61770bb3cf6ff2ed3f819617d2ec161ad5";
+            originSha256  "b011302095e6bfcd9e19551fb4428c80c2c633dfbf9197931d05ed77551dab89";
             release       Choupo-2608;
         }
     }

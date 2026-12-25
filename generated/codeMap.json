@@ -4242,11 +4242,11 @@
     "type": "ExtendedUNIQUAC"
    },
    {
-    "key": "extendedUNIQUAC/Garcia2006",
+    "key": "extendedUNIQUAC/Leal2025",
     "type": "ExtendedUNIQUAC"
    },
    {
-    "key": "extendedUNIQUAC/Leal2025",
+    "key": "extendedUNIQUAC/Choupo2026",
     "type": "ExtendedUNIQUAC"
    }
   ],
@@ -20816,9 +20816,13 @@
    "src/thermo/ThermoAnnounce.H",
    "src/thermo/ThermoPackage.H",
    "src/thermo/VapourAssociation.H",
+   "src/thermo/electrolyte/AqueousActivity.H",
    "src/thermo/electrolyte/BoilingPointRise.H",
+   "src/thermo/electrolyte/DoseToPH.H",
    "src/thermo/electrolyte/ElectrolyteModel.H",
+   "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SolventIdentity.H",
+   "src/thermo/electrolyte/SpeciationSolver.H",
    "src/thermo/electrolyte/UnmodelledSolutes.H",
    "src/thermo/equationOfState/EquationOfState.H",
    "src/thermo/phase/DissolutionAnchor.H",
@@ -38512,6 +38516,7 @@
    "src/unitOperations/electrochem/ElectrodialysisStack.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp",
    "src/unitOperations/flowsheet/Flowsheet.cpp",
+   "src/unitOperations/heatTransfer/Evaporator.cpp",
    "src/unitOperations/mixer/ReagentDoser.cpp",
    "src/unitOperations/separation/packed/FilmSpeciation.cpp",
    "src/unitOperations/separation/packed/InterfaceModel.cpp",
@@ -38556,6 +38561,7 @@
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp",
    "src/unitOperations/flowsheet/Flowsheet.cpp",
+   "src/unitOperations/heatTransfer/Evaporator.cpp",
    "src/unitOperations/mixer/ReagentDoser.cpp",
    "src/unitOperations/separation/packed/InterfaceModel.cpp",
    "src/unitOperations/separation/packed/PackedAbsorber.cpp",
@@ -38899,6 +38905,7 @@
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp",
    "src/unitOperations/flowsheet/Flowsheet.cpp",
+   "src/unitOperations/heatTransfer/Evaporator.cpp",
    "src/unitOperations/mixer/ReagentDoser.cpp",
    "src/unitOperations/separation/packed/InterfaceModel.cpp",
    "src/unitOperations/separation/packed/PackedAbsorber.cpp",
@@ -39366,6 +39373,7 @@
    "src/unitOperations/distillation/DistillationColumn.cpp",
    "src/unitOperations/flash/IsothermalFlash.cpp",
    "src/unitOperations/flowsheet/Flowsheet.cpp",
+   "src/unitOperations/heatTransfer/Evaporator.cpp",
    "src/unitOperations/membrane/AqueousSplit.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/osmotic/OsmoticModel.cpp",

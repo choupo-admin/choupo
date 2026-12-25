@@ -715,9 +715,11 @@ Set solids (L1b): `<Name>/solids.dat` (`recordType pitzerSetSolids;`, one block 
 catalogue name or alias; a closed set is closed over solids (a catalogue solid it does not own leaves the run).
 One rule for every model (`AqueousActivity::setSolids`): no set = catalogue constants; open set = replaces its own;
 CLOSED set = its own solids only, the rest named in the log and refused by name if asked for.  Extended UNIQUAC sets are
-closed: `Thomsen1996`, `Thomsen1999`, `Garcia2006` ship no solids.dat and price NO solid; `Leal2025` serves halite,
+closed: `Thomsen1996`, `Thomsen1999` ship no solids.dat and price NO solid; `Leal2025` serves halite,
 gypsum, anhydrite, barite, celestite from printed G, H, Cp(T) (`form formationProperties;`), at 1 bar (alpha, beta
-carried, not applied).  Theory Guide `sec:set-solids`, case `euniquac05_halite_gypsum_leal2025`.
+carried, not applied).  `Choupo2026` = Leal2025 with 7 Ca/Mg pairs refitted by the project (0-110 C; same solids and
+same Mg-Ca placeholder): use it, not Leal2025, for Ca or Mg waters with chloride; errors in its `set.dat`.
+Theory Guide `sec:set-solids`, cases `euniquac05_halite_gypsum_leal2025`, `euniquac07_gypsum_brines_choupo2026`.
 eq 32 of Toner and Catling (a0 + a1 (1/T-1/Tr) + a2 ln(T/Tr) + a3 (T-Tr) + a4 (T^2-Tr^2) + a5 (1/T^2-1/Tr^2),
 Tr 298.15 K) is converted exactly by ONE loader into the analytic log10 K form (A3=a1/ln10, A4=a2,
 A2=a3/ln10, A6=a4/ln10, A5=a5/ln10, A1 carries every Tr constant).  Closed network: `complexes ( );` (none

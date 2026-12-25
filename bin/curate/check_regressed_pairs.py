@@ -1228,6 +1228,20 @@ def check_vapour_pressures(tmp, fails, not_run, fetched):
                              strip_comments(decl), re.S)
             if mdoi:
                 pts += [(mdoi.group(1), t, pk) for t, pk in rows]
+        #  the record's Tb as one more point (bin/choupo-curate vp --tb-datum)
+        tbf = case / "constant" / "normalBoilingPoint.dat"
+        tb_listed = "constant/normalBoilingPoint.dat" in strip_comments(
+            (case / "system" / "propsDict").read_text())
+        if tbf.exists() != tb_listed:
+            fails.append(f"{tag}: {tbf.name} is {'present' if tbf.exists() else 'absent'} and "
+                         f"its propsDict {'names' if tb_listed else 'does not name'} it")
+        if tbf.exists():
+            row = re.search(r"\ndata\s*\(\s*([0-9.]+)\s+([0-9.]+)\s*\)", tbf.read_text())
+            tb_rec = num(strip_comments(text), "Tb")
+            if not row or float(row.group(1)) != tb_rec or float(row.group(2)) != 101.325:
+                fails.append(f"{tag}: {tbf.name} is not the record's Tb {tb_rec} K at 101.325 kPa")
+            else:
+                pts.append(("record Tb", tb_rec, 101.325))
         work = tmp / ("vp-" + case.relative_to(ROOT).as_posix().replace("/", "__"))
         case_records.copytree(case, work)
         pr = subprocess.run([str(PROPS), "."], cwd=str(work), capture_output=True,

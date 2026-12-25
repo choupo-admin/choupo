@@ -353,6 +353,12 @@ LAYERING_ACCEPTED_CYCLES = {
 #  (fitWindow pressureMin, with its reason), or a wider correlation form.
 #  Blocker: a reviewer's decision.
 #
+#  Ten curves refitted 2026-12-24 to the measured vapour pressures of their whole
+#  range (registered 2026-12-25).  Each now follows the cold measurements, which
+#  the curve it replaces missed (glycerol's by a factor of twenty), and misses
+#  1 atm at Tb instead: one three-parameter Antoine cannot serve both ends of
+#  110 to 370 K.  Remedy: a Wagner form for these ten.  Blocker: that refit.
+#
 #  NOTE ON THE NUMBER: the gate fails a pinned record whose deviation moves by
 #  more than 0.5 percentage points in EITHER direction (a defect that moves is a
 #  finding), and a pin that heals below 3 % fails as stale.
@@ -363,6 +369,16 @@ TB_ANTOINE_PINNED = {   # 13 records fixed 2026-08-23 from properly-licensed
     "methylDiEthanolAmine": -11.1,
     "ethylLactate": 6.2,
     "squalane": 9.4,
+    "1Phenylnaphthalene": -5.0,
+    "cyclohexanol": 3.0,
+    "diisopropanolamine": -8.2,
+    "glycerol": 9.0,
+    "mNitrotoluene": 3.1,
+    "nAminoethylPiperazine": 4.5,
+    "oNitrotoluene": 3.2,
+    "phenanthrene": -8.4,
+    "pyrene": 4.6,
+    "triethanolamine": 12.8,
 }
 
 #  SPECIFICATION-SHEET UNIT WORDS CHOUPO'S OWN PARSER CANNOT READ (2026-09-07).

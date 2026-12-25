@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Anhydrite in NaCl solutions at 100 C, four of the measured points of Freyer &
+  Voigt (2004).  The 100 C points took part in the refit of the set Choupo2026:
+  these rows are NOT independent of that set.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "D. Freyer and W. Voigt, The measurement of sulfate mineral solubilities in the Na-K-Ca-Cl-SO4-H2O system at temperatures of 100, 150 and 200 deg C, Geochim. Cosmochim. Acta 68 (2004) 307-318";
+    location      "rows of the CaSO4-NaCl-H2O system at 100 deg C, solid anhydrite";
+    reviewStatus  transcribed;
+    citation      "D. Freyer and W. Voigt (2004). The measurement of sulfate mineral solubilities in the Na-K-Ca-Cl-SO4-H2O system at temperatures of 100, 150 and 200 deg C. Geochim. Cosmochim. Acta 68, 307-318. doi:10.1016/S0016-7037(03)00215-1";
+    sha256        "45a4c0cc33b9d48f016bd832eaac5e81b19d8ead23246c38ffcae651d5060a7b";   // of the copy the rows were read from
+}
+
+system ( water CaSO4 NaCl );
+
+columns
+(
+    { name m_NaCl; unit mol/kg; }    // brine, mol per kg of water
+    { name m_CaSO4; unit mol/kg; }  // calcium sulfate dissolved, mol per kg of water
+);
+
+data
+(
+    1.7831   0.0249
+    2.9849   0.02825
+    5.0527   0.02697
+    6.7269   0.02392
+);

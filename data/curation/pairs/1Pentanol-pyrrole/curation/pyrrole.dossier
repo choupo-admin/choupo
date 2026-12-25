@@ -123,8 +123,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ij  813;   // +/- 87 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ji  1790;   // +/- 160 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ij  1056;   // +/- 87 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ji  1540;   // +/- 160 (1 sigma, from the fit)
     }
 
     evidence
@@ -169,8 +169,8 @@ properties
 
     fittedParameters
     {
-        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ij  813;   // +/- 87 (1 sigma, from the fit)
-        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ji  1790;   // +/- 160 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ij  1056;   // +/- 87 (1 sigma, from the fit)
+        equilibrium.liquid.activityModel.binaryParameters.pyrrole-1Pentanol.A_ji  1540;   // +/- 160 (1 sigma, from the fit)
     }
 
     evidence

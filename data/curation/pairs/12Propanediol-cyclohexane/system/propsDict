@@ -93,17 +93,17 @@
   kept points. fit_uniquac: a_ij = -55.2, a_ji = -0.4 K over 15 kept
   points: max |dT| 1.633 K, mean 1.214 K, graded warning -> accepted;
   fit_uniquac_start2 lands on the same pair (-55.2, -0.4). PROMOTED on
-  2026-11-11 into
+  2026-12-24 into
   data/standards/parameters/UNIQUAC/12Propanediol-cyclohexane.dat as
   reviewStatus autoPromoted, review by none, because: fit grade warning
   -- max |dT| 1.633 K over the 15 kept points, one liquid across the
-  validity span. fit_wilson: A_ij = -3029.8, A_ji = 3160.4 J/mol over 15
-  kept points: max |dT| 1.562 K, mean 1.097 K, graded warning ->
-  accepted; fit_wilson_start2 lands on A DIFFERENT pair (-1236.6,
-  1000.0). PROMOTED on 2026-11-11 into
+  validity span. fit_wilson: A_ij = -2352.0, A_ji = 2223.4 J/mol over 15
+  kept points: max |dT| 1.575 K, mean 1.059 K, graded warning ->
+  accepted; fit_wilson_start2 lands on A DIFFERENT pair (-2500.8,
+  2428.2). PROMOTED on 2026-12-24 into
   data/standards/parameters/Wilson/12Propanediol-cyclohexane.dat as
   reviewStatus autoPromoted, review by none, because: fit grade warning
-  -- max |dT| 1.562 K over the 15 kept points, one liquid across the
+  -- max |dT| 1.575 K over the 15 kept points, one liquid across the
   validity span.
   @@MODELS-RESULT-END@@
 

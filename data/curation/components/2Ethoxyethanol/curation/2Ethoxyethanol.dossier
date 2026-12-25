@@ -31,14 +31,14 @@ properties
 
     fittedParameters
     {
-        A  54.0319756856;
-        B  182574.837039;
-        C  2972.88465544;
+        A  4.91544064701;
+        B  1806.45995162;
+        C  -41.5649672115;
     }
 
     evidence
     {
-        partitionFingerprint  "cecd651af38a1161";   // frozen before the fit
+        partitionFingerprint  "2af920d95e671980";   // frozen before the fit
 
         datasets
         (
@@ -69,18 +69,54 @@ properties
             archiveFile "je300202z.xml";
             system    "2Ethoxyethanol";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je0255628.dat";
+            doi       "10.1021/je0255628";
+            sha256    "7dc1d629e300ed5bc0e18e0a6d17d36bb886995b830117cc20aba081b96ac0e0";
+            provenance measured;
+            archiveFile "je0255628.xml";
+            system    "2Ethoxyethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je025566c.dat";
+            doi       "10.1021/je025566c";
+            sha256    "d4d208e9b33eeba94acafc540387dbf4487aeebc45e174786e4cfb5cffe91e1e";
+            provenance measured;
+            archiveFile "je025566c.xml";
+            system    "2Ethoxyethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je034153o.dat";
+            doi       "10.1021/je034153o";
+            sha256    "2dde3b1eb81cd9f47cb0dca71f1248384d32ee8552ea15e3976666b30f7cc576";
+            provenance measured;
+            archiveFile "je034153o.xml";
+            system    "2Ethoxyethanol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/2Ethoxyethanol-vapourPressure-je200565u.dat";
+            doi       "10.1021/je200565u";
+            sha256    "066ff6e6856860a89b9b585fda582536b662bc5759fd2e4f7f882c598ad6c61f";
+            provenance measured;
+            archiveFile "je200565u.xml";
+            system    "2Ethoxyethanol";
+        }
         );
 
         domain
         {
             coordinate  K;
-            fit         { min 345.63; max 407.95; n 44; }
+            fit         { min 303.15; max 407.95; n 57; }
         }
     }
 
     metrics
     {
-        r2InSample        0.996203203825;   // the model reproducing the points it was FITTED to
+        r2InSample        0.99883835262;   // the model reproducing the points it was FITTED to
         //  NO HELD-OUT METRIC EXISTS.  r2InSample above is exactly that --
         //  in-sample -- and must not be read as an external check.
     }
