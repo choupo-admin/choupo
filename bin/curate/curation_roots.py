@@ -19,6 +19,10 @@ FITS and carrying no number (C296):
                                           (two cases of ONE kind: the bulk run
                                           is `Tx`, the C282 pilot that held a
                                           laboratory out is `Tx-heldout`)
+    data/curation/heats/<a>-<b>/          the same pair fitted to bubble
+                                          temperatures AND heats of mixing
+                                          (bin/curate/pairs_heats.py), beside
+                                          its bubble-only case, never over it
     data/curation/components/<name>/      a pure-component vapour pressure
                                           (<name> = the component record's stem)
     data/curation/batches/<name>/         a case that loads several components
@@ -50,11 +54,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 CURATION_REL = "data/curation"
-ORIGINS = ("pairs", "components", "batches", "electrolytes", "mixing")
+ORIGINS = ("pairs", "heats", "components", "batches", "electrolytes", "mixing")
 TEACHING_REL = "tutorials/props/curation"
 
 CURATION = ROOT / CURATION_REL
 PAIRS = CURATION / "pairs"
+HEATS = CURATION / "heats"
 COMPONENTS = CURATION / "components"
 BATCHES = CURATION / "batches"
 ELECTROLYTES = CURATION / "electrolytes"

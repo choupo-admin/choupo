@@ -1,0 +1,367 @@
+/*---------------------------------------------------------------------------*\
+  nButanol + diNButylEther -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair nButanol diNButylEther --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  nButanol (CAS 71-36-3, InChIKey LRHPLDYGYMQRHN-UHFFFAOYSA-N)
+  + diNButylEther (CAS 142-96-1, InChIKey DURPTKYDGMDSBL-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1016/j.fluid.2006.06.017 38 pts, 349.3-411.1 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.fluid.2009.06.015 38 pts, 298.15-313.15 K, 119 to 1044
+      J/mol
+      10.1016/j.jct.2009.07.001 27 pts, 298.15-298.15 K, 126 to 911 J/mol
+  SET ASIDE:
+      - doi 10.1016/j.jct.2009.07.014 block 1: the same values as doi
+      10.1016/j.fluid.2009.06.015
+      - doi 10.1016/j.fluid.2009.11.010 block 0: the same values as doi
+      10.1016/j.fluid.2009.06.015
+      - doi 10.1021/je800751m block 1: the same values as doi
+      10.1016/j.fluid.2009.06.015
+  AZEOTROPE IN THE BOILING DATA: minimum at 20 kPa, x_nButanol 0.690,
+  349.32 K (the lowest or highest measured point, doi 10.1016/j.fluid.2006.06.017).
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha 0.3; a second fit frees it in
+  0.2-0.47 and is taken only if it converges inside, is identifiable, lowers
+  chi2 by 20 % and is accepted.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  68.29 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 1044
+  J/mol) = 52.2 J/mol, times sqrt(65 heats / 38 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL (data/standards/parameters/NRTL/diNButylEther-nButanol.dat):
+      bubble mean 0.220 K, max 0.898 K; heats mean 221 J/mol, max 481
+      J/mol
+      UNIQUAC
+      (data/standards/parameters/UNIQUAC/diNButylEther-nButanol.dat):
+      bubble mean 0.221 K, max 0.882 K; heats mean 281 J/mol, max 492
+      J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and max by no more than 0.30 K (never above 4 K); heats mean down by
+  30 % and by 20 J/mol; the held-out articles by the same limits; one liquid
+  at nine temperatures from 298.1 to 411.1 K; both starts on one chi2; a
+  measured azeotrope still there.  Otherwise the catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { nButanol-diNButylEther { i nButanol; j diNButylEther; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( nButanol diNButylEther );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   68.29;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1044 J/mol) = 52.2 J/mol, times sqrt(65 heats / 38 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   diNButylEther-nButanol.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij;  initial 237.022086;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji;  initial 162.2399369;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { nButanol-diNButylEther { i nButanol; j diNButylEther; a_ij 0; a_ji 0; b_ij 237.022086; b_ji 162.2399369; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( nButanol diNButylEther );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   68.29;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1044 J/mol) = 52.2 J/mol, times sqrt(65 heats / 38 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij;  initial 237.022086;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji;  initial 162.2399369;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.alpha;  initial 0.3;  min 0.2;  max 0.47; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { nButanol-diNButylEther { i nButanol; j diNButylEther; a_ij 0; a_ji 0; b_ij 237.022086; b_ji 162.2399369; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( nButanol diNButylEther );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   68.29;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1044 J/mol) = 52.2 J/mol, times sqrt(65 heats / 38 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha.csv;
+        }
+    }
+    {
+        name        fit_uniquac;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { nButanol-diNButylEther { i nButanol; j diNButylEther; a_ij 0; a_ji 0; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( nButanol diNButylEther );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   68.29;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1044 J/mol) = 52.2 J/mol, times sqrt(65 heats / 38 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac.csv;
+            proposal   diNButylEther-nButanol.UNIQUAC.proposal.dat;
+        }
+    }
+    {
+        name        fit_uniquac_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ij;  initial -50.86546563;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.a_ji;  initial 151.6547561;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.nButanol-diNButylEther.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { nButanol-diNButylEther { i nButanol; j diNButylEther; a_ij -50.86546563; a_ji 151.6547561; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-bubble-j.fluid.2006.06.017.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b2.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.fluid.2009.06.015-b3.dat";  role fit; }
+            { dataset "constant/archiveExtracts/nButanol-diNButylEther-HE-j.jct.2009.07.001-b2.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( nButanol diNButylEther );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   68.29;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1044 J/mol) = 52.2 J/mol, times sqrt(65 heats / 38 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[nButanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { nButanol 0.5;  diNButylEther 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_nButanol );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[nButanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { nButanol 0.5;  diNButylEther 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { nButanol-diNButylEther { i nButanol; j diNButylEther; a_ij 0; a_ji 0; b_ij 237.022086; b_ji 162.2399369; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_nButanol );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[nButanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { nButanol 0.5;  diNButylEther 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_nButanol );
+        output      { file txy_nrtl.csv; }
+    }
+    {
+        name        txy_uniquac_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[nButanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { nButanol 0.5;  diNButylEther 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { nButanol-diNButylEther { i nButanol; j diNButylEther; a_ij -50.86546563; a_ji 151.6547561; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_nButanol );
+        output      { file txy_uniquac_boilingOnly.csv; }
+    }
+    {
+        name        txy_uniquac;
+        type        propertyScan1D;
+        vary        { variable x[nButanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.3 kPa;  composition { nButanol 0.5;  diNButylEther 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model UNIQUAC; } } } }
+        properties  ( T_bubble  y_eq_nButanol );
+        output      { file txy_uniquac.csv; }
+    }
+);
+
+experimental
+(
+);

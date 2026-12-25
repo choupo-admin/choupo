@@ -1,0 +1,241 @@
+/*---------------------------------------------------------------------------*\
+  1122Tetrachloroethane + dimethylSulfoxide -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair 1122Tetrachloroethane dimethylSulfoxide --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  1122Tetrachloroethane (CAS 79-34-5, InChIKey QPFMBZIOSGYJDE-UHFFFAOYSA-N)
+  + dimethylSulfoxide (CAS 67-68-5, InChIKey IAZDPXIOMUYVGZ-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1021/je700408x 8 pts, 419.4-454.6 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.tca.2007.08.008 21 pts, 298.15-298.15 K, -3526 to -295
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: none.
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha 0.3; a second fit frees it in
+  0.2-0.47 and is taken only if it converges inside, is identifiable, lowers
+  chi2 by 20 % and is accepted.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  285.6 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 3526
+  J/mol) = 176.3 J/mol, times sqrt(21 heats / 8 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL
+      (data/standards/parameters/NRTL/1122Tetrachloroethane-dimethylSulfoxide.dat):
+      bubble mean 0.154 K, max 0.206 K; heats mean 2221 J/mol, max 3549
+      J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and max by no more than 0.30 K (never above 4 K); heats mean down by
+  30 % and by 20 J/mol; the held-out articles by the same limits; one liquid
+  at nine temperatures from 298.1 to 454.6 K; both starts on one chi2; a
+  measured azeotrope still there.  Otherwise the catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1122Tetrachloroethane-dimethylSulfoxide { i 1122Tetrachloroethane; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-HE-j.tca.2007.08.008-b14.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1122Tetrachloroethane dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   285.6;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 3526 J/mol) = 176.3 J/mol, times sqrt(21 heats / 8 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   1122Tetrachloroethane-dimethylSulfoxide.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ij;  initial -168.9917629;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ji;  initial 288.5727595;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1122Tetrachloroethane-dimethylSulfoxide { i 1122Tetrachloroethane; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -168.9917629; b_ji 288.5727595; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-HE-j.tca.2007.08.008-b14.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1122Tetrachloroethane dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   285.6;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 3526 J/mol) = 176.3 J/mol, times sqrt(21 heats / 8 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ij;  initial -168.9917629;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.b_ji;  initial 288.5727595;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.1122Tetrachloroethane-dimethylSulfoxide.alpha;  initial 0.3;  min 0.2;  max 0.47; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1122Tetrachloroethane-dimethylSulfoxide { i 1122Tetrachloroethane; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -168.9917629; b_ji 288.5727595; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";  role fit; }
+            { dataset "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-HE-j.tca.2007.08.008-b14.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( 1122Tetrachloroethane dimethylSulfoxide );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   285.6;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 3526 J/mol) = 176.3 J/mol, times sqrt(21 heats / 8 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[1122Tetrachloroethane];  from 0.0;  to 1.0;  n 101; }
+        state       { P 95.3 kPa;  composition { 1122Tetrachloroethane 0.5;  dimethylSulfoxide 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_1122Tetrachloroethane );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[1122Tetrachloroethane];  from 0.0;  to 1.0;  n 101; }
+        state       { P 95.3 kPa;  composition { 1122Tetrachloroethane 0.5;  dimethylSulfoxide 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { 1122Tetrachloroethane-dimethylSulfoxide { i 1122Tetrachloroethane; j dimethylSulfoxide; a_ij 0; a_ji 0; b_ij -168.9917629; b_ji 288.5727595; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_1122Tetrachloroethane );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[1122Tetrachloroethane];  from 0.0;  to 1.0;  n 101; }
+        state       { P 95.3 kPa;  composition { 1122Tetrachloroethane 0.5;  dimethylSulfoxide 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_1122Tetrachloroethane );
+        output      { file txy_nrtl.csv; }
+    }
+);
+
+experimental
+(
+    {
+        name      largestStudy;
+        component 1122Tetrachloroethane;
+        kind      txy;
+        models    ( txy_ideal  txy_nrtl_boilingOnly  txy_nrtl );
+        dataset   "constant/archiveExtracts/1122Tetrachloroethane-dimethylSulfoxide-bubble-je700408x.dat";
+        source    "fitted: doi 10.1021/je700408x";
+    }
+);

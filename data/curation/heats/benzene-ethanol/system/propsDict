@@ -1,0 +1,357 @@
+/*---------------------------------------------------------------------------*\
+  ethanol + benzene -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair ethanol benzene --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  ethanol (CAS 64-17-5, InChIKey LFQSCWFLJHTTHZ-UHFFFAOYSA-N)
+  + benzene (CAS 71-43-2, InChIKey UHOVQNZJYSORNB-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1016/j.fluid.2015.09.030 19 pts, 341.1-349.9 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      (none)
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.fluid.2006.04.016 35 pts, 308.15-318.15 K, 185 to 1177
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: minimum at 101.33 kPa, x_ethanol 0.372,
+  341.15 K (the lowest or highest measured point, doi 10.1016/j.fluid.2015.09.030).
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha 0.3; a second fit frees it in
+  0.2-0.47 and is taken only if it converges inside, is identifiable, lowers
+  chi2 by 20 % and is accepted.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  79.85 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 1177
+  J/mol) = 58.8 J/mol, times sqrt(35 heats / 19 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL (data/standards/parameters/NRTL/benzene-ethanol.dat): bubble
+      mean 0.143 K, max 0.235 K; heats mean 175 J/mol, max 421 J/mol
+      UNIQUAC (data/standards/parameters/UNIQUAC/benzene-ethanol.dat):
+      bubble mean 0.123 K, max 0.306 K; heats mean 352 J/mol, max 526
+      J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and max by no more than 0.30 K (never above 4 K); heats mean down by
+  30 % and by 20 J/mol; the held-out articles by the same limits; one liquid
+  at nine temperatures from 308.1 to 349.9 K; both starts on one chi2; a
+  measured azeotrope still there.  Otherwise the catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethanol-benzene-HE-j.fluid.2006.04.016-b8.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethanol benzene );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   79.85;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1177 J/mol) = 58.8 J/mol, times sqrt(35 heats / 19 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   benzene-ethanol.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 158.8416961;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 529.3762773;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij 0; a_ji 0; b_ij 158.8416961; b_ji 529.3762773; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethanol-benzene-HE-j.fluid.2006.04.016-b8.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethanol benzene );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   79.85;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1177 J/mol) = 58.8 J/mol, times sqrt(35 heats / 19 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 158.8416961;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 529.3762773;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.alpha;  initial 0.3;  min 0.2;  max 0.47; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij 0; a_ji 0; b_ij 158.8416961; b_ji 529.3762773; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethanol-benzene-HE-j.fluid.2006.04.016-b8.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethanol benzene );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   79.85;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1177 J/mol) = 58.8 J/mol, times sqrt(35 heats / 19 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha.csv;
+        }
+    }
+    {
+        name        fit_uniquac;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij 0; a_ji 0; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethanol-benzene-HE-j.fluid.2006.04.016-b8.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethanol benzene );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   79.85;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1177 J/mol) = 58.8 J/mol, times sqrt(35 heats / 19 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac.csv;
+            proposal   benzene-ethanol.UNIQUAC.proposal.dat;
+        }
+    }
+    {
+        name        fit_uniquac_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ij;  initial -49.80626727;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.a_ji;  initial 371.0821814;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.ethanol-benzene.b_ji;  initial 0;  min -30;  max 30; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij -49.80626727; a_ji 371.0821814; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";  role fit; }
+            { dataset "constant/archiveExtracts/ethanol-benzene-HE-j.fluid.2006.04.016-b8.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( ethanol benzene );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   79.85;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 1177 J/mol) = 58.8 J/mol, times sqrt(35 heats / 19 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_uniquac_start2.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[ethanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.33 kPa;  composition { ethanol 0.5;  benzene 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_ethanol );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[ethanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.33 kPa;  composition { ethanol 0.5;  benzene 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij 0; a_ji 0; b_ij 158.8416961; b_ji 529.3762773; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_ethanol );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[ethanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.33 kPa;  composition { ethanol 0.5;  benzene 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_ethanol );
+        output      { file txy_nrtl.csv; }
+    }
+    {
+        name        txy_uniquac_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[ethanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.33 kPa;  composition { ethanol 0.5;  benzene 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model UNIQUAC;
+                binaryParameters { ethanol-benzene { i ethanol; j benzene; a_ij -49.80626727; a_ji 371.0821814; b_ij 0; b_ji 0; c_ij 0; c_ji 0; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_ethanol );
+        output      { file txy_uniquac_boilingOnly.csv; }
+    }
+    {
+        name        txy_uniquac;
+        type        propertyScan1D;
+        vary        { variable x[ethanol];  from 0.0;  to 1.0;  n 101; }
+        state       { P 101.33 kPa;  composition { ethanol 0.5;  benzene 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model UNIQUAC; } } } }
+        properties  ( T_bubble  y_eq_ethanol );
+        output      { file txy_uniquac.csv; }
+    }
+);
+
+experimental
+(
+    {
+        name      largestStudy;
+        component ethanol;
+        kind      txy;
+        models    ( txy_ideal  txy_nrtl_boilingOnly  txy_nrtl  txy_uniquac_boilingOnly  txy_uniquac );
+        dataset   "constant/archiveExtracts/ethanol-benzene-bubble-j.fluid.2015.09.030.dat";
+        source    "fitted: doi 10.1016/j.fluid.2015.09.030";
+    }
+);

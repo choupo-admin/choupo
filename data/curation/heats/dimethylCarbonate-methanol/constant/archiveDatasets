@@ -1,0 +1,207 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  constant/archiveDatasets -- WHERE the measurements of dimethylCarbonate-methanol
+  come from, and how to regenerate them.  NO MEASURED POINT IS IN THIS TREE
+  (Vitor, 2026-11-10: the measured series are not copied; only the fitted
+  parameters are kept).  `bin/choupo-curate fetch <case>` writes each
+  dataset into constant/archiveExtracts/ (gitignored): the article file is taken from
+  the local ThermoML cache when it holds it, else from the NIST URL below,
+  and BOTH sha256 sums are checked -- a mismatch refuses, an unreachable
+  NIST is reported NOT RUN, never a pass.
+\*-----------------------------------------------------------------------------*/
+
+recordType    archiveDatasets;
+
+archive
+{
+    tarball   "ThermoML.v2020-09-30.tgz";
+    doi       "10.18434/mds2-2422";
+    note      "the finding aid; each article file is also served one by one at the NIST URL";
+}
+
+datasets
+(
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je0601309.dat";
+        role          fit;
+        doi           "10.1021/je0601309";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je0601309.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je0601309.json";
+        articleFile   "je0601309.xml";
+        articleSha256 "6ddd13da5f82956b17e5ae2526f704058dfcbf03b90e50716fb5a7cf3d47836d";
+        block         12;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 12 --interior-only --into <dir>";
+        sha256        "15a8b5712263421ff2da7d9382db0b3f99d2398f9c614c07d4a8003cb57af4cf";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-acs.jced.7b00185.dat";
+        role          fit;
+        doi           "10.1021/acs.jced.7b00185";
+        url           "https://trc.nist.gov/ThermoML/10.1021/acs.jced.7b00185.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/acs.jced.7b00185.json";
+        articleFile   "acs.jced.7b00185.xml";
+        articleSha256 "61bb3c09e1b45ee9f1f094e2f765842296864f1cac5f49d7b1fbc0263c3e13ca";
+        block         4;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 4 --interior-only --into <dir>";
+        sha256        "719d3cf09603f1c13099ed88a47cfe481539924f3ad9d2c8c0f92240ce05b7de";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-j.jct.2012.05.002.dat";
+        role          validation;   // held out whole: every third article
+        doi           "10.1016/j.jct.2012.05.002";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.jct.2012.05.002.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.jct.2012.05.002.json";
+        articleFile   "j.jct.2012.05.002.xml";
+        articleSha256 "63f45f3e846c34eb1d7bcd362a9d60bdfcc276f3f4fcc528663ef22211ad49a7";
+        block         2;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 2 --interior-only --into <dir>";
+        sha256        "331f64fd832bbe5f71433a151192d99240bd213ba5f9349a3e548e375557afc5";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je301290c.dat";
+        role          fit;
+        doi           "10.1021/je301290c";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je301290c.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je301290c.json";
+        articleFile   "je301290c.xml";
+        articleSha256 "d225bd23f96d879db7121212408c33e517c6ac4e5847ab9c300652e41e8fe48c";
+        block         1;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 1 --interior-only --into <dir>";
+        sha256        "59e6a73b8ea71cae0a4c61d8f93b1adf7a8c2751d6bc6abb6b6fe7ef27c1c879";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-acs.jced.9b00068.dat";
+        role          fit;
+        doi           "10.1021/acs.jced.9b00068";
+        url           "https://trc.nist.gov/ThermoML/10.1021/acs.jced.9b00068.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/acs.jced.9b00068.json";
+        articleFile   "acs.jced.9b00068.xml";
+        articleSha256 "83929ebdd41aa5dbd823461b5c67eac5f122cf49437401222c72f1072851fc2d";
+        block         24;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 24 --interior-only --into <dir>";
+        sha256        "f795a401a703be35846cc0e9112365352c727b468a3dfd11947ea8e910fb5f98";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je2005402.dat";
+        role          validation;   // held out whole: every third article
+        doi           "10.1021/je2005402";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je2005402.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je2005402.json";
+        articleFile   "je2005402.xml";
+        articleSha256 "565330e289f0395b6b74dbf5998eded540645b582cf7cec78e5e70d34e64b517";
+        block         2;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 2 --interior-only --into <dir>";
+        sha256        "8901ffccd7fd27de2dee5ed9a6fa9ecbdf3f25feac26c225243bb34bba87a005";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je200697m.dat";
+        role          fit;
+        doi           "10.1021/je200697m";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je200697m.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je200697m.json";
+        articleFile   "je200697m.xml";
+        articleSha256 "cec556bba77475ee998a1995e56610dcca626d90f23abf960667429485e84b56";
+        block         2;
+        filter        ( --interior-only );
+        xOf           methanol;   // the article reports the other member; x = 1 - x'
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 2 --interior-only --x-of methanol --into <dir>";
+        sha256        "4023e48af48a702da27df162b6033b8d7c0baa93926212becaf98cb0bea5af27";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-je500443v.dat";
+        role          fit;
+        doi           "10.1021/je500443v";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je500443v.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je500443v.json";
+        articleFile   "je500443v.xml";
+        articleSha256 "5f8d22cb2ac4b63d51911aff3eaa425d3310ad735a67b7cdd9ccf3f1b39019dd";
+        block         0;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 0 --interior-only --into <dir>";
+        sha256        "54cd69988535537ea0c8ee1b1f854c532e755087b8016731bc15f36c3398b003";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-bubble-j.fluid.2018.09.005.dat";
+        role          validation;   // held out whole: every third article
+        doi           "10.1016/j.fluid.2018.09.005";
+        url           "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2018.09.005.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1016/j.fluid.2018.09.005.json";
+        articleFile   "j.fluid.2018.09.005.xml";
+        articleSha256 "3ecf25fdf736f021cc00249a9f0470b7816c7e0890cc76f281ff294f15b2007a";
+        block         0;
+        filter        ( --interior-only );
+        extract       "bin/choupo-thermoml extract-vle <article file> --block 0 --interior-only --into <dir>";
+        sha256        "940fe2c474584e1131842b186b195b1652fb367232ef2fbb1a16671c72185f51";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+    {
+        file          "constant/archiveExtracts/methanol-dimethylCarbonate-HE-je050052+-b0.dat";
+        role          fit;
+        extractor     excessEnthalpy;
+        doi           "10.1021/je050052+";
+        url           "https://trc.nist.gov/ThermoML/10.1021/je050052+.xml";
+        page          "https://trc.nist.gov/ThermoML/10.1021/je050052+.json";
+        articleFile   "je050052+.xml";
+        articleSha256 "6ceca39c82af129441344920b47dfe48d5a485ce3073353351aa88238b079a97";
+        block         0;
+        xOf           methanol;
+        tMin          270;
+        tMax          377.40;
+        extract       "bin/choupo-thermoml extract-he <article file> --block 0 --x-of methanol --tmin 270 --tmax 377.40 --into <dir>";
+        sha256        "0390ef5f8879f131aeb80ac35c6417a1bf3150ff0a0440fd71e33b2d3675e416";
+        identity
+        {
+            methanol       { cas "67-56-1"; inchiKey "OKKJLVBELUTLKV-UHFFFAOYSA-N"; }
+            dimethylCarbonate { cas "616-38-6"; inchiKey "IEJIGPNLZYLLBP-UHFFFAOYSA-N"; }
+        }
+    }
+);

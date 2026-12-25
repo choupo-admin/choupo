@@ -1,0 +1,267 @@
+/*---------------------------------------------------------------------------*\
+  methylDiEthanolAmine + water -- boiling points AND heats of mixing in one fit.
+
+  Written by bin/choupo-curate pair methylDiEthanolAmine water --with-heats.
+
+  No measured series is in this tree: constant/archiveDatasets names each one
+  (DOI, NIST URL, sha256) and `bin/choupo-curate fetch` writes the points into
+  constant/archiveExtracts/, which is gitignored.  They were transcribed by the
+  archive and have not been read back against the articles.
+
+  @@DECLARATION-BEGIN@@
+  THE RULE OF PAIRS WITH HEATS (bin/curate/pairs_heats.py; docs/design/
+  binary-pairs-from-open-measurements.md section 14).  Everything between these
+  marks was written BEFORE the joint fit ran.
+
+  IDENTITY.  methylDiEthanolAmine (CAS 105-59-9, InChIKey CRVGTESFCCXCTH-UHFFFAOYSA-N)
+  + water (CAS 7732-18-5, InChIKey XLYOFNOQVPJJNP-UHFFFAOYSA-N), joined to
+  the archive by InChIKey, never by name.
+  BUBBLE TEMPERATURES, every usable laboratory at or below 110 kPa; the 3rd, 6th,
+  9th ... by number of points held out whole:
+      10.1021/acs.jced.8b00054 20 pts, 323.6-458.7 K
+      10.1021/je060396f 9 pts, 341.6-403.0 K
+  SET ASIDE:
+      (none)
+  POINTS DISCARDED, beyond 3 K of the bubble-only two-parameter NRTL stage:
+      doi 10.1021/acs.jced.8b00054 row 17 (x 0.8250, 40.00 kPa, 398.56
+      K): +3.62 K
+      doi 10.1021/acs.jced.8b00054 row 21 (x 0.8800, 40.00 kPa, 409.65
+      K): +5.06 K
+      doi 10.1021/acs.jced.8b00054 row 22 (x 0.9120, 20.00 kPa, 397.56
+      K): +4.41 K
+      doi 10.1021/acs.jced.8b00054 row 23 (x 0.9120, 40.00 kPa, 418.65
+      K): +6.23 K
+      doi 10.1021/acs.jced.8b00054 row 25 (x 0.9280, 40.00 kPa, 425.32
+      K): +5.98 K
+      doi 10.1021/acs.jced.8b00054 row 26 (x 0.9390, 40.00 kPa, 430.65
+      K): +5.82 K
+      doi 10.1021/acs.jced.8b00054 row 27 (x 0.9500, 40.00 kPa, 435.92
+      K): +6.53 K
+      doi 10.1021/acs.jced.8b00054 row 28 (x 0.9550, 20.00 kPa, 414.80
+      K): +6.33 K
+      doi 10.1021/acs.jced.8b00054 row 29 (x 0.9650, 10.00 kPa, 400.89
+      K): +4.57 K
+      doi 10.1021/acs.jced.8b00054 row 30 (x 0.9660, 40.00 kPa, 447.59
+      K): +5.54 K
+      doi 10.1021/acs.jced.8b00054 row 31 (x 0.9800, 20.00 kPa, 432.60
+      K): +7.83 K
+      doi 10.1021/acs.jced.8b00054 row 32 (x 0.9800, 40.00 kPa, 458.69
+      K): +6.60 K
+      doi 10.1021/acs.jced.8b00054 row 33 (x 0.9910, 10.00 kPa, 425.54
+      K): +5.12 K
+  HEATS OF MIXING, liquid, measured directly, 270 K to the highest bubble
+  temperature + 20 K, at most 2000 kPa; held out by the same count:
+      10.1016/j.jct.2007.03.010 10 pts, 313.15-313.15 K, -2308 to -869
+      J/mol
+      10.1016/j.jct.2015.06.006 10 pts, 313.15-313.15 K, -2326 to -839
+      J/mol
+  SET ASIDE:
+      (none)
+  AZEOTROPE IN THE BOILING DATA: none.
+
+  FREE: a_ij, a_ji, b_ij, b_ji.  NRTL alpha 0.3; a second fit frees it in
+  0.2-0.47 and is taken only if it converges inside, is identifiable, lowers
+  chi2 by 20 % and is accepted.  UNIQUAC c = 0.
+  WEIGHTS.  dT/U, U each point's stated uncertainty; dH/sigma, one sigma:
+  96.58 J/mol = max(20 J/mol, 5 % of the largest fitted |H^E|, 2326
+  J/mol) = 116.3 J/mol, times sqrt(20 heats / 29 bubble points): the two
+  properties weigh the same.
+  THE CATALOGUE RECORD ON THESE SAME POINTS (before):
+      NRTL
+      (data/standards/parameters/NRTL/methylDiEthanolAmine-water.dat):
+      bubble mean 1.069 K, max 2.394 K; heats mean 1474 J/mol, max 2016
+      J/mol
+  ACCEPTED ONLY IF, against the catalogue record: bubble mean up by no more than
+  0.10 K and max by no more than 0.30 K (never above 4 K); heats mean down by
+  30 % and by 20 J/mol; the held-out articles by the same limits; one liquid
+  at nine temperatures from 313.1 to 458.7 K; both starts on one chi2; a
+  measured azeotrope still there.  Otherwise the catalogue record stands.
+  @@DECLARATION-END@@
+
+  @@RESULT-BEGIN@@
+  WHAT THE RUN FOUND: not yet run.
+  @@RESULT-END@@
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        fit_nrtl;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.b_ij;  initial 0;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.b_ji;  initial 0;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methylDiEthanolAmine-water { i methylDiEthanolAmine; j water; a_ij 0; a_ji 0; b_ij 0; b_ji 0; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-acs.jced.8b00054.dat";  role fit;  discard  ( 17 21 22 23 25 26 27 28 29 30 31 32 33 ); }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-je060396f.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2007.03.010-b1.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2015.06.006-b1.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methylDiEthanolAmine water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   96.58;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 2326 J/mol) = 116.3 J/mol, times sqrt(20 heats / 29 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl.csv;
+            proposal   methylDiEthanolAmine-water.proposal.dat;
+        }
+    }
+    {
+        name        fit_nrtl_start2;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.b_ij;  initial 280.450627;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.b_ji;  initial -313.4708931;  min -10000;  max 10000; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methylDiEthanolAmine-water { i methylDiEthanolAmine; j water; a_ij 0; a_ji 0; b_ij 280.450627; b_ji -313.4708931; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-acs.jced.8b00054.dat";  role fit;  discard  ( 17 21 22 23 25 26 27 28 29 30 31 32 33 ); }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-je060396f.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2007.03.010-b1.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2015.06.006-b1.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methylDiEthanolAmine water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   96.58;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 2326 J/mol) = 116.3 J/mol, times sqrt(20 heats / 29 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_start2.csv;
+        }
+    }
+    {
+        name        fit_nrtl_alpha;
+        type        fitParameters;
+
+        parameters
+        (
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.a_ij;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.a_ji;  initial 0;  min -30;  max 30; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.b_ij;  initial 280.450627;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.b_ji;  initial -313.4708931;  min -10000;  max 10000; }
+            { path  equilibrium.liquid.activityModel.binaryParameters.methylDiEthanolAmine-water.alpha;  initial 0.3;  min 0.2;  max 0.47; }
+        );
+
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methylDiEthanolAmine-water { i methylDiEthanolAmine; j water; a_ij 0; a_ji 0; b_ij 280.450627; b_ji -313.4708931; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+
+        evidence
+        (
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-acs.jced.8b00054.dat";  role fit;  discard  ( 17 21 22 23 25 26 27 28 29 30 31 32 33 ); }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-bubble-je060396f.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2007.03.010-b1.dat";  role fit; }
+            { dataset "constant/archiveExtracts/methylDiEthanolAmine-water-HE-j.jct.2015.06.006-b1.dat";  role fit; }
+        );
+
+        objective { method leastSquares;  scale { T_bubble absolute; } }
+        residual
+        {
+            kind        T_bubble+HE;
+            components  ( methylDiEthanolAmine water );
+            weighting   uncertainty;
+            excessEnthalpy
+            {
+                sigma   96.58;   // J/mol
+                origin  "max(20 J/mol, 5 % of the largest fitted |H^E|, 2326 J/mol) = 116.3 J/mol, times sqrt(20 heats / 29 bubble points): the two properties weigh the same";
+            }
+        }
+
+        options { maxIter 200;  tolerance 1.0e-8;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+
+        output
+        {
+            parity     parity_fit_nrtl_alpha.csv;
+        }
+    }
+    {
+        name        txy_ideal;
+        type        propertyScan1D;
+        vary        { variable x[methylDiEthanolAmine];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { methylDiEthanolAmine 0.5;  water 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model ideal; } } } }
+        properties  ( T_bubble  y_eq_methylDiEthanolAmine );
+        output      { file txy_ideal.csv; }
+    }
+    {
+        name        txy_nrtl_boilingOnly;
+        type        propertyScan1D;
+        vary        { variable x[methylDiEthanolAmine];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { methylDiEthanolAmine 0.5;  water 0.5; } }
+        thermo
+        {
+            equilibrium { liquid { activityModel { model NRTL;
+                binaryParameters { methylDiEthanolAmine-water { i methylDiEthanolAmine; j water; a_ij 0; a_ji 0; b_ij 280.450627; b_ji -313.4708931; alpha 0.3; } } }
+                standardState pureLiquid; } }
+        }
+        properties  ( T_bubble  y_eq_methylDiEthanolAmine );
+        output      { file txy_nrtl_boilingOnly.csv; }
+    }
+    {
+        name        txy_nrtl;
+        type        propertyScan1D;
+        vary        { variable x[methylDiEthanolAmine];  from 0.0;  to 1.0;  n 101; }
+        state       { P 40 kPa;  composition { methylDiEthanolAmine 0.5;  water 0.5; } }
+        thermo { equilibrium { liquid { activityModel { model NRTL; } } } }
+        properties  ( T_bubble  y_eq_methylDiEthanolAmine );
+        output      { file txy_nrtl.csv; }
+    }
+);
+
+experimental
+(
+);
