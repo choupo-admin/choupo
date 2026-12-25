@@ -20,8 +20,52 @@ The first member is ONE file, `data/standards/parameters/
 UNIQUAC-predicted-HANNA.dat`: UNIQUAC pairs converted from HANNA's excess
 Gibbs energy (Hoffmann et al., Nature Communications 17 (2026) 3485), grouped
 by family, each family carrying its published error figures.  Not one record
-per pair: eighty thousand files would drown the curated records they sit
+per pair: a hundred thousand files would drown the curated records they sit
 beside.
+
+## How a case gets a pair: the three homes and the switch
+
+The tutorial `tutorials/props/compare/predictedPair01_ethylAcetate_water`
+declares only the model:
+
+```
+equilibrium
+{
+    formulation gammaGamma;
+    liquid       { activityModel { model UNIQUAC; } }
+    ...
+}
+```
+
+and the run takes the FIRST home that holds the pair; the resolved view says
+which (`[properties] pair <a>-<b>: <home> (<file>)`):
+
+1. **Declared in the case.**  Inline, typed in the activityModel block
+   (`binaryParameters { ethylAcetate-water { i ethylAcetate; j water; a_ij ...; } }`,
+   announced `[unreviewed]`), or a record file in the case's own folder,
+   `constant/parameters/UNIQUAC/ethylAcetate-water.dat`, found by name:
+   `pair ethylAcetate-water: caseLocal (.../constant/parameters/UNIQUAC/ethylAcetate-water.dat)`.
+2. **The catalogue's fitted record**, one file per pair,
+   `data/standards/parameters/UNIQUAC/<a>-<b>.dat`: `pair <a>-<b>: standard (...)`.
+   (Ethyl acetate + water has none today.)
+3. **The predicted table**, one file for all predicted pairs:
+   `pair ethylAcetate-water: predicted (data/standards/parameters/UNIQUAC-predicted-HANNA.dat)`,
+   with the `[predicted]` block before it:
+
+   ```
+   [predicted] UNIQUAC pair ethylAcetate-water: NO measured or fitted record exists, so this is a PREDICTION, read from data/standards/parameters/UNIQUAC-predicted-HANNA.dat.
+       in tests: for this family the prediction beat the ideal solution and group contribution (UNIFAC).
+       typical error (family esterCarbonate-water): bubble pressure 6 % (90th percentile 20.29 %), ...
+       window: 280-428.15 K (a use outside it is announced).
+   ```
+
+**The switch.**  `activityModel { model UNIQUAC; predictedPairs refuse; }`
+skips home 3; a pair no record holds is then refused (`UNIQUAC: the case
+declares UNIQUAC, but 1 binary pair(s) have no parameters ...`) unless the
+case authorises it as ideal by name, `approximations { idealBinaryPair {
+pairs ( ethylAcetate-water ); reason "..."; } }`, which also wins over the
+table when the switch is not set.  Every pair each model can serve, with its
+home, is listed in `generated/pairs/<MODEL>.md` (`bin/curate/gen_pair_list.py`).
 
 ## What every member does (the contract)
 
@@ -50,8 +94,11 @@ beside.
   block printed, and it is then a case record like any other.
 * The error figures are optimistic (the model was very probably trained on
   the data that graded it) and the header and every run say so.
-* The table holds only families where the stored form beat the ideal
-  solution and UNIFAC; NRTL and Wilson have no predicted table.
+* The table holds every pair with a common liquid range except those whose
+  stored form gets the number of liquid phases wrong (Vítor, 2026-12-25:
+  "why is the table not everything?").  Pairs whose family did no better than
+  UNIFAC or an ideal mixture in tests are IN it, in a block that says so,
+  and a run prints that verdict; NRTL and Wilson have no predicted table.
 
 ## What a second member needs, and what to generalise then
 

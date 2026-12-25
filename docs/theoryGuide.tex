@@ -8854,12 +8854,15 @@ Specht, G\"ottl, Burger, Mandt, Hasse \& Jirasek, Nature Communications 17
 (2026) 3485, doi:10.1038/s41467-026-71430-y; code and weights under the MIT
 licence), converted to the form above by least squares on $\ln\gamma$ over
 five isotherms between $T_{\min}$ and $T_{\max}$ and 21 compositions, with
-$r_i$, $q_i$ the components' own. Only pairs whose stored form beats the ideal
-solution and UNIFAC on its family's measured bubble pressures, and keeps
-HANNA's number of liquid phases, are in it; each family carries its typical
-error (median and 90th percentile of
+$r_i$, $q_i$ the components' own. Every pair with a common liquid range is
+in it except those whose stored form gets the number of liquid phases wrong
+(it invents a liquid-liquid split HANNA does not predict, or loses one it
+does). Each family carries its typical error (median and 90th percentile of
 $100\,|\ln(P_{\mathrm{calc}}/P_{\mathrm{meas}})|$, and the median of
-$|h^E_{\mathrm{calc}}-h^E_{\mathrm{meas}}|$). Those figures are optimistic:
+$|h^E_{\mathrm{calc}}-h^E_{\mathrm{meas}}|$) and each row sits under its
+family's verdict in tests: \code{better} (beat the ideal solution and UNIFAC),
+\code{noBetterThanUNIFAC}, \code{noBetterThanIdeal}, or \code{untested}; the
+run prints that verdict. Those figures are optimistic:
 the model was very probably trained on the systems that graded it. A run
 that takes a predicted pair prints a \code{[predicted]} block naming the
 pair, the method, the source, the family's error and the window
