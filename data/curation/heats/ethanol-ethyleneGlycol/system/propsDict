@@ -52,9 +52,11 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.0791, a_ji
-  1.0763, b_ij 423.2830, b_ji -190.4994, alpha 0.300; largest correlation
-  0.988. Catalogue record -> this fit: mean |dT| 0.257 -> 0.272 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/ethanol-ethyleneGlycol.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -1.0791, a_ji 1.0763,
+  b_ij 423.2830, b_ji -190.4994, alpha 0.300; largest correlation 0.988.
+  Catalogue record -> this fit: mean |dT| 0.257 -> 0.272 K (95th
   percentile 0.692 -> 0.697, max 1.434 -> 1.270) over 34 bubble points of
   2 article(s); mean |dH| 70 -> 33 J/mol (max 229 -> 101) over 74 heats
   of 2 article(s); temperatures of nine that split the liquid 0 -> 0.

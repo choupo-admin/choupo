@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/244Trimethyl1Pentene-2Butanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "732ce78e75e6da105cd10e0d7f86b7117e49eb72e2030dbb531e9b6f0d62a468";
+            computationalSha256 "137efe0bf587f390d3825a76471dfd94854a88a7dcd463a6fd03550d1d1ff68c";
+            origin        "data/standards/parameters/UNIQUAC/244Trimethyl1Pentene-2Butanol.dat";
+            originSha256  "48f78b7cd026882fa8afecf7042343d6e2ac541eb76622b6472b85f95c6a527f";
+            release       Choupo-2608;
         }
     }
 }

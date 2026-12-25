@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/2Methyl2Propanol-nButylFormate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "2717daa26cc8ce2441d97daac5516e290e7c655015589132de442871c317c7ad";
+            computationalSha256 "f869debc58f324d2503bcc9116baf6947d3ec0e5d51e149daed2d7e20bda7f86";
+            origin        "data/standards/parameters/UNIQUAC/2Methyl2Propanol-nButylFormate.dat";
+            originSha256  "d755e8051ae1b69ede77c0a7c6ef74d4b092ff205468273c366af0aac6027ef6";
+            release       Choupo-2608;
         }
     }
 }

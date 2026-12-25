@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/acetone-ethanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "6e44bc91826be2c4ac0e7724227b91727561f3d1ef03bb055f2a5f18db27dfcc";
+            computationalSha256 "36832ab18f897d8c406fa2c16af54a0356bbdcba3660a08bae8d882344318e4b";
+            origin        "data/standards/parameters/NRTL/acetone-ethanol.dat";
+            originSha256  "2c25756431114a8d13e4596d435fe529ad431ccc8b2b2893971ce14be5f6caff";
+            release       Choupo-2608;
         }
     }
 }

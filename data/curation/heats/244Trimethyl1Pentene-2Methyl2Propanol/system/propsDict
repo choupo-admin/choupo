@@ -56,24 +56,29 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij -0.2909,
-  a_ji -0.8735, b_ij 313.1731, b_ji 637.2102, alpha 0.470; largest
-  correlation 0.937. Catalogue record -> this fit: mean |dT| 0.106 ->
-  0.095 K (95th percentile 0.221 -> 0.230, max 0.229 -> 0.233) over 22
-  bubble points of 1 article(s); mean |dH| 208 -> 64 J/mol (max 376 ->
-  219) over 22 heats of 1 article(s); temperatures of nine that split the
-  liquid 0 -> 0; azeotrope at 100.5 kPa: measured x 0.741, 353.04 K, x
-  0.720, 353.01 K -> x 0.718, 353.08 K. alpha 0.20: chi2 109.8 against
-  100.8 at 0.30. alpha 0.47: chi2 69.52 against 100.8 at 0.30. The two
-  starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED.
-  fit_uniquac: a_ij -17.6469, a_ji 196.5312, b_ij -0.1675, b_ji 0.0421;
-  largest correlation 0.985. Catalogue record -> this fit: mean |dT|
-  0.107 -> 0.119 K (95th percentile 0.228 -> 0.251, max 0.237 -> 0.264)
-  over 22 bubble points of 1 article(s); mean |dH| 332 -> 84 J/mol (max
-  401 -> 258) over 22 heats of 1 article(s); temperatures of nine that
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/244Trimethyl1Pentene-2Methyl2Propanol.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl_alpha47: a_ij
+  -0.2909, a_ji -0.8735, b_ij 313.1731, b_ji 637.2102, alpha 0.470;
+  largest correlation 0.937. Catalogue record -> this fit: mean |dT|
+  0.106 -> 0.095 K (95th percentile 0.221 -> 0.230, max 0.229 -> 0.233)
+  over 22 bubble points of 1 article(s); mean |dH| 208 -> 64 J/mol (max
+  376 -> 219) over 22 heats of 1 article(s); temperatures of nine that
   split the liquid 0 -> 0; azeotrope at 100.5 kPa: measured x 0.741,
-  353.04 K, x 0.718, 353.04 K -> x 0.715, 353.11 K. The two starts:
-  curves within 0.000 K and 0.0 J/mol.
+  353.04 K, x 0.720, 353.01 K -> x 0.718, 353.08 K. alpha 0.20: chi2
+  109.8 against 100.8 at 0.30. alpha 0.47: chi2 69.52 against 100.8 at
+  0.30. The two starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC:
+  ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/244Trimethyl1Pentene-2Methyl2Propanol.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij
+  -17.6469, a_ji 196.5312, b_ij -0.1675, b_ji 0.0421; largest correlation
+  0.985. Catalogue record -> this fit: mean |dT| 0.107 -> 0.119 K (95th
+  percentile 0.228 -> 0.251, max 0.237 -> 0.264) over 22 bubble points of
+  1 article(s); mean |dH| 332 -> 84 J/mol (max 401 -> 258) over 22 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 100.5 kPa: measured x 0.741, 353.04 K, x 0.718, 353.04 K
+  -> x 0.715, 353.11 K. The two starts: curves within 0.000 K and 0.0
+  J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

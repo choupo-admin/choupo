@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/diNButylEther-oXylene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "ac82d19d224bfe8a88501359955d50bcf308618e32573f956ddc717f35948815";
+            computationalSha256 "73deeadf086c4e1151c482fc6ddf1ecdab00b4a79dc540d2698335c29f8fb573";
+            origin        "data/standards/parameters/NRTL/diNButylEther-oXylene.dat";
+            originSha256  "32824ac98db2a69a2c1b7a7b6321d1b7fcd278a5c64f5ac3e26c0c0be665b442";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/diNButylEther-oXylene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "f90231b5c342dc36f16c1bf41d779d5e389063a507a7ac8a6bff59075a3d7abf";
+            computationalSha256 "e71c47ad6f20a634d40d26711dced24cbe32d1c10c59977ef1bbf96c980d82f7";
+            origin        "data/standards/parameters/UNIQUAC/diNButylEther-oXylene.dat";
+            originSha256  "7f2fd952513d10963dad1d8d46a1ea8ce6c4f165ed827cee4d3c5083ff8cd542";
+            release       Choupo-2608;
         }
     }
 }

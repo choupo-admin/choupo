@@ -51,8 +51,10 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. UNIQUAC: ACCEPTED. fit_uniquac: a_ij 70.4476, a_ji
-  109.5262, b_ij 0.4447, b_ji -0.7107; largest correlation 0.997.
+  WHAT THE RUN FOUND. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/2Methyl2Propanol-nButylButanoate.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij 70.4476,
+  a_ji 109.5262, b_ij 0.4447, b_ji -0.7107; largest correlation 0.997.
   Catalogue record -> this fit: mean |dT| 0.243 -> 0.144 K (95th
   percentile 0.451 -> 0.293, max 0.453 -> 0.478) over 30 bubble points of
   1 article(s); mean |dH| 1182 -> 23 J/mol (max 1695 -> 58) over 34 heats

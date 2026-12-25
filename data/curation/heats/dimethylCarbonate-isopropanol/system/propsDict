@@ -54,17 +54,20 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.1107, a_ji
-  -2.0775, b_ij 646.8684, b_ji 829.6030, alpha 0.300; largest correlation
-  0.987. Catalogue record -> this fit: mean |dT| 0.470 -> 0.075 K (95th
-  percentile 1.203 -> 0.263, max 1.292 -> 0.419) over 116 bubble points
-  of 3 article(s); mean |dH| 1322 -> 39 J/mol (max 1962 -> 102) over 91
-  heats of 1 article(s); held-out bubble articles (1) 0.184 -> 0.201 K
-  (95th percentile 0.453 -> 0.353, max 0.543 -> 0.406); temperatures of
-  nine that split the liquid 0 -> 0; azeotrope at 101.3 kPa: measured x
-  0.685, 352.25 K, x 0.660, 352.28 K -> x 0.650, 352.14 K. alpha 0.20:
-  chi2 41.59 against 30.28 at 0.30. alpha 0.47: chi2 44.42 against 30.28
-  at 0.30. The two starts: curves within 0.000 K and 0.0 J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/dimethylCarbonate-isopropanol.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -1.1107,
+  a_ji -2.0775, b_ij 646.8684, b_ji 829.6030, alpha 0.300; largest
+  correlation 0.987. Catalogue record -> this fit: mean |dT| 0.470 ->
+  0.075 K (95th percentile 1.203 -> 0.263, max 1.292 -> 0.419) over 116
+  bubble points of 3 article(s); mean |dH| 1322 -> 39 J/mol (max 1962 ->
+  102) over 91 heats of 1 article(s); held-out bubble articles (1) 0.184
+  -> 0.201 K (95th percentile 0.453 -> 0.353, max 0.543 -> 0.406);
+  temperatures of nine that split the liquid 0 -> 0; azeotrope at 101.3
+  kPa: measured x 0.685, 352.25 K, x 0.660, 352.28 K -> x 0.650, 352.14
+  K. alpha 0.20: chi2 41.59 against 30.28 at 0.30. alpha 0.47: chi2 44.42
+  against 30.28 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

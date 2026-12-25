@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-nPropylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "98286f61065fe412e06d12172b04b1e292ea51fcf515d1e9d4f8852357ac4147";
+            computationalSha256 "275ca063f6f82ff8385ada0964b03068337af4e191a965c948fe5a8a52f6f5be";
+            origin        "data/standards/parameters/NRTL/1Propanol-nPropylAcetate.dat";
+            originSha256  "710bcbc7f32da8269fc842bd39e08bc5cbbf30215ac6edd1ded99eae832bd27a";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/1Propanol-nPropylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "8effd6542dfb6f296da7962e033ffb7a7c2dcd1e36479847ff9efe97f1fce8d2";
+            computationalSha256 "dd6db50be6ede078796580b883e46760d5938a32a7f2c49a4a77c2bd2f45c90b";
+            origin        "data/standards/parameters/UNIQUAC/1Propanol-nPropylAcetate.dat";
+            originSha256  "1544a1c2419f063184626f8390fa1dd961707910dd4f06ac9f54386dbe1acf96";
+            release       Choupo-2608;
         }
     }
 }

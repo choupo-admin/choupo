@@ -51,9 +51,11 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 0.1017, a_ji
-  -1.5740, b_ij 326.2564, b_ji 641.2695, alpha 0.300; largest correlation
-  0.980. Catalogue record -> this fit: mean |dT| 0.169 -> 0.152 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/ethylFormate-nHexane.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij 0.1017, a_ji -1.5740,
+  b_ij 326.2564, b_ji 641.2695, alpha 0.300; largest correlation 0.980.
+  Catalogue record -> this fit: mean |dT| 0.169 -> 0.152 K (95th
   percentile 0.283 -> 0.380, max 0.313 -> 0.408) over 30 bubble points of
   1 article(s); mean |dH| 595 -> 29 J/mol (max 938 -> 86) over 28 heats
   of 1 article(s); temperatures of nine that split the liquid 0 -> 0;

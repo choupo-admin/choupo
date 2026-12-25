@@ -51,8 +51,10 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 1.7486, a_ji
-  -1.7137, b_ij -510.4679, b_ji 240.6468, alpha 0.300; largest
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/dimethylSulfoxide-methanol.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij 1.7486,
+  a_ji -1.7137, b_ij -510.4679, b_ji 240.6468, alpha 0.300; largest
   correlation 0.993. Catalogue record -> this fit: mean |dT| 0.800 ->
   0.287 K (95th percentile 1.543 -> 0.730, max 1.602 -> 0.743) over 18
   bubble points of 1 article(s); mean |dH| 280 -> 30 J/mol (max 446 ->

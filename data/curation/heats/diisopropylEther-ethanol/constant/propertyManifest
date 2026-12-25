@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/diisopropylEther-ethanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "2b57b74fd0dbea02c55732c8e4c475a856cf5f362892a9cbbee6a2903f5db8dd";
+            computationalSha256 "ee499c7ec523c11923d8ca023c7bc0905542b4ed1ecc0cea047ba2e35ee70011";
+            origin        "data/standards/parameters/NRTL/diisopropylEther-ethanol.dat";
+            originSha256  "399107ed1d77f66dcf49e6c5bb608e6d92c51f4c1aea1329d92725d7fd3abd4c";
+            release       Choupo-2608;
         }
     }
 }

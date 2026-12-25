@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/2Methyl2Propanol-methylPropionate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "4fd15c94cfb4523c207c769408de632692c453014fb1a8168ef7365b2212e7ae";
+            computationalSha256 "8fc734835645e3222c126526555a48299ec56e745d3ab9fb5d3cf21aeda8163e";
+            origin        "data/standards/parameters/NRTL/2Methyl2Propanol-methylPropionate.dat";
+            originSha256  "fb5ebfde9a073b761d7a58a2f27d5c4ecb0d1d8ae2c4661e92a90fa1bd267a11";
+            release       Choupo-2608;
         }
     }
 }

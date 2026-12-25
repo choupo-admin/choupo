@@ -61,18 +61,19 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -2.7297, a_ji
-  1.2703, b_ij 1045.4868, b_ji -221.6923, alpha 0.300; largest
-  correlation 0.963. Catalogue record -> this fit: mean |dT| 0.244 ->
-  0.226 K (95th percentile 1.158 -> 1.138, max 1.581 -> 1.694) over 110
-  bubble points of 7 article(s); mean |dH| 627 -> 46 J/mol (max 1165 ->
-  119) over 40 heats of 2 article(s); held-out bubble articles (2) 0.472
-  -> 0.500 K (95th percentile 1.244 -> 1.410, max 1.581 -> 1.694);
-  temperatures of nine that split the liquid 0 -> 0; azeotrope at 100
-  kPa: measured x 0.540, 344.71 K, x 0.540, 344.89 K -> x 0.540, 344.70
-  K. alpha 0.20: chi2 154.7 against 166.6 at 0.30. alpha 0.47: chi2 156.9
-  against 166.6 at 0.30. The two starts: curves within 0.000 K and 0.0
-  J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/ethanol-ethylAcetate.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -2.7297, a_ji 1.2703,
+  b_ij 1045.4868, b_ji -221.6923, alpha 0.300; largest correlation 0.963.
+  Catalogue record -> this fit: mean |dT| 0.244 -> 0.226 K (95th
+  percentile 1.158 -> 1.138, max 1.581 -> 1.694) over 110 bubble points
+  of 7 article(s); mean |dH| 627 -> 46 J/mol (max 1165 -> 119) over 40
+  heats of 2 article(s); held-out bubble articles (2) 0.472 -> 0.500 K
+  (95th percentile 1.244 -> 1.410, max 1.581 -> 1.694); temperatures of
+  nine that split the liquid 0 -> 0; azeotrope at 100 kPa: measured x
+  0.540, 344.71 K, x 0.540, 344.89 K -> x 0.540, 344.70 K. alpha 0.20:
+  chi2 154.7 against 166.6 at 0.30. alpha 0.47: chi2 156.9 against 166.6
+  at 0.30. The two starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

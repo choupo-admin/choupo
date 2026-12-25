@@ -1,37 +1,47 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- diisopropylEther(i) + ethanol(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair diisopropylEther ethanol --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.065 -> 0.051 K
+  (95th percentile 0.117 -> 0.166, max 0.170 -> 0.204) over 19 bubble
+  points of 1 article(s); mean |dH| 214 -> 6 J/mol (max 327 -> 24) over
+  19 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0; azeotrope at 101.3 kPa: measured x 0.705, 337.31 K, x 0.695,
+  337.38 K -> x 0.698, 337.35 K.
+
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
 
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted, outliers beyond 3 K
-  discarded by name, max |T_model - T| over the kept points GRADED
-  clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: clean in-sample, 0.1696 K, CAPPED at warning by C300 (singleLaboratory); one liquid
-  across its validity span), and NO HUMAN HAS REVIEWED IT.  The
-  engine says so on every run that reads it, and voices a warning
-  or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles records it in the `review {}` block (by,
-  reviewer, date, checked, verdict; DEV.md 4c C297).  Revert with
-  `bin/choupo-curate revert diisopropylEther-ethanol`.
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/diisopropylEther-ethanol (the git history keeps it; that case still regresses it).
 
-  REPRODUCE: run data/curation/pairs/diisopropylEther-ethanol (after `bin/choupo-curate fetch` on it); its fit
-  writes diisopropylEther-ethanol.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/diisopropylEther-ethanol`, then run the case; it
+  writes diisopropylEther-ethanol.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -46,30 +56,27 @@ parameters
 {
     i           diisopropylEther;
     j           ethanol;
-    a_ij        0.00000000;
-    b_ij        350.48289629;
-    a_ji        0.00000000;
-    b_ji        130.61468672;
+    a_ij        -0.58779858;
+    b_ij        572.09424286;
+    a_ji        0.83337377;
+    b_ji        -170.22841452;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/diisopropylEther-ethanol";
+    fittedInCase  "data/curation/heats/diisopropylEther-ethanol";
     reviewStatus  autoPromoted;
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
-    fitGrade      warning;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeCap   ( singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxTemperatureError_K 0.1696;
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-11";
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -83,21 +90,30 @@ provenance
             system    "diisopropylEther + ethanol";
             pressure  "101300.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/diisopropylEther-ethanol-HE-je9001416-b0.dat";
+            doi       "10.1021/je9001416";
+            sha256    "df8a82480370f246da0ed9ed5793c97f1615749cb0508b24a5265af62e1c04e3";
+            provenance measured;
+            archiveFile "je9001416.xml";
+            system    "diisopropylEther + ethanol";
+        }
     );
-    fingerprint "f9da9e16be5c7ffa";   // of the declaration, frozen before the fit
+    fingerprint "863f12b952fbd31e";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          2.92269638;
-    rms_K         0.07343415;
-    nDataPoints   19;
+    chi2          4.28110603;
+    rms_K         0.07375799;
+    nDataPoints   38;
     identifiable  true;
-    maxAbsCorr    0.99064797;
+    maxAbsCorr    0.98400923;
 
     validity
     {
-        temperature { min 337.31 K; max 348.29 K; }
+        temperature { min 303.15 K; max 348.29 K; }
         pressure    { min 101300 Pa; max 101300 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -115,18 +131,31 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // |T_model - T| after the least-squares stage
-    outliersDropped 0;
-    pointsKept      19;
-    noBubblePoint   0;
-    maxAbsError     0.1696 K;
-    meanAbsError    0.0653 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           clean;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/diisopropylEther-ethanol";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        23.55 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   19;
+    meanAbsError                   0.0512 K;
+    meanAbsErrorBefore             0.0653 K;
+    p95AbsError                    0.1660 K;
+    p95AbsErrorBefore              0.1167 K;
+    maxAbsError                    0.2042 K;
+    maxAbsErrorBefore              0.1696 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     19;
+    heatMeanAbsError               5.8 J/mol;
+    heatMeanAbsErrorBefore         213.9 J/mol;
+    heatMaxAbsError                24.2 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

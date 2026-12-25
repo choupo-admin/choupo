@@ -50,8 +50,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/nPentane-nPropylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "9badb1aba14fbe3d5510e270d596d29dae8573b751b4db90879083ed18045542";
+            computationalSha256 "667be7f729f62ef670abe8eed1d8607f1f31a9f08c25ede4102600770600dc14";
+            origin        "data/standards/parameters/UNIQUAC/nPentane-nPropylAcetate.dat";
+            originSha256  "3cac34b0c49eeaed36b1be7354c3cea943be5b05c0e4d628d886907815fdb35e";
+            release       Choupo-2608;
         }
     }
 }

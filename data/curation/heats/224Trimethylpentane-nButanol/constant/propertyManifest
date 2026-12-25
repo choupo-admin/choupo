@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/224Trimethylpentane-nButanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "1d5117b18dd20244ffbcb939ca6acc3d44e6ca8406df44a483363833d8e0ce3a";
+            computationalSha256 "cc07fbbec73b0c3720cae6cdbae9e401163e91389f1ee1d2a6ea2653bfe76a33";
+            origin        "data/standards/parameters/NRTL/224Trimethylpentane-nButanol.dat";
+            originSha256  "3ed0aef76e2417bca0bac3fbc4c58344a920d714aba1bffe90380b6832786086";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/224Trimethylpentane-nButanol.dat"
         {

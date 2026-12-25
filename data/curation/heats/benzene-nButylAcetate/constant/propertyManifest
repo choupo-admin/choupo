@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/benzene-nButylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "4dab1f506959dd43c599af7749709069da7b0d0c149696dcc8059d037834887f";
+            computationalSha256 "6f6d1b91f05f27b622b366015a489fbf31fbb13fd38e7943ea0f55102b13c2fb";
+            origin        "data/standards/parameters/NRTL/benzene-nButylAcetate.dat";
+            originSha256  "2dd9866d5a25bf104b263ddbb244e5026a4f162f1d8a63a0d2150fefedd77df1";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/benzene-nButylAcetate.dat"
         {

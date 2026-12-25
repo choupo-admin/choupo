@@ -52,8 +52,10 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -2.6626, a_ji
-  0.4963, b_ij 1002.2516, b_ji -323.8263, alpha 0.300; largest
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/1Propanol-dimethylSulfoxide.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -2.6626,
+  a_ji 0.4963, b_ij 1002.2516, b_ji -323.8263, alpha 0.300; largest
   correlation 0.982. Catalogue record -> this fit: mean |dT| 0.378 ->
   0.304 K (95th percentile 1.091 -> 0.759, max 1.152 -> 0.817) over 22
   bubble points of 1 article(s); mean |dH| 1110 -> 35 J/mol (max 1795 ->

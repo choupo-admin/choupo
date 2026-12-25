@@ -55,9 +55,11 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.7731, a_ji
-  1.1180, b_ij 47.7533, b_ji -90.7245, alpha 0.300; largest correlation
-  0.997. Catalogue record -> this fit: mean |dT| 0.190 -> 0.145 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/benzene-nButylAcetate.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -0.7731, a_ji 1.1180,
+  b_ij 47.7533, b_ji -90.7245, alpha 0.300; largest correlation 0.997.
+  Catalogue record -> this fit: mean |dT| 0.190 -> 0.145 K (95th
   percentile 0.284 -> 0.228, max 0.290 -> 0.290) over 17 bubble points of
   1 article(s); mean |dH| 29 -> 1 J/mol (max 37 -> 2) over 10 heats of 1
   article(s); temperatures of nine that split the liquid 0 -> 0. alpha

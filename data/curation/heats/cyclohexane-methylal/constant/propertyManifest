@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/cyclohexane-methylal.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "235c515a78b140d9f366bb901a2f8e93b34c82edad5d9ac5f0cc9917b5d5acf1";
+            computationalSha256 "ba722d224674fadfb4350d22fa20b817d43ff9c44cb5c6d04b449b30cde2980b";
+            origin        "data/standards/parameters/NRTL/cyclohexane-methylal.dat";
+            originSha256  "e0ec3dce5563c87ef2970954deac502e2951b8eedd3c45faacba4d09eba499c7";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/cyclohexane-methylal.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "c5c01ddbb2a22ad2f97a5ee9bf39802ad0f883263142806481862ab152875333";
+            computationalSha256 "0e7e037030ac50ac0e733f5a7de33243ee3d8eb54b71fbe1a8714d8037306057";
+            origin        "data/standards/parameters/UNIQUAC/cyclohexane-methylal.dat";
+            originSha256  "ebfed469a29736ceb2c3c2b66c9b6fc8364e75648e91ea385d979574ddba9437";
+            release       Choupo-2608;
         }
     }
 }

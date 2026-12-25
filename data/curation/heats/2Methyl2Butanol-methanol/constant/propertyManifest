@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/2Methyl2Butanol-methanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "5095509b7c28851ff780742ea94c9f9865aea170c19a8e005a4695e5337fec80";
+            computationalSha256 "99043a29cc7d533d9a66562fd811cf645e3d81a1684b702e3eda23fc3a5ebc2c";
+            origin        "data/standards/parameters/NRTL/2Methyl2Butanol-methanol.dat";
+            originSha256  "e84235ecd97b7b498fe4d69e744e2e24a5bbc28b215367802961f998023b4634";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/2Methyl2Butanol-methanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "26ca0fb40831a288c05e92d6bd8d6838fd67d11ba4ab536f50710782f6cac936";
+            computationalSha256 "8b585a2cfc158de05a1765973b367ffdbcf25af3eacf7de51a7cb0831f12f7e8";
+            origin        "data/standards/parameters/UNIQUAC/2Methyl2Butanol-methanol.dat";
+            originSha256  "59faff98240df875f898a3fae2367fa2fc0da23f7792dbed00eb7c7b15358327";
+            release       Choupo-2608;
         }
     }
 }

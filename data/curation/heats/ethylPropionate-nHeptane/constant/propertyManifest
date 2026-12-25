@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/ethylPropionate-nHeptane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "27b45f121f0a8594905eb0707aa2f0cfe8f5386a22d77b8ddd61cbdbf584c171";
+            computationalSha256 "ce9816ae8218620860efa3f233d6c3c7b5be62985324b50fe8c2f15d633e602b";
+            origin        "data/standards/parameters/NRTL/ethylPropionate-nHeptane.dat";
+            originSha256  "49578371131dd61afa560f8c1db6e48fb021f5fc68e482b3d9a7271c78b6d6f4";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/ethylPropionate-nHeptane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "746df26e42e5a2a7aa37695f5525f983c2f42d2ad5ce9d8842f6d4e7f3da415b";
+            computationalSha256 "9d378c7974bc4c407a6c9d3d7ba3085cbf07aceccf83f4f9df8be2d9cb0d97b4";
+            origin        "data/standards/parameters/UNIQUAC/ethylPropionate-nHeptane.dat";
+            originSha256  "e5c9cc0eecc3d244ed56f8c5914cb9477ae76c18fddbb956f492cd76c33b5064";
+            release       Choupo-2608;
         }
     }
 }

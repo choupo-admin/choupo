@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/244Trimethyl1Pentene-isopropanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "c3a8d1cfdbfb052c30214ad95fa1542ac2670ccdc7e711ecdcba9bc9b052fa6e";
+            computationalSha256 "cec5c78a70e91601f7503d0ce21877c6a987d11a6bd10adafe3cf490bff109a3";
+            origin        "data/standards/parameters/UNIQUAC/244Trimethyl1Pentene-isopropanol.dat";
+            originSha256  "451547f3c66045741c55952ed842660d4b08ada80decaef2121d1432dd3cd300";
+            release       Choupo-2608;
         }
     }
 }

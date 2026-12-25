@@ -56,24 +56,29 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha20: a_ij -0.6006,
-  a_ji -1.7910, b_ij 447.2229, b_ji 537.5990, alpha 0.200; largest
-  correlation 0.997. Catalogue record -> this fit: mean |dT| 0.024 ->
-  0.013 K (95th percentile 0.047 -> 0.041, max 0.047 -> 0.051) over 32
-  bubble points of 1 article(s); mean |dH| 1264 -> 42 J/mol (max 1769 ->
-  59) over 34 heats of 1 article(s); temperatures of nine that split the
-  liquid 0 -> 0; azeotrope at 101.325 kPa: measured x 0.843, 349.59 K, x
-  0.802, 349.60 K -> x 0.792, 349.61 K. alpha 0.20: chi2 8.588 against
-  11.79 at 0.30. alpha 0.47: chi2 21.05 against 11.79 at 0.30. The two
-  starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED.
-  fit_uniquac: a_ij 113.3925, a_ji 170.1502, b_ij -0.2587, b_ji -0.4492;
-  largest correlation 0.999. Catalogue record -> this fit: mean |dT|
-  0.025 -> 0.013 K (95th percentile 0.050 -> 0.042, max 0.050 -> 0.051)
-  over 32 bubble points of 1 article(s); mean |dH| 1251 -> 37 J/mol (max
-  1749 -> 54) over 34 heats of 1 article(s); temperatures of nine that
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/2Methyl2Propanol-ethylAcetate.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl_alpha20: a_ij
+  -0.6006, a_ji -1.7910, b_ij 447.2229, b_ji 537.5990, alpha 0.200;
+  largest correlation 0.997. Catalogue record -> this fit: mean |dT|
+  0.024 -> 0.013 K (95th percentile 0.047 -> 0.041, max 0.047 -> 0.051)
+  over 32 bubble points of 1 article(s); mean |dH| 1264 -> 42 J/mol (max
+  1769 -> 59) over 34 heats of 1 article(s); temperatures of nine that
   split the liquid 0 -> 0; azeotrope at 101.325 kPa: measured x 0.843,
-  349.59 K, x 0.805, 349.60 K -> x 0.795, 349.61 K. The two starts:
-  curves within 0.000 K and 0.0 J/mol.
+  349.59 K, x 0.802, 349.60 K -> x 0.792, 349.61 K. alpha 0.20: chi2
+  8.588 against 11.79 at 0.30. alpha 0.47: chi2 21.05 against 11.79 at
+  0.30. The two starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC:
+  ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/2Methyl2Propanol-ethylAcetate.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij
+  113.3925, a_ji 170.1502, b_ij -0.2587, b_ji -0.4492; largest
+  correlation 0.999. Catalogue record -> this fit: mean |dT| 0.025 ->
+  0.013 K (95th percentile 0.050 -> 0.042, max 0.050 -> 0.051) over 32
+  bubble points of 1 article(s); mean |dH| 1251 -> 37 J/mol (max 1749 ->
+  54) over 34 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 101.325 kPa: measured x 0.843, 349.59 K, x
+  0.805, 349.60 K -> x 0.795, 349.61 K. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

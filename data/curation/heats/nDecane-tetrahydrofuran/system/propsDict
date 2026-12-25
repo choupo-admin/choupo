@@ -50,15 +50,17 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.3011, a_ji
-  -1.0746, b_ij 309.1968, b_ji 182.1731, alpha 0.300; largest correlation
-  1.000. Catalogue record -> this fit: mean |dT| 0.344 -> 0.351 K (95th
-  percentile 0.467 -> 0.521, max 0.467 -> 0.553) over 5 bubble points of
-  1 article(s); mean |dH| 884 -> 9 J/mol (max 1251 -> 21) over 19 heats
-  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
-  alpha 0.20: chi2 0.9743 against 0.9471 at 0.30. alpha 0.47: chi2 0.9297
-  against 0.9471 at 0.30. The two starts: curves within 0.000 K and 0.0
-  J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/nDecane-tetrahydrofuran.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -0.3011,
+  a_ji -1.0746, b_ij 309.1968, b_ji 182.1731, alpha 0.300; largest
+  correlation 1.000. Catalogue record -> this fit: mean |dT| 0.344 ->
+  0.351 K (95th percentile 0.467 -> 0.521, max 0.467 -> 0.553) over 5
+  bubble points of 1 article(s); mean |dH| 884 -> 9 J/mol (max 1251 ->
+  21) over 19 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. alpha 0.20: chi2 0.9743 against 0.9471 at 0.30. alpha
+  0.47: chi2 0.9297 against 0.9471 at 0.30. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

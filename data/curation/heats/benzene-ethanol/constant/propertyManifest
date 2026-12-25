@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/benzene-ethanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "abf556df419bd1a7a75b7bcdda838b512db4e4ad6173d6a307306f1d8eb3985a";
+            computationalSha256 "56414eefe24a26ac92677b7350bc2df6d98a3a07f155b1924ab69104d47b4f96";
+            origin        "data/standards/parameters/NRTL/benzene-ethanol.dat";
+            originSha256  "cd7b1ee74034e133ca0581e9ff0236338b5d77f53419f27f873bd172b81ffcf3";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/benzene-ethanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "dc52a8ec0a45ee649f2b8f52915ce084a975c66172de78e078a68bca20b8a4e4";
+            computationalSha256 "1ac583010be6fc6b2536452bf6f0f4e120da9cb21186ecfad5dd53e017430d1f";
+            origin        "data/standards/parameters/UNIQUAC/benzene-ethanol.dat";
+            originSha256  "e500415233fc63d047a6879f89a945099507e2f08a286595362c7ca412cc52c2";
+            release       Choupo-2608;
         }
     }
 }

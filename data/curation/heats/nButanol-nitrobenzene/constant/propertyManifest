@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/nButanol-nitrobenzene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "819198ac6ff452525cfd169408d435ef0906604ea7abfcc68a11d922dbb726d7";
+            computationalSha256 "a4c2ab46a74e8c95db3e471022eb3d7cee572551b68092211eacc15fbca4d49b";
+            origin        "data/standards/parameters/NRTL/nButanol-nitrobenzene.dat";
+            originSha256  "4ecf2c57b266cd1e5562603e38e48193446056c8248052084d7736d7401bf951";
+            release       Choupo-2608;
         }
     }
 }

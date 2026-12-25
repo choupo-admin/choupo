@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/ethylFormate-nPentane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "aa3583ff75f60df12e81fbfbf48ad2db13c04120ed03c2a06f162d355ea8b5c0";
+            computationalSha256 "f4ed536d7a72df66624386eaa5ee4288b10a32d3bb6b59a85e5691d3bd5427ff";
+            origin        "data/standards/parameters/NRTL/ethylFormate-nPentane.dat";
+            originSha256  "b7a61bcdc381f67e797341d9d6789d3410772ffd10f788d8dc625687f1a58eea";
+            release       Choupo-2608;
         }
     }
 }

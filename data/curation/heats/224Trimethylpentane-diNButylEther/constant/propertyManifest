@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/224Trimethylpentane-diNButylEther.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "8e2d08ebdc43aa52a08610640240960009306442c8abd340e92077d421633a5f";
+            computationalSha256 "cbd41f2b77189becfacb9e5c9dc881f285966eec297e5d728e35110a4c6e3984";
+            origin        "data/standards/parameters/NRTL/224Trimethylpentane-diNButylEther.dat";
+            originSha256  "cde8648c1aff63d5483bcd304f206fc030a37cf1b9a7f4c2a00e9352649ae5d8";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/224Trimethylpentane-diNButylEther.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "d226de00347f5ddded213823f760c308c13a4874ef8715f6ec05aa9cfa1c69b7";
+            computationalSha256 "4d44588860bfff5a62320fddd8e42c42060914c4510753d96e93b13ad7792b18";
+            origin        "data/standards/parameters/UNIQUAC/224Trimethylpentane-diNButylEther.dat";
+            originSha256  "1e7f95a57565657860fd08a21aa10d7c2b7976f4485751ce30c81cee71aa2929";
+            release       Choupo-2608;
         }
     }
 }

@@ -1,36 +1,46 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- 1Pentanol(i) + nHexane(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble PRESSURES at stated temperatures (P-x, DEV.md 4c C291).  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair 1Pentanol nHexane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.47 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
 
-  reviewStatus autoPromoted; humanReviewed false: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted to the bubble pressure, outliers beyond
-  20 % discarded by name, max |P_model - P|/P over the kept points GRADED
-  clean / warning / severe at 5 / 10 / 20 % -- DEV.md 4c C283 amended, C285, C291;
-  THIS fit: clean, 2.6390 %; one liquid across its validity span), and NO
-  HUMAN HAS REVIEWED IT.  The engine says so on every run that reads it, and
-  voices a warning or a severe grade beside it.
-  CAUTION: this record rests on ONE temperature and ONE laboratory.
-  Nothing was held out: the `validation {}` block says so, and the acceptance
-  is the `curation {}` block.  A curator who reads the series back against the
-  articles marks it `reviewStatus reviewed; humanReviewed true;`.  Revert with
-  `bin/choupo-curate revert 1Pentanol-nHexane`.
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.280 -> 0.106 K
+  (95th percentile 0.624 -> 0.207, max 0.666 -> 0.267) over 13 bubble
+  points of 1 article(s); mean |dH| 91 -> 50 J/mol (max 199 -> 121) over
+  56 heats of 2 article(s); temperatures of nine that split the liquid 0
+  -> 0.
 
-  REPRODUCE: run data/curation/pairs/1Pentanol-nHexane (after `bin/choupo-curate fetch` on it); its fit
-  writes 1Pentanol-nHexane.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/1Pentanol-nHexane (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/1Pentanol-nHexane`, then run the case; it
+  writes 1Pentanol-nHexane.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -45,58 +55,74 @@ parameters
 {
     i           1Pentanol;
     j           nHexane;
-    a_ij        0.00000000;
-    b_ij        53.15030152;
-    a_ji        0.00000000;
-    b_ji        660.36427091;
-    alpha       0.30000000;
+    a_ij        -1.05300100;
+    b_ij        271.57617322;
+    a_ji        0.00813528;
+    b_ji        915.76531916;
+    alpha       0.47000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(P_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/1Pentanol-nHexane";
+    fittedInCase  "data/curation/heats/1Pentanol-nHexane";
     reviewStatus  autoPromoted;
-    humanReviewed false;
-    fitGrade      warning;   // DEV.md 4c C285 (C291): max |P_model - P|/P over the kept points, graded 5 / 10 / 20 %
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeCap   ( singleTemperature singleLaboratory );   // DEV.md 4c C300 rule 2: in-sample clean, capped -- nothing held out could have contradicted it
-    fitGradeMaxRelativeError_pct 2.6390;
-    promotedBy    "bin/curate/pairs_px.py promote";
-    promotedDate  "2026-11-10";
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-10";
+    fitDate       "2026-12-25";
 
     evidence
     (
         {
             role      fit;
-            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubbleP-j.fluid.2016.05.031-b4.dat";
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-bubble-je700285j.dat";
+            doi       "10.1021/je700285j";
+            sha256    "79d77a9d794bd2fad71ac48bc7089f086aab1a048066bb9a73d390c5ca614722";
+            provenance measured;
+            archiveFile "je700285j.xml";
+            system    "1Pentanol + nHexane";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.fluid.2016.05.031-b3.dat";
             doi       "10.1016/j.fluid.2016.05.031";
             sha256    "b881692f8c394565784e487706d24274b0017ab22a2defb6a2db53f38d261087";
             provenance measured;
             archiveFile "j.fluid.2016.05.031.xml";
             system    "1Pentanol + nHexane";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/1Pentanol-nHexane-HE-j.jct.2014.01.002-b1.dat";
+            doi       "10.1016/j.jct.2014.01.002";
+            sha256    "86c3474b87b7de3e67eb1d0c54f27db03775f7ad10d5075fc416bc08ce8b1be9";
+            provenance measured;
+            archiveFile "j.jct.2014.01.002.xml";
+            system    "1Pentanol + nHexane";
+        }
     );
-    fingerprint "5441074d4ca4ad39";   // of the declaration, frozen before the fit
+    fingerprint "12627e84e5d15f02";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
-    weighting     equal;   // chi2 is sum ((P_model - P_exp)/P_exp)^2, dimensionless
-    chi2          0.00782792;
-    rms_rel       0.01806000;
-    nDataPoints   24;
+    weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
+    chi2          39.78515514;
+    rms_K         0.12505040;
+    nDataPoints   69;
     identifiable  true;
-    maxAbsCorr    0.89251092;
+    maxAbsCorr    0.90994645;
 
     validity
     {
-        temperature { min 313.15 K; max 313.15 K; }
-        pressure    { min 7474 Pa; max 36627 Pa; }
+        temperature { min 298.15 K; max 342.90 K; }
+        pressure    { min 101300 Pa; max 101300 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
 }
@@ -113,24 +139,31 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C291 (bubble-pressure pairs; every laboratory, graded by C285)";
-    evidence        allLaboratories;   // every block fitted, none held out
-    objective       twoStage;
-    residual        P_bubble;
-    residualScale   relative;   // (P_model - P)/P at each point's stated T
-    outlierLimit_pct 20;   // |P_model - P|/P after the least-squares stage
-    outliersDropped 0;
-    pointsKept      24;
-    noBubblePoint   0;
-    maxRelError_pct 2.6390;
-    meanRelError_pct 1.6101;
-    acceptance      graded;   // max relative pressure error over the kept points, DEV.md 4c C285 (C291)
-    gradeLimits_pct (5 10 20);   // upper limits of clean / warning / severe; above, refused
-    grade           clean;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted
-    temperatures    1;   // distinct stated temperatures in the evidence
-    laboratories    1;   // distinct articles in the evidence
-    singleTemperature true;   // true: b/T was fitted at ONE temperature
-    singleLaboratory  true;   // true: ONE laboratory's data, nothing to cross-check it
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/1Pentanol-nHexane";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        75.18 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   13;
+    meanAbsError                   0.1058 K;
+    meanAbsErrorBefore             0.2802 K;
+    p95AbsError                    0.2070 K;
+    p95AbsErrorBefore              0.6238 K;
+    maxAbsError                    0.2665 K;
+    maxAbsErrorBefore              0.6660 K;
+    heatArticles                   2;
+    heatArticlesHeldOut            0;
+    heatPoints                     56;
+    heatMeanAbsError               49.8 J/mol;
+    heatMeanAbsErrorBefore         91.4 J/mol;
+    heatMaxAbsError                121.0 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-dimethylSulfoxide.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "199eddfc94226f060f53f9963b0d9c7864e7926be41b4142c814817d928b54c2";
+            computationalSha256 "9631823a6dc76d41e5c299c72b629d21348e6f9f62b28d38f618f74c0bcd1df7";
+            origin        "data/standards/parameters/NRTL/1Propanol-dimethylSulfoxide.dat";
+            originSha256  "290ee098ee53db80c0f8acaf7669b6048cc3a8e3131411d9baef596fc3764545";
+            release       Choupo-2608;
         }
     }
 }

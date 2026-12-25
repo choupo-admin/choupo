@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/bromobenzene-dimethylSulfoxide.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "a389e1978a549d02181c78c280d4696eab257d9eb17f9a14482e75af3490697c";
+            computationalSha256 "eb70603ee0d5ffa0e638da2e108fa5c7af85039a09b7a98e61d56074376e6c84";
+            origin        "data/standards/parameters/NRTL/bromobenzene-dimethylSulfoxide.dat";
+            originSha256  "4c017f0378be99c74dc7506eac83a2a55fb573d6afab9cc641383870bcd543b7";
+            release       Choupo-2608;
         }
     }
 }

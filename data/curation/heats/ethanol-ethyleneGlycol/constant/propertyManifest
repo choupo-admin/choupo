@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/ethanol-ethyleneGlycol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "4310807cc51ca4300c5eb843c01018a4d851ebee8fc1f6b6165e0e9a82c1521c";
+            computationalSha256 "bbbda4527cffab89e45cb012bd96800f00ecc8e94eb94d193d7338fb2e874e95";
+            origin        "data/standards/parameters/NRTL/ethanol-ethyleneGlycol.dat";
+            originSha256  "248613b455eda1bfd2044c43d01104903316f6ab26128fa54f3d12383e9813ac";
+            release       Choupo-2608;
         }
     }
 }

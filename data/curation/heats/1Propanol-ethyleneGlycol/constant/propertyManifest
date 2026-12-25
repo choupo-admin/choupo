@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-ethyleneGlycol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "24a835e1308e0b61acffd78aca7886ab018fa96ada265e9536a38b6f966f9d2f";
+            computationalSha256 "2cfc61973e71f572b30c5f2785925f405fe353cfe30192a8aa5d2955448b8c6f";
+            origin        "data/standards/parameters/NRTL/1Propanol-ethyleneGlycol.dat";
+            originSha256  "f094394e4adf1e78610e18a723f94c809604ea745a8b5e70cbb84fffb7df31ff";
+            release       Choupo-2608;
         }
     }
 }

@@ -1,37 +1,46 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- methanol(i) + water(j)
 
-  REGRESSED BY CHOUPO to measured bubble temperatures (DEV.md C16, record
-  docs/design/binary-pairs-from-open-measurements.md).  The two articles
-  named under `evidence` are the SOURCE of the measurements; the NIST/TRC
-  ThermoML Archive (ThermoML.v2020-09-30.tgz) was the finding aid that
-  located them and is not reproduced.  The PARAMETERS are Choupo's own
-  work, regressed and redistributed with the catalogue.
+  FITTED BY CHOUPO (bin/choupo-curate pair methanol water --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
-  EQUATION AND CONVENTIONS (the ones src/thermo/activityCoefficient/NRTL.cpp
-  computes -- a record read under another convention is a different pair):
-      tau_ij = a_ij + b_ij / T      [b in K]      G_ij = exp(-alpha tau_ij)
-      ln gamma_i = sum_j tau_ji G_ji x_j / S_i
-                   + sum_j (x_j G_ij / S_j)(tau_ij - sum_k tau_kj G_kj x_k / S_j),
-      S_j = sum_k G_kj x_k.  Direction i->j as Renon & Prausnitz, AIChE J. 14
-      (1968) 135: tau_12 = (g_12 - g_22)/RT.  a_ij = a_ji = 0 and alpha = 0.30
-      were FIXED, not fitted: bubble temperatures alone do not identify them.
+  EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
 
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own Antoine
-  records for both pure components.  A different vapour or pure-component
-  model changes what these numbers mean.
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.583 -> 0.484 K
+  (95th percentile 1.827 -> 1.458, max 2.610 -> 2.616) over 158 bubble
+  points of 9 article(s); mean |dH| 697 -> 65 J/mol (max 1199 -> 205)
+  over 151 heats of 2 article(s); held-out bubble articles (3) 0.804 ->
+  0.682 K (95th percentile 2.110 -> 1.592, max 2.610 -> 2.616);
+  temperatures of nine that split the liquid 0 -> 0.
 
-  VALIDITY: the span of the fit evidence (`validity` below).  The held-out
-  test is `validation`.  reviewStatus interim: the measurements were
-  transcribed from the archive and have NOT been read back against the
-  articles; the fit has not been reviewed by a curator.  Promotion to
-  `reviewed` is Vitor's.
+  HELD OUT (whole articles, never fitted, not even at the end): bubble
+  temperatures of 10.1021/acs.jced.5b00849, 10.1016/j.jct.2019.01.004,
+  10.1016/j.fluid.2009.10.002: mean |dT| 0.8042 K under the record it
+  replaces, 0.6816 K under this one.
 
-  REFITTED 2026-11-16 after water's catalogue vapour pressure moved from an Antoine fit to the IAPWS equation (the earlier fit had absorbed that curve's error); the case, its numbers and the held-out verdict are the new run's.
-  REPRODUCE: run tutorials/props/curation/curate04_nrtl_methanol_water -- its fit writes
-  methanol-water.proposal.dat; its parameters, evidence, validity and validation
-  must equal this record's (bin/curate/check_regressed_pairs.py holds the
-  two to each other, so the record cannot drift from its evidence).
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  tutorials/props/curation/curate04_nrtl_methanol_water (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/methanol-water`, then run the case; it
+  writes methanol-water.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -46,29 +55,33 @@ parameters
 {
     i           methanol;
     j           water;
-    a_ij        0.00000000;
-    b_ij        146.36957085;
-    a_ji        0.00000000;
-    b_ji        61.39688271;
+    a_ij        -1.87378217;
+    b_ij        809.46728646;
+    a_ji        3.03999000;
+    b_ji        -987.35793703;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "tutorials/props/curation/curate04_nrtl_methanol_water";
-    reviewStatus  interim;
-    reviewReason  "regressed by Choupo from archive-transcribed measurements; not yet read back against the articles";
-    reuse         "Choupo's own regression, redistributed with the catalogue; the measured points belong to the cited articles and are not reproduced in this record";
-    fitDate       "2026-11-16";
+    fittedInCase  "data/curation/heats/methanol-water";
+    reviewStatus  autoPromoted;
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
+    reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
+    reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
+    fitDate       "2026-12-25";
 
     evidence
     (
         {
             role      fit;
-            dataset   "constant/experiments/methanol-water-bubble-j.jct.2009.11.020.dat";
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2009.11.020.dat";
             doi       "10.1016/j.jct.2009.11.020";
             sha256    "6a858b6788994573a11e01315b96cb3eeb42603a2e20fc7b234ddb4d04c7bbaf";
             provenance measured;
@@ -76,8 +89,17 @@ provenance
             system    "methanol + water";
         }
         {
-            role      validation;
-            dataset   "constant/experiments/methanol-water-bubble-je200341c.dat";
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je300613v.dat";
+            doi       "10.1021/je300613v";
+            sha256    "e2ccfbfc3c14c14ded23c441815ab423ee4caa683d7e6a8c3771d59709191643";
+            provenance measured;
+            archiveFile "je300613v.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-je200341c.dat";
             doi       "10.1021/je200341c";
             sha256    "b88f3599ac1499ff81756c347c67a3d86f679783fceeabbf2ce1a64feb5b3b84";
             provenance measured;
@@ -85,22 +107,100 @@ provenance
             system    "methanol + water";
             pressure  "101320.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.tca.2017.12.010.dat";
+            doi       "10.1016/j.tca.2017.12.010";
+            sha256    "dcbca938bc27cae77482212e0a66c77396586bd2406e1dd043ab2bd20e2d6a7b";
+            provenance measured;
+            archiveFile "j.tca.2017.12.010.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.05.005.dat";
+            doi       "10.1016/j.jct.2019.05.005";
+            sha256    "0eeb39153b8ef73f188d287877a4aa7dd49fe3f63be8b37102d8cdc988f12a35";
+            provenance measured;
+            archiveFile "j.jct.2019.05.005.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.9b00306.dat";
+            doi       "10.1021/acs.jced.9b00306";
+            sha256    "1110096cef3f3d6d886531777f31a0782c9fcb0a9a1edaee00854286048e4e42";
+            provenance measured;
+            archiveFile "acs.jced.9b00306.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.jct.2005.03.012-b2.dat";
+            doi       "10.1016/j.jct.2005.03.012";
+            sha256    "861e504f02c4fc286af230420d0a3f0fac2f98aa6feffd4c59c16d17c6b67f0b";
+            provenance measured;
+            archiveFile "j.jct.2005.03.012.xml";
+            system    "methanol + water";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/methanol-water-HE-j.tca.2006.02.028-b0.dat";
+            doi       "10.1016/j.tca.2006.02.028";
+            sha256    "45c198d5ad8ea3ff2857e96ef6b2714026cc06fc61f9c69c66a480568ef8cbab";
+            provenance measured;
+            archiveFile "j.tca.2006.02.028.xml";
+            system    "methanol + water";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-acs.jced.5b00849.dat";
+            doi       "10.1021/acs.jced.5b00849";
+            sha256    "538851790eba2239f0ce7576f799097a38805a5ee6bcb30b0df9a728aec85a56";
+            provenance measured;
+            archiveFile "acs.jced.5b00849.xml";
+            system    "methanol + water";
+            pressure  "101330.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.jct.2019.01.004.dat";
+            doi       "10.1016/j.jct.2019.01.004";
+            sha256    "4ab6fdb91fed18b9e052e23ba1b17f800379b3594e369a2d95aac7b0d8a62eeb";
+            provenance measured;
+            archiveFile "j.jct.2019.01.004.xml";
+            system    "methanol + water";
+            pressure  "101300.000000 Pa";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/methanol-water-bubble-j.fluid.2009.10.002.dat";
+            doi       "10.1016/j.fluid.2009.10.002";
+            sha256    "0d820092a5b1d16bab0d427554aebd8a37282ffc2df33f54a12ab26c27a8ffd1";
+            provenance measured;
+            archiveFile "j.fluid.2009.10.002.xml";
+            system    "methanol + water";
+            pressure  "77300.000000 Pa";
+        }
     );
-    fingerprint "8214c067c8b72061";   // of the declaration, frozen before the fit
+    fingerprint "43fe4db2b411c6b8";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          326.08576689;
-    rms_K         0.49942496;
-    nDataPoints   54;
+    chi2          870.75052010;
+    rms_K         0.62467969;
+    nDataPoints   277;
     identifiable  true;
-    maxAbsCorr    0.99568466;
+    maxAbsCorr    0.92539593;
 
     validity
     {
-        temperature { min 297.40 K; max 361.20 K; }
-        pressure    { min 15190 Pa; max 95300 Pa; }
+        temperature { min 297.40 K; max 377.47 K; }
+        pressure    { min 15190 Pa; max 101320 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
 }
@@ -111,15 +211,48 @@ validation
 
     heldOut
     {
-        points      13;
-        aad_pct     0.160339;
-        aad_K       0.572376;
-        domain_x1   ( 0.005000 0.969000 );
+        points      32;
+        aad_pct     0.194954;
+        aad_K       0.681618;
+        domain_x1   ( 0.008500 0.946000 );
     }
 
     acceptance
     {
-        maxAAD      0.330000;   // per cent
-        origin      "declared before the fit, by ONE rule applied to all five C16 systems: the held-out set's largest stated expanded uncertainty (U95 = 0.46 K) plus the catalogue vapour-pressure model's own error at that set's pure endpoints (water -0.698 K, methanol -0.142 K; measured with no pair involved), as a percentage of the held-out mean T (352.05 K) = 0.3289 %, rounded UP to two significant figures";
+        maxAAD      0.257400;   // per cent
+        origin      "the catalogue record's own mean error on the held-out articles (0.8042 K) plus 0.1 K, over their mean T (351.33 K)";
     }
+}
+
+curation
+{
+    replacesRecordOf               "tutorials/props/curation/curate04_nrtl_methanol_water";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        46.53 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 9;
+    bubbleArticlesHeldOut          3;
+    bubblePoints                   158;
+    meanAbsError                   0.4836 K;
+    meanAbsErrorBefore             0.5834 K;
+    p95AbsError                    1.4577 K;
+    p95AbsErrorBefore              1.8267 K;
+    maxAbsError                    2.6156 K;
+    maxAbsErrorBefore              2.6097 K;
+    heldOutMeanAbsError            0.6816 K;
+    heldOutMeanAbsErrorBefore      0.8042 K;
+    heatArticles                   2;
+    heatArticlesHeldOut            0;
+    heatPoints                     151;
+    heatMeanAbsError               65.3 J/mol;
+    heatMeanAbsErrorBefore         696.6 J/mol;
+    heatMaxAbsError                205.0 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

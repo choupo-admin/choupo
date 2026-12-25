@@ -52,9 +52,11 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.3811, a_ji
-  -0.1867, b_ij 844.4656, b_ji 21.8424, alpha 0.300; largest correlation
-  0.996. Catalogue record -> this fit: mean |dT| 0.099 -> 0.097 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/1Pentanol-pyrrole.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -1.3811, a_ji -0.1867,
+  b_ij 844.4656, b_ji 21.8424, alpha 0.300; largest correlation 0.996.
+  Catalogue record -> this fit: mean |dT| 0.099 -> 0.097 K (95th
   percentile 0.200 -> 0.221, max 0.221 -> 0.317) over 21 bubble points of
   1 article(s); mean |dH| 635 -> 30 J/mol (max 900 -> 102) over 41 heats
   of 1 article(s); temperatures of nine that split the liquid 0 -> 0;

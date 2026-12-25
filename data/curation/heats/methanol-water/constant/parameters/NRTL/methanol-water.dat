@@ -1,11 +1,13 @@
+// [imported] origin "data/standards/parameters/NRTL/methanol-water.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- methanol(i) + water(j)
 
   FITTED BY CHOUPO (bin/choupo-curate pair methanol water --with-heats) to measured
-  bubble temperatures AND heats of mixing in one least-squares problem.  The
-  articles under `evidence` are the source of the measurements; the NIST/TRC
-  ThermoML Archive located them.  No measured point is in this record or this tree.
-  The parameters are Choupo's own work.
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
   Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
@@ -20,11 +22,26 @@
   0.682 K (95th percentile 2.110 -> 1.592, max 2.610 -> 2.616);
   temperatures of nine that split the liquid 0 -> 0.
 
-  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
-  until this one replaces it.
+  HELD OUT (whole articles, never fitted, not even at the end): bubble
+  temperatures of 10.1021/acs.jced.5b00849, 10.1016/j.jct.2019.01.004,
+  10.1016/j.fluid.2009.10.002: mean |dT| 0.8042 K under the record it
+  replaces, 0.6816 K under this one.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  tutorials/props/curation/curate04_nrtl_methanol_water (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
 
   REPRODUCE: `bin/choupo-curate fetch data/curation/heats/methanol-water`, then run the case; it
-  writes methanol-water.proposal.dat.
+  writes methanol-water.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -44,6 +61,7 @@ parameters
     a_ji        3.03999000;
     b_ji        -987.35793703;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
@@ -52,7 +70,10 @@ provenance
     method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
     fittedInCase  "data/curation/heats/methanol-water";
-    reviewStatus  interim;
+    reviewStatus  autoPromoted;
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
     fitDate       "2026-12-25";
@@ -206,6 +227,7 @@ validation
 
 curation
 {
+    replacesRecordOf               "tutorials/props/curation/curate04_nrtl_methanol_water";
     rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
     activityModel                  NRTL;
     residual                       "T_bubble+HE";

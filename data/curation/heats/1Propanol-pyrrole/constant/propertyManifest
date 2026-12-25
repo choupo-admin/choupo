@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-pyrrole.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "39b3269fc8e79ded455de27c2f7f9f140b3e2f20dba951e3c7e8bac9ace087f9";
+            computationalSha256 "3703b1d75e51999bdf30718ab8610b34c6d82c7925556afa55334992d8be1e67";
+            origin        "data/standards/parameters/NRTL/1Propanol-pyrrole.dat";
+            originSha256  "4595556f1757ee4890fa8ad2a765c2bcc110aab4770e81fd8ec62e5324c8a269";
+            release       Choupo-2608;
         }
     }
 }

@@ -1,37 +1,46 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- ethylFormate(i) + nNonane(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair ethylFormate nNonane --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
+
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.823 -> 0.535 K
+  (95th percentile 2.782 -> 1.601, max 2.864 -> 1.957) over 28 bubble
+  points of 1 article(s); mean |dH| 934 -> 39 J/mol (max 1353 -> 76) over
+  35 heats of 1 article(s); temperatures of nine that split the liquid 0
+  -> 0.
+
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
 
   reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted, outliers beyond 3 K
-  discarded by name, max |T_model - T| over the kept points GRADED
-  clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: severe in-sample, 2.8644 K; one liquid
-  across its validity span), and NO HUMAN HAS REVIEWED IT.  The
-  engine says so on every run that reads it, and voices a warning
-  or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles records it in the `review {}` block (by,
-  reviewer, date, checked, verdict; DEV.md 4c C297).  Revert with
-  `bin/choupo-curate revert ethylFormate-nNonane`.
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/ethylFormate-nNonane (the git history keeps it; that case still regresses it).
 
-  REPRODUCE: run data/curation/pairs/ethylFormate-nNonane (after `bin/choupo-curate fetch` on it); its fit
-  writes ethylFormate-nNonane.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/ethylFormate-nNonane`, then run the case; it
+  writes ethylFormate-nNonane.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -46,30 +55,27 @@ parameters
 {
     i           ethylFormate;
     j           nNonane;
-    a_ij        0.00000000;
-    b_ij        468.29906613;
-    a_ji        0.00000000;
-    b_ji        10.42985645;
+    a_ij        -0.65448878;
+    b_ij        622.95307076;
+    a_ji        -1.49991758;
+    b_ji        577.73058353;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/ethylFormate-nNonane";
+    fittedInCase  "data/curation/heats/ethylFormate-nNonane";
     reviewStatus  autoPromoted;
     review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
-    fitGrade      severe;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxTemperatureError_K 2.8644;
-    fitGradeIdealMaxTemperatureError_K 20.2236;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 2.8644 K < 20.2236 K
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-12";
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-11";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -83,21 +89,30 @@ provenance
             system    "ethylFormate + nNonane";
             pressure  "101320.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethylFormate-nNonane-HE-j.fluid.2015.05.031-b49.dat";
+            doi       "10.1016/j.fluid.2015.05.031";
+            sha256    "158321c69e485f4cb23d9f6346a82af145358b10b4c855edf8e5631ce607974f";
+            provenance measured;
+            archiveFile "j.fluid.2015.05.031.xml";
+            system    "ethylFormate + nNonane";
+        }
     );
-    fingerprint "48249d28fa60219d";   // of the declaration, frozen before the fit
+    fingerprint "0ec634c834ec197e";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          59.92245079;
-    rms_K         1.25859383;
-    nDataPoints   28;
+    chi2          39.97756992;
+    rms_K         0.78183492;
+    nDataPoints   63;
     identifiable  true;
-    maxAbsCorr    0.97489730;
+    maxAbsCorr    0.99120856;
 
     validity
     {
-        temperature { min 327.90 K; max 418.52 K; }
+        temperature { min 291.15 K; max 418.52 K; }
         pressure    { min 101320 Pa; max 101320 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -115,18 +130,31 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // |T_model - T| after the least-squares stage
-    outliersDropped 0;
-    pointsKept      28;
-    noBubblePoint   0;
-    maxAbsError     2.8644 K;
-    meanAbsError    0.8228 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           severe;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/ethylFormate-nNonane";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        107.8 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 1;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   28;
+    meanAbsError                   0.5352 K;
+    meanAbsErrorBefore             0.8228 K;
+    p95AbsError                    1.6013 K;
+    p95AbsErrorBefore              2.7817 K;
+    maxAbsError                    1.9568 K;
+    maxAbsErrorBefore              2.8644 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     35;
+    heatMeanAbsError               38.7 J/mol;
+    heatMeanAbsErrorBefore         933.9 J/mol;
+    heatMaxAbsError                75.7 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

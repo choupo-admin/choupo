@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/dimethylCarbonate-ethanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "d064229ddfbb126782edca5698ac0151c6ba23b4658b9d27805843d2da2dc7fd";
+            computationalSha256 "965ab84b8508ebdbe4789e27c9e38f2064b2e0aaa29db79fcc675ebfcfd0a89e";
+            origin        "data/standards/parameters/NRTL/dimethylCarbonate-ethanol.dat";
+            originSha256  "a1ec499daf0e0a5abd2e411b6c45c5259c27a28eeb2df8721cf6b73b20f8bd4f";
+            release       Choupo-2608;
         }
     }
 }

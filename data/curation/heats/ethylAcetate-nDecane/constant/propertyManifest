@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/ethylAcetate-nDecane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "99a4fa876ffc018ab31e2a66ad4024ae0b8d7d08131886808faceaf152a93284";
+            computationalSha256 "787d28f9659262361b7cf35bf66bc3585d8a2041a6aea1ac41ac81f34d424bd5";
+            origin        "data/standards/parameters/NRTL/ethylAcetate-nDecane.dat";
+            originSha256  "ef650e6e4b8ec85853f19010421c9cbddde9a6186faee45de58ca1f3151efec0";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/ethylAcetate-nDecane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "910a54e6ad910c9d88d4003b74d57a1d04401ddebaa7f69def80e45309adf3d6";
+            computationalSha256 "2850c8c3e9c635f56ce5b2b667ac4ecaa42a4101b8580c2cd4b8597a0ef44bc9";
+            origin        "data/standards/parameters/UNIQUAC/ethylAcetate-nDecane.dat";
+            originSha256  "657777f310bc6c96a20e5efec29aff96627146069a14fe0ad73b8524ad418cca";
+            release       Choupo-2608;
         }
     }
 }

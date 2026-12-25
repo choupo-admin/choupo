@@ -50,8 +50,10 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 0.7058, a_ji
-  -1.1210, b_ij -134.9113, b_ji 413.2213, alpha 0.300; largest
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/nHexane-tetrahydropyran.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij 0.7058,
+  a_ji -1.1210, b_ij -134.9113, b_ji 413.2213, alpha 0.300; largest
   correlation 0.992. Catalogue record -> this fit: mean |dT| 0.191 ->
   0.090 K (95th percentile 0.379 -> 0.261, max 0.389 -> 0.370) over 57
   bubble points of 1 article(s); mean |dH| 224 -> 2 J/mol (max 326 -> 6)

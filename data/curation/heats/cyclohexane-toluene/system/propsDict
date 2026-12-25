@@ -54,19 +54,23 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 0.2348, a_ji
-  -0.7585, b_ij 123.1367, b_ji 186.0149, alpha 0.300; largest correlation
-  1.000. Catalogue record -> this fit: mean |dT| 0.238 -> 0.190 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/cyclohexane-toluene.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij 0.2348, a_ji -0.7585,
+  b_ij 123.1367, b_ji 186.0149, alpha 0.300; largest correlation 1.000.
+  Catalogue record -> this fit: mean |dT| 0.238 -> 0.190 K (95th
   percentile 0.403 -> 0.387, max 0.403 -> 0.458) over 14 bubble points of
   1 article(s); mean |dH| 687 -> 13 J/mol (max 1045 -> 20) over 38 heats
   of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
   alpha 0.20: chi2 2.805 against 3.046 at 0.30. alpha 0.47: chi2 3.533
   against 3.046 at 0.30. The two starts: curves within 0.000 K and 0.0
-  J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij 36.0290, a_ji 58.9130, b_ij
-  0.2939, b_ji -0.4218; largest correlation 1.000. Catalogue record ->
-  this fit: mean |dT| 0.228 -> 0.189 K (95th percentile 0.388 -> 0.386,
-  max 0.388 -> 0.458) over 14 bubble points of 1 article(s); mean |dH|
-  1084 -> 12 J/mol (max 1628 -> 19) over 38 heats of 1 article(s);
+  J/mol. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/cyclohexane-toluene.dat (reviewStatus
+  autoPromoted, review by none). fit_uniquac: a_ij 36.0290, a_ji 58.9130,
+  b_ij 0.2939, b_ji -0.4218; largest correlation 1.000. Catalogue record
+  -> this fit: mean |dT| 0.228 -> 0.189 K (95th percentile 0.388 ->
+  0.386, max 0.388 -> 0.458) over 14 bubble points of 1 article(s); mean
+  |dH| 1084 -> 12 J/mol (max 1628 -> 19) over 38 heats of 1 article(s);
   temperatures of nine that split the liquid 0 -> 0. The two starts:
   curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@

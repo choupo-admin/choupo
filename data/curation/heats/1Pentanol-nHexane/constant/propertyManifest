@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Pentanol-nHexane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "fa7e4865d198c06eab7b1355195c58c395507ce64debecc0de064801b01dfcc3";
+            computationalSha256 "accbbf9f6e7aa1df1c0102bd87a9a712f9d3f3e3219c1e4ddc4394fa1bf28dbd";
+            origin        "data/standards/parameters/NRTL/1Pentanol-nHexane.dat";
+            originSha256  "e7b042df6b2e04f3158a473d6bc10b8524b82f06e1573af8d759177c185bfc35";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/1Pentanol-nHexane.dat"
         {

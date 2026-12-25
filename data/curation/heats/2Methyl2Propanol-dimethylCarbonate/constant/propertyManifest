@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/2Methyl2Propanol-dimethylCarbonate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "6da70949061301954ff2527e1bda87fc2e1527207321ac296d74e159b554f5f0";
+            computationalSha256 "ae055211e2abf53810ed31db2cefe0a8d9808d7606ed6d20ad588a5a3e2f0aa3";
+            origin        "data/standards/parameters/NRTL/2Methyl2Propanol-dimethylCarbonate.dat";
+            originSha256  "d3fd593f799615b8ca7bc4652cc7e062a8edf8b1dc41bd27329b5b2c38715d10";
+            release       Choupo-2608;
         }
     }
 }

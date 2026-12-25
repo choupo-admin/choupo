@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/cyclohexane-nButylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "3313435b4c6ba5882d6729666aa95e3a611a482e71123b83f3903f252ccce15d";
+            computationalSha256 "9868972b6d79c063754dbd558a041aba9f4f32153d2ee2557178e1173a3dde49";
+            origin        "data/standards/parameters/NRTL/cyclohexane-nButylAcetate.dat";
+            originSha256  "ce2b540fb0673faeb0766118c7ed878b52915ab7dc60d7556f3f7822bfb6a00a";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/cyclohexane-nButylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "5c4cafcb7fa1b8adfedb0428cafee1683f0f4b0ddd242ae450f9a7bd3becada0";
+            computationalSha256 "7b5c3a11a5bf16bb0e555d10ffb89d6f9718e0442a57372c6f3403dc7f315ade";
+            origin        "data/standards/parameters/UNIQUAC/cyclohexane-nButylAcetate.dat";
+            originSha256  "1b11ed7bc1832577e8fdb1cb371002d8d4e6bb59ae0b2ed86f7838eace516b95";
+            release       Choupo-2608;
         }
     }
 }

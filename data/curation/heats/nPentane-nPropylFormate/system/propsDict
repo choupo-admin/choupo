@@ -51,15 +51,17 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.2323, a_ji
-  -0.7812, b_ij 164.0074, b_ji 502.7024, alpha 0.300; largest correlation
-  0.986. Catalogue record -> this fit: mean |dT| 0.560 -> 0.360 K (95th
-  percentile 1.277 -> 0.752, max 1.404 -> 0.830) over 22 bubble points of
-  1 article(s); mean |dH| 477 -> 42 J/mol (max 679 -> 107) over 37 heats
-  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
-  alpha 0.20: chi2 118.1 against 114 at 0.30. alpha 0.47: chi2 102.7
-  against 114 at 0.30. The two starts: curves within 0.000 K and 0.0
-  J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/nPentane-nPropylFormate.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -0.2323,
+  a_ji -0.7812, b_ij 164.0074, b_ji 502.7024, alpha 0.300; largest
+  correlation 0.986. Catalogue record -> this fit: mean |dT| 0.560 ->
+  0.360 K (95th percentile 1.277 -> 0.752, max 1.404 -> 0.830) over 22
+  bubble points of 1 article(s); mean |dH| 477 -> 42 J/mol (max 679 ->
+  107) over 37 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. alpha 0.20: chi2 118.1 against 114 at 0.30. alpha 0.47:
+  chi2 102.7 against 114 at 0.30. The two starts: curves within 0.000 K
+  and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1122Tetrachloroethane-dimethylSulfoxide.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "b3fd3cb266599b096e47657d1fe7ca70c48d90b7c682dbd148ee7c36ccac9017";
+            computationalSha256 "a8eeb996468a5f4faa4f629954c9739691b4d44e5f97504d8992ec427513bf1c";
+            origin        "data/standards/parameters/NRTL/1122Tetrachloroethane-dimethylSulfoxide.dat";
+            originSha256  "b38e1c4b47058f5cb557b6fc2195e84f25df2cfff51c4359fe7513bbf0a0598d";
+            release       Choupo-2608;
         }
     }
 }

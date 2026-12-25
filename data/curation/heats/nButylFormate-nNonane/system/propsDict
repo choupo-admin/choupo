@@ -52,8 +52,10 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. UNIQUAC: ACCEPTED. fit_uniquac: a_ij 0.2834, a_ji
-  187.7358, b_ij -0.2172, b_ji -0.0580; largest correlation 0.989.
+  WHAT THE RUN FOUND. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/nButylFormate-nNonane.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij 0.2834,
+  a_ji 187.7358, b_ij -0.2172, b_ji -0.0580; largest correlation 0.989.
   Catalogue record -> this fit: mean |dT| 0.350 -> 0.156 K (95th
   percentile 0.823 -> 0.336, max 0.898 -> 0.418) over 29 bubble points of
   1 article(s); mean |dH| 744 -> 33 J/mol (max 1073 -> 73) over 32 heats

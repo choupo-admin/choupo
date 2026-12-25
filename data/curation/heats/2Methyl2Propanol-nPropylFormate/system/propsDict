@@ -52,16 +52,18 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.1370, a_ji
-  -1.4772, b_ij 539.8828, b_ji 615.6626, alpha 0.300; largest correlation
-  0.988. Catalogue record -> this fit: mean |dT| 0.245 -> 0.169 K (95th
-  percentile 0.397 -> 0.420, max 0.401 -> 0.520) over 35 bubble points of
-  1 article(s); mean |dH| 1129 -> 63 J/mol (max 1587 -> 211) over 34
-  heats of 1 article(s); temperatures of nine that split the liquid 0 ->
-  0; azeotrope at 101.32 kPa: measured x 0.651, 350.51 K, x 0.578, 350.17
-  K -> x 0.570, 350.38 K. alpha 0.20: chi2 118.5 against 123.8 at 0.30.
-  alpha 0.47: chi2 141.7 against 123.8 at 0.30. The two starts: curves
-  within 0.000 K and 0.0 J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/2Methyl2Propanol-nPropylFormate.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -1.1370,
+  a_ji -1.4772, b_ij 539.8828, b_ji 615.6626, alpha 0.300; largest
+  correlation 0.988. Catalogue record -> this fit: mean |dT| 0.245 ->
+  0.169 K (95th percentile 0.397 -> 0.420, max 0.401 -> 0.520) over 35
+  bubble points of 1 article(s); mean |dH| 1129 -> 63 J/mol (max 1587 ->
+  211) over 34 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0; azeotrope at 101.32 kPa: measured x 0.651, 350.51 K, x
+  0.578, 350.17 K -> x 0.570, 350.38 K. alpha 0.20: chi2 118.5 against
+  123.8 at 0.30. alpha 0.47: chi2 141.7 against 123.8 at 0.30. The two
+  starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

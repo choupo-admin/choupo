@@ -51,8 +51,10 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -5.1545, a_ji
-  2.6765, b_ij 1560.4432, b_ji -498.7871, alpha 0.300; largest
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/2Methyl2Propanol-methylFormate.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -5.1545,
+  a_ji 2.6765, b_ij 1560.4432, b_ji -498.7871, alpha 0.300; largest
   correlation 0.996. Catalogue record -> this fit: mean |dT| 9.483 ->
   0.148 K (95th percentile 16.269 -> 0.332, max 16.506 -> 0.372) over 36
   bubble points of 1 article(s); mean |dH| 1165 -> 21 J/mol (max 1661 ->

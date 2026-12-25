@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Pentanol-diEthylCarbonate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "4765965b84f168577343eede61e81e3730c6b5464bd52a5be6f9f5599ce350f0";
+            computationalSha256 "c20212658cc3e601dea38edda8dbd3472ad7c9b6afc0b641cdbc03c44fe21d0f";
+            origin        "data/standards/parameters/NRTL/1Pentanol-diEthylCarbonate.dat";
+            originSha256  "3d4eabb8394233896feb145518beb147d594ed807c544b020ad544a5f7d1c3dc";
+            release       Choupo-2608;
         }
     }
 }

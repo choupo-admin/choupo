@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/methylal-nHexane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "fd441a443202df77be1b117dd9cbcbcf77d362f3adcdd1b0919fade63510301d";
+            computationalSha256 "a92ff3097b8f2ae6716714f3e157fd5d23325428a418ee3ebd6c9ff62b2239bb";
+            origin        "data/standards/parameters/NRTL/methylal-nHexane.dat";
+            originSha256  "23ddc0a2d6426d46ee5117a4b5fc2058bd8a9dc5f6727319ab6e3a59d04fcbb8";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/methylal-nHexane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "34dad23d550ab5e118d0b46d59c77006484c7bab0cb2ec187a1e2736eab22c4d";
+            computationalSha256 "6a3d6cd187791c9d8f275c8cbab5e49e5c7c7522668202480b0ac48e876b9d32";
+            origin        "data/standards/parameters/UNIQUAC/methylal-nHexane.dat";
+            originSha256  "f7992cd05431fa0fa1c4f5bf40bf0d1f8c4407337d7907f2a417cfcf1832b58b";
+            release       Choupo-2608;
         }
     }
 }

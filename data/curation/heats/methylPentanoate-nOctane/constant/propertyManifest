@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/methylPentanoate-nOctane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "0ffdadfc51371073d57f875b3e8b824e0643bce40d60fabeedaeeb6fc2333400";
+            computationalSha256 "35ec4d4b2baffa1096ec760f7ca3892f2b3e47928992f6f0d134966385043538";
+            origin        "data/standards/parameters/UNIQUAC/methylPentanoate-nOctane.dat";
+            originSha256  "e0195329424ad8ced3254e4a437ab8642d1f80d65ccebe84778747f55d05ce3e";
+            release       Choupo-2608;
         }
     }
 }

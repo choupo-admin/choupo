@@ -52,16 +52,18 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -2.4402, a_ji
-  0.8578, b_ij 1011.3129, b_ji -260.8255, alpha 0.300; largest
-  correlation 0.998. Catalogue record -> this fit: mean |dT| 0.120 ->
-  0.125 K (95th percentile 0.192 -> 0.361, max 0.287 -> 0.386) over 22
-  bubble points of 1 article(s); mean |dH| 534 -> 23 J/mol (max 773 ->
-  80) over 41 heats of 1 article(s); temperatures of nine that split the
-  liquid 0 -> 0; azeotrope at 40 kPa: measured x 0.105, 366.30 K, x
-  0.185, 366.44 K -> x 0.190, 366.34 K. alpha 0.20: chi2 9.351 against
-  9.926 at 0.30. alpha 0.47: chi2 11.45 against 9.926 at 0.30. The two
-  starts: curves within 0.000 K and 0.0 J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/nButanol-pyrrole.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -2.4402, a_ji 0.8578,
+  b_ij 1011.3129, b_ji -260.8255, alpha 0.300; largest correlation 0.998.
+  Catalogue record -> this fit: mean |dT| 0.120 -> 0.125 K (95th
+  percentile 0.192 -> 0.361, max 0.287 -> 0.386) over 22 bubble points of
+  1 article(s); mean |dH| 534 -> 23 J/mol (max 773 -> 80) over 41 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 40 kPa: measured x 0.105, 366.30 K, x 0.185, 366.44 K -> x
+  0.190, 366.34 K. alpha 0.20: chi2 9.351 against 9.926 at 0.30. alpha
+  0.47: chi2 11.45 against 9.926 at 0.30. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

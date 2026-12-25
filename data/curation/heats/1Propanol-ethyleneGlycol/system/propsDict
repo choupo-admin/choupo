@@ -51,16 +51,18 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij -1.0670,
-  a_ji 1.7093, b_ij 385.2479, b_ji -78.6023, alpha 0.470; largest
-  correlation 0.922. Catalogue record -> this fit: mean |dT| 0.308 ->
-  0.185 K (95th percentile 1.285 -> 0.920, max 2.611 -> 1.651) over 18
-  bubble points of 1 article(s); mean |dH| 305 -> 22 J/mol (max 591 ->
-  62) over 57 heats of 1 article(s); the 1 discarded points 4.46 -> 2.58
-  K (max 4.46 -> 2.58); temperatures of nine that split the liquid 0 ->
-  0. alpha 0.20: chi2 15.89 against 15.51 at 0.30. alpha 0.47: chi2 11.82
-  against 15.51 at 0.30. The two starts: curves within 0.000 K and 0.0
-  J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/1Propanol-ethyleneGlycol.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl_alpha47: a_ij
+  -1.0670, a_ji 1.7093, b_ij 385.2479, b_ji -78.6023, alpha 0.470;
+  largest correlation 0.922. Catalogue record -> this fit: mean |dT|
+  0.308 -> 0.185 K (95th percentile 1.285 -> 0.920, max 2.611 -> 1.651)
+  over 18 bubble points of 1 article(s); mean |dH| 305 -> 22 J/mol (max
+  591 -> 62) over 57 heats of 1 article(s); the 1 discarded points 4.46
+  -> 2.58 K (max 4.46 -> 2.58); temperatures of nine that split the
+  liquid 0 -> 0. alpha 0.20: chi2 15.89 against 15.51 at 0.30. alpha
+  0.47: chi2 11.82 against 15.51 at 0.30. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

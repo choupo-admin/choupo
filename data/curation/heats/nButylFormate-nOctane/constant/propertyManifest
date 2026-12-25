@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/nButylFormate-nOctane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "b0d87bfbbc7ff0012b70b8d9a2be4d3c6393539f4c5cd61949614eb213720181";
+            computationalSha256 "401c6a79b491c364d9b63d0e7431d6988c965bee6cceeb826991073d30ce0af0";
+            origin        "data/standards/parameters/NRTL/nButylFormate-nOctane.dat";
+            originSha256  "eccaccba521b373845d93a6e6826d6c10bac390694bd1fd1c24cf20258b1bc22";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/nButylFormate-nOctane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "2eb2402add3be395e2bca9e610fef22577bae0ff8e1b188dd68491bcc38e1252";
+            computationalSha256 "45420a6d9b91b2477823d2a0c5a92d50c2adda88f064fdd363abca925adc0448";
+            origin        "data/standards/parameters/UNIQUAC/nButylFormate-nOctane.dat";
+            originSha256  "529e3b3c4603bdeec618870b9edb03bb6676edd57e0b63f8c85e399ff19f27d1";
+            release       Choupo-2608;
         }
     }
 }

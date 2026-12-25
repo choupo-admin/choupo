@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/benzene-methylal.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "dd891f8bd01eb939c74a1ea7324873c822e071c1f1e9889ab12962dbc3db75ff";
+            computationalSha256 "8bdb3c5eaffc43349efebe644e6b104629d42b4f69530c6421bb603702bf0490";
+            origin        "data/standards/parameters/NRTL/benzene-methylal.dat";
+            originSha256  "b533fba7325392bdb6209bb7b3cd6da236bd73a1c872317ce9ce3d2884a46e35";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/benzene-methylal.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "5345f81f154aca7c02362dcec0565edc4dc10dfa21e177da75c0d805717c982c";
+            computationalSha256 "3eb600c4b851e9a9b19894222f8765857da1f9af8c38a08c2ab9e7e2a52755b8";
+            origin        "data/standards/parameters/UNIQUAC/benzene-methylal.dat";
+            originSha256  "39bd02a39de127af0ce5f4abb8233b03343364660cb41dd97768112bf654e8dc";
+            release       Choupo-2608;
         }
     }
 }

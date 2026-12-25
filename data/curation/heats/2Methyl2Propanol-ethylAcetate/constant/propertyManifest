@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/2Methyl2Propanol-ethylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "aa1c5d687bce76d1ce083485daab1e64e6943161cace7e4ae5936e7acdc123ed";
+            computationalSha256 "f5226a07363bd66bf738222251a56d20c7b34d8bcdb9748644841b27186264d1";
+            origin        "data/standards/parameters/NRTL/2Methyl2Propanol-ethylAcetate.dat";
+            originSha256  "d3597db3876881b25cd5749af91df4e921be32b5358962334b4941e2c724e25e";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/2Methyl2Propanol-ethylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "14913c0d4f9d910de89f88d5c16630d18379417093836b1c9e5257ce47c31cfd";
+            computationalSha256 "b0ed0a4657af96dd92c4570547a6f26e7c24312e5672b40332198f583ba9cfca";
+            origin        "data/standards/parameters/UNIQUAC/2Methyl2Propanol-ethylAcetate.dat";
+            originSha256  "81c6bf70922b1df9393bd87712e331b27119fcb69e899270ca3ce5dd9153f64d";
+            release       Choupo-2608;
         }
     }
 }

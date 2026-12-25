@@ -51,9 +51,11 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.6545, a_ji
-  -1.4999, b_ij 622.9531, b_ji 577.7306, alpha 0.300; largest correlation
-  0.991. Catalogue record -> this fit: mean |dT| 0.823 -> 0.535 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/ethylFormate-nNonane.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -0.6545, a_ji -1.4999,
+  b_ij 622.9531, b_ji 577.7306, alpha 0.300; largest correlation 0.991.
+  Catalogue record -> this fit: mean |dT| 0.823 -> 0.535 K (95th
   percentile 2.782 -> 1.601, max 2.864 -> 1.957) over 28 bubble points of
   1 article(s); mean |dH| 934 -> 39 J/mol (max 1353 -> 76) over 35 heats
   of 1 article(s); temperatures of nine that split the liquid 0 -> 0.

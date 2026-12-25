@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/1Hexene-2Pentanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "bc1e1dcb9ca883a75a18a0720c0c0f47fe00a1adba40e2717b4d8c8b28093d9d";
+            computationalSha256 "61efd6c66f87e53ea55ee3697a835c0515384e62f1a2677059420f051ee1d662";
+            origin        "data/standards/parameters/NRTL/1Hexene-2Pentanol.dat";
+            originSha256  "a055bc742a3da01d7caa32713d4e0159942c36452a1ca842239672e60b3effd2";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/1Hexene-2Pentanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "1a995a3b6781670bc248e53d3eefc0ee6cdaffe4d4faf60674f56df23dec2296";
+            computationalSha256 "dd4027ad981a7707fa0861172719e861ca7a76e8567b634856bd607d597dbb6b";
+            origin        "data/standards/parameters/UNIQUAC/1Hexene-2Pentanol.dat";
+            originSha256  "1ece094f7fa390867b55602b8c61a4b03c750fb098681b7c8808a81eb90b2141";
+            release       Choupo-2608;
         }
     }
 }

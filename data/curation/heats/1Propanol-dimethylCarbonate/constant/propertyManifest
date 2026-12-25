@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-dimethylCarbonate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "c13bc585bb6a189a988d4e4a8e04af9cbeee3924c0dd9dfa3a7ab78fcb1fc95c";
+            computationalSha256 "4d2e45cb2830e11d50ef318a86a197665c7eb02c5735bdc03257e89b972e31c8";
+            origin        "data/standards/parameters/NRTL/1Propanol-dimethylCarbonate.dat";
+            originSha256  "82d103494c5921490df8da01d0b7ff4b4cd2ceadd95f0a93d95bf15449df3b6e";
+            release       Choupo-2608;
         }
     }
 }

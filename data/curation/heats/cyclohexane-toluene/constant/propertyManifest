@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/cyclohexane-toluene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "bfe3024e5929852ec1deb7465bb3b486584b97fd0e6584c4717c736784c57c66";
+            computationalSha256 "5585cdebf8331d0e63a296dec37861344f5ed3276d04087bfbfec98526069cfb";
+            origin        "data/standards/parameters/NRTL/cyclohexane-toluene.dat";
+            originSha256  "fa877fcdc45c2d76b10f0a06cf2b4a2bb283511fa9a13f23e414b8ae45839e18";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/cyclohexane-toluene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "bf08d77ae028128aff375558bf0397fd286ed52256993ae429210ea64a1158b4";
+            computationalSha256 "34530d194d87385a852c297d07143efa08998958a35dd9fcf1a7ca3032bb8397";
+            origin        "data/standards/parameters/UNIQUAC/cyclohexane-toluene.dat";
+            originSha256  "1ce6fa5b249528b6f9c683957bada1f42b12e739cd8e2946170455e9bd4c75fb";
+            release       Choupo-2608;
         }
     }
 }

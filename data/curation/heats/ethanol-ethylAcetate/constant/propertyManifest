@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/ethanol-ethylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "4fe03fac3208259465dd6929599fd74c11c1b50636f9c488a266aad5cf192427";
+            computationalSha256 "a28a29464eeb585d6d8c8ff6470f7e49506faba1fe3c8320b6dcdbbfec59f26b";
+            origin        "data/standards/parameters/NRTL/ethanol-ethylAcetate.dat";
+            originSha256  "2a1837fb3ef47215583c88b1eb710969c20ed1f03b18eaa122dc0569fdb301ac";
+            release       Choupo-2608;
         }
     }
 }

@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/diEthylCarbonate-ethanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "28cbaf09c366aeec5ef3f1cf508696ad34238de62a4b8861168ce33f933ff17b";
+            computationalSha256 "78faa1d52addec56a746a69fd3f8466b0563f49c4b08f6d7e7a22b6e11e1e519";
+            origin        "data/standards/parameters/NRTL/diEthylCarbonate-ethanol.dat";
+            originSha256  "12b93bc238f7d2b3fe13dcc2d6f3e9cb29214f739ac3f9fe449bb57ae340d6ef";
+            release       Choupo-2608;
         }
     }
 }

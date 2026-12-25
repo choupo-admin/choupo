@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/nButanol-nHeptane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "a7304621c95eeaa9238309ca4c4409e7111345fb7a3d958c510749479f85c40d";
+            computationalSha256 "c0953b5b0a609602036229d47d4e1b73882666a02cf869f01a6497ae8df7be46";
+            origin        "data/standards/parameters/NRTL/nButanol-nHeptane.dat";
+            originSha256  "c16ad3cc58ad37b3762d4e916e288df282b3e1985dcb79df29d49a21079b400d";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/nButanol-nHeptane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "749d9e4fda54a4fd42a47c5d7c9d93e2ce1968f22e26f079af687d30b28e5f1d";
+            computationalSha256 "afcdc0f268ede61b70105a655db531b4370057313b14dcb09158a6abf72360ab";
+            origin        "data/standards/parameters/UNIQUAC/nButanol-nHeptane.dat";
+            originSha256  "e826963374b543a041013c2cf9ede3e4bfa552dbed3b8a865d6b7c9346a43537";
+            release       Choupo-2608;
         }
     }
 }

@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/2Methyl2Butanol-methylTertButylEther.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "d43ad35f14395885048103c5ca3ddd971cb77e67a1da1bda5665692e59fe61bf";
+            computationalSha256 "ea8efb906d156bfa0d1810fe0d5f41ab3a92f20c6b01eca5b226a65c0e2ca433";
+            origin        "data/standards/parameters/NRTL/2Methyl2Butanol-methylTertButylEther.dat";
+            originSha256  "fa66fa274d1d5fe8b708756e1199cfacf033073fc41bf3636071ab77bd166e63";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/2Methyl2Butanol-methylTertButylEther.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "0ef4e2628aed51927154484732e5b997b09c666cf6e64d66fe30916be363cbcc";
+            computationalSha256 "806e149dff0a623aca8d27646e1706af93621f90863c840533b11908b699dbf3";
+            origin        "data/standards/parameters/UNIQUAC/2Methyl2Butanol-methylTertButylEther.dat";
+            originSha256  "b84cd57e8dd0c59c392b696bf055606c05bf190ed14b65ac8d55c11d57211097";
+            release       Choupo-2608;
         }
     }
 }

@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/dimethylCarbonate-ethylBenzene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "c05fd6380e845466e8a11cd28de184028d6a606ea39cd7c1b1753f2db018a5d8";
+            computationalSha256 "5dac2d5a2087d9f389d6bb9ad7d173a86ab498ae120cc555638241a012003877";
+            origin        "data/standards/parameters/NRTL/dimethylCarbonate-ethylBenzene.dat";
+            originSha256  "36c577d5040f469baacef2b359955d698b30b2c2a6bacecfb2a2fe327786640f";
+            release       Choupo-2608;
         }
     }
 }

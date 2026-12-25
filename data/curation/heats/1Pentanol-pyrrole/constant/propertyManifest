@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Pentanol-pyrrole.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "7c4c3eeded43663120a9ee1d48ee32da456cc3af201077b3e177cfddedd84501";
+            computationalSha256 "3db1fb7ee699291cc16a4a4ba129da22a99ab4833b99b896438eb8156b0e61e7";
+            origin        "data/standards/parameters/NRTL/1Pentanol-pyrrole.dat";
+            originSha256  "67e8f834017ed778e493283a7c866137a5a0c011cbd7720b2692a7c2a4123b41";
+            release       Choupo-2608;
         }
     }
 }

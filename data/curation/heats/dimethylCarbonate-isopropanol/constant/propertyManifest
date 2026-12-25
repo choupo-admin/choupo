@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/dimethylCarbonate-isopropanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "2f1d96e019f9ef9f20aceb627e0b7107a42e8d5ec4143d21ce1f1304a83b424a";
+            computationalSha256 "52cd40e20b571c4d88704932732c661e35494079f0f68f670911af9fcbc08304";
+            origin        "data/standards/parameters/NRTL/dimethylCarbonate-isopropanol.dat";
+            originSha256  "96ed6d0022dd81bc42b090c615153bcb2d3c2755210bcff0cff4ae76b99fb380";
+            release       Choupo-2608;
         }
     }
 }

@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/ethanol-tetrahydropyran.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "78e301fce590dd4c8bd69f1174c6e92fcc76003542d6dc4320262ea85b0fb004";
+            computationalSha256 "d6b74260389f40b434b20b01e2aa29df6464e1105493aad161e8b3a8ef3d545a";
+            origin        "data/standards/parameters/NRTL/ethanol-tetrahydropyran.dat";
+            originSha256  "b7514ced5defc2d3173fc709f9dae3b12c09c8bc9d42f4749f6129a435b682cb";
+            release       Choupo-2608;
         }
     }
 }

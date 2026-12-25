@@ -1,11 +1,13 @@
+// [imported] origin "data/standards/parameters/UNIQUAC/nHeptane-nPropylAcetate.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
 /*---------------------------------------------------------------------------*\
   UNIQUAC binary interaction parameters --- nPropylAcetate(i) + nHeptane(j)
 
   FITTED BY CHOUPO (bin/choupo-curate pair nPropylAcetate nHeptane --with-heats) to measured
-  bubble temperatures AND heats of mixing in one least-squares problem.  The
-  articles under `evidence` are the source of the measurements; the NIST/TRC
-  ThermoML Archive located them.  No measured point is in this record or this tree.
-  The parameters are Choupo's own work.
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = exp(-(a_ij + b_ij T + c_ij T^2) / T) [a in K],
   Abrams & Prausnitz (src/thermo/activityCoefficient/UNIQUAC.cpp); r and
@@ -21,11 +23,25 @@
   azeotrope at 101.32 kPa: measured x 0.445, 367.05 K, x 0.432, 367.22 K
   -> x 0.420, 367.12 K.
 
-  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
-  until this one replaces it.
+  HELD OUT (whole articles, never fitted, not even at the end): heats of
+  mixing of 10.1021/je3011979: mean |dH| 495.4 J/mol under the record it
+  replaces, 41.0 J/mol under this one.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/nHeptane-nPropylAcetate (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted. The engine's
+  UNIQUAC does not read the mark yet (only NRTL turns h^E on,
+  src/thermo/activityCoefficient/NRTL.H): the liquid enthalpy of a
+  UNIQUAC mixture stays ideal.
 
   REPRODUCE: `bin/choupo-curate fetch data/curation/heats/nHeptane-nPropylAcetate`, then run the case; it
-  writes nHeptane-nPropylAcetate.UNIQUAC.proposal.dat.
+  writes nHeptane-nPropylAcetate.UNIQUAC.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -46,6 +62,7 @@ parameters
     a_ji        180.88114856;
     b_ji        -0.14973566;
     c_ji        0.00000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
@@ -54,7 +71,10 @@ provenance
     method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
     fittedInCase  "data/curation/heats/nHeptane-nPropylAcetate";
-    reviewStatus  interim;
+    reviewStatus  autoPromoted;
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
     fitDate       "2026-12-25";
@@ -121,6 +141,7 @@ validation
 
 curation
 {
+    replacesRecordOf               "data/curation/pairs/nHeptane-nPropylAcetate";
     rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
     activityModel                  UNIQUAC;
     residual                       "T_bubble+HE";

@@ -1,11 +1,13 @@
+// [imported] origin "data/standards/parameters/NRTL/ethylAcetate-nHexane.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- ethylAcetate(i) + nHexane(j)
 
   FITTED BY CHOUPO (bin/choupo-curate pair ethylAcetate nHexane --with-heats) to measured
-  bubble temperatures AND heats of mixing in one least-squares problem.  The
-  articles under `evidence` are the source of the measurements; the NIST/TRC
-  ThermoML Archive located them.  No measured point is in this record or this tree.
-  The parameters are Choupo's own work.
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
   Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
@@ -20,11 +22,27 @@
   -> 0; azeotrope at 101.32 kPa: measured x 0.356, 338.13 K, x 0.335,
   338.19 K -> x 0.340, 338.17 K.
 
-  ACCEPTED by the rule; NOT PROMOTED: the catalogue record is unchanged
-  until this one replaces it.
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/ethylAcetate-nHexane (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
 
   REPRODUCE: `bin/choupo-curate fetch data/curation/heats/ethylAcetate-nHexane`, then run the case; it
-  writes ethylAcetate-nHexane.proposal.dat.
+  writes ethylAcetate-nHexane.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -44,6 +62,7 @@ parameters
     a_ji        -0.24540877;
     b_ji        330.50558635;
     alpha       0.20000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
@@ -52,7 +71,10 @@ provenance
     method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
     fittedInCase  "data/curation/heats/ethylAcetate-nHexane";
-    reviewStatus  interim;
+    reviewStatus  autoPromoted;
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
     fitDate       "2026-12-25";
@@ -119,6 +141,7 @@ validation
 
 curation
 {
+    replacesRecordOf               "data/curation/pairs/ethylAcetate-nHexane";
     rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
     activityModel                  NRTL;
     residual                       "T_bubble+HE";

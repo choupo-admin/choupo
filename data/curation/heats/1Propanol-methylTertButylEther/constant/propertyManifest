@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-methylTertButylEther.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "f0449304f4d825079befba36027f8c1382f92a2baf065ea9c8ceb26dfcef8bdd";
+            computationalSha256 "9c066d7579e526b616f61a344a625a65d2a1aac27cc4b9e42c189c93a2b222a7";
+            origin        "data/standards/parameters/NRTL/1Propanol-methylTertButylEther.dat";
+            originSha256  "e3d821a7c00c40ffed207f34b2c2675e579cb1156660a2c539f8b7ad08f94e06";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/1Propanol-methylTertButylEther.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "aa3cc2f13ed4b827db5614a3310f5b0b9b43110f3a0242412e5da3466ad0412b";
+            computationalSha256 "ec7ce22c36f05a2b3e478e8d87e7473ac30ebb16aba686d047de3e67b47d373d";
+            origin        "data/standards/parameters/UNIQUAC/1Propanol-methylTertButylEther.dat";
+            originSha256  "9ffcf443362a6ab86e0d1e3b4dff9e9be9e69ed27899b603a6614cf96eafd83f";
+            release       Choupo-2608;
         }
     }
 }

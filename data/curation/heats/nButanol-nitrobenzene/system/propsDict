@@ -50,9 +50,11 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -3.1046, a_ji
-  1.7092, b_ij 779.7058, b_ji 418.7175, alpha 0.300; largest correlation
-  0.913. Catalogue record -> this fit: mean |dT| 0.308 -> 0.322 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/nButanol-nitrobenzene.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -3.1046, a_ji 1.7092,
+  b_ij 779.7058, b_ji 418.7175, alpha 0.300; largest correlation 0.913.
+  Catalogue record -> this fit: mean |dT| 0.308 -> 0.322 K (95th
   percentile 0.452 -> 0.617, max 0.452 -> 0.753) over 12 bubble points of
   1 article(s); mean |dH| 2284 -> 73 J/mol (max 2933 -> 120) over 9 heats
   of 1 article(s); temperatures of nine that split the liquid 0 -> 0.

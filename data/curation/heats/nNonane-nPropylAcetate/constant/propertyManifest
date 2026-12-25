@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/nNonane-nPropylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "6ba41b082ce9e3a0d99bf12e78496e7c5281bc8a1ccd4d5517348a2e6b0e5549";
+            computationalSha256 "60c89d4f6d01a80db1a4547f140e51eb7e79c63192e82983e6a0a74f84ff6c2c";
+            origin        "data/standards/parameters/NRTL/nNonane-nPropylAcetate.dat";
+            originSha256  "d29e5014e083a851208b57e553e95fcd56347ed433f28eae2b4cac10e52b14b0";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/nNonane-nPropylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "b6db5e64f0738cd419caae0ffc40a257df7e1181c760b6669e0db38921be717b";
+            computationalSha256 "dae7f9d861685af150764332ae1a270239fb171574e77737e3e52c84a39c66a8";
+            origin        "data/standards/parameters/UNIQUAC/nNonane-nPropylAcetate.dat";
+            originSha256  "e40e6f2bc1896bb377c5503915cb4e2fea2629a68786654f304d5d7e9ad49341";
+            release       Choupo-2608;
         }
     }
 }

@@ -54,21 +54,25 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 1.7175, a_ji
-  -2.3012, b_ij -112.6179, b_ji 712.5495, alpha 0.300; largest
-  correlation 0.983. Catalogue record -> this fit: mean |dT| 0.107 ->
-  0.185 K (95th percentile 0.147 -> 0.419, max 0.147 -> 0.446) over 10
-  bubble points of 1 article(s); mean |dH| 604 -> 17 J/mol (max 972 ->
-  59) over 16 heats of 1 article(s); temperatures of nine that split the
-  liquid 0 -> 0. alpha 0.20: chi2 3.563 against 3.419 at 0.30. alpha
-  0.47: chi2 3.55 against 3.419 at 0.30. The two starts: curves within
-  0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij -216.1348,
-  a_ji 381.2825, b_ij 1.1388, b_ji -1.2812; largest correlation 0.997.
-  Catalogue record -> this fit: mean |dT| 0.081 -> 0.175 K (95th
-  percentile 0.123 -> 0.408, max 0.123 -> 0.434) over 10 bubble points of
-  1 article(s); mean |dH| 636 -> 18 J/mol (max 1008 -> 61) over 16 heats
-  of 1 article(s); temperatures of nine that split the liquid 0 -> 0. The
-  two starts: curves within 0.000 K and 0.0 J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/cyclohexane-methylal.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij 1.7175, a_ji -2.3012,
+  b_ij -112.6179, b_ji 712.5495, alpha 0.300; largest correlation 0.983.
+  Catalogue record -> this fit: mean |dT| 0.107 -> 0.185 K (95th
+  percentile 0.147 -> 0.419, max 0.147 -> 0.446) over 10 bubble points of
+  1 article(s); mean |dH| 604 -> 17 J/mol (max 972 -> 59) over 16 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
+  alpha 0.20: chi2 3.563 against 3.419 at 0.30. alpha 0.47: chi2 3.55
+  against 3.419 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/cyclohexane-methylal.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij
+  -216.1348, a_ji 381.2825, b_ij 1.1388, b_ji -1.2812; largest
+  correlation 0.997. Catalogue record -> this fit: mean |dT| 0.081 ->
+  0.175 K (95th percentile 0.123 -> 0.408, max 0.123 -> 0.434) over 10
+  bubble points of 1 article(s); mean |dH| 636 -> 18 J/mol (max 1008 ->
+  61) over 16 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. The two starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

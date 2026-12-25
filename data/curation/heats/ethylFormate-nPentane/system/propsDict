@@ -52,16 +52,18 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij -1.2178,
-  a_ji -0.6321, b_ij 587.6796, b_ji 511.6107, alpha 0.470; largest
-  correlation 0.991. Catalogue record -> this fit: mean |dT| 0.188 ->
-  0.155 K (95th percentile 0.452 -> 0.420, max 0.615 -> 0.505) over 24
-  bubble points of 1 article(s); mean |dH| 475 -> 30 J/mol (max 655 ->
-  78) over 35 heats of 1 article(s); temperatures of nine that split the
-  liquid 0 -> 0; azeotrope at 101.32 kPa: measured x 0.182, 306.52 K, x
-  0.237, 306.42 K -> x 0.240, 306.47 K. alpha 0.20: chi2 41.42 against
-  37.17 at 0.30. alpha 0.47: chi2 28.93 against 37.17 at 0.30. The two
-  starts: curves within 0.000 K and 0.0 J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/ethylFormate-nPentane.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl_alpha47: a_ij -1.2178, a_ji
+  -0.6321, b_ij 587.6796, b_ji 511.6107, alpha 0.470; largest correlation
+  0.991. Catalogue record -> this fit: mean |dT| 0.188 -> 0.155 K (95th
+  percentile 0.452 -> 0.420, max 0.615 -> 0.505) over 24 bubble points of
+  1 article(s); mean |dH| 475 -> 30 J/mol (max 655 -> 78) over 35 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 101.32 kPa: measured x 0.182, 306.52 K, x 0.237, 306.42 K
+  -> x 0.240, 306.47 K. alpha 0.20: chi2 41.42 against 37.17 at 0.30.
+  alpha 0.47: chi2 28.93 against 37.17 at 0.30. The two starts: curves
+  within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

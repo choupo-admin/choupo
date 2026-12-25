@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/nButanol-pyrrole.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "e064b4b997c887287754f226e10205977c45488f572484ed276b770b643f5bdd";
+            computationalSha256 "ed00cc8289b64dd539754fa3d73d734ef354e422928869f839fb45553638d193";
+            origin        "data/standards/parameters/NRTL/nButanol-pyrrole.dat";
+            originSha256  "33f8113093745b41feb387000fe4d2dc4a2e1afe60e8c3379593c4299eb4a5ee";
+            release       Choupo-2608;
         }
     }
 }

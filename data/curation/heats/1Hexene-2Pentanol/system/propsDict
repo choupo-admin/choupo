@@ -54,16 +54,20 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha47: a_ij -1.1331,
-  a_ji -0.7403, b_ij 867.4261, b_ji 296.3383, alpha 0.470; largest
-  correlation 0.986. Catalogue record -> this fit: mean |dT| 0.175 ->
-  0.199 K (95th percentile 0.350 -> 0.435, max 0.455 -> 0.527) over 21
-  bubble points of 1 article(s); mean |dH| 574 -> 53 J/mol (max 844 ->
-  194) over 38 heats of 1 article(s); temperatures of nine that split the
-  liquid 0 -> 0. alpha 0.20: chi2 91.78 against 80.39 at 0.30. alpha
-  0.47: chi2 52.6 against 80.39 at 0.30. The two starts: curves within
-  0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij 334.9581,
-  a_ji -69.3898, b_ij -0.3404, b_ji -0.0517; largest correlation 0.993.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/1Hexene-2Pentanol.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl_alpha47: a_ij -1.1331, a_ji
+  -0.7403, b_ij 867.4261, b_ji 296.3383, alpha 0.470; largest correlation
+  0.986. Catalogue record -> this fit: mean |dT| 0.175 -> 0.199 K (95th
+  percentile 0.350 -> 0.435, max 0.455 -> 0.527) over 21 bubble points of
+  1 article(s); mean |dH| 574 -> 53 J/mol (max 844 -> 194) over 38 heats
+  of 1 article(s); temperatures of nine that split the liquid 0 -> 0.
+  alpha 0.20: chi2 91.78 against 80.39 at 0.30. alpha 0.47: chi2 52.6
+  against 80.39 at 0.30. The two starts: curves within 0.000 K and 0.0
+  J/mol. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/1Hexene-2Pentanol.dat (reviewStatus
+  autoPromoted, review by none). fit_uniquac: a_ij 334.9581, a_ji
+  -69.3898, b_ij -0.3404, b_ji -0.0517; largest correlation 0.993.
   Catalogue record -> this fit: mean |dT| 0.143 -> 0.200 K (95th
   percentile 0.275 -> 0.407, max 0.387 -> 0.539) over 21 bubble points of
   1 article(s); mean |dH| 682 -> 70 J/mol (max 989 -> 217) over 38 heats

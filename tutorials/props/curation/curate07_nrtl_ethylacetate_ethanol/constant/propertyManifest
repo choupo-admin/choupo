@@ -24,7 +24,7 @@ propertyManifest
         "components/ethanol.dat"  "613f3a5538c12e23e38e697cf8e27222f8e922f9642546f107d7f39713c724fe";
         "components/ethylAcetate.dat"  "c2e97d6f300530ee026d076fe2bec9a1db1999396fc1924c3b73aa7613aac488";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
-        "parameters/NRTL/ethanol-ethylAcetate.dat"  "0bb441685265fd0cf68826bf6aa08bf65afb57150a518def5625e81e21244832";
+        "parameters/NRTL/ethanol-ethylAcetate.dat"  "a28a29464eeb585d6d8c8ff6470f7e49506faba1fe3c8320b6dcdbbfec59f26b";
         "parameters/UNIFAC/groups.dat"  "0eba26d4d340d6207cb1cdef2c1c0e9ea7350d4e3052244185a991ad2bf0df76";
         "parameters/UNIFAC/interactions.dat"  "7d6d947fef01f2305e6cd56630451e82f0eefb39bcaea0c3be1ed5866f5c663a";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

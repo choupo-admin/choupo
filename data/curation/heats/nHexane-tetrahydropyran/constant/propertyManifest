@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/nHexane-tetrahydropyran.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "cf46fb5a0ad09bb39c1d52ad0e6c6d2f7969c39d903fc9b9b27d55162895fd20";
+            computationalSha256 "a0b96bdecbbb9acbe180de3ff12bf9dc2a646fcb6073eee11d55d1bc6e090271";
+            origin        "data/standards/parameters/NRTL/nHexane-tetrahydropyran.dat";
+            originSha256  "e10eec79f8f9a6cbb40e4764397682b2e75a82505cb4bd1598d5ae36dc4e69b1";
+            release       Choupo-2608;
         }
     }
 }

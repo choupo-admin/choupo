@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/244Trimethyl1Pentene-2Methyl2Propanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "5656062231257e93f94e60a68fb83452e8dda28328b969c9541b8c5f96c5ff5a";
+            computationalSha256 "140a97a27fcdb2fdf1150da6dc34f43f05f65c9ad2d184843f2b7fcda62b30f2";
+            origin        "data/standards/parameters/NRTL/244Trimethyl1Pentene-2Methyl2Propanol.dat";
+            originSha256  "4ff5a59bf2c414f051945d28003df09140b751acfc7db200182eeededba0e6c3";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/244Trimethyl1Pentene-2Methyl2Propanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "adf29615fb253cd4351f850924afbcaec321b494b78fbb8a087695d56b65389d";
+            computationalSha256 "0d9bcd1e692bcfb18899727eabfa973368ced1a0ea08e9bbe63e04a89e122691";
+            origin        "data/standards/parameters/UNIQUAC/244Trimethyl1Pentene-2Methyl2Propanol.dat";
+            originSha256  "5cf2790e16e8b2d7b394e22b2300883fead93be9a5fba9f3aa76d38e8bea5045";
+            release       Choupo-2608;
         }
     }
 }

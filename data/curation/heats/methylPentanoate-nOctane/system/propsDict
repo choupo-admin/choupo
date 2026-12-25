@@ -52,8 +52,10 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. UNIQUAC: ACCEPTED. fit_uniquac: a_ij 69.5727, a_ji
-  41.4719, b_ij -0.4614, b_ji 0.3382; largest correlation 1.000.
+  WHAT THE RUN FOUND. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/methylPentanoate-nOctane.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij 69.5727,
+  a_ji 41.4719, b_ij -0.4614, b_ji 0.3382; largest correlation 1.000.
   Catalogue record -> this fit: mean |dT| 0.316 -> 0.187 K (95th
   percentile 0.551 -> 0.599, max 0.857 -> 0.913) over 42 bubble points of
   1 article(s); mean |dH| 1209 -> 8 J/mol (max 1616 -> 51) over 19 heats

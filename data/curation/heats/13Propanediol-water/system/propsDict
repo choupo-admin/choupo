@@ -51,7 +51,9 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl_alpha20: a_ij 5.5197, a_ji
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/13Propanediol-water.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl_alpha20: a_ij 5.5197, a_ji
   -2.5948, b_ij -1369.9714, b_ji 537.0820, alpha 0.200; largest
   correlation 0.982. Catalogue record -> this fit: mean |dT| 0.150 ->
   0.088 K (95th percentile 0.311 -> 0.200, max 0.611 -> 0.344) over 16

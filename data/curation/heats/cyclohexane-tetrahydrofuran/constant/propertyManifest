@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/cyclohexane-tetrahydrofuran.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "74ff558d1f3157f5151563ea1b41e1f4b7e18cc7e34c873cc374a4192efaab2a";
+            computationalSha256 "d40e6d25bf7ec9033088fab6d58afaeed127635282b9de950b861fbc945b7832";
+            origin        "data/standards/parameters/NRTL/cyclohexane-tetrahydrofuran.dat";
+            originSha256  "e33f3872c242fa6ccf21b91c3e2d1425da90e8a5c91100b9f3ee3cde0724536a";
+            release       Choupo-2608;
         }
     }
 }

@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/2Methyl2Propanol-methylButanoate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "f9988d18fe62373637f5855300f0876ebafa9826075ab79a6ad62956e30bcba2";
+            computationalSha256 "86cc91afc5aade39e2f31c65675cb05b255f0a4134b6307e6aeafe426651dc6e";
+            origin        "data/standards/parameters/UNIQUAC/2Methyl2Propanol-methylButanoate.dat";
+            originSha256  "8d7b6643f921157fff92f56f511a992dbcf0c0507406ca22f8f9ae8fd74b1985";
+            release       Choupo-2608;
         }
     }
 }

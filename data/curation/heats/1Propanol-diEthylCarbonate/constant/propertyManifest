@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-diEthylCarbonate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "2768362ae9275d8a62dfa4da48a50697a23ca2908614e6904a732c800da8d9c0";
+            computationalSha256 "4aa541cfebd1a056d2ae11ad21576bc36eb46c67faa12c914fc23f39be2eace1";
+            origin        "data/standards/parameters/NRTL/1Propanol-diEthylCarbonate.dat";
+            originSha256  "bd2540e87efff8344f70bee59c76f9652cb670a1b68d5b643dd5d1ee57fd6927";
+            release       Choupo-2608;
         }
     }
 }

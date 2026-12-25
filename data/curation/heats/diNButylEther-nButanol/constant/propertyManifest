@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/diNButylEther-nButanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "01550d94eab1caa05402d8d89ecf7870bd0a05fb0a80ae99f80151aee91b7e88";
+            computationalSha256 "ee1084a715e440423a8509459f07ef18e9698c0f67db11984258472a17f29cdc";
+            origin        "data/standards/parameters/NRTL/diNButylEther-nButanol.dat";
+            originSha256  "36871a70fbc973f2718835d48c81f52d3b2a5095a5e06ad1fbf21aa1871d2bfd";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/diNButylEther-nButanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "7c05ead523dbf3c533cb14919d6c55fa572b520f57c6206d271ac66dc1f611fe";
+            computationalSha256 "f00dc3f52f73c683fb1456e7df1b4ec5d4c795c469fa3520fe6f35758cfce5a0";
+            origin        "data/standards/parameters/UNIQUAC/diNButylEther-nButanol.dat";
+            originSha256  "4a72cd61a09e85943564732c61fc4e544b6b55017efe1f17252135964740bccd";
+            release       Choupo-2608;
         }
     }
 }

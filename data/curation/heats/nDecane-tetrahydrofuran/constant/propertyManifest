@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/nDecane-tetrahydrofuran.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "9665fba8cf92fc25bf861e057e039d2ffc4c1fd34577975e2a703c28a41ba371";
+            computationalSha256 "a932811f10524243bc8958e91725fe7832adce4623e8b765e7d97868a8b6cee1";
+            origin        "data/standards/parameters/NRTL/nDecane-tetrahydrofuran.dat";
+            originSha256  "4851cbd28eac651e625402a995fcec8a2106225654f63d2da6866269f7178d60";
+            release       Choupo-2608;
         }
     }
 }

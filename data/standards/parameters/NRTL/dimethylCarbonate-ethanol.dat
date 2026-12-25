@@ -1,36 +1,47 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- ethanol(i) + dimethylCarbonate(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair ethanol dimethylCarbonate --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
 
-  reviewStatus autoPromoted; humanReviewed false: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted, outliers beyond 3 K
-  discarded by name, max |T_model - T| over the kept points GRADED
-  clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: severe, 2.5998 K; one liquid
-  across its validity span), and NO HUMAN HAS REVIEWED IT.  The
-  engine says so on every run that reads it, and voices a warning
-  or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles marks it `reviewStatus reviewed; humanReviewed
-  true;`.  Revert with `bin/choupo-curate revert dimethylCarbonate-ethanol`.
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.544 -> 0.231 K
+  (95th percentile 1.409 -> 1.165, max 2.600 -> 2.699) over 143 bubble
+  points of 4 article(s); mean |dH| 936 -> 48 J/mol (max 1460 -> 135)
+  over 93 heats of 1 article(s); held-out bubble articles (1) 1.119 ->
+  0.599 K (95th percentile 1.746 -> 1.594, max 1.869 -> 1.704);
+  temperatures of nine that split the liquid 0 -> 0; azeotrope at 101.3
+  kPa: measured x 0.700, 348.69 K, x 0.695, 347.55 K -> x 0.682, 348.25
+  K.
 
-  REPRODUCE: run data/curation/pairs/dimethylCarbonate-ethanol/Tx (after `bin/choupo-curate fetch` on it); its fit
-  writes dimethylCarbonate-ethanol.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  HELD OUT (whole articles, never fitted, not even at the end): bubble
+  temperatures of 10.1016/j.fluid.2018.05.024: mean |dT| 1.1192 K under
+  the record it replaces, 0.5994 K under this one.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/dimethylCarbonate-ethanol/Tx (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/dimethylCarbonate-ethanol`, then run the case; it
+  writes dimethylCarbonate-ethanol.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -45,30 +56,27 @@ parameters
 {
     i           ethanol;
     j           dimethylCarbonate;
-    a_ij        0.00000000;
-    b_ij        507.92051422;
-    a_ji        0.00000000;
-    b_ji        12.13928892;
+    a_ij        -1.39689588;
+    b_ij        788.03402925;
+    a_ji        -0.93647691;
+    b_ji        463.22526310;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/dimethylCarbonate-ethanol/Tx";
+    fittedInCase  "data/curation/heats/dimethylCarbonate-ethanol";
     reviewStatus  autoPromoted;
-    humanReviewed false;
-    fitGrade      severe;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxTemperatureError_K 2.5998;
-    fitGradeIdealMaxTemperatureError_K 10.1519;   // DEV.md 4c C334: the ideal mixture (gamma = 1) on the SAME kept points; a severe fit is promoted only if 2.5998 K < 10.1519 K
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-10";
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-10";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -93,16 +101,6 @@ provenance
         }
         {
             role      fit;
-            dataset   "constant/archiveExtracts/ethanol-dimethylCarbonate-bubble-j.fluid.2018.05.024.dat";
-            doi       "10.1016/j.fluid.2018.05.024";
-            sha256    "16d4428bfd82ab793c8e229158e9d3e9effbd6d8616d5dd8a40105149b2fe254";
-            provenance measured;
-            archiveFile "j.fluid.2018.05.024.xml";
-            system    "ethanol + dimethylCarbonate";
-            pressure  "101300.000000 Pa";
-        }
-        {
-            role      fit;
             dataset   "constant/archiveExtracts/ethanol-dimethylCarbonate-bubble-je030131q.dat";
             doi       "10.1021/je030131q";
             sha256    "b41bca23136ec66aba1b6984f5c0f44a5fca02ba9d89bed1e374a726fb032c08";
@@ -111,21 +109,40 @@ provenance
             system    "ethanol + dimethylCarbonate";
             pressure  "95800.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-dimethylCarbonate-HE-je050052+-b1.dat";
+            doi       "10.1021/je050052+";
+            sha256    "6ceca39c82af129441344920b47dfe48d5a485ce3073353351aa88238b079a97";
+            provenance measured;
+            archiveFile "je050052+.xml";
+            system    "ethanol + dimethylCarbonate";
+        }
+        {
+            role      validation;
+            dataset   "constant/archiveExtracts/ethanol-dimethylCarbonate-bubble-j.fluid.2018.05.024.dat";
+            doi       "10.1016/j.fluid.2018.05.024";
+            sha256    "16d4428bfd82ab793c8e229158e9d3e9effbd6d8616d5dd8a40105149b2fe254";
+            provenance measured;
+            archiveFile "j.fluid.2018.05.024.xml";
+            system    "ethanol + dimethylCarbonate";
+            pressure  "101300.000000 Pa";
+        }
     );
-    fingerprint "fdea915719c7b2a4";   // of the declaration, frozen before the fit
+    fingerprint "28bdf710d4df820a";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          1196.93830259;
-    rms_K         0.71198309;
-    nDataPoints   143;
+    chi2          228.39912264;
+    rms_K         0.36734798;
+    nDataPoints   217;
     identifiable  true;
-    maxAbsCorr    0.98202451;
+    maxAbsCorr    0.97675156;
 
     validity
     {
-        temperature { min 324.96 K; max 362.31 K; }
+        temperature { min 298.15 K; max 362.31 K; }
         pressure    { min 40000 Pa; max 101300 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -133,28 +150,52 @@ provenance
 
 validation
 {
-    verdict     validationRefused;
+    verdict     validated;
 
-    heldOut     none;   // every declared dataset carried `role fit`
+    heldOut
+    {
+        points      19;
+        aad_pct     0.169636;
+        aad_K       0.599422;
+        domain_x1   ( 0.056000 0.955000 );
+    }
 
-    acceptance  none;   // no band was declared before the fit, so no
-                        // pass/fail may be read out of the residual above
+    acceptance
+    {
+        maxAAD      0.347500;   // per cent
+        origin      "the catalogue record's own mean error on the held-out articles (1.1192 K) plus 0.1 K, over their mean T (350.81 K)";
+    }
 }
 
 curation
 {
-    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // |T_model - T| after the least-squares stage
-    outliersDropped 0;
-    pointsKept      143;
-    noBubblePoint   0;
-    maxAbsError     2.5998 K;
-    meanAbsError    0.5444 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           severe;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/dimethylCarbonate-ethanol/Tx";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        89.66 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 4;
+    bubbleArticlesHeldOut          1;
+    bubblePoints                   143;
+    meanAbsError                   0.2311 K;
+    meanAbsErrorBefore             0.5444 K;
+    p95AbsError                    1.1653 K;
+    p95AbsErrorBefore              1.4094 K;
+    maxAbsError                    2.6993 K;
+    maxAbsErrorBefore              2.5998 K;
+    heldOutMeanAbsError            0.5994 K;
+    heldOutMeanAbsErrorBefore      1.1192 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     93;
+    heatMeanAbsError               47.8 J/mol;
+    heatMeanAbsErrorBefore         935.9 J/mol;
+    heatMaxAbsError                134.7 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

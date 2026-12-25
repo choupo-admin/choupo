@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/2Methyl2Propanol-ethylFormate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "72bef8c7ee817ba247b0f01ce334413db17fe85871a2bbe36fdcd15c610f96cd";
+            computationalSha256 "9b343396f024ac53440b1552e4a886e07acedaa3664bcee81229dd8d3e8c9534";
+            origin        "data/standards/parameters/NRTL/2Methyl2Propanol-ethylFormate.dat";
+            originSha256  "a608adabc39cfe093f4a83eabd78577b713ed7da18e322f5a0b0a5777cf41f63";
+            release       Choupo-2608;
         }
     }
 }

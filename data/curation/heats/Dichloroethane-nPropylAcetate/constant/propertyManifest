@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/Dichloroethane-nPropylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "3603c7a132a43ac5ed938f1ad7189c5d4b292ab673f6ec61da97f89b7842d99f";
+            computationalSha256 "006e662d3d36043318fa1bdf347b56f9f423f8959ef10fbae6ece9be0a4544c3";
+            origin        "data/standards/parameters/NRTL/Dichloroethane-nPropylAcetate.dat";
+            originSha256  "f6efedbaa488e7c965691209ad0ce7b1bbd686cf63cb041ccb6a945847e388a0";
+            release       Choupo-2608;
         }
     }
 }

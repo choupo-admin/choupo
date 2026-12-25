@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/nButanol-tetrahydropyran.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "5f827a0c01cd21c9b0c8a7e3ddd0da6b836a6dc709ce36fff2e5a73f27a00727";
+            computationalSha256 "78f734d9858b9fb5921ea60bc1a5073d793a8b061df8709b1c7a007519666d00";
+            origin        "data/standards/parameters/NRTL/nButanol-tetrahydropyran.dat";
+            originSha256  "0027e5a06a5b82f9ce0c9fba7e617b42a8808a869b05659c31bdfbf46c2ded71";
+            release       Choupo-2608;
         }
     }
 }

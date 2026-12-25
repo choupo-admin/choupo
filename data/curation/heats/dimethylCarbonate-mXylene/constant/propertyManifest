@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/dimethylCarbonate-mXylene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "1a6f34170b259ab32644765108efbcbffb94e10d41183a309fcccba584b38cee";
+            computationalSha256 "25bb9216fab58ed3f1bb0175ea2ee32645af226c774bb077cf4d5c1d3d9c9d29";
+            origin        "data/standards/parameters/NRTL/dimethylCarbonate-mXylene.dat";
+            originSha256  "60ffdd48e31bf19f15a8c4ad7dffe7a1555ed4ad9d44a1e34c2b3dc6efac97cb";
+            release       Choupo-2608;
         }
     }
 }

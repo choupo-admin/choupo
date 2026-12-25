@@ -56,21 +56,25 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 1.5756, a_ji
-  -2.2834, b_ij -27.6841, b_ji 640.9904, alpha 0.300; largest correlation
-  0.975. Catalogue record -> this fit: mean |dT| 0.327 -> 0.158 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/nNonane-nPropylAcetate.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij 1.5756, a_ji -2.2834,
+  b_ij -27.6841, b_ji 640.9904, alpha 0.300; largest correlation 0.975.
+  Catalogue record -> this fit: mean |dT| 0.327 -> 0.158 K (95th
   percentile 0.651 -> 0.370, max 0.823 -> 0.453) over 31 bubble points of
   1 article(s); mean |dH| 1427 -> 36 J/mol (max 2062 -> 76) over 30 heats
   of 2 article(s); temperatures of nine that split the liquid 0 -> 0.
   alpha 0.20: chi2 44.23 against 44.91 at 0.30. alpha 0.47: chi2 52.25
   against 44.91 at 0.30. The two starts: curves within 0.000 K and 0.0
-  J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij -124.3914, a_ji 255.8379,
-  b_ij 0.6682, b_ji -0.8373; largest correlation 0.982. Catalogue record
-  -> this fit: mean |dT| 0.229 -> 0.123 K (95th percentile 0.461 ->
-  0.315, max 0.493 -> 0.330) over 31 bubble points of 1 article(s); mean
-  |dH| 1386 -> 52 J/mol (max 1956 -> 114) over 30 heats of 2 article(s);
-  temperatures of nine that split the liquid 0 -> 0. The two starts:
-  curves within 0.000 K and 0.0 J/mol.
+  J/mol. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/nNonane-nPropylAcetate.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij
+  -124.3914, a_ji 255.8379, b_ij 0.6682, b_ji -0.8373; largest
+  correlation 0.982. Catalogue record -> this fit: mean |dT| 0.229 ->
+  0.123 K (95th percentile 0.461 -> 0.315, max 0.493 -> 0.330) over 31
+  bubble points of 1 article(s); mean |dH| 1386 -> 52 J/mol (max 1956 ->
+  114) over 30 heats of 2 article(s); temperatures of nine that split the
+  liquid 0 -> 0. The two starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

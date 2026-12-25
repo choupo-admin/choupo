@@ -1,36 +1,46 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- ethanol(i) + ethyleneGlycol(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair ethanol ethyleneGlycol --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
 
-  reviewStatus autoPromoted; humanReviewed false: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (every laboratory fitted, outliers beyond 3 K
-  discarded by name, max |T_model - T| over the kept points GRADED
-  clean / warning / severe at 1 / 2 / 4 K -- DEV.md 4c C283
-  amended, C285, C286; THIS fit: warning, 1.4336 K; one liquid
-  across its validity span), and NO HUMAN HAS REVIEWED IT.  The
-  engine says so on every run that reads it, and voices a warning
-  or a severe grade beside it.
-  Nothing was held out: the `validation {}` block says so, and the
-  acceptance is the `curation {}` block.  A curator who reads the series
-  back against the articles marks it `reviewStatus reviewed; humanReviewed
-  true;`.  Revert with `bin/choupo-curate revert ethanol-ethyleneGlycol`.
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.257 -> 0.272 K
+  (95th percentile 0.692 -> 0.697, max 1.434 -> 1.270) over 34 bubble
+  points of 2 article(s); mean |dH| 70 -> 33 J/mol (max 229 -> 101) over
+  74 heats of 2 article(s); temperatures of nine that split the liquid 0
+  -> 0.
 
-  REPRODUCE: run data/curation/pairs/ethanol-ethyleneGlycol (after `bin/choupo-curate fetch` on it); its fit
-  writes ethanol-ethyleneGlycol.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  NOTHING WAS HELD OUT: neither property had three articles. Its
+  acceptance is IN-SAMPLE, as for 134 of the 143 fits the full run
+  accepted (data/curation/heats/heats-table.csv): it says how well the
+  equation serves both properties on its own data, not how well it
+  predicts.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/ethanol-ethyleneGlycol (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/ethanol-ethyleneGlycol`, then run the case; it
+  writes ethanol-ethyleneGlycol.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -45,29 +55,27 @@ parameters
 {
     i           ethanol;
     j           ethyleneGlycol;
-    a_ij        0.00000000;
-    b_ij        12.28232008;
-    a_ji        0.00000000;
-    b_ji        221.78021494;
+    a_ij        -1.07906050;
+    b_ij        423.28302544;
+    a_ji        1.07630339;
+    b_ji        -190.49944380;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/ethanol-ethyleneGlycol";
+    fittedInCase  "data/curation/heats/ethanol-ethyleneGlycol";
     reviewStatus  autoPromoted;
-    humanReviewed false;
-    fitGrade      warning;   // DEV.md 4c C285 (C286): max |T_model - T| over the kept points, graded 1 / 2 / 4 K
-    fitGradeBasis inSample;   // DEV.md 4c C300 rule 1: the residual of the points it was fitted to
-    fitGradeMaxTemperatureError_K 1.4336;
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-10";
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-10";
+    fitDate       "2026-12-25";
 
     evidence
     (
@@ -91,21 +99,39 @@ provenance
             system    "ethanol + ethyleneGlycol";
             pressure  "101300.000000 Pa";
         }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-ethyleneGlycol-HE-je030207i-b15.dat";
+            doi       "10.1021/je030207i";
+            sha256    "a18a8d866ac8df187c4c5ba0841cbfc51729884dc75f4391ddcc5deaba49436f";
+            provenance measured;
+            archiveFile "je030207i.xml";
+            system    "ethanol + ethyleneGlycol";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/ethanol-ethyleneGlycol-HE-j.tca.2005.01.064-b5.dat";
+            doi       "10.1016/j.tca.2005.01.064";
+            sha256    "38cd231535ead0060c4b22231aec53e6130e1e301baf28989da23165bf224ef5";
+            provenance measured;
+            archiveFile "j.tca.2005.01.064.xml";
+            system    "ethanol + ethyleneGlycol";
+        }
     );
-    fingerprint "38a1765573116961";   // of the declaration, frozen before the fit
+    fingerprint "2d42ce2c7099a010";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          4.35228034;
-    rms_K         0.38304068;
-    nDataPoints   34;
+    chi2          95.39106842;
+    rms_K         0.37422848;
+    nDataPoints   108;
     identifiable  true;
-    maxAbsCorr    0.99448066;
+    maxAbsCorr    0.98810151;
 
     validity
     {
-        temperature { min 352.50 K; max 389.79 K; }
+        temperature { min 298.15 K; max 389.79 K; }
         pressure    { min 101000 Pa; max 101300 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
@@ -123,18 +149,31 @@ validation
 
 curation
 {
-    rule            "DEV.md 4c C283 (amended) + C284, graded by C285 (C286)";
-    evidence        allLaboratories;   // every study fitted, none held out
-    objective       twoStage;
-    outlierLimit    3 K;   // |T_model - T| after the least-squares stage
-    outliersDropped 0;
-    pointsKept      34;
-    noBubblePoint   0;
-    maxAbsError     1.4336 K;
-    meanAbsError    0.2566 K;
-    acceptance      graded;   // max |T_model - T| over the kept points, DEV.md 4c C285 (C286)
-    gradeLimits_K   (1 2 4);   // upper limits of clean / warning / severe; above, refused
-    grade           warning;
-    oneLiquid       true;   // arm (f) over the validity span; a pair that splits ONE liquid is never promoted, whatever its grade
-    verdict         accepted;
+    replacesRecordOf               "data/curation/pairs/ethanol-ethyleneGlycol";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        40.51 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 2;
+    bubbleArticlesHeldOut          0;
+    bubblePoints                   34;
+    meanAbsError                   0.2717 K;
+    meanAbsErrorBefore             0.2566 K;
+    p95AbsError                    0.6966 K;
+    p95AbsErrorBefore              0.6915 K;
+    maxAbsError                    1.2704 K;
+    maxAbsErrorBefore              1.4336 K;
+    heatArticles                   2;
+    heatArticlesHeldOut            0;
+    heatPoints                     74;
+    heatMeanAbsError               32.8 J/mol;
+    heatMeanAbsErrorBefore         69.9 J/mol;
+    heatMaxAbsError                101.4 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

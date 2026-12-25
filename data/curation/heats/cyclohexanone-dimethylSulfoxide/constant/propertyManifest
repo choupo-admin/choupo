@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/cyclohexanone-dimethylSulfoxide.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "615effd1babd0a7fed1af20e6bea194e6e4af0a000be2ae6d25de84519c860eb";
+            computationalSha256 "081432217762cc2110130eab208b219ad67f3f1b05313dacf96189470bad6e6a";
+            origin        "data/standards/parameters/NRTL/cyclohexanone-dimethylSulfoxide.dat";
+            originSha256  "493234be14e0d2c694c9f6a699a207cdbd925328baeaf605241f00001f2f4a4e";
+            release       Choupo-2608;
         }
     }
 }

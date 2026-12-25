@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/dimethylSulfoxide-methanol.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "747a505c51bfa40916dc90af5b030c77d9beb2abe06ffdaf6553be286f6b5e3f";
+            computationalSha256 "fadf404864152273ae3c762671d688f2ef2e8a4c14a790ce00be3b8d3963ecec";
+            origin        "data/standards/parameters/NRTL/dimethylSulfoxide-methanol.dat";
+            originSha256  "57930f0ea9012487e3cfdeeb2265a41c8f9d84ef84f37193dc2c8c1b6b2f655a";
+            release       Choupo-2608;
         }
     }
 }

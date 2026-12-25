@@ -56,21 +56,25 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 0.7822, a_ji
-  -3.5477, b_ij -325.3001, b_ji 1487.2698, alpha 0.300; largest
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/cyclohexane-nButylAcetate.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij 0.7822,
+  a_ji -3.5477, b_ij -325.3001, b_ji 1487.2698, alpha 0.300; largest
   correlation 0.998. Catalogue record -> this fit: mean |dT| 0.393 ->
   0.371 K (95th percentile 1.036 -> 1.007, max 1.588 -> 1.360) over 60
   bubble points of 1 article(s); mean |dH| 1016 -> 48 J/mol (max 1476 ->
   107) over 11 heats of 1 article(s); temperatures of nine that split the
   liquid 0 -> 0. alpha 0.20: chi2 52.75 against 56.04 at 0.30. alpha
   0.47: chi2 62.8 against 56.04 at 0.30. The two starts: curves within
-  0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij -348.8607,
-  a_ji 676.6526, b_ij 0.9808, b_ji -1.7942; largest correlation 0.998.
-  Catalogue record -> this fit: mean |dT| 0.392 -> 0.388 K (95th
-  percentile 1.221 -> 1.353, max 1.861 -> 1.432) over 60 bubble points of
-  1 article(s); mean |dH| 968 -> 60 J/mol (max 1425 -> 108) over 11 heats
-  of 1 article(s); temperatures of nine that split the liquid 0 -> 0. The
-  two starts: curves within 0.000 K and 0.0 J/mol.
+  0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/cyclohexane-nButylAcetate.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij
+  -348.8607, a_ji 676.6526, b_ij 0.9808, b_ji -1.7942; largest
+  correlation 0.998. Catalogue record -> this fit: mean |dT| 0.392 ->
+  0.388 K (95th percentile 1.221 -> 1.353, max 1.861 -> 1.432) over 60
+  bubble points of 1 article(s); mean |dH| 968 -> 60 J/mol (max 1425 ->
+  108) over 11 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. The two starts: curves within 0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

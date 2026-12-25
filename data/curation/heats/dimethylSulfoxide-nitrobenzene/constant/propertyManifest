@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/dimethylSulfoxide-nitrobenzene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "3d7f062be5f1855b5a166148001e22b580e8861a1cbfb261b2b330ff1eb39629";
+            computationalSha256 "d7bb36480a4e554e56dc61828182ec78b2e449c8778b74bb8eb4c94b73c360c6";
+            origin        "data/standards/parameters/NRTL/dimethylSulfoxide-nitrobenzene.dat";
+            originSha256  "2fcabfbfecb140c1536687576863ab20793e05477e095909091d1b8ede44ed7b";
+            release       Choupo-2608;
         }
     }
 }

@@ -52,14 +52,17 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.3712, a_ji
-  2.0825, b_ij 306.4004, b_ji -173.6096, alpha 0.300; largest correlation
-  0.942. Catalogue record -> this fit: mean |dT| 0.293 -> 0.240 K (95th
-  percentile 0.438 -> 0.380, max 0.438 -> 0.421) over 8 bubble points of
-  1 article(s); mean |dH| 421 -> 8 J/mol (max 656 -> 33) over 17 heats of
-  1 article(s); temperatures of nine that split the liquid 0 -> 0. alpha
-  0.20: chi2 2.942 against 2.8 at 0.30. alpha 0.47: chi2 2.477 against
-  2.8 at 0.30. The two starts: curves within 0.000 K and 0.0 J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/dimethylSulfoxide-monochlorobenzene.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -1.3712,
+  a_ji 2.0825, b_ij 306.4004, b_ji -173.6096, alpha 0.300; largest
+  correlation 0.942. Catalogue record -> this fit: mean |dT| 0.293 ->
+  0.240 K (95th percentile 0.438 -> 0.380, max 0.438 -> 0.421) over 8
+  bubble points of 1 article(s); mean |dH| 421 -> 8 J/mol (max 656 -> 33)
+  over 17 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. alpha 0.20: chi2 2.942 against 2.8 at 0.30. alpha 0.47:
+  chi2 2.477 against 2.8 at 0.30. The two starts: curves within 0.000 K
+  and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

@@ -63,24 +63,28 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij 0.8570, a_ji
-  -1.6488, b_ij -135.1733, b_ji 829.6658, alpha 0.300; largest
-  correlation 0.982. Catalogue record -> this fit: mean |dT| 0.220 ->
-  0.262 K (95th percentile 0.777 -> 0.507, max 0.898 -> 0.705) over 38
-  bubble points of 1 article(s); mean |dH| 221 -> 39 J/mol (max 481 ->
-  115) over 65 heats of 2 article(s); temperatures of nine that split the
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/diNButylEther-nButanol.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij 0.8570, a_ji -1.6488,
+  b_ij -135.1733, b_ji 829.6658, alpha 0.300; largest correlation 0.982.
+  Catalogue record -> this fit: mean |dT| 0.220 -> 0.262 K (95th
+  percentile 0.777 -> 0.507, max 0.898 -> 0.705) over 38 bubble points of
+  1 article(s); mean |dH| 221 -> 39 J/mol (max 481 -> 115) over 65 heats
+  of 2 article(s); temperatures of nine that split the liquid 0 -> 0;
+  azeotrope at 20 kPa: measured x 0.690, 349.32 K, x 0.728, 349.25 K -> x
+  0.710, 349.20 K. alpha 0.20: chi2 59.92 against 55.82 at 0.30. alpha
+  0.47: chi2 49.12 against 55.82 at 0.30. The two starts: curves within
+  0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/UNIQUAC/diNButylEther-nButanol.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij
+  -111.3781, a_ji 342.7211, b_ij 0.0709, b_ji -0.3869; largest
+  correlation 0.993. Catalogue record -> this fit: mean |dT| 0.221 ->
+  0.288 K (95th percentile 0.773 -> 0.522, max 0.882 -> 0.717) over 38
+  bubble points of 1 article(s); mean |dH| 281 -> 37 J/mol (max 492 ->
+  119) over 65 heats of 2 article(s); temperatures of nine that split the
   liquid 0 -> 0; azeotrope at 20 kPa: measured x 0.690, 349.32 K, x
-  0.728, 349.25 K -> x 0.710, 349.20 K. alpha 0.20: chi2 59.92 against
-  55.82 at 0.30. alpha 0.47: chi2 49.12 against 55.82 at 0.30. The two
-  starts: curves within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED.
-  fit_uniquac: a_ij -111.3781, a_ji 342.7211, b_ij 0.0709, b_ji -0.3869;
-  largest correlation 0.993. Catalogue record -> this fit: mean |dT|
-  0.221 -> 0.288 K (95th percentile 0.773 -> 0.522, max 0.882 -> 0.717)
-  over 38 bubble points of 1 article(s); mean |dH| 281 -> 37 J/mol (max
-  492 -> 119) over 65 heats of 2 article(s); temperatures of nine that
-  split the liquid 0 -> 0; azeotrope at 20 kPa: measured x 0.690, 349.32
-  K, x 0.725, 349.25 K -> x 0.708, 349.20 K. The two starts: curves
-  within 0.000 K and 0.0 J/mol.
+  0.725, 349.25 K -> x 0.708, 349.20 K. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

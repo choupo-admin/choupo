@@ -1,31 +1,47 @@
 /*---------------------------------------------------------------------------*\
   NRTL binary interaction parameters --- isopropanol(i) + dimethylCarbonate(j)
 
-  REGRESSED BY CHOUPO'S CURATION PIPELINE (bin/choupo-curate, DEV.md 4c C282;
-  record docs/design/binary-pairs-from-open-measurements.md) to measured
-  bubble temperatures.  The two articles named under `evidence` are the
-  SOURCE of the measurements; the NIST/TRC ThermoML Archive located them.
-  NO MEASURED POINT IS IN THIS RECORD OR THIS TREE: the case regenerates
-  them from the DOIs and sha256 sums it declares (constant/archiveDatasets).
-  The PARAMETERS are Choupo's own work.
+  FITTED BY CHOUPO (bin/choupo-curate pair isopropanol dimethylCarbonate --with-heats) to measured
+  bubble temperatures AND heats of mixing in one least-squares problem, under
+  the rule of docs/design/binary-pairs-from-open-measurements.md section 14.
+  The articles under `evidence` are the source of the measurements; the
+  NIST/TRC ThermoML Archive located them.  No measured point is in this record
+  or this tree.  The parameters are Choupo's own work.
 
   EQUATION: tau_ij = a_ij + b_ij / T [b in K], G_ij = exp(-alpha tau_ij),
-  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp).
-  a_ij = a_ji = 0 and alpha = 0.30 FIXED, not fitted.
-  FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
-  vapour-pressure records for both pure components.
+  Renon & Prausnitz direction (src/thermo/activityCoefficient/NRTL.cpp);
+  a_ij, a_ji, b_ij, b_ji fitted, alpha 0.30 fixed (one of 0.20, 0.30,
+  0.47). FRAME: ideal-gas vapour, no Poynting term, the catalogue's own
+  vapour-pressure records.
 
-  reviewStatus autoPromoted; humanReviewed false: PROMOTED AUTOMATICALLY by
-  its fitting pipeline (verdict validated against a band declared before the
-  fit, one liquid across its validity span, study triage run), and NO HUMAN
-  HAS REVIEWED IT.  The engine says so on every run that reads it.  A
-  curator who reads the series back against the articles marks it
-  `reviewStatus reviewed; humanReviewed true;`.  Revert with
-  `bin/choupo-curate revert dimethylCarbonate-isopropanol`.
+  CATALOGUE RECORD -> THIS FIT, same points: mean |dT| 0.470 -> 0.075 K
+  (95th percentile 1.203 -> 0.263, max 1.292 -> 0.419) over 116 bubble
+  points of 3 article(s); mean |dH| 1322 -> 39 J/mol (max 1962 -> 102)
+  over 91 heats of 1 article(s); held-out bubble articles (1) 0.184 ->
+  0.201 K (95th percentile 0.453 -> 0.353, max 0.543 -> 0.406);
+  temperatures of nine that split the liquid 0 -> 0; azeotrope at 101.3
+  kPa: measured x 0.685, 352.25 K, x 0.660, 352.28 K -> x 0.650, 352.14
+  K.
 
-  REPRODUCE: run data/curation/pairs/dimethylCarbonate-isopropanol (after `bin/choupo-curate fetch` on it); its fit
-  writes dimethylCarbonate-isopropanol.proposal.dat, which bin/curate/check_regressed_pairs.py holds
-  equal to this record.
+  HELD OUT (whole articles, never fitted, not even at the end): bubble
+  temperatures of 10.1021/je030131q: mean |dT| 0.1837 K under the record
+  it replaces, 0.2007 K under this one.
+
+  reviewStatus autoPromoted; review { by none; }: PROMOTED AUTOMATICALLY by
+  `bin/choupo-curate pairs --with-heats --promote` on 2026-12-25, because the rule accepted
+  it against the catalogue record on the same points (the `curation {}`
+  block), and NO HUMAN HAS REVIEWED IT.  The engine says so on every run that
+  reads it.  It REPLACES the record fitted to bubble temperatures alone in
+  data/curation/pairs/dimethylCarbonate-isopropanol (the git history keeps it; that case still regresses it).
+
+  calorimetricFit true: the heats of mixing were fitted, so where EVERY
+  pair of an NRTL mixture carries the mark the liquid enthalpy takes h^E
+  from this activity model (src/thermo/ThermoPackage.cpp,
+  H_liquid_formation).
+
+  REPRODUCE: `bin/choupo-curate fetch data/curation/heats/dimethylCarbonate-isopropanol`, then run the case; it
+  writes dimethylCarbonate-isopropanol.proposal.dat, which bin/curate/check_regressed_pairs.py
+  (arm s) holds equal to this record.
 \*---------------------------------------------------------------------------*/
 
 recordType binaryInteractionParameters;
@@ -40,29 +56,39 @@ parameters
 {
     i           isopropanol;
     j           dimethylCarbonate;
-    a_ij        0.00000000;
-    b_ij        284.35589461;
-    a_ji        0.00000000;
-    b_ji        62.89655160;
+    a_ij        -1.11074879;
+    b_ij        646.86837544;
+    a_ji        -2.07746979;
+    b_ji        829.60297042;
     alpha       0.30000000;
+    calorimetricFit true;   // heats of mixing fitted (section 14)
 }
 
 provenance
 {
     origin        fitted;
-    method        "fitParameters(T_bubble), Levenberg-Marquardt";
+    method        "fitParameters(T_bubble+HE), Levenberg-Marquardt";
     methodVersion "choupoProps Choupo-dev";
-    fittedInCase  "data/curation/pairs/dimethylCarbonate-isopropanol";
+    fittedInCase  "data/curation/heats/dimethylCarbonate-isopropanol";
     reviewStatus  autoPromoted;
-    humanReviewed false;
-    promotedBy    "bin/choupo-curate pair --promote";
-    promotedDate  "2026-11-10";
+    review        { by none; }   // DEV.md 4c C300 rule 4 (C297): nobody has reviewed it
+    promotedBy    "bin/choupo-curate pairs --with-heats --promote";
+    promotedDate  "2026-12-25";
     reviewReason  "regressed by bin/choupo-curate from archive-transcribed measurements; not yet read back against the articles";
     reuse         "Choupo's own regression; the measured points belong to the cited articles and are not reproduced in this record or this tree";
-    fitDate       "2026-11-10";
+    fitDate       "2026-12-25";
 
     evidence
     (
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-dimethylCarbonate-bubble-j.jct.2011.08.006.dat";
+            doi       "10.1016/j.jct.2011.08.006";
+            sha256    "682a55d05fe8902bbf42f1d947981fa35b0d90029fa727758bcfb6519f239cc6";
+            provenance measured;
+            archiveFile "j.jct.2011.08.006.xml";
+            system    "isopropanol + dimethylCarbonate";
+        }
         {
             role      fit;
             dataset   "constant/archiveExtracts/isopropanol-dimethylCarbonate-bubble-j.jct.2004.09.009.dat";
@@ -72,6 +98,15 @@ provenance
             archiveFile "j.jct.2004.09.009.xml";
             system    "isopropanol + dimethylCarbonate";
             pressure  "101300.000000 Pa";
+        }
+        {
+            role      fit;
+            dataset   "constant/archiveExtracts/isopropanol-dimethylCarbonate-HE-je050052+-b3.dat";
+            doi       "10.1021/je050052+";
+            sha256    "6ceca39c82af129441344920b47dfe48d5a485ce3073353351aa88238b079a97";
+            provenance measured;
+            archiveFile "je050052+.xml";
+            system    "isopropanol + dimethylCarbonate";
         }
         {
             role      validation;
@@ -84,21 +119,21 @@ provenance
             pressure  "95800.000000 Pa";
         }
     );
-    fingerprint "bcd7ed778f4dc0e3";   // of the declaration, frozen before the fit
+    fingerprint "00c2feae1ba6dece";   // of the declaration, frozen before the fit
 
     //  IN-SAMPLE: the model reproducing the very points it was
     //  fitted to.  It is NOT a validation; see the block below.
     weighting     uncertainty;   // chi2 is sum ((T_model - T_exp)/U)^2, dimensionless
-    chi2          4.57923866;
-    rms_K         0.13182485;
-    nDataPoints   32;
-    identifiable  true;
-    maxAbsCorr    0.99354796;
+    chi2          30.27662509;
+    rms_K         0.09201856;
+    nDataPoints   198;
+    identifiable  false;
+    maxAbsCorr    0.98744266;
 
     validity
     {
-        temperature { min 352.25 K; max 361.68 K; }
-        pressure    { min 101300 Pa; max 101300 Pa; }
+        temperature { min 298.15 K; max 361.68 K; }
+        pressure    { min 40000 Pa; max 101300 Pa; }
         note        "the span of the FIT evidence; outside it the pair is an extrapolation";
     }
 }
@@ -110,14 +145,47 @@ validation
     heldOut
     {
         points      9;
-        aad_pct     0.052100;
-        aad_K       0.183697;
+        aad_pct     0.056999;
+        aad_K       0.200669;
         domain_x1   ( 0.180500 0.924000 );
     }
 
     acceptance
     {
-        maxAAD      0.240000;   // per cent
-        origin      "declared before the fit by bin/choupo-curate, the ONE rule of C16: the held-out set's largest stated expanded uncertainty (U95 = 0.32 K) plus the catalogue vapour-pressure model's own error at that set's pure endpoints (dimethylCarbonate +0.504 K, isopropanol -0.231 K; measured with no pair involved), as a percentage of the held-out mean T (351.83 K) = 0.2341 %, rounded UP to two significant figures";
+        maxAAD      0.080600;   // per cent
+        origin      "the catalogue record's own mean error on the held-out articles (0.1837 K) plus 0.1 K, over their mean T (351.83 K)";
     }
+}
+
+curation
+{
+    replacesRecordOf               "data/curation/pairs/dimethylCarbonate-isopropanol";
+    rule                           "bubble temperatures and heats of mixing in one fit (binary-pairs-from-open-measurements.md, section 14)";
+    activityModel                  NRTL;
+    residual                       "T_bubble+HE";
+    objective                      leastSquares;
+    alphaFree                      false;
+    sigmaHE                        116.4 J/mol;
+    outliersDropped                0;
+    bubbleArticles                 3;
+    bubbleArticlesHeldOut          1;
+    bubblePoints                   116;
+    meanAbsError                   0.0750 K;
+    meanAbsErrorBefore             0.4703 K;
+    p95AbsError                    0.2631 K;
+    p95AbsErrorBefore              1.2029 K;
+    maxAbsError                    0.4192 K;
+    maxAbsErrorBefore              1.2921 K;
+    heldOutMeanAbsError            0.2007 K;
+    heldOutMeanAbsErrorBefore      0.1837 K;
+    heatArticles                   1;
+    heatArticlesHeldOut            0;
+    heatPoints                     91;
+    heatMeanAbsError               38.6 J/mol;
+    heatMeanAbsErrorBefore         1322.1 J/mol;
+    heatMaxAbsError                101.8 J/mol;
+    oneLiquid                      true;
+    acceptance                     againstCatalogueRecord;
+    failed                         (  );
+    verdict                        accepted;
 }

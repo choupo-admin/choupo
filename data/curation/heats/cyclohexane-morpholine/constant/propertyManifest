@@ -50,8 +50,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/cyclohexane-morpholine.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "ae77575eec908d7967c9a808a99863af540d90760d1e5c94d5516704f848dbd2";
+            computationalSha256 "c0e1a35ddc1633b4b07a3518a774e6a3df14b42e649719c6776856c1376e5185";
+            origin        "data/standards/parameters/UNIQUAC/cyclohexane-morpholine.dat";
+            originSha256  "01cc8bf105267d47b1036c9e64bec2785ab2330b2018ff2d8627aa98978fc1ae";
+            release       Choupo-2608;
         }
     }
 }

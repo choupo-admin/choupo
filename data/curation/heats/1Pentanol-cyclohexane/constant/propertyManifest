@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/1Pentanol-cyclohexane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "f2c0c1ffd0ca3c230d2902d9215878fef3b00cdee8c7c0866734e27702d775cd";
+            computationalSha256 "d178fcb033fac1d82b0aa201f7273bec995bf44c035add37ec3a498f844c0fe4";
+            origin        "data/standards/parameters/NRTL/1Pentanol-cyclohexane.dat";
+            originSha256  "6245c9c380b712fd970ef97d977b3607230cdb27c34dccbfd6f7f870f6a2c3c2";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/1Pentanol-cyclohexane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "39918edfe2f26d10090faeb777efd5e73fb7f41e9dd7304c01c2462ac3c13157";
+            computationalSha256 "933063a8b64937a639e18c73c659ddbac405436cdb700f01953619c41a9f6957";
+            origin        "data/standards/parameters/UNIQUAC/1Pentanol-cyclohexane.dat";
+            originSha256  "4cb2ea5a7a40878420b14bc474014cc8ca2eb713ee42e6f569e0bc9554ca01b8";
+            release       Choupo-2608;
         }
     }
 }

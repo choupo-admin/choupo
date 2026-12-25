@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/UNIQUAC/nButylFormate-nHeptane.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "117758e687f4a86b9b38a6faf8e7da40899593ee48d4ce9e2d0673a43f50ef01";
+            computationalSha256 "2604b68989269811e5374332e1e71284eb13074406bba0222427600b0fe95b8a";
+            origin        "data/standards/parameters/UNIQUAC/nButylFormate-nHeptane.dat";
+            originSha256  "4493751236b83f7ff38ae917844aaf0cf374f5a65135f9242d0e0600efe5a2ff";
+            release       Choupo-2608;
         }
     }
 }

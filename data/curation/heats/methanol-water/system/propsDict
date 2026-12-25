@@ -62,9 +62,11 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.8738, a_ji
-  3.0400, b_ij 809.4673, b_ji -987.3579, alpha 0.300; largest correlation
-  0.925. Catalogue record -> this fit: mean |dT| 0.583 -> 0.484 K (95th
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/methanol-water.dat (reviewStatus
+  autoPromoted, review by none). fit_nrtl: a_ij -1.8738, a_ji 3.0400,
+  b_ij 809.4673, b_ji -987.3579, alpha 0.300; largest correlation 0.925.
+  Catalogue record -> this fit: mean |dT| 0.583 -> 0.484 K (95th
   percentile 1.827 -> 1.458, max 2.610 -> 2.616) over 158 bubble points
   of 9 article(s); mean |dH| 697 -> 65 J/mol (max 1199 -> 205) over 151
   heats of 2 article(s); held-out bubble articles (3) 0.804 -> 0.682 K

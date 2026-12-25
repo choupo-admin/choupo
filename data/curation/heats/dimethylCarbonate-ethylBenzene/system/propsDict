@@ -51,14 +51,17 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.7215, a_ji
-  0.6494, b_ij 187.1891, b_ji 175.4699, alpha 0.300; largest correlation
-  0.993. Catalogue record -> this fit: mean |dT| 0.137 -> 0.108 K (95th
-  percentile 0.290 -> 0.210, max 0.334 -> 0.279) over 11 bubble points of
-  1 article(s); mean |dH| 259 -> 7 J/mol (max 414 -> 21) over 19 heats of
-  1 article(s); temperatures of nine that split the liquid 0 -> 0. alpha
-  0.20: chi2 2.138 against 2.172 at 0.30. alpha 0.47: chi2 2.491 against
-  2.172 at 0.30. The two starts: curves within 0.000 K and 0.0 J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/dimethylCarbonate-ethylBenzene.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -0.7215,
+  a_ji 0.6494, b_ij 187.1891, b_ji 175.4699, alpha 0.300; largest
+  correlation 0.993. Catalogue record -> this fit: mean |dT| 0.137 ->
+  0.108 K (95th percentile 0.290 -> 0.210, max 0.334 -> 0.279) over 11
+  bubble points of 1 article(s); mean |dH| 259 -> 7 J/mol (max 414 -> 21)
+  over 19 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. alpha 0.20: chi2 2.138 against 2.172 at 0.30. alpha
+  0.47: chi2 2.491 against 2.172 at 0.30. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

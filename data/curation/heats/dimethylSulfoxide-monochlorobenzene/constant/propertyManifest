@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/dimethylSulfoxide-monochlorobenzene.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "9e806794dad5b9c223c07d8202c3c5d94dcfef26223c38bd9a1ba4f91ec52f9f";
+            computationalSha256 "ebba964f7e00f7d68481a58f3ffc812ca7abb58233c6877815181ca168281b1e";
+            origin        "data/standards/parameters/NRTL/dimethylSulfoxide-monochlorobenzene.dat";
+            originSha256  "3bbd86905e26adcbd1b92343ab00269548d1242512cac1150e4d202fb584b936";
+            release       Choupo-2608;
         }
     }
 }

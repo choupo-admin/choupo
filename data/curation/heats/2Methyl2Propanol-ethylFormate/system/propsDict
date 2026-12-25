@@ -51,15 +51,17 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -1.5696, a_ji
-  -1.3786, b_ij 689.2242, b_ji 525.9216, alpha 0.300; largest correlation
-  0.995. Catalogue record -> this fit: mean |dT| 0.145 -> 0.098 K (95th
-  percentile 0.245 -> 0.243, max 0.253 -> 0.276) over 34 bubble points of
-  1 article(s); mean |dH| 1416 -> 77 J/mol (max 1996 -> 133) over 35
-  heats of 1 article(s); temperatures of nine that split the liquid 0 ->
-  0. alpha 0.20: chi2 60.32 against 64.46 at 0.30. alpha 0.47: chi2 77.33
-  against 64.46 at 0.30. The two starts: curves within 0.000 K and 0.0
-  J/mol.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/2Methyl2Propanol-ethylFormate.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -1.5696,
+  a_ji -1.3786, b_ij 689.2242, b_ji 525.9216, alpha 0.300; largest
+  correlation 0.995. Catalogue record -> this fit: mean |dT| 0.145 ->
+  0.098 K (95th percentile 0.245 -> 0.243, max 0.253 -> 0.276) over 34
+  bubble points of 1 article(s); mean |dH| 1416 -> 77 J/mol (max 1996 ->
+  133) over 35 heats of 1 article(s); temperatures of nine that split the
+  liquid 0 -> 0. alpha 0.20: chi2 60.32 against 64.46 at 0.30. alpha
+  0.47: chi2 77.33 against 64.46 at 0.30. The two starts: curves within
+  0.000 K and 0.0 J/mol.
   @@RESULT-END@@
 \*---------------------------------------------------------------------------*/
 

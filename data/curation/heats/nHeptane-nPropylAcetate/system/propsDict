@@ -60,18 +60,22 @@
   @@DECLARATION-END@@
 
   @@RESULT-BEGIN@@
-  WHAT THE RUN FOUND. NRTL: ACCEPTED. fit_nrtl: a_ij -0.2807, a_ji
-  -0.8515, b_ij 209.6062, b_ji 491.6997, alpha 0.300; largest correlation
-  0.985. Catalogue record -> this fit: mean |dT| 0.135 -> 0.093 K (95th
-  percentile 0.326 -> 0.270, max 0.410 -> 0.440) over 32 bubble points of
-  1 article(s); mean |dH| 491 -> 25 J/mol (max 733 -> 63) over 46 heats
-  of 3 article(s); held-out heat articles (1) 494 -> 43 J/mol (max 700 ->
-  63); temperatures of nine that split the liquid 0 -> 0; azeotrope at
-  101.32 kPa: measured x 0.445, 367.05 K, x 0.432, 367.22 K -> x 0.420,
-  367.12 K. alpha 0.20: chi2 39.42 against 39.07 at 0.30. alpha 0.47:
-  chi2 40.13 against 39.07 at 0.30. The two starts: curves within 0.000 K
-  and 0.0 J/mol. UNIQUAC: ACCEPTED. fit_uniquac: a_ij -2.2580, a_ji
-  180.8811, b_ij -0.1199, b_ji -0.1497; largest correlation 0.995.
+  WHAT THE RUN FOUND. NRTL: ACCEPTED, PROMOTED on 2026-12-25 into
+  data/standards/parameters/NRTL/nHeptane-nPropylAcetate.dat
+  (reviewStatus autoPromoted, review by none). fit_nrtl: a_ij -0.2807,
+  a_ji -0.8515, b_ij 209.6062, b_ji 491.6997, alpha 0.300; largest
+  correlation 0.985. Catalogue record -> this fit: mean |dT| 0.135 ->
+  0.093 K (95th percentile 0.326 -> 0.270, max 0.410 -> 0.440) over 32
+  bubble points of 1 article(s); mean |dH| 491 -> 25 J/mol (max 733 ->
+  63) over 46 heats of 3 article(s); held-out heat articles (1) 494 -> 43
+  J/mol (max 700 -> 63); temperatures of nine that split the liquid 0 ->
+  0; azeotrope at 101.32 kPa: measured x 0.445, 367.05 K, x 0.432, 367.22
+  K -> x 0.420, 367.12 K. alpha 0.20: chi2 39.42 against 39.07 at 0.30.
+  alpha 0.47: chi2 40.13 against 39.07 at 0.30. The two starts: curves
+  within 0.000 K and 0.0 J/mol. UNIQUAC: ACCEPTED, PROMOTED on 2026-12-25
+  into data/standards/parameters/UNIQUAC/nHeptane-nPropylAcetate.dat
+  (reviewStatus autoPromoted, review by none). fit_uniquac: a_ij -2.2580,
+  a_ji 180.8811, b_ij -0.1199, b_ji -0.1497; largest correlation 0.995.
   Catalogue record -> this fit: mean |dT| 0.135 -> 0.093 K (95th
   percentile 0.327 -> 0.272, max 0.410 -> 0.440) over 32 bubble points of
   1 article(s); mean |dH| 490 -> 25 J/mol (max 724 -> 57) over 46 heats

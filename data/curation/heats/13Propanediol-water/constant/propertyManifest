@@ -54,8 +54,12 @@ propertyManifest
         }
         "parameters/NRTL/13Propanediol-water.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "c9b712cdee4f8fff83454fa0d161c63865f1cbf519f8c5d533db2e987b3b0378";
+            computationalSha256 "2fd771c237eae8e593eb2a792341c95bbd2bc6203f2096cab016341d71ed0b54";
+            origin        "data/standards/parameters/NRTL/13Propanediol-water.dat";
+            originSha256  "9e2efe81d094d1233ce0ebf5afb94d4f0193f0586cd390e1230abe548a500b52";
+            release       Choupo-2608;
         }
     }
 }

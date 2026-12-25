@@ -45,13 +45,21 @@ propertyManifest
         }
         "parameters/NRTL/1Propanol-ethylLactate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "1f33fca6a23365e6e7af2efe3e238f259d32624b749cfff407594e6e579ec5e6";
+            computationalSha256 "9a63f51b6d75e6834536de93a66efc512805b4917f1a5fc7b625ca31f577b5d0";
+            origin        "data/standards/parameters/NRTL/1Propanol-ethylLactate.dat";
+            originSha256  "da5acac4874a189b62486a16f34a6b2c6c3f4c755887b60c0c39faef4b2284cb";
+            release       Choupo-2608;
         }
         "parameters/UNIQUAC/1Propanol-ethylLactate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "f5f349c740d3787e57ded21ef331b06b40af024ee295f29406c4be630a978d8f";
+            computationalSha256 "e0ab652829bf654b4bac4a0871a466210b42892ec28ebd3b096230bd120b7761";
+            origin        "data/standards/parameters/UNIQUAC/1Propanol-ethylLactate.dat";
+            originSha256  "105779d4b846f51228ed94a86ae31ee892b66005e444f618d7b0e517b2c3b17f";
+            release       Choupo-2608;
         }
     }
 }

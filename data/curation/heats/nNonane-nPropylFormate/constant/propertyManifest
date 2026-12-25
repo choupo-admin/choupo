@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/nNonane-nPropylFormate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "e202198c48770726f21ea9d77dc7f23ceacef37a8b1f6404855bf42cc6878c08";
+            computationalSha256 "ccc04e274c0277bb639317784a0359879053f418db175d4012c444fdaabbb6de";
+            origin        "data/standards/parameters/NRTL/nNonane-nPropylFormate.dat";
+            originSha256  "af8e63d13b6faa1144688f45a41107c46e6aaf6eec6a26c52993183d3f1e8b23";
+            release       Choupo-2608;
         }
     }
 }
