@@ -16,8 +16,8 @@ MW          107.1560;      // kg/kmol, from the formula (IUPAC standard atomic w
 Tc          624;      // K, measured (provenance.Tc)
 Pc          38.5;      // bar, measured (provenance.Pc)
 omega       0.3510;      // [-], fitted to the vapour pressures (provenance.omega)
-Tb          417.15;      // K, measured (provenance.Tb)
-HvapTb      37847;      // J/mol at Tb, from the slope of the fitted vapour pressure (provenance.HvapTb)
+Tb          417.19;      // K, measured (provenance.Tb)
+HvapTb      37844;      // J/mol at Tb, from the slope of the fitted vapour pressure (provenance.HvapTb)
 
 standardThermochemistry
 {
@@ -128,9 +128,9 @@ provenance
     Tb
     {
         origin        measured;
-        method        "measured at 101.325 kPa; the fitted curve gives 1.020 atm there";
-        source        "Zieborak, K.; Maczynska, Z.; Maczynski, A. Rocz. Chem. 32 (1958) 85, via the DECHEMA vapour-liquid equilibrium collection; the article was not opened";
-        notes         "the vapour-pressure equation of Herington and Martin 1953 (10.1039/tf9534900154), 352-417.5 K, gives 417.19 K, read via the NIST WebBook, the article was not opened";
+        method        "the temperature at which the measured vapour-pressure equation, 352-417.5 K, gives 101.325 kPa; the fitted curve gives 1.021 atm there";
+        source        "Herington, E.F.G.; Martin, J.F. Trans. Faraday Soc. 49 (1953) 154-162, read via the NIST WebBook; the article was not opened";
+        doi           "10.1039/tf9534900154";
         reviewStatus  interim;
     }
     HvapTb
@@ -141,7 +141,7 @@ provenance
         (
             { quantity "critical temperature"; value 624; unit K; doi "10.1021/je050221q"; }
             { quantity "critical pressure"; value 38.5; unit bar; doi "10.1021/je050221q"; }
-            { quantity "normal boiling temperature"; value 417.15; unit K; source "Zieborak, K.; Maczynska, Z.; Maczynski, A. Rocz. Chem. 32 (1958) 85, via the DECHEMA vapour-liquid equilibrium collection; the article was not opened"; doi "none: no DOI was found"; }
+            { quantity "normal boiling temperature"; value 417.19; unit K; doi "10.1039/tf9534900154"; }
             { quantity "omega, the fitted parameter of the vapour pressure"; value 0.3510; unit "-"; doi "10.1016/j.fluid.2005.11.016"; }
         );
         derivedBy     "bin/curate/components_aw.py";
@@ -191,7 +191,7 @@ provenance
         fitGradeMaxRelativeError_pct 0.4362;
         reviewReason  "the measurements are read from the archive's transcription, not from the articles";
         uncertainty   "mean error 0.15 %, largest 0.44 %, on 20 points of 2 article(s), 263.15-353.15 K";
-        notes         "The fitted points come from one laboratory. Four others agree within 3.5 % up to the boiling point; the equation of Herington and Martin 1953, 353-417 K, read via the NIST WebBook, lies 2.1 to 2.7 % below the curve";
+        notes         "The fitted points come from one laboratory and stop at 353 K, 64 K below the boiling point. From there to 417 K the curve is 2.1 to 2.7 % above the equation of Herington and Martin 1953 (10.1039/tf9534900154), read via the NIST WebBook";
         evidence
         (
             { doi "10.1016/j.fluid.2005.11.016"; articleSha256 "7da68b8fb1ddaeea8e55523196fa608e3a112961a6ed28626a6b0b4b95c31957"; pointsKept 10; pointsDropped 0; provenance measured; }

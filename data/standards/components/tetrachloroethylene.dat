@@ -1,7 +1,7 @@
 /*--------------------------------*- Choupo -*-----------------------*\
   Component: tetrachloroethylene  (tetrachloroethene, perchloroethylene; CAS 127-18-4)
   Written by bin/curate/components_aw.py; every value's source is in provenance.
-  MEASURED: Tc, Tb, liquid Cp at 298.15 K; the evaluated dHf_298; ideal-gas Cp and s_298 from the NIST-JANAF table.
+  MEASURED: Tc, Tb, liquid Cp at 298.15 K; the evaluated dHf_298; ideal-gas Cp and s_298 of the NASA report.
   FITTED to measurements: omega and the vapour pressure (one number), Vliq.
   ESTIMATED: Pc (Joback).
   No measured series is reproduced here.
@@ -22,7 +22,7 @@ HvapTb      34843;      // J/mol at Tb, from the slope of the fitted vapour pres
 standardThermochemistry
 {
     dHf_298   -24200;        // J/mol, ideal gas, evaluated (provenance.dHf_298)
-    s_298     343.42;        // J/(mol K), ideal gas, evaluated (provenance.s_298)
+    s_298     341.034;        // J/(mol K), ideal gas, evaluated (provenance.s_298)
 
     //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K.  The gas less the
     //  liquid enthalpy of formation of the review (-24.2 and -63.9 kJ/mol).
@@ -53,10 +53,14 @@ Vliq        1.02690e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
 
 idealGasHeatCapacity
 {
-    model         polynomial;
-    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2 + a3 T^3, NIST-JANAF table (provenance.idealGasHeatCapacity)
-    coefficients  (43.3224  0.248076  -2.789791e-04  1.160085e-07);
-    Trange        (298  800);
+    //  NASA/TP-2002-211556 eq. (1), Cp/R = a1/T^2 + a2/T + a3 + a4 T + a5 T^2
+    //  + a6 T^3 + a7 T^4; appendix D, p. 87, entry C2CL4, a1..a7 as printed.
+    model    NASA9;
+    Tlow     200;
+    Tcommon  1000;
+    Thigh    6000;
+    low      ( 3.746258300e+04 -8.481775630e+02 1.009156110e+01 1.845463613e-02 -2.390899444e-05 1.514828257e-08 -3.841119320e-12 );
+    high     ( -3.001315659e+05 -1.132407598e+03 1.683072470e+01 -3.288792490e-04 7.220907030e-08 -8.245332690e-12 3.810112780e-16 );
 }
 
 liquidHeatCapacity
@@ -172,15 +176,17 @@ provenance
         source        "Manion, J.A. Evaluated Enthalpies of Formation of the Stable Closed Shell C1 and C2 Chlorinated Hydrocarbons. J. Phys. Chem. Ref. Data 31 (2002) 123-172, section 5.7";
         doi           "10.1063/1.1420703";
         uncertainty   "+-4.0 kJ/mol";
-        notes         "Not used: -10.8 kJ/mol of Domalski and Hearing 1993, which rests on one combustion measurement of 1938 that this evaluation does not believe reliable, and -12.4 of the NIST-JANAF table";
+        notes         "Not used: -10.8 kJ/mol of Domalski and Hearing 1993, which rests on one combustion measurement of 1938 that this evaluation does not believe reliable. NASA/TP-2002-211556 takes the same -24.2 from the same evaluation";
         reviewStatus  interim;
     }
     s_298
     {
         origin        literature;
-        method        "ideal-gas value at 298.15 K and 1 bar";
-        source        "Chase, M.W., Jr. NIST-JANAF Thermochemical Tables, 4th ed. J. Phys. Chem. Ref. Data Monograph 9 (1998), table C-117, tetrachloroethene, ideal gas, read on the table's page at janaf.nist.gov";
-        notes         "third law: 343.0 from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar). The NASA Glenn coefficients (NASA/TP-2002-211556) give 341.03, and the same -24.2 kJ/mol for the enthalpy";
+        method        "ideal-gas value at 298.15 K and 1 bar, Table B1, p. 15, entry C2CL4";
+        source        "McBride, B.J.; Zehe, M.J.; Gordon, S. NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species. NASA/TP-2002-211556 (2002)";
+        licence       publicDomain;
+        uncertainty   "not quantified by the source";
+        notes         "third law: 343.0, 0.6 % higher, from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar). The NIST-JANAF table is 0.7 % higher";
         reviewStatus  interim;
     }
     vaporPressure
@@ -263,9 +269,10 @@ provenance
     idealGasHeatCapacity
     {
         origin        literature;
-        method        "cubic in T through the table's values from 298.15 to 800 K, within 0.07 J/(mol K); the table is statistical, computed from spectra";
-        source        "Chase, M.W., Jr. NIST-JANAF Thermochemical Tables, 4th ed. J. Phys. Chem. Ref. Data Monograph 9 (1998), table C-117, tetrachloroethene, ideal gas, read on the table's page at janaf.nist.gov";
-        uncertainty   "evaluated, not calorimetric; Joback's estimate is 3 to 5 % lower over the range";
+        method        "NASA/TP-2002-211556 appendix D, p. 87, entry C2CL4, a1..a7 of the 200-1000 K and 1000-6000 K intervals, as printed";
+        source        "McBride, B.J.; Zehe, M.J.; Gordon, S. NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species. NASA/TP-2002-211556 (2002)";
+        licence       publicDomain;
+        uncertainty   "not quantified by the source; Joback's estimate is 3 to 5 % lower from 298 to 800 K";
         reviewStatus  interim;
     }
 }

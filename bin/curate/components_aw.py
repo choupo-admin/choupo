@@ -28,8 +28,8 @@ written into the tree, the record carries DOI, sha256 and counts.
 CHOUPO_THERMOML_HOME names the cache where it is not thirdParty/thermoml.
 
 WHAT THE ARCHIVE DOES NOT SAY is entered in the table D, one key per need:
-  points    vapour-pressure points entered by hand, each with its article
-            (REFS gives the reference and, in `via`, where it was really read);
+  points    vapour-pressure points entered by hand, each with the DOI of its
+            article (the archive's normal boiling points, which harvest skips);
   leaveOut  articles whose vapour-pressure points are not used, each with its
             reason: a contradiction, or a series printed again;
   Tb        a stated boiling point with its own source, where the straight line
@@ -39,7 +39,9 @@ WHAT THE ARCHIVE DOES NOT SAY is entered in the table D, one key per need:
   estimated ESTIMATES of Tc or Pc by Joback, with the error of the method.  Tc
             uses the MEASURED boiling point, so its method is worded apart from
             the plain `Joback`, whose Tc comes from an estimated one;
-  cpGas     an ideal-gas heat capacity that is not Joback's;
+  cpGas     an ideal-gas heat capacity that is not Joback's (NASA nine-term form);
+  Trange    the stated window of a curve that ONE measured point determines: the
+            interval over which it was compared with an independent equation;
   notes     a plain sentence for the provenance entry of the key.
 A value found through a compilation says `via`: the article was not opened.
 
@@ -84,24 +86,13 @@ VP_ONE_LAB = ("the vapour pressure comes from one laboratory, and no measured he
 DH = ("Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen "
       "Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159", "10.1063/1.555927")
 
-CHASE = ("Chase, M.W., Jr. NIST-JANAF Thermochemical Tables, 4th ed. J. Phys. Chem. Ref. Data Monograph 9 (1998), "
-         "table C-117, tetrachloroethene, ideal gas, read on the table's page at janaf.nist.gov", None)
+NASA = ("McBride, B.J.; Zehe, M.J.; Gordon, S. NASA Glenn Coefficients for Calculating Thermodynamic Properties "
+        "of Individual Species. NASA/TP-2002-211556 (2002)", None)
 MANION = ("Manion, J.A. Evaluated Enthalpies of Formation of the Stable Closed Shell C1 and C2 Chlorinated "
           "Hydrocarbons. J. Phys. Chem. Ref. Data 31 (2002) 123-172, section 5.7", "10.1063/1.1420703")
 JOBACK_REID = ("Joback, K.G.; Reid, R.C. Chem. Eng. Commun. 57 (1987) 233-243", "10.1080/00986448708960487")
 ETHER_ERR = {"Tc": "median error 0.5 %, one in ten above 1.7 %, with a measured boiling point",
              "Pc": "median error 2.9 %, one in ten above 11.7 %"}
-#  Articles of the points entered by hand: (reference, via).  No DOI: the key is a word.
-PRINTED = "the DECHEMA vapour-liquid equilibrium collection; the article was not opened"
-REFS = {
- "10.1016/0021-9614(78)90096-4": ("Abe, Nakanishi, Touhara, J. Chem. Thermodyn. 10 (1978) 483", PRINTED),
- "10.1016/0021-9614(76)90084-7": ("Nakanishi et al., J. Chem. Thermodyn. 8 (1976)", PRINTED),
- "10.1016/0021-9614(77)90165-3": ("Warycha, J. Chem. Thermodyn. 9 (1977)", PRINTED),
- "Assal1966": ("Assal, Bull. Acad. Pol. Sci., Ser. Sci. Chim. Geol. Geogr. 14 (1966) 683", PRINTED),
- "10.1016/j.tca.2007.08.008": ("Radhamma et al., Thermochim. Acta (2007)", None),
- "10.1016/j.jct.2004.11.013": ("Kumari et al., J. Chem. Thermodyn. (2005)", None),
-}
-
 #  Tc K, Pc MPa as printed (recommended values of the IUPAC review's Table 1;
 #  the two acrylates: the measurement of the article cited, +- its uncertainty).
 #  gas = (dHf kJ/mol, s J/(mol K), Cp at 298.15 K or None, the review's codes);
@@ -153,25 +144,22 @@ D = {
     joback=[("CH3", 1), ("arCH", 4), ("arC", 1), ("reN", 1)],
     unifac=[("C5H4N", 1), ("CH3", 1)], Tc=621.0, Pc=4.62, crit=P9,
     gas=(99.2, 325.01, 100.0, "63SCO/HUB (dHf), 69STU/WES (s, Cp)"), liq=56.7, cpl=(158.41, "63SCO/HUB"),
-    points=[(298.15, 1.5732, "10.1016/0021-9614(78)90096-4"), (308.15, 2.6704, "10.1016/0021-9614(78)90096-4"),
-            (318.15, 4.4116, "10.1016/0021-9614(78)90096-4"), (318.15, 4.481, "10.1016/0021-9614(76)90084-7"),
-            (313.15, 3.4317, "10.1016/0021-9614(77)90165-3"), (402.35, 101.325, "Assal1966")],
-    leaveOut={q: "one laboratory gives 94.7 kPa at 398.05 K in one article and at 400.25 K in the other; the first is 4.9 % off every other measurement"
+    leaveOut={q: "one laboratory gives 94.7 kPa at 398.05 K in one article and at 400.25 K in the other; they are 2.2 K apart and cannot both be right"
               for q in ("10.1016/j.jct.2004.11.015", "10.1021/je020148t")},
-    Tb=402.2,
+    Tb=402.2, Trange=(353, 441),
     src={"Tb": dict(method="measured at 101.3 kPa, standard uncertainty 0.2 K", doi="10.1021/acs.jced.6b00713")},
-    notes={"Tb": "Assal 1966 gives 402.35 K at 101.325 kPa; the vapour-pressure equation of Scott et al. 1963 (10.1021/j100797a034), 353-441 K, gives 402.52 K, read via the NIST WebBook, the article was not opened",
-           "vaporPressure": "Four laboratories agree; only one has more than one temperature, and there is no point between 318 and 402 K. Over that gap the curve lies 0.8 to 1.1 % above the equation of Scott et al. 1963 (353-441 K), read via the NIST WebBook",
+    notes={"Tb": "the vapour-pressure equation of Scott et al. 1963 (10.1021/j100797a034), 353-441 K, gives 402.52 K, read via the NIST WebBook, the article was not opened",
+           "vaporPressure": "ONE measured point, the normal boiling point, determines the one parameter of the curve; there is no fit and no residual. Compared with the equation of Scott et al. 1963 (10.1021/j100797a034), read via the NIST WebBook, the curve is 1.2 % higher at 353 K, 0.9 % at 402 K and 1.0 % at 441 K; Trange is that interval. Outside it the curve was not compared with a measured pressure",
            "HvapTb": "the same curve gives heats within 0.6 % of the calorimetry of Majer et al. 1984 (10.1016/0021-9614(84)90128-9) at 313, 343 and 368 K, read via the NIST WebBook",
-           "s_298": "third law: the measured liquid entropy of the same review (217.86, code 63SCO/HUB) plus the heat of vaporisation over T and R ln(Psat/1 bar) gives 325.7",
+           "s_298": "third law: the measured liquid entropy of the same review (217.86, code 63SCO/HUB) plus the heat of vaporisation over T and R ln(Psat/1 bar), with this curve, gives 325.8",
            "liquidHeatCapacity": "two later sets, 10.1016/j.tca.2013.06.033 and 10.1021/je4004965, give 158.86 at the same temperature"}),
  "26Dimethylpyridine": dict(key="OISVCGZHLKNMSJ-UHFFFAOYSA-N", formula="C7H9N", cas="108-48-5",
     label="2,6-dimethylpyridine, 2,6-lutidine", smiles="Cc1cccc(C)n1",
     joback=[("CH3", 2), ("arCH", 3), ("arC", 2), ("reN", 1)],
     unifac=[("C5H3N", 1), ("CH3", 2)], Tc=624.0, Pc=3.85, crit=P9,
-    gas=(58.7, 356.0, None, "60COX; the liquid, 58COX/GUN"), liq=12.72, cpl="zabransky", Tb=417.15,
-    src={"Tb": dict(method="measured at 101.325 kPa",
-                    source="Zieborak, K.; Maczynska, Z.; Maczynski, A. Rocz. Chem. 32 (1958) 85, via " + PRINTED),
+    gas=(58.7, 356.0, None, "60COX; the liquid, 58COX/GUN"), liq=12.72, cpl="zabransky", Tb=417.19,
+    src={"Tb": dict(method="the temperature at which the measured vapour-pressure equation, 352-417.5 K, gives 101.325 kPa",
+                    source=("Herington, E.F.G.; Martin, J.F. Trans. Faraday Soc. 49 (1953) 154-162, read via the NIST WebBook; the article was not opened", "10.1039/tf9534900154")),
          "s_298": dict(origin="derived", word="DERIVED from the measured liquid entropy",
              method="third law: S(liquid, 298.15 K) + dHvap/T + R ln(Psat/1 bar) = 244.24 + 45400/298.15 + R ln(0.00785) = 356.2, written 356",
              inputs=[("entropy of the liquid, 298.15 K", 244.24, "J/mol/K", 'source "Steele et al. 1986, report NIPER-188, via the NIST WebBook; the report was not opened"; doi "none: a report, no DOI"'),
@@ -179,8 +167,7 @@ D = {
                      ("vapour pressure, 298.15 K", 0.785, "kPa", 'source "the fitted curve of this record"; doi "10.1016/j.fluid.2005.11.016"')],
              uncertainty="+-2 J/(mol K)")},
     notes={"Pc": "one laboratory (Steele et al. 1995, 10.1006/jcht.1995.0030), from a fit to measured vapour pressures, not read directly at the critical point",
-           "Tb": "the vapour-pressure equation of Herington and Martin 1953 (10.1039/tf9534900154), 352-417.5 K, gives 417.19 K, read via the NIST WebBook, the article was not opened",
-           "vaporPressure": "The fitted points come from one laboratory. Four others agree within 3.5 % up to the boiling point; the equation of Herington and Martin 1953, 353-417 K, read via the NIST WebBook, lies 2.1 to 2.7 % below the curve",
+           "vaporPressure": "The fitted points come from one laboratory and stop at 353 K, 64 K below the boiling point. From there to 417 K the curve is 2.1 to 2.7 % above the equation of Herington and Martin 1953 (10.1039/tf9534900154), read via the NIST WebBook",
            "HvapTb": "the same curve gives heats within 0.4 % of the calorimetry of Majer et al. 1985 (10.1016/0021-9614(85)90133-8) at 313, 343 and 368 K, read via the NIST WebBook",
            "Vliq": "two laboratories with one point each, 293.15 and 298.15 K; they agree within 0.02 %",
            "liquidHeatCapacity": "185.28 J/(mol K) at 298.15 K; Steele et al. 1986 measured 185.17, read via the NIST WebBook",
@@ -189,24 +176,26 @@ D = {
     label="tetrachloroethene, perchloroethylene", smiles="ClC(Cl)=C(Cl)Cl", joback=[("eC", 2), ("Cl", 4)],
     unifac=[("C=C", 1), ("Cl_C=C_", 4)], Tc=611.0, crit=P10,
     estimated={"Pc": "median error 6 %, one in ten above 14 %"},
-    gas=(-24.2, 343.42, None, None), liq=-63.9, cpl=(146.48, "82GRO/ING"),
+    gas=(-24.2, 341.034, None, None), liq=-63.9, cpl=(146.48, "82GRO/ING"),
     points=[(394.15, 101.325, "10.1016/j.tca.2007.08.008"), (394.45, 101.325, "10.1016/j.jct.2004.11.013")],
     leaveOut={q: "the series of 10.1016/j.fluid.2004.02.021 printed again: counted once"
               for q in ("10.1016/j.fluid.2004.10.025", "10.1016/j.jct.2005.06.003")},
     Tb=394.2,
-    cpGas=dict(cp=(43.32237, 0.248076, -2.789791e-4, 1.160085e-7), Trange=(298, 800), head="NIST-JANAF table",
-               method="cubic in T through the table's values from 298.15 to 800 K, within 0.07 J/(mol K); the table is statistical, computed from spectra",
-               source=CHASE, uncertainty="evaluated, not calorimetric; Joback's estimate is 3 to 5 % lower over the range"),
+    cpGas=dict(Tlow=200, Tcommon=1000, Thigh=6000, page="p. 87, entry C2CL4", source=NASA, licence="publicDomain",
+               low="3.746258300e+04 -8.481775630e+02 1.009156110e+01 1.845463613e-02 -2.390899444e-05 1.514828257e-08 -3.841119320e-12",
+               high="-3.001315659e+05 -1.132407598e+03 1.683072470e+01 -3.288792490e-04 7.220907030e-08 -8.245332690e-12 3.810112780e-16",
+               method="NASA/TP-2002-211556 appendix D, p. 87, entry C2CL4, a1..a7 of the 200-1000 K and 1000-6000 K intervals, as printed",
+               uncertainty="not quantified by the source; Joback's estimate is 3 to 5 % lower from 298 to 800 K"),
     src={"Tb": dict(method="measured in three articles: 394.15, 394.15 and 394.45 K",
                     doi="10.1021/je020065c; 10.1016/j.tca.2007.08.008; 10.1016/j.jct.2004.11.013"),
          "Tc": dict(uncertainty="+-5 K"),
          "dHf_298": dict(method="evaluated from reaction equilibria", source=MANION, uncertainty="+-4.0 kJ/mol"),
-         "s_298": dict(method="ideal-gas value at 298.15 K and 1 bar", source=CHASE),
+         "s_298": dict(method="ideal-gas value at 298.15 K and 1 bar, Table B1, p. 15, entry C2CL4", source=NASA, licence="publicDomain", uncertainty="not quantified by the source"),
          "vaporisation": dict(method="ideal-gas less liquid enthalpy of formation at 298.15 K, both of the same evaluation", source=MANION)},
     notes={"Tc": "one measurement, Gonikberg and Zhulin 1959, 338 +-2 C, with decomposition observed",
            "Pc": "no measured value was found. The measured vapour pressures fit best near 4.40 MPa at this Tc. Tc and Pc go together: do not change one alone",
-           "dHf_298": "Not used: -10.8 kJ/mol of Domalski and Hearing 1993, which rests on one combustion measurement of 1938 that this evaluation does not believe reliable, and -12.4 of the NIST-JANAF table",
-           "s_298": "third law: 343.0 from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar). The NASA Glenn coefficients (NASA/TP-2002-211556) give 341.03, and the same -24.2 kJ/mol for the enthalpy",
+           "dHf_298": "Not used: -10.8 kJ/mol of Domalski and Hearing 1993, which rests on one combustion measurement of 1938 that this evaluation does not believe reliable. NASA/TP-2002-211556 takes the same -24.2 from the same evaluation",
+           "s_298": "third law: 343.0, 0.6 % higher, from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar). The NIST-JANAF table is 0.7 % higher",
            "vaporPressure": "Three laboratories; nothing between 323 and 391 K. Over that gap the curve is within 1.8 % of the measurements of Polak et al. 1970 (10.1021/je60045a041), 301-381 K, read via the NIST WebBook",
            "HvapTb": "0.3 % above the heat measured near the boiling point by Mathews 1926 (10.1021/ja01414a002), read via the NIST WebBook",
            "Vliq": "two points, 1622.745 in 10.1021/je900278v and 1625.0 kg/m3 in 10.1016/j.jct.2005.12.009, repeat at 298.15 K their own groups' values of 293.15 K; the median does not depend on them",
@@ -319,7 +308,8 @@ def cite(src):
     """The source and doi lines of one provenance entry; a source is (reference, DOI or None)."""
     ref = src.get("source")
     ref, doi = ref if isinstance(ref, tuple) else (ref, src.get("doi"))
-    return ([f'source        "{ref}";'] if ref else []) + ([f'doi           "{doi}";'] if doi else [])
+    return (([f'source        "{ref}";'] if ref else []) + ([f'doi           "{doi}";'] if doi else [])
+            + ([f'licence       {src["licence"]};'] if "licence" in src else []))
 
 
 def build(name, d, data, sha):
@@ -338,8 +328,8 @@ def build(name, d, data, sha):
     if set(leave) - set(left):
         C.refuse(f"{name}: nothing to leave out of {sorted(set(leave) - set(left))}")
     pts = sorted([p for p in pts if p[2] not in leave] + [(T, P / 100, q) for T, P, q in d.get("points", ())])
-    Tb, used, beyond = boiling_point(pts)
-    Tb = d.get("Tb", Tb)
+    one = len(pts) == 1                                      # one point: omega follows, nothing is fitted
+    Tb, used, beyond = (d["Tb"], [], 0.0) if "Tb" in d else boiling_point(pts)
     Tc = d["Tc"] if "Tc" not in est else joback_tc(d["joback"], Tb)
     Pc = d["Pc"] * 10.0 if "Pc" not in est else round(J["Pc"], 5)
     pts = [p for p in pts if p[0] < Tc]
@@ -349,7 +339,9 @@ def build(name, d, data, sha):
     atTb = math.exp(lnp(Tb, Tc, Pc, w)) / ATM
     if abs(atTb - 1) > 0.05:
         C.refuse(f"{name}: the curve gives {atTb:.3f} atm at the measured Tb {Tb} K")
-    Tlo, Thi = pts[0][0], pts[-1][0]
+    if one != ("Trange" in d):
+        C.refuse(f"{name}: a curve from one point, and only that one, states its Trange")
+    Tlo, Thi = d["Trange"] if one else (pts[0][0], pts[-1][0])
     rk = lambda T: C.rackett(T, Tc, Pc * 1e5, w)
     rho = [(MW / (1000 * r["val"]) * rk(298.15) / rk(r["T"]), r["T"], r["doi"]) for r in k["rho"]
            if r["T"] and (r["P"] is None or r["P"] <= C.P_MAX_KPA)]
@@ -362,24 +354,24 @@ def build(name, d, data, sha):
     gas = d.get("gas")
 
     def article(q):
-        ref, via = REFS.get(q, (None, None))
-        return ((f'doi "{q}"; ' if q.startswith("10.") else f'source "{ref}"; ')
-                + (f'articleSha256 "{sha[q]}"; ' if q in sha else "") + (f'via "{via}"; ' if via else ""))
+        return f'doi "{q}"; ' + (f'articleSha256 "{sha[q]}"; ' if q in sha else "")
 
     def ev(rows, dropped={}):
         n = collections.Counter(x[2] for x in rows)
         return "".join(f"            {{ {article(q)}pointsKept {n[q]}; pointsDropped {dropped.get(q, 0)}; provenance measured; }}\n"
                        for q in sorted(set(n) | set(dropped)))
     fitted = lambda key, method, m, a, rows, extra="", dropped={}: (
-        f"    {key}\n    {{\n        origin        fitted;\n"
-        f'        method        "{method}";\n        fittedBy      "{TOOL}";\n'
-        f"        reviewStatus  interim;\n        fitGrade      {C.grade(m)};   // limits 5 / 10 / 20 % on the largest error\n"
+        f'    {key}\n    {{\n        origin        {"derived" if one and key == "vaporPressure" else "fitted"};\n'
+        f'        method        "{method}";\n'
+        + ("".join(f"        {l}\n" for l in byOne) if one and key == "vaporPressure" else f'        fittedBy      "{TOOL}";\n') +
+        "        reviewStatus  interim;\n"
+        + ("" if one and key == "vaporPressure" else f"        fitGrade      {C.grade(m)};   // limits 5 / 10 / 20 % on the largest error\n"
         "        fitGradeBasis inSample;   // the residual of the points it was fitted to\n"
-        f"        fitGradeMaxRelativeError_pct {m:.4f};\n"
-        '        reviewReason  "the measurements are read from the archive\'s transcription, not from the articles'
-        + ("; those marked via, from a printed collection" if any(REFS.get(x[2], (0, None))[1] for x in rows) else "") + '";\n'
+        f"        fitGradeMaxRelativeError_pct {m:.4f};\n") +
+        '        reviewReason  "the measurements are read from the archive\'s transcription, not from the articles";\n'
+        + ('        uncertainty   "one point has no residual: see notes; 0.2 K at the boiling point is 0.6 % in pressure";\n' if one and key == "vaporPressure" else
         f'        uncertainty   "mean error {a:.2f} %, largest {m:.2f} %, on {len(rows)} points of {len({x[2] for x in rows})} article(s), '
-        f'{min(x[0] if key == "vaporPressure" else x[1] for x in rows):g}-{max(x[0] if key == "vaporPressure" else x[1] for x in rows):g} K";\n'
+        f'{min(x[0] if key == "vaporPressure" else x[1] for x in rows):g}-{max(x[0] if key == "vaporPressure" else x[1] for x in rows):g} K";\n')
         + extra + "        evidence\n        (\n" + ev(rows, dropped) + "        );\n    }\n")
     critSrc = {x: JOBACK_REID if x in est else d["crit"] for x in ("Tc", "Pc")}
 
@@ -401,6 +393,13 @@ def build(name, d, data, sha):
              f'method        "measured by the article cited: {val}, expanded uncertainty {u}";'),
             *cite({"source": d["crit"]}),
             *([f'uncertainty   "{src[key]["uncertainty"]}";'] if key in src else []), *note(key))
+    stated = src.get("Tb")
+    tbDoi = (stated.get("doi") or stated["source"][1]).split(";")[0] if stated else used[-1][2]
+    known = [f'    {{ quantity "critical temperature"; value {Tc:g}; unit K; doi "{critSrc["Tc"][1]}"; }}',
+             f'    {{ quantity "critical pressure"; value {Pc:.10g}; unit bar; doi "{critSrc["Pc"][1]}"; }}',
+             f'    {{ quantity "normal boiling temperature"; value {Tb:.2f}; unit K; doi "{tbDoi}"; }}']
+    byOne = ["inputs", "(", *known, ");", f'derivedBy     "{TOOL}";']
+    fit = "" if one else "fitted "
     # ---- liquid heat capacity
     if d["cpl"] == "zabransky":
         sup, tab, A, (lo, hi), level, _, _ = C.ZAB[name]
@@ -437,17 +436,12 @@ def build(name, d, data, sha):
         hve = ""
     else:
         h = heat(Tb, Tc, Pc, w)
-        hv = f"HvapTb      {h:.0f};      // J/mol at Tb, from the slope of the fitted vapour pressure (provenance.HvapTb)\n"
-        stated = src.get("Tb", {})
-        tbSrc = (f'doi "{used[-1][2]}"' if not stated else f'doi "{stated["doi"].split(";")[0]}"' if "doi" in stated
-                 else f'source "{stated["source"]}"; doi "none: no DOI was found"')
+        hv = f"HvapTb      {h:.0f};      // J/mol at Tb, from the slope of the {fit}vapour pressure (provenance.HvapTb)\n"
         hve = entry("HvapTb", "origin        derived;",
-                    'method        "Clausius-Clapeyron on this record\'s fitted vapour pressure at Tb, real vapour by the second virial coefficient of Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4)";',
+                    f'method        "Clausius-Clapeyron on this record\'s {fit}vapour pressure at Tb, real vapour by the second virial coefficient of Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4)";',
                     "inputs", "(",
-                    f'    {{ quantity "critical temperature"; value {Tc:g}; unit K; doi "{critSrc["Tc"][1]}"; }}',
-                    f'    {{ quantity "critical pressure"; value {Pc:.10g}; unit bar; doi "{critSrc["Pc"][1]}"; }}',
-                    f'    {{ quantity "normal boiling temperature"; value {Tb:.2f}; unit K; {tbSrc}; }}',
-                    f'    {{ quantity "omega, the fitted parameter of the vapour pressure"; value {w:.4f}; unit "-"; doi "{collections.Counter(p[2] for p in pts).most_common(1)[0][0]}"; }}',
+                    *known,
+                    f'    {{ quantity "omega, the {fit}parameter of the vapour pressure"; value {w:.4f}; unit "-"; doi "{collections.Counter(p[2] for p in pts).most_common(1)[0][0]}"; }}',
                     ");",
                     f'derivedBy     "{TOOL}";', 'uncertainty   "about 3 %: the spread between this route and measured heats";', *note("HvapTb"))
     # ---- formation
@@ -471,13 +465,13 @@ def build(name, d, data, sha):
                 f"    s_298     {gas[1]:g};        // J/(mol K), ideal gas, {sword} (provenance.s_298)\n\n"
                 "    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K.  The gas less the\n"
                 f"    //  liquid enthalpy of formation of the review ({gas[0]:g} and {d['liq']:g} kJ/mol).\n"
-                "    //  Held by the slope of this record's fitted vapour pressure: "
+                f"    //  Held by the slope of this record's {fit}vapour pressure: "
                 f"{slope / 1000:.2f} kJ/mol.\n"
                 f"    vaporisation\n    {{\n        dH_298   {hvap:.0f};        // J/mol (provenance.vaporisation)\n"
                 "        checks                 // SI, absolute tolerances; read by the record gates\n        {\n"
                 f"            liquidHf298 {{ value {gas[0] * 1000 - slope:.0f}; tolerance {band * hvap:.0f}; }}       // J/mol\n"
                 "        }\n    }\n}\n")
-        band_text = f"the slope of the fitted vapour pressure, corrected to the ideal gas, differs by {100 * (slope / hvap - 1):+.1f} %; band {100 * band:g} %"
+        band_text = f"the slope of the {fit}vapour pressure, corrected to the ideal gas, differs by {100 * (slope / hvap - 1):+.1f} %; band {100 * band:g} %"
         printed = f"ideal-gas value at 298.15 K of the review's tables, code {gas[3]}"
         forme = (formation("vaporisation", "ideal-gas less liquid enthalpy of formation at 298.15 K, both printed in the review; "
                            "the reactions that link them are calorimetric", uncertainty=band_text)
@@ -498,7 +492,7 @@ def build(name, d, data, sha):
     tb_how = ("the two measured points that bracket 101.325 kPa" if len(used) == 2 else
               f"the three measured points nearest 101.325 kPa, carried {beyond:.1f} K beyond the highest one")
     tbe = (entry("Tb", f"origin        measured;",
-                 f'method        "{src["Tb"]["method"]}; the fitted curve gives {atTb:.3f} atm there";',
+                 f'method        "{src["Tb"]["method"]}; {"the curve passes through it" if one else f"the fitted curve gives {atTb:.3f} atm there"}";',
                  *cite(src["Tb"]), *note("Tb")) if "Tb" in src else entry(
         "Tb", "origin        measured;",
         f'method        "straight line in ln P against 1/T through {tb_how}; not read off the fitted curve, which gives {atTb:.3f} atm there";',
@@ -510,17 +504,23 @@ def build(name, d, data, sha):
         f"{', '.join(q for q in leave if leave[q] == why)}: {why}" for why in dict.fromkeys(leave.values())) + '";\n') if leave else ""
     g = d.get("cpGas")
     if g:
-        cp = g["cp"]
+        cpBlock = ("    //  NASA/TP-2002-211556 eq. (1), Cp/R = a1/T^2 + a2/T + a3 + a4 T + a5 T^2\n"
+                   f"    //  + a6 T^3 + a7 T^4; appendix D, {g['page']}, a1..a7 as printed.\n    model    NASA9;\n"
+                   + "".join(f"    {x:<8s} {g[x]};\n" for x in ("Tlow", "Tcommon", "Thigh"))
+                   + f"    low      ( {g['low']} );\n    high     ( {g['high']} );\n")
         cpge = entry("idealGasHeatCapacity", "origin        literature;", f'method        "{g["method"]}";',
                      *cite(g), f'uncertainty   "{g["uncertainty"]}";', *note("idealGasHeatCapacity"))
+    else:
+        cpBlock = ("    model         polynomial;\n    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2 + a3 T^3, Joback ESTIMATE\n"
+                   f"    coefficients  ({cp[0]:.6g}  {cp[1]:.6g}  {cp[2]:.6e}  {cp[3]:.6e});\n    Trange        (298  650);\n")
     word = lambda key: "ESTIMATED" if key in est else "measured"
     lines = lambda *xs: ", ".join(x for x in xs if x)
     jg = " ".join(f"{{ group {g}; count {n}; }}" for g, n in d["joback"])
     text = f"""/*--------------------------------*- Choupo -*-----------------------*\\
   Component: {name}  ({d['label']}; CAS {d['cas']})
   Written by {TOOL}; every value's source is in provenance.
-  MEASURED: {lines(*(x for x in ("Tc", "Pc") if x not in est), "Tb", d["cpl"] and ("liquid Cp (recommended)" if d["cpl"] == "zabransky" else "liquid Cp at 298.15 K"))}{'; the evaluated dHf_298' if gas else ''}{'; ideal-gas Cp and s_298 from the ' + g["head"] if g else ''}.
-  FITTED to measurements: omega and the vapour pressure (one number), Vliq.
+  MEASURED: {lines(*(x for x in ("Tc", "Pc") if x not in est), "Tb", d["cpl"] and ("liquid Cp (recommended)" if d["cpl"] == "zabransky" else "liquid Cp at 298.15 K"))}{'; the evaluated dHf_298' if gas else ''}{'; ideal-gas Cp and s_298 of the NASA report' if g else ''}.
+  {"FITTED to measurements: Vliq.  FROM ONE measured point, Tb: omega, and with it the vapour pressure" if one else "FITTED to measurements: omega and the vapour pressure (one number), Vliq"}.
   ESTIMATED: {lines(*(f"{x} (Joback)" for x in est), "" if g else "ideal-gas Cp (Joback)", "" if d["cpl"] else "liquid Cp (Rowlinson-Bondi)", "s_298 (groups)" if d.get("sEstimated") else "")}.
   No measured series is reproduced here.
 \\*---------------------------------------------------------------------------*/
@@ -533,14 +533,14 @@ reviewStatus interim;
 MW          {MW:.4f};      // kg/kmol, from the formula (IUPAC standard atomic weights)
 Tc          {Tc:g};      // K, {word("Tc")} (provenance.Tc)
 Pc          {Pc:.10g};      // bar, {word("Pc")} (provenance.Pc)
-omega       {w:.4f};      // [-], fitted to the vapour pressures (provenance.omega)
+omega       {w:.4f};      // [-], {"from the measured Tb" if one else "fitted to the vapour pressures"} (provenance.omega)
 Tb          {Tb:.2f};      // K, measured (provenance.Tb)
 {hv}
 {form}
 vaporPressure
 {{
     //  ln(P/Pc) = (Tc/T) sum a_i tau^e_i, tau = 1 - T/Tc: the Ambrose-Walton equation
-    //  at this record's Tc, Pc and omega.  Trange is the span of the measurements;
+    //  at this record's Tc, Pc and omega.  {"ONE measured point gives omega: Trange is where it was compared;" if one else "Trange is the span of the measurements;"}
     //  the form reaches Pc at Tc by construction.
     model         Wagner;
     reducing      {{ T {Tc:g} K;  P {Pc:.10g} bar; }}
@@ -553,11 +553,7 @@ Vliq        {vl:.5e};      // m3/mol at 25 C, FITTED (provenance.Vliq)
 
 idealGasHeatCapacity
 {{
-    model         polynomial;
-    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2 + a3 T^3, {g["head"] + " (provenance.idealGasHeatCapacity)" if g else "Joback ESTIMATE"}
-    coefficients  ({cp[0]:.6g}  {cp[1]:.6g}  {cp[2]:.6e}  {cp[3]:.6e});
-    Trange        ({"%g  %g" % (g["Trange"] if g else (298, 650))});
-}}
+{cpBlock}}}
 
 liquidHeatCapacity
 {{
@@ -584,11 +580,12 @@ provenance
         method        "sum of IUPAC standard atomic weights over the formula";
     }}
 """ + crit("Tc", f"{Tc:g} K", u1) + crit("Pc", f"{Pc / 10:g} MPa", u2) + entry(
-        "omega", "origin        regressed;",
-        'method        "the one parameter of the Ambrose-Walton equation (Poling et al., 5th ed., Eq. 7-2.7) at the Tc and Pc above, least squares in ln P over every measured vapour pressure; the evidence and the errors are in provenance.vaporPressure";',
-        f'derivedBy     "{TOOL}";') + tbe + hve + forme + fitted(
+        "omega", f"origin        {'derived' if one else 'regressed'};",
+        'method        "the one parameter of the Ambrose-Walton equation (Poling et al., 5th ed., Eq. 7-2.7) at the Tc and Pc above, ' + ("the value that passes through the one measured point, the normal boiling point" if one else "least squares in ln P over every measured vapour pressure; the evidence and the errors are in provenance.vaporPressure") + '";',
+        *(byOne if one else [f'derivedBy     "{TOOL}";'])) + tbe + hve + forme + fitted(
         "vaporPressure",
-        "Ambrose-Walton with one fitted parameter, omega, by least squares in ln P; the coefficients are c0 + omega c1 + omega^2 c2 of Poling et al., 5th ed., Eq. 7-2.7",
+        ("Ambrose-Walton through ONE measured point, the normal boiling point, which gives its one parameter, omega" if one else
+         "Ambrose-Walton with one fitted parameter, omega, by least squares in ln P") + "; the coefficients are c0 + omega c1 + omega^2 c2 of Poling et al., 5th ed., Eq. 7-2.7",
         mx, aad, pts,
         say("vaporPressure", *(["the vapour of a carboxylic acid is partly dimer; this is the total pressure over the pure liquid, whatever the vapour contains"]
                                if d.get("dimer") else [])) + left_out, left) + fitted(
@@ -663,7 +660,7 @@ def main(argv):
     if cmd not in ("write", "check") or set(names) - set(D):
         sys.exit(__doc__)
     data, sha = harvest({D[n]["key"] for n in names})
-    for q in REFS:                                          # articles entered by hand that the cache holds
+    for q in {x[2] for n in names for x in D[n].get("points", ())}:   # the articles of the points entered by hand
         if (C.CACHE / f"{q}.xml").exists():
             sha[q] = hashlib.sha256((C.CACHE / f"{q}.xml").read_bytes()).hexdigest()
     bad = []
