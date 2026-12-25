@@ -54,12 +54,8 @@ propertyManifest
         }
         "parameters/NRTL/methanol-water.dat"
         {
-            type          imported;
-            sha256        "2bd97624a07a60f39c75fe632a95ef3cdb5789aca9712a511d0ff9ce26e54b02";
-            computationalSha256 "bc93e001add2f88b3f820198affd1785ff7f5191ee4bf772979f1e546f1a1490";
-            origin        "data/standards/parameters/NRTL/methanol-water.dat";
-            originSha256  "ead8379d9743a8facb1ecb18c2cb93409d1e92e6c0102dfc64f8a7bf23f57261";
-            release       Choupo-2608;
+            type          adopted;
+            adoptedAt     "2026-12-25";
         }
     }
 }

@@ -46,10 +46,10 @@ propertyManifest
         "parameters/NRTL/benzene-ethanol.dat"
         {
             type          imported;
-            sha256        "abf556df419bd1a7a75b7bcdda838b512db4e4ad6173d6a307306f1d8eb3985a";
-            computationalSha256 "56414eefe24a26ac92677b7350bc2df6d98a3a07f155b1924ab69104d47b4f96";
+            sha256        "6cc0527fed1bbeb41e99d6871bbc9c57ab11b0f2bb9505121cc7c1a45cefad09";
+            computationalSha256 "7d80d4bfe4064a63a00add04281a2e265f6e7973bb55404481d2407b95af6667";
             origin        "data/standards/parameters/NRTL/benzene-ethanol.dat";
-            originSha256  "cd7b1ee74034e133ca0581e9ff0236338b5d77f53419f27f873bd172b81ffcf3";
+            originSha256  "53370af3382f279ee13ca50e85a30c557be8146d1f70c15a00a4767f0e926b4d";
             release       Choupo-2608;
         }
         "parameters/UNIQUAC/benzene-ethanol.dat"

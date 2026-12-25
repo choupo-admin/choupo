@@ -1065,6 +1065,19 @@ def run(case, pl):
 #  promotion (lote 56, 2026-12-25): an accepted fit REPLACES the catalogue record
 # --------------------------------------------------------------------------
 PROMOTED_BY = "bin/choupo-curate pairs --with-heats --promote"
+#  Lote 56: promoted, then the cases that read the record were run; a pair whose
+#  new number lies further from a MEASURED anchor of such a case than the old one
+#  was taken back (the owner's rule for the lote).  Accepted by the rule, NOT promoted.
+TAKEN_BACK = {
+    ("methanol-water", "NRTL"): (
+        "tutorials/props/compare/evidence01_methanol_water_points and curate04, the held-out "
+        "series 10.1021/je200341c: AAD(y_methanol) 0.01230 -> 0.01327 (bubble temperature "
+        "AAD 0.572 -> 0.462 K, closer)"),
+    ("ethanol-ethylAcetate", "NRTL"): (
+        "tutorials/props/curation/curate07_nrtl_ethylacetate_ethanol, its fitted series: "
+        "bubble temperature AAD 0.058 -> 0.141 K (held-out series 0.111 -> 0.027 K, closer; "
+        "held-out AAD(y_ethylAcetate) 0.0017 -> 0.0028)"),
+}
 TABLE_CSV = curation_roots.HEATS / "heats-table.csv"
 
 
@@ -1189,6 +1202,53 @@ pair {{ i {i}; j {j}; }}
     return hdr + body
 
 
+def _top_block(text, name):
+    """(start, end) of a top-level `name { ... }` block (at column 0), or None."""
+    mm = re.search(r"(?m)^%s\s*\n\{" % re.escape(name), text)
+    if not mm:
+        return None
+    k, depth = text.index("{", mm.start()), 0
+    for n in range(k, len(text)):
+        depth += {"{": 1, "}": -1}.get(text[n], 0)
+        if depth == 0:
+            return mm.start(), n + 1
+    return None
+
+
+def into_sets(new, old):
+    """A catalogue record that holds NAMED SETS (contract K3, src/thermo/PairSets.H):
+    the joint fit replaces the PREFERRED set's parameters and provenance; every other
+    set, and the `preferred` line, are kept as they were.  The header keeps the old
+    record's NAMED SETS paragraphs, said to quote the replaced preferred set."""
+    pref = re.search(r"(?m)^preferred\s+(\w+)\s*;", old).group(1)
+    s = _top_block(old, "sets")
+    sets = old[s[0]:s[1]]
+    mm = re.search(r"(?m)^    %s\s*\n    \{" % re.escape(pref), sets)
+    k, depth = sets.index("{", mm.start()), 0
+    for n in range(k, len(sets)):
+        depth += {"{": 1, "}": -1}.get(sets[n], 0)
+        if depth == 0:
+            break
+    inner = ""
+    for name in ("parameters", "provenance"):
+        a, b = _top_block(new, name)
+        inner += "\n" + "\n".join(("        " + ln) if ln.strip() else "" for ln in new[a:b].splitlines()) + "\n"
+    sets = sets[:k] + "{" + inner + "    }" + sets[n + 1:]
+    a1, b1 = _top_block(new, "parameters")
+    a2, b2 = _top_block(new, "provenance")
+    body = new[:a1].rstrip("\n") + f"\n\npreferred {pref};\n\n" + sets + new[b2:]
+    hdr_end = body.index("\\*---")
+    named = re.search(r"\n(  NAMED SETS.*?)\n\\\*---", old, re.S)
+    if named:
+        para = ("\n" + cc.wrap(f"The set `{pref}` (preferred) is this joint fit; the other sets are "
+                                "unchanged, and the numbers the paragraphs below quote for the set "
+                                f"`{pref}` are those of the record it replaced.") + "\n\n"
+                + re.sub(r"(`%s` \(preferred\) is)\s+the record described above, unchanged\." % re.escape(pref),
+                         r"\1 the joint fit\n  described above.", named.group(1)) + "\n")
+        body = body[:hdr_end] + para.lstrip("\n") + body[hdr_end:]
+    return body
+
+
 def promote_one(case, m, counts):
     """Move the case's accepted record of model m into the catalogue, over the
     record it was judged against; reseal the case.  Returns the destination."""
@@ -1208,6 +1268,9 @@ def promote_one(case, m, counts):
                f"`{crp.word(cur, 'failed')}` -- only an accepted fit is promoted")
     if crp.word(cur, "oneLiquid") != "true":
         refuse(f"{m} {stem}: curation oneLiquid `{crp.word(cur, 'oneLiquid')}`")
+    if (stem, m) in TAKEN_BACK:
+        refuse(f"{m} {stem}: TAKEN BACK in lote 56, a measured anchor moved away: "
+               + TAKEN_BACK[(stem, m)])
     if m == "NRTL":
         split = crp.one_liquid_failures(crp.facts(text), stem)
     else:
@@ -1225,6 +1288,8 @@ def promote_one(case, m, counts):
         refuse(f"{dest.relative_to(ROOT)} is already a record of this rule")
     old_case = crp.word(od, "fittedInCase") or "(a record that names no case)"
     new = promoted_text(text, case, m, old_case, counts)
+    if re.search(r"(?m)^sets\s*$", old):
+        new = into_sets(new, old)
     dest.write_text(new)
     rp.unlink()
     others = [f"parameters/{q}/{stem}.dat" for q in MODELS

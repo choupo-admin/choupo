@@ -26,7 +26,7 @@ propertyManifest
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:b5509a44f117c0fc315bbde1a2f0196cdb3926add081cc8b02385d7c35fed142";
         "parameters/Henry/methanol-water.dat"  "054ff87b724b4dceab73ab2c5a0ae65fea700b6a5965cebb67bafc4c6891ca5d";
-        "parameters/NRTL/methanol-water.dat"  "bc93e001add2f88b3f820198affd1785ff7f5191ee4bf772979f1e546f1a1490";
+        "parameters/NRTL/methanol-water.dat"  "52d668b40a4c42c74e23111c651b1620fe14ccfe88e5bf089950954eade8ea18";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }
 }

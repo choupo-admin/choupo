@@ -2346,7 +2346,8 @@ def check_heats_probe(tmp, runs, fails):
     params = ROOT / "data" / "standards" / "parameters"
     held = 0
     for model in HEATS_MODELS:
-        recs = [p for p in sorted((params / model).glob("*.dat")) if is_heats(p.read_text())]
+        recs = [p for p in sorted((params / model).glob("*.dat")) if is_heats(p.read_text())
+                and not re.search(r"(?m)^sets\s*$", p.read_text())]    # one set: the mutations reach it
         wit = None
         for p in recs:
             case_rel = word(strip_comments(p.read_text()), "fittedInCase")
