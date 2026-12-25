@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 201,
+      "chapterCount": 202,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -1121,6 +1121,12 @@
           "href": "/app/?workspace=methods&tool=property-trust"
         },
         {
+          "tool": "networks-in-thermodynamics",
+          "label": "Networks",
+          "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
+          "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
+        },
+        {
           "tool": "least-squares",
           "label": "Least squares",
           "why": "Fitted parameters",
@@ -2127,6 +2133,10 @@
         {
           "tool": "open-molecular-tools",
           "why": "Open programs that compute properties from molecular structure, with licenses."
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "why": "A predicted pair where none was measured: what a neural network is, and how far one prediction holds."
         }
       ]
     },
@@ -5511,7 +5521,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 18,
+      "chapterCount": 19,
       "chapters": [
         {
           "tool": "equations-to-result",
@@ -5536,6 +5546,12 @@
           "label": "Consistency",
           "why": "Consistency tests of property records and measured equilibrium data.",
           "href": "/app/?workspace=methods&tool=property-trust"
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "label": "Networks",
+          "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
+          "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         },
         {
           "tool": "least-squares",
@@ -5639,7 +5655,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "property-origins",
@@ -5658,6 +5674,12 @@
           "label": "Consistency",
           "why": "Consistency tests of property records and measured equilibrium data.",
           "href": "/app/?workspace=methods&tool=property-trust"
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "label": "Networks",
+          "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
+          "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         }
       ],
       "toWrite": [],
@@ -5982,6 +6004,14 @@
       "home": "effluents-emissions",
       "family": "effluents-emissions",
       "referencedFrom": []
+    },
+    {
+      "id": "networks-in-thermodynamics",
+      "home": "property-estimation",
+      "family": "property-estimation",
+      "referencedFrom": [
+        "mixtures"
+      ]
     },
     {
       "id": "gas-emissions",

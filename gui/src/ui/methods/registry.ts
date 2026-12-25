@@ -625,6 +625,8 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "What a neural network is, for a reader who knows activity coefficients and has never seen one, and how far one published prediction can be trusted in a design: a decanter of ethyl acetate and water without a measured pair; a declared tolerance of 2 K and 15 % of each mass fraction, and what it costs; how much a pair of two fitted numbers can hold, on 1-butanol and water; hinges added into a bent line; one function placed as the excess Gibbs energy so that the Gibbs-Duhem relation holds for any network; one step of training by the chain rule; a molecule turned into numbers as groups, as a graph and as a line of text; the published methods with their own scores; and what the engine does today with two liquids that its catalogue of pairs does not list.",
     theory: "sec:networks-inside-thermodynamics",
     fedBy: "gui/src/ui/methods/networksInThermodynamicsTable.json (bin/curate/c1075_network_rows.py: runs of copies of props/compare/aniline01_water_lle and props/curation/curate14_nrtl_butanol_water; literature rows with their pages)",
+  },
+  {
     id: "gas-emissions", level: "core",
     blurb: "Which step takes a waste gas to its limit, and what remains.",
     label: "Gas emissions",
