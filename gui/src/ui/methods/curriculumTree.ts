@@ -774,6 +774,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "operator-panels", label: "Panels and alarms", why: "Panel elements, display forms and alarm limits on an engine-run batch rig." },
             { tool: "fault-diagnosis", label: "Faults", why: "Limits, residuals, redundancy, reconciliation and control charts for plant faults." },
+            { tool: "plant-historian", label: "Two weeks of record", why: "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw." },
             { tool: "quality-control", label: "Capability and charts", why: "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see." },
             { tool: "data-reconciliation", label: "Reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
           ],

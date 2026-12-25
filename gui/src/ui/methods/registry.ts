@@ -70,6 +70,7 @@ export type MethodToolId =
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "operating-window"
   | "quality-control" | "layers-of-protection"
   | "plant-test"
+  | "plant-historian"
   | "loop-instruments"
   | "diffusion-and-films"
   | "velocity-profile"
@@ -1831,6 +1832,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  the nearest real destination is the dynamic tank's mass balance, which
     //  the page's tank example is.
     theory: "ch:dyn-tank",
+  },
+  //  C132 (2026-12-25): fourteen days of a tank under two loops, asked about before they are explained; chained native runs recorded by
+  //  bin/curate/c132_historian_rows.py.  The text of this entry names no event: it is read before the chapter is.
+  {
+    id: "plant-historian", level: "core",
+    blurb: "Fourteen days of a plant record: when did trouble begin, and what?",
+    label: "Plant historian",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The diagnosis of a plant from its long record, on fourteen simulated days of a steam-heated water tank under two controllers: what a process historian keeps and why normal is a band; why a working loop hides a disturbance in its own output; the energy balance, the mass balance and the conductance of the wall as three witnesses; why a balance needs a window of a day and a baseline; two slow and three fast events that the reader dates and explains before the solution opens; a rival explanation tested by a second run of the plant; how many days are left before a limit is reached; and what the alarm saw of all this.  Eight worked examples, one time cursor and five questions, four problems with solutions and a quiz of seven.",
+    theory: "sec:historian-diagnosis",
+    fedBy: "gui/src/ui/methods/plantHistorianTable.json (bin/curate/c132_historian_rows.py: some 210 runs of a tank written from ctrl/ctrl21_tank_level_control)",
   },
   //  C416 (2026-12-24): a running process judged lot by lot; four declared random inputs sent through pfr02_reversible_wgs, one
   //  native run per lot, recorded by bin/curate/c416_quality_rows.py.

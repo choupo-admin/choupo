@@ -56789,6 +56789,14 @@ Process Des.\ Dev.}\ \textbf{25}(1), 252--265 (1986), doi:10.1021/i200032a041.
 ``Measurement noise filtering for PID controllers'', \emph{J.\ Process Control}
 \textbf{24}(4), 299--313 (2014), doi:10.1016/j.jprocont.2014.01.017.
 
+\bibitem{NarasimhanJordache2000} Narasimhan, S., \& Jordache, C., \emph{Data
+Reconciliation and Gross Error Detection: An Intelligent Use of Process
+Data}, Gulf Professional Publishing (2000), ISBN 978-0-88415-255-2.
+
+\bibitem{Shewhart1926} Shewhart, W. A., ``Quality control charts,''
+\emph{Bell System Technical Journal} \textbf{5}(4), 593--603 (1926),
+doi:10.1002/j.1538-7305.1926.tb00125.x.
+
 \bibitem{NUREG0700r3} O'Hara, J. M., and Fleger, S., \emph{Human-System
 Interface Design Review Guidelines}, NUREG-0700, Revision~3, U.S. Nuclear
 Regulatory Commission, Washington, DC (2020).
@@ -56804,10 +56812,6 @@ doi:10.1080/00224065.1986.11978984.
 \bibitem{Bissell1990} Bissell, A. F., ``How reliable is your capability
 index?,'' \emph{Applied Statistics} \textbf{39}(3), 331--340 (1990),
 doi:10.2307/2347383.
-
-\bibitem{Shewhart1926} Shewhart, W. A., ``Quality control charts,''
-\emph{Bell System Technical Journal} \textbf{5}(4), 593--603 (1926),
-doi:10.1002/j.1538-7305.1926.tb00125.x.
 
 \bibitem{Shewhart1930} Shewhart, W. A., ``Economic quality control of
 manufactured product,'' \emph{Bell System Technical Journal} \textbf{9}(2),
@@ -59574,6 +59578,99 @@ the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s,
 \textbf{The vessel is a model of an instrument, not the instrument.}  The whole stream of the plant passes through it.  A thermowell
 is heated through its wall, and its lag depends on wall, filling and flow.  The equation is the same; the number has to be
 measured.
+\end{pitfall}
+
+% ---------------------------------------------------------------------
+\section{A diagnosis from a record}\label{sec:historian-diagnosis}
+
+The EduTool \emph{Plant historian} reads fourteen days of the record of one vessel, the \code{dynamicTank} of
+Section~\ref{ch:dyn-tank}, under two loops of Section~\ref{ch:pid}.  This section holds the plant, the way the record was
+made, and the three residuals that decide between two explanations.
+
+\paragraph{The plant.}  Water, 342.9~kmol in a cylinder of 2~m at a level of 2.0~m, feed 20~mol/s at 293.15~K with a daily
+sine of 3~K (a \code{Signal} on \code{T\_in}), a wall of $UA=1000$~W/K.  A PI controller holds $T$ at 333.15~K through $T_j$, with
+$K_p=10$ and $K_i=K_p/10\,470~\mathrm{s^{-1}}$, inside 293.15 to 433.15~K.  A second one holds the level through
+$F_{\mathrm{out}}$.  The states are $n$ and $H$ of Eqs.~\eqref{eq:tank-mass} and~\eqref{eq:tank-energy}, integrated by
+a fixed fourth-order Runge--Kutta step of 300~s.  The duty in the record is the engine's own ledger: the cumulative heat of
+\file{balanceTrajectory.csv}, differenced over one step, so it is the mean of $UA\,(T_j-T)$ over the scan.  The time constant with a fixed
+jacket is
+\begin{equation}
+\tau=\frac{n c_p}{F c_p+UA}=\frac{25.8\times10^{6}}{1507+1000}~\mathrm{s}=2.9~\mathrm{h}.
+\label{eq:ph-tau}
+\end{equation}
+
+\paragraph{Segments joined end to end.}  $UA$ is a constant of one run of this vessel, and so is the setpoint of a PID.  The record is
+therefore a chain of 106 runs of \code{choupoCtrl}, each started from the last state of the one before.  A restart keeps $n$ and $H$ and
+drops the integral of the controller (\code{DynamicDriver.cpp} says so on the screen).  With the output $u_N$ and the error $e_N$ of the last
+row, the controller that goes on without a bump has the bias
+\begin{equation}
+u_0'=u_N-(K_p-K_i\,\Delta t)\,e_N ,
+\label{eq:ph-bias}
+\end{equation}
+because the integral that is carried over is the one after the last rectangle $e_N\Delta t$ has been added.  Measured on a day and a half in one run
+and in three: the temperatures of tank and jacket differ by $1\times10^{-6}$~K and the level by $1\times10^{-8}$~m.  The expression holds
+inside the limits of the output; at a limit the integral cannot be read back from the record.
+
+\paragraph{A thermometer that drifts, inside the loop.}  A controller that reads $T+d$ and holds the reading at $T_{\mathrm{sp}}$ is the controller
+that reads $T$ and holds it at $T_{\mathrm{sp}}-d$: both compute the same error.  The drift is run as a staircase of setpoints, 0.0625~K every hour, and the record receives
+$T+d$.  This is exact for a drift that is a staircase.
+
+\paragraph{A stuck valve.}  $T_j$ is frozen by a \code{Schedule}.  The PID keeps reading the tank and writes to a second, idle vessel, so that its
+output goes on.  Its integral grows, because the output is inside its limits and the conditional integration of the controller stops only
+outside them.
+
+\paragraph{What the engine did not make.}  Noise with standard deviations of 0.05~K (tank), 0.1~K (feed), 0.3~K (jacket), 1\,\% (flows), 2\,\% (duty) and 2~mm (level), constant
+errors of $+1.5\,\%$ on the duty, $-0.8\,\%$ on the feed and $+0.5\,\%$ on the outflow, and two gaps are added to the finished runs with a fixed seed.  The controllers never saw them.
+
+\paragraph{Three residuals.}  Over a window $\Delta t$, with means of the readings (marked by a hat),
+\begin{equation}
+r_E=\hat F c_p^{*}\,(\hat T-\hat T_f)+n c_p^{*}\,\frac{\hat T_{\mathrm{end}}-\hat T_{\mathrm{start}}}{\Delta t}-\hat Q,\qquad
+r_M=\frac{\hat F-\hat F_{\mathrm{out}}}{\hat F},\qquad
+\widehat{UA}=\frac{\hat Q}{\hat T_j-\hat T}.
+\label{eq:ph-residuals}
+\end{equation}
+Here $c_p^{*}=77.2$~J/(mol\,K) is the heat capacity that closes the balance of the first ordinary day, against 75.3 for the water of the runs: it carries the errors of the meters, and
+brings $r_E$ to zero on a day that was in order.  $\widehat{UA}$ does not depend on the load, because a change of $F$ or $T_f$ moves $\hat Q$ and
+$\hat T_j-\hat T$ together.  An error $\delta$ of the reading of the tank enters as
+\begin{equation}
+r_E\simeq F c_p\,\delta+n c_p\,\frac{d\delta}{dt},\qquad
+\frac{\widehat{UA}}{UA}=\frac{T_j-T}{T_j-T-\delta},\qquad r_M\ \text{unchanged},
+\label{eq:ph-drift}
+\end{equation}
+where the second term of $r_E$ is the heat that the tank gives back while the reading stands still.  For $\delta=2.28$~K and 1.5~K a day at 22~mol/s the
+sum is $3.78+0.45=4.23$~kW, and the runs give 4.21.  Over one scan the noise of the holdup term alone is
+$n c_p\sqrt2\,\sigma_T/\Delta t=6$~kW; over 24~h it is 0.02~kW.
+
+\noindent
+Residuals of balances as tests for a wrong instrument are the subject of \cite{NarasimhanJordache2000}, listed as further reading and not read here; the
+three above follow from Eqs.~\eqref{eq:tank-mass} and~\eqref{eq:tank-energy}.
+
+\paragraph{Two explanations, two runs.}  For each slow event the recorder runs the other explanation as well.  Means without noise:
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+run & reading, K & water, K & jacket, K & duty, kW & $r_E$, kW \\
+\midrule
+days 7.5--8.5, $UA$ from 1000 to 700~W/K & 333.06 & 333.06 & 414.9 & 60.1 & 0.0 \\
+days 7.5--8.5, thermometer 9.6~K low     & 333.09 & 341.59 & 415.3 & 73.7 & $-13.5$ \\
+days 10.5--11.5, thermometer 3~K high    & 333.18 & 330.90 & 393.0 & 62.1 & 4.2 \\
+days 10.5--11.5, 7.4\,\% of the feed lost & 333.17 & 333.17 & 395.8 & 62.6 & 3.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The first pair has one reading and one jacket, and the duty separates it.  The second pair has nearly one energy residual, and the mass residual separates it: 0 against
+5.6\,\%.  The drift amplitudes of the two rivals were chosen so that the first signature agrees.
+
+\paragraph{A freed valve.}  At the release the output stands 49~K below the jacket that the tank needs, and the tank falls to 329.24~K.  The same hours run with the
+controller started bumpless at the last good output, which is what a switch to manual would have left, go to 332.26~K, 0.05~K below the temperature at the release.
+
+\begin{pitfall}
+\textbf{A band from a few days is not a test.}  The baselines are the ranges of the first four days, and an event is counted from the first window outside its band by more than the
+width of the band.  The error rate of this rule is not known, and the hours of detection move with the seed of the noise.  For a chart with a
+known rate see Section~\ref{sec:quality-control-capability} and \cite{Shewhart1926}.
 \end{pitfall}
 
 % ---------------------------------------------------------------------

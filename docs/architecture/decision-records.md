@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 331 records already exist
+## 1. Why an index, when 332 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 331 design records, **233 state a rejected alternative and 98 do not** —
+- Of 332 design records, **233 state a rejected alternative and 99 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -428,6 +428,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1062-momentum.md`](../design/c1062-momentum.md) | DESIGN | no | **2026-12-24, C1062 (momentum) DESIGNED and BUILT the same day** -- a chapter `velocity-profile` on one tube with four liquids: the linear shear stress, the flow curve, the profile by three rings and then as an integral closed on the engine's mean and plug velocities, the effective viscosity, and the viscous sublayer estimated from the wall stress. No turbulent profile is drawn. No engine change; its last section says what the build changed. |
 | [`c1062-instrumentation.md`](../design/c1062-instrumentation.md) | DESIGN | no | **2026-12-24, C1062 (2 of 2) DESIGNED and BUILT the same day** -- a chapter `loop-instruments` on the reactor of `ctrl17_step_reaction_curve` with its temperature loop: a pocket, a tube, a pocket that loses heat, noise, a filter, a long sample time and a jacket at its limit, one change at a time, the panel set beside the reactor. The engine has no sensor model, so small vessels stand for the instruments. No engine change; its last section says what the build changed. |
 | [`c1062-heat-transfer.md`](../design/c1062-heat-transfer.md) | DESIGN | no | **2026-12-24, C1062 (2 of 2) DESIGNED and BUILT the same day** -- a chapter `film-coefficient` for the empty node of heat transfer: two exchangers with one kind of tube, the coefficient as a conductivity over an equivalent still layer, the price of a faster flow, the film that controls, condensing and boiling films, two correlations on one exchanger, and a pipe and a coated wire in a room by hand arithmetic. No engine change; its last section says what the build changed. |
+| [`c132-plant-historian.md`](../design/c132-plant-historian.md) | DESIGN | no | **2026-12-25, C132 DESIGNED and BUILT the same day** -- a chapter `plant-historian`: fourteen days of a jacketed water tank under two loops, 106 chained runs, five events that the reader dates and explains before the solution opens, three residuals over windows with a baseline, and a rival story run for each slow event. No engine change (a request for `UA` as a manipulated variable, an offset on a measurement and a held output is in the note); its last section says what the build changed. |
 | [`c416-quality-control.md`](../design/c416-quality-control.md) | DESIGN | no | **2026-12-24, C416 DESIGNED** -- a chapter `quality-control` on 4000 simulated lots of a shift reactor with four scattered inputs (`pfr02_reversible_wgs`): the customer's limit against the control limits, capability and the tail it does not see, scatter through the bottom of a valley, which input makes the bad lots, four remedies on the same random numbers, control charts and their factors, a dying catalyst and tampering. No engine change; its last section says what the build changed. |
 | [`c1062-mass-transfer.md`](../design/c1062-mass-transfer.md) | DESIGN | no | **2026-12-24, C1062 (1 of 2) DESIGNED and BUILT the same day** -- a chapter `diffusion-and-films` for the empty node of mass transfer: the random walk and sqrt(Dt), why D is 1e-5 in a gas and 1e-9 in a liquid, the estimates held to nine gas pairs of Marrero and Mason and three liquid points, the film thickness D/k that differs from solute to solute in one cell, and three pictures told apart by the exponent of D. No engine change; its last section says what the build changed. |
 | [`c1062-heat-and-mass.md`](../design/c1062-heat-and-mass.md) | DESIGN | no | **2026-12-24, C1062 (2 of 2) DESIGNED and BUILT the same day** -- a chapter `condensing-through-air` for the empty node of simultaneous transport: the condensation curve of steam with air, the balance of two fluxes at the surface of the condensate (solved by the recorder, no unit of the engine has it), what 1 % of air costs behind four gas films at 0.1 and 1 bar, eight measured fluxes turned into film thicknesses, the wet bulb as the same balance where the film cancels, and the vent. No engine change; its last section says what the build changed. |
@@ -485,7 +486,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**98 of 331 records state no rejected alternative.**  For a FORUM or a STUDY
+**99 of 332 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.

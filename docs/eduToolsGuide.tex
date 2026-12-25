@@ -3487,6 +3487,16 @@ reconciliation (global chi-square and measurement tests), the conductance of a h
 signatures, and control charts with the average run length.  A dehumidifier case history and seeded exercises with a hidden fault close
 the chapter.  Every plant is a toy computed in the chapter from declared numbers; no engine is run.
 
+\subsection*{Plant historian \quad(\code{tool=plant-historian})}\label{sec:edu-plant-historian}
+A handbook chapter (C132), live, placed after \emph{Fault detection and diagnosis}.  Fourteen days of the record of a steam-heated water tank under two controllers: five events happen, the alarm rings eight times, and the reader has to say when
+each event began and what it was.  Nine sections: what a historian keeps, and normal as a band; the trouble that a working loop moves into its own output; two questions for every change, the heat balance and the conductance of the wall; windows and baselines; then
+two slow and two fast events, each asked before it is explained; and the count of what the alarm saw.  Eight worked examples, among them the days left before the jacket reaches its limit.  Two controls: one time cursor shared by all the figures, and an answer desk for each event (a day and one of four causes).
+A solution stays folded until the reader has answered, asks for it, or turns on \emph{show all answers}; on paper everything is shown.  For the two slow events a second run of the plant tells the other story that fits, and one number separates the two.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or assumption.  The page starts no run: \file{plantHistorianTable.json} holds some 210 native runs of a tank written from \code{ctrl/ctrl21\_tank\_level\_control}, by \file{bin/curate/c132\_historian\_rows.py}.
+This is a simulated plant: noise, meter errors and gaps are added to the finished runs with a fixed seed.
+Theory: Theory Guide, \emph{A diagnosis from a record} (\theorydest{sec:historian-diagnosis}).
+\declaredanchor{sec:historian-diagnosis}
+
 \subsection*{Quality control \quad(\code{tool=quality-control})}\label{sec:edu-quality-control}
 A handbook chapter (C416), live, placed after \emph{Fault detection and diagnosis}.  A shift reactor makes 6.0\,\% CO on average, the customer accepts 6.5\,\%, and one lot in eighty fails: which input makes the bad
 lots, and which change removes most of them?  Nine sections with ten worked examples: the lots and their two numbers; what five lots are worth; the customer's limit against the control limits; the capability index and the

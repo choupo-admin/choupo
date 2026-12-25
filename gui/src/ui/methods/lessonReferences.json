@@ -8909,6 +8909,28 @@
           }
         }
       ]
+    },
+    "plant-historian": {
+      "references": [
+        {
+          "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
+          "note": "Further reading on process monitoring: limits, balances and charts; the source of no number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "bibliographic record carried from fault-diagnosis, where the title page and Chapter 21 were read (2026-11-21); not read again for this chapter",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Narasimhan, S.; Jordache, C. (2000). Data Reconciliation and Gross Error Detection: An Intelligent Use of Process Data. Gulf Professional Publishing. ISBN 978-0-88415-255-2.",
+          "note": "Further reading on balances of plant data that do not close; the source of no number here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "Crossref chapter records under this ISBN (Elsevier): 'Linear Steady-State Data Reconciliation' pp. 59-84, doi 10.1016/b978-088415255-2/50004-5; 'Introduction to Gross Error Detection' pp. 174-225, doi 10.1016/b978-088415255-2/50008-2 (C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

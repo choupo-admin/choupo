@@ -476,6 +476,11 @@ ENTRIES = [
        note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
             "bounds on four of them, and one amine tower, read by the chapter reactive-absorption; the check re-runs ten of the 57 runs; "
             "needs the built engine"),
+    _e("plantHistorianTable", ["gui/src/ui/methods/plantHistorianTable.json"],
+       [PY, "bin/curate/c132_historian_rows.py"],
+       [PY, "bin/curate/c132_historian_rows.py", "--check"], "build",
+       note="C132: fourteen days of a jacketed water tank as chained choupoCtrl runs written from ctrl21_tank_level_control, two rival "
+            "stories, and noise with a fixed seed, read by the chapter plant-historian; --check runs a part again; needs the built engine"),
     _e("chemicalNetworkTable", ["gui/src/ui/methods/chemicalNetworkTable.json"],
        [PY, "bin/curate/c139_network_rows.py"],
        [PY, "bin/curate/c139_network_rows.py", "--check"], "build",

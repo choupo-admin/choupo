@@ -1152,6 +1152,7 @@
         "bode",
         "operator-panels",
         "fault-diagnosis",
+        "plant-historian",
         "quality-control",
         "data-reconciliation"
       ],
@@ -1204,6 +1205,7 @@
           "tools": [
             "operator-panels",
             "fault-diagnosis",
+            "plant-historian",
             "quality-control",
             "data-reconciliation"
           ]
@@ -2464,6 +2466,12 @@
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
         },
         {
+          "tool": "plant-historian",
+          "label": "Two weeks of record",
+          "why": "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw.",
+          "href": "/app/?workspace=methods&tool=plant-historian"
+        },
+        {
           "tool": "quality-control",
           "label": "Capability and charts",
           "why": "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see.",
@@ -2640,8 +2648,8 @@
       ]
     }
   ],
-  "liveTools": 198,
-  "registryTools": 198,
+  "liveTools": 199,
+  "registryTools": 199,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4211,6 +4219,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=fault-diagnosis"
+    },
+    {
+      "id": "plant-historian",
+      "label": "Plant historian",
+      "blurb": "Fourteen days of a plant record: when did trouble begin, and what?",
+      "level": "core",
+      "discipline": "Hydraulics & control",
+      "teaches": "The diagnosis of a plant from its long record, on fourteen simulated days of a steam-heated water tank under two controllers: what a process historian keeps and why normal is a band; why a working loop hides a disturbance in its own output; the energy balance, the mass balance and the conductance of the wall as three witnesses; why a balance needs a window of a day and a baseline; two slow and three fast events that the reader dates and explains before the solution opens; a rival explanation tested by a second run of the plant; how many days are left before a limit is reached; and what the alarm saw of all this.  Eight worked examples, one time cursor and five questions, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=plant-historian"
     },
     {
       "id": "quality-control",

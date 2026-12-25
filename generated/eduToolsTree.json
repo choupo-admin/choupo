@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 198,
+      "chapterCount": 199,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -1029,6 +1029,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "plant-historian",
+          "label": "Two weeks of record",
+          "why": "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw.",
+          "href": "/app/?workspace=methods&tool=plant-historian"
         },
         {
           "tool": "quality-control",
@@ -4928,7 +4934,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 10,
+      "chapterCount": 11,
       "chapters": [
         {
           "tool": "tank-response",
@@ -4977,6 +4983,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "plant-historian",
+          "label": "Two weeks of record",
+          "why": "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw.",
+          "href": "/app/?workspace=methods&tool=plant-historian"
         },
         {
           "tool": "quality-control",
@@ -5168,7 +5180,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
         {
           "tool": "operator-panels",
@@ -5181,6 +5193,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "plant-historian",
+          "label": "Two weeks of record",
+          "why": "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw.",
+          "href": "/app/?workspace=methods&tool=plant-historian"
         },
         {
           "tool": "quality-control",
@@ -6529,6 +6547,12 @@
       "referencedFrom": [
         "scenarios-layers"
       ]
+    },
+    {
+      "id": "plant-historian",
+      "home": "alarms-diagnosis",
+      "family": "alarms-diagnosis",
+      "referencedFrom": []
     },
     {
       "id": "quality-control",

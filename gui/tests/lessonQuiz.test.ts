@@ -84,6 +84,7 @@ import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChiller
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
 import { PLANT_TEST_QUIZ, PLANT_TEST_STEPS } from "../src/ui/methods/plantTestLesson.js";
+import { PLANT_HISTORIAN_QUIZ, PLANT_HISTORIAN_STEPS } from "../src/ui/methods/plantHistorianLesson.js";
 import { LOOP_INSTRUMENTS_QUIZ, LOOP_INSTRUMENTS_STEPS } from "../src/ui/methods/loopInstrumentsLesson.js";
 import { REACTIVE_QUIZ, REACTIVE_STEPS } from "../src/ui/methods/reactiveAbsorptionLesson.js";
 import { BIOREFINERY_QUIZ, BIOREFINERY_STEPS } from "../src/ui/methods/biorefineryReactionsLesson.js";
@@ -768,6 +769,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "velocity-profile": {
     quiz: PROFILE_QUIZ, quizName: "PROFILE_QUIZ", lesson: PROFILE_STEPS, lessonName: "PROFILE_STEPS",
     file: "src/ui/methods/VelocityProfileTool.tsx",
+  },
+  "plant-historian": {
+    quiz: PLANT_HISTORIAN_QUIZ, quizName: "PLANT_HISTORIAN_QUIZ", lesson: PLANT_HISTORIAN_STEPS, lessonName: "PLANT_HISTORIAN_STEPS",
+    file: "src/ui/methods/PlantHistorianTool.tsx",
   },
   "loop-instruments": {
     quiz: LOOP_INSTRUMENTS_QUIZ, quizName: "LOOP_INSTRUMENTS_QUIZ", lesson: LOOP_INSTRUMENTS_STEPS, lessonName: "LOOP_INSTRUMENTS_STEPS",
