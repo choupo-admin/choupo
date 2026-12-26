@@ -167,7 +167,6 @@ export const liquidRun = (kx: number): LiquidRun => regime(`liquid-${kx}`) as Li
 const constants = (locus: string): number[] => Object.keys(REGIMES).filter((k) => k.startsWith(`${locus}-`) && !REGIMES[k]!.stopped).map((k) => Number(k.slice(locus.length + 1))).sort((a, b) => a - b);
 /** The rate constants with a result, kmol/(m3 s) per unit of mole fraction: film and bulk, and the bulk only. */
 export const KX = constants("liquid"), KX_BULK = constants("bulk"), KX_SHIPPED = 600;
-export const KX_STOPPED = Object.keys(REGIMES).filter((k) => REGIMES[k]!.stopped).map((k) => Number(k.split("-")[1])).sort((a, b) => a - b);
 export const NO_REACTION = regime("none").recovery, MIDDLE = liquidRun(KX_SHIPPED), HALFWAY = table.regimes["liquid-600"].cell;
 export const LIQUID_BED = { Z: 4, diameter: 0.6 } as const;
 /** page: per cent of what reacts that reacts in the film. */

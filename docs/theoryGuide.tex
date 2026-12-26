@@ -53921,8 +53921,7 @@ substance with a first-order law, over a rate constant $k_x$ that is \emph{illus
 s_f=\frac{N_0-N_\delta}{N_0}=\frac{(a-b)(x_I+x_b)}{a\,x_I-b\,x_b}\;\longrightarrow\;1-\frac{1}{\cosh Ha}\quad(x_b\to0).
 \end{equation}
 At $k_x=600$~kmol/(m$^3$\,s), $Ha=0.99$: the bed recovers 82.5\,\%, 36.9\,\% of the reaction is in the film, which is at most 3.9\,\% of the liquid.  At $Ha=0.01$ the film does 3.8\,\%, its share of the
-volume, and at $Ha=10$ all of it.  With \code{locus bulk;} the recovery flattens at 76.3\,\% while with \code{locus liquid;} it goes on to 99.4\,\%: the first is capacity, the difference is rate.  With the film taken as
-inert the section Newton finds no result at $k_x=60$ and 200 (it does at 40 and 300); the page draws the line across that gap and says so.
+volume, and at $Ha=10$ all of it.  With \code{locus bulk;} the recovery flattens at 76.3\,\% while with \code{locus liquid;} it goes on to 99.4\,\%: the first is capacity, the difference is rate.
 
 \paragraph{The comparison is a bound.}  Table~1 of Tontiwachwuthikul, Meisen and Lim \cite{Tontiwachwuthikul1992} is compared at its end values (Sec.~\ref{sec:reactiveFilmColumn}).  Moving the rate constant of
 Pohorecki and Moniuk \cite{PohoreckiMoniuk1988} by the worst row of its own data ($\pm0.233$ in $\log_{10}$) takes T1 from 89.8\,\% to 84.8 or 93.4\,\%, against 75.6\,\% measured.  A factor on the flux of the whole
@@ -54077,7 +54076,9 @@ profile, while the cell means, which the rates and the fluxes read, do not.  A l
 positive, so the bed is solved and the cells are announced.  A liquid that \emph{brings} the reactant would leave the
 first cell negative: where $\theta_1$ plus what the gas strips, $(b/a)^2A_1K_y'm/L_1$, exceeds 1.8 the unit
 refuses and prints the \code{segments} it needs.  Such a bed is solved by bringing the reaction in by steps, from none
-to its own value, when the direct Newton fails.
+to its own value, when the direct Newton fails.  So is one whose reaction runs in the bulk alone and makes products
+that neither inlet brings: their flows start from zero, and the flow nearest zero holds back every step of the direct
+Newton.
 
 \emph{Scope, each refused by name.}  One dissolved reactant beside the solvent: a co-reactant in solution needs a
 tracked species that does not transfer, which the bed does not carry.  A law first order in that reactant and

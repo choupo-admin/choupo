@@ -251,8 +251,6 @@ def solve_regime(job):
         print("  %s: exit %d" % (name, p.returncode), file=sys.stderr, flush=True)
         if p.returncode != 0:
             err = one(r"\nERROR: ([^\n]*)", log, "the message of " + name).group(1)
-            if "packed section: Newton did not converge" in err:
-                return name, {"stopped": "newton"}
             sys.exit("c1065: %s stopped with a message this recorder does not know: %s" % (name, err))
         k = json.loads(log[log.index(BEGIN) + len(BEGIN):log.index(END)])["kpis"]["absorber"]
         with open(d / "reports/unitOperations/absorber/profile.csv") as f:
@@ -392,7 +390,7 @@ REGIME_KX = [0.06, 0.6, 6, 20, 60, 200, 600, 2000, 6000, 20000, 60000, 600000]
 def regime_jobs():
     t = {"none": regime(None)}
     t.update({"liquid-%g" % kx if kx < 1e5 else "liquid-%d" % kx: regime(kx) for kx in REGIME_KX})
-    # with the film inert the solver finds no result from about 60 to 200: the runs stay as stopped rows, with one on each side of them
+    # 40 and 300 are two more points of the film taken as inert: from 60 to 200 the solver found no result until C1086
     t.update({"bulk-%g" % kx if kx < 1e5 else "bulk-%d" % kx: regime(kx, "bulk") for kx in sorted(REGIME_KX + [40, 300])})
     return t
 
