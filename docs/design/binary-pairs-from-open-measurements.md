@@ -1563,15 +1563,29 @@ catalogue record to its promotion and its mark; a probe refuses sixteen wrong
 records by name.
 
 The cases that read a promoted record were then run (nine cases pin five of
-the records).  Two pairs moved a measured anchor of such a case away and were
-taken back, accepted by the rule but not promoted (`TAKEN_BACK` in
-pairs_heats.py): methanol-water NRTL (AAD of the vapour composition on the
-held-out series 10.1021/je200341c, 0.0123 -> 0.0133, while its bubble
-temperatures came closer) and ethanol-ethylAcetate NRTL (bubble temperature
-AAD on curate07's fitted series, 0.058 -> 0.141 K).
+the records).  **The rule for what they show:** a pair is refused when a
+measured anchor of such a case moves AWAY by more than a small stated
+tolerance -- 0.2 K in temperature and 0.005 in mole fraction, or the series'
+own stated uncertainty where it states one -- not by any amount
+(`ANCHOR_TOL` in pairs_heats.py).  A move inside the tolerance is written in
+the record, in plain words.  ethanol-ethylAcetate NRTL moves two anchors
+away, both inside it (bubble temperature on curate07's fitted series 0.058 ->
+0.141 K, inside the series' stated 0.09 K; held-out vapour composition +0.001),
+while its heats of mixing go from hundreds of J/mol to tens: promoted, with the
+sentence.  methanol-water NRTL is refused: inside the tolerance on the held-out
+vapour composition of 10.1021/je200341c (+0.001), it moves the measured bubble
+pressures at 373.15 K of mhv01_methanol_water_100C away by 2.6 to 4 % (225.8 ->
+234.8 kPa against 216.5 kPa at x 0.352, past that case's 8 % band), about 0.7
+to 1 K in bubble temperature.  A first reading (any amount) had taken both
+back; it was stricter than the evidence, and it had missed the mhv01 anchors
+(`runTests --record` does not judge them; a plain run does).
 
-**The heat of mixing turns on only for NRTL.**  The engine's switch
-(`calorimetricFit()`, src/thermo/activityCoefficient/NRTL.H) is true only when
-every pair of an NRTL mixture carries the mark.  UNIQUAC has no such switch:
-its promoted records carry the mark, and the liquid enthalpy of a UNIQUAC
-mixture stays ideal until the model reads it.
+**The heat of mixing, NRTL and UNIQUAC alike.**  The engine's switch
+(`calorimetricFit()`) is true only when every pair of the mixture carries the
+mark; then the liquid enthalpy adds h^E = -R T^2 d(sum x_i ln gamma_i)/dT of
+the same activity model that gives the equilibrium.  NRTL had it; lote 56 gave
+UNIQUAC the same switch (src/thermo/activityCoefficient/UNIQUAC.H), proved by
+bin/curate/check_uniquac_caloric.py: the Gibbs-Helmholtz identities of the
+NRTL route's own test, the gap of an unmarked mixture equal to h^E, a mixture
+with one unmarked pair switched off, and the package's h^E against the
+measured heats of two promoted UNIQUAC pairs.

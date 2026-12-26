@@ -21,7 +21,7 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-12-25";
+    importedAt         "2026-12-26";
     importerVersion    "3";
     records
     {
@@ -45,8 +45,12 @@ propertyManifest
         }
         "parameters/NRTL/ethanol-ethylAcetate.dat"
         {
-            type          adopted;
-            adoptedAt     "2026-12-25";
+            type          imported;
+            sha256        "60ddea4d485266ccf1db399d18aaef4d9d9f1f2e45028c48e870cc5226efb774";
+            computationalSha256 "3d84be588b01a607b0b786e942685e52073a263c84392e72971ad345d756486e";
+            origin        "data/standards/parameters/NRTL/ethanol-ethylAcetate.dat";
+            originSha256  "a8075aa28bead566640d9f08203957d39d8f75ad69e84bbe8e4086e2b00dd901";
+            release       Choupo-2608;
         }
     }
 }

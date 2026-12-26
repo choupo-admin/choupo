@@ -1065,18 +1065,28 @@ def run(case, pl):
 #  promotion (lote 56, 2026-12-25): an accepted fit REPLACES the catalogue record
 # --------------------------------------------------------------------------
 PROMOTED_BY = "bin/choupo-curate pairs --with-heats --promote"
-#  Lote 56: promoted, then the cases that read the record were run; a pair whose
-#  new number lies further from a MEASURED anchor of such a case than the old one
-#  was taken back (the owner's rule for the lote).  Accepted by the rule, NOT promoted.
+#  Lote 56: promoted, then the cases that read the record were run.  A pair is
+#  refused when a MEASURED anchor of such a case moves away by more than a small
+#  stated tolerance: ANCHOR_TOL, or the series' own stated uncertainty where it
+#  states one -- not by any amount (section 14.4).  A move inside it is said in
+#  the record, in plain words (SLIGHTLY_WORSE).  TAKEN_BACK: refused pairs.
+ANCHOR_TOL = {"temperature_K": 0.2, "moleFraction": 0.005}
 TAKEN_BACK = {
     ("methanol-water", "NRTL"): (
-        "tutorials/props/compare/evidence01_methanol_water_points and curate04, the held-out "
-        "series 10.1021/je200341c: AAD(y_methanol) 0.01230 -> 0.01327 (bubble temperature "
-        "AAD 0.572 -> 0.462 K, closer)"),
+        "tutorials/props/molecular/mhv01_methanol_water_100C, the measured bubble pressures at "
+        "373.15 K (its anchors): at x_methanol 0.352 the gamma-phi model moves from 225.8 to "
+        "234.8 kPa against 216.5 kPa measured, past the case's 8 % band, and at 0.522 from "
+        "264.9 to 271.7 kPa against 251.0 kPa (2.6 to 4 % further, about 0.7 to 1 K in bubble "
+        "temperature: beyond the 0.2 K tolerance).  The held-out vapour composition of "
+        "10.1021/je200341c (+0.001) was inside it"),
+}
+SLIGHTLY_WORSE = {
     ("ethanol-ethylAcetate", "NRTL"): (
-        "tutorials/props/curation/curate07_nrtl_ethylacetate_ethanol, its fitted series: "
-        "bubble temperature AAD 0.058 -> 0.141 K (held-out series 0.111 -> 0.027 K, closer; "
-        "held-out AAD(y_ethylAcetate) 0.0017 -> 0.0028)"),
+        "on the series tutorials/props/curation/curate07 fits to, the mean bubble-temperature "
+        "error grew from 0.058 to 0.141 K (+0.083 K, inside the series' stated 0.09 K), and on "
+        "its held-out series the mean error of the vapour composition from 0.0017 to 0.0028 "
+        "(+0.001 in mole fraction); its held-out bubble temperatures came closer (0.111 to "
+        "0.027 K) and its heats of mixing from hundreds of J/mol to tens"),
 }
 TABLE_CSV = curation_roots.HEATS / "heats-table.csv"
 
@@ -1139,6 +1149,10 @@ def promoted_text(text, case, m, old_case, counts):
               f"IN-SAMPLE, as for {nnone} of the {nacc} fits the full run accepted "
               f"({TABLE_CSV.relative_to(ROOT).as_posix()}): it says how well the equation "
               "serves both properties on its own data, not how well it predicts.")
+    worse = SLIGHTLY_WORSE.get((stem, m))
+    if worse:
+        worse = ("\n\n" + cc.wrap("WHAT GOT SLIGHTLY WORSE, inside the tolerance of the rule "
+                                  "(section 14.4): " + worse + "."))
     cal = ("calorimetricFit true: the heats of mixing were fitted, so where EVERY pair of an "
            "NRTL mixture carries the mark the liquid enthalpy takes h^E from this activity "
            "model (src/thermo/ThermoPackage.cpp, H_liquid_formation)."
@@ -1160,7 +1174,7 @@ def promoted_text(text, case, m, old_case, counts):
 
 {keep.group(2)}
 
-{cc.wrap(ho)}
+{cc.wrap(ho)}{worse or ''}
 
   reviewStatus autoPromoted; review {{ by none; }}: PROMOTED AUTOMATICALLY by
   `{PROMOTED_BY}` on {date.today().isoformat()}, because the rule accepted

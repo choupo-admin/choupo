@@ -64,10 +64,14 @@
   @@RESULT-BEGIN@@
   WHAT THE RUN FOUND. NRTL: ACCEPTED by the rule, NOT PROMOTED: taken
   back in lote 56 because a measured anchor of a case that reads the
-  record moved away
-  (tutorials/props/compare/evidence01_methanol_water_points and curate04,
-  the held-out series 10.1021/je200341c: AAD(y_methanol) 0.01230 ->
-  0.01327 (bubble temperature AAD 0.572 -> 0.462 K, closer)). fit_nrtl:
+  record moved away beyond the tolerance of section 14.4
+  (tutorials/props/molecular/mhv01_methanol_water_100C, the measured
+  bubble pressures at 373.15 K (its anchors): at x_methanol 0.352 the
+  gamma-phi model moves from 225.8 to 234.8 kPa against 216.5 kPa
+  measured, past the case's 8 % band, and at 0.522 from 264.9 to 271.7
+  kPa against 251.0 kPa (2.6 to 4 % further, about 0.7 to 1 K in bubble
+  temperature: beyond the 0.2 K tolerance). The held-out vapour
+  composition of 10.1021/je200341c (+0.001) was inside it). fit_nrtl:
   a_ij -1.8738, a_ji 3.0400, b_ij 809.4673, b_ji -987.3579, alpha 0.300;
   largest correlation 0.925. Catalogue record -> this fit: mean |dT|
   0.583 -> 0.484 K (95th percentile 1.827 -> 1.458, max 2.610 -> 2.616)
