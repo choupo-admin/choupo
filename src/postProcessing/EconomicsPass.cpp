@@ -47,6 +47,7 @@ License
 #include <limits>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -113,7 +114,72 @@ struct PricedStream
     scalar      price = 0.0; // €/kg (canonical: per kg)
     scalar      massFlow = 0.0; // kg/s  (filled at run time)
     std::string provenance;
+    //  A PRICE THAT FOLLOWS ANOTHER (C1000 E3): price = base + coefficient x
+    //  the price of `index`.  Empty `index`: the plain number above.
+    std::string index;
+    scalar      indexBase = 0.0, indexCoefficient = 0.0;
 };
+
+//  `price <EUR/kg>;` or `price { base <EUR/kg>; coefficient <->; stream <name>; }`
+//  (ammonia against natural gas, a by-product against the crude it is cut from).
+//  The value of the second is set by `resolveIndexedPrices`, once every entry
+//  is read.
+void readStreamPrice(const DictPtr& entry, PricedStream& ps)
+{
+    if (!std::holds_alternative<DictPtr>(entry->entryValue("price")))
+    {
+        ps.price = entry->lookupScalar("price");             // EUR/kg
+        return;
+    }
+    const std::string where = "economics: the price of `" + ps.stream + "`, `price { base;"
+                              " coefficient; stream; }`";
+    const DictPtr d = entry->subDict("price");
+    for (const auto& k : d->keys())
+        if (k != "base" && k != "coefficient" && k != "stream")
+            throw std::runtime_error(where + ": unknown key `" + k + "`.");
+    for (const char* k : { "base", "coefficient", "stream" })
+        if (!d->found(k))
+            throw std::runtime_error(where + ": `" + k + "` is missing.  The price is base"
+                " (EUR/kg) + coefficient x the price of `stream`; none of the three has a"
+                " default.");
+    ps.indexBase        = d->lookupScalar("base");
+    ps.indexCoefficient = d->lookupScalar("coefficient");
+    ps.index            = d->lookupWord("stream");
+    if (ps.index == ps.stream)
+        throw std::runtime_error(where + ": a price cannot follow itself.");
+}
+
+//  Sets every following price from the price it follows, wherever that one now
+//  stands (the base run, or an end of a sensitivity that moved it).
+void resolveIndexedPrices(std::vector<PricedStream>& rawMats, std::vector<PricedStream>& products)
+{
+    auto each = [&](const std::function<void(PricedStream&)>& f)
+    {
+        for (auto& p : rawMats)  f(p);
+        for (auto& p : products) f(p);
+    };
+    each([&](PricedStream& p)
+    {
+        if (p.index.empty()) return;
+        const PricedStream* of = nullptr;
+        each([&](PricedStream& q) { if (q.stream == p.index) of = &q; });
+        const std::string where = "economics: the price of `" + p.stream + "` follows the price"
+                                  " of `" + p.index + "`";
+        if (!of)
+            throw std::runtime_error(where + ", and constant/economics prices no such stream.");
+        if (!of->index.empty())
+            throw std::runtime_error(where + ", which itself follows `" + of->index
+                + "`.  Follow the plain price directly.");
+        p.price = p.indexBase + p.indexCoefficient * of->price;
+        if (!(p.price >= 0.0))
+        {
+            std::ostringstream m;
+            m << where << " and evaluates to " << p.indexBase << " + " << p.indexCoefficient
+              << " x " << of->price << " = " << p.price << " EUR/kg: a price cannot be negative.";
+            throw std::runtime_error(m.str());
+        }
+    });
+}
 
 //  THE ANNUAL PRODUCT MASS (kg/yr): every PRICED product, on the hours the plant
 //  runs.  The one divisor of every cost per kg this pass prints (C1000 E1).
@@ -2481,9 +2547,13 @@ AppraisalInputs withSensitivityValue(AppraisalInputs in, const std::string& key,
     else if (key == "financing.debtFraction") in.fin.debtFraction = v;
     else if (key.rfind("price.", 0) == 0)
     {
+        //  Moving a price moves the prices that follow it (C1000 E3); moving
+        //  a following price ITSELF sets it, its formula left aside.
         const std::string s = key.substr(6);
-        for (auto& p : in.rawMats)  if (p.stream == s) p.price = v;
-        for (auto& p : in.products) if (p.stream == s) p.price = v;
+        for (auto* list : { &in.rawMats, &in.products })
+            for (auto& p : *list)
+                if (p.stream == s) { p.price = v; p.index.clear(); }
+        resolveIndexedPrices(in.rawMats, in.products);
     }
     else if (key.rfind("utility.", 0) == 0) in.utilityScale[key.substr(8)] = v;
     else
@@ -3516,7 +3586,7 @@ int EconomicsPass::run(SimulationResult& result)
         {
             PricedStream ps;
             ps.stream = rm->lookupWord("stream");
-            ps.price  = rm->lookupScalar("price");           // €/kg
+            readStreamPrice(rm, ps);                         // €/kg
             ps.massFlow = streamMassFlow(result, ps.stream); // kg/s
             ps.provenance = rm->found("provenance")
                 ? rm->subDict("provenance")->lookupWordOrDefault("origin", "")
@@ -3561,7 +3631,7 @@ int EconomicsPass::run(SimulationResult& result)
         {
             PricedStream ps;
             ps.stream   = pr->lookupWord("stream");
-            ps.price    = pr->lookupScalar("price");           // €/kg
+            readStreamPrice(pr, ps);                           // €/kg
             ps.massFlow = streamMassFlow(result, ps.stream);   // kg/s
             ps.provenance = pr->found("provenance")
                 ? pr->subDict("provenance")->lookupWordOrDefault("origin", "")
@@ -3572,6 +3642,12 @@ int EconomicsPass::run(SimulationResult& result)
             baseIn.products.push_back(std::move(ps));
         }
     }
+    //  THE PRICES THAT FOLLOW ANOTHER (C1000 E3), now that every entry is read.
+    resolveIndexedPrices(baseIn.rawMats, baseIn.products);
+    for (auto& row : priceRows)
+        for (const auto* list : { &baseIn.rawMats, &baseIn.products })
+            for (const auto& p : *list)
+                if (!p.index.empty() && p.stream == row.name) row.price = p.price;
     //  (5.0) EVERY PRICE NAMES ITS ORIGIN (C389, PR-07): a price nobody can
     //  trace is refused by name, and one with no declared kind is announced.
     //  THE UTILITIES the run allocated (C389): each catalogue utility priced in
@@ -3970,6 +4046,13 @@ int EconomicsPass::run(SimulationResult& result)
                 while (pos < org.size() && org[pos] == ' ') ++pos;
             }
         }
+        for (const auto* list : { &baseIn.rawMats, &baseIn.products })
+            for (const auto& p : *list)
+                if (!p.index.empty())
+                    std::cout << "    " << p.stream << " FOLLOWS " << p.index << ": "
+                              << std::setprecision(4) << p.indexBase << " + " << p.indexCoefficient
+                              << " x the price of " << p.index << " = " << p.price
+                              << " EUR/kg; a sensitivity on price." << p.index << " moves both\n";
         std::cout << std::setprecision(0);
         writePricesCsv(priceRows);
     }
@@ -4456,9 +4539,14 @@ int EconomicsPass::run(SimulationResult& result)
                         + (pricedList.empty() ? std::string("(none)") : pricedList));
                 const std::string key = "price." + name;
                 const scalar declared = sensitivityValue(baseIn, key);
+                //  EVERY OTHER PRICE HELD, a price that follows this one
+                //  included (C1000 E3): the definition of the break-even.
+                AppraisalInputs held = baseIn;
+                for (auto* list : { &held.rawMats, &held.products })
+                    for (auto& p : *list) p.index.clear();
                 auto npvAtPrice = [&](scalar pr)
                 {
-                    return appraise(withSensitivityValue(baseIn, key, pr), result, false).NPV;
+                    return appraise(withSensitivityValue(held, key, pr), result, false).NPV;
                 };
                 //  NPV rises with a product's price and falls with a raw
                 //  material's; the bracket opens at price 0 and doubles from

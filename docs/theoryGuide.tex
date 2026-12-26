@@ -55921,6 +55921,22 @@ $c_u$ (EUR/GJ), $C_u=c_u\sum_r Q_r H$.  A \code{sensitivity} on
 held.  A tariff in EUR/kWh is divided by $3.6\times10^{-3}$ to give EUR/GJ.  A
 steam credit is the same price, so it moves with it.
 
+\paragraph{A price that follows another.}\label{par:price-follows}
+Many supply contracts state a price as a formula on a published one.  With
+\code{price \{ base $a$; coefficient $b$; stream s; \}} the price of stream $j$ is
+\begin{equation}
+p_j = a + b\,p_s ,
+\label{eq:price-follows}
+\end{equation}
+$a$ in EUR/kg and $b$ a number.  A sensitivity on $p_s$ then moves both, so its
+bar is that of the two changes together and not of the first
+alone: a producer whose product price follows its feed with
+$b=1.23\,\dot m_s/\dot m_j$ (1.23 the factor of $\mathrm{COM_d}$ on the bills)
+passes every change on and carries none of it, working capital apart.  A sensitivity on $p_j$ sets that price, the
+formula left aside.  The price break-even below holds every other price still,
+also one that follows.  $s$ must have a plain price: chains are refused, and so
+is a formula whose value is negative.
+
 \paragraph{The break-evens: three questions, three answers.}\label{par:break-even}
 \code{breakEven \{\}} publishes two answers that say different things, and
 \code{breakEven \{ price ( \ldots ); \}} adds a third.  (1)~The

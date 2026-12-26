@@ -62,7 +62,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
         not: ["quotations of a trade publication, whose cash cost has its own perimeter"] },
     ],
     body: "One plant has three costs per kilogram, and each answers a different question.  The direct cost of the raw materials, utilities "
-      + "and waste is the page's quotient of three rows of the engine by the annual production; below it every kilogram sold loses money "
+      + "and waste is three rows of the engine divided by the annual production, the quotient that a run prints as its bills per kg; below it every kilogram sold loses money "
       + "and the plant is better closed, so it is the short-run floor.  The cash cost is the engine's {@operating-cost|cost of "
       + "manufacture} without {@depreciation|depreciation} per kilogram; it adds the fixed cost of running the plant and "
       + "the general expenses that the costing method applies as a factor on the direct cost, and below it the plant loses cash every "
@@ -306,7 +306,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "(a page arithmetic, shown in EUR per year and per kilogram); the engine itself runs no clause.  The mechanism is documented for a gas buyer and a producer "
       + "(Masten and Crocker 1985) and for coal contracts (Joskow 1987); the chapter cites them for the mechanism and not for ammonia.  The second family "
       + "uses formula pricing: a formula price quotes the product from the cost of its feedstock, a base price plus a share of the hydrogen cost per kilogram of product times the rise of the hydrogen "
-      + "price, the page computing that price and the engine running it.  A share of one covers the hydrogen alone.  A share above one is not a commercial term: the costing method applies a "
+      + "price, the page computing that price and the engine running it (a case may also declare the formula itself as the price of the product, and a sensitivity on the hydrogen price then moves the two).  A share of one covers the hydrogen alone.  A share above one is not a commercial term: the costing method applies a "
       + "factor of general expenses to the raw-material bill, an allocation of the estimate, so the net present value that stays flat at that share shows how the method "
       + "allocates and shows no cost carried by a seller.",
     formula: String.raw`p(h) = p_0 + s \, \gamma \, (h - h_0), \qquad P_{\mathrm{paid}} = \max\left(C_{\mathrm{RM}}(u),\; m \, C_{\mathrm{RM}}(u_0)\right)`,

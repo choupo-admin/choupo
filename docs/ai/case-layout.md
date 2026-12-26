@@ -1545,6 +1545,23 @@ columns, `productionFraction` and `startupCost_<cur>`, only when any key is
 declared).  Worked case: `tutorials/steady/economics/economics03_startup_years`
 (its postDict checks the cash flow by hand).
 
+**A PRICE THAT FOLLOWS ANOTHER (C1000 E3).**  In `constant/economics` the
+`price` of a product or raw material is a number (EUR/kg) or a formula on
+another stream's price, the usual form of a supply contract:
+
+```
+{ stream ammonia;  price { base 0.10; coefficient 0.70; stream naturalGas; }  costYear 2024; provenance { ... } }
+```
+
+price = base + coefficient x the price of `stream` (that stream is priced in the
+same file, by a plain number: no chains).  Three keys, all required.  The run
+prints "`ammonia FOLLOWS naturalGas: ...`".  A sensitivity on
+`price.naturalGas` moves BOTH; one on `price.ammonia` sets that price and
+leaves the formula aside; a break-even price holds every other price still, a
+following one included.  Refused by name: a stream that follows itself, nothing
+priced, or another formula; a formula that gives a negative price.  Theory Guide
+`par:price-follows`.
+
 **THE ECONOMIC SENSITIVITY: ONE INPUT AT A TIME (2026-10-12).**  An opt-in
 `sensitivity {}` block in the same `economics {}` block prices the plant again
 with each declared input moved ALONE to two ends -- a tornado -- on the same
