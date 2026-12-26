@@ -968,7 +968,8 @@ reason REQUIRED and naming the uncertainty) and `stock { source "..."; reason
 vendor table).  The run finds, per listed length, the smallest bundle that
 delivers the duty times (1 + area), BUYS the length of smallest installed area
 and the smallest listed shell that holds the bundle, and the sheet shows
-`A_calculated`, `A_margined`, `A_bought` (the area the cost is priced on),
+`A_calculated` (at the declared tube length), `A_margined`, `A_bought` (the area the cost is
+priced on), `A_neededByBought` (what the bought bundle needs with its own U),
 `designMargin`, `shellID_bought`, `tubeLength_calculated`.  `overdesign` keeps its
 key and is the rounding surplus over the calculated area.  Neither block: the
 design is unchanged.  Worked case: `tutorials/steady/heat/hxBought01_margin_and_stock`.

@@ -309,7 +309,7 @@ describe("every file:line this page cites into the engine resolves", () => {
     ["src/control/PIDController.cpp", 127, "Kd_ * dPVdt"],
     ["src/control/PIDController.cpp", 135, "u_min_"],
     // where K, tau and theta should come from
-    ["src/propertyOps/ReactionCurve.H", 221, "theta_s"],
+    ["src/propertyOps/ReactionCurve.H", 229, "theta_s"],
     ["src/propertyOps/ReactionCurve.H", 137, "Kc, Ti, Td"],
     // the one delay this tree has, and it is not a dead time
     ["src/unitOperations/dynamic/DynamicUnitOperation.H", 151, "integrates"],

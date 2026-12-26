@@ -49,8 +49,8 @@ scalar laminar(scalar Re) { return 64.0 / Re; }
 //  Below this the flow is laminar; above ~4000 it is fully turbulent.  The
 //  band between is the transition, where NONE of the turbulent fits was
 //  regressed and where the physics itself is not single-valued.
-constexpr scalar Re_LAM = 2300.0;
-constexpr scalar Re_TURB = 4000.0;
+constexpr scalar Re_LAM = pipeLaminarBelowRe;
+constexpr scalar Re_TURB = pipeTurbulentAboveRe;
 
 std::string regimeOf(scalar Re)
 {

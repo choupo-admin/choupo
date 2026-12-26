@@ -218,7 +218,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
       + "(a pipe run, a conveyor, an analyzer cycle) has a magnitude of exactly one at every "
       + "frequency, so that the magnitude curve does not show it, and a phase that falls "
       + "without bound.  The gain of the process is identified by the engine from a step "
-      + "response and published with the dead time and the lag (src/propertyOps/ReactionCurve.H:221).  "
+      + "response and published with the dead time and the lag (src/propertyOps/ReactionCurve.H:229).  "
       + "Choupo's unit operations lack a transport delay; the only delay in the dynamic "
       + "driver is one step between a routed outlet and its inlet, announced as such "
       + "(src/unitOperations/dynamic/DynamicUnitOperation.H:151-154), so the dead-time curve has "

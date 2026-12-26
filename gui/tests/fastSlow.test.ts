@@ -187,8 +187,8 @@ describe("fast-and-slow: the lesson", () => {
       "DynamicDriver.cpp:838": "? \"SAME INSTANT: the receiving unit holds no\"",
       "DynamicDriver.cpp:880-883":
         /form a loop in which NO unit holds an inventory"\s*" \(all quasiSteady\) -- such a loop has no time constant and"\s*" is a steady recycle\.  Put a vessel \(e\.g\. dynamicCSTR\) on"\s*" the loop, or solve it with choupoSolve's tear machinery\."/,
-      "FrictionFactorCorrelation.H:128": "virtual const std::string& validityWindow() const = 0;",
-      "FrictionFactorCorrelation.H:133": "virtual const std::string& citation() const = 0;",
+      "FrictionFactorCorrelation.H:136": "virtual const std::string& validityWindow() const = 0;",
+      "FrictionFactorCorrelation.H:141": "virtual const std::string& citation() const = 0;",
     };
     for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
     for (const [c, want] of Object.entries(CLAIMS)) {
@@ -202,7 +202,7 @@ describe("fast-and-slow: the lesson", () => {
     }
   });
   it("quotes the 'window its OWN authors stated' comment the citation points beside", () => {
-    expect(tree("src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.H").split("\n")[126])
+    expect(tree("src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.H").split("\n")[134])
       .toContain("The window its OWN authors stated");
   });
   it("names the six cases it runs, and each exists in the tree", () => {

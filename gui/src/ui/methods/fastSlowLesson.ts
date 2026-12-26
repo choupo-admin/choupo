@@ -378,8 +378,8 @@ export const SIMPLE_LAWS: readonly SimpleLaw[] = [
 export const WINDOW_SENTENCE = "A correlation in the engine is an object "
   + "with a validity window and a citation, not a bare formula: the friction factor "
   + "correlations each publish \"the window its OWN authors stated\" "
-  + "(FrictionFactorCorrelation.H:128) and their primary citation "
-  + "(FrictionFactorCorrelation.H:133).  The window is where the fast part that was "
+  + "(FrictionFactorCorrelation.H:136) and their primary citation "
+  + "(FrictionFactorCorrelation.H:141).  The window is where the fast part that was "
   + "slaved has settled; outside it the simple law has lost the assumption that made "
   + "it simple.";
 

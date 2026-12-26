@@ -1766,7 +1766,10 @@ segments and fits each to the first-order-plus-dead-time surrogate
 by Nelder--Mead, then applies the named rules (\code{zieglerNichols},
 \code{cohenCoon}, \code{imcLambda}).  It solves no plant: a missing
 trajectory refuses.  It publishes $(K, \tau, \theta)$
-with the fit's residual, plus segment, curve and tuning CSVs.  A segment that has not settled under the declared \code{settling}
+with the fit's residual, plus segment, curve and tuning CSVs.  $K$ and $K_c$ are on the
+two columns declared: \code{measured reactor.n\_compB} gives $K$ in kmol per unit of the manipulated column.  A controller that
+reads the mole fraction needs \code{Kc\_moleFraction}, $K_c$ times the vessel's total moles, published when the record
+holds that total constant.  A segment that has not settled under the declared \code{settling}
 test yields no time constant; a dead time within the sampling interval is
 unresolved, and every rule dividing by $\theta$ is refused by name (IMC
 never does).  Witness

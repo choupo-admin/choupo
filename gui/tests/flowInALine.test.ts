@@ -168,8 +168,8 @@ describe("(c) the engine reading, on the witness's golden rows", () => {
   it("the kpi names the page reads are names the pipe publishes", () => {
     const src = read(HYD + "Pipe.cpp");
     for (const k of ["P_in", "P_out", "deltaP", "dP_friction", "dP_fittings", "dP_elevation", "density",
-      "viscosity", "velocity", "reynolds", "frictionFactor", "regime", "head_loss_m"]) {
-      expect(src, k).toMatch(new RegExp(`kpis_\\["${k}"\\]\\s*=`));
+      "viscosity", "velocity", "reynolds", "frictionFactorDarcy", "regime", "head_loss_m"]) {
+      expect(src, k).toMatch(new RegExp(`kpis_?\\["${k}"\\]\\s*=`));
       expect(GOLDEN.has(`kpi ${LINE_UNIT} ${k}`), k).toBe(true);
     }
   });
@@ -216,10 +216,10 @@ describe("(c) the engine reading, on the witness's golden rows", () => {
 describe("(d) the engine lines the prose cites", () => {
   //  Each key is a citation written in flowInALineLesson.ts; the value is text on the cited line(s).
   const CLAIMS: Record<string, string> = {
-    "Pipe.cpp:588": "const scalar dP_friction = f * (L / D) * velHead;",
-    "Pipe.cpp:589": "const scalar dP_fittings = sumK * velHead;",
-    "Pipe.cpp:59-60": "constexpr scalar Re_laminar = 2300.0;",
-    "Pipe.cpp:512": "\"model\", operDict->lookupWordOrDefault(\"model\", \"Churchill\"));",
+    "Pipe.cpp:598": "const scalar dP_friction = f * (L / D) * velHead;",
+    "Pipe.cpp:599": "const scalar dP_fittings = sumK * velHead;",
+    "Pipe.cpp:59-60": "constexpr scalar Re_laminar = pipeLaminarBelowRe;",
+    "Pipe.cpp:522": "\"model\", operDict->lookupWordOrDefault(\"model\", \"Churchill\"));",
     "FrictionFactorCorrelation.cpp:315-317": "r.f = 8.0 * std::pow(term, 1.0 / 12.0);",
     "FrictionFactorCorrelation.cpp:288-290": "B = std::pow(37530.0 / c.Re, 16.0);",
   };
@@ -240,7 +240,8 @@ describe("(d) the engine lines the prose cites", () => {
   it("the engine's gravity and the laminar law are the page's", () => {
     expect(read(HYD + "Pipe.cpp")).toContain(`constexpr scalar g_standard = ${G_STANDARD};`);
     expect(read(PATHS["FrictionFactorCorrelation.cpp"]!)).toContain("scalar laminar(scalar Re) { return 64.0 / Re; }");
-    expect(read(HYD + "Pipe.cpp")).toContain("constexpr scalar Re_turb    = 4000.0;");
+    expect(read(HYD + "Pipe.cpp")).toContain("constexpr scalar Re_turb    = pipeTurbulentAboveRe;");
+    for (const c of ["pipeLaminarBelowRe   = 2300.0;", "pipeTurbulentAboveRe = 4000.0;"]) expect(read(HYD + "friction/FrictionFactorCorrelation.H")).toContain(c);
     expect(read(HYD + "Pipe.cpp")).toContain("out.T    = T;");
   });
 });
@@ -291,7 +292,7 @@ describe("(f) the page", () => {
   it("draws the engine's numbers and says whose each number is", () => {
     expect(h).toContain("The state of the flow (engine run)");
     expect(h).toContain("computed now by Choupo");
-    expect(h).toContain(String(Number(gold(`kpi ${LINE_UNIT} frictionFactor`).toPrecision(4))));
+    expect(h).toContain(String(Number(gold(`kpi ${LINE_UNIT} frictionFactorDarcy`).toPrecision(4))));
     expect(h).toContain(String(Number((gold(`kpi ${LINE_UNIT} deltaP`) / 1e5).toPrecision(4))));
     expect(h).toContain("The balance, term by term");
     expect(h).toContain("pressure term less the sum (closure)");

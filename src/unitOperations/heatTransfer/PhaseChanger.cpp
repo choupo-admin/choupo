@@ -107,6 +107,20 @@ std::optional<scalar> saturationT(const ThermoPackage& thermo, scalar P_Pa,
     return s.value;
 }
 
+//  WHOSE Tsat IT IS, said beside the number (C1068).  It is the boiling point of
+//  the dominant component ALONE at the TOTAL pressure.  With a second component
+//  in the stream (air in a steam condenser) condensation starts at the dew point
+//  of the mixture, at the component's own partial pressure, and that is lower.
+std::string TsatWords(const ThermoPackage& thermo, const sVector& z)
+{
+    std::string w = "  of " + thermo.comp(dominantIndex(thermo, z)).name()
+                  + " alone at the total pressure";
+    if (!flashState::soleComponent(z))
+        w += ";\n                   this stream is a mixture, and its phase change runs"
+             " between its own dew and bubble points";
+    return w;
+}
+
 //  The sentence every caller says, once per unit, when the dominant component
 //  has no usable saturation temperature at the outlet pressure -- and the
 //  reason is the true one.
@@ -760,7 +774,8 @@ int PhaseChanger::solve(const DictPtr& dict,
                   << (operDict->found("P") ? "set" : "held from inlet") << ")\n"
                   << "  Tsat(P_out):     " << std::fixed << std::setprecision(3);
         if (TsatOut)
-            std::cout << Tsat << "  K  ( " << (Tsat - 273.15) << " degC )\n";
+            std::cout << Tsat << "  K  ( " << (Tsat - 273.15) << " degC )"
+                      << TsatWords(thermo, z) << "\n";
         else
             std::cout << "none (no dome: the dominant component is supercritical at this P, or a gas of the mixture)\n";
         std::cout
@@ -1264,7 +1279,7 @@ int PhaseChanger::solveGeometry(const DictPtr& operDict,
                   << "  Area (outside):      " << std::setprecision(4) << area
                   << " m^2   (" << nTubes << " x  pi D L)\n"
                   << "  Tsat(P_out):         " << std::setprecision(3) << Tsat
-                  << " K  ( " << (Tsat - 273.15) << " degC )\n"
+                  << " K  ( " << (Tsat - 273.15) << " degC )" << TsatWords(thermo, z) << "\n"
                   << "  h_fg @ Tsat:         " << std::setprecision(1)
                   << (h_fg_mass / 1000.0) << " kJ/kg\n"
                   << "  -- wall-temperature iteration (q_cond == q_cool) --\n"

@@ -40,6 +40,7 @@ License
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <map>
 #include <optional>
 #include <sstream>
 #include <stdexcept>
@@ -56,8 +57,8 @@ constexpr scalar g_standard = 9.80665;
 // Laminar/turbulent regime boundary (classical pipe-flow CONVENTION, not a
 // law: a carefully undisturbed flow has stayed laminar far above 4000, and
 // sustained turbulence is possible from about 2040 -- DEV.md 4c C155).
-constexpr scalar Re_laminar = 2300.0;   // below: taken as laminar
-constexpr scalar Re_turb    = 4000.0;   // above: taken as turbulent
+constexpr scalar Re_laminar = pipeLaminarBelowRe;   // below: taken as laminar
+constexpr scalar Re_turb    = pipeTurbulentAboveRe;   // above: taken as turbulent
 
 //  THE FOUR FRICTION-FACTOR EXPRESSIONS THAT USED TO LIVE HERE -- the exact
 //  laminar law, Blasius, Haaland, Colebrook-White and Churchill -- moved on
@@ -71,6 +72,15 @@ constexpr scalar Re_turb    = 4000.0;   // above: taken as turbulent
 //  answers all of that, and this unit reads the same objects it does.
 //
 //  The numbers did not move: all three hydraulics goldens are byte-identical.
+
+//  THE KIND IS IN THE NAME (C1068): the Darcy factor, four times the Fanning one
+//  that an exchanger's Kern sheet and Metzner and Reed use.  `frictionFactor` is
+//  the same number under its older name, kept for the recorders that read it.
+void publishFriction(std::map<std::string, scalar>& kpis, scalar fDarcy)
+{
+    kpis["frictionFactorDarcy"] = fDarcy;
+    kpis["frictionFactor"]      = fDarcy;
+}
 
 } // anonymous namespace
 
@@ -617,7 +627,7 @@ int Pipe::solve(const DictPtr& dict,
                   << "  Flow:            Q = " << std::scientific << std::setprecision(4)
                   << Q_vol << " m3/s   v = " << std::fixed << std::setprecision(4)
                   << v << " m/s   Re = " << std::setprecision(1) << Re << "\n"
-                  << "  Friction factor: f = " << std::fixed << std::setprecision(6)
+                  << "  Friction factor: f_Darcy = " << std::fixed << std::setprecision(6)
                   << f << "\n"
                   << "  dP friction:     " << std::setprecision(4)
                   << (dP_friction * 1.0e-5) << "  bar\n"
@@ -655,7 +665,7 @@ int Pipe::solve(const DictPtr& dict,
     kpis_["P_out"]          = Pout;
     kpis_["velocity"]       = v;
     kpis_["reynolds"]       = Re;
-    kpis_["frictionFactor"] = f;
+    publishFriction(kpis_, f);
     kpis_["regime"]         = static_cast<scalar>(regimeCode);
     kpis_["head_loss_m"]    = head_loss;
     kpis_["density"]        = rho;
@@ -679,7 +689,7 @@ int Pipe::solveNonNewtonian(const rheology::FlowCurve& fc, const DictPtr& dict, 
         const scalar Qv       = massFlow / rho;                 // m^3/s
         const scalar areaNN   = constant::pi * D * D / 4.0;
         const scalar vNN      = Qv / areaNN;                    // m/s
-        const scalar ReCritical = 2100.0;                       // p. 133: "the widely accepted figure of 2100 can be used"
+        const scalar ReCritical = nonNewtonianPipe::laminarLimitReMR;   // p. 133
 
         //  The laminar wall stress (eq. 3.46 inverted) and the share of the flow
         //  the chord below the lowest measured rate carries.
@@ -720,7 +730,7 @@ int Pipe::solveNonNewtonian(const rheology::FlowCurve& fc, const DictPtr& dict, 
                 throw std::runtime_error(locus + ": `turbulent { method " + method + "; }` -- this build carries DodgeMetzner only"
                     " (Chhabra & Richardson eqs. 3.70-3.73, p. 138).");
             if (Re_MR < 2900.0)
-                throw std::runtime_error(locus + ": Re_MR = " + std::to_string(Re_MR) + " lies between the laminar limit 2100 and the 2900 where the"
+                throw std::runtime_error(locus + ": Re_MR = " + std::to_string(Re_MR) + " lies between the laminar limit " + std::to_string(static_cast<int>(ReCritical)) + " and the 2900 where the"
                     " Dodge-Metzner data begin (2900 <= Re_MR <= 36000, p. 138): the transition band, where no correlation predicts f.");
             //  Metzner-Reed route: n', m' at the PREVAILING wall stress from the laminar relation (p. 151).
             scalar tau = tauLam, nTurb = nLam, fF = fFanning, ReT = Re_MR;
@@ -787,12 +797,13 @@ int Pipe::solveNonNewtonian(const rheology::FlowCurve& fc, const DictPtr& dict, 
                       << " (" << fc.where << ")\n"
                       << "  Flow:            Q = " << std::scientific << std::setprecision(4) << Qv << " m3/s   v = " << std::fixed
                       << std::setprecision(4) << vNN << " m/s   8V/D = " << std::setprecision(3) << rateNominal << " 1/s\n"
-                      << "  Regime:          " << regimeNN << "   Re_MR = " << std::setprecision(2) << Re_MR << "   n' = " << std::setprecision(4)
+                      << "  Regime:          " << regimeNN << " (laminar below Re_MR " << std::setprecision(0) << ReCritical << ")   Re_MR = " << std::setprecision(2) << Re_MR << "   n' = " << std::setprecision(4)
                       << nP << "   m' = " << mP << " Pa s^n'\n"
                       << "  Wall:            tau_w = " << std::setprecision(4) << tauW << " Pa   gamma_w = " << gammaWall
                       << " 1/s (the true wall rate, Rabinowitsch-Mooney)   mu_eff = tau_w D/(8V) = " << std::scientific << std::setprecision(4) << muEff << " Pa s\n"
                       << (fc.hasYield ? "  Plug:            R_p/R = tau_y/tau_w = " + std::to_string(fc.yield / tauW) + "   R_p = " + std::to_string(1000.0 * 0.5 * D * fc.yield / tauW) + " mm   V_plug = " + std::to_string(nonNewtonianPipe::plugVelocity(fc, D, tauW)) + " m/s\n" : std::string())
-                      << "  Friction:        f_Fanning = " << std::fixed << std::setprecision(6) << fFanning << (regimeCodeNN == 0 ? "  (laminar 16/Re_MR = " + std::to_string(16.0 / Re_MR) + ")" : "  (" + regimeNN + ")") << "\n"
+                      << "  Friction:        f_Fanning = " << std::fixed << std::setprecision(6) << fFanning << (regimeCodeNN == 0 ? "  (laminar 16/Re_MR = " + std::to_string(16.0 / Re_MR) + ")" : "  (" + regimeNN + ")")
+                      << "   f_Darcy = 4 f_Fanning = " << fDarcy << "\n"
                       << "  dP friction:     " << std::setprecision(4) << (dP_fric * 1.0e-5) << " bar  (4 tau_w L / D)\n"
                       << "  dP fittings:     " << (dP_fit * 1.0e-5) << " bar\n"
                       << "  dP elevation:    " << (dP_elev * 1.0e-5) << " bar\n"
@@ -809,10 +820,13 @@ int Pipe::solveNonNewtonian(const rheology::FlowCurve& fc, const DictPtr& dict, 
         kpis_.clear();
         kpis_["deltaP"] = dPN;            kpis_["dP_friction"] = dP_fric;   kpis_["dP_fittings"] = dP_fit;
         kpis_["dP_elevation"] = dP_elev;  kpis_["P_in"] = Pin;              kpis_["P_out"] = PoutN;
-        kpis_["velocity"] = vNN;          kpis_["reynolds"] = Re_MR;        kpis_["frictionFactor"] = fDarcy;
+        kpis_["velocity"] = vNN;          kpis_["reynolds"] = Re_MR;        publishFriction(kpis_, fDarcy);
         kpis_["regime"] = static_cast<scalar>(regimeCodeNN);
         kpis_["head_loss_m"] = (dP_fric + dP_fit) / (rho * g_standard);
         kpis_["density"] = rho;           kpis_["viscosity"] = muEff;       kpis_["F"] = F;
+        //  WHICH VISCOSITY (C1068): tau_w D/(8V), the one of a Newtonian liquid that would lose the same
+        //  pressure; not the ratio tau/rate at the wall, which is what a property table prints.
+        kpis_["viscosityEffective"] = muEff;
         kpis_["wallShearStress"] = tauW;  kpis_["wallShearRate"] = gammaWall;
         kpis_["nominalShearRate"] = rateNominal;
         kpis_["nPrime"] = nP;             kpis_["mPrime"] = mP;
@@ -971,7 +985,7 @@ int Pipe::solveGasLine(const DictPtr& dict, const DictPtr& operDict, const Therm
                   << (regimeWords.empty() ? "" : "; inlet " + regimeWords) << ")\n"
                   << "  Flow:            mdot = " << std::setprecision(4) << mdot << " kg/s   G = " << std::fixed << std::setprecision(3) << G
                   << " kg/(m2 s)   u_in = " << u1 << " m/s   u_out = " << u2 << " m/s\n"
-                  << "  Friction factor: f = " << std::setprecision(6) << f << "   f L/D + Sum K = " << std::setprecision(4) << Kfric << "\n"
+                  << "  Friction factor: f_Darcy = " << std::setprecision(6) << f << "   f L/D + Sum K = " << std::setprecision(4) << Kfric << "\n"
                   << "  Window:          P_choke = G sqrt(c) = " << std::setprecision(1) << Pch << " Pa   Ma_T(in) = " << std::setprecision(4) << M1
                   << "   Ma_T(out) = " << M2 << "   L_max = " << std::setprecision(2) << Lmax << " m\n"
                   << "  P_out (exact):   " << std::setprecision(6) << P2 * 1.0e-5 << " bar   dP = " << dP * 1.0e-5 << " bar   <- RESULT (" << iters << " Newton steps)\n"
@@ -989,7 +1003,7 @@ int Pipe::solveGasLine(const DictPtr& dict, const DictPtr& operDict, const Therm
     kpis_.clear();
     kpis_["deltaP"] = dP;                kpis_["P_in"] = Pin;              kpis_["P_out"] = P2;
     kpis_["velocity"] = u1;              kpis_["velocity_out"] = u2;       kpis_["reynolds"] = Re;
-    kpis_["frictionFactor"] = f;         kpis_["regime"] = static_cast<scalar>(regimeCode);
+    publishFriction(kpis_, f);           kpis_["regime"] = static_cast<scalar>(regimeCode);
     kpis_["density"] = rho1;             kpis_["viscosity"] = mu;          kpis_["compressibilityZ"] = Z;
     kpis_["gasLine"] = 1.0;
     kpis_["massFlux"] = G;               kpis_["P_choke"] = Pch;           kpis_["L_max"] = Lmax;

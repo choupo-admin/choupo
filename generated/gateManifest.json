@@ -2295,6 +2295,16 @@
       "exit": 0,
       "claim": "check_compressor_outlet: OK -- on five shipped cases a compressor's rho and Q make its mass flow at both ends, air's densities are P M / (R T), and a cycle's suction density is the valve's saturated vapor's; isobutane's isentropic outlet is two-phase at the saturation temperature, a wet real outlet closes the first law, the entropy ledger and the plateau identity, a mixture's too, and ammonia's rows stand",
       "seconds": 1.9
+    },
+    "check_batch_rectifier": {
+      "exit": 0,
+      "claim": "check_batch_rectifier: OK -- the distillate of still04 at the start and the end of the batch is the one stepped from the condenser down, by stages/reflux: 3/3: 0.948600 (8e-08), 5/3: 0.984606 (5e-08), 6/3: 0.991801 (3e-08), 6/2: 0.982137 (6e-08), 10/5: 0.999808 (6e-09)",
+      "seconds": 5.6
+    },
+    "check_one_meaning": {
+      "exit": 0,
+      "claim": "check_one_meaning: OK -- every name says its quantity and a key nobody reads is refused: pipe01 Darcy 0.01929; pipe04 effective viscosity 0.1634 Pa.s against 0.1308 for tau/rate at its wall; pipe04 Darcy 0.29576; pipe05 Darcy 0.62583; pipe06 Darcy 0.01836; Re 2200 laminar; Re_MR 2200 not laminar; hxBought01 at no margin buys 40.86 m2, needs 40.84, calculated 42.27 for the other tube length",
+      "seconds": 13.2
     }
   }
 }

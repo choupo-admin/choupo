@@ -134,7 +134,15 @@ Description
       curve      segment, t, tRelative, u, y, yFit, residual, yNormalised,
                  yFitNormalised
 
-      tuning     segment, du, rule, source, form, Kc, Ti, Td, KcK, thetaOverTau
+      tuning     segment, du, rule, source, form, Kc, Ti, Td, KcK, thetaOverTau,
+                 Kc_moleFraction
+
+    K, Kc AND THEIR UNITS.  Both are on the columns declared: `measured
+    reactor.n_compB` gives K in kmol per unit of the manipulated column and Kc
+    in its inverse.  A controller that reads the mole fraction x_compB needs
+    `Kc_moleFraction` = Kc times the vessel's total moles, published (with the
+    diagnostic `K_moleFraction`) when `measured` is a holdup n_<component> and
+    the record keeps the sum of that unit's n_* constant; empty otherwise.
 
     `tRelative` is t - tStepLower: the reaction curve's own clock, which is
     what a student draws against.  `yNormalised` is (y - y_before)/dy, so

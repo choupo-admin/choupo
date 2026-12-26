@@ -13,7 +13,7 @@ kpi     line                   dP_fittings      0                1e-4
 kpi     line                   dP_friction      3950.30092088    1e-4
 kpi     line                   deltaP           3950.30092088    1e-4
 kpi     line                   density          901.983273911    1e-4
-kpi     line                   frictionFactor   0.020412696263   1e-4
+kpi     line                   frictionFactorDarcy 0.020412696263   1e-4
 kpi     line                   head_loss_m      0.446592083431   1e-4
 kpi     line                   regime           2                1e-4
 kpi     line                   reynolds         94038.8136572    1e-4

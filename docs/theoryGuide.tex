@@ -44300,7 +44300,11 @@ with the \emph{effective} viscosity $\mu_{eff}=\tau_wD/(8V)$ (eqs.~3.57--3.58, p
 point value $\tau/\dot\gamma$ at the wall --- and the laminar friction factor is
 $f_F=16/\mathrm{Re}_{MR}$ (eq.~3.56).  The laminar relation ends at $\mathrm{Re}_{MR}=2100$,
 ``the widely accepted figure ... for time-independent fluids characterized in terms of $n'$''
-(p.~133).  The pipe's \code{frictionFactor} KPI is the Darcy factor, $4f_F$, like the Newtonian path's.
+(p.~133).  A Newtonian line uses 2300, and the two are not two readings of one limit: 2100 belongs to
+$\mathrm{Re}_{MR}$ and to the correlation it opens onto, 2300 is the end of the laminar branch of the Newtonian factor.
+Each run prints the one it used.  The pipe publishes the Darcy factor, $4f_F$, as \code{frictionFactorDarcy}
+(\code{frictionFactor} is the same number under its older name), and the effective viscosity as
+\code{viscosityEffective} (older name \code{viscosity}), on both paths.
 
 \paragraph{Turbulent flow is refused unless a method is declared (R9).}  Past 2100 the
 pipe stops, naming the number, unless \code{operation \{ turbulent \{ method DodgeMetzner; \} \}}.

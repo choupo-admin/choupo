@@ -113,7 +113,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
       + "the Darcy friction factor \\(f\\).  It depends on two dimensionless groups: the {@reynolds-number|Reynolds number} "
       + "\\(\\mathrm{Re}\\), the ratio of inertial to viscous forces, and the relative roughness of the wall, "
       + "\\(\\varepsilon/D\\).  The quantity \\(\\rho v^2/2\\) is the velocity head expressed as a pressure; "
-      + "the pipe unit of the engine forms it once and multiplies it by \\(fL/D\\) at Pipe.cpp:588.",
+      + "the pipe unit of the engine forms it once and multiplies it by \\(fL/D\\) at Pipe.cpp:598.",
     formula: String.raw`e_f = f\,\frac{L}{D}\,\frac{v^2}{2}`,
     derivation: [
       { step: "The Reynolds number of the flow, from the mean velocity and the properties of the fluid.",
@@ -150,7 +150,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
       + "flow and is implicit in \\(f\\).  The pipe unit of the engine takes the flow as laminar below a "
       + "Reynolds number of 2300 and as turbulent above 4000 (Pipe.cpp:59-60).  Between the two the "
       + "regime depends on the disturbances the flow meets and not on the Reynolds number alone, and the "
-      + "unit announces a pipe that falls there.  Its default friction factor (Pipe.cpp:512) is the "
+      + "unit announces a pipe that falls there.  Its default friction factor (Pipe.cpp:522) is the "
       + "expression of Churchill, one explicit formula for every Reynolds number, evaluated at "
       + "FrictionFactorCorrelation.cpp:315-317 with the groups \\(A\\) and \\(B\\) of "
       + "FrictionFactorCorrelation.cpp:288-290.  Its first term is the laminar law and its second a "
@@ -181,7 +181,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
       + "dissipates mechanical energy there.  The loss of each is expressed as a number \\(K\\) of velocity "
       + "heads, and the losses of a line of one diameter add to the friction of its straight pipe.  The "
       + "pipe unit of the engine reads the list of fittings of the line, sums \\(K\\) and multiplies the sum "
-      + "by the velocity head at Pipe.cpp:589.  The coefficient of a fitting is a property of its shape, "
+      + "by the velocity head at Pipe.cpp:599.  The coefficient of a fitting is a property of its shape, "
       + "measured in turbulent flow and tabulated in the handbooks.  At the exit of a pipe into a large "
       + "vessel the whole kinetic energy of the jet is dissipated, so that \\(K = 1\\) exactly.  A partly "
       + "closed valve is a fitting whose \\(K\\) is set by its opening; this is the means by which a valve "

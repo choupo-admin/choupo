@@ -60,7 +60,7 @@
   WHAT IS DELIBERATELY NOT HERE: any fit, any identification, any tuning
   rule.  The engine already identifies an FOPDT model from a step response
   and publishes K, tau and theta with the residual beside them
-  (src/propertyOps/ReactionCurve.H:42-48, headline at :221), and it already
+  (src/propertyOps/ReactionCurve.H:42-48, headline at :229), and it already
   turns them into controller settings by three cited published rules
   (src/propertyOps/ReactionCurve.H:137).  A second implementation of either
   in the browser would be the
