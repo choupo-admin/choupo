@@ -173,6 +173,17 @@ WHAT THIS GATE CHECKS.
       t_end is not the time to the target.  Under a fixed step the event acts
       at the end of its step, less than deltaT late, as it always did.
 
+  (v) WHERE TO WASH, for the solute that forms a gel (C1009 E5).  On the four
+      gel cases every row of `cJ_PEG20000` is the row's own concentration
+      times its own flux, and `c_gelOverE_` is c_gel/e; the cases that use no
+      gel law publish none of it.  diafilter04 let run past C* must find its
+      largest c J at C*, worth k C*, whatever the write interval (60 s or
+      3000 s): the maximum is the law's, not the largest row's.  The shipped
+      cases stop at C* or just short of it, so they must say that no maximum
+      was passed.  And at a pressure of 0.4 bar the flux still belongs to the
+      pressure at C*: the largest c J sits at the corner where the gel limit
+      takes over, c = c_gel exp(-A_w dP/k), and NOT at c_gel/e.
+
 WHAT THIS GATE DOES **NOT** COVER, stated so its green line cannot imply it.
 Nothing here is validated against a measured diafiltration -- the NF270
 permeabilities and pore parameters are the records' own case-fitted
@@ -354,6 +365,19 @@ ARMS (s) (u), sabotage-verified 2026-12-26; OBSERVED output, abridged:
        (u) under a fixed step of 20 s the event did not act at the end of its
          step: [(8028.602006, 5.29e-05)] against 20000
        (u) diafilter06_peg_nacl_to_targets_start: not refused by `at its start`
+
+ARM (v), sabotage-verified 2026-12-26; OBSERVED output, abridged:
+
+ 12. no search between the rows (`gelMaximum` returns the largest row):
+       (v) past3000: the largest c J is 1346.44317 g/(m2 h) at 110.363832 kg/m3
+         by hand; the run says 1326.26057935 at 91.8146932189 (passed: 1)
+ 13. `cJ_max_passed_` 1 as soon as c J rose, with no fall after it:
+       (v) diafilter05: c_gel/e is 110.363832 kg/m3 and the run stops short of
+         a maximum; it says 110.363832351 and passed 1
+ 14. the concentration of c J one part in a thousand off the bulk's:
+       (v) past60: the largest c J is 1346.44317 g/(m2 h) at 110.363832 kg/m3
+         by hand; the run says 1347.78961241 at 110.474194869 (passed: 1)
+     and the row arm, on every gel case.
 """
 
 import csv
@@ -1087,6 +1111,60 @@ def main():
             if result(out) is not None or want not in out:
                 failures.append(f"(u) {d.name}: not refused by `{want}`: " + out[-300:])
 
+        # ---- (v) the gel solute's c J --------------------------------------
+        import csv
+        for case in SHIPPED:
+            name = Path(case).name.split("_")[0]
+            kk, gel = ran.get(name, {}), case in (CONC, WASH, ONE_RUN, TARGETS)
+            with open(Path(td) / f"{Path(case).name}_run" / "trajectory.csv") as f:
+                rows = list(csv.DictReader(f))
+            column = "retentate.cJ_PEG20000"
+            if not gel:
+                if any("cJ" in q or "gelOver" in q for q in list(kk) + list(rows[0])):
+                    failures.append(f"(v) {name}: no gel law, and a gel number is published")
+                continue
+            if column not in rows[0]:
+                failures.append(f"(v) {name}: no column {column}")
+                continue
+            for q in rows:
+                want = (float(q["retentate.c_b_PEG20000"]) * 20000.0
+                        * float(q["retentate.J_w_LMH"]))
+                if differ(float(q[column]), want, 3.0e-8):       # nine printed digits
+                    failures.append(f"(v) {name}: cJ {q[column]} is not c_b times the "
+                                    f"flux of its own row, {want:.9g} g/(m2 h)")
+                    break
+            if (differ(kk.get("c_gelOverE_PEG20000"), C_GEL / math.e, SAME)
+                    or kk.get("cJ_max_passed_PEG20000") != 0):
+                failures.append(f"(v) {name}: c_gel/e is {C_GEL / math.e:.9g} kg/m3 and the run "
+                                f"stops short of a maximum; it says "
+                                f"{kk.get('c_gelOverE_PEG20000')} and passed "
+                                f"{kk.get('cJ_max_passed_PEG20000')}")
+
+        k_LMH = 3.3889e-6 * 3.6e6
+        for tag, every, bar, end, c_at in (
+                ("past60", 60, None, 21000, C_GEL / math.e),
+                ("past3000", 3000, None, 21000, C_GEL / math.e),
+                ("corner", 600, 0.4, 70000, C_GEL * math.exp(-10.0 / k_LMH))):
+            d = scratch(CONC, tag)
+            edit(d / "system" / "controlDict", (r"endTime\s+[^;]+;", f"endTime {end};"),
+                 (r"writeInterval\s+[^;]+;", f"writeInterval {every};"))
+            if bar:                                    # A_w dP = 25 x 0.4 = 10 L/(m2 h)
+                edit(d / "system" / "flowsheetDict",
+                     (r"P_feed\s+[^;]+;", f"P_feed {1.01325 + bar} bar;"),
+                     (r"P_permeate\s+[^;]+;", "P_permeate 1.01325 bar;"))
+            j = result(run_at(d))
+            h = j["kpis"]["retentate"] if j else {}
+            flux = 10.0 if bar else k_LMH
+            #  A_w is 6.9444e-11 m/(s Pa), four parts in 1e6 below 25 L/(m2 h bar)
+            tol = 1.0e-5 if bar else SAME
+            if (h.get("cJ_max_passed_PEG20000") != 1
+                    or differ(h.get("c_atCJmax_PEG20000"), c_at, max(tol, 1.0e-6))
+                    or differ(h.get("cJ_max_PEG20000"), c_at * flux, tol)):
+                failures.append(f"(v) {tag}: the largest c J is {c_at * flux:.9g} g/(m2 h) at "
+                                f"{c_at:.9g} kg/m3 by hand; the run says "
+                                f"{h.get('cJ_max_PEG20000')} at {h.get('c_atCJmax_PEG20000')} "
+                                f"(passed: {h.get('cJ_max_passed_PEG20000')})")
+
         # ---- (p) a ratio between 0 and 1 ------------------------------------
         d = recipe(scratch(CONC, "half"), ratio(0, 0.5))
         edit(d / "system" / "controlDict", (r"endTime\s+\S+;", f"endTime {2 * SWITCH_S:g};"))
@@ -1290,6 +1368,9 @@ def main():
           "of the write interval, and diafilter06, asked for C* and for 20 mg/L "
           f"of salt, switches at {k6['arc1_tEnd_s']:.2f} s and ends at "
           f"{k6['t_end']:.2f} s, the instants made here by hand.  "
+          f"THE GEL SOLUTE'S c J is largest at c_gel/e, {C_GEL / math.e:.4f} "
+          "kg/m3, in a run that goes past it, and at the corner of the flux law "
+          "when the pressure is too low to reach the gel limit there.  "
           "NOT COVERED: agreement with any MEASURED "
           "diafiltration or any measured fouling (the NF270 sets are the "
           "records' own case-fitted pedagogical ones and diafilter02's k is "

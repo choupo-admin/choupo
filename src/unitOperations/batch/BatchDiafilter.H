@@ -214,7 +214,8 @@ public:
 
     void step(scalar t, scalar dt) override;      // classical RK4
     //  The last accepted instant, for a refusal that must say when.
-    void noteTimeAdvanced(scalar t) override { tAccepted_ = t; midStep_ = false; }
+    void noteTimeAdvanced(scalar t) override
+    { tAccepted_ = t; midStep_ = false; watchGel(); }
     void setRunWindow(scalar t0, scalar t1) override;
 
     //  The recipe: `setParameter` of `diafiltrateRatio`, and a transfer in or
@@ -236,7 +237,8 @@ public:
     std::string holdupNotRestored() const override
     { return "the permeated volume V_perm (it sets the fouling resistance),"
              " the diavolume count, the diafiltrateRatio a recipe set, the arcs"
-             " of the run so far and the campaign's permeate-weighted"
+             " of the run so far, the largest c J of a gel-forming solute and the"
+             " campaign's permeate-weighted"
              " integrals of the bulk concentration (the time-averaged"
              " rejection R_avg_<solute> restarts from the restart instant)"; }
 
@@ -332,6 +334,24 @@ private:
     void openArc();                        // the last arc's `end` is already set
     void publishArc(std::size_t k, std::map<std::string, scalar>& out) const;
     scalar idealKept(scalar R, scalar D, scalar Vstart, scalar Vend) const;
+
+    //  THE GEL SOLUTE'S c J (C1009 E5), with a law that has a gel
+    //  concentration.  c J is the polymer the film turns back per square meter
+    //  and hour; at constant volume a diavolume takes N m/(A c J), so the wash
+    //  is shortest where c J is largest.  The run keeps the largest it met and
+    //  the instants on either side of it; the maximum between them is found on
+    //  the flux law itself.
+    struct GelSample
+    { bool set = false; scalar cJ = 0.0, c = 0.0, Vperm = 0.0; sVector n; };  // g/(m2 h), kg/m3
+    GelSample gelSample(const sVector& n, scalar Vperm, const Fluxes& f) const;
+    GelSample gelMaximum() const;
+    void      watchGel();
+    std::size_t gel_ = npos_;                     // its place in soluteIdx_
+    static constexpr std::size_t npos_ = static_cast<std::size_t>(-1);
+    GelSample gelLast_, gelBefore_, gelBest_, gelAfter_;
+    //  Lower before the best on its own path, and lower after; a transfer cuts
+    //  the path.
+    bool      gelRose_ = false, gelFell_ = false, gelJoined_ = false;
 
     const ThermoPackage* thermo_ = nullptr;
     BatchState           state_;

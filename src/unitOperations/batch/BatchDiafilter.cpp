@@ -224,6 +224,10 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
                       << "' --- assuming perfect rejection (B_s = 0)\n";
     }
 
+    if (const auto* g = transport_->gelLimit())
+        for (std::size_t s = 0; s < soluteIdx_.size(); ++s)
+            if (compNames_[soluteIdx_[s]] == g->solute) gel_ = s;
+
     // ---- the initial charge, from 0/internalStates/<unit> -----------------
     //  choupoBatch re-inserts each vessel's `holdup {}` block as
     //  `initial{}` -- the SINGLE source of truth for a holdup; an inline
@@ -811,6 +815,9 @@ void BatchDiafilter::referTheRunToNow()
     R0_s_ = at.R;
     rho0_ = acceptedFluxes().rho_r;
     arcs_ = { Arc{ ratio_, at, at } };
+    gelLast_ = gelBefore_ = gelBest_ = gelAfter_ = GelSample{};
+    gelRose_ = gelFell_ = gelJoined_ = false;
+    watchGel();
 }
 
 void BatchDiafilter::setRunWindow(scalar t0, scalar /*t1*/)
@@ -939,11 +946,102 @@ void BatchDiafilter::notifyStateChanged()
     }
     state_.V = volumeOf(state_.n);
     if (charged) measurePartialVolumes();
+    gelLast_   = GelSample{};                // no path joins the two sides of a transfer
+    gelJoined_ = false;
     openArc();
+    watchGel();
     if (first && moved_ && verbosity_ >= 1)     // not a charge at the start of the run
         std::cout << "  [arc] batchDiafilter '" << name() << "': a transfer moves the"
                      " volume without the membrane, so this run publishes"
                      " concentrationFactor and the washout pair by arc only\n";
+}
+
+// ---------------------------------------------------------------------------
+//  the gel solute's c J, and where the run met its largest
+// ---------------------------------------------------------------------------
+BatchDiafilter::GelSample BatchDiafilter::gelSample(const sVector& n, scalar Vperm,
+                                                    const Fluxes& f) const
+{
+    GelSample g;
+    g.set   = true;
+    g.c     = f.c_b[gel_] * MW_[soluteIdx_[gel_]];      // kg/m3
+    g.cJ    = g.c * (f.J_w * 3.6e6);                    // kg/m3 L/(m2 h) = g/(m2 h)
+    g.Vperm = Vperm;
+    g.n     = n;
+    return g;
+}
+
+void BatchDiafilter::watchGel()
+{
+    if (gel_ == npos_) return;
+    const GelSample now = gelSample(state_.n, Vperm_, acceptedFluxes());
+    constexpr scalar same = 1.0e-9;          // relative: a level held is not a maximum
+    if (!gelBest_.set || now.cJ > gelBest_.cJ)
+    {
+        if (!gelJoined_) gelRose_ = false;   // the first state, or a transfer's
+        else if (now.cJ > gelBest_.cJ * (1.0 + same))
+        {
+            gelRose_ = true;
+            gelFell_ = false;
+        }
+        gelBefore_ = gelLast_;
+        gelBest_   = now;
+        gelAfter_  = GelSample{};
+        gelJoined_ = true;
+    }
+    else if (gelJoined_)
+    {
+        if (!gelAfter_.set) gelAfter_ = now;
+        if (now.cJ < gelBest_.cJ * (1.0 - same)) gelFell_ = true;
+    }
+    gelLast_ = now;
+}
+
+//  The largest c J on the path through the three states kept.  Between two of
+//  them the amounts are taken as linear in the path's own coordinate; c J is a
+//  function of the bulk concentration, which passes through every value between,
+//  so the maximum and the concentration at it are the law's and not the path's.
+//  A golden section: a cJ of a pressure-controlled flux that meets the gel limit
+//  has a corner, and no derivative there.
+BatchDiafilter::GelSample BatchDiafilter::gelMaximum() const
+{
+    GelSample best = gelBest_;
+    if (!gelRose_ || !gelFell_) return best;
+
+    const auto between = [&](const GelSample& a, const GelSample& b, scalar w)
+    {
+        sVector n(a.n.size());
+        for (std::size_t i = 0; i < n.size(); ++i) n[i] = (1.0 - w) * a.n[i] + w * b.n[i];
+        const scalar Vperm = (1.0 - w) * a.Vperm + w * b.Vperm;
+        return gelSample(n, Vperm, evaluate(n, Vperm, false));
+    };
+    const scalar golden = 0.5 * (std::sqrt(5.0) - 1.0);
+    for (const auto& side : { std::pair{ &gelBefore_, &gelBest_ },
+                              std::pair{ &gelBest_, &gelAfter_ } })
+    {
+        if (!side.first->set || !side.second->set) continue;
+        const auto at = [&](scalar w) { return between(*side.first, *side.second, w); };
+        scalar lo = 0.0, hi = 1.0;
+        GelSample left = at(1.0 - golden), right = at(golden);
+        while (hi - lo > 1.0e-10)
+        {
+            if (left.cJ < right.cJ)
+            {
+                lo    = hi - golden * (hi - lo);
+                left  = right;
+                right = at(lo + golden * (hi - lo));
+            }
+            else
+            {
+                hi    = lo + golden * (hi - lo);
+                right = left;
+                left  = at(hi - golden * (hi - lo));
+            }
+        }
+        for (const auto& g : { left, right })
+            if (g.cJ > best.cJ) best = g;
+    }
+    return best;
 }
 
 // ---------------------------------------------------------------------------
@@ -977,6 +1075,9 @@ BatchDiafilter::trajectoryExtras() const
         x.emplace_back("R_obs_" + nm,
                        (f.c_b[s] > 0.0) ? 1.0 - f.c_p[s] / f.c_b[s] : 1.0);
     }
+    if (gel_ != npos_)                                      // g/(m2 h)
+        x.emplace_back("cJ_" + compNames_[soluteIdx_[gel_]],
+                       gelSample(state_.n, Vperm_, f).cJ);
     return x;
 }
 
@@ -1068,6 +1169,19 @@ std::map<std::string, scalar> BatchDiafilter::kpis() const
             k["washoutActual_" + nm] = kept;
             k["washoutIdeal_"  + nm] = idealKept(R0_s_[s], D_, V0_, f.V);
         }
+    }
+    //  WHERE TO WASH, for a solute that forms a gel.  With S = 0 and the flux
+    //  at the gel limit, d/dc [c k ln(c_g/c)] = 0 at c_g/e.  The run's own
+    //  maximum is beside it, and `cJ_max_passed_` says whether the run went
+    //  through a maximum or only stopped at its largest value.
+    if (gel_ != npos_)
+    {
+        const std::string nm = compNames_[soluteIdx_[gel_]];
+        const GelSample   g  = gelMaximum();
+        k["c_gelOverE_"     + nm] = transport_->gelLimit()->c_gel / std::exp(1.0);  // kg/m3
+        k["cJ_max_"         + nm] = g.cJ;                                           // g/(m2 h)
+        k["c_atCJmax_"      + nm] = g.c;                                            // kg/m3
+        k["cJ_max_passed_"  + nm] = (gelRose_ && gelFell_) ? 1.0 : 0.0;
     }
     if (arcs_.size() > 1)
         for (std::size_t a = 0; a < arcs_.size(); ++a) publishArc(a, k);

@@ -104,3 +104,7 @@ ledger  (external_boundary)->retentate material.externalIntake.dn.water 9.857502
 ledger  (external_boundary)->retentate material.externalIntake.H_kJ -2817471.63782     1e-4
 ledger  (external_boundary)->retentate material.externalIntake.valid valid              exact
 source  retentate              liquidDensity    idealMixing[referenceEquation.IAPWS95+flatVliq+massWithoutVolume],idealMixing[referenceEquation.IAPWS95+massWithoutVolume],referenceEquation.IAPWS95 exact
+kpi     retentate              cJ_max_PEG20000  1346.44316924    1e-4
+kpi     retentate              cJ_max_passed_PEG20000 0                1e-4
+kpi     retentate              c_atCJmax_PEG20000 110.363833213    1e-4
+kpi     retentate              c_gelOverE_PEG20000 110.363832351    1e-4

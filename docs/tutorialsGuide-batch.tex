@@ -2198,7 +2198,7 @@ WHAT IS VERIFIED AND WHAT IS NOT. Verified (check\_diafiltration): the DSPM-DE p
 \goldrow{kpi}{campaign}{mass\_kg\_final}{46.0807625465}
 \goldrow{kpi}{campaign}{mass\_kg\_initial}{998.848727564}
 \goldrow{kpi}{campaign}{mass\_residual\_kg}{2.27373675443e-13}
-\goldmore{43}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage
@@ -2233,7 +2233,7 @@ WHAT IS VERIFIED AND WHAT IS NOT. Verified (check\_diafiltration): the DSPM-DE p
 \goldrow{kpi}{campaign}{mass\_kg\_amend\_out}{0}
 \goldrow{kpi}{campaign}{mass\_kg\_external\_out}{177.719114595}
 \goldrow{kpi}{campaign}{mass\_kg\_final}{46.0361804969}
-\goldmore{55}
+\goldmore{59}
 \end{tutgolden}
 
 \clearpage
@@ -2269,7 +2269,7 @@ WHAT IS VERIFIED AND WHAT IS NOT. Verified (check\_diafiltration): the DSPM-DE p
 \goldrow{kpi}{campaign}{mass\_kg\_amend\_out}{0}
 \goldrow{kpi}{campaign}{mass\_kg\_external\_out}{1130.48707336}
 \goldrow{kpi}{campaign}{mass\_kg\_final}{46.0361783644}
-\goldmore{87}
+\goldmore{91}
 \end{tutgolden}
 
 \clearpage
@@ -2289,7 +2289,7 @@ WHAT IS VERIFIED AND WHAT IS NOT. Verified (check\_diafiltration): the DSPM-DE p
 \tutreadme{$\ast$ quantity is a column of trajectory.csv, by its own name and in its own unit. Here they are kmol/m3: C$\ast$ = c\_gel/e = 110.364 g/L over 20 000 g/mol, and 20 mg/L of NaCl over 58.4428 g/mol. $\ast$ action end stops the campaign. endTime is then a limit, not a clock. $\ast$ The engine finds the INSTANT a condition starts to hold, inside its own step, to a millionth of the write interval (6e-5 s here; tolerance 1 s; in the when asks for another). It does not wait for the next written row. $\ast$ The wash is the last step, so what the vessel holds at the end IS the product: the 20 mg/L are the product's. With another concentration after the wash they would not be (last section).}
 \tutreadme{8.01 h, as diafilter05: its two clocks were 0.5 s and 3 s from these.}
 \tutreadme{campaign ended\_by\_recipe is 1: the run stopped because the target was met. If the target had never come it would be 0, t\_end would be endTime, and the run would say that this is not the time to the target.}
-\tutreadme{The salt target is 20 mg per LITER. Per kilogram the product has 19.69 ppm, because a liter of it weighs 1.016 kg.}
+\tutreadme{A wash of N diavolumes at constant volume takes N m/(A c J), so it is shortest where c J is largest. The run writes it row by row (cJ\_PEG20000, g/(m2 h)) and gives its largest value, 1346.44, at 110.364 kg/m3, beside c\_gel/e = 110.364 kg/m3. cJ\_max\_passed\_PEG20000 is 0: the run stopped concentrating there and did not go past it, so it cannot say that nothing larger lies beyond. A run that goes on to 200 g/L says 1.}
 \begin{tutgolden}
 \goldrow{kpi}{campaign}{element\_C\_closure\_rel}{0}
 \goldrow{kpi}{campaign}{element\_Cl\_closure\_rel}{2.02754536235e-16}
@@ -2305,7 +2305,7 @@ WHAT IS VERIFIED AND WHAT IS NOT. Verified (check\_diafiltration): the DSPM-DE p
 \goldrow{kpi}{campaign}{mass\_kg\_amend\_in}{177.582910456}
 \goldrow{kpi}{campaign}{mass\_kg\_amend\_out}{0}
 \goldrow{kpi}{campaign}{mass\_kg\_external\_out}{1130.40457099}
-\goldmore{88}
+\goldmore{92}
 \end{tutgolden}
 
 \subsection{plant}

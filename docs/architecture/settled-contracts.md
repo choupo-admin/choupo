@@ -2633,6 +2633,18 @@ holds at the start, and publishes `campaign.ended_by_recipe`; a target that neve
 came is 0 and a WARNING, never a time to the target.  Gate:
 `check_diafiltration` arms (s) and (u).
 
+### THE GEL SOLUTE'S c J: the maximum is the law's, and it says if it was passed (settled 2026-12-26, C1009 E5, E6)
+With a law that has a gel concentration, `batchDiafilter` publishes the column
+`cJ_<gel>` and `c_gelOverE_`, `cJ_max_`, `c_atCJmax_`, `cJ_max_passed_`.  The
+maximum is searched on the flux law between the best row and its neighbors, so it
+does not move with `writeInterval`.  `passed` is 0 when the run only stopped at
+its largest value (`diafilter04` to `06`): publishing the number without the flag,
+or withholding it, were both rejected, because the first calls an end a maximum
+and the second leaves the reader without the run's own number.  A transfer cuts
+the path.  `c_gel/e` is arithmetic on an input: it is the best washing
+concentration only for S = 0, at the gel limit, with a last concentration after
+the wash.  Gate: `check_diafiltration` arm (v).
+
 ### FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now PARTLY PAID
 
 **FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now

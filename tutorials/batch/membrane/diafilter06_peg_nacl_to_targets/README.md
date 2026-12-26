@@ -53,6 +53,15 @@ recipe
 met.  If the target had never come it would be 0, `t_end` would be `endTime`, and the
 run would say that this is not the time to the target.
 
+## Why C* is where the switch belongs
+
+A wash of N diavolumes at constant volume takes `N m/(A c J)`, so it is shortest
+where `c J` is largest.  The run writes it row by row (`cJ_PEG20000`, g/(m2 h))
+and gives its largest value, 1346.44<!--golden: kpi retentate cJ_max_PEG20000-->, at 110.364 kg/m3<!--golden: kpi retentate c_atCJmax_PEG20000-->, beside
+`c_gel/e` = 110.364 kg/m3<!--golden: kpi retentate c_gelOverE_PEG20000-->.  `cJ_max_passed_PEG20000` is 0<!--golden: kpi retentate cJ_max_passed_PEG20000-->: the run stopped
+concentrating there and did not go past it, so it cannot say that nothing larger
+lies beyond.  A run that goes on to 200 g/L says 1.
+
 ## Where the numbers could mislead
 
 The salt target is 20 mg per LITER.  Per kilogram the product has 19.69 ppm,

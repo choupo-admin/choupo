@@ -4426,7 +4426,13 @@ above it when the solute is washed out) -- the integral advanced by the same
 integrator as the inventory; definitions in `docs/ai/membrane-research.md`
 §5.  The liquids: `rho_initial_kgm3`, `rho_final_kgm3`, `m_permeated_kg`,
 `m_diafiltrate_kg`; columns `rho_kgm3`, `m_perm_kg`, `diafiltrateRatio`
-(`Q_d/Q_p`, 0 to 1).  Declare `timeStepping adaptive;` with
+(`Q_d/Q_p`, 0 to 1).  With `transport gelPolarisation`: column `cJ_<gel>`
+(bulk concentration × flux, g/(m2 h)) and `c_gelOverE_<gel>` (c_gel/e),
+`cJ_max_<gel>` with `c_atCJmax_<gel>` (kg/m3; found on the flux law between the
+written rows) and `cJ_max_passed_<gel>` (1 only if the run went through the
+maximum; 0 = its largest value is where it stopped).  c_gel/e is the best
+concentration to wash at only if S = 0, the flux is at the gel limit there and a
+last concentration follows.  Declare `timeStepping adaptive;` with
 `timeSteppingControl { rtol 1.0e-9; atol 1.0e-14; }` in the case's
 `controlDict`: without it choupoBatch advances this vessel by a fixed RK4 step
 of `deltaT`.  The `V` of the holdup file is NOT read (the moles are; the run

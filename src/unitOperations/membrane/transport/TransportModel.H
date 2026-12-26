@@ -320,6 +320,11 @@ public:
     //  SOLUTES (DEV.md 4c C148).
     virtual bool decomposesSaltsIntoIons() const { return false; }
 
+    //  The gel-forming solute and its gel concentration, of a law that has
+    //  one (gelPolarisation).  Null otherwise.
+    struct GelLimit { std::string solute; scalar c_gel = 0.0; };     // kg/m3
+    virtual const GelLimit* gelLimit() const { return nullptr; }
+
     //  The solutes whose parameter the case asked to DERIVE from the module
     //  record's rated test (`<solute> fromRatedTest;`, DEV.md 4c C189) --
     //  only constantRejection reads that word today.  The unit that holds

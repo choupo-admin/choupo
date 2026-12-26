@@ -37777,6 +37777,35 @@ recorded run of \code{membrane29\_labstak\_m20\_peg\_nacl}.  Validity: total
 retention of the polymer, constant salt rejection, the gel law at every
 concentration.
 
+\paragraph{What a batch run says of it.}\phantomsection\label{sec:uf-gel-cj}
+With this law \code{batchDiafilter} writes the column \code{cJ\_<gel solute>},
+\begin{equation}
+   F=c_b\,J_v\quad [\mathrm{g\,m^{-2}\,h^{-1}}],
+   \label{eq:gel-cj}
+\end{equation}
+the row's own bulk concentration times its own flux, and four results:
+\code{c\_gelOverE\_} $=c_g/e$; \code{cJ\_max\_}, the largest $F$ the run met;
+\code{c\_atCJmax\_}, the concentration at it, both concentrations in
+kg/m$^3$; and \code{cJ\_max\_passed\_}, 1 when $F$ was lower before and lower
+after, 0 when the run only stopped at its largest value.  Between the instant
+that holds the largest row and its two neighbors the maximum is found by a
+golden section on the flux law, so it does not depend on the write interval:
+\file{diafilter04} let run past $C^*$ gives $F=kc_g/e=1346.443$\,g/(m$^2$\,h) at
+$110.3638$\,kg/m$^3$ with a row every 60 or every 3000\,s.  The search uses the
+law that is running and not its derivative, because $F$ has a corner where the
+pressure stops setting the flux.  If $L_p\,\Delta p<k$ the pressure still sets it
+at $c_g/e$, and the largest $F$ is at that corner,
+\begin{equation}
+   C=c_g\exp\!\Big(-\frac{L_p\,\Delta p}{k}\Big)\;>\;\frac{c_g}{e}
+   \qquad(L_p\,\Delta p<k),
+   \label{eq:gel-cj-corner}
+\end{equation}
+$132.2$\,kg/m$^3$ at $0.4$\,bar in the same case.  $c_g/e$ is therefore a
+number of the film alone: the best concentration to wash at needs the flux to be
+at the gel limit there, the polymer fully retained ($S=0$) and the wash followed
+by a last concentration; without that last arc the shortest total is at
+$c_g\exp[-N/(N-1)]$, above.
+
 \subsection{Batch ultrafiltration of a polymer and a salt: concentration, constant-volume wash and the two-case chain}\label{sec:uf-batch-plant}
 
 The unit \code{batchDiafilter} (\file{src/unitOperations/batch/BatchDiafilter.cpp}) integrates the retentate of a membrane batch in ODE

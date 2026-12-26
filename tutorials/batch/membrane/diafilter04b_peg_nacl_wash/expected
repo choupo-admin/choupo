@@ -71,3 +71,7 @@ kpi     retentate              m_diafiltrate_kg 177.674532546    1e-4
 kpi     retentate              m_permeated_kg   177.719114595    1e-4
 kpi     retentate              rho_final_kgm3   1015.93222689    1e-4
 kpi     retentate              rho_initial_kgm3 1016.91606917    1e-4
+kpi     retentate              cJ_max_PEG20000  1346.44314186    1e-4
+kpi     retentate              cJ_max_passed_PEG20000 0                1e-4
+kpi     retentate              c_atCJmax_PEG20000 110.341574177    1e-4
+kpi     retentate              c_gelOverE_PEG20000 110.363832351    1e-4
