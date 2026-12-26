@@ -42505,7 +42505,7 @@ to 12.24 and $E$ from 11.52 to 12.20, the quotient 0.994 to 0.997.  The recoveri
 are 0.936 (water at 30~bar, \code{packedAbsorber03}), 0.448 (caustic in 3~m) and
 0.677 (ammonia in a stage absorber).  On one packing, carbon dioxide in water has
 $H_\mathrm{OG}=0.9429$~m with $N_\mathrm{OG}=8.485$ (8.000~m) and ammonia in
-water $0.3760$~m with 10.64 (4.000~m): a ratio of the two heights of 2.508,
+water $0.3774$~m with 10.60 (4.000~m): a ratio of the two heights of 2.498,
 which is not read as a film share.  All are rows of the table named above.
 
 \paragraph{Validity and source.}  The splitter is a witness of the chain, not a
@@ -42515,8 +42515,10 @@ assumptions of the case.  The hydraulics rate sieve trays with one pass; the
 beds of the device comparison are at total reflux and are not the splitter's
 separation; the choice of device by service and of absorber by solvent is not
 tabulated, because no page of a handbook was read for it
-(request S0 of the design note); the absorption factor, the equivalent height
-and the film share wait for engine request R9.
+(request S0 of the design note).  The absorption factor, the equivalent height
+of a stage and the liquid film's share of the resistance are those of
+Sec.~\ref{sec:packedAbsorberStages}: 1.162, 1.016~m and 0.884 for carbon dioxide,
+3.755, 0.681~m and 0.175 for ammonia.
 
 \subsection{Why a nested Newton (compressor / turbine)}
 
@@ -52494,10 +52496,11 @@ stages between the operating and equilibrium lines of the same profile counts 8.
 3\,\% more.
 
 \emph{Which mole fractions.}  $y$ and $\bar G$ are on the gas's own total, so they are those of the profile and of the stream
-table.  In an adiabatic bed that total includes the solvent evaporated inside it.  The unit's $N_{OG}$ is not quite on the same
-footing there: its $y_{k+1}-y_k$ is taken on the solutes, the carrier and the solvent that entered with the gas.  On
-\code{packedAbsorber02} it reads 10.640 where $\sum\Delta N_k$ is 10.598, 0.4\,\%, because the gas carries up to 1.1\,\% more
-moles low in the bed (3.45~m down) than that total counts; in an isothermal bed the two are the same number.
+table.  In an adiabatic bed that total includes the solvent evaporated inside it, at every face.  The transfer
+units are the same sum: $N_{OG} = \sum\Delta N_k$ and $H_{OG} = Z/N_{OG}$, so that a reader with the profile recounts them.  It matters
+where the gas exchanges solvent with the liquid.  On \code{packedAbsorber02} the gas carries up to 1.1\,\% more moles low in the bed
+(3.45~m down) than it brought in, and a $y$ taken without them would count 10.640 units where there are 10.598; on
+\code{packedAbsorber07} it would count 1.637 for the methyl acetate where there are 1.941.
 
 \emph{What is not given, and why.}  With a speciated liquid (\code{interface speciatedBulk;} or \code{reactiveFilm;}) $m$ is the secant
 $p^*/(Px)$ of a liquid that turns the solute into other species, not the slope of an equilibrium line, and neither $A$

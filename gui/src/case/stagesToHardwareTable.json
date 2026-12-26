@@ -50,10 +50,13 @@
     "packedAbsorber01_CO2_N2_water_isothermal": {
       "kpis": {
         "scrubber": {
+          "HETP_equivalent_CO2_m": 1.01553419322,
           "H_OG_CO2_m": 0.942891513734,
           "L_over_V": 60.0,
           "N_OG_CO2": 8.4845391898,
+          "absorptionFactor_CO2": 1.16204329094,
           "height_m": 8.0,
+          "liquidResistanceShare_CO2": 0.88358909976,
           "recovery_CO2": 0.943090988664
         }
       }
@@ -61,10 +64,13 @@
     "packedAbsorber02_NH3_air_water_adiabatic": {
       "kpis": {
         "scrubber": {
-          "H_OG_NH3_m": 0.37595211956,
+          "HETP_equivalent_NH3_m": 0.681356556143,
+          "H_OG_NH3_m": 0.377423140179,
           "L_over_V": 3.0,
-          "N_OG_NH3": 10.6396527427,
+          "N_OG_NH3": 10.5981843034,
+          "absorptionFactor_NH3": 3.75533603954,
           "height_m": 4.0,
+          "liquidResistanceShare_NH3": 0.174650704495,
           "recovery_NH3": 0.999705170727
         }
       }

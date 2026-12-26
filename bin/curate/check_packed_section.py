@@ -66,12 +66,15 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
       lambda, the absorption factor and the liquid film's share are the recomputed ones, and a
       second count that uses none of that arithmetic -- equilibrium stages stepped off between the
       profile's operating line and its equilibrium line, the way of a McCabe-Thiele drawing --
-      agrees within 5 % (it read 2.1 and 2.6 % more: lambda varies along both beds).  On
+      agrees within 5 % (it read 2.1 and 2.6 % more: lambda varies along both beds).  The published
+      N_OG and H_OG are the sum of dy/(y - m x) over the same profile (1e-5), on case 07 too.  On
       packedAbsorber05 the absorption factor and the HETP are ABSENT (its lambda is 1e-9) and the
       share is the one of the film as it acted, enhancement included.  THE DEFECT IT NAMES: an
       equivalent HETP that does not give the bed's height back from its stage count (the height of a
-      transfer unit published under the stage's name: 8.48 units for 7.88 stages on case 01), and a
-      liquid share computed with the physical k_L where the bed used the enhanced one.
+      transfer unit published under the stage's name: 8.48 units for 7.88 stages on case 01), an N_OG
+      whose dy leaves the solvent evaporated in the bed out of the gas total while its driving force keeps
+      it (what the engine did until 2026-12-26: +0.39 % for NH3 on case 02, -15.6 % for methyl acetate on
+      case 07, whose gas takes up and gives back water), and a liquid share computed with the physical k_L where the bed used the enhanced one.
 
   (11) THE FILM'S OWN PROFILE (C677 S0b).  filmProfile.csv of packedAbsorber05, read as a student reads
       it, for the cells at the top, the middle and the bottom of the bed: its first row is the interface
@@ -89,6 +92,8 @@ NOT CHECKED: the film coefficients, any measurement.
 SABOTAGES (arm 11, 2026-12-26, PackedAbsorber.cpp, restored after): the table filled with the film of the
 neighboring cell: FAILS three times, the ends 9.5e-2 off profile.csv, -D dc/ds at the interface and the
 carbon flux 1.4e-2 off J0.
+SABOTAGE (arm 10, N_OG, 2026-12-26: the engine before the correction): FAILS on packedAbsorber02
+(10.6397 against 10.5982) and on the three solutes of packedAbsorber07 (methyl acetate 1.63696 against 1.94069).
 SABOTAGES (arm 10, 2026-12-26, PackedAbsorber.cpp, each restored after): the bed height over the number of
 transfer units published as the HETP: FAILS on both beds, 0.943 m x 7.878 stages = 7.43 m of an 8 m bed and
 0.377 m x 5.871 = 2.22 m of 4 m; the liquid film's height built with the physical k_x (the enhancement
@@ -292,12 +297,12 @@ def high_flux_arm(failures, notes):
     notes.append("high-flux film: Xi limits, bootstrap, log-mean factor and Treybal 3.7 held")
 
 
-def _case_output(name):
+def _case_output(name, unit="scrubber"):
     """(KPIs of the bed, its profile rows, inlet states, stdout, film profile rows) of one shipped absorber
     case, run in a private copy.  Raises gatekit.GateRefusal when the case does not run."""
     with gatekit.probe_copy(ABS / name) as case:
         rc, out = gatekit.run(gatekit.binary("choupoSolve"), case, inside=True)
-        prof = case / "reports/unitOperations/scrubber/profile.csv"
+        prof = case / f"reports/unitOperations/{unit}/profile.csv"
         if rc != 0 or not prof.exists():
             raise gatekit.GateRefusal(f"{name} did not run (exit {rc}): {out[-300:]}")
         def table(path):
@@ -305,13 +310,33 @@ def _case_output(name):
                 return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(fh)]
         rows = table(prof)
         film = table(prof.parent / "filmProfile.csv") if (prof.parent / "filmProfile.csv").exists() else []
-    line = next(ln for ln in out.splitlines() if ln.lstrip().startswith('"scrubber": {') and '"height_m"' in ln)
-    kpis = json.loads("{" + line.strip().rstrip(",") + "}")["scrubber"]
+    line = next(ln for ln in out.splitlines() if ln.lstrip().startswith(f'"{unit}": {{') and '"height_m"' in ln)
+    kpis = json.loads("{" + line.strip().rstrip(",") + "}")[unit]
     feeds = {}
     for s in ("gasIn", "liquidIn"):
         line = next(ln for ln in out.splitlines() if ln.lstrip().startswith(f'"{s}": {{') and '"composition"' in ln)
         feeds[s] = json.loads("{" + line.strip().rstrip(",") + "}")[s]
     return kpis, rows, feeds, out, film
+
+
+def _transfer_units(rows, feeds, sol):
+    """Sum of (y below - y above)/(ybar - m xbar) over the cells, on the mole fractions of the profile."""
+    y = [r["y_" + sol] for r in rows] + [feeds["gasIn"]["composition"].get(sol, 0.0)]
+    x = [feeds["liquidIn"]["composition"].get(sol, 0.0)] + [r["x_" + sol] for r in rows]
+    return sum((y[k + 1] - y[k]) / (0.5 * (y[k] + y[k + 1]) - r["m_" + sol] * 0.5 * (x[k] + x[k + 1]))
+               for k, r in enumerate(rows))
+
+
+def _nog_failures(case, kpis, rows, feeds, sols):
+    """N_OG and H_OG of the bed against the count made here from its own profile (1e-5 relative)."""
+    bad = []
+    for sol in sols:
+        n, nog, hog = _transfer_units(rows, feeds, sol), kpis[f"N_OG_{sol}"], kpis[f"H_OG_{sol}_m"]
+        if abs(nog / n - 1.0) > 1e-5 or abs(nog * hog / kpis["height_m"] - 1.0) > 1e-9:
+            bad.append(f"(10) {case}: N_OG_{sol} {nog:.6g} x H_OG {hog:.6g} m, the profile counts {n:.6g} transfer "
+                       f"units ({100 * (nog / n - 1):+.2f} %) in {kpis['height_m']:g} m (a gas total that leaves out "
+                       "the solvent evaporated in the bed lands here)")
+    return bad
 
 
 def _bed_books(kpis, rows, feeds, sol):
@@ -372,6 +397,7 @@ def stages_arm(R, failures, notes):
                       ("packedAbsorber02_NH3_air_water_adiabatic", "NH3")):
         kpis, rows, feeds, _, _ = _case_output(case)
         b = _bed_books(kpis, rows, feeds, sol)
+        failures.extend(_nog_failures(case, kpis, rows, feeds, [sol]))
         hetp, A, share = (kpis.get(k) for k in (f"HETP_equivalent_{sol}_m", "absorptionFactor_" + sol,
                                                 "liquidResistanceShare_" + sol))
         if None in (hetp, A, share):
@@ -388,6 +414,9 @@ def stages_arm(R, failures, notes):
             failures.append(f"(10) {case}: {b['Z'] / hetp:.3f} stages by HETP_equivalent, {b['stepped']:.3f} stepped "
                             f"off between the operating and equilibrium lines ({100 * off:+.1f} %, tol 5 %)")
         said.append(f"{sol} {b['Z'] / hetp:.3f} (stepped {b['stepped']:.3f})")
+    kpis, rows, feeds, _, _ = _case_output("packedAbsorber07_catalytic", "hydrolyser")
+    failures.extend(_nog_failures("packedAbsorber07_catalytic", kpis, rows, feeds,
+                                  ("methylAcetate", "methanol", "aceticAcid")))
     kpis, rows, feeds, out, film = _case_output("packedAbsorber05_CO2_NaOH_reactive")
     b = _bed_books(kpis, rows, feeds, "CO2")
     given = [k for k in kpis if k.startswith(("absorptionFactor_", "HETP_equivalent_"))]

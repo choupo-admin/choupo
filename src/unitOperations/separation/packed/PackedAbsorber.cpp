@@ -1425,19 +1425,14 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         if (gIn[s] > 0.0) kpis_["recovery_" + nm] = (gIn[s] - bed.G[s]) / gIn[s];
         kpis_["y_out_" + nm] = y_out[sol[s]];
         kpis_["x_out_" + nm] = x_out[sol[s]];
-        // overall gas-phase transfer units N_OG = sum dy / (y - y*), H_OG = Z / N_OG
+        // overall gas-phase transfer units N_OG = sum dy / (y - y*), H_OG = Z / N_OG; y on the
+        // gas's own total at each face (gasFlows), the solvent evaporated in the bed included
         scalar nog = 0.0;
         for (int k = 0; k < M; ++k)
         {
             const std::size_t q = static_cast<std::size_t>(k) * ns + s;
-            const scalar gin = (k + 1 < M) ? bed.G[q + ns] : gIn[s];
-            scalar Gtin = gasInert, Gtout = gasInert;
-            for (int t = 0; t < ns; ++t)
-            {
-                Gtin += (k + 1 < M) ? bed.G[(k + 1) * ns + t] : gIn[t];
-                Gtout += bed.G[k * ns + t];
-            }
-            const scalar dy = gin / Gtin - bed.G[q] / Gtout;
+            const scalar yBelow = ((k + 1 < M) ? bed.G[q + ns] : gIn[s]) / ((k + 1 < M) ? total(gasFlows(k + 1)) : V_in);
+            const scalar dy = yBelow - bed.G[q] / total(gasFlows(k));
             const scalar drive = bed.yBar[q] - bed.m[q] * bed.xBar[q];
             if (std::fabs(drive) > 0.0) nog += dy / drive;
         }
@@ -1671,8 +1666,7 @@ int PackedAbsorber::solveResolved(const DictPtr& dict, const ThermoPackage& ther
         }
         if (anyStages)
             std::cout << "  Stages: counted cell by cell, N_th = sum dN (lambda - 1)/ln(lambda), lambda = m G/L of the cell, HETP = Z/N_th; A and the\n"
-                         "  liquid film's share are means weighted by dN = dy/(y - m x)"
-                      << (adiabatic ? ", y on the gas's own total (N_OG above leaves the solvent\n  evaporated in the bed out of the total of dy)" : "") << ".\n";
+                         "  liquid film's share are means weighted by dN = dy/(y - m x), y on the gas's own total.\n";
         if (adiabatic)
         {
             std::cout << std::fixed << std::setprecision(2)
