@@ -1,0 +1,63 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  ratebased07_feed_products_benzene_toluene  --  A PACKED COLUMN THAT MAKES
+  SOMETHING: one feed, two products and a finite reflux on rate-based segments
+  (`model rateBased;`, C677 D1; Theory Guide sec:rateBasedProducts).
+
+  WHAT THIS CASE IS.  20 kmol/h of equimolar benzene and toluene, liquid at
+  its bubble point, in 5 m of 25 mm metal Pall rings at 1 atm, reflux ratio 2,
+  half the feed taken overhead: the separation of column01 on a packing instead
+  of stages.  The height is given and the two purities are the answer.  No
+  number of stages, no HETP and no efficiency is declared: the run computes the
+  transfer units, the ideal stages and the HETP of the section above the feed
+  and of the one below it.
+
+  WHAT IT IS NOT.  A VALIDATION.  No measured packed column with these
+  products is in the tree; the six constants of the packing are the authors'
+  fit to their own database.  The golden pins what the engine prints.  What is
+  proved is the arithmetic: the same equations on a fluid of constant relative
+  volatility give back a height known by quadrature
+  (bin/curate/check_ratebased_segment.py).
+
+  INPUTS: the feed, the reflux ratio, the diameter and the height are chosen
+  for the case.  MEASURED: nothing.  ESTIMATED: the transport properties (see
+  constant/thermoPhysPropDict).  FITTED: nothing here.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column;
+        type        distillationColumn;
+        model       rateBased;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            P              1.01325 bar;   // TOP pressure
+            condenser      { type total; }
+
+            feeds          ( { stream feed; height 2.5 m; } );   // from the TOP of the packing
+            refluxRatio    2.0;
+            distillateRate 10.0 kmol/h;
+
+            packing
+            {
+                record     PallRing-metal-25;   // data/standards/assets
+                model      BilletSchultes;
+                diameter   0.6 m;
+                height     5.0 m;
+                lightKey   benzene;
+                segments   100;
+            }
+        }
+    }
+);

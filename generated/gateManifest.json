@@ -1403,8 +1403,8 @@
     },
     "check_ratebased_segment": {
       "exit": 0,
-      "claim": "check_ratebased_segment: OK -- the rate-based segment reduces to the transfer-unit bed on packing01-04 (worst 0.0157 %, inside 0.01 r_max^2), audits block-tridiagonal with off-band 0, closes the reboiler's material balance to 1e-9 and its first law VERIFIED (not verified in the limit), moves < 1 % from 100 to 400 segments, and refuses 12 inputs by name while a non-ideal liquid runs announced; it does NOT check that the model is closer to the measurement or the film heat-transfer analogy",
-      "seconds": 36.5
+      "claim": "check_ratebased_segment: OK -- the kernel alone returns the closed-form total-reflux bed, and the bed with a feed and two products that a quadrature sizes, at order 2; on ratebased07 the column's balances close to 1e-9 of the feed, the reboiler's duty is VERIFIED by its own envelope and the transfer units of both sections agree with a quadrature on Raoult's law to 0.3 %; the rate-based segment reduces to the transfer-unit bed on packing01-04 (worst 0.0157 %, inside 0.01 r_max^2), audits block-tridiagonal with off-band 0, closes the reboiler's material balance to 1e-9 and its first law VERIFIED (not verified in the limit), moves < 1 % from 100 to 400 segments, and refuses 25 inputs by name while a non-ideal liquid runs announced; it does NOT check that the model is closer to the measurement or the film heat-transfer analogy",
+      "seconds": 277.8
     },
     "check_rated_tests": {
       "exit": 0,

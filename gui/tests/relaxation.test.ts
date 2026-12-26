@@ -339,17 +339,17 @@ describe("step 8: inexact inner solves", () => {
 
   it("cites the engine at lines that say what the card claims", () => {
     const CLAIMS: Record<string, string> = {
-      "RateBasedSegment.cpp:669": "const scalar kInexactFactor = 1.0e-3;",
-      "RateBasedSegment.cpp:670": "const scalar kInexactCap    = 1.0e-6;",
-      "RateBasedSegment.cpp:744": "o.tolerance = std::min(kInexactCap, std::max(newtonTol, kInexactFactor * lastChange));",
-      "RateBasedSegment.cpp:745": "const bool fullTol = (o.tolerance <= newtonTol);",
-      "RateBasedSegment.cpp:796": "if (ch < 1.0e-10 && fullTol) break;",
+      "RateBasedKernel.cpp:492": "const scalar kInexactFactor = 1.0e-3;",
+      "RateBasedKernel.cpp:493": "const scalar kInexactCap    = 1.0e-6;",
+      "RateBasedKernel.cpp:513": "o.tolerance = std::min(kInexactCap, std::max(newtonTol, kInexactFactor * lastChange));",
+      "RateBasedKernel.cpp:514": "const bool fullTol = (o.tolerance <= newtonTol);",
+      "RateBasedKernel.cpp:575": "if (ch < 1.0e-10 && fullTol) break;",
       "NewtonND.cpp:169": "return std::sqrt(std::numeric_limits<scalar>::epsilon())",
       "NewtonND.cpp:688": "Jd = fdJacobian(Fcount, x, Fx, rule, opts.parallel);",
       "Flowsheet.cpp:4621": "res = solver::newtonND(residual, x0, ndo);",
     };
     const HOME: Record<string, string> = {
-      "RateBasedSegment.cpp": "src/unitOperations/distillation/RateBasedSegment.cpp",
+      "RateBasedKernel.cpp": "src/unitOperations/distillation/RateBasedKernel.cpp",
       "NewtonND.cpp": "src/solver/NewtonND.cpp",
       "Flowsheet.cpp": "src/unitOperations/flowsheet/Flowsheet.cpp",
     };
@@ -363,10 +363,11 @@ describe("step 8: inexact inner solves", () => {
   });
 
   it("the constants it quotes are the engine's", () => {
-    const src = readFileSync(join(REPO, "src/unitOperations/distillation/RateBasedSegment.cpp"), "utf8");
+    const src = ["cpp", "H"].map((e) =>
+      readFileSync(join(REPO, `src/unitOperations/distillation/RateBasedKernel.${e}`), "utf8")).join("\n");
     expect(src).toMatch(/kInexactFactor = 1\.0e-3/);
     expect(src).toMatch(/kInexactCap\s+= 1\.0e-6/);
-    expect(src).toMatch(/newtonTol = 1\.0e-11/);
+    expect(src).toMatch(/newtonTolerance = 1\.0e-11/);
     expect(text).toContain("1e-3");
     expect(text).toContain("1e-6");
     expect(text).toContain("1e-11");

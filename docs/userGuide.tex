@@ -3163,10 +3163,12 @@ list; it never falls back to another method.
   \code{rateBased}, \code{packing \{ ... \}}. &
   Tray efficiency and packing studies against total-reflux data. \\
 \code{rateBased} &
-  A binary packed bed at total reflux cut into segments in which vapour
+  A binary packed bed, at total reflux or with one feed and two products,
+  cut into segments in which vapour
   and liquid are separate control volumes meeting at an interface; no
   equilibrium between the phases leaving a segment is assumed. &
-  Packed-bed mass transfer; HETP as a result. \\
+  Packed-bed mass transfer; HETP as a result; the purities a given height of
+  packing reaches. \\
 \bottomrule
 \end{tabularx}
 
@@ -3192,7 +3194,9 @@ Derivations: Theory Guide, \emph{Distillation column, Wang--Henke
 bubble-point} (\theorydest{ch:distillation}), \emph{Rigorous distillation by
 simultaneous MESH Newton} (\theorydest{ch:mesh}), \emph{Total reflux, and
 what closes the problem} (\theorydest{sec:total-reflux}), \emph{The
-rate-based packed segment} (\theorydest{sec:rateBasedSegment}).
+rate-based packed segment} (\theorydest{sec:rateBasedSegment}), \emph{A
+rate-based column with a feed and two products}
+(\theorydest{sec:rateBasedProducts}).
 
 \subsection{Well-posed specifications}\label{sec:column-practice-specs}
 

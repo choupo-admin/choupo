@@ -283,7 +283,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "line, the resistances add: \\(1/K_y = 1/k_y + m/k_x\\) and "
       + "\\(H_{OG} = H_G + \\lambda H_L\\). As the engine evaluates it (RateBasedSegment.H "
       + "and RateBasedSegment.cpp; `model rateBased;`). The bed is binary, at total "
-      + "reflux, cut into segments numbered from the top. Per segment the unknowns are "
+      + "reflux or with one feed and two products, cut into segments numbered from the top. Per segment the unknowns are "
       + "the two bulk compositions, the two interface compositions, the transfer rate of "
       + "each component, the temperatures of the bulk vapor, the bulk liquid and the "
       + "interface, and the two flows: 5n + 5 for n components, 15 for a binary. The "
@@ -381,7 +381,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "Published comparisons of the two models",
     body: "The engine applies one efficiency to all components and its rate-based column "
-      + "is a binary packed bed at total reflux. The cases in which one efficiency is "
+      + "is a binary packed bed, at total reflux or with one feed. The cases in which one efficiency is "
       + "insufficient (tray columns with a feed, three or more components, reaction in "
       + "the liquid film) are therefore taken from published comparisons. Each entry "
       + "states what was compared, what the equilibrium-stage model gave and the source. "
@@ -650,10 +650,11 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-rate-based",
     title: "Scope of the engine's rate-based model.",
-    body: "The engine's rate-based column is a binary packed bed at total reflux; its "
+    body: "The engine's rate-based column is a binary packed bed, at total reflux or "
+      + "with one feed and two products; its "
       + "packed absorber (PackedAbsorber.H) is rate-based too, for gas-liquid "
       + "absorption and stripping in a packed bed.  "
-      + "Statements about rate-based models of tray columns, of columns with a feed, of "
+      + "Statements about rate-based models of tray columns, of "
       + "three or more components are taken from the papers cited; a fast reaction in the "
       + "liquid film is computed only in the packed absorber (packedAbsorber05, CO2 into "
       + "NaOH).  Component efficiencies that differ within one mixture are "

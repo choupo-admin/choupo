@@ -4522,7 +4522,7 @@ UnitAcceptance DistillationColumn::acceptance() const
         "package's K-values under constant molar overflow (a nonvolatile, K "
         "= 0, goes to the bottoms); the stage energy balance is NOT solved "
         "by the CMO method (the full MESH route solves it), and a Murphree "
-        "efficiency only where declared (`model rateBased;`: a binary packed bed at total reflux, as non-equilibrium segments)";
+        "efficiency only where declared (`model rateBased;`: a binary packed bed, at total reflux or with one feed and two products, as non-equilibrium segments)";
     return a;
 }
 

@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2229,
+  "cases": 2230,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 54
@@ -29565,6 +29565,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "total"
+   ],
+   "unitModels": [
+    "BilletSchultes",
+    "rateBased"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/shortcut01_benzene_toluene": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38173,6 +38192,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
     "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
@@ -38999,6 +39019,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/stripper01_sour_water",
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
@@ -39772,6 +39793,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
     "tutorials/steady/distillation/totalReflux03_glass_pilot",
@@ -42439,6 +42461,7 @@
     "tutorials/steady/distillation/ratebased04_schulz_delft_0p02bar",
     "tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7",
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
+    "tutorials/steady/distillation/ratebased07_feed_products_benzene_toluene",
     "tutorials/steady/distillation/shortcut01_benzene_toluene",
     "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",

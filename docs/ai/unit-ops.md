@@ -1856,14 +1856,13 @@ Delft).  Example: `packing05_schulz_record_0p10bar` (same numbers as packing01).
 Theory Guide: "The packing as a record".
 
 **Rate-based packed bed** (`model rateBased;`, the SAME `totalReflux {}` and
-`packing {}` blocks): the bed as M non-equilibrium segments (`packing { segments
+`packing {}` blocks, or a wired feed with two products, below): the bed as M non-equilibrium segments (`packing { segments
 100; }`), each with bulk vapour and liquid, interface compositions, the two
 fluxes and three temperatures; two films (the packing model's k_G, k_L, a_e),
 interface equilibrium, and the interface energy balance that fixes the two
 fluxes of a binary.  Needs the thermal conductivity of both phases in the package
 (`transport { vapour { thermalConductivity {...} } liquid { thermalConductivity
-{...} } }`).  Binary, packed, total reflux only; refused by name: a third
-component, a feed or reflux spec, trays, a non-ideal vapour, a reboiler composition
+{...} } }`).  Binary, packed; refused by name: a third component, trays, a non-ideal vapour, a reboiler composition
 with a component at zero (both components must be present; the transfer-unit
 `totalReflux` bed refuses it too), a non-positive height, diameter, pressure or
 F-factor, and a non-integer `segments`.  A non-ideal liquid
@@ -1873,6 +1872,25 @@ the transfer-unit bed.  Publishes the interface temperatures, the flux ratio and
 the liquid film's share along the bed.  Examples:
 `ratebased01_schulz_0p10bar` .. `ratebased04_schulz_delft_0p02bar`.
 Theory Guide: "The rate-based packed segment".
+
+**The same bed with ONE FEED AND TWO PRODUCTS** (no `totalReflux {}`): wire the
+feed (`in feed; outputs ( distillate bottoms );`) and write in `operation {}`
+`condenser { type total; }`, `feeds ( { stream feed; height 2.5 m; } );` (the
+height from the TOP of the packing, inside it), one specification at each end,
+and `packing {}` with its own `height`.  Pairs accepted: (`refluxRatio`,
+`distillateRate`) = bottoms by difference, (`refluxRatio`, `bottomsRate` or
+`boilupRatio` or `fFactor`), (`distillateRate`, `boilupRatio` or `fFactor`).
+`refluxTemperature` (K) subcools the reflux.  The bed HEIGHT is given and the
+PURITIES are results: there is no `nStages`, `feedStage`, efficiency or HETP to
+declare.  Put the feed stream at a pressure at least that of the bed at its
+height (top `P` plus the drop; 1.05 bar for a 1 atm column), or the run refuses it.
+Published per section (`_rectifying`, `_stripping`): `N_OG`, `H_OG`, `lambda`,
+`theoreticalStages`, `HETP`, `height`; and `x_D_LK`, `x_B_HK`, `boilupRatio`,
+`Q_condenser_kW`, `Q_reboiler_kW`.  Refused by name: a second feed (mix
+upstream), a partial condenser, `sideDraws`, `distillateRecovery`, a wired feed
+beside `totalReflux {}`.  With `limit transferUnits;` the feed must be saturated.
+Example: `ratebased07_feed_products_benzene_toluene`.
+Theory Guide: "A rate-based column with a feed and two products".
 ```
 { name column; type distillationColumn; model totalReflux;
   operation {
@@ -2098,7 +2116,7 @@ See [`energy.md`](energy.md) for the heat-port / heat-link / utility model.
 **What `distillationColumn` (alias `column`) accepts** (generated from `choupoSolve --describe-units`; judged on each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve):
 
 * **Models:**
-  * Every component of every feed, equilibrated stage by stage on the package's K-values under constant molar overflow (a nonvolatile, K = 0, goes to the bottoms); the stage energy balance is NOT solved by the CMO method (the full MESH route solves it), and a Murphree efficiency only where declared (`model rateBased;`: a binary packed bed at total reflux, as non-equilibrium segments).
+  * Every component of every feed, equilibrated stage by stage on the package's K-values under constant molar overflow (a nonvolatile, K = 0, goes to the bottoms); the stage energy balance is NOT solved by the CMO method (the full MESH route solves it), and a Murphree efficiency only where declared (`model rateBased;`: a binary packed bed, at total reflux or with one feed and two products, as non-equilibrium segments).
 * **May pass through:**
   * Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused.
 * **Refuses:**
