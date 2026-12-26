@@ -7139,6 +7139,16 @@
     "machine-stages": {
       "references": [
         {
+          "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
+          "note": "The release behind the steam properties of the steam turbine: temperature, enthalpy, entropy and the line of saturated vapor; the release itself was not opened.",
+          "verified": {
+            "method": "official",
+            "evidence": "iapws.org/technical-guidance/release/IF97-Rev read (canonical page of the release): designation R7-97(2012), title, filename IF97-Rev.pdf and the description of the range of validity matched; the PDF itself was not opened (C675 R4)",
+            "date": "2026-12-14"
+          }
+        },
+        {
           "text": "Brown, R. N. (2005). Compressors: Selection and Sizing, 3rd ed. Gulf Professional Publishing (Elsevier). ISBN 0-7506-7545-4.",
           "note": "Compressor stages and intercooling as machine practice, the context of the chapter's compressor chain; the chapter's numbers are engine runs, none taken from the book.",
           "verified": {

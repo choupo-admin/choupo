@@ -516,13 +516,13 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Live 2026-12-21, in the tree beside the steam cycle.
   {
     id: "machine-stages", level: "core",
-    blurb: "Compressor and turbine split into stages, with and without cooling.",
+    blurb: "Compressor, gas turbine and steam turbine, stage by stage.",
     label: "Stages",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "One compressor and one turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, and the interstage pressure of least work, each read from a recorded engine run after a prediction; a quiz of seven and three problems with worked solutions.",
+    teaches: "A compressor, a gas turbine and a steam turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, the interstage pressure of least work, the stage of a steam turbine where the first drops of water appear, why each steam stage gives less work than the one before, and the reheat factor, each read from a recorded engine run after a prediction; a quiz of seven and four problems with worked solutions.",
     theory: "sec:machine-stages",
-    fedBy: "gui/src/case/machineStagesTable.json (bin/curate/c1004_stage_runs.py, native runs of stages01_air_compressor_chain, stages02_air_compressor_intercooled and stages03_air_turbine_chain)",
+    fedBy: "gui/src/case/machineStagesTable.json (bin/curate/c1004_stage_runs.py, native runs of stages01_air_compressor_chain, stages02_air_compressor_intercooled, stages03_air_turbine_chain and stages04_steam_turbine_chain)",
   },
   //  C1005 S2 (2026-12-21): the boiler, the surface condenser and the deaerator as flowsheets of the engine's own units,
   //  on recorded runs, with the glass scenes of S3 and S4.  Live 2026-12-21, in the

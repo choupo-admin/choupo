@@ -32,7 +32,7 @@ Level after each id: I = introductory, A = advanced; no letter = core.
 - Gibbs energy and chemical potential (`gibbs-chemical-potential`): Gibbs energy as the potential at fixed T and P; chemical potential.
 - States of a pure fluid (`pure-fluid-states`): Saturation line, quality, lever rule and latent heat of water.
 - Electricity from heat: the steam cycle (`rankine-cycle`, I): Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.
-- Stages (`machine-stages`): Compressor and turbine split into stages, with and without cooling.
+- Stages (`machine-stages`): Compressor, gas turbine and steam turbine, stage by stage.
 - Boiler, condenser, deaerator (`steam-cycle-equipment`): Boiler, condenser and deaerator read as flowsheets of recorded runs.
 - How a heat pump works (`heat-pump-cycle`, I): Why a change of pressure moves heat uphill, and what it costs.
 - Cold from heat (`cold-from-heat`, I): Cold from steam, and why water vapor needs a huge compressor.

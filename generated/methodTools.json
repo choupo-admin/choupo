@@ -1508,7 +1508,7 @@
         {
           "tool": "machine-stages",
           "label": "Stages",
-          "why": "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages.",
+          "why": "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense.",
           "href": "/app/?workspace=methods&tool=machine-stages"
         },
         {
@@ -2728,10 +2728,10 @@
     {
       "id": "machine-stages",
       "label": "Stages",
-      "blurb": "Compressor and turbine split into stages, with and without cooling.",
+      "blurb": "Compressor, gas turbine and steam turbine, stage by stage.",
       "level": "core",
       "discipline": "Thermodynamics",
-      "teaches": "One compressor and one turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, and the interstage pressure of least work, each read from a recorded engine run after a prediction; a quiz of seven and three problems with worked solutions.",
+      "teaches": "A compressor, a gas turbine and a steam turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, the interstage pressure of least work, the stage of a steam turbine where the first drops of water appear, why each steam stage gives less work than the one before, and the reheat factor, each read from a recorded engine run after a prediction; a quiz of seven and four problems with worked solutions.",
       "origins": [
         "engine",
         "page"
