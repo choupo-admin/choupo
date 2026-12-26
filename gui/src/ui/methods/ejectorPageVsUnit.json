@@ -16,7 +16,16 @@
  "crAtmosphereRun": 10.13231,
  "etaD": 0.75,
  "etaDPage": 0.85,
+ "wetExit": 0.1659148,
  "rows": [
+  {
+   "key": "drop",
+   "label": "enthalpy drop of the steam without loss / (kJ/kg)",
+   "page": 569.2484,
+   "unit": 687.6463,
+   "page85": 569.2484,
+   "unit85": 687.6463
+  },
   {
    "key": "jet",
    "label": "jet velocity / m/s",
@@ -24,6 +33,14 @@
    "unit": 1143.035,
    "page85": 1039.987,
    "unit85": 1143.035
+  },
+  {
+   "key": "jetT",
+   "label": "temperature of the jet / K",
+   "page": 174.4958,
+   "unit": 318.9556,
+   "page85": 174.4958,
+   "unit85": 318.9556
   },
   {
    "key": "cr",
@@ -104,5 +121,50 @@
    "etaShock": 0.5694247,
    "etaDeclared": 0.75
   }
- ]
+ ],
+ "train": {
+  "steamPerLoad": 3.895905,
+  "between": 29999.96
+ },
+ "cold": {
+  "duty": {
+   "Pm": 800000.0,
+   "Tm": 453.15,
+   "Ps": 872.5749,
+   "Ts": 278.15,
+   "etaN": 0.95,
+   "etaM": 0.85
+  },
+  "k": 1.312018,
+  "MW": 18.015,
+  "cr": 8.462801,
+  "etaD": 0.85,
+  "wetExit": 0.2395065,
+  "rows": [
+   {
+    "key": "drop",
+    "label": "enthalpy drop of the motive steam without loss / (kJ/kg)",
+    "page": 705.7614,
+    "unit": 924.746
+   },
+   {
+    "key": "jet",
+    "label": "jet velocity / m/s",
+    "page": 1157.993,
+    "unit": 1325.525
+   },
+   {
+    "key": "jetT",
+    "label": "temperature of the jet / K",
+    "page": 107.671,
+    "unit": 278.15
+   },
+   {
+    "key": "omega",
+    "label": "entrainment ratio, kg of cold vapor per kg of motive steam",
+    "page": 0.2699417,
+    "unit": 0.4796417
+   }
+  ]
+ }
 }

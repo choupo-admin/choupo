@@ -28,7 +28,7 @@
     (d) the ejector model conserves energy, loses entrainment as the
         compression ratio rises, and the fixed ejector's curve has its
         plateau and its break (a model that answers the impossible);
-    (e) the engine has no nozzle and no ejector unit, as the page says;
+    (e) the engine has no nozzle unit and has an ejector unit, as the page says;
     (f) the chapter sits after the Gas line in its family, its Theory link
         has a label in the Theory Guide, and the page draws its figures, its
         problems and their worked solutions in the order set for it.
@@ -218,14 +218,14 @@ describe("(d) the ejector model", () => {
   });
 });
 
-describe("(e) the engine has no nozzle unit and no ejector", () => {
-  it("no unit operation source is named for either", () => {
+describe("(e) the engine has no nozzle unit and has an ejector unit", () => {
+  it("the one unit operation source named for either is the ejector's", () => {
     const walk = (dir: string): string[] => readdirSync(new URL(dir, ROOT)).flatMap((f) => {
       const rel = `${dir}${f}`;
       return statSync(new URL(rel, ROOT)).isDirectory() ? walk(`${rel}/`) : [rel];
     });
     const hits = walk("src/unitOperations/").filter((f) => /ejector|laval|convergingDiverging/i.test(f));
-    expect(hits).toEqual([]);
+    expect(hits.sort()).toEqual(["src/unitOperations/ejector/Ejector.H", "src/unitOperations/ejector/Ejector.cpp"]);
   });
 });
 
@@ -250,7 +250,7 @@ describe("(f) the chapter in its family, and on the page", () => {
     const order = ['data-figure="energy"', 'data-figure="mass"', 'data-figure="sound"', 'data-card="engine-gamma"',
       'data-handbook-section="area-velocity"', 'data-example="1"', 'data-example="2"', 'data-example="3"',
       'data-problem="1"', 'data-problem="5"', 'data-card="nozzle"', 'data-card="speeds"', 'data-figure="ejector"',
-      'data-card="ejector"', 'data-figure="two-stage"', 'data-card="compare"', 'data-handbook-section="practical-notes"'];
+      'data-card="ejector"', 'data-card="page-vs-unit"', 'data-figure="two-stage"', 'data-card="compare"', 'data-handbook-section="practical-notes"'];
     const pos = order.map(at);
     for (let i = 1; i < pos.length; i++) expect(pos[i]!, order[i]).toBeGreaterThan(pos[i - 1]!);
     for (let n = 1; n <= 5; n++) at(`data-problem-solution="${n}"`);

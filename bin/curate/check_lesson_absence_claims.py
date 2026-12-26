@@ -228,10 +228,13 @@ CLAIMS = [
      "a converging-diverging (Laval) nozzle unit in the engine (C673: the page's nozzle is its own arithmetic)",
      [("absent", "src/**/*.cpp", r"[Ll]aval|[Cc]onverging-diverging"),
       ("absent", "src/**/*.H", r"[Ll]aval|[Cc]onverging-diverging")]),
-    (M + "LavalNozzleTool.tsx", "The engine has no ejector",
-     "an ejector unit in the engine (C673: the page's ejector is a one-dimensional model of its own)",
-     [("absent", "src/**/*.cpp", r"[Ee]jector"),
-      ("absent", "src/**/*.H", r"[Ee]jector")]),
+    #  C777 (2026-12-26): "The engine has no ejector" stopped being true and left the page; what the page
+    #  now says of the ejector unit is held by gui/tests/ejectorPageVsUnit.test.ts.
+    (M + "lavalNozzleLesson.ts", "The engine has no nozzle unit",
+     "a converging-diverging (Laval) nozzle unit in the engine; the second probe is the ejector unit the same limit names",
+     [("absent", "src/**/*.cpp", r"[Ll]aval|[Cc]onverging-diverging"),
+      ("absent", "src/**/*.H", r"[Ll]aval|[Cc]onverging-diverging"),
+      ("present", "src/unitOperations/ejector/Ejector.H", r'type_ = "ejector"')]),
     #  2026-12-19: two sentences that say what the ENGINE does where a relation or a datum is absent.
     (M + "pumpSystemLesson.ts", "where that relation has no value, the vapor-pressure curve is used",
      "the pump's fallback from the package's saturation relation to the record's vapour-pressure curve",

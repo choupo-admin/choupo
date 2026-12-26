@@ -29484,9 +29484,11 @@ entrainment ratio $\omega$ that reaches the compression ratio of the run.  The h
 \begin{equation}
   \zeta_\mathrm{jet} = \omega\,\frac{q_\mathrm{e}}{q_\mathrm{b}}, \label{eq:cold-jet}
 \end{equation}
-with $q_\mathrm{e}$ the cold per kg of cold vapour and $q_\mathrm{b}$ the boiler heat per kg of motive steam, both read from the run, and $\omega$ the model's.  Real motive steam expands wet, which the
-model does not carry, so $\zeta_\mathrm{jet}$ overstates the energy of the jet: an order of magnitude with a stated bias.
-Validity: the water surface is the IF97 formulation within its range (the evaporator at 278.15~K is far inside it); the bound belongs to no fluid; the jet's $\omega$ holds for a dry perfect gas and the three assumed efficiencies of the Laval chapter.
+with $q_\mathrm{e}$ the cold per kg of cold vapour and $q_\mathrm{b}$ the boiler heat per kg of motive steam, both read from the run, and $\omega$ the model's.  Part of the real motive steam
+condenses in the nozzle and gives its latent heat to the jet.  The model leaves that heat out, so it understates the energy of the jet, and $\zeta_\mathrm{jet}$ is low.  On this duty the perfect gas gives an enthalpy drop of
+706~kJ/kg, a jet of 1158~m/s and $\omega = 0.270$; the engine's ejector unit (Section~\ref{sec:ejector-unit}), with the same three efficiencies on IAPWS-IF97, gives 925~kJ/kg, 1326~m/s and $\omega = 0.480$.  The page shows both, with the heat
+ratio of each: 0.241 and 0.428.  Neither is held to a measured ejector.
+Validity: the water surface is the IF97 formulation within its range (the evaporator at 278.15~K is far inside it); the bound belongs to no fluid; the jet's $\omega$ holds for a dry perfect gas and the three assumed efficiencies of the Laval chapter; that of the unit for steam at equilibrium at every point and the same efficiencies.
 The reference for the property surface is the IAPWS release R7-97(2012); the chapter's references were checked on 2026-12-20.
 
 \subsection{The single-effect absorption chiller, state by state}\label{sec:absorption-chiller-single-effect}
@@ -44009,10 +44011,11 @@ lengthen the line toward $L_{\max}$ and watch the shortcut fail.
 \subsection{Compressible flow in a nozzle and the steam ejector}\label{sec:laval-nozzle}
 
 \paragraph{What computes this.}
-The engine has \emph{no} nozzle unit and \emph{no} ejector.  The relations of this
-section are evaluated by the EduTool page ``Compressible flow in a nozzle and the
+The engine has \emph{no} nozzle unit.  It has an ejector unit, which takes the states of the
+real steam and is the subject of Section~\ref{sec:ejector-unit}.  The relations of this
+section, its ejector included, are those of a perfect gas, evaluated by the EduTool page ``Compressible flow in a nozzle and the
 steam ejector'' (\code{tool=laval-nozzle}, \file{gui/src/ui/methods/lavalNozzle.ts}),
-which marks them as the page's arithmetic.  The engine's part is one property: the
+which marks them as the page's arithmetic.  The engine's part in them is one property: the
 ideal-gas heat capacity $C_p^{\mathrm{ig}}(T)$ of the gas from the catalogue records
 (\code{propertyPoint} and \code{propertyScan1D}), from which the heat-capacity ratio
 is taken with the engine's own definition
@@ -44100,7 +44103,8 @@ $p_b < p_{b3}$ it is under-expanded.  The jets outside the nozzle and the
 separation of a real diverging section are not computed.
 
 \paragraph{The ejector: a one-dimensional model.}
-The page's model takes one perfect gas on both sides, the suction gas at rest and
+This is the hand estimate.  Section~\ref{sec:ejector-unit} writes the same balances on the states of real
+steam and sets the two side by side.  The page's model takes one perfect gas on both sides, the suction gas at rest and
 mixing at the suction pressure $P_s$, with efficiencies $\eta_n$ (motive nozzle),
 $\eta_x$ (mixing, on the momentum) and $\eta_d$ (diffuser), all assumed.  With
 $\omega$ the entrainment ratio (suction mass flow over motive mass flow),
@@ -44125,7 +44129,8 @@ $\dot m_s\,c_p\,T_s\,[(P_d/P_s)^{(k-1)/k} - 1]/\eta_p$.
 \paragraph{Validity, and what this is checked against.}
 A perfect gas with one $k$; frictionless, adiabatic, one-dimensional flow; a shock
 of no thickness.  Steam is treated as an ideal gas and its condensation in the
-motive nozzle is not computed.  The ejector model has three assumed efficiencies and
+motive nozzle is not computed; for the ejector this understates the energy of the jet
+(on the duty of Section~\ref{sec:ejector-unit}, 569 against 688~kJ/kg of enthalpy drop).  The ejector model has three assumed efficiencies and
 no air-equivalent correction for the molar mass and temperature of the load: it gives
 directions, and a real ejector is specified on its maker's tested curve.  The evidence
 is internal (\file{gui/tests/lavalNozzle.test.ts}): the check values above, which are
@@ -44139,6 +44144,176 @@ ejectors) are bibliographic records, verified as records only.  Found while
 recording the engine's heat capacities: the catalogue's ideal-gas polynomial of
 nitrogen and oxygen turns down between 1200 and 1500\,K (air: 33.48 then
 31.52\,J\,mol$^{-1}$\,K$^{-1}$), which is not physical; the page stops at 1200\,K.
+
+\subsection{The steam-jet ejector unit}\label{sec:ejector-unit}
+
+An ejector is a pump with no moving part.  A stream at high pressure, the \emph{motive} (usually steam), leaves a nozzle as a fast
+jet.  The jet catches a stream at low pressure, the \emph{load}, and drags it along.  The mixture is then slowed in a widening
+passage, the \emph{diffuser}, where its velocity turns into pressure.  The unit \code{type ejector} computes one such stage from
+two inlets, in the order motive, load, and three declared efficiencies.  The discharge pressure is a \emph{result}: to ask for a
+pressure, a \code{designSpec} moves the motive flow.
+
+\paragraph{Symbols.}
+$h$ is the specific enthalpy (J/kg), $s$ the specific entropy (J\,kg$^{-1}$\,K$^{-1}$), $P$ the pressure, $V$ the velocity and
+$\dot m$ the mass flow.  Subscripts: $m$ motive, $s$ load (its pressure $P_s$ is the suction pressure), $n$ end of the nozzle,
+$x$ mixed stream, $d$ discharge; $h_0$ is the enthalpy of the mixture brought to rest.  The entrainment ratio is
+$\omega = \dot m_s/\dot m_m$, kilograms of load per kilogram of motive.  The efficiencies $\eta_n$ (nozzle), $\eta_x$ (mixing) and
+$\eta_d$ (diffuser) are numbers above 0 and at most 1.
+
+\paragraph{Hypotheses.}
+Steady, one-dimensional, adiabatic, no shaft.  The load is at rest before it mixes.  Mixing happens at constant pressure, equal to
+$P_s$.  The velocity at the discharge is neglected.  Every state is the equilibrium state of the property package at a pressure and
+an entropy or at a pressure and an enthalpy, one velocity for vapor and liquid: where steam can condense, it does so at once.
+
+\paragraph{Equations as implemented.}
+The nozzle turns enthalpy into velocity.  Its loss-free end is the state at $P_s$ with the entropy of the motive:
+\begin{equation}
+\frac{V_j^2}{2} = \eta_n\left[h_m - h(P_s, s_m)\right], \qquad h_n = h_m - \frac{V_j^2}{2}. \label{eq:ejector-nozzle}
+\end{equation}
+At constant pressure the momentum of the jet is shared by the two streams, and $\eta_x$ is the fraction of the kinetic energy that a
+loss-free momentum balance would leave:
+\begin{equation}
+V_x = \frac{\sqrt{\eta_x}\;V_j}{1+\omega}. \label{eq:ejector-mixing}
+\end{equation}
+Energy is conserved, and the part of it in motion is taken from the enthalpy:
+\begin{equation}
+h_0 = \frac{h_m + \omega\,h_s}{1+\omega}, \qquad h_x = h_0 - \frac{V_x^2}{2}. \label{eq:ejector-energy}
+\end{equation}
+The mixed stream has the composition of the two flows together and its own molar mass; its entropy $s_x$ is that of the state
+$(P_s, h_x)$.  The discharge pressure $P_d$ is the one at which a loss-free compression would use the fraction $\eta_d$ of the
+kinetic energy, and the discharge is the state at that pressure with the enthalpy $h_0$:
+\begin{equation}
+h(P_d, s_x) = h_x + \eta_d\,\frac{V_x^2}{2}, \qquad h_d = h_0. \label{eq:ejector-diffuser}
+\end{equation}
+Equation~(\ref{eq:ejector-diffuser}) is solved in $u = \ln(P_d/P_s)$ by a bracketed Newton iteration; its slope is
+$\mathrm{d}h = v\,\mathrm{d}P$ at constant entropy.  The bracket is $P_s < P_d \le P_m$ and its upper end is tried first.
+
+\paragraph{What the mixing costs, and the ceiling.}
+The mixture keeps the fraction $\eta_x/(1+\omega)$ of the kinetic energy of the jet (\code{kineticFractionKept}).  The rest becomes
+heat, at any efficiency: even with $\eta_x = 1$ a jet that drags its own mass keeps one half.  With no load at all, the jet
+gives the highest discharge pressure these efficiencies allow (\code{P\_out\_zeroLoad}): Equation~(\ref{eq:ejector-diffuser}) with the
+composition of the motive and
+\begin{equation}
+h_x = h_m - \eta_x\,\frac{V_j^2}{2}, \qquad V_x = \sqrt{\eta_x}\;V_j . \label{eq:ejector-zeroload}
+\end{equation}
+
+\paragraph{Entropy generation, part by part.}
+\begin{equation}
+\dot S_{\mathrm{nozzle}} = \dot m_m(s_n - s_m), \quad
+\dot S_{\mathrm{mixing}} = (\dot m_m+\dot m_s)\,s_x - \dot m_m s_n - \dot m_s s_s, \quad
+\dot S_{\mathrm{diffuser}} = (\dot m_m+\dot m_s)(s_d - s_x). \label{eq:ejector-entropy}
+\end{equation}
+None can be negative, and their sum is the entropy generation of the unit.  In \code{ejector01\_steam\_jet\_air\_load} they are 1.19,
+9.98 and 2.78~W/K: most of the work is lost where a fast stream meets a slow one.
+
+\paragraph{The throat of the nozzle, by two models.}
+The throat is the section at which the mass flux along the isentrope of the motive is largest:
+\begin{equation}
+G(P) = \rho\,\sqrt{2\,\left[h_m - h(P, s_m)\right]}, \qquad A^{*} = \frac{\dot m_m}{\max_P G}. \label{eq:ejector-throat}
+\end{equation}
+The maximum is found by golden-section search in $\ln P$, from the larger of $P_s$ and $0.3\,P_m$ up to $P_m$; no speed of sound is needed.  Two rows are
+printed, each with its model in its name.  In \code{\_equilibrium} the steam condenses the moment it can, and the density is that of vapor
+and liquid moving together.  In \code{\_dryVapour} it stays a vapor all the way (this row is absent when the package is a pure-fluid
+equation of state).  In a real nozzle steam condenses late, so its throat lies nearer the dry row.  For the steam of \code{ejector01}:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+model & $P^{*}/P_m$ & $G$ / kg\,m$^{-2}$\,s$^{-1}$ & throat diameter / mm \\
+\midrule
+\code{\_equilibrium} & 0.572 & 1135 & 3.52 \\
+\code{\_dryVapour} & 0.542 & 1172 & 3.46 \\
+\bottomrule
+\end{tabular}
+\end{center}
+If the maximum falls at $P_s$ itself the jet never reaches the speed of sound: the nozzle is a converging one, its exit is its
+smallest section, and the run says so (\code{ejector05\_low\_ratio\_converging\_nozzle}).
+
+\paragraph{Two figures of merit.}
+\code{machEquilibrium\_mixed} is $V_x$ over the speed of sound of the mixed stream, with $c^2 = \mathrm{d}P/\mathrm{d}\rho$ taken from
+two states of the same entropy at $0.99\,P_s$ and $1.01\,P_s$.  \code{omega\_over\_reversible} divides $\omega$ by the entrainment
+ratio of an ideal turbine on the motive that drives an ideal compressor on the load, between the same pressures.  It is 0.153 in
+\code{ejector01}: an ejector has no moving part, and pays for that in steam.
+
+\paragraph{The hand estimate beside the unit.}
+Section~\ref{sec:laval-nozzle} writes the same balances, with the same meaning of the three efficiencies, for one dry perfect gas
+(Equation~\ref{eq:laval-ejector}).  On the duty of \code{ejector01} (motive steam at 8~bar and 453.15~K, load at 0.1~bar and 303~K,
+$\eta_n = 0.95$, $\eta_x = 0.85$) the two give:
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$\eta_d = 0.75$} & \multicolumn{2}{c}{$\eta_d = 0.85$} \\
+ & perfect gas & unit & perfect gas & unit \\
+\midrule
+enthalpy drop without loss / kJ\,kg$^{-1}$ & 569 & 688 & 569 & 688 \\
+$V_j$ / m\,s$^{-1}$ & 1040 & 1143 & 1040 & 1143 \\
+temperature of the jet / K & 174 & 319 & 174 & 319 \\
+$P_d/P_s$ at $\omega = 0.367$ & 3.342 & 4.788 & 3.834 & 5.719 \\
+$\omega$ at $P_d/P_s = 4.788$ & 0.216 & 0.367 & 0.274 & 0.449 \\
+kg of steam per kg of load, 0.1~bar to 1~atm & 29.98 & 9.700 & 13.47 & 5.899 \\
+$P_d/P_s$ with no load & 12.44 & 15.81 & 15.90 & 21.42 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Same balance, same efficiencies, two property models; no measurement in hand says which is nearer a real ejector.  The perfect gas
+understates the jet.  It would leave the nozzle at 174~K; steam at equilibrium condenses in part (16.6~\% of the jet is liquid) and stays at 319~K, and the
+latent heat it releases becomes velocity.  The faster jet explains most of the difference in entrainment.  The mixture, which is wet and
+holds air, explains the rest.  The table is written by \file{bin/curate/c777\_ejector\_rows.py}.
+
+\paragraph{How to judge a diffuser efficiency.}
+The mixed stream is faster than sound and must become slower than sound.  The simplest way is one normal shock across the whole
+passage, followed by a diffusion without loss.  That path is worth a diffuser efficiency, which the balances of mass, momentum and
+energy across the shock give for any mixed stream:
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+mixed stream & $V_x$ / m\,s$^{-1}$ & $P$ behind the shock / Pa & one normal shock & declared \\
+\midrule
+\code{ejector01} & 771 & 40856 & 0.763 & 0.75 \\
+\code{ejector02}, first stage & 637 & 27417 & 0.880 & 0.75 \\
+\code{ejector02}, second stage & 696 & 92983 & 0.846 & 0.75 \\
+\code{ejector03}, one stage to 1~atm & 955 & 64013 & 0.629 & 0.75 \\
+\code{ejector01} with no load & 1054 & 78933 & 0.569 & 0.75 \\
+\bottomrule
+\end{tabular}
+\end{center}
+This is a reference and not a bound: a passage that slows the stream before the shock, or a train of weaker shocks, loses less.  The
+unit does not compute it.  The declared 0.75 is close to one shock in \code{ejector01} and well above it in
+\code{ejector03}, so the comparison of one stage with two favors the single stage.
+
+\paragraph{Refusals.}
+The unit stops with a message when: there are not two inlets; an efficiency is missing or outside $(0, 1]$ (there is no default); the
+motive pressure is not above the suction pressure; an inlet holds liquid or has no flow; the end of the nozzle or the mixture is
+colder than the triple point with liquid present, where the stable phase is ice; a state lies outside the range of the property
+package or cannot be priced; a stream condenses completely; no discharge pressure between $P_s$ and $P_m$ satisfies
+Equation~(\ref{eq:ejector-diffuser}); or \code{operation} holds a \code{P\_out}.
+The search starts at the motive pressure.  At a small motive flow the mixture compressed that far would be hotter than the package
+allows (1073.15~K for steam on IAPWS-IF97); the upper end is then halved towards $P_s$ until the package prices it, so a duty that has an answer
+is not refused for a state it never reaches.
+
+\paragraph{Validity, and what is not computed.}
+There is no geometry.  The unit designs a stage for the flows it is given; it does not say what an ejector already built for one duty does at
+another, nor at which back pressure it stops working (the critical back pressure of Section~\ref{sec:laval-nozzle}).  The structure of
+the shock, the delay in condensation and the slip between drops and vapor are not computed.  States are asked between 50 and 1500~K
+and between 100~Pa and 1000~bar.
+
+\paragraph{What this is checked against.}
+The unit is held to its own balances and to a closed formula, and to \emph{no measured ejector}.  Every run closes mass, elements and energy, and the
+entropy generation of each part is not negative.  With the three efficiencies at 1 and no load the discharge returns to the motive
+pressure (\code{ejector04\_reversible\_limit}).  For argon, a gas of constant heat capacity, Equation~(\ref{eq:laval-ejector}) written
+for that gas is exact, and the unit returns its compression ratio, 1.4755 (\code{ejector06\_argon\_perfect\_gas}).  These checks prove that the equations are solved.  They do not
+prove the value of an efficiency: with three free numbers one measured point would be a fit.
+\emph{Sources.}  The one-dimensional analysis is generally attributed to Keenan, Neumann and Lustwerk (1950); that paper was
+found as a bibliographic record and was not read, and nothing here is transcribed from it.  The handbook's design curves (\cite{Perry9}, Section~10,
+pp.~10-50 to 10-51, after DeFrate and Hoerl 1959, whose paper was not read) are computed for constant-\emph{area} mixing of a perfect
+gas, and it reports measured ratios of about 90~percent of them.  This unit mixes at constant pressure; that figure does not apply
+to it.
+
+\begin{tutoriallink}
+\file{tutorials/steady/hydraulics/ejector01\_steam\_jet\_air\_load} --- 39.6~kg/h of steam lift 14.5~kg/h of humid air from 0.10 to
+0.48~bar.  \file{ejector02\_two\_stage\_intercondenser} and \file{ejector03\_single\_stage\_to\_atmosphere} take the same load to the
+atmosphere, with 3.90 and 9.70~kg of steam per kg of load: condensing the steam between two stages spares the second one from
+compressing it.
+\end{tutoriallink}
 
 \subsection{A valve in its line: authority, the installed flow and the gain}\label{sec:control-valve}
 

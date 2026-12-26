@@ -590,14 +590,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  C776 B1 (2026-12-20; docs/design/c776-heat-pumps-and-cold-from-steam.md, chapter B, reduced form):
   //  "Cold from heat", live: the bound of a heat-driven refrigerator, the water half of the machine on the engine
   //  (the compressor against the pump), absorption drawn with the box that says why it carries no number, and the
-  //  steam jet through the Laval chapter's own ejector function.
+  //  steam jet through the Laval chapter's own ejector function, beside the engine's ejector unit (C777).
   {
     id: "cold-from-heat", level: "intro",
     blurb: "Cold from steam, and why water vapor needs a huge compressor.",
     label: "Cold from heat",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; that machine in glass with two temperatures to move, and the volume of vapor it takes in beside an ammonia machine of the same cold, at one scale after a prediction; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; that machine in glass with two temperatures to move, and the volume of vapor it takes in beside an ammonia machine of the same cold, at one scale after a prediction; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced by hand with the perfect-gas ejector of the Laval chapter, and beside it the engine's ejector unit, whose condensing steam entrains nearly twice as much; which machine suits which site; a quiz of four and three problems with worked solutions.",
     theory: "sec:cold-from-heat",
   },
   //  C1061 (2026-12-24): the machine that cold-from-heat draws, closed state by state on libr04_single_effect_chiller; rows
@@ -3265,9 +3265,10 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  COMMISSIONED 2026-12-09 (BACKLOG C673, Vítor: "nunca percebi nada disso"): the
   //  nozzle and the ejector, in the order he set (three ideas, the derivation, worked
   //  examples, problems on paper, then the interactive part and the practical notes).
-  //  The engine has no nozzle unit and no ejector: it supplies the ideal-gas heat
-  //  capacity of the gas (a live propertyScan1D, a recorded propertyPoint as fallback),
-  //  and every flow relation is the page's arithmetic (lavalNozzle.ts).
+  //  The engine supplies the ideal-gas heat capacity of the gas (a live propertyScan1D, a
+  //  recorded propertyPoint as fallback) and every flow relation is the page's arithmetic
+  //  (lavalNozzle.ts).  The engine has no nozzle unit; its ejector unit (C777) stands beside
+  //  the page's perfect-gas ejector in one table of stored results (ejectorUnit.ts).
   //  C674 (2026-12-12): the DOOR of Pressure and flow.  The family opened on the centrifugal pump
   //  (a machine and a graphical intersection); this chapter starts at the line: the
   //  mechanical-energy balance between two sections, Darcy-Weisbach, the friction factor the
@@ -3287,7 +3288,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Compressible flow in a nozzle and the steam ejector",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Compressible flow of a gas through a passage of varying area: the stagnation enthalpy, the continuity equation and the speed of sound, the area-velocity relation derived line by line, isentropic flow of a perfect gas and the choked throat, the normal shock, the converging-diverging nozzle at a varying back pressure (subsonic throughout, choked, a normal shock inside the diverging part, over- and under-expanded jets), the steam ejector on a one-dimensional model with constant-pressure mixing (entrainment ratio, critical discharge pressure), staged ejectors with and without condensers against a dry vacuum pump, and practical notes.  The heat-capacity ratio of air, steam and a flue gas is the engine's (its ideal-gas heat capacity); every flow relation is the page's arithmetic, since neither a nozzle nor an ejector is a unit of the engine.",
+    teaches: "Compressible flow of a gas through a passage of varying area: the stagnation enthalpy, the continuity equation and the speed of sound, the area-velocity relation derived line by line, isentropic flow of a perfect gas and the choked throat, the normal shock, the converging-diverging nozzle at a varying back pressure (subsonic throughout, choked, a normal shock inside the diverging part, over- and under-expanded jets), the steam ejector on a one-dimensional model with constant-pressure mixing (entrainment ratio, critical discharge pressure), staged ejectors with and without condensers against a dry vacuum pump, and practical notes.  The heat-capacity ratio of air, steam and a flue gas is the engine's (its ideal-gas heat capacity); every flow relation is the page's arithmetic on a perfect gas.  A table sets the engine's ejector unit, whose steam condenses in the nozzle, beside the page's estimate on the same duty, and says why the unit's jet is faster.",
     theory: "sec:laval-nozzle",
   },
   //  COMMISSIONED 2026-11-25 (SESSIONS.md, the how-many-phases EduTool): at

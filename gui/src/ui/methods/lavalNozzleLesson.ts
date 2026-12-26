@@ -20,10 +20,12 @@
   a back pressure, the ejector, the ejector against a dry vacuum pump and
   the practical notes.
 
-  The engine has no nozzle unit and no ejector.  Every relation here is the
-  page's arithmetic on a perfect gas (lavalNozzle.ts); what the engine
-  supplies is the ideal-gas heat capacity of the gas, from which the
-  heat-capacity ratio is taken.  Prose here quotes no number of a run.
+  Every relation here is the page's arithmetic on a perfect gas
+  (lavalNozzle.ts); what the engine supplies to it is the ideal-gas heat
+  capacity of the gas, from which the heat-capacity ratio is taken.  The
+  engine has no nozzle unit.  Its ejector unit takes the states of the real
+  steam; the page sets its stored results beside the perfect gas
+  (ejectorUnit.ts).  Prose here quotes no number of a run.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep, SymbolGloss } from "./lessonStep.js";
@@ -279,9 +281,11 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
       { sym: "\\eta_d", means: "Efficiency of the diffuser (assumed).", unit: "-" },
       { sym: "T_x", means: "Static temperature of the mixed stream, from the energy balance of the two streams less the mixture's kinetic energy.", unit: "K" },
     ],
-    note: "The model is the page's, with three assumed efficiencies and one gas on both sides.  An "
-      + "ejector is bought on its maker's tested curve; the model shows the directions, not the "
-      + "guaranteed numbers.",
+    note: "The model is the page's: a hand estimate with three assumed efficiencies and one perfect gas on "
+      + "both sides.  The engine's ejector unit writes the same balances with the same three efficiencies and "
+      + "takes the states of the real steam, which condenses in part inside the nozzle and gives its {@latent-heat|latent heat} to the jet.  The table after the curves "
+      + "sets the two side by side.  Both show directions: an ejector is bought on its maker's tested "
+      + "curve.",
   },
   {
     n: 9,
@@ -340,8 +344,10 @@ export const LAVAL_LIMITS: readonly LessonLimit[] = [
     body: "Every relation takes the heat-capacity ratio constant along the flow, at the engine's "
       + "value at the stagnation temperature.  The ratio rises as the gas cools in the nozzle; "
       + "for a strong expansion of a hot gas the error is of a few percent in the area ratio.  "
-      + "Steam is treated as an ideal gas: near saturation it is not, and it condenses in a real "
-      + "motive nozzle, which this page does not compute.",
+      + "Steam is treated as a gas that never condenses.  In a real motive nozzle part of it condenses "
+      + "and gives its latent heat back to the jet, so the page's jet is too slow and its entrainment "
+      + "ratio too low for steam at equilibrium.  The table in the section on the ejector gives the size of "
+      + "the difference.",
   },
   {
     id: "one-dimensional",
@@ -365,11 +371,12 @@ export const LAVAL_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "no-engine-unit",
-    title: "No engine run of a nozzle or an ejector.",
-    body: "The engine supplies the heat capacity of the gas and nothing else on this page.  The "
-      + "nozzle, the shock and the ejector are the page's arithmetic, checked against the "
-      + "tabulated values of the perfect gas and against their own balances, and against no "
-      + "measurement.",
+    title: "The curves are the page's, and nothing here is held to a measured ejector.",
+    body: "The engine has no nozzle unit.  The nozzle, the shock and the ejector of the curves are the page's "
+      + "arithmetic on the engine's heat capacity, checked against the tabulated values of the perfect gas "
+      + "and against their own balances.  The engine's ejector unit appears in one table, as stored results.  It "
+      + "is a set of balances with declared efficiencies too, checked against its own balances and against a "
+      + "formula in closed form for a perfect gas.  No measured ejector stands behind either.",
   },
   {
     id: "costs",

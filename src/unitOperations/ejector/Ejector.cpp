@@ -336,8 +336,40 @@ Diffused diffuserPressure(const States& states, const ThermoPackage& thermo,
 
     //  The interval's upper end is the motive pressure itself, and it can be
     //  the answer: three efficiencies of 1 and no load.
-    const scalar u_max  = std::log(P_m / P_s);
-    const scalar at_max = residual(u_max);
+    //  At a small motive flow the mixture compressed that far can be hotter
+    //  than the package allows, while the answer lies well inside: the end is
+    //  then walked down, by halves, to a pressure the package prices where
+    //  the balance is already past zero.
+    scalar      u_max = std::log(P_m / P_s);
+    std::string refusal;
+    const auto  priced = [&](scalar u, scalar& balance)
+    {
+        try { balance = residual(u); return true; }
+        catch (const std::runtime_error& e)
+        {
+            if (refusal.empty()) refusal = e.what();
+            return false;
+        }
+    };
+    scalar at_max = 0.0;
+    if (!priced(u_max, at_max))
+    {
+        scalar low = 0.0, high = u_max;
+        bool   found = false;
+        while (!found && high - low > 1.0e-6)
+        {
+            u_max = 0.5 * (low + high);
+            seedT = x.T;
+            if (!priced(u_max, at_max)) high = u_max;
+            else if (at_max < 0.0)      low  = u_max;
+            else                        found = true;
+        }
+        if (!found)
+            throw std::runtime_error(who + ": the discharge pressure" + what
+                + " was not found: the package refuses the diffuser's isentrope"
+                  " before its enthalpy balance closes.  The refusal at the"
+                  " motive pressure: " + refusal);
+    }
     d.isentrope = st;
     d.residual  = std::abs(at_max);
     if (d.residual <= diffuserTolerance) return d;

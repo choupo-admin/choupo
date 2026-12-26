@@ -176,7 +176,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "machine-stages", label: "Stages", why: "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages." },
             { tool: "steam-cycle-equipment", label: "Boiler, condenser, deaerator", why: "Three machines of the steam cycle as flowsheets: the sections of a heat-recovery boiler, the resistances of a surface condenser and the air in it, and the steam that strips oxygen from the feedwater." },
             { tool: "heat-pump-cycle", label: "Heat pump", why: "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes." },
-            { tool: "cold-from-heat", label: "Cold from heat", why: "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model." },
+            { tool: "cold-from-heat", label: "Cold from heat", why: "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet by a hand estimate beside the engine's ejector unit." },
             { tool: "absorption-chiller", label: "Absorption chiller", why: "One water and lithium bromide machine closed state by state: its four heats, its solution exchanger, and the two temperatures between which the generator can run." },
           ],
         },
