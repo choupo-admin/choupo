@@ -8,12 +8,13 @@ condenser), 1 kg/s; only the fluid and its property surface differ.
 
 ## What the run gives
 
-* compressor shaft work **72.39 kW**<!--golden: kpi compressor W_shaft_kW-->
+* compressor shaft work **72.30 kW**<!--golden: kpi compressor W_shaft_kW-->
 * evaporator duty **256.7 kW**<!--golden: kpi evaporator Q_kW-->
-* condenser duty **-329.1 kW**<!--golden: kpi condenser Q_kW-->
-* compressor outlet **313.38 K**<!--golden: kpi compressor T_out-->
+* condenser duty **-329.0 kW**<!--golden: kpi condenser Q_kW-->
+* compressor outlet **313.33 K**<!--golden: kpi compressor T_out-->
 * vapour fraction after the valve **0.291**<!--golden: kpi expansionValve vf-->
 
 The component record's review state is `interim`.
 
-The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.
+The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing
+temperature with a vapour fraction of **0.973**<!--golden: kpi compressor vf_out_isen--> (Theory Guide `sec:compressor-wet-isentropic`).

@@ -436,7 +436,7 @@ The GUI renders the CSVs via the existing compare machinery (overlay of the $\as
 \end{tutscheme}
 \tutwhat{Liquid-viscosity Andrade for ammonia, 235-300 K (cross-check mu@239.85K \textasciitilde{} 0.255 mPa.s)}
 \begin{tutnarrative}
-Liquid-viscosity Andrade correlation for pure ammonia (NH3), 235-300 K. This case is SEALED: it runs its own copy, constant/components/NH3.dat, whose Andrade pair was fitted to the Engineering Toolbox table -- a no-grant source (CLAUDE.md 10) -- and, measured against the reference correlation (Monogenidou, Assael \& Huber, J. Phys. Chem. Ref. Data 47, 023102 (2018), Table 6), is +10 \% at 240 K and +65 \% at 300 K. Since 2026-10-11 (DEV.md 4c C65 item c) the CATALOGUE record data/standards/components/NH3.dat carries a fit to that Table 6 (AAD 0.51 \% over 200-320 K; 0.253 mPa.s at the normal boiling point, against Table 6's 0.2510 at 240 K). This copy keeps the old pair until the case is re-imported, and check\_source\_licence pins it until then; the golden pins only the scan's point counts, so the re-import moves no golden row. Note this case scans a SINGLE method (Andrade) -- it is a single-correlation curve, not a multi-method comparison. Ammonia is liquid only under pressure in this T window; viscosity\_liquid is a pure-T correlation, so the state P is immaterial to the value.
+Liquid-viscosity Andrade correlation for pure ammonia (NH3), 235-300 K. This case is SEALED: it runs its own copy, constant/components/NH3.dat, whose Andrade pair was fitted to the Engineering Toolbox table -- a no-grant source (CLAUDE.md 10) -- and, measured against the reference correlation (Monogenidou, Assael \& Huber, J. Phys. Chem. Ref. Data 47, 023102 (2018), Table 6), is +10 \% at 240 K and +65 \% at 300 K. Since 2026-10-11 (DEV.md 4c C65 item c) the CATALOGUE record data/standards/components/NH3.dat carries a fit to that Table 6 (AAD 0.51 \% over 200-320 K; 0.253 mPa.s at the normal boiling point, against Table 6's 0.2510 at 240 K). This copy keeps the old pair until the case is re-imported, and check\_source\_licence pins it until then; the golden pins only the scan's point counts, so the re-import moves no golden row. Note this case scans a SINGLE method (Andrade) -- it is a single-correlation curve, not a multi-method comparison. Ammonia is liquid only under pressure in this T window, and at 1 bar it is a vapour above 240 K: `liquidAt saturation;` says the key is read on the SATURATED liquid at each T (the correlation reads T alone). Without it the scan is refused above the boiling point.
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -9601,8 +9601,8 @@ The golden master locks every computed value at reltol 1e-4.
 \goldrow{diag}{sigma\_acetone0500\_moleFractionAverage}{gamma}{1.30420032154}
 \goldrow{diag}{sigma\_acetone0500\_moleFractionAverage}{surface\_tension}{0.0690805514903}
 \goldrow{diag}{sigma\_acetone0500\_moleFractionAverage}{v\_molar}{0.0247895702956}
-\goldrow{diag}{sigma\_acetone0500\_moleFractionAverage}{viscosity}{7.98074944224e-06}
-\goldmore{266}
+\goldrow{diag}{sigma\_acetone0500\_Butler}{Cp\_ig}{35.6466579814}
+\goldmore{246}
 \end{tutgolden}
 
 \clearpage
@@ -9629,7 +9629,7 @@ The golden master locks every computed value at reltol 1e-4.
 \goldrow{diag}{ccl4\_298K}{gamma}{1.11067353453}
 \goldrow{diag}{ccl4\_298K}{rho\_liquid\_kernel}{1584.24291985}
 \goldrow{diag}{ccl4\_298K}{surface\_tension}{0.025110186356}
-\goldmore{20}
+\goldmore{18}
 \end{tutgolden}
 
 \clearpage
@@ -9884,8 +9884,8 @@ Read the pairs: n-hexane, a hydrocarbon, is where Brock-Bird works (its largest 
 \goldrow{diag}{sigma\_methanol\_280K\_stored}{gamma}{1.24384537411}
 \goldrow{diag}{sigma\_methanol\_280K\_stored}{surface\_tension}{0.0240980488561}
 \goldrow{diag}{sigma\_methanol\_280K\_stored}{v\_molar}{0.0232804953304}
-\goldrow{diag}{sigma\_methanol\_280K\_stored}{viscosity}{6.68764480486e-06}
-\goldmore{406}
+\goldrow{diag}{sigma\_methanol\_280K\_brockBird}{Cp\_ig}{42.41173696}
+\goldmore{382}
 \end{tutgolden}
 
 \clearpage

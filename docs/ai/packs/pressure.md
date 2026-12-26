@@ -56,9 +56,11 @@ operation { eta 0.75;  P_out 12 bar; }    // or  W_shaft 130 kW;
 * `eta` (isentropic) REQUIRED.  **Exactly one** of `P_out`, `W_shaft`:
   `P_out` -> power is the result; `W_shaft` -> `P_out` is the result.
 * Computed: `W_shaft` (and `_kW`), `T_out`, `T_out_isen`, `W_isen`, `ratio`,
-  `dS_gen`.  Path is isentropic to `P_out` with the package's own entropy; the
+  `dS_gen`, `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`,
+  `vf_out_isen` (below 1: the isentropic outlet of a fluid such as isobutane is
+  two-phase, at Tsat; announced).  Path is isentropic to `P_out` with the package's own entropy; the
   real work is isentropic work / eta.
-* Refusals (`Compressor.cpp:97-107,133-157`): `Compressor: give eta plus
+* Refusals (`Compressor.cpp:97-108,144-161`): `Compressor: give eta plus
   EXACTLY ONE of W_shaft ... and P_out ...`; `Compressor: P_out must exceed
   the inlet pressure ... a let-down is a valve, an expansion a turbine`; a
   liquid or two-phase suction is refused (acceptance check): the inlet must be
@@ -285,10 +287,10 @@ The hand estimate was 10 % low: Cp rises with T and the gas is real.
      Variants run: one stage 1->12 bar (299.9 kW, 546.2 K); turbine->compressor energy wire (exit 0, residual -0.0002 kW), first attempt without ';' after energyOutputs list -> parse error quoted above. -->
 <!-- SOURCES
  Pump: src/unitOperations/rotating/Pump.cpp:82-86 (eta), :144-154 (exactly one of W_shaft/P_out/dP), :169-175 (dP>0), :104-115 (Vliq), :255-310 (first-law note), KPIs :363-375; liquid-only acceptance :389-394.
- Compressor: Compressor.cpp:95-107 (eta + exactly one of W_shaft/P_out), :140-147 (P_out > P_in), :61-79 (liquid suction refused via acceptance), KPIs W_shaft/T_out/T_out_isen/ratio from :170+ and the run.
+ Compressor: Compressor.cpp:96-108 (eta + exactly one of W_shaft/P_out), :144-150 (P_out > P_in), :65-85 (liquid suction refused via acceptance), KPIs W_shaft/T_out/T_out_isen/ratio from :234 and the run.
  Turbine: Turbine.cpp:86-121 (exactly one of W_shaft/P_out, eta 0<eta<=1, P_out < P_in, W_shaft negative); acceptance and wet limit :64-78, :301-351.
  Ejector: src/unitOperations/ejector/Ejector.H (equations, keys), Ejector.cpp; the two steam demands are the goldens of ejector02 and ejector03.
- Valve: src/unitOperations/valve/Valve.cpp:53 (operation P required), :58-62 (P>=Pfeed warning only), acceptance :378 (any phase).
+ Valve: src/unitOperations/valve/Valve.cpp:54 (operation P required), acceptance :302 (any phase).
  Pipe: src/unitOperations/hydraulics/Pipe.cpp:101-104 (D, L, roughness required; dz optional), :113-119 (fittings list of {K, count}), :510-511 (model word, default Churchill), :474-496 (viscosity), :170-206 (gas refused; a declared single phase is not flashed, :141-162), :210-216 (twoPhase model), :590-592 (dP sum), KPIs :650-654.
  Friction models registered: src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp:402-405.
  PhaseChanger: src/unitOperations/heatTransfer/PhaseChanger.cpp:159-161 (P optional, held from inlet), :191-204 (exactly one coordinate; message quoted), outletT :328.

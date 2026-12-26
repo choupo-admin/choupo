@@ -6846,7 +6846,7 @@ balance of each unit (\code{reports/balances/entropyBalance\_byUnit.csv}; the he
 Sign convention: a duty added is printed positive and a duty removed negative (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:804);
 a turbine declares and prints its shaft work negative, as extracted (\file{src/unitOperations/rotating/Turbine.cpp}:115--120, 160).  The
 turbine finds its discharge by two calls of the state inversion, the isentropic state by $(P, S)$ and the real one by $(P, H)$
-(\file{src/unitOperations/rotating/IsentropicCore.H}:76); the \code{flashSpec} operation exposes the same inversion for the pairs
+(\file{src/unitOperations/rotating/IsentropicCore.H}:93); the \code{flashSpec} operation exposes the same inversion for the pairs
 \code{PH}, \code{PS}, \code{TVF} and \code{PVF} (\file{src/unitOperations/flash/SpecifiedFlash.cpp}:56--69).
 
 \paragraph{The entropy generation of a unit with heat is a convention.}  $T_{b,k}$ is the temperature of the boundary where the heat
@@ -25944,6 +25944,88 @@ drop.  A unit that needs a viscosity no declared model provides
 refuses loudly with the remedy --- no silent default.
 \end{tutoriallink}
 
+\subsection{A transport key belongs to one phase}\label{sec:transport-key-phase}
+
+A low-pressure gas model reads $T$ and the composition, not $P$, so nothing in
+it can notice that the state is a liquid.  The property bench therefore asks
+where the package places the state before it answers a transport key.
+For one component $i$ it compares the pressure with the saturation pressure of
+\S\ref{sec:pure-saturation}:
+\begin{equation}
+   P > P_i^{\mathrm{sat}}(T) \;\Rightarrow\; \text{liquid},
+   \qquad
+   P < P_i^{\mathrm{sat}}(T) \;\Rightarrow\; \text{vapour},
+   \label{eq:transport-key-phase}
+\end{equation}
+both phases existing on the line (within $10^{-6}$ of the pressure) and one
+fluid phase at or above $T_c$.  A mixture is placed by its isothermal flash; it
+is a liquid when the vapour fraction is zero, a vapour when it is one.  A vapour
+key (\code{viscosity}, \code{thermal\_conductivity}, \code{D\_G\_effective\_<i>})
+at a state placed in the liquid is refused by name, and so is a liquid key at a
+state placed in the vapour.  A state the package cannot place (no
+vapour-pressure curve, a flash that refuses) refuses nothing.
+
+Example: ethylene glycol at 298.15~K and 1~bar is a liquid
+($\mu = 1.70\times10^{-2}$~Pa\,s).  Chung's formula for its vapour gives
+$6.74\times10^{-6}$~Pa\,s there, 2500 times less.
+
+The liquid laws read $T$ alone, so a curve of liquid viscosity over temperature
+at one low pressure is the \emph{saturated} liquid's above the boiling point.  A
+case that wants it says so: \code{state \{ P 1 bar; liquidAt saturation; ... \}}.
+Gate: \code{check\_transport\_keys}.
+
+\subsection{Transport groups of a fluid}\label{sec:transport-groups}
+
+Momentum, heat and a dissolved component spread through a fluid with three
+diffusivities of the same unit, m$^2$/s:
+\begin{equation}
+   \nu = \frac{\mu}{\rho}, \qquad
+   \alpha = \frac{k}{\rho\,c_p}, \qquad
+   D,
+   \label{eq:transport-diffusivities}
+\end{equation}
+with $c_p$ per \emph{mass}.  Their ratios are properties of the fluid alone:
+\begin{equation}
+   \mathrm{Pr} = \frac{\nu}{\alpha} = \frac{c_p\,\mu}{k}, \qquad
+   \mathrm{Sc} = \frac{\nu}{D} = \frac{\mu}{\rho D}, \qquad
+   \mathrm{Le} = \frac{\alpha}{D} = \frac{\mathrm{Sc}}{\mathrm{Pr}} .
+   \label{eq:transport-groups}
+\end{equation}
+A flow of velocity $u$ over a length $L$ adds
+\begin{equation}
+   \mathrm{Re} = \frac{\rho\,u\,L}{\mu}, \qquad
+   \mathrm{Pe}_{\mathrm{heat}} = \frac{u\,L}{\alpha}, \qquad
+   \mathrm{Pe}_{\mathrm{mass}} = \frac{u\,L}{D},
+   \label{eq:transport-groups-flow}
+\end{equation}
+and a case that asks for them declares both scales:
+\code{scales \{ velocity 0.05 m/s; length 25 mm; \}}.
+
+\textbf{Inputs.}  A liquid's density, viscosity, conductivity and diffusivity
+come from the same door the units read; a vapour's from the package's density
+and its vapour transport models.  A liquid $D$ is the solute's at infinite
+dilution in the named solvent; a gas $D$ is the effective value of the named
+component in the mixture.  The heat capacity of a \code{pureFluids} component is
+its formulation's.  Any other liquid takes the mole-fraction mean of the
+records' liquid heat capacities, without an excess term, and any other vapour
+\begin{equation}
+   c_p = \frac{1}{\bar M}\left[\sum_i y_i\,C_{p,i}^{ig}(T)
+       + \left(\frac{\partial H^{R}}{\partial T}\right)_{P,y}\right],
+   \label{eq:transport-cp-vapour}
+\end{equation}
+the derivative by a central difference of $10^{-4}\,T$ and exactly zero for an
+ideal gas.  An input that is refused refuses the group, by the name of both.
+The run prints every input with its source.
+
+\textbf{Example.}  Water at 298.15~K and 1~bar:
+$\mu = 8.899\times10^{-4}$~Pa\,s, $\rho = 997.05$~kg/m$^3$,
+$k = 0.6054$~W/(m\,K), $c_p = 4181.6$~J/(kg\,K), so
+$\nu = 8.93\times10^{-7}$ and $\alpha = 1.45\times10^{-7}$~m$^2$/s and
+$\mathrm{Pr} = 6.15$.  Ethylene glycol has 159 and air 0.690 at the same state.
+With the molar heat capacity in place of the mass one water would show 0.11.
+In a tube of 25~mm at 0.05~m/s the water has $\mathrm{Re} = 1400$.
+Gate: \code{check\_transport\_keys}, which divides the published inputs again.
+
 % ---------------------------------------------------------------------
 \section{Thermal conductivity}\label{ch:thermal-cond}
 
@@ -29517,9 +29599,9 @@ $\dot Q_\mathrm{c}$ evaporator and condenser duties (kW, positive into the fluid
 two saturation temperatures (K).
 \paragraph{Devices as implemented.}  The evaporator and the condenser are \code{phaseChanger} units (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:284--285,
 \code{outletState saturatedVapour} and \code{saturatedLiquid}, or \code{superheat} and \code{subcool}, :437 and :443): the duty is the result and the pressure of the
-inlet is held, so there is no pressure drop.  The compressor takes \code{P\_out} and \code{eta} (\file{src/unitOperations/rotating/Compressor.cpp}:95, :142):
+inlet is held, so there is no pressure drop.  The compressor takes \code{P\_out} and \code{eta} (\file{src/unitOperations/rotating/Compressor.cpp}:96, :144):
 the isentropic state is found at $(P_\mathrm{out}, s_\mathrm{in})$ and the real one by $h_\mathrm{out} = h_\mathrm{in} + (h_\mathrm{out,s} - h_\mathrm{in})/\eta_\mathrm{s}$.  The
-valve takes \code{P} (\file{src/unitOperations/valve/Valve.cpp}:55, :210--218) and conserves the enthalpy; its outlet is flashed at $(P_\mathrm{out}, h)$ and a
+valve takes \code{P} (\file{src/unitOperations/valve/Valve.cpp}:54, :139--160) and conserves the enthalpy; its outlet is flashed at $(P_\mathrm{out}, h)$ and a
 discharge inside the dome is published two-phase with its vapour fraction.
 \begin{align}
   h_{1} &= h_{2} \quad\text{(the valve)}, \qquad x = \frac{h_2 - h_\mathrm{L}}{h_\mathrm{V} - h_\mathrm{L}}, \label{eq:hp-valve}\\
@@ -42584,6 +42666,63 @@ The real discharge temperature then follows from the first law,
 $h(T_{\text{out}}, P_{\text{out}}) = h_{\text{in}} + w_{\text{real}}$
 --- the lost work reappears as heat, so $T_{\text{out}} >
 T_{\text{out,isen}}$.
+
+\subsection{The volume a compressor takes in}\label{sec:compressor-volume}
+
+A compressor is bought for the volume it swallows, not for the mass.  With the
+mass flow $\dot m = \dot n M$, the unit publishes at each end
+\begin{equation}
+  \dot V = \frac{\dot m_\mathrm{L}}{\rho_\mathrm{L}} + \frac{\dot m_\mathrm{V}}{\rho_\mathrm{V}},
+  \qquad \rho = \frac{\dot m}{\dot V},
+  \label{eq:compressor-volume}
+\end{equation}
+the phases moving together, under the names the valve uses: \code{Q\_in},
+\code{Q\_out} (m$^3$/s), \code{rho\_in}, \code{rho\_out} (kg/m$^3$),
+\code{massFlow} and \code{volumeRatio}
+(\file{src/unitOperations/HomogeneousVolume.H}, one function for both).  A
+suction is all vapor, so its density is the package's vapor density; a density
+that cannot be had is not published, and the reason is printed.  The heat a
+cycle delivers per cubic meter of suction, $\dot Q/\dot V_\mathrm{in}$, is what
+tells two refrigerants apart.  In the shipped cycles from 263.15 to 308.15~K one
+kilogram per second of ammonia fills 0.418~m$^3$/s at the suction and delivers
+1382~kW, 3303~kJ per cubic meter; one of isobutane fills 0.333~m$^3$/s and
+delivers 329~kW, 989~kJ per cubic meter, so the isobutane machine is 3.3 times
+larger for the same heat.  Gate: \code{check\_compressor\_outlet}.
+
+\subsection{A compression that ends inside the dome}\label{sec:compressor-wet-isentropic}
+
+The saturated-vapor line of water or ammonia leans to lower entropy as the
+temperature rises, so compressing their saturated vapor superheats it.  The line
+of isobutane, or of R-1234yf, leans the other way: saturated vapor compressed at
+constant entropy enters the two-phase region.  For one fluid, with
+$s_\mathrm{f}$, $s_\mathrm{g}$ the saturated entropies at
+$T^\mathrm{sat}(P_\mathrm{out})$, the isentropic outlet is
+\begin{equation}
+  s_\mathrm{in} < s_\mathrm{g} \;\Rightarrow\;
+  T_s = T^\mathrm{sat}(P_\mathrm{out}), \quad
+  x_s = \frac{s_\mathrm{in}-s_\mathrm{f}}{s_\mathrm{g}-s_\mathrm{f}}, \quad
+  h_s = h_\mathrm{f} + x_s\,(h_\mathrm{g}-h_\mathrm{f}),
+  \label{eq:compressor-wet-isentropic}
+\end{equation}
+published as \code{T\_out\_isen} and \code{vf\_out\_isen} ($=x_s$, 1 for a dry
+outlet) and announced.  The real outlet, at
+$h_\mathrm{out} = h_\mathrm{in} + (h_s-h_\mathrm{in})/\eta$, is resolved the same
+way against $h_\mathrm{g}$: the losses usually leave it dry.  Both states come
+from the flash at given $(P,s)$ and $(P,h)$ that the turbine uses
+(\code{isentropicEnd}, \code{realEnd},
+\file{src/unitOperations/rotating/IsentropicCore.cpp}).  An outlet that is all
+liquid is refused; above the critical pressure there is no dome and nothing
+changes.  A mixture is searched on the vapor branch first and goes to the same
+flash when that answer is not a dry vapor: \code{column44\_klemola\_mvr} ends at
+341.50~K with $x_s = 0.972$, where the vapor branch had answered 337.78~K, below
+the bubble point.
+
+\textbf{Example.}  Isobutane on the Peng-Robinson equation, saturated vapor at
+263.15~K compressed to 4.629~bar with $\eta=0.75$ (\code{refrigerant04\_isobutane}):
+$T_s = 308.15$~K and $x_s = 0.973$.  Read on the vapor branch the same
+entropy gives 303.41~K, a vapor 4.7~K below the temperature at which it
+condenses, and a shaft work of 72.39~kW instead of 72.30~kW.  Gate:
+\code{check\_compressor\_outlet}.
 
 \subsection{A turbine on its outlet pressure}\label{sec:turbine-pout}
 

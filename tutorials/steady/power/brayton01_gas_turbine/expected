@@ -58,3 +58,10 @@ boundary global                 H_products_kW    14.6975236955    1e-4
 boundary global                 W_shaft_kW       -5.30231658419   1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 45.3023165842    1e-4
+kpi     compressor             Q_in             0.0247895702956  1e-4
+kpi     compressor             Q_out            0.0053129179285  1e-4
+kpi     compressor             massFlow         0.02885006       1e-4
+kpi     compressor             rho_in           1.16379830937    1e-4
+kpi     compressor             rho_out          5.43017234376    1e-4
+kpi     compressor             volumeRatio      0.214320694758   1e-4
+kpi     compressor             vf_out_isen      1                1e-4

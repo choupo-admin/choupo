@@ -14,7 +14,6 @@ diag    sigma_methanol_280K_stored Z                1                  1e-4
 diag    sigma_methanol_280K_stored gamma            1.24384537411      1e-4
 diag    sigma_methanol_280K_stored surface_tension  0.0240980488561    1e-4
 diag    sigma_methanol_280K_stored v_molar          0.0232804953304    1e-4
-diag    sigma_methanol_280K_stored viscosity        6.68764480486e-06  1e-4
 diag    sigma_methanol_280K_brockBird Cp_ig            42.41173696        1e-4
 diag    sigma_methanol_280K_brockBird H_R              0                  1e-4
 diag    sigma_methanol_280K_brockBird H_ig             -201722.738725     1e-4
@@ -28,7 +27,6 @@ diag    sigma_methanol_280K_brockBird Z                1                  1e-4
 diag    sigma_methanol_280K_brockBird gamma            1.24384537411      1e-4
 diag    sigma_methanol_280K_brockBird surface_tension  0.0486672393731    1e-4
 diag    sigma_methanol_280K_brockBird v_molar          0.0232804953304    1e-4
-diag    sigma_methanol_280K_brockBird viscosity        6.68764480486e-06  1e-4
 diag    sigma_methanol_310K_stored Cp_ig            44.77366768        1e-4
 diag    sigma_methanol_310K_stored H_R              0                  1e-4
 diag    sigma_methanol_310K_stored H_ig             -200414.960489     1e-4
@@ -42,7 +40,6 @@ diag    sigma_methanol_310K_stored Z                1                  1e-4
 diag    sigma_methanol_310K_stored gamma            1.22804837911      1e-4
 diag    sigma_methanol_310K_stored surface_tension  0.0213004200137    1e-4
 diag    sigma_methanol_310K_stored v_molar          0.0257748341158    1e-4
-diag    sigma_methanol_310K_stored viscosity        7.42718485301e-06  1e-4
 diag    sigma_methanol_310K_brockBird Cp_ig            44.77366768        1e-4
 diag    sigma_methanol_310K_brockBird H_R              0                  1e-4
 diag    sigma_methanol_310K_brockBird H_ig             -200414.960489     1e-4
@@ -56,7 +53,6 @@ diag    sigma_methanol_310K_brockBird Z                1                  1e-4
 diag    sigma_methanol_310K_brockBird gamma            1.22804837911      1e-4
 diag    sigma_methanol_310K_brockBird surface_tension  0.0411105445962    1e-4
 diag    sigma_methanol_310K_brockBird v_molar          0.0257748341158    1e-4
-diag    sigma_methanol_310K_brockBird viscosity        7.42718485301e-06  1e-4
 diag    sigma_methanol_340K_stored Cp_ig            47.13442192        1e-4
 diag    sigma_methanol_340K_stored H_R              0                  1e-4
 diag    sigma_methanol_340K_stored H_ig             -199036.330429     1e-4
@@ -98,7 +94,6 @@ diag    sigma_ethanol_280K_stored Z                1                  1e-4
 diag    sigma_ethanol_280K_stored gamma            1.15368715898      1e-4
 diag    sigma_ethanol_280K_stored surface_tension  0.0230779667495    1e-4
 diag    sigma_ethanol_280K_stored v_molar          0.0232804953304    1e-4
-diag    sigma_ethanol_280K_stored viscosity        6.6161944484e-06   1e-4
 diag    sigma_ethanol_280K_brockBird Cp_ig            62.414380096       1e-4
 diag    sigma_ethanol_280K_brockBird H_R              0                  1e-4
 diag    sigma_ethanol_280K_brockBird H_ig             -236110.235197     1e-4
@@ -112,7 +107,6 @@ diag    sigma_ethanol_280K_brockBird Z                1                  1e-4
 diag    sigma_ethanol_280K_brockBird gamma            1.15368715898      1e-4
 diag    sigma_ethanol_280K_brockBird surface_tension  0.0430388598239    1e-4
 diag    sigma_ethanol_280K_brockBird v_molar          0.0232804953304    1e-4
-diag    sigma_ethanol_280K_brockBird viscosity        6.6161944484e-06   1e-4
 diag    sigma_ethanol_310K_stored Cp_ig            67.363113043       1e-4
 diag    sigma_ethanol_310K_stored H_R              0                  1e-4
 diag    sigma_ethanol_310K_stored H_ig             -234163.200718     1e-4
@@ -126,7 +120,6 @@ diag    sigma_ethanol_310K_stored Z                1                  1e-4
 diag    sigma_ethanol_310K_stored gamma            1.1408069881       1e-4
 diag    sigma_ethanol_310K_stored surface_tension  0.0204814275641    1e-4
 diag    sigma_ethanol_310K_stored v_molar          0.0257748341158    1e-4
-diag    sigma_ethanol_310K_stored viscosity        7.34775398062e-06  1e-4
 diag    sigma_ethanol_310K_brockBird Cp_ig            67.363113043       1e-4
 diag    sigma_ethanol_310K_brockBird H_R              0                  1e-4
 diag    sigma_ethanol_310K_brockBird H_ig             -234163.200718     1e-4
@@ -140,7 +133,6 @@ diag    sigma_ethanol_310K_brockBird Z                1                  1e-4
 diag    sigma_ethanol_310K_brockBird gamma            1.1408069881       1e-4
 diag    sigma_ethanol_310K_brockBird surface_tension  0.0363920990913    1e-4
 diag    sigma_ethanol_310K_brockBird v_molar          0.0257748341158    1e-4
-diag    sigma_ethanol_310K_brockBird viscosity        7.34775398062e-06  1e-4
 diag    sigma_ethanol_330K_stored Cp_ig            70.579631501       1e-4
 diag    sigma_ethanol_330K_stored H_R              0                  1e-4
 diag    sigma_ethanol_330K_stored H_ig             -232783.663163     1e-4
@@ -154,7 +146,6 @@ diag    sigma_ethanol_330K_stored Z                1                  1e-4
 diag    sigma_ethanol_330K_stored gamma            1.13353312562      1e-4
 diag    sigma_ethanol_330K_stored surface_tension  0.0187229096783    1e-4
 diag    sigma_ethanol_330K_stored v_molar          0.0274377266394    1e-4
-diag    sigma_ethanol_330K_stored viscosity        7.83760111733e-06  1e-4
 diag    sigma_ethanol_330K_brockBird Cp_ig            70.579631501       1e-4
 diag    sigma_ethanol_330K_brockBird H_R              0                  1e-4
 diag    sigma_ethanol_330K_brockBird H_ig             -232783.663163     1e-4
@@ -168,7 +159,6 @@ diag    sigma_ethanol_330K_brockBird Z                1                  1e-4
 diag    sigma_ethanol_330K_brockBird gamma            1.13353312562      1e-4
 diag    sigma_ethanol_330K_brockBird surface_tension  0.0320784834205    1e-4
 diag    sigma_ethanol_330K_brockBird v_molar          0.0274377266394    1e-4
-diag    sigma_ethanol_330K_brockBird viscosity        7.83760111733e-06  1e-4
 diag    sigma_1Propanol_280K_stored Cp_ig            82.7688247608      1e-4
 diag    sigma_1Propanol_280K_stored H_R              0                  1e-4
 diag    sigma_1Propanol_280K_stored H_ig             -256737.222365     1e-4
@@ -182,7 +172,6 @@ diag    sigma_1Propanol_280K_stored Z                1                  1e-4
 diag    sigma_1Propanol_280K_stored gamma            1.11167193404      1e-4
 diag    sigma_1Propanol_280K_stored surface_tension  0.0243758618314    1e-4
 diag    sigma_1Propanol_280K_stored v_molar          0.0232804953304    1e-4
-diag    sigma_1Propanol_280K_stored viscosity        6.40458904406e-06  1e-4
 diag    sigma_1Propanol_280K_brockBird Cp_ig            82.7688247608      1e-4
 diag    sigma_1Propanol_280K_brockBird H_R              0                  1e-4
 diag    sigma_1Propanol_280K_brockBird H_ig             -256737.222365     1e-4
@@ -196,7 +185,6 @@ diag    sigma_1Propanol_280K_brockBird Z                1                  1e-4
 diag    sigma_1Propanol_280K_brockBird gamma            1.11167193404      1e-4
 diag    sigma_1Propanol_280K_brockBird surface_tension  0.0409119450564    1e-4
 diag    sigma_1Propanol_280K_brockBird v_molar          0.0232804953304    1e-4
-diag    sigma_1Propanol_280K_brockBird viscosity        6.40458904406e-06  1e-4
 diag    sigma_1Propanol_315K_stored Cp_ig            90.2498312442      1e-4
 diag    sigma_1Propanol_315K_stored H_R              0                  1e-4
 diag    sigma_1Propanol_315K_stored H_ig             -253709.807031     1e-4
@@ -210,7 +198,6 @@ diag    sigma_1Propanol_315K_stored Z                1                  1e-4
 diag    sigma_1Propanol_315K_stored gamma            1.10147586759      1e-4
 diag    sigma_1Propanol_315K_stored surface_tension  0.0216280505203    1e-4
 diag    sigma_1Propanol_315K_stored v_molar          0.0261905572467    1e-4
-diag    sigma_1Propanol_315K_stored viscosity        7.22934343945e-06  1e-4
 diag    sigma_1Propanol_315K_brockBird Cp_ig            90.2498312442      1e-4
 diag    sigma_1Propanol_315K_brockBird H_R              0                  1e-4
 diag    sigma_1Propanol_315K_brockBird H_ig             -253709.807031     1e-4
@@ -224,7 +211,6 @@ diag    sigma_1Propanol_315K_brockBird Z                1                  1e-4
 diag    sigma_1Propanol_315K_brockBird gamma            1.10147586759      1e-4
 diag    sigma_1Propanol_315K_brockBird surface_tension  0.0342034058039    1e-4
 diag    sigma_1Propanol_315K_brockBird v_molar          0.0261905572467    1e-4
-diag    sigma_1Propanol_315K_brockBird viscosity        7.22934343945e-06  1e-4
 diag    sigma_1Propanol_345K_stored Cp_ig            96.7024760453      1e-4
 diag    sigma_1Propanol_345K_stored H_R              0                  1e-4
 diag    sigma_1Propanol_345K_stored H_ig             -250905.458482     1e-4
@@ -238,7 +224,6 @@ diag    sigma_1Propanol_345K_stored Z                1                  1e-4
 diag    sigma_1Propanol_345K_stored gamma            1.09406776208      1e-4
 diag    sigma_1Propanol_345K_stored surface_tension  0.0192087452331    1e-4
 diag    sigma_1Propanol_345K_stored v_molar          0.0286848960321    1e-4
-diag    sigma_1Propanol_345K_stored viscosity        7.94103501838e-06  1e-4
 diag    sigma_1Propanol_345K_brockBird Cp_ig            96.7024760453      1e-4
 diag    sigma_1Propanol_345K_brockBird H_R              0                  1e-4
 diag    sigma_1Propanol_345K_brockBird H_ig             -250905.458482     1e-4
@@ -252,7 +237,6 @@ diag    sigma_1Propanol_345K_brockBird Z                1                  1e-4
 diag    sigma_1Propanol_345K_brockBird gamma            1.09406776208      1e-4
 diag    sigma_1Propanol_345K_brockBird surface_tension  0.0286367566768    1e-4
 diag    sigma_1Propanol_345K_brockBird v_molar          0.0286848960321    1e-4
-diag    sigma_1Propanol_345K_brockBird viscosity        7.94103501838e-06  1e-4
 diag    sigma_triethanolamine_290K_stored Cp_ig            192.849539871      1e-4
 diag    sigma_triethanolamine_290K_stored H_R              0                  1e-4
 diag    sigma_triethanolamine_290K_stored H_ig             -555589.774046     1e-4
@@ -266,7 +250,6 @@ diag    sigma_triethanolamine_290K_stored Z                1                  1e
 diag    sigma_triethanolamine_290K_stored gamma            1.04505627191      1e-4
 diag    sigma_triethanolamine_290K_stored surface_tension  0.0485345267805    1e-4
 diag    sigma_triethanolamine_290K_stored v_molar          0.0241119415922    1e-4
-diag    sigma_triethanolamine_290K_stored viscosity        5.00763014138e-06  1e-4
 diag    sigma_triethanolamine_290K_brockBird Cp_ig            192.849539871      1e-4
 diag    sigma_triethanolamine_290K_brockBird H_R              0                  1e-4
 diag    sigma_triethanolamine_290K_brockBird H_ig             -555589.774046     1e-4
@@ -280,7 +263,6 @@ diag    sigma_triethanolamine_290K_brockBird Z                1                 
 diag    sigma_triethanolamine_290K_brockBird gamma            1.04505627191      1e-4
 diag    sigma_triethanolamine_290K_brockBird surface_tension  0.076985637924     1e-4
 diag    sigma_triethanolamine_290K_brockBird v_molar          0.0241119415922    1e-4
-diag    sigma_triethanolamine_290K_brockBird viscosity        5.00763014138e-06  1e-4
 diag    sigma_triethanolamine_315K_stored Cp_ig            206.377321486      1e-4
 diag    sigma_triethanolamine_315K_stored H_R              0                  1e-4
 diag    sigma_triethanolamine_315K_stored H_ig             -550599.081886     1e-4
@@ -294,7 +276,6 @@ diag    sigma_triethanolamine_315K_stored Z                1                  1e
 diag    sigma_triethanolamine_315K_stored gamma            1.04197890844      1e-4
 diag    sigma_triethanolamine_315K_stored surface_tension  0.0441748329211    1e-4
 diag    sigma_triethanolamine_315K_stored v_molar          0.0261905572467    1e-4
-diag    sigma_triethanolamine_315K_stored viscosity        5.42988976427e-06  1e-4
 diag    sigma_triethanolamine_315K_brockBird Cp_ig            206.377321486      1e-4
 diag    sigma_triethanolamine_315K_brockBird H_R              0                  1e-4
 diag    sigma_triethanolamine_315K_brockBird H_ig             -550599.081886     1e-4
@@ -308,7 +289,6 @@ diag    sigma_triethanolamine_315K_brockBird Z                1                 
 diag    sigma_triethanolamine_315K_brockBird gamma            1.04197890844      1e-4
 diag    sigma_triethanolamine_315K_brockBird surface_tension  0.072279368105     1e-4
 diag    sigma_triethanolamine_315K_brockBird v_molar          0.0261905572467    1e-4
-diag    sigma_triethanolamine_315K_brockBird viscosity        5.42988976427e-06  1e-4
 diag    sigma_triethanolamine_340K_stored Cp_ig            219.65170144       1e-4
 diag    sigma_triethanolamine_340K_stored H_R              0                  1e-4
 diag    sigma_triethanolamine_340K_stored H_ig             -545273.036914     1e-4
@@ -322,7 +302,6 @@ diag    sigma_triethanolamine_340K_stored Z                1                  1e
 diag    sigma_triethanolamine_340K_stored gamma            1.039342156        1e-4
 diag    sigma_triethanolamine_340K_stored surface_tension  0.0400012929694    1e-4
 diag    sigma_triethanolamine_340K_stored v_molar          0.0282691729012    1e-4
-diag    sigma_triethanolamine_340K_stored viscosity        5.85797529407e-06  1e-4
 diag    sigma_triethanolamine_340K_brockBird Cp_ig            219.65170144       1e-4
 diag    sigma_triethanolamine_340K_brockBird H_R              0                  1e-4
 diag    sigma_triethanolamine_340K_brockBird H_ig             -545273.036914     1e-4
@@ -336,7 +315,6 @@ diag    sigma_triethanolamine_340K_brockBird Z                1                 
 diag    sigma_triethanolamine_340K_brockBird gamma            1.039342156        1e-4
 diag    sigma_triethanolamine_340K_brockBird surface_tension  0.0676281902853    1e-4
 diag    sigma_triethanolamine_340K_brockBird v_molar          0.0282691729012    1e-4
-diag    sigma_triethanolamine_340K_brockBird viscosity        5.85797529407e-06  1e-4
 diag    sigma_nHexane_290K_stored Cp_ig            139.72003166       1e-4
 diag    sigma_nHexane_290K_stored H_R              0                  1e-4
 diag    sigma_nHexane_290K_stored H_ig             -168352.537354     1e-4
@@ -350,7 +328,6 @@ diag    sigma_nHexane_290K_stored Z                1                  1e-4
 diag    sigma_nHexane_290K_stored gamma            1.06327328955      1e-4
 diag    sigma_nHexane_290K_stored surface_tension  0.0187985123157    1e-4
 diag    sigma_nHexane_290K_stored v_molar          0.0241119415922    1e-4
-diag    sigma_nHexane_290K_stored viscosity        6.0749468371e-06   1e-4
 diag    sigma_nHexane_290K_brockBird Cp_ig            139.72003166       1e-4
 diag    sigma_nHexane_290K_brockBird H_R              0                  1e-4
 diag    sigma_nHexane_290K_brockBird H_ig             -168352.537354     1e-4
@@ -364,7 +341,6 @@ diag    sigma_nHexane_290K_brockBird Z                1                  1e-4
 diag    sigma_nHexane_290K_brockBird gamma            1.06327328955      1e-4
 diag    sigma_nHexane_290K_brockBird surface_tension  0.0186633665689    1e-4
 diag    sigma_nHexane_290K_brockBird v_molar          0.0241119415922    1e-4
-diag    sigma_nHexane_290K_brockBird viscosity        6.0749468371e-06   1e-4
 diag    sigma_nHexane_370K_stored Cp_ig            171.51729582       1e-4
 diag    sigma_nHexane_370K_stored H_R              0                  1e-4
 diag    sigma_nHexane_370K_stored H_ig             -155881.914919     1e-4

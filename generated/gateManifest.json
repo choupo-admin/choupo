@@ -2285,6 +2285,16 @@
       "exit": 0,
       "claim": "check_turbine_wet_inlet: OK -- 3 turbine stage(s) fed with wet steam in 2 of 2 turbine case(s) read: the published streams imply the declared isentropic efficiency on the saturation plateau within 1e-05 (worst 6.4e-07, 3 stage(s)), the unit's own entropy made equals the second-law ledger's, and each inlet is at or above the `minInletQuality` its unit declares; the sabotaged witness (inlet entropy on the vapour root) is reproved.  NOT judged on the plateau: 0 wet inlet(s) with a dry outlet; unread (stream names): 0; 19 turbine case(s) not run here.",
       "seconds": 0.2
+    },
+    "check_transport_keys": {
+      "exit": 0,
+      "claim": "check_transport_keys: OK -- a vapour key asked of a liquid and a liquid key asked of a vapour are refused by name (pure and mixed), `liquidAt saturation` reads the saturated liquid, and propertyPoint adds no vapour property to a liquid point; every transport group is the quotient of the inputs the run publishes, water's cp on IF97 is the formulation's, and a refused input refuses the group by name",
+      "seconds": 2.4
+    },
+    "check_compressor_outlet": {
+      "exit": 0,
+      "claim": "check_compressor_outlet: OK -- on five shipped cases a compressor's rho and Q make its mass flow at both ends, air's densities are P M / (R T), and a cycle's suction density is the valve's saturated vapor's; isobutane's isentropic outlet is two-phase at the saturation temperature, a wet real outlet closes the first law, the entropy ledger and the plateau identity, a mixture's too, and ammonia's rows stand",
+      "seconds": 1.9
     }
   }
 }

@@ -1155,6 +1155,13 @@ operation { W_shaft  <W>;    eta 0.75; }   // motor given -> P_out, T_out result
 operation { P_out    30 bar; eta 0.75; }   // header given -> W_shaft, T_out results
 ```
 Both or neither refuses; `P_out <= P_in` refuses (a let-down is a `valve`).
+Volumes under the valve's names: `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`, `volumeRatio`; read the
+suction volume here, never from an upstream valve.  Theory Guide `sec:compressor-volume`.
+**The isentropic outlet may be WET** (C1011 E3): `vf_out_isen` stands beside `T_out_isen`; below 1 the run announces
+"WET ISENTROPIC COMPRESSION".  One fluid whose suction entropy is below its saturated vapour's at `P_out` (isobutane,
+butane, R-1234yf ... from a saturated suction) ends on the plateau: `T_out_isen` = Tsat(P_out), the vapour fraction by
+the lever rule, the work priced there; the real outlet likewise (vf < 1 published).  A mixture whose vapour-branch
+answer is not dry goes to the (P, S) and (P, H) flashes too.  Witnesses `refrigerant04_isobutane`, `column44_klemola_mvr`; Theory Guide `sec:compressor-wet-isentropic`.
 **Liquid in the suction refuses** (2026-10-21): the inlet is read by what it
 means -- an authored stream at its own (T, P, z), a produced one at its
 producer's answer -- and a vapour fraction below 1 stops the run, quoting it.
@@ -1199,7 +1206,7 @@ A two-phase discharge whose liquid MASS fraction (moisture) exceeds
 `operation { maxExhaustMoisture 0.12; }` (dimensionless, default 0.12, the
 usual last-stage erosion limit) prints an ADVISORY once; it changes no number
 and adds no KPI (witness `turbine05_exhaust_moisture_advisory`).
-A turbine on a MIXTURE finds both discharge states through the same door (PS, PH), never a Newton on T(S): S(T) has a kink at the dew point and the root can sit in its two-phase sliver (witnesses `turbine06_mixture_near_dew`, `turbine07_mixture_near_dew_low_p`, `turbine04_wet_expansion_deeper`); a single component and a compressor keep the T search.
+A turbine on a MIXTURE finds both discharge states through the same door (PS, PH), never a Newton on T(S): S(T) has a kink at the dew point and the root can sit in its two-phase sliver (witnesses `turbine06_mixture_near_dew`, `turbine07_mixture_near_dew_low_p`, `turbine04_wet_expansion_deeper`); a single component keeps the T search, and so does a compressor whose outlet is dry; inside the dome it uses the door (`vf_out_isen` < 1).
 A turbine on a PURE-FLUID package (IF97 water) finds its discharge by the state-inversion door
 (`flashState::specifiedFlash`, pairs PS then PH), so a wet exhaust inside the dome is exact
 (T = Tsat, vf by the lever rule); witness `rankine03_wet_exhaust` (quality 0.8735).
@@ -5141,7 +5148,14 @@ carried to T by Watson — refuses without Tc/Tb/HvapTb or at T >= Tc),
 infinite-dilution value, the direction named), `D_L_effective` (the binary liquid's
 value by the declared rule), `D_L_effective_<c>`, `D_L_MS_<i>_<j>`, `Gamma_<i>_<j>`,
 `D_L_Fick_<i>_<j>`, `D_G_effective_<c>` (three or more components: Theory Guide
-"The multicomponent liquid diffusivity").  `Psat_<comp>`, `gamma_<comp>`,
+"The multicomponent liquid diffusivity").  A transport key belongs to one phase:
+a vapour key at a liquid state is refused, and the reverse; for a liquid's curve
+over T past its boiling point write `liquidAt saturation;` in `state {}`.
+Transport groups (`Pr`, `Pr_liquid`, `nu`, `nu_L`, `alpha`, `alpha_L`,
+`Sc_gas_<c>`, `Sc_liquid_<solute>_in_<solvent>`, the same for `Le`,
+`cp_mass_liquid`, `cp_mass_vapour`, `rho_vapour`; `Re`, `Pe_heat`,
+`Pe_mass_...` with `scales { velocity; length; }`): list in `thermo.md`.
+`Psat_<comp>`, `gamma_<comp>`,
 `y_eq_<comp>`, `Cp_liquid_<comp>`, `Hvap_<comp>` are PER-COMPONENT (one value per named
 compound); the rest are mixture scalars at `state.composition`.
 

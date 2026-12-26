@@ -152,6 +152,9 @@
   "AqueousVolumetricModel": [
    "src/thermo/electrolyte/AqueousVolumetric.H"
   ],
+  "Asked": [
+   "src/propertyOps/PropertyEvaluator.H"
+  ],
   "AssociationResidual": [
    "src/thermo/VapourAssociation.H"
   ],
@@ -589,6 +592,9 @@
   ],
   "ComponentLookup": [
    "src/propertyOps/CatalogueLookup.H"
+  ],
+  "CompressionEnd": [
+   "src/unitOperations/rotating/IsentropicCore.H"
   ],
   "Compressor": [
    "src/unitOperations/rotating/Compressor.H"
@@ -1046,6 +1052,9 @@
   ],
   "ElementaryRate": [
    "src/thermo/reaction/ElementaryRate.H"
+  ],
+  "End": [
+   "src/unitOperations/HomogeneousVolume.H"
   ],
   "EnergyBalanceReport": [
    "src/reporting/EnergyBalanceReport.H"
@@ -2347,6 +2356,9 @@
   "PitzerSingleSalt": [
    "src/thermo/electrolyte/PitzerSingleSalt.H"
   ],
+  "Placement": [
+   "src/propertyOps/PhasePlacement.H"
+  ],
   "Plan": [
    "src/propertyOps/FitAlphaRows.H"
   ],
@@ -2895,6 +2907,9 @@
   ],
   "ScaledProblem": [
    "src/solver/ip/NLPProblem.H"
+  ],
+  "Scales": [
+   "src/propertyOps/TransportKeys.H"
   ],
   "ScalingIndexResult": [
    "src/thermo/electrolyte/ScalingIndices.H"

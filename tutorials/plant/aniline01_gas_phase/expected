@@ -350,6 +350,13 @@ kpi     separator              K_vapor_beta_aniline 0.115605429912   1e-4
 kpi     separator              K_vapor_beta_nitrobenzene 0.00583389690972 1e-4
 kpi     separator              K_vapor_beta_water 0.0254878336162  1e-4
 kpi     separator              beta_vapor       0.975640523267   1e-4
+kpi     recycleComp            Q_in             40.1592295573    1e-4
+kpi     recycleComp            Q_out            39.2134725929    1e-4
+kpi     recycleComp            massFlow         11.2016179714    1e-4
+kpi     recycleComp            rho_in           0.27893010137    1e-4
+kpi     recycleComp            rho_out          0.28565738331    1e-4
+kpi     recycleComp            volumeRatio      0.976449822996   1e-4
+kpi     recycleComp            vf_out_isen      1                1e-4
 utility separator              cooling.coolingWater.duty_kW -1331.67717342   1e-4
 utility separator              cooling.coolingWater.T 313.15           1e-4
 utility separator              cooling.coolingWater.kg_s 31.8583055842    1e-4

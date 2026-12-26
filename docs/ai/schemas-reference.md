@@ -278,7 +278,7 @@ ONE TOOL CALL, ONE EVIDENCE CARD for a compound: whether the installation catalo
 
 ## `compressor`  (compressor operation)
 
-Gas-phase compressor. Given the isentropic efficiency and EITHER the shaft power (the discharge pressure is then the result) OR the discharge pressure (the shaft power is then the result, from the isentropic path to that pressure divided by eta -- one inner solve, nothing searched for; since 2026-10-21, DEV.md 4c C123), the discharge temperature and compression ratio follow from the isentropic-then-efficiency energy balance. Exactly one of W_shaft and P_out is accepted.
+Gas-phase compressor. Given the isentropic efficiency and EITHER the shaft power (the discharge pressure is then the result) OR the discharge pressure (the shaft power is then the result, from the isentropic path to that pressure divided by eta -- one inner solve, nothing searched for; since 2026-10-21, DEV.md 4c C123), the discharge temperature and compression ratio follow from the isentropic-then-efficiency energy balance. Exactly one of W_shaft and P_out is accepted. Published beside the work and the temperatures: massFlow, Q_in and Q_out (m3/s), rho_in, rho_out and volumeRatio, the names of the valve, and vf_out_isen: the vapour fraction of the isentropic outlet, below 1 when one fluid enters its dome at the entropy of the suction (announced).
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
@@ -1324,12 +1324,13 @@ Rotary pressure exchanger of seawater RO (DEV.md 4c C192): inputs ( highPressure
 
 ## `propertyPoint`  (propertyPoint operation)
 
-Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log.
+Single-point property evaluation: at a given (T, P, composition) the thermo package reports every property the chosen models can compute (Psat, gamma_i, K_i, Cp_ig, H, S, Z, v, ...). Results print to the run log. A transport property belongs to one phase: `viscosity` and `thermal_conductivity` are the vapour's and are refused, or left out of the default set, where the package places the state in the liquid; the `_liquid` keys are refused in the vapour unless `state` declares `liquidAt saturation;`.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `state` | ✓ | object | — | The (T, P, composition) at which properties are evaluated. |
 | `properties` |   | array[string] | — | What to compute at the declared state. Fixed names (Z, Z_vapour, Z_liquid, molarVolume, v_molar, T_bubble, P_bubble, viscosity, surface_t… |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 
 ## `propertyScan1D`  (propertyScan1D operation)
 
@@ -1341,6 +1342,7 @@ One-dimensional property sweep: varies one state variable (T, P or a mole fracti
 | `state` |   | object | — | The (T, P, composition) values held fixed (all but the swept variable). |
 | `properties` | ✓ | array[string] | — | Properties to compute at each point and write to the CSV (e.g. Psat_<comp>, T_bubble, gamma_<comp>, Cp_ig, Z, v_molar, H_real, S_real, rh… |
 | `output` | ✓ | object | — |  |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 
 ## `propertyScan2D`  (propertyScan2D operation)
 
@@ -1351,7 +1353,8 @@ Two-dimensional property sweep: varies two state variables on a regular grid and
 | `varyX` | ✓ | object | — |  |
 | `varyY` | ✓ | object | — |  |
 | `state` |   | object | — | State values held fixed across the grid, typically the composition. |
-| `properties` | ✓ | array[string] | — |  |
+| `properties` | ✓ | array[string] | — | Transport groups, each from the inputs the run prints with their sources: kinematic_viscosity_liquid (nu_L), thermal_diffusivity_liquid (… |
+| `scales` |   | object | — | The velocity and the length the Reynolds and Peclet keys compare the fluid with (a pipe: the mean velocity and the inside diameter). Refu… |
 | `output` | ✓ | object | — |  |
 
 ## `propertyScanBinary`  (propertyScanBinary operation)

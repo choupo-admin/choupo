@@ -87,3 +87,10 @@ source  expansionValve         liquidDensity    pureFluid.Helmholtz exact
 # saturated enthalpies of the companion properties case props/thermo/refEoS03_ammonia_dome (Gao 2023):
 #   Q_evaporator = 1 kg/s (h_V(263.15 K) - h_L(308.15 K)) = 1 (1595949.524 - 511555.466) J/kg = 1084.394058 kW
 kpi     evaporator             Q_kW             1084.394058      1e-6     anchor
+kpi     compressor             Q_in             0.418285018641   1e-4
+kpi     compressor             Q_out            0.138932137719   1e-4
+kpi     compressor             massFlow         1                1e-4
+kpi     compressor             rho_in           2.39071435848    1e-4
+kpi     compressor             rho_out          7.19775867859    1e-4
+kpi     compressor             volumeRatio      0.332147056498   1e-4
+kpi     compressor             vf_out_isen      1                1e-4

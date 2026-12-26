@@ -394,3 +394,17 @@ kpi     waterCooler            UA_segments      887536.206508    1e-4
 kpi     waterCooler            dT_min_segments  14.5307361013    1e-4
 kpi     waterCooler            profile_residual 6.22374799796e-12 1e-4
 kpi     waterCooler            profile_segmentwise 1                1e-4
+kpi     makeupComp             Q_in             2.24268109221    1e-4
+kpi     makeupComp             Q_out            0.537134306134   1e-4
+kpi     makeupComp             massFlow         19.6212833333    1e-4
+kpi     makeupComp             rho_in           8.7490296331     1e-4
+kpi     makeupComp             rho_out          36.529566459     1e-4
+kpi     makeupComp             volumeRatio      0.239505433028   1e-4
+kpi     recycleComp            Q_in             1.05637952619    1e-4
+kpi     recycleComp            Q_out            0.983722316905   1e-4
+kpi     recycleComp            massFlow         101.961597788    1e-4
+kpi     recycleComp            rho_in           96.5198541427    1e-4
+kpi     recycleComp            rho_out          103.648759447    1e-4
+kpi     recycleComp            volumeRatio      0.931220543859   1e-4
+kpi     makeupComp             vf_out_isen      1                1e-4
+kpi     recycleComp            vf_out_isen      1                1e-4

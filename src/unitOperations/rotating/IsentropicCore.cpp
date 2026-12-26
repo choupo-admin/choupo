@@ -31,7 +31,9 @@ License
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "solver/NewtonRaphson.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
+#include "unitOperations/flash/PureSaturationPlateau.H"
 #include "unitOperations/flash/SpecifiedFlash.H"
+#include "thermo/PureSaturation.H"
 
 #include "core/Advisory.H"
 
@@ -125,14 +127,18 @@ std::optional<FlashSolution> outletSplit(const ThermoPackage& thermo,
     return std::nullopt;
 }
 
-//  True when the flash says the discharge state is entirely liquid (V/F = 0,
-//  no vapour, not a two-liquid or three-phase split).
+//  Entirely liquid: V/F = 0, no vapour, not a two-liquid or three-phase split.
+bool allLiquid(const FlashSolution& fs)
+{
+    return !flashState::isSplit(fs) && !fs.threePhase && !fs.liquidLiquid
+        && fs.V_over_F <= 1.0e-9;
+}
+
 bool outletFullyLiquid(const ThermoPackage& thermo, scalar T, scalar P_Pa,
                        const sVector& y)
 {
     auto fs = outletEquilibrium(thermo, T, P_Pa, y);
-    return fs && !flashState::isSplit(*fs) && !fs->threePhase
-        && !fs->liquidLiquid && fs->V_over_F <= 1.0e-9;
+    return fs && allLiquid(*fs);
 }
 
 void refuseFullyCondensed(const char* machine, scalar T, scalar P_Pa,
@@ -150,6 +156,114 @@ void refuseFullyCondensed(const char* machine, scalar T, scalar P_Pa,
               : "smaller shaft work or a lower outlet pressure (a machine "
                 "that moves liquid is a pump)");
     throw std::runtime_error(m.str());
+}
+
+OutletPhase phaseOf(const ThermoPackage& thermo, const FlashSolution& split)
+{
+    OutletPhase ph;
+    ph.condenses = true;
+    ph.vf = split.V_over_F;
+    ph.x  = split.x;
+    ph.y  = split.y;
+    scalar mw = 0.0, sx = 0.0;
+    for (std::size_t i = 0; i < split.x.size() && i < thermo.n(); ++i)
+    {
+        mw += split.x[i] * thermo.comp(i).MW();
+        sx += split.x[i];
+    }
+    ph.condMW = sx > 0.0 ? mw / sx : 0.0;
+    return ph;
+}
+
+//  THE STATE-INVERSION DOOR of both machines: the equilibrium state at P that
+//  carries `target` (H for PH, S for PS).  `tight`: a mixture's isentropic
+//  machine must close S_out = S_in to far below the report's digits (PH in
+//  J/mol, PS in J/(mol K)).
+flashState::SpecifiedState doorState(const ThermoPackage& thermo, const sVector& y,
+                                     flashState::SpecPair pair, scalar P_Pa,
+                                     scalar target, scalar seedT, bool tight)
+{
+    flashState::FlashSpecification spec;
+    spec.pair   = pair;
+    spec.P      = P_Pa;
+    spec.target = target;
+    spec.seed   = seedT;
+    if (tight)
+    {
+        spec.controls = flashState::FlashSpecification::defaultControls(pair);
+        spec.controls.tolerance = (pair == flashState::SpecPair::PH)
+                                ? 1.0e-9 : 1.0e-10;
+        spec.controls.maxIter   = 200;
+        spec.controlsDeclared   = true;
+    }
+    return flashState::specifiedFlash(thermo, y, spec, 0, /*wantS=*/true);
+}
+
+//  ONE fluid whose target lies below its saturated vapour at P: the door's
+//  state (see `isentropicEnd`).  Nothing when it is not that case.
+std::optional<CompressionEnd> domeEnd(const ThermoPackage& thermo,
+                                      flashState::SpecPair pair, scalar target,
+                                      scalar P_Pa, const sVector& y, scalar T_guess)
+{
+    const auto sole = flashState::soleComponent(y);
+    if (!sole || thermo.isHenrySolute(*sole) || thermo.isMixedHenrySolute(*sole)
+        || thermo.comp(*sole).isNonvolatile())
+        return std::nullopt;
+    const auto Tsat = pureSaturationTemperature(thermo, *sole, P_Pa).value;
+    if (!Tsat) return std::nullopt;            // at or above the critical pressure
+    const bool PS = pair == flashState::SpecPair::PS;
+    const auto legs = PS ? flashState::pureSaturationEntropyLegs(*Tsat, P_Pa, y, thermo)
+                         : flashState::pureSaturationLegs(*Tsat, P_Pa, y, thermo);
+    if (!(target < legs.hVapour)) return std::nullopt;
+
+    const auto st = doorState(thermo, y, pair, P_Pa, target, T_guess, false);
+    if (st.vaporFraction <= 1.0e-9)
+        refuseFullyCondensed("compressor", st.T, P_Pa, PS ? "isentropic" : "real");
+    CompressionEnd e;
+    e.T = st.T;  e.H = st.H;  e.S = st.S;
+    e.phase.vf        = st.vaporFraction;
+    e.phase.condenses = st.vaporFraction < 1.0 - 1.0e-12;
+    e.phase.condMW    = thermo.comp(*sole).MW();
+    e.phase.x = e.phase.y = y;
+    return e;
+}
+
+//  The end state of a compression: the (T, P) search while its answer is a dry
+//  vapour, the door otherwise.  A mixture's search can pass its narrow dome and
+//  stop on the vapour root of a point that is all liquid (isobutane + butane to
+//  4 bar: 305.4 K, below the bubble point, called dry), or cycle on the kink at
+//  the dew point; both are the door's.
+CompressionEnd compressionEnd(const ThermoPackage& thermo, flashState::SpecPair pair,
+                              scalar target, scalar P_Pa, const sVector& y,
+                              scalar T_guess, scalar tol)
+{
+    if (auto e = domeEnd(thermo, pair, target, P_Pa, y, T_guess)) return *e;
+    const bool PS   = pair == flashState::SpecPair::PS;
+    const bool sole = flashState::soleComponent(y).has_value();
+    CompressionEnd e;
+    bool dry = false;
+    try
+    {
+        e.T = PS ? solveT_for_S(thermo, target, P_Pa, y, T_guess, tol)
+                 : solveT_for_H(thermo, target, P_Pa, y, T_guess);
+        const auto fs = sole ? std::nullopt : outletEquilibrium(thermo, e.T, P_Pa, y);
+        dry = !fs || !(flashState::isSplit(*fs) || allLiquid(*fs));
+    }
+    catch (const std::exception&) { if (sole) throw; }
+    if (dry)
+    {
+        e.H = PS ? outletH(thermo, e.T, P_Pa, y) : target;
+        e.S = PS ? target : outletS(thermo, e.T, P_Pa, y);
+        e.phase.x = e.phase.y = y;
+        return e;
+    }
+    const auto st = doorState(thermo, y, pair, P_Pa, target, T_guess, /*tight=*/true);
+    if (st.vaporFraction <= 1.0e-9)
+        refuseFullyCondensed("compressor", st.T, P_Pa, PS ? "isentropic" : "real");
+    e.T = st.T;  e.H = st.H;  e.S = st.S;
+    if (flashState::isSplit(st.phases)) e.phase = phaseOf(thermo, st.phases);
+    else                                e.phase.x = e.phase.y = y;
+    return e;
 }
 
 } // namespace
@@ -173,19 +287,9 @@ scalar outletS(const ThermoPackage& thermo, scalar T, scalar P_Pa,
 OutletPhase outletPhase(const ThermoPackage& thermo, scalar T, scalar P_Pa,
                         const sVector& y)
 {
+    if (auto sp = outletSplit(thermo, T, P_Pa, y)) return phaseOf(thermo, *sp);
     OutletPhase ph;
-    if (auto sp = outletSplit(thermo, T, P_Pa, y))
-    {
-        ph.condenses = true;
-        ph.vf = sp->V_over_F;
-        scalar mw = 0.0, sx = 0.0;
-        for (std::size_t i = 0; i < sp->x.size() && i < thermo.n(); ++i)
-        {
-            mw += sp->x[i] * thermo.comp(i).MW();
-            sx += sp->x[i];
-        }
-        ph.condMW = sx > 0.0 ? mw / sx : 0.0;
-    }
+    ph.x = ph.y = y;
     return ph;
 }
 
@@ -274,6 +378,39 @@ scalar solveT_for_H(const ThermoPackage& thermo, scalar h_target,
     return r.x;
 }
 
+CompressionEnd isentropicEnd(const ThermoPackage& thermo, scalar s_target,
+                             scalar P_Pa, const sVector& y, scalar T_guess,
+                             scalar tol)
+{
+    return compressionEnd(thermo, flashState::SpecPair::PS, s_target, P_Pa, y,
+                          T_guess, tol);
+}
+
+CompressionEnd realEnd(const ThermoPackage& thermo, scalar h_target,
+                       scalar P_Pa, const sVector& y, scalar T_guess)
+{
+    return compressionEnd(thermo, flashState::SpecPair::PH, h_target, P_Pa, y,
+                          T_guess, 0.0);
+}
+
+void announceWetIsentropic(const std::string& unit, scalar P_Pa,
+                           const CompressionEnd& isen, scalar vfReal)
+{
+    if (!isen.phase.condenses) return;
+    std::ostringstream m;
+    m << "WET ISENTROPIC COMPRESSION: at the entropy of the suction the outlet at "
+      << std::fixed << std::setprecision(4) << (P_Pa / 1.0e5) << " bar holds liquid (T = "
+      << std::setprecision(2) << isen.T << " K, vapour fraction "
+      << std::setprecision(4) << isen.phase.vf << ").  The ideal work is priced on that"
+         " two-phase state; the losses of the real machine leave its outlet at a vapour"
+         " fraction of " << vfReal << ".  A machine with an efficiency near one would carry"
+         " drops: superheat the suction";
+    if (AdvisoryLog::instance().addAnnouncedOnce(
+            "wetIsentropic:" + unit, "model", "info",
+            "compressor '" + unit + "'", m.str()))
+        std::cout << "  [compressor] '" << unit << "': " << m.str() << ".\n";
+}
+
 DischargeResult solveDischarge(const ThermoPackage& thermo,
                                scalar T_in, scalar P_in, const sVector& y,
                                scalar h_in, scalar s_in,
@@ -338,36 +475,23 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     }
     const bool mixDoor = expansion && !singleComponent;
     const bool door    = pureDoor || mixDoor;
-    auto doorState = [&](flashState::SpecPair pair, scalar P_out, scalar target,
-                         scalar seedT)
-    {
-        flashState::FlashSpecification spec;
-        spec.pair   = pair;
-        spec.P      = P_out;
-        spec.target = target;
-        spec.seed   = seedT;
-        if (mixDoor)
-        {
-            //  A mixture's isentropic machine must close S_out = S_in to far
-            //  below the report's digits: the door's own tolerance argument,
-            //  tightened (PH in J/mol, PS in J/(mol K)).
-            spec.controls = flashState::FlashSpecification::defaultControls(pair);
-            spec.controls.tolerance = (pair == flashState::SpecPair::PH)
-                                    ? 1.0e-9 : 1.0e-10;
-            spec.controls.maxIter   = 200;
-            spec.controlsDeclared   = true;
-        }
-        return flashState::specifiedFlash(thermo, y, spec, 0,
-                                          /*wantS=*/true);
-    };
+    auto stateAt = [&](flashState::SpecPair pair, scalar P_out, scalar target,
+                       scalar seedT)
+    { return doorState(thermo, y, pair, P_out, target, seedT, /*tight=*/mixDoor); };
 
     auto outerResidual = [&](scalar P_out) {
         if (door)
         {
-            const auto st = doorState(flashState::SpecPair::PS, P_out, s_in,
+            const auto st = stateAt(flashState::SpecPair::PS, P_out, s_in,
                                       T_isen_warm);
             T_isen_warm = st.T;
             return st.H - h_out_isen_target;
+        }
+        if (!expansion)
+        {
+            const auto e = isentropicEnd(thermo, s_in, P_out, y, T_isen_warm);
+            T_isen_warm = e.T;
+            return e.H - h_out_isen_target;
         }
         T_isen_warm = solveT_for_S(thermo, s_in, P_out, y, T_isen_warm);
         return outletH(thermo, T_isen_warm, P_out, y) - h_out_isen_target;
@@ -423,7 +547,7 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     {
         scalar h_s = 0.0;
         if (door)
-            h_s = doorState(flashState::SpecPair::PS, P_out_given, s_in,
+            h_s = stateAt(flashState::SpecPair::PS, P_out_given, s_in,
                             T_isen_warm).H;
         else
         {
@@ -446,9 +570,9 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     {
         //  A mixture: the states come from the door, the published stream is
         //  re-priced by the caller on (T, P, y) as before.
-        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+        const auto iso = stateAt(flashState::SpecPair::PS, res.P_out, s_in,
                                    T_isen_warm);
-        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+        const auto rl  = stateAt(flashState::SpecPair::PH, res.P_out,
                                    h_out_real_target, iso.T);
         res.T_out_isen = iso.T;
         res.T_out      = rl.T;
@@ -463,9 +587,9 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     }
     if (pureDoor)
     {
-        const auto iso = doorState(flashState::SpecPair::PS, res.P_out, s_in,
+        const auto iso = stateAt(flashState::SpecPair::PS, res.P_out, s_in,
                                    T_isen_warm);
-        const auto rl  = doorState(flashState::SpecPair::PH, res.P_out,
+        const auto rl  = stateAt(flashState::SpecPair::PH, res.P_out,
                                    h_out_real_target, iso.T);
         //  A fully liquid discharge is outside the model, refused by name.
         if (iso.vaporFraction <= 1.0e-9)
@@ -481,6 +605,17 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
         res.converged     = true;
         return res;
     }
+    if (!expansion)
+    {
+        //  (the re-solve at P_out and its reason: the note just below)
+        res.isen = isentropicEnd(thermo, s_in, r.x, y, T_isen_warm, 1.0e-9);
+        res.real = realEnd(thermo, h_out_real_target, res.P_out, y, res.isen.T);
+        res.T_out_isen = res.isen.T;
+        res.T_out      = res.real.T;
+        res.vf        = res.real.phase.vf;
+        res.converged = true;
+        return res;
+    }
     //  T_isen_warm holds the root at the LAST pressure the outer Newton
     //  evaluated, which is a finite-difference neighbour of P_out (the
     //  derivative's P +- dP), not P_out itself: published as is it satisfied
@@ -492,11 +627,9 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
     //  A fully condensed discharge (real or isentropic) is outside the model:
     //  refuse it by name rather than price it as dry vapour.
     if (outletFullyLiquid(thermo, res.T_out, res.P_out, y))
-        refuseFullyCondensed(expansion ? "turbine" : "compressor",
-                             res.T_out, res.P_out, "real");
+        refuseFullyCondensed("turbine", res.T_out, res.P_out, "real");
     if (outletFullyLiquid(thermo, res.T_out_isen, res.P_out, y))
-        refuseFullyCondensed(expansion ? "turbine" : "compressor",
-                             res.T_out_isen, res.P_out, "isentropic");
+        refuseFullyCondensed("turbine", res.T_out_isen, res.P_out, "isentropic");
     res.vf         = outletPhase(thermo, res.T_out, res.P_out, y).vf;
     res.converged  = true;
     return res;
