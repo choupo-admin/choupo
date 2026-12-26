@@ -14,6 +14,8 @@ factor of up to three, so each is written with its model beside it.
            ejector01, as shipped and with eta_diffuser 0.85: jet velocity, compression
            ratio, zero-load compression ratio
            ejector03, as shipped and with 0.85: kg of steam per kg of load to 1 atm
+           ejector02, as shipped: kg of steam per kg of load of two stages with a condenser
+           between them, the same duty as ejector03
            ejector01 with 0.85 and a designSpec on the motive flow: the entrainment
            ratio at the compression ratio of the shipped case
   page   the page's own functions (gui/src/ui/methods/lavalNozzle.ts: gammaOfCp, cpAt,
@@ -27,6 +29,12 @@ factor of up to three, so each is written with its model beside it.
          asked of `flashSpec` (case flashSpec05_ejector01_chain), the density that of the
          ideal-gas vapor (the volume of the droplets ahead of it is left out: they are a
          few millionths of the volume).  It is a REFERENCE, not a bound.
+
+  cold   THE JET THAT MAKES COLD (chapter `cold-from-heat`): the same two models on the
+         duty of that chapter's own run, heatPump02_water_vacuum_cycle, whose cold vapor,
+         motive steam, condensing pressure and property package (steam on IAPWS-IF97) are
+         taken from a run of it.  No shipped case is this ejector: a temporary case, with
+         the three efficiencies of the page and a designSpec on the motive flow.
 
 NOTHING HERE IS A MEASUREMENT.  No real ejector is behind any column.
 
@@ -51,6 +59,7 @@ ONE = CASES / "ejector01_steam_jet_air_load"
 TRAIN = CASES / "ejector02_two_stage_intercondenser"
 ATM = CASES / "ejector03_single_stage_to_atmosphere"
 CHAIN = ROOT / "tutorials/props/thermo/flashSpec05_ejector01_chain"
+COLD = ROOT / "tutorials/steady/power/heatPump02_water_vacuum_cycle"
 PAGE = ROOT / "gui/src/ui/methods/lavalNozzle.ts"
 OUT = ROOT / "gui/src/ui/methods/ejectorPageVsUnit.json"
 README = ONE / "README.md"
@@ -109,6 +118,27 @@ def eta_d_to(value, pressure):
     return edit
 
 
+def cold_case(motive, load, pressure):
+    """ejector01 turned into the jet of `cold-from-heat`: water on both sides, that chapter's package.
+
+    The motive flow starts near its answer and has a floor.  Below about 1.7 kmol/h the unit refuses:
+    its search for the discharge pressure looks first at the motive pressure, and there the mixture's
+    entropy asks for a temperature above the 1073.15 K at which IAPWS-IF97 ends."""
+    def edit(d):
+        eta_d(PAGE_ETA_D)(d)
+        shutil.rmtree(d / "constant")
+        shutil.copytree(COLD / "constant", d / "constant")
+        for name, st in (("motiveSteam", motive), ("load", load), ("discharge", dict(load, P=pressure, T=400.0))):
+            (d / "0" / name).write_text("componentMolarFlows { water %s kmol/h; }\nT %.12g K;\nP %.12g Pa;\nphase gas;\n"
+                                        % ("2.0" if name == "motiveSteam" else "1.0", st["T"], st["P"]))
+        (d / "system/outerDict").write_text(
+            "type designSpec;\n"
+            "manipulate ( { variable streams.motiveSteam.F; initial 2.2 kmol/h; min 1.9 kmol/h; max 6.0 kmol/h; } );\n"
+            "targets ( { path stage1.P_out; value %.10g Pa; tol 0.001 Pa; } );\n"
+            "options { maxIter 30; tolF 1.0; fdStep 1.0e-4; }\n" % pressure)
+    return edit
+
+
 # ---- the page ---------------------------------------------------------------------------------------------------
 
 def page_steam():
@@ -140,6 +170,9 @@ class Page:
 
     def jet(self):
         return math.sqrt(2 * self.etaN * self.cp * self.Tm * (1 - (self.Ps / self.Pm) ** ((self.k - 1) / self.k)))
+
+    def jet_T(self):
+        return self.Tm - self.jet() ** 2 / (2 * self.cp)
 
     def compression(self, w):
         v = math.sqrt(self.etaM) * self.jet() / (1 + w)
@@ -206,6 +239,23 @@ def shock(comp, M, P1, V1, h1, eta_declared):
 
 # ---- the table --------------------------------------------------------------------------------------------------
 
+def cold_rows():
+    """The two models on the duty of the chapter `cold-from-heat`."""
+    s = solve("choupoSolve", COLD)["streams"]
+    motive, load, high = s["motiveSteam"], s["vapourLP"], s["liquidHP"]["P"]
+    u = solve("choupoSolve", ONE, cold_case(motive, load, high))["kpis"]["stage1"]
+    duty = {"Pm": motive["P"], "Tm": motive["T"], "Ps": load["P"], "Ts": load["T"], "etaN": u["eta_nozzle"], "etaM": u["eta_mixing"]}
+    k, MW, cr = page_k(duty["Tm"]), 1000 * molar_mass(motive), high / load["P"]
+    page = Page(duty, k, MW, PAGE_ETA_D)
+    rows = [("drop", "enthalpy drop of the motive steam without loss / (kJ/kg)", page.jet() ** 2 / (2 * page.etaN) / 1000, u["dh_nozzle_isentropic"] / 1000),
+            ("jet", "jet velocity / m/s", page.jet(), u["V_jet"]),
+            ("jetT", "temperature of the jet / K", page.jet_T(), u["T_nozzleExit"]),
+            ("omega", "entrainment ratio, kg of cold vapor per kg of motive steam", page.entrainment(cr), u["omega"])]
+    return {"duty": {n: r7(v) for n, v in duty.items()}, "k": r7(k), "MW": r7(MW), "cr": r7(cr), "etaD": PAGE_ETA_D,
+            "wetExit": r7(1 - u["vf_nozzleExit"]),
+            "rows": [{"key": n, "label": t, "page": r7(p), "unit": r7(v)} for n, t, p, v in rows]}
+
+
 def molar_mass(stream):
     return stream["F_mass"] / stream["F"] / 1000    # kmol/s and kg/s: kg/kmol; here kg/mol
 
@@ -229,7 +279,10 @@ def build():
     def row(key, label, f, unit, unit85):
         rows.append({"key": key, "label": label, "page": r7(f(page)), "unit": r7(unit), "page85": r7(f(page85)), "unit85": r7(unit85)})
 
+    row("drop", "enthalpy drop of the steam without loss / (kJ/kg)", lambda p: p.jet() ** 2 / (2 * p.etaN) / 1000,
+        k1["dh_nozzle_isentropic"] / 1000, one85["dh_nozzle_isentropic"] / 1000)
     row("jet", "jet velocity / m/s", lambda p: p.jet(), k1["V_jet"], one85["V_jet"])
+    row("jetT", "temperature of the jet / K", lambda p: p.jet_T(), k1["T_nozzleExit"], one85["T_nozzleExit"])
     row("cr", "compression ratio at the entrainment ratio of the case", lambda p: p.compression(omega), cr, one85["compressionRatio"])
     row("omega", "entrainment ratio at the compression ratio of the case", lambda p: p.entrainment(cr), omega, same["omega"])
     row("steam", "kg of steam per kg of load, from 0.1 bar to 1 atm", lambda p: 1 / p.entrainment(atmosphere),
@@ -254,7 +307,10 @@ def build():
         "_comment": "RECORDED native runs by bin/curate/c777_ejector_rows.py (columns unit), and the arithmetic of lavalNozzle.ts repeated there "
                     "(columns page); --check re-runs. No measured ejector. Do not edit.",
         "duty": duty, "k": r7(k), "MW": r7(MW), "omega": r7(omega), "cr": r7(cr), "crAtmosphere": r7(atmosphere), "crAtmosphereRun": r7(to),
-        "etaD": SHIPPED, "etaDPage": PAGE_ETA_D, "rows": rows, "shock": shocks,
+        "etaD": SHIPPED, "etaDPage": PAGE_ETA_D, "wetExit": r7(1 - k1["vf_nozzleExit"]), "rows": rows, "shock": shocks,
+        "train": {"steamPerLoad": r7((train["kpis"]["stage1"]["m_motive"] + train["kpis"]["stage2"]["m_motive"]) / train["kpis"]["stage1"]["m_suction"]),
+                  "between": r7(train["kpis"]["stage1"]["P_out"])},
+        "cold": cold_rows(),
     }
 
 

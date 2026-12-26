@@ -22,13 +22,15 @@
   by hand, solves new problems on paper against worked solutions, and only
   then moves a back pressure and an ejector and sees what each regime is.
 
-  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The engine has no nozzle and
-  no ejector.  It supplies the ideal-gas heat capacity Cp_ig of the gas
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The engine has no nozzle unit.
+  Its ejector unit stands in one table, as stored results beside the page's
+  perfect-gas ejector (ejectorUnit.ts).  For every curve the engine
+  supplies the ideal-gas heat capacity Cp_ig of the gas
   against temperature: a live `propertyScan1D` in the browser (useEngineCsv),
   with the recorded `propertyPoint` run of lavalNozzle.ts as the fallback.
   The heat-capacity ratio k = Cp_ig / (Cp_ig - R) is the engine's own
   definition, evaluated by the page at the stagnation temperature.  Every
-  other number is the page's arithmetic (lavalNozzle.ts), marked so; the
+  number outside that table is the page's arithmetic (lavalNozzle.ts), marked so; the
   ejector's efficiencies, the prices and the pump's efficiency are inputs.
 \*---------------------------------------------------------------------------*/
 
@@ -37,6 +39,7 @@ import { Box, Group, SegmentedControl, Stack, Switch, Table, Text, Title } from 
 
 import type { ExploreSpec } from "../../case/exploreSynth.js";
 import { DryChart, type ChartGuide, type ChartSeries } from "./DryChart.js";
+import { EJECTOR_CASE, EJECTOR_TABLE, jetRow } from "./ejectorUnit.js";
 import { useEngineCsv } from "./engineBench.js";
 import { KnobSlider } from "./knobPanel.js";
 import {
@@ -99,6 +102,18 @@ export const JET_MOTIVE_P = 8e5;
 export const PUMP_ETA = 0.5;
 export const HOURS_PER_YEAR = 8000;
 export const P_ATM = 101325;
+
+/** The page's ejector on the duty of the table of ejectorUnit.ts, at a diffuser efficiency. */
+export function tableDuty(etaD: number): EjectorInput {
+  const d = EJECTOR_TABLE.duty;
+  return { k: gammaOfCp(cpAt(recordedCp("steam"), d.Tm)), MW: ENGINE_GAS.steam.MW, Pm: d.Pm, Tm: d.Tm, Ps: d.Ps, Ts: d.Ts, etaN: d.etaN, etaM: d.etaM, etaD };
+}
+/** PAGE: the entrainment ratio of the perfect gas when its jet is given the velocity of the unit's jet (the kinetic energy
+ *  of the jet, which the model writes as the nozzle efficiency times the drop, scaled by the square of the two velocities). */
+export function entrainmentAtUnitJet(etaD: number): number | null {
+  const e = tableDuty(etaD), f = jetRow("jet").unit / motiveVelocity(e);
+  return ejectorEntrainment({ ...e, etaN: e.etaN * f * f }, EJECTOR_TABLE.cr);
+}
 
 const REGIME_TEXT: Readonly<Record<Regime, string>> = {
   subsonic: "subsonic throughout: the nozzle is a venturi, the gas speeds up to the throat and slows down again",
@@ -541,6 +556,8 @@ export function LavalNozzleTool(): JSX.Element {
         <Line>The compression ratio is 3.  By trial on ω in the mixing and diffuser equations: ω = {g4(wP)} kg/kg (check: the model returns P_d/P_s = {g4(wP ? ejectorCompression(ejP, wP) : NaN)}).</Line>
         <Line>Steam = load / ω = {g4(steamP)} kg/h.  The motive nozzle is choked: its throat is {g4(1000 * motiveThroatDiameter(ejP, steamP / 3600))} mm in diameter.</Line>
         <Line>Where it goes wrong: taking the nozzle's expansion to the discharge pressure instead of the suction pressure.</Line>
+        <Line>How far to trust it: this is the dry perfect gas, a hand estimate that asks for too much steam.  On the duty of the table in the ejector section, with these same
+          efficiencies, it entrains {g3(jetRow("omega").page85)} kg/kg and the engine's ejector unit, whose steam condenses, {g3(jetRow("omega").unit85)}.</Line>
       </Problem>
     </Stack>
   );
@@ -633,7 +650,7 @@ export function LavalNozzleTool(): JSX.Element {
     <Box px="sm" py={8} style={BOX} data-card="ejector">
       <OriginMark of={["page", "assumption", "engine"]} run={engineRun} set={SETE}
         assumed={`nozzle, mixing and diffuser efficiencies ${EJECTOR_ETA.etaN}, ${EJECTOR_ETA.etaM}, ${EJECTOR_ETA.etaD}; motive steam at ${MOTIVE_T_K} K and load at ${SUCTION_T_K} K; steam as an ideal gas on both sides`}
-        note="The engine has no ejector.  The curves are the page's one-dimensional model with constant-pressure mixing; the only engine number is the heat-capacity ratio of steam." />
+        note="The curves are the page's one-dimensional model with constant-pressure mixing, on a dry perfect gas; the only engine number is the heat-capacity ratio of steam.  The engine's ejector unit takes every state from the property package; the table after this card sets the two side by side." />
       <Group gap="md" mt={6} align="flex-start" wrap="wrap">
         <Box style={{ flex: "2 1 380px", minWidth: 280 }}>
           <Box data-chart="ejector-curve">
@@ -678,6 +695,55 @@ export function LavalNozzleTool(): JSX.Element {
     </Box>
   );
 
+  // ---- the perfect gas beside the engine's ejector unit -----------------------------------------
+  const tb = EJECTOR_TABLE, duty = tb.duty;
+  const unitRun: EngineRun = { mode: "recorded", case: EJECTOR_CASE, commit: "stored results" };
+  const rowName: Readonly<Record<string, string>> = {
+    drop: "enthalpy drop of the steam, without loss, kJ/kg", jet: "jet velocity, m/s", jetT: "temperature of the jet, K",
+    cr: `compression ratio at ${g3(tb.omega)} kg of load per kg of steam`, omega: `kg of load per kg of steam at a compression ratio of ${g3(tb.cr)}`,
+    steam: `kg of steam per kg of load, from ${g3(duty.Ps / BAR)} bar to the atmosphere`, zero: "compression ratio with no load",
+  };
+  const shown = (v: number): string => (v >= 100 ? v.toFixed(0) : v.toPrecision(3));
+  const unitCard = (
+    <Box px="sm" py={8} style={BOX} data-card="page-vs-unit">
+      <Title order={5}>The hand estimate beside the engine's ejector unit</Title>
+      <OriginMark of={["engine", "page"]} run={unitRun}
+        arithmetic="the page's columns: the three equations of this step on the same streams and efficiencies, with the heat-capacity ratio of steam at the motive temperature"
+        note="The unit's columns are stored runs; the controls do not move this table." />
+      <Text size="sm" mt={4}>
+        Steam at {g3(duty.Pm / BAR)} bar and {duty.Tm} K draws humid air at {g3(duty.Ps / BAR)} bar and {duty.Ts} K.  Both columns use the same balances and the same
+        efficiencies: {duty.etaN} for the nozzle, {duty.etaM} for the mixing, and two values for the diffuser, {tb.etaD} (the case) and {tb.etaDPage} (this page).
+      </Text>
+      <Box style={SCROLL} mt={6}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="page-vs-unit">
+          <Table.Thead>
+            <Table.Tr><Table.Th rowSpan={2}></Table.Th><Table.Th colSpan={2}>diffuser {tb.etaD}</Table.Th><Table.Th colSpan={2}>diffuser {tb.etaDPage}</Table.Th></Table.Tr>
+            <Table.Tr><Table.Th>page: dry perfect gas</Table.Th><Table.Th>unit: steam that condenses</Table.Th><Table.Th>page</Table.Th><Table.Th>unit</Table.Th></Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {tb.rows.map((r) => (
+              <Table.Tr key={r.key} data-model-row={r.key}>
+                <Table.Td>{rowName[r.key] ?? r.label}</Table.Td>
+                {[r.page, r.unit, r.page85, r.unit85].map((v, i) => <Table.Td key={i} style={{ textAlign: "right" }}>{shown(v)}</Table.Td>)}
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" mt={6}>
+        Why they differ.  A gas that never condensed would leave the nozzle at {shown(jetRow("jetT").page)} K.  Real steam cannot stay dry at that temperature: at equilibrium {g3(100 * tb.wetExit)} %
+        of the jet is liquid and the jet stays at {shown(jetRow("jetT").unit)} K.  The steam that condenses releases its latent heat, the heat becomes velocity, and the jet
+        leaves at {shown(jetRow("jet").unit)} m/s where the perfect gas gives {shown(jetRow("jet").page)}.  A faster jet draws more load, and this explains nearly all of the difference: give the perfect gas the
+        unit's jet velocity and its {g3(jetRow("omega").page)} kg of load per kg of steam becomes {g3(entrainmentAtUnitJet(tb.etaD))}, beside the unit's {g3(jetRow("omega").unit)}.  The rest comes from the
+        mixture, which is wet and holds air.
+      </Text>
+      <Text size="sm" mt={4}>
+        How to use the two.  The perfect gas can be worked on paper and shows every direction; for steam it asks for too much motive flow, and the error grows toward the largest
+        compression ratio.  The unit assumes that steam condenses the moment it can, while in a real nozzle it condenses late.  No measured ejector is behind either column.
+      </Text>
+    </Box>
+  );
+
   // ---- ejector against a dry vacuum pump -------------------------------------------------------
   const sys = stagedEjectors(ej, P_ATM, stages, load, condensers);
   const other = stagedEjectors(ej, P_ATM, stages, load, !condensers);
@@ -690,7 +756,7 @@ export function LavalNozzleTool(): JSX.Element {
       <OriginMark of={["page", "assumption", "engine"]} run={engineRun}
         set={[...SETE, "number of stages", "condensers", "price of steam", "price of electricity"]}
         assumed={`the pump's overall efficiency ${PUMP_ETA}; ${HOURS_PER_YEAR} h/year; the load compressed by the pump as air at ${SUCTION_T_K} K; condensers that remove all the motive steam`}
-        note="Stage steam = stage load / entrainment ratio of the page's model at that stage's own suction pressure; pump power = adiabatic compression of the load to 1.013 bar over the assumed efficiency.  No engine unit is run." />
+        note="Stage steam = stage load / entrainment ratio of the page's model at that stage's own suction pressure; pump power = adiabatic compression of the load to 1.013 bar over the assumed efficiency.  The tables are the page's; one sentence under them quotes stored results of the engine's ejector unit." />
       <Group gap="md" mt={6} align="flex-start" wrap="wrap">
         <Box style={{ flex: "2 1 380px", minWidth: 280, ...SCROLL }}>
           <Table withTableBorder withColumnBorders fz="xs" data-stage-table="">
@@ -719,6 +785,10 @@ export function LavalNozzleTool(): JSX.Element {
               <Table.Tr><Table.Td>{condensers ? "without condensers" : "with condensers"}</Table.Td><Table.Td>{g4(other.steam)} kg/h of steam</Table.Td><Table.Td>—</Table.Td></Table.Tr>
             </Table.Tbody>
           </Table>
+          <Text size="sm" mt={6} data-unit-train="">
+            The engine&apos;s ejector unit says the same about condensers.  From {g3(duty.Ps / BAR)} bar to the atmosphere, with a diffuser efficiency of {tb.etaD}, one stage takes {shown(jetRow("steam").unit)} kg of
+            steam per kg of load; two stages with a condenser between them, at {g3(tb.train.between / BAR)} bar, take {shown(tb.train.steamPerLoad)} (stored results of the cases ejector03 and ejector02).
+          </Text>
           <Text size="xs" c="dimmed" mt={4}>
             The stages share the compression from the suction pressure to 1.013 bar at equal ratio ({g4(Math.pow(P_ATM / ej.Ps, 1 / stages))} each).
             A stage the model cannot build at that ratio is named; add a stage.  The pump's energy is small beside the steam's: the
@@ -750,7 +820,7 @@ export function LavalNozzleTool(): JSX.Element {
     { id: "worked-examples", title: "Worked examples", pieces: [bench(examples)] },
     { id: "problems-on-paper", title: "Problems on paper, with worked solutions", pieces: [bench(problems)] },
     { id: "nozzle", title: title(7), pieces: [{ kind: "step", n: 7 }, bench(nozzleCard), bench(speedCard)] },
-    { id: "ejector", title: title(8), pieces: [bench(<EjectorFigure />), { kind: "step", n: 8 }, bench(ejectorCard)] },
+    { id: "ejector", title: title(8), pieces: [bench(<EjectorFigure />), { kind: "step", n: 8 }, bench(ejectorCard), bench(unitCard)] },
     { id: "ejector-or-pump", title: title(9), pieces: [{ kind: "step", n: 9 }, bench(<TwoStageFigure />), bench(compareCard)] },
     { id: "practical-notes", title: title(10), pieces: [{ kind: "step", n: 10 }] },
   ];

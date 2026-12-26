@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 453,
-  "linkCount": 1898,
+  "linkCount": 1900,
   "chapterCount": 200,
   "concepts": [
     {
@@ -4730,6 +4730,10 @@
           "marks": 1
         },
         {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
           "tool": "absorption-chiller",
           "marks": 1
         },
@@ -4843,6 +4847,10 @@
         },
         {
           "tool": "crystallization",
+          "marks": 1
+        },
+        {
+          "tool": "laval-nozzle",
           "marks": 1
         }
       ]
@@ -14497,6 +14505,10 @@
           "in": "What the heat costs: the heat ratio"
         },
         {
+          "concept": "latent-heat",
+          "in": "The steam jet: an ejector for a compressor"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "The steam jet: an ejector for a compressor"
         },
@@ -23006,6 +23018,10 @@
         {
           "concept": "entropy",
           "in": "Sound: the Mach number"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "The steam ejector"
         },
         {
           "concept": "vapour-pressure",

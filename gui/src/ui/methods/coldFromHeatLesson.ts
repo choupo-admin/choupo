@@ -28,26 +28,35 @@
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Every value the page shows is a
   row of one live run of steady/power/heatPump02_water_vacuum_cycle, a row of a
-  utility record, or the return of the Laval chapter's own ejector function; the
+  utility record, a stored result of the engine's ejector unit (ejectorUnit.ts), or
+  the return of the Laval chapter's own ejector function; the
   heat ratio of the jet and the reversible bound are page arithmetic in
   coldFromHeatFacts.ts.  The heat ratio of an absorption machine is a QUOTATION
   (ABSORPTION_QUOTE there): the machine itself is run in `absorption-chiller`, where
   step 3 and the box under its figure lead (the box names the records of the two pairs).
 
-  STATUS: live.  The absorption half has its own chapter since C1061; an ejector
-  unit (M5) would replace the perfect-gas entrainment of the steam jet.
+  STATUS: live.  The absorption half has its own chapter since C1061.  The steam jet
+  is worked by hand on a perfect gas and stands beside the engine's ejector unit
+  since C777, which showed that the hand model UNDERSTATES the jet: until then the
+  chapter said the opposite.
 \*---------------------------------------------------------------------------*/
 
+import { coldJetRow } from "./ejectorUnit.js";
 import type { LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep };
+
+const n3 = (v: number): string => (v >= 100 ? v.toFixed(0) : String(Number(v.toPrecision(3))));
+/** The energy and the velocity of the jet by the two models: the one home of the sentence and of its numbers. */
+export const JET_NUMBERS = `the perfect gas gives the motive steam an enthalpy drop of ${n3(coldJetRow("drop").page)} kJ/kg and the jet ${n3(coldJetRow("jet").page)} m/s; `
+  + `the engine's ejector unit, on real steam, ${n3(coldJetRow("drop").unit)} kJ/kg and ${n3(coldJetRow("jet").unit)} m/s`;
 
 export const COLD_OPENING = "A plant with low-pressure steam to spare in summer needs chilled water.  The question is whether "
   + "heat can make cold.  It can, in two ways, and both are the vapor-compression machine of the heat-pump chapter with the "
   + "compressor, the expensive device, replaced by something that runs on heat.  The chapter says what the best such machine "
   + "could reach between three temperatures, runs the water half of the machine on the engine to show why the compressor is "
   + "the expensive part and a pump is not, draws the absorption machine, which the next chapter closes state by state, and prices the steam "
-  + "jet through the ejector model of the chapter on the Laval nozzle.";
+  + "jet twice, by hand with the ejector model of the chapter on the Laval nozzle and with the ejector unit of the engine.";
 
 export const COLD_STEPS: readonly LessonStep[] = [
   {
@@ -191,13 +200,16 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "per unit mass of motive steam.  The heat ratio is then the cold per kilogram of cold vapor, which the engine "
       + "prints, times that entrainment ratio, over the heat the boiler spends per kilogram of motive steam, which the "
       + "engine prints for a boiler line of the same case.  The product mixes an engine number with a model number and is "
-      + "marked so.  The model treats steam as a dry perfect gas while the real jet expands steam that partly condenses "
-      + "in the nozzle, so the model overstates the energy of the jet; the number is an {@order-of-magnitude|order of magnitude} with a stated "
-      + "bias, not a design value.",
+      + "marked so.  The model treats steam as a dry perfect gas.  Real steam condenses in part inside the nozzle, and what "
+      + "condenses gives its {@latent-heat|latent heat} to the jet.  The model leaves that heat out, so it understates the energy of the jet and the "
+      + "vapor the jet entrains.  The table sets beside it the ejector unit of the engine, which takes the states of real steam with the "
+      + "same three efficiencies: its jet is faster and entrains nearly twice as much cold vapor.  The unit assumes that steam condenses the "
+      + "moment it can, and no measured ejector is behind either number, so the heat ratio is an {@order-of-magnitude|order of magnitude} and "
+      + "not a design value.",
     formula: String.raw`\zeta_\mathrm{jet} = \omega\,\frac{q_\mathrm{e}}{q_\mathrm{b}}`,
     where: [
-      { sym: "\\zeta_\\mathrm{jet}", means: "Heat ratio of the steam jet machine on this model.", unit: "-" },
-      { sym: "\\omega", means: "Entrainment ratio from the Laval chapter's ejector function: kg of cold vapor per kg of motive steam.", unit: "-" },
+      { sym: "\\zeta_\\mathrm{jet}", means: "Heat ratio of the steam jet machine, on the model or on the unit according to the entrainment ratio.", unit: "-" },
+      { sym: "\\omega", means: "Entrainment ratio, from the Laval chapter's ejector function or from the engine's ejector unit: kg of cold vapor per kg of motive steam.", unit: "-" },
       { sym: "q_\\mathrm{e}", means: "Cold picked up per kg of cold vapor, from the run: evaporator duty over mass flow.", unit: "kJ/kg" },
       { sym: "q_\\mathrm{b}", means: "Heat the boiler spends per kg of motive steam, from the run: boiler duty over mass flow.", unit: "kJ/kg" },
     ],
@@ -232,11 +244,11 @@ export const COLD_LIMITS: readonly { id: string; title: string; body: string }[]
   },
   {
     id: "jet-model",
-    title: "The jet is a dry perfect-gas model with assumed efficiencies",
+    title: "The jet rests on assumed efficiencies, and by hand on a dry perfect gas",
     body: "The entrainment ratio is that of the Laval chapter's one-dimensional model: steam as a dry perfect gas, three assumed "
-      + "efficiencies, constant-pressure mixing.  Real motive steam expands wet and the model overstates the energy of the jet, so "
-      + "the heat ratio of the page is an order of magnitude with a bias in one direction.  A calculation "
-      + "of the ejector on the real fluid would remove that bias.",
+      + "efficiencies, constant-pressure mixing.  It leaves out the latent heat that condensing steam releases in the nozzle, so it "
+      + `understates the energy of the jet: ${JET_NUMBERS}.  The unit removes that error and keeps the rest: the same three assumed efficiencies, `
+      + "steam at equilibrium at every point, no geometry.  Neither is held to a measured ejector.",
   },
   {
     id: "water-floor",
@@ -277,9 +289,9 @@ export const COLD_PROBLEMS: readonly { n: number; title: string; statement: stri
   },
   {
     n: 3, title: "A steam jet for chilled water",
-    statement: "The jet of the chapter, at the motive steam of the Laval chapter, entrains the cold vapor of the run.  Calculate "
+    statement: "The jet of the chapter, at the motive steam of the Laval chapter, entrains the cold vapor of the run.  With the perfect-gas model, calculate "
       + "the entrainment ratio, the motive steam needed for the mass flow of cold vapor of the run, and the heat ratio of the "
-      + "jet.  State which of the three numbers is an engine row and which is the model's.",
+      + "jet.  State which of the three numbers is an engine row and which is the model's, and in which direction the model errs when the steam condenses in the nozzle.",
   },
 ];
 
@@ -313,7 +325,7 @@ export const COLD_QUIZ: readonly QuizQuestion[] = [
     q: "Why is the heat ratio of the steam jet on this page an order of magnitude and not a design value?",
     options: ["The ejector model treats steam as a dry perfect gas with assumed efficiencies", "The engine cannot run water", "The cold vapor is not entrained", "The boiler is not on the engine"],
     correct: 0,
-    feedback: "The entrainment ratio comes from the model of the Laval chapter, which assumes a dry perfect gas and three efficiencies; real motive steam expands wet, so the model overstates the jet's energy.",
+    feedback: "The entrainment ratio comes from the model of the Laval chapter, which assumes a dry perfect gas and three efficiencies; real motive steam condenses in part in the nozzle and its latent heat speeds the jet, so the model understates the jet's energy: " + JET_NUMBERS + ".  The engine's unit removes that error and still assumes the three efficiencies.",
     steps: [5],
   },
 ];

@@ -78,7 +78,9 @@ This unit takes its states from the property package at equilibrium. On the duty
 <!-- c777:page-vs-unit -->
 | | PAGE: dry perfect gas, k = 1.312, diffuser 0.75 | UNIT: equilibrium states, diffuser 0.75 | PAGE as shipped, diffuser 0.85 | UNIT, diffuser 0.85 |
 |---|---|---|---|---|
+| enthalpy drop of the steam without loss / (kJ/kg) | 569.2 | 687.6 | 569.2 | 687.6 |
 | jet velocity / m/s | 1040 | 1143 | 1040 | 1143 |
+| temperature of the jet / K | 174.5 | 319.0 | 174.5 | 319.0 |
 | compression ratio at the entrainment ratio 0.367 | 3.342 | 4.788 | 3.834 | 5.719 |
 | entrainment ratio at the compression ratio 4.788 | 0.216 | 0.367 | 0.274 | 0.449 |
 | kg of steam per kg of load, from 0.1 bar to 1 atm | 29.98 | 9.700 | 13.47 | 5.899 |

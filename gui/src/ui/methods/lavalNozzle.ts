@@ -16,8 +16,11 @@
   lavalNozzle -- the arithmetic of the chapter "Compressible flow in a nozzle
   and the steam ejector" (C673).
 
-  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The engine has no nozzle unit
-  and no ejector.  What it does supply is the ideal-gas heat capacity of the
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The engine has no nozzle unit.
+  It has an ejector unit (Theory Guide sec:ejector-unit), which prices the states
+  of the real steam and is not called here: the chapter sets its stored results
+  beside the perfect-gas ejector of this file (ejectorUnit.ts).  What the engine
+  supplies to this file is the ideal-gas heat capacity of the
   gas: `propertyPoint` prints Cp_ig and gamma = Cp_ig / (Cp_ig - R) from the
   catalogue records, and a `propertyScan1D` in T returns Cp_ig along the
   temperature.  ENGINE_GAS below is the RECORDED run of that operation for
@@ -27,7 +30,7 @@
   and falls back on this record.  Every relation in this file (isentropic
   flow of a perfect gas, the normal shock, the nozzle at a back pressure, the
   one-dimensional ejector, the staged-ejector steam balance, the pump power)
-  is the page's arithmetic; the engine evaluates none of them.
+  is the page's arithmetic; the engine evaluates none of these formulas.
 
   The heat-capacity ratio is written k, as in the Gas line chapter of the
   same family (aerodynamics texts write gamma), and the Mach number Ma.

@@ -22,7 +22,9 @@
         same two pressures, the page's ratios reproduce the README's;
     (c) a second copy of the ejector: the jet's entrainment ratio equals the Laval
         chapter's own function called on the input the page builds, the boiler's
-        motive state is that chapter's motive state;
+        motive state is that chapter's motive state; the stored results of the engine's
+        ejector unit (C777) on another duty than the run's, the page saying that the perfect
+        gas OVERSTATES the jet (it did until C777), or the two not shown side by side;
     (d) a heat ratio of an absorption machine on the page with no reference id attached
         (the engine carries neither working pair as a chiller model);
     (e) the two records quoted by the absorption box drifting from the files they cite;
@@ -50,9 +52,10 @@ import { ColdFromHeatTool, coldBlocks, problemSolutions } from "../src/ui/method
 import {
   ABSORPTION_QUOTE, ABSORPTION_RECORDS, BOILER, LAVAL_MOTIVE, PUMP, boilerPerKg, boundFactors, boundTemperatures, boundaryResidual, coldPerKg, compressionPerKg,
   compressorCop, energy, jetEntrainment, jetHeatRatio, jetInput, kpi, liftCostRatio, loopSum, pressureRatio, pumpWork_W,
-  pumpPerKg, reversibleHeatRatio, sig, specificVolumes, state,
+  pumpPerKg, reversibleHeatRatio, sig, specificVolumes, state, unitEntrainment, unitJetHeatRatio,
 } from "../src/ui/methods/coldFromHeatFacts.js";
 import { COLD_LIMITS, COLD_OPENING, COLD_PROBLEMS, COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
+import { EJECTOR_TABLE, coldJetRow } from "../src/ui/methods/ejectorUnit.js";
 import { cops } from "../src/ui/methods/heatPumpCycleFacts.js";
 import { EJECTOR_ETA, ejectorEntrainment } from "../src/ui/methods/lavalNozzle.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
@@ -163,6 +166,22 @@ describe("(c) the jet reads the Laval chapter's function and motive steam", () =
   });
   it("the heat ratio is the engine's two ratios times the model's entrainment ratio", () => {
     expect(jetHeatRatio(RUN)).toBeCloseTo(jetEntrainment(RUN)! * coldPerKg(RUN)! / boilerPerKg(RUN)!, 12);
+    expect(unitJetHeatRatio(RUN)).toBeCloseTo(unitEntrainment() * coldPerKg(RUN)! / boilerPerKg(RUN)!, 12);
+  });
+  it("the ejector unit was run on the streams, the pressures and the efficiencies of this page", () => {
+    const e = jetInput(RUN)!, d = EJECTOR_TABLE.cold.duty;
+    for (const [a, b] of [[d.Pm, e.Pm], [d.Tm, e.Tm], [d.Ps, e.Ps], [d.Ts, e.Ts], [EJECTOR_TABLE.cold.cr, pressureRatio(RUN)!],
+      [EJECTOR_TABLE.cold.k, e.k], [coldJetRow("omega").page, jetEntrainment(RUN)!]] as const) expect(a / b).toBeCloseTo(1, 5);
+    expect([d.etaN, d.etaM, EJECTOR_TABLE.cold.etaD]).toEqual([e.etaN, e.etaM, e.etaD]);
+  });
+  it("the perfect gas understates the jet, the page says so with the numbers of both, and nowhere the opposite", () => {
+    for (const key of ["drop", "jet", "omega"]) expect(coldJetRow(key).unit, key).toBeGreaterThan(coldJetRow(key).page);
+    const said = [COLD_STEPS.find((s) => s.n === 5)!.body, COLD_LIMITS.find((l) => l.id === "jet-model")!.body, JSON.stringify(COLD_QUIZ), JSON.stringify(problemSolutions(RUN))];
+    for (const s of said) expect(s).toMatch(/understates|model is low/);
+    expect(JSON.stringify([COLD_STEPS, COLD_LIMITS, COLD_QUIZ, COLD_PROBLEMS, problemSolutions(RUN)])).not.toMatch(/overstate/i);
+    const table = /data-table="jet".*?<\/table>/.exec(html)![0].replace(/<[^>]*>/g, " ");
+    for (const key of ["drop", "jet", "omega"]) for (const v of [coldJetRow(key).page, coldJetRow(key).unit]) expect(table).toContain(` ${sig(key === "drop" ? 3 : 4)(v)} `);
+    expect(table).toContain(` ${sig(3)(jetHeatRatio(RUN))} `); expect(table).toContain(` ${sig(3)(unitJetHeatRatio(RUN))} `);
   });
 });
 

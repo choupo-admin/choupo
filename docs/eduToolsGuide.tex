@@ -1428,7 +1428,8 @@ answer, two suction pipes and the two boxes that hold the vapor of one second st
 the three lines by hand.  The speed in both pipes, 20~m/s, is assumed.  The schematic view, and a browser without WebGL2, show the same comparison as a flat drawing.
 The absorption machine is a drawing with a box that quotes the catalogue records of its working
 pairs (the formulation of lithium bromide in water, ammonia as a dilute Henry constant) and says what the engine can calculate of one; the one heat ratio shown is a typical value quoted from DOE/EE-1608, Table~2, and a test holds that none appears without a reference id.  The steam jet reads the Laval chapter's own ejector function at its motive
-steam; the heat ratio built on it is marked mixed origin and carries the dry-perfect-gas bias; the ejector is drawn in section over its pressure and velocity, profiles that are qualitative and carry no scale.  The last figure draws, for one unit of cold, what each machine is paid and the heat the cooling water receives.  A table sets the three machines side by side, a quiz of four and three problems with worked solutions close the page.
+steam, a hand estimate on a dry perfect gas, and sets beside it the engine's ejector unit on the same duty and efficiencies (stored results): the perfect gas understates the jet, 1158 against 1326~m/s, and its entrainment ratio, 0.270 against 0.480, because steam condenses
+in the nozzle and gives its latent heat to the jet; the heat ratio built on each is marked mixed origin; the ejector is drawn in section over its pressure and velocity, profiles that are qualitative and carry no scale.  The last figure draws, for one unit of cold, what each machine is paid and the heat the cooling water receives.  A table sets the three machines side by side, a quiz of four and three problems with worked solutions close the page.
 Rows are marked engine, page, reference or assumption.  The live path runs on the WebAssembly engine; the tests read a recorded native run.  The glass machine and the volumes read \file{coldWaterTable.json}, written by \file{bin/curate/c1010\_cold\_water\_rows.py}.
 Theory: Theory Guide, \emph{Cold from heat: the reversible bound, the pump against the compressor and the steam jet} (\theorydest{sec:cold-from-heat}).
 \declaredanchor{sec:cold-from-heat}
@@ -3870,13 +3871,15 @@ practical notes (the choked orifice as a meter, an ejector's constant steam cons
 the cooling-water limit of a condenser, control by bleed, barometric legs).  \emph{What is the engine's:} the ideal-gas heat
 capacity of air, steam and the flue gas against temperature, a live \code{propertyScan1D} in the browser with a recorded
 \code{propertyPoint} run as the fallback, from which the heat-capacity ratio $k = C_p^{\mathrm{ig}}/(C_p^{\mathrm{ig}} - R)$ is
-taken at the stagnation temperature.  \emph{What is the page's:} every flow relation; the engine has neither a nozzle unit nor an
-ejector, and the page says so on each card.  The ejector's three efficiencies, the prices and the pump's efficiency are inputs.
+taken at the stagnation temperature.  \emph{What is the page's:} every flow relation of the curves; the engine has no nozzle unit, and
+the page says so on the card.  The engine's ejector unit stands in one table beside the page's perfect-gas ejector on the duty of
+\code{ejector01\_steam\_jet\_air\_load}, stored by \file{bin/curate/c777\_ejector\_rows.py}: the unit's jet is faster (1143 against
+1040~m/s) because its steam condenses in the nozzle, and it entrains more.  No measured ejector is behind either.  The ejector's three efficiencies, the prices and the pump's efficiency are inputs.
 The test holds the relations to the tabulated values of $k = 1.4$ ($A/A^{*} = 1.6875$ and $p_0/p = 7.824$ at Mach 2; behind a
 normal shock at Mach 2, $\mathrm{Ma}_2 = 0.5774$ and $p_2/p_1 = 4.5$), and mass and stagnation temperature to conservation along
 every profile, through the shock.  A four-question check closes the page because the suite requires one of every live tool; the
 problems on paper are the chapter's exercises.  References: catalogue and Crossref records only; no source page was read.
-Theory: Theory Guide, \emph{Compressible flow in a nozzle and the steam ejector} (\theorydest{sec:laval-nozzle}).
+Theory: Theory Guide, \emph{Compressible flow in a nozzle and the steam ejector} (\theorydest{sec:laval-nozzle}); the unit, \emph{The steam-jet ejector unit} (\theorydest{sec:ejector-unit}).
 \declaredanchor{sec:laval-nozzle}
 
 \subsection*{Gas compression \quad(\code{tool=compression})}\label{sec:edu-compression}
