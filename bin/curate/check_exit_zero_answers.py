@@ -55,8 +55,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import case_records   # noqa: E402
 
 T = ROOT / "tutorials"
-#  It walks only its own scratch copies (the 0/ folder of the mixer fixture); the cases it copies are named by path.
-SCAN_ROOTS = ()
+#  It runs the built binary (every source can move an answer) on private copies of these cases.
+SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/optimisation/optim06_integer_stages",
+              "tutorials/props/scan/binary01_lle_water_nbutanol", "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+              "tutorials/steady/reactors/equil02_methanol_declared_pathways", "tutorials/batch/reactor/batch26_cooling_failure",
+              "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity")
 failures = []
 
 
