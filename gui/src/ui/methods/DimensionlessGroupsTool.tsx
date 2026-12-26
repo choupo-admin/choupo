@@ -22,30 +22,39 @@
   of them, and know which group of transport that quotient is, what it
   compares and which property or scale it is built from.
 
-  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The text and the formulas carry
-  no number of the engine.  One figure does (DimensionlessGroupsFigures.tsx): the
-  friction factor of recorded runs of pipe01_water_line, marked as such.  The
-  values of the property groups come with the engine keys and the witness case
-  (slices G4 and G5 of the design).
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  Every number of a card is a row
+  of a recorded run or of the closed list PAGE_ARITHMETIC
+  (dimensionlessGroupsFacts.ts, slices G4 and G5).  The friction factor of the
+  first figure is recorded runs of pipe01_water_line.  The page starts no run and
+  evaluates no property.
 \*---------------------------------------------------------------------------*/
 
 import { BiotFigure, CollapseFigure, PIPE_CASE } from "./DimensionlessGroupsFigures.js";
+import { BiotNote, FilmsCard, FluidsCard, GroupProblems, OpeningNumber, PecletCard, PropertyGroupsCard, ReactionCard, TubeCard } from "./DimensionlessGroupsCards.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import { DIMENSIONLESS_LIMITS, DIMENSIONLESS_OPENING, DIMENSIONLESS_QUIZ, DIMENSIONLESS_STEPS } from "./dimensionlessGroupsLesson.js";
 
-const FIGURES: Readonly<Record<number, React.ReactNode>> = {
-  2: <CollapseFigure mark={<OriginMark of="engine" run={{ mode: "recorded", case: PIPE_CASE, commit: "stored results" }}
-    note="eighteen runs of the case: its flow, the temperature of the water and the diameter changed, the relative roughness kept" />} />,
-  7: <BiotFigure />,
+const BENCHES: Readonly<Record<number, readonly React.ReactNode[]>> = {
+  1: [<FluidsCard key="fluids" />],
+  2: [<CollapseFigure key="collapse" mark={<OriginMark of="engine" run={{ mode: "recorded", case: PIPE_CASE, commit: "stored results" }}
+    note="eighteen runs of the case: its flow, the temperature of the water and the diameter changed, the relative roughness kept" />} />, <TubeCard key="tube" />],
+  3: [<PropertyGroupsCard key="groups" />],
+  4: [<PecletCard key="peclet" />],
+  5: [<FilmsCard key="films" />],
+  7: [<BiotFigure key="biot" />, <BiotNote key="note" />],
+  8: [<ReactionCard key="reaction" />],
 };
 
-/** One section per step, in the order of the steps: the step's own title heads it; two carry a figure. */
+/** One section per step, in the order of the steps: the step's own title heads it, its figures and numbers follow; the problems close. */
 export function dimensionlessBlocks(): LessonBlock[] {
-  return DIMENSIONLESS_STEPS.map((s) => ({
-    id: `step-${s.n}`, title: s.title,
-    pieces: [{ kind: "step" as const, n: s.n }, ...(FIGURES[s.n] ? [{ kind: "bench", node: FIGURES[s.n] } as Piece] : [])],
-  }));
+  return [
+    ...DIMENSIONLESS_STEPS.map((s): LessonBlock => ({
+      id: `step-${s.n}`, title: s.title,
+      pieces: [{ kind: "step", n: s.n }, ...(BENCHES[s.n] ?? []).map((node): Piece => ({ kind: "bench", node }))],
+    })),
+    { id: "worked-problems", title: "Worked problems", pieces: [{ kind: "bench", node: <GroupProblems /> }] },
+  ];
 }
 
 export function DimensionlessGroupsTool(): JSX.Element {
@@ -53,6 +62,7 @@ export function DimensionlessGroupsTool(): JSX.Element {
     form: "handbook",
     title: "Dimensionless groups: ratios of mechanisms",
     question: DIMENSIONLESS_OPENING,
+    openingNumber: <OpeningNumber />,
     steps: DIMENSIONLESS_STEPS,
     quiz: DIMENSIONLESS_QUIZ,
     limits: DIMENSIONLESS_LIMITS,
