@@ -37,6 +37,11 @@ tutorials/props/heat/psychro02_air_water) in a temporary directory.
   (g) a refused input refuses the group, naming both (ammonia's record has no
       liquid conductivity; a component not in the gas has no effective
       diffusivity; a solute in a liquid that is not its solvent);
+  (i) `MW` of humid air (0.99 air + 0.01 water: 0.99 * 28.96 + 0.01 * 18.015 =
+      28.85055 kg/kmol by hand) is the mole-fraction mean of the records and
+      `MW_water` the record's own, whatever the state; `MW_<name>` of a component
+      the package does not hold is refused (C656, C665: a latent heat per
+      kilogram or a percentage of density would divide by a typed number);
   (h) Re and Pe are refused without `scales {}`, and `scales {}` without a key
       that reads it.
 
@@ -250,6 +255,17 @@ def group_arms(fails):
     refused(fails, "g", point("p", "ethyleneGlycol 1.0;", f"Sc_liquid_{pair}"),
             f"property 'Sc_liquid_{pair}' needs the liquid's diffusivity, which is refused",
             "the composition holds no water")
+    code, txt, d = ask([point("wet", "air 0.99; water 0.01;", "MW MW_water MW_air"),
+                        point("glycol", "ethyleneGlycol 1.0;", "MW")])
+    if code != 0:
+        fails.append(f"(i) the molar masses exit {code}: {txt[-400:]}")
+    else:
+        for n, key, want in (("wet", "MW", 28.85055), ("wet", "MW_water", 18.015), ("wet", "MW_air", 28.96),
+                             ("glycol", "MW", 62.06784)):
+            close(fails, "i", f"{n} {key} (by hand)", d[n][key], want, 1.0e-10)
+        if '"MW":"kg/kmol"' not in txt.replace(" ", ""):
+            fails.append("(i) the result does not give the unit of MW")
+    refused(fails, "i", point("p", "water 1.0;", "MW_ethanol"), "unknown property 'MW_ethanol'")
     refused(fails, "h", point("p", "water 1.0;", "Re_liquid"), "declare the flow's two scales")
     refused(fails, "h", point("p", "water 1.0;", "Pr_liquid", more=scales),
             "scales: nothing in `properties` reads them")

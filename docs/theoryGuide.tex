@@ -26014,7 +26014,9 @@ records' liquid heat capacities, without an excess term, and any other vapour
    \label{eq:transport-cp-vapour}
 \end{equation}
 the derivative by a central difference of $10^{-4}\,T$ and exactly zero for an
-ideal gas.  An input that is refused refuses the group, by the name of both.
+ideal gas.  The molar mass $\bar M = \sum_i x_i M_i$ is a key too, \code{MW}
+(kg/kmol), with \code{MW\_<c>} for one component: it turns the bench's other
+molar numbers into numbers per kilogram.  An input that is refused refuses the group, by the name of both.
 The run prints every input with its source.
 
 \textbf{Example.}  Water at 298.15~K and 1~bar:
@@ -27836,7 +27838,8 @@ record, case-local, with the origin word \code{assumed}.  Cases: \code{tutorials
 Two more exhibits read where an assumption changes the answer in kind.  Near the critical point the volumes of three equations of state
 (SRK, Peng--Robinson, PC-SAFT) agree at a low-pressure state of water and spread by a factor of about two at 650\,K and 230\,bar, where the reference
 equation has one density root and PC-SAFT returns two (case \code{tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference}; the
-percentage against the reference density waits for the molar-mass key of the engine's output).  For a sodium chloride brine the Davies law, which the
+density $\bar M/v$, with the molar mass the run prints under \code{MW}, is within 0.2\,\% of the reference at the first state for all three, and at the second it is
+35\,\% and 29\,\% low for the two cubics and 68\,\% low or 52\,\% high for the two roots of PC-SAFT).  For a sodium chloride brine the Davies law, which the
 engine's advisory calls indicative beyond an ionic strength of about one half, follows Pitzer--HMW closely when dilute and departs from it by a factor of
 several at 4 to 6\,mol/kg; Pitzer--HMW is itself held to the measured coefficients of Hamer and Wu (cases
 \code{tutorials/props/electrolyte/davies01\_band\_edge}, \code{pitzer\_gamma\_hamer\_wu}).  Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.
