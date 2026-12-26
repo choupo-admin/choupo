@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  ionicLiquid01_nonvolatile_heater_flash
+  ======================================
+  An ionic liquid is a LIQUID THAT DOES NOT EVAPORATE: its vapour pressure,
+  measured by Knudsen effusion on the IUPAC sample, is 0.17 Pa at 494 K.
+  Choupo models it as `role nonvolatile;` (K = 0), and its record holds
+  only liquid properties -- no critical constants, no ideal-gas route.
+
+  The loop of an IL solvent between its absorber and its regenerator:
+    feed (2 kmol/h = 894.8 kg/h of [C6mim][NTf2], 298.15 K, 1 bar)
+      -> P1  pump, dP 3 bar, eta 0.7 (its volume from the record's density law)
+      -> H1  heater, Q 20 kW (the duty integrates the record's liquid Cp)
+      -> F1  isothermal flash at 350 K and 5 kPa, a vacuum regenerator: the
+             IL stays WHOLE in the liquid (V/F = 0), and the flash's duty is
+             the liquid Cp integrated from the heater's outlet to 350 K.
+
+  An ADIABATIC flash of this liquid is refused, by name: its (P, H) search
+  prices states on the elements datum, and the record has no formation
+  enthalpy (docs/design/nonvolatile-liquid-records.md, section 4).
+
+  Check by hand (README.md): the heater's outlet temperature from the
+  IUPAC Cp equation, the pump's volumetric flow from the IUPAC density
+  equation, and a vapour flow of exactly zero.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        P1;
+        type        pump;
+        in          feed;
+        outputs     ( pumped );
+        operation   { dP 3 bar; eta 0.7; }
+    }
+    {
+        name        H1;
+        type        heater;
+        in          pumped;
+        outputs     ( hot );
+        operation   { Q 20 kW; }
+    }
+    {
+        name        F1;
+        type        isothermalFlash;
+        model       rachfordRice;
+        in          hot;
+        outputs     ( lean  vapour );
+        operation   { T 350 K;  P 5 kPa; }
+    }
+);
