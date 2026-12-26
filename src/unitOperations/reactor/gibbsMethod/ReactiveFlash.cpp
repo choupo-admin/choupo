@@ -64,16 +64,19 @@ GibbsEquilibrium ReactiveFlash::equilibrium(const GibbsProblem& p, scalar T,
         const scalar y_i = eq.nGas[i] / eq.Ntotal_gas;
         if (y_i * P > Psat[i]) act.push_back(i);
     }
-    //  NONE SUPERSATURATED ON ITS OWN, YET THE GAS MAY BE BELOW ITS DEW
-    //  POINT (C173): the mixed-liquid onset (supersaturatedCondensables,
-    //  the ONE test) then puts into the active set every condensable whose
-    //  y P/Psat is not negligible (>= 1e-8 of the sum) -- the liquid this
-    //  method exists to carry.  One left out is tested again at the answer.
+    //  THE LIQUID CARRIES EVERY CONDENSABLE PRESENT, NOT ONLY THE SPECIES
+    //  THAT ARE SUPERSATURATED ON THEIR OWN (C173, widened by C1067).  A gas
+    //  may be below its dew point with no species above its own Psat, and
+    //  once ANY liquid forms an undersaturated condensable dissolves in it:
+    //  benzene at y P/Psat = 0.2 beside a condensing cumene is one fifth of
+    //  that liquid.  So as soon as a liquid forms (one species
+    //  supersaturated, or the mixed-liquid onset of
+    //  `supersaturatedCondensables`, the ONE test), the active set is every
+    //  condensable whose y P/Psat is at least 1e-8 of the sum.
+    if (act.empty() && supersaturatedCondensables(p, eq, T).empty()) return eq;
     bool mixedOnset = false;
-    if (act.empty())
     {
-        if (supersaturatedCondensables(p, eq, T).empty()) return eq;
-        mixedOnset = true;
+        const std::size_t nSuper = act.size();
         sVector ratio(N, 0.0);
         scalar  sum = 0.0;
         for (std::size_t i = 0; i < N; ++i)
@@ -83,8 +86,10 @@ GibbsEquilibrium ReactiveFlash::equilibrium(const GibbsProblem& p, scalar T,
                 ratio[i] = eq.nGas[i] / eq.Ntotal_gas * P / Psat[i];
                 sum     += ratio[i];
             }
+        act.clear();
         for (std::size_t i = 0; i < N; ++i)
             if (ratio[i] > 1.0e-8 * sum) act.push_back(i);
+        mixedOnset = act.size() > nSuper;     // an undersaturated one has no excess to seed from
     }
     const std::size_t K = act.size();
 
@@ -125,7 +130,7 @@ GibbsEquilibrium ReactiveFlash::equilibrium(const GibbsProblem& p, scalar T,
         if (L_guess <= 0.0) L_guess = 1.0e-4 * eq.Ntotal_gas;
         x0[a] = std::log(L_guess);
     }
-    //  A MIXED onset has no supersaturation excess to seed from, and at a
+    //  An UNDERSATURATED member has no supersaturation excess, and at a
     //  tiny liquid the Newton's Jacobian is singular (only the liquid's
     //  COMPOSITION moves the residual, not its amount).  The seed is then the
     //  Rachford-Rice split of the gas-only answer on Raoult K = Psat/P (a

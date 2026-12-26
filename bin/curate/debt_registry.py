@@ -1020,7 +1020,7 @@ SCAN_ROOTS_UNRESOLVED = {
     'check_fit_verdict_channel': "bin/curate/check_fit_verdict_channel.py:193 (case_dir / 'curation').glob('*.dossier')",
     'check_fixed_bed_scheme': 'bin/curate/check_fixed_bed_scheme.py:355 off.iterdir()',
     'check_gate_selftest': 'bin/curate/check_gate_selftest.py:623 bdir.iterdir()',
-    'check_gibbs_condensables': "bin/curate/check_gibbs_condensables.py:198 (case / '0').iterdir()",
+    'check_gibbs_condensables': "bin/curate/check_gibbs_condensables.py:295 (case / '0').iterdir()",
     'check_gibbs_real_gas': "bin/curate/check_gibbs_real_gas.py:162 (case / '0').iterdir()",
     'check_groups': "bin/curate/check_groups.py:93 comp_dir.glob('*.dat')",
     'check_hansen_teas': "bin/curate/check_hansen_teas.py:129 case.rglob('solubility.csv')",

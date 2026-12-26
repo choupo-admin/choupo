@@ -792,6 +792,15 @@ judged: a feed already past the equilibrium at T (a quench stage) runs the
 transformation the other way, and the approach then lands on the feed's
 side.  A `gibbsMap` applies the same rule at every cell.
 
+**A `gibbsMap` cell says `converged 1` only on an equilibrium (C1067).**  A
+cell whose gas-only answer leaves a liquid of SEVERAL species unformed is
+solved again by `reactiveFlash` (KPI `n_mixed_liquid`; the mole fractions
+are those of the gas beside the liquid); a cell with no answer is written
+`converged 0` with `nan` and its cause is printed, and the other cells
+stand.  A map with no converged cell is refused.  A pure solid that would
+deposit above the window of the LIQUID heat capacity it is priced on, with
+no `solidHeatCapacity` in its record, is such a cell (glucose above 327 K).
+
 Three limits the engine states itself: the parameter is EMPIRICAL
 (calibrated against a real unit, never predicted); it is GLOBAL (one number
 for the whole reactor, so it cannot resolve per-reaction approaches such as

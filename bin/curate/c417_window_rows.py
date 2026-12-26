@@ -32,9 +32,10 @@ the hot gas recombine on cooling, the gas loses about 1 % of its moles, and the 
 of NO rises without any NO being made.
 
 A map cell that did not converge, a refused run outside the expected set and a refused cell
-that starts to run all stop the recorder.  `converged 1` of `gibbsMap` is not enough: with
-benzene, propylene, cumene and diisopropylbenzene at 500 K and 10 bar the operation reports it
-on a composition that misses equilibrium by a unit of ln K.  So every ideal-gas cell written
+that starts to run all stop the recorder.  Until 2026-12-26 `converged 1` of
+`gibbsMap` was not enough: with benzene, propylene, cumene and diisopropylbenzene at 500 K and
+10 bar the operation reported it on a composition that missed equilibrium by a unit of ln K
+(C1067, now a cell not converged).  So every ideal-gas cell written
 here is held to the ln K of `reactionGibbs` at its temperature, within LN_TOL.
 
   python3 bin/curate/c417_window_rows.py            write the table

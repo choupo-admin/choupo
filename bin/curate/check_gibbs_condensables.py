@@ -27,9 +27,11 @@ read from the standard catalogue (the seal is dropped for the copy):
   (b) 300 K, elementPotential: only water is supersaturated in the gas-only
       answer; after condensing it, methanol is (y P 19.75 kPa > Psat
       18.64 kPa) -> refused naming methanol.  Before: exit 0, x_water = 1.
-  (c) 300 K, reactiveFlash: the same miss (its active set is decided on the
-      gas-only answer) -> refused naming methanol.  Before: exit 0, the same
-      water-only liquid as (b).
+  (c) 300 K, reactiveFlash: runs, and its liquid is directMin's (d) within
+      1e-3 in x_water and x_methanol.  Its active set used to be decided on
+      the gas-only answer (water alone), so it published (b)'s water-only
+      liquid at exit 0, and from 2026-10-25 a refusal; since C1067 every
+      condensable joins the liquid as soon as one forms.
   (d) 300 K, directMin: runs (exit 0) and its liquid carries BOTH water and
       methanol -- the multi-component answer the refusals point to (the
       comparison asked for; no equality with the old gas answer is sought).
@@ -53,14 +55,30 @@ read from the standard catalogue (the seal is dropped for the copy):
       (0.760567); (f3) directMin agrees within 1e-4 (its simplex
       tolerance).
 
-NOT COVERED, said plainly: the gibbsMap op COUNTS such cells and announces
-them (`n_supersaturated_not_condensed`) instead of refusing, because a map
-keeps its other cells -- no witness map reaches one today; an adiabatic
+THE MAP (C1067), three fixtures on landscape01's skeleton.  `gibbsMap` wrote
+converged = 1 on every cell the two paragraphs above would have refused, and
+only counted them.
+
+  (g) benzene + propylene -> cumene -> p-diisopropylbenzene, 450 to 600 K at
+      10 and 20 bar: in every cell written converged the vapour can exist
+      beside its liquid, sum y P/Psat <= 1 over the species below their Tc,
+      with Psat asked of the package (no map arithmetic).  Before: 500 K / 10 bar said converged with a gas of
+      sum 1.6 (cumene 0.4394, the state beside a liquid of PURE cumene).
+  (h) glucose as a pure solid beside a synthesis gas, 300 to 1400 K: no
+      converged cell deposits glucose hot.  Before: 0.87 to 1.0 mol of sugar
+      from CO and H2 at 1150 K and above, converged, because the solid was
+      priced on its AQUEOUS heat capacity continued 800 K past its window.
+  (i) graphite, 300 to 1400 K: a cell that has no answer is written
+      unconverged with its cause and the map keeps the others (before, one
+      such cell stopped the whole map); a map with no cell left is refused.
+
+NOT COVERED, said plainly: an adiabatic
 outer Newton's TRIAL temperatures are deliberately not refused (only the
 final solve is); and whether directMin's answer is RIGHT is not this gate's
 question.
 
 Exit 1 listing failures."""
+import csv
 import os
 import re
 import shutil
@@ -143,6 +161,76 @@ def refused(tag, rc, out, names):
                         " `model directMin;`")
 
 
+MAP_CASE = ROOT / "tutorials" / "props" / "gibbs" / "landscape01_ammonia_synthesis"
+ATOMS = {"benzene": "6 6", "propylene": "3 6", "cumene": "9 12", "pDiisopropylbenzene": "12 18",
+         "water": "0 2 1", "H2": "0 2 0", "CO": "1 0 1", "CO2": "1 0 2", "CH4": "1 4 0",
+         "graphite": "1 0 0", "glucose": "6 12 6"}
+
+
+def gmap(tmp, tag, elements, species, feed, T, P):
+    """One map on landscape01's skeleton: (exit code, output, its CSV rows, the case)."""
+    case = tmp / tag
+    shutil.copytree(MAP_CASE, case, ignore=shutil.ignore_patterns(
+        "expected", "log.*", "reports", "postProcessing", "propertyManifest",
+        "components"))
+    td = case / "constant" / "thermoPhysPropDict"
+    edit(td, "components ( N2 H2 NH3 );", "components ( %s );" % " ".join(species))
+    (case / "system" / "propsDict").write_text(
+        "operations\n(\n  { name map; type gibbsMap; elements ( %s );\n    species ( %s );\n"
+        "    feed { %s }\n    Tgrid { from %g; to %g; n %d; } Pgrid { from %g; to %g; n %d; }\n"
+        "    metric { type moleFraction; species %s; }\n    output { file map.csv; } }\n);\n"
+        % (elements, " ".join("{ name %s; atoms ( %s ); }" % (n, ATOMS[n]) for n in species),
+           feed, *T, *P, species[1]))
+    env = dict(os.environ, CHOUPO_HOME=str(ROOT))
+    p = subprocess.run([str(SOLVE.with_name("choupoProps")), "."], cwd=case, env=env,
+                       capture_output=True, text=True, timeout=600)
+    f = case / "map.csv"
+    rows = list(csv.DictReader(f.open())) if f.exists() else []
+    return p.returncode, p.stdout + p.stderr, rows, case
+
+
+def map_arms(tmp):
+    import gibbs_audit_probe as gap
+    ok = lambda rows: [r for r in rows if float(r["converged"]) == 1.0]
+    #  (g) the vapour of a converged cell can stand beside its liquid
+    sp = ["benzene", "propylene", "cumene", "pDiisopropylbenzene"]
+    rc, out, rows, case = gmap(tmp, "g", "C H", sp, "benzene 1; propylene 1;", (450, 600, 4), (1e6, 2e6, 2))
+    good = ok(rows)
+    err = gap.build()
+    if rc != 0 or len(rows) != 8 or len(good) < 3 or err:
+        failures.append("(g) cumene map: exit %d, %d rows, %d converged (at least 3 expected) %s"
+                        % (rc, len(rows), len(good), err or ""))
+    else:
+        names = gap.ask(case, ["NAMES"], tmp)[0]
+        #  Above its Tc a species has no pure liquid (the engine's own rule, C256).
+        Tc = {n: float(re.search(r"^\s*Tc\s+([0-9.]+)", (ROOT / "data/standards/components" / (n + ".dat"))
+                                 .read_text(), re.M).group(1)) for n in sp}
+        for r in good:
+            ps = dict(zip(names, gap.ask(case, ["PSAT %s" % r["T_K"]], tmp)[0]))
+            s = sum(float(r["x_" + n]) * float(r["P_Pa"]) / ps[n] for n in sp if Tc[n] > float(r["T_K"]))
+            if s > 1.0 + 1e-6:
+                failures.append("(g) gibbsMap says converged at %s K, %s Pa with a gas that must condense:"
+                                " sum y P/Psat = %.4f, cumene %s" % (r["T_K"], r["P_Pa"], s, r["x_cumene"]))
+    #  (h) sugar does not deposit in a furnace
+    gas = ["water", "H2", "CO", "CO2", "CH4"]
+    rc, out, rows, _ = gmap(tmp, "h", "C H O", gas + ["glucose"], "CO 6; H2 6; water 6;", (300, 1400, 12), (1e5, 1e5, 1))
+    good = ok(rows)
+    if rc != 0 or len(good) < 6:
+        failures.append("(h) glucose map: exit %d, %d converged cells (at least 6 expected)" % (rc, len(good)))
+    for r in good:
+        if float(r["s_glucose"]) > 1e-9 and float(r["T_K"]) > 600:
+            failures.append("(h) gibbsMap deposits %s mol of glucose at %s K, converged" % (r["s_glucose"], r["T_K"]))
+    #  (i) a cell without an answer does not take the map with it
+    rc, out, rows, _ = gmap(tmp, "i", "C H O", gas + ["graphite"], "CO 6; H2 6; water 6;", (300, 1400, 12), (1e5, 1e5, 1))
+    good = ok(rows)
+    if rc != 0 or not 8 <= len(good) < 12 or "did not converge; the first" not in out:
+        failures.append("(i) graphite map: exit %d, %d of %d cells converged, cause printed: %s"
+                        % (rc, len(good), len(rows), "did not converge; the first" in out))
+    rc, out, rows, _ = gmap(tmp, "i0", "C H O", gas + ["graphite"], "CO 6; H2 6; water 6;", (300, 320, 2), (1e5, 1e5, 1))
+    if rc == 0 or "none of the 2 cells has an equilibrium" not in out:
+        failures.append("(i) a map with no converged cell ended at exit %d" % rc)
+
+
 def main() -> int:
     if not SOLVE.exists():
         print(f"check_gibbs_condensables: {SOLVE} missing -- build first")
@@ -157,16 +245,22 @@ def main() -> int:
             failures.append("(b) the condensed species itself was named as"
                             " supersaturated")
         rc, out = run(fixture(tmp, "c", "300", "reactiveFlash", False))
-        refused("(c) 300 K reactiveFlash", rc, out, ["methanol"])
+        c_out = (rc, out)
         rc, out = run(fixture(tmp, "d", "300", "directMin", False))
         if rc != 0:
             failures.append(f"(d) directMin: exit {rc}")
         else:
+            for k in ("x_methanol", "x_water"):
+                a, b = kpi(c_out[1], k), kpi(out, k)
+                if c_out[0] != 0 or a is None or b is None or abs(a - b) > 1e-3:
+                    failures.append(f"(c) 300 K reactiveFlash: exit {c_out[0]},"
+                                    f" {k} {a} against directMin's {b}")
             xm, xw = kpi(out, "x_methanol"), kpi(out, "x_water")
             if xm is None or xw is None or xm < 0.1 or xw < 0.1:
                 failures.append(f"(d) directMin's liquid is not a water +"
                                 f" methanol liquid (x_methanol {xm},"
                                 f" x_water {xw})")
+        map_arms(tmp)
         w = tmp / "e"
         shutil.copytree(CASE, w, ignore=shutil.ignore_patterns(
             "expected", "log.*", "reports", "converged", "newtonLog.csv"))
@@ -258,11 +352,13 @@ def main() -> int:
     print("check_gibbs_condensables: OK -- with water and methanol both"
           " condensable, elementPotential refuses a gas-only answer that"
           " leaves both supersaturated (280 K) and a one-liquid answer that"
-          " leaves methanol supersaturated (300 K), reactiveFlash refuses the"
-          " same 300 K miss, each naming y P, Psat and `model directMin;`;"
-          " directMin returns a water + methanol liquid; gibbs07's one-liquid"
-          " path is unchanged (gibbsMap counts such cells rather than"
-          " refusing; adiabatic trial temperatures are not refused); and a"
+          " leaves methanol supersaturated (300 K), each naming y P, Psat and"
+          " `model directMin;`; reactiveFlash and directMin return the same"
+          " water + methanol liquid; no gibbsMap cell is written converged"
+          " with a vapour that must condense (cumene) or with sugar deposited"
+          " above 600 K, and a cell without an answer leaves the rest of the"
+          " map standing (graphite); gibbs07's one-liquid"
+          " path is unchanged (adiabatic trial temperatures are not refused); and a"
           " gas below its dew point with NO species supersaturated on its"
           " own (benzene + toluene, 350 K, 0.6 bar) is refused by"
           " elementPotential naming the MIXED liquid, and carried by"

@@ -316,13 +316,14 @@ export const LANDSCAPE_LIMITS: readonly LessonLimit[] = [
     title: "Gas-phase metric and one condensable species",
     body: "Mole fractions and element yields are formed over the gas amounts.  Where one condensable "
       + "species is supersaturated the kernel condenses it and the reported gas is saturated, as on the "
-      + "cold end of the highest-pressure ammonia curve.  Where more than one is supersaturated the kernel "
-      + "returns the gas-only solution, which is not the equilibrium (ElementPotential.cpp); the reactor "
-      + "refuses such a state, and the map keeps its other cells, writes the cell as computed and counts "
-      + "it in the diagnostic n_supersaturated_not_condensed.  The shift and combustion grids are dry at "
+      + "cold end of the highest-pressure ammonia curve.  Where more than one would condense, the "
+      + "gas-only solution is not the equilibrium, and the map solves that cell again with a liquid of "
+      + "several species (ReactiveFlash.cpp), counts it in the diagnostic n_mixed_liquid and reports the "
+      + "gas beside that liquid.  A cell that this cannot solve either is written as not converged, with "
+      + "its cause.  The shift and combustion grids are dry at "
       + "every cell, the reforming and NO grids lie above the dew point of every product, and the ammonia "
-      + "grid has one condensable.  A grid with two condensables and a cold corner needs the multi-phase "
-      + "methods of the reactor, which the map does not call.",
+      + "grid has one condensable.  No curve of this page uses "
+      + "the second method.",
   },
   {
     id: "no-kinetics-anywhere",
