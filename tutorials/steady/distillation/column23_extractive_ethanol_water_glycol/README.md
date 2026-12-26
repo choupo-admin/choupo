@@ -27,10 +27,10 @@ not this system): S/F 1.5, 28 stages, R 4, recovery column 16 stages, R 2; this
 case uses S/F 1.2, 40 and 20 stages, R 1.5 and 2.
 
 Nothing is validated against a measured plant. Both glycol pairs are
-auto-promoted NRTL regressions, not reviewed by a person, fitted to bubble
-temperature only (in-sample): water/ethylene glycol is graded SEVERE (max
-bubble-T deviation 2.49 K), ethanol/ethylene glycol `warning` (max 1.43 K, rms
-0.38 K). Read the solvent ratio as indicative: a 2.5 K error on the water/glycol
+auto-promoted NRTL regressions, not reviewed by a person, judged on the data
+they were fitted to. Water/ethylene glycol, bubble temperatures only, is graded
+SEVERE (max deviation 2.49 K). Ethanol/ethylene glycol is fitted to bubble
+temperatures and heats of mixing (max 1.27 K, rms 0.37 K). Read the solvent ratio as indicative: a 2.5 K error on the water/glycol
 pair would move the solvent flow the purity needs, not the qualitative lesson.
 
 **Which energy model the columns use.** Both columns run `model fullMESH`, the
