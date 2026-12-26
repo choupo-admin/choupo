@@ -1,0 +1,4 @@
+application   choupoBatch;
+description   "1000 L of PEG 20 000 + NaCl (5 g/L, 1000 ppm) in one vessel: concentrate until the polymer is at C*, wash until the salt is at 20 mg/L, and stop there";
+
+verbosity     3;

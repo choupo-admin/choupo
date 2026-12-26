@@ -33,6 +33,7 @@ License
 #include "MembraneTypedProperties.H"
 #include "AqueousSplit.H"
 #include "RatedTestInversion.H"
+#include "RecordedGelFilm.H"
 
 #include "core/Advisory.H"
 #include "core/Constants.H"
@@ -149,6 +150,10 @@ int SpiralWoundModule::solve(const DictPtr& dict,
     //  NAME with the line to write in the property dictionary.
     unitTypedProperties::refuse(opDict, "spiralWoundModule '" + unitLabel + "': ",
                                 "membrane module", membrane::typedPropertyWords(), membrane::spiralOperationKeys());
+    if (opDict->found("massTransfer") && opDict->found("filmTransfer"))
+        throw std::runtime_error("spiralWoundModule '" + unitLabel + "': `massTransfer {}` computes"
+            " the film from a correlation and `filmTransfer` says why a bench's film holds here:"
+            " one film, two homes.  Keep one.");
 
     // ---- Module RECORD (2026-09-15): `module <name>;` names a commercial
     //      element or a laboratory cell in assets/ (kind membraneModule) and
@@ -481,8 +486,6 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         else
             mtModel->readParameters(mt);
     }
-    else
-        k_film_const = opDict->lookupScalar("k_film", Dims::massTransferCoeff);
 
     // Pressure-drop model (axial friction).
     std::unique_ptr<PressureDropModel> pdModel;
@@ -605,8 +608,15 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     //  had, so one declaration serves both binaries (gelPolarisation's
     //  `gel {}` lives there).  Absent, nothing is read and every law that
     //  predates it is untouched.
-    if (opDict->found("transportParameters"))
-        transportModel->readParameters(opDict->subDict("transportParameters"));
+    //  A gel or a film the membrane RECORD carries is read when the operation
+    //  writes none (membrane/RecordedGelFilm.H).
+    membrane::readLawParameters(*transportModel, opDict, membraneName,
+                                "spiralWoundModule '" + unitLabel + "'", verbosity);
+    if (!opDict->found("massTransfer"))
+        k_film_const = membrane::filmCoefficient(*transportModel, opDict, membraneName, A_membrane,
+                                                 T_in, "spiralWoundModule '" + unitLabel + "'", verbosity);
+    if (std::isnan(k_film_const))
+        k_film_const = opDict->lookupScalar("k_film", Dims::massTransferCoeff);     // refuses
 
     //  A FUNCTIONAL CLASS (DEV.md 4c C189 slice 3, thermo/membrane/
     //  MembraneModule.H).  It states OBSERVED salt rejections at its own

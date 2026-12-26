@@ -2619,6 +2619,50 @@ interval is priced at a later ratio.  A recipe transfer re-bases the ledger for
 every component and is never permeate; a continuous feed is refused.  Gate:
 `check_diafiltration` arms (o) to (r).  Record: `docs/design/c1009-uf-optimal-control.md`.
 
+### A RECIPE CONDITION IS LOCATED, ONE MECHANISM (settled 2026-12-26, C1009 E2)
+A recipe `when` reads the holdup (`T`, `total`, `n_`, `x_`) or any column the
+unit writes to `trajectory.csv`, by its name and in its unit; the grammar gained
+no second list of quantities.  Under `timeStepping adaptive` it acts at the
+instant the condition starts to hold: `solver/ODE/EventLocation.H` watches the
+margin at every accepted step and closes the bracket by integrating again with
+the run's own integrator, to `tolerance` (1e-6 of `writeInterval` if not
+declared).  It is the only event location of the batch driver; a second one
+(interpolated states, a dense output) was rejected, because a unit's columns are
+functions of an integrated state only.  A fixed step keeps acting at the end of
+its step, so no shipped fixed-step case moved, and refuses `tolerance`; a run
+that holds a vessel with no ODE form acts at the write point and says so.
+`action end` stops the campaign, takes no other key, is refused if it already
+holds at the start, and publishes `campaign.ended_by_recipe`; a target that never
+came is 0 and a WARNING, never a time to the target.  Gate:
+`check_diafiltration` arms (s) and (u).
+
+### THE GEL SOLUTE'S c J: the maximum is the law's, and it says if it was passed (settled 2026-12-26, C1009 E5, E6)
+With a law that has a gel concentration, `batchDiafilter` publishes the column
+`cJ_<gel>` and `c_gelOverE_`, `cJ_max_`, `c_atCJmax_`, `cJ_max_passed_`.  The
+maximum is searched on the flux law between the best row and its neighbors, so it
+does not move with `writeInterval`.  `passed` is 0 when the run only stopped at
+its largest value (`diafilter04` to `06`): publishing the number without the flag,
+or withholding it, were both rejected, because the first calls an end a maximum
+and the second leaves the reader without the run's own number.  A transfer cuts
+the path.  `c_gel/e` is arithmetic on an input: it is the best washing
+concentration only for S = 0, at the gel limit, with a last concentration after
+the wash.  Gate: `check_diafiltration` arm (v).
+
+### THE GEL AND THE FILM OF A FITTED MEMBRANE: one home, two blocks (settled 2026-12-26, C1009 E4)
+`fitParameters` with `model gelPolarisation` frees `k_film`, `c_gel` and `A_w`;
+sieving is declared, because the law's observed rejection is never negative and
+a salt's lies within the reading's noise.  The record keeps `gel {}` (of the
+solute) and `film {}` (of a bench: area, temperature, conditions in words)
+apart, and `membrane/RecordedGelFilm` is the one reader, for the steady module
+and for the batch.  `membrane <name>;` is the only selection: no `from` word,
+which would have had one value.  A unit of another area or temperature writes
+`filmTransfer "...";`, required and printed as an assumption; a gel in two homes
+is refused; a typed `k_film` wins and the run says the record's was not read.
+A case that reads a fitted record carries its own copy of the fit, as
+`membrane24` does: the fingerprints are checked inside one case, and
+`c1009_synthetic_bench.py --check` holds the copies of the datasets equal.
+Gate: `check_fit_then_simulate` arm (g).
+
 ### FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now PARTLY PAID
 
 **FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now

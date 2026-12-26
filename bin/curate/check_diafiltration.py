@@ -154,6 +154,36 @@ WHAT THIS GATE CHECKS.
   (r) WHAT A RECIPE MAY NOT DO is refused by name: `key mode`, a ratio of 2,
       another key, and a continuous feed from another vessel's `dischargeTo`.
 
+  (s) A RECIPE'S `when` ACTS WHERE IT HAPPENS (C1009 E2).  diafilter05's switch
+      asked by the concentration it had at 18487 s, instead of by that clock,
+      must land on 18487 s within the tolerance the run states.  It must land
+      there whatever the write interval (60 s or 600 s: the switch used to wait
+      for the next written row).  diafilter06 as shipped switches at C* =
+      c_gel/e: its instant against the quadrature of the gel law made here, and
+      its end, asked at 20 mg/L of salt, against N = J A t/V and the kept salt.
+      The product the case leaves has the salt that was asked, and polymer at C*.
+      A third fixture concentrates again after the wash, to 200 g/L: three
+      arcs, three conditions, and the salt of the PRODUCT is above the salt of
+      the vessel when the wash ended (design C1009, R10).
+
+  (u) WHAT A `when` AND AN `end` MAY NOT DO, refused by name: a quantity the
+      vessel does not publish, a value with a unit on a column that has none, a
+      `tolerance` under a fixed step, `end` with a vessel, an `end` that
+      already holds at the start.  And an `end` that never comes must say that
+      t_end is not the time to the target.  Under a fixed step the event acts
+      at the end of its step, less than deltaT late, as it always did.
+
+  (v) WHERE TO WASH, for the solute that forms a gel (C1009 E5).  On the four
+      gel cases every row of `cJ_PEG20000` is the row's own concentration
+      times its own flux, and `c_gelOverE_` is c_gel/e; the cases that use no
+      gel law publish none of it.  diafilter04 let run past C* must find its
+      largest c J at C*, worth k C*, whatever the write interval (60 s or
+      3000 s): the maximum is the law's, not the largest row's.  The shipped
+      cases stop at C* or just short of it, so they must say that no maximum
+      was passed.  And at a pressure of 0.4 bar the flux still belongs to the
+      pressure at C*: the largest c J sits at the corner where the gel limit
+      takes over, c = c_gel exp(-A_w dP/k), and NOT at c_gel/e.
+
 WHAT THIS GATE DOES **NOT** COVER, stated so its green line cannot imply it.
 Nothing here is validated against a measured diafiltration -- the NF270
 permeabilities and pore parameters are the records' own case-fitted
@@ -313,6 +343,41 @@ instead of the inventory difference (n0 - n)/V_perm:
 
     diafilter01 NaCl: c_permPooled = (n0 - n)/V_perm -- published 0.00125118244129, recomputed here 0.00182693130446
     diafilter03 NaCl: R_avg 0.27950642 lies outside the range of R_obs [0.55402306, 0.69119481] ...
+
+ARMS (s) (u), sabotage-verified 2026-12-26; OBSERVED output, abridged:
+
+  9. the driver never watches a condition inside the step (`watching` false):
+     the switch waits for the write point, as it did before E2.
+       (s) the switch asked by concentration, written every 60 s, was not located
+       (s) diafilter06: the switch at C*, against the quadrature of the gel
+         law [s]: the run gives 18540, by hand 18487.53422
+       (s) diafilter06: the salt of the product [kmol/m3]: the run gives
+         0.000339997066, by hand 0.00034221495
+ 10. the bracket of an event not closed (`while (false && b - a > tol)`):
+       (s) written every 60 s, the switch asked at diafilter05's own
+         concentration fell at 18491.7782 s and not at 18487 s (stated: at
+         most 5.89 s late)
+       (s) three arcs: the polymer of the product [kmol/m3]: 0.0100116687, by
+         hand 0.01
+ 11. `end` that does not end (`recipeEnded = false`):
+       (s) diafilter06: the salt of the product [kmol/m3]: the run gives
+         5.05215412e-06, by hand 0.00034221495
+       (u) under a fixed step of 20 s the event did not act at the end of its
+         step: [(8028.602006, 5.29e-05)] against 20000
+       (u) diafilter06_peg_nacl_to_targets_start: not refused by `at its start`
+
+ARM (v), sabotage-verified 2026-12-26; OBSERVED output, abridged:
+
+ 12. no search between the rows (`gelMaximum` returns the largest row):
+       (v) past3000: the largest c J is 1346.44317 g/(m2 h) at 110.363832 kg/m3
+         by hand; the run says 1326.26057935 at 91.8146932189 (passed: 1)
+ 13. `cJ_max_passed_` 1 as soon as c J rose, with no fall after it:
+       (v) diafilter05: c_gel/e is 110.363832 kg/m3 and the run stops short of
+         a maximum; it says 110.363832351 and passed 1
+ 14. the concentration of c J one part in a thousand off the bulk's:
+       (v) past60: the largest c J is 1346.44317 g/(m2 h) at 110.363832 kg/m3
+         by hand; the run says 1347.78961241 at 110.474194869 (passed: 1)
+     and the row arm, on every gel case.
 """
 
 import csv
@@ -343,16 +408,19 @@ RETAINED = "MgSO4"   # well rejected:  it must stay
 #  Machine level, with room for the summation order -- not a tolerance.  Every
 #  ledger record is a difference of accepted states, the solvent's included
 #  (W_out = W_in - (n_w - n_w,previous)), so the balance is an identity on any
-#  stepping (measured 3e-15 at worst over the six cases).
+#  stepping (measured 3e-15 at worst over the seven cases).
 CLOSURE_MAX = 1.0e-13
 
 CONC = "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash"
 WASH = "tutorials/batch/membrane/diafilter04b_peg_nacl_wash"
 ONE_RUN = "tutorials/batch/membrane/diafilter05_peg_nacl_one_run"
-SHIPPED = (CASE, FOULED, DSPMDE, CONC, WASH, ONE_RUN)
+TARGETS = "tutorials/batch/membrane/diafilter06_peg_nacl_to_targets"
+SHIPPED = (CASE, FOULED, DSPMDE, CONC, WASH, ONE_RUN, TARGETS)
 #  The one directory walk (last_holdup) reads the time directories of the gate's own
-#  scratch copy of a case.  What the gate judges is the built engine on the six cases.
+#  scratch copy of a case.  What the gate judges is the built engine on the seven cases.
 SCAN_ROOTS = ("src", "tutorials/batch/membrane/diafilter*")
+WHEN_S = 1.0e-4      # s: 1e-9 of error on c_b over d(ln c_b)/dt = 3.8e-4 1/s, times 40
+SALT_TARGET = 3.4221495e-4   # kmol/m3: 20 mg/L of NaCl, diafilter06's end
 SWITCH_S = 18487.0   # s, diafilter05's recipe and diafilter04's endTime
 ONE = 1.0e-6         # one run against the chain: the integrator's own error
 CLOSED = 5.0e-6      # a run at rtol 1e-9 against a closed form
@@ -611,6 +679,22 @@ def one_run_failures(k, k4, k4b, water):
         fl.append(f"diafilter05: washoutIdeal_NaCl {k['washoutIdeal_NaCl']:.9g} is not "
                   f"exp[-(1 - R0)(N + ln(V0/V))] = {mine:.9g}")
     return fl
+
+
+def gel_clock(V, V0, area, k_film, steps=4000):
+    """The time [s] the gel law takes from V0 to V, Simpson in ln V."""
+    a, b = math.log(V), math.log(V0)
+    h = (b - a) / steps
+    f = [math.exp(a + i * h)
+         / (area * k_film * math.log(C_GEL * math.exp(a + i * h) / M_PEG))
+         for i in range(steps + 1)]
+    return h / 3.0 * (f[0] + f[-1] + 4 * sum(f[1:-1:2]) + 2 * sum(f[2:-1:2]))
+
+
+def located(out):
+    """[(time, how late at most)] of the events a run says it located."""
+    return [(float(t), float(w)) for t, w in re.findall(
+        r"LOCATED at t = (\S+) s, at most (\S+) s late", out)]
 
 
 def main():
@@ -885,8 +969,13 @@ def main():
             if closed > CLOSURE_MAX:
                 failures.append(f"{name}: element closure {closed}, above "
                                 f"{CLOSURE_MAX:g}")
+            def again(tag, c=case):
+                d = scratch(c, tag)
+                if c == TARGETS:       # it restarts where its recipe has ended
+                    edit(d / "system" / "flowsheetDict", (r"(?s)\nrecipe\s*\(.*\Z", "\n"))
+                return d
             failures += liquid_failures(
-                name, cj, src, lambda tag, c=case: scratch(c, tag), run_at,
+                name, cj, src, again, run_at,
                 "constantVolume" in (src / "system" / "flowsheetDict").read_text())
 
         # ---- (o) one run against the chain --------------------------------
@@ -912,6 +1001,169 @@ def main():
         def ratio(t, value, key="diafiltrateRatio"):
             return (f"{{ time {t}; action setParameter; unit retentate; key {key}; "
                     f"value {value}; }}")
+
+        # ---- (s) a `when` acts where it happens ----------------------------
+        def ask(quantity, op, value, action, extra=""):
+            return (f"{{ when {{ unit retentate; quantity {quantity}; op {op}; "
+                    f"value {value!r}; {extra} }} action {action}; }}")
+
+        def asked(tag, *events, **control):
+            """diafilter06's vessel with this recipe and these controlDict entries."""
+            d = scratch(TARGETS, tag)
+            edit(d / "system" / "flowsheetDict", (r"(?s)\nrecipe\s*\(.*\Z", "\n"))
+            for key, value in control.items():
+                edit(d / "system" / "controlDict", (rf"{key}\s+[^;]+;", f"{key} {value};"))
+            return recipe(d, *events)
+
+        wash = "setParameter; unit retentate; key diafiltrateRatio; value 1"
+        stop = "setParameter; unit retentate; key diafiltrateRatio; value 0"
+        k5 = ran.get("diafilter05", {})
+        c5 = k5.get("n_PEG20000_final", 0.0) / k5.get("V_final_m3", 1.0)   # held by the wash
+        for every in (60, 600):
+            out = run_at(asked(f"when{every}", ask("c_b_PEG20000", "ge", c5, wash),
+                               writeInterval=every, endTime=20000))
+            j, at = result(out), located(out)
+            if j is None or len(at) != 1:
+                failures.append(f"(s) the switch asked by concentration, written every "
+                                f"{every} s, was not located: " + out[-300:])
+                continue
+            t = j["kpis"]["retentate"].get("arc1_tEnd_s", 0.0)
+            if at[0][1] > 1.0e-6 * every or abs(t - SWITCH_S) > 1.0e-6 * every + WHEN_S:
+                failures.append(f"(s) written every {every} s, the switch asked at "
+                                f"diafilter05's own concentration fell at {t:.9g} s and not "
+                                f"at {SWITCH_S:g} s (stated: at most {at[0][1]:g} s late)")
+
+        k6 = ran.get("diafilter06", {})
+        if k6:
+            AREA, K_FILM = 5.072, 3.3889e-6
+            V0, V = k6["V_initial_m3"], k6["V_final_m3"]
+            t1 = gel_clock(M_PEG * math.e / C_GEL, V0, AREA, K_FILM)
+            #  at C* the flux IS k_film, and the wash lasts N V/(A k_film)
+            t2 = k6["diavolumes"] * V / (AREA * K_FILM)
+            for what, got, want, tol in (
+                    ("the switch at C*, against the quadrature of the gel law [s]",
+                     k6.get("arc1_tEnd_s"), t1, ONE),
+                    ("the time to the salt target [s]", k6["t_end"], t1 + t2, ONE),
+                    ("the volume at C*, m_PEG e/c_gel [m3]", V, M_PEG * math.e / C_GEL, ONE),
+                    ("the salt of the product [kmol/m3]", k6["n_NaCl_final"] / V,
+                     SALT_TARGET, ONE)):
+                if differ(got, want, tol):
+                    failures.append(f"(s) diafilter06: {what}: the run gives {got}, "
+                                    f"by hand {want:.10g}")
+
+        c_end = 200.0 / 20000.0                          # kmol/m3, 200 g/L of polymer
+        out = run_at(asked("arcs", ask("c_b_PEG20000", "ge", C_GEL / math.e / 20000.0, wash),
+                           ask("c_b_NaCl", "le", SALT_TARGET, stop),
+                           ask("c_b_PEG20000", "ge", c_end, "end")))
+        j, at = result(out), located(out)
+        if j is None or len(at) != 3 or j["kpis"]["campaign"].get("ended_by_recipe") != 1:
+            failures.append("(s) concentrate, wash, concentrate, each asked by a "
+                            "concentration: the three events were not located: " + out[-300:])
+        else:
+            h = j["kpis"]["retentate"]
+            V = h["V_final_m3"]
+            t3 = (gel_clock(V, V0, AREA, K_FILM) - gel_clock(h["arc2_V_final_m3"], V0,
+                                                             AREA, K_FILM))
+            for what, got, want in (
+                    ("the polymer of the product [kmol/m3]", h["n_PEG20000_final"] / V, c_end),
+                    ("the third arc's time [s]", h["arc3_tEnd_s"] - h["arc3_tStart_s"], t3)):
+                if differ(got, want, CLOSED):
+                    failures.append(f"(s) three arcs: {what}: {got:.9g}, by hand {want:.9g}")
+            over = h["n_NaCl_final"] / V / SALT_TARGET - 1.0
+            if not 1.0e-4 < over < 1.0e-2:
+                failures.append(f"(s) three arcs: the last concentration changed the salt "
+                                f"of the product by {over:.3g} of its target -- the salt "
+                                "passes the membrane almost freely, and never quite")
+            if j["kpis"]["campaign"]["element_worst_closure_rel"] > CLOSURE_MAX:
+                failures.append("(s) three arcs: the elements do not close")
+
+        # ---- (u) what a `when` and an `end` may not do ----------------------
+        never = asked("never", ask("c_b_PEG20000", "ge", 1.0, "end"), endTime=600)
+        out = run_at(never)
+        j = result(out)
+        if (j is None or "t_end is not the time to that target" not in out
+                or j["kpis"]["campaign"].get("ended_by_recipe") != 0):
+            failures.append("(u) an `end` that never comes: the run does not say so")
+        c0 = 5.2e-4                                      # passed near 9 000 s
+        late = asked("step", ask("c_b_PEG20000", "ge", c0, "end"), endTime=20000)
+        exact = located(run_at(late))
+        edit(late / "system" / "controlDict", (r"timeStepping\s+adaptive;", ""),
+             (r"timeSteppingControl\s*\{[^}]*\}", ""), (r"deltaT\s+1;", "deltaT 20;"))
+        j = result(run_at(late))
+        if not exact or j is None or not (
+                -1e-3 < j["kpis"]["retentate"]["t_end"] - exact[0][0] < 20.0 + 1e-3):
+            failures.append("(u) under a fixed step of 20 s the event did not act at the "
+                            f"end of its step: {exact} against "
+                            f"{j and j['kpis']['retentate']['t_end']}")
+        fixed = asked("fixedtol", ask("c_b_PEG20000", "ge", c0, "end", "tolerance 1 s;"))
+        edit(fixed / "system" / "controlDict", (r"timeStepping\s+adaptive;", ""),
+             (r"timeSteppingControl\s*\{[^}]*\}", ""))
+        with_unit = asked("unit", ask("c_b_PEG20000", "ge", 110.0, "end"))
+        edit(with_unit / "system" / "flowsheetDict", (r"value 110.0;", "value 110 kg/m3;"))
+        for d, want in (
+                (asked("typo", ask("c_b_PEG", "ge", c0, "end")), "trajectory.csv: V_m3"),
+                (with_unit, "`value` carries a unit"),
+                (fixed, "acts at the end of the step of deltaT"),
+                (asked("vessel", ask("c_b_PEG20000", "ge", c0, "end; unit retentate")),
+                 "takes no other key"),
+                (asked("start", ask("c_b_PEG20000", "ge", 1.0e-6, "end")), "at its start")):
+            out = run_at(d)
+            if result(out) is not None or want not in out:
+                failures.append(f"(u) {d.name}: not refused by `{want}`: " + out[-300:])
+
+        # ---- (v) the gel solute's c J --------------------------------------
+        import csv
+        for case in SHIPPED:
+            name = Path(case).name.split("_")[0]
+            kk, gel = ran.get(name, {}), case in (CONC, WASH, ONE_RUN, TARGETS)
+            with open(Path(td) / f"{Path(case).name}_run" / "trajectory.csv") as f:
+                rows = list(csv.DictReader(f))
+            column = "retentate.cJ_PEG20000"
+            if not gel:
+                if any("cJ" in q or "gelOver" in q for q in list(kk) + list(rows[0])):
+                    failures.append(f"(v) {name}: no gel law, and a gel number is published")
+                continue
+            if column not in rows[0]:
+                failures.append(f"(v) {name}: no column {column}")
+                continue
+            for q in rows:
+                want = (float(q["retentate.c_b_PEG20000"]) * 20000.0
+                        * float(q["retentate.J_w_LMH"]))
+                if differ(float(q[column]), want, 3.0e-8):       # nine printed digits
+                    failures.append(f"(v) {name}: cJ {q[column]} is not c_b times the "
+                                    f"flux of its own row, {want:.9g} g/(m2 h)")
+                    break
+            if (differ(kk.get("c_gelOverE_PEG20000"), C_GEL / math.e, SAME)
+                    or kk.get("cJ_max_passed_PEG20000") != 0):
+                failures.append(f"(v) {name}: c_gel/e is {C_GEL / math.e:.9g} kg/m3 and the run "
+                                f"stops short of a maximum; it says "
+                                f"{kk.get('c_gelOverE_PEG20000')} and passed "
+                                f"{kk.get('cJ_max_passed_PEG20000')}")
+
+        k_LMH = 3.3889e-6 * 3.6e6
+        for tag, every, bar, end, c_at in (
+                ("past60", 60, None, 21000, C_GEL / math.e),
+                ("past3000", 3000, None, 21000, C_GEL / math.e),
+                ("corner", 600, 0.4, 70000, C_GEL * math.exp(-10.0 / k_LMH))):
+            d = scratch(CONC, tag)
+            edit(d / "system" / "controlDict", (r"endTime\s+[^;]+;", f"endTime {end};"),
+                 (r"writeInterval\s+[^;]+;", f"writeInterval {every};"))
+            if bar:                                    # A_w dP = 25 x 0.4 = 10 L/(m2 h)
+                edit(d / "system" / "flowsheetDict",
+                     (r"P_feed\s+[^;]+;", f"P_feed {1.01325 + bar} bar;"),
+                     (r"P_permeate\s+[^;]+;", "P_permeate 1.01325 bar;"))
+            j = result(run_at(d))
+            h = j["kpis"]["retentate"] if j else {}
+            flux = 10.0 if bar else k_LMH
+            #  A_w is 6.9444e-11 m/(s Pa), four parts in 1e6 below 25 L/(m2 h bar)
+            tol = 1.0e-5 if bar else SAME
+            if (h.get("cJ_max_passed_PEG20000") != 1
+                    or differ(h.get("c_atCJmax_PEG20000"), c_at, max(tol, 1.0e-6))
+                    or differ(h.get("cJ_max_PEG20000"), c_at * flux, tol)):
+                failures.append(f"(v) {tag}: the largest c J is {c_at * flux:.9g} g/(m2 h) at "
+                                f"{c_at:.9g} kg/m3 by hand; the run says "
+                                f"{h.get('cJ_max_PEG20000')} at {h.get('c_atCJmax_PEG20000')} "
+                                f"(passed: {h.get('cJ_max_passed_PEG20000')})")
 
         # ---- (p) a ratio between 0 and 1 ------------------------------------
         d = recipe(scratch(CONC, "half"), ratio(0, 0.5))
@@ -1098,7 +1350,7 @@ def main():
           "pooled permeate against the charge lies BELOW it ("
           f"{dk.get('R_avgVsInitialFeed_NaCl', float('nan')):.4f} NaCl) as a "
           "concentrating retentate dictates, ABOVE it on the washed-out "
-          "constant-volume run.  THE VOLUME IS THE LIQUID'S: each of the six "
+          "constant-volume run.  THE VOLUME IS THE LIQUID'S: each of the seven "
           "cases, restarted from its own last holdup, begins at the volume it "
           f"ended at ({SAME:g}), diafilter04b begins where diafilter04 ends "
           f"({g4['V_final_m3'] * 1e3:.4f} L), the make-up weighs what water "
@@ -1111,7 +1363,15 @@ def main():
           f"diafilter04b's in its second ({ONE:g}); a ratio of 0.5 meets its "
           "closed form; a charge and a draw in the middle of a run close at "
           "machine level; `key mode`, a ratio of 2 and a continuous feed are "
-          "refused by name.  NOT COVERED: agreement with any MEASURED "
+          "refused by name.  A CONDITION ACTS WHERE IT HAPPENS: the switch "
+          "asked by diafilter05's own concentration falls on its clock to 1e-6 "
+          "of the write interval, and diafilter06, asked for C* and for 20 mg/L "
+          f"of salt, switches at {k6['arc1_tEnd_s']:.2f} s and ends at "
+          f"{k6['t_end']:.2f} s, the instants made here by hand.  "
+          f"THE GEL SOLUTE'S c J is largest at c_gel/e, {C_GEL / math.e:.4f} "
+          "kg/m3, in a run that goes past it, and at the corner of the flux law "
+          "when the pressure is too low to reach the gel limit there.  "
+          "NOT COVERED: agreement with any MEASURED "
           "diafiltration or any measured fouling (the NF270 sets are the "
           "records' own case-fitted pedagogical ones and diafilter02's k is "
           "declared HYPOTHETICAL in its own header -- the tree carries no "

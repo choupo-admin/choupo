@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Membrane: UF10_labstak_fitted -- WRITTEN BY A PROPERTIES-MODE FIT, not by hand.
+
+  Operation 'fit_gel_bracket' of case 'diafilter07_peg_nacl_fitted_bench' (fitParameters,
+  residual kind membrane, model gelPolarisation) fitted the values marked FITTED
+  below to the datasets named in fit {}; every other value is base record
+  UF10_labstak's.  Fitted values are rounded to 6 significant figures,
+  and the verdict was taken at the rounded values.
+
+  A Process-mode run checks the fingerprints in fit {} before it uses this
+  record and REFUSES it, naming what changed, when a dataset, the fit block
+  or the base record has moved since: re-run the case in Properties mode
+  (runCase <case> props) to re-fit it.  An edit here is overwritten by the
+  next Properties-mode run.
+\*---------------------------------------------------------------------------*/
+
+name           UF10_labstak_fitted;
+kind           UF;
+manufacturer   "UF10_labstak";
+
+provenance     fittedToCase;
+fittedAgainst  diafilter07_peg_nacl_fitted_bench;
+
+A_w                   6.9444e-11;   // m/(s Pa), raw SI, held at UF10_labstak's value
+
+gel
+{
+    solute                PEG20000;
+    c_gel                 309.61;   // kg/m3, FITTED
+    sieving               { PEG20000 0; NaCl 0.99; }
+    source                "sieving DECLARED, not fitted: PEG 20 000 retained by a 10 kDa membrane, NaCl free to pass (membrane29_labstak_m20_peg_nacl)";
+}
+
+film
+{
+    k_film                3.2639e-06;   // m/s, FITTED
+    area                  0.036 m2;
+    T                     298.15 K;
+    conditions            "LabStak M20 stack, two 10 kDa sheets, recirculation 300 L/h";
+}
+MWCO           10000;   // Da
+
+fit
+{
+    origin            fitted;
+    method            "fitParameters, residual kind membrane, model gelPolarisation: Levenberg-Marquardt on fluxes, weighting absolute";
+    fittedInCase      diafilter07_peg_nacl_fitted_bench;
+    operation         fit_gel_bracket;
+    propsDict         "system/propsDict";
+    fitBlockSha256    "8f86c6fe1dedd99d10623fb9aadf821f420fa6da32e60d405896cdbcb94baaec";
+    baseRecord        UF10_labstak;
+    baseRecordSha256  "bd8831b3a8e369fa6a0e7202b74cfbd80e527bcb648be91b367cbc2f36be6520";
+    recordSha256      "e485ffdc6c424e621e328de1ce8f03f287b91ffc8b4074427ccbccaac6760fe1";
+    datasets
+    (
+        { role fit; dataset "constant/experimental/synthetic_designB_bracket150gL.dat"; sha256 "da431bf0207a75a6b1452c27870002544b379664a7483fe7146e32b4bb236e80"; }
+        { role validation; dataset "constant/experimental/synthetic_designA_upTo40gL.dat"; sha256 "8e6405d0854874496ae7d719610339fd462ddc3b5d77609ac588438ccbf418b1"; }
+    );
+    verdict           validated;
+    acceptance        { maxAADPercent 10; origin "declared before the fit, by this case: the fluxes of the other design within 10 percent on average, about three times the 3 percent reading sigma of the timed cylinder -- the same criterion as the water fit"; }
+    heldOut           { measurements 9; AADPercent 2.63792; }
+    inSample          { measurements 15; AADPercent 2.72221; chi2Reduced 0.00108388; }
+    identifiability   { conditionNumber 4.92816; maxAbsCorrelation 0.920848; }
+    values            // the 95 % half-width is t(dof) x the standard error
+    {
+        film
+        {
+            k_film  { origin fitted; stderr 7.11846e-08; ci95 1.53759e-07; unit "m/s"; }
+        }
+        gel
+        {
+            c_gel  { origin fitted; stderr 6.93534; ci95 14.9803; unit "kg/m3"; }
+        }
+    }
+    correlation
+    (
+        { a film.k_film; b gel.c_gel; r -0.920848; }
+    );
+}

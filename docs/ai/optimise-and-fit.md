@@ -98,6 +98,7 @@ exists, and what does not:
 | pure-component vapour pressure, heat capacity | `vaporPressureFit`, `heatCapacityFit` | `fit/psat01_antoine_recovery`, `fit/cp01_polynomial_recovery` |
 | adsorption equilibrium points | `fitParameters`, `kind isotherm` | `adsorption/isotherm02_fit_jaschik` |
 | membrane rejection or flux against pressure | `fitParameters`, `kind membrane` | `membrane/labban2017_dspmde_validation`, `membrane/dspmde02_lab_characterisation_template` |
+| ultrafiltration flux on the plateau, at several concentrations (film coefficient and gel concentration) | `fitParameters`, `kind membrane`, `model gelPolarisation` | `../steady/membranes/membrane30_uf_bench_fit` |
 | batch concentration against time (one or several isotherms), nth order | `kinetics1D`: several isotherms `fit ( k0 Ea )`; one isotherm, write NO `k` and the op regresses it from the points (a declared `k` is the forward model, not a fit) | `kinetics/rate01_arrhenius_recovery`, `compare/compare_kinetics_order` |
 | plant flow meters that do not close a balance | `dataReconciliation` | `reconciliation/reconcile01_recycle_loop` |
 

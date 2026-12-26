@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  PROPERTIES & DATA MODE of diafilter07_peg_nacl_fitted_bench (choupoProps): the
+  operation `fit_gel_bracket` of steady/membranes/membrane30_uf_bench_fit, on
+  copies of its two GENERATED designs (bin/curate/c1009_synthetic_bench.py writes
+  both places and its --check compares both).  It writes the membrane record the
+  campaign reads.  That case fits the other design too and says what it costs.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        // POINTS ON BOTH SIDES OF c_gel/e: PEG 20 to 150 g/L fitted; this fit writes the membrane record
+        name      fit_gel_bracket;
+        type      fitParameters;
+        parameters
+        (
+            { path k_film;                         initial 1.0e-5; min 1.0e-7; max 1.0e-3; }   // m/s
+            { path transportParameters.gel.c_gel;  initial 150;    min 10;     max 5000;  }    // kg/m3
+        );
+        evidence
+        (
+            { dataset "constant/experimental/synthetic_designB_bracket150gL.dat"; role fit; }
+            { dataset "constant/experimental/synthetic_designA_upTo40gL.dat"; role validation; }
+        );
+        acceptance
+        {
+            maxAAD  10 percent;
+            origin  "declared before the fit, by this case: the fluxes of the other design within 10 percent on average, about three times the 3 percent reading sigma of the timed cylinder -- the same criterion as the water fit";
+        }
+        residual
+        {
+            kind        membrane;
+            model       gelPolarisation;
+            membrane    UF10_labstak;
+            weighting   absolute;
+            film
+            {
+                area        0.036 m2;
+                conditions  "LabStak M20 stack, two 10 kDa sheets, recirculation 300 L/h";
+            }
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "sieving DECLARED, not fitted: PEG 20 000 retained by a 10 kDa membrane, NaCl free to pass (membrane29_labstak_m20_peg_nacl)";
+                }
+            }
+        }
+        output { record "constant/assets/UF10_labstak_fitted.dat"; }
+        options { maxIter 60; tolerance 1.0e-12; fdStep 1.0e-4; lambda0 1.0e-2; }
+    }
+);

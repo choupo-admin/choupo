@@ -52,9 +52,9 @@ void GelPolarisation::readParameters(const DictPtr& params)
                 ? " -- c_g and S are declared numbers; the case must say where"
                   " they come from (a measurement, a paper, or \"hypothetical"
                   " teaching value\")" : ""));
-    gelSolute_ = g->lookupWord("solute");
-    cGelMass_  = g->lookupScalar("c_gel");
-    if (!(cGelMass_ > 0.0))
+    gel_.solute = g->lookupWord("solute");
+    gel_.c_gel  = g->lookupScalar("c_gel");
+    if (!(gel_.c_gel > 0.0))
         throw std::runtime_error(ctx + ": c_gel must be positive");
     auto s = g->subDict("sieving");
     for (const auto& k : s->keys())
@@ -89,11 +89,11 @@ TransportSolution GelPolarisation::localFluxes(const TransportContext& ctx) cons
                 " gel { sieving { " + nm + " <S>; } }");
         S[s] = it->second;
         k[s] = ctx.polarisation.kFilm(ctx.hydraulics, s);
-        if (nm == gelSolute_) g = s;
+        if (nm == gel_.solute) g = s;
     }
     if (g == Ns)
         throw std::runtime_error("transport gelPolarisation: the gel-forming"
-            " solute '" + gelSolute_ + "' is not a solute of this feed");
+            " solute '" + gel_.solute + "' is not a solute of this feed");
 
     TransportSolution sol;
     sol.c_m.assign(Ns, 0.0);
@@ -103,7 +103,7 @@ TransportSolution GelPolarisation::localFluxes(const TransportContext& ctx) cons
     if (dP <= 0.0) { sol.J_w = 0.0; return sol; }
 
     //  The gel concentration in the module's units (kmol/m3).
-    const scalar cg = cGelMass_ / ctx.thermo.comp(ctx.soluteIdx[g]).MW();
+    const scalar cg = gel_.c_gel / ctx.thermo.comp(ctx.soluteIdx[g]).MW();
     auto wall = [&](std::size_t s, scalar J)
     {
         const scalar e = std::exp(J / k[s]);

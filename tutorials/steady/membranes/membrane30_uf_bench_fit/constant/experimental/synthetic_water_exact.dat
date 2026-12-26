@@ -6,8 +6,7 @@
   case steady/membranes/membrane29_labstak_m20_peg_nacl (its declared model
   fingerprint 3e571867e997); the engine computed every noise-free
   flux and rejection, this file's noise is the generator's:
-    seed 1009; flux relative sigma 0.03 (timed measuring cylinder);
-    observed NaCl rejection absolute sigma 0.02 (conductivity meter).
+    seed 1009; flux relative sigma 0.03 (timed measuring cylinder).
     Columns: dP in Pa (feed minus permeate, no pressure drop along the channel),
     Jv_measured the engine's permeate flux in m/s.  The feed is NaCl at a trace
     (0.001 mol/m3) because the fit grammar needs a solute: its osmotic

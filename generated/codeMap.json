@@ -1132,6 +1132,9 @@
   "EvaporatorSize": [
    "src/postProcessing/sizing/EvaporatorSize.H"
   ],
+  "EventOutcome": [
+   "src/solver/ODE/EventLocation.H"
+  ],
   "EvidenceDataset": [
    "src/propertyOps/EvidencePartition.H"
   ],
@@ -1346,8 +1349,14 @@
   "GasStoreSize": [
    "src/postProcessing/sizing/GasStoreSize.H"
   ],
+  "GelLimit": [
+   "src/unitOperations/membrane/transport/TransportModel.H"
+  ],
   "GelPolarisation": [
    "src/unitOperations/membrane/transport/GelPolarisation.H"
+  ],
+  "GelSample": [
+   "src/unitOperations/batch/BatchDiafilter.H"
   ],
   "Geometry": [
    "src/unitOperations/distillation/PackingBS.H",
@@ -5042,6 +5051,7 @@
    "src/solver/Convergence.H",
    "src/solver/NewtonRaphson.H",
    "src/solver/ODE/AdaptiveTimeStep.H",
+   "src/solver/ODE/EventLocation.H",
    "src/solver/ODE/ODEIntegrator.H",
    "src/solver/ParallelFor.H",
    "src/solver/SparseLU.H",
@@ -17655,6 +17665,7 @@
    "src/unitOperations/batch/BatchUnitOperation.H",
    "src/unitOperations/membrane/BulkConversion.H",
    "src/unitOperations/membrane/MembraneTypedProperties.H",
+   "src/unitOperations/membrane/RecordedGelFilm.H",
    "src/unitOperations/membrane/massTransfer/MassTransferModel.H",
    "src/unitOperations/membrane/massTransfer/Polarisation.H",
    "src/unitOperations/membrane/osmotic/OsmoticModel.H",
@@ -21601,6 +21612,20 @@
    "src/unitOperations/membrane/RatedTestInversion.H",
    "src/unitOperations/membrane/SpiralWoundModule.H"
   ],
+  "src/unitOperations/membrane/RecordedGelFilm.cpp": [
+   "src/core/Advisory.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/PropertySourceLog.H",
+   "src/core/Types.H",
+   "src/thermo/membrane/Membrane.H",
+   "src/thermo/membrane/MembraneRegistry.H",
+   "src/thermo/transport/StokesEinstein.H",
+   "src/unitOperations/membrane/RecordedGelFilm.H",
+   "src/unitOperations/membrane/transport/../massTransfer/MassTransferModel.H",
+   "src/unitOperations/membrane/transport/../massTransfer/Polarisation.H",
+   "src/unitOperations/membrane/transport/TransportModel.H"
+  ],
   "src/unitOperations/membrane/SpiralWoundModule.cpp": [
    "src/core/Advisory.H",
    "src/core/CacheGuard.H",
@@ -21665,6 +21690,7 @@
    "src/unitOperations/membrane/BulkConversion.H",
    "src/unitOperations/membrane/MembraneTypedProperties.H",
    "src/unitOperations/membrane/RatedTestInversion.H",
+   "src/unitOperations/membrane/RecordedGelFilm.H",
    "src/unitOperations/membrane/SpiralWoundModule.H",
    "src/unitOperations/membrane/massTransfer/MassTransferModel.H",
    "src/unitOperations/membrane/massTransfer/Polarisation.H",
@@ -25057,6 +25083,7 @@
    "src/unitOperations/hydraulics/PneumaticConveyor.cpp",
    "src/unitOperations/membrane/AqueousSplit.cpp",
    "src/unitOperations/membrane/RatedTestInversion.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/massTransfer/InterfaceBalance.cpp",
    "src/unitOperations/membrane/massTransfer/Polarisation.cpp",
@@ -26649,6 +26676,7 @@
    "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp",
    "src/unitOperations/membrane/AqueousSplit.cpp",
    "src/unitOperations/membrane/RatedTestInversion.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/massTransfer/InterfaceBalance.cpp",
    "src/unitOperations/membrane/massTransfer/MassTransferModel.cpp",
@@ -27164,6 +27192,7 @@
    "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp",
    "src/unitOperations/membrane/AqueousSplit.cpp",
    "src/unitOperations/membrane/RatedTestInversion.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/massTransfer/InterfaceBalance.cpp",
    "src/unitOperations/membrane/massTransfer/MassTransferModel.cpp",
@@ -28733,6 +28762,7 @@
    "src/unitOperations/heatTransfer/SprayDryer.cpp",
    "src/unitOperations/hydraulics/Pipe.cpp",
    "src/unitOperations/membrane/RatedTestInversion.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/massTransfer/InterfaceBalance.cpp",
    "src/unitOperations/membrane/massTransfer/Polarisation.cpp",
@@ -30100,6 +30130,7 @@
    "src/unitOperations/hydraulics/packedBed/ErgunEquation.cpp",
    "src/unitOperations/membrane/AqueousSplit.cpp",
    "src/unitOperations/membrane/RatedTestInversion.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/massTransfer/InterfaceBalance.cpp",
    "src/unitOperations/membrane/massTransfer/MassTransferModel.cpp",
@@ -33106,6 +33137,9 @@
   "src/solver/ODE/EulerSI.H": [
    "src/solver/ODE/EulerSI.cpp",
    "src/solver/ODE/ODEIntegrator.cpp"
+  ],
+  "src/solver/ODE/EventLocation.H": [
+   "src/applications/choupoBatch/main.cpp"
   ],
   "src/solver/ODE/Jacobian.H": [
    "src/solver/ODE/EulerSI.cpp",
@@ -39987,6 +40021,7 @@
    "src/thermo/membrane/Membrane.cpp",
    "src/thermo/membrane/MembraneRegistry.cpp",
    "src/unitOperations/batch/BatchDiafilter.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/transport/DSPM_DE.cpp"
   ],
@@ -40019,6 +40054,7 @@
    "src/propertyOps/PoreTransportBench.cpp",
    "src/thermo/membrane/MembraneRegistry.cpp",
    "src/unitOperations/batch/BatchDiafilter.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp"
   ],
   "src/thermo/phase/DissolutionAnchor.H": [
@@ -42149,6 +42185,7 @@
    "src/unitOperations/heatTransfer/SprayDryer.cpp",
    "src/unitOperations/hydraulics/Pipe.cpp",
    "src/unitOperations/membrane/RatedTestInversion.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/massTransfer/InterfaceBalance.cpp",
    "src/unitOperations/membrane/massTransfer/Polarisation.cpp",
@@ -44018,6 +44055,11 @@
    "src/unitOperations/membrane/RatedTestInversion.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp"
   ],
+  "src/unitOperations/membrane/RecordedGelFilm.H": [
+   "src/unitOperations/batch/BatchDiafilter.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
+   "src/unitOperations/membrane/SpiralWoundModule.cpp"
+  ],
   "src/unitOperations/membrane/SpiralWoundModule.H": [
    "src/unitOperations/UnitOperation.cpp",
    "src/unitOperations/membrane/RatedTestInversion.cpp",
@@ -44082,6 +44124,7 @@
   ],
   "src/unitOperations/membrane/transport/../massTransfer/MassTransferModel.H": [
    "src/unitOperations/batch/BatchUnitOperation.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/transport/ConstantRejection.cpp",
    "src/unitOperations/membrane/transport/DSPM_DE.cpp",
    "src/unitOperations/membrane/transport/GelPolarisation.cpp",
@@ -44093,6 +44136,7 @@
   ],
   "src/unitOperations/membrane/transport/../massTransfer/Polarisation.H": [
    "src/unitOperations/batch/BatchUnitOperation.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/transport/ConstantRejection.cpp",
    "src/unitOperations/membrane/transport/DSPM_DE.cpp",
    "src/unitOperations/membrane/transport/GelPolarisation.cpp",
@@ -44139,6 +44183,7 @@
    "src/propertyOps/PoreTransportBench.cpp",
    "src/unitOperations/batch/BatchDiafilter.cpp",
    "src/unitOperations/batch/BatchUnitOperation.cpp",
+   "src/unitOperations/membrane/RecordedGelFilm.cpp",
    "src/unitOperations/membrane/SpiralWoundModule.cpp",
    "src/unitOperations/membrane/transport/ConstantRejection.cpp",
    "src/unitOperations/membrane/transport/DSPM_DE.cpp",

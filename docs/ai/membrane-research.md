@@ -245,7 +245,7 @@ publish carries whatever licence you give it.
 
 `tutorials/plant/swro01_campoDalias` runs the plant's water analysis as ion components (eleven ions, boric and silicic acid) on Pitzer-HMW: the pH is solved (`pH solve;` in the split, section `sec:aqueous-split-ph`), boron is split at each module's solved pH, a `reagentDoser` takes the first-pass permeate to pH 10, the module flux reads `osmotic { model package; }` (`sec:osmotic-package`), `constantRejection ( sameAs <solute> )` ties ions to one rejection (`sec:constant-rejection-sameas`), and the pressure exchanger carries a declared installed rotor count and an adiabatic energy balance (`sec:px-energy`).  Numbers (README of the case): 2.646 kWh/m3 of product, W_sep_min 1.025 kWh/m3, eta_II 0.387, product boron 0.445 mg/L.  The modules are isothermal by hypothesis; a flowsheet pass costs about 47 s.
 
-## 6. Ultrafiltration bench: the water permeability (membrane30_uf_bench_fit)
+## 6. Ultrafiltration bench: permeability, film and gel (membrane30_uf_bench_fit)
 
 `tutorials/steady/membranes/membrane30_uf_bench_fit` fits `A_w` of a
 flat-sheet ultrafiltration membrane from pure-water fluxes: rows `dP` (Pa)
@@ -256,9 +256,45 @@ rules of the grammar the case measured:
   solute: every modelled flux is 0, chi2 equals the number of points and the
   normal matrix is singular.  The case writes NaCl at 0.001 mol/m3 (osmotic
   pressure about 5 Pa) and says so;
-* the gel-polarisation law is refused by name; a NaCl rejection of the gel
-  law is the declared sieving, scored with `model constantRejection` and no
-  free parameter (a prediction), never fitted.
+* a NaCl rejection of the gel law is the declared sieving, scored with
+  `model constantRejection` and no free parameter (a prediction), never fitted.
+
+**The gel law's fit** (`model gelPolarisation`; Theory Guide
+`sec:uf-fit-from-bench`).  Free paths: `k_film` (m/s),
+`transportParameters.gel.c_gel` (kg/m3) and `A_w`; a sieving coefficient is
+refused.  Rows `dP` + `Jv_measured`, the feed in `c_<component>` columns; no
+`rejection` word is needed without an R_ column:
+
+```
+parameters
+(
+    { path k_film;                         initial 1.0e-5; min 1.0e-7; max 1.0e-3; }
+    { path transportParameters.gel.c_gel;  initial 150;    min 10;     max 5000;  }
+);
+residual
+{
+    kind membrane;  model gelPolarisation;  membrane UF10_labstak;  weighting absolute;
+    film { area 0.036 m2; conditions "the bench: channel and flow"; }   // needed to write a record
+    transportParameters { gel { solute PEG20000; sieving { PEG20000 0.0; NaCl 0.99; } source "..."; } }
+}
+output { record "constant/assets/UF10_labstak_fitted.dat"; }
+```
+
+A free number is not typed as well.  Results: `fit.<i>.value`, `fit.<i>.ci95`,
+`corr.0.1`, `evidence_cMin_<gel>` and `evidence_cMax_<gel>` (kg/m3, the fitted
+rows), `c_gelOverE_<gel>` with `c_gelOverE_ci95_<gel>`, and
+`n_pressureControlled` (rows that say nothing of the film).  Points far below
+c_gel do not fix it: on generated data 5 to 40 g/L give 285 +/- 70 kg/m3, 20 to
+150 g/L give 310 +/- 15, for a rig of 300.
+
+**Reading the record.**  `membrane UF10_labstak_fitted; transport
+gelPolarisation;` with no `transportParameters {}` and no `k_film` takes the
+gel and the film from it, in `spiralWoundModule` and in `batchDiafilter`.  The
+film belongs to the bench: with another area or temperature the case must write
+`filmTransfer "why it holds";` or type its own `k_film`.  A gel in both places
+is refused.  Witness of the campaign:
+`tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench` (its own fit in
+Properties mode, `runCase <case> props`).
 
 Generated datasets (`source synthetic`, `bin/curate/c1009_synthetic_bench.py`,
 seed and sigmas in each header) are announced by the fit as GENERATED; a

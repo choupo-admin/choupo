@@ -1,0 +1,50 @@
+/*---------------------------------------------------------------------------*\
+  diafilter07_peg_nacl_fitted_bench / system/flowsheetDict -- the campaign of
+  diafilter06, on the record fitted to the bench.  c_gel, the sieving and k_film
+  come from that record, so none is typed here.  Area and pressure are the hand
+  design of the 1000 L problem, as diafilter04.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        retentate;
+        type        batchDiafilter;
+
+        operation
+        {
+            membrane     UF10_labstak_fitted; // written by the fit in system/propsDict
+            transport    gelPolarisation;
+            mode         concentration;       // how the run STARTS; the recipe changes it
+
+            area         5.072;               // m2 -- hand design of the 1000 L problem
+            P_feed       6.01325 bar;         // 1.01325 + 5 bar: TMP 5 bar
+            P_permeate   1.01325 bar;
+
+            //  The film was measured on 0.036 m2.  Taking it to 5.072 m2 is an
+            //  ASSUMPTION; the run prints it and lists it with its warnings.
+            filmTransfer "the same channel and the same crossflow velocity as the bench: more membrane pairs in parallel, not a longer path";
+        }
+    }
+);
+
+recipe
+(
+    //  The switch, asked by the concentration and not by a clock.  The value is
+    //  in the unit of the column c_b_PEG20000 of trajectory.csv, kmol/m3:
+    //  C* = c_gel/e = 309.61/2.71828 = 113.899 kg/m3, over 20 000 kg/kmol, with
+    //  the c_gel of the fitted record.  The run prints c_gelOverE_PEG20000: if
+    //  the fit changes, take the new value from there.
+    {
+        when    { unit retentate; quantity c_b_PEG20000; op ge; value 5.6949577e-3; }
+        action  setParameter; unit retentate; key diafiltrateRatio; value 1;
+    }
+
+    //  The end, asked by the salt of the product.  The wash is the last step, so
+    //  what the vessel holds then IS the product: 20 mg/L of NaCl, over
+    //  58.4428 kg/kmol, in kmol/m3.
+    {
+        when    { unit retentate; quantity c_b_NaCl; op le; value 3.4221495e-4; }
+        action  end;
+    }
+);

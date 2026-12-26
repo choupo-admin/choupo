@@ -11,22 +11,25 @@ ultrafiltration laboratory: the case `steady/membranes/membrane29_labstak_m20_pe
 (its A_w, k_film, gel concentration and sieving are the DECLARED model, read by the
 engine from that case's own files).  For every (concentration, pressure) point of a
 declared experimental design the generator runs the ENGINE on a scratch copy of that
-case, reads the permeate flux and the observed NaCl rejection it printed, and
-multiplies the flux by a seeded Gaussian of declared relative sigma and adds a
-seeded Gaussian of declared absolute sigma to the rejection.  No physics is
+case, reads the permeate flux it printed, and
+multiplies the flux by a seeded Gaussian of declared relative sigma.  No physics is
 evaluated here: the model is the engine's, this file draws the noise.
 
 THE DESIGNS (review of C1009, R3):
   water   pure water, TMP 1 to 6 bar: the readings that fix A_w, exact and noisy;
   designA the course's own range: PEG 5, 20 and 40 g/L at TMP 2, 4 and 6 bar;
   designB points that bracket c_gel/e: PEG 20, 60, 100, 130 and 150 g/L at the same
-          three pressures (c_gel/e of the reference is 110 g/L).
+          three pressures (c_gel/e of the reference is 110 g/L);
+  designA, exact: the first without noise, on a membrane a million times smaller
+          (3.6e-8 m2), so that the channel does not concentrate its own feed (on the
+          rig's 0.036 m2 the bulk rises by up to 0.6 % from inlet to outlet, and the
+          mean flux is 1e-3 below the flux at the inlet).  The witness of the gel fit.
+The PEG designs carry the flux only: the gel fit frees the film coefficient and c_gel,
+and the salt's sieving is declared (R2).
 
 THE NOISE, declared (and written in each dataset's header, with its reason):
   seed 1009; flux: relative sigma 0.03 (the timed measuring cylinder: a sample of about
-  10 mL read to a fraction of a mL over 15 to 70 s); observed NaCl rejection: absolute
-  sigma 0.02 (a conductivity meter calibrated in water, read to a few per cent of the
-  permeate value).  The draws come from random.Random(seed), in the order the files are
+  10 mL read to a fraction of a mL over 15 to 70 s).  The draws come from random.Random(seed), in the order the files are
   written, so the output is reproducible byte for byte.
 
 THE PURE-WATER PROBLEM.  The fit grammar's feed must hold a SOLUTE (a feed of water
@@ -44,12 +47,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REF = ROOT / "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl"
 OUT = ROOT / "tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental"
+BATCH = ROOT / "tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench/constant/experimental"
+BATCH_FILES = ("synthetic_designA_upTo40gL.dat", "synthetic_designB_bracket150gL.dat")
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 B, E = "<<<Choupo:result-begin>>>", "<<<Choupo:result-end>>>"
 
 SEED = 1009
 SIG_J = 0.03           # relative, flux
-SIG_R = 0.02           # absolute, observed rejection
 C_TRACE = 0.001        # mol/m3 NaCl in a pure-water row
 BAR = 1.0e5
 FEED_PA = 701325.0     # the reference rig's feed pressure; TMP = feed - permeate
@@ -77,7 +81,7 @@ def fingerprint():
 
 
 def run_point(tmp, module, c_peg, tmp_bar):
-    """One engine run of the scratch copy: returns (c_PEG, c_NaCl in mol/m3, J_w in m/s, R_obs_NaCl)."""
+    """One engine run of the scratch copy: returns (c_PEG, c_NaCl in mol/m3, J_w in m/s)."""
     m_peg = c_peg * Q_LH / 1000.0                       # kg/h
     m_nacl = 0.0 if module == "modWater" else 1.0 * Q_LH / 1000.0
     water = (Q_LH - m_peg - m_nacl) / MW_WATER          # kmol/h, a rho of 1000 kg/m3 (the unit prints the true feed)
@@ -98,7 +102,7 @@ def run_point(tmp, module, c_peg, tmp_bar):
     res = json.loads(o[o.index(B) + len(B):o.index(E)], strict=False)
     k = res["kpis"][module]
     col = res["profiles"][module]["columns"]
-    return (col["c_b_PEG20000"][0] * 1000.0, col["c_b_NaCl"][0] * 1000.0, k["J_w_avg"], k["R_obs_NaCl"])
+    return (col["c_b_PEG20000"][0] * 1000.0, col["c_b_NaCl"][0] * 1000.0, k["J_w_avg"])
 
 
 def sixsig(x):
@@ -114,8 +118,7 @@ def header(title, lines, fingerprint_):
         "  case steady/membranes/membrane29_labstak_m20_peg_nacl (its declared model\n"
         f"  fingerprint {fingerprint_}); the engine computed every noise-free\n"
         "  flux and rejection, this file's noise is the generator's:\n"
-        f"    seed {SEED}; flux relative sigma {SIG_J} (timed measuring cylinder);\n"
-        f"    observed NaCl rejection absolute sigma {SIG_R} (conductivity meter).\n"
+        f"    seed {SEED}; flux relative sigma {SIG_J} (timed measuring cylinder).\n"
         + "".join(f"  {ln}\n" for ln in lines) +
         "  The role this dataset plays -- fit or held out -- is declared by the\n"
         "  operation that reads it, never here.  Do not edit: --check re-runs it.\n"
@@ -169,39 +172,58 @@ def build():
             "columns\n(\n    { name dP;           unit Pa; }\n    { name Jv_measured; unit m/s; }\n);\n\n"
             "data\n(\n" + "\n".join(f"  {sixsig(t * BAR)}  {sixsig(j)}" for t, j in rows) + "\n);\n")
 
-    # ---- the two PEG designs ---------------------------------------------------------------------
+    # ---- the two PEG designs, and the first without noise ----------------------------------------
+    def design(name, title, lines, identity, rows, digits):
+        files[name] = (
+            header(title,
+                   ["  Columns: dP in Pa; c_PEG20000 and c_NaCl the feed concentrations the engine",
+                    "  printed at the module inlet (mol/m3; 1 mol/m3 of PEG 20 000 is 20 g/L);",
+                    "  Jv_measured in m/s."] + lines, fp)
+            + "property     membrane.rejection;\nmembrane     UF10_labstak;\n\n"
+            + prov(identity)
+            + "T            298.15 K;\n\n"
+            "columns\n(\n    { name dP;          unit Pa; }\n    { name c_PEG20000;  unit mol/m3; }\n"
+            "    { name c_NaCl;      unit mol/m3; }\n    { name Jv_measured; unit m/s; }\n);\n\n"
+            "data\n(\n" + "\n".join("  " + "  ".join(f"{v:.{digits}g}" for v in r) for r in rows) + "\n);\n")
+
     for tag, (concs, tmps), what in (
             ("designA_upTo40gL", DESIGN_A, "PEG 5, 20 and 40 g/L at TMP 2, 4, 6 bar (the range the groups measured)"),
             ("designB_bracket150gL", DESIGN_B, "PEG 20, 60, 100, 130 and 150 g/L at TMP 2, 4, 6 bar (brackets c_gel/e)")):
         rows = []
         for c in concs:
             for t in tmps:
-                cp, cn, j, r = run_point(tmp, "modPEG20", float(c), t)
-                rows.append((t * BAR, cp, cn, noisy_j(j), r + rng.gauss(0.0, SIG_R)))
-        files[f"synthetic_{tag}.dat"] = (
-            header(f"PEG 20 000 + NaCl, NOISY: {what}.",
-                   ["  Columns: dP in Pa; c_PEG20000 and c_NaCl the feed concentrations the engine",
-                    "  printed at the module inlet (mol/m3; 1 mol/m3 of PEG 20 000 is 20 g/L); Jv_measured",
-                    "  in m/s; R_NaCl the OBSERVED rejection (1 - c_p/c_b) with its noise.  The gel law",
-                    "  cannot return a negative rejection; a negative draw here is the noise alone."], fp)
-            + "property     membrane.rejection;\nmembrane     UF10_labstak;\n\n"
-            + prov("noisy draws of the declared reference rig")
-            + "T            298.15 K;\n\n"
-            "columns\n(\n    { name dP;          unit Pa; }\n    { name c_PEG20000;  unit mol/m3; }\n"
-            "    { name c_NaCl;      unit mol/m3; }\n    { name Jv_measured; unit m/s; }\n    { name R_NaCl;     unit -; }\n);\n\n"
-            "data\n(\n" + "\n".join("  " + "  ".join(sixsig(v) for v in r) for r in rows) + "\n);\n")
+                cp, cn, j = run_point(tmp, "modPEG20", float(c), t)
+                rows.append((t * BAR, cp, cn, noisy_j(j)))
+        design(f"synthetic_{tag}.dat", f"PEG 20 000 + NaCl, NOISY: {what}.", [],
+               "noisy draws of the declared reference rig", rows, 6)
+
+    fs = tmp / "system/flowsheetDict"
+    small, n = re.subn(r"area(\s+)0\.036;", r"area\g<1>3.6e-8;", fs.read_text())
+    if not n:
+        sys.exit("the reference rig no longer declares `area 0.036;`")
+    fs.write_text(small)
+    design("synthetic_designA_exact.dat",
+           "PEG 20 000 + NaCl, NOISE-FREE: PEG 5, 20 and 40 g/L at TMP 2, 4, 6 bar (the witness of the gel fit).",
+           ["  A membrane of 3.6e-8 m2, a millionth of the rig's: the feed leaves as it came",
+            "  and the flux is the law's at the concentration of its row."],
+           "the exact output of the declared reference rig, no noise",
+           [(t * BAR,) + run_point(tmp, "modPEG20", float(c), t) for c in DESIGN_A[0] for t in DESIGN_A[1]], 10)
     shutil.rmtree(tmp, ignore_errors=True)
     return files
 
 
 if __name__ == "__main__":
     files = build()
+    #  the campaign that carries its own fit (two designs) reads copies, held equal here
+    want = {OUT / n: t for n, t in files.items()}
+    want.update({BATCH / n: files[n] for n in BATCH_FILES})
     if "--check" in sys.argv:
-        bad = [n for n, t in files.items() if not (OUT / n).exists() or (OUT / n).read_text() != t]
+        bad = [str(p.relative_to(ROOT)) for p, t in want.items() if not p.exists() or p.read_text() != t]
         for n in bad:
             print("STALE:", n)
         sys.exit(1 if bad else 0)
-    OUT.mkdir(parents=True, exist_ok=True)
-    for n, t in files.items():
-        (OUT / n).write_text(t)
-    print("wrote", len(files), "datasets to", OUT.relative_to(ROOT))
+    for p in want:
+        p.parent.mkdir(parents=True, exist_ok=True)
+    for p, t in want.items():
+        p.write_text(t)
+    print("wrote", len(want), "dataset files under tutorials/")

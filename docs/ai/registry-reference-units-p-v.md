@@ -203,6 +203,7 @@ P_permeate* n [Pa] >0
 dP_feed_total n [Pa] >=0
 interElementDP n [Pa] >=0
 k_film n [m/s] >0
+filmTransfer s
 nNodes i >=2
 transport s
 transportParameters o

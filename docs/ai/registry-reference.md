@@ -14,8 +14,8 @@ Registered names: 64 steady units, 9 batch vessels, 4 time-integrated units, 67 
 - [`registry-reference-units-a-d.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-d.md): Steady units, 16 entries, `absorber` to `distillationColumn`
 - [`registry-reference-units-e-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-e-p.md): Steady units, 19 entries, `ejector` to `pfr`
 - [`registry-reference-units-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-p-v.md): Steady units, 20 entries, `phaseChanger` to `valve`
-- [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 21 entries, `activityCoefficients` to `freezingPoint`
-- [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 21 entries, `frictionBench` to `polarisationIndex`
+- [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 20 entries, `activityCoefficients` to `freezePath`
+- [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 22 entries, `freezingPoint` to `polarisationIndex`
 - [`registry-reference-props-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-p-v.md): Property operations, 25 entries, `poreTransport` to `vleConsistency`
 
 ## Registries (the `model` / `type` words each factory accepts)
@@ -111,7 +111,8 @@ mode* s {concentration|constantVolume}
 area* n [m2] >0
 P_feed* n [Pa] >0
 P_permeate* n [Pa] >=0
-k_film* n [m/s] >0
+k_film n [m/s] >0
+filmTransfer s
 osmotic o
 osmotic.model* s {vanHoff|pitzer}
 fouling o
@@ -226,6 +227,6 @@ eta* n >=0 <=1
 - Registered with no schema: `batchAdsorber`, `batchCrystalliser`, `batchReactor`, `batchStill`, `fixedBedAdsorber`.
 - Schema with no registered type: none.
 - Registries whose names the scanner cannot read: none (they register by another form; read the class).
-- Word keys: 162 of the 476 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
+- Word keys: 162 of the 480 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
 - Which unit reads which sub-model registry above, and `model` words a unit tests by string comparison, are in no registry or schema: read `unit-ops.md` or the unit's source.
 - Refusals and degrees of freedom: the generated acceptance regions of `unit-ops.md` and the packs.

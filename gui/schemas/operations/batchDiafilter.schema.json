@@ -138,7 +138,7 @@
         "constantVolume"
       ],
       "title": "Operating mode",
-      "description": "`concentration`: Q_d = 0, the vessel shrinks and solutes concentrate. `constantVolume`: Q_d = Q_p, solvent made up as fast as it permeates and solutes wash out. This is the ratio Q_d/Q_p at the START of the run (0 or 1); a recipe changes it with `{ time <s>; action setParameter; unit <name>; key diafiltrateRatio; value <0 to 1>; }`.",
+      "description": "`concentration`: Q_d = 0, the vessel shrinks and solutes concentrate. `constantVolume`: Q_d = Q_p, solvent made up as fast as it permeates and solutes wash out. This is the ratio Q_d/Q_p at the START of the run (0 or 1); a recipe changes it with `{ time <s>; action setParameter; unit <name>; key diafiltrateRatio; value <0 to 1>; }`. In place of `time` an event may ask for what the vessel holds, `when { unit <name>; quantity c_b_<solute>; op ge; value <kmol/m3>; }` (any column of trajectory.csv), and `action end;` stops the run there.",
       "unit": "-"
     },
     "area": {
@@ -164,8 +164,13 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "title": "Film mass-transfer coefficient",
-      "description": "Concentration-polarisation coefficient, DECLARED by the case: the unit refuses without it rather than inventing a correlation for a stirred geometry it was not told.",
+      "description": "Concentration-polarisation coefficient, DECLARED by the case, or read from a fitted membrane record that carries a `film {}` (`transport gelPolarisation`): without either the unit refuses rather than inventing a correlation for a stirred geometry it was not told.",
       "unit": "m/s"
+    },
+    "filmTransfer": {
+      "type": "string",
+      "title": "Why the bench's film holds here",
+      "description": "With `transport gelPolarisation` and a fitted membrane record that carries a `film {}`: the assumption, in words, under which the film coefficient measured on the bench is used in this unit.  REQUIRED when the area or the temperature is not the bench's; printed and listed as an assumption.  Refused beside `k_film` or with a record that has no film."
     },
     "osmotic": {
       "type": "object",
@@ -229,8 +234,7 @@
     "mode",
     "area",
     "P_feed",
-    "P_permeate",
-    "k_film"
+    "P_permeate"
   ],
   "additionalProperties": false
 }
