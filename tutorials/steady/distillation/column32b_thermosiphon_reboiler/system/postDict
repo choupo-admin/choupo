@@ -35,9 +35,11 @@
   sensibleFraction (the liquid enters subcooled by the static head, and that
   share of the tube only heats it); F_Chen, S_Chen, X_tt, h_mic, h_mac;
   L_boiling against L_boiling_required; G_tube against G_mist and
-  q_flux_outside against q_CHF.  Try `returnLine { diameter 0.154 m; ... }`:
-  the return line chokes the loop, the circulation falls and the exit vapour
-  fraction rises.
+  q_flux_outside against q_CHF.  Try `returnLine { diameter 0.2027 m; ... }`:
+  the narrower return line resists more, the circulation falls and the exit
+  vapour fraction rises.  A 6-inch return line (0.154 m) is refused by name:
+  the circulation is then too slow for the friction and film equations of the
+  method, which start at a turbulent flow of liquid in the tubes.
 
   WHAT THIS FILE DECLARES THAT IS NOT A DESIGN CHOICE, AND WHERE IT IS FROM.
     * Every equation of the route: Serth & Lestina, Process Heat Transfer,
