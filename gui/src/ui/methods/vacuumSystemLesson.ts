@@ -59,7 +59,7 @@ export const VACUUM_STEPS: readonly LessonStep[] = [
     body: "A vacuum system removes what does not condense, and nothing else.  The gas that reaches its inlet is the suction load.\n\n"
       + "The vacuum itself is made by the condenser.  A kilogram of vapor that becomes liquid leaves almost no volume behind, so the pressure stays low without any pump.  Air is different.  It enters through small leaks and never becomes liquid.  If nobody took it out, it would collect in the condenser and the pressure would rise hour after hour.\n\n"
       + `The figure follows one column whose overhead is water vapor with a little air.  Read it from left to right.  ${k(STREAM.overhead.kg, 4)} kg/h leave the top of the column.  The main condenser takes out almost all of it.  A second, smaller condenser cools what is left.  Only ${f(STREAM.load.kg, 1)} kg/h go on, ${f(100 * STREAM.load.kg / STREAM.overhead.kg, 2)} % of the vapor.  From there two steam ejectors lift the gas to the atmosphere, with a condenser after each.\n\n`
-      + "Follow the pressure too.  It is the same up to the first ejector, and it climbs only in the ejectors.  The flow falls in the condensers.  These two facts are the plan of the whole chapter: condense where you can, compress what is left.\n\n"
+      + "Follow the pressure too.  It is the same up to the first ejector, and it climbs only in the ejectors.  The flow falls in the condensers.  These two facts are the plan of the whole chapter: condense what can condense, and compress what is left.\n\n"
       + "The overhead is water because the engine can price steam, air and water together in one set of data.  With an organic overhead the plan is the same.  The amounts change, and section 3 shows how.",
     leadsTo: { tool: "column-design", toolLabel: "Column design", stepTitle: "Column pressure and the condenser coolant",
       body: "Why run a column under vacuum at all?  That section shows how the pressure sets the temperatures of the column." },
@@ -113,7 +113,7 @@ export const VACUUM_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Condense before you compress",
+    title: "Condense before compressing",
     defines: [{ id: "vent-condenser", name: "Vent condenser", terms: ["vent condenser", "vent condensers"] }],
     body: "Vapor that is condensed at the column needs no compression.  A vent condenser is a small condenser that cools the gas once more before the ejectors.\n\n"
       + `In the figure each bar is one run with the vent gas at another temperature.  The upper part of a bar is the steam of the second stage.  It never changes, because the condenser between the stages gives it the same gas every time.  The lower part is the steam of the first stage.  It falls with the load: from ${f(v316.steam1, 0)} kg/h with no vent condenser to ${f(v303.steam1, 0)} at 303 K.\n\n`

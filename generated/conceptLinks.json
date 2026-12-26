@@ -5914,8 +5914,8 @@
       "not": [],
       "tool": "vacuum-system",
       "toolLabel": "Vacuum system",
-      "key": "condense-before-you-compress",
-      "title": "Condense before you compress",
+      "key": "condense-before-compressing",
+      "title": "Condense before compressing",
       "linkedFrom": []
     },
     {

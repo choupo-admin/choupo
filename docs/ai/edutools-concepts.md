@@ -173,7 +173,7 @@ There are 459 concepts, each with one home section, and 1907 links to them from 
 | Film condensation (`film-condensation`) | condensate film | `reboiler-condenser-choice`: The condenser: where the vapor condenses and how much of it (`step=the-condenser-where-the-vapor-condenses-and-how-much-of-it`) | 5 chapters |
 | Suction load (`suction-load`) | suction loads | `vacuum-system`: What is left to pump (`step=what-is-left-to-pump`) | 0 chapters |
 | Air leakage (`air-leakage`) | - | `vacuum-system`: How much air gets in (`step=how-much-air-gets-in`) | 0 chapters |
-| Vent condenser (`vent-condenser`) | vent condensers | `vacuum-system`: Condense before you compress (`step=condense-before-you-compress`) | 0 chapters |
+| Vent condenser (`vent-condenser`) | vent condensers | `vacuum-system`: Condense before compressing (`step=condense-before-compressing`) | 0 chapters |
 | Intercondenser (`intercondenser`) | intercondensers | `vacuum-system`: Two stages and the condenser between them (`step=two-stages-and-the-condenser-between-them`) | 0 chapters |
 | Liquid ring pump (`liquid-ring-pump`) | liquid ring pumps | `vacuum-system`: Ejector or pump (`step=ejector-or-pump`) | 0 chapters |
 | Effective interfacial area of a packing (`effective-interfacial-area`) | effective interfacial area, effective area of a packing | `packing-correlations`: What a packed bed asks of a correlation (`step=what-a-packed-bed-asks-of-a-correlation`) | 5 chapters |
