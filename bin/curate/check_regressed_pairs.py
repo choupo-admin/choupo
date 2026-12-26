@@ -199,9 +199,11 @@ case-local one that did not earn promotion):
       `promotedBy` the heats promotion and `replacesRecordOf` the case of the
       record it replaced, predict one liquid across its span (arm f, on the
       model's own equation), and its case's run must voice autoPromoted.  The
-      superseded record's sealed copy in the case that fitted it is a SEALED
-      COPY (imported from the catalogue path, named by `replacesRecordOf`), not
-      an authored record.  PROBE: a promoted NRTL and a promoted UNIQUAC record
+      superseded record's sealed copies (in the case that fitted it and in any
+      sealed case that imported it: claimed `imported` from the catalogue path,
+      their fittedInCase the record's `replacesRecordOf`) are SEALED COPIES,
+      not authored records.  A case-local interim UNIQUAC record is not held to
+      a voiced line: the engine voices only the catalogue's (as arm m).  PROBE: a promoted NRTL and a promoted UNIQUAC record
       are held to their runs as shipped (no finding) and in eight wrong forms
       (a b moved, UNIQUAC's b zeroed as the old kind had it, alpha moved, the
       mark removed, the verdict flipped, interim in the catalogue, another
@@ -2140,17 +2142,14 @@ def heats_superseded():
 
 def superseded_copy(p, model, sup):
     """True when p is the sealed copy of a catalogue record a heats record
-    REPLACED, inside the case that fitted it: same name, its own fittedInCase
-    is that case, it lives there, and the case's manifest claims it `imported`
-    from the catalogue path.  A sealed copy, not an authored record."""
+    REPLACED -- in the case that fitted it or in any sealed case that imported
+    it: same name, its own fittedInCase is the replaced record's case, and the
+    manifest of the case holding it claims it `imported` from the catalogue
+    path.  A sealed copy, not an authored record."""
     old = sup.get((model, p.name))
     if not old or word(strip_comments(p.read_text()), "fittedInCase") != old:
         return False
-    case = ROOT / old
-    try:
-        p.relative_to(case)
-    except ValueError:
-        return False
+    case = p.parents[3]        # <case>/constant/parameters/<model>/<name>
     man = case / "constant" / "propertyManifest"
     if not man.exists():
         return False
@@ -2322,10 +2321,10 @@ def check_heats_uniquac(tmp, runs, fetched, fails, not_run, sup):
         fails.extend(heats_failures(rec_text, "UNIQUAC", case, out, prop.read_text(), tag, in_std))
         rf = model_facts(rec_text, "UNIQUAC")
         ns = (f"{rf['i']}-{rf['j']} (UNIQUAC)", f"{rf['j']}-{rf['i']} (UNIQUAC)")
-        st = word(rec, "reviewStatus")
-        said = [f"[unreviewed] pair {n}" + (": reviewStatus autoPromoted" if st == "autoPromoted" else "")
-                for n in ns]
-        if not any(s in out for s in said):
+        said = [f"[unreviewed] pair {n}: reviewStatus autoPromoted" for n in ns]
+        #  As arm (m): the catalogue record's status is voiced; the engine does not
+        #  voice a case-local interim UNIQUAC record (said in lote 56's report).
+        if in_std and not any(s in out for s in said):
             fails.append(f"{tag}: its case printed no `{said[0]}` line -- the engine does not "
                          "voice it")
         with COUNT_LOCK:
@@ -2685,7 +2684,7 @@ def main():
           f"{HEATS_COUNT.get(('UNIQUAC', False), 0)} UNIQUAC and {HEATS_COUNT.get(('NRTL', False), 0)} NRTL case-local "
           f"beside them) equal what their cases regress, a and b both, accepted, marked "
           f"calorimetricFit, autoPromoted and voiced, {len(superseded)} superseded NRTL record(s) "
-          f"sealed in the cases that fitted them, and the probe refused {heats_probe} of 16 "
+          f"sealed in cases that imported them, and the probe refused {heats_probe} of 16 "
           "wrong forms by name; "
           f"{span_held} water pair(s) used BELOW their span announce it once "
           "per run, into the caveat block, say nothing inside it, and publish "
