@@ -51371,7 +51371,9 @@ every $\Delta\tau$, so the method changes the \emph{path}, never the answer.
 \paragraph{Where it is used.}  (i) As \emph{retry rung 2}: when the default seed
 and the thermodynamic profile of \S\ref{sec:column-thermo-seed} both fail (or the
 case declared a \code{stageProfile}, which the retry never overrides), the march
-runs from the default seed and, if it converges, its answer is published; when
+runs from the seed and, if it converges, its answer is published (a seed already under the
+hand-off, as the converged profile of a neighboring rate can be, takes no step of the march: the Newton that
+failed from it is not repeated, and rung 3 follows); when
 the steady Newton stalls from that hand-off, \emph{retry rung 3} repeats the same
 march to a hand-off $10^{4}$ times tighter (\code{handOffTol}$\times10^{-4}$, at
 least 3000 steps) before the Newton runs again, announced by name: a column whose

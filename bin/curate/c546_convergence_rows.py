@@ -181,6 +181,8 @@ def front(t):
 def attempts(r, names):
     """The Newton solves of a run, each with the start it had; a march is counted from its line in the log."""
     marches, out = list(r["marches"]), []
+    if "the march takes no step" in r["log"]:              # a seed already under the hand-off: that rung runs no Newton (C1068)
+        names = [q for q in names if q != "march"]
     if len(r["solves"]) > len(names):
         sys.exit("c546: %d Newton solves where at most %d are expected; the ladder changed" % (len(r["solves"]), len(names)))
     for s, name in zip(r["solves"], names):

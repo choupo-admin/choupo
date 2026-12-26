@@ -2254,6 +2254,31 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         auto nrm = [&](const sVector& u) { scalar a = 0.0; for (scalar v : residual(u)) a += v*v; return std::sqrt(a); };
         bool startFromSeed = false;
         try { startFromSeed = !(pr.residual <= nrm(uStart)); } catch (const std::exception&) {}
+        //  A MARCH THAT TOOK NO STEP LEAVES THE START (C1068).  A seed already under the hand-off
+        //  is handed over as it came, and this rung follows a Newton that failed from that same
+        //  seed: repeating it repeats its iterations and its failure, digit for digit.
+        if (!explicitAsk && pr.steps == 0)
+        {
+            scalar moved = startFromSeed ? 0.0 : std::numeric_limits<scalar>::infinity();
+            if (!startFromSeed && pr.x.size() == uStart.size())
+            {
+                moved = 0.0;
+                for (std::size_t i = 0; i < uStart.size(); ++i)
+                    moved = std::max(moved, std::fabs(pr.x[i] - uStart[i])/std::max(1.0, std::fabs(uStart[i])));
+            }
+            if (moved < 1.0e-9)
+            {
+                const std::string same = "column '" + dict->name() + "' (" + rung + "): the seed is already under"
+                    " the march's hand-off (|F| " + sciStr(pr.residual) + " <= " + sciStr(ptOpt.handOffTol)
+                    + "), so the march takes no step and the Newton that failed from this seed is NOT repeated";
+                AdvisoryLog::instance().add("solver", "info", "distillationColumn", same);
+                std::cerr << "  [solver] " << same << "\n";
+                solver::NDResult none;
+                none.x = uStart;  none.converged = false;  none.iterations = 0;
+                none.residual = pr.residual;  none.stopReason = "the march took no step";
+                return none;
+            }
+        }
         solver::NDResult polish = cmoPhases(startFromSeed ? uStart : pr.x);
         std::ostringstream m;
         m << std::scientific << std::setprecision(3);
