@@ -1773,6 +1773,9 @@ struct AppraisalInputs
     //  `utility.<name>`); absent, a row is summed as published.
     std::vector<std::pair<std::string, scalar>> utilityEurH;
     std::map<std::string, scalar>               utilityScale;
+    //  The price every row of a utility was billed at (its record's `cost`,
+    //  EUR/GJ): what an `absolute` end of `utility.<name>` is a value of.
+    std::map<std::string, scalar>               utilityPrice;
     //  THE LAND (C82): absent unless the case declares a land price.  A
     //  sensitivity may move `landPrice` (`land.price`); the area is the
     //  layout's (or the declared) and is never moved here.
@@ -2378,6 +2381,7 @@ AppraisalOutcome appraise(const AppraisalInputs& in,
 //              price.ProductNH3    { relative ( -0.20 0.20 ); }    // a fraction of the base price
 //              discountRate        { absolute ( 0.08 0.12 ); }     // the input's own value
 //              utility.electricity { relative ( -0.20 0.20 ); }    // scales that utility's bill
+//              utility.electricity { absolute ( 13.9 41.7 ); }     // or its price, in the record's EUR/GJ (0.05, 0.15 EUR/kWh)
 //          }
 //      }
 //
@@ -2397,9 +2401,12 @@ AppraisalOutcome appraise(const AppraisalInputs& in,
 //                                    stocks valued at COM_d per kg)
 //    price.<stream>   rel. / abs.    the EUR/kg of a stream constant/economics
 //                                    prices (a raw material or a product)
-//    utility.<name>   relative       the bill of one allocated utility --
-//                                    every row it serves, credits included
-//                                    (a steam CREDIT is the same price)
+//    utility.<name>   rel. / abs.    relative: the bill of one allocated
+//                                    utility -- every row it serves, credits
+//                                    included (a steam CREDIT is the same
+//                                    price); absolute (C1000 E4): the price
+//                                    itself, in EUR/GJ, the unit of the
+//                                    catalogue record's `cost`
 //    labourRate       rel. / abs.    EUR/h of operating labour
 //    discountRate     rel. / abs.
 //    taxRate          rel. / abs.
@@ -2426,6 +2433,7 @@ struct SensitivityInput
     scalar      declLo = 0.0, declHi = 0.0;   // as declared
     std::string unit;                // of the input's VALUE
     scalar      base = 0.0, lo = 0.0, hi = 0.0;   // the input's value
+    scalar      scale = 1.0;         // value = scale x what `appraise` is given
     AppraisalOutcome atLo, atHi;
 };
 
@@ -2596,16 +2604,20 @@ std::vector<SensitivityInput> readSensitivity(const DictPtr& block,
                 + std::string(rel ? " -- it declares both." : " -- it declares neither."));
         s.mode = rel ? "relative" : "absolute";
 
-        const bool relOnly = (key == "FCI") || isUtility;
-        if (!rel && relOnly)
+        if (!rel && key == "FCI")
             throw std::runtime_error(where + ": `" + key + "` takes `relative`"
-                " only -- " + (isUtility
-                    ? std::string("a utility's bill is many rows at many prices,"
-                                  " so only a factor on it has one meaning")
-                    : std::string("the capital is the costing's answer, and its"
-                                  " ends are fractions of it (or the declared"
-                                  " `accuracyBand`, `relative accuracyBand;`)"))
-                + ".");
+                " only -- the capital is the costing's answer, and its ends are"
+                " fractions of it (or the declared `accuracyBand`, `relative"
+                " accuracyBand;`).");
+        if (!rel && isUtility)
+        {
+            const auto it = base.utilityPrice.find(key.substr(8));
+            if (it == base.utilityPrice.end() || !(it->second > 0.0))
+                throw std::runtime_error(where + ": `" + key + "` takes `relative`"
+                    " only here -- its catalogue record declares no positive"
+                    " `cost`, so an absolute price has no base to be compared"
+                    " with.");
+        }
 
         const EntryValue& form = e->entryValue(s.mode);
         if (std::holds_alternative<std::string>(form))
@@ -2642,9 +2654,12 @@ std::vector<SensitivityInput> readSensitivity(const DictPtr& block,
         if      (key == "FCI" || isPrice) s.unit = isPrice ? "EUR/kg" : "EUR";
         else if (key == "labourRate")     s.unit = "EUR/h";
         else if (key == "land.price")     s.unit = "EUR/m2";
-        else if (isUtility)               s.unit = "x bill";
+        else if (isUtility)               s.unit = rel ? "x bill" : "EUR/GJ";
         else                              s.unit = "-";
-        s.base = sensitivityValue(base, key);
+        //  The value a bar is labelled with: a utility's `absolute` ends are
+        //  prices, applied as the factor price / base price.
+        s.scale = (isUtility && !rel) ? base.utilityPrice.at(key.substr(8)) : 1.0;
+        s.base = s.scale * sensitivityValue(base, key);
         //  Declared ends are checked HERE, before a number is printed; the
         //  band's ends wait for the band (resolved after it is read).
         if (!s.fromBand) resolveSensitivityEnds(s, 0.0, 0.0);
@@ -3148,7 +3163,11 @@ int EconomicsPass::run(SimulationResult& result)
     for (const auto& a : result.utilityAllocation)
     {
         if (a.allocated)
+        {
             baseIn.utilityEurH.emplace_back(a.utility, a.eur_h);  // €/h
+            if (UtilityCatalogue::has(a.utility))
+                baseIn.utilityPrice[a.utility] = UtilityCatalogue::byName(a.utility).cost;
+        }
         else if (!a.carried) ++unpricedDuties;  // a real duty nobody could price
     }
     if (unpricedDuties)
@@ -4247,8 +4266,8 @@ int EconomicsPass::run(SimulationResult& result)
     for (auto& s : sensitivity)
     {
         if (s.fromBand) resolveSensitivityEnds(s, acc_lo, acc_hi);
-        s.atLo = appraise(withSensitivityValue(baseIn, s.key, s.lo), result, false);
-        s.atHi = appraise(withSensitivityValue(baseIn, s.key, s.hi), result, false);
+        s.atLo = appraise(withSensitivityValue(baseIn, s.key, s.lo / s.scale), result, false);
+        s.atHi = appraise(withSensitivityValue(baseIn, s.key, s.hi / s.scale), result, false);
     }
     if (!sensitivity.empty()) printSensitivity(sensitivity, base, sensCurrency, fin.present);
 

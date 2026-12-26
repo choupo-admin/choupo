@@ -782,6 +782,34 @@ def arm_cost_per_kg(out, d, price):
             fail(f"(m) {d.name}: economics.{key} is {got}, by hand {w:.8g}")
 
 
+def arm_utility_price(get):
+    """(n) A UTILITY'S PRICE BY VALUE (C1000 E4).  steamLP costs 12 EUR/GJ in
+    the catalogue: the ends 6 and 24 EUR/GJ are the factors 0.5 and 2 on its
+    bill, so the two bars are the same two appraisals.  The defect: a price
+    range read in a tariff had to be turned into fractions by hand, and the
+    bar was then labelled with a factor nobody pays.
+
+    By-hand sabotage (restored, rebuilt): the end passed on without the
+    division by the base price -> red here (a bill 6 times itself)."""
+    d1, out1, rc1 = get("probe_util_abs", ECON01,
+                        "        utility.steamLP { absolute ( 6 24 ); }")
+    d2, out2, rc2 = get("probe_util_rel", ECON01,
+                        "        utility.steamLP { relative ( -0.5 1.0 ); }")
+    if rc1 or rc2:
+        fail(f"(n) the utility-price probes exited {rc1} / {rc2}:\n    "
+             + "\n    ".join((out1 if rc1 else out2).strip().splitlines()[-3:]))
+        return
+    a, b = read_sensitivity(d1)[0]["utility.steamLP"], read_sensitivity(d2)[0]["utility.steamLP"]
+    for end in ("low", "high"):
+        if a[f"NPV_{end}_EUR"] != b[f"NPV_{end}_EUR"]:
+            fail(f"(n) steamLP at its {end} price gives NPV {a[f'NPV_{end}_EUR']}, the same"
+                 f" bill as a factor {b[f'NPV_{end}_EUR']}")
+    if (float(a["valueLow"]), float(a["valueHigh"])) != (6.0, 24.0):
+        fail(f"(n) the bar is labelled {a['valueLow']} and {a['valueHigh']}, not 6 and 24 EUR/GJ")
+    if a["unit"] != "EUR/GJ":
+        fail(f"(n) the bar's unit is {a['unit']!r}, not EUR/GJ")
+
+
 def main():
     argv = sys.argv[1:]
     keep = reuse = None
@@ -841,6 +869,7 @@ def main():
         arm_cost_per_kg(out, d, 1.10)      # (m) vapProd at 1.10 EUR/kg
 
         arm_source()
+        arm_utility_price(get)
         arm_land(get)
         arm_land_source()
     finally:
@@ -870,7 +899,8 @@ def main():
           " every bar call; " + "; ".join(LAND_CLAIM) + "; and the land's"
           " arithmetic lives inside appraise() alone; the cost of one kilogram"
           " (full, variable, bills) is COM_d and its variable group over the mass"
-          " sold.  NOT COVERED: whether an end is sensible (author's"
+          " sold; a utility's price moved by value (EUR/GJ) prices the plant as the"
+          " same factor on its bill does.  NOT COVERED: whether an end is sensible (author's"
           " assumption), correlated inputs, a perturbed ramp-up or multi-year"
           " construction, IRR/payback recomputation, and byte-identity against"
           " the previous build (measured once, not gated).")

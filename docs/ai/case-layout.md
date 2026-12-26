@@ -1558,6 +1558,7 @@ sensitivity
     FCI                 { relative accuracyBand; }      // the declared band's -30/+50 %
     price.ProductNH3    { relative ( -0.20 0.20 ); }    // fractions of the base EUR/kg
     utility.electricity { relative ( -0.20 0.20 ); }    // a factor on that utility's bill
+    utility.steamLP     { absolute ( 6 24 ); }          // or its price, in the catalogue's EUR/GJ
     discountRate        { absolute ( 0.08 0.12 ); }     // values of the input
     streamFactor        { absolute ( 0.85 0.95 ); }
 }
@@ -1568,8 +1569,11 @@ the base value) or `absolute` (values of the input), low end first.  Inputs:
 `FCI` (relative only; `relative accuracyBand;` reads the block's own
 `accuracyBand`, so the capital band reaches the NPV -- it moves WC, the 0.180
 FCI of COM_d, depreciation, salvage and start-up cost with it), `price.<stream>`
-(a stream `constant/economics` prices), `utility.<name>` (relative only; a
-utility a duty of this run is allocated to -- a steam CREDIT scales too),
+(a stream `constant/economics` prices), `utility.<name>` (a
+utility a duty of this run is allocated to -- a steam CREDIT scales too;
+`absolute` ends are its PRICE in EUR/GJ, the unit of the catalogue's `cost`:
+0.10 EUR/kWh of electricity is 27.78 EUR/GJ; refused where the record has no
+positive cost),
 `labourRate`, `discountRate`, `taxRate`, `streamFactor`.  An unknown input, a
 price the case does not declare, a utility with no bill, a bare list, both or
 neither form, or an end outside what the input can be (a stream factor above 1)

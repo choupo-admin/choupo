@@ -55912,6 +55912,15 @@ kilogram, not of either product.  No product with mass, no line.  By hand on
 \code{economics01\_esterification\_dcf}: bills of
 $11.353078$~EUR/kg $\times 1.23 = 13.964286$~EUR/kg, as printed.
 
+\paragraph{Moving the price of electricity, or of any utility.}\label{par:utility-price-ends}
+Every row of one utility $u$ is billed at its duty times one catalogue price
+$c_u$ (EUR/GJ), $C_u=c_u\sum_r Q_r H$.  A \code{sensitivity} on
+\code{utility.<name>} therefore has one meaning in two spellings: a
+\code{relative} end $\delta$ multiplies $C_u$ by $1+\delta$, and an
+\code{absolute} end $c$ multiplies it by $c/c_u$, the plant and its duties
+held.  A tariff in EUR/kWh is divided by $3.6\times10^{-3}$ to give EUR/GJ.  A
+steam credit is the same price, so it moves with it.
+
 \paragraph{The break-evens: three questions, three answers.}\label{par:break-even}
 \code{breakEven \{\}} publishes two answers that say different things, and
 \code{breakEven \{ price ( \ldots ); \}} adds a third.  (1)~The
