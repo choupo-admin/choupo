@@ -34,6 +34,7 @@ License
 #include "unitOperations/flash/StreamEquilibrium.H"
 #include "unitOperations/saturation/BubblePoint.H"
 #include "unitOperations/saturation/DewPoint.H"
+#include "unitOperations/saturation/TwoLiquidBubblePoint.H"
 #include "core/Advisory.H"
 #include "unitOperations/heatTransfer/htc/PhaseChangeHTC.H"
 #include "materials/MaterialRegistry.H"
@@ -171,6 +172,7 @@ std::string noDomeSentence(const ThermoPackage& thermo, const sVector& z,
 scalar streamEnthalpy(const ThermoPackage& thermo, const FlashSolution& sol,
                       scalar T, scalar P, const sVector& z)
 {
+    if (sol.twoLiquids) return flashState::hOfState(sol, T, P, z, thermo);   // C1013
     const scalar bV = sol.V_over_F;
     if (bV <= 1.0e-9)  return thermo.H_stream_formation(T, P, 0.0, z);
     if (bV >= 1.0 - 1.0e-9) return thermo.H_stream_formation(T, P, 1.0, z);
@@ -401,8 +403,13 @@ int PhaseChanger::solve(const DictPtr& dict,
             o.onIter = [this](const solver::NRTrace& tr){ recordResidual(std::abs(tr.f)); };
             auto r = solver::newton1D(f, df, T_in, o);
             if (!r.converged)
+            {
+                const std::string line = flashState::threePhaseLineSentence(
+                    thermo, z, r.x, P_out);
+                if (!line.empty()) throw std::runtime_error("phaseChanger: " + line + ".");
                 throw std::runtime_error("phaseChanger: duty-mode Newton on "
                     "T_out did not converge (check Q / F are physical)");
+            }
             T_out = r.x;
         }
     }
@@ -561,7 +568,11 @@ int PhaseChanger::solve(const DictPtr& dict,
                 scalar Tsat_mix = 0.0;
                 if (bubble)
                 {
-                    const BubblePoint::Result b = BubblePoint::compute(thermo, z, P_out, Tc);
+                    //  C1013: on a package that declares two liquids, a liquid
+                    //  inside the gap boils as two.
+                    const BubblePoint::Result b = flashState::declaresTwoLiquids(thermo)
+                        ? twoLiquidBubble::temperature(thermo, z, P_out)
+                        : BubblePoint::compute(thermo, z, P_out, Tc);
                     ok = b.converged; Tsat_mix = b.T;
                 }
                 else
@@ -602,6 +613,23 @@ int PhaseChanger::solve(const DictPtr& dict,
                     throw std::runtime_error(m.str());
                 }
                 T_out = Tsat_mix;
+                //  C1013: two liquids of two components boil at ONE temperature
+                //  and there (T, P, z) do not fix the vapour fraction, so a
+                //  stream cannot say "saturated liquid" ON that line.  It is
+                //  published a millikelvin below it, where the vapour fraction
+                //  is 0 for every reader, and the run says so.
+                if (bubble && !flashState::threePhaseLineSentence(
+                                  thermo, z, Tsat_mix, P_out).empty())
+                {
+                    T_out = Tsat_mix - 1.0e-3;
+                    if (verbosity >= 1)
+                        std::cout << "  [phaseChanger] the outlet boils as TWO"
+                                     " liquids, at one temperature whatever its"
+                                     " composition: " << std::fixed
+                                  << std::setprecision(4) << Tsat_mix
+                                  << " K.  Published 0.001 K below it, as two"
+                                     " liquids with no vapour.\n";
+                }
             }
             else
             {
@@ -630,8 +658,13 @@ int PhaseChanger::solve(const DictPtr& dict,
             o.onIter = [this](const solver::NRTrace& tr){ recordResidual(std::abs(tr.f)); };
             auto r = solver::newton1D(fvf, dvf, 0.5 * (lo + hi), o);
             if (!r.converged)
+            {
+                const std::string line = flashState::threePhaseLineSentence(
+                    thermo, z, r.x, P_out);
+                if (!line.empty()) throw std::runtime_error("phaseChanger: " + line + ".");
                 throw std::runtime_error("phaseChanger: vf-target Newton on "
                     "T_out did not converge");
+            }
             T_out = r.x;
             }
         }
@@ -652,6 +685,10 @@ int PhaseChanger::solve(const DictPtr& dict,
     {
         vf_out = std::clamp(sol.V_over_F, 0.0, 1.0);
         H_out  = streamEnthalpy(thermo, sol, T_out, P_out, z);
+        //  C1013: the outlet of a package that declares two liquids.
+        const std::string layers = flashState::twoLayersSentence(sol, thermo);
+        if (!layers.empty() && verbosity >= 1)
+            std::cout << "  [phaseChanger] " << layers << ".\n";
     }
 
     // ---- Duty (always a RESULT) -----------------------------------------

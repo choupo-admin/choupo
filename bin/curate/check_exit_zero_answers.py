@@ -38,6 +38,13 @@ answer is reached another way than the code it judges:
             off on a water + 1-butanol model.  Every x inside the gap boils at
             ONE temperature, and each of the two coexisting liquids, solved
             here from the NRTL equation, boils there by itself.
+  twoliquids  the outlet of a heater, cooler, valve or mixer on a package that
+            declares two liquids was resolved and priced with ONE liquid
+            (C1013): vlle05's heater ended at 352.32 K where 50 kW end at
+            343.46, and the next drum paid 194 kW at the same T and P.  A
+            drum at the outlet's own T and P must cost nothing, whether the
+            outlet comes from the duty or from a target temperature, and the
+            state is held to a three-phase flash solved outside the engine.
 
 NOT COVERED: that a simplex which passes the driver's one-variable check is at
 the optimum (a ridge at 45 degrees to the axes passes it), the shell-side drop,
@@ -66,7 +73,7 @@ SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/op
               "tutorials/props/scan/binary01_lle_water_nbutanol", "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
               "tutorials/steady/reactors/equil02_methanol_declared_pathways", "tutorials/batch/reactor/batch26_cooling_failure",
               "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity",
-              "tutorials/props/curation/curate13_synthetic_lle_butanol_water")
+              "tutorials/props/curation/curate13_synthetic_lle_butanol_water", "tutorials/steady/flash/vlle04_two_liquids_decanter", "tutorials/steady/flash/vlle05_produced_feed")
 failures = []
 
 
@@ -282,12 +289,54 @@ def arm_twolayers(tmp):
         fail("twolayers: the two liquids of %.4f K, x = %.5f and %.5f by hand, boil alone at %.4f and %.4f K" % (inside[0], *edges, *each))
 
 
+def arm_twoliquids(tmp):
+    case = "steady/flash/vlle05_produced_feed"
+    heater = r"type        heater;"
+    duty = r"operation   \{ Q  50 kW; \}"
+
+    def drum(tag, T, edits=()):
+        rc, out = run("choupoSolve", copy(tmp, tag, case, [("system/flowsheetDict", r"T +350\.0 K;", "T %.10g K;" % T, 1), *edits]))
+        r = result(out) if rc == 0 else None
+        if r is None:
+            fail("twoliquids: %s: exit %d" % (tag, rc))
+        return r
+    first = drum("tl0", 350.0)
+    if first is None:
+        return
+    T, vf = first["kpis"]["preheater"]["T_out"], first["kpis"]["preheater"]["vf_out"]
+    #  By hand (fsolve on the NRTL and Antoine equations of the case's records, liquid enthalpy from cp 120 below the ideal gas
+    #  at 298.15 K): the 50 kW end at 343.460 K with 0.12856 of the stream as vapour beside two liquids.
+    if abs(T - 343.460) > 0.01 or abs(vf - 0.12856) > 1e-4:
+        fail("twoliquids: 50 kW take vlle05's feed to %.3f K with a vapour fraction of %.4f; with its two liquids they end at"
+             " 343.460 K with 0.1286" % (T, vf))
+    for tag, t, edits in (("tlQ", T, ()), ("tlT", 345.0, [("system/flowsheetDict", heater, "type phaseChanger;", 1),
+                                                         ("system/flowsheetDict", duty, "operation { outletT 345 K; }", 1)])):
+        r = drum(tag, t, edits)
+        if r is None:
+            continue
+        q = r["kpis"]["decanter01"]["Q_kW"]
+        if abs(q) > 0.01:
+            fail("twoliquids: a drum at the T and P of the %s's outlet (%.2f K) still costs %.1f kW: the outlet was priced with one"
+                 " liquid" % ("heater" if tag == "tlQ" else "phaseChanger", t, q))
+    #  Two components: the vapour over two liquids has ONE temperature, and a stream there does not say how much of it boils.
+    d = copy(tmp, "tlL", "steady/flash/vlle04_two_liquids_decanter")
+    (d / "system/flowsheetDict").write_text("units ( { name boiler; type phaseChanger; in feed; outputs ( vapour );"
+                                            " operation { outletState saturatedLiquid; P 1 bar; } } );\n")
+    for name in ("liquidAlpha", "liquidBeta"):
+        (d / "0" / name).unlink()
+    rc, out = run("choupoSolve", d)
+    r = result(out) if rc == 0 else None
+    if r is None or r["streams"]["vapour"]["vf"] != 0.0:
+        fail("twoliquids: the outlet asked as saturated liquid of ethanol + cyclohexane, two liquids, is published with a vapour"
+             " fraction of %s (exit %d)" % ("none" if r is None else "%.4f" % r["streams"]["vapour"]["vf"], rc))
+
+
 def main():
     if not (ROOT / "build/linux64Gcc/choupoSolve").exists():
         print("check_exit_zero_answers: the engine is not built -- build first")
         return 1
     with tempfile.TemporaryDirectory() as td:
-        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers):
+        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers, arm_twoliquids):
             arm(Path(td))
     if failures:
         for x in failures:
@@ -299,7 +348,8 @@ def main():
           " batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the"
           " flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by"
           " hand); three temperatures searched by Nelder-Mead give no less than one; a mixture inside a liquid-liquid gap boils at the one"
-          " temperature at which each of its two liquids boils.  NOT checked: that a simplex passing the"
+          " temperature at which each of its two liquids boils; a heater and a phase changer on a package of two liquids leave in the"
+          " state a drum at the same T and P finds, at no cost to it.  NOT checked: that a simplex passing the"
           " one-variable check is at the optimum.")
     return 0
 

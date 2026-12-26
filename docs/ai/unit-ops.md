@@ -892,6 +892,15 @@ unit that **takes** a Q (its hardware knob); a flash **gives** one.  That makes
 "impose 500 kW then separate" a `heater → flash` chain — see [`energy.md`](energy.md)
 → "the flash/heater rule".
 
+**A package that declares two liquids** (`liquidPhases ( … … )` beside a
+`vapour`): the outlet of a heater, `phaseChanger`, valve, exchanger, mixer
+or `adiabaticFlash` is resolved with its two liquids when the liquid splits, and
+the duty is that of the vapour plus each layer; the log says `the liquid
+leaving is TWO liquids`.  The stream still carries only T, P, composition and
+vapour fraction.  A BINARY that ends exactly on its three-phase line (one
+temperature at one pressure, any vapour fraction) is refused by name: ask for a
+temperature or a duty off the line.  Theory Guide `sec:two-liquid-outlet`.
+
 ### `phaseChanger`  (aliases `boiler`, `condenser`)
 The dome-crossing phase-change unit: one stream in, one (two-phase-aware) stream
 out, the heat duty Q a **result**.  Where a `heater` takes a duty and returns the

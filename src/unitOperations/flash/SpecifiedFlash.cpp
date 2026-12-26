@@ -1043,10 +1043,16 @@ SpecifiedState specifiedFlash(const ThermoPackage&      thermo,
         ctlAns.tolerance = std::max(ctl.tolerance, stallAccepted * (1.0 + 1.0e-6));
     st.report = verdict(ctlAns, rawInitial, phi, target, iterations);
     if (!st.report.converged)
+    {
+        //  C1013: a vapour beside two liquids of two components has one
+        //  temperature at one pressure, and the enthalpy jumps across it.
+        const std::string line = threePhaseLineSentence(thermo, z, T, P);
         refuse(pair, "the search did not meet its tolerance: residual "
             + num(st.report.rawFinal) + " against " + num(ctl.tolerance)
             + " after " + std::to_string(iterations) + " iteration(s) ("
-            + st.report.criterion + ").  The state found is NOT published.");
+            + st.report.criterion + ").  The state found is NOT published."
+            + (line.empty() ? std::string() : "  Why: " + line + "."));
+    }
     if (!stallNote.empty())
         AdvisoryLog::instance().add("solver",
             stallAccepted >= 0.0 ? "warning" : "info",

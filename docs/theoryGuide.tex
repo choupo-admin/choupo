@@ -33551,6 +33551,48 @@ $\mathbf z=(0.571,0.143,0.286)$ (exact $\beta_V=0.120$) and the positive
 control \code{vlle03\_audit\_artificial}, all in \code{check\_vlle\_fallback},
 arm (k).
 
+\paragraph{The outlet of a unit that is not a three-phase drum.}
+\label{sec:two-liquid-outlet}
+A heater, a cooler, a condenser, a valve, an exchanger, a mixer
+and a pressure-let-down flash end in a stream of known $T$, $P$ and
+$\mathbf z$ (or of known $P$ and enthalpy), and find its vapour fraction with a
+vapour--liquid flash.  On a package that declares \emph{two} liquid phases that
+answer can carry a liquid which is itself unstable.  The enthalpy per mole of
+stream is then
+\begin{equation}\label{eq:two-liquid-outlet-h}
+h=\beta_V\,h^{V}(T,P,\mathbf y)+\beta_\alpha\,h^{L}(T,P,\mathbf x_\alpha)
+ +\beta_\beta\,h^{L}(T,P,\mathbf x_\beta),\qquad
+ \beta_V+\beta_\alpha+\beta_\beta=1,
+\end{equation}
+and not the two-term blend with one liquid.  Two things change: the vapour
+fraction (two liquids boil at a lower temperature than the metastable one, so
+more of the stream is vapour at a given $T$), and with it the latent heat.  The
+engine therefore puts the liquid of every such answer through the
+tangent-plane test of Section~\ref{ch:lle-gibbs}; when a second liquid is
+favourable, the three-phase search of this section runs at the same
+$(T,P,\mathbf z)$ and the state is priced by
+eq.~\eqref{eq:two-liquid-outlet-h}.  A stable liquid is left as it was, digit
+for digit.  The test sits in the two functions every unit, the stream table and
+the energy report ask for a stream's equilibrium
+(\code{flash/StreamEquilibrium.H}, \code{flash/TwoLiquidState.H}), so the three
+read one state.  The stream still carries $T$, $P$, $\mathbf z$ and the vapour
+fraction, nothing about the layers: they follow from the other four.
+
+\emph{Measured} on \file{vlle05\_produced\_feed} (a teaching ternary): 50~kW take
+the feed from $340$~K to $343.46$~K with $\beta_V=0.1286$ and two liquids of
+$0.436$ each.  A solution of the same equations outside the engine gives
+$343.460$~K and $0.12856$.  With one liquid the heater ended at $352.32$~K with
+$\beta_V=0.0089$, and a drum at that same $T$ and $P$ still had to be paid
+$194$~kW.
+
+\emph{Where the state is not fixed.}  With two components a vapour and two
+liquids leave no degree of freedom at a given $P$: the three coexist at one
+temperature, and there $T$, $P$ and $\mathbf z$ do not fix $\beta_V$.  A duty
+that ends on that line is refused by name with the line's temperature and the
+range of vapour fractions it spans; an outlet asked as saturated liquid is
+published $0.001$~K below the line, where $\beta_V=0$.  Not covered: a package with a reactive
+liquid or with one equation of state for both phases; those keep one liquid.
+
 \subsection*{Beyond Gibbs-minimisation Nelder-Mead}
 
 Nelder-Mead works well up to about ten dimensions.  For very

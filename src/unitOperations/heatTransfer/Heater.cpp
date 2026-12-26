@@ -206,6 +206,7 @@ int Heater::solve(const DictPtr& dict,
     bool        beyondAtLast = false;
     std::string beyondWhy;
     scalar      H_target = 0.0;     // set below, once H_in is known
+    std::string twoLayers;          // C1013: said of the outlet, once
     auto Hresolved = [&](scalar T, bool pinnedHere, scalar vfCarried,
                          scalar* vfResolved) -> scalar
     {
@@ -227,6 +228,7 @@ int Heater::solve(const DictPtr& dict,
                 *vfResolved = (fs->V_over_F <= 1.0e-9)       ? 0.0
                             : (fs->V_over_F >= 1.0 - 1.0e-9) ? 1.0
                                                              : fs->V_over_F;
+            if (vfResolved) twoLayers = flashState::twoLayersSentence(*fs, thermo);
             return flashState::hOfState(*fs, T, P_in, z, thermo);
         }
         if (vfResolved) *vfResolved = vfCarried;
@@ -389,6 +391,14 @@ int Heater::solve(const DictPtr& dict,
                 " outside the package's window, and a liquid priced without"
                 " its vapour is not that state.  The package says: "
                 + beyondWhy);
+        if (!converged)
+        {
+            const std::string line = flashState::threePhaseLineSentence(
+                thermo, z, T_out, P_in);
+            if (!line.empty()) throw std::runtime_error("heater: " + line + ".");
+        }
+        if (!twoLayers.empty() && verbosity >= 1)
+            std::cout << "  [heater] " << twoLayers << ".\n";
         if (!resolveRefusal.empty())
             AdvisoryLog::instance().add("duty", "info", locus, resolveRefusal);
     }
