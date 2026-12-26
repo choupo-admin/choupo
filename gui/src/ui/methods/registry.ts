@@ -1293,15 +1293,16 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   //  C1065 (2026-12-24): CO2 absorbed by caustic soda in a packed tower, from the film to the height of the bed; rows by
   //  bin/curate/c1065_reactive_rows.py on copies of packedAbsorber05 and on the twelve cases of packedAbsorber06.
+  //  C677 (2026-12-26): section 9, the reaction shared between film and bulk, on copies of packedAbsorber08.
   {
     id: "reactive-absorption", level: "advanced",
     blurb: "A gas that reacts in the liquid film, and its tower.",
     label: "Reactive absorption",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Absorption with chemical reaction in a packed column, solved along the bed: why water ends saturated and caustic soda does not (capacity) and why the reaction in the film speeds up the transfer (rate); where the resistance sits; the film thickness, the reaction depth and the two clocks of the film; the Hatta number from four numbers and the enhancement factor on every recorded cell; the limit set by the supply of hydroxide; gas, hydroxide and enhancement along the bed with the balance closed; the height or the hydroxide that 90 % costs; twelve measured runs of a laboratory column beside the model, as a bound and not a validation; and the three situations in which the reaction does not help.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    teaches: "Absorption with chemical reaction in a packed column, solved along the bed: why water ends saturated and caustic soda does not (capacity) and why the reaction in the film speeds up the transfer (rate); where the resistance sits; the film thickness, the reaction depth and the two clocks of the film; the Hatta number from four numbers and the enhancement factor on every recorded cell; the limit set by the supply of hydroxide; gas, hydroxide and enhancement along the bed with the balance closed; the height or the hydroxide that 90 % costs; twelve measured runs of a laboratory column beside the model, as a bound and not a validation; a slower reaction shared between the film and the bulk, from almost no reaction to one that ends in the film, with an illustrative constant; and the three situations in which the reaction does not help.  Ten worked examples, five problems with solutions and a quiz of eight.",
     theory: "sec:reactive-absorption-read",
-    fedBy: "gui/src/ui/methods/reactiveAbsorptionTable.json (bin/curate/c1065_reactive_rows.py: runs of packedAbsorber05_CO2_NaOH_reactive, packedAbsorber06_tontiwachwuthikul_T01 to T12 and the props operation reactiveFilm)",
+    fedBy: "gui/src/ui/methods/reactiveAbsorptionTable.json (bin/curate/c1065_reactive_rows.py: runs of packedAbsorber05_CO2_NaOH_reactive, packedAbsorber06_tontiwachwuthikul_T01 to T12, packedAbsorber08_liquid_reaction and the props operation reactiveFilm)",
   },
   //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
   //  C747 P5 (2026-12-19): the entry chapter of the node "Chemical equilibrium" of Thermodynamics.
@@ -1669,14 +1670,15 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  trace column; the three trayEfficiency witnesses at total reflux beside
   //  the tree's measured points), findings read in four published
   //  comparisons, and a decision table in which every row names its origin.
-  //  Record: docs/design/equilibrium-or-rate-based.md.
+  //  Record: docs/design/equilibrium-or-rate-based.md.  C677 (2026-12-26): section 7, the column with a feed.
   {
     id: "equilibrium-or-rate-based", level: "advanced", blurb: "Tray efficiency, HETP and the rate-based model of a column.",
     label: "Equilibrium-stage and rate-based column models",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates) and which model to choose.",
+    teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates); a packed column with a feed and two products, the same separation by stages and by transfer units, with the count of transfer units by hand and the HETP of each section over five reflux ratios; and which model to choose.",
     theory: "ch:ratebased",
+    fedBy: "gui/src/ui/methods/feedColumnTable.json (bin/curate/c677_feed_column_rows.py: runs of ratebased07_feed_products_benzene_toluene and of the same feed on equilibrium stages), for section 7; the rest runs on the page",
   },
   //  C546 (2026-12-24): how the Newton of a rigorous column converges and why it stalls, on recorded
   //  iterates of shipped columns (column02, 22, 25, 29).  Record: docs/design/c546-column-convergence.md.

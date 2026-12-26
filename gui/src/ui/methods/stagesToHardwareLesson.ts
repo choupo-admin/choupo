@@ -232,8 +232,9 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "interfacial area. The case beside it asks for the slow regime, where the bulk liquid reacts and the "
       + "liquid volume matters. That case does not run, and its description is quoted. "
       + "The chapter on {@reactive-absorption|reactive absorption} works out both numbers by hand.",
-    note: "The slow regime needs a device with a large liquid volume, which the packed bed model does not "
-      + "describe.",
+    note: "The slow regime needs a device with a large liquid volume. A packed bed holds little liquid. The "
+      + "engine's packed absorber can follow a slow reaction in that liquid, film and bulk together, and the chapter on "
+      + "reactive absorption shows one with an illustrative constant.",
     leadsTo: {
       tool: "one-flux-many-units",
       toolLabel: "Mass-transfer coefficients",

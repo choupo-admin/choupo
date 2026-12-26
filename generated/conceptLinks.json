@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 466,
-  "linkCount": 1937,
+  "linkCount": 1944,
   "chapterCount": 203,
   "concepts": [
     {
@@ -6933,6 +6933,10 @@
           "marks": 1
         },
         {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
           "tool": "column-convergence",
           "marks": 1
         },
@@ -7174,7 +7178,7 @@
         },
         {
           "tool": "equilibrium-or-rate-based",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "phase-contact",
@@ -7283,7 +7287,7 @@
         },
         {
           "tool": "reactive-absorption",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "diffusion-and-films",
@@ -7501,7 +7505,7 @@
         },
         {
           "tool": "equilibrium-or-rate-based",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "equilibrium-moisture",
@@ -9259,6 +9263,10 @@
           "marks": 1
         },
         {
+          "tool": "equilibrium-or-rate-based",
+          "marks": 1
+        },
+        {
           "tool": "phase-contact",
           "marks": 1
         },
@@ -9474,7 +9482,7 @@
         },
         {
           "tool": "equilibrium-or-rate-based",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "adsorption-operation",
@@ -9686,7 +9694,7 @@
         },
         {
           "tool": "equilibrium-or-rate-based",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "kremser",
@@ -17521,6 +17529,10 @@
           "in": "What 90 % costs"
         },
         {
+          "concept": "flux",
+          "in": "Between the film and the bulk"
+        },
+        {
           "concept": "damkohler-number",
           "in": "When the reaction does not help"
         }
@@ -18955,6 +18967,30 @@
         {
           "concept": "effective-interfacial-area",
           "in": "Rate-based model of a packed segment"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "A packed column with a feed and two products"
+        },
+        {
+          "concept": "transfer-unit",
+          "in": "A packed column with a feed and two products"
+        },
+        {
+          "concept": "driving-force",
+          "in": "A packed column with a feed and two products"
+        },
+        {
+          "concept": "operating-line",
+          "in": "A packed column with a feed and two products"
+        },
+        {
+          "concept": "hetp",
+          "in": "A packed column with a feed and two products"
+        },
+        {
+          "concept": "purity",
+          "in": "A packed column with a feed and two products"
         },
         {
           "concept": "azeotrope",

@@ -815,6 +815,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "reactive-absorption": {
     quiz: REACTIVE_QUIZ, quizName: "REACTIVE_QUIZ", lesson: REACTIVE_STEPS, lessonName: "REACTIVE_STEPS",
     file: "src/ui/methods/ReactiveAbsorptionTool.tsx",
+    maxQuestions: { n: 8, why: "C677: the seven questions of the page keep their ids, and the section between the film and the bulk adds one" },
   },
   "diffusion-and-films": {
     quiz: DIFFUSION_QUIZ, quizName: "DIFFUSION_QUIZ", lesson: DIFFUSION_STEPS, lessonName: "DIFFUSION_STEPS",

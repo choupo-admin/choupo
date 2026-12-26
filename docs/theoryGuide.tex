@@ -43072,8 +43072,10 @@ ONE run at total reflux,
   \label{eq:stages-dp-stage}
 \end{equation}
 The Hatta number against the enhancement factor, $E/\mathrm{Ha}$ near one, marks
-the film regime of a reactive absorber; the slow regime is refused by the engine
-by name and the page quotes the case's own description.  Absorption is physical
+the film regime of a reactive absorber; the film-only solution of the caustic wash
+refuses the slow regime by name and the page quotes the case's own description,
+while a first-order reaction of one dissolved substance is followed through film and bulk
+together (\code{locus liquid;}, Section~\ref{sec:packedAbsorberLiquidReaction}).  Absorption is physical
 when the recovery follows the solubility at the pressure of the gas and chemical
 when a reaction in the film adds to the rate; the page prints, for water under
 pressure, a caustic solution at atmospheric pressure and a stage absorber, the
@@ -43081,9 +43083,9 @@ recoveries the cases declare.  The height equivalent to a theoretical stage is
 not a constant of the packing
 (\cite{SeaderHR2016}; Section~\ref{sec:packedAbsorber}): it is the height of a
 transfer unit times a factor of the absorption factor, and the page shows the
-heights of a transfer unit of two solutes on one packing and leaves the absorption
-factor, the equivalent height and the liquid-film share as named empty rows until
-the engine prints them.
+heights of a transfer unit of two solutes on one packing beside the absorption
+factor, the equivalent height and the liquid-film share that the engine prints
+(Section~\ref{sec:packedAbsorberStages}).
 
 \paragraph{Two tables of rules of thumb.}\label{par:stages-heuristics}
 The chapter's Steps~8 and~10 carry two tables, one rule per criterion with the
@@ -53753,7 +53755,7 @@ the Henry constant of free CO$_2$ is about 9\,\% higher there.  The same bed giv
 the reacting film.  The gas film alone allows $1-e^{-N_G}$ with $N_G=k_y a_e A_T Z/V=12.42$ (coefficients and gas flow of the top cell), that is 99.9996\,\%.
 
 \paragraph{What is worked back.}  The profile of the unit prints $Ha$, $Da_b$, $E$, $J_0$, $k_f$, $a_e$, $h_L$ and the mole fractions, and does not print
-$k_L$, the film thickness or the concentrations.  They follow from the definitions of Sec.~\ref{sec:reactiveFilmColumn}:
+$k_L$, the film thickness or the concentrations in every cell.  They follow from the definitions of Sec.~\ref{sec:reactiveFilmColumn}:
 \begin{equation}\label{eq:reactive-derived}
 k_L=\frac{D\,a_e\,Da_b}{h_L\,Ha^2},\qquad \delta=\frac{D}{k_L},\qquad c_{\mathrm{OH}}=\frac{(Ha\,k_L)^2}{D\,k_f},\qquad c_I=\frac{J_0}{E\,k_L},\qquad
 \ell=\sqrt{\frac{D}{k_f\,c_{\mathrm{OH}}}}=\frac{\delta}{Ha}.
@@ -53761,6 +53763,8 @@ k_L=\frac{D\,a_e\,Da_b}{h_L\,Ha^2},\qquad \delta=\frac{D}{k_L},\qquad c_{\mathrm
 The relation for $c_I$ takes the bulk free of CO$_2$.  $\ell$ is the distance CO$_2$ diffuses before it reacts.  At the top of the shipped tower $\delta=7.7$ and $\ell=0.63$~$\mu$m.  Where the
 hydroxide is plentiful $E\simeq Ha$, so $E\,k_L\simeq\sqrt{k_f c_{\mathrm{OH}}D}$ and the film coefficient cancels: with one quarter to twice the liquid flow $E\,k_L$ stays within
 0.6\,\% while $a_e$ goes from 52 to 119~m$^2$/m$^3$.  The share of the gas film in the resistance is $(\bar y-y_I)/\bar y$, because $p^*=0$.
+For the top, middle and bottom cells \file{filmProfile.csv} (Sec.~\ref{sec:reactiveFilmProfile}) prints the concentrations inside the film.  The chapter draws that of the
+top cell, and its end values agree with $c_I$, $c_{\mathrm{OH}}$ and $\delta$ of \eqref{eq:reactive-derived} within 1\,\%.
 
 \paragraph{The supply of hydroxide.}  The film theory of van Krevelen and Hoftijzer \cite{vanKrevelenHoftijzer1948} bounds the enhancement by
 \begin{equation}\label{eq:reactive-supply}
@@ -53771,6 +53775,15 @@ $Ha=6.9$, $E_i=4.3$ and the solved film gives $E=4.1$.
 
 \paragraph{Height.}  With no back-pressure from the liquid $N_{OG}=\ln(y_{in}/y_{out})$ and $Z=H_{OG}N_{OG}$.  At 90\,\% recovery $N_{OG}=2.29$.  $H_{OG}$ is 57~m without reaction in the
 film, 5.09~m at 0.5~mol/kg and 2.77~m at 2~mol/kg; the bed for 90\,\% is 11.7~m or 6.4~m.
+
+\paragraph{Between the film and the bulk.}  Section~9 of the chapter leaves CO$_2$ and reads \code{packedAbsorber08\_\allowbreak liquid\_\allowbreak reaction} (Sec.~\ref{sec:packedAbsorberLiquidReaction}), one dissolved
+substance with a first-order law, over a rate constant $k_x$ that is \emph{illustrative}.  With $a=Ha\coth Ha$ and $b=Ha/\sinh Ha$ the film of a cell keeps the share
+\begin{equation}\label{eq:reactive-film-share}
+s_f=\frac{N_0-N_\delta}{N_0}=\frac{(a-b)(x_I+x_b)}{a\,x_I-b\,x_b}\;\longrightarrow\;1-\frac{1}{\cosh Ha}\quad(x_b\to0).
+\end{equation}
+At $k_x=600$~kmol/(m$^3$\,s), $Ha=0.99$: the bed recovers 82.5\,\%, 36.9\,\% of the reaction is in the film, which is at most 3.9\,\% of the liquid.  At $Ha=0.01$ the film does 3.8\,\%, its share of the
+volume, and at $Ha=10$ all of it.  With \code{locus bulk;} the recovery flattens at 76.3\,\% while with \code{locus liquid;} it goes on to 99.4\,\%: the first is capacity, the difference is rate.  With the film taken as
+inert the section Newton finds no result at $k_x=60$ and 200 (it does at 40 and 300); the page draws the line across that gap and says so.
 
 \paragraph{The comparison is a bound.}  Table~1 of Tontiwachwuthikul, Meisen and Lim \cite{Tontiwachwuthikul1992} is compared at its end values (Sec.~\ref{sec:reactiveFilmColumn}).  Moving the rate constant of
 Pohorecki and Moniuk \cite{PohoreckiMoniuk1988} by the worst row of its own data ($\pm0.233$ in $\log_{10}$) takes T1 from 89.8\,\% to 84.8 or 93.4\,\%, against 75.6\,\% measured.  A factor on the flux of the whole
@@ -54608,6 +54621,33 @@ reboiler counted, with the same feed, reflux and distillate (\code{model
 fullMESH;}, run once and not pinned) gives 0.9735 and 263.9~kW: the bed's 13.2
 stages and its reboiler are the same column by another road.  From 100 to 400
 segments the impurity of either product moves by 0.06~\%.
+
+\paragraph{What the chapter reads.}
+The EduTool \emph{Equilibrium-stage and rate-based models of a column} runs
+the case at five reflux ratios, each beside 13 equilibrium stages and a
+reboiler (6 above the feed and 7 below):
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$R$ & $x_D$, bed / stages & $\lambda$ & $N_{OG}$ & $H_{OG}$, m & HETP, m \\
+ & & \multicolumn{4}{l}{(above / below the feed)} \\
+\midrule
+1.2 & 0.9262 / 0.9241 & 1.196 / 0.745 & 5.64 / 8.20 & 0.443 / 0.305 & 0.399 / 0.348 \\
+1.5 & 0.9535 / 0.9512 & 0.987 / 0.839 & 6.00 / 7.99 & 0.417 / 0.313 & 0.416 / 0.338 \\
+2 & 0.9743 / 0.9735 & 0.801 / 0.974 & 6.43 / 7.46 & 0.389 / 0.335 & 0.428 / 0.339 \\
+3 & 0.9869 / 0.9875 & 0.644 / 1.131 & 6.76 / 7.01 & 0.370 / 0.356 & 0.447 / 0.337 \\
+4 & 0.9913 / 0.9917 & 0.580 / 1.235 & 7.11 / 6.74 & 0.352 / 0.371 & 0.446 / 0.336 \\
+\bottomrule
+\end{tabular}
+\end{center}
+More reflux brings $L/V$ towards one in both sections, so $\lambda$ falls above
+the feed and rises below it.  $H_{OG}$ carries $\lambda H_L$ and follows, and
+the two heights of a transfer unit change places.  The two HETP do not: at
+$R=4$ the heights of a transfer unit are nearly equal and
+$\ln\lambda/(\lambda-1)$ alone sets a stage above the feed a third taller.
+By hand, seven rows of $1/(y^*-y)$ with equal steps in $y$ and Simpson's rule
+give 6.49 transfer units above the feed at $R=2$ against the run's 6.43.  Rows:
+\file{bin/curate/c677\_feed\_column\_rows.py}.
 
 \paragraph{Validity window.}
 That of Section~\ref{sec:rateBasedSegment} in everything but the ends: a

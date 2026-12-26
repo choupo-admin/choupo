@@ -515,8 +515,13 @@ ENTRIES = [
        [PY, "bin/curate/c1065_reactive_rows.py"],
        [PY, "bin/curate/c1065_reactive_rows.py", "--check"], "build",
        note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
-            "bounds on four of them, and one amine tower, read by the chapter reactive-absorption; the check re-runs ten of the 57 runs; "
-            "needs the built engine"),
+            "bounds on four of them, one amine tower, and (C677) 27 beds of packedAbsorber08 over the rate constant, read by the chapter "
+            "reactive-absorption; the check re-runs ten of the 57 runs and five of the 27 beds; needs the built engine"),
+    _e("feedColumnTable", ["gui/src/ui/methods/feedColumnTable.json"],
+       [PY, "bin/curate/c677_feed_column_rows.py"],
+       [PY, "bin/curate/c677_feed_column_rows.py", "--check"], "build",
+       note="C677: ratebased07 at five reflux ratios, the same feed on equilibrium stages, the count of transfer units and one run with "
+            "another packing law, read by the chapter equilibrium-or-rate-based; the check re-runs everything; needs the built engine"),
     _e("plantHistorianTable", ["gui/src/ui/methods/plantHistorianTable.json"],
        [PY, "bin/curate/c132_historian_rows.py"],
        [PY, "bin/curate/c132_historian_rows.py", "--check"], "build",

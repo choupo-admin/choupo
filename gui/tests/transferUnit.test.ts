@@ -102,8 +102,8 @@ describe("HETP and the transfer unit", () => {
     }
   });
   it("is the point relation the packing models write", () => {
-    expect(read(DIST + "PackingRBF.cpp")).toContain("r.HOG * std::log(lam) / (lam - 1.0)");
-    expect(read(DIST + "PackingDelft.cpp")).toContain("r.HOG * std::log(s.lambda) / (s.lambda - 1.0)");
+    expect(read(DIST + "TransferUnits.H")).toContain("h.HOG * std::log(lambda) / (lambda - 1.0)");
+    for (const f of ["PackingRBF.cpp", "PackingDelft.cpp"]) expect(read(DIST + f), f).toContain("r.HETP = tu.HETP;");
   });
 });
 
@@ -113,7 +113,7 @@ describe("the relations the chapter says the engine evaluates", () => {
       const src = read(DIST + f);
       expect(src, f).toContain("r.HG = s.UGs / (r.kG * r.ae);");
       expect(src, f).toContain("r.HL = s.ULs / (r.kL * r.ae);");
-      expect(src, f).toContain("r.HOG = r.HG + s.lambda * r.HL;");
+      expect(src, f).toMatch(/transferUnits::heights\(r\.HG, r\.HL, (s\.lambda|lam)\);/);
     }
   });
   it("k_G of Rocha-Bravo-Fair goes as the 0.8 power of the summed effective velocities", () => {
@@ -124,14 +124,14 @@ describe("the relations the chapter says the engine evaluates", () => {
     expect(src).toContain("st.lambda = c.m * vm / lm");
     expect(src).toContain("(ysOf(xlk + h) - ysOf(xlk - h)) / (2.0 * h)");
     for (const col of ["HOG", "HG", "HL", "m", "V", "L", "z"]) expect(src, col).toContain(`profile_.columns["${col}"]`);
-    expect(src).toContain("const scalar HOGk = HGk + c.m * s.vm / s.lm * HLk;");
+    expect(src).toContain("transferUnits::heights(HGk, HLk, c.m * s.vm / s.lm);");
     expect(src).toContain("equimolar counter-diffusion is NOT imposed");
   });
   it("the KPI HETP of both packed beds is the bed height over the Fenske stages", () => {
     const rb = read(DIST + "RateBasedSegment.cpp"), tu = read(DIST + "ColumnTotalReflux.cpp");
     expect(rb).toContain("e.Nt = std::log((e.xT / (1.0 - e.xT)) / (e.xB / (1.0 - e.xB))) / std::log(e.alpha);");
     expect(rb).toContain("e.HETP = Hbed / e.Nt;");
-    expect(rb).toContain("e.alpha = std::sqrt(alphaAt(y0, e.Ttop, Ptop) * alphaAt(xb, Tbelow, Pface[M]));");
+    expect(rb).toContain("e.alpha = std::sqrt(alphaAt(y0, e.Ttop, Ptop) * alphaAt(xb, Tbelow, Pface.back()));");
     expect(tu).toContain("const scalar alpha = std::sqrt(alphaAt(top) * alphaAt(bot));");
     expect(tu).toContain("const scalar HETP = Hbed / Nt;");
     expect(tu).toContain('kpis_["HETP_local_mean"] = sHETP / np;');
