@@ -16,8 +16,8 @@
 
   and the same law acts in the liquid film and in the bulk.
 
-  THE CONSTANT IS ILLUSTRATIVE.  600 kmol/(m3 s) is 10.9 1/s on the ester's
-  concentration: no measurement gives it, and the ester in plain water reacts
+  THE CONSTANT IS ILLUSTRATIVE.  600 kmol/(m3 s) is on the ester's mole
+  fraction: no measurement gives it, and the ester in plain water reacts
   many orders of magnitude slower.  It is chosen so that Ha = sqrt(k' D)/k_L is
   about one, where neither the film nor the bulk can be left out.
   Theory Guide sec:packedAbsorberLiquidReaction.

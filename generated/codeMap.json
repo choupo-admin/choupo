@@ -21680,7 +21680,8 @@
    "src/thermo/transport/WilkeReduction.H",
    "src/unitOperations/UnitAcceptance.H",
    "src/unitOperations/UnitOperation.H",
-   "src/unitOperations/hydraulics/PneumaticConveyor.H"
+   "src/unitOperations/hydraulics/PneumaticConveyor.H",
+   "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.H"
   ],
   "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp": [
    "src/core/Dictionary.H",
@@ -44347,6 +44348,7 @@
    "src/postProcessing/sizing/PipeHeaderSize.cpp",
    "src/propertyOps/FrictionBench.cpp",
    "src/unitOperations/hydraulics/Pipe.cpp",
+   "src/unitOperations/hydraulics/PneumaticConveyor.cpp",
    "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp"
   ],
   "src/unitOperations/hydraulics/packedBed/ErgunEquation.H": [

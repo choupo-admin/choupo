@@ -259,7 +259,7 @@ tutorials/steady/optimisation/optim09_sqp_fdmode_auto	5
 tutorials/steady/power/rankine05_condensing_cycle	9
 tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal	20
 tutorials/steady/reactors/acetone02_luyben_reactor	5
-tutorials/steady/reactors/ammonia03_quench_converter	31
+tutorials/steady/reactors/ammonia03_quench_converter	30
 tutorials/steady/reactors/ammoniaReactor04_kineticSizing	2
 tutorials/steady/reactors/ammoniaRoutes01_screening	10
 tutorials/steady/reactors/conversion02_parallel_selectivity	1

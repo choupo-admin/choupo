@@ -92,6 +92,21 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C1067 (2026-12-26): a count written with a fraction is refused by the dictionary's own reader, for every unit.
+    (M + "MinlpFigures.tsx", "and the run is refused.",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "MinlpFigures.tsx", "no column here: refused",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "minlpLesson.ts", "Choupo refused it before solving anything",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "minlpLesson.ts", "Choupo refuses a stage count with a fraction",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "optimizersLesson.ts", "one with a fraction is refused",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "optimizersMinlpFacts.ts", "exitCode: number; refusal: string }",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
+    (M + "optimizersMinlpFacts.ts", "refusal: h.refusal",
+     "a stage count with a fraction, refused before anything is solved", [("present", "src/core/Dictionary.cpp", r"a count is a positive integer")]),
     #  C1081 (2026-12-26): the engine fits molecular pairs and one salt at a time; nothing fits a set of extended UNIQUAC.
     (M + "modelFittingLesson.ts", "The engine has no fitter for extended UNIQUAC",
      "an operation that fits the energies of an extended UNIQUAC set",

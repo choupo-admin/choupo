@@ -1007,7 +1007,7 @@ methylAcetate + water $\to$ methanol + aceticAcid, r = kx x\_MeOAc,
 
 and the same law acts in the liquid film and in the bulk.
 
-THE CONSTANT IS ILLUSTRATIVE. 600 kmol/(m3 s) is 10.9 1/s on the ester's concentration: no measurement gives it, and the ester in plain water reacts many orders of magnitude slower. It is chosen so that Ha = sqrt(k' D)/k\_L is about one, where neither the film nor the bulk can be left out. Theory Guide sec:packedAbsorberLiquidReaction.
+THE CONSTANT IS ILLUSTRATIVE. 600 kmol/(m3 s) is on the ester's mole fraction: no measurement gives it, and the ester in plain water reacts many orders of magnitude slower. It is chosen so that Ha = sqrt(k' D)/k\_L is about one, where neither the film nor the bulk can be left out. Theory Guide sec:packedAbsorberLiquidReaction.
 
 \end{tutnarrative}
 \tutreadme{The bed, the gas and the water of packedAbsorber07\_catalytic without the resin: 1 kmol/h methyl acetate, 36 kmol/h N2 and 3.5 kmol/h water at 323.15 K, 1.3 bar, against 120 kmol/h of clean water in 4 m of 50 mm Pall rings, 0.6 m wide, adiabatic. The dissolved ester reacts in the liquid, methylAcetate + water $\to$ methanol + aceticAcid, r = kx x with kx = 600 kmol/(m3 s). Real methyl acetate in plain water is slower by many orders of magnitude; kx is chosen so that the film and the bulk both count.}
@@ -14575,7 +14575,7 @@ The head of a column that runs at 0.10 bar with a water overhead, and the set th
 
 overhead $\to$ mainCondenser (316 K) $\to$ refluxDrum $\to$ distillate $\to$ mainVent mainVent $\to$ ventCondenser (303 K) $\to$ ventDrum $\to$ ventLiquid $\to$ load motive1, load $\to$ stage1 (ejector) $\to$ d1 d1 $\to$ interCondenser (313 K) $\to$ knockOut $\to$ condensate1 $\to$ vent motive2, vent $\to$ stage2 (ejector) $\to$ d2 d2 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate2 $\to$ exhaust
 
-`overhead` is the whole vapor of the top tray with the air that leaked into the column: 0.348 kmol/h of air, DECLARED, 10.04 kg/h. The condensers are a temperature and a duty; they have no area and no pressure drop. system/outerDict finds the two motive flows that put stage1 at 0.37 bar and stage2 at 1 atm.
+`overhead` is the whole vapor of the top tray with the air that leaked into the column; the air is DECLARED (README). The condensers are a temperature and a duty; they have no area and no pressure drop. system/outerDict finds the two motive flows that put stage1 at 0.37 bar and stage2 at 1 atm.
 
 \end{tutnarrative}
 \tutreadme{A column runs at 0.10 bar. Its condenser turns the vapor at the top into liquid, 3565 kg/h of it. Why does it still need a pump, and 54.49 kg/h of steam to drive it?}
@@ -14639,7 +14639,7 @@ Dry air taken from 20 mbar to the atmosphere in three ejector stages, with a con
 
 motive1, load $\to$ stage1 $\to$ d1 $\to$ interCondenser1 (313 K) $\to$ knockOut1 $\to$ condensate1 $\to$ vent1 motive2, vent1 $\to$ stage2 $\to$ d2 $\to$ interCondenser2 (313 K) $\to$ knockOut2 $\to$ condensate2 $\to$ vent2 motive3, vent2 $\to$ stage3 $\to$ d3 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate3 $\to$ exhaust
 
-The load is DRY: the column is taken to have a heavy overhead whose vapor in the vent is neglected (DECLARED). The air is that of vacuum01, 10.04 kg/h. The first stage delivers at 0.20 bar, well above the 0.0733 bar that water exerts at 313 K, so that the condenser after it has something to condense. system/outerDict finds the three motive flows.
+The load is DRY: the column is taken to have a heavy overhead whose vapor in the vent is neglected (DECLARED). The air is that of vacuum01, 10.04 kg/h. The first stage delivers at 0.20 bar, well above the vapor pressure of water at 313 K, so that the condenser after it has something to condense. system/outerDict finds the three motive flows.
 
 \end{tutnarrative}
 \tutreadme{Some products break down before they boil at 0.1 bar. Their columns run at a few hundredths of a bar. This case takes air from 20 mbar to the atmosphere, a compression of 50 times, in three ejector stages with a condenser after each.}
@@ -23399,7 +23399,7 @@ how good is the heat of a furnace, and of a hot-oil loop?
 
 Steam gives its heat at one temperature. A furnace gas and a hot oil give theirs while they cool, so one temperature does not describe them. The run gives the duty Q and the entropy the stream loses, dS. Their quotient, Tm = Q / dS, is the one temperature at which the same heat would carry the same entropy, and 1 - T0/Tm is the work-equivalent of each kilowatt.
 
-furnace the gas of a burner gives a DECLARED 200 kW, 90 \% of the heating value of the methane (1 kmol/h, 802 kJ/mol: 223 kW); the stack temperature is a result. oilUser a loop of liquid biphenyl supplied at 350 C, as the catalogue's record of the hot-oil utility, gives 85.5 kW; the return temperature is a result.
+furnace the gas of a burner gives a DECLARED 200 kW, 90 \% of the heating value of the methane (1 kmol/h at 802 kJ/mol); the stack temperature is a result. oilUser a loop of liquid biphenyl supplied at 350 C, as the catalogue's record of the hot-oil utility, gives 85.5 kW; the return temperature is a result.
 
 WHY TWICE THE AIR. The heat capacities of the gases are fitted to 1500 K. With the 15 \% of excess air of a real furnace the flame of this model lies far above that window and is not to be trusted; with twice the air it is 1491 K, inside. A real furnace is hotter near the flame, so its heat is a little better than here.
 

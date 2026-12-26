@@ -2305,6 +2305,11 @@
       "exit": 0,
       "claim": "check_one_meaning: OK -- every name says its quantity and a key nobody reads is refused: pipe01 Darcy 0.01929; pipe04 effective viscosity 0.1634 Pa.s against 0.1308 for tau/rate at its wall; pipe04 Darcy 0.29576; pipe05 Darcy 0.62583; pipe06 Darcy 0.01836; Re 2200 laminar; Re_MR 2200 not laminar; hxBought01 at no margin buys 40.86 m2, needs 40.84, calculated 42.27 for the other tube length",
       "seconds": 13.2
+    },
+    "check_exit_zero_answers": {
+      "exit": 0,
+      "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
+      "seconds": 3.3
     }
   }
 }

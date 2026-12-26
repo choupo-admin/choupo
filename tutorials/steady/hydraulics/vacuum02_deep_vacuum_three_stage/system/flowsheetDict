@@ -22,8 +22,8 @@
 
   The load is DRY: the column is taken to have a heavy overhead whose vapor in
   the vent is neglected (DECLARED).  The air is that of vacuum01, 10.04 kg/h.
-  The first stage delivers at 0.20 bar, well above the 0.0733 bar that water
-  exerts at 313 K, so that the condenser after it has something to condense.
+  The first stage delivers at 0.20 bar, well above the vapor pressure of
+  water at 313 K, so that the condenser after it has something to condense.
   system/outerDict finds the three motive flows.
 \*---------------------------------------------------------------------------*/
 

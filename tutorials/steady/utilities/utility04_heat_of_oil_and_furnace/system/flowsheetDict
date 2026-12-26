@@ -17,7 +17,7 @@
   entropy, and 1 - T0/Tm is the work-equivalent of each kilowatt.
 
   furnace  the gas of a burner gives a DECLARED 200 kW, 90 % of the heating value
-           of the methane (1 kmol/h, 802 kJ/mol: 223 kW); the stack temperature
+           of the methane (1 kmol/h at 802 kJ/mol); the stack temperature
            is a result.
   oilUser  a loop of liquid biphenyl supplied at 350 C, as the catalogue's
            record of the hot-oil utility, gives 85.5 kW; the return temperature is

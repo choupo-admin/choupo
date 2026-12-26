@@ -25,7 +25,7 @@
                                                                  -> exhaust
 
   `overhead` is the whole vapor of the top tray with the air that leaked into
-  the column: 0.348 kmol/h of air, DECLARED, 10.04 kg/h.  The condensers are a
+  the column; the air is DECLARED (README).  The condensers are a
   temperature and a duty; they have no area and no pressure drop.
   system/outerDict finds the two motive flows that put stage1 at 0.37 bar and
   stage2 at 1 atm.

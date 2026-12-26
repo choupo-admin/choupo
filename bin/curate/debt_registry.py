@@ -1262,7 +1262,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/electrolyteModelsLesson.ts": 1,
     "gui/src/ui/methods/elementPotentialLesson.ts": 1,
     "gui/src/ui/methods/epsilonNtuLesson.ts": 2,
-    "gui/src/ui/methods/equilibriumLandscapesLesson.ts": 8,
+    "gui/src/ui/methods/equilibriumLandscapesLesson.ts": 7,
     "gui/src/ui/methods/fastSlowLesson.ts": 1,
     "gui/src/ui/methods/fluidisedBedsLesson.ts": 2,
     "gui/src/ui/methods/gmpLayoutExercise.ts": 3,
