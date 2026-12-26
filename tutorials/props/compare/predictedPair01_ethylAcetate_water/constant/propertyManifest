@@ -25,7 +25,7 @@ propertyManifest
         "conventions/PredictionRuler-v1.dat"  "4f085edeb702e41c337fe899a570766af769c0b6b85e923989f932d2e011e15c";
         "parameters/Henry/"  "relevant:b489f839f8d27e698a486385bb6c24a579f5a490995acc5478eb2eb64ce859e0";
         "parameters/Henry/ethylAcetate-water.dat"  "790654433c4113c22b84bd0b6b2cc1e3b61f98b40bdb47221ffc64a73551cff8";
-        "parameters/UNIQUAC-predicted-HANNA.dat"  "d2263aa7d312fd0e63ae44b4ac9b7f5037c23de63343435b09a0b55f80424aac";
+        "parameters/UNIQUAC-predicted.dat"  "3e65660430455e794e0cc80878a1aa1e28e7d5b797544102de199d96757403f0";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }
 }

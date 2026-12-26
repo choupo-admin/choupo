@@ -9,7 +9,7 @@
 
 /*  UNIQUAC with NO pair declared and NO pair record at any level: the pair
     ethylAcetate-water is read from the catalogue's predicted-pairs table,
-    data/standards/parameters/UNIQUAC-predicted-HANNA.dat, and the run prints
+    data/standards/parameters/UNIQUAC-predicted.dat, and the run prints
     a [predicted] block naming the method, its family's typical error and the
     temperature window.  `predictedPairs refuse;` in the activityModel block
     would refuse it instead (and the run would stop: an unfitted pair is not

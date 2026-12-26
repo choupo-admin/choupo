@@ -3,36 +3,36 @@
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
 # anchor: Merriman, J. Chem. Soc., Trans. 103 (1913) 1790, Table I, 760 mm: the heteroazeotrope boils at 70.38 C (343.53 K);
-# band 6e-2 = the median bubble-pressure error of the pair's family stated in the predicted-pairs table (README.md).
-diag    tie_298K               T                298.15             1e-4
-diag    tie_298K               split            1                  1e-4
-diag    tie_343K               T                343.55             1e-4
-diag    tie_343K               split            1                  1e-4
-diag    hz_esterLayer          Cp_ig            106.614125065      1e-4
-diag    hz_esterLayer          H_R              0                  1e-4
-diag    hz_esterLayer          H_ig             -400199.332253     1e-4
-diag    hz_esterLayer          H_real           -400199.332253     1e-4
-diag    hz_esterLayer          P                101325             1e-4
-diag    hz_esterLayer          P_bubble         101325             6e-2  anchor
-diag    hz_esterLayer          S_R              0                  1e-4
-diag    hz_esterLayer          S_ig             345.611450101      1e-4
-diag    hz_esterLayer          S_real           345.611450101      1e-4
-diag    hz_esterLayer          T                343.55             1e-4
-diag    hz_esterLayer          Z                1                  1e-4
-diag    hz_esterLayer          gamma            1.08458281963      1e-4
-diag    hz_esterLayer          v_molar          0.0281908081166    1e-4
-diag    hz_esterLayer          y_eqT_ethylAcetate 0.691278755067     1e-4
-diag    hz_waterLayer          Cp_ig            36.0320506453      1e-4
-diag    hz_waterLayer          H_R              0                  1e-4
-diag    hz_waterLayer          H_ig             -244756.627789     1e-4
-diag    hz_waterLayer          H_real           -244756.627789     1e-4
-diag    hz_waterLayer          P                101325             1e-4
-diag    hz_waterLayer          P_bubble         101325             6e-2  anchor
-diag    hz_waterLayer          S_R              0                  1e-4
-diag    hz_waterLayer          S_ig             198.553271187      1e-4
-diag    hz_waterLayer          S_real           198.553271187      1e-4
-diag    hz_waterLayer          T                343.55             1e-4
-diag    hz_waterLayer          Z                1                  1e-4
-diag    hz_waterLayer          gamma            1.29997063994      1e-4
-diag    hz_waterLayer          v_molar          0.0281908081166    1e-4
-diag    hz_waterLayer          y_eqT_ethylAcetate 0.691279042769     1e-4
+# band 6.25e-2 = the median bubble-pressure error of the pair's family stated in the predicted-pairs table (README.md).
+diag    tie_298K               T                298.15           1e-4
+diag    tie_298K               split            1                1e-4
+diag    tie_343K               T                343.55           1e-4
+diag    tie_343K               split            1                1e-4
+diag    hz_esterLayer          Cp_ig            105.535806694    1e-4
+diag    hz_esterLayer          H_R              0                1e-4
+diag    hz_esterLayer          H_ig             -397824.554728   1e-4
+diag    hz_esterLayer          H_real           -397824.554728   1e-4
+diag    hz_esterLayer          P                101325           1e-4
+diag    hz_esterLayer          P_bubble         101325           6.25e-2  anchor
+diag    hz_esterLayer          S_R              0                1e-4
+diag    hz_esterLayer          S_ig             343.554257097    1e-4
+diag    hz_esterLayer          S_real           343.554257097    1e-4
+diag    hz_esterLayer          T                343.55           1e-4
+diag    hz_esterLayer          Z                1                1e-4
+diag    hz_esterLayer          gamma            1.08552095938    1e-4
+diag    hz_esterLayer          v_molar          0.0281908081166  1e-4
+diag    hz_esterLayer          y_eqT_ethylAcetate 0.687330784464   1e-4
+diag    hz_waterLayer          Cp_ig            35.6249576867    1e-4
+diag    hz_waterLayer          H_R              0                1e-4
+diag    hz_waterLayer          H_ig             -243860.088108   1e-4
+diag    hz_waterLayer          H_real           -243860.088108   1e-4
+diag    hz_waterLayer          P                101325           1e-4
+diag    hz_waterLayer          P_bubble         101325           6.25e-2  anchor
+diag    hz_waterLayer          S_R              0                1e-4
+diag    hz_waterLayer          S_ig             197.576775754    1e-4
+diag    hz_waterLayer          S_real           197.576775754    1e-4
+diag    hz_waterLayer          T                343.55           1e-4
+diag    hz_waterLayer          Z                1                1e-4
+diag    hz_waterLayer          gamma            1.30444203216    1e-4
+diag    hz_waterLayer          v_molar          0.0281908081166  1e-4
+diag    hz_waterLayer          y_eqT_ethylAcetate 0.687330415559   1e-4

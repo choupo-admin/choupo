@@ -43,13 +43,13 @@ operations
     {
         name        hz_esterLayer;
         type        propertyPoint;
-        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.810462; water 0.189538; } }
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.798426; water 0.201574; } }
         properties  ( P_bubble y_eqT_ethylAcetate );
     }
     {
         name        hz_waterLayer;
         type        propertyPoint;
-        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.0226373; water 0.9773627; } }
+        state       { T 343.55 K; P 101.325 kPa; composition { ethylAcetate 0.0180934; water 0.9819066; } }
         properties  ( P_bubble y_eqT_ethylAcetate );
     }
 );
