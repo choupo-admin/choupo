@@ -44,7 +44,8 @@ License
   page opens, 33 more for each efficiency whose tray count is asked); the
   tray-efficiency curves are the sweep CSV each witness's outerDict writes;
   the bed's numbers are the segment profile and the KPIs of one run of the
-  rate-based packed bed.  The page divides two impurities, picks the smallest
+  rate-based packed bed; the column with a feed and two products (section 7,
+  BACKLOG C677) is recorded, feedColumnTable.json.  The page divides two impurities, picks the smallest
   height on a grid that meets a target, and computes lambda = m V/L and
   H_OG ln(lambda)/(lambda - 1) on published columns; each is marked as the
   page's.  The measured points are the tree's transcription of a paper.
@@ -66,6 +67,7 @@ import {
 } from "../../case/equilibriumOrRateBased.js";
 import { Panel, Wide, XYPlot, fmt } from "./AdsorptionIsothermsTool.js";
 import { TexText } from "./lessonStep.js";
+import { FeedColumnCard, FeedColumnProblem } from "./FeedColumnCard.js";
 import { PackingHetpSweep } from "./PackingHetpSweep.js";
 import {
   DECISION_ROWS, EQ_RB_COSTS, EQ_RB_LIMITS, EQ_RB_OPENING, EQ_RB_QUIZ, EQ_RB_STEPS,
@@ -613,8 +615,10 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
     section("hetp", 4, bench(<LambdaBlock />), bench(<PackingHetpSweep />)),
     section("rate-based", 5, bench(exampleFilms)),
     section("local-hetp", 6, bench(exampleProfile)),
-    section("published", 7, bench(findings)),
-    section("choice", 8, bench(selection), bench(costs)),
+    section("feed-products", 7, bench(<FeedColumnCard />)),
+    section("published", 8, bench(findings)),
+    section("choice", 9, bench(selection), bench(costs)),
+    { id: "worked-problem", title: "Worked problem", pieces: [bench(<FeedColumnProblem />)] },
   ];
 
   const doc: LessonDoc = {

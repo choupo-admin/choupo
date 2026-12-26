@@ -20,9 +20,16 @@ engine gives it.  Every run is a copy of a shipped case with a few words changed
              rate constant at the two ends of the scatter of its own record
   filmBench  the linear film (choupoProps, operation reactiveFilm) on the numbers
              of the top cell of the shipped tower
+  regimes    another tower, packedAbsorber08_liquid_reaction (BACKLOG C677): one gas
+             that reacts by a first-order law in the liquid, `locus liquid;` (the
+             film and the bulk) and `locus bulk;` (the film taken as inert), over a
+             rate constant that is ILLUSTRATIVE, and once without the reaction
   amine      a tower washed with 30 wt % monoethanolamine: the package of
              props/electrolyte/mea01_austgen1989 with nitrogen and a transport
              block added; no such case is shipped
+
+`base` also keeps the profile inside the film of its top cell, as filmProfile.csv
+prints it: depth over thickness, free CO2 and hydroxide.
 
 A run that the engine refuses is a row with the numbers of its message.  A
 profile keeps at most 21 cells.  Each cell carries what profile.csv prints and
@@ -34,12 +41,12 @@ six numbers derived here, because the engine does not print them:
   share = (y - y_I) / y                 of the drop in the gas film, y the mean of the cell
   D    the CO2 diffusivity that the run prints; D_OH from its record, moved alike
 
-  python3 bin/curate/c1065_reactive_rows.py            write the table (all runs, about 15 min)
-  python3 bin/curate/c1065_reactive_rows.py --check    re-run a sample of ten runs and
+  python3 bin/curate/c1065_reactive_rows.py            write the table (all runs, about 20 min)
+  python3 bin/curate/c1065_reactive_rows.py --check    re-run a sample of fifteen runs and
                                                        hold the table to them (1e-4 relative)
   python3 bin/curate/c1065_reactive_rows.py --check --full    re-run everything
 
-At most two engine processes run at a time.  Binaries: this tree's if built, else
+At most three engine processes run at a time.  Binaries: this tree's if built, else
 those of CHOUPO_BIN (default: the primary checkout).  CHOUPO_HOME is this tree.
 """
 import csv
@@ -60,6 +67,7 @@ STD = ROOT / "data/standards"
 CASE = TUT / "packedAbsorber05_CO2_NaOH_reactive"
 WATER = TUT / "packedAbsorber01_CO2_N2_water_isothermal"
 BENCH = ROOT / "tutorials/props/reactor/reactiveFilm01_testB"
+LIQUID = TUT / "packedAbsorber08_liquid_reaction"
 AMINE = ROOT / "tutorials/props/electrolyte/mea01_austgen1989"
 OUT = ROOT / "gui/src/ui/methods/reactiveAbsorptionTable.json"
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
@@ -69,6 +77,7 @@ M_WATER = 0.0180153
 WASH = 99.92                    # kmol/h of water in the shipped case
 SKIP = shutil.ignore_patterns("reports", "converged", "expected", "log.txt")
 CHECK_TOL = 1e-4
+WORKERS = 3
 
 
 def r5(v):
@@ -202,9 +211,73 @@ def solve(job):
             rows = [{a: float(b) for a, b in r.items() if b not in ("", None)} for r in csv.DictReader(f)]
         with open(d / "reports/streams/streamTable.csv") as f:
             streams = {r["stream"]: r for r in csv.DictReader(f)}
-        return name, row(name, log, k, rows, streams)
+        out = row(name, log, k, rows, streams)
+        if name == "base":
+            with open(d / "reports/unitOperations/scrubber/filmProfile.csv") as f:
+                film = [r for r in csv.DictReader(f) if float(r["z_m"]) == rows[0]["z_m"]]
+            out["film"] = [{"s": r5(float(r["s_over_delta"])), "CO2": r5(float(r["c_CO2aq_mol_m3"])), "OH": r5(float(r["c_OH_mol_m3"]))} for r in film]
+            out["filmThickness"] = r5(float(film[-1]["s_m"]) / float(film[-1]["s_over_delta"]))
+        return name, out
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def regime(kx, locus="liquid"):
+    """The bed of packedAbsorber08 with another rate constant; kx None takes the reaction out."""
+    def prepare(d):
+        shutil.copytree(LIQUID, d, ignore=SKIP)
+        p = d / "system/flowsheetDict"
+        text = p.read_text()
+        if kx is None:
+            i = text.index("            reaction\n            {")
+            text = text[:i] + text[text.index("\n            }\n", i) + len("\n            }\n"):]
+        else:
+            text = swap(r"locus      liquid;", "locus      %s;" % locus, swap(r"kx     600   kmol/m3/s;", "kx     %.6g   kmol/m3/s;" % kx, text))
+            if kx > 5000:                         # a fast reaction needs thinner cells: with 40 the run at 600000 is refused for its own error estimate
+                text = swap(r"segments   40;", "segments   80;", text)
+        p.write_text(text)
+    return prepare
+
+
+def solve_regime(job):
+    """One bed with a reacting liquid.  Per cell: depth, Ha and what reacts in one meter of bed in the film and in the bulk, mol/(m s)."""
+    name, prepare = job
+    tmp = Path(tempfile.mkdtemp(prefix="c1065_"))
+    try:
+        d = tmp / "case"
+        prepare(d)
+        p = subprocess.run([str(binary("choupoSolve")), str(d)], env=ENV, capture_output=True, text=True)
+        log = p.stdout + p.stderr
+        print("  %s: exit %d" % (name, p.returncode), file=sys.stderr, flush=True)
+        if p.returncode != 0:
+            err = one(r"\nERROR: ([^\n]*)", log, "the message of " + name).group(1)
+            if "packed section: Newton did not converge" in err:
+                return name, {"stopped": "newton"}
+            sys.exit("c1065: %s stopped with a message this recorder does not know: %s" % (name, err))
+        k = json.loads(log[log.index(BEGIN) + len(BEGIN):log.index(END)])["kpis"]["absorber"]
+        with open(d / "reports/unitOperations/absorber/profile.csv") as f:
+            rows = [{a: float(b) for a, b in r.items() if b not in ("", None)} for r in csv.DictReader(f)]
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    s = "methylAcetate"
+    out = {"recovery": r7(100 * k["recovery_" + s]), "liquidShare": r5(k["liquidResistanceShare_" + s]), "Tmax": r5(k["T_liquid_max_K"]), "absorbed": r7(1000 * k["absorbed_" + s + "_kmol_s"])}
+    if "Ha" in rows[0]:
+        out.update(Ha=r5(sum(r["Ha"] for r in rows) / len(rows)), kPrime=r5(rows[len(rows) // 2]["kPrime_1_s"]))
+    if "filmConsumed_%s_kmol_s" % s not in rows[0]:
+        return name, out
+    dz = rows[1]["z_m"] - rows[0]["z_m"]
+    out.update(film=r7(1000 * k["filmConsumed_%s_kmol_s" % s]), bulk=r7(1000 * k["bulkConsumed_%s_kmol_s" % s]), filmVolume=r5(k["filmShare_max"]), error=r5(k["discretisationError"]))
+    out["cells"] = [{"z": r5(r["z_m"]), "film": r5(1000 * r["filmConsumed_%s_kmol_s" % s] / dz), "bulk": r5(1000 * r["bulkConsumed_%s_kmol_s" % s] / dz)} for r in rows]
+    if name == "liquid-600":
+        i = len(rows) // 2
+        r, above = rows[i], rows[i - 1]
+        cL = 600 / r["kPrime_1_s"]                       # k' = kx / c_L, the law of the case
+        kL = r["kx_" + s] / cL
+        delta = r["filmShare"] * r["holdup"] / r["ae_" + s]   # the share of the film in the liquid is a_e delta / h_L
+        out["cell"] = {"z": r5(r["z_m"]), "Ha": r7(r["Ha"]), "kPrime": r7(r["kPrime_1_s"]), "cL": r7(cL), "kL": r7(kL), "delta": r7(delta), "D": r7(delta * kL), "ae": r7(r["ae_" + s]), "holdup": r7(r["holdup"]),
+                       "xI": r7(r["xI_" + s]), "x": r7((r["x_" + s] + above["x_" + s]) / 2), "N0": r7(1e6 * r["N0_%s_kmol_m2_s" % s]), "Nd": r7(1e6 * r["Ndelta_%s_kmol_m2_s" % s]),
+                       "film": r7(1e6 * r["filmConsumed_%s_kmol_s" % s]), "bulk": r7(1e6 * r["bulkConsumed_%s_kmol_s" % s]), "area": r7(r["ae_" + s] * dz * math.pi * 0.6 ** 2 / 4)}
+    return name, out
 
 
 def refusal(name, log):
@@ -313,6 +386,18 @@ def jobs():
     return t
 
 
+REGIME_KX = [0.06, 0.6, 6, 20, 60, 200, 600, 2000, 6000, 20000, 60000, 600000]
+
+
+def regime_jobs():
+    t = {"none": regime(None)}
+    t.update({"liquid-%g" % kx if kx < 1e5 else "liquid-%d" % kx: regime(kx) for kx in REGIME_KX})
+    # with the film inert the solver finds no result from about 60 to 200: the runs stay as stopped rows, with one on each side of them
+    t.update({"bulk-%g" % kx if kx < 1e5 else "bulk-%d" % kx: regime(kx, "bulk") for kx in sorted(REGIME_KX + [40, 300])})
+    return t
+
+
+REGIME_SAMPLE = ["none", "liquid-6", "liquid-600", "bulk-600", "liquid-60000"]
 SAMPLE = ["base", "water-3", "bulk-3", "m-0.001", "m-0.01", "m-4", "rich-20-0.5", "rich-10-0.5", "T02", "T12"]
 
 
@@ -327,8 +412,14 @@ def readme_rows():
 
 def record(names):
     todo = jobs()
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(WORKERS) as pool:
         return dict(pool.map(solve, [(n, todo[n]) for n in names]))
+
+
+def record_regimes(names):
+    todo = regime_jobs()
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return dict(pool.map(solve_regime, [(n, todo[n]) for n in names]))
 
 
 def close(a, b, where, bad):
@@ -366,14 +457,19 @@ def main(argv):
         got = record(names if "--full" in argv else SAMPLE)
         for n, v in got.items():
             close(have["runs"].get(n), v, n, bad)
+        if sorted(have["regimes"]) != sorted(regime_jobs()):
+            bad.append("the list of regimes differs")
+        for n, v in record_regimes(list(regime_jobs()) if "--full" in argv else REGIME_SAMPLE).items():
+            close(have["regimes"].get(n), v, "regimes." + n, bad)
         close(have["filmBench"], film_bench(got["base"]), "filmBench", bad)
         for b in bad[:20]:
             print("c1065_reactive_rows:", b)
         if bad:
             print("c1065_reactive_rows: %s is stale; run bin/curate/c1065_reactive_rows.py" % OUT.relative_to(ROOT))
         return 1 if bad else 0
+    regimes = record_regimes(list(regime_jobs()))
     runs = record(names)
-    table = {"_comment": "RECORDED native runs by bin/curate/c1065_reactive_rows.py; --check re-runs a sample. Do not edit.", **statics(), "filmBench": film_bench(runs["base"]), "runs": runs}
+    table = {"_comment": "RECORDED native runs by bin/curate/c1065_reactive_rows.py; --check re-runs a sample. Do not edit.", **statics(), "filmBench": film_bench(runs["base"]), "runs": runs, "regimes": regimes}
     text = json.dumps(table, indent=1, ensure_ascii=False) + "\n"
     text = re.sub(r"\{\s+([^{}\[\]]+?)\s+\}", lambda m: "{ " + re.sub(r"\s+", " ", m.group(1)) + " }", text)
     text = re.sub(r"\[\s+([^{}\[\]]+?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m.group(1)) + "]", text)

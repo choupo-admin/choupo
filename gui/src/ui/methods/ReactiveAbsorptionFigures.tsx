@@ -30,14 +30,14 @@ License
   ReactiveAbsorptionFigures -- the drawings of the chapter `reactive-absorption`
   (BACKLOG C1065), plain SVG on the shared marks.  Every length that stands for
   a quantity and every printed number comes from reactiveAbsorptionFacts.ts.
-  The film figure draws what the engine prints (two ends, two slopes) and the
-  reaction depth; no line between the ends is a computed concentration.
+  The curve inside the film is the profile that the engine prints for the top
+  cell (filmProfile.csv); the two slopes and the reaction depth are the page's.
 \*---------------------------------------------------------------------------*/
 
 import {
-  BASE, C0, CLOUD, FACTORED, GAS_NTU, HEIGHTS, LADDER, T1_BAND, T7, WITHOUT, WITH_NUMBER, deviation, depth, f, g, gasFilmCeiling, paper, recovery, run, short, solved, thickness, type Cell,
+  BASE, C0, CLOUD, FACTORED, GAS_NTU, HEIGHTS, KX, KX_BULK, LADDER, LIQUID_BED, NO_REACTION, PROFILE, T1_BAND, T7, WITHOUT, WITH_NUMBER, deviation, depth, f, filmPart, g, gasFilmCeiling, haOf, liquidRun, paper, recovery, regime, run, short, solved, thickness, type Cell,
 } from "./reactiveAbsorptionFacts.js";
-import { Axes, COLD, DIM, FLOW, Frame, HEAT, INK, LOSS, PAPER, Panels, REJECT, T, WORK, wide, type Pt } from "./figureMarks.js";
+import { Axes, COLD, DIM, FLOW, Frame, HEAT, INK, Key, LOSS, PAPER, Panels, REJECT, T, WORK, wide, type Pt } from "./figureMarks.js";
 
 const line = (p: readonly Pt[]): string => p.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
 const scale = (d0: number, d1: number, r0: number, r1: number) => (v: number): number => r0 + (r1 - r0) * (v - d0) / (d1 - d0);
@@ -96,18 +96,19 @@ export function ShareFigure(): JSX.Element {
 export function FilmFigure(): JSX.Element {
   const um = thickness(C0) * 1e6, ell = depth(C0) * 1e6, X = scale(0, um, 92, 400), Y = scale(0, 0.18, 236, 34), reach = um / C0.E;
   return (
-    <Frame id="film" caption={`The liquid film of the top cell, to scale: ${f(um)} µm thick.  The dot and the open circle are the two concentrations at its ends.  The two straight lines are slopes at the surface, drawn until they reach zero.  The shaded strip is the reaction depth, ${f(ell, 2)} µm.  The simulator prints the ends only, so the concentration between them is not drawn.`}>
-      <svg viewBox="0 0 430 286" style={wide(620)} role="img" aria-label="Liquid film with the concentration of carbon dioxide at its two ends, the slopes without and with reaction, and the reaction depth">
+    <Frame id="film" caption={`The liquid film of the top cell, to scale: ${f(um)} µm thick.  Solid curve: the free CO₂ that the simulator finds inside the film.  Dashed lines: slopes at the surface, drawn until they reach zero.  The shaded strip is the reaction depth, ${f(ell, 2)} µm.`}>
+      <svg viewBox="0 0 430 286" style={wide(620)} role="img" aria-label="Liquid film with the concentration of free carbon dioxide across it, the slopes without and with reaction, and the reaction depth">
         <rect x={46} y={26} width={46} height={210} fill={HEAT} opacity={0.12} /><rect x={92} y={26} width={308} height={210} fill={COLD} opacity={0.08} /><rect x={92} y={26} width={X(ell) - 92} height={210} fill={FLOW} opacity={0.3} />
         <T x={69} y={132} fill={DIM}>gas</T><T x={300} y={44} fill={DIM}>liquid film</T>
         <Axes x0={46} x1={400} y0={236} y1={26} X={X} Y={Y} xt={[0, 1, 2, 3, 4, 5, 6, 7]} yt={[0, 0.05, 0.1, 0.15]} xname="distance from the surface, µm" yname="free CO₂, mol/m³" grid={false} />
         <line x1={92} x2={92} y1={26} y2={236} stroke={INK} strokeWidth={1.6} /><line x1={400} x2={400} y1={26} y2={236} stroke={INK} strokeDasharray="4 3" />
         <line x1={X(0)} y1={Y(C0.cI)} x2={X(um)} y2={Y(0)} stroke={REJECT} strokeWidth={2} strokeDasharray="7 4" data-slope="physical" />
         <line x1={X(0)} y1={Y(C0.cI)} x2={X(reach)} y2={Y(0)} stroke={LOSS} strokeWidth={2.4} strokeDasharray="7 4" data-slope="reacting" data-reach={reach} />
+        <path data-profile={PROFILE.length} d={line(PROFILE.map((p): Pt => [X(p.s * um), Y(p.CO2)]))} fill="none" stroke={INK} strokeWidth={2.6} />
         <circle cx={X(0)} cy={Y(C0.cI)} r={5} fill={INK} stroke={PAPER} /><circle cx={X(um)} cy={Y(0)} r={5} fill={PAPER} stroke={INK} strokeWidth={1.8} />
         <L x={124} y={Y(C0.cI) - 3}>surface: {f(C0.cI, 3)} mol/m³</L><L x={394} y={200} anchor="end">bulk: 0</L>
-        <L x={X(4)} y={Y(0.085) - 8} fill={DIM}>slope without reaction</L><L x={X(0.8)} y={Y(0.026)} fill={LOSS}>slope in this tower, {f(C0.E)} times steeper</L>
-        <L x={X(0.8)} y={Y(0.0065)} fill={FLOW} bold>reaction depth</L>
+        <L x={X(4)} y={Y(0.085) - 8} fill={DIM}>slope without reaction</L><L x={X(1)} y={Y(0.068)} fill={LOSS}>slope in this tower,</L><L x={X(1)} y={Y(0.053)} fill={LOSS}>{f(C0.E)} times steeper</L>
+        <L x={X(0.72)} y={Y(0.095)} fill={FLOW} bold>reaction depth</L><L x={X(1.55)} y={Y(0.021)}>free CO₂</L>
       </svg>
     </Frame>
   );
@@ -226,5 +227,36 @@ export function ParityFigure(): JSX.Element {
   );
 }
 
-export const FIGURE_IDS = ["ladder", "shares", "film", "hatta", "depletion", "column", "height", "parity"] as const;
+// ---- 9. between the film and the bulk ------------------------------------------------------------------------------------------------
+
+export function WhereFigure({ kx }: { kx: number }): JSX.Element {
+  const r = liquidRun(kx), Z = LIQUID_BED.Z, top = 1000 * Math.max(...r.cells.map((c) => c.film + c.bulk)), step = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((s) => top / s <= 5)!, max = Math.ceil(top / step) * step;
+  const Y = scale(0, Z, 34, 236), X = scale(0, max, 46, 286), at = (v: number): number => X(1000 * v), edge = (v: (c: { film: number; bulk: number }) => number): Pt[] => r.cells.flatMap((c, i): Pt[] => { const h = Z / r.cells.length; return [[at(v(c)), Y(i * h)], [at(v(c)), Y((i + 1) * h)]]; });
+  const film = edge((c) => c.film), all = edge((c) => c.film + c.bulk), back = (p: readonly Pt[]): string => [...p].reverse().map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`).join("");
+  const H = logScale(0.008, 40, 46, 286), P = scale(0, 100, 236, 34), part = KX.map((k): Pt => [H(liquidRun(k).Ha), P(filmPart(liquidRun(k)))]), rec = KX.map((k): Pt => [H(liquidRun(k).Ha), P(liquidRun(k).recovery)]), only = KX_BULK.map((k): Pt => [H(haOf(k)), P(regime(`bulk-${k}`).recovery)]);
+  return (
+    <Frame id="where" caption={`First plot: what reacts in each meter of bed when Ha is ${g(r.Ha, 2)}; the gas enters at the bottom.  Second plot: for each recorded tower, the gas caught and the share of the film in what reacts; the level line is the tower without reaction.  The upright line marks the tower of the first plot.  The rate constant is illustrative.`}>
+      <Panels>
+        <svg viewBox="0 0 300 276" style={wide(420)} role="img" aria-label={`Reaction in the film and in the bulk along the bed at a Hatta number of ${g(r.Ha, 2)}`} data-kx={kx}>
+          <path data-part="film" d={`M${X(0)},${Y(0)}${line(film).replace("M", "L")}L${X(0)},${Y(Z)}Z`} fill={HEAT} fillOpacity={0.85} />
+          <path data-part="bulk" d={`${line(film)}${back(all)}Z`} fill={COLD} fillOpacity={0.6} />
+          {Array.from({ length: Math.round(max / step) + 1 }, (_, i) => i * step).map((v) => <g key={v}><line x1={X(v)} x2={X(v)} y1={34} y2={240} stroke={DIM} strokeOpacity={0.25} /><T x={X(v)} y={254}>{v}</T></g>)}
+          {[0, 1, 2, 3, 4].map((v) => <g key={v}><line x1={42} x2={46} y1={Y(v)} y2={Y(v)} stroke={INK} /><T x={38} y={Y(v) + 4} anchor="end">{v}</T></g>)}
+          <line x1={46} x2={46} y1={34} y2={236} stroke={INK} /><line x1={46} x2={286} y1={236} y2={236} stroke={INK} />
+          <T x={10} y={18} anchor="start" fill={DIM}>depth below the top, m</T><T x={286} y={270} anchor="end" fill={DIM}>reacts, mmol/s in each meter</T>
+        </svg>
+        <svg viewBox="0 0 300 276" style={wide(420)} role="img" aria-label="Recovery and share of the film against the Hatta number, and recovery with the reaction in the bulk only">
+          <Axes x0={46} x1={286} y0={236} y1={34} X={H} Y={P} xt={[0.01, 0.1, 1, 10]} yt={[0, 20, 40, 60, 80, 100]} xname="Hatta number" yname="per cent" />
+          <line x1={46} x2={286} y1={P(NO_REACTION)} y2={P(NO_REACTION)} stroke={DIM} strokeDasharray="3 3" />
+          <line x1={H(r.Ha)} x2={H(r.Ha)} y1={34} y2={236} stroke={INK} strokeDasharray="4 4" />
+          <path data-line="bulk-only" d={line(only)} fill="none" stroke={COLD} strokeWidth={2.2} strokeDasharray="6 4" /><path data-line="recovery" d={line(rec)} fill="none" stroke={FLOW} strokeWidth={2.6} /><path data-line="film" d={line(part)} fill="none" stroke={HEAT} strokeWidth={2.6} />
+          {KX.map((k, i) => <g key={k}><circle data-recovery={liquidRun(k).recovery} cx={rec[i]![0]} cy={rec[i]![1]} r={k === kx ? 5 : 3} fill={FLOW} stroke={PAPER} /><circle data-film={filmPart(liquidRun(k))} cx={part[i]![0]} cy={part[i]![1]} r={k === kx ? 5 : 3} fill={HEAT} stroke={PAPER} /></g>)}
+        </svg>
+      </Panels>
+      <Key items={[{ color: HEAT, name: "film: what reacts there, and its share" }, { color: COLD, name: "bulk: what reacts there; dashed, gas caught if only the bulk reacts" }, { color: FLOW, name: "gas caught" }]} />
+    </Frame>
+  );
+}
+
+export const FIGURE_IDS = ["ladder", "shares", "film", "hatta", "depletion", "column", "height", "parity", "where"] as const;
 export const SHIPPED_HOG = BASE.Hog, GAS_UNITS = GAS_NTU;

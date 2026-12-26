@@ -154,3 +154,39 @@ export const STRONGER = (() => {
   const two = solved("m-2"), a = C0, b = two.cells[0] as Required<Cell>, hydroxide = Math.sqrt(b.cOH / a.cOH), salt = Math.sqrt(b.kf / a.kf), solubility = BASE.henry / two.henry, liquid = hydroxide * salt * solubility;
   return { hydroxide, salt, solubility, liquid, height: a.share + (1 - a.share) / liquid, recorded: two.Hog / BASE.Hog };
 })();
+
+// ---- between the film and the bulk (BACKLOG C677): another tower, packedAbsorber08_liquid_reaction -----------------------------
+
+/** One recorded bed whose liquid reacts by a first-order law with an ILLUSTRATIVE constant.  recovery %; film, bulk mol/s reacted in each place;
+ *  filmVolume the largest share of the film in the liquid; cells: depth m, and mol/(m s) reacted per meter of bed in the film and in the bulk. */
+export interface Regime { recovery: number; Ha?: number; film?: number; bulk?: number; filmVolume?: number; Tmax: number; cells?: { z: number; film: number; bulk: number }[]; stopped?: string }
+const REGIMES = table.regimes as unknown as Record<string, Regime>;
+export const regime = (id: string): Regime => { const r = REGIMES[id]; if (!r) throw new Error(`no recorded bed ${id}`); return r; };
+export type LiquidRun = Regime & Required<Pick<Regime, "Ha" | "film" | "bulk" | "filmVolume" | "cells">>;
+export const liquidRun = (kx: number): LiquidRun => regime(`liquid-${kx}`) as LiquidRun;
+const constants = (locus: string): number[] => Object.keys(REGIMES).filter((k) => k.startsWith(`${locus}-`) && !REGIMES[k]!.stopped).map((k) => Number(k.slice(locus.length + 1))).sort((a, b) => a - b);
+/** The rate constants with a result, kmol/(m3 s) per unit of mole fraction: film and bulk, and the bulk only. */
+export const KX = constants("liquid"), KX_BULK = constants("bulk"), KX_SHIPPED = 600;
+export const KX_STOPPED = Object.keys(REGIMES).filter((k) => REGIMES[k]!.stopped).map((k) => Number(k.split("-")[1])).sort((a, b) => a - b);
+export const NO_REACTION = regime("none").recovery, MIDDLE = liquidRun(KX_SHIPPED), HALFWAY = table.regimes["liquid-600"].cell;
+export const LIQUID_BED = { Z: 4, diameter: 0.6 } as const;
+/** page: per cent of what reacts that reacts in the film. */
+export const filmPart = (r: LiquidRun): number => (100 * r.film) / (r.film + r.bulk);
+/** page: Ha goes with the square root of the constant; used to place a run with the reaction in the bulk only. */
+export const haOf = (kx: number): number => MIDDLE.Ha * Math.sqrt(kx / KX_SHIPPED);
+/** page: the film of one cell in closed form, from its coefficient, its constant and its two ends.  Fluxes in mmol/(m2 s). */
+export const BY_HAND = (() => {
+  const c = HALFWAY, Ha = Math.sqrt(c.kPrime * c.D) / c.kL, a = Ha / Math.tanh(Ha), b = Ha / Math.sinh(Ha), k = 1e6 * c.kL * c.cL;
+  const N0 = k * (a * c.xI - b * c.x), Nd = k * (b * c.xI - a * c.x);
+  return { Ha, a, b, k, N0, Nd, share: 100 * (1 - Nd / N0), thickness: c.D / c.kL, depth: Math.sqrt(c.D / c.kPrime), volume: (100 * c.ae * (c.D / c.kL)) / c.holdup, printed: (100 * c.film) / (c.film + c.bulk) };
+})();
+/** page: the share of the film when the bulk holds none of the gas, %. */
+export const emptyBulk = (Ha: number): number => 100 * (1 - 1 / Math.cosh(Ha));
+
+/** The concentrations inside the film of the top cell of the shipped tower, as the run prints them: depth over thickness, mol/m3. */
+export const PROFILE = table.runs.base.film as readonly { s: number; CO2: number; OH: number }[], PRINTED_THICKNESS = table.runs.base.filmThickness;
+/** page: the printed curve read between its points. */
+export function freeAt(s: number): number {
+  const i = Math.max(1, PROFILE.findIndex((p) => p.s >= s)), a = PROFILE[i - 1]!, b = PROFILE[i]!;
+  return a.CO2 + ((b.CO2 - a.CO2) * (s - a.s)) / (b.s - a.s);
+}

@@ -284,7 +284,7 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
       + "\\(\\mathrm{HETP} = H_{OG}\\ln\\lambda/(\\lambda - 1)\\).  At \\(\\lambda = 1\\) the two "
       + "heights are equal; for \\(\\lambda > 1\\) the HETP is smaller than \\(H_{OG}\\), for "
       + "\\(\\lambda < 1\\) larger.  The engine evaluates two different quantities under "
-      + "this name.  The packing models (PackingRBF.cpp, PackingDelft.cpp) return the "
+      + "this name.  The packing models (PackingRBF.cpp, PackingDelft.cpp, through TransferUnits.H) return the "
       + "point value \\(H_{OG}\\ln\\lambda/(\\lambda - 1)\\) at the local \\(\\lambda\\); the "
       + "transfer-unit bed averages it along the bed as the KPI HETP_local_mean.  The "
       + "KPI named HETP, of both packed-bed models, is the definition of a "
@@ -343,7 +343,8 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
       + "in both phases.  Equimolar counter-diffusion is not imposed and the vapor "
       + "flow changes along the bed.  After convergence it publishes, per segment, "
       + "\\(H_G\\), \\(H_L\\), \\(H_{OG}\\), the slope \\(m\\) and the flows, from which "
-      + "\\(N_{OG} = \\sum \\Delta z/H_{OG}\\) follows.  The bed of Example 7 is a "
+      + "\\(N_{OG} = \\sum \\Delta z/H_{OG}\\) follows.  With a feed and two products it "
+      + "reports the two heights for the section above the feed and for the one below.  The bed of Example 7 is a "
       + "distillation of two xylene isomers; its lines are curved, Colburn's closed "
       + "form does not apply to it, and the sum does.",
     formula: String.raw`\frac{\mathrm{d}y}{\mathrm{d}z} = \frac{y^* - y}{H_{OG}(z)},\qquad

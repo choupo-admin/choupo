@@ -413,14 +413,17 @@ describe("one-flux-many-units: the lesson", () => {
         "const scalar cG = rhoG / MV, cL = rhoL / ML;",
         "c.betaV = cG * r.kG * r.ae * A_T * dz / Vref;",
         "c.betaL = cL * r.kL * r.ae * A_T * dz / Vref;",
+        "c.HOG = transferUnits::heights(r.HG, r.HL, st.lambda).HOG;",
+        "transferUnits::heights(HGk, HLk, c.m * s.vm / s.lm);",
+        "profile_.columns[\"HOG\"].push_back(HOGk);",
+      ],
+      //  C677 D0 set the equations of the segment apart from the case that declares it.
+      "src/unitOperations/distillation/RateBasedKernel.cpp": [
         "R[r++] = yI[i] - K[i] * xI[i];",
         "R[r++] = w[lk] - (c.betaV * (yI[lk] - s.ym[lk]) + 0.5 * (yI[lk] + s.ym[lk]) * wt);",
         "R[r++] = w[lk] - (c.betaL * (s.xm[lk] - xI[lk]) + 0.5 * (xI[lk] + s.xm[lk]) * wt);",
         "R[r++] = (i == lk) ? yI[lk] - (ys + m * (xI[lk] - s.xm[lk])) : sKx - 1.0;",
         "const scalar rr = 1.0 / (1.0 / c0.betaV + c0.m / c0.betaL);",
-        "c.HOG = r.HG + st.lambda * r.HL;",
-        "const scalar HOGk = HGk + c.m * s.vm / s.lm * HLk;",
-        "profile_.columns[\"HOG\"].push_back(HOGk);",
       ],
       "src/unitOperations/separation/packed/LinearReactiveFilm.cpp": [
         "r.Ha    = std::sqrt(in.kprime * in.D_A) / in.kL;",
@@ -589,10 +592,9 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
     expect(body(9)).toContain("made dimensionless by V_ref");
     expect(body(5)).toContain("linearized about the bulk liquid");
     expect(body(9)).toContain("only its limit mode linearizes the interface about the bulk liquid");
-    const src = tree("src/unitOperations/distillation/RateBasedSegment.cpp").split("\n");
-    //  line 600 sits inside the `if (!limitMode)` branch; 605 is the other branch
-    expect(src.slice(598, 602).join("\n")).toContain("if (!limitMode)");
-    expect(src.slice(602, 614).join("\n")).toContain("else");
+    //  the solved interface stands in the branch of the full model, the linear one in the other
+    const src = tree("src/unitOperations/distillation/RateBasedKernel.cpp"), at = (w: string): number => src.indexOf(w), full = at("R[r++] = yI[i] - K[i] * xI[i];"), branch = src.lastIndexOf("if (!ph_.limitMode)", full), other = src.indexOf("else", full);
+    expect(branch).toBeGreaterThan(0); expect(full).toBeGreaterThan(branch); expect(other).toBeGreaterThan(full); expect(at("yI[lk] - (ys + m * (xI[lk] - s.xm[lk]))")).toBeGreaterThan(other);
   });
 
   it("flags the pseudo-first-order value above the instantaneous limit (Missen's data, c_B = 0.01 mol/L)", () => {
