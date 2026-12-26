@@ -217,7 +217,7 @@ function MeanBars({ comparison, colours }: { comparison: Comparison; colours: Ma
             <Table.Thead>
               <Table.Tr>
                 <Table.Th w="15%">quantity</Table.Th><Table.Th w="20%">model</Table.Th><Table.Th w="25%">data set</Table.Th>
-                <Table.Th>mean absolute deviation [{unit}]</Table.Th>
+                <Table.Th>mean absolute deviation{unit === "absolute" ? "" : ` [${unit}]`}</Table.Th>
                 <Table.Th w={60} ta="right">points</Table.Th><Table.Th w={120}>mean taken by</Table.Th>
               </Table.Tr>
             </Table.Thead>
