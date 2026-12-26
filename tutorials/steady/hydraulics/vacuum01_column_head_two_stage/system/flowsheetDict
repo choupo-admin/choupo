@@ -1,0 +1,138 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  vacuum01_column_head_two_stage
+  ==============================
+
+  The head of a column that runs at 0.10 bar with a water overhead, and the
+  set that keeps it there.
+
+      overhead          -> mainCondenser  (316 K)  -> refluxDrum -> distillate
+                                                                 -> mainVent
+      mainVent          -> ventCondenser  (303 K)  -> ventDrum   -> ventLiquid
+                                                                 -> load
+      motive1, load     -> stage1 (ejector) -> d1
+      d1                -> interCondenser (313 K)  -> knockOut   -> condensate1
+                                                                 -> vent
+      motive2, vent     -> stage2 (ejector) -> d2
+      d2                -> afterCondenser (313 K)  -> afterDrum  -> condensate2
+                                                                 -> exhaust
+
+  `overhead` is the whole vapor of the top tray with the air that leaked into
+  the column: 0.348 kmol/h of air, DECLARED, 10.04 kg/h.  The condensers are a
+  temperature and a duty; they have no area and no pressure drop.
+  system/outerDict finds the two motive flows that put stage1 at 0.37 bar and
+  stage2 at 1 atm.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        mainCondenser;
+        type        condenser;
+        in          overhead;
+        outputs     ( ovA );
+
+        operation
+        {
+            outletT        316 K;
+        }
+    }
+    {
+        name        refluxDrum;
+        type        isothermalFlash;
+        in          ovA;
+        outputs     ( distillate  mainVent );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+    {
+        name        ventCondenser;
+        type        condenser;
+        in          mainVent;
+        outputs     ( ovB );
+
+        operation
+        {
+            outletT        303 K;
+        }
+    }
+    {
+        name        ventDrum;
+        type        isothermalFlash;
+        in          ovB;
+        outputs     ( ventLiquid  load );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+    {
+        name        stage1;
+        type        ejector;
+        inputs      ( motive1  load );   // order is the contract: motive first, suction second
+        outputs     ( d1 );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+    {
+        name        interCondenser;
+        type        condenser;
+        in          d1;
+        outputs     ( d1cold );
+
+        operation
+        {
+            outletT        313 K;
+        }
+    }
+    {
+        name        knockOut;
+        type        isothermalFlash;
+        in          d1cold;
+        outputs     ( condensate1  vent );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+    {
+        name        stage2;
+        type        ejector;
+        inputs      ( motive2  vent );   // order is the contract: motive first, suction second
+        outputs     ( d2 );
+
+        operation
+        {
+            eta_nozzle     0.95;    // DECLARED: kinetic energy of the jet over the isentropic enthalpy drop
+            eta_mixing     0.85;    // DECLARED: kinetic energy kept over that of momentum-conserving mixing
+            eta_diffuser   0.75;    // DECLARED: isentropic enthalpy rise over the kinetic energy entering
+        }
+    }
+    {
+        name        afterCondenser;
+        type        condenser;
+        in          d2;
+        outputs     ( d2cold );
+
+        operation
+        {
+            outletT        313 K;
+        }
+    }
+    {
+        name        afterDrum;
+        type        isothermalFlash;
+        in          d2cold;
+        outputs     ( condensate2  exhaust );
+
+        operation   { }             // at the temperature and pressure of its inlet
+    }
+);
