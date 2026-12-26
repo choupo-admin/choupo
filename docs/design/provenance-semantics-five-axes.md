@@ -317,7 +317,7 @@ blocks nested one level deeper —
 value it derives, and the form the Explorer's component inspector was taught to
 read on 2026-09-03.  Recounted at both depths:
 
-**census: 2431 direct + 7464 per-value = 9895 across 4358 files**
+**census: 2431 direct + 7640 per-value = 10071 across 4370 files**
 
 (recounted 2026-12-25, the prediction ruler `conventions/PredictionRuler-v1.dat` declares `origin assumed` as a direct child (+1 direct, +1 file); and, before it,
 

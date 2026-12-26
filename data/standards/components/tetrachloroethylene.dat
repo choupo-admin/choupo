@@ -1,0 +1,278 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: tetrachloroethylene  (tetrachloroethene, perchloroethylene; CAS 127-18-4)
+  Written by bin/curate/components_aw.py; every value's source is in provenance.
+  MEASURED: Tc, Tb, liquid Cp at 298.15 K; the evaluated dHf_298; ideal-gas Cp and s_298 of the NASA report.
+  FITTED to measurements: omega and the vapour pressure (one number), Vliq.
+  ESTIMATED: Pc (Joback).
+  No measured series is reproduced here.
+\*---------------------------------------------------------------------------*/
+
+name        tetrachloroethylene;
+CAS         127-18-4;
+InChIKey    CYTYCFOTNPOANT-UHFFFAOYSA-N;
+formula     C2Cl4;
+reviewStatus interim;
+MW          165.8220;      // kg/kmol, from the formula (IUPAC standard atomic weights)
+Tc          611;      // K, measured (provenance.Tc)
+Pc          44.68243;      // bar, ESTIMATED (provenance.Pc)
+omega       0.2680;      // [-], fitted to the vapour pressures (provenance.omega)
+Tb          394.20;      // K, measured (provenance.Tb)
+HvapTb      34843;      // J/mol at Tb, from the slope of the fitted vapour pressure (provenance.HvapTb)
+
+standardThermochemistry
+{
+    dHf_298   -24200;        // J/mol, ideal gas, evaluated (provenance.dHf_298)
+    s_298     341.034;        // J/(mol K), ideal gas, evaluated (provenance.s_298)
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K.  The gas less the
+    //  liquid enthalpy of formation of the review (-24.2 and -63.9 kJ/mol).
+    //  Held by the slope of this record's fitted vapour pressure: 39.89 kJ/mol.
+    vaporisation
+    {
+        dH_298   39700;        // J/mol (provenance.vaporisation)
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            liquidHf298 { value -64095; tolerance 1191; }       // J/mol
+        }
+    }
+}
+
+vaporPressure
+{
+    //  ln(P/Pc) = (Tc/T) sum a_i tau^e_i, tau = 1 - T/Tc: the Ambrose-Walton equation
+    //  at this record's Tc, Pc and omega.  Trange is the span of the measurements;
+    //  the form reaches Pc at Tc by construction.
+    model         Wagner;
+    reducing      { T 611 K;  P 44.68243 bar; }
+    exponents     (1 1.5 2.5 5);
+    coefficients  (-7.37169932  1.77105637  -2.36107496  -2.83575902);
+    Trange        (283.15  394.45);
+}
+
+Vliq        1.02690e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
+
+idealGasHeatCapacity
+{
+    //  NASA/TP-2002-211556 eq. (1), Cp/R = a1/T^2 + a2/T + a3 + a4 T + a5 T^2
+    //  + a6 T^3 + a7 T^4; appendix D, p. 87, entry C2CL4, a1..a7 as printed.
+    model    NASA9;
+    Tlow     200;
+    Tcommon  1000;
+    Thigh    6000;
+    low      ( 3.746258300e+04 -8.481775630e+02 1.009156110e+01 1.845463613e-02 -2.390899444e-05 1.514828257e-08 -3.841119320e-12 );
+    high     ( -3.001315659e+05 -1.132407598e+03 1.683072470e+01 -3.288792490e-04 7.220907030e-08 -8.245332690e-12 3.810112780e-16 );
+}
+
+liquidHeatCapacity
+{
+    model         polynomial;
+    // Cp [J/(mol K)], MEASURED at 298.15 K (provenance.liquidHeatCapacity)
+    coefficients  (146.48);
+    Trange        unknown;   // ONE temperature (298.15 K): no interval can be claimed
+    check         { T 298.15 K;  value 146.48 J/mol/K;  tolerance 3.4e-05; }   // the review's printed value
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (1 C=C + 4 Cl_C=C_), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   3.8245;
+    q   3.3810;
+}
+
+groups
+{
+    unifac ( { group C=C; count 1; } { group Cl_C=C_; count 4; } );
+    joback ( { group eC; count 2; } { group Cl; count 4; } );
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 3.8245, q = sum nu_k Q_k = 3.3810 over the record's unifac groups (1 C=C + 4 Cl_C=C_)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    groups
+    {
+        origin       definition;
+        method       "unifac: the original UNIFAC subgroups cut from the structure ClC(Cl)=C(Cl)Cl; the atom count equals the formula C2Cl4";
+        citation     "subgroup definitions of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat";
+    }
+    MW
+    {
+        origin        literature;
+        method        "sum of IUPAC standard atomic weights over the formula";
+    }
+    Tc
+    {
+        origin        measured;
+        method        "recommended value of the review's Table 1: 611 K";
+        source        "Marsh, K.N. et al. Vapor-Liquid Critical Properties of Elements and Compounds. 10. Organic Compounds Containing Halogens. J. Chem. Eng. Data 52 (2007) 1509-1538, Table 1 (recommended values)";
+        doi           "10.1021/je700336g";
+        uncertainty   "+-5 K";
+        notes         "one measurement, Gonikberg and Zhulin 1959, 338 +-2 C, with decomposition observed";
+        reviewStatus  interim;
+    }
+    Pc
+    {
+        origin        estimated;
+        method        "Joback";
+        methodVersion "joback-poling5e-table2-2";
+        input         joback;
+        inputFingerprint "Cl:4,eC:2";
+        reproducedInCase "data/curation/batches/new_components_aw";
+        uncertainty   { status quantified; reason "median error 6 %, one in ten above 14 %, against compounds with measured values"; }
+        source        "Joback, K.G.; Reid, R.C. Chem. Eng. Commun. 57 (1987) 233-243";
+        doi           "10.1080/00986448708960487";
+        notes         "no measured value was found. The measured vapour pressures fit best near 4.40 MPa at this Tc. Tc and Pc go together: do not change one alone";
+        reviewStatus  interim;
+    }
+    omega
+    {
+        origin        regressed;
+        method        "the one parameter of the Ambrose-Walton equation (Poling et al., 5th ed., Eq. 7-2.7) at the Tc and Pc above, least squares in ln P over every measured vapour pressure; the evidence and the errors are in provenance.vaporPressure";
+        derivedBy     "bin/curate/components_aw.py";
+        reviewStatus  interim;
+    }
+    Tb
+    {
+        origin        measured;
+        method        "measured in three articles: 394.15, 394.15 and 394.45 K; the fitted curve gives 1.013 atm there";
+        doi           "10.1021/je020065c; 10.1016/j.tca.2007.08.008; 10.1016/j.jct.2004.11.013";
+        reviewStatus  interim;
+    }
+    HvapTb
+    {
+        origin        derived;
+        method        "Clausius-Clapeyron on this record's fitted vapour pressure at Tb, real vapour by the second virial coefficient of Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4)";
+        inputs
+        (
+            { quantity "critical temperature"; value 611; unit K; doi "10.1021/je700336g"; }
+            { quantity "critical pressure"; value 44.68243; unit bar; doi "10.1080/00986448708960487"; }
+            { quantity "normal boiling temperature"; value 394.20; unit K; doi "10.1021/je020065c"; }
+            { quantity "omega, the fitted parameter of the vapour pressure"; value 0.2680; unit "-"; doi "10.1016/j.fluid.2004.02.021"; }
+        );
+        derivedBy     "bin/curate/components_aw.py";
+        uncertainty   "about 3 %: the spread between this route and measured heats";
+        notes         "0.3 % above the heat measured near the boiling point by Mathews 1926 (10.1021/ja01414a002), read via the NIST WebBook";
+        reviewStatus  interim;
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ideal-gas less liquid enthalpy of formation at 298.15 K, both of the same evaluation";
+        source        "Manion, J.A. Evaluated Enthalpies of Formation of the Stable Closed Shell C1 and C2 Chlorinated Hydrocarbons. J. Phys. Chem. Ref. Data 31 (2002) 123-172, section 5.7";
+        doi           "10.1063/1.1420703";
+        uncertainty   "the slope of the fitted vapour pressure, corrected to the ideal gas, differs by +0.5 %; band 3 %";
+        reviewStatus  interim;
+    }
+    dHf_298
+    {
+        origin        literature;
+        method        "evaluated from reaction equilibria";
+        source        "Manion, J.A. Evaluated Enthalpies of Formation of the Stable Closed Shell C1 and C2 Chlorinated Hydrocarbons. J. Phys. Chem. Ref. Data 31 (2002) 123-172, section 5.7";
+        doi           "10.1063/1.1420703";
+        uncertainty   "+-4.0 kJ/mol";
+        notes         "Not used: -10.8 kJ/mol of Domalski and Hearing 1993, which rests on one combustion measurement of 1938 that this evaluation does not believe reliable. NASA/TP-2002-211556 takes the same -24.2 from the same evaluation";
+        reviewStatus  interim;
+    }
+    s_298
+    {
+        origin        literature;
+        method        "ideal-gas value at 298.15 K and 1 bar, Table B1, p. 15, entry C2CL4";
+        source        "McBride, B.J.; Zehe, M.J.; Gordon, S. NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species. NASA/TP-2002-211556 (2002)";
+        licence       publicDomain;
+        uncertainty   "not quantified by the source";
+        notes         "third law: 343.0, 0.6 % higher, from the liquid entropy 240.6 of Novoselova et al. 1986, read via the NIST WebBook, plus the heat of vaporisation over T and R ln(Psat/1 bar). The NIST-JANAF table is 0.7 % higher";
+        reviewStatus  interim;
+    }
+    vaporPressure
+    {
+        origin        fitted;
+        method        "Ambrose-Walton with one fitted parameter, omega, by least squares in ln P; the coefficients are c0 + omega c1 + omega^2 c2 of Poling et al., 5th ed., Eq. 7-2.7";
+        fittedBy      "bin/curate/components_aw.py";
+        reviewStatus  interim;
+        fitGrade      clean;   // limits 5 / 10 / 20 % on the largest error
+        fitGradeBasis inSample;   // the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 2.0394;
+        reviewReason  "the measurements are read from the archive's transcription, not from the articles";
+        uncertainty   "mean error 1.02 %, largest 2.04 %, on 21 points of 12 article(s), 283.15-394.45 K";
+        notes         "Three laboratories; nothing between 323 and 391 K. Over that gap the curve is within 1.8 % of the measurements of Polak et al. 1970 (10.1021/je60045a041), 301-381 K, read via the NIST WebBook";
+        leftOut       "10.1016/j.fluid.2004.10.025, 10.1016/j.jct.2005.06.003: the series of 10.1016/j.fluid.2004.02.021 printed again: counted once";
+        evidence
+        (
+            { doi "10.1016/j.fluid.2004.02.021"; articleSha256 "42886923df5836ca0d6431bd54b23f9e6b60134a57557dd8abe93b7affb46829"; pointsKept 9; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.fluid.2004.10.025"; articleSha256 "7b79c0cb959854f02f974c4ae788a2e506e2b45c26b46b2cef49bb8657b07d23"; pointsKept 0; pointsDropped 9; provenance measured; }
+            { doi "10.1016/j.fluid.2005.09.012"; articleSha256 "8d576b09c152731f488ef5ca477c825da08189f3bd20efec499def20bf5e6d77"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.fluid.2006.08.018"; articleSha256 "efd075a1a7973909792b56e5f48979fc69b4de7609c3c07c261b8ab7be59e044"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2004.11.013"; articleSha256 "2cd3a08849e7e95711ce4408f693d7f86398d4f4bb29aca7616d2c1021d8d78e"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2005.06.003"; articleSha256 "adc414420f9c92d6d274fd25e961a9bdd9558fbd155d9e61d926942fc29cdbfb"; pointsKept 0; pointsDropped 9; provenance measured; }
+            { doi "10.1016/j.jct.2005.12.009"; articleSha256 "a98a2ed0d0a1d32edfbf57f888957a2e25b672502200eb2d43ea3e01fb0a596f"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2006.12.017"; articleSha256 "7ba8e22852100570d12f88eb467c03b133f18106c8bf1effea9bc164e0a62ed7"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.tca.2007.08.008"; articleSha256 "39a81dee3711e111eacc172f2206f97bcbe5cfa18927ea08ac42c0c6ffc218b7"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je020065c"; articleSha256 "23300c10c0578b60207a1fa33ed65f167681fe6d426a374fc2508afa55ac3195"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je0301085"; articleSha256 "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e"; pointsKept 2; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je030141r"; articleSha256 "c37ae426a8e24b0d3348c660d9cded831e227e9ab55e63cf66b18c4188825508"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je700408x"; articleSha256 "3d78661118c686c53bd1a7f5ce423b273308b755ecb37d9070f3c17b2823e998"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je9000608"; articleSha256 "2942bff027a27269aa16e70e4f3b18e3e56cd2f178d00349a14d5eff0db0cbc5"; pointsKept 1; pointsDropped 0; provenance measured; }
+        );
+    }
+    Vliq
+    {
+        origin        fitted;
+        method        "median over every measured liquid density at or below 200 kPa of the one parameter of the engine's density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega";
+        fittedBy      "bin/curate/components_aw.py";
+        reviewStatus  interim;
+        fitGrade      clean;   // limits 5 / 10 / 20 % on the largest error
+        fitGradeBasis inSample;   // the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 0.6326;
+        reviewReason  "the measurements are read from the archive's transcription, not from the articles";
+        uncertainty   "mean error 0.08 %, largest 0.63 %, on 29 points of 21 article(s), 293.15-313.15 K";
+        notes         "two points, 1622.745 in 10.1021/je900278v and 1625.0 kg/m3 in 10.1016/j.jct.2005.12.009, repeat at 298.15 K their own groups' values of 293.15 K; the median does not depend on them";
+        evidence
+        (
+            { doi "10.1007/s10765-010-0874-x"; articleSha256 "672c1f5739b15b0fbee039f26a526c5b7d26e2ab41a2e73553b57580170ae75d"; pointsKept 2; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.fluid.2005.09.012"; articleSha256 "8d576b09c152731f488ef5ca477c825da08189f3bd20efec499def20bf5e6d77"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.fluid.2006.08.018"; articleSha256 "efd075a1a7973909792b56e5f48979fc69b4de7609c3c07c261b8ab7be59e044"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2004.11.013"; articleSha256 "2cd3a08849e7e95711ce4408f693d7f86398d4f4bb29aca7616d2c1021d8d78e"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2005.12.009"; articleSha256 "a98a2ed0d0a1d32edfbf57f888957a2e25b672502200eb2d43ea3e01fb0a596f"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2006.06.009"; articleSha256 "c2d7d9c6191792e0d288a1f5c6a914ac27aca82226c7c082996805069e45bbe2"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2006.07.015"; articleSha256 "10fc59fd50bdfada20c42f291f1646cff98d83565068c8a139870a04473419c3"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2006.12.017"; articleSha256 "7ba8e22852100570d12f88eb467c03b133f18106c8bf1effea9bc164e0a62ed7"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2009.07.020"; articleSha256 "a350f0f97a148641c6c8e9fa0b2864dd9803f0bf6097000034bd9199e07033eb"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.tca.2007.08.008"; articleSha256 "39a81dee3711e111eacc172f2206f97bcbe5cfa18927ea08ac42c0c6ffc218b7"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je020065c"; articleSha256 "23300c10c0578b60207a1fa33ed65f167681fe6d426a374fc2508afa55ac3195"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je0301085"; articleSha256 "b1fe3f87feb94add0759ccbac63caabc818e5ec6803f846b16b1badbb1ca828e"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je030141r"; articleSha256 "c37ae426a8e24b0d3348c660d9cded831e227e9ab55e63cf66b18c4188825508"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je030147g"; articleSha256 "3ec24a44af8ef13971bee28a3e37a8c83d247d1b8a5be8c2b579d025a3b367ae"; pointsKept 3; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je034203p"; articleSha256 "3e8a5266c028e5bb57d9440437688b08195e9267cc0c0cd6953afe4096cd10f0"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je049610v"; articleSha256 "44144fc5faa771871019953922de1ae5d5920893de4a560466d455dd7c0651e5"; pointsKept 3; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je0501890"; articleSha256 "8a6c81df095736c703aa1929e185c4130d9b419e017a2988070bd23641ab86de"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je700408x"; articleSha256 "3d78661118c686c53bd1a7f5ce423b273308b755ecb37d9070f3c17b2823e998"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je9000608"; articleSha256 "2942bff027a27269aa16e70e4f3b18e3e56cd2f178d00349a14d5eff0db0cbc5"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je900278v"; articleSha256 "156d1806c0d58a7dbcf602d69f26bc2bd9d1358763cd84769dbf853ffcb51326"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je900570e"; articleSha256 "3164701b1b97f92564ab7576cedaab896e9ed63888d2d4878cd5557880480ff5"; pointsKept 4; pointsDropped 0; provenance measured; }
+        );
+    }
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "measured value at 298.15 K, code 82GRO/ING in the review's tables; held constant, no temperature dependence in hand";
+        source        "Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159";
+        doi           "10.1063/1.555927";
+        notes         "Wilhelm et al. 1989 (10.1016/0378-3812(89)80018-4) gives 147.16; Novoselova et al. 1986 gives 157.9, 8 % higher, and disagrees with both; both read via the NIST WebBook";
+        reviewStatus  interim;
+    }
+    idealGasHeatCapacity
+    {
+        origin        literature;
+        method        "NASA/TP-2002-211556 appendix D, p. 87, entry C2CL4, a1..a7 of the 200-1000 K and 1000-6000 K intervals, as printed";
+        source        "McBride, B.J.; Zehe, M.J.; Gordon, S. NASA Glenn Coefficients for Calculating Thermodynamic Properties of Individual Species. NASA/TP-2002-211556 (2002)";
+        licence       publicDomain;
+        uncertainty   "not quantified by the source; Joback's estimate is 2.5 to 4.3 % lower from 298 to 800 K";
+        reviewStatus  interim;
+    }
+}

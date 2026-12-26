@@ -2818,6 +2818,9 @@
    "src/propertyOps/FitAlphaRows.H",
    "src/propertyOps/LleResidual.H"
   ],
+  "RulerJudgement": [
+   "src/thermo/PredictedTier.H"
+  ],
   "Rung": [
    "src/unitOperations/distillation/ColumnWork.H"
   ],
