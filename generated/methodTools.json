@@ -540,6 +540,7 @@
         "syngas",
         "ionic-solutions",
         "bjerrum",
+        "titration-curve",
         "isopiestic-method",
         "electrolyte-models",
         "electrolyte-side-by-side",
@@ -638,6 +639,7 @@
           "tools": [
             "ionic-solutions",
             "bjerrum",
+            "titration-curve",
             "isopiestic-method",
             "electrolyte-models",
             "electrolyte-side-by-side",
@@ -1710,7 +1712,7 @@
     {
       "id": "electrolyte-solutions",
       "title": "Electrolyte solutions",
-      "intro": "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+      "intro": "The entry chapter on ionic solutions, then speciation against pH, the dose that reaches a pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
       "href": "/app/?workspace=methods&family=electrolyte-solutions",
       "steps": [
         {
@@ -1724,6 +1726,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
         },
         {
           "tool": "salt-mixing",
@@ -2762,8 +2770,8 @@
       ]
     }
   ],
-  "liveTools": 202,
-  "registryTools": 202,
+  "liveTools": 203,
+  "registryTools": 203,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2964,6 +2972,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=absorption-chiller"
+    },
+    {
+      "id": "titration-curve",
+      "label": "Titration and dosing",
+      "blurb": "Dose against pH for three acids; why the last tenth is hard.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "How much reagent takes a water to a pH: three acid waters with the same equivalents on one dose; the logarithmic law of a strong acid; the buffer of a weak acid and its basic equivalence point; steps and ramps of acids with several protons; the buffer capacity and what one tenth of a pH unit costs; where a wrong dose lands and why neutralization is staged; the dose as the root of a charge that is linear in the reagent; the heat of neutralization from its steps; and a dosing unit with a strong and a weak reagent.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=titration-curve"
     },
     {
       "id": "operating-window",

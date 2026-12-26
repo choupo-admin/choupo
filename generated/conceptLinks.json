@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 453,
-  "linkCount": 1898,
-  "chapterCount": 200,
+  "conceptCount": 456,
+  "linkCount": 1908,
+  "chapterCount": 201,
   "concepts": [
     {
       "id": "exact-differential",
@@ -1064,6 +1064,53 @@
       "linkedFrom": []
     },
     {
+      "id": "titration-curve",
+      "name": "Titration curve",
+      "terms": [
+        "titration curve",
+        "titration curves"
+      ],
+      "not": [],
+      "tool": "titration-curve",
+      "toolLabel": "Titration and dosing",
+      "key": "three-waters-one-dose",
+      "title": "Three waters, one dose",
+      "linkedFrom": [
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "equivalence-point",
+      "name": "Equivalence point",
+      "terms": [
+        "equivalence point",
+        "equivalence points"
+      ],
+      "not": [],
+      "tool": "titration-curve",
+      "toolLabel": "Titration and dosing",
+      "key": "a-strong-acid-every-tenfold-costs-one-ph-unit",
+      "title": "A strong acid: every tenfold costs one pH unit",
+      "linkedFrom": []
+    },
+    {
+      "id": "buffer-capacity",
+      "name": "Buffer capacity",
+      "terms": [
+        "buffer capacity",
+        "buffer capacities"
+      ],
+      "not": [],
+      "tool": "titration-curve",
+      "toolLabel": "Titration and dosing",
+      "key": "the-slope-reagent-for-one-tenth-of-a-ph-unit",
+      "title": "The slope: reagent for one tenth of a pH unit",
+      "linkedFrom": []
+    },
+    {
       "id": "operating-window",
       "name": "Operating window",
       "terms": [
@@ -1674,6 +1721,10 @@
       "linkedFrom": [
         {
           "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
+          "tool": "titration-curve",
           "marks": 1
         },
         {
@@ -3586,6 +3637,10 @@
       "linkedFrom": [
         {
           "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
+          "tool": "titration-curve",
           "marks": 1
         },
         {
@@ -6070,6 +6125,10 @@
           "marks": 1
         },
         {
+          "tool": "titration-curve",
+          "marks": 1
+        },
+        {
           "tool": "operating-window",
           "marks": 1
         },
@@ -6193,6 +6252,10 @@
       "title": "The species inside the solution",
       "linkedFrom": [
         {
+          "tool": "titration-curve",
+          "marks": 1
+        },
+        {
           "tool": "sour-water",
           "marks": 1
         },
@@ -6227,6 +6290,10 @@
       "key": "electroneutrality",
       "title": "Electroneutrality",
       "linkedFrom": [
+        {
+          "tool": "titration-curve",
+          "marks": 1
+        },
         {
           "tool": "sour-water",
           "marks": 1
@@ -6263,6 +6330,10 @@
       "key": "the-molality-scale-and-the-chemical-potential-of-an-ion",
       "title": "The molality scale and the chemical potential of an ion",
       "linkedFrom": [
+        {
+          "tool": "titration-curve",
+          "marks": 1
+        },
         {
           "tool": "sour-water",
           "marks": 1
@@ -6333,6 +6404,10 @@
       "key": "ionic-strength-and-the-mean-activity-coefficient",
       "title": "Ionic strength and the mean activity coefficient",
       "linkedFrom": [
+        {
+          "tool": "titration-curve",
+          "marks": 1
+        },
         {
           "tool": "sour-water",
           "marks": 1
@@ -6428,6 +6503,10 @@
       "linkedFrom": [
         {
           "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
+          "tool": "titration-curve",
           "marks": 1
         },
         {
@@ -7758,6 +7837,10 @@
       "linkedFrom": [
         {
           "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "titration-curve",
           "marks": 1
         },
         {
@@ -14532,6 +14615,10 @@
           "in": "Neutralization: one mole for each mole"
         },
         {
+          "concept": "titration-curve",
+          "in": "Neutralization: one mole for each mole"
+        },
+        {
           "concept": "stripping-factor",
           "in": "Stripping: out of the water, into a gas"
         },
@@ -14695,6 +14782,49 @@
         {
           "concept": "entropy",
           "in": "Where the cold is lost"
+        }
+      ]
+    },
+    {
+      "tool": "titration-curve",
+      "label": "Titration and dosing",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "ph",
+          "in": "Three waters, one dose"
+        },
+        {
+          "concept": "molality",
+          "in": "Three waters, one dose"
+        },
+        {
+          "concept": "logarithmic-scale",
+          "in": "A strong acid: every tenfold costs one pH unit"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "A strong acid: every tenfold costs one pH unit"
+        },
+        {
+          "concept": "speciation",
+          "in": "The inverse problem: the pH is given, the dose is asked"
+        },
+        {
+          "concept": "electroneutrality",
+          "in": "The inverse problem: the pH is given, the dose is asked"
+        },
+        {
+          "concept": "residual",
+          "in": "The inverse problem: the pH is given, the dose is asked"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "The heat"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "Dilute waters"
         }
       ]
     },
