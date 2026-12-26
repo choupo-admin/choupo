@@ -1,0 +1,81 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set UsgsPitzer2025 -- binary Na-Cl: beta0, beta1, beta2, Cphi and their temperature functions.
+  Origin: pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...),
+  block PITZER, rows -B0 Cl- Na+ 7.534e-2 9598.4 35.48 -5.8731e-2 1.798e-5 -5e5, -B1 Cl- Na+ 0.2769 1.377e4 46.8 -6.9512e-2 2e-5 -7.4823e5, -C0 Cl- Na+ 1.48e-3 -120.5 -0.2081 0 1.166e-7 11121.
+  Form (src/pitzer.cpp, calc_pitz_param): P(T) = A0 + A1 (1/T - 1/Tr)
+  + A2 ln(T/Tr) + A3 (T - Tr) + A4 (T^2 - Tr^2) + A5 (1/T^2 - 1/Tr^2),
+  Tr = 298.15 K: value A0; invT A1, lnT A2, T A3, T2 A4, invT2 A5, the
+  numbers copied as the file's text.  -C0 is Cphi.  alpha1 and alpha2 are
+  the program's rule (pitzer.cpp: 1.4 for a 2-2 pair, else 2; 12).
+  MODIFIED from the USGS original (its User Rights Notice, thirdParty/
+  usgs-phreeqc/NOTICE, travels with it): the rows were cut from the file
+  and rewritten in Choupo's record grammar by Vitor Geraldes on
+  2026-12-26; the numbers are the file's own text, unchanged.  The
+  original: https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+convention usgsPitzer2025;
+tCorrelationForm temperatureSeries;
+
+pair { cation Na; anion Cl; }
+
+parameters
+{
+    beta0  7.534e-2;
+    beta1  0.2769;
+    beta2  0;
+    Cphi   1.48e-3;
+    alpha1 2;
+    alpha2 12;
+}
+
+temperatureSeries
+{
+    beta0
+    (
+        { basis invT; coefficient 9598.4; }
+        { basis lnT; coefficient 35.48; }
+        { basis T; coefficient -5.8731e-2; }
+        { basis T2; coefficient 1.798e-5; }
+        { basis invT2; coefficient -5e5; }
+    );
+    beta1
+    (
+        { basis invT; coefficient 1.377e4; }
+        { basis lnT; coefficient 46.8; }
+        { basis T; coefficient -6.9512e-2; }
+        { basis T2; coefficient 2e-5; }
+        { basis invT2; coefficient -7.4823e5; }
+    );
+    Cphi
+    (
+        { basis invT; coefficient -120.5; }
+        { basis lnT; coefficient -0.2081; }
+        { basis T2; coefficient 1.166e-7; }
+        { basis invT2; coefficient 11121; }
+    );
+}
+
+source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER, pair Na-Cl; -B0 -B1 -C0: marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+
+provenance
+{
+    origin        fitted;
+    source        "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER; -B0 -B1 -C0: marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    method        "A0..A5 copied as the file prints them; value A0 and the deviation series invT A1, lnT A2, T A3, T2 A4, invT2 A5, no arithmetic";
+    licence       "USGS User Rights Notice (thirdParty/usgs-phreeqc/NOTICE): use, copy, modify, distribute, with this notice and a statement of the modification; not public domain";
+    printed
+    {
+        beta0 { form phreeqcPitzer; coefficients ( 7.534e-2 9598.4 35.48 -5.8731e-2 1.798e-5 -5e5 ); }
+        beta1 { form phreeqcPitzer; coefficients ( 0.2769 1.377e4 46.8 -6.9512e-2 2e-5 -7.4823e5 ); }
+        Cphi { form phreeqcPitzer; coefficients ( 1.48e-3 -120.5 -0.2081 0 1.166e-7 11121 ); }
+    }
+    validity
+    {
+        temperature { min 273.15 K; max 473.15 K; }
+        note        "the window the file is distributed for (ref. 3: 0 to 200 C); the file states none per row";
+    }
+}

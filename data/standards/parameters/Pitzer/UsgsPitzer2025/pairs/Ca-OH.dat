@@ -1,0 +1,55 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set UsgsPitzer2025 -- binary Ca-OH: beta0, beta1, beta2, Cphi (25 C values; the file prints
+  no temperature function for them, and its program holds them constant).
+  Origin: pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...),
+  block PITZER, rows -B0 Ca+2 OH- -0.1747, -B1 Ca+2 OH- -0.2303, -B2 Ca+2 OH- -5.72.
+  Form (src/pitzer.cpp, calc_pitz_param): P(T) = A0 + A1 (1/T - 1/Tr)
+  + A2 ln(T/Tr) + A3 (T - Tr) + A4 (T^2 - Tr^2) + A5 (1/T^2 - 1/Tr^2),
+  Tr = 298.15 K: value A0; invT A1, lnT A2, T A3, T2 A4, invT2 A5, the
+  numbers copied as the file's text.  -C0 is Cphi.  alpha1 and alpha2 are
+  the program's rule (pitzer.cpp: 1.4 for a 2-2 pair, else 2; 12).
+  MODIFIED from the USGS original (its User Rights Notice, thirdParty/
+  usgs-phreeqc/NOTICE, travels with it): the rows were cut from the file
+  and rewritten in Choupo's record grammar by Vitor Geraldes on
+  2026-12-26; the numbers are the file's own text, unchanged.  The
+  original: https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+convention usgsPitzer2025;
+tCorrelationForm constant298;
+
+pair { cation Ca; anion OH; }
+
+parameters
+{
+    beta0  -0.1747;
+    beta1  -0.2303;
+    beta2  -5.72;
+    Cphi   0;
+    alpha1 2;
+    alpha2 12;
+}
+
+source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER, pair Ca-OH; -B0 -B1 -B2: the file names no source for this row";
+
+provenance
+{
+    origin        fitted;
+    source        "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER; -B0 -B1 -B2: the file names no source for this row";
+    method        "A0..A5 copied as the file prints them; value A0 and the deviation series invT A1, lnT A2, T A3, T2 A4, invT2 A5, no arithmetic";
+    licence       "USGS User Rights Notice (thirdParty/usgs-phreeqc/NOTICE): use, copy, modify, distribute, with this notice and a statement of the modification; not public domain";
+    printed
+    {
+        beta0 { form phreeqcPitzer; coefficients ( -0.1747 0 0 0 0 0 ); }
+        beta1 { form phreeqcPitzer; coefficients ( -0.2303 0 0 0 0 0 ); }
+        beta2 { form phreeqcPitzer; coefficients ( -5.72 0 0 0 0 0 ); }
+    }
+    validity
+    {
+        temperature { min 298.15 K; max 298.15 K; }
+        note        "no temperature function printed: away from 25 C the value is held, as the program holds it";
+    }
+}

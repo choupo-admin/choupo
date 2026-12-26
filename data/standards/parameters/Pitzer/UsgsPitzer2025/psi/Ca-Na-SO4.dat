@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set UsgsPitzer2025 -- psi(Ca,Na,SO4) and its temperature function.
+  Origin: pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...),
+  block PITZER, -PSI row 'Ca+2 Na+ SO4-2 -0.055 17.2'.
+  marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007.
+  MODIFIED from the USGS original (its User Rights Notice, thirdParty/
+  usgs-phreeqc/NOTICE, travels with it): the rows were cut from the file
+  and rewritten in Choupo's record grammar by Vitor Geraldes on
+  2026-12-26; the numbers are the file's own text, unchanged.  The
+  original: https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind psi;
+convention usgsPitzer2025;
+a Ca;
+b Na;
+c SO4;
+value -0.055;
+temperatureSeries
+(
+    { basis invT; coefficient 17.2; }
+);
+source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER, -PSI; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+
+provenance
+{
+    origin        fitted;
+    source        "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PITZER, -PSI; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    method        "A0..A5 copied as printed; value A0, series invT A1, lnT A2, T A3, T2 A4, invT2 A5, no arithmetic";
+    licence       "USGS User Rights Notice (thirdParty/usgs-phreeqc/NOTICE); not public domain";
+    printed       { form phreeqcPitzer; coefficients ( -0.055 17.2 0 0 0 0 ); }
+    validity
+    {
+        temperature { min 273.15 K; max 473.15 K; }
+    }
+}
