@@ -1,6 +1,6 @@
 {
  "case": "diafilter05_peg_nacl_one_run",
- "commit": "a82096e77e",
+ "commit": "5a2934a502",
  "MW": {
   "water": 18.015,
   "NaCl": 58.44,
@@ -18,6 +18,9 @@
  "R_obs_NaCl": 0.00370145304,
  "recovery_PEG": 1.0,
  "recovery_NaCl": 0.000905123789,
+ "c_gel_gL": 300.0,
+ "c_gelOverE_gL": 110.363832,
+ "cJ_max_gm2h": 1346.44314,
  "washoutActual": 0.0198984354,
  "washoutIdeal": 0.0198984704,
  "points": [

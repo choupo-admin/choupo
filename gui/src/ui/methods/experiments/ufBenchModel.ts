@@ -29,10 +29,12 @@
   tables of the protocol, the exact parabola through three points of
   F = C J, and the optimum concentration before diafiltration by the three
   readings the course discusses (the parabola of the protocol, c_g/e, and the
-  minimum of the TOTAL time).
+  minimum of the TOTAL time).  c_g/e is not computed here: it is the engine's
+  own result (cgOverE, below).
 \*---------------------------------------------------------------------------*/
 
 import recorded from "./ufBenchRun.json";
+import { ENGINE_PLANT } from "./ufPlantEngine.js";
 
 export interface UfSolution {
   id: string;
@@ -132,8 +134,12 @@ export function parabolaThrough(p: readonly { C: number; F: number }[]): { a: nu
 export const parabolaOptimum = (pts: readonly { C: number; J: number }[]): number =>
   parabolaThrough(pts.map((p) => ({ C: p.C, F: p.C * p.J }))).Cstar;
 
-/** c_g/e: the maximum of F = C k ln(c_g/C) under the gel law. */
-export const cgOverE = (cg: number): number => cg / Math.E;
+/** c_g/e, the maximum of F = C k ln(c_g/C) under the gel law: the KPI `c_gelOverE_PEG20000` that the batch unit prints for
+ *  the case's own gel (diafilter05, the same declared c_gel as the bench).  The page does not divide; it refuses another c_g. */
+export function cgOverE(cg: number): number {
+  if (Math.abs(cg / ENGINE_PLANT.c_gel_gL - 1) > 1e-9) throw new Error(`c_g/e is recorded for c_g = ${ENGINE_PLANT.c_gel_gL} g/L, not for ${cg}`);
+  return ENGINE_PLANT.c_gelOverE_gL;
+}
 
 /** Diavolumes to bring a salt from c0 to cf at constant observed rejection Rs (fraction). */
 export const diavolumes = (c0: number, cf: number, Rs: number): number => Math.log(c0 / cf) / (1 - Rs);
