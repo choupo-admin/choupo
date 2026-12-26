@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2240,
+  "cases": 2241,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -29425,6 +29425,24 @@
    ],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column47_decanter_subcooler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "decanter",
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "UNIFAC"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38347,6 +38365,7 @@
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/column45_side_reboiler_intercooler",
     "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39117,7 +39136,8 @@
     "tutorials/steady/distillation/column26_butanol_water_decanter",
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
-    "tutorials/steady/distillation/column28_young_benzene_dehydration"
+    "tutorials/steady/distillation/column28_young_benzene_dehydration",
+    "tutorials/steady/distillation/column47_decanter_subcooler"
    ],
    "declaredSeparator": [
     "tutorials/steady/optimisation/optim21_water_network_regeneration",
@@ -39189,6 +39209,7 @@
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/distillation/column45_side_reboiler_intercooler",
     "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -41043,6 +41064,7 @@
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column38_klemola_computed_efficiency",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/column47_decanter_subcooler",
     "tutorials/steady/distillation/shortcut02_klemola_c4_splitter",
     "tutorials/steady/distillation/shortcut02b_klemola_without_butenes",
     "tutorials/steady/flash/flash17_two_liquids_reactive",

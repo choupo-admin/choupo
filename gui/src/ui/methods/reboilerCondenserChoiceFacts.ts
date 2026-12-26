@@ -44,10 +44,18 @@ export interface RunRec {
   column: { Q_reboiler_kW: number; Q_condenser_kW: number; Q_reboiler_ownEnvelope_kW?: number; T_top: number; T_bottom: number; weepingStages: number; notes?: string[] };
   items: { reboiler: ItemRec; condenser: ItemRec };
   utilityAllocated: Record<string, string>;
+  bills: Record<string, Bill>;
 }
+/** One row of the run's utility bill (a condenser in zones has one row for each zone, keyed `condenser-<zone>`). */
+export interface Bill { utility: string; duty_kW: number; eurPerHour: number }
+/** The decanter column of the subcooler: its condenser as shipped (Z0, two exchangers), as one exchanger on chilled water (Z1), and with the
+ *  subcooler on cooling water (Z2, not sized). */
+export interface SubcoolerRun { Q_condenser_kW: number; decanterT_K: number; xEsterInWaterLayer: number; items: Record<string, Record<string, number>>; bills: Record<string, Bill>; notSized: string[] }
 export interface Corner { utility: string; P_bar: number; K: { sized: boolean; A: number | null; notSized: string | null; weepingStages: number; condenserSized: boolean }; T: { sized: boolean; A: number | null; notSized: string | null; weepingStages: number; condenserSized: boolean } }
 interface Runs {
   runs: Record<string, { edit: string; K?: RunRec; T?: RunRec }>;
+  subcooler: Record<"Z0" | "Z1" | "Z2", SubcoolerRun>;
+  coolants: Record<"coolingWater" | "chilledWater", { cost: number; Tin: number; Tout: number }>;
   pressureScan: readonly { P_bar: number; K: { weepingStages: number; reboilerSized: boolean; condenserSized: boolean; Q_reboiler_kW: number }; T: { weepingStages: number; reboilerSized: boolean; condenserSized: boolean; Q_reboiler_kW: number } }[];
   knobCorners: readonly Corner[];
 }
@@ -60,6 +68,7 @@ export const RC = {
   kettle: "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
   thermosiphon: "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
   rohsenow: "tutorials/steady/distillation/column17_exchanger_design",
+  subcooler: "tutorials/steady/distillation/column47_decanter_subcooler",
 } as const;
 export type Which = "K" | "T";
 const NAME: Record<Which | "R", string> = { K: "column32_kettle_reboiler_boiling", T: "column32b_thermosiphon_reboiler", R: "column17_exchanger_design" };
@@ -127,6 +136,33 @@ export function noWeepPressureRange(): { lo: number; hi: number; firstWeep: numb
   const bad = pts.find((p) => !ok(p));
   return { lo: pts[0]!.P_bar, hi, firstWeep: bad ? bad.P_bar : null };
 }
+
+/** ENGINE (recorded run): EUR per hour of a bill of the column's utilities. */
+export function bill(name: string, w: Which, port: "reboiler" | "condenser"): number | null { return run(name, w)?.bills[port]?.eurPerHour ?? null; }
+
+// ---- the subcooler (column47) ------------------------------------------------------------------
+
+export const SUBCOOLER = R.subcooler;
+export interface ZoneRow { id: string; what: string; utility: string; duty: number; Tin: number; Tout: number; LMTD: number; LMTDbyHand: number; area: number; eur: number; eurByHand: number }
+/** The declared price of each coolant, EUR/GJ, and its two temperatures, K, as the recorder read them in the utility records. */
+export const COOLANT = R.coolants;
+const COOLANT_NAME: Readonly<Record<string, string>> = { coolingWater: "cooling water", chilledWater: "chilled water" };
+const lm = (a: number, b: number): number => (a - b) / Math.log(a / b);
+/** ENGINE rows with two PAGE columns: the log-mean difference of the four temperatures, and the duty times the price of the coolant. */
+export function zoneRows(which: "Z0" | "Z1"): ZoneRow[] {
+  const r = SUBCOOLER[which];
+  return Object.entries(r.items).map(([tag, v]) => {
+    const b = r.bills[tag]!, c = COOLANT[b.utility as keyof typeof COOLANT];
+    return { id: tag, what: tag === "condenser" ? "one exchanger" : tag === "condenser-condense" ? "condenser" : "subcooler", utility: COOLANT_NAME[b.utility]!, duty: Math.abs(v.Q_kW!),
+      Tin: v.T_process_in!, Tout: v.T_process_out!, LMTD: v.LMTD!, LMTDbyHand: lm(v.T_process_in! - c.Tout, v.T_process_out! - c.Tin), area: v.A!,
+      eur: b.eurPerHour, eurByHand: Math.abs(v.Q_kW!) * 3.6e-3 * c.cost };
+  });
+}
+export const pairBill = (): number => zoneRows("Z0").reduce((s, r) => s + r.eur, 0);
+export const singleBill = (): number => zoneRows("Z1")[0]!.eur;
+/** PAGE: the share of the condenser duty that is cooling below the bubble point. */
+export const subcoolShare = (): number => Math.abs(SUBCOOLER.Z0.items["condenser-subcool"]!.Q_kW! / SUBCOOLER.Z0.Q_condenser_kW);
+export const crossingSentence = (): string => SUBCOOLER.Z2.notSized[0]!;
 
 // ---- the shared-rows test of RC-1 -------------------------------------------------------------
 
@@ -296,6 +332,8 @@ export function stepRows(n: number): Row[] {
         pg("area, vertical tubes over base", ratio(c("C3", "A"), gv("K", "condenser", "A")), "-", "C3 / column32"),
         eng("colder coolant (C5): log-mean difference", c("C5", "LMTD"), "K", "recorded run C5"), eng("C5: area", c("C5", "A"), "m2", "recorded run C5"),
         eng("C5: cooling flow", c("C5", "mdot_utility"), "kg/s", "recorded run C5"), eng("C5: tube pressure drop", c("C5", "dP_tube"), "kPa", "recorded run C5"),
+        eng("base: bill of the cooling water", bill("base", "K", "condenser"), "EUR/h", "recorded run base"), eng("C5: bill of the chilled water", bill("C5", "K", "condenser"), "EUR/h", "recorded run C5"),
+        pg("C5: bill over base", ratio(bill("C5", "K", "condenser"), bill("base", "K", "condenser")), "-", "C5 / base"),
         pg("C5: area over base", ratio(c("C5", "A"), gv("K", "condenser", "A")), "-", "C5 / column32"),
         pg("C5: flow over base", ratio(c("C5", "mdot_utility"), gv("K", "condenser", "mdot_utility")), "-", "C5 / column32"),
         pg("C5: tube pressure drop over base", ratio(c("C5", "dP_tube"), gv("K", "condenser", "dP_tube")), "-", "C5 / column32"),
@@ -403,7 +441,8 @@ export function condenserDecisionRows(): DecisionRow[] {
     { criterion: "total or partial condenser", left: `duty ${f(gk("K", "Q_condenser_kW"))} kW; area ${f(gv("K", "condenser", "A"))} m2 (total)`, right: `duty ${f(colRun("C1", "K", "Q_condenser_kW"))} kW; area ${f(cv("C1", "A"))} m2 (partial)`, source: "stored results and recorded run C1", resolves: () => cv("C1", "A") !== null },
     { criterion: "vapor on the outside of horizontal tubes, of vertical tubes, inside vertical tubes", left: `${f(gv("K", "condenser", "h_shell"))}, ${f(cv("C2", "h_shell"))} and ${f(cv("C3", "h_tube"))} W/(m2 K)`, right: `${f(gv("K", "condenser", "A"))}, ${f(cv("C2", "A"))} and ${f(cv("C3", "A"))} m2`, source: "stored results and recorded runs C2 and C3", resolves: () => cv("C3", "A") !== null },
     { criterion: "condensation inside horizontal tubes", left: stopSentenceOf("C4"), right: "", source: "recorded run C4", resolves: () => run("C4", "K") !== null },
-    { criterion: "a colder coolant", left: `area ${f(cv("C5", "A"))} m2`, right: `coolant flow ${f(cv("C5", "mdot_utility"))} kg/s`, source: "recorded run C5 (its bill is not shown: a run bills the condenser on the utility of its design, and this one was recorded before it did)", resolves: () => cv("C5", "A") !== null },
+    { criterion: "a colder coolant", left: `cooling water: area ${f(gv("K", "condenser", "A"))} m2, ${f(bill("base", "K", "condenser"))} EUR/h`, right: `chilled water: area ${f(cv("C5", "A"))} m2, ${f(bill("C5", "K", "condenser"))} EUR/h`, source: "recorded runs base and C5", resolves: () => cv("C5", "A") !== null && bill("C5", "K", "condenser") !== null },
+    { criterion: "a condensate at 25 degrees Celsius", left: `condenser and subcooler: ${f(pairBill())} EUR/h`, right: `one exchanger on chilled water: ${f(singleBill())} EUR/h`, source: "recorded runs of column47_decanter_subcooler", resolves: () => zoneRows("Z0").length === 2 },
   ];
 }
 function stopSentenceOf(name: string): string { const s = run(name, "K")?.items.condenser.notSized; return s ? "not sized: " + clean(s) : "—"; }
