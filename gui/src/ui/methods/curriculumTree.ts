@@ -255,10 +255,11 @@ export const CURRICULUM_TREE: TreeNode =
         {
           id: "electrolyte-solutions", title: "Electrolyte solutions",
           entry: "ionic-solutions",
-          intro: "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+          intro: "The entry chapter on ionic solutions, then speciation against pH, the dose that reaches a pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
           children: [
             { tool: "ionic-solutions", label: "Ionic solutions", why: "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine." },
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
+            { tool: "titration-curve", label: "Titration and dosing", why: "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent." },
             {
               id: "electrolyte-model-choice", title: "Electrolyte activity models",
               intro: "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, temperature, what an equipment reads from one model, and last the choice for a given task.",
@@ -660,6 +661,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "water-network", why: "Water that is never taken in never has to be cleaned." },
+            { tool: "titration-curve", why: "The neutralization step in full: the curve, the stages and the reagent." },
             { tool: "sour-water", why: "A stripper in which ammonia and acid gases hold one another as ions." },
             { tool: "solid-liquid-separation", why: "The settler and the thickener behind every step that makes a solid." },
             { tool: "cyclones", why: "Dust taken out of a gas before it leaves." },
@@ -753,6 +755,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "control-valve", why: "The other end of the loop: a valve's characteristic, authority, gain and fail position." },
+            { tool: "titration-curve", why: "A process whose gain changes a hundred thousand times along its own curve." },
           ],
         },
         {

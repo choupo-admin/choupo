@@ -161,6 +161,10 @@ DOMAINS = [
      "the number s of a two-formula model of ln gamma written for the page, ln gamma2 = x1^2 (r + s x1); it is page arithmetic on a miniature "
      "model, any real value is a valid formula, and no property of a substance is computed from it; the knob runs 1.0 to 2.2 around the "
      "1.6 at which the two forms of the page are the same model (C1075)", False),
+    (M + "titrationCurveFacts.ts", "targetPH", 2.89, 12.5,
+     "the target pH of three acid waters of 0.10 eq/kg dosed with caustic soda: the acetic water stands at pH 2.88 before any base, so no dose "
+     "reaches a lower target, and the recorded targets end at pH 12.5, where the ionic strength is still inside the Davies window; the knob runs "
+     "3.1 to 12.4, the recorded targets at which all three waters have two neighbors for a slope (C629)", False),
     (M + "absorptionChillerFacts.ts", "exchangerEffectiveness", 0.0, 0.81,
      "the effectiveness of the solution exchanger with the generator at 90 degC: above about 0.81 the weak solution begins to boil in it and the "
      "strong solution would leave colder than the weak one enters; the knob runs over the eight recorded rows, 0.1 to 0.8 (C1061)", False),

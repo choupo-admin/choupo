@@ -445,6 +445,12 @@ ENTRIES = [
        [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",
        note="C1061: the single-effect water and lithium bromide chiller libr04, its states, heats and entropies, and its families over the "
             "generator temperature and the solution exchanger with the runs that stop, read by the chapter absorption-chiller; needs the built engine"),
+    _e("titrationCurveTable", ["gui/src/ui/methods/titrationCurveTable.json"],
+       [PY, "bin/curate/c629_titration_rows.py"],
+       [PY, "bin/curate/c629_titration_rows.py", "--check"], "build",
+       note="C629: three acid waters of 0.10 eq/kg titrated with caustic soda on the bench (pH solved and dose solved), the charge at a held pH, "
+            "phosphoric and citric ladders, weak reagents, heats of neutralization from mixers and a dosing unit with strong and weak reagents "
+            "with the runs it refuses, read by the chapter titration-curve; needs the built engine"),
     _e("operatingWindowTable", ["gui/src/ui/methods/operatingWindowTable.json"],
        [PY, "bin/curate/c417_window_rows.py"],
        [PY, "bin/curate/c417_window_rows.py", "--check"], "build",

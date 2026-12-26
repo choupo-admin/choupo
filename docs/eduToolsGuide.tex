@@ -1534,6 +1534,19 @@ constant-enthalpy van~'t~Hoff relation as the fallback; the mass-action law of d
 Seven worked examples from the engine's diagnostics, four problems, the limits and the references.
 \declaredanchor{ch:electrolytes}
 
+\subsection*{Titration and dosing \quad(\code{tool=titration-curve})}\label{sec:edu-titration-curve}
+A handbook chapter (C629), live, placed after \emph{Carbonate speciation against pH}, which it does not redraw: it asks how much reagent takes a water to a pH.  Three acid waters with the same equivalents, hydrochloric, acetic and
+phosphoric acid, are followed on one dose of caustic soda.  Nine sections: the three curves and a discharge permit from pH 6 to 9; the logarithmic law of a strong acid; the buffer of a weak acid and its basic equivalence point;
+steps and ramps of acids with several protons; the buffer capacity and the cost of one tenth of a pH unit; where a wrong dose lands, and three stages; the dose as the root of a charge that is linear in the reagent; the heat of
+neutralization from its steps; and a dosing unit with a strong and a weak reagent.  Ten worked examples, ten figures, and two controls over recorded rows: a target pH every tenth of a unit, and a water with an error of the dose from
+one tenth too little to one tenth too much.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page, reference or assumption.  The page starts no run: \file{titrationCurveTable.json} holds native runs of the bench operation \code{speciate} on four shipped cases of \code{props/electrolyte} and of mixers and
+dosing units written into copies of three cases of \code{steady/flowsheets}, stored by \file{bin/curate/c629\_titration\_rows.py}.  Each hand route (one Davies coefficient, a ratio, a charge balance) is shown line by line beside the run it meets.
+The curves come from the bench and the plant waters from the unit, never one water from both.  Nothing moves in time: ``hard to control'' is a static sensitivity with a declared pump error of 1~\%.  No titration is held to a
+measurement; the one anchor is the heat of ionization of water.
+Theory: Theory Guide, \emph{Reading a titration curve: equivalence, slope and the dose window} (\theorydest{sec:titration-curve-read}).
+\declaredanchor{sec:titration-curve-read}
+
 \subsection*{COSMO-SAC \quad(\code{tool=cosmo-sac-theory})}\label{sec:edu-cosmo-sac-theory}
 The COSMO-SAC activity-coefficient model as the engine evaluates it (\code{src/thermo/activityCoefficient/CosmoSac.cpp}), written as
 a handbook chapter with a live engine.  The figure comes first: $\gamma$ of ethanol and of water against $x_1$ from an engine scan, with
