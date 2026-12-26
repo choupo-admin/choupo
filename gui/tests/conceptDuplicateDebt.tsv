@@ -3,7 +3,7 @@
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
 # D1 (8)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
-# D2 (41)
+# D2 (40)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 database-to-parameters	nrtl-form-of-the-regression	nrtl	D2	restated	no	the regression residual is computed with the binary form (tau = b/T, a held at 0, alpha at 0.30), which the home now prints as its derivation row; marked
 correlation-simplicity	laminar-flow-a-group-drops-out-the-other-enters-as-a-power	friction-factor	D2	restated	yes	another argument for f = 64/Re (a group drops out of the dimensional analysis), derived from the momentum balance; marked
@@ -33,7 +33,6 @@ levenspiel	reactor-volume-as-an-area	plug-flow-reactor	D2	restated	no	the formul
 adsorption-operation	the-system-and-the-solute-balance	mole-ratio	D1	other-sense	yes	the title equals the title of the home SECTION (phase-contact step 1), not the concept's name: the section writes the balance of a fluid and a solid in c and q and uses no mole ratio (C720 8.9)
 four-ways-mixture	thermodynamic-consistency-of-the-measured-data	herington-area-test	D2	restated	no	the section states the area test as the engine's vleConsistency evaluates it (trapezoid over interior points, |D - J|) and the page's D and J are read against it; marked (C720 8.9)
 sentence-to-decision	weighted-least-squares	fit-residual	D2	restated	no	r_k enters the engine's weighted sum chi2_engine = sum (r_k/U_k)^2, the chapter's own statistic; marked in the glossary (C720 8.9)
-cosmo-sac-theory	activity-coefficient-at-infinite-dilution-and-in-the-pure-liquid	infinite-dilution-activity-coefficient	D2	restated	no	the limit is printed beside the pure-liquid end gamma_i(x_i=1) = 1 the section checks for this model; marked (C720 8.9)
 thermo-experiments	a-mixture-boils-over-a-range-of-temperature	flash-line	D2	restated	no	the closed charge's balance z = (1-psi) x + psi y is the lever rule the experiment's phase split is read from; marked (C720 8.9)
 ponchon-savarit	difference-point-of-the-stripping-section	column-energy-balance	D2	restated	yes	the balance is the row the difference-point form F h_F = D Delta_D + B Delta_B is obtained from in the next row; marked (C720 8.9)
 heat-between-two-streams	integrated-forms-log-mean-difference-and-effectiveness	number-of-transfer-units	D2	restated	yes	NTU is one of the two groups of the effectiveness relation the section states for rating; marked (C720 8.9)
