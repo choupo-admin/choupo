@@ -1,0 +1,243 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: 1Butanamine  (1-butanamine, butylamine; CAS 109-73-9)
+  Written by bin/curate/components_aw.py; every value's source is in provenance.
+  MEASURED: Tc, Pc, Tb, liquid Cp at 298.15 K; the evaluated dHf_298.
+  FITTED to measurements: omega and the vapour pressure (one number), Vliq.
+  ESTIMATED: ideal-gas Cp (Joback).
+  No measured series is reproduced here.
+\*---------------------------------------------------------------------------*/
+
+name        1Butanamine;
+CAS         109-73-9;
+InChIKey    HQABUPZFAYXKJW-UHFFFAOYSA-N;
+formula     C4H11N;
+reviewStatus interim;
+MW          73.1390;      // kg/kmol, from the formula (IUPAC standard atomic weights)
+Tc          531.9;      // K, measured (provenance.Tc)
+Pc          42;      // bar, measured (provenance.Pc)
+omega       0.3303;      // [-], fitted to the vapour pressures (provenance.omega)
+Tb          350.00;      // K, measured (provenance.Tb)
+HvapTb      31947;      // J/mol at Tb, from the slope of the fitted vapour pressure (provenance.HvapTb)
+
+standardThermochemistry
+{
+    dHf_298   -92000;        // J/mol, ideal gas, evaluated (provenance.dHf_298)
+    s_298     363;        // J/(mol K), ideal gas, evaluated (provenance.s_298)
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K.  The gas less the
+    //  liquid enthalpy of formation of the review (-92 and -127.7 kJ/mol).
+    //  Held by the slope of this record's fitted vapour pressure: 35.10 kJ/mol.
+    vaporisation
+    {
+        dH_298   35700;        // J/mol (provenance.vaporisation)
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            liquidHf298 { value -127100; tolerance 1071; }       // J/mol
+        }
+    }
+}
+
+vaporPressure
+{
+    //  ln(P/Pc) = (Tc/T) sum a_i tau^e_i, tau = 1 - T/Tc: the Ambrose-Walton equation
+    //  at this record's Tc, Pc and omega.  Trange is the span of the measurements;
+    //  the form reaches Pc at Tc by construction.
+    model         Wagner;
+    reducing      { T 531.9 K;  P 42 bar; }
+    exponents     (1 1.5 2.5 5);
+    coefficients  (-7.70943852  1.93055545  -2.85740568  -3.17967093);
+    Trange        (308.3  350);
+}
+
+Vliq        9.97442e-05;      // m3/mol at 25 C, FITTED (provenance.Vliq)
+
+idealGasHeatCapacity
+{
+    model         polynomial;
+    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2 + a3 T^3, Joback ESTIMATE
+    coefficients  (5.743  0.44572  -2.372000e-04  4.740000e-08);
+    Trange        (298  650);
+}
+
+liquidHeatCapacity
+{
+    model         polynomial;
+    // Cp [J/(mol K)], MEASURED at 298.15 K (provenance.liquidHeatCapacity)
+    coefficients  (188);
+    Trange        unknown;   // ONE temperature (298.15 K): no interval can be claimed
+    check         { T 298.15 K;  value 188 J/mol/K;  tolerance 2.7e-03; }   // the review's printed value
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (1 CH3 + 2 CH2 + 1 CH2NH2), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   3.6191;
+    q   3.1640;
+}
+
+groups
+{
+    unifac ( { group CH3; count 1; } { group CH2; count 2; } { group CH2NH2; count 1; } );
+    joback ( { group CH3; count 1; } { group CH2; count 3; } { group NH2; count 1; } );
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 3.6191, q = sum nu_k Q_k = 3.1640 over the record's unifac groups (1 CH3 + 2 CH2 + 1 CH2NH2)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    groups
+    {
+        origin       definition;
+        method       "unifac: the original UNIFAC subgroups cut from the structure CCCCN; the atom count equals the formula C4H11N";
+        citation     "subgroup definitions of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat";
+    }
+    MW
+    {
+        origin        literature;
+        method        "sum of IUPAC standard atomic weights over the formula";
+    }
+    Tc
+    {
+        origin        measured;
+        method        "recommended value of the review's Table 1: 531.9 K";
+        source        "Marsh, K.N. et al. Vapor-Liquid Critical Properties of Elements and Compounds. 9. Organic Compounds Containing Nitrogen. J. Chem. Eng. Data 51 (2006) 305-314, Table 1 (recommended values)";
+        doi           "10.1021/je050221q";
+        reviewStatus  interim;
+    }
+    Pc
+    {
+        origin        measured;
+        method        "recommended value of the review's Table 1: 4.2 MPa";
+        source        "Marsh, K.N. et al. Vapor-Liquid Critical Properties of Elements and Compounds. 9. Organic Compounds Containing Nitrogen. J. Chem. Eng. Data 51 (2006) 305-314, Table 1 (recommended values)";
+        doi           "10.1021/je050221q";
+        reviewStatus  interim;
+    }
+    omega
+    {
+        origin        regressed;
+        method        "the one parameter of the Ambrose-Walton equation (Poling et al., 5th ed., Eq. 7-2.7) at the Tc and Pc above, least squares in ln P over every measured vapour pressure; the evidence and the errors are in provenance.vaporPressure";
+        derivedBy     "bin/curate/components_aw.py";
+        reviewStatus  interim;
+    }
+    Tb
+    {
+        origin        measured;
+        method        "straight line in ln P against 1/T through the two measured points that bracket 101.325 kPa; not read off the fitted curve, which gives 0.985 atm there";
+        doi           "10.1021/je3009649";
+        reviewStatus  interim;
+    }
+    HvapTb
+    {
+        origin        derived;
+        method        "Clausius-Clapeyron on this record's fitted vapour pressure at Tb, real vapour by the second virial coefficient of Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4)";
+        inputs
+        (
+            { quantity "critical temperature"; value 531.9; unit K; doi "10.1021/je050221q"; }
+            { quantity "critical pressure"; value 42; unit bar; doi "10.1021/je050221q"; }
+            { quantity "normal boiling temperature"; value 350.00; unit K; doi "10.1021/je3009649"; }
+            { quantity "omega, the fitted parameter of the vapour pressure"; value 0.3303; unit "-"; doi "10.1021/je3009649"; }
+        );
+        derivedBy     "bin/curate/components_aw.py";
+        uncertainty   "about 3 %: the spread between this route and measured heats";
+        reviewStatus  interim;
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ideal-gas less liquid enthalpy of formation at 298.15 K, both printed in the review; the reactions that link them are calorimetric";
+        source        "Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159";
+        doi           "10.1063/1.555927";
+        uncertainty   "the slope of the fitted vapour pressure, corrected to the ideal gas, differs by -1.7 %; band 3 %";
+        reviewStatus  interim;
+    }
+    dHf_298
+    {
+        origin        literature;
+        method        "ideal-gas value at 298.15 K of the review's tables, code 69WAD (dHf), 69STU/WES (s, Cp)";
+        source        "Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159";
+        doi           "10.1063/1.555927";
+        reviewStatus  interim;
+    }
+    s_298
+    {
+        origin        literature;
+        method        "ideal-gas value at 298.15 K of the review's tables, code 69WAD (dHf), 69STU/WES (s, Cp)";
+        source        "Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159";
+        doi           "10.1063/1.555927";
+        reviewStatus  interim;
+    }
+    vaporPressure
+    {
+        origin        fitted;
+        method        "Ambrose-Walton with one fitted parameter, omega, by least squares in ln P; the coefficients are c0 + omega c1 + omega^2 c2 of Poling et al., 5th ed., Eq. 7-2.7";
+        fittedBy      "bin/curate/components_aw.py";
+        reviewStatus  interim;
+        fitGrade      clean;   // limits 5 / 10 / 20 % on the largest error
+        fitGradeBasis inSample;   // the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 2.7529;
+        reviewReason  "the measurements are read from the archive's transcription, not from the articles";
+        uncertainty   "mean error 1.37 %, largest 2.75 %, on 8 points of 1 article(s), 308.3-350 K";
+        evidence
+        (
+            { doi "10.1021/je3009649"; articleSha256 "f5364bf2d3456218c8310b013b1055202e48f2f7950d86ee39cf0db1afa36fed"; pointsKept 8; pointsDropped 0; provenance measured; }
+        );
+    }
+    Vliq
+    {
+        origin        fitted;
+        method        "median over every measured liquid density at or below 200 kPa of the one parameter of the engine's density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega";
+        fittedBy      "bin/curate/components_aw.py";
+        reviewStatus  interim;
+        fitGrade      clean;   // limits 5 / 10 / 20 % on the largest error
+        fitGradeBasis inSample;   // the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 0.5681;
+        reviewReason  "the measurements are read from the archive's transcription, not from the articles";
+        uncertainty   "mean error 0.10 %, largest 0.57 %, on 44 points of 17 article(s), 288.15-323.15 K";
+        evidence
+        (
+            { doi "10.1007/s10765-009-0593-3"; articleSha256 "4070c345fed4755c91cd987f10ebc16ecd9dc7fdfa8ff5b499b640a61e115ddd"; pointsKept 5; pointsDropped 0; provenance measured; }
+            { doi "10.1007/s10765-010-0752-6"; articleSha256 "c03edd30743e89770e274c16471a4d1c7703a5cd22bcf5a4c2cdb56db287ed16"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.fluid.2019.112283"; articleSha256 "3056e2841161c600e8a46b850d7690464f930555d76f8eb5d40212c5716cfb59"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2005.12.007"; articleSha256 "e54b8f96548959ae11dba8e7699eefb1fa72f331e8e369c64238aa929f5ce56c"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2008.05.003"; articleSha256 "7d38426b826f964294f78d664ce878c35ed917862ff7ddbead8dce8580ff9ca8"; pointsKept 4; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2010.12.027"; articleSha256 "30c90a2119c4a0437f1ab60661869aa2b1b4b7c23dbe29299d44fb90bb8ab1ce"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2015.09.002"; articleSha256 "0a2a520d0cd22bcde3559f265f91ca7b05726f44c18ecb16746c2ca587065678"; pointsKept 4; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2015.09.022"; articleSha256 "5a4792851a9a1ebdd423e0d38ab9ddf05182f7de8ce6c63e7372f2a95b0aa44f"; pointsKept 6; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.tca.2004.08.013"; articleSha256 "9d8c4628a7cea746b8986ba77328b6a4ab0ea6a853bc057ca84cd89bc2e95ca6"; pointsKept 2; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.tca.2005.08.012"; articleSha256 "3bdea4b80c57949f6840d850835e3d01115fb7684cab2e8652036c50a6bf8e08"; pointsKept 2; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.tca.2009.02.005"; articleSha256 "2b4fef6d9f9e6c8181f5818087a4bb496240343f5ca7468e17535e73b27e4442"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.tca.2010.02.010"; articleSha256 "6ae0627e23f3ae0cfde924695cc2baabcdbd1b830502942609e994c0f2c91504"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/acs.jced.5b00802"; articleSha256 "a463f614d3779acbb03b9e77a351ea74e4a8e419478cf1997af0f18fc47e2be1"; pointsKept 3; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je0498053"; articleSha256 "9d861785d9e8dec77bd2c22290478797223c6465b7de438eaaa177b56005a5b4"; pointsKept 3; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je0504109"; articleSha256 "f77535cb0c7e5201bacf2e9b94616ad6d86450578413513e3b62dbd4f04942b6"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je301167q"; articleSha256 "cd19dd92666598c6e75361afe8b64b924c926cf19152cd965335f9500bc0dae1"; pointsKept 3; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je800026p"; articleSha256 "fba7d2d0290dc41e4f26ccf1c731c1ea8039799c9cebbacf6bdbfb72398bfb0c"; pointsKept 5; pointsDropped 0; provenance measured; }
+        );
+    }
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "measured value at 298.15 K, code 71CON/WAD in the review's tables; held constant, no temperature dependence in hand";
+        source        "Domalski, E.S.; Hearing, E.D. Estimation of the Thermodynamic Properties of C-H-N-O-S-Halogen Compounds at 298.15 K. J. Phys. Chem. Ref. Data 22 (1993) 805-1159";
+        doi           "10.1063/1.555927";
+        reviewStatus  interim;
+    }
+    idealGasHeatCapacity
+    {
+        origin           estimated;
+        method           "Joback";
+        methodVersion    "joback-poling5e-table2-2";
+        input            joback;
+        inputFingerprint "CH2:3,CH3:1,NH2:1";
+        reproducedInCase "data/curation/batches/new_components_aw";
+        uncertainty      { status quantified; reason "3 to 4 % in the median, one in ten above 6 to 7 %, against evaluated gas heat capacities of 13 compounds from 298 to 650 K; untested above 650 K; this curve gives 118.8 at 298.15 K, the review of Domalski and Hearing 118.53"; }
+        source           "Joback, K.G.; Reid, R.C. Chem. Eng. Commun. 57 (1987) 233-243";
+        doi              "10.1080/00986448708960487";
+    }
+}
