@@ -18,6 +18,7 @@ and its share, about a quarter of the jet.
 
 ## What this says about ejectors
 
-Nothing here says that an ejector cannot work at such a pressure. It says that ice would form in its jet, that this unit
-has no ice, and that the honest answer is then a refusal, not an estimate. There is no result to pin: the suite runs the case and requires a failed run whose text contains `liquid below the triple point of water`. The other
-limits of the unit (declared efficiencies, no measured ejector, no geometry) are those of `ejector01`.
+Nothing here says that an ejector cannot work at such a pressure. It says that ice would form in its jet, that this
+unit has no ice, and that the honest answer is then a refusal, not an estimate. There is no result to pin: the suite
+runs the case and requires a failed run whose text contains `liquid below the triple point of water`. The other limits
+of the unit (declared efficiencies, no measured ejector, no geometry) are those of `ejector01`.
