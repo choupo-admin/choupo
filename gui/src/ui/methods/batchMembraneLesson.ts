@@ -208,6 +208,7 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Volume concentration factor and diavolumes",
+    defines: [{ id: "diavolume", name: "Diavolume", terms: ["diavolume", "diavolumes"] }],
     body: "Progress of a batch run is not measured in seconds.  A concentration is measured by "
       + "how much smaller the vessel is than at the start, the volume concentration factor, and "
       + "a wash by how many vessel volumes of clean solvent have been passed through, the "
@@ -549,6 +550,8 @@ C_\mathrm{opt} \approx c_g/e & \text{the classical shortcut, and an approximatio
       + "\"Protein Concentration and Diafiltration by Tangential Flow Filtration\", p. 12, "
       + "which also states that the c_g/e rule is an approximation, in agreement with "
       + "the section on diafiltration time.",
+    leadsTo: { tool: "uf-optimal-control", toolLabel: "When to wash", stepTitle: "What a wrong model costs",
+      body: "That chapter takes a flux law fitted on a bench to the plant and shows how little a misplaced optimum costs." },
   },
   {
     n: 9,

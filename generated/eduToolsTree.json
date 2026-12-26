@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 205,
+      "chapterCount": 206,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -813,6 +813,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         },
         {
           "tool": "fluidised-beds",
@@ -3029,7 +3035,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 62,
+      "chapterCount": 63,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -3366,6 +3372,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         },
         {
           "tool": "fluidised-beds",
@@ -3575,7 +3587,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 44,
+      "chapterCount": 45,
       "chapters": [
         {
           "tool": "column-system",
@@ -3840,6 +3852,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ],
       "toWrite": [],
@@ -4225,7 +4243,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "membrane-separation",
@@ -4244,6 +4262,12 @@
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
           "href": "/app/?workspace=methods&tool=batch-membrane"
+        },
+        {
+          "tool": "uf-optimal-control",
+          "label": "When to wash",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ],
       "toWrite": [],
@@ -7060,6 +7084,12 @@
     },
     {
       "id": "batch-membrane",
+      "home": "membranes",
+      "family": "membranes",
+      "referencedFrom": []
+    },
+    {
+      "id": "uf-optimal-control",
       "home": "membranes",
       "family": "membranes",
       "referencedFrom": []

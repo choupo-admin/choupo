@@ -73,6 +73,7 @@ export type MethodToolId =
   | "plant-test"
   | "plant-historian"
   | "titration-curve"
+  | "uf-optimal-control"
   | "loop-instruments"
   | "diffusion-and-films"
   | "velocity-profile"
@@ -2526,6 +2527,16 @@ export const METHOD_TOOLS: MethodTool[] = [
                           + "Instituto Superior Técnico" },
     teaches: "Batch membrane filtration as a handbook chapter: concentration and constant-volume diafiltration as one solute balance under two volume balances (Q_d = 0 or Q_d = Q_p) and a make-up ratio between them, the clocks VCF and N, the closed forms at constant rejection against the engine's observed-rejection trajectory, Hermia fouling declared by the case, the flux-concentration optimum read from the engine's own flux, and product loss as a function of ln VCF + N.",
     theory: "ch:membrane",
+  },
+  {
+    id: "uf-optimal-control", level: "core",
+    blurb: "When to start washing a batch, from the bench to the plant.",
+    label: "When to turn the wash water on",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Measure, fit, optimize and validate the ultrafiltration of a polymer and a salt: what the bench measures and the gel law by hand from two points; two synthetic sets of readings and what a poor one costs in the interval of the gel concentration; the product of concentration and flux and its summit at c_g/e; the switch that ends the batch first, for a product of fixed concentration and for a wash that comes last, on grids of engine runs; what a wrong model costs in the recipe and in the promised time; wash water against time and the area for a time budget; and what to compare with a run of one's own.  Eight worked examples, six problems with solutions and a quiz of seven.",
+    theory: "sec:uf-optimum-switch",
+    fedBy: "gui/src/ui/methods/ufOptimalControlTable.json (bin/curate/c1009_uf_rows.py: runs of steady/membranes/membrane29_labstak_m20_peg_nacl, membrane30_uf_bench_fit and batch/membrane/diafilter06_peg_nacl_to_targets, diafilter07_peg_nacl_fitted_bench)",
   },
   //  MOUNTED 2026-08-19.  This entry arrived deliberately `planned` with the
   //  mount written out below it, because the host's dispatch was a hand-written

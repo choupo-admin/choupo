@@ -110,6 +110,7 @@ export const WORD_ALIASES = [
 export const TOOL_ALTERNATIVES = {
   "rankine-cycle": ["rankine cycle", "rankine", "steam cycle", "steam power plant", "power cycle"],
   "uf-virtual-lab": ["uf", "ultrafiltration", "ultrafiltracao", "membranes", "membrane bench"],
+  "uf-optimal-control": ["diafiltration", "diafiltracao", "optimal control", "gel concentration", "wash water", "diavolume"],
   "membrane-separation": ["membranes", "membrana", "ro", "reverse osmosis", "osmose inversa",
     "uf", "ultrafiltration", "nf", "nanofiltration"],
   "mccabe": ["mccabe thiele", "distillation", "binary distillation", "stages"],

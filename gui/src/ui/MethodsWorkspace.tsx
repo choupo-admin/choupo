@@ -564,6 +564,9 @@ const ModelFittingTool = lazy(() =>
 const NetworksInThermodynamicsTool = lazy(() =>
   import("./methods/NetworksInThermodynamicsTool.js")
     .then((m) => ({ default: m.NetworksInThermodynamicsTool })));
+const UfOptimalControlTool = lazy(() =>
+  import("./methods/UfOptimalControlTool.js")
+    .then((m) => ({ default: m.UfOptimalControlTool })));
 const TitrationCurveTool = lazy(() =>
   import("./methods/TitrationCurveTool.js")
     .then((m) => ({ default: m.TitrationCurveTool })));
@@ -1045,6 +1048,7 @@ export function MethodsWorkspace() {
               : tool === "vacuum-system" ? <VacuumSystemTool />
               : tool === "absorption-chiller" ? <AbsorptionChillerTool />
               : tool === "titration-curve" ? <TitrationCurveTool />
+              : tool === "uf-optimal-control" ? <UfOptimalControlTool />
               : tool === "model-fitting" ? <ModelFittingTool />
               : tool === "networks-in-thermodynamics" ? <NetworksInThermodynamicsTool />
               : tool === "steam-distillation" ? <SteamDistillationTool />

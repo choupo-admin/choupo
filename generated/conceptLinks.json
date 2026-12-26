@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 466,
-  "linkCount": 1937,
-  "chapterCount": 203,
+  "conceptCount": 469,
+  "linkCount": 1944,
+  "chapterCount": 204,
   "concepts": [
     {
       "id": "exact-differential",
@@ -2872,6 +2872,10 @@
         },
         {
           "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "uf-optimal-control",
           "marks": 1
         },
         {
@@ -7354,6 +7358,10 @@
           "marks": 1
         },
         {
+          "tool": "uf-optimal-control",
+          "marks": 1
+        },
+        {
           "tool": "thiele",
           "marks": 1
         },
@@ -7612,6 +7620,10 @@
         },
         {
           "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "uf-optimal-control",
           "marks": 1
         },
         {
@@ -9841,6 +9853,10 @@
           "marks": 1
         },
         {
+          "tool": "uf-optimal-control",
+          "marks": 1
+        },
+        {
           "tool": "relaxation",
           "marks": 1
         }
@@ -11765,6 +11781,10 @@
         {
           "tool": "batch-membrane",
           "marks": 1
+        },
+        {
+          "tool": "uf-optimal-control",
+          "marks": 1
         }
       ]
     },
@@ -11790,6 +11810,56 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "diavolume",
+      "name": "Diavolume",
+      "terms": [
+        "diavolume",
+        "diavolumes"
+      ],
+      "not": [],
+      "tool": "batch-membrane",
+      "toolLabel": "Batch membrane filtration (UF/NF)",
+      "key": "volume-concentration-factor-and-diavolumes",
+      "title": "Volume concentration factor and diavolumes",
+      "linkedFrom": [
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "uf-optimal-control",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "switch-concentration",
+      "name": "Switch concentration",
+      "terms": [
+        "switch concentration"
+      ],
+      "not": [],
+      "tool": "uf-optimal-control",
+      "toolLabel": "When to turn the wash water on",
+      "key": "the-best-moment-to-open-the-valve",
+      "title": "The best moment to open the valve",
+      "linkedFrom": []
+    },
+    {
+      "id": "pareto-front",
+      "name": "Pareto front",
+      "terms": [
+        "Pareto front",
+        "Pareto fronts"
+      ],
+      "not": [],
+      "tool": "uf-optimal-control",
+      "toolLabel": "When to turn the wash water on",
+      "key": "time-is-not-the-only-thing-to-count",
+      "title": "Time is not the only thing to count",
+      "linkedFrom": []
     },
     {
       "id": "dispersed-phase",
@@ -21943,6 +22013,10 @@
           "in": "Rejection of the salt"
         },
         {
+          "concept": "diavolume",
+          "in": "Throughput and the concentration that minimizes the washing"
+        },
+        {
           "concept": "steady-state",
           "in": "What the model leaves out"
         }
@@ -21950,8 +22024,8 @@
     },
     {
       "tool": "batch-membrane",
-      "label": "batch-membrane",
-      "homes": 0,
+      "label": "Batch membrane filtration (UF/NF)",
+      "homes": 1,
       "marks": [
         {
           "concept": "steady-state",
@@ -21980,6 +22054,37 @@
         {
           "concept": "logarithmic-scale",
           "in": "Optimum concentration by the flux-concentration construction"
+        }
+      ]
+    },
+    {
+      "tool": "uf-optimal-control",
+      "label": "When to turn the wash water on",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "diavolume",
+          "in": "One batch, two moves and one choice"
+        },
+        {
+          "concept": "flux",
+          "in": "What the bench measures"
+        },
+        {
+          "concept": "boundary-layer",
+          "in": "What the bench measures"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "What the bench measures"
+        },
+        {
+          "concept": "steady-state",
+          "in": "What the bench measures"
+        },
+        {
+          "concept": "permeance",
+          "in": "What the bench measures"
         }
       ]
     },

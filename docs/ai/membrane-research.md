@@ -296,6 +296,17 @@ is refused.  Witness of the campaign:
 `tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench` (its own fit in
 Properties mode, `runCase <case> props`).
 
+**When to start the wash** (Theory Guide `sec:uf-optimum-switch`; EduTool
+`uf-optimal-control`).  Recipe of a batch: concentrate to a switch, wash at
+constant volume (`diafiltrateRatio 1`), then concentrate again or stop.  With a
+fixed final concentration the best switch is the maximum of c J, `c_gel/e` on
+the plateau (KPI `c_gelOverE_<gel>`); with the wash last it is
+`c_gel exp(-N/(N-1))`, N the diavolumes.  Below TMP = k/L_p the maximum is at
+the corner `c_gel exp(-L_p TMP/k)`: compare `c_atCJmax_<gel>` with
+`c_gelOverE_<gel>`.  The minimum is flat: a switch 18 % off lengthens the wash
+by 1.7 %.  The announced time is not protected by that flatness: run the batch
+at both ends of the fit's interval before sizing an area.
+
 Generated datasets (`source synthetic`, `bin/curate/c1009_synthetic_bench.py`,
 seed and sigmas in each header) are announced by the fit as GENERATED; a
 verdict on them is about the machinery, not about physics.
