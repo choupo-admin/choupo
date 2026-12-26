@@ -3977,7 +3977,11 @@ Witness: `tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt` (
 
 ### `batchReactor`
 Closed vessel, RK4 in time.  `mode isothermal` (T held) or `adiabatic`
-(T integrated via Σ rᵢΔH/ΣnᵢCp).  Single or list of reactions
+(T integrated via Σ rᵢΔH/ΣnᵢCp).  **No vapour is modelled in a liquid vessel**:
+at the first step where the liquid would boil at the vessel's P the run
+announces `ABOVE ITS BUBBLE POINT` with the time, T and bubble pressure, once,
+and goes on (C1067); nothing is said when the package cannot price the bubble
+point or the listed components do not fill the declared V.  Single or list of reactions
 (`reactions (A B );`).
 **Adiabatic energy basis** `operation { mode adiabatic; energy liquidDH | gasConstantV | gasConstantP; }`:
 `liquidDH` (default) = sum r V dH(T) over liquid Cp, dH re-read at the vessel's T at every step so H = const on the canonical surface (a restart from a written instant reproduces the uninterrupted run; a declared `dH_rxn` override stays constant); `gasConstantV` = closed rigid ideal gas, dU = 0,

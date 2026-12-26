@@ -1389,7 +1389,7 @@ A parameter published in the unit of its source (a mechanism in cal, mol,
 cm\textsuperscript{3}; a group-contribution set in kcal/mol) keeps that unit
 and the gloss names whose unit it is. The reactors of the engine print
 concentrations in mol/m\textsuperscript{3} (\file{CSTR.cpp:701}) or
-kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:450}); a lesson that shows
+kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:451}); a lesson that shows
 such a number gives the unit the run printed.
 
 \paragraph{Reference states.}
@@ -58721,6 +58721,18 @@ $(k_1/k_2)^{k_2/(k_2-k_1)}$ and $\ln(k_1/k_2)/(k_1-k_2)$ to
 $0.1\,\%$.
 \end{tutoriallink}
 
+\subsection*{The liquid that should boil}\label{sec:batch-boiling-said}
+
+The liquid vessel has no vapour space: its temperature can pass the boiling
+point and the model goes on.  At each accepted step the bubble pressure of the
+contents at the vessel's $T$ (\code{BubblePoint::pressure}, the package's own
+$\gamma_i P^{\text{sat}}_i$) is compared with the vessel's $P$, and the first
+time it is larger the run says so once, with the time, the temperature and the
+pressure.  From there on the results hold only for a vessel kept at that
+pressure or more.  Nothing is said when the package cannot price the bubble
+point, or when the listed components do not fill the declared volume (solutes
+whose solvent the case does not list).
+
 % ---------------------------------------------------------------------
 \subsection{A closed gas: constant volume and constant pressure}\label{sec:batch-gas-constp}
 
@@ -58938,7 +58950,7 @@ probability of the reactor is declared.
 \paragraph{The course in time.}  Two shipped batch cases are
 used, both with four fictitious substances: \code{batch26\_cooling\_failure}, and
 the dosed \code{batch27\_semibatch\_dosing}.  A recipe event sets the parameter \code{adiabatic} of the reactor
-(\code{BatchReactor.cpp:1847}).  From that instant the energy balance of
+(\code{BatchReactor.cpp:1848}).  From that instant the energy balance of
 Section~\ref{ch:batch-adiabatic} is integrated without a jacket,
 \begin{equation}
 C\,\frac{dT}{dt} \;=\; k(T)\,n_{\mathrm B}\,(-\Delta H_{\mathrm r}),
