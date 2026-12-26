@@ -95,7 +95,8 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "viscosity} is the quotient the page forms, and it is the one that reverses the order of the first two rows: the gas "
       + "carries momentum faster than water although it is much less viscous.  The pressure card changes only the gas pressure "
       + "and says which ratios move, under the declared hypothesis that the gas is ideal, as the case's own compressibility "
-      + "row states.  For the states of a real gas see the {@equation-of-state|equation of state}.",
+      + "row states.  Air is a mixture, and its density is set by the mean molar mass of its molecules: the line under the "
+      + "table gives it, a few per cent above nitrogen.  For the states of a real gas see the {@equation-of-state|equation of state}.",
     leadsTo: {
       tool: "dimensionless-groups",
       toolLabel: "Dimensionless groups",
@@ -137,11 +138,11 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
     title: "Fluids on a map",
     body: "Twelve fluids at the same temperature and pressure stand on a map of viscosity against density, both axes "
       + "logarithmic, with the lines of constant kinematic viscosity drawn as diagonals.  Eight liquids come from the "
-      + "property kernel and each record's own viscosity law; three gases from the reference equations and the package's "
-      + "transport block.  What the map shows is the spans of the table below: the liquids differ little in density and "
+      + "property kernel and each record's own viscosity law; four gases have the package's viscosity and the density of a "
+      + "reference equation, or of the ideal gas for hydrogen.  What the map shows is the spans of the table below: the liquids differ little in density and "
       + "much in viscosity, the gases differ by their molar mass in density and little in viscosity, and the two clouds "
-      + "are several powers of ten apart on one axis and fewer on the other.  Hydrogen has a viscosity but no density row, "
-      + "so it is listed beside the map and not drawn on it.  The "
+      + "are several powers of ten apart on one axis and fewer on the other.  Hydrogen, the lightest, stands alone "
+      + "on the left and hardly lower than the others.  The "
       + "statement fails outside the window of a record's law; every liquid here is inside its own.",
     formula: String.raw`\mu = \nu\,\rho`,
     where: [
@@ -205,7 +206,8 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "Trouton's rule says that it is nearly one number for liquids whose molecules do not associate.  The "
       + "card reads the latent heat and the boiling temperature the package itself finds for toluene, water and ethanol, forms "
       + "the quotient, and shows how far the two liquids with hydrogen bonds lie above the rule: the rule is a statement about "
-      + "the order of the liquid, and it fails where the liquid is more ordered than a simple one.  The chart then draws "
+      + "the order of the liquid, and it fails where the liquid is more ordered than a simple one.  Per kilogram the picture changes: the table divides each molar latent heat by the "
+      + "molar mass, and the organic liquids need far less heat than water, because a kilogram of them holds fewer molecules.  The chart then draws "
       + "the {@vapour-pressure|vapor pressure} of the three on a logarithmic axis, against the reciprocal of the "
       + "temperature, where each curve is nearly straight with the slope of the latent heat "
       + "({@clapeyron-equation|Clapeyron equation}), and against the boiling temperature over the temperature, where the "
@@ -351,9 +353,10 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "gas",
     title: "Nitrogen stands for air",
-    body: "Air as a mixture needs a molar mass that the property route does not print; nitrogen, four fifths of air, "
-      + "stands for it.  The gas is taken as ideal where the pressure card changes the pressure.  The latent heat per "
-      + "kilogram of an organic liquid is not shown for the same reason.",
+    body: "Nitrogen, four fifths of air, stands for it in the ratios, because one reference equation then gives its density "
+      + "and its heat capacity; air's own molar mass and density are given once, as an ideal gas.  The gas is taken as ideal "
+      + "where the pressure card changes the pressure.  The latent heats per kilogram of the last table are the records', at "
+      + "each boiling point; water's agrees with the reference equation of the kettle to a few parts in ten thousand.",
   },
   {
     id: "drawn",

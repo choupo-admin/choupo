@@ -4483,6 +4483,20 @@
     "worstCheckRelDev",
     4.99275183559e-07,
     ""
+   ],
+   [
+    "diag",
+    "ch4_300K_10bar_srk",
+    "MW",
+    16.043,
+    ""
+   ],
+   [
+    "diag",
+    "water_450K_1bar_srk",
+    "MW",
+    18.015,
+    ""
    ]
   ],
   "davies": [

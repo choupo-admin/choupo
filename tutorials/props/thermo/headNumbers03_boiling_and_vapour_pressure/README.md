@@ -38,6 +38,20 @@ Vapour density at the boil: **0.5977**<!--golden: diag satWater_boil rhoV--> kg/
 The rule of the row (about 88 J/(mol K)) holds for the non-polar liquid and
 is exceeded by 24-25 % by the two with hydrogen bonds.
 
+Per kilogram the order changes.  The molar latent heat over the molar mass `MW`
+that the same operation prints:
+
+| liquid | molar mass, kg/kmol | latent heat, kJ/kg (arithmetic) |
+|---|---|---|
+| water | **18.015**<!--golden: diag hv_water MW--> | 40661.5 / 18.015 = 2257 |
+| ethanol | **46.069**<!--golden: diag hv_ethanol MW--> | 38558.8 / 46.069 = 837 |
+| toluene | **92.141**<!--golden: diag hv_toluene MW--> | 33180.4 / 92.141 = 360 |
+
+A mole of the three takes about the same heat to boil; a kilogram of toluene
+takes six times less than a kilogram of water, because it holds five times
+fewer moles.  Water's 2257 kJ/kg comes from its record; the table of the kettle
+has 2256.5 from IAPWS-95, and the two agree to 0.03 %.
+
 ## The vapour pressure
 
 Three `propertyScan1D`, each over the window of its OWN law (water: Wagner,

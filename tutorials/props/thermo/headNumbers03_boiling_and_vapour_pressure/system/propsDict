@@ -42,19 +42,19 @@ operations
         name        hv_water;
         type        propertyPoint;
         state       { T 373.124 K;  P 101325 Pa;  composition { water 1.0; } }
-        properties  ( Hvap_water );
+        properties  ( Hvap_water MW );
     }
     {
         name        hv_ethanol;
         type        propertyPoint;
         state       { T 351.453 K;  P 101325 Pa;  composition { ethanol 1.0; } }
-        properties  ( Hvap_ethanol );
+        properties  ( Hvap_ethanol MW );
     }
     {
         name        hv_toluene;
         type        propertyPoint;
         state       { T 383.773 K;  P 101325 Pa;  composition { toluene 1.0; } }
-        properties  ( Hvap_toluene );
+        properties  ( Hvap_toluene MW );
     }
     {
         name     satWater_boil;

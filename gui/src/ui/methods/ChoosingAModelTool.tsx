@@ -158,7 +158,7 @@ const aadChart = (
   </Box>
 );
 
-/** Chart C3 (step 5): the liquid molar volume of the two other equations over SRK's, one row per state (the page's ratios of two engine rows; the reference density needs a molar mass the engine does not print: request N1). */
+/** Chart C3 (step 5): the liquid molar volume of the two other equations over SRK's, one row per state (the page's ratios of two engine rows; the percentages against the reference density are in logic-and-measurement). */
 const LIQUID_STATES: readonly { id: string; label: string }[] = [
   ...(["water_298K_1bar", "water_600K_150bar", "ch4_120K_10bar"] as const).map((id) => ({ id, label: STATES.find((s) => s.id === id)!.label })),
   { id: "co2_280K_60bar", label: CO2_STATES.find((s) => s.id === "co2_280K_60bar")!.label },

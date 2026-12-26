@@ -36,7 +36,7 @@ import {
   CASE_RATE, CASE_HX, CASE_COND, CASE_GAS_COOLER, CASE_GAS_LINE, COST_RULE,
   arrheniusRows, closureGap, filmRatio, filmRows, geometricMidpoint, latentFall, lines, overallRows, problemSolutions,
   recallItems, scanCurves, moodyCurves, costCurve, sixTenthsLine, localExponents, troutonRows, troutonSpread,
-  cloudDistance, decadeGap, diffusionTime, dGas, dLiquid, fluidPoints, groups, headNumber, hydrogenViscosity,
+  cloudDistance, decadeGap, diffusionTime, dGas, dLiquid, fluidPoints, groups, headNumber, air,
   kettle, molarVolumes, pipeDensity, pressurePerMetre, pressureUnderHead, ratioRows, ratiosAtHighPressure,
   rulerMarks, spans,
 } from "./ordersOfMagnitudeFacts.js";
@@ -124,6 +124,8 @@ function Step2(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
+      <Text size="sm" mt="xs" data-air="">Air itself has a mean molar mass of {sig(air().molarMass)} kg/kmol and, as an ideal gas at this state, a density of {sig(air().rho)} kg/m3:
+        {" "}{sig(air().overNitrogen, 2)} % above nitrogen.</Text>
       <Box mt="xs" data-card="pressure">
         <Text size="sm" fw={600}>The same two ratios with the gas at a higher pressure</Text>
         <OriginMark of={["page", "assumption"]} assumed={<>the gas pressure {sig(PAGE_INPUTS.gasPressure_Pa)} Pa; the gas ideal (the case's compressibility row is {sig(hp.z)}); the gas viscosity of the first table</>}
@@ -141,7 +143,7 @@ const RULER_LABEL_Y: readonly number[] = [-0.3, -0.3, 0.3, 0.65, -0.62, -0.2];
 /** Where the name of a fluid stands beside its point, for those that would cover a neighbour. */
 const FLUID_LABEL: Readonly<Record<string, string>> = {
   water: "middle right", cyclohexane: "middle left", methanol: "middle left", benzene: "bottom right", acetone: "bottom center",
-  chloroform: "middle right", methane: "bottom center", nitrogen: "top center", "carbon dioxide": "middle right",
+  chloroform: "middle right", methane: "bottom center", nitrogen: "top center", "carbon dioxide": "middle right", hydrogen: "bottom center",
 };
 
 // ---- step 3 ---------------------------------------------------------------------------------
@@ -203,7 +205,7 @@ function Step4(): JSX.Element {
   const pts = fluidPoints();
   const sp = spans();
   const cd = cloudDistance();
-  const xs = [0.3, 6000];
+  const xs = [0.04, 6000];
   const trace = (phase: "liquid" | "gas", color: string) => {
     const p = pts.filter((q) => q.phase === phase);
     return { x: p.map((q) => q.rho), y: p.map((q) => q.mu), text: p.map((q) => q.label), type: "scatter", mode: "markers+text",
@@ -221,7 +223,7 @@ function Step4(): JSX.Element {
           ]}
           layout={{
             ...darkLayout, margin: { l: 60, r: 20, t: 20, b: 50 },
-            xaxis: { ...darkLayout.xaxis, type: "log", range: [Math.log10(0.3), Math.log10(6000)], title: { text: "density, kg/m3 (log axis)" } },
+            xaxis: { ...darkLayout.xaxis, type: "log", range: [Math.log10(0.04), Math.log10(6000)], title: { text: "density, kg/m3 (log axis)" } },
             yaxis: { ...darkLayout.yaxis, type: "log", range: [-5.5, -0.5], title: { text: "viscosity, Pa s (log axis)" } },
             legend: { ...darkLayout.legend, x: 0.02, y: 0.98, xanchor: "left" },
           }}
@@ -244,8 +246,7 @@ function Step4(): JSX.Element {
           ))}</Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" mt="xs" data-clouds="">The centers of the two clouds (geometric means) are {sig(cd.rho, 2)} powers of ten apart in density and {sig(cd.mu, 2)} in viscosity.
-        Hydrogen, not drawn (no density row): viscosity {sig(hydrogenViscosity())} Pa s.</Text>
+      <Text size="sm" mt="xs" data-clouds="">The centers of the two clouds (geometric means) are {sig(cd.rho, 2)} powers of ten apart in density and {sig(cd.mu, 2)} in viscosity.</Text>
     </Frame>
   );
 }
@@ -326,18 +327,19 @@ function Step7(): JSX.Element {
   const colors = [PLOT_COLORS.accent, PLOT_COLORS.warm, PLOT_COLORS.accent2];
   return (
     <Frame id="step7" title="Entropy of vaporization and the vapor pressure of three liquids">
-      {engineMark(CASE_C)}{pageMark("latent heat over boiling temperature; the curves are a recorded run of the same case, inside each record's window")}
+      {engineMark(CASE_C)}{pageMark("latent heat over boiling temperature, and over molar mass; the curves are a recorded run of the same case, inside each record's window")}
       <Predict id="trouton" question="What is the entropy of vaporization of toluene, a liquid without hydrogen bonds?" unit="J/(mol K)" engine={rows[0]!.entropy}>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="trouton">
-          <Table.Thead><Table.Tr><Table.Th>liquid</Table.Th><Table.Th>boiling temperature, K</Table.Th><Table.Th>latent heat, J/mol</Table.Th><Table.Th>entropy of vaporization, J/(mol K)</Table.Th><Table.Th>head number</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>liquid</Table.Th><Table.Th>boiling temperature, K</Table.Th><Table.Th>latent heat, J/mol</Table.Th><Table.Th>entropy of vaporization, J/(mol K)</Table.Th><Table.Th>head number</Table.Th><Table.Th>molar mass, kg/kmol</Table.Th><Table.Th>latent heat, kJ/kg</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map((r) => (
             <Table.Tr key={r.id} data-trouton={r.id}><Table.Td>{r.label}{r.hbonded ? " (hydrogen bonds)" : ""}</Table.Td><Table.Td>{sig(r.Tb)}</Table.Td><Table.Td>{sig(r.hvap)}</Table.Td>
-              <Table.Td>{sig(r.entropy)}</Table.Td><Table.Td>{sig(r.head, 2)}</Table.Td></Table.Tr>
+              <Table.Td>{sig(r.entropy)}</Table.Td><Table.Td>{sig(r.head, 2)}</Table.Td><Table.Td>{sig(r.molarMass)}</Table.Td><Table.Td data-per-kg={r.id}>{sig(r.perKg, 3)}</Table.Td></Table.Tr>
           ))}</Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" mt="xs" data-trouton-spread={sig(troutonSpread())}>The liquids with hydrogen bonds stand {sig(troutonSpread(), 3)} times above the one without (page quotient of the means).</Text>
+      <Text size="sm" mt="xs" data-trouton-spread={sig(troutonSpread())}>The liquids with hydrogen bonds stand {sig(troutonSpread(), 3)} times above the one without (page quotient of the means).
+        By the kilogram, water needs {sig(rows[1]!.perKg / rows[0]!.perKg, 2)} times the heat of toluene, and by the mole only {sig(rows[1]!.hvap / rows[0]!.hvap, 2)} times.</Text>
       <Group gap={6} mt="xs">
         <Button variant={axis === "inverse" ? "filled" : "default"} size="compact-xs" data-axis="inverse" aria-pressed={axis === "inverse"} onClick={() => setAxis("inverse")}>against 1000 over T</Button>
         <Button variant={axis === "reduced" ? "filled" : "default"} size="compact-xs" data-axis="reduced" aria-pressed={axis === "reduced"} onClick={() => setAxis("reduced")}>against the boiling temperature over T</Button>
