@@ -168,3 +168,11 @@ export function energyLeaves(
   if (d.tier === "power") return d.generates === true;
   return (runTier ?? d.tier) === "cooling";
 }
+
+/** The word of a single duty's stub: its kind once the sign is known, and plain
+ *  "duty" when the heat passes between the unit's own streams (an exchanger):
+ *  nothing outside heats or cools it (C716). */
+export function singleDutyWord(tier: string | undefined, service?: DutyServiceKind): string {
+  if (service === "carried" || tier === "unknown") return "duty";
+  return tier === "heating" ? "heating" : "cooling";
+}

@@ -35,7 +35,7 @@ import { Group, Stack, Text, Tooltip, useComputedColorScheme } from "@mantine/co
 import { IconBolt } from "@tabler/icons-react";
 
 import type { StreamSpec } from "../case/types.js";
-import { dutyUtilityLabel, type DutyAllocationFacts } from "../case/dutyUtility.js";
+import { dutyUtilityLabel, singleDutyWord, type DutyAllocationFacts } from "../case/dutyUtility.js";
 import { DUTY_TIER_COLOUR } from "../case/dutySign.js";
 import { scalarToSI } from "../dict/scalarSI.js";
 import { useStore } from "../state/store.js";
@@ -228,7 +228,7 @@ export function StreamTerminal({ data, selected }: NodeProps) {
             {(dutyPort === "condenser" || dutyPort === "reboiler") && ownerUnit
               ? <ColumnPartLink unit={ownerUnit} part={dutyPort as "condenser" | "reboiler"}>{dutyPort}</ColumnPartLink>
               //  a single duty says its KIND once its sign is known (C716)
-              : dutyPort === "Q" ? (heating ? "heating" : unknown ? "duty" : "cooling") : dutyPort?.replace(/([a-z])([A-Z])/g, "$1 $2")}
+              : dutyPort === "Q" ? singleDutyWord(tier, service?.kind) : dutyPort?.replace(/([a-z])([A-Z])/g, "$1 $2")}
           </Text>
           {/*  ONE WORD, and the sentence in the tooltip.  The run's typed
                facts win over the declared name; where the engine has prose

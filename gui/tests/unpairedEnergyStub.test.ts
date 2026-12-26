@@ -35,7 +35,7 @@ import { parse, toJson } from "../src/dict/index.js";
 import type { JsonDict } from "../src/dict/index.js";
 import { flowsheetToGraph } from "../src/case/toGraph.js";
 import { hasSingleHeatDuty, namedDuties } from "../src/case/dutyTypes.js";
-import { energyLeaves } from "../src/case/dutyUtility.js";
+import { dutyUtilityLabel, energyLeaves, singleDutyWord } from "../src/case/dutyUtility.js";
 import { stubOwnerOf, stubPortOf } from "../src/case/stubDocking.js";
 import { collectViews } from "./flowsheetCorpusViews.js";
 
@@ -166,5 +166,13 @@ describe("every recorded duty is on the drawing", () => {
     }
     expect(judged).toBeGreaterThan(200);
     expect(missing).toEqual([]);
+  });
+
+  it("an exchanger's own heat is a duty, never a heating from outside", () => {
+    const own = dutyUtilityLabel({ allocated: false, carried: true, utility: "its own process streams (heatExchanger)" });
+    expect(singleDutyWord("heating", own?.kind)).toBe("duty");
+    expect(singleDutyWord("heating", "unserved")).toBe("heating");
+    expect(singleDutyWord("cooling", "allocated")).toBe("cooling");
+    expect(singleDutyWord("unknown")).toBe("duty");
   });
 });

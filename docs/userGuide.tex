@@ -5590,12 +5590,16 @@ compressor or a mill, the heating of a boiler, the cooling of a condenser, the
 regeneration of a twin-bed adsorber.  The stub says its kind, and its arrow the
 direction: heating and electricity enter the unit, cooling and the work of a
 turbine leave it.  Before a run it carries no number; after one it shows the
-value the unit published, the same as in the unit's card and in the reports.
+value the run published.  An \emph{electricity} stub shows what the motor draws
+from the grid, the number of the utility report; the card of a pump or a
+compressor shows the shaft work, which is smaller by the efficiency of the
+motor.
 The \emph{energy} chip shows or hides the wires and the stubs of ports that
 carry shaft work or heat between units, the \emph{utility} chip the heating,
-the cooling and the electricity that the site supplies.  Heat that passes
-between two streams of one unit (an evaporator's steam, a cooling tower) has no
-stub: both streams are already drawn.
+the cooling and the electricity that the site supplies.  The heat that passes
+between the two streams of an exchanger is a stub marked \emph{carried}: nothing
+outside supplies it.  An evaporator, a cooling tower and an exchanger of many
+streams have no such stub.
 
 \paragraph{The sequence of the calculation.}  While a steady run is going,
 the unit the solver is computing pulses with an outline and the label
