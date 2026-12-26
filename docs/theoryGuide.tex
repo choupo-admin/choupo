@@ -47888,12 +47888,15 @@ lists are the case's own assumptions, and the tutorial's lists are marked as suc
 \code{designMargin} and, when a shell list is declared, \code{shellID\_bought}.
 The leftover $A_\mathrm{bought}/A_\mathrm{calc}-1$ keeps its key
 \code{overdesign} and is named on the sheet the \emph{rounding surplus}: it is
-what whole tubes and a stock length add, not a margin anybody chose.  The cost
+what whole tubes and a stock length add, not a margin anybody chose.  $A_\mathrm{calc}$ is the need of the bundle at the
+\emph{declared} tube length.  A stock length changes the number of tubes, the shell and with them $U$, so the bought
+bundle needs another area, published as \code{A\_neededByBought} $=|Q|/(U F \Delta T_{\mathrm{lm}})$ with its own $U$:
+at a zero margin the case below buys 40.86\,m$^2$ against 42.27\,m$^2$ calculated, and it needs no more than it has.  The cost
 follows the bought area, so the margin has a price, and the next subsection's
 question --- which margin is worth buying --- is the case's to answer for its
 own uncertainty.  Worked case: \file{hxBought01\_margin\_and\_stock} (the
 condenser of \file{column17\_exchanger\_design} with a 10\,\% margin: calculated
-42.77\,m$^2$, required 47.05\,m$^2$, bought 47.43\,m$^2$ on a 6.096\,m length in a
+42.27\,m$^2$, required 46.49\,m$^2$, bought 46.70\,m$^2$ on a 6.096\,m length in a
 0.35\,m shell).  Source: \file{src/postProcessing/sizing/ShellTubeHX.cpp}; the EduTool
 \emph{From the calculated to the bought} runs it live.
 
@@ -59525,6 +59528,19 @@ round-off); and an infeasible iterate (a negative stage composition,
 which the natural first guess $x_D = y_0$ produces by
 over-enriching) is projected onto the cascade's own last vapour,
 which corrects toward the reachable set from either side.
+
+\paragraph{Many stages: all of them at once.}  Going \emph{up} from the pot, an error in the guessed $x_D$ is
+multiplied on every stage by about $V/(LK_i)$, so from about six stages on almost every guess leaves the reachable
+set although the cascade has one solution.  When the sweep and its Newton find no closure, the same balances are
+solved together.  With the $K$ values held they are linear and tridiagonal for each component,
+\begin{equation}
+L\,x_{s+1,i} - (L + V K_{s,i})\,x_{s,i} + V K_{s-1,i}\,x_{s-1,i} = 0,\qquad
+K_{0,i}x_{0,i}\equiv y_{0,i},\quad x_{N+1,i}\equiv K_{N,i}x_{N,i},
+\label{eq:rectifier-together}
+\end{equation}
+and the bubble point of each stage gives the next $K$.  It ends when no stage vapor moves; every $x_s$ then sums to
+one and $x_D=y_N$.  The gate \file{check\_batch\_rectifier.py} steps the same cascade from the condenser
+\emph{down}, by dew points, where an error shrinks instead, and the two agree to $10^{-5}$ for 3 to 10 stages.
 
 Two limits anchor the model.  With $R = 0$ or $N = 0$ no liquid runs
 down the column, $x_D = y_0$ and

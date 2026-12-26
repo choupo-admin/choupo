@@ -1626,7 +1626,8 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
                 " pressure balance (Fair's method as printed by Serth & Lestina"
                 " 2014 sec. 10.5: liquid leg against the two-phase static head"
                 " at x_e/3, Mueller-Steinhagen & Heck friction at 2 x_e/3,"
-                " acceleration, inlet line %.4g m x %.4g m and return line"
+                " acceleration; the f_tube, f_inletLine and f_returnLine of the"
+                " sheet are Darcy factors; inlet line %.4g m x %.4g m and return line"
                 " %.4g m x %.4g m equivalent, sump level at the upper"
                 " tubesheet), the exit vapour fraction x_e its RESULT; a"
                 " sensible zone to the point where the liquid saturates, then"
@@ -2359,6 +2360,11 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         : thermosiphonDesign ? e.A * Qw / e.pc.Qdelivered
         : Qw / (U * F * LMTD);
     const scalar overdesign = e.A / A_required - 1.0;
+    //  WHAT THE BOUGHT BUNDLE ITSELF NEEDS (C1043).  A_calculated is the need of the bundle at the DECLARED
+    //  tube length; a stock length changes the tube count, the shell and with them U, so with a small margin
+    //  the installed area can lie under A_calculated and still deliver the duty.
+    const bool otherLength = bought && std::abs(b.tubeLength - L_declared) > 1.0e-9 * L_declared;
+    const scalar A_neededBought = thermosiphonDesign ? e.A * Qw / e.pc.Qdelivered : Qw / (U * F * LMTD);
     scalar shellBought = 0.0;
     if (!stockShells.empty())
     {
@@ -2636,7 +2642,14 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
               << 100.0 * marginArea << " % = "
               << A_calculated * (1.0 + marginArea) << " m2, bought (installed,"
               " and the area the cost is priced on) " << e.A << " m2 = "
-              << 100.0 * (e.A / A_calculated - 1.0) << " % above the calculated"
+              << 100.0 * std::abs(e.A / A_calculated - 1.0)
+              << (e.A < A_calculated ? " % BELOW the calculated" : " % above the calculated");
+        if (otherLength)
+            basis << ", which is the need of tubes of " << L_declared << " m (U " << e0.r.U
+                  << " W/m2/K): the bought bundle has tubes of " << b.tubeLength << " m, U " << U
+                  << " W/m2/K, and itself needs " << A_neededBought << " m2, so it carries "
+                  << 100.0 * (e.A / A_neededBought - 1.0) << " % of spare area";
+        basis
               << (stockLengths.empty() ? "" : "; tube length chosen from the"
                   " case's stock list, the smallest installed area")
               << (stockShells.empty() ? "" : "; shell taken from the case's"
@@ -2703,6 +2716,7 @@ std::vector<EquipmentSizing> run(const std::string& unitName, scalar Q_kW,
         d.set("A_calculated",   A_calculated,                      "m2");
         d.set("A_margined",     A_calculated * (1.0 + marginArea), "m2");
         d.set("A_bought",       e.A,                               "m2");
+        d.set("A_neededByBought", A_neededBought,                  "m2");
         d.set("designMargin",   marginArea,                        "-");
         d.set("tubeLength_calculated", L_declared,                 "m");
         if (!stockShells.empty())
