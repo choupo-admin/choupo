@@ -13,6 +13,7 @@
 #include "outerDriver/ParetoSweepDriver.H"
 #include "solver/MADS.H"
 
+#include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <iomanip>
@@ -182,7 +183,8 @@ int main(int argc, char** argv)
         }
     }
     if (argc < 4) return 2;
-    std::ofstream("probeCase.dict") << "x 0.1;\ni " << argv[3] << ";\n";
+    std::ofstream("probeCase.dict") << "x 0.1;\ny 0.9;\ni " << argv[3] << ";\n";
+    double splitWorst = 0.0;      // largest |x + y - 1| any simulation was given
     EvaluationPool::setHost("choupoSolve", false);
     int calls = 0;
     auto sim = [&](const DictPtr& d, const auto&)
@@ -192,6 +194,9 @@ int main(int argc, char** argv)
         auto& u = r.kpis["u"];
         u["x"] = x; u["i"] = i;
         u["f"] = (x - 0.8) * (x - 0.8) + (i - 2) * (i - 2);
+        const double y = d->lookupScalar("y");
+        u["y"] = y;
+        splitWorst = std::max(splitWorst, std::fabs(x + y - 1.0));
         r.streams["S"].F = x;     // a response that carries dimensions
         ++calls;
         if (mode == "drift" && argc > 4 && calls == std::stoi(argv[4]))
@@ -226,7 +231,8 @@ int main(int argc, char** argv)
         if (o.hasFinalResult())
         {
             auto u = o.finalResult().kpis.at("u");
-            std::cerr << "state " << u["x"] << " " << u["i"] << " " << u["f"] << "\n";
+            std::cerr << "state " << u["x"] << " " << u["i"] << " " << u["f"] << "\n"
+                      << "split " << u["x"] << " " << u["y"] << " " << splitWorst << "\n";
         }
     }
     catch (const std::exception& e)

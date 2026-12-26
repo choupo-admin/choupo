@@ -1078,6 +1078,7 @@ variables
 (
     { path variables.P_feed;  min 10 bar;  max 30 bar;  initial 14 bar; }
     { path variables.nMods;   min 3;       max 9;       initial 5;      }
+    //  the two fractions of a split as one unknown: complement <path>; gets 1 - x
 );
 
 objective

@@ -257,15 +257,7 @@ void OptimizationDriver::replayAtOptimum(const std::vector<scalar>& xUser, bool 
     std::cout << "\n[replaying simulator at optimum]\n";
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (const auto& [fp, fv] : fixedVars_)
-        if (fp.rfind("streams.", 0) == 0)
-             ov.set(StreamOverrides::fromDictPath(fp), fv);
-        else clone->setScalarAtPath(fp, fv);
-    for (std::size_t i = 0; i < vars_.size(); ++i)
-        if (vars_[i].path.rfind("streams.", 0) == 0)
-            ov.set(StreamOverrides::fromDictPath(vars_[i].path), xUser[i]);
-        else
-            clone->setScalarAtPath(vars_[i].path, xUser[i]);
+    writePoint(*clone, ov, xUser);
     auto finalResult = simulator_(clone, ov);
     if (const std::string why = simulationFailure(finalResult); !why.empty())
         throw std::runtime_error("OptimizationDriver(" + method + "): the replay at the"

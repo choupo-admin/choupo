@@ -44,6 +44,10 @@ built library) asks the same questions; f = (x - 0.8)^2 + (i - 2)^2.
       <= -1.4 at i = 2, gives x = 0.3 under sqp, interiorPoint, mads and
       bayesian; one term of weight 1 is the plain `kpi` constraint; `kpi` beside
       `terms`, and a flow with a bare weight, are refused by name;
+  (k) C1012 E6: `complement y;` writes y = 1 - x in EVERY simulation, the replay
+      and the integer enumeration's included (under each method); a case whose two
+      values do not sum to one, a stream channel, a bound outside [0, 1] and a
+      value with two writers are refused by name;
 NOT CHECKED: a real flowsheet (tutorial optim17_integer_search_column), the pooled runs, columnRelaxation, global
 optimality.
 """
@@ -176,6 +180,24 @@ def main():
             need("dimensional" in a.get("refused", "") + a["out"] and a.get("rc") != "0",
                  "(j) a flow with a bare weight, " + m, a)
 
+        # (k) the complement of a variable
+        XC = X.replace("}", "complement y; }")
+        for m in ("sqp", "nelderMead", "interiorPoint", "mads", "bayesian"):
+            for v, end in ((XC, [0.8]), (XC + " " + I, [0.8, 2])):
+                a = ask("run", outer(v, m), 1)
+                s = nums(a, "split")
+                tol = 5e-2 if m == "bayesian" else 5e-3
+                need(near(nums(a, "x"), end, tol) and len(s) == 3 and s[2] < 1e-12
+                     and abs(s[0] + s[1] - 1.0) < 1e-12,
+                     "(k) complement, %s, %d variable(s)" % (m, len(end)), a)
+        for what, v, word in (
+                ("a case that does not sum to one", X.replace("}", "complement i; }"), "not 1"),
+                ("a stream channel", X.replace("}", "complement streams.S.F; }"), "stream-state channel"),
+                ("a bound above 1", XC.replace("max 1", "max 2"), "inside [0, 1]"),
+                ("a value with two writers", XC + " { path y; min 0; max 1; }", "one value, one writer")):
+            a = ask("run", outer(v, "sqp"), 1)
+            need(word in a.get("refused", ""), "(k) " + what, a)
+
         PUB = {"kocis": (2.0, [0.5, 1]), "floudas": (1.076543, [0.941937, -2.1, 1]),
                "yuan": (3.557463, [0.2, 1.280624, 1.954483, 1, 0, 0, 1]),
                "vessel": (6059.714335, [42.0984456, 176.6365958, 13, 7])}
@@ -207,7 +229,7 @@ def main():
           " through the integer enumeration, zero free variables, all-failed runs refused, a replay at"
           " another state refused, equality multipliers independent of `tol`, MADS tries every axial"
           " neighbour: 6250 runs; four published mixed-integer optima reached; a constraint on a weighted sum"
-          " of responses).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
+          " of responses, a complement in every simulation).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
     return 0
 
 

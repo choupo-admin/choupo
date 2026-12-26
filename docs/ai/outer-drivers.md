@@ -211,6 +211,9 @@ variables                                  // 1..n knobs, RAW dict paths
 //  `initial` is OPTIONAL (C435): left out, the start is the value the case
 //  already holds at that path, printed as `start: case value`.  Give it only
 //  to start elsewhere; the run then prints both when they differ.
+//  `complement <path>;` (C1012 E6): the driver writes 1 - x there in every
+//  simulation, so the two fractions of a two-way split are ONE unknown:
+//  { path variables.sPX; complement variables.sPY; min 0; max 1; initial 0.5; }
 
 objective
 {
@@ -242,6 +245,9 @@ report  { file optimization_history.csv; }
   (`weight [0 0 1 0 -1] 50;`, or the named `h/kmol`, `s/kmol`, `h/kg`, `s/kg`), else refused; an empty list, a repeated
   response and an unknown response are refused by name.  Theory Guide
   `sec:outer-weighted-sum`.
+* `complement`: the case's two values must already sum to 1 and min/max lie in
+  [0, 1]; a `streams.*` channel, a value two variables write and method
+  `columnRelaxation` are refused by name.  Theory Guide `sec:outer-complement`.
 * Bounds are hard box constraints; an evaluation that fails to converge gets
   an infinite penalty (the simplex contracts away from it) — announced, not
   hidden.  Inner-pass chatter is silenced; the optimum is replayed once at

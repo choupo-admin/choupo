@@ -37,6 +37,8 @@ Description
 
         variables
         (
+            //  `complement <path>;` on a variable writes 1 - x there with every x
+            //  (the two fractions of a two-way split are ONE unknown).
             { path "units[0].operation.refluxRatio";  min 3.0; max 5.0;
                                                        initial 3.5; }
             { path "units[0].operation.feedStage";    min 6;   max 12;
@@ -199,6 +201,7 @@ private:
         bool        hasX0 = false;   // else the case's value (C435)
         std::string x0Source;        // `case value` | `outerDict initial` ...
         bool        isInt = false;   // `integer;` -- enumerated, never relaxed
+        std::string complement;      // C1012 E6: a path the driver sets to 1 - x
     };
 
     // A nonlinear constraint:  resp(kpi)  {<= | >= | ==}  rhs (canonical SI).
@@ -248,6 +251,7 @@ private:
     DictPtr                 outerDict_;   // kept for the enumeration children
     std::string             methodIfOmitted_;
     std::vector<std::pair<std::string, scalar>> fixedVars_;
+    std::vector<std::pair<std::string, scalar>> fixedComplements_;   // 1 - x of a fixed variable's `complement`
     // The integer-enumeration outer loop (run() dispatches to it when a
     // declared variable carries `integer;`).
     int runIntegerEnumeration();
@@ -298,6 +302,13 @@ private:
     bool                    closureNoteDone_ = false;   // 'publishes none' said once
     std::set<std::string>   closureKeysSaid_;           // one line per cause
     std::string             closureKeyLast_;
+
+    //  ONE place writes a point into a case (every evaluation and every replay):
+    //  the variables fixed by an enumeration, then each free variable with its
+    //  declared `complement` (1 - x) beside it.
+    void writePoint(Dictionary& clone, StreamOverrides& ov, const sVector& xUser) const;
+    //  A complement exists in the case and sums to one with its variable there.
+    void checkComplements() const;
 
     // The two solver back-ends.
     void resolveStarts();

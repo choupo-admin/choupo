@@ -612,6 +612,21 @@ the run of the plain \code{kpi} row.  Read by \code{sqp}, \code{interiorPoint}, 
 \code{bayesian}, the integer enumeration and a sweep's feasibility map;
 \code{columnRelaxation} refuses it by name.
 
+\paragraph{The two fractions of a split as one unknown.}\label{sec:outer-complement}
+A two-way splitter carries two numbers that must sum to one, and an optimiser that moves only
+one of them hands the simulator a split that does not close.  A variable may name the other
+number:
+\begin{lstlisting}
+{ path variables.sPX;  complement variables.sPY;  min 0;  max 1;  initial 0.5; }
+\end{lstlisting}
+Every simulation the driver asks for (the search, the finite differences, the integer
+enumeration, the replay at the optimum) then writes $x$ into \code{path} and $1-x$ into
+\code{complement} (\code{OptimizationDriver::writePoint}, the one place a point enters a case).
+The derivative with respect to $x$ is therefore the total one, along the line that keeps the
+sum.  Refused by name: a case whose two values do not already sum to one, bounds outside
+$[0,1]$, a stream-state channel (\code{streams.*}), a value written by two variables, and
+\code{columnRelaxation}.  The design specification has the same key.
+
 \subsection{The evaluation pool --- forked evaluations of a black box}\label{sec:outer-evaluation-pool}
 
 \noindent\emph{Status: built (\file{EvaluationPool.\{H,cpp\}}); reached by the options
