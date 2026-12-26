@@ -29810,7 +29810,15 @@ multi-reaction path the finite-difference probe of the Newton iteration
 may step a relative $10^{-6}$ of the feed past a vertex of the feasible
 set (the $A\to B\to C$ chain fed pure $A$ needs it); that room is never a
 licence to accept a final state with a negative flow, which is checked
-with the Newton's own tolerance.  Before this check an absolute probe
+with the Newton's own tolerance.  The sentence \emph{no steady state} is
+kept for the boundary that proves it: with the exhausted species' amount set
+to zero, its balance $F_{i,\mathrm{in}}+V_R\sum_j\nu_{ij}r_j$ must not be
+positive.  A law that vanishes with the species (Monod growth with decay)
+gives a positive balance there, and what failed is the search.  The unit then
+follows its own start-up, $\tau\,\mathrm{d}\xi_j/\mathrm{d}t=r_jV_R-\xi_j$
+from $\xi=0$ (a vessel full of feed), by implicit Euler with a growing step,
+and polishes the point where it stands still to $10^{-11}$ of the feed; the
+run announces that route.  Before this check an absolute probe
 tolerance of $\max(F_{\mathrm{in}},1)$ mol/s clipped the negative flow of
 a $10^{-5}$-scaled case to zero and created $44\,\%$ of the mass.
 

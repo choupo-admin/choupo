@@ -235,6 +235,10 @@ extent must satisfy `xi = r(xi) V_R` with every outlet flow >= 0 BEFORE any clip
 law with no root inside the interval (a zero order in the reactant that runs out)
 is refused naming it.  The multi-reaction probe tolerance is relative to the feed.
 `limitingReactant` is only the reference of X.  Theory Guide `sec:cstr-feasible-extent`.
+In the multi-reaction path a direct solve that misses (Monod growth with
+decay) is followed by the reactor's own start-up from a vessel full of feed,
+announced; "no steady state" is said only where the exhausted reactant's
+balance proves it (C1067).
 
 **THE OUTLET IS ITS OWN EQUILIBRIUM (2026-10-17, DEV.md 4c C73)** -- for the
 `cstr` and the `pfr` as for the `conversionReactor` (C72, one home:
