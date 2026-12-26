@@ -83,7 +83,7 @@ inputs   ( motive suction );              // in THIS order, both all vapour
 outputs  ( discharge );
 operation { eta_nozzle 0.95;  eta_mixing 0.85;  eta_diffuser 0.75; }
 ```
-* No shaft, no moving part: the vacuum pump of a column or a condenser.  The
+* No shaft: the vacuum pump of a column or a condenser.  The
   three efficiencies are REQUIRED (no default) and are the case's assumption.
 * `P_out` is a RESULT.  For a wanted pressure, a `designSpec` moves the motive
   flow.  A `P_out` in `operation` is refused.
