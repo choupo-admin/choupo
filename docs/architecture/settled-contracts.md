@@ -95,7 +95,10 @@ exactly as it did in `CLAUDE.md`.
   the case from t -- EXCEPT for a vessel whose state is more than its holdup
   (a crystal population, an adsorbed loading, a bed profile, the Williams-Otto
   objective integrals), which writes `notRestored "<what>";` and whose
-  restart is REFUSED rather than re-invented.  A controller's memory is not
+  restart is REFUSED rather than re-invented.  A bed's `<t>/<unit>.profile` is
+  a RESULT beside that record, not restart state: ONE writer publishes the
+  whole `<t>/`, a unit hands it its own files (`instantFiles`) and never opens
+  one under a published `<t>/` (C706).  A controller's memory is not
   a unit's interior and is in no record (said at run start).  Gate:
   `check_time_state_layout`.  Record:
   [`docs/design/a-state-directory-is-a-restartable-snapshot.md`](docs/design/a-state-directory-is-a-restartable-snapshot.md)

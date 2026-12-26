@@ -21227,6 +21227,59 @@ The stage-by-stage numbers, the sum of the stage works and the overall efficienc
 \end{tutgolden}
 
 \clearpage
+\tutentry{stages04\_steam\_turbine\_chain}{tutorials/steady/rotating/stages04\_steam\_turbine\_chain}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (2.9,-0.0) {\textbf{stage2}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage3) at (5.8,-0.0) {\textbf{stage3}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage4) at (8.7,-0.0) {\textbf{stage4}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (whole) at (0.0,-1.7) {\textbf{whole}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(stage1.west)+(-1.05,0.00)$) -- ($(stage1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {steam};
+  \draw[->] (stage1) -- (stage2) node[midway, above, font=\tiny] {s1};
+  \draw[->] (stage2) -- (stage3) node[midway, above, font=\tiny] {s2};
+  \draw[->] (stage3) -- (stage4) node[midway, above, font=\tiny] {s3};
+  \draw[->] ($(whole.west)+(-1.05,0.00)$) -- ($(whole.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {steamTwin};
+  \draw[->] ($(stage4.east)+(0,0.00)$) -- ($(stage4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+  \draw[->] ($(whole.east)+(0,0.00)$) -- ($(whole.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wholeOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Steam turbine as four stages, 80 bar 773.15 K to 0.1 bar, eta 0.85 per stage, stages 3 and 4 on wet steam, with a whole-machine reference unit}
+\begin{tutnarrative}
+One condensing steam turbine drawn as four stages: four `turbine` units in series on 1 mol/s of water (IAPWS-IF97), 80 bar and 773.15 K in, 0.1 bar out, an equal pressure ratio in every stage, isentropic efficiency 0.85 in every stage. Each stage is fixed by its outlet pressure P\_out; its work and its outlet state are RESULTS.
+
+The steam crosses its saturation line inside the second stage, so stages 3 and 4 are fed with WET steam. They declare how wet it may be with `minInletQuality`; stages 1 and 2 are fed with a vapor and declare nothing.
+
+`whole` is the REFERENCE machine: one turbine over the same overall pressure ratio at eta 1, fed by `steamTwin` (the same state as `steam`). Its isentropic work is the denominator of the overall efficiency, so that efficiency is a quotient of two rows of THIS run.
+
+The expansion is an equilibrium one: no supersaturation and no moisture loss are modeled. The stage-by-stage numbers and the hand check are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{Steam (3.6 kmol/h of water, which is 1 mol/s; IAPWS-IF97) expands from 80 bar and 773.15 K to 0.1 bar through four turbine units of equal expansion ratio (800\textasciicircum{}(1/4) = 5.318) and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet state are results. whole is the reference machine: one turbine over the same 80 to 0.1 bar at eta 1, on the twin stream steamTwin. The figures of the run are rows of expected.}
+\tutreadme{The steam becomes wet inside the second stage, so stages 3 and 4 are fed with WET steam. A turbine refuses that unless the case says how wet its steam may be; these two declare minInletQuality 0.90.}
+\tutreadme{$\ast$ Total work of the four stages: 20.108 kW. $\ast$ Overall isentropic efficiency (hand check, quotient of two rows): 20.108 / 22.865 = 0.8794, ABOVE the stage's 0.85. What one stage loses to friction stays in the steam as heat, and the next stage turns part of it into work. $\ast$ Sum of the stage isentropic works (each stage's work over 0.85, hand check) 23.657 kW over the whole machine's 22.865 kW = 1.0346 (the reheat factor). $\ast$ The same expansion in ONE unit at eta 0.85 (rankine05\_condensing\_cycle) gives 19.435 kW. An efficiency of 0.85 per stage makes a better machine than 0.85 for the whole, so a quoted efficiency must say which of the two it is. $\ast$ More work leaves wetter steam: 12.6 \% liquid in the exhaust, above the 12 \% default of maxExhaustMoisture, so stage 4 prints the erosion advisory. Real plants reheat the steam or drain the liquid between stages.}
+\tutreadme{On the saturation line the pressure and the quality x name the state, and h = h\_f + x (h\_g - h\_f), s the same. The saturated values are the engine's own IF97 values, read from a choupoProps flashSpec at fixed pressure and vapor fraction (J/mol and J/(mol K)); so this checks the arithmetic of the stages, not the steam tables.}
+\tutreadme{1. h\_in = 9960.78 + 0.994714 x 39079.34 = 48833.55 J/mol; s\_in = 29.73844 + 0.994714 x 96.56872 = 125.79670 J/(mol K). 2. x\_s = (125.79670 - 19.98329) / 116.42627 = 0.908845; h\_s = 6250.54 + 0.908845 x 41449.29 = 43921.51 J/mol. 3. Work 0.85 x 4912.03 = 4175.23 J/mol = 4.17523 kW at 1 mol/s. 4. h\_out = 44658.32 J/mol, x\_out = (44658.32 - 6250.54) / 41449.29 = 0.926621.}
+\tutreadme{Stage 4, inlet quality 0.926621: s\_in = 127.86630, x\_s = 0.859844, h\_s = 40508.95, work 0.85 x 4149.37 = 3526.96 J/mol = 3.52697 kW, x\_out = 0.874287.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{vf}{0.874287505622}
+\goldrow{stream}{exhaust}{T}{318.957548207}
+\goldrow{stream}{s1}{F}{0.001}
+\goldrow{stream}{s1}{T}{557.302446348}
+\goldrow{stream}{s2}{F}{0.001}
+\goldrow{stream}{s2}{vf}{0.994714395223}
+\goldrow{stream}{s2}{T}{404.6781426}
+\goldrow{stream}{s3}{F}{0.001}
+\goldrow{stream}{s3}{vf}{0.926621230615}
+\goldrow{stream}{s3}{T}{356.011618397}
+\goldrow{stream}{steam}{F}{0.001}
+\goldrow{stream}{steam}{T}{773.15}
+\goldrow{stream}{steamTwin}{F}{0.001}
+\goldmore{85}
+\end{tutgolden}
+
+\clearpage
 \tutentry{turbine01\_air}{tutorials/steady/rotating/turbine01\_air}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -21493,6 +21546,48 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldrow{kpi}{flash}{K\_water}{0.64685868428}
 \goldrow{kpi}{flash}{P}{100000}
 \goldmore{37}
+\end{tutgolden}
+
+\clearpage
+\tutentry{turbine08\_wet\_inlet\_stage}{tutorials/steady/rotating/turbine08\_wet\_inlet\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage) at (0.0,-0.0) {\textbf{stage}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(stage.west)+(-1.05,0.00)$) -- ($(stage.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {wetSteam};
+  \draw[->] ($(stage.east)+(0,0.00)$) -- ($(stage.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Steam turbine stage fed with wet steam: 5 bar at quality 0.95 to 1 bar, eta 0.85, admitted by minInletQuality}
+\begin{tutnarrative}
+One late stage of a steam turbine: its feed is already wet. A turbine accepts a vapor and nothing else unless the case says how wet its steam may be: `minInletQuality` is the smallest vapor fraction this stage admits. Without the key the same stage is refused by name.
+
+The admitted inlet is priced on its equilibrium state (the lever rule between saturated liquid and saturated vapor), the isentropic outlet is the state at P\_out with the inlet's entropy, and eta multiplies the drop. The stage is fixed by its outlet pressure; the work and the exhaust quality are RESULTS. No supersaturation and no moisture loss are modeled.
+
+The numbers and the hand check are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{The last stages of a condensing steam turbine are fed with steam that is already wet: a mixture of saturated vapor and a little saturated liquid. This case is one such stage. Water (3.6 kmol/h, which is 1 mol/s; IAPWS-IF97) enters at 5 bar with a vapor fraction (quality) of 0.95 and leaves at 1 bar; the isentropic efficiency is 0.85.}
+\tutreadme{A turbine accepts a vapor and nothing else unless the case says how wet its steam may be:}
+\tutreadme{minInletQuality is the smallest vapor fraction this stage admits. It is a statement about the machine, so the engine offers no value of its own: without the key a wet inlet is refused by name.}
+\tutreadme{$\ast$ The steam leaves wetter than it came: as it gives up work, part of the vapor condenses. $\ast$ The isentropic outlet and the real outlet have the SAME temperature (372.756 K). On the saturation line of a pure fluid, temperature follows pressure; what the lost work changes is the quality, not the temperature. $\ast$ The exhaust carries 11.2 \% liquid, below the 12 \% default of maxExhaustMoisture, so no erosion advisory is printed.}
+\tutreadme{On the saturation line the pressure and the quality x name the state, and every property is a weighted mean (the lever rule), h = h\_f + x (h\_g - h\_f). The four saturated values at each pressure are the engine's own IF97 values, read from a choupoProps flashSpec at fixed pressure and vapor fraction (J/mol and J/(mol K)); so this checks the arithmetic of the stage, not the steam tables.}
+\tutreadme{1. Inlet: h\_in = 11532.94 + 0.95 x 37974.22 = 47608.45 J/mol; s\_in = 33.51870 + 0.95 x 89.35407 = 118.40506 J/(mol K). 2. Isentropic outlet, the state at 1 bar with the inlet's entropy: x\_s = (118.40506 - 23.46562) / 109.10328 = 0.870180; h\_s = 7520.12 + 0.870180 x 40669.10 = 42909.54 J/mol. 3. Work: 0.85 x (47608.45 - 42909.54) = 0.85 x 4698.91 = 3994.08 J/mol, which at 1 mol/s is 3.99408 kW. 4. Real outlet: h\_out = 47608.45 - 3994.08 = 43614.37 J/mol; x\_out = (43614.37 - 7520.12) / 40669.10 = 0.887511. 5. Entropy made: s\_out = 23.46562 + 0.887511 x 109.10328 = 120.29593, so 120.29593 - 118.40506 = 1.89087 J/(mol K). Because both outlets sit at one temperature it is also the lost work over that temperature: 0.15 x 4698.91 / 372.7559 = 1.89088.}
+\begin{tutgolden}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{vf}{0.887510520126}
+\goldrow{stream}{exhaust}{T}{372.755918611}
+\goldrow{stream}{wetSteam}{F}{0.001}
+\goldrow{stream}{wetSteam}{T}{424.986243877}
+\goldrow{kpi}{stage}{F}{0.001}
+\goldrow{kpi}{stage}{P\_in}{500000}
+\goldrow{kpi}{stage}{P\_out}{100000}
+\goldrow{kpi}{stage}{T\_in}{424.986243877}
+\goldrow{kpi}{stage}{T\_out}{372.755918611}
+\goldrow{kpi}{stage}{T\_out\_isen}{372.755918611}
+\goldrow{kpi}{stage}{W\_gen\_kW}{3.99407575427}
+\goldrow{kpi}{stage}{W\_generated}{3994.07575427}
+\goldrow{kpi}{stage}{W\_shaft}{-3994.07575427}
+\goldmore{12}
 \end{tutgolden}
 
 \subsection{separation}

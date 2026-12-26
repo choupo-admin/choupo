@@ -43,6 +43,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
 - Turbine on its outlet pressure (a condensing Rankine cycle; steam ...)
+- A turbine stage fed with wet steam (wet-steam turbine, low-pressure ...)
 - A machine as a chain of stages (four compressor or ...)
 - A boiler as three sections against a gas (heat recovery ...)
 - A surface condenser that condenses almost all of its steam ...

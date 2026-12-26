@@ -92,6 +92,10 @@ struct AcceptanceInlet
     //  known / not per-port): a unit whose ports accept different phases
     //  (an absorber's gas and its wash) declares `UnitAcceptance::ports`.
     int         port = -1;
+    //  The smallest vapour fraction THIS unit admits at this inlet: 1 (a
+    //  vapour only) unless the unit's class names a key (`Phases::
+    //  wetDownToKey`) and the case typed it.  Set by `acceptanceInletOf`.
+    scalar      minVapourFraction = 1.0;
 };
 
 struct UnitAcceptance
@@ -102,13 +106,19 @@ struct UnitAcceptance
     bool declared = false;
 
     //  The inlet phases the model is written for.  `liquid` only refuses any
-    //  vapour (vf > 0); `vapour` only refuses any liquid (vf < 1).
+    //  vapour (vf > 0); `vapour` only refuses any liquid (vf < 1), unless
+    //  the CASE admits a wet inlet down to a declared vapour fraction: the
+    //  class names the `operation {}` key that may say so (`wetDownToKey`,
+    //  "" = none) and what its model does with such an inlet (`wetWhy`);
+    //  `declaredWetLimit` reads the number from the unit's own dict.
     struct Phases
     {
         bool        liquid = true;
         bool        vapour = true;
         std::string why;        // what the model assumes about the phase
         std::string remedy;
+        std::string wetDownToKey;
+        std::string wetWhy;
     } phases;
 
     //  PER-PORT PHASES (C188 item 5, slice D).  A unit whose process inlets
@@ -277,19 +287,32 @@ PassThroughDeclaration readPassThrough(const DictPtr&        unitDict,
 void recordPassThrough(const PassThroughDeclaration& pt,
                        const std::string&            where);
 
+//  THE ONE READER OF A WET-INLET LIMIT.  The smallest vapour fraction the
+//  case admits at an inlet that `ph` restricts to a vapour: 1 when `ph` names
+//  no key or `unitDict` (the unit's entry, holding `operation {}`) does not
+//  type it.  Bounds: 0 < q <= 1.  Outside them the refusal is appended to
+//  `findings` when the caller collects them (the pre-solve pass, and so
+//  `choupo-lint`; the value returned is then 1), else thrown.
+scalar declaredWetLimit(const UnitAcceptance::Phases& ph,
+                        const DictPtr&                unitDict,
+                        const std::string&            where,
+                        std::vector<std::string>*     findings = nullptr);
+
 //  The inlet a unit is handed, read as the acceptance check reads it: T and
 //  P from `feedDict`, the composition handed in (already normalised by the
 //  caller), the vapour fraction through `resolvedInletVaporFraction` -- but
 //  ONLY when `acc` restricts the phases: a unit that accepts every phase
 //  never reads it, and resolving it anyway would run an inlet flash (and
 //  raise its advisories) on a unit that never asked.  Otherwise `vf` is the
-//  carried value.
+//  carried value.  `unitDict` is the unit's own entry, from which the wet
+//  limit is read; a unit whose class names no such key need not pass it.
 AcceptanceInlet acceptanceInletOf(const DictPtr&        feedDict,
                                   const sVector&        z,
                                   const ThermoPackage&  thermo,
                                   const std::string&    locus,
                                   const UnitAcceptance& acc,
-                                  int                   port = -1);
+                                  int                   port = -1,
+                                  const DictPtr&        unitDict = nullptr);
 
 //  THE ONE PLACE AN ACCEPTANCE REFUSAL IS WRITTEN.  Returns one finding per
 //  violated clause (empty = accepted), each a complete sentence naming the

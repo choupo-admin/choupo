@@ -1115,7 +1115,10 @@ unit, or \emph{per port} --- an absorber's gas feed must be a vapour and
 its wash a liquid), whether the declared aqueous solvent must be
 present, a closed rule naming which components the equations carry, the
 package capabilities it needs, the pass-through fates it offers, and any
-further refusal condition with its sentence.  The default accepts every
+further refusal condition with its sentence.  A unit that takes a vapor
+may also name a key by which the \emph{case} admits a wet inlet down to a
+stated vapor fraction (the turbine's \code{minInletQuality},
+Section~\ref{sec:turbine-wet-inlet}).  The default accepts every
 phase and models every component, so a unit that has not declared a
 contract behaves as it always did.
 
@@ -6841,7 +6844,7 @@ balance of each unit (\code{reports/balances/entropyBalance\_byUnit.csv}; the he
 \code{S\_out\_W\_per\_K}, \code{sum\_Q\_over\_T\_W\_per\_K} and \code{S\_gen\_W\_per\_K} is written at
 \file{src/reporting/SecondLawLedger.cpp}:336--337) is Eq.~\eqref{eq:cv-entropy} at steady state, Section~\ref{sec:second-law-ledger}.
 Sign convention: a duty added is printed positive and a duty removed negative (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:804);
-a turbine declares and prints its shaft work negative, as extracted (\file{src/unitOperations/rotating/Turbine.cpp}:81, 130).  The
+a turbine declares and prints its shaft work negative, as extracted (\file{src/unitOperations/rotating/Turbine.cpp}:115--120, 160).  The
 turbine finds its discharge by two calls of the state inversion, the isentropic state by $(P, S)$ and the real one by $(P, H)$
 (\file{src/unitOperations/rotating/IsentropicCore.H}:76); the \code{flashSpec} operation exposes the same inversion for the pairs
 \code{PH}, \code{PS}, \code{TVF} and \code{PVF} (\file{src/unitOperations/flash/SpecifiedFlash.cpp}:56--69).
@@ -29201,10 +29204,10 @@ circulating mass flow (kg/s), fixed by the tear seed alone, since the closed loo
 saturatedLiquid}, and the duty is the result of each (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:284--286, kpis
 \code{Q\_kW}, \code{Tsat} at :836); the pressure is held from the inlet (:249--250), so there is no pressure drop in either.  The pump
 takes \code{P\_out} and \code{eta} and prices the compression of the liquid (\file{src/unitOperations/rotating/Pump.cpp}).  The
-turbine takes \code{eta} and exactly one of \code{W\_shaft} and \code{P\_out} (\file{src/unitOperations/rotating/Turbine.cpp}:82--112);
+turbine takes \code{eta} and exactly one of \code{W\_shaft} and \code{P\_out} (\file{src/unitOperations/rotating/Turbine.cpp}:81--121);
 with \code{P\_out} the isentropic state is found at $(P_\mathrm{out}, s_\mathrm{in})$, the real one at $(P_\mathrm{out}, h)$ with
 $h_\mathrm{out} = h_\mathrm{in} - \eta_\mathrm{s}(h_\mathrm{in} - h_{4\mathrm{s}})$, the work is the result, and a discharge inside the
-dome is published two-phase with its vapour fraction (:142--178).
+dome is published two-phase with its vapour fraction (:192--209).
 \begin{align}
   \dot Q + \dot W + \dot m\,h_\mathrm{in} - \dot m\,h_\mathrm{out} &= 0 \quad\text{(each device)}, \label{eq:rk-device}\\
   \dot Q_\mathrm{b} + \dot Q_\mathrm{c} + \dot W_\mathrm{t} + \dot W_\mathrm{p} &= 0 \quad\text{(the four summed)}, \label{eq:rk-cycle}\\
@@ -29229,8 +29232,8 @@ function each; the identities held by its tests on recorded native runs are $\et
 and, with both efficiencies set to 1, $\eta_\mathrm{th} = \eta_\mathrm{C,m}$.  The diagrams draw the states with their ledger entropy on
 the saturation dome of the same IAPWS-IF97 surface (the R7-97(2012) release; Wagner et al., J.\ Eng.\ Gas Turbines Power 122 (2000) 150--184);
 the area reading of the T-s diagram is exact for the two constant-pressure legs and not for the irreversible expansion.
-\paragraph{Validity.}  Subcritical boiler pressure (the engine refuses above 22.064 MPa); steam at the turbine inlet (a wet inlet is
-refused by name); equilibrium expansion, with the moisture of the exhaust an advisory only and no effect on the turbine efficiency; no
+\paragraph{Validity.}  Subcritical boiler pressure (the engine refuses above 22.064 MPa); dry steam at the turbine inlet (the case declares no
+\code{minInletQuality}, so a wet inlet is refused by name; Section~\ref{sec:turbine-wet-inlet} is the stage that takes one); equilibrium expansion, with the moisture of the exhaust an advisory only and no effect on the turbine efficiency; no
 pressure drops, no heat-source losses, no reheat or feedwater heating.  Source of the property surface: the IAPWS-IF97 verification tables
 of \code{steam01\_if97\_verification}; the chapter adds no printed value of its own.
 
@@ -41276,6 +41279,22 @@ residual is \emph{declared}, at a named magnitude, instead of being
 absorbed invisibly --- the difference between a wrong number and an
 honest model.
 
+\paragraph{What the run leaves: one profile per written instant.}
+\file{trajectory.csv} carries the outlet and the bed means at every write
+point.  The field itself is in \file{<t>/<unit>.profile}, one file per bed in
+every time directory the run writes (their cadence is \code{solutionControl
+\{ interval T; \}}, Section~\ref{sec:batch-dense-output}, the last instant
+always among them), and in \file{0/<unit>.profile} at the start.  It has one
+row per cell: $z$ at the cell center, $(j+\tfrac12)\,\Delta z$ for
+$j = 0 \ldots N-1$; the pressure when \code{flowModel ergun;}; every
+$c_i$ in mol/m\textsuperscript{3}; $q_i$ in mol/kg for the adsorbed species;
+and $T$ when the bed carries its energy balance.  The last row's $c_i$ is
+\code{c\_out\_<i>} of that instant, because the outlet gradient is zero, and
+the mean of the $q_i$ column is \code{qbar\_<i>}.  The profile is a
+\emph{result}: nothing reads it back.  It does not carry the integrals the
+balances close on, so a bed is not restarted from it, and the holdup record
+beside it says \code{notRestored}.
+
 \subsection{The convection scheme and its numerical dispersion}
 \label{sec:bed-convection-scheme}
 
@@ -42133,11 +42152,184 @@ state-inversion door as the legacy branch (pairs $PS$ then $PH$;
 \file{src/unitOperations/rotating/IsentropicCore.cpp}, \code{solveDischarge}
 with \code{P\_out\_given}).  A pure fluid exhausting inside the dome lands on the
 saturation plateau with its quality by the lever rule.  Validity: a vapour
-inlet, an exhaust that is not fully liquid.  Witness
+inlet, or wet steam down to a declared quality
+(Section~\ref{sec:turbine-wet-inlet}); an exhaust that is not fully liquid.  Witness
 \code{steady/power/rankine05\_condensing\_cycle}: steam at 80~bar and 500~$^\circ$C
 expanded to 0.1~bar with $\eta=0.85$ gives $-19.435$~kW, quality $0.8899$; the
 steam tables (IAPWS-IF97, Wagner and Kruse 1998) give $h_s = 2129.4$,
 $h_{\text{out}} = 2319.9$~kJ/kg, $x = 0.8896$ and $-19.45$~kW at 0.018015~kg/s.
+
+\subsection{A turbine stage fed with wet steam}\label{sec:turbine-wet-inlet}
+
+Wet steam is saturated vapor that carries drops of saturated liquid.  The last
+stages of a condensing turbine run on it: the steam enters the machine dry,
+crosses the saturation line somewhere inside, and every stage after that point
+is fed wet.  By default the unit \code{turbine} refuses such an inlet.  A case
+admits it by stating how wet the steam may be:
+\begin{lstlisting}[language=dict]
+operation { P_out 1 bar;  eta 0.85;  minInletQuality 0.90; }
+\end{lstlisting}
+The key \code{minInletQuality} (dimensionless, $0<q_{\min}\le1$, default 1, a
+vapor only) is the smallest vapor fraction the stage takes.  Symbols: $x$ the
+\emph{quality}, the vapor fraction of one pure fluid (by mole and by mass the
+same number, since there is one component); $h$ and $s$ the molar enthalpy
+(J/mol) and entropy (J/(mol\,K)); subscripts f and g the saturated liquid and
+the saturated vapor; $\eta$ the isentropic efficiency of the stage; $\dot n$ the
+molar flow.
+
+\paragraph{As implemented.}  The inlet is at the pressure $P_\mathrm{in}$ and
+quality $x_\mathrm{in}$, on the saturation line, so its temperature is
+$T^{\mathrm{sat}}(P_\mathrm{in})$.  Its enthalpy and entropy are the lever rule of
+Eq.~\eqref{eq:pfs-lever},
+\begin{equation}
+\begin{aligned}
+  h_\mathrm{in} &= (1-x_\mathrm{in})\,h_\mathrm{f} + x_\mathrm{in}\,h_\mathrm{g}, \\
+  s_\mathrm{in} &= (1-x_\mathrm{in})\,s_\mathrm{f} + x_\mathrm{in}\,s_\mathrm{g}
+  \qquad\text{at } T^{\mathrm{sat}}(P_\mathrm{in}),
+\end{aligned}
+  \label{eq:turbine-wet-inlet}
+\end{equation}
+computed by \code{H\_stream\_formation} and
+\code{S\_stream\_formation}, defined in \file{ThermoPackage.cpp}
+and called in \file{Turbine.cpp}.  These are the functions with which the energy
+report and the entropy balance price the same stream, so the unit and the
+reports start from one number.  Everything after the inlet is the
+expansion of Section~\ref{sec:turbine-pout}, unchanged: the ideal outlet is the
+state $(P_\mathrm{out}, s_\mathrm{in})$, which inside the dome has the quality and
+enthalpy
+\begin{equation}
+  x_s = \frac{s_\mathrm{in}-s_\mathrm{f}}{s_\mathrm{g}-s_\mathrm{f}}, \qquad
+  h_s = h_\mathrm{f} + x_s\,(h_\mathrm{g}-h_\mathrm{f})
+  \qquad\text{at } T^{\mathrm{sat}}(P_\mathrm{out}),
+  \label{eq:turbine-wet-isentropic}
+\end{equation}
+the real outlet is the state $(P_\mathrm{out}, h_\mathrm{out})$ with
+$h_\mathrm{out}=h_\mathrm{in}-\eta\,(h_\mathrm{in}-h_s)$, and the work is
+$\dot W_\mathrm{shaft}=\dot n\,(h_\mathrm{out}-h_\mathrm{in})<0$
+(\file{src/unitOperations/rotating/IsentropicCore.cpp}).  With \code{W\_shaft}
+given instead of \code{P\_out} the outlet pressure is the result, by the same
+two states.  A dry inlet is priced as before, on the vapor root.
+
+\paragraph{What is admitted, and what is refused.}  The limit is a clause of the
+unit's acceptance contract (Section~\ref{ch:unit-acceptance};
+\file{src/unitOperations/UnitAcceptance.cpp}, \code{declaredWetLimit}).  With the
+key typed, four inlets are still refused, each by name: steam wetter than the
+limit; a liquid, whatever the limit; a wet \emph{mixture}; and a wet single fluid
+that has no method in \code{pureFluids}.  A limit outside $0<q_{\min}\le1$ is
+refused before any unit runs, also on a stage that is fed by another unit.  An
+admitted wet inlet is announced once in the run, with the limit and with what
+the model leaves out.  The \code{compressor} has no such key: its wet suction stays
+refused, and \code{minInletQuality} typed on a compressor is announced as a key
+that nobody reads.
+
+\paragraph{Why one fluid only.}  In a pure fluid the liquid and the vapor have
+the same composition.  The two legs of Eq.~\eqref{eq:turbine-wet-inlet} are then
+properties of the same substance and their weighted mean is exactly the property
+of the stream.  In a mixture the liquid is richer in the less
+volatile components and the vapor in the more volatile ones.  The same mean taken with both legs at the
+overall composition would be the enthalpy of two phases that do not exist.  A
+wet mixture must first be split into its equilibrium liquid and vapor, and each
+phase priced at its own composition; the turbine's inlet does not do that, so it
+refuses the mixture instead of returning a wrong number.
+
+\paragraph{Validity.}  One pure fluid on a \code{pureFluids} method (water:
+IAPWS-IF97 \cite{IAPWS_R797}); liquid and vapor in equilibrium at every state;
+one declared $\eta$, the same whether the stage is dry or wet.  A real wet stage
+departs from this in two ways that are \emph{not} modelled.  Steam that expands
+fast does not condense at the saturation line but some way beyond it
+(supersaturation).  The drops move more slowly than the vapor, strike the blades
+and brake the rotor, so the efficiency of a stage falls as its steam gets wetter; no
+rule for that loss is applied, and none is quoted here.  The work of a wet
+stage is therefore an optimistic number unless the $\eta$ the case declares
+already allows for the moisture.  Erosion by the drops appears only as the advisory on the exhaust
+moisture (\code{maxExhaustMoisture}, below), which changes no number.
+
+\paragraph{One stage by hand.}  Case
+\code{steady/rotating/turbine08\_wet\_inlet\_stage}: steam at 5~bar and quality
+0.95 expands to 1~bar with $\eta=0.85$, at 1~mol/s, so that J/mol and W are the
+same number.  The saturated states of the engine are
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$P$ / bar & $T^{\mathrm{sat}}$ / K & $h_\mathrm{f}$ & $h_\mathrm{g}$ / (J/mol) &
+$s_\mathrm{f}$ & $s_\mathrm{g}$ / (J/(mol\,K)) \\
+\midrule
+5 & 424.986 & 11\,532.94 & 49\,507.16 & 33.5187 & 122.8728 \\
+1 & 372.756 & 7\,520.12 & 48\,189.22 & 23.4656 & 132.5689 \\
+\bottomrule
+\end{tabular}
+\end{center}
+and the calculation has six lines:
+\begin{align*}
+  h_\mathrm{in} &= 11\,532.94 + 0.95\,(49\,507.16-11\,532.94) = 47\,608.45~\text{J/mol} \\
+  s_\mathrm{in} &= 33.5187 + 0.95\,(122.8728-33.5187) = 118.4051~\text{J/(mol\,K)} \\
+  x_s &= (118.4051-23.4656)/(132.5689-23.4656) = 0.87018 \\
+  h_s &= 7\,520.12 + 0.87018\,(48\,189.22-7\,520.12) = 42\,909.5~\text{J/mol} \\
+  h_\mathrm{in}-h_\mathrm{out} &= 0.85\,(47\,608.45-42\,909.5) = 3994.08~\text{J/mol} \\
+  x_\mathrm{out} &= (43\,614.37-7\,520.12)/(48\,189.22-7\,520.12) = 0.88751 .
+\end{align*}
+The stage delivers 3.99408~kW and its exhaust is 11.2~\% liquid.  The entropy made
+is $s_\mathrm{out}-s_\mathrm{in}=1.890871$~J/(mol\,K), the same in the unit's
+\code{dS\_gen} and in the entropy balance.  It can be checked from the other side:
+at the outlet both states are wet and at one temperature, so the enthalpy that
+the stage failed to turn into work, divided by that temperature, is the entropy
+made, $0.15\times4698.9/372.756=1.89088$.  The two differ by 5 parts in a million
+because the steam equations fit the liquid and the vapor separately.  This
+example tests the logic of the calculation, not steam turbines: no measured stage stands
+behind it.
+
+\paragraph{A steam turbine of four stages.}  Case
+\code{steady/rotating/stages04\_steam\_turbine\_chain}: 1~mol/s of steam at 80~bar
+and 773.15~K expands to 0.1~bar in four stages of equal pressure ratio, each with
+$\eta=0.85$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+stage & $P_\mathrm{out}$ / bar & $x_\mathrm{in}$ & $x_\mathrm{out}$ & work / kW & entropy made / (J/(mol\,K)) \\
+\midrule
+1 & 15.042 & dry (773.15~K) & dry (557.30~K) & 7.14726 & 2.32776 \\
+2 & 2.8284 & dry (557.30~K) & 0.99471 & 5.25888 & 2.29327 \\
+3 & 0.53183 & 0.99471 & 0.92662 & 4.17523 & 2.06960 \\
+4 & 0.1 & 0.92662 & 0.87429 & 3.52697 & 1.95138 \\
+\midrule
+sum & & & & 20.10833 & 8.64200 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The steam crosses the saturation line in the second stage, so only the third and
+the fourth need \code{minInletQuality}.  The exhaust is 12.6~\% liquid, above the
+default 12~\%, and the erosion advisory is printed.
+
+The same expansion computed as \emph{one} unit with $\eta=0.85$
+gives 19.435~kW and an exhaust quality of 0.8899.  The four stages give 3.5~\% more
+work from the same steam, with the same efficiency typed in every unit.  The
+reason is the \emph{reheat effect}.  The work that friction destroys in a
+stage is not lost from the steam: it stays in it as enthalpy, and the next stage
+is fed with steam of higher entropy than an ideal machine would hand on.  Along a
+line of constant pressure $(\partial h/\partial s)_P=T$, so between two pressures
+the ideal enthalpy drop grows with the entropy of the feed,
+\begin{equation}
+  \left(\frac{\partial\,(\Delta h_s)}{\partial s}\right)_{P_\mathrm{in},P_\mathrm{out}}
+  = T(P_\mathrm{in},s) - T(P_\mathrm{out},s) > 0 .
+  \label{eq:turbine-reheat-effect}
+\end{equation}
+Stage 4 shows it in one line, because both its pressures lie inside the dome
+and the two temperatures are constant: the three stages before it made
+$2.3278+2.2933+2.0696=6.6906$~J/(mol\,K), and
+$(356.012-318.958)\times6.6906=247.9$~J/mol is what its ideal drop gains.  Stage 3
+gains 224.9 and stage 2 gains 319.3~J/mol in the same way.  The sum, 792~J/mol, times
+0.85 is 0.673~kW, the difference between 20.108 and 19.435~kW.  Against one
+ideal machine over the whole range, 22.86476~kW, the overall efficiency is
+$20.10833/22.86476=0.87945$, above the 0.85 of every stage.  Three things follow.
+The efficiency of a machine and the efficiency of its stages are different numbers, and a
+value quoted for one must not be typed for the other.  The gain pays back only a part
+of what friction destroyed.  And the better machine has the
+\emph{wetter} exhaust, 0.8743 against 0.8899: more work has been taken out of the
+same steam.
+
+\paragraph{Source.}  The two laws on one stage, Eq.~\eqref{eq:pfs-lever}, and the IAPWS-IF97 surface
+\cite{IAPWS_R797}.  The numbers are runs of the two cases and of the one-unit
+expansion with the turbine of \code{steady/power/rankine05\_condensing\_cycle}.
 
 \subsection{A machine as a chain of stages}\label{sec:machine-stages}
 
@@ -42153,7 +42345,7 @@ prints it); $\dot W_{\mathrm{s},k}$ the isentropic work of stage $k$ (kW);
 $\dot W_\mathrm{s}$ the shaft work of the reference machine (kW).
 
 \paragraph{As implemented.}  The unit of one stage is the turbine on
-\code{P\_out} of the previous subsection and the compressor on \code{P\_out}: the
+\code{P\_out} of Section~\ref{sec:turbine-pout} and the compressor on \code{P\_out}: the
 isentropic state is $(P_k, s_\mathrm{in})$, a turbine delivers
 $h_\mathrm{out}=h_\mathrm{in}-\eta\,(h_\mathrm{in}-h_s)$
 (\file{src/unitOperations/rotating/Turbine.cpp}, comment at line 84, the
@@ -42213,9 +42405,11 @@ every stage are declarations of the case, not a design; air is an ideal gas, so
 the stage heat is the only reason the machine differs from its stage.  The
 engine models no blade, no velocity triangle, no stage loading, no surge or choke
 line: why a compressor row takes a smaller pressure step than a turbine row is an
-aerodynamic question the chapter leaves open.  A turbine stage fed with wet steam
-is refused by the unit, so a steam chain stops at the first wet inlet (engine
-request E1).  The reasoning on staging and intercooling follows Brown
+aerodynamic question the chapter leaves open.  The chapter's recorded chains carry
+air.  A steam chain runs past the saturation line when each stage fed with wet steam
+declares \code{minInletQuality}: case \code{stages04\_steam\_turbine\_chain}, four
+stages from 80 to 0.1~bar, with its numbers and the reason why four stages deliver more than
+one in Section~\ref{sec:turbine-wet-inlet}.  The reasoning on staging and intercooling follows Brown
 \cite{Brown2005}; the interstage pressure that makes the work of a cooled
 chain least, with the gas properties, the pressure drops of the coolers and the
 stage efficiencies included, is derived by Lugo-M\'endez et
@@ -60857,7 +61051,9 @@ inventory.
 
 \paragraph{The cadence of \code{<t>/}.}  \code{trajectory.csv} keeps
 every write point, one cheap row each: it is the probe.  A \code{<t>/}
-directory is a whole restartable state (one file per unit, every species),
+directory is a whole state (one file per unit, every species; beside them
+what a unit hands over for itself, such as the axial profile of a fixed bed,
+Section~\ref{sec:fixed-bed}), written whole or not at all,
 and a 253-species mechanism on 2500 write points wrote 2500 of them.  The
 directories therefore have a cadence of their own:
 \code{solutionControl \{ interval T; \}}, a whole multiple of

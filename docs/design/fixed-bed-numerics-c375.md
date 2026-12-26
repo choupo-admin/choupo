@@ -43,6 +43,11 @@ peak).
 
 ### 2a. The bed's `<t>/<unit>.profile` at t > 0 is erased by the instant writer
 
+**CLOSED by C706.**  The unit hands the text to the snapshot writer
+(`BatchUnitOperation::instantFiles`), which publishes it with the instant; the
+gates `check_fixed_bed_scheme` (PROFILES) and `check_batch_dense_output` (f)
+read it.  What follows is the defect as found.
+
 `FixedBedAdsorber::noteTimeAdvanced` (src/unitOperations/batch/FixedBedAdsorber.cpp:2237)
 calls `writeProfile_` (:2178), which creates `<t>/` and writes
 `<t>/<unit>.profile`.  In choupoBatch's time loop the units' clock note runs

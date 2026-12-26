@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2225,
+  "cases": 2227,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 54
@@ -35347,6 +35347,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/rotating/stages04_steam_turbine_chain": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/rotating/turbine01_air": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35443,6 +35457,20 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "NRTL",
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/turbine08_wet_inlet_stage": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
      "ideal"
     ]
    },
@@ -38495,6 +38523,7 @@
     "tutorials/steady/rotating/stages01_air_compressor_chain",
     "tutorials/steady/rotating/stages02_air_compressor_intercooled",
     "tutorials/steady/rotating/stages03_air_turbine_chain",
+    "tutorials/steady/rotating/stages04_steam_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
@@ -38502,6 +38531,7 @@
     "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
+    "tutorials/steady/rotating/turbine08_wet_inlet_stage",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -39736,6 +39766,7 @@
     "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/stages03_air_turbine_chain",
+    "tutorials/steady/rotating/stages04_steam_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
@@ -39743,6 +39774,7 @@
     "tutorials/steady/rotating/turbine05_exhaust_moisture_advisory",
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
+    "tutorials/steady/rotating/turbine08_wet_inlet_stage",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl"
    ],
    "valve": [
@@ -42647,10 +42679,12 @@
     "tutorials/steady/rotating/stages01_air_compressor_chain",
     "tutorials/steady/rotating/stages02_air_compressor_intercooled",
     "tutorials/steady/rotating/stages03_air_turbine_chain",
+    "tutorials/steady/rotating/stages04_steam_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
+    "tutorials/steady/rotating/turbine08_wet_inlet_stage",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",

@@ -1798,13 +1798,14 @@ Temperature-swing adsorption twin-bed pair, cycle-averaged: one column adsorbs a
 
 ## `turbine`  (turbine operation)
 
-Gas-phase turbine (expander). Isentropic efficiency plus EXACTLY ONE of W_shaft (the discharge pressure is the result) or P_out (the shaft power is the result, a closed-form inversion).
+Turbine (expander) for a vapor, or for wet steam down to a declared quality. Isentropic efficiency plus EXACTLY ONE of W_shaft (the discharge pressure is the result) or P_out (the shaft power is the result, a closed-form inversion).
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `W_shaft` |   | number | W | Mechanical power extracted from the gas (negative). One of W_shaft / P_out fixes the machine; with W_shaft the discharge pressure is the … |
 | `eta` | ✓ | number | - | Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust. |
 | `P_out` |   | number | Pa | Specify the outlet pressure instead of the power (below the inlet pressure); the shaft work follows from the isentropic state at (P_out, … |
+| `minInletQuality` |   | number | - | The smallest vapor fraction of the inlet this stage admits (default 1: a vapor only). A wetter inlet is refused. Only for one fluid with … |
 | `maxExhaustMoisture` |   | number | - | Liquid mass fraction (1 - quality) of a wet discharge above which the run prints an erosion ADVISORY (default 0.12, typical steam-turbine… |
 
 ## `valve`  (valve operation)

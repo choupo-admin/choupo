@@ -443,8 +443,8 @@ pressures unless stated.
 * `valve` — spec `P` (downstream) → T, V/F (isenthalpic).
 * `pump` — spec `eta` and ONE of `P_out`, `dP`, `W_shaft` → the others.
 * `compressor` — spec `eta` and ONE of `P_out`, `W_shaft` → T_out and the
-  other.  `turbine` — spec `eta` and `W_shaft` (NEGATIVE); `P_out` is a
-  RESULT, not a key.  `pipe` takes an all-vapour inlet as an isothermal compressible gas line (refuses a choked one).
+  other.  `turbine` — spec `eta` and ONE of `P_out`, `W_shaft` (NEGATIVE);
+  wet steam in needs `minInletQuality`.  `pipe` takes an all-vapour inlet as an isothermal compressible gas line (refuses a choked one).
 * `conversionReactor` — spec `conversion`, optional `T`;
   `reaction <name>;` from `constant/reactions` (stoichiometry +
   `limitingReactant`) → outlet, duty.  Pack *reactors*.
@@ -631,6 +631,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
 - Turbine on its outlet pressure (a condensing Rankine cycle; steam ...)
+- A turbine stage fed with wet steam (wet-steam turbine, low-pressure ...)
 - A machine as a chain of stages (four compressor or ...)
 - A boiler as three sections against a gas (heat recovery ...)
 - A surface condenser that condenses almost all of its steam ...
