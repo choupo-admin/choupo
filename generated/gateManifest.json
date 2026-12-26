@@ -2290,6 +2290,11 @@
       "exit": 0,
       "claim": "check_transport_keys: OK -- a vapour key asked of a liquid and a liquid key asked of a vapour are refused by name (pure and mixed), `liquidAt saturation` reads the saturated liquid, and propertyPoint adds no vapour property to a liquid point; every transport group is the quotient of the inputs the run publishes, water's cp on IF97 is the formulation's, and a refused input refuses the group by name",
       "seconds": 2.4
+    },
+    "check_compressor_outlet": {
+      "exit": 0,
+      "claim": "check_compressor_outlet: OK -- on five shipped cases a compressor's rho and Q make its mass flow at both ends, air's densities are P M / (R T), and a cycle's suction density is the valve's saturated vapor's",
+      "seconds": 0.9
     }
   }
 }

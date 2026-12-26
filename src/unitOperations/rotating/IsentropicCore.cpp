@@ -174,10 +174,13 @@ OutletPhase outletPhase(const ThermoPackage& thermo, scalar T, scalar P_Pa,
                         const sVector& y)
 {
     OutletPhase ph;
+    ph.x = ph.y = y;
     if (auto sp = outletSplit(thermo, T, P_Pa, y))
     {
         ph.condenses = true;
         ph.vf = sp->V_over_F;
+        ph.x  = sp->x;
+        ph.y  = sp->y;
         scalar mw = 0.0, sx = 0.0;
         for (std::size_t i = 0; i < sp->x.size() && i < thermo.n(); ++i)
         {

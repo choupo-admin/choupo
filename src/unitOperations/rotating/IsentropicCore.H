@@ -106,6 +106,7 @@ struct OutletPhase
     scalar vf        = 1.0;   // vapour fraction of the equilibrium state
     scalar condMW    = 0.0;   // mean molar mass of the condensate [kg/kmol]
     bool   condenses = false; // true when a second phase exists
+    sVector x, y;             // the phases' mole fractions (y alone when dry)
 };
 OutletPhase outletPhase(const ThermoPackage& thermo, scalar T, scalar P_Pa,
                         const sVector& y);

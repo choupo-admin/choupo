@@ -83,3 +83,9 @@ utility compressor             power.electricity.T -1                 1e-4
 utility compressor             power.electricity.kg_s 0                  1e-4
 utility compressor             power.electricity.eur_h 32.0148033992      1e-4
 source  expansionValve         liquidDensity    referenceEquation.Gao2023 exact
+kpi     compressor             Q_in             0.423403139189   1e-4
+kpi     compressor             Q_out            0.140892597739   1e-4
+kpi     compressor             massFlow         1                1e-4
+kpi     compressor             rho_in           2.36181527118    1e-4
+kpi     compressor             rho_out          7.09760495618    1e-4
+kpi     compressor             volumeRatio      0.332762288935   1e-4

@@ -83,3 +83,9 @@ utility compressor             power.electricity.T -1                 1e-4
 utility compressor             power.electricity.kg_s 0                  1e-4
 utility compressor             power.electricity.eur_h 7.96300888145      1e-4
 source  expansionValve         liquidDensity    idealMixing[anchoredRackett] exact
+kpi     compressor             Q_in             0.0651155380861  1e-4
+kpi     compressor             Q_out            0.0230471623658  1e-4
+kpi     compressor             massFlow         1                1e-4
+kpi     compressor             rho_in           15.3573176141    1e-4
+kpi     compressor             rho_out          43.3892894982    1e-4
+kpi     compressor             volumeRatio      0.353942592554   1e-4

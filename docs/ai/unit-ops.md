@@ -1155,6 +1155,8 @@ operation { W_shaft  <W>;    eta 0.75; }   // motor given -> P_out, T_out result
 operation { P_out    30 bar; eta 0.75; }   // header given -> W_shaft, T_out results
 ```
 Both or neither refuses; `P_out <= P_in` refuses (a let-down is a `valve`).
+Volumes under the valve's names: `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`, `volumeRatio`; read the
+suction volume here, never from an upstream valve.  Theory Guide `sec:compressor-volume`.
 **Liquid in the suction refuses** (2026-10-21): the inlet is read by what it
 means -- an authored stream at its own (T, P, z), a produced one at its
 producer's answer -- and a vapour fraction below 1 stops the run, quoting it.

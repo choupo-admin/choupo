@@ -42367,6 +42367,28 @@ $h(T_{\text{out}}, P_{\text{out}}) = h_{\text{in}} + w_{\text{real}}$
 --- the lost work reappears as heat, so $T_{\text{out}} >
 T_{\text{out,isen}}$.
 
+\subsection{The volume a compressor takes in}\label{sec:compressor-volume}
+
+A compressor is bought for the volume it swallows, not for the mass.  With the
+mass flow $\dot m = \dot n M$, the unit publishes at each end
+\begin{equation}
+  \dot V = \frac{\dot m_\mathrm{L}}{\rho_\mathrm{L}} + \frac{\dot m_\mathrm{V}}{\rho_\mathrm{V}},
+  \qquad \rho = \frac{\dot m}{\dot V},
+  \label{eq:compressor-volume}
+\end{equation}
+the phases moving together, under the names the valve uses: \code{Q\_in},
+\code{Q\_out} (m$^3$/s), \code{rho\_in}, \code{rho\_out} (kg/m$^3$),
+\code{massFlow} and \code{volumeRatio}
+(\file{src/unitOperations/HomogeneousVolume.H}, one function for both).  A
+suction is all vapor, so its density is the package's vapor density; a density
+that cannot be had is not published, and the reason is printed.  The heat a
+cycle delivers per cubic meter of suction, $\dot Q/\dot V_\mathrm{in}$, is what
+tells two refrigerants apart.  In the shipped cycles from 263.15 to 308.15~K one
+kilogram per second of ammonia fills 0.418~m$^3$/s at the suction and delivers
+1382~kW, 3303~kJ per cubic meter; one of isobutane fills 0.333~m$^3$/s and
+delivers 329~kW, 989~kJ per cubic meter, so the isobutane machine is 3.3 times
+larger for the same heat.  Gate: \code{check\_compressor\_outlet}.
+
 \subsection{A turbine on its outlet pressure}\label{sec:turbine-pout}
 
 A turbine may instead be specified by $\eta$ and \code{P\_out}, exactly one of

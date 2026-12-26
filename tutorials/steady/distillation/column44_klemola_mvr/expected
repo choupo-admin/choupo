@@ -122,3 +122,9 @@ utility mvrCompressor          power.electricity.T -1               1e-4
 utility mvrCompressor          power.electricity.kg_s 0                1e-4
 utility mvrCompressor          power.electricity.eur_h 79.4752990299    1e-4
 source  mvrValve               liquidDensity    idealMixing[anchoredRackett] exact
+kpi     mvrCompressor          Q_in             1.69903992675    1e-4
+kpi     mvrCompressor          Q_out            0.999626604229   1e-4
+kpi     mvrCompressor          massFlow         28.0805813534    1e-4
+kpi     mvrCompressor          rho_in           16.52732282      1e-4
+kpi     mvrCompressor          rho_out          28.0910704403    1e-4
+kpi     mvrCompressor          volumeRatio      0.588347918428   1e-4

@@ -1077,6 +1077,42 @@
     "mvrCompressor",
     "power.electricity.eur_h",
     79.4752990299
+   ],
+   [
+    "kpi",
+    "mvrCompressor",
+    "Q_in",
+    1.69903992675
+   ],
+   [
+    "kpi",
+    "mvrCompressor",
+    "Q_out",
+    0.999626604229
+   ],
+   [
+    "kpi",
+    "mvrCompressor",
+    "massFlow",
+    28.0805813534
+   ],
+   [
+    "kpi",
+    "mvrCompressor",
+    "rho_in",
+    16.52732282
+   ],
+   [
+    "kpi",
+    "mvrCompressor",
+    "rho_out",
+    28.0910704403
+   ],
+   [
+    "kpi",
+    "mvrCompressor",
+    "volumeRatio",
+    0.588347918428
    ]
   ]
  },

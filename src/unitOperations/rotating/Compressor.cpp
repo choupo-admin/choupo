@@ -29,6 +29,7 @@ License
 #include "Compressor.H"
 #include "IsentropicCore.H"
 #include "core/Constants.H"
+#include "unitOperations/HomogeneousVolume.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
 
 #include <cmath>
@@ -239,6 +240,37 @@ int Compressor::solve(const DictPtr& dict,
     kpis_["dT_isen"]    = T_out_isen - T_in;
     kpis_["dS_gen"]     = dS_gen;
     kpis_["F"]          = F;
+
+    //  THE VOLUME (C1011 E2), under the valve's names.  The suction volume is
+    //  what a machine is bought for, and the heat a cycle delivers per cubic
+    //  meter of it is what tells two refrigerants apart.  A density that
+    //  cannot be had is a missing number with its reason, never a guess.
+    try
+    {
+        const auto in = homogeneousVolume::of("compressor", thermo, F, T_in, P_in,
+                                              1.0, y, y);
+        const auto ex = homogeneousVolume::of("compressor", thermo, F, T_out, P_out,
+                                              outPh.vf, outPh.x, outPh.y);
+        kpis_["massFlow"]    = in.m;
+        kpis_["Q_in"]        = in.Q;
+        kpis_["Q_out"]       = ex.Q;
+        kpis_["rho_in"]      = in.rho();
+        kpis_["rho_out"]     = ex.rho();
+        kpis_["volumeRatio"] = ex.Q / in.Q;
+        if (verbosity >= 2)
+            std::cout << "  Volume (homogeneous, no slip):\n" << std::scientific
+                      << std::setprecision(5)
+                      << "    Q_in   = " << in.Q << " m3/s   rho_in  = " << std::fixed
+                      << std::setprecision(3) << in.rho() << " kg/m3\n"
+                      << std::scientific << std::setprecision(5)
+                      << "    Q_out  = " << ex.Q << " m3/s   rho_out = " << std::fixed
+                      << std::setprecision(3) << ex.rho() << " kg/m3\n\n";
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << "  [compressor] volumetric flow NOT published: " << e.what()
+                  << "\n\n";
+    }
 
     return 0;
 }

@@ -137,3 +137,9 @@ boundary global                 W_shaft_kW       -650             1e-4
 utility gibbsCombustor         heating.-.unserved 1                1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 2947.36981432    1e-4
+kpi     compressor             Q_in             2.55669725504    1e-4
+kpi     compressor             Q_out            0.608818371742   1e-4
+kpi     compressor             massFlow         2.925642125      1e-4
+kpi     compressor             rho_in           1.14430526306    1e-4
+kpi     compressor             rho_out          4.80544323364    1e-4
+kpi     compressor             volumeRatio      0.238126892241   1e-4

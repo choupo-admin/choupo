@@ -6630,6 +6630,19 @@ PYEOF
     fi
     rm -f /tmp/transportc.$$
 
+    # compressor-outlet gate (2026-12-26, BACKLOG C1011 E2, E3).  What a
+    # compressor publishes of its outlet and its volumes are states of its
+    # fluid.  Runs shipped cases in private copies; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_compressor_outlet.py" > /tmp/compressoro.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "compressor-outlet-gate" "$(gate_claim check_compressor_outlet /tmp/compressoro.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_compressor_outlet.py)\n" "compressor-outlet-gate"
+        cat /tmp/compressoro.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/compressoro.$$
+
     # transport-keys gate (2026-12-26, BACKLOG C742).  `viscosity` is the
     # vapour's: asked of liquid ethylene glycol it answered 6.74e-6 Pa s at
     # exit 0, and propertyPoint added the number unasked to every liquid point
