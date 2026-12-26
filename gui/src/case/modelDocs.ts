@@ -446,6 +446,7 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   pHSolve:            { guide: "theory", dest: "sec:aqueous-split-ph" },      // `pH solve;` of the boron split: the stream's solved pH
   sameAs:             { guide: "theory", dest: "sec:constant-rejection-sameas" }, // ( sameAs <solute> ): ions tied to one rejection
   ionVolume:          { guide: "theory", dest: "sec:aqueous-density-ions" },  // liquid density of ions from V0 in the unit door
+  recordLaw:          { guide: "theory", dest: "sec:nonvolatile-liquid-density" }, // a record's own liquidDensity law rho(T) (non-volatile liquids)
   installedCount:     { guide: "theory", dest: "sec:px-energy" },             // declared installed rotor count (installed { count; })
   pxAdiabatic:        { guide: "theory", dest: "sec:px-energy" },             // the exchanger's adiabatic energy balance
   DechadilokDeen2006: { guide: "theory", dest: "eq:dspmde-H" },  // hindrance polynomials

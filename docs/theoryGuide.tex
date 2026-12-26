@@ -4411,6 +4411,8 @@ answers the density of the whole set.  The leaves:
   \code{liquidMolarVolumeOf}, so they are today's numbers, bit for bit.
   Pressure is not applied.  Above the component's critical temperature the
   volume is refused by name: a hard limit.
+  A fourth route, \code{recordVolume.recordLaw}, comes FIRST when the record
+  carries its own density law (section~\ref{sec:nonvolatile-liquid-density}).
 \item \code{pureFluid} --- the case's \code{pureFluids} selection (IF97, or a
   Helmholtz record by name) on its liquid branch
   (\S\ref{sec:liquid-density-reference-leaf}).  The selection is an explicit
@@ -4472,6 +4474,28 @@ densities while the migration lasts --- a valve on the slice-0 wrapper and a
 pump on the methods --- and the table says so: \code{[twice]} when two
 consumers priced one exact state, \code{[two methods]} when one composition
 was priced by two methods anywhere in the run, with each consumer's range.
+
+\subsubsection{A liquid with no critical point: the record's density law}\label{sec:nonvolatile-liquid-density}
+A non-volatile liquid --- an ionic liquid is the case in point --- has no
+critical constants a Rackett curve could use, and before 2026-12-26 its only
+volume route was \code{Vliq} held flat in $T$ (announced).  Its density is
+measured and published as a law in temperature, and the record now carries it:
+\begin{equation}
+  \rho(T) = \sum_{i} c_i\,T^{\,i}\quad[\mathrm{kg\,m^{-3}},\ T\ \mathrm{in\ K}],
+  \qquad v(T) = M/\rho(T),
+\end{equation}
+written \code{liquidDensity \{ model polynomial; coefficients (c0 c1 ...); Trange (lo hi); \}}.
+The package takes it on the leaf \code{recordVolume.recordLaw}, ahead of every
+\code{Vliq} route (\code{ThermoPackage::liquidVolumeRouteOf}); its window is
+soft and a state outside it is announced, as for every polynomial law of a
+record.  The law is the record's one home for the volume: a record that also
+declares \code{Vliq} is refused, and \code{Vliq()} is derived as $M/\rho(298.15\,\mathrm{K})$
+for its other readers.  No pressure term is carried.  Validity: the law's own
+\code{Trange}; source: the record's \code{provenance \{ liquidDensity \{\} \}}.
+For [C$_6$mim][NTf$_2$] the law is eq.~2 of Chirico et al., Pure Appl.\ Chem.\
+81 (2009) 791: $\rho = 1640.95 - 0.9012\,T$, 258--373\,K, $U(k{=}2) = 0.1\,\%$
+(tutorial \code{ionicLiquid01\_nonvolatile\_heater\_flash}; record shape in
+\code{docs/design/nonvolatile-liquid-records.md}).
 
 \subsection{The reference leaf and the liquid branch}\label{sec:liquid-density-reference-leaf}
 

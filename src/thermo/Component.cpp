@@ -336,6 +336,7 @@ void Component::readFromDict(const DictPtr& d)
     Hvap_Tb_ = d->lookupScalarOrDefault("HvapTb",  0.0);
     Vliq_    = d->lookupScalarOrDefault("Vliq",    0.0);
     readVliqT(d);
+    readLiquidDensityLaw(d);
     //  A saturated-liquid volume exists only below the critical point: a
     //  datum at or above Tc is not one (docs/design/liquid-volume-datum-
     //  temperature.md, grammar line 3).
@@ -2499,6 +2500,71 @@ void Component::readCubicAlpha(const DictPtr& d)
             cubicAlpha_[cubic] = f;
         }
     }
+}
+
+} // namespace Choupo
+
+namespace Choupo
+{
+
+//  THE RECORD'S OWN LIQUID-DENSITY LAW (non-volatile liquids, 2026-12-26;
+//  docs/design/nonvolatile-liquid-records.md).  A liquid with no critical
+//  constants -- an ionic liquid, which decomposes long before any critical
+//  point -- had one volume route only: `Vliq`, flat in T, announced.  Its
+//  measured density is printed as a law in T, and the law is the record's
+//  primitive:
+//
+//      liquidDensity { model polynomial; coefficients ( c0 c1 ... ); Trange ( lo hi ); }
+//      rho / (kg m-3) = sum_i c_i (T/K)^i
+//
+//  One quantity, one home: the record carries the LAW or a `Vliq`, never
+//  both (the volume at 298.15 K is derived from the law, for the readers
+//  that ask for `Vliq`).  The window is SOFT, as every polynomial law's is:
+//  outside it the value is returned and announced by the density route.
+void Component::readLiquidDensityLaw(const DictPtr& d)
+{
+    if (!d->found("liquidDensity")) return;
+    const auto ld = d->subDict("liquidDensity");
+    const std::string where = "component '" + name_ + "': liquidDensity";
+    if (ld->lookupWordOrDefault("model", "") != "polynomial")
+        throw std::runtime_error(where + " -- `model polynomial;` is the one"
+            " form this block takes (rho/(kg m-3) = sum_i c_i (T/K)^i);"
+            " write it, with `coefficients` and `Trange`.");
+    for (const char* k : { "coefficients", "Trange" })
+        if (!ld->found(k))
+            throw std::runtime_error(where + " -- `" + std::string(k)
+                + "` is required.");
+    for (const auto& w : ld->keys())
+        if (w != "model" && w != "coefficients" && w != "Trange")
+            throw std::runtime_error(where + " -- key `" + w + "` is not part"
+                " of this block (model, coefficients, Trange); the source goes"
+                " in the record's provenance { liquidDensity { ... } }.");
+    if (d->found("Vliq") || d->found("VliqT"))
+        throw std::runtime_error("component '" + name_ + "': declares both a"
+            " `liquidDensity` law and `Vliq` -- the volume at a temperature is"
+            " the law evaluated there, so the record gives it ONE home.  Remove"
+            " `Vliq` (and `VliqT`); the engine derives the volume from the law.");
+    rhoLawCoeffs_ = ld->lookupList("coefficients");
+    const auto tr = ld->lookupList("Trange");
+    if (rhoLawCoeffs_.empty() || tr.size() != 2 || !(tr[0] > 0.0) || !(tr[1] > tr[0]))
+        throw std::runtime_error(where + " -- `coefficients` must hold at"
+            " least one value and `Trange` two increasing temperatures (K).");
+    rhoLawTlo_ = tr[0];
+    rhoLawThi_ = tr[1];
+    const scalar rho298 = liquidDensityLaw(298.15);
+    if (!(rho298 > 0.0) || !(MW_ > 0.0))
+        throw std::runtime_error(where + " -- the law gives " + std::to_string(rho298)
+            + " kg/m3 at 298.15 K; a density must be positive (and MW declared).");
+    //  DERIVED, for the readers of `Vliq` (Hildebrand, Poynting, ...): the
+    //  law at 298.15 K, the default datum temperature.
+    Vliq_ = MW_ * 1.0e-3 / rho298;
+}
+
+scalar Component::liquidDensityLaw(scalar T) const
+{
+    scalar rho = 0.0, Tp = 1.0;
+    for (scalar c : rhoLawCoeffs_) { rho += c * Tp; Tp *= T; }
+    return rho;
 }
 
 } // namespace Choupo

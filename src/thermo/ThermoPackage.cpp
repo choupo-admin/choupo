@@ -3822,7 +3822,43 @@ scalar ThermoPackage::liquidMolarVolumeOf(std::size_t i, scalar T) const
     const LiquidVolumeRoute route = liquidVolumeRouteOf(i);
 
     scalar Vi = 0.0;
-    if (route == LiquidVolumeRoute::anchoredRackett)
+    if (route == LiquidVolumeRoute::recordLaw)
+    {
+        //  THE RECORD'S OWN DENSITY LAW (Component::liquidDensityLaw): the
+        //  measured density in T, so V = M / rho(T).  Outside its window the
+        //  value is returned and the state is announced once per component
+        //  -- the soft window every polynomial law of a record has.
+        static std::map<std::string, bool> announcedLaw, announcedOut;
+        if (!announcedLaw[c.name()])
+        {
+            announcedLaw[c.name()] = true;
+            std::cout << "liquid density: component '" << c.name()
+                      << "' -- the record's own density law rho(T), valid "
+                      << c.liquidDensityLawTlo() << "-" << c.liquidDensityLawThi()
+                      << " K (V = M / rho(T))\n";
+        }
+        if ((T < c.liquidDensityLawTlo() || T > c.liquidDensityLawThi())
+            && !announcedOut[c.name()])
+        {
+            announcedOut[c.name()] = true;
+            const std::string msg = "the liquid-density law of '" + c.name()
+                + "' evaluated at T = " + std::to_string(T) + " K, OUTSIDE its"
+                " declared Trange (" + std::to_string(c.liquidDensityLawTlo()) + " "
+                + std::to_string(c.liquidDensityLawThi()) + ") -- extrapolated,"
+                " still returned";
+            if (AdvisoryLog::instance().add("validity", "warning",
+                    "liquidDensity " + c.name(), msg))
+                std::cout << "[density] " << msg << "\n";
+        }
+        const scalar rho = c.liquidDensityLaw(T);
+        if (!(rho > 0.0) || !std::isfinite(rho))
+            throw PropertyDomainError(PropertyDomainError::Kind::invalidState,
+                "ThermoPackage::density: the liquid-density law of component '"
+                + c.name() + "' gives " + std::to_string(rho) + " kg/m3 at T = "
+                + std::to_string(T) + " K, which is not a density.");
+        Vi = c.MW() * 1.0e-3 / rho;
+    }
+    else if (route == LiquidVolumeRoute::anchoredRackett)
     {
         const scalar Vr  = closures::rackettVliq(T, Tc, Pc_Pa, omega);
         const scalar Vr0 = closures::rackettVliq(Tref_Vliq, Tc, Pc_Pa, omega);
@@ -3945,6 +3981,8 @@ LiquidMixingContext ThermoPackage::liquidMixingContext() const
 ThermoPackage::LiquidVolumeRoute ThermoPackage::liquidVolumeRouteOf(std::size_t i) const
 {
     const Component& c = components_.at(i);
+    //  The record's own density law wins: it IS the measurement, in T.
+    if (c.hasLiquidDensityLaw()) return LiquidVolumeRoute::recordLaw;
     const bool hasCrit = (c.Tc() > 0.0 && c.Pc() * 1.0e5 > 0.0);
     if (c.Vliq() > 0.0) return hasCrit ? LiquidVolumeRoute::anchoredRackett
                                        : LiquidVolumeRoute::flatVliq;

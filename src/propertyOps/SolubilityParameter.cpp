@@ -130,7 +130,8 @@ int SolubilityParameter::run(const DictPtr& dict,
         const auto vRoute = thermo.liquidVolumeRouteOf(
             static_cast<std::size_t>(&c - thermo.components().data()));
         if (vRoute != ThermoPackage::LiquidVolumeRoute::anchoredRackett
-            && vRoute != ThermoPackage::LiquidVolumeRoute::flatVliq)
+            && vRoute != ThermoPackage::LiquidVolumeRoute::flatVliq
+            && vRoute != ThermoPackage::LiquidVolumeRoute::recordLaw)
         {
             refused.push_back(c.name() + ": no liquid molar volume (Vliq) --"
                               " a cohesive energy DENSITY needs a volume");

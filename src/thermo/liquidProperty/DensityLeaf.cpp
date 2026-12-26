@@ -69,6 +69,7 @@ const char* recordRouteId(int route)
         case Route::flatVliq:        return "flatVliq";
         case Route::bareRackett:     return "bareRackett";
         case Route::none:            return "none";
+        case Route::recordLaw:       return "recordLaw";
     }
     return "?";
 }
@@ -109,6 +110,7 @@ std::string recordRouteWords(int route, const std::vector<std::string>& statedAt
         case Route::flatVliq:        return "each component's " + where + ", with no temperature effect (its record has no critical constants)";
         case Route::bareRackett:     return "an estimate by Rackett from the critical constants (no measured volume in the record)";
         case Route::none:            return "no route";
+        case Route::recordLaw:       return "each component's own density law in temperature (its record's liquidDensity)";
     }
     return "?";
 }
@@ -121,6 +123,7 @@ const char* recordRouteOrigin(int route)
         case Route::flatVliq:        return "literature";
         case Route::bareRackett:     return "estimated";
         case Route::none:            return "";
+        case Route::recordLaw:       return "literature";
     }
     return "";
 }
