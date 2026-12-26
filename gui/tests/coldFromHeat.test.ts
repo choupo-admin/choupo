@@ -92,10 +92,13 @@ describe("(a) the chapter as data", () => {
     expect(ids).toEqual(["absorption-refrigeration", "heat-ratio", "steam-jet-refrigeration"]);
   });
   it("the blocks follow the steps", () => {
-    const parts = Object.fromEntries(["machines", "bound", "water", "absorption", "heatRatio", "jet", "compare", "problems"].map((k) => [k, k])) as never;
+    const parts = Object.fromEntries(["machines", "bound", "glass", "volumes", "water", "absorption", "heatRatio", "jet", "compare", "problems"].map((k) => [k, k])) as never;
     const b = coldBlocks(parts);
     expect(b.slice(0, 6).map((x) => x.title)).toEqual(COLD_STEPS.map((s) => s.title));
     expect(b[6]!.title).toBe("Open problems");
+    //  the volume of the vapor stands behind its prediction, and the machine it speaks of stands before it
+    expect(b[1]!.pieces.map((p) => p.kind)).toEqual(["step", "bench", "predict", "bench"]);
+    expect(b[1]!.pieces[2]).toMatchObject({ kind: "predict", id: "cold-water-volume", children: "volumes" });
   });
   it("the quiz points at steps that exist and the problems are three", () => {
     for (const q of COLD_QUIZ) for (const n of q.steps ?? []) expect(COLD_STEPS.some((s) => s.n === n)).toBe(true);
@@ -244,7 +247,7 @@ const g3 = sig(3), g4 = sig(4), g5 = sig(5);
 describe("(g) the figures", () => {
   it("stand on the page in the order of the argument", () => {
     expect([...html.matchAll(/data-figure="([^"]+)"/g)].map((m) => m[1])).toEqual(
-      ["three-machines", "carnot-pair", "bound-plot", "lift", "absorption", "ejector", "rejected-heat"]);
+      ["three-machines", "carnot-pair", "bound-plot", "water-machine", "lift", "absorption", "ejector", "rejected-heat"]);
   });
   it("the three machines share the place of condenser, evaporator and valve, and each has its own right-hand side", () => {
     const panels = [...figure("three-machines").matchAll(/<svg[^>]*data-machine-panel="([^"]+)".*?<\/svg>/g)];

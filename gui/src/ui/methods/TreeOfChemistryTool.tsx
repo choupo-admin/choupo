@@ -60,6 +60,8 @@ import { parseFormula } from "../../case/chemistryGraph.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
+import { ChangesTable, FamilyPanel, OxidationExample } from "./TreeFamiliesPanel.js";
+import { familyOfRoute } from "./treeFamilies.js";
 import {
   TREE_LIMITS, TREE_OPENING, TREE_QUIZ, TREE_STEPS,
 } from "./treeOfChemistryLesson.js";
@@ -407,7 +409,7 @@ function NodeDetail({ node, choices, onChoose }: {
           <Group gap={6}>
             <Text size="sm" ff="monospace">{r.name}</Text>
             <EraBadge era={r.era} />
-            <Badge size="xs" variant="outline">{r.family}</Badge>
+            <Badge size="xs" variant="outline">{familyOfRoute(r).label}</Badge>
           </Group>
           <Text size="xs">{r.description}</Text>
           {r.yield && (
@@ -1116,7 +1118,18 @@ export function TreeOfChemistryTool(): JSX.Element {
     section("dependants", 6, bench(exampleDependants)),
     section("hydrogen", 7, bench(exampleH2)),
     section("replacement", 8, bench(exampleAmmonia)),
-    section("status", 9, bench(<SourcesTable />), bench(
+    section("families", 9, bench(<FamilyPanel />), bench(
+      <Example n={9} title="Why the oxidations of the tree all give off heat, and what the reactor does about it"><OxidationExample /></Example>), bench(
+      <Text size="sm">
+        The heat of one reaction at any temperature, and the rise of a bed without cooling, are derived in{" "}
+        <Anchor component="button" type="button" onClick={() => setActiveMethodTool("reaction-enthalpy")}>
+          reaction enthalpy and temperature
+        </Anchor>.  Which model of a reactor fits the data at hand is the subject of{" "}
+        <Anchor component="button" type="button" onClick={() => setActiveMethodTool("reactor-ladder")}>
+          the ladder of reactor models
+        </Anchor>.
+      </Text>), bench(<ChangesTable />)),
+    section("status", 10, bench(<SourcesTable />), bench(
       <Text size="sm">
         Related chapter:{" "}
         <Anchor component="button" type="button" onClick={() => setActiveMethodTool("route-screening")}>

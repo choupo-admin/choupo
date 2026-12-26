@@ -14,6 +14,7 @@ import {
   arrowWidth, chordForAreaFraction, columnLayout, condensateFilm, DRAW, FILM, flowLabels, floodedStages, FROTH_LAW, frothLaw, frothTop, K, layoutKey,
   pickCard, plateLabel, stateFromScene,
 } from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import { columnCamera } from "../src/ui/methods/glassColumn3d/buildColumn.js";
 import { ENGINE_LINE, floodNote, ILLUSTRATIVE_LINE, scaleLine } from "../src/ui/methods/glassColumn3d/GlassColumn3D.js";
 import { flowArrows } from "../src/ui/methods/glassColumn3d/arrows.js";
 import { arc, rect, stroke, verticalArrow } from "../src/ui/methods/glassColumn3d/schematicShapes.js";
@@ -50,16 +51,40 @@ describe("downcomer geometry", () => {
 
 describe("layout from the model", () => {
   const l = columnLayout(scene);
-  it("14 trays of a 15-stage column, true spacing, bottom deck at y0, downcomers alternate from the right", () => {
+  it("14 trays of a 15-stage column, one spacing, bottom deck at y0, downcomers alternate from the right", () => {
     expect(l.nPlates).toBe(14);
     expect(l.y[13]).toBeCloseTo(DRAW.y0, 12);
-    expect(l.y[0]! - l.y[1]!).toBeCloseTo(DRAW.spacing, 12);
+    expect(l.y[0]! - l.y[1]!).toBeCloseTo(l.spacing, 12);
     expect(l.side.slice(0, 4)).toEqual([1, -1, 1, -1]);
   });
-  it("lengths of the declared case keep their FRACTION of the spacing (scale 0.3 / 0.5): weir 50 mm -> 30 mm", () => {
-    expect(l.scale).toBeCloseTo(0.6, 12);
-    expect(l.weir).toBeCloseTo(0.03, 12);
-    expect(l.weir! / l.spacing).toBeCloseTo(0.05 / 0.5, 12);
+  //  C672 (2): the industrial shell was drawn 0.18 m wide at the pilot's spacing, 1 to 7.5 across and 1 to 1.67 along: a
+  //  thread 20 px wide in the whole view.  HAND: 0.18 / 1.35 = 0.1333; 0.50 m -> 66.7 mm; weir 50 mm -> 6.67 mm.
+  it("one scale for the bore, the spacing and the weir: the industrial column at 1 to 7.5 in its own proportions", () => {
+    expect(l.scale).toBeCloseTo(0.18 / 1.35, 12);
+    expect(l.spacing).toBeCloseTo(0.5 / 7.5, 12);
+    expect(l.weir).toBeCloseTo(0.05 / 7.5, 12);
+    expect(l.spacing / (2 * DRAW.ri)).toBeCloseTo(0.5 / 1.35, 12);
+  });
+  it("the pilot stands at 1 to 1, and a case that declares no bore keeps the pilot's spacing", () => {
+    const p = columnLayout(columnScene3d(col, { traySpacing_m: 0.3, weirHeight_m: 0.025, diameter_m: 0.18, downcomerAreaFraction: 0.12 }));
+    expect([p.scale, p.fine]).toEqual([1, 1]);
+    expect(p.spacing).toBeCloseTo(DRAW.spacing, 12);
+    expect(p.weir).toBeCloseTo(0.025, 12);
+    expect(columnLayout({ ...scene, geometry: { ...scene.geometry, diameter_m: null } }).spacing).toBeCloseTo(DRAW.spacing, 12);
+  });
+  //  the whole view: every plate, the head and the flask inside the frame, and two neighbouring plates far enough apart on a
+  //  picture 640 px high for a stage number 18 px high to stand beside each
+  it("the whole view of the industrial column holds everything and keeps its plates apart; the close view comes nearer", () => {
+    const px = (v: "whole" | "plate", narrow = false) => {
+      const c = columnCamera(l, v, 8, { narrow }), d = Math.hypot(...c.position.map((q, i) => q - c.target[i]!));
+      return { perM: 640 / (2 * d * Math.tan((c.fov / 2) * Math.PI / 180)), half: d * Math.tan((c.fov / 2) * Math.PI / 180), y: c.target[1] };
+    };
+    const w = px("whole");
+    expect(w.y + w.half).toBeGreaterThan(l.y[0]! + l.head.top);
+    expect(w.y - w.half).toBeLessThan(0);
+    expect(w.perM * l.spacing).toBeGreaterThan(18);
+    expect(w.perM * 2 * DRAW.ri).toBeGreaterThan(50);
+    expect(px("plate").perM).toBeGreaterThan(3 * w.perM);
   });
   it("no declared hydraulics: no weir, so no liquid is drawn", () => {
     const bare = columnLayout(columnScene3d(col));
@@ -207,7 +232,7 @@ describe("engine or illustrative (review G7)", () => {
     expect(pickCard(scene, 15)!.rows.some((r) => r.label === "flood approach")).toBe(false);
   });
   it("the drawing scale is said when the declared bore is not the drawn one, and only then", () => {
-    expect(scaleLine(scene)).toMatch(/1\.35 m/);
+    expect(scaleLine(scene)).toMatch(/1 to 7\.5: the bore of 1\.35 m, the plate spacing of 0\.50 m/);
     expect(scaleLine(columnScene3d(col, { ...hyd, diameter_m: 2 * DRAW.ri }))).toBeNull();
   });
   it("the legend names every illustrative item of the design's table and the flood note keeps the stage model honest", () => {

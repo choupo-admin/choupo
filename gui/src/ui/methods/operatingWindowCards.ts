@@ -34,6 +34,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { CHEMISTRY_GRAPH, type Route } from "../../case/chemistryGraph.js";
+import { familyOfRoute } from "./treeFamilies.js";
 import {
   BEDS, DIALKYL, EO, GAUZE, GAUZE_ZERO, HEAT_RATIO, KELVIN, LOOP, PATHWAYS, PUBLISHED, RECYCLE_PER_MAKEUP, RISE_PER_POINT, RISE_PER_X, c, cumeneAt, dialkyl, f, g, heatOf, locus, methanol, nh3, no2At, pct, so2At,
 } from "./operatingWindowFacts.js";
@@ -122,5 +123,5 @@ export function equationOf(card: RouteCard): string {
   }).join(" + ");
   return `${side(-1)} → ${side(1)}`;
 }
-/** The family of the route in words: "acidBase" reads "acid base". */
-export const familyOf = (card: RouteCard): string => routeOf(card).family.replace(/([A-Z])/g, " $1").toLowerCase();
+/** The family of the route, as the tree of chemistry names it. */
+export const familyOf = (card: RouteCard): string => familyOfRoute(routeOf(card)).label;

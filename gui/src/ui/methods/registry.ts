@@ -63,18 +63,23 @@ export type MethodToolId =
   | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "steam-distillation" | "levenspiel"
   | "vanheerden" | "drying" | "hunter-nash" | "column-control" | "thiele"
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
-  | "thermometer-trust" | "property-trust" | "property-data-sources"
+  | "thermometer-trust" | "property-trust" | "property-data-sources" | "networks-in-thermodynamics"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "gas-emissions" | "operating-window"
+  | "what-is-entropy" | "chemical-network" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "operating-window"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "operating-window"
   | "quality-control" | "layers-of-protection"
   | "plant-test"
+  | "plant-historian"
   | "loop-instruments"
   | "diffusion-and-films"
   | "velocity-profile"
   | "condensing-through-air"
+  | "extractor-hardware"
   | "film-coefficient"
   | "reactive-absorption"
+  | "biorefinery-reactions"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "excess-properties" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -588,15 +593,49 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  steam jet through the Laval chapter's own ejector function.
   {
     id: "cold-from-heat", level: "intro",
-    blurb: "Steam can make cold: absorption, the steam jet, and their costs.",
+    blurb: "Cold from steam, and why water vapor needs a huge compressor.",
     label: "Cold from heat",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; that machine in glass with two temperatures to move, and the volume of vapor it takes in beside an ammonia machine of the same cold, at one scale after a prediction; the absorption machine drawn, with its heat ratio quoted from a reference and the records of its two working pairs; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
     theory: "sec:cold-from-heat",
   },
   //  C1061 (2026-12-24): the machine that cold-from-heat draws, closed state by state on libr04_single_effect_chiller; rows
   //  recorded by bin/curate/c1061_chiller_rows.py.
+  {
+    id: "effluent-treatment", level: "core",
+    blurb: "One waste water followed from plant to river, step by step.",
+    label: "Liquid effluents",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How the treatment of a liquid effluent is put together, on the waste water of an aniline plant: the list of streams that leave a plant; chemical oxygen demand from a balanced equation; the efficiency a limit asks for, and why dilution changes nothing; recovery before treatment and the usual order of the steps; neutralization and its narrow window; stripping with the stripping factor, the cooling of the water and the water that evaporates; precipitation and settling with a calcium balance; the biological basin, washout, sludge age, the settler, and the load shared between oxygen and sludge; and the route chosen for that water.  Eleven worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:effluent-treatment-train",
+    fedBy: "gui/src/ui/methods/effluentTreatmentTable.json (bin/curate/c206_effluent_rows.py: nine plants, neutralisation01, stripper01, flash16, thickener01 and an aerated basin on choupoCtrl)",
+  },
+  {
+    //  NETWORKS INSIDE THERMODYNAMICS (2026-12-25, BACKLOG C1075): one predicted
+    //  pair judged in the units of a design, and a neural network built by
+    //  hand and placed inside the Gibbs-Duhem relation.  Fourth chapter of
+    //  "Properties and estimation".
+    id: "networks-in-thermodynamics", level: "core",
+    blurb: "A neural network by hand, and one predicted pair put on trial.",
+    label: "Networks inside thermodynamics",
+    discipline: "Property data & parameters", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "What a neural network is, for a reader who knows activity coefficients and has never seen one, and how far one published prediction can be trusted in a design: a decanter of ethyl acetate and water without a measured pair; a declared tolerance of 2 K and 15 % of each mass fraction, and what it costs; how much a pair of two fitted numbers can hold, on 1-butanol and water; hinges added into a bent line; one function placed as the excess Gibbs energy so that the Gibbs-Duhem relation holds for any network; one step of training by the chain rule; a molecule turned into numbers as groups, as a graph and as a line of text; the published methods with their own scores; and what the engine does today with two liquids that its catalogue of pairs does not list.",
+    theory: "sec:networks-inside-thermodynamics",
+    fedBy: "gui/src/ui/methods/networksInThermodynamicsTable.json (bin/curate/c1075_network_rows.py: runs of copies of props/compare/aniline01_water_lle and props/curation/curate14_nrtl_butanol_water; literature rows with their pages)",
+  },
+  {
+    id: "gas-emissions", level: "core",
+    blurb: "Which step takes a waste gas to its limit, and what remains.",
+    label: "Gas emissions",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How the gases that leave a plant are taken to a level in milligrams, on the purge of a benzene plant and the solvent gas of an acetone plant: product, fuel or waste; the normal cubic meter, dry gas and the correction to a reference oxygen level derived from an air balance; the destruction that a level asks of a flame, with its air, temperature, heat and carbon dioxide; a lean vent, bought fuel, returned heat and the explosive limit; the ceiling and the clock of thermal nitrogen oxides; ammonia injection, its window and its slip; condensing a solvent, with the work of cold and the question of ice; washing ammonia out in a packed bed; dust; and the train chosen for each gas.  Eleven worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:gas-emissions-stack",
+    fedBy: "gui/src/ui/methods/gasEmissionsTable.json (bin/curate/c206_gas_rows.py: two plants, gibbs05, nox01, nox02, packedAbsorber02, cyclone01, bagFilter01, tsa01 and a flash of the acetone gas)",
+  },
   {
     id: "absorption-chiller", level: "core",
     blurb: "Hot water in, cold out: one chiller and its two walls.",
@@ -1032,6 +1071,15 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "One ammonia flowsheet run as eight producers that differ in the cost of the hydrogen they buy and in scale (a declared teaching construction), each with its direct variable cost, cash cost and full cost; the producers sorted by cash cost into a cost curve with the demand as a knob, the marginal producer and the price it sets, who earns and who closes at that price, the public price drawn on the curve, the lump of capacity that moves the demand line to a cheaper step, and live runs of one producer at each price; then what decides the cost (the hydrogen price and the capital exponent that the costing method gives, with the correlations the engine extrapolates named), commodity against specialty on the variable share of the yearly cost, integration read as the hydrogen the plant can afford, contracts as three families of runs (the operating rate, take-or-pay on the bought feed, a formula price that follows the hydrogen cost), two regions with a freight per tonne and one ad valorem duty solved as a transport problem with import parity and netback, a license as the royalty row of another case, barriers to entry as the band between cash and full cost, ten questions each answered by a row, a quiz and four problems with worked solutions.",
     theory: "sec:chemical-competition",
   },
+  {
+    id: "chemical-network", level: "core",
+    blurb: "Plant recipes, a price along a chain, coupled products and what travels.",
+    label: "Network",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The industry as recipes joined together: the feed that three shipped plants and one cell take for each tonne of product, set against the least of the reaction equation; a price that walks down a chain by the product of the recipe factors, from natural gas to ammonia and urea, set against the yearly unit values of public statistics; the spread that a link keeps, positive in three links and negative in the one from toluene to benzene; chlorine and caustic soda as coupled products, whose sum alone has a cost, with the plane of the two prices and the electricity line of four years; the year in which the caustic soda buyer leaves, on a price control with the hydrogen vented or burned; three plants side by side, first the heat inside one plant and then the hydrogen and steam that can cross the fence; the share of production that crosses the border against the boiling point; four placements of a cell room; four problems with worked solutions and a quiz of seven.",
+    theory: "sec:chemical-network-recipes-and-pairs",
+  },
   //  C666 (2026-12-20), slices K1-K2: which model to choose and which is worth developing, on two pans (what a model
   //  asks, what it gives), every weight an engine run or a count of the catalogue.  Branch 9, node
   //  `regression-validation`, third child after `sentence-to-decision`.
@@ -1110,6 +1158,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page"],
     teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
     theory: "sec:tank-response",
+  },
+  //  C215 (2026-12-25): the key reactions of a biorefinery as three ways of taking oxygen out of a sugar, tied by the electron
+  //  count; rows by bin/curate/c215_biorefinery_rows.py on copies of landscape06_nitrogen_fixation_routes.
+  {
+    id: "biorefinery-reactions", level: "core",
+    blurb: "From sugar to fuel: what leaves with the oxygen, what stays.",
+    label: "Biorefinery reactions",
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "How a fuel is made from a sugar or a fat by taking its oxygen out: heating value per kilogram against oxygen; the three exits of oxygen (water, water with bought hydrogen, CO2) as directions on the map of hydrogen and oxygen per carbon, with the lever rule on carbon; the electron count of a molecule, its conservation and the band of heat per mole of electrons; why energy yields lie near 95 % while mass yields do not; the ceiling of the carbon yield without outside hydrogen and the acid that passes it; the hydrogen bill of a sugar and of a fat, with the CO2 of that hydrogen; the equilibrium of the atoms of sugar and water from charcoal to hydrogen, with and without solid carbon; which species have a heat of formation; and four numbers for choosing a route.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:oxygen-removal-biorefinery",
+    fedBy: "gui/src/ui/methods/biorefineryReactionsTable.json (bin/curate/c215_biorefinery_rows.py: reactionGibbs and gibbsMap runs on copies of props/gibbs/landscape06_nitrogen_fixation_routes)",
   },
   //  C747 (2026-12-20): the first chapter of the sub-node `recycle-purge-bypass`; golden rows of two shipped loops.
   {
@@ -1364,7 +1424,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
   {
     id: "glass-column", level: "core",
-    blurb: "Plates, flows and temperatures of a distillation column, drawn in 3D.",
+    blurb: "A distillation column in 3D: whole, plate by plate, and as numbers.",
     label: "The glass column: a distillation column seen from inside",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
@@ -1798,6 +1858,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  the nearest real destination is the dynamic tank's mass balance, which
     //  the page's tank example is.
     theory: "ch:dyn-tank",
+  },
+  //  C132 (2026-12-25): fourteen days of a tank under two loops, asked about before they are explained; chained native runs recorded by
+  //  bin/curate/c132_historian_rows.py.  The text of this entry names no event: it is read before the chapter is.
+  {
+    id: "plant-historian", level: "core",
+    blurb: "Fourteen days of a plant record: when did trouble begin, and what?",
+    label: "Plant historian",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The diagnosis of a plant from its long record, on fourteen simulated days of a steam-heated water tank under two controllers: what a process historian keeps and why normal is a band; why a working loop hides a disturbance in its own output; the energy balance, the mass balance and the conductance of the wall as three witnesses; why a balance needs a window of a day and a baseline; two slow and three fast events that the reader dates and explains before the solution opens; a rival explanation tested by a second run of the plant; how many days are left before a limit is reached; and what the alarm saw of all this.  Eight worked examples, one time cursor and five questions, four problems with solutions and a quiz of seven.",
+    theory: "sec:historian-diagnosis",
+    fedBy: "gui/src/ui/methods/plantHistorianTable.json (bin/curate/c132_historian_rows.py: some 210 runs of a tank written from ctrl/ctrl21_tank_level_control)",
   },
   //  C416 (2026-12-24): a running process judged lot by lot; four declared random inputs sent through pfr02_reversible_wgs, one
   //  native run per lot, recorded by bin/curate/c416_quality_rows.py.
@@ -2437,6 +2509,19 @@ export const METHOD_TOOLS: MethodTool[] = [
       + "extractor's stage profile (xE_<comp>/xR_<comp>) and terminal-flow KPIs of "
       + "steady/absorption/extract01_ethanol_water_benzene, both run in the browser.",
   },
+  //  C218, C219 (2026-12-25): from ideal extraction stages to a vessel.  The cascade and the liquids are engine runs; the engine
+  //  sizes no extractor, so drops, holdup, flooding, diameter and settler are the page's arithmetic, and the slip relation is held
+  //  to ten measured runs; rows by bin/curate/c218_extractor_rows.py.
+  {
+    id: "extractor-hardware", level: "core",
+    blurb: "Drops, flooding, diameter and height of a liquid-liquid extractor.",
+    label: "Extractor hardware",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How a number of ideal extraction stages becomes a machine: the recovery of acetic acid against the stage count and what the model never asks; which of the two liquids to disperse; the speed of one drop by Stokes' law and by a full drag law; holdup, slip and the characteristic velocity, held to seven measured runs of a stirred column; flooding as the top of a curve, derived, with the flow ratio as a control; a diameter that is a range of 1.0 to 2.3 m until a pilot column is run; the trade between surface and capacity when the rotor turns faster; stage efficiency, HETS and interfacial tension from open reports; and the settling time that decides between a column and a row of mixer-settlers.  Nine worked examples, four problems with solutions and a quiz of seven.",
+    theory: "sec:extractor-hardware-read",
+    fedBy: "gui/src/ui/methods/extractorHardwareTable.json (bin/curate/c218_extractor_rows.py: 17 runs of choupoSolve and choupoProps on copies of a shipped case, ten measured runs, and the page's arithmetic of the vessel)",
+  },
   //  THE ENGINE SHIPPED FIRST AND NOTHING DREW IT (2026-08-19).  The
   //  `thielePellet` property operation solved the pellet BVP and published the
   //  intraparticle field on the live site for a day with no tool in this
@@ -2970,7 +3055,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Commodity chemicals as one directed graph of balanced routes from seven organic and four inorganic roots: the mass of each raw material behind a kilogram of product as a band (stoichiometric floor over the curator's yield), forced co-products from the equation, hydrogen per carbon atom derived from the stoichiometry, and the finding that the transition replaces the roots, not the leaves; one engine run (a conversion reactor on CO2 + 3 H2) sets the stoichiometry beside the records. Every yield band is the curator's estimate and is drawn as one.",
+    teaches: "Commodity chemicals as one directed graph of balanced routes from seven organic and four inorganic roots: the mass of each raw material behind a kilogram of product as a band (stoichiometric floor over the curator's yield), forced co-products from the equation, hydrogen per carbon atom derived from the stoichiometry, a filter by reaction family that shows what its routes share and the heat of each, and the finding that the transition replaces the roots, not the leaves; one engine run (a conversion reactor on CO2 + 3 H2) sets the stoichiometry beside the records. Every yield band is the curator's estimate and is drawn as one.",
     theory: "ch:balances",
   },
   //  COMMISSIONED 2026-11-02 (DEV.md 4c C195, the architect's scope after

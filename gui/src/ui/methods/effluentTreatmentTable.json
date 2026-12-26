@@ -1,0 +1,205 @@
+{
+ "_comment": "RECORDED native runs by bin/curate/c206_effluent_rows.py; --check re-runs. Do not edit.",
+ "streams": [
+  {
+   "case": "aniline01_gas_phase",
+   "stream": "wasteWater",
+   "family": "water",
+   "t": 313.18,
+   "vf": 7.6105e-05,
+   "kmol": 270.0159,
+   "kg": 5025.3,
+   "water": 4825.2,
+   "species": { "aniline": 199.96 },
+   "unwanted": 199.96
+  },
+  {
+   "case": "ChemicalPlantTutorial",
+   "stream": "Purge",
+   "family": "water",
+   "t": 320.0,
+   "vf": 0.0,
+   "kmol": 54.07839,
+   "kg": 1299.4,
+   "water": 772.64,
+   "species": { "ethanol": 512.97, "sucrose": 13.005 },
+   "unwanted": 525.98
+  },
+  {
+   "case": "acetonePlant",
+   "stream": "waterProduct",
+   "family": "water",
+   "t": 366.03,
+   "vf": 0.0,
+   "kmol": 35.77515,
+   "kg": 666.17,
+   "water": 635.2,
+   "species": { "isopropanol": 30.65, "acetone": 0.31916 },
+   "unwanted": 30.969
+  },
+  {
+   "case": "swro01_campoDalias",
+   "stream": "spentBrine",
+   "family": "brine",
+   "t": 298.18,
+   "vf": 0.0,
+   "kmol": 301889.2,
+   "kg": 5593800.0,
+   "water": 5228200.0,
+   "species": { "Cl": 201770.0, "Na": 113350.0, "SO4": 27506.0, "Mg": 12827.0, "Ca": 4122.7, "K": 3865.9 },
+   "unwanted": 365540.0
+  },
+  {
+   "case": "lithiumBrinePlant",
+   "stream": "raffinate",
+   "family": "brine",
+   "t": 298.15,
+   "vf": 0.0,
+   "kmol": 92.35321,
+   "kg": 1981.0,
+   "water": 1536.7,
+   "species": { "NaCl": 376.19, "LiCl": 17.199 },
+   "unwanted": 393.39
+  },
+  {
+   "case": "ammonia02_full_plant",
+   "stream": "purge",
+   "family": "gas",
+   "t": 250.0,
+   "vf": 1.0,
+   "kmol": 1033.179,
+   "kg": 11352.0,
+   "water": 0.0,
+   "species": { "NH3": 385.53 },
+   "unwanted": 385.53
+  },
+  {
+   "case": "ammoniaPEQ_baseCase",
+   "stream": "FlashGas",
+   "family": "gas",
+   "t": 238.15,
+   "vf": 1.0,
+   "kmol": 31.78823,
+   "kg": 531.82,
+   "water": 0.0,
+   "species": { "NH3": 507.98 },
+   "unwanted": 507.98
+  },
+  {
+   "case": "hda",
+   "stream": "Purge",
+   "family": "gas",
+   "t": 320.0,
+   "vf": 1.0,
+   "kmol": 99.14394,
+   "kg": 1574.7,
+   "water": 0.0,
+   "species": { "benzene": 90.307, "toluene": 12.093 },
+   "unwanted": 102.4
+  },
+  {
+   "case": "acetonePlant",
+   "stream": "offgas",
+   "family": "gas",
+   "t": 333.48,
+   "vf": 1.0,
+   "kmol": 42.45748,
+   "kg": 522.52,
+   "water": 20.318,
+   "species": { "acetone": 416.19, "isopropanol": 17.733 },
+   "unwanted": 433.93
+  },
+  {
+   "case": "aceticAcid02_plant",
+   "stream": "purge",
+   "family": "gas",
+   "t": 330.0,
+   "vf": 1.0,
+   "kmol": 4.345703,
+   "kg": 122.53,
+   "water": 0.0014865,
+   "species": { "CO": 121.02, "aceticAcid": 1.4873 },
+   "unwanted": 122.51
+  },
+  {
+   "case": "aceticAcid02_plant",
+   "stream": "offgas",
+   "family": "gas",
+   "t": 380.0,
+   "vf": 1.0,
+   "kmol": 1.624273,
+   "kg": 76.376,
+   "water": 0.01458,
+   "species": { "aceticAcid": 57.734, "CO": 18.494 },
+   "unwanted": 76.228
+  }
+ ],
+ "aniline": {
+  "kg": 12257.0,
+  "mwAniline": 93.12648,
+  "mwWater": 18.015,
+  "waste": { "nitrobenzene": 0.000585224, "H2": 0.022435, "aniline": 2.14721, "water": 267.8457 },
+  "wasteT": 313.18
+ },
+ "neutral": {
+  "strong": [
+   { "dose": 0, "pH": 1.625, "kW": 0.0 },
+   { "dose": 0.25, "pH": 1.75, "kW": -3.9138 },
+   { "dose": 0.5, "pH": 1.926, "kW": -7.8276 },
+   { "dose": 0.75, "pH": 2.227, "kW": -11.741 },
+   { "dose": 0.9, "pH": 2.625, "kW": -14.09 },
+   { "dose": 0.99, "pH": 3.625, "kW": -15.499 },
+   { "dose": 0.999, "pH": 4.625, "kW": -15.64 },
+   { "dose": 1, "pH": 7.0, "kW": -15.655 },
+   { "dose": 1.001, "pH": 9.375, "kW": -15.655 },
+   { "dose": 1.01, "pH": 10.375, "kW": -15.655 },
+   { "dose": 1.1, "pH": 11.373, "kW": -15.655 }
+  ],
+  "mixed": [
+   { "dose": 0, "pH": 1.909, "kW": 0.0 },
+   { "dose": 0.25, "pH": 2.208, "kW": -3.9139 },
+   { "dose": 0.5, "pH": 3.316, "kW": -7.8298 },
+   { "dose": 0.6, "pH": 4.115, "kW": -9.4049 },
+   { "dose": 0.75, "pH": 4.698, "kW": -11.77 },
+   { "dose": 0.9, "pH": 5.293, "kW": -14.135 },
+   { "dose": 0.99, "pH": 6.379, "kW": -15.554 },
+   { "dose": 1, "pH": 8.381, "kW": -15.711 },
+   { "dose": 1.01, "pH": 10.375, "kW": -15.712 },
+   { "dose": 1.1, "pH": 11.373, "kW": -15.712 }
+  ]
+ },
+ "neutralKg": 36106.0,
+ "strip": [
+  { "gas": 10, "stages": 6, "K": 3.628629, "left": 3.2292, "tOut": 321.81, "tGas": 329.69, "yOut": 0.15044, "gasKg": 280.13, "mwNH3": 17.03 },
+  { "gas": 20, "stages": 2, "K": 3.628629, "left": 2.6546, "tOut": 319.59, "tGas": 324.72, "yOut": 0.10496, "gasKg": 560.26, "mwNH3": 17.03 },
+  { "gas": 20, "stages": 6, "K": 3.628629, "left": 1.9897, "tOut": 316.19, "tGas": 327.65, "yOut": 0.13082, "gasKg": 560.26, "mwNH3": 17.03 },
+  { "gas": 20, "stages": 20, "K": 3.628629, "left": 1.6886, "tOut": 314.65, "tGas": 328.84, "yOut": 0.14205, "gasKg": 560.26, "mwNH3": 17.03 },
+  { "gas": 30, "stages": 6, "K": 3.628629, "left": 1.2945, "tOut": 313.32, "tGas": 325.29, "yOut": 0.10994, "gasKg": 840.39, "mwNH3": 17.03 },
+  { "gas": 30, "stages": 20, "K": 3.628629, "left": 0.93231, "tOut": 311.45, "tGas": 326.39, "yOut": 0.1194, "gasKg": 840.39, "mwNH3": 17.03 },
+  { "gas": 50, "stages": 6, "K": 3.628629, "left": 0.60884, "tOut": 311.31, "tGas": 321.47, "yOut": 0.080733, "gasKg": 1400.7, "mwNH3": 17.03 },
+  { "gas": 100, "stages": 6, "K": 3.628629, "left": 0.10661, "tOut": 313.21, "tGas": 315.57, "yOut": 0.046651, "gasKg": 2801.3, "mwNH3": 17.03 },
+  { "gas": 200, "stages": 6, "K": 3.628629, "left": 0.0015829, "tOut": 322.54, "tGas": 310.88, "yOut": 0.024383, "gasKg": 5602.6, "mwNH3": 17.03 }
+ ],
+ "still": { "x": 0.007952838, "kCold": 0.33111, "tBoil": 372.55, "kBoil": 3.4519, "kWaterBoil": 0.98034, "tGas": 315.57, "kWaterGas": 0.082831 },
+ "calcite": { "in": 0.03, "dissolved": 0.01236709, "solid": 0.01763291, "waterKg": 1744.697, "mw": 100.0869, "mwCa": 40.078, "pH": 6.0213, "t": 313.15 },
+ "thickener": { "feed": 250.03, "under": 700.0, "solids": 10.0, "liquid": 36.197, "overflow": 25.633, "underLiquid": 10.564, "area": 846.94, "rhoL": 997.05, "rhoS": 2710.0 },
+ "deck": { "muMax": 5.0, "KsBod5": 60.0, "decay": 0.08, "yieldVss": 0.6, "bod5PerUltimate": 0.67, "oxygenPerVss": 1.42, "t": 293.15 },
+ "kinetics": { "muMax": 5.0, "Ks": 89.55224, "decay": 0.08, "Y": 0.57084 },
+ "flow": 100.0,
+ "basin": [
+  { "age": 0.2, "feed": 500.0, "volume": 480.0, "S": 500.0, "X": 0, "oxygen": 0.0, "sludge": 0, "days": 60.0 },
+  { "age": 0.3, "feed": 500.0, "volume": 720.0, "S": 192.6502, "X": 171.3355, "oxygen": 13.601, "sludge": 17.134, "days": 60.0 },
+  { "age": 0.4, "feed": 500.0, "volume": 960.0, "S": 95.47305, "X": 223.7599, "oxygen": 18.077, "sludge": 22.376, "days": 60.0 },
+  { "age": 0.5, "feed": 500.0, "volume": 1200.0, "S": 63.79064, "X": 239.4286, "oxygen": 19.678, "sludge": 23.943, "days": 60.0 },
+  { "age": 1, "feed": 500.0, "volume": 2400.0, "S": 24.67256, "X": 251.237, "oxygen": 22.409, "sludge": 25.124, "days": 60.0 },
+  { "age": 2, "feed": 500.0, "volume": 4800.0, "S": 11.7512, "X": 240.2689, "oxygen": 24.798, "sludge": 24.027, "days": 60.0 },
+  { "age": 5, "feed": 500.0, "volume": 12000.0, "S": 5.312421, "X": 201.7053, "oxygen": 29.298, "sludge": 20.171, "days": 60.0 },
+  { "age": 10, "feed": 500.0, "volume": 24000.0, "S": 3.344274, "X": 157.5061, "oxygen": 33.915, "sludge": 15.751, "days": 120.0 },
+  { "age": 20, "feed": 500.0, "volume": 48000.0, "S": 2.390512, "X": 109.2521, "oxygen": 38.835, "sludge": 10.925, "days": 240.0 }
+ ],
+ "strength": [
+  { "age": 5, "feed": 250, "volume": 12000.0, "S": 5.312421, "X": 99.76961, "oxygen": 14.492, "sludge": 9.977, "days": 60.0 },
+  { "age": 5, "feed": 1000, "volume": 12000.0, "S": 5.312421, "X": 405.5767, "oxygen": 58.91, "sludge": 40.558, "days": 60.0 },
+  { "age": 5, "feed": 2000, "volume": 12000.0, "S": 5.312421, "X": 813.3196, "oxygen": 118.14, "sludge": 81.332, "days": 60.0 }
+ ]
+}

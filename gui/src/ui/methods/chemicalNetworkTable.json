@@ -1,0 +1,289 @@
+{
+ "_comment": "WRITTEN by bin/curate/c139_network_rows.py from native runs, records and Eurostat; --check re-runs the four fast ones. Do not edit.",
+ "records": {
+  "chlorine": { "record": "Cl2", "M": 70.906, "Tb": 239.18, "Hf": 0.0 },
+  "hydrogen": { "record": "H2", "M": 2.016, "Tb": 20.39, "Hf": 0.0 },
+  "caustic": { "record": "NaOH", "M": 39.997, "Tb": null, "Hf": null },
+  "salt": { "record": "NaCl", "M": 58.44, "Tb": null, "Hf": null },
+  "water": { "record": "water", "M": 18.015, "Tb": 373.15, "Hf": -241826.0, "HvapStandard": 44004.0 },
+  "methane": { "record": "CH4", "M": 16.043, "Tb": 111.66, "Hf": -74520.0 },
+  "carbonDioxide": { "record": "CO2", "M": 44.01, "Tb": 194.65, "Hf": -393520.0 },
+  "ethylene": { "record": "ethylene", "M": 28.054, "Tb": 169.42, "Hf": 52280.0 },
+  "propylene": { "record": "propylene", "M": 42.081, "Tb": 225.46, "Hf": 20410.0 },
+  "vinylChloride": { "record": "vinylChloride", "M": 62.49822, "Tb": 259.25, "Hf": 28450.0 },
+  "dichloroethane": { "record": "Dichloroethane", "M": 98.959, "Tb": 356.6496, "Hf": null },
+  "methanol": { "record": "methanol", "M": 32.042, "Tb": 337.85, "Hf": -200940.0 },
+  "ammonia": { "record": "NH3", "M": 17.03, "Tb": 239.82, "Hf": -45940.0 },
+  "benzene": { "record": "benzene", "M": 78.114, "Tb": 353.24, "Hf": 82930.0 },
+  "toluene": { "record": "toluene", "M": 92.141, "Tb": 383.78, "Hf": 50170.0 },
+  "aniline": { "record": "aniline", "M": 93.12648, "Tb": 457.17, "Hf": 87100.0 },
+  "acetone": { "record": "acetone", "M": 58.08, "Tb": 329.22, "Hf": -217100.0 },
+  "nitrobenzene": { "record": "nitrobenzene", "M": 123.1094, "Tb": 483.95, "Hf": 67500.0 },
+  "isopropanol": { "record": "isopropanol", "M": 60.09502, "Tb": 355.39, "Hf": -272700.0 },
+  "sulfuricAcid": { "record": "H2SO4", "M": 98.079, "Tb": null, "Hf": -813989.0 }
+ },
+ "naphtha": {
+  "ethylene": [ 0.28, 0.34 ],
+  "propylene": [ 0.13, 0.17 ]
+ },
+ "steamBoils": 457.2,
+ "aniline": {
+  "product_kg_h": 12256.65,
+  "nitrobenzene_kg_h": 16531.13,
+  "hydrogen_kg_h": 843.817,
+  "steam_kg_h": 55360.09,
+  "converted": 0.999932585788,
+  "effluent_kW": 37421.6439965,
+  "effluent_T": [ 695.980494764, 433.15 ],
+  "effluent_latent_kW": 0.0,
+  "feed_kW": 38354.8415125,
+  "feed_sensible_kW": 35540.2601661,
+  "feed_T": [ 321.825676238, 573.15 ],
+  "cooler_kW": 20500.7168749,
+  "compressor_kW": 600.0,
+  "columns_kW": 8234.393,
+  "columns_T": [ 379.0, 455.481811427 ]
+ },
+ "hda": { "benzene_kg_h": 7686.968, "toluene_kg_h": 9214.1, "hydrogen_kg_h": 215.1072, "methane_net_kg_h": 1597.291, "reactor_kW": 20502.49, "flash_kW": 21798.72, "closure": 100.0 },
+ "acetone": { "acetone_kg_h": 1547.736, "made_kg_h": 1974.801, "isopropanol_kg_h": 2092.134, "gas_hydrogen_kg_h": 68.27928, "gas_acetone_kg_h": 416.1938, "gas_kg_h": 522.5242, "steam_kW": 1880.5, "steam_T": 389.0, "reactor_kW": 828.6168, "closure": 100.0 },
+ "cell": { "chlorine": 70.906, "caustic": 79.994, "hydrogen": 2.016, "salt": 116.88, "water": 36.03, "closure": 100.0013 },
+ "cracking": { "ethane_in": 108.252, "ethane_out": 44.2742, "ethylene": 53.8234, "propylene": 0.467 },
+ "ammonia": { "hydrogenPerKg": 0.1802542045227515, "hydrogenCost": 2.0, "hydrogenSays": "in 2025 (January to October), the average cost of conventional hydrogen produced via SMR was a bit higher than 2 EUR/kg, following the price trend of natural gas" },
+ "publicSha256": "a338e3f69aec0d2ac5723b0e05fb98a7724be14cba7870b577f55f5f50e75643",
+ "public": {
+  "fetched": "2026-12-25",
+  "updated": { "DS-059358": "2026-12-15T11:00:00+0100", "DS-059359": "2026-10-20T11:00:00+0200", "DS-045409": "2026-12-16T11:00:00+0100", "nrg_pc_205": "2026-10-19T11:00:00+0200", "nrg_pc_203": "2026-10-19T11:00:00+0200" },
+  "products": {
+   "chlorine": {
+    "code": "20132111",
+    "years": {
+     "2019": { "value": 631641142, "valueFlag": "R", "valueBase": 30000000, "sold": 3939358425, "soldFlag": "R", "soldBase": 300000000, "made": 7306191530, "madeFlag": "R", "madeBase": 300000000, "exports": 35149571, "imports": 1105779 },
+     "2020": { "value": null, "valueFlag": "U", "valueBase": null, "sold": 3497761229, "soldFlag": null, "soldBase": null, "made": 6586002720, "madeFlag": "E", "madeBase": null, "exports": 28142645, "imports": 2435782 },
+     "2021": { "value": 990000000, "valueFlag": "R", "valueBase": 90000000, "sold": 3800000000, "soldFlag": "R", "soldBase": 200000000, "made": 6604227450, "madeFlag": null, "madeBase": null, "exports": 27484991, "imports": 824198 },
+     "2022": { "value": 910000000, "valueFlag": "R", "valueBase": 70000000, "sold": 3000000000, "soldFlag": "R", "soldBase": 300000000, "made": 6244465747, "madeFlag": null, "madeBase": null, "exports": 29322197, "imports": 995077 },
+     "2023": { "value": 800000000, "valueFlag": "R", "valueBase": 400000000, "sold": 2400000000, "soldFlag": "R", "soldBase": 600000000, "made": 5722236386, "madeFlag": null, "madeBase": null, "exports": 26768911, "imports": 1541591 },
+     "2024": { "value": 600000000, "valueFlag": "R", "valueBase": 40000000, "sold": 2800000000, "soldFlag": "R", "soldBase": 200000000, "made": 5808144370, "madeFlag": null, "madeBase": null, "exports": 24995092, "imports": 485721 }
+    },
+    "quantityUnit": "KG"
+   },
+   "caustic": {
+    "code": "20132527",
+    "years": {
+     "2019": { "value": 2587261198, "valueFlag": "R", "valueBase": 60000000, "sold": 6829979761, "soldFlag": null, "soldBase": null, "made": 6976948691, "madeFlag": "R", "madeBase": 400000000, "exports": 303484157, "imports": 946503160 },
+     "2020": { "value": 1957148856, "valueFlag": null, "valueBase": null, "sold": 6297002474, "soldFlag": null, "soldBase": null, "made": 7216793097, "madeFlag": "E", "madeBase": null, "exports": 431463791, "imports": 898123890 },
+     "2021": { "value": 2400000000, "valueFlag": "R", "valueBase": 600000000, "sold": 6594363724, "soldFlag": "E", "soldBase": null, "made": 7425056654, "madeFlag": null, "madeBase": null, "exports": 555023679, "imports": 817685780 },
+     "2022": { "value": 4930224139, "valueFlag": "E", "valueBase": null, "sold": 6341379119, "soldFlag": "E", "soldBase": null, "made": 6995311392, "madeFlag": null, "madeBase": null, "exports": 486229349, "imports": 998324862 },
+     "2023": { "value": 3580583324, "valueFlag": "E", "valueBase": null, "sold": 5821740043, "soldFlag": "E", "soldBase": null, "made": 6382854098, "madeFlag": "E", "madeBase": null, "exports": 612867142, "imports": 747371599 },
+     "2024": { "value": 2777331539, "valueFlag": null, "valueBase": null, "sold": 6237517945, "soldFlag": "E", "soldBase": null, "made": 6939183926, "madeFlag": null, "madeBase": null, "exports": 576549975, "imports": 724951181 }
+    },
+    "quantityUnit": "KG_NAOH"
+   },
+   "dichloroethane": {
+    "code": "20141353",
+    "years": {
+     "2019": { "value": 250000000, "valueFlag": "R", "valueBase": 50000000, "sold": 1000000000, "soldFlag": "R", "soldBase": 200000000, "made": 3252965173, "madeFlag": "R", "madeBase": 60000000, "exports": 173165102, "imports": 418388518 },
+     "2020": { "value": null, "valueFlag": "U", "valueBase": null, "sold": 1200000000, "soldFlag": "R", "soldBase": 200000000, "made": 3000000000, "madeFlag": "R", "madeBase": 300000000, "exports": 240472049, "imports": 373258008 },
+     "2021": { "value": 200000000, "valueFlag": "R", "valueBase": 100000000, "sold": 1000000000, "soldFlag": "R", "soldBase": 500000000, "made": 3220000000, "madeFlag": "R", "madeBase": 70000000, "exports": 196134547, "imports": 329220090 },
+     "2022": { "value": 400000000, "valueFlag": "R", "valueBase": 80000000, "sold": 910000000, "soldFlag": "R", "soldBase": 70000000, "made": 2713561737, "madeFlag": null, "madeBase": null, "exports": 179146646, "imports": 292939382 },
+     "2023": { "value": 180000000, "valueFlag": "R", "valueBase": 60000000, "sold": 600000000, "soldFlag": "R", "soldBase": 600000000, "made": 2100000000, "madeFlag": "R", "madeBase": 700000000, "exports": 270010237, "imports": 78797359 },
+     "2024": { "value": 240000000, "valueFlag": "R", "valueBase": 60000000, "sold": 900000000, "soldFlag": "R", "soldBase": 60000000, "made": 3026926110, "madeFlag": null, "madeBase": null, "exports": 267847082, "imports": 118745543 }
+    },
+    "quantityUnit": "KG"
+   },
+   "vinylChloride": {
+    "code": "20141371",
+    "years": {
+     "2019": { "value": 326627175, "valueFlag": null, "valueBase": null, "sold": 822829309, "soldFlag": null, "soldBase": null, "made": 4598132332, "madeFlag": null, "madeBase": null, "exports": 17677019, "imports": 91575627 },
+     "2020": { "value": 303868356, "valueFlag": "E", "valueBase": null, "sold": 879441980, "soldFlag": null, "soldBase": null, "made": 4882943882, "madeFlag": "E", "madeBase": null, "exports": 12629119, "imports": 89205090 },
+     "2021": { "value": 450000000, "valueFlag": "R", "valueBase": 90000000, "sold": 1000000000, "soldFlag": "R", "soldBase": 200000000, "made": 5169503894, "madeFlag": null, "madeBase": null, "exports": 81241971, "imports": 116280511 },
+     "2022": { "value": 600000000, "valueFlag": "R", "valueBase": 100000000, "sold": 800000000, "soldFlag": "R", "soldBase": 200000000, "made": 4437804569, "madeFlag": null, "madeBase": null, "exports": 67849999, "imports": 82272543 },
+     "2023": { "value": 300000000, "valueFlag": "R", "valueBase": 300000000, "sold": 400000000, "soldFlag": "R", "soldBase": 400000000, "made": 4004718614, "madeFlag": null, "madeBase": null, "exports": 80017463, "imports": 121970809 },
+     "2024": { "value": 600000000, "valueFlag": "R", "valueBase": 300000000, "sold": 700000000, "soldFlag": "R", "soldBase": 70000000, "made": 4430112718, "madeFlag": null, "madeBase": null, "exports": 49989306, "imports": 107789089 }
+    },
+    "quantityUnit": "KG"
+   },
+   "pvc": {
+    "code": "20163010",
+    "years": {
+     "2019": { "value": 3480062224, "valueFlag": "R", "valueBase": 80000000, "sold": 4953910010, "soldFlag": "R", "soldBase": 70000000, "made": 4960064327, "madeFlag": "R", "madeBase": 100000000, "exports": 1425967650, "imports": 504513532 },
+     "2020": { "value": 3392604970, "valueFlag": null, "valueBase": null, "sold": 4972955023, "soldFlag": null, "soldBase": null, "made": 4953948157, "madeFlag": "E", "madeBase": null, "exports": 1494676938, "imports": 373719401 },
+     "2021": { "value": 5431690985, "valueFlag": null, "valueBase": null, "sold": 5186598048, "soldFlag": null, "soldBase": null, "made": 4976724590, "madeFlag": null, "madeBase": null, "exports": 1227548385, "imports": 490973235 },
+     "2022": { "value": 6136623984, "valueFlag": "E", "valueBase": null, "sold": 4470793569, "soldFlag": "E", "soldBase": null, "made": 4286813666, "madeFlag": null, "madeBase": null, "exports": 1075001108, "imports": 537255182 },
+     "2023": { "value": 4374113942, "valueFlag": null, "valueBase": null, "sold": 4052056250, "soldFlag": "E", "soldBase": null, "made": 3782111783, "madeFlag": null, "madeBase": null, "exports": 1078983234, "imports": 660449584 },
+     "2024": { "value": 4033760053, "valueFlag": null, "valueBase": null, "sold": 4430789272, "soldFlag": "E", "soldBase": null, "made": 4258179778, "madeFlag": null, "madeBase": null, "exports": 1199227020, "imports": 408622327 }
+    },
+    "quantityUnit": "KG"
+   },
+   "ethylene": {
+    "code": "20141130",
+    "years": {
+     "2019": { "value": 7142132628, "valueFlag": null, "valueBase": null, "sold": 9817689027, "soldFlag": null, "soldBase": null, "made": 16628416309, "madeFlag": null, "madeBase": null, "exports": 280758738, "imports": 1418579590 },
+     "2020": { "value": 5461672447, "valueFlag": null, "valueBase": null, "sold": 9735333157, "soldFlag": null, "soldBase": null, "made": 16477749296, "madeFlag": "E", "madeBase": null, "exports": 419917128, "imports": 1297094111 },
+     "2021": { "value": 6547850681, "valueFlag": "E", "valueBase": null, "sold": 10000000000, "soldFlag": "R", "soldBase": 2000000000, "made": 15649568262, "madeFlag": null, "madeBase": null, "exports": 208194049, "imports": 889851883 },
+     "2022": { "value": 8245707370, "valueFlag": "E", "valueBase": null, "sold": 9087159767, "soldFlag": "E", "soldBase": null, "made": 12812265644, "madeFlag": null, "madeBase": null, "exports": 130155964, "imports": 1250333999 },
+     "2023": { "value": 5843888439, "valueFlag": "E", "valueBase": null, "sold": 7615488930, "soldFlag": "E", "soldBase": null, "made": 10837045975, "madeFlag": "E", "madeBase": null, "exports": 45260119, "imports": 1035946984 },
+     "2024": { "value": 6042685865, "valueFlag": null, "valueBase": null, "sold": 8082262489, "soldFlag": null, "soldBase": null, "made": 11641096974, "madeFlag": null, "madeBase": null, "exports": 7256857, "imports": 1162202227 }
+    },
+    "quantityUnit": "KG"
+   },
+   "propylene": {
+    "code": "20141140",
+    "years": {
+     "2019": { "value": 6751471743, "valueFlag": null, "valueBase": null, "sold": 9792446126, "soldFlag": null, "soldBase": null, "made": 12435085625, "madeFlag": null, "madeBase": null, "exports": 124453445, "imports": 845569901 },
+     "2020": { "value": 5100000000, "valueFlag": "R", "valueBase": 300000000, "sold": 10000000000, "soldFlag": "R", "soldBase": 500000000, "made": 11590565350, "madeFlag": "E", "madeBase": null, "exports": 93367177, "imports": 693422245 },
+     "2021": { "value": 6760445912, "valueFlag": "E", "valueBase": null, "sold": 9703100635, "soldFlag": "E", "soldBase": null, "made": 12109003905, "madeFlag": null, "madeBase": null, "exports": 119549939, "imports": 747921505 },
+     "2022": { "value": 7459171583, "valueFlag": null, "valueBase": null, "sold": 8574019066, "soldFlag": null, "soldBase": null, "made": 10663317141, "madeFlag": null, "madeBase": null, "exports": 199604910, "imports": 507722136 },
+     "2023": { "value": 5615845879, "valueFlag": "E", "valueBase": null, "sold": 8351873513, "soldFlag": "E", "soldBase": null, "made": 9480742043, "madeFlag": "E", "madeBase": null, "exports": 137375479, "imports": 212085434 },
+     "2024": { "value": 6036709647, "valueFlag": null, "valueBase": null, "sold": 9355265130, "soldFlag": null, "soldBase": null, "made": 10040697757, "madeFlag": null, "madeBase": null, "exports": 148034447, "imports": 224966748 }
+    },
+    "quantityUnit": "KG"
+   },
+   "benzene": {
+    "code": "20141223",
+    "years": {
+     "2019": { "value": 2955536004, "valueFlag": null, "valueBase": null, "sold": 5406482633, "soldFlag": null, "soldBase": null, "made": 5981353040, "madeFlag": null, "madeBase": null, "exports": 113144308, "imports": 1030258210 },
+     "2020": { "value": 2035456710, "valueFlag": null, "valueBase": null, "sold": 5254471425, "soldFlag": null, "soldBase": null, "made": 6153625486, "madeFlag": "E", "madeBase": null, "exports": 274572347, "imports": 1037537681 },
+     "2021": { "value": 4400000000, "valueFlag": "R", "valueBase": 400000000, "sold": 6290690842, "soldFlag": null, "soldBase": null, "made": 7308150656, "madeFlag": null, "madeBase": null, "exports": 136323880, "imports": 1124747593 },
+     "2022": { "value": 5069136403, "valueFlag": null, "valueBase": null, "sold": 5504236965, "soldFlag": "E", "soldBase": null, "made": 5511014049, "madeFlag": null, "madeBase": null, "exports": 319663008, "imports": 730239098 },
+     "2023": { "value": 3822490082, "valueFlag": "E", "valueBase": null, "sold": 5117771891, "soldFlag": "E", "soldBase": null, "made": 4761335104, "madeFlag": "E", "madeBase": null, "exports": 395051137, "imports": 455860315 },
+     "2024": { "value": 4213230339, "valueFlag": null, "valueBase": null, "sold": 5466116305, "soldFlag": null, "soldBase": null, "made": 5043010928, "madeFlag": null, "madeBase": null, "exports": 342449683, "imports": 541551298 }
+    },
+    "quantityUnit": "KG"
+   },
+   "toluene": {
+    "code": "20141225",
+    "years": {
+     "2019": { "value": 709769590, "valueFlag": "R", "valueBase": 40000, "sold": 1279401108, "soldFlag": "R", "soldBase": 5000, "made": 1111453016, "madeFlag": "R", "madeBase": 5000, "exports": 210931571, "imports": 50491828 },
+     "2020": { "value": 474208097, "valueFlag": null, "valueBase": null, "sold": 1249507037, "soldFlag": null, "soldBase": null, "made": 1139198854, "madeFlag": "E", "madeBase": null, "exports": 344980158, "imports": 26964219 },
+     "2021": { "value": 640000000, "valueFlag": "R", "valueBase": 80000000, "sold": 1000000000, "soldFlag": "R", "soldBase": 500000000, "made": 1121729708, "madeFlag": null, "madeBase": null, "exports": 322532024, "imports": 14039966 },
+     "2022": { "value": 977840548, "valueFlag": "E", "valueBase": null, "sold": 1096615778, "soldFlag": "E", "soldBase": null, "made": 1044351060, "madeFlag": null, "madeBase": null, "exports": 243199744, "imports": 23765837 },
+     "2023": { "value": 714114222, "valueFlag": null, "valueBase": null, "sold": 902197844, "soldFlag": null, "soldBase": null, "made": 1200000000, "madeFlag": "R", "madeBase": 600000000, "exports": 191505524, "imports": 20799645 },
+     "2024": { "value": 666378577, "valueFlag": null, "valueBase": null, "sold": 963343770, "soldFlag": null, "soldBase": null, "made": 1082528614, "madeFlag": null, "madeBase": null, "exports": 150902340, "imports": 43104537 }
+    },
+    "quantityUnit": "KG"
+   },
+   "aniline": {
+    "code": "20144151",
+    "years": {
+     "2019": { "value": 513506820, "valueFlag": null, "valueBase": null, "sold": 541632905, "soldFlag": "E", "soldBase": null, "made": 1069081876, "madeFlag": "E", "madeBase": null, "exports": 47725553, "imports": 393559274 },
+     "2020": { "value": 411336849, "valueFlag": "E", "valueBase": null, "sold": 553989447, "soldFlag": "E", "soldBase": null, "made": 1104399074, "madeFlag": "E", "madeBase": null, "exports": 53206388, "imports": 397134349 },
+     "2021": { "value": 720006878, "valueFlag": null, "valueBase": null, "sold": 589442310, "soldFlag": null, "soldBase": null, "made": 1232330069, "madeFlag": null, "madeBase": null, "exports": 61230816, "imports": 382922565 },
+     "2022": { "value": 963114616, "valueFlag": null, "valueBase": null, "sold": 484667201, "soldFlag": null, "soldBase": null, "made": 1047640283, "madeFlag": null, "madeBase": null, "exports": 43389982, "imports": 397216961 },
+     "2023": { "value": 500000000, "valueFlag": "R", "valueBase": 500000000, "sold": 400000000, "soldFlag": "R", "soldBase": 200000000, "made": 1106228994, "madeFlag": null, "madeBase": null, "exports": 84928682, "imports": 263027840 },
+     "2024": { "value": 976037562, "valueFlag": null, "valueBase": null, "sold": 665810142, "soldFlag": null, "soldBase": null, "made": 1428553447, "madeFlag": null, "madeBase": null, "exports": 96050558, "imports": 293685295 }
+    },
+    "quantityUnit": "KG"
+   },
+   "acetone": {
+    "code": "20146211",
+    "years": {
+     "2019": { "value": 488584972, "valueFlag": null, "valueBase": null, "sold": 1274691518, "soldFlag": null, "soldBase": null, "made": 1426417659, "madeFlag": "E", "madeBase": null, "exports": 263028233, "imports": 117031494 },
+     "2020": { "value": 487515216, "valueFlag": null, "valueBase": null, "sold": 1195044513, "soldFlag": null, "soldBase": null, "made": 1368397742, "madeFlag": "E", "madeBase": null, "exports": 206451428, "imports": 112525904 },
+     "2021": { "value": 1133443786, "valueFlag": null, "valueBase": null, "sold": 1323436816, "soldFlag": "E", "soldBase": null, "made": 1475624690, "madeFlag": null, "madeBase": null, "exports": 241002295, "imports": 121761970 },
+     "2022": { "value": 552635598, "valueFlag": null, "valueBase": null, "sold": 1012823189, "soldFlag": "E", "soldBase": null, "made": 1112437857, "madeFlag": null, "madeBase": null, "exports": 161026885, "imports": 78029618 },
+     "2023": { "value": 431735756, "valueFlag": null, "valueBase": null, "sold": 881519673, "soldFlag": "E", "soldBase": null, "made": 939600347, "madeFlag": null, "madeBase": null, "exports": 116223963, "imports": 97792943 },
+     "2024": { "value": 429612277, "valueFlag": null, "valueBase": null, "sold": 953089905, "soldFlag": "E", "soldBase": null, "made": 906247621, "madeFlag": null, "madeBase": null, "exports": 137131791, "imports": 84669391 }
+    },
+    "quantityUnit": "KG"
+   },
+   "methanol": {
+    "code": "20142210",
+    "years": {
+     "2019": { "value": 599167208, "valueFlag": "R", "valueBase": 200000000, "sold": 1200000000, "soldFlag": "R", "soldBase": 600000000, "made": 2400000000, "madeFlag": "R", "madeBase": 600000000, "exports": 465543413, "imports": 6504716635 },
+     "2020": { "value": 280000000, "valueFlag": "R", "valueBase": 40000000, "sold": 1800000000, "soldFlag": "R", "soldBase": 600000000, "made": 2200000000, "madeFlag": "R", "madeBase": 200000000, "exports": 566898491, "imports": 5174675512 },
+     "2021": { "value": 450000000, "valueFlag": "R", "valueBase": 90000000, "sold": 1800000000, "soldFlag": "R", "soldBase": 600000000, "made": 2100000000, "madeFlag": "R", "madeBase": 700000000, "exports": 400254331, "imports": 6400840843 },
+     "2022": { "value": 400000000, "valueFlag": "R", "valueBase": 40000000, "sold": 980000000, "soldFlag": "R", "soldBase": 70000000, "made": 1117654342, "madeFlag": null, "madeBase": null, "exports": 360831482, "imports": 5924732056 },
+     "2023": { "value": 200000000, "valueFlag": "R", "valueBase": 100000000, "sold": 1000000000, "soldFlag": "R", "soldBase": 500000000, "made": 900000000, "madeFlag": "R", "madeBase": 300000000, "exports": 344604434, "imports": 5943975578 },
+     "2024": { "value": 300000000, "valueFlag": "R", "valueBase": 30000000, "sold": 800000000, "soldFlag": "R", "soldBase": 200000000, "made": 1200000000, "madeFlag": "R", "madeBase": 300000000, "exports": 427328410, "imports": 6398715031 }
+    },
+    "quantityUnit": "KG"
+   },
+   "ammonia": {
+    "code": "20151075",
+    "years": {
+     "2019": { "value": 827010292, "valueFlag": "R", "valueBase": 30000000, "sold": 2332317164, "soldFlag": "R", "soldBase": 60000000, "made": 11686660684, "madeFlag": "R", "madeBase": 400000000, "exports": null, "imports": null },
+     "2020": { "value": 705895307, "valueFlag": null, "valueBase": null, "sold": 2789690818, "soldFlag": null, "soldBase": null, "made": 12040710519, "madeFlag": "E", "madeBase": null, "exports": null, "imports": null },
+     "2021": { "value": 1200000000, "valueFlag": "R", "valueBase": 300000000, "sold": 3000000000, "soldFlag": "R", "soldBase": 300000000, "made": 11205534595, "madeFlag": null, "madeBase": null, "exports": null, "imports": null },
+     "2022": { "value": 3500000000, "valueFlag": "R", "valueBase": 500000000, "sold": 3000000000, "soldFlag": "R", "soldBase": 500000000, "made": 8376203078, "madeFlag": null, "madeBase": null, "exports": null, "imports": null },
+     "2023": { "value": 1200000000, "valueFlag": "R", "valueBase": 300000000, "sold": 2000000000, "soldFlag": "R", "soldBase": 500000000, "made": 8545422378, "madeFlag": null, "madeBase": null, "exports": null, "imports": null },
+     "2024": { "value": 1600000000, "valueFlag": "R", "valueBase": 400000000, "sold": 2700000000, "soldFlag": "R", "soldBase": 300000000, "made": 9488447257, "madeFlag": null, "madeBase": null, "exports": null, "imports": null }
+    },
+    "quantityUnit": "KG_N"
+   },
+   "urea": {
+    "code": "20153130",
+    "years": {
+     "2019": { "value": 1268309186, "valueFlag": "R", "valueBase": 40000000, "sold": 2417781725, "soldFlag": "R", "soldBase": 50000000, "made": 2858130466, "madeFlag": "R", "madeBase": 50000000, "exports": 513534322, "imports": 1889047648 },
+     "2020": { "value": 1188650043, "valueFlag": null, "valueBase": null, "sold": 2448345971, "soldFlag": null, "soldBase": null, "made": 2924218871, "madeFlag": "E", "madeBase": null, "exports": 522190671, "imports": 1859353030 },
+     "2021": { "value": 1631323346, "valueFlag": null, "valueBase": null, "sold": 2033347455, "soldFlag": "E", "soldBase": null, "made": 2654688987, "madeFlag": null, "madeBase": null, "exports": 335054663, "imports": 2128699848 },
+     "2022": { "value": 2720626334, "valueFlag": null, "valueBase": null, "sold": 1609240291, "soldFlag": "E", "soldBase": null, "made": 1971753265, "madeFlag": null, "madeBase": null, "exports": 380730905, "imports": 3062746561 },
+     "2023": { "value": 1385956487, "valueFlag": null, "valueBase": null, "sold": 1519964074, "soldFlag": "E", "soldBase": null, "made": 2005468043, "madeFlag": null, "madeBase": null, "exports": 363042102, "imports": 2940197392 },
+     "2024": { "value": 1285952201, "valueFlag": null, "valueBase": null, "sold": 1554792556, "soldFlag": "E", "soldBase": null, "made": 2085727596, "madeFlag": null, "madeBase": null, "exports": 381571511, "imports": 2731727481 }
+    },
+    "quantityUnit": "KG_N"
+   },
+   "sulfuricAcid": {
+    "code": "20132434",
+    "years": {
+     "2019": { "value": 607792362, "valueFlag": "R", "valueBase": 10000000, "sold": 10637190614, "soldFlag": "R", "soldBase": 80000000, "made": 17372035142, "madeFlag": "R", "madeBase": 30000000, "exports": null, "imports": null },
+     "2020": { "value": 510716128, "valueFlag": null, "valueBase": null, "sold": 10521872810, "soldFlag": null, "soldBase": null, "made": 17708010256, "madeFlag": "E", "madeBase": null, "exports": null, "imports": null },
+     "2021": { "value": 673902865, "valueFlag": null, "valueBase": null, "sold": 11358979848, "soldFlag": "E", "soldBase": null, "made": 18115575908, "madeFlag": null, "madeBase": null, "exports": null, "imports": null },
+     "2022": { "value": 1154372947, "valueFlag": "E", "valueBase": null, "sold": 10917826355, "soldFlag": "E", "soldBase": null, "made": 17100000000, "madeFlag": "R", "madeBase": 900000000, "exports": null, "imports": null },
+     "2023": { "value": 748705793, "valueFlag": null, "valueBase": null, "sold": 10461036370, "soldFlag": "E", "soldBase": null, "made": 14702184506, "madeFlag": null, "madeBase": null, "exports": null, "imports": null },
+     "2024": { "value": 778492098, "valueFlag": null, "valueBase": null, "sold": 10202479549, "soldFlag": "E", "soldBase": null, "made": 14203987979, "madeFlag": null, "madeBase": null, "exports": null, "imports": null }
+    },
+    "quantityUnit": "KG_H2SO4"
+   },
+   "hydrogen": {
+    "code": "20111150",
+    "years": {
+     "2019": { "value": 1153258712, "valueFlag": "R", "valueBase": 90000000, "sold": 9639582000, "soldFlag": "R", "soldBase": 700000000, "made": 15168855722, "madeFlag": "E", "madeBase": null, "exports": 5811027, "imports": 803066 },
+     "2020": { "value": 945957350, "valueFlag": null, "valueBase": null, "sold": 8455592777, "soldFlag": null, "soldBase": null, "made": 14000000000, "madeFlag": "R", "madeBase": 1000000000, "exports": 5771702, "imports": 593123 },
+     "2021": { "value": 1687274383, "valueFlag": "E", "valueBase": null, "sold": 8667235436, "soldFlag": "E", "soldBase": null, "made": 14000000000, "madeFlag": "R", "madeBase": 2000000000, "exports": 7739630, "imports": 739497 },
+     "2022": { "value": 3600000000, "valueFlag": "R", "valueBase": 200000000, "sold": 8000000000, "soldFlag": "R", "soldBase": 800000000, "made": 12917972331, "madeFlag": null, "madeBase": null, "exports": 6689818, "imports": 725738 },
+     "2023": { "value": 2000000000, "valueFlag": "R", "valueBase": 500000000, "sold": 8100000000, "soldFlag": "R", "soldBase": 900000000, "made": 13048226365, "madeFlag": "E", "madeBase": null, "exports": 6966941, "imports": 1030410 },
+     "2024": { "value": 1666271761, "valueFlag": null, "valueBase": null, "sold": 7200000000, "soldFlag": "R", "soldBase": 600000000, "made": 16400000000, "madeFlag": "R", "madeBase": 200000000, "exports": 11094453, "imports": 1845683 }
+    },
+    "quantityUnit": "M3"
+   }
+  },
+  "customs": {
+   "ammonia": {
+    "code": "28141000",
+    "years": {
+     "2019": { "importValue": 788532306, "imports": 3253605000.0, "exportValue": 36711693, "exports": 114415800.0 },
+     "2020": { "importValue": 527092459, "imports": 2585566000.0, "exportValue": 37595802, "exports": 145365400.0 },
+     "2021": { "importValue": 1347219656, "imports": 2965595000.0, "exportValue": 51270336, "exports": 103379400.0 },
+     "2022": { "importValue": 3183152657, "imports": 2645453000.0, "exportValue": 151954127, "exports": 119973400.0 },
+     "2023": { "importValue": 1240605077, "imports": 2043706000.0, "exportValue": 44881759, "exports": 87354490.0 },
+     "2024": { "importValue": 1119459339, "imports": 2081912000.0, "exportValue": 72126547, "exports": 157960000.0 },
+     "2025": { "importValue": 1427171639, "imports": 2693549000.0, "exportValue": 52150666, "exports": 98693590.0 }
+    }
+   },
+   "sulfuricAcid": {
+    "code": "28070000",
+    "years": {
+     "2019": { "importValue": 25702333, "imports": 164934600.0, "exportValue": 143768248, "exports": 2790582000.0 },
+     "2020": { "importValue": 27645900, "imports": 209201700.0, "exportValue": 94392238, "exports": 3205114000.0 },
+     "2021": { "importValue": 30575820, "imports": 211967400.0, "exportValue": 206562339, "exports": 3001042000.0 },
+     "2022": { "importValue": 44114833, "imports": 194318900.0, "exportValue": 336271240, "exports": 2957115000.0 },
+     "2023": { "importValue": 32501777, "imports": 162425400.0, "exportValue": 179412180, "exports": 3819330000.0 },
+     "2024": { "importValue": 43906175, "imports": 332771200.0, "exportValue": 250318065, "exports": 3591949000.0 },
+     "2025": { "importValue": 55793032, "imports": 352269600.0, "exportValue": 320518147, "exports": 3272936000.0 }
+    }
+   }
+  },
+  "energy": {
+   "electricity": {
+    "dataset": "nrg_pc_205",
+    "band": "MWH_GE150000",
+    "halves": { "2019-S1": 0.0553, "2019-S2": 0.0509, "2020-S1": 0.0462, "2020-S2": 0.049, "2021-S1": 0.0574, "2021-S2": 0.0988, "2022-S1": 0.1549, "2022-S2": 0.1876, "2023-S1": 0.1358, "2023-S2": 0.1229, "2024-S1": 0.0975, "2024-S2": 0.1092, "2025-S1": 0.1026, "2025-S2": 0.0998, "2026-S1": 0.1022 }
+   },
+   "gas": {
+    "dataset": "nrg_pc_203",
+    "band": "GJ_GE4000000",
+    "halves": { "2019-S1": 0.0211, "2019-S2": 0.0168, "2020-S1": 0.0142, "2020-S2": 0.0136, "2021-S1": 0.0203, "2021-S2": 0.049, "2022-S1": 0.0789, "2022-S2": 0.1064, "2023-S1": 0.0545, "2023-S2": 0.0407, "2024-S1": 0.0343, "2024-S2": 0.0368, "2025-S1": 0.0426, "2025-S2": 0.0335, "2026-S1": 0.04 }
+   }
+  }
+ }
+}

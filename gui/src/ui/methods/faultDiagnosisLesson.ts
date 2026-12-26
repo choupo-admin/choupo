@@ -151,6 +151,8 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta T_{\\mathrm{lm}}", means: "{@log-mean-difference|log-mean temperature difference} of a counter-current exchanger", unit: "K" },
       { sym: "\\Delta T_1 \\,/\\, \\Delta T_2", means: "the temperature differences between the streams at the two ends of the exchanger", unit: "K" },
     ],
+    leadsTo: { tool: "plant-historian", toolLabel: "Plant historian", stepTitle: "A slow change that no alarm saw",
+      body: "That chapter reads two weeks of a tank under a controller, where the temperature itself shows nothing, and lets the reader find what happened." },
   },
   {
     n: 9,

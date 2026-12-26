@@ -8707,6 +8707,431 @@
           }
         }
       ]
+    },
+    "biorefinery-reactions": {
+      "references": [
+        {
+          "text": "Huber, G. W.; Iborra, S.; Corma, A. (2006). Synthesis of Transportation Fuels from Biomass: Chemistry, Catalysts, and Engineering. Chemical Reviews 106(9), 4044–4098.",
+          "doi": "10.1021/cr068360d",
+          "note": "A review of the routes from biomass to fuels, for further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/cr068360d: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Thornton, W. M. (1917). The relation of oxygen to the heat of combustion of organic compounds. The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science 33(194), 196–203.",
+          "doi": "10.1080/14786440208635627",
+          "note": "An early paper on the heat of combustion per unit of oxygen, the band of section 3.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/14786440208635627: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Roels, J. A. (1980). Application of macroscopic principles to microbial metabolism. Biotechnology and Bioengineering 22(12), 2457–2514.",
+          "doi": "10.1002/bit.260221202",
+          "note": "Balances of elements and of the degree of reduction applied to microorganisms.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/bit.260221202: author, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Buswell, A. M.; Mueller, H. F. (1952). Mechanism of Methane Fermentation. Industrial & Engineering Chemistry 44(3), 550–552.",
+          "doi": "10.1021/ie50507a033",
+          "note": "The stoichiometry of methane fermentation in section 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50507a033: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        }
+      ]
+    },
+    "effluent-treatment": {
+      "references": [
+        {
+          "text": "European Commission (2016). Commission Implementing Decision (EU) 2016/902 of 30 May 2016 establishing best available techniques (BAT) conclusions, under Directive 2010/75/EU of the European Parliament and of the Council, for common waste water and waste gas treatment/management systems in the chemical sector. Official Journal of the European Union L 152, 9.6.2016, 23–42.",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016D0902",
+          "note": "The limits of Example 2, the loads from which they apply, the condition of 90 % removal, and the advice against dilution.",
+          "verified": {
+            "method": "official",
+            "evidence": "eur-lex.europa.eu HTML opened: section 3.4, Table 1 (COD 30-100 mg/l, above 10 t/yr; TSS 5,0-35 mg/l, above 3,5 t/yr), its note on COD up to 300 mg/l at 90 % abatement with a low-loaded biological step or nitrification, yearly averages, and the text on pretreatment close to the source to avoid dilution",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Moore, L. (2020). #4: Introduction to Activated Sludge Biokinetics. Training slides, October 2020. Oak Ridge National Laboratory, U.S. Department of Energy Better Plants Program.",
+          "url": "https://bptraining.ornl.gov/wp-content/uploads/2021/09/04-Introduction-to-Activated-Sludge-Biokinetics.pdf",
+          "note": "Slide 12: the typical growth values of sewage at 20 °C used in Examples 8 to 11.  Slide 9: the formula for what is left.  Slide 13: the usual concentration of organisms in the tank.  Slide 18: the grams of oxygen for each gram of organisms.",
+          "verified": {
+            "method": "official",
+            "evidence": "bptraining.ornl.gov PDF opened: slide 12 (mu_max 5.0 1/d, range 2-10; Ks 60 mg/L BOD5, 25-100; ke 0.08 1/d, 0.05-0.15; Y 0.6 VSS/BOD5, 0.4-0.8), slide 9 (effluent substrate), slide 13 (1500-3000 mg/L complete mix), slide 18 (the oxygen balance, with 0.67 BOD5 per ultimate demand and 1.42 g O2 per g VSS)",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Wang, J.-L.; Mao, Z.-Y.; Wu, W.-Z. (2003). Microbial Degradation of Aniline by Bacterial Consortium. Biomedical and Environmental Sciences 16, 398–404.",
+          "url": "https://www.besjournal.com/fileSWYXYHJKX/journal/article/swyxyhjkx/2003/4/PDF/bes200304011.pdf",
+          "note": "A culture from the sludge of a chemical plant that degraded aniline up to 500 mg/L, quoted for the aniline water.",
+          "verified": {
+            "method": "official",
+            "evidence": "besjournal.com PDF opened, first page with the abstract read: consortium isolated from activated sludge treating chemical waste water, growth at 50-500 mg/L of aniline, effective degradation up to 500 mg/L; the rest of the paper was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Lawrence, A. W.; McCarty, P. L. (1970). Unified Basis for Biological Treatment Design and Operation. Journal of the Sanitary Engineering Division 96(3), 757–778.",
+          "doi": "10.1061/jsedai.0001126",
+          "note": "The classic paper that made the age of the sludge the design variable of a biological basin; a place to read further.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1061/jsedai.0001126: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Herbert, D.; Elsworth, R.; Telling, R. C. (1956). The Continuous Culture of Bacteria; a Theoretical and Experimental Study. Journal of General Microbiology 14(3), 601–622.",
+          "doi": "10.1099/00221287-14-3-601",
+          "note": "The steady state of a stirred culture and its washout, for further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1099/00221287-14-3-601: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Mazzoleni, S.; Landi, C.; Cartenì, F.; de Alteriis, E.; Giannino, F.; Paciello, L.; Parascandola, P. (2015). A novel process-based model of microbial growth: self-inhibition in Saccharomyces cerevisiae aerobic fed-batch cultures. Microbial Cell Factories 14(1).",
+          "doi": "10.1186/s12934-015-0295-4",
+          "note": "The fed-batch case whose records of substances counted by mass the biological basin reuses; none of its growth values are used here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1186/s12934-015-0295-4: authors, title, journal, volume, issue and year matched; cited in the case ctrl23",
+            "date": "2026-12-25"
+          }
+        }
+      ]
+    },
+    "chemical-network": {
+      "references": [
+        {
+          "text": "Stadtherr, M. A.; Rudd, D. F. (1976). Systems study of the petrochemical industry. Chemical Engineering Science 31(11), 1019–1028.",
+          "doi": "10.1016/0009-2509(76)87022-4",
+          "note": "The industry written as one linear network of processes; cited for the idea.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(76)87022-4: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Brinkmann, T.; Giner Santonja, G.; Schorcht, F.; Roudier, S.; Delgado Sancho, L. (2014). Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali. European Commission, Joint Research Centre, EUR 26844 EN.",
+          "doi": "10.2791/13138",
+          "note": "The electricity of membrane cells (section 3.3.4.3.4), the hydrogen sent to the air (Table 3.27) and the share of the chlorine used on the same or an adjacent site.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "title page, report number, ISBN 978-92-79-40945-5 and DOI read in the PDF; the sections quoted read there",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Eurostat (2026). Sold production, exports and imports (DS-059358), and Total production (DS-059359).",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-059358/default/table",
+          "note": "Every sold unit value, and the trade and production of section 7.",
+          "verified": {
+            "method": "official",
+            "evidence": "read through the public interface of the Comext dissemination service for the EU of 27 and the years 2019 to 2024; codes, flags and rounding bases stored with the values",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Eurostat (2026). EU trade since 1988 by HS2-4-6 and CN8 (DS-045409).",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table",
+          "note": "Trade of ammonia and of sulfuric acid, and the unit value of the ammonia that the EU imports.",
+          "verified": {
+            "method": "official",
+            "evidence": "read through the public interface of the Comext dissemination service for the EU of 27 against all countries outside it",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Eurostat (2026). Electricity prices for non-household consumers, half-yearly data (nrg_pc_205), and Gas prices for non-household consumers, half-yearly data (nrg_pc_203).",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table",
+          "note": "The energy prices: the largest band of consumption, recoverable taxes left out.",
+          "verified": {
+            "method": "official",
+            "evidence": "read through the public interface of the dissemination service; the band and the tax setting are stored with the values",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Lieberman, M. B. (1991). Determinants of Vertical Integration: An Empirical Test. The Journal of Industrial Economics 39(5), 451–466.",
+          "doi": "10.2307/2098455",
+          "note": "Determinants of integration tested on chemical products.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2098455: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Chertow, M. R. (2000). Industrial Symbiosis: Literature and Taxonomy. Annual Review of Energy and the Environment 25(1), 313–337.",
+          "doi": "10.1146/annurev.energy.25.1.313",
+          "note": "How plants that share a site exchange what they do not need; further reading for section 6.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1146/annurev.energy.25.1.313: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Ehrenfeld, J.; Gertler, N. (1997). Industrial Ecology in Practice: The Evolution of Interdependence at Kalundborg. Journal of Industrial Ecology 1(1), 67–79.",
+          "doi": "10.1162/jiec.1997.1.1.67",
+          "note": "A real site where plants exchange steam and by-products; further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1162/jiec.1997.1.1.67: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Jacobsen, N. B. (2006). Industrial Symbiosis in Kalundborg, Denmark: A Quantitative Assessment of Economic and Environmental Aspects. Journal of Industrial Ecology 10(1–2), 239–255.",
+          "doi": "10.1162/108819806775545411",
+          "note": "The same site with figures; further reading.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1162/108819806775545411: authors, title, journal, volume, issue, pages and year matched; the text was not read",
+            "date": "2026-12-25"
+          }
+        }
+      ]
+    },
+    "plant-historian": {
+      "references": [
+        {
+          "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
+          "note": "Further reading on process monitoring: limits, balances and charts; the source of no number here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "bibliographic record carried from fault-diagnosis, where the title page and Chapter 21 were read (2026-11-21); not read again for this chapter",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Narasimhan, S.; Jordache, C. (2000). Data Reconciliation and Gross Error Detection: An Intelligent Use of Process Data. Gulf Professional Publishing. ISBN 978-0-88415-255-2.",
+          "note": "Further reading on balances of plant data that do not close; the source of no number here.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "Crossref chapter records under this ISBN (Elsevier): 'Linear Steady-State Data Reconciliation' pp. 59-84, doi 10.1016/b978-088415255-2/50004-5; 'Introduction to Gross Error Detection' pp. 174-225, doi 10.1016/b978-088415255-2/50008-2 (C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "extractor-hardware": {
+      "references": [
+        {
+          "text": "Burkhart, L. (1979). Survey of simulation methods for modeling pulsed sieve-plate extraction columns. UCRL-15101, Ames Laboratory.",
+          "doi": "10.2172/6037742",
+          "note": "The slip relation of Gayler, Roberts and Pratt, the flooding point derived from it, where it fails, and the effect of the direction of transfer (section 6 of the report).  Open report.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the open PDF of OSTI read: printed pages 38 to 40 as pictures (equations 6.1 to 6.6, the factor 2.6 for water, acetone and toluene), pages 44 and 48 to 50 as text; title, author and year from api.crossref.org/works/10.2172/6037742; equation 6.5 is printed with the square inside the bracket, and the derivation gives (1 - 2e)(1 - e)^2, which is what equation 6.6 needs",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Geier, R. G.; Browne, L. M. (1977). Solvent extraction equipment evaluation study. Part 1. Review of the literature. BNWL-2186 (Pt. 1), Battelle Pacific Northwest Laboratories.",
+          "doi": "10.2172/7310396",
+          "note": "Test columns with methyl isobutyl ketone, water and acetic acid (Table 42), other heights of a stage, stage efficiencies, and the 50 % of capacity of section 6.  Open report.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the open PDF of OSTI; every number used was read again on the picture of its printed page: 5-2 (Table 42), 2-57 (2 to 4 in.), 2-61 (2.5 ft), 2-63 (5.5 to 12.5 ft), 2-64 (50 % of capacity), 3-2 (99 %), 3-21 (75 %), 5-3 (2 to 15 %); title, authors and year from api.crossref.org/works/10.2172/7310396",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Torkaman, R.; Rovais, M. R. A.; Asadollahzadeh, M.; Torab-Mostaedi, M.; Saremi, M. (2024). Establishing forward mixing model to mass transfer overview in multi-impeller agitated column for rare Earth extraction process. Scientific Reports 14, 4902.",
+          "doi": "10.1038/s41598-024-52961-0",
+          "note": "The ten measured runs of sections 4 and 7: Table 1.  Open access, CC BY 4.0.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/s41598-024-52961-0: authors, title, journal, volume 14, article 4902, year 2024 and the license CC BY 4.0 matched; Table 1 and the paragraph on the column (113 mm by 700 mm) read in the full text of PMC10901875",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Ravandeh, A.; Khooshechin, S. (2025). Prediction of drop size distribution and mean drop size in an L-shaped pulsed packed column using artificial neural network (ANN) model and semi-empirical correlation. Scientific Reports 15, 25903.",
+          "doi": "10.1038/s41598-025-10084-0",
+          "note": "Densities and interfacial tensions of toluene and water and of butyl acetate and water at 20 °C: Table 2.  Open access, CC BY 4.0.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/s41598-025-10084-0: authors, title, journal, volume 15, article 25903, year 2025 and the license CC BY 4.0 matched; Table 2 read in the full text of PMC12267646 and its row labels on their pictures (rho_c, rho_d, mu_c, mu_d, sigma)",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "A textbook treatment of extractors and of their stages.  Further reading; no number of it is used here.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780070651760: title, '3d ed.', McGraw-Hill, 1980, author Robert Ewald Treybal (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "gas-emissions": {
+      "references": [
+        {
+          "text": "European Commission (2022). Commission Implementing Decision (EU) 2022/2427 of 6 December 2022 establishing the best available techniques (BAT) conclusions, under Directive 2010/75/EU of the European Parliament and of the Council on industrial emissions, for common waste gas management and treatment systems in the chemical sector. Official Journal of the European Union L 318, 12.12.2022, p. 157.",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022D2427",
+          "note": "Every level of the chapter, the order of the steps, the reference oxygen of 3 % for furnaces and none for other sources, and the temperature window of ammonia.",
+          "verified": {
+            "method": "official",
+            "evidence": "EUR-Lex HTML text opened (OJ L 318/157): reference conditions 273,15 K and 101,3 kPa dry; reference oxygen 3 dry vol-% for process furnaces, no correction for other sources; benzene <0,5-1, TVOC <1-20 mg C, dust <1-5, NOx of thermal oxidation 5-130, NH3 2-10 mg/Nm3; ammonia slip <0,5-8; SNCR window 800-1000 C",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Sorrels, J. L.; Baynham, A.; Randall, D.; Hancy, C. (2017). Incinerators and Oxidizers. Chapter 2 of Section 3.2 in EPA Air Pollution Control Cost Manual, 7th edition. U.S. Environmental Protection Agency.",
+          "url": "https://www.epa.gov/sites/default/files/2017-12/documents/oxidizersincinerators_chapter2_7theditionfinal.pdf",
+          "note": "The temperatures quoted for the destruction of benzene and for units in the field, the quarter of the explosive limit, and the units that run without fuel.",
+          "verified": {
+            "method": "official",
+            "evidence": "epa.gov PDF opened: Table 2.2 (benzene, 99.99 % in 1 s, 1,350 F, theoretical), section 2.2.2 (1600 F and 0.75 s for 98 % from field tests; mixing), section 2.2 (streams generally diluted below 25 % LEL, 25-50 % with monitors; self-sustaining above 3 to 10 % of the LEL)",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "National Institute for Occupational Safety and Health (2019). NIOSH Pocket Guide to Chemical Hazards: Acetone. Centers for Disease Control and Prevention.",
+          "url": "https://www.cdc.gov/niosh/npg/npgd0004.html",
+          "note": "The lower explosive limit of acetone in air, 2.5 % by volume, and its freezing point, −140 °F.",
+          "verified": {
+            "method": "official",
+            "evidence": "cdc.gov page opened: Lower Explosive Limit 2.5%, Freezing Point -140°F; page last reviewed October 30, 2019",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Chase, M. W. (1998). NIST-JANAF Thermochemical Tables, 4th edition: Nitrogen Oxide (NO), table N-005. National Institute of Standards and Technology.",
+          "url": "https://janaf.nist.gov/tables/N-005.html",
+          "note": "The Gibbs energy of formation of nitrogen oxide at 1000 K, used by hand in Example 6.",
+          "verified": {
+            "method": "official",
+            "evidence": "janaf.nist.gov table N-005 opened: delta-f G at 1000 K = 77.775 kJ/mol",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Miller, J. A.; Bowman, C. T. (1989). Mechanism and modeling of nitrogen chemistry in combustion. Prog. Energy Combust. Sci. 15(4), 287–338.",
+          "doi": "10.1016/0360-1285(89)90017-8",
+          "note": "The mechanism and the experiment behind the seventeen vessels of Example 7.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0360-1285(89)90017-8: authors, title, container, volume, issue, pages and year matched",
+            "date": "2026-11-22"
+          }
+        },
+        {
+          "text": "Glarborg, P.; Miller, J. A.; Ruscic, B.; Klippenstein, S. J. (2018). Modeling nitrogen chemistry in combustion. Progress in Energy and Combustion Science 67, 31–68.",
+          "doi": "10.1016/j.pecs.2018.01.002",
+          "note": "The rate constants of nitrogen oxide behind the clock of Example 6.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.pecs.2018.01.002: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
+          "doi": "10.1205/026387699526520",
+          "note": "The correlation of the packed bed in Example 9.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
+            "date": "2026-12-19"
+          }
+        }
+      ]
+    },
+    "networks-in-thermodynamics": {
+      "references": [
+        {
+          "text": "Getzen, F.; Hefter, G.; Maczynski, A., editors (1992). Esters with Water. Part I: Esters 2-C to 6-C. IUPAC Solubility Data Series, volume 48. Pergamon Press, Oxford.",
+          "url": "https://srdata.nist.gov/solubility/IUPAC/SDS-48/SDS-48.pdf",
+          "note": "The critical evaluation of ethyl acetate with water by G. T. Hefter: Table 2 (pages 63 and 64) and Table 3 (pages 66 and 67) give the recommended and tentative solubilities of Example 1 with their uncertainties; pages 108 and 117 give the boiling temperature of the two layers.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the PDF of the volume at srdata.nist.gov/solubility/IUPAC/SDS-48 was opened and its pages 63 to 67, 108 and 117 read as page images (PDF pages 76 to 80 for the two tables); every value typed in the recorder was compared with the image",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Specht, T.; Nagda, M.; Fellenz, S.; Mandt, S.; Hasse, H.; Jirasek, F. (2024). HANNA: hard-constraint neural network for consistent activity coefficient prediction. Chemical Science 15(47), 19777–19786.",
+          "doi": "10.1039/d4sc05115g",
+          "note": "The first network of section 8: its measurements, its test set, its form of the excess Gibbs energy and its size.  The pages quoted in the chapter are those of its open preprint, arXiv 2407.18011.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/d4sc05115g: authors, title, journal, volume, issue, pages and year matched; the preprint arXiv:2407.18011 was read for the figures quoted, each with its page",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Hoffmann, M.; Specht, T.; Göttl, Q.; Burger, J.; Mandt, S.; Hasse, H.; Jirasek, F. (2026). Thermodynamically consistent machine learning model for excess Gibbs energy. Nature Communications 17, 3485.",
+          "doi": "10.1038/s41467-026-71430-y",
+          "note": "The second network of section 8, trained also on heats of mixing and on liquid layers: its measurements, its own scores and where its measurements lie.  The pages quoted are those of its open preprint, arXiv 2509.06484, version 2.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/s41467-026-71430-y: authors, title, journal, volume, article number and year matched; the preprint arXiv:2509.06484v2 was read for the figures quoted, and its Figure 2a from a rendered image of page 7",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Hoffmann, M.; Hasse, H.; Jirasek, F. (2025). GRAPPA—A hybrid graph neural network for predicting pure component vapor pressures. Chemical Engineering Journal Advances 22, 100750.",
+          "doi": "10.1016/j.ceja.2025.100750",
+          "note": "The method of sections 7 and 8 that reads a molecule as a graph and returns the constants of the Antoine equation.  The pages quoted are those of its open preprint, arXiv 2501.08729.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ceja.2025.100750: authors, title, journal, volume, article number and year matched; the preprint arXiv:2501.08729 was read for the figures quoted, each with its page",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Fredenslund, Aa.; Jones, R. L.; Prausnitz, J. M. (1975). Group-contribution estimation of activity coefficients in nonideal liquid mixtures. AIChE Journal 21(6), 1086–1099.",
+          "doi": "10.1002/aic.690210607",
+          "note": "The group-contribution method with the original table: the first way of section 7 and one of the two runs beside the predicted pair.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690210607: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit); the wording is that of the other lessons that cite it",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Gmehling, J.; Li, J.; Schiller, M. (1993). A modified UNIFAC model. 2. Present parameter matrix and results for different thermodynamic properties. Ind. Eng. Chem. Res. 32(1), 178–193.",
+          "doi": "10.1021/ie00013a024",
+          "note": "The group-contribution method with the modified table, the other run beside the predicted pair.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00013a024: authors, title, container, volume, issue and pages matched (open tools page); the wording is that of the other lesson that cites it",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "text": "Lladosa, E.; Montón, J. B.; Burguet, M. C.; Muñoz, R. (2008). Phase Equilibrium for the Esterification Reaction of Acetic Acid + Butan-1-ol at 101.3 kPa. Journal of Chemical & Engineering Data 53(1), 108–115.",
+          "doi": "10.1021/je700411p",
+          "note": "The fifteen boiling points of 1-butanol with water at 101.3 kPa of Example 4, as the measured files of the engine's case hold them; the article itself was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/je700411p: authors, title, journal, volume, issue and pages matched; the points are those of the file of the shipped case that names this DOI",
+            "date": "2026-12-25"
+          }
+        }
+      ]
     }
   }
 }

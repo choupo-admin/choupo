@@ -129,4 +129,6 @@ export function originWordsMode(familyId: string | null | undefined): OriginWord
 export type EngineRun =
   | { mode: "live"; case: string; responds?: readonly string[]; busy?: boolean;
       runKey?: string | number }
-  | { mode: "recorded"; case: string; commit: string };
+  | { mode: "recorded"; case: string; commit: string;
+      /** set where the page's controls choose WHICH stored run is shown, in the student's words */
+      chosenBy?: string };

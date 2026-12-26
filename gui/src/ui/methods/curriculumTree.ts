@@ -122,8 +122,9 @@ export const CURRICULUM_TREE: TreeNode =
         { tool: "process-formulation", label: "Process formulation", why: "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet." },
         {
           id: "balance-equations", title: "Mass, species, element and energy balances",
-          intro: "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
+          intro: "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering, and the balance of elements and electrons across a reaction is read here on the biorefinery.",
           children: [
+            { tool: "biorefinery-reactions", label: "Biorefinery reactions", why: "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy." },
           ],
         },
         {
@@ -222,6 +223,7 @@ export const CURRICULUM_TREE: TreeNode =
               ],
               seeAlso: [
                 { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
+                { tool: "networks-in-thermodynamics", why: "A predicted pair where none was measured: what a neural network is, and how far one prediction holds." },
               ],
             },
           ],
@@ -245,6 +247,7 @@ export const CURRICULUM_TREE: TreeNode =
           ],
           seeAlso: [
             { tool: "approach-to-equilibrium", why: "The Gibbs reactor, the temperature approach and its sign." },
+            { tool: "biorefinery-reactions", why: "The atoms of sugar and water at equilibrium: charcoal, methane or hydrogen, and why yeast stops at ethanol." },
             { tool: "route-screening", why: "Screening routes to a product, cheapest filter first." },
             { tool: "operating-window", why: "What equilibrium, rate, rivals and heat leave open for the temperature and pressure of a route." },
           ],
@@ -493,6 +496,7 @@ export const CURRICULUM_TREE: TreeNode =
               ],
               seeAlso: [
                 { tool: "packing-correlations", why: "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height." },
+                { tool: "extractor-hardware", why: "The same step from stages to hardware for two liquids: drops, flooding, diameter and height of an extractor." },
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
                 { tool: "laval-nozzle", why: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector." },
                 { tool: "column-control", why: "Control structures of a two-product column and its temperature-sensing tray." },
@@ -501,7 +505,7 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "absorption-extraction", title: "Absorption and extraction",
-              intro: "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+              intro: "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, liquid-liquid extraction on the triangular diagram, and the extractor as a machine.",
               entry: "phase-contact",
               children: [
                 { tool: "phase-contact", label: "Contact", why: "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force." },
@@ -511,6 +515,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "packing-correlations", label: "Packings", why: "The packing correlations against measured points: effective area, the two films, pressure drop, holdup and flood, and what the choice costs in bed height." },
                 { tool: "reactive-absorption", label: "Reactive absorption", why: "A gas that reacts in the liquid film: capacity and rate, the Hatta number of a tower by hand, the bed or the hydroxide that 90 % costs, and twelve measured runs beside the model." },
                 { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
+                { tool: "extractor-hardware", label: "Extractor", why: "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers." },
               ],
               seeAlso: [
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
@@ -625,6 +630,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "route-screening", label: "Route", why: "Screening routes to a product, cheapest filter first." },
           ],
           seeAlso: [
+            { tool: "biorefinery-reactions", why: "Routes from sugar and fat to a fuel, compared by four numbers before any price." },
             { tool: "tree-of-chemistry", why: "Commodity chemicals as one graph of routes from eleven roots." },
             { tool: "operating-window", why: "Once the route is chosen: at which temperature and pressure it can run." },
           ],
@@ -642,6 +648,27 @@ export const CURRICULUM_TREE: TreeNode =
           seeAlso: [
             { tool: "heat-pump-cycle", why: "The machine behind a heat pump on a column: the cycle, its coefficient of performance and its Carnot bound, on ammonia." },
             { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
+          ],
+        },
+        //  C206: two chapters share this node, the liquid effluents and the gas emissions.
+        {
+          id: "effluents-emissions", title: "Effluents and emissions",
+          intro: "What leaves a plant beside its product, how much of it a river or the air may receive, and which treatment steps bring it there, in which order.",
+          children: [
+            { tool: "effluent-treatment", label: "Liquid effluents", why: "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need." },
+            { tool: "gas-emissions", label: "Gas emissions", why: "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves." },
+          ],
+          seeAlso: [
+            { tool: "water-network", why: "Water that is never taken in never has to be cleaned." },
+            { tool: "sour-water", why: "A stripper in which ammonia and acid gases hold one another as ions." },
+            { tool: "solid-liquid-separation", why: "The settler and the thickener behind every step that makes a solid." },
+            { tool: "cyclones", why: "Dust taken out of a gas before it leaves." },
+            { tool: "reactive-absorption", why: "A gas washed with a liquid that reacts with it." },
+            { tool: "stack-dispersion", why: "What arrives at the ground from a stack." },
+            { tool: "stiff-chemistry", why: "Fast and slow reactions together, as in the nitrogen oxides of a flame." },
+            { tool: "breakthrough", why: "A bed that takes a weak vapor out of a large gas." },
+            { tool: "utilities-heat-quality", why: "What the heat of a furnace is worth, and what cold costs." },
+            { tool: "overpressure", why: "The relief that sends a gas to a flare." },
           ],
         },
         {
@@ -675,7 +702,7 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "economics", title: "Costs and risk",
-          intro: "Eleven chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+          intro: "Twelve chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the network of plants that feed each other, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
           children: [
             { tool: "economics-from-zero", label: "Books from zero", why: "The income statement, cash-flow statement and balance sheet of one plant, one change at a time." },
             { tool: "front-end-loading", label: "Stages and estimate classes", why: "Estimate classes, stage gates and when two cost bands separate options." },
@@ -685,6 +712,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "site-process-price", label: "Site and price", why: "Site ranking, patent mass basis and the margin chain to shelf price." },
             { tool: "demand-forecast", label: "Demand", why: "Three demand forecasts on one history, set beside two engine runs." },
             { tool: "chemical-competition", label: "Competition", why: "Cost curve, marginal producer and the price it sets, with the capacity cycle." },
+            { tool: "chemical-network", label: "Network", why: "Recipes joined into a network, coupled products, shared sites and what travels." },
             { tool: "patent-expiry", label: "Patent expiry", why: "Price erosion, generic volume and the economics of an expiring patent." },
             { tool: "ip-strategy", label: "Intellectual property", why: "Patent, trade secret and filing timing" },
             { tool: "sines-pta", label: "Case study", why: "Appraisal of a commodity plant" },
@@ -754,6 +782,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "operator-panels", label: "Panels and alarms", why: "Panel elements, display forms and alarm limits on an engine-run batch rig." },
             { tool: "fault-diagnosis", label: "Faults", why: "Limits, residuals, redundancy, reconciliation and control charts for plant faults." },
+            { tool: "plant-historian", label: "Two weeks of record", why: "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw." },
             { tool: "quality-control", label: "Capability and charts", why: "Lots of one reactor with scattered inputs: what the customer's limit asks, which input makes the bad lots, and what a chart can see." },
             { tool: "data-reconciliation", label: "Reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
           ],
@@ -829,11 +858,12 @@ export const CURRICULUM_TREE: TreeNode =
         { tool: "equations-to-result", label: "From equations to a result", why: "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables." },
         {
           id: "property-estimation", title: "Properties and estimation",
-          intro: "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
+          intro: "Where a property number comes from, which source to take it from, whether a set of data is consistent, and what a prediction is worth where nothing was measured.",
           children: [
             { tool: "property-origins", label: "Origins", why: "Measured, correlated and estimated property values" },
             { tool: "property-data-sources", label: "Sources", why: "Where property data come from, their licenses, and a held-out fit." },
             { tool: "property-trust", label: "Consistency", why: "Consistency tests of property records and measured equilibrium data." },
+            { tool: "networks-in-thermodynamics", label: "Networks", why: "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin." },
           ],
           seeAlso: [
             { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },

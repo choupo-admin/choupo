@@ -110,6 +110,14 @@ describe("one-layer rule: only liquid is transmissive", () => {
     kit.liquid({ tint: new THREE.Color(0x336699) });
     expect(kit.all.some((m) => (m as THREE.MeshPhysicalMaterial).transmission > 0)).toBe(false);
   });
+  //  real defect (C672, seen at 390 px): the skin that stands for the liquid kept the color it was built with, so every plate of a
+  //  column was one green on a phone, from benzene to toluene
+  it("on the low tier the liquid takes the tint of its composition in augmented mode", () => {
+    const kit = createMaterialKit(THREE, TIERS.low), m = kit.liquid({ tint: new THREE.Color(0x336699) });
+    (m.userData.tint as THREE.Color).set(0xcc3311);
+    kit.setWeights({ augmented: 1, schematic: 0 });
+    expect((m.userData.uTint as { value: THREE.Color }).value.getHex()).toBe(0xcc3311);
+  });
 });
 
 describe("view modes", () => {

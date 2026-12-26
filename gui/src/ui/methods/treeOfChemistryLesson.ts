@@ -247,6 +247,29 @@ export const TREE_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
+    title: "Families of routes",
+    defines: [{ id: "reaction-family", name: "Reaction family", terms: ["reaction family", "reaction families"] }],
+    body: "Must every new route be learned from nothing?  A kitchen makes many dishes with a few moves: boil, fry, bake.  Chemistry does the same.  A reaction family is the set of routes that make the same move.  "
+      + "An oxidation brings oxygen in, a hydrogenation brings hydrogen in, and a dehydration sends water out.  The 168 routes of the tree fall into 28 families.\n\n"
+      + "The family of a route already says three things.  It says what has to be fed beside the main raw material.  It says what leaves beside the product.  And it often says whether the reactor must be cooled or heated.  "
+      + "The filter below draws one family on the whole tree and fades the rest.  Choosing a route in the list names its substances on the map.\n\n"
+      + "The heat comes from the heats of formation, the heat of building each substance from its elements.  Add those of the products and subtract those of the reactants, as the formula says.  A negative sum is heat given off.  "
+      + "The records allow this for 83 of the 140 routes that have an equation.  Some heats of formation are estimates from the groups of atoms in the molecule, and the list says so.  Each substance is in the state of its record at 25 °C.  Most are gases.  Sulfuric and nitric acid are liquids, and the sugars, the minerals and sulfur are solids.  "
+      + "A heat below 44 kJ is called small here.  One mole of water gives off that much when it condenses, so a smaller heat can change its sign when water is liquid.\n\n"
+      + "A family is a habit and not a law.  Two dehydrations show it: methanol to dimethyl ether gives off heat, and ethanol to ethylene takes it in.  Some routes also fit two families.  "
+      + "Vinyl acetate takes up oxygen and is an ester.  Each route is counted once, under the step it is known by.",
+    formula: String.raw`\Delta H = \frac{1}{\nu_t}\sum_i \nu_i\,\Delta H_{\mathrm{f},i}`,
+    where: [
+      { sym: "\\Delta H", means: "heat of the reaction at 298.15 K per mole of the target, negative when heat is given off", unit: "kJ/mol" },
+      { sym: "\\nu_i", means: "stoichiometric number of species i: negative for a reactant, positive for a product" },
+      { sym: "\\nu_t", means: "stoichiometric number of the target (positive)" },
+      { sym: "\\Delta H_{\\mathrm{f},i}", means: "heat of formation of species i, from its component record; zero for an element", unit: "kJ/mol" },
+    ],
+    leadsTo: { tool: "operating-window", toolLabel: "Operating windows", stepTitle: "How much heat: beds, tubes and gauze",
+      body: "That section shows how four reactors carry away the heat of a reaction, and why a hot bed stops short of full conversion." },
+  },
+  {
+    n: 10,
     title: "Status of the numbers",
     body: "Every yield band and slate share in the records is the curator's estimate of the route as the standard "
       + "references describe it, marked with the origin word assumed and a stated reason. The stoichiometry is checked "
@@ -279,6 +302,9 @@ export const TREE_LIMITS: readonly LessonLimit[] = [
   { id: "energy", title: "Energy and CO2 intensities",
     body: "Only some routes carry an energy figure, and of those only the four ammonia intensities are read from a source. "
       + "The others are the curator's, and the origin word is shown beside each." },
+  { id: "family-heats", title: "Heats of the families",
+    body: "A family shows the routes of this tree and no others, so what its members share is a count and not a proof.  The heats hold at 298.15 K and in the states of the records.  "
+      + "In a plant many of these reactions run hot, or in a liquid.  A heat is left out where one heat of formation is not on record.  An estimated heat of formation can be wrong by several kilojoules, and it cannot tell one xylene from another, so the change of m-xylene into p-xylene reads zero." },
   { id: "citations", title: "Citation of the sources",
     body: "The text sources of the records (listed in the table of sources, with license and verification) are cited by "
       + "work; no book chapter or equation number is quoted for a yield band, and the stoichiometric relations of "
@@ -351,7 +377,7 @@ export const TREE_QUIZ: readonly QuizQuestion[] = [
     feedback: "Every yield band in the records is the curator's estimate of the route as the standard references describe "
       + "it. Only the IEA volumes and four ammonia intensities are read from a source. The stoichiometry, by contrast, "
       + "is checked atom by atom.",
-    steps: [3, 9],
+    steps: [3, 10],
   },
   {
     id: "co2-per-methanol",
@@ -374,5 +400,31 @@ export const TREE_QUIZ: readonly QuizQuestion[] = [
       + "Omitting the factor 2 of the ammonia coefficient doubles it to 65.8 Mt/yr.",
     steps: [3, 8],
     origins: ["page", "reference"],
+  },
+  {
+    id: "family-of-a-route",
+    q: "A route turns isopropanol into acetone and hydrogen gas.  Which family is it, and what does the reactor need?",
+    options: [
+      "An oxidation; the reactor must be cooled",
+      "A dehydration; water must be removed",
+      "A hydrogenation; hydrogen must be fed",
+      "A condensation; nothing special",
+      "A dehydrogenation; the reactor must be heated",
+    ],
+    correct: 4,
+    feedback: "Hydrogen leaves as a gas, so it is a dehydrogenation.  All seven members of that family take in heat, and this one takes in 55.6 kJ per mole of acetone.  "
+      + "An oxidation gives the same acetone only if oxygen takes the hydrogen away as water, and then the heat changes sign.",
+    steps: [9],
+    origins: ["page"],
+  },
+  {
+    id: "ester-heat",
+    q: "The heats of formation are \u2212432.3 kJ/mol for acetic acid, \u2212200.9 for methanol, \u2212408.8 for methyl acetate and \u2212241.8 for water, all as gases.  What is the heat of making one mole of methyl acetate?",
+    options: ["+17.4 kJ", "+224 kJ", "\u221217.4 kJ", "\u22121284 kJ"],
+    correct: 2,
+    feedback: "Products minus reactants: (\u2212408.8 \u2212 241.8) \u2212 (\u2212432.3 \u2212 200.9) = \u221217.4 kJ.  The four esterifications with a heat on record are all small.  "
+      + "The same kinds of bond are broken and made.  So temperature hardly moves the equilibrium, and a plant pulls the reaction along by removing the water or the ester.  Leaving the water out of the sum gives +224 kJ.",
+    steps: [9],
+    origins: ["page"],
   },
 ];

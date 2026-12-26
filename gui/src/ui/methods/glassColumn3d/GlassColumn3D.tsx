@@ -7,6 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Paper, Text } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import type { GripSet } from "../../glassLab/grips.js";
 import type { ColumnScene3d } from "../../../case/glassColumn.js";
 import { rampRgb } from "../../glassLab/colourRamp.js";
@@ -60,12 +61,13 @@ export const ENGINE_LINE = "Engine: the color of each plate (x), the downcomer l
   + "(flood approach), how much condensate runs on the coil (condenser duty), the heater display, the labels of the schematic. "
   + "Bubble count and arrow widths follow the stage flows.";
 
-/** The drawing scale, said where the case's bore is not the drawn one. */
+/** The drawing scale, said where the case's bore is not the drawn one: one scale for the shell, the spacing, the weir and the level. */
 export function scaleLine(scene: ColumnScene3d): string | null {
   const d = scene.geometry.diameter_m, drawn = 2 * DRAW.ri;
   if (d === null || Math.abs(d - drawn) < 1e-9) return null;
-  return `Drawing scale: illustrative. The case declares a bore of ${d.toFixed(2)} m; the picture draws it as laboratory glass of ${drawn.toFixed(2)} m, `
-    + "with the weir and the downcomer level as the same fractions of the plate spacing.";
+  const S = scene.geometry.traySpacing_m;
+  return `Drawing scale 1 to ${Number((d / drawn).toPrecision(3))}: the bore of ${d.toFixed(2)} m${S !== null ? `, the plate spacing of ${S.toFixed(2)} m` : ""}, the weir and the downcomer level `
+    + "have their true proportions.  The head, the flask and the lines are laboratory glassware, drawn for the eye.";
 }
 
 function RampLegend({ lightKey }: { lightKey: string }) {
@@ -93,6 +95,7 @@ function RampLegend({ lightKey }: { lightKey: string }) {
 
 export default function GlassColumn3D(p: GlassColumn3DProps) {
   const key = layoutKey(p.scene);
+  const narrow = useMediaQuery("(max-width: 700px)", undefined, { getInitialValueInEffect: false }) === true;
   const [picked, setPicked] = useState<number | null>(p.picked ?? null);
   const layout = useMemo(() => columnLayout(p.scene), [key]);
   //  the duty drawn as a full condensate film: the case's reference boil (illustrative scale, as the sound's)
@@ -102,14 +105,16 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const light = useMemo(() => COLUMN_LIGHT(layout), [layout]);
   const handle = useRef<GlassLabHandle<ColumnState> | null>(null);
   const startMode = useRef(p.mode ?? "augmented").current;
+  const [mode, setMode] = useState<ViewMode>(startMode);
   // default: the upper half at a readable size (the schematic starts on the whole column)
-  const camera = useMemo(() => columnCamera(layout, p.view ?? (startMode === "schematic" ? "whole" : "upper"), p.plate), [layout, p.view, p.plate, startMode]);
-  const go = (v: "whole" | "upper" | "plate" | "flask", plate?: number) => { const c = columnCamera(layout, v, plate); handle.current?.flyTo({ position: c.position, target: c.target }); };
+  const camera = useMemo(() => columnCamera(layout, p.view ?? (startMode === "schematic" ? "whole" : "upper"), p.plate, { narrow, labels: startMode === "schematic" }), [layout, p.view, p.plate, startMode, narrow]);
+  //  the plate the close view goes to: the picked one, else the feed's
+  const closeTo = picked !== null && picked <= layout.nPlates ? picked : Math.max(1, p.scene.plates.findIndex((q) => q.isFeed) + 1);
+  const go = (v: "whole" | "upper" | "plate" | "flask", plate?: number, labels = mode === "schematic") => { const c = columnCamera(layout, v, plate, { narrow, labels }); handle.current?.flyTo({ position: c.position, target: c.target }); };
   const state = useMemo(() => stateFromScene(p.scene), [p.scene]);
   const plateIds = useMemo(() => p.scene.plates.map((q) => q.stage), [p.scene]);
   const soundMap = useMemo(() => (st: ColumnState) => { const m = soundMix(st, plateIds, p.soundRef); return { bed: m.bed, blip: m.blip, boil: m.boil, drop: m.drop, trickle: m.drop }; }, [plateIds, p.soundRef]);
   //  the schematic writes its readings beside the plates and the flask: the parts keep their labels for the hand
-  const [mode, setMode] = useState<ViewMode>(startMode);
   const specs = p.grips?.specs;
   const shown = useMemo(() => (mode === "schematic" ? specs?.map((s) => ({ ...s, quiet: true })) : specs), [mode, specs]);
   const card = picked !== null ? pickCard(p.scene, picked) : null;
@@ -119,11 +124,9 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const scale = scaleLine(p.scene);
   //  The overlay on the canvas stays small (the ramp): a taller one hid the schematic's labels on its side
   //  (review G7, seen on a headless render).  The card and the engine-or-illustrative list stand under the picture.
-  const legend = (
-    <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: 180 }}>
-      <RampLegend lightKey={p.scene.lightKey} />
-    </Paper>
-  );
+  //  On a narrow page it would cover the head of the column: it stands above the picture there.
+  const ramp = <RampLegend lightKey={p.scene.lightKey} />;
+  const legend = narrow ? undefined : <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: 180 }}>{ramp}</Paper>;
   const below = (
     <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-start", marginTop: 4 }}>
       {card && (
@@ -152,16 +155,16 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
         <Button size="compact-xs" variant="default" onClick={() => go("whole")}>Whole column</Button>
         <Button size="compact-xs" variant="default" onClick={() => go("upper")}>Head and top plates</Button>
         {p.scene.totalReflux && <Button size="compact-xs" variant="default" onClick={() => go("flask")}>Flask and heater</Button>}
-        {picked !== null && picked <= layout.nPlates && <Button size="compact-xs" variant="default" onClick={() => go("plate", picked)}>Go to plate {picked}</Button>}
+        <Button size="compact-xs" variant="default" onClick={() => go("plate", closeTo)}>Close view, plate {closeTo}</Button>
       </>}
-      onMode={(m) => { setMode(m); go(m === "schematic" || p.scene.totalReflux ? "whole" : "upper"); }}
+      onMode={(m) => { setMode(m); go(m === "schematic" || p.view === "whole" ? "whole" : "upper", undefined, m === "schematic"); }}
       banner={<><Text size="xs" c="dimmed">{BANNER}</Text>
         {scale && <Text size="xs" c="dimmed" data-legend="scale">{scale}</Text>}
         {flooded.length > 0 && <Text size="xs" c="red" data-flood-note="">{floodNote(flooded)}</Text>}
-        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers){p.scene.totalReflux ? "" : "; the lower plates and the reboiler are below this view (Whole column shows everything)"}. Click a plate to read it.</Text>
+        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers).  Whole column shows every plate, numbered from the top; Close view goes to one plate, the one last clicked or the feed plate.  Click a plate to read it.</Text>
         {p.grips && <Text size="xs" c="dimmed">{p.scene.totalReflux
           ? "The distillate valve is shut: nothing enters and nothing leaves.  Turn the orange wheel of the heater to change the boil-up; the orange handle by the flask changes its benzene (Flask and heater brings both near)."
-          : "Turn the orange wheel to change the reflux; the orange handle of the feed slides from plate to plate (Whole column shows it)."}  Each release runs the engine.</Text>}</>}
+          : "Turn the orange wheel to change the reflux; the orange handle of the feed slides from plate to plate (Whole column shows both)."}  Each release runs the engine.</Text>}{narrow && ramp}</>}
       onPick={(id) => { const m = /^stage:(\d+)$/.exec(id); if (m) setPicked(Number(m[1])); }}
     />
     {below}

@@ -86,7 +86,7 @@ describe("the phase reads right in every glass section", () => {
   it("the pipes: liquid after the condenser, mist after the valve, vapor on both sides of the compressor", () => {
     for (const r of RUNS) {
       const s = scene(r);
-      expect([1, 2, 3, 4].map((n) => phaseOf(s[`vf${n}`]!)), r.id).toEqual(["liquid", "two-phase", "vapour", "vapour"]);
+      expect([1, 2, 3, 4].map((n) => phaseOf(s[`vf${n}`]!)), r.id).toEqual(["liquid", "two-phase", "vapor", "vapor"]);
       expect(mistCount(s.vf2!)).toBe(Math.round(s.vf2! * HP_DRAW.mistMax));
       expect(mistCount(s.vf2!)).toBeGreaterThan(0);
       expect(beadCount(0)).toBeGreaterThan(beadCount(1)); expect(beadSpeed(0)).toBeLessThan(beadSpeed(1));

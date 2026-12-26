@@ -141,7 +141,7 @@ export function OriginMark({ of, note, run, arithmetic, assumed, set }: {
     } else {
       //  a stored result of the case itself has no commit of its own to name
       detail.push(!/^[0-9a-f]{7,}/.test(run.commit) ? run.case : `${run.case} (engine ${run.commit})`);
-      detail.push("does not change with the controls on this page");
+      detail.push(run.chosenBy ?? "does not change with the controls on this page");
     }
   }
   const setText = words && set && set.length > 0 && !kinds.includes("engine") ? set.join(", ") : null;

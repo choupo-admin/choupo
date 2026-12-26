@@ -6,11 +6,14 @@
  *  "page"), or an ILLUSTRATIVE drawing choice named as such.
  *
  *  DRAWING SCALE.  The model carries the DECLARED geometry of its case
- *  (column35: 0.50 m spacing, 50 mm weir, 1.35 m bore).  The scene draws a
- *  pilot glass column of 0.18 m bore at a plate spacing of DRAW.spacing; every
- *  length taken from the model (weir, backup) is a FRACTION of the declared
- *  spacing, carried over as the same fraction of the drawn spacing.  The
- *  pilot case itself (column36) is slice G2.
+ *  (column35: 0.50 m spacing, 50 mm weir, 1.35 m bore).  The scene draws every
+ *  shell 0.18 m wide, and ONE scale (drawn bore over declared bore) sets the
+ *  plate spacing, the weir and the downcomer level with it: the pilot stands at
+ *  1 to 1, the industrial column at 1 to 7.5 with its own proportions (it was
+ *  drawn 0.18 m wide at the pilot's spacing until C672 (2): a thread 20 px wide
+ *  in the whole view).  A case with no declared bore keeps DRAW.spacing.
+ *  The small parts that carry no declared length (joints, bubbles, clearances)
+ *  shrink with the spacing (`fine`); the head and the flask are glassware.
  */
 import { flowText, type ColumnScene3d, type Plate3d } from "../../../case/glassColumn.js";
 
@@ -37,6 +40,11 @@ export function chordForAreaFraction(r: number, frac: number): number {
 export interface ColumnLayout {
   nPlates: number;
   spacing: number;
+  /** drawn spacing over the pilot's: the factor of every small part between two plates (1 for the pilot) */
+  fine: number;
+  /** heights above the top plate, m: the end of the shell, the end of the cone (the condenser's foot), the condenser's
+   *  top, the return of the reflux.  Glassware, shorter over a column of closely drawn plates. */
+  head: { shell: number; cone: number; top: number; reflux: number };
   /** drawn weir height, m; null when the case declares no hydraulics (no liquid is drawn) */
   weir: number | null;
   chord: number;
@@ -50,18 +58,20 @@ export interface ColumnLayout {
 
 export function columnLayout(scene: ColumnScene3d): ColumnLayout {
   const nPlates = scene.plates.filter((p) => !p.isReboiler).length;
-  const declared = scene.geometry.traySpacing_m;
-  const scale = declared ? DRAW.spacing / declared : 1;
+  const declared = scene.geometry.traySpacing_m, bore = scene.geometry.diameter_m;
+  const scale = bore ? 2 * DRAW.ri / bore : declared ? DRAW.spacing / declared : 1;
+  const spacing = declared ? declared * scale : DRAW.spacing, fine = spacing / DRAW.spacing;
+  const head = fine < 0.5 ? { shell: 0.12, cone: 0.18, top: 0.44, reflux: 0.06 } : { shell: 0.2, cone: 0.27, top: 0.77, reflux: 0.1 };
   const weir = scene.geometry.weirHeight_m !== null && declared ? scene.geometry.weirHeight_m * scale : null;
   const y: number[] = [], side: (1 | -1)[] = [];
-  for (let j = 1; j <= nPlates; j++) { y.push(DRAW.y0 + (nPlates - j) * DRAW.spacing); side.push(j % 2 === 1 ? 1 : -1); }
-  return { nPlates, spacing: DRAW.spacing, weir, chord: chordForAreaFraction(DRAW.ri, DRAW.downcomerFraction), y, side, scale };
+  for (let j = 1; j <= nPlates; j++) { y.push(DRAW.y0 + (nPlates - j) * spacing); side.push(j % 2 === 1 ? 1 : -1); }
+  return { nPlates, spacing, fine, head, weir, chord: chordForAreaFraction(DRAW.ri, DRAW.downcomerFraction), y, side, scale };
 }
 
 /** A changed recipe (not a changed number) rebuilds the scene: the key of the structure. */
 export function layoutKey(scene: ColumnScene3d): string {
   const l = columnLayout(scene);
-  return `${scene.totalReflux ? "total|" : ""}${l.nPlates}|${l.weir ?? "none"}|${scene.plates.map((p) => (p.isFeed ? 1 : 0)).join("")}`;
+  return `${scene.totalReflux ? "total|" : ""}${l.nPlates}|${l.spacing.toFixed(4)}|${l.weir ?? "none"}|${scene.plates.map((p) => (p.isFeed ? 1 : 0)).join("")}`;
 }
 
 /** Width of an arrow proportional to a flow: maxWidth at the largest flow, zero at none or at a pinch (null). */
