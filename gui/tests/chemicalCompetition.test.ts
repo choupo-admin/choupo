@@ -56,6 +56,7 @@ import {
   CC_TABLE, DEMAND_KNOB, PRODUCERS, PUBLIC_PRICE, goldenRow, industry, marginal, marketPrice, operatingRate, producerById,
   recordedRun, runPrice, sourceOf, standing, totalCapacity, verdict, verdictCounts,
   CC_TABLE as TBL, HYDROGEN_KNOB, RATE_KNOB, MIN_PAID_KNOB, RATE_PRICES, SCALE_PAIRS, SCALE_RUNS, FREIGHT_KNOB, DUTY_KNOB, DEMAND1_KNOB, DEMAND2_KNOB, H2_PER_KG,
+  ELECTRICITY, costBuild, electricityPerKg,
   INDEXED_HYDROGENS, INDEXED_SHARES, REGION_OF, breakEvenFreight, cashSlope, costShares, deliveredCost, economicsOverrides, hydrogenRecorded, indexedPrice,
   indexedRecorded, netbackAt, rateOverride, rateRecorded, regionOrder, scaleExponent, serving, shareToHoldNpv, takeOrPay, tradeEquilibrium, unitCost,
   variableShare, volumeExposure, type Placed,
@@ -78,8 +79,23 @@ describe("(a) producer C is the case as shipped", () => {
     near(c.run.breakEven_price_H2Feed, goldenRow("breakEven_price_H2Feed"));
     near(c.run.C_RM, goldenRow("C_RM")); near(c.run.C_UT, goldenRow("C_UT"));
     near(c.FCI, goldenRow("FCI")); near(c.NPV, goldenRow("NPV"));
+    near(c.annualKg, goldenRow("annualProductMass")); near(c.variable, goldenRow("directVariableCostPerKg")); near(c.variableTurton, goldenRow("variableCostPerKg"));
     near(c.variableTurton * c.annualKg, goldenRow("breakEven_operating_variable"));
     near(c.variable * c.annualKg, goldenRow("C_RM")! + goldenRow("C_UT")!);
+  });
+  it("the bills add up by hand to the engine's three rows per kilogram, for every producer (C1000 E1)", () => {
+    for (const p of PRODUCERS) {
+      const b = costBuild(p);
+      near(b.billsByHand, b.bills_run, 1e-9); near(b.variableByHand, b.variable_run, 1e-9); near(b.cashByHand, b.cash_run, 1e-9);
+    }
+  });
+  it("the price of electricity: the net present value is linear in it, the base lies on the line, and free electricity leaves the plant at a loss", () => {
+    const r = ELECTRICITY.runs, k = (r[3]!.NPV - r[0]!.NPV) / r[3]!.eurPerGJ;
+    for (const x of r) { near(x.NPV, r[0]!.NPV + k * x.eurPerGJ, 1e-6); near(x.eurPerMWh, 3.6 * x.eurPerGJ, 1e-9); }
+    near(ELECTRICITY.NPV, r[0]!.NPV + k * ELECTRICITY.baseEurPerGJ, 1e-6);
+    near(ELECTRICITY.NPV, goldenRow("NPV"));
+    expect(r[0]!.eurPerMWh).toBe(0); expect(r[0]!.NPV).toBeLessThan(0);
+    near(electricityPerKg().eur, electricityPerKg().kWh * 3.6e-3 * ELECTRICITY.baseEurPerGJ, 1e-9);
   });
   it("the recorded runs of C at the sensitivity prices equal the golden sensitivity rows (the live run at 0.692 is held to the same row)", () => {
     near(recordedRun(0.692)!.NPV, goldenRow("sens_price_ProductNH3_NPV_high"));
@@ -288,12 +304,13 @@ describe("(j) step 10: contracts", () => {
   });
   it("the formula price the page computes is the price of the recorded run; the NPV is linear in the price, so the share holding the NPV is read from two runs", () => {
     for (const r of TBL.indexedRuns) near(indexedPrice(r.hydrogen, r.share), r.price);
+    for (const s of INDEXED_SHARES) near(indexedPrice(1.7, s), 0.692);
     for (const h of INDEXED_HYDROGENS) {
       const r0 = indexedRecorded(h, 0)!, r1 = indexedRecorded(h, 1)!;
       for (const s of INDEXED_SHARES) {
         const r = indexedRecorded(h, s)!;
         const lin = r0.NPV + (r1.NPV - r0.NPV) * (r.price - r0.price) / (r1.price - r0.price || 1);
-        if (r1.price !== r0.price) expect(Math.abs(r.NPV - lin)).toBeLessThan(2e5);
+        if (r1.price !== r0.price) expect(Math.abs(r.NPV - lin)).toBeLessThan(10);
       }
     }
     near(indexedRecorded(1.7, 1)!.NPV, indexedRecorded(1.7, 0)!.NPV);

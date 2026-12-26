@@ -27863,8 +27863,8 @@ The chapter builds an industry from one flowsheet: the feasibility stage of the 
 (\code{tutorials/plant/ammoniaPEQ02\_feasibility150bar}), run eight times as eight producers that differ in two scalars, the price of the hydrogen
 bought at the fence (a figure of the case's own provenance for each) and the scale of the plant (the feeds, the four shaft powers and the tear seed
 move together).  The construction is declared a teaching construction: no company stands behind a producer.  For producer $k$ the engine gives the
-annual production $Q_k$ (revenue over the product price), the cash cost $c_k$ (\code{productionCostPerKg}, the cost of manufacture without depreciation
-per kilogram) and the full cost $f_k$ (\code{breakEven\_price\_ProductNH3}, the price at a net present value of zero); the page forms the direct variable cost
+annual production $Q_k$ (\code{annualProductMass}), the cash cost $c_k$ (\code{productionCostPerKg}, the cost of manufacture without depreciation
+per kilogram) and the full cost $f_k$ (\code{breakEven\_price\_ProductNH3}, the price at a net present value of zero) and the direct variable cost (\code{directVariableCostPerKg})
 \begin{equation}\label{eq:cc-variable}
 v_k=\frac{C_{\mathrm{RM},k}+C_{\mathrm{UT},k}+C_{\mathrm{WT},k}}{Q_k},\qquad v_k\le c_k\le f_k ,
 \end{equation}
@@ -27905,8 +27905,8 @@ the rates is the volume exposure of the seller.  A take-or-pay clause on the fee
 P_\mathrm{paid}=\max\bigl(C_\mathrm{RM}(u),\,m\,C_\mathrm{RM}(u_0)\bigr),
 \end{equation}
 where $u_0$ is the declared stream factor and $m$ the minimum paid share; the page forms it from the engine's bill, the engine runs no clause (Masten and Crocker 1985,
-\emph{Am.\ Econ.\ Rev.}\ 75(5), 1083, for the mechanism; Joskow 1987, \emph{Am.\ Econ.\ Rev.}\ 77(1), 168).  A formula price $p(h)=p_0+s\,\gamma\,(h-h_0)$ with the hydrogen per kilogram of product $\gamma$ is an
-input of the page, run by the engine; a share $s$ above one is an allocation of the general-expense factor of the costing method, not a commercial term.
+\emph{Am.\ Econ.\ Rev.}\ 75(5), 1083, for the mechanism; Joskow 1987, \emph{Am.\ Econ.\ Rev.}\ 77(1), 168).  A formula price $p(h)=p_0+s\,\gamma\,(h-h_0)$ with the hydrogen per kilogram of product $\gamma$ is
+declared in a copy of the case (Equation~\ref{eq:price-follows}, with $a=p_0-s\,\gamma\,h_0$ and $b=s\,\gamma$) and moved by one sensitivity on $h$; a share $s$ above one is an allocation of the general-expense factor of the costing method, not a commercial term.
 \emph{Geography.}  With the eight producers split between two regions (a declared construction), freight $\tau$ per tonne and one ad valorem duty $\delta$ on the
 customs value, the duty-paid delivered cost of producer $k$ in the other region is
 \begin{equation}\label{eq:cc-delivered}

@@ -61,8 +61,8 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
         terms: ["cash cost", "cash costs"],
         not: ["quotations of a trade publication, whose cash cost has its own perimeter"] },
     ],
-    body: "One plant has three costs per kilogram, and each answers a different question.  The direct cost of the raw materials, utilities "
-      + "and waste is three rows of the engine divided by the annual production, the quotient that a run prints as its bills per kg; below it every kilogram sold loses money "
+    body: "One plant has three costs per kilogram, and each answers a different question.  The direct variable cost is the bills of the raw materials, utilities "
+      + "and waste for one kilogram, which every run prints; below it every kilogram sold loses money "
       + "and the plant is better closed, so it is the short-run floor.  The cash cost is the engine's {@operating-cost|cost of "
       + "manufacture} without {@depreciation|depreciation} per kilogram; it adds the fixed cost of running the plant and "
       + "the general expenses that the costing method applies as a factor on the direct cost, and below it the plant loses cash every "
@@ -74,15 +74,16 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "also holds depreciation.  A trade publication's cash cost has its own perimeter, and the two are kept apart by name.  The capital "
       + "of the plant looks small beside its yearly cost because the plant is the synthesis loop: the capital of the plant that makes "
       + "the hydrogen is inside the price paid for the hydrogen.  Labor does not grow with the scale of the plant in this costing method, "
-      + "which counts the pieces of equipment and not their size.",
+      + "which counts the pieces of equipment and not their size.  The second table builds the cash cost from the bills by hand and sets the "
+      + "result beside the row of the run.",
     formula: String.raw`v_k = \frac{C_{\mathrm{RM},k} + C_{\mathrm{UT},k} + C_{\mathrm{WT},k}}{Q_k}, \qquad v_k \le c_k \le f_k`,
     where: [
       { sym: "k", means: "A producer of the curve." },
-      { sym: "v_k", means: "Direct variable cost of the producer per kilogram, the short-run floor.", unit: "EUR/kg" },
+      { sym: "v_k", means: "Direct variable cost of the producer per kilogram, the short-run floor, printed by the run as its bills per kg.", unit: "EUR/kg" },
       { sym: "C_{\\mathrm{RM},k}", means: "Yearly cost of the raw materials of producer k, an engine row.", unit: "EUR/yr" },
       { sym: "C_{\\mathrm{UT},k}", means: "Yearly cost of the utilities of producer k, an engine row.", unit: "EUR/yr" },
       { sym: "C_{\\mathrm{WT},k}", means: "Yearly cost of waste treatment of producer k, an engine row (the engine prices none here).", unit: "EUR/yr" },
-      { sym: "Q_k", means: "Annual production of the producer at the declared stream factor, the engine's revenue over the product price.", unit: "kt/yr" },
+      { sym: "Q_k", means: "Annual production of the producer at the declared stream factor, an engine row.", unit: "kt/yr" },
       { sym: "c_k", means: "Cash cost per kilogram, the engine's row of the cost of manufacture without depreciation per kilogram.", unit: "EUR/kg" },
       { sym: "f_k", means: "Full cost per kilogram, the engine's break-even price of the product.", unit: "EUR/kg" },
     ],
@@ -206,7 +207,8 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "hydrogen bought at the fence.  The cash cost follows the hydrogen price along a straight line, whose slope is the hydrogen bought per kilogram of "
       + "product times the factor the costing method puts on the raw-material bill (both engine rows), and the hydrogen price at which the plant's "
       + "{@net-present-value|net present value} reaches zero stays where it is when the hydrogen price moves.  The knob below runs producer C at each "
-      + "hydrogen price of the recorded grid; the card prints the live run and the recorded row side by side.  The scale of a plant moves its capital by an exponent: "
+      + "hydrogen price of the recorded grid; the card prints the live run and the recorded row side by side.  The electricity is moved in its own unit, and "
+      + "it is second to the hydrogen.  The scale of a plant moves its capital by an exponent: "
       + "the page forms it from the fixed capital of two engine runs, and beside the {@six-tenths-rule|six-tenths rule} of thumb the exponent that the costing "
       + "method gives is larger.  Two reasons are on the card.  The engine announces, run by run, the cost correlations it evaluates outside their fitted "
       + "sizes, and each scale carries its own list; the exponent over two scales is read through those lists, never as a property of plants.  And the plant of this "
@@ -306,7 +308,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "(a page arithmetic, shown in EUR per year and per kilogram); the engine itself runs no clause.  The mechanism is documented for a gas buyer and a producer "
       + "(Masten and Crocker 1985) and for coal contracts (Joskow 1987); the chapter cites them for the mechanism and not for ammonia.  The second family "
       + "uses formula pricing: a formula price quotes the product from the cost of its feedstock, a base price plus a share of the hydrogen cost per kilogram of product times the rise of the hydrogen "
-      + "price, the page computing that price and the engine running it (a case may also declare the formula itself as the price of the product, and a sensitivity on the hydrogen price then moves the two).  A share of one covers the hydrogen alone.  A share above one is not a commercial term: the costing method applies a "
+      + "price.  A copy of the case declares that formula as the price of the product, and one sensitivity on the hydrogen price moves the two together.  A share of one covers the hydrogen alone.  A share above one is not a commercial term: the costing method applies a "
       + "factor of general expenses to the raw-material bill, an allocation of the estimate, so the net present value that stays flat at that share shows how the method "
       + "allocates and shows no cost carried by a seller.",
     formula: String.raw`p(h) = p_0 + s \, \gamma \, (h - h_0), \qquad P_{\mathrm{paid}} = \max\left(C_{\mathrm{RM}}(u),\; m \, C_{\mathrm{RM}}(u_0)\right)`,
@@ -440,7 +442,7 @@ export const COMPETITION_LIMITS: readonly { id: string; title: string; body: str
   {
     id: "costs",
     title: "Cost terms are the appraisal's",
-    body: "The direct variable cost is the page's quotient of three engine rows, the cash cost is the engine's cost of manufacture without "
+    body: "The direct variable cost is the engine's bills per kilogram, the cash cost is the engine's cost of manufacture without "
       + "depreciation per kilogram, and the full cost is the break-even price at a net present value of zero.  The utility bill is a lower "
       + "bound, so every cash cost is one.  A trade publication's cash cost has its own perimeter and is a different number.  The scale of a "
       + "plant moves its cost little in this flowsheet, whose variable cost is nearly all of its yearly cost; the capital grows with the "
@@ -468,7 +470,7 @@ export const COMPETITION_LIMITS: readonly { id: string; title: string; body: str
     id: "contracts",
     title: "Contracts are shown as risks",
     body: "The operating-rate family shows the volume exposure of the seller.  The feed-side take-or-pay cost is the page's arithmetic on the engine's raw-material bill, and the "
-      + "formula price is an input the page computes, never a result.  A share of the hydrogen cost above one is an allocation of the costing method and a commercial term of no seller.",
+      + "formula price is a clause a copy of the case declares, never a result.  A share of the hydrogen cost above one is an allocation of the costing method and a commercial term of no seller.",
   },
   {
     id: "geography",

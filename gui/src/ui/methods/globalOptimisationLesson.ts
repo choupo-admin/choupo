@@ -158,7 +158,7 @@ q\,u_X + z_C\,c_X &\le \ell_X\,(u_X + c_X + k)
       + `get the same blend, and it must meet the limit of Y. The cheapest such blend costs ${g4(FLOW_HAND.halvesCost)} per kmol and sells for ${g4(FLOW_HAND.halvesCost + FLOW_HAND.halvesMargin)} on average. `
       + "Every kmol loses money, so the best flow is zero. At zero flow the shares stop mattering, and nothing pushes them away from one half. "
       + "Only a move of the flows and the shares together finds the profit.",
-    formula: String.raw`x_X \le \ell_X \quad\Longleftrightarrow\quad n_X - \ell_X\,F_X \le 0 \qquad (F_X > 0)`,
+    formula: String.raw`x_X \le \ell_X \quad\Leftrightarrow\quad n_X - \ell_X\,F_X \le 0 \qquad (F_X > 0)`,
     where: [
       { sym: "x_X", means: "mole fraction of toluene in the product X, undefined when the product is empty" },
       { sym: "n_X", means: "flow of toluene in the product X", unit: "kmol/h" },
