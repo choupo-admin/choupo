@@ -55,6 +55,10 @@ Description
       toner2017eq32        a solid's `lnK { form; coefficients ( a0..a5 ); }`:
                            ln K = a0 + a1 (1/T - 1/Tr) + a2 ln(T/Tr)
                            + a3 (T - Tr) + a4 (T^2 - Tr^2) + a5 (1/T^2 - 1/Tr^2);
+      phreeqcAnalytic      a solid's `log10K { form; coefficients ( A1..A6 ); }`:
+                           log10 K = A1 + A2 T + A3/T + A4 log10 T + A5/T^2
+                           + A6 T^2, the engine's analytic form term for term
+                           (the USGS pitzer.dat -analytical_expression);
       formationProperties  the file's `form`: Gibbs energy and enthalpy of
                            formation at Tref and Cp(T) = a + b T + c/(T - Theta)
                            of every solid, of every ion of its reaction and of
@@ -92,7 +96,7 @@ struct SetSolid
     std::string              name;      // the catalogue's solid phase name
     std::vector<std::string> aliases;   // the set's own names (starkeyite)
     std::string              form;      // the printed form (Description)
-    std::vector<double>      coefficients;   // toner2017eq32: a0..a5
+    std::vector<double>      coefficients;   // toner2017eq32 a0..a5; phreeqcAnalytic A1..A6
     FormationState           state;          // formationProperties
     double                   alpha = 0.0, beta = 0.0;   // 1/bar, 1/bar^2
     //  `check { logK25; tolerance; }`: the value the record says its own

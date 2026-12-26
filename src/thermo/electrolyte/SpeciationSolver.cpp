@@ -361,6 +361,18 @@ void setSolidToAnalytic(const SetSolids& set, const SetSolid& s,
                         const std::vector<std::pair<std::string, double>>& masters,
                         double nuWater, KTcorrection& kt, double& logK25)
 {
+    if (s.form == "phreeqcAnalytic")
+    {
+        //  log10 K = A1 + A2 T + A3/T + A4 log10 T + A5/T^2 + A6 T^2, the
+        //  engine's analytic form term for term; logK25 is the curve's own
+        //  value at 298.15 K (the anchored form then IS the printed curve).
+        if (s.coefficients.size() != 6)
+            throw std::runtime_error("phreeqcAnalytic: needs six coefficients A1..A6");
+        kt.hasAnalytic = true;
+        for (std::size_t i = 0; i < 6; ++i) kt.a[i] = s.coefficients[i];
+        logK25 = SpeciationSolver::analyticLogK(kt.a, 298.15);
+        return;
+    }
     if (s.form != "formationProperties")
     {
         toner32ToAnalytic(s.coefficients, kt, logK25);

@@ -66,19 +66,25 @@ std::string SetSolids::whyNotPriced(const std::string& phase) const
 
 void readPrintedLnK(const DictPtr& host, const std::string& where, SetSolid& s)
 {
-    if (!host->found("lnK"))
+    //  A printed log10 K (phreeqcAnalytic) or a printed ln K (toner2017eq32):
+    //  the key names the logarithm, the form names the function.
+    const bool log10 = host->found("log10K");
+    if (!log10 && !host->found("lnK"))
         throw std::runtime_error("Pitzer set: " + where + " carries no `lnK { form ...;"
-            " coefficients ( ... ); }` -- a solid of a set is its constant");
-    const DictPtr k = host->subDict("lnK");
+            " coefficients ( ... ); }` or `log10K { ... }` -- a solid of a set is its"
+            " constant");
+    const std::string key  = log10 ? "log10K" : "lnK";
+    const std::string want = log10 ? "phreeqcAnalytic" : "toner2017eq32";
+    const DictPtr k = host->subDict(key);
     s.form = k->lookupWord("form");
     s.coefficients = k->lookupList("coefficients");
-    if (s.form != "toner2017eq32")
-        throw std::runtime_error("Pitzer set: " + where + " `lnK { form " + s.form
-            + "; }` is not a known printed form (legal: toner2017eq32)");
+    if (s.form != want)
+        throw std::runtime_error("Pitzer set: " + where + " `" + key + " { form " + s.form
+            + "; }` is not a known printed form (legal: lnK toner2017eq32, log10K"
+              " phreeqcAnalytic)");
     if (s.coefficients.size() != 6)
-        throw std::runtime_error("Pitzer set: " + where + " toner2017eq32 needs six"
-            " coefficients a0..a5 as printed, found "
-            + std::to_string(s.coefficients.size()));
+        throw std::runtime_error("Pitzer set: " + where + " " + want + " needs six"
+            " coefficients as printed, found " + std::to_string(s.coefficients.size()));
     s.source = host->lookupWordOrDefault("source", "");
 }
 
