@@ -1,0 +1,209 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: butylEthylEther  (butyl ethyl ether, 1-ethoxybutane; CAS 628-81-9)
+  Written by bin/curate/components_aw.py; every value's source is in provenance.
+  MEASURED: Tb.
+  FITTED to measurements: omega and the vapour pressure (one number), Vliq.
+  ESTIMATED: Tc (Joback), Pc (Joback), ideal-gas Cp (Joback), liquid Cp (Rowlinson-Bondi).
+  No measured series is reproduced here.
+\*---------------------------------------------------------------------------*/
+
+name        butylEthylEther;
+CAS         628-81-9;
+InChIKey    PZHIWRCQKBBTOW-UHFFFAOYSA-N;
+formula     C6H14O;
+reviewStatus interim;
+MW          102.1770;      // kg/kmol, from the formula (IUPAC standard atomic weights)
+Tc          532.7;      // K, ESTIMATED (provenance.Tc)
+Pc          30.4904;      // bar, ESTIMATED (provenance.Pc)
+omega       0.3724;      // [-], fitted to the vapour pressures (provenance.omega)
+Tb          365.31;      // K, measured (provenance.Tb)
+HvapTb      32387;      // J/mol at Tb, from the slope of the fitted vapour pressure (provenance.HvapTb)
+
+//  standardThermochemistry: NOT DECLARED -- no measured enthalpy of formation or entropy was found.
+//  This record serves phase equilibrium.  It does not serve a reaction, and a
+//  unit that needs its enthalpy on the elements datum refuses it by name.
+
+vaporPressure
+{
+    //  ln(P/Pc) = (Tc/T) sum a_i tau^e_i, tau = 1 - T/Tc: the Ambrose-Walton equation
+    //  at this record's Tc, Pc and omega.  Trange is the span of the measurements;
+    //  the form reaches Pc at Tc by construction.
+    model         Wagner;
+    reducing      { T 532.7 K;  P 30.4904 bar; }
+    exponents     (1 1.5 2.5 5);
+    coefficients  (-7.94051682  2.04895516  -3.21157410  -3.39777777);
+    Trange        (288.15  365.35);
+}
+
+Vliq        1.37112e-04;      // m3/mol at 25 C, FITTED (provenance.Vliq)
+
+idealGasHeatCapacity
+{
+    model         polynomial;
+    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2 + a3 T^3, Joback ESTIMATE
+    coefficients  (22.934  0.51064  -1.916000e-04  5.400000e-09);
+    Trange        (298  650);
+}
+
+liquidHeatCapacity
+{
+    model         polynomial;
+    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2, Rowlinson-Bondi ESTIMATE (provenance.liquidHeatCapacity)
+    coefficients  (165.4877439  0.06660842055  0.0004297981345);
+    Trange        (288.15  365.35);
+}
+
+// UNIQUAC van der Waals volume r and surface area q: the sum of the
+// record's own UNIFAC groups (2 CH3 + 3 CH2 + 1 CH2O), R_k/Q_k of Hansen et al. 1991
+// (DEV.md 4c C294; bin/curate/uniquac_rq_from_groups.py).
+uniquac
+{
+    r   4.7437;
+    q   4.0960;
+}
+
+groups
+{
+    unifac ( { group CH3; count 2; } { group CH2; count 3; } { group CH2O; count 1; } );
+    joback ( { group CH3; count 2; } { group CH2; count 4; } { group ether; count 1; } );
+}
+
+provenance
+{
+    uniquac
+    {
+        origin        definition;
+        method        "sum of UNIFAC group R_k/Q_k: r = sum nu_k R_k = 4.7437, q = sum nu_k Q_k = 4.0960 over the record's unifac groups (2 CH3 + 3 CH2 + 1 CH2O)";
+        citation      "R_k and Q_k of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat; the group sum of Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086";
+    }
+    groups
+    {
+        origin       definition;
+        method       "unifac: the original UNIFAC subgroups cut from the structure CCCCOCC; the atom count equals the formula C6H14O";
+        citation     "subgroup definitions of Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352, as tabulated in data/standards/parameters/UNIFAC/groups.dat";
+    }
+    MW
+    {
+        origin        literature;
+        method        "sum of IUPAC standard atomic weights over the formula";
+    }
+    Tc
+    {
+        origin        estimated;
+        method        "Joback's group sum for Tc with the measured Tb: 365.31/(0.584 + 0.965 S - S^2)";
+        methodVersion "joback-poling5e-table2-2";
+        input         joback;
+        inputFingerprint "CH2:4,CH3:2,ether:1";
+        derivedBy     "bin/curate/components_aw.py";
+        uncertainty   { status quantified; reason "median error 0.5 %, one in ten above 1.7 %, with a measured boiling point, against compounds with measured values"; }
+        source        "Joback, K.G.; Reid, R.C. Chem. Eng. Commun. 57 (1987) 233-243";
+        doi           "10.1080/00986448708960487";
+        notes         "no measured value was found";
+        reviewStatus  interim;
+    }
+    Pc
+    {
+        origin        estimated;
+        method        "Joback";
+        methodVersion "joback-poling5e-table2-2";
+        input         joback;
+        inputFingerprint "CH2:4,CH3:2,ether:1";
+        reproducedInCase "data/curation/batches/new_components_aw";
+        uncertainty   { status quantified; reason "median error 2.9 %, one in ten above 11.7 %, against compounds with measured values"; }
+        source        "Joback, K.G.; Reid, R.C. Chem. Eng. Commun. 57 (1987) 233-243";
+        doi           "10.1080/00986448708960487";
+        notes         "no measured value was found; the measured vapour pressures fit best near 2.93 MPa";
+        reviewStatus  interim;
+    }
+    omega
+    {
+        origin        regressed;
+        method        "the one parameter of the Ambrose-Walton equation (Poling et al., 5th ed., Eq. 7-2.7) at the Tc and Pc above, least squares in ln P over every measured vapour pressure; the evidence and the errors are in provenance.vaporPressure";
+        derivedBy     "bin/curate/components_aw.py";
+        reviewStatus  interim;
+    }
+    Tb
+    {
+        origin        measured;
+        method        "straight line in ln P against 1/T through the three measured points nearest 101.325 kPa, carried 0.0 K beyond the highest one; not read off the fitted curve, which gives 1.018 atm there";
+        doi           "10.1021/acs.jced.6b00587; 10.1021/je0497653";
+        reviewStatus  interim;
+    }
+    HvapTb
+    {
+        origin        derived;
+        method        "Clausius-Clapeyron on this record's fitted vapour pressure at Tb, real vapour by the second virial coefficient of Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4)";
+        inputs
+        (
+            { quantity "critical temperature"; value 532.7; unit K; doi "10.1080/00986448708960487"; }
+            { quantity "critical pressure"; value 30.4904; unit bar; doi "10.1080/00986448708960487"; }
+            { quantity "normal boiling temperature"; value 365.31; unit K; doi "10.1021/acs.jced.6b00587"; }
+            { quantity "omega, the fitted parameter of the vapour pressure"; value 0.3724; unit "-"; doi "10.1021/acs.jced.6b00587"; }
+        );
+        derivedBy     "bin/curate/components_aw.py";
+        uncertainty   "about 3 %: the spread between this route and measured heats";
+        notes         "at 298.15 K the same curve gives a heat 0.9 % above the calorimetry of Majer et al. 1980 (10.1016/0021-9614(80)90152-4), read via the NIST WebBook";
+        reviewStatus  interim;
+    }
+    vaporPressure
+    {
+        origin        fitted;
+        method        "Ambrose-Walton with one fitted parameter, omega, by least squares in ln P; the coefficients are c0 + omega c1 + omega^2 c2 of Poling et al., 5th ed., Eq. 7-2.7";
+        fittedBy      "bin/curate/components_aw.py";
+        reviewStatus  interim;
+        fitGrade      clean;   // limits 5 / 10 / 20 % on the largest error
+        fitGradeBasis inSample;   // the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 1.9349;
+        reviewReason  "the measurements are read from the archive's transcription, not from the articles";
+        uncertainty   "mean error 0.91 %, largest 1.93 %, on 15 points of 3 article(s), 288.15-365.35 K";
+        notes         "Three laboratories; the curve is 0.2 % below to 2.2 % above the measurements of Cidlinsky and Polak 1969 (10.1135/cccc19691317), 311-365 K, read via the NIST WebBook";
+        evidence
+        (
+            { doi "10.1016/j.jct.2012.02.039"; articleSha256 "f1ea5727daba86dad1f30610636924fdb374896ef993c4db194a11ffd7dba634"; pointsKept 3; pointsDropped 0; provenance measured; }
+            { doi "10.1021/acs.jced.6b00587"; articleSha256 "06357bf87a7c8a93b580a6eccbd282c239ddb4bb3e442872842ff4d035d7184b"; pointsKept 11; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je0497653"; articleSha256 "df76ab468dcdefcc7c1edeade8af5deacdd6ebcab5033adc3d0f4075bb20febb"; pointsKept 1; pointsDropped 0; provenance measured; }
+        );
+    }
+    Vliq
+    {
+        origin        fitted;
+        method        "median over every measured liquid density at or below 200 kPa of the one parameter of the engine's density, V(T) = Vliq Rackett(T)/Rackett(298.15 K) with this record's Tc, Pc, omega";
+        fittedBy      "bin/curate/components_aw.py";
+        reviewStatus  interim;
+        fitGrade      clean;   // limits 5 / 10 / 20 % on the largest error
+        fitGradeBasis inSample;   // the residual of the points it was fitted to
+        fitGradeMaxRelativeError_pct 0.2901;
+        reviewReason  "the measurements are read from the archive's transcription, not from the articles";
+        uncertainty   "mean error 0.02 %, largest 0.29 %, on 20 points of 4 article(s), 283.15-333.15 K";
+        evidence
+        (
+            { doi "10.1016/j.fluid.2016.02.009"; articleSha256 "b69f1aed103f9c70609d76052e3b5f2c4ae483ea079217ec157c1f2872268afc"; pointsKept 11; pointsDropped 0; provenance measured; }
+            { doi "10.1016/j.jct.2012.02.039"; articleSha256 "f1ea5727daba86dad1f30610636924fdb374896ef993c4db194a11ffd7dba634"; pointsKept 7; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je0497653"; articleSha256 "df76ab468dcdefcc7c1edeade8af5deacdd6ebcab5033adc3d0f4075bb20febb"; pointsKept 1; pointsDropped 0; provenance measured; }
+            { doi "10.1021/je1011828"; articleSha256 "61bbfdef21336147483a8acfe315228c2a8e87f5173d5ec871ee8b1468b1b8a5"; pointsKept 1; pointsDropped 0; provenance measured; }
+        );
+    }
+    liquidHeatCapacity
+    {
+        origin           estimated;
+        method           "Rowlinson-Bondi corresponding states, Poling, Prausnitz & O'Connell, The Properties of Gases and Liquids, 5th ed. (2001), Eq. (6-6.4): (Cp_L - Cp_ig)/R = 1.586 + 0.49/(1 - Tr) + omega [4.2775 + 6.3 (1 - Tr)^(1/3)/Tr + 0.4355/(1 - Tr)], with this record's Joback Cp_ig, Tc (Joback ESTIMATE) and omega; represented by a quadratic in T least-squares fitted to the equation over 288.15-365.35 K (the fitted vapour pressure's span within 0.40-0.80 Tc), max deviation 0.008 % from it";
+        computedBy       "bin/curate/components_aw.py (rowlinson_bondi)";
+        inputFingerprint "CH2:4,CH3:2,ether:1";
+        reproducedInCase "data/curation/batches/new_components_aw";
+        uncertainty      { status unquantified; reason "Poling 5e p. 6.22: 2.5 % AAD on 194 substances at 298 K, more than 10 % on 18 others, most hydrogen-bonded (C1-C4 alcohols and acids, water, amines); the archive locates no liquid Cp for this compound and no Zabransky supplement in hand recommends one"; }
+        reviewStatus     interim;
+    }
+    idealGasHeatCapacity
+    {
+        origin           estimated;
+        method           "Joback";
+        methodVersion    "joback-poling5e-table2-2";
+        input            joback;
+        inputFingerprint "CH2:4,CH3:2,ether:1";
+        reproducedInCase "data/curation/batches/new_components_aw";
+        uncertainty      { status quantified; reason "3 to 4 % in the median, one in ten above 6 to 7 %, against evaluated gas heat capacities of 13 compounds from 298 to 650 K; untested above 650 K"; }
+        source           "Joback, K.G.; Reid, R.C. Chem. Eng. Commun. 57 (1987) 233-243";
+        doi              "10.1080/00986448708960487";
+        notes         "the group sum of Domalski and Hearing, also an estimate, gives 156.44 at 298.15 K";
+    }
+}

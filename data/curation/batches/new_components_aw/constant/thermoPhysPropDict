@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  Pure-component properties only, so the liquid is ideal.  NOT sealed: the case
+    exists to load the catalogue records as they stand.  */
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( fluorobenzene  pyrrolidine  methylNButylEther  1Butanamine  2Butanamine  2MethylpropanoicAcid  ethylAcrylate  methylAcrylate  2Methylpyridine  26Dimethylpyridine  tetrachloroethylene  butylEthylEther  cyclopentylMethylEther );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid { activityModel { model ideal; } }
+    vapour { fugacityModel idealGas; }
+}
