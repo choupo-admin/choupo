@@ -113,8 +113,8 @@
     },
     "check_batch_dense_output": {
       "exit": 0,
-      "claim": "check_batch_dense_output: OK -- free stepping: 30 accepted steps for 1201 write points against 1208 with the step cut at each; rows equal the cut run's to 7.1e-08 relative in T (tol 1e-5) and 1.2e-06 of the total moles (tol 5e-4); default tolerances: ignition delay within 1.0e-08 s and T(41 us) within 1.4e-03 of a tight reference; interpolated rows keep the atoms to 2.0e-09; fixed-bed and untilCSS directories restartable; nox03 grid vs tight reference: seulex 6.8e-05, Rodas4 6.1e-05, Rosenbrock23 4.2e-03, seulex+hermite 4.0e-02, batch06 seulex 1.0e-06; 100 directories by default, 12 at interval 100 x writeInterval, trajectory.csv keeps 1201 rows",
-      "seconds": 29.9
+      "claim": "check_batch_dense_output: OK -- free stepping: 30 accepted steps for 1201 write points against 1208 with the step cut at each; rows equal the cut run's to 8.1e-08 relative in T (tol 1e-5) and 1.2e-06 of the total moles (tol 5e-4); default tolerances: ignition delay within 1.0e-08 s and T(41 us) within 1.4e-03 of a tight reference; interpolated rows keep the atoms to 2.0e-09; fixed-bed and untilCSS directories whole, a profile in each; nox03 grid vs tight reference: seulex 6.8e-05, Rodas4 6.1e-05, Rosenbrock23 4.2e-03, seulex+hermite 4.0e-02, batch06 seulex 2.5e-05; 100 directories by default, 12 at interval 100 x writeInterval, trajectory.csv keeps 1201 rows",
+      "seconds": 62.7
     },
     "check_batch_dryer": {
       "exit": 0,
@@ -703,8 +703,8 @@
     },
     "check_fixed_bed_scheme": {
       "exit": 0,
-      "claim": "check_fixed_bed_scheme: OK -- pulse moments vs the closed form at 100/200 cells (vanLeer without a grid term, upwind only with v dz/2); batch13 mesh: orders upwind 1.04 / vanLeer 2.13; width at 100 cells 313.5 / 231.5 s vs 219.59; bounded at Dax = 0; mass (and batch20's energy, padded blocks) closed at round-off; RK4 bound 6u/dz refuses and holds; announcement, refusal and the solutionControl switch",
-      "seconds": 47.6
+      "claim": "check_fixed_bed_scheme: OK -- pulse moments vs the closed form at 100/200 cells (vanLeer without a grid term, upwind only with v dz/2); batch13 mesh: orders upwind 1.04 / vanLeer 2.13; width at 100 cells 313.5 / 231.5 s vs 219.59; bounded at Dax = 0; mass (and batch20's energy, padded blocks) closed at round-off; RK4 bound 6u/dz refuses and holds; announcement, refusal and the solutionControl switch; a profile of each bed in every <t>/",
+      "seconds": 51.2
     },
     "check_flash_complex": {
       "exit": 0,

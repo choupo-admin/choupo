@@ -4097,8 +4097,17 @@ explicit RK4 is bounded by `6 u_i/dz` instead of `2 u_i/dz`.
 (`c_max_over_feed_<i>`, `c_min_<i>`, `q_max_over_qstar_feed_<i>`, `q_min_<i>`).
 Witness: `batch29_pulse_two_schemes` (a linear pulse, both schemes, against
 the closed-form moments); Theory Guide, section "The convection scheme and its
-numerical dispersion".  With `solutionControl { write false; }` in controlDict
-the bed writes no `<t>/<unit>.profile`.
+numerical dispersion".
+
+The field along the bed is `<t>/<unit>.profile`, one file per bed in every
+`<t>/` the run writes, the last instant included, plus `0/<unit>.profile` at
+the start: one row per cell, columns `z` (cell center, m), `P` (ergun, Pa),
+`c_<i>` (mol/m3), `q_<i>` (mol/kg), `T` (thermal, K).  Its last `c_<i>` is
+`c_out_<i>` and its mean `q_<i>` is `qbar_<i>` of the `trajectory.csv` row at
+that time.  `solutionControl { interval T; }` in controlDict (a whole multiple
+of `writeInterval`) sets how many there are, at most 100 by default;
+`solutionControl { write false; }` writes none.  It is a result, not restart
+state: a bed's `<t>/` renamed `0/` is refused.
 
 `transportCorrelations { }` (in `operation`; DEV.md 4c C450) answers "where
 would `Dax`, `k_f` and `k_LDF` come from?" from the literature, evaluated at
