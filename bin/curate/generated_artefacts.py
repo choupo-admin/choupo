@@ -555,6 +555,13 @@ ENTRIES = [
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",
        note="C535: the recorded run of dryer04_two_rooms behind Example 2 of equilibrium-moisture; needs the built engine"),
+    _e("familyFiguresRecorded", ["gui/src/ui/methods/familyFiguresRecorded.json"],
+       [PY, "bin/curate/c535_family_figures.py"],
+       [PY, "bin/curate/c535_family_figures.py", "--check"], "build",
+       note="C535 D3: the figures of four family cards of the EduTools entry page (drying, pressure-and-flow, energy-integration, "
+            "adsorption), each a recorded run of a shipped case drawn as inline SVG text; --check ignores the engine commit and "
+            "compares numbers within 1e-6; generated/methodTools.json carries the drawings, so method_tools.mjs runs after it; "
+            "needs the built engine"),
     _e("aiEduTools", ["docs/ai/edutools.md"],
        [PY, "bin/curate/gen_ai_edutools.py"],
        [PY, "bin/curate/gen_ai_edutools.py", "--check"], "pre",

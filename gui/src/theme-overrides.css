@@ -385,6 +385,27 @@ License
 }
 .choupo-edu-card:hover { border-color: var(--sec); box-shadow: 0 0 0 1px var(--sec); }
 
+/* The figure of a family's card (C535 D3): recorded SVG text printed as it
+   stands (FamilyFigure.tsx); it carries classes and no color.  The two curves
+   take two colors of the plot palette and differ also in line, so the color
+   is never the only channel; frame, guides and marks take the text colors. */
+.choupo-fam-figure {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 16px;
+  width: fit-content; max-width: 100%;
+  margin: 0 0 10px; padding: 8px 10px; border-radius: 4px;
+  border: 1px solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+}
+.choupo-fam-figure-plot { flex: 0 0 240px; max-width: 100%; }
+.fam-fig { display: block; width: 240px; max-width: 100%; height: auto; }
+.fam-fig polyline, .fam-fig line {
+  fill: none; stroke-linejoin: round; stroke-linecap: round;
+}
+.fam-fig .fig-frame { stroke: var(--mantine-color-dimmed); stroke-width: 1; }
+.fam-fig .fig-a { stroke: var(--choupo-plot-1); stroke-width: 2; }
+.fam-fig .fig-b { stroke: var(--choupo-plot-5); stroke-width: 2; stroke-dasharray: 6 4; }
+.fam-fig .fig-guide { stroke: var(--mantine-color-dimmed); stroke-width: 1; stroke-dasharray: 2 3; }
+.fam-fig .fig-mark { fill: var(--mantine-color-text); stroke: var(--mantine-color-body); stroke-width: 1; }
+
 /* The menu/popover dropdown is a focus target, not a control: no ring on its frame
    (it drew a bar across the top edge of the preferences panel). */
 .mantine-Menu-dropdown:focus-visible,

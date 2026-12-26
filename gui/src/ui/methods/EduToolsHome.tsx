@@ -35,7 +35,9 @@ License
   number and title, its line, the count of chapters, the families inside),
   "How Choupo works" beside them and the reference shelf last; opening a
   branch shows a NODE: the breadcrumb, its title and line, then its children
-  -- a family (title, intro, its chapters in teaching order, the entry chapter
+  -- a family (title, intro, its FIGURE when it has one (C535 D3: a recorded
+  engine run of one of its chapters, FamilyFigure.tsx), its chapters in
+  teaching order, the entry chapter
   first and WITHOUT a "Start:" door: C535 D1 stands, HOME_START is null), a
   single chapter, or a node to open.  Each chapter card carries its level.
   A node with one published chapter shows that chapter under its parent (no
@@ -57,6 +59,7 @@ import { useCoarsePointer } from "./methodsChrome.js";
 import { ConceptGuideLink } from "./ConceptLink.js";
 import type { ConceptEntry } from "./conceptIndex.js";
 import { accentCss } from "./sectionAccents.js";
+import { FamilyFigure } from "./FamilyFigure.js";
 import { groupHits, rankByScore, type HomeMatch } from "./homeFilter.js";
 import { isChapterRef, isTreeNode, type ChapterRef, type TreeNode } from "./curriculumTree.js";
 import {
@@ -210,6 +213,8 @@ function NodePage({ view, coarse }: { view: NodeView; coarse: boolean }): JSX.El
         <Text fw={600} size="lg" className="choupo-edu-heading">{node.title}</Text>
         {node.line && <Text size="sm" c="dimmed">{node.line}</Text>}
       </Box>
+      {/* A family opened as a node shows its figure under its title (C535 D3). */}
+      {ordered && <FamilyFigure family={node.id} />}
       {items.map((it) => {
         if (it.kind === "chapter")
           return (
@@ -223,6 +228,9 @@ function NodePage({ view, coarse }: { view: NodeView; coarse: boolean }): JSX.El
             <Box key={it.node.id} component="section" data-method-family={it.node.id}>
               <Text fw={600} size="md">{it.node.title}</Text>
               {it.node.intro && <Text size="sm" c="dimmed" mb={8}>{it.node.intro}</Text>}
+              {/* C535 D3: a recorded engine run of one of the family's chapters, when
+                  the family has one; a family with no honest figure shows none. */}
+              <FamilyFigure family={it.node.id} />
               <SimpleGrid cols={GRID} spacing="xs">
                 {it.chapters.map((c, i) => (
                   <ChapterCard key={c.tool} chapter={c} number={i + 1} match={none} coarse={coarse} />

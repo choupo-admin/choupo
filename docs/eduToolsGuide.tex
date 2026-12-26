@@ -210,7 +210,17 @@ Opening a branch shows a breadcrumb (\emph{EduTools} $>$ the branch $>$ \dots, e
 children, one level: a \emph{family} with its title, its introduction and its chapters in teaching
 order, a chapter on its own, or a node to open.  A family is drawn only when it holds two or
 more chapters; a node with a single chapter shows that chapter under its parent, with no
-family card and no chapter bar.  Each chapter is one card with its label, its blurb and its
+family card and no chapter bar.  Four families also show a small \emph{figure} between their
+introduction and their chapters (Fluid movement, Adsorption, Drying, Energy and water integration):
+a pump curve over the curve of its line, a breakthrough curve, two drying curves, the hot and cold
+composite curves.  Each is a \emph{recording} of an engine run that one of the family's own chapters
+makes, written by \file{bin/curate/c535\_family\_figures.py} with the commit of the engine; every
+plotted point is a column of that run's output, and the values the figure is held to are those that
+the case's golden file pins.  A drawing of this size holds no legible tick, so the caption, what each
+axis spans with its unit, and the case are printed beside it; the two curves differ in line (solid,
+dashed) as well as in color.  A family with no honest figure shows none: there is none for
+distillation, whose staircase is the page's own construction, nor for phase equilibrium.
+Each chapter is one card with its label, its blurb and its
 level (introductory, core or advanced), whichever branch it is reached through; the
 chapters are never re-sorted by level.  Every count adds up to the same total of
 chapters.  There is no \emph{Start from the beginning} link: a family's first chapter is simply its first card.  The EduTools menu lists the

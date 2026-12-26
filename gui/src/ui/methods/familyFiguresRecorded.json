@@ -1,0 +1,822 @@
+{
+ "about": "RECORDED engine runs drawn as the figures of the family cards of the EduTools entry page; written by bin/curate/c535_family_figures.py, do not edit by hand.  Each figure is a run that a chapter of the family makes: the plotted points are columns of the run's output, and `held` lists the values that the case's golden file pins.  REFUSED: Phase equilibrium (the loop of a cubic isotherm is the page's algebra, not a run) and Distillation (the staircase is the page's construction on the engine's curve; decided again when its chapter is converted).  A family with no honest figure has none, and its card is shorter.",
+ "engineCommit": "b0834fb00d",
+ "frame": {
+  "width": 240,
+  "height": 135,
+  "left": 8,
+  "right": 234,
+  "top": 8,
+  "bottom": 127
+ },
+ "figures": {
+  "drying": {
+   "chapters": [
+    "drying",
+    "equilibrium-moisture"
+   ],
+   "case": "batch/drying/dryer01_sucrose_tray",
+   "binary": "choupoBatch",
+   "changed": [
+    "second curve only: humidity ratio Y of the gas, 0.010 -> 0.018 kg/kg"
+   ],
+   "caption": "Water left in a tray of wet sucrose against time: in the hot gas of the case (solid) and in the same gas made more humid (dashed), which dries slower and stops higher. The dot is the end of the constant rate.",
+   "x": {
+    "quantity": "time",
+    "unit": "s",
+    "min": 0,
+    "max": 3000
+   },
+   "y": {
+    "quantity": "water in the solid",
+    "unit": "kg per kg of dry solid",
+    "min": 0,
+    "max": 0.3
+   },
+   "curves": [
+    {
+     "class": "fig-a",
+     "name": "the gas of the case",
+     "xColumn": "t",
+     "yColumn": "dryer.X_kg_kg",
+     "xFactor": 1,
+     "yFactor": 1,
+     "xShift": 0,
+     "x": [
+      0.0,
+      100.0,
+      200.0,
+      300.0,
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1100.0,
+      1200.0,
+      1300.0,
+      1400.0,
+      1500.0,
+      1600.0,
+      1700.0,
+      1800.0,
+      1900.0,
+      2000.0,
+      2100.0,
+      2200.0,
+      2300.0,
+      2400.0,
+      2500.0,
+      2600.0,
+      2700.0,
+      2800.0,
+      2900.0,
+      3000.0
+     ],
+     "y": [
+      0.3,
+      0.28248426,
+      0.26496852,
+      0.247452781,
+      0.229937041,
+      0.212421301,
+      0.194905562,
+      0.177389822,
+      0.159874082,
+      0.142358343,
+      0.124842603,
+      0.108067651,
+      0.093792986,
+      0.0817282043,
+      0.0715311905,
+      0.0629127924,
+      0.0556286221,
+      0.0494721256,
+      0.0442687261,
+      0.039870873,
+      0.0361538585,
+      0.0330122808,
+      0.0303570558,
+      0.0281128903,
+      0.0262161476,
+      0.0246130426,
+      0.0232581168,
+      0.0221129492,
+      0.0211450669,
+      0.0203270239,
+      0.0196356234
+     ]
+    },
+    {
+     "class": "fig-b",
+     "name": "the same gas, more humid",
+     "xColumn": "t",
+     "yColumn": "dryer.X_kg_kg",
+     "xFactor": 1,
+     "yFactor": 1,
+     "xShift": 0,
+     "x": [
+      0.0,
+      100.0,
+      200.0,
+      300.0,
+      400.0,
+      500.0,
+      600.0,
+      700.0,
+      800.0,
+      900.0,
+      1000.0,
+      1100.0,
+      1200.0,
+      1300.0,
+      1400.0,
+      1500.0,
+      1600.0,
+      1700.0,
+      1800.0,
+      1900.0,
+      2000.0,
+      2100.0,
+      2200.0,
+      2300.0,
+      2400.0,
+      2500.0,
+      2600.0,
+      2700.0,
+      2800.0,
+      2900.0,
+      3000.0
+     ],
+     "y": [
+      0.3,
+      0.284348637,
+      0.268697274,
+      0.253045911,
+      0.237394548,
+      0.221743185,
+      0.206091823,
+      0.19044046,
+      0.174789097,
+      0.159137734,
+      0.143486371,
+      0.127835008,
+      0.112496051,
+      0.0992020927,
+      0.0879242911,
+      0.0783568764,
+      0.070240452,
+      0.0633549613,
+      0.0575137214,
+      0.0525583616,
+      0.0483545296,
+      0.0447882491,
+      0.0417628294,
+      0.0391962435,
+      0.0370189051,
+      0.0351717809,
+      0.0336047908,
+      0.0322754498,
+      0.0311477162,
+      0.0301910142,
+      0.0293794052
+     ]
+    }
+   ],
+   "guides": [],
+   "marks": [
+    {
+     "x": 1027.6473148,
+     "y": 0.12
+    }
+   ],
+   "held": [
+    {
+     "golden": [
+      "kpi",
+      "dryer",
+      "X_initial"
+     ],
+     "value": 0.299999999647,
+     "shows": "where the solid curve starts"
+    },
+    {
+     "golden": [
+      "kpi",
+      "dryer",
+      "X_final"
+     ],
+     "value": 0.0196356233927,
+     "shows": "where the solid curve ends"
+    },
+    {
+     "golden": [
+      "kpi",
+      "dryer",
+      "t_end"
+     ],
+     "value": 3000,
+     "shows": "the time of the last point"
+    },
+    {
+     "golden": [
+      "kpi",
+      "dryer",
+      "t_critical"
+     ],
+     "value": 1027.6473148,
+     "shows": "the time of the dot"
+    },
+    {
+     "golden": [
+      "kpi",
+      "dryer",
+      "X_critical"
+     ],
+     "value": 0.12,
+     "shows": "the height of the dot"
+    }
+   ],
+   "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Water left in a tray of wet sucrose against time: in the hot gas of the case (solid) and in the same gas made more humid (dashed), which dries slower and stops higher. The dot is the end of the constant rate.\"><title>Water left in a tray of wet sucrose against time: in the hot gas of the case (solid) and in the same gas made more humid (dashed), which dries slower and stops higher. The dot is the end of the constant rate.</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><polyline class=\"fig-a\" points=\"8.0,8.0 15.5,14.9 23.1,21.9 30.6,28.8 38.1,35.8 45.7,42.7 53.2,49.7 60.7,56.6 68.3,63.6 75.8,70.5 83.3,77.5 90.9,84.1 98.4,89.8 105.9,94.6 113.5,98.6 121.0,102.0 128.5,104.9 136.1,107.4 143.6,109.4 151.1,111.2 158.7,112.7 166.2,113.9 173.7,115.0 181.3,115.8 188.8,116.6 196.3,117.2 203.9,117.8 211.4,118.2 218.9,118.6 226.5,118.9 234.0,119.2\"/><polyline class=\"fig-b\" points=\"8.0,8.0 15.5,14.2 23.1,20.4 30.6,26.6 38.1,32.8 45.7,39.0 53.2,45.3 60.7,51.5 68.3,57.7 75.8,63.9 83.3,70.1 90.9,76.3 98.4,82.4 105.9,87.6 113.5,92.1 121.0,95.9 128.5,99.1 136.1,101.9 143.6,104.2 151.1,106.2 158.7,107.8 166.2,109.2 173.7,110.4 181.3,111.5 188.8,112.3 196.3,113.0 203.9,113.7 211.4,114.2 218.9,114.6 226.5,115.0 234.0,115.3\"/><circle class=\"fig-mark\" cx=\"85.4\" cy=\"79.4\" r=\"2.6\"/></svg>"
+  },
+  "pressure-and-flow": {
+   "chapters": [
+    "pump-system"
+   ],
+   "case": "steady/hydraulics/pumpSystem01_operating_point",
+   "binary": "choupoSolve",
+   "changed": [],
+   "caption": "Pressure that a pump gives (solid, falling) and pressure that its line asks for (dashed, rising) against the flow. The flow settles where the two cross, between 0.9 and 1.0 kmol/s.",
+   "x": {
+    "quantity": "flow of water",
+    "unit": "kmol/s",
+    "min": 0.4,
+    "max": 1.6
+   },
+   "y": {
+    "quantity": "pressure",
+    "unit": "kPa",
+    "min": 0,
+    "max": 200
+   },
+   "curves": [
+    {
+     "class": "fig-a",
+     "name": "the pump gives",
+     "xColumn": "streams.feed.F",
+     "yColumn": "pump01.dP",
+     "xFactor": 1,
+     "yFactor": 0.001,
+     "xShift": 0,
+     "x": [
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6
+     ],
+     "y": [
+      179889.0,
+      143911.0,
+      119926.0,
+      102794.0,
+      89944.4,
+      79950.6,
+      71955.5,
+      65414.1,
+      59962.9,
+      55350.4,
+      51396.8,
+      47970.3,
+      44972.2
+     ]
+    },
+    {
+     "class": "fig-b",
+     "name": "the line asks for",
+     "xColumn": "streams.feed.F",
+     "yColumn": "P1.deltaP",
+     "xFactor": 1,
+     "yFactor": 0.001,
+     "xShift": 0,
+     "x": [
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6
+     ],
+     "y": [
+      28794.2,
+      33807.4,
+      39887.5,
+      47031.8,
+      55239.0,
+      64507.6,
+      74836.9,
+      86226.1,
+      98674.8,
+      112182.0,
+      126748.0,
+      142373.0,
+      159055.0
+     ]
+    }
+   ],
+   "guides": [],
+   "marks": [],
+   "crossing": {
+    "between": [
+     0.9,
+     1.0
+    ],
+    "note": "the run prints no crossing; these are the two rows of its sweep where the difference of the two columns changes sign"
+   },
+   "held": [
+    {
+     "golden": [
+      "stream",
+      "feed",
+      "F"
+     ],
+     "value": 1,
+     "shows": "the flow of the row that the two values below belong to"
+    },
+    {
+     "golden": [
+      "kpi",
+      "pump01",
+      "dP"
+     ],
+     "value": 71955.5047982,
+     "shows": "the solid curve at that flow, in Pa"
+    },
+    {
+     "golden": [
+      "kpi",
+      "P1",
+      "deltaP"
+     ],
+     "value": 74836.902758,
+     "shows": "the dashed curve at that flow, in Pa"
+    }
+   ],
+   "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Pressure that a pump gives (solid, falling) and pressure that its line asks for (dashed, rising) against the flow. The flow settles where the two cross, between 0.9 and 1.0 kmol/s.\"><title>Pressure that a pump gives (solid, falling) and pressure that its line asks for (dashed, rising) against the flow. The flow settles where the two cross, between 0.9 and 1.0 kmol/s.</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><polyline class=\"fig-a\" points=\"8.0,20.0 26.8,41.4 45.7,55.6 64.5,65.8 83.3,73.5 102.2,79.4 121.0,84.2 139.8,88.1 158.7,91.3 177.5,94.1 196.3,96.4 215.2,98.5 234.0,100.2\"/><polyline class=\"fig-b\" points=\"8.0,109.9 26.8,106.9 45.7,103.3 64.5,99.0 83.3,94.1 102.2,88.6 121.0,82.5 139.8,75.7 158.7,68.3 177.5,60.3 196.3,51.6 215.2,42.3 234.0,32.4\"/></svg>"
+  },
+  "energy-integration": {
+   "chapters": [
+    "pinch-composite"
+   ],
+   "case": "steady/heat/pinch01_four_stream_classic",
+   "binary": "choupoSolve",
+   "changed": [],
+   "caption": "Hot streams cooling (dashed) and cold streams heating (solid) against the heat exchanged. The page slides the cold curve to the right, here by the 40 kW that the run prints, until the two are 20 K apart at the pinch (the two dots).",
+   "x": {
+    "quantity": "heat",
+    "unit": "kW",
+    "min": 0,
+    "max": 550
+   },
+   "y": {
+    "quantity": "temperature",
+    "unit": "K",
+    "min": 280,
+    "max": 430
+   },
+   "curves": [
+    {
+     "class": "fig-b",
+     "name": "hot composite curve",
+     "xColumn": "H_kW",
+     "yColumn": "T_K",
+     "xFactor": 1,
+     "yFactor": 1,
+     "xShift": 0,
+     "x": [
+      0.0,
+      300.0,
+      420.0
+     ],
+     "y": [
+      333.15,
+      363.15,
+      423.15
+     ]
+    },
+    {
+     "class": "fig-a",
+     "name": "cold composite curve, moved by the run's cold_curve_offset_kW",
+     "xColumn": "H_kW",
+     "yColumn": "T_K",
+     "xFactor": 1,
+     "yFactor": 1,
+     "xShift": 40.0,
+     "x": [
+      0.0,
+      12.5,
+      425.0,
+      487.5
+     ],
+     "y": [
+      293.15,
+      298.15,
+      373.15,
+      398.15
+     ]
+    }
+   ],
+   "guides": [
+    {
+     "x1": 300.0,
+     "y1": 343.15,
+     "x2": 300.0,
+     "y2": 363.15
+    }
+   ],
+   "marks": [
+    {
+     "x": 300.0,
+     "y": 363.15
+    },
+    {
+     "x": 300.0,
+     "y": 343.15
+    }
+   ],
+   "held": [
+    {
+     "golden": [
+      "kpi",
+      "pinch",
+      "Q_C_min_kW"
+     ],
+     "value": 40,
+     "shows": "the distance that the cold curve is moved to the right"
+    },
+    {
+     "golden": [
+      "kpi",
+      "pinch",
+      "Q_H_min_kW"
+     ],
+     "value": 107.5,
+     "shows": "how far the moved cold curve ends to the right of the hot curve"
+    },
+    {
+     "golden": [
+      "kpi",
+      "pinch",
+      "T_pinch_hot_K"
+     ],
+     "value": 363.15,
+     "shows": "the upper dot"
+    },
+    {
+     "golden": [
+      "kpi",
+      "pinch",
+      "T_pinch_cold_K"
+     ],
+     "value": 343.15,
+     "shows": "the lower dot"
+    },
+    {
+     "golden": [
+      "kpi",
+      "pinch",
+      "dTmin_K"
+     ],
+     "value": 20,
+     "shows": "the height between the two dots"
+    }
+   ],
+   "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Hot streams cooling (dashed) and cold streams heating (solid) against the heat exchanged. The page slides the cold curve to the right, here by the 40 kW that the run prints, until the two are 20 K apart at the pinch (the two dots).\"><title>Hot streams cooling (dashed) and cold streams heating (solid) against the heat exchanged. The page slides the cold curve to the right, here by the 40 kW that the run prints, until the two are 20 K apart at the pinch (the two dots).</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><line class=\"fig-guide\" x1=\"131.3\" y1=\"76.9\" x2=\"131.3\" y2=\"61.0\"/><polyline class=\"fig-b\" points=\"8.0,84.8 131.3,61.0 180.6,13.4\"/><polyline class=\"fig-a\" points=\"24.4,116.6 29.6,112.6 199.1,53.1 224.8,33.3\"/><circle class=\"fig-mark\" cx=\"131.3\" cy=\"61.0\" r=\"2.6\"/><circle class=\"fig-mark\" cx=\"131.3\" cy=\"76.9\" r=\"2.6\"/></svg>"
+  },
+  "adsorption": {
+   "chapters": [
+    "breakthrough"
+   ],
+   "case": "batch/adsorber/batch13_breakthrough_co2",
+   "binary": "choupoBatch",
+   "changed": [
+    "writeInterval 100 s -> 40 s: more rows of the same run are written"
+   ],
+   "caption": "Carbon dioxide in the gas that leaves a bed of zeolite against time: none for a long time, then the front arrives. The two vertical lines are the times of 5 % and of 95 % of the feed's content.",
+   "x": {
+    "quantity": "time",
+    "unit": "s",
+    "min": 0,
+    "max": 4200
+   },
+   "y": {
+    "quantity": "mole fraction of carbon dioxide at the outlet",
+    "unit": "",
+    "min": 0,
+    "max": 0.15
+   },
+   "curves": [
+    {
+     "class": "fig-a",
+     "name": "outlet",
+     "xColumn": "t",
+     "yColumn": "bed.y_out_CO2",
+     "xFactor": 1,
+     "yFactor": 1,
+     "xShift": 0,
+     "x": [
+      0.0,
+      40.0,
+      80.0,
+      120.0,
+      160.0,
+      200.0,
+      240.0,
+      280.0,
+      320.0,
+      360.0,
+      400.0,
+      440.0,
+      480.0,
+      520.0,
+      560.0,
+      600.0,
+      640.0,
+      680.0,
+      720.0,
+      760.0,
+      800.0,
+      840.0,
+      880.0,
+      920.0,
+      960.0,
+      1000.0,
+      1040.0,
+      1080.0,
+      1120.0,
+      1160.0,
+      1200.0,
+      1240.0,
+      1280.0,
+      1320.0,
+      1360.0,
+      1400.0,
+      1440.0,
+      1480.0,
+      1520.0,
+      1560.0,
+      1600.0,
+      1640.0,
+      1680.0,
+      1720.0,
+      1760.0,
+      1800.0,
+      1840.0,
+      1880.0,
+      1920.0,
+      1960.0,
+      2000.0,
+      2040.0,
+      2080.0,
+      2120.0,
+      2160.0,
+      2200.0,
+      2240.0,
+      2280.0,
+      2320.0,
+      2360.0,
+      2400.0,
+      2440.0,
+      2480.0,
+      2520.0,
+      2560.0,
+      2600.0,
+      2640.0,
+      2680.0,
+      2720.0,
+      2760.0,
+      2800.0,
+      2840.0,
+      2880.0,
+      2920.0,
+      2960.0,
+      3000.0,
+      3040.0,
+      3080.0,
+      3120.0,
+      3160.0,
+      3200.0,
+      3240.0,
+      3280.0,
+      3320.0,
+      3360.0,
+      3400.0,
+      3440.0,
+      3480.0,
+      3520.0,
+      3560.0,
+      3600.0,
+      3640.0,
+      3680.0,
+      3720.0,
+      3760.0,
+      3800.0,
+      3840.0,
+      3880.0,
+      3920.0,
+      3960.0,
+      4000.0,
+      4040.0,
+      4080.0,
+      4120.0,
+      4160.0,
+      4200.0
+     ],
+     "y": [
+      0.0,
+      -1.36252921e-54,
+      -2.51599801e-50,
+      -1.51587379e-49,
+      -6.1003854e-49,
+      -2.90082397e-48,
+      -2.04366338e-47,
+      -1.79103209e-46,
+      -1.55169347e-45,
+      -1.24261705e-44,
+      -8.75188692e-44,
+      -5.80092399e-43,
+      -3.60922296e-42,
+      -2.07295244e-41,
+      -1.15459573e-40,
+      -6.18589516e-40,
+      -3.21318416e-39,
+      -1.63537045e-38,
+      -8.04889253e-38,
+      -3.893057e-37,
+      -1.84435808e-36,
+      -8.5289004e-36,
+      -3.85425554e-35,
+      -1.67789984e-34,
+      -7.04481587e-34,
+      -2.82071888e-33,
+      -9.3707214e-33,
+      -2.81479834e-32,
+      -1.91283139e-32,
+      3.27728764e-31,
+      3.42025745e-30,
+      2.41596783e-29,
+      1.45476043e-28,
+      8.01006558e-28,
+      4.14612094e-27,
+      2.04610193e-26,
+      9.73152652e-26,
+      4.49053208e-25,
+      2.01991205e-24,
+      8.89811267e-24,
+      3.85250279e-23,
+      1.64366345e-22,
+      6.92975536e-22,
+      2.89367399e-21,
+      1.19865351e-20,
+      4.9337278e-20,
+      2.02070793e-19,
+      8.24462578e-19,
+      3.35535499e-18,
+      1.36343246e-17,
+      5.53437598e-17,
+      2.24486798e-16,
+      9.10130045e-16,
+      3.68874184e-15,
+      1.49473402e-14,
+      6.05609677e-14,
+      2.45349987e-13,
+      9.9393311e-13,
+      4.02637945e-12,
+      1.63103763e-11,
+      6.60706025e-11,
+      2.67639092e-10,
+      1.08414912e-09,
+      4.39164662e-09,
+      1.77895516e-08,
+      7.20612506e-08,
+      2.91901704e-07,
+      1.18240009e-06,
+      4.78922222e-06,
+      1.9393619e-05,
+      7.8458646e-05,
+      0.000316276976,
+      0.001258503,
+      0.00479473474,
+      0.0161601837,
+      0.0423825871,
+      0.0796092198,
+      0.111908963,
+      0.131632948,
+      0.141616377,
+      0.146259288,
+      0.148344627,
+      0.14926909,
+      0.149677258,
+      0.149857373,
+      0.149936909,
+      0.149972067,
+      0.149987623,
+      0.149994512,
+      0.149997566,
+      0.14999892,
+      0.14999952,
+      0.149999787,
+      0.149999905,
+      0.149999958,
+      0.149999981,
+      0.149999992,
+      0.149999996,
+      0.149999998,
+      0.149999999,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15
+     ]
+    }
+   ],
+   "guides": [
+    {
+     "x1": 2934.06908679,
+     "y1": 0,
+     "x2": 2934.06908679,
+     "y2": 0.15
+    },
+    {
+     "x1": 3165.56529407,
+     "y1": 0,
+     "x2": 3165.56529407,
+     "y2": 0.15
+    }
+   ],
+   "marks": [],
+   "feed": {
+    "y_CO2": 0.15,
+    "note": "read from the case's flowsheetDict (feed molarComposition)"
+   },
+   "held": [
+    {
+     "golden": [
+      "kpi",
+      "bed",
+      "t_breakthrough_5pct_CO2"
+     ],
+     "value": 2934.06908679,
+     "shows": "the first vertical line"
+    },
+    {
+     "golden": [
+      "kpi",
+      "bed",
+      "t_breakthrough_95pct_CO2"
+     ],
+     "value": 3165.56529407,
+     "shows": "the second vertical line"
+    },
+    {
+     "golden": [
+      "kpi",
+      "bed",
+      "t_end"
+     ],
+     "value": 4200,
+     "shows": "the time of the last point"
+    },
+    {
+     "golden": [
+      "kpi",
+      "bed",
+      "c_out_over_cin_final_CO2"
+     ],
+     "value": 0.999999999943,
+     "shows": "the last point over the feed's mole fraction"
+    }
+   ],
+   "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Carbon dioxide in the gas that leaves a bed of zeolite against time: none for a long time, then the front arrives. The two vertical lines are the times of 5 % and of 95 % of the feed's content.\"><title>Carbon dioxide in the gas that leaves a bed of zeolite against time: none for a long time, then the front arrives. The two vertical lines are the times of 5 % and of 95 % of the feed's content.</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><line class=\"fig-guide\" x1=\"165.9\" y1=\"127.0\" x2=\"165.9\" y2=\"8.0\"/><line class=\"fig-guide\" x1=\"178.3\" y1=\"127.0\" x2=\"178.3\" y2=\"8.0\"/><polyline class=\"fig-a\" points=\"8.0,127.0 10.2,127.0 12.3,127.0 14.5,127.0 16.6,127.0 18.8,127.0 20.9,127.0 23.1,127.0 25.2,127.0 27.4,127.0 29.5,127.0 31.7,127.0 33.8,127.0 36.0,127.0 38.1,127.0 40.3,127.0 42.4,127.0 44.6,127.0 46.7,127.0 48.9,127.0 51.0,127.0 53.2,127.0 55.4,127.0 57.5,127.0 59.7,127.0 61.8,127.0 64.0,127.0 66.1,127.0 68.3,127.0 70.4,127.0 72.6,127.0 74.7,127.0 76.9,127.0 79.0,127.0 81.2,127.0 83.3,127.0 85.5,127.0 87.6,127.0 89.8,127.0 91.9,127.0 94.1,127.0 96.2,127.0 98.4,127.0 100.6,127.0 102.7,127.0 104.9,127.0 107.0,127.0 109.2,127.0 111.3,127.0 113.5,127.0 115.6,127.0 117.8,127.0 119.9,127.0 122.1,127.0 124.2,127.0 126.4,127.0 128.5,127.0 130.7,127.0 132.8,127.0 135.0,127.0 137.1,127.0 139.3,127.0 141.4,127.0 143.6,127.0 145.8,127.0 147.9,127.0 150.1,127.0 152.2,127.0 154.4,127.0 156.5,127.0 158.7,126.9 160.8,126.7 163.0,126.0 165.1,123.2 167.3,114.2 169.4,93.4 171.6,63.8 173.7,38.2 175.9,22.6 178.0,14.7 180.2,11.0 182.3,9.3 184.5,8.6 186.6,8.3 188.8,8.1 191.0,8.1 193.1,8.0 195.3,8.0 197.4,8.0 199.6,8.0 201.7,8.0 203.9,8.0 206.0,8.0 208.2,8.0 210.3,8.0 212.5,8.0 214.6,8.0 216.8,8.0 218.9,8.0 221.1,8.0 223.2,8.0 225.4,8.0 227.5,8.0 229.7,8.0 231.8,8.0 234.0,8.0\"/></svg>"
+  }
+ }
+}
