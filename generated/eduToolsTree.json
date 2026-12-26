@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 195,
+      "chapterCount": 202,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -45,6 +45,12 @@
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "biorefinery-reactions",
+          "label": "Biorefinery reactions",
+          "why": "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy.",
+          "href": "/app/?workspace=methods&tool=biorefinery-reactions"
         },
         {
           "tool": "recycle-and-purge",
@@ -683,6 +689,12 @@
           "href": "/app/?workspace=methods&tool=hunter-nash"
         },
         {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
+        },
+        {
           "tool": "adsorption-operation",
           "label": "Operation",
           "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
@@ -869,6 +881,18 @@
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
+          "tool": "effluent-treatment",
+          "label": "Liquid effluents",
+          "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
+          "href": "/app/?workspace=methods&tool=effluent-treatment"
+        },
+        {
+          "tool": "gas-emissions",
+          "label": "Gas emissions",
+          "why": "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves.",
+          "href": "/app/?workspace=methods&tool=gas-emissions"
+        },
+        {
           "tool": "calculated-to-bought",
           "label": "Bought size",
           "why": "Margin and stock between a calculated size and a bought one.",
@@ -947,6 +971,12 @@
           "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
+          "tool": "chemical-network",
+          "label": "Network",
+          "why": "Recipes joined into a network, coupled products, shared sites and what travels.",
+          "href": "/app/?workspace=methods&tool=chemical-network"
+        },
+        {
           "tool": "patent-expiry",
           "label": "Patent expiry",
           "why": "Price erosion, generic volume and the economics of an expiring patent.",
@@ -1011,6 +1041,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "plant-historian",
+          "label": "Two weeks of record",
+          "why": "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw.",
+          "href": "/app/?workspace=methods&tool=plant-historian"
         },
         {
           "tool": "quality-control",
@@ -1083,6 +1119,12 @@
           "label": "Consistency",
           "why": "Consistency tests of property records and measured equilibrium data.",
           "href": "/app/?workspace=methods&tool=property-trust"
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "label": "Networks",
+          "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
+          "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         },
         {
           "tool": "least-squares",
@@ -1246,13 +1288,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "process-formulation",
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "biorefinery-reactions",
+          "label": "Biorefinery reactions",
+          "why": "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy.",
+          "href": "/app/?workspace=methods&tool=biorefinery-reactions"
         },
         {
           "tool": "recycle-and-purge",
@@ -1290,13 +1338,20 @@
         "balance-equations"
       ],
       "line": null,
-      "intro": "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
+      "intro": "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering, and the balance of elements and electrons across a reaction is read here on the biorefinery.",
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "biorefinery-reactions",
+          "label": "Biorefinery reactions",
+          "why": "Atoms and electrons counted across a reaction: three ways to take oxygen out of a sugar, and what each keeps of its mass, carbon and energy.",
+          "href": "/app/?workspace=methods&tool=biorefinery-reactions"
+        }
+      ],
       "toWrite": [],
       "seeAlso": []
     },
@@ -2078,6 +2133,10 @@
         {
           "tool": "open-molecular-tools",
           "why": "Open programs that compute properties from molecular structure, with licenses."
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "why": "A predicted pair where none was measured: what a neural network is, and how far one prediction holds."
         }
       ]
     },
@@ -2151,6 +2210,10 @@
         {
           "tool": "approach-to-equilibrium",
           "why": "The Gibbs reactor, the temperature approach and its sign."
+        },
+        {
+          "tool": "biorefinery-reactions",
+          "why": "The atoms of sugar and water at equilibrium: charcoal, methane or hydrogen, and why yeast stops at ethanol."
         },
         {
           "tool": "route-screening",
@@ -2928,7 +2991,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 60,
+      "chapterCount": 61,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -3145,6 +3208,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         },
         {
           "tool": "adsorption-operation",
@@ -3457,7 +3526,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 42,
+      "chapterCount": 43,
       "chapters": [
         {
           "tool": "column-system",
@@ -3602,6 +3671,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         },
         {
           "tool": "adsorption-operation",
@@ -3842,6 +3917,10 @@
           "why": "The packing correlations of a packed column against measured points, and what the choice of law costs in bed height."
         },
         {
+          "tool": "extractor-hardware",
+          "why": "The same step from stages to hardware for two liquids: drops, flooding, diameter and height of an extractor."
+        },
+        {
           "tool": "sour-water",
           "why": "Speciation of H2S, CO2 and NH3 on each stage of a stripper."
         },
@@ -3869,12 +3948,12 @@
         "absorption-extraction"
       ],
       "line": null,
-      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, liquid-liquid extraction on the triangular diagram, and the extractor as a machine.",
       "entry": "phase-contact",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "phase-contact",
@@ -3917,6 +3996,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "extractor-hardware",
+          "label": "Extractor",
+          "why": "From ideal extraction stages to a machine: drops, flooding, diameter, height, mixer-settlers.",
+          "href": "/app/?workspace=methods&tool=extractor-hardware"
         }
       ],
       "toWrite": [],
@@ -4337,7 +4422,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 23,
+      "chapterCount": 26,
       "chapters": [
         {
           "tool": "product-to-investment",
@@ -4380,6 +4465,18 @@
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
+        },
+        {
+          "tool": "effluent-treatment",
+          "label": "Liquid effluents",
+          "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
+          "href": "/app/?workspace=methods&tool=effluent-treatment"
+        },
+        {
+          "tool": "gas-emissions",
+          "label": "Gas emissions",
+          "why": "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves.",
+          "href": "/app/?workspace=methods&tool=gas-emissions"
         },
         {
           "tool": "calculated-to-bought",
@@ -4460,6 +4557,12 @@
           "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
+          "tool": "chemical-network",
+          "label": "Network",
+          "why": "Recipes joined into a network, coupled products, shared sites and what travels.",
+          "href": "/app/?workspace=methods&tool=chemical-network"
+        },
+        {
           "tool": "patent-expiry",
           "label": "Patent expiry",
           "why": "Price erosion, generic volume and the economics of an expiring patent.",
@@ -4533,6 +4636,10 @@
       "toWrite": [],
       "seeAlso": [
         {
+          "tool": "biorefinery-reactions",
+          "why": "Routes from sugar and fat to a fuel, compared by four numbers before any price."
+        },
+        {
           "tool": "tree-of-chemistry",
           "why": "Commodity chemicals as one graph of routes from eleven roots."
         },
@@ -4598,6 +4705,79 @@
         {
           "tool": "what-is-exergy",
           "why": "Exergy of heat and of a stream, its destruction, second-law efficiency."
+        }
+      ]
+    },
+    {
+      "id": "effluents-emissions",
+      "title": "Effluents and emissions",
+      "path": [
+        "edutools",
+        "design-economics",
+        "effluents-emissions"
+      ],
+      "line": null,
+      "intro": "What leaves a plant beside its product, how much of it a river or the air may receive, and which treatment steps bring it there, in which order.",
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 2,
+      "chapters": [
+        {
+          "tool": "effluent-treatment",
+          "label": "Liquid effluents",
+          "why": "One waste water of an aniline plant from the plant to the limit: recovery, stripping, a biological basin, and the steps it does not need.",
+          "href": "/app/?workspace=methods&tool=effluent-treatment"
+        },
+        {
+          "tool": "gas-emissions",
+          "label": "Gas emissions",
+          "why": "Three gases taken to a level in milligrams: recovered, burned, cooled or washed, with what each step costs and leaves.",
+          "href": "/app/?workspace=methods&tool=gas-emissions"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": [
+        {
+          "tool": "water-network",
+          "why": "Water that is never taken in never has to be cleaned."
+        },
+        {
+          "tool": "sour-water",
+          "why": "A stripper in which ammonia and acid gases hold one another as ions."
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "why": "The settler and the thickener behind every step that makes a solid."
+        },
+        {
+          "tool": "cyclones",
+          "why": "Dust taken out of a gas before it leaves."
+        },
+        {
+          "tool": "reactive-absorption",
+          "why": "A gas washed with a liquid that reacts with it."
+        },
+        {
+          "tool": "stack-dispersion",
+          "why": "What arrives at the ground from a stack."
+        },
+        {
+          "tool": "stiff-chemistry",
+          "why": "Fast and slow reactions together, as in the nitrogen oxides of a flame."
+        },
+        {
+          "tool": "breakthrough",
+          "why": "A bed that takes a weak vapor out of a large gas."
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "why": "What the heat of a furnace is worth, and what cold costs."
+        },
+        {
+          "tool": "overpressure",
+          "why": "The relief that sends a gas to a flare."
         }
       ]
     },
@@ -4725,12 +4905,12 @@
         "economics"
       ],
       "line": null,
-      "intro": "Eleven chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Twelve chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the network of plants that feed each other, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "economics-from-zero",
@@ -4781,6 +4961,12 @@
           "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
+          "tool": "chemical-network",
+          "label": "Network",
+          "why": "Recipes joined into a network, coupled products, shared sites and what travels.",
+          "href": "/app/?workspace=methods&tool=chemical-network"
+        },
+        {
           "tool": "patent-expiry",
           "label": "Patent expiry",
           "why": "Price erosion, generic volume and the economics of an expiring patent.",
@@ -4820,7 +5006,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 10,
+      "chapterCount": 11,
       "chapters": [
         {
           "tool": "tank-response",
@@ -4869,6 +5055,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "plant-historian",
+          "label": "Two weeks of record",
+          "why": "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw.",
+          "href": "/app/?workspace=methods&tool=plant-historian"
         },
         {
           "tool": "quality-control",
@@ -5060,7 +5252,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
         {
           "tool": "operator-panels",
@@ -5073,6 +5265,12 @@
           "label": "Faults",
           "why": "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
           "href": "/app/?workspace=methods&tool=fault-diagnosis"
+        },
+        {
+          "tool": "plant-historian",
+          "label": "Two weeks of record",
+          "why": "Fourteen days of a tank under control, with five events to date and explain: what the loop hides, what three balances show, and what the alarm saw.",
+          "href": "/app/?workspace=methods&tool=plant-historian"
         },
         {
           "tool": "quality-control",
@@ -5323,7 +5521,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 18,
+      "chapterCount": 19,
       "chapters": [
         {
           "tool": "equations-to-result",
@@ -5348,6 +5546,12 @@
           "label": "Consistency",
           "why": "Consistency tests of property records and measured equilibrium data.",
           "href": "/app/?workspace=methods&tool=property-trust"
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "label": "Networks",
+          "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
+          "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         },
         {
           "tool": "least-squares",
@@ -5446,12 +5650,12 @@
         "property-estimation"
       ],
       "line": null,
-      "intro": "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
+      "intro": "Where a property number comes from, which source to take it from, whether a set of data is consistent, and what a prediction is worth where nothing was measured.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "property-origins",
@@ -5470,6 +5674,12 @@
           "label": "Consistency",
           "why": "Consistency tests of property records and measured equilibrium data.",
           "href": "/app/?workspace=methods&tool=property-trust"
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "label": "Networks",
+          "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
+          "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         }
       ],
       "toWrite": [],
@@ -5759,7 +5969,9 @@
       "id": "water-network",
       "home": "energy-integration",
       "family": "energy-integration",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "global-optimisation",
@@ -5785,6 +5997,26 @@
       "id": "cold-from-heat",
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
+      "referencedFrom": []
+    },
+    {
+      "id": "effluent-treatment",
+      "home": "effluents-emissions",
+      "family": "effluents-emissions",
+      "referencedFrom": []
+    },
+    {
+      "id": "networks-in-thermodynamics",
+      "home": "property-estimation",
+      "family": "property-estimation",
+      "referencedFrom": [
+        "mixtures"
+      ]
+    },
+    {
+      "id": "gas-emissions",
+      "home": "effluents-emissions",
+      "family": "effluents-emissions",
       "referencedFrom": []
     },
     {
@@ -5869,7 +6101,8 @@
       "home": "equations",
       "family": "equations",
       "referencedFrom": [
-        "reaction-mechanisms"
+        "reaction-mechanisms",
+        "effluents-emissions"
       ]
     },
     {
@@ -5952,7 +6185,8 @@
       "family": "electrolyte-solutions",
       "referencedFrom": [
         "distillation",
-        "absorption-extraction"
+        "absorption-extraction",
+        "effluents-emissions"
       ]
     },
     {
@@ -5985,6 +6219,12 @@
     },
     {
       "id": "chemical-competition",
+      "home": "economics",
+      "family": "economics",
+      "referencedFrom": []
+    },
+    {
+      "id": "chemical-network",
       "home": "economics",
       "family": "economics",
       "referencedFrom": []
@@ -6025,6 +6265,15 @@
       "family": null,
       "referencedFrom": [
         "balances"
+      ]
+    },
+    {
+      "id": "biorefinery-reactions",
+      "home": "balance-equations",
+      "family": null,
+      "referencedFrom": [
+        "chemical-equilibrium",
+        "process-synthesis"
       ]
     },
     {
@@ -6084,7 +6333,9 @@
       "id": "reactive-absorption",
       "home": "absorption-extraction",
       "family": "absorption-extraction",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "reaction-equilibrium",
@@ -6330,7 +6581,8 @@
       "home": "energy-integration",
       "family": "energy-integration",
       "referencedFrom": [
-        "heat"
+        "heat",
+        "effluents-emissions"
       ]
     },
     {
@@ -6395,6 +6647,12 @@
       "referencedFrom": [
         "scenarios-layers"
       ]
+    },
+    {
+      "id": "plant-historian",
+      "home": "alarms-diagnosis",
+      "family": "alarms-diagnosis",
+      "referencedFrom": []
     },
     {
       "id": "quality-control",
@@ -6655,7 +6913,9 @@
       "id": "breakthrough",
       "home": "adsorption",
       "family": "adsorption",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "lub-scaleup",
@@ -6703,6 +6963,14 @@
       "family": "absorption-extraction",
       "referencedFrom": [
         "phase-equilibrium"
+      ]
+    },
+    {
+      "id": "extractor-hardware",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
+      "referencedFrom": [
+        "distillation"
       ]
     },
     {
@@ -6853,7 +7121,9 @@
       "id": "overpressure",
       "home": "overpressure-relief",
       "family": null,
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "pool-fire",
@@ -6867,7 +7137,9 @@
       "id": "stack-dispersion",
       "home": "fire-dispersion",
       "family": "fire-dispersion",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "bund",
@@ -7009,13 +7281,17 @@
       "id": "solid-liquid-separation",
       "home": "solid-liquid-separation",
       "family": "solid-liquid-separation",
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "cyclones",
       "home": "gas-solid-separation",
       "family": null,
-      "referencedFrom": []
+      "referencedFrom": [
+        "effluents-emissions"
+      ]
     },
     {
       "id": "gas-line",

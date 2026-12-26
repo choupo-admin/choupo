@@ -390,6 +390,11 @@ ENTRIES = [
        [PY, "bin/curate/c1011_fluid_runs.py", "--check"], "build",
        note="C1011 L2/L3: recorded native runs of the working-fluid cycle cases (refrigerantNN_*) and heatPump01; "
             "needs the built engine"),
+    _e("coldWaterTable", ["gui/src/ui/methods/coldWaterTable.json"],
+       [PY, "bin/curate/c1010_cold_water_rows.py"],
+       [PY, "bin/curate/c1010_cold_water_rows.py", "--check"], "build",
+       note="C1010: recorded native runs of the cycle on water (heatPump02) and on ammonia (heatPump01) at sixteen pairs of "
+            "temperatures, read by the glass machine of the chapter cold-from-heat; needs the built engines"),
     _e("crystallizationTable", ["gui/src/ui/methods/crystallizationTable.json"],
        [PY, "bin/curate/c1033_crystallization_rows.py"],
        [PY, "bin/curate/c1033_crystallization_rows.py", "--check"], "build",
@@ -425,6 +430,23 @@ ENTRIES = [
        [PY, "bin/curate/c546_convergence_rows.py", "--check"], "build",
        note="C546: the iterates, attempts and verdicts of rigorous columns (column02, 03, 22, 25, 29, 29b, 30 with a word or a rate changed), read by "
             "the chapter column-convergence; --check compares within bands (counts 2, march steps 5 %); needs the built engine and the hook CHOUPO_COLUMN_FREEZE"),
+    _e("effluentTreatmentTable", ["gui/src/ui/methods/effluentTreatmentTable.json"],
+       [PY, "bin/curate/c206_effluent_rows.py"],
+       [PY, "bin/curate/c206_effluent_rows.py", "--check"], "build",
+       note="C206: streams that leave nine plants, pH against the caustic dose, the ammonia stripper, aniline at its boiling point, a calcium balance "
+            "and an aerated basin over nine sludge ages, read by the chapter effluent-treatment; --check does not re-run the slow plants, whose "
+            "stream flows it holds to their goldens; needs the built engine"),
+    _e("networksInThermodynamicsTable", ["gui/src/ui/methods/networksInThermodynamicsTable.json"],
+       [PY, "bin/curate/c1075_network_rows.py"],
+       [PY, "bin/curate/c1075_network_rows.py", "--check"], "build",
+       note="C1075: ethyl acetate + water on a typed UNIQUAC pair, without a pair, ideal and on the two group methods, beside the "
+            "recommended solubilities typed from their pages; four NRTL pairs of 1-butanol + water scored on the measured files of "
+            "curate14, read by the chapter networks-in-thermodynamics; needs the built engine"),
+    _e("gasEmissionsTable", ["gui/src/ui/methods/gasEmissionsTable.json"],
+       [PY, "bin/curate/c206_gas_rows.py"],
+       [PY, "bin/curate/c206_gas_rows.py", "--check"], "build",
+       note="C206: the purge of hda burned with air, the oxygen correction, a lean vent, thermal NO against time, the acetone gas cooled, an ammonia "
+            "scrubber, dust and an adsorber, read by the chapter gas-emissions; the ammonia plant and nox02 are read from their goldens; needs the built engine"),
     _e("absorptionChillerTable", ["gui/src/ui/methods/absorptionChillerTable.json"],
        [PY, "bin/curate/c1061_chiller_rows.py"],
        [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",
@@ -461,12 +483,28 @@ ENTRIES = [
        [PY, "bin/curate/c1062_instrument_rows.py", "--check"], "build",
        note="C1062: one temperature loop with small vessels, noise, a filter, sample times and a jacket limit between reactor and "
             "controller, on copies of ctrl17_step_reaction_curve, read by the chapter loop-instruments; needs the built engine"),
+    _e("biorefineryReactionsTable", ["gui/src/ui/methods/biorefineryReactionsTable.json"],
+       [PY, "bin/curate/c215_biorefinery_rows.py"],
+       [PY, "bin/curate/c215_biorefinery_rows.py", "--check"], "build",
+       note="C215: heats of combustion and of reaction from sugar and fat to fuels, and equilibrium maps of the atoms of glucose and water, on copies of "
+            "landscape06_nitrogen_fixation_routes, read by the chapter biorefinery-reactions; needs the built engine"),
     _e("reactiveAbsorptionTable", ["gui/src/ui/methods/reactiveAbsorptionTable.json"],
        [PY, "bin/curate/c1065_reactive_rows.py"],
        [PY, "bin/curate/c1065_reactive_rows.py", "--check"], "build",
        note="C1065: CO2 into caustic soda in a packed tower over height, strength, liquid and gas, the twelve measured runs as shipped with "
             "bounds on four of them, and one amine tower, read by the chapter reactive-absorption; the check re-runs ten of the 57 runs; "
             "needs the built engine"),
+    _e("plantHistorianTable", ["gui/src/ui/methods/plantHistorianTable.json"],
+       [PY, "bin/curate/c132_historian_rows.py"],
+       [PY, "bin/curate/c132_historian_rows.py", "--check"], "build",
+       note="C132: fourteen days of a jacketed water tank as chained choupoCtrl runs written from ctrl21_tank_level_control, two rival "
+            "stories, and noise with a fixed seed, read by the chapter plant-historian; --check runs a part again; needs the built engine"),
+    _e("chemicalNetworkTable", ["gui/src/ui/methods/chemicalNetworkTable.json"],
+       [PY, "bin/curate/c139_network_rows.py"],
+       [PY, "bin/curate/c139_network_rows.py", "--check"], "build",
+       note="C139: recipes of three shipped plants (the aniline plant read from its recorded output, never re-run) and of a cell, with "
+            "the yearly unit values, trade and energy prices of Eurostat, read by the chapter chemical-network; the public block is held "
+            "by its hash and fetched again only by --refresh-public; needs the built engine"),
     _e("diffusionFilmsTable", ["gui/src/ui/methods/diffusionFilmsTable.json"],
        [PY, "bin/curate/c1062_diffusion_rows.py"],
        [PY, "bin/curate/c1062_diffusion_rows.py", "--check"], "build",
@@ -488,6 +526,11 @@ ENTRIES = [
        [PY, "bin/curate/c1062_film_rows.py", "--check"], "build",
        note="C1062: two exchangers at several flows and wall materials, a condenser and a boiler at several temperatures, two correlations on one "
             "exchanger, and a pipe and a wire in a room by the recorder's hand arithmetic, read by the chapter film-coefficient; needs the built engine"),
+    _e("extractorHardwareTable", ["gui/src/ui/methods/extractorHardwareTable.json"],
+       [PY, "bin/curate/c218_extractor_rows.py"],
+       [PY, "bin/curate/c218_extractor_rows.py", "--check"], "build",
+       note="C218: extraction cascades of 2 to 10 stages and their liquids on copies of extract03, ten measured runs of holdup and drop size, "
+            "and the arithmetic of the vessel (drops, flooding, diameter, settler), read by the chapter extractor-hardware; needs the built engine"),
     _e("electrolytePropertyLedgerTable", ["gui/src/ui/methods/electrolytePropertyLedgerTable.json"],
        [PY, "bin/curate/c1050_ledger_rows.py"],
        [PY, "bin/curate/c1050_ledger_rows.py", "--check"], "build",
