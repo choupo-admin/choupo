@@ -96,7 +96,9 @@ operation { eta_nozzle 0.95;  eta_mixing 0.85;  eta_diffuser 0.75; }
 * NOT computed: geometry, off-design, the back pressure at which it stops.
   Held to its own balances and to no measured ejector.
 * Full entry: `docs/ai/unit-ops.md` (`### ejector`); Theory Guide
-  `sec:ejector-unit`; witness `steady/hydraulics/ejector01_steam_jet_air_load`.
+  `sec:ejector-unit`; witness `steady/hydraulics/ejector01_steam_jet_air_load`;
+  a column head with its whole vacuum system: `vacuum01_column_head_two_stage`,
+  `vacuum02_deep_vacuum_three_stage` (Theory Guide `sec:vacuum-system-column`).
 
 ### `valve`
 ```

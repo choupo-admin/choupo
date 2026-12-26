@@ -44461,6 +44461,124 @@ atmosphere, with 3.90 and 9.70~kg of steam per kg of load: condensing the steam 
 compressing it.
 \end{tutoriallink}
 
+\subsection{The vacuum system of a column}\label{sec:vacuum-system-column}
+This section states what the EduTool page ``The vacuum system of a column'' (\code{tool=vacuum-system}) computes, and what it
+does not.  A condenser holds the pressure of a vacuum column by turning its vapor into liquid.  It cannot hold air.  The vacuum
+system takes out the air that leaks in, together with the vapor the air carries, and delivers both at atmospheric pressure.  The
+section adds no unit to the engine: the train is built from the units \code{ejector} (Section~\ref{sec:ejector-unit}),
+\code{condenser}, \code{isothermalFlash} and \code{compressor}, and a \code{designSpec} finds the steam.
+
+\paragraph{Symbols.}
+$P$ is the pressure of the column, $P_{\mathrm{m}}$ the pressure between two stages and $P_{\mathrm{atm}}$ that of the atmosphere;
+$T$ the temperature of the gas that leaves a condenser; $p_{\mathrm{sat}}$ the vapor pressure of the liquid; $n$ a molar flow and
+$\dot m$ a mass flow; $M$ a molar mass.  Subscripts: $a$ air, $v$ vapor, $w$ water.
+
+\paragraph{The suction load.}
+The gas that leaves the last condenser is in equilibrium with its liquid.  For an ideal gas above a pure liquid the vapor has the
+partial pressure $p_{\mathrm{sat}}(T)$ and the air has the rest:
+\begin{equation}
+\frac{n_v}{n_a} = \frac{p_{\mathrm{sat}}(T)}{P - p_{\mathrm{sat}}(T)}, \qquad
+\dot m_{\mathrm{load}} = \dot m_a\left(1 + \frac{n_v}{n_a}\,\frac{M_v}{M_a}\right). \label{eq:vacuum-load}
+\end{equation}
+The load grows without limit as $p_{\mathrm{sat}}(T)$ approaches $P$.  At 0.10~bar, 10.04~kg/h of air carry 4.56~kg/h of water at
+303~K and 38.0~kg/h at 316~K.  The \code{isothermalFlash} after each condenser solves the same equilibrium on the package.
+
+\paragraph{The leak: a declared number, a hole and a test.}
+The leak of 10.04~kg/h is \emph{declared}.  No correlation for the leakage of a vessel was read in its original, and none is used;
+published estimates for the same vessel differ by about a factor of ten.  Two relations put the number in proportion.  Air that enters
+through an ideal hole of area $A$ from the atmosphere ($P_0$, $T_0$) obeys Equation~(\ref{eq:laval-choked}), and for
+$k = 1.4$ it is choked when the pressure inside is below $0.528\,P_0$.  A deeper vacuum then leaks no more.  At 293.15~K the flow is
+0.859~kg/h for each square millimeter, so the declared leak is a hole of 11.7~mm$^2$.  In a closed volume $V$ a constant leak raises
+the pressure along a straight line,
+\begin{equation}
+\frac{\mathrm{d}P}{\mathrm{d}t} = \frac{\dot m_a}{M_a}\,\frac{R\,T}{V}, \label{eq:vacuum-rise}
+\end{equation}
+which is 4.7~mbar each minute for 30~m$^3$.  Both are arithmetic of the page on a perfect gas.
+
+\paragraph{The train as units of the engine.}
+In \code{vacuum01\_column\_head\_two\_stage} the overhead passes a main condenser and a vent condenser, then an ejector, an
+intercondenser, a second ejector and an aftercondenser.  Each \code{condenser} is given its outlet temperature, and each is followed by
+an \code{isothermalFlash} that parts gas from liquid.  The pressure of a condenser is the discharge pressure of the stage before it.
+An ejector has no key for that pressure (Section~\ref{sec:ejector-unit}), so a \code{designSpec} with one target for each stage moves the
+motive flows until the stages deliver at $P_{\mathrm{m}}$ and at $P_{\mathrm{atm}}$.  From a poor start a flow runs to its bound and the
+run ends with an error.  Every stage has the same declared
+efficiencies, $\eta_n = 0.95$, $\eta_x = 0.85$ and $\eta_d = 0.75$.  For 14.60~kg/h of load at 303~K from 0.10~bar to 1~atm:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+arrangement & steam of each stage / kg\,h$^{-1}$ & together & kg per kg of load \\
+\midrule
+one stage & 141.7 & 141.7 & 9.71 \\
+two stages, nothing between & 28.9 + 118.5 & 147.3 & 10.1 \\
+two stages, condenser between & 28.9 + 25.6 & 54.5 & 3.73 \\
+three stages, nothing between & 14.7 + 42.6 + 151.1 & 208.3 & 14.3 \\
+three stages, two condensers & 14.7 + 16.2 + 18.1 & 49.0 & 3.36 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows compare arrangements in this balance, with the same three assumed efficiencies in every stage.  They are not a rule for
+selecting a machine.  The single stage is the row to trust least: its declared diffuser efficiency is above that of one normal shock
+(Section~\ref{sec:ejector-unit}), which favors it.
+
+\paragraph{The lower limit of an intercondenser.}
+A condenser takes water out only where the partial pressure of the water in the gas is above the vapor pressure at the temperature
+$T_{\mathrm{c}}$ it cools to:
+\begin{equation}
+y_w\,P_{\mathrm{m}} > p_{\mathrm{sat}}(T_{\mathrm{c}}). \label{eq:vacuum-intercondenser}
+\end{equation}
+At 313~K the vapor pressure is 7326~Pa.  With $P_{\mathrm{m}} = 0.12$~bar the water has 7075~Pa: nothing condenses, and the
+second stage lifts all the steam of the first.
+
+\paragraph{Why the best split is not the geometric mean.}
+A compressor with intercooling has the least work at equal pressure ratios, here $P_{\mathrm{m}} = \sqrt{P\,P_{\mathrm{atm}}} =
+0.318$~bar.  A cooler removes heat and leaves the flow as it was.  An intercondenser removes the steam of the first stage, so that steam
+is no burden for the second.  The first stage can then take the larger ratio.  A higher $P_{\mathrm{m}}$ also leaves less water in the gas,
+by Equation~(\ref{eq:vacuum-load}).  Of ten runs the least steam is at 0.37~bar, and between 0.35 and 0.40~bar the total stays
+within 0.2~kg/h of it.
+
+At 20~mbar the same limit decides the arrangement.  Three equal ratios would put the first condenser at 0.074~bar, where even pure
+steam hardly condenses at 313~K.  Of seven runs with three stages (\code{vacuum02} and its variants) the least
+steam, 66.7~kg/h for 10.04~kg/h of dry air, is with the condensers at 0.20 and 0.45~bar.  Below the triple point of water the steam of a
+stage would hold ice, and the ejector refuses.
+
+\paragraph{The steam held, and what that reading is not.}
+When the leak changes, nobody changes the steam: a nozzle passes the same flow whatever the load.  The page holds the two motive flows
+of \code{vacuum01} and finds the pressures of the column and between the stages at which the second stage still delivers at
+$P_{\mathrm{atm}}$, with the vent condenser at 303~K at the pressure found.  With twice the leak the column goes from 0.10 to 0.26~bar.
+This is a balance with constant efficiencies.  It is \emph{not} the curve of an ejector: a built ejector has a fixed throat, its
+efficiencies move with the load, and it stops working at a critical back pressure (Section~\ref{sec:laval-nozzle}).  The reading gives
+a direction.
+
+\paragraph{A pump in place of steam.}
+The least work that takes the load to the atmosphere at constant temperature is
+\begin{equation}
+W_{\min} = n\,R\,T\,\ln\frac{P_{\mathrm{atm}}}{P}, \label{eq:vacuum-isothermal}
+\end{equation}
+0.974~kW here.  A dry pump is the unit \code{compressor} with a declared efficiency of 0.70: 1.92~kW, with the gas at 660~K at the
+outlet.  A liquid ring pump is not a unit of the engine; the page divides $W_{\min}$ by a declared 0.40.  Such a pump cannot hold a
+pressure below the vapor pressure of its own liquid.
+
+\paragraph{The energy of a year.}
+The cost line uses three records of the catalogue, each of which calls itself an assumption: medium-pressure steam, cooling water and
+electricity; where a condenser must cool below the reach of cooling water the engine chooses chilled water, a fourth record.  The cost is the
+duty or the power times the price times 8000 declared hours.  Steam is charged as the heat that the record of the 11~bar header gives, 1991~kJ/kg,
+although the ejectors take it at 8~bar.  A motor delivers 0.95 of what it draws.  No machine is priced: the engine has
+no cost law for an ejector or a vacuum pump.  Without the vent condenser, which all share, the two-stage set costs 13\,500~EUR a year,
+the liquid ring 2\,050 and the dry pump 1\,620, in energy only.
+
+\paragraph{Validity, and what this is checked against.}
+Water overhead and air on one property package; condensers without area or pressure drop; no slip of uncondensed vapor beyond
+equilibrium (Section~\ref{sec:ejector-unit} states what the ejector leaves out).  The runs close mass, elements and energy.  Hand
+arithmetic returns the load, the condensate of the intercondenser and the isothermal work to the digits shown.  No measured vacuum system
+stands behind any number.  The handbook (\cite{Perry9}, Section~10, pp.~10-50 to 10-53) is cited on the page for three statements:
+measured ratios near 90~percent of those of its constant-area calculation, that calculation useful to a ratio of about 10, and the final
+choice left to the manufacturer.  The tables are written by \file{bin/curate/c777\_vacuum\_rows.py}.
+
+\begin{tutoriallink}
+\file{tutorials/steady/hydraulics/vacuum01\_column\_head\_two\_stage} --- of 3613~kg/h of overhead, 14.6~kg/h reach the first ejector, and
+54.5~kg/h of steam take them to the atmosphere.  \file{vacuum02\_deep\_vacuum\_three\_stage} --- dry air from 20~mbar in three stages.
+\end{tutoriallink}
+
 \subsection{A valve in its line: authority, the installed flow and the gain}\label{sec:control-valve}
 
 \emph{Why does a correctly sized control valve still control badly?}  Because

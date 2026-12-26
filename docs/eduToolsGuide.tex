@@ -991,6 +991,23 @@ the two routes under vacuum; the condenser (total against partial, the orientati
 and held equal to them by a test.  Theory: Theory Guide, \emph{Choosing the reboiler: what the chapter reads} (\theorydest{sec:reboiler-condenser-choice}).
 \declaredanchor{sec:reboiler-condenser-choice}
 
+\subsection*{The vacuum system of a column \quad(\code{tool=vacuum-system})}\label{sec:edu-vacuum-system}
+A handbook chapter of the Distillation node, after the choice of reboiler and condenser, for a reader who has never met a vacuum
+system.  It follows one column head at 0.10~bar whose overhead is water vapor with a little air.  Ten sections: what is left to pump when
+the condenser has turned the vapor into liquid; how much air leaks in, with the hole that explains it and the pressure rise that
+measures it; the vapor that saturated air carries; the vent condenser before the ejectors; one ejector stage and its limit; two and three
+stages with and without a condenser between them; the pressure between the stages; a deep vacuum of 20~mbar in three stages; the pressure
+of the column when the leak changes and the steam does not; and ejectors against a liquid ring pump and a dry pump by the energy of a year.
+Of 3613~kg/h of vapor 14.6~kg/h reach the first ejector, and 54.5~kg/h of steam take them to the atmosphere; a single stage
+would need 142 in the same balance.  Ten worked examples with ten figures; three controls move the temperature of the vent gas, the
+pressure between the stages (with or without the condenser) and the leak over recorded runs; six problems with their solutions and seven
+multiple-choice questions close the chapter.  The leak, the efficiencies of the ejectors and those of the pumps are declared; the
+comparisons hold in this balance, with the same three assumed efficiencies in every stage, and are not a rule for selecting a machine;
+costs are energy only.  The numbers are runs of \code{vacuum01\_column\_head\_two\_stage}, \code{vacuum02\_deep\_vacuum\_three\_stage} and their
+variants, written to one table by \code{bin/curate/c777\_vacuum\_rows.py}.  Theory: Theory Guide, \emph{The vacuum system of a column}
+(\theorydest{sec:vacuum-system-column}).
+\declaredanchor{sec:vacuum-system-column}
+
 \subsection*{Liquid-liquid extraction on the triangular diagram \quad(\code{tool=hunter-nash})}
 Liquid-liquid extraction of a solute from a carrier by a partly miscible solvent, on the ternary diagram, written as a handbook chapter
 with a live engine.  The opening paragraph is the chapter's summary: a ternary mixture at fixed temperature and pressure is a point of a
