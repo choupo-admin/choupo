@@ -146,12 +146,35 @@ const char* needSentence(UnitAcceptance::Capability c)
 
 } // namespace
 
+scalar declaredWetLimit(const UnitAcceptance::Phases& ph,
+                        const DictPtr&                unitDict,
+                        const std::string&            where,
+                        std::vector<std::string>*     findings)
+{
+    if (ph.wetDownToKey.empty() || !unitDict || !unitDict->found("operation"))
+        return 1.0;
+    const auto oper = unitDict->subDict("operation");
+    if (!oper->found(ph.wetDownToKey)) return 1.0;
+    const scalar q = oper->lookupScalar(ph.wetDownToKey);
+    if (q > 0.0 && q <= 1.0) return q;
+    char b[40];
+    std::snprintf(b, sizeof(b), "%.6g", static_cast<double>(q));
+    const std::string msg = where + ": `" + ph.wetDownToKey + "` must satisfy"
+        " 0 < q <= 1 (the smallest vapour fraction of the inlet this unit"
+        " admits; 1, the default, admits a vapour only, and a liquid is never"
+        " admitted); got " + b + ".";
+    if (!findings) throw std::runtime_error(msg);
+    findings->push_back(msg);
+    return 1.0;
+}
+
 AcceptanceInlet acceptanceInletOf(const DictPtr&        feedDict,
                                   const sVector&        z,
                                   const ThermoPackage&  thermo,
                                   const std::string&    locus,
                                   const UnitAcceptance& acc,
-                                  int                   port)
+                                  int                   port,
+                                  const DictPtr&        unitDict)
 {
     AcceptanceInlet in;
     in.port = port;
@@ -168,6 +191,7 @@ AcceptanceInlet acceptanceInletOf(const DictPtr&        feedDict,
           ? feedDict->lookupScalarOrDefault("vf", 0.0)
           : flashState::resolvedInletVaporFraction(feedDict, in.T, in.P, z,
                                                    thermo, locus);
+    in.minVapourFraction = declaredWetLimit(ph, unitDict, locus);
     return in;
 }
 
@@ -194,9 +218,30 @@ std::vector<std::string> acceptanceFindings(const UnitAcceptance&  acc,
             : acc.phases;
         const bool vapourPresent = inlet.vf > 0.0;
         const bool liquidPresent = inlet.vf < 1.0;
+        //  A wet inlet the CASE admits (`declaredWetLimit`).  At the default
+        //  limit of 1 nothing wet is admitted; a liquid (vf = 0) never is.
+        const bool wetDeclared = inlet.minVapourFraction < 1.0 && vapourPresent;
+        const bool wetAdmitted = wetDeclared
+            && inlet.vf >= inlet.minVapourFraction;
         const char* notWhat = nullptr;
         if (!ph.vapour && vapourPresent)      notWhat = "a liquid";
-        else if (!ph.liquid && liquidPresent) notWhat = "a vapour";
+        else if (!ph.liquid && liquidPresent && !wetDeclared)
+            notWhat = "a vapour";
+        else if (!ph.liquid && liquidPresent && !wetAdmitted)
+        {
+            char b[240];
+            std::snprintf(b, sizeof(b), "vapour fraction %.6g < `%s` %.6g at"
+                " T = %.2f K, P = %.4g bar", static_cast<double>(inlet.vf),
+                ph.wetDownToKey.c_str(),
+                static_cast<double>(inlet.minVapourFraction),
+                static_cast<double>(inlet.T),
+                static_cast<double>(inlet.P / 1.0e5));
+            out.push_back(head + " is WETTER than this unit admits (" + b
+                + ").  " + ph.wetWhy + "  REMEDY: raise the superheat"
+                " upstream, reheat between stages, drain the liquid with a"
+                " `flash`, or declare a lower `" + ph.wetDownToKey + "` if the"
+                " machine is built for it.");
+        }
         if (notWhat)
         {
             char b[200];
@@ -483,6 +528,12 @@ void describeAcceptancesJson(
     std::ostream& os,
     const std::vector<std::pair<std::string, UnitAcceptance>>& units)
 {
+    const auto wetDownTo = [&os](const UnitAcceptance::Phases& ph)
+    {
+        if (ph.wetDownToKey.empty()) return;
+        os << ", \"wetDownTo\": { \"key\": " << q(ph.wetDownToKey)
+           << ", \"default\": 1, \"why\": " << q(ph.wetWhy) << " }";
+    };
     os << "{\n  \"schema\": \"unitAcceptance-v1\",\n  \"units\": [";
     bool first = true;
     for (const auto& [t, a] : units)
@@ -499,6 +550,7 @@ void describeAcceptancesJson(
         os << "]";
         if (!a.phases.why.empty())    os << ", \"why\": " << q(a.phases.why);
         if (!a.phases.remedy.empty()) os << ", \"remedy\": " << q(a.phases.remedy);
+        wetDownTo(a.phases);
         os << " }";
         os << ",\n      \"ports\": [";
         for (std::size_t k = 0; k < a.ports.size(); ++k)
@@ -514,6 +566,7 @@ void describeAcceptancesJson(
                 os << ", \"why\": " << q(pp.phases.why);
             if (!pp.phases.remedy.empty())
                 os << ", \"remedy\": " << q(pp.phases.remedy);
+            wetDownTo(pp.phases);
             os << " }";
         }
         os << "]";

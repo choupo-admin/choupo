@@ -1211,11 +1211,12 @@ the plateau; witness `rankine04_wet_condenser` (condenser Q = -37.66 kW = m x h_
 **What `turbine` accepts** (generated from `choupoSolve --describe-units`; judged on each process inlet, before any unit runs when the inlet is authored, else at the unit's own solve):
 
 * **Models:**
-  * Every component of the inlet, as one vapour mixture priced by the package's enthalpy and entropy.
+  * Every component of the inlet: a dry inlet as one vapour mixture priced by the package's enthalpy and entropy, an admitted wet inlet as one pure fluid on its saturation line.
 * **May pass through:**
   * Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused.
 * **Refuses:**
-  * A feed that is not a vapour -- The turbine prices its inlet and its isentropic path with the VAPOUR root of the package at the overall composition; a liquid or two-phase inlet would be expanded as if it were all vapour, hiding the latent heat of its liquid.
+  * A feed that is not a vapour -- The turbine prices a dry inlet and its isentropic path with the VAPOUR root of the package at the overall composition; a liquid or two-phase inlet priced that way would be expanded as if it were all vapour, hiding the latent heat of its liquid.
+  * A feed failing `wetInletNeedsPureFluid` -- The wet-inlet expansion is written for ONE fluid on its saturation line, on a `pureFluids` method, where the vapour fraction and the pressure name the state.
 * **Needs:**
   * No package capability beyond the components' own records.
 <!-- END GENERATED unit-acceptance turbine -->

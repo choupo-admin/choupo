@@ -125,6 +125,18 @@ void Flowsheet::checkAuthoredInletAcceptance(
             keep(std::move(f));
         if (!acc.declared) continue;          // an unmigrated unit accepts all
 
+        //  THE WET-INLET LIMIT the case typed is judged once per unit,
+        //  whatever its inlets: a stage fed by another unit has no authored
+        //  inlet, and a bad limit there would stop the run only after
+        //  everything upstream had solved.  A limit out of bounds is no limit,
+        //  so this unit's inlets are not judged against it.
+        std::vector<std::string> badLimit;
+        declaredWetLimit(acc.phases, ud->second, locus, &badLimit);
+        for (const auto& port : acc.ports)
+            declaredWetLimit(port.phases, ud->second, locus, &badLimit);
+        for (const auto& f : badLimit) keep(f);
+        if (!badLimit.empty()) continue;
+
         const auto utilPorts = probe->utilityPorts();
         std::vector<const ProcessStream*> process;
         std::vector<int>                  portOf;   // each one's index in the unit's inputs
@@ -164,7 +176,8 @@ void Flowsheet::checkAuthoredInletAcceptance(
             mix.name = fu.name + " (combined feed)";
             const DictPtr feed = streamToDict(mix, world);
             const AcceptanceInlet in =
-                acceptanceInletOf(feed, mix.z, world, locus, acc);
+                acceptanceInletOf(feed, mix.z, world, locus, acc, -1,
+                                  ud->second);
             for (auto& f : acceptanceFindings(acc, fu.type, in, world, locus, &pt))
                 keep(std::move(f));
             continue;
@@ -176,7 +189,8 @@ void Flowsheet::checkAuthoredInletAcceptance(
             //  The port is the stream's place among the unit's inputs, so a
             //  unit whose inlets accept different phases judges each by its own.
             const AcceptanceInlet in = acceptanceInletOf(feed, s->z, world,
-                                                         locus, acc, portOf[pi]);
+                                                         locus, acc, portOf[pi],
+                                                         ud->second);
             for (auto& f : acceptanceFindings(acc, fu.type, in, world, locus, &pt))
                 keep(std::move(f));
         }

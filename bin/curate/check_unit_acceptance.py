@@ -198,6 +198,39 @@ SABOTAGES, slice D (by hand, 2026-11-01, each restored and rebuilt):
         (o) stripper's per-port phases are wrong: []
         (m) the generated text is stale
 
+C1004 E1 (2026-12-26).
+
+  (p) A TURBINE'S WET INLET IS ADMITTED ONLY AS THE CASE DECLARES IT, AND IS
+      PRICED ON ITS OWN STATE.  Witness: 1 mol/s of water on IF97 at 5 bar and
+      quality 0.95, expanded to 1 bar at eta 0.85 (built from rankine03's
+      constant/).  With `minInletQuality 0.90` it runs, announces the wet
+      inlet, and its work, exhaust quality and entropy made are the lever-rule
+      arithmetic on the engine's own saturated legs (3.99408 kW, 0.887511,
+      1.89087 J/(mol K)); the first law closes; the same work typed as
+      `W_shaft` returns 1 bar; the same inlet PRODUCED by a boiler with
+      `outletQuality 0.95` gives the same work.  Refused by name before any
+      unit runs: the key absent (the declared `why` and `remedy`, word for
+      word), a quality below the minimum, a saturated liquid, a wet mixture
+      (`wetInletNeedsPureFluid`), and a key of 0 or 1.2 -- the last also on a
+      stage fed by another unit, where lint is the only early reader.  A
+      produced inlet below the minimum, or of water with no `pureFluids`
+      method, is refused at the turbine's solve.
+
+SABOTAGES, C1004 E1 (by hand, 2026-12-26, each restored and rebuilt):
+  S13 `S_real(T_in, P_in, y, DensityPhase::Vapour)` for the wet inlet's
+      entropy in Turbine::solve.  Every closure HOLDS and the run exits 0 with
+      the wrong work.  FAILED, nine lines, all arm (p), first:
+        (p) authored wet inlet: W_gen_kW is 2.57851014752, not 3.9940758
+  S14 the same, and `H_real(..., Vapour)` for its enthalpy.  FAILED, twelve
+      lines, among them:
+        (p) authored wet inlet: the first law does not close: residual
+            -1.89871099312 kW on 3.9940758 kW of work
+  S15 the limit ignored (`inlet.vf >= 0.0` in acceptanceFindings).  FAILED:
+        (p) quality below the minimum: ran to exit 0
+        (p) quality below the minimum: --lint does not report it (exit 0)
+        (p) a produced wet inlet below minInletQuality was not refused by name
+            at the turbine's solve (exit 0)
+
 WHAT IS NOT CHECKED.  The pass-through's ENERGY balance: ed10's energy
 report is UNAVAILABLE for want of an enthalpy datum on Na and Cl (ed01's own
 records), so only the priceable part could be read (the water+benzene
@@ -981,6 +1014,151 @@ def arm_o(fail, ok):
                   " declare per-port phases")
 
 
+# ---------------------------------------------------------------------------
+#  C1004 E1 (2026-12-26): a turbine's wet inlet, down to `minInletQuality`
+# ---------------------------------------------------------------------------
+WETTURB = ROOT / "tutorials" / "steady" / "power" / "rankine03_wet_exhaust"
+STAGE = ("{ name stage; type turbine; in wetSteam; outputs ( exhaust );"
+         " operation { %s  eta 0.85; %s } }")
+BOILER = ("{ name boiler; type phaseChanger; in water; outputs ( wetSteam );"
+          " operation { outletQuality 0.95; } }")
+#  Lever rule on the engine's saturated legs at 5 and 1 bar (props flashSpec,
+#  pair PVF): h_in 47608.4477 J/mol, s_in 118.405059 J/(mol K), h_s 42909.535.
+WET_W_KW, WET_VF, WET_DS = 3.9940758, 0.8875105, 1.890871
+
+
+def wet_stage(tmp, name, spec="P_out 1 bar;", key="", vf="0.95", boiler=False,
+              mixture=False, pure_method=True):
+    """The one-stage witness (or the boiler and the stage), as a scratch copy."""
+    w = copy_case(WETTURB, Path(tmp) / name)
+    for f in (w / "0").iterdir():
+        f.unlink()
+
+    def state(stream, T, P, extra="", flows="water 3.6 kmol/h;"):
+        (w / "0" / stream).write_text(
+            f"componentMolarFlows {{ {flows} }}\nT {T} K;\nP {P} Pa;\n{extra}\n")
+    quality = f"vaporFraction {vf};"
+    units = STAGE % (spec, key)
+    if boiler:
+        units = BOILER + "\n" + units
+        state("water", 400, 500000)
+        quality = ""
+    if not pure_method:
+        strip_block(w / "constant" / "thermoPhysPropDict", "pureFluids\n")
+    if mixture:
+        #  water and ethanol, half and half, between bubble and dew at 1 atm
+        prop = w / "constant" / "thermoPhysPropDict"
+        edit(prop, "( water )", "( water ethanol )")
+        flows = "water 1.8 kmol/h; ethanol 1.8 kmol/h;"
+        state("wetSteam", 360, 101325, flows=flows)
+        state("exhaust", 340, 50000, flows=flows)
+    else:
+        state("wetSteam", 424.986243877, 500000, quality)
+        state("exhaust", 372, 100000)
+    (w / "system" / "flowsheetDict").write_text(f"units\n(\n{units}\n);\n")
+    return w
+
+
+def result_of(out):
+    try:
+        return json.loads(out.split("<<<Choupo:result-begin>>>")[1]
+                          .split("<<<Choupo:result-end>>>")[0])
+    except (IndexError, ValueError):
+        return None
+
+
+def arm_p(tmp, fail, ok):
+    """(p) the turbine's wet inlet: admitted, priced and refused as declared."""
+    KEY = "minInletQuality 0.90;"
+
+    def near(tag, what, got, want):
+        #  With W_shaft the outlet pressure is searched to 1 J/mol of enthalpy
+        #  (IsentropicCore): 4e-4 of the pressure, 1.4e-3 of the entropy made.
+        band = 2.0e-3 if tag.startswith("W_shaft") else 1.0e-6
+        if got is None or abs(got - want) > band * abs(want):
+            fail.append(f"(p) {tag}: {what} is {got}, not {want} (the lever rule"
+                        " on the engine's saturated legs)")
+
+    # --- it runs, and the numbers are those of the inlet's own state
+    for tag, name, kw in (
+            ("authored wet inlet", "accWet_ok", {}),
+            ("produced wet inlet", "accWet_boiler", {"boiler": True}),
+            ("W_shaft with a wet inlet", "accWet_W",
+             {"spec": "W_shaft -3.99407575427 kW;"})):
+        rc, out = run([], wet_stage(tmp, name, key=KEY, **kw))
+        r = result_of(out) if rc == 0 else None
+        if r is None:
+            fail.append(f"(p) {tag}: did not run (exit {rc}):\n      " + out[-500:])
+            continue
+        k = r["kpis"]["stage"]
+        near(tag, "W_gen_kW", k.get("W_gen_kW"), WET_W_KW)
+        near(tag, "dS_gen", k.get("dS_gen"), WET_DS)
+        near(tag, "P_out", k.get("P_out"), 1.0e5)
+        near(tag, "the exhaust's vf", r["streams"]["exhaust"].get("vf"), WET_VF)
+        res = r["globalEnergyBoundary"].get("residual_kW")
+        if res is None or abs(res) > 1.0e-6:
+            fail.append(f"(p) {tag}: the first law does not close: residual "
+                        f"{res} kW on {WET_W_KW} kW of work")
+        if not any("the inlet is WET" in a["message"] and "0.9`" in a["message"]
+                   for a in r["advisories"]):
+            fail.append(f"(p) {tag}: the run does not announce the wet inlet")
+
+    # --- it is refused, before any unit runs, by name
+    _, out = run(["--describe-units"])
+    lines = out.splitlines()
+    try:
+        ph = {u["type"]: u for u in json.loads("\n".join(
+            lines[lines.index("{"):]))["units"]}["turbine"]["phases"]
+        said = ph["why"] + "  REMEDY: " + ph["remedy"]
+        if ph["wetDownTo"]["key"] != "minInletQuality":
+            fail.append(f"(p) the turbine's wet key is {ph['wetDownTo']}")
+    except (ValueError, KeyError) as e:
+        fail.append(f"(p) the turbine's contract declares no wet key ({e!r})")
+        return
+    head = "turbine 'stage' (type turbine): the feed (stream 'wetSteam')"
+    bounds = "`minInletQuality` must satisfy 0 < q <= 1"
+    for tag, name, words, kw in (
+            ("no minInletQuality", "accWet_nokey",
+             [head + " is not a vapour (vapour fraction 0.95 at T = 424.99 K,"
+              " P = 5 bar).  " + said], {}),
+            ("quality below the minimum", "accWet_below",
+             [head + " is WETTER than this unit admits",
+              "0.95 < `minInletQuality` 0.97", "REMEDY: "],
+             {"key": "minInletQuality 0.97;"}),
+            ("liquid with the key", "accWet_liquid",
+             [head + " is not a vapour", "vapour fraction 0 ", "`valve`"],
+             {"key": KEY, "vf": "0"}),
+            ("wet mixture", "accWet_mixture",
+             [head + " carries liquid", "in a mixture", "ONE fluid"],
+             {"key": "minInletQuality 0.01;", "mixture": True, "pure_method": False}),
+            ("key 0", "accWet_zero", [bounds, "got 0."],
+             {"key": "minInletQuality 0;"}),
+            ("key 1.2 on a produced inlet", "accWet_over", [bounds, "got 1.2."],
+             {"key": "minInletQuality 1.2;", "boiler": True})):
+        w = wet_stage(tmp, name, **kw)
+        presolve(tag, w, words, fail, ok, "p")
+        if name in ("accWet_below", "accWet_over"):
+            rc, out = run(["--lint"], w)
+            if rc == 0 or "authored inlet not accepted" not in out:
+                fail.append(f"(p) {tag}: --lint does not report it (exit {rc})")
+
+    # --- a PRODUCED inlet the declaration does not cover: the unit's own check
+    for tag, name, word, kw in (
+            ("below minInletQuality", "accWet_boilerBelow",
+             "is WETTER than this unit admits", {"key": "minInletQuality 0.97;"}),
+            ("on no pure-fluid method", "accWet_boilerNoMethod",
+             "'water', which has no `pureFluids` method",
+             {"key": KEY, "pure_method": False})):
+        rc, out = run([], wet_stage(tmp, name, boiler=True, **kw))
+        if rc == 0 or PRESOLVE in out or word not in out:
+            fail.append(f"(p) a produced wet inlet {tag} was not refused by name"
+                        f" at the turbine's solve (exit {rc}):\n      " + out[-400:])
+    if not any(f.startswith("(p)") for f in fail):
+        ok.append("a turbine's wet inlet is admitted down to minInletQuality and"
+                  " priced on its own state (authored, produced, W_shaft), and"
+                  " refused by name otherwise")
+
+
 def main() -> int:
     if not BIN.exists():
         print(f"check_unit_acceptance: FAILED\n  no {BIN} -- build the tree "
@@ -999,6 +1177,7 @@ def main() -> int:
         arm_k(tmp, fail, ok)
         arm_l(tmp, fail, ok)
         arm_n(tmp, fail, ok)
+        arm_p(tmp, fail, ok)
     arm_d(fail, ok)
     arm_o(fail, ok)
     arm_m(fail, ok)
@@ -1012,7 +1191,8 @@ def main() -> int:
           "migrated units (slices A-C: spiralWoundModule, pump, electrodialysisStack, "
           "ionExchanger, crystalliser, batchElectrodialysis, batchDiafilter; "
           "slice D: compressor, turbine, absorber, stripper, extractor, "
-          "evaporator, batchCrystalliser, plus the declaration-only column, "
+          "evaporator, batchCrystalliser; C1004 E1: the turbine's wet inlet; "
+          "plus the declaration-only column, "
           "shortcut, flashes, valve, heatExchanger, mixer, splitter), the "
           "default on cyclone, and passThrough on the ED stack; NOT checked: "
           "a run witness of the extractor's liquid-only ports and of the batch "
