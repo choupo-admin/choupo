@@ -1859,10 +1859,8 @@ void Component::requireIdealGasRung(const char* fn) const
 
 scalar Component::h_pure_ig(scalar T) const
 {
-    if (assumedEnthalpyDatum_)
-        throw std::runtime_error(assumedDatumRefusal("its ideal-gas enthalpy"));
-    if (!hasGibbsData_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_) throw std::runtime_error(assumedDatumRefusal("its ideal-gas enthalpy"));
+    if (!hasGibbsData_) throw std::runtime_error("Component '" + name_ +
             "': h_pure_ig(T) needs a standardThermochemistry block in its .dat");
     requireIdealGasRung("h_pure_ig");
     if (!cpGas_)
@@ -1889,10 +1887,8 @@ scalar Component::h_pure_ig(scalar T) const
 
 scalar Component::s_pure_ig(scalar T) const
 {
-    if (assumedEnthalpyDatum_)
-        throw std::runtime_error(assumedDatumRefusal("its ideal-gas entropy"));
-    if (!hasGibbsData_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_) throw std::runtime_error(assumedDatumRefusal("its ideal-gas entropy"));
+    if (!hasGibbsData_) throw std::runtime_error("Component '" + name_ +
             "': s_pure_ig(T) needs a standardThermochemistry block in its .dat");
     requireIdealGasRung("s_pure_ig");
     if (!cpGas_)

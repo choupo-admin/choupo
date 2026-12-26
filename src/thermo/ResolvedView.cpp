@@ -603,10 +603,7 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             case ThermoPackage::LiquidVolumeRoute::flatVliq:
                 r += "the record's Vliq = " + si(c.Vliq()) + " m3/mol, flat in T (no Tc, Pc)"; break;
             case ThermoPackage::LiquidVolumeRoute::bareRackett:
-                r += "Rackett from Tc, Pc, omega alone (no Vliq in the record)"; break;
-            case ThermoPackage::LiquidVolumeRoute::recordLaw:
-                r += "the record's own density law rho(T), Trange " + si(c.liquidDensityLawTlo())
-                   + "-" + si(c.liquidDensityLawThi()) + " K (soft, announced outside)"; break;
+                r += "Rackett from Tc, Pc, omega alone (no Vliq in the record)"; break;   case ThermoPackage::LiquidVolumeRoute::recordLaw: r += "the record's own density law rho(T), Trange " + si(c.liquidDensityLawTlo()) + "-" + si(c.liquidDensityLawThi()) + " K (soft, announced outside)"; break;
             default:
                 r += "no liquid volume (a unit that asks is refused)"; break;
             }

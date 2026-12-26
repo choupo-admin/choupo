@@ -570,11 +570,7 @@ bool ThermoPackage::pricedOnFormationSurface(std::size_t i) const
     //  route, so no other package's surface question changes.
     if (hasElectrolyte() && electrolyte().dedicated() && i == electrolyte().soluteIndex())
         return true;
-    //  An ASSUMED enthalpy datum (Component::hasAssumedEnthalpyDatum) places
-    //  the pure liquid on the same surface, at a stipulated constant that
-    //  cancels from every balance over a unit that conserves it.
-    return components_[i].hasGibbsData() || components_[i].hasAssumedEnthalpyDatum()
-        || onIonDerivedLeg(i);
+    return components_[i].hasGibbsData() || components_[i].hasAssumedEnthalpyDatum() || onIonDerivedLeg(i);   // + an ASSUMED datum (2026-12-26)
 }
 
 void ThermoPackage::setReactiveConvergence(
@@ -2320,12 +2316,7 @@ bool ThermoPackage::hasEnthalpyDatum(std::size_t i) const
     // Route 1: the ordinary formation datum.  A standardThermochemistry{} block lets
     // h_pure_ig / h_formation place the species on the elements reference
     // (the generic loop in H_liquid_formation / H_ig).
-    if (components_[i].hasGibbsData()) return true;
-    // Route 1b (2026-12-26): an ASSUMED datum, the identity for a conserved
-    // non-volatile liquid with no measured formation enthalpy.  Opt-in by the
-    // record (`assumedEnthalpyDatum pureLiquid;`); the flowsheet refuses any
-    // unit that creates or consumes the component.
-    if (components_[i].hasAssumedEnthalpyDatum()) return true;
+    if (components_[i].hasGibbsData() || components_[i].hasAssumedEnthalpyDatum()) return true;   // 1b: an ASSUMED datum, conserved-only (2026-12-26)
     // Route 2: the electrolyte aqueous infinite-dilution ion reference.  A
     // strong electrolyte has no pure-liquid datum; H_liquid_formation places
     // its salt via aqueousSaltEnthalpy() -- but ONLY when calorimetricFit() is
