@@ -2476,7 +2476,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "uf-virtual-lab", level: "core", blurb: "Ultrafiltration bench: tables, plateau and optimum concentration.", label: "Ultrafiltration bench: PEG and salt on a plate-and-frame module",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The gel-polarization flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
+    teaches: "The gel-polarization flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs live one batch in one vessel (it concentrates, then its recipe turns the wash water on) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
     theory: "sec:uf-batch-plant",
   },
   {
@@ -2487,7 +2487,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     curator: { name: "Mónica Faria",
                affiliation: "Departamento de Engenharia Química, "
                           + "Instituto Superior Técnico" },
-    teaches: "Batch membrane filtration as a handbook chapter: concentration and constant-volume diafiltration as one solute balance under two volume balances (Q_d = 0 or Q_d = Q_p), the clocks VCF and N, the closed forms at constant rejection against the engine's observed-rejection trajectory, Hermia fouling declared by the case, the flux-concentration optimum read from the engine's own flux, and product loss as a function of ln VCF + N.",
+    teaches: "Batch membrane filtration as a handbook chapter: concentration and constant-volume diafiltration as one solute balance under two volume balances (Q_d = 0 or Q_d = Q_p) and a make-up ratio between them, the clocks VCF and N, the closed forms at constant rejection against the engine's observed-rejection trajectory, Hermia fouling declared by the case, the flux-concentration optimum read from the engine's own flux, and product loss as a function of ln VCF + N.",
     theory: "ch:membrane",
   },
   //  MOUNTED 2026-08-19.  This entry arrived deliberately `planned` with the

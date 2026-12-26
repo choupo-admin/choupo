@@ -35,18 +35,18 @@
   module never re-derives one.
 
   THE ENGINE IS THE JUDGE, NOT THE SOURCE.  `batchDiafilter` publishes its own
-  `washoutActual_<s>` and `washoutIdeal_<s>` in constant-volume mode
-  (src/unitOperations/batch/BatchDiafilter.cpp:658-662), and the idealisation
+  `washoutActual_<s>` and `washoutIdeal_<s>` where solvent was made up
+  (src/unitOperations/batch/BatchDiafilter.cpp:1064-1070), and the idealisation
   is built from THIS RUN's own initial rejection R_initial_<s>
-  (BatchDiafilter.cpp:284, 607) -- so the gap between them cannot have been
+  (BatchDiafilter.cpp:811, 1010) -- so the gap between them cannot have been
   arranged by a case.  `washoutIdeal` below must REPRODUCE that KPI from the
   engine's own R and N; where it does not, the finding is about this module,
   and where the engine's ideal parts from its actual, the finding is about the
   constant-R assumption.
 
   IN CONCENTRATION MODE THE ENGINE PUBLISHES NO IDEAL AT ALL, deliberately
-  (BatchDiafilter.cpp:651-657: quoting the washout comparison there would be a
-  category error).  So `retainedIdeal` is the ONLY idealisation on that branch
+  (BatchDiafilter.cpp:1058-1063: a run that only concentrates has no wash to
+  compare).  So `retainedIdeal` is the ONLY idealisation on that branch
   and the tool says so rather than letting a reader think the engine drew it.
 
   NOTHING IS INVENTED.  Every vessel parameter is read from a surface the case
@@ -68,7 +68,7 @@ export type KpiMap = NonNullable<RunResult["kpis"]>;
 export type UnitKpis = KpiMap[string];
 
 /** m/s -> L/(m2.h).  The engine's own conversion, at
- *  BatchDiafilter.cpp:575 and 586; kept here so the tool and the engine
+ *  BatchDiafilter.cpp:959 and 1003; kept here so the tool and the engine
  *  cannot disagree about what "LMH" means. */
 export const LMH_PER_MS = 3.6e6;
 
@@ -81,7 +81,7 @@ export interface DiafilterActivation {
   /** The solutes the unit tracked, read from its own `R_initial_<s>` keys. */
   solutes: string[];
   /** true when the run held the volume (the engine counts diavolumes only
-   *  in constant-volume mode -- BatchDiafilter.H:268-269). */
+   *  while solvent is made up -- BatchDiafilter.cpp:675). */
   constantVolume: boolean;
 }
 
@@ -89,7 +89,7 @@ const INACTIVE: DiafilterActivation =
   { active: false, unit: null, solutes: [], constantVolume: false };
 
 /** The solute names a `batchDiafilter` KPI block carries, from the keys it
- *  publishes per solute (BatchDiafilter.cpp:607).  Derived from the run, never
+ *  publishes per solute (BatchDiafilter.cpp:1010).  Derived from the run, never
  *  a list this file keeps. */
 export function solutesFromKpis(unitKpis: UnitKpis | undefined): string[] {
   if (!unitKpis) return [];
@@ -101,10 +101,21 @@ export function solutesFromKpis(unitKpis: UnitKpis | undefined): string[] {
   return out.sort();
 }
 
+/** Whether the run's make-up ratio was neither 0 nor 1 from start to end: a
+ *  recipe changed it (the engine then publishes `arc2_...`), or solvent
+ *  entered while the vessel shrank.  The closed forms of this chapter are
+ *  those of one mode, so such a run is not drawn against them. */
+export function ratioBetween(block: UnitKpis): boolean {
+  if ("arc2_tStart_s" in block) return true;
+  const V0 = block["V_initial_m3"], V = block["V_final_m3"];
+  return (block["diavolumes"] ?? 0) > 0 && V0 !== undefined && V !== undefined
+    && Math.abs(V / V0 - 1) > 0.02;
+}
+
 /**
  * Find the batch membrane vessel in a run.
  *
- * THE SIGNATURE IS `V_permeated_m3` (BatchDiafilter.cpp:596), which no other
+ * THE SIGNATURE IS `V_permeated_m3` (BatchDiafilter.cpp:992), which no other
  * unit in the tree publishes.  `concentrationFactor` alone would NOT do:
  * `batchElectrodialysis` publishes a key of that name for a different
  * quantity (BatchElectrodialysis.cpp:968), and a detector that matched it
@@ -124,8 +135,9 @@ export function detectDiafilter(
     if (!columns.includes(`${unit}.V_m3`)) continue;
     //  CONSTANT VOLUME IS READ FROM THE ENGINE'S OWN COUNTER, never from the
     //  case's `mode` word: the counter is zero in concentration mode by
-    //  construction (BatchDiafilter.H:268-269), so a run that counted
-    //  diavolumes held its volume, whatever any dict says.
+    //  construction (BatchDiafilter.cpp:675), and a run at one ratio that
+    //  counted diavolumes and kept its level held its volume.
+    if (ratioBetween(block)) continue;
     return {
       active: true, unit, solutes,
       constantVolume: (block["diavolumes"] ?? 0) > 0,
@@ -139,10 +151,10 @@ export function detectDiafilter(
 /**
  * CONSTANT-VOLUME DIAFILTRATION, the textbook washout.
  *
- *   V dc/dt = -Q_p (1 - R) c,  N = INTEGRAL Q_d dt / V_0  =>  n/n_0 = exp(-(1-R)N)
+ *   V dc/dt = -Q_p (1 - R) c,  N = INTEGRAL Q_d/V dt  =>  n/n_0 = exp(-(1-R)N)
  *
  * This is the same expression the engine evaluates for `washoutIdeal_<s>`
- * (BatchDiafilter.cpp:660-661); reproducing it here is the CHECK that the two
+ * (BatchDiafilter.cpp:1084-1087, at V = V_0); reproducing it here is the CHECK that the two
  * pages are talking about one law, not two.
  */
 export function washoutIdeal(R: number, N: number): number {
@@ -321,10 +333,10 @@ export function diafiltrationTime(
 export interface Sample {
   t: number;
   /** Vessel volume [m3], the unit's own `V_m3` column
-   *  (BatchDiafilter.cpp:566). */
+   *  (BatchDiafilter.cpp:957). */
   V: number;
   /** V_0/V -- the VOLUME CONCENTRATION FACTOR, on the engine's own
-   *  definition of `concentrationFactor` (BatchDiafilter.cpp:594). */
+   *  definition of `concentrationFactor` (BatchDiafilter.cpp:990). */
   vcf: number;
   /** Water flux [L/(m2.h)], the unit's `J_w_LMH` column. */
   J_LMH: number;
@@ -334,7 +346,7 @@ export interface Sample {
    *  (zero throughout a concentration-mode run, by construction). */
   N: number;
   /** The integrator's ACCEPTED permeated volume [m3], `V_perm_m3` -- the
-   *  state, not a re-quadrature (BatchDiafilter.H:261-269). */
+   *  state, not a re-quadrature (BatchDiafilter.H:375-380). */
   Vperm: number;
   /** A_eff/A_w where the case declared fouling, else null. */
   permeanceRatio: number | null;
@@ -380,9 +392,9 @@ export function readSamples(
 }
 
 export interface SoluteSeries {
-  /** Bulk concentration [kmol/m3], `c_b_<s>` (BatchDiafilter.cpp:578). */
+  /** Bulk concentration [kmol/m3], `c_b_<s>` (BatchDiafilter.cpp:973). */
   cb: number[];
-  /** Permeate concentration [kmol/m3], `c_p_<s>` (line 565). */
+  /** Permeate concentration [kmol/m3], `c_p_<s>` (line 974). */
   cp: number[];
   /** OBSERVED rejection 1 - c_p/c_b, the engine's own `R_obs_<s>`
    *  (lines 566-569) -- never recomputed here from cb and cp. */
@@ -600,7 +612,7 @@ export function conservativeOptimum(
  * re-integrating the permeate flow over the WRITTEN samples and comparing it
  * with `V_perm_m3`, the volume the adaptive integrator actually accepted.
  *
- * `BatchDiafilter.H:261-269` records why the unit integrates the volume as a
+ * `BatchDiafilter.H:375-380` records why the unit integrates the volume as a
  * STATE instead: a ledger built by re-quadrature disagrees with the accepted
  * state at O(dt).  This reproduces that disagreement, on the coarser mesh of
  * the write interval, so the gap is visible rather than described.
@@ -615,12 +627,12 @@ export function trapezoid(x: readonly number[], y: readonly number[]): number {
 // ---- The vessel, read from the case ----------------------------------------
 
 export interface FoulingDeclaration {
-  /** The declared Hermia law word, verbatim (BatchDiafilter.cpp:161-182). */
+  /** The declared Hermia law word, verbatim (BatchDiafilter.cpp:155-171). */
   law: string;
   /** The declared constant; null when the case's value is not a number. */
   k: number | null;
   /** The author's REQUIRED statement of the mechanism
-   *  (BatchDiafilter.cpp:181-188); null when the key is absent, which the
+   *  (BatchDiafilter.cpp:175-187); null when the key is absent, which the
    *  engine refuses -- so a null here means the case would not run. */
   reason: string | null;
 }
@@ -628,23 +640,23 @@ export interface FoulingDeclaration {
 export interface VesselDeclaration {
   unitFound: boolean;
   /** `operation.mode`, verbatim; null when the case leaves it out (the
-   *  engine then takes `concentration` -- BatchDiafilter.cpp:202). */
+   *  engine then takes `concentration` -- BatchDiafilter.cpp:191). */
   mode: string | null;
   membrane: string | null;
   transport: string | null;
-  /** Membrane area [m2] (BatchDiafilter.cpp:121). */
+  /** Membrane area [m2] (BatchDiafilter.cpp:123). */
   area: number | null;
   /** Feed and permeate pressures [Pa], and their difference. */
   Pfeed: number | null;
   Pperm: number | null;
   tmp: number | null;
   /** The DECLARED film coefficient [m/s].  The engine REQUIRES it and
-   *  refuses without it (BatchDiafilter.cpp:129-137), so a null here is a
+   *  refuses without it (BatchDiafilter.cpp:134-142), so a null here is a
    *  case that does not run. */
   kFilm: number | null;
   /** Solution density [kg/m3].  Null when the case declares none, the only
    *  form the engine accepts now: it takes the density from the package and
-   *  REFUSES a typed one by name (C402; BatchDiafilter.cpp:148-150, 262-278),
+   *  REFUSES a typed one by name (C402; BatchDiafilter.cpp:145-148, 364-399),
    *  so a non-null here is a case that does not run. */
   rho: number | null;
   fouling: FoulingDeclaration | null;
@@ -718,7 +730,7 @@ export function readVessel(
   out.area = readScalar("area", "A");
   out.Pfeed = readScalar("P_feed", "P_feed");
   //  P_permeate has an ENGINE DEFAULT of zero gauge
-  //  (BatchDiafilter.cpp:120), so its absence is not a gap: it is a
+  //  (BatchDiafilter.cpp:125), so its absence is not a gap: it is a
   //  declaration that the permeate side is at the reference pressure.
   out.Pperm = op["P_permeate"] === undefined
     ? 0 : readScalar("P_permeate", "P_permeate");
@@ -747,10 +759,10 @@ export function readVessel(
 
 export interface SoluteVerdict {
   solute: string;
-  /** `R_initial_<s>` / `R_final_<s>` (BatchDiafilter.cpp:607-608). */
+  /** `R_initial_<s>` / `R_final_<s>` (BatchDiafilter.cpp:1010-1011). */
   R0: number | null;
   R1: number | null;
-  /** `recovery_<s>` -- n/n_0 at the end (line 595). */
+  /** `recovery_<s>` -- n/n_0 at the end (line 1015). */
   recovery: number | null;
   /** `washoutActual_<s>` / `washoutIdeal_<s>`, published in constant-volume
    *  mode ONLY (lines 597-607); null on the concentration branch, where the

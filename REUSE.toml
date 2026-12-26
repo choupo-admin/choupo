@@ -123,6 +123,7 @@ path = [
   "gui/tests/fixtures/*.csv",
   "gui/tests/fixtures/*.log.txt",
   "gui/tests/fixtures/ufPlant/*.csv",
+  "gui/tests/fixtures/ufPlant/*.kpis.json",
   ".claude/settings.json",
   "gui/public/manifest.webmanifest",
   "gui/tests/thermomlShapes.synthetic.xml",

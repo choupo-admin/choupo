@@ -13,44 +13,51 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The LIVE two-stage run of the plant room (C702 S3 + S4, live since 12-14).
+  The LIVE run of the plant room (C702 S3 + S4; one run since C709).
 
-  WHAT RUNS.  Run 1 is tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash
-  (concentration on the gel law) with the reader's area, sieving and an END TIME
-  (the horizon below); run 2 is diafilter04b_peg_nacl_wash (constant-volume wash)
-  whose 0/internalStates/retentate is WRITTEN from the engine's state of run 1 at
-  the moment its polymer concentration crosses the reader's C_D (the amounts and the
-  volume of the two bracketing trajectory rows, interpolated linearly: a copy of
-  engine values, not physics), with the reader's wash end time.  `batchDiafilter`
-  has one mode per unit and ends at an end time, never at a target, so the engine
-  is run past the target and the page READS the trajectory where the target is
-  crossed.  The two cases and their hand-over are described in their READMEs.
+  WHAT RUNS.  One case, tutorials/batch/membrane/diafilter05_peg_nacl_one_run:
+  ONE vessel concentrates on the gel law and then washes at constant volume,
+  because its recipe sets `diafiltrateRatio` (make-up over permeate, by volume)
+  from 0 to 1 while the vessel filters.  The page writes four things into it: the
+  area, the sieving, the time of that recipe line and the end time.
 
-  WHAT IS NOT PHYSICS HERE.  The horizons are DECLARED ARITHMETIC (the hand
-  quadrature of ufPlantModel.ts times a safety factor): they only decide how long
-  the engine is run, never what is shown.  Every number the page shows (times,
-  V(t), C(t), J(t), salt(t), diafiltrate, polymer loss) is an engine column or a
+  THE SWITCH IS A TIME.  A recipe line carries a clock, not a concentration, so
+  the page works out beforehand when the polymer reaches the reader's C_D
+  (switchTime_s: the gel law integrated over the volume, floored to a second)
+  and then SHOWS the C_D the engine reached, which is the engine's own and not
+  the one asked for.  The end is not planned that finely: the engine is run past
+  the target and the page reads the trajectory where the salt crosses it (linear
+  between two rows 60 s apart).  At the inputs of the case as shipped nothing is
+  changed and nothing is cut: the run is the golden's, to its own last second.
+
+  THE STATE OF THE SWITCH.  The trajectory has a row each 60 s and none at the
+  switch; its volume, amounts and clock are the run's `arc1_...` values.  The
+  stage of every other row is read from the column `diafiltrateRatio`.
+
+  WHAT IS NOT PHYSICS HERE.  switchTime_s and endTime_s are DECLARED ARITHMETIC:
+  they decide when the engine is told to turn the water on and how long it runs,
+  never what is shown.  Every number the page shows (times, V(t), C(t), J(t),
+  salt(t), make-up, polymer loss) is an engine column, an `arc1_...` value or a
   unit conversion of one (molar masses from the case's records), or a ratio of
   two of them.  The one exception is the ideal washout, a hand law marked as such.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo } from "react";
 import type { EngineRun } from "../originKinds.js";
-import type { TrajectoryData } from "../../../adapters/SolverAdapter.js";
+import type { RunResult, TrajectoryData } from "../../../adapters/SolverAdapter.js";
 import { applyDictOverride, useCaseFilesRun, type DictOverride } from "../../../case/methodRun.js";
 import { filesToCaseFiles, tutorialByName } from "../../../cases/tutorials.js";
 import type { CaseFiles } from "../../../case/types.js";
-import { ENGINE_PLANT, type EnginePlantRun, type EnginePoint } from "./ufPlantEngine.js";
+import { ENGINE_PLANT, enginePlantOrigin, type EnginePlantRun, type EnginePoint } from "./ufPlantEngine.js";
 import { declaredCg, declaredK } from "./ufBenchModel.js";
 import { PROTOCOL, plantDiavolumes, plantPlan, saltAfter } from "./ufPlantModel.js";
 
-export const STAGE1_CASE = "diafilter04_peg_nacl_concentrate_wash";
-export const STAGE2_CASE = "diafilter04b_peg_nacl_wash";
-/** The engine's NaCl sieving declared by both cases (R_s = 1 - sieving). */
+export const PLANT_CASE = "diafilter05_peg_nacl_one_run";
+/** The engine's NaCl sieving declared by the case (R_s = 1 - sieving). */
 export const CASE_SIEVE_NACL = 0.99;
 
 export interface LiveInputs {
-  /** polymer concentration at which the concentration stage ends and the wash begins, g/L */
+  /** polymer concentration at which the wash is asked to begin, g/L */
   CD_gL: number;
   /** salt target of the wash, ppm by mass */
   csf_ppm: number;
@@ -58,9 +65,16 @@ export interface LiveInputs {
   Rs: number;
   /** polymer sieving written into the dict (0 = fully retained, the case's value) */
   sievePEG: number;
-  /** area written into both dicts, m2 (declared sizing, see declaredArea) */
+  /** area written into the dict, m2 (declared sizing, see declaredArea) */
   area_m2: number;
 }
+
+/** The inputs the recorded run was made at (the case as shipped). */
+export const RECORDED_INPUTS: LiveInputs = {
+  CD_gL: declaredCg() / Math.E, csf_ppm: PROTOCOL.csf_ppm, Rs: Number((1 - CASE_SIEVE_NACL).toPrecision(6)), sievePEG: 0, area_m2: ENGINE_PLANT.area_m2,
+};
+const sameInputs = (a: LiveInputs, b: LiveInputs): boolean =>
+  Math.abs(a.CD_gL - b.CD_gL) < 1e-6 && a.csf_ppm === b.csf_ppm && a.Rs === b.Rs && a.sievePEG === b.sievePEG && a.area_m2 === b.area_m2;
 
 /** The report's hand design of the area (R_s = 0 route) for the time budget at C_D: DECLARED ARITHMETIC, not an engine result. */
 export function declaredArea(CD_gL: number, csf_ppm: number, budget_h: number): number {
@@ -68,205 +82,196 @@ export function declaredArea(CD_gL: number, csf_ppm: number, budget_h: number): 
   return Math.round(p.A_req_m2 * 1000) / 1000;
 }
 
-/** Safety factors on the declared hand times: the engine is run this much past them and READ where it crosses the target. */
-const HORIZON1 = 1.1;
-const HORIZON2 = 1.3;
+// ---- the two times the case is given ----------------------------------------------------------
 
-/** Stage-1 end time (s): hand time at the area, times HORIZON1.  Arithmetic that sizes the run only. */
-export function horizon1_s(i: LiveInputs): number {
-  const k = declaredK(), cg = declaredCg();
-  const m = PROTOCOL.C0_gL * PROTOCOL.V0_L;
-  // t = (m/(A k)) * integral dC/(C^2 ln(cg/C)) by the trapezoid on 400 panels (sizing only)
-  const f = (C: number): number => 1 / (C * C * Math.log(cg / C));
-  const a = PROTOCOL.C0_gL, b = Math.min(Math.max(i.CD_gL, a), cg * 0.999), n = 400;
+/** The highest polymer sieving at which the vessel still filters: above it a permeate of S c_g would be richer than the charge. */
+export const maxSievePEG = (): number => ENGINE_PLANT.points[0]!.C_gL / declaredCg();
+
+/**
+ * When the recipe turns the wash water on (s), so that the polymer has reached C_D.  Declared arithmetic on the case's charge,
+ * k and c_g: with the wall at c_g the permeate carries S c_g, so the polymer held is m = m_0 - S c_g (V_0 - V); then
+ * V_D = V_0 (C_0 - S c_g)/(C_D - S c_g) and t = ∫ dV/(A J), J = k ln[c_g (1 - S)/(m/V - S c_g)], by Simpson's rule in ln V.
+ * Floored to a second.  null when the concentration cannot rise.
+ */
+export function switchTime_s(i: LiveInputs): number | null {
+  const k = declaredK(), cg = declaredCg(), p0 = ENGINE_PLANT.points[0]!;
+  const V0 = p0.V_L, C0 = p0.C_gL, out = i.sievePEG * cg;
+  if (!(C0 > out) || !(i.CD_gL > C0) || !(i.CD_gL < cg)) return null;
+  const u0 = Math.log((V0 * (C0 - out)) / (i.CD_gL - out)), n = 400, h = (Math.log(V0) - u0) / n;
+  const f = (u: number): number => {
+    const V = Math.exp(u), C = (C0 * V0 - out * (V0 - V)) / V;
+    return V / (k * Math.log((cg * (1 - i.sievePEG)) / (C - out)));
+  };
   let s = 0;
-  for (let j = 0; j < n; j++) s += (f(a + ((b - a) * j) / n) + f(a + ((b - a) * (j + 1)) / n)) / 2 * ((b - a) / n);
-  const loss = 1 + 3 * i.sievePEG;                       // polymer that passes slows the concentration (sizing only)
-  return Math.ceil(HORIZON1 * loss * (m / (i.area_m2 * k)) * s * 3600);
+  for (let j = 0; j <= n; j++) s += f(u0 + j * h) * (j === 0 || j === n ? 1 : j % 2 ? 4 : 2);
+  return Math.floor(((s * h) / 3 / i.area_m2) * 3600);
 }
 
-/** Stage-2 end time (s) from the engine's start state of the wash (V in L, C in g/L, salt in ppm). */
-export function horizon2_s(i: LiveInputs, start: { V_L: number; C_gL: number; cs_ppm: number }): number {
-  const k = declaredK(), cg = declaredCg();
-  const Nd = Math.log(Math.max(start.cs_ppm / i.csf_ppm, 1.0001)) / Math.max(1 - i.Rs, 1e-3);
-  const J = k * Math.log(cg / Math.min(start.C_gL, cg * 0.999));
-  return Math.ceil(HORIZON2 * ((Nd * start.V_L) / (i.area_m2 * J)) * 3600);
+/** The engine is run this much past the hand time of the wash and READ where the salt crosses the target. */
+const PAST = 1.3;
+
+/** The end time given to the case (s): the case's own at the inputs it ships with, else the switch plus PAST times the hand time of the wash. */
+export function endTime_s(i: LiveInputs): number | null {
+  if (sameInputs(i, RECORDED_INPUTS)) return ENGINE_PLANT.t_conc_s + ENGINE_PLANT.t_DF_s;
+  const on = switchTime_s(i);
+  if (on === null) return null;
+  const V = (PROTOCOL.C0_gL * PROTOCOL.V0_L) / i.CD_gL, J = declaredK() * Math.log(declaredCg() / i.CD_gL);
+  return on + Math.ceil(PAST * ((plantDiavolumes({ ...PROTOCOL, csf_ppm: i.csf_ppm, Rs: i.Rs, extraN: 0 }) * V) / (i.area_m2 * J)) * 3600);
 }
 
-// ---- the dictionaries ------------------------------------------------------------------------
+// ---- the dictionary --------------------------------------------------------------------------
 
-function sievingText(text: string, sieveNaCl: number, sievePEG: number): string {
-  const re = /sieving[ \t]*\{[^}]*\}/;
-  if (!re.test(text)) throw new Error("override: 'sieving { ... }' not found in system/flowsheetDict");
-  return text.replace(re, `sieving   { PEG20000 ${sievePEG}; NaCl ${Number(sieveNaCl.toPrecision(10))}; }`);
+function replaceOnce(text: string, re: RegExp, by: string, what: string): string {
+  if (!re.test(text)) throw new Error(`override: ${what} not found in system/flowsheetDict`);
+  return text.replace(re, by);
 }
+const RECIPE_LINE = /\{\s*time\s+[0-9.]+\s*;(\s*action\s+setParameter;\s*unit\s+retentate;\s*key\s+diafiltrateRatio;)/;
 
-function liveCase(witness: string, i: LiveInputs, overrides: readonly DictOverride[]): CaseFiles {
-  const entry = tutorialByName(witness);
-  if (!entry?.files.rawFiles) throw new Error(`method witness '${witness}' is not in the bundled corpus`);
+/** The shipped case with the reader's area, sieving, switch and end written into it. */
+export function plantFiles(i: LiveInputs): CaseFiles {
+  const on = switchTime_s(i), end = endTime_s(i);
+  if (on === null || end === null) throw new Error(NO_SWITCH(i));
+  const entry = tutorialByName(PLANT_CASE);
+  if (!entry?.files.rawFiles) throw new Error(`method witness '${PLANT_CASE}' is not in the bundled corpus`);
   const raw: { [rel: string]: string } = { ...entry.files.rawFiles };
-  for (const o of overrides) {
-    const body = raw[o.file];
-    if (body === undefined) throw new Error(`override: file '${o.file}' not in witness '${witness}'`);
-    raw[o.file] = applyDictOverride(body, o);
-  }
-  raw["system/flowsheetDict"] = sievingText(raw["system/flowsheetDict"]!, 1 - i.Rs, i.sievePEG);
-  return filesToCaseFiles(witness, raw);
-}
-
-const num = (x: number): number => Number(x.toPrecision(15));
-
-export function stage1Overrides(i: LiveInputs): DictOverride[] {
-  return [
+  const overrides: DictOverride[] = [
     { file: "system/flowsheetDict", key: "area", value: i.area_m2, unit: "" },
-    { file: "system/controlDict", key: "endTime", value: horizon1_s(i), unit: "" },
+    { file: "system/controlDict", key: "endTime", value: end, unit: "" },
   ];
+  for (const o of overrides) raw[o.file] = applyDictOverride(raw[o.file]!, o);
+  const f = "system/flowsheetDict";
+  raw[f] = replaceOnce(raw[f]!, /sieving[ \t]*\{[^}]*\}/, `sieving   { PEG20000 ${i.sievePEG}; NaCl ${Number((1 - i.Rs).toPrecision(10))}; }`, "'sieving { ... }'");
+  raw[f] = replaceOnce(raw[f]!, RECIPE_LINE, `{ time ${on};$1`, "the recipe line that sets diafiltrateRatio");
+  return filesToCaseFiles(PLANT_CASE, raw);
 }
-export const stage1Files = (i: LiveInputs): CaseFiles => liveCase(STAGE1_CASE, i, stage1Overrides(i));
 
-/** An engine state, read from a trajectory row (amounts in kmol, volume in m3). */
-export interface EngineState { n_water: number; n_NaCl: number; n_PEG20000: number; V_m3: number; }
+const NO_SWITCH = (i: LiveInputs): string => i.sievePEG >= maxSievePEG()
+  ? `a polymer sieving of ${i.sievePEG} lets the permeate carry ${Number((i.sievePEG * declaredCg()).toPrecision(3))} g/L, more than the ${PROTOCOL.C0_gL} g/L of the charge: the gel law gives zero flux there, and the vessel does not concentrate (the limit is ${Number(maxSievePEG().toPrecision(3))})`
+  : `the vessel cannot go from ${PROTOCOL.C0_gL} to ${i.CD_gL} g/L`;
 
-export function stage2Overrides(i: LiveInputs, s: EngineState, end_s: number): DictOverride[] {
-  const total = s.n_water + s.n_NaCl + s.n_PEG20000;
-  const f = "0/internalStates/retentate";
-  return [
-    { file: "system/flowsheetDict", key: "area", value: i.area_m2, unit: "" },
-    { file: "system/controlDict", key: "endTime", value: end_s, unit: "" },
-    { file: f, key: "V", value: num(s.V_m3), unit: "" },
-    { file: f, key: "totalMoles", value: num(total), unit: "" },
-    { file: f, key: "water", value: num(s.n_water / total), unit: "" },
-    { file: f, key: "NaCl", value: num(s.n_NaCl / total), unit: "" },
-    { file: f, key: "PEG20000", value: num(s.n_PEG20000 / total), unit: "" },
-  ];
-}
-export const stage2Files = (i: LiveInputs, s: EngineState, end_s: number): CaseFiles =>
-  liveCase(STAGE2_CASE, i, stage2Overrides(i, s, end_s));
-
-// ---- reading the trajectories ----------------------------------------------------------------
+// ---- reading the run --------------------------------------------------------------------------
 
 export interface Row {
-  t_s: number; V_L: number; C_gL: number; J_LMH: number; cs_ppm: number; diavolumes: number;
-  V_perm_L: number; R_obs_NaCl: number; TMP_bar: number; state: EngineState;
+  t_s: number; ratio: number; V_L: number; C_gL: number; J_LMH: number; cs_ppm: number; diavolumes: number;
+  V_perm_L: number; R_obs_NaCl: number; TMP_bar: number; n_NaCl: number; n_PEG20000: number;
 }
 type MW = { water: number; NaCl: number; PEG20000: number };
+type Kpis = { [key: string]: number };
 
 /** Rows of a trajectory with amounts converted to the reader's units (molar masses of the case's records). */
-export function readRows(tr: TrajectoryData, mw: MW = ENGINE_PLANT.MW as MW): Row[] {
+export function readRows(tr: TrajectoryData, mw: MW = ENGINE_PLANT.MW): Row[] {
   const v = (k: string): number[] => {
     const col = tr.vars[`retentate.${k}`];
     if (!col) throw new Error(`trajectory lacks the column retentate.${k}`);
     return col;
   };
-  const nw = v("n_water"), ns = v("n_NaCl"), np = v("n_PEG20000"), V = v("V_m3"), J = v("J_w_LMH");
+  const nw = v("n_water"), ns = v("n_NaCl"), np = v("n_PEG20000"), V = v("V_m3"), J = v("J_w_LMH"), a = v("diafiltrateRatio");
   const dv = v("diavolumes"), vp = v("V_perm_m3"), R = v("R_obs_NaCl"), P = v("TMP_bar");
-  return tr.t.map((t, j) => {
-    const mass = nw[j]! * mw.water + ns[j]! * mw.NaCl + np[j]! * mw.PEG20000;
-    return {
-      t_s: t, V_L: V[j]! * 1e3, C_gL: (np[j]! * mw.PEG20000) / V[j]!, J_LMH: J[j]!,
-      cs_ppm: ((ns[j]! * mw.NaCl) / mass) * 1e6, diavolumes: dv[j]!, V_perm_L: vp[j]! * 1e3,
-      R_obs_NaCl: R[j]!, TMP_bar: P[j]!, state: { n_water: nw[j]!, n_NaCl: ns[j]!, n_PEG20000: np[j]!, V_m3: V[j]! },
-    };
-  });
+  return tr.t.map((t, j) => ({
+    t_s: t, ratio: a[j]!, V_L: V[j]! * 1e3, C_gL: (np[j]! * mw.PEG20000) / V[j]!, J_LMH: J[j]!,
+    cs_ppm: ((ns[j]! * mw.NaCl) / (nw[j]! * mw.water + ns[j]! * mw.NaCl + np[j]! * mw.PEG20000)) * 1e6,
+    diavolumes: dv[j]!, V_perm_L: vp[j]! * 1e3, R_obs_NaCl: R[j]!, TMP_bar: P[j]!, n_NaCl: ns[j]!, n_PEG20000: np[j]!,
+  }));
 }
 
-const lerp = (a: number, b: number, w: number): number => a + (b - a) * w;
-function mixRows(a: Row, b: Row, w: number): Row {
+/**
+ * The state at the switch, from the run's `arc1_...` values: the volume and the clock are printed, an amount is the charge's times
+ * the arc's recovery, and the mass is the charge's less what permeated.  The flux and the rejection are those of the first row of
+ * the wash: at one volume and one polymer content they do not change.
+ */
+export function switchRow(rows: Row[], k: Kpis, m0_kg: number, mw: MW = ENGINE_PLANT.MW): Row {
+  const on = k["arc1_tEnd_s"]!, V = k["arc1_V_final_m3"]!, first = rows[0]!;
+  const wash = rows.find((r) => r.ratio > 0 && r.t_s > on);
+  if (!wash) throw new Error("the run ended before its wash began");
+  const ns = first.n_NaCl * k["arc1_recovery_NaCl"]!, np = first.n_PEG20000 * k["arc1_recovery_PEG20000"]!;
   return {
-    t_s: lerp(a.t_s, b.t_s, w), V_L: lerp(a.V_L, b.V_L, w), C_gL: lerp(a.C_gL, b.C_gL, w), J_LMH: lerp(a.J_LMH, b.J_LMH, w),
-    cs_ppm: lerp(a.cs_ppm, b.cs_ppm, w), diavolumes: lerp(a.diavolumes, b.diavolumes, w), V_perm_L: lerp(a.V_perm_L, b.V_perm_L, w),
-    R_obs_NaCl: lerp(a.R_obs_NaCl, b.R_obs_NaCl, w), TMP_bar: lerp(a.TMP_bar, b.TMP_bar, w),
-    state: {
-      n_water: lerp(a.state.n_water, b.state.n_water, w), n_NaCl: lerp(a.state.n_NaCl, b.state.n_NaCl, w),
-      n_PEG20000: lerp(a.state.n_PEG20000, b.state.n_PEG20000, w), V_m3: lerp(a.state.V_m3, b.state.V_m3, w),
-    },
+    t_s: on, ratio: wash.ratio, V_L: V * 1e3, C_gL: (np * mw.PEG20000) / V, J_LMH: wash.J_LMH,
+    cs_ppm: ((ns * mw.NaCl) / (m0_kg - k["arc1_m_permeated_kg"]!)) * 1e6, diavolumes: k["arc1_diavolumes"]!, V_perm_L: k["arc1_V_permeated_m3"]! * 1e3,
+    R_obs_NaCl: wash.R_obs_NaCl, TMP_bar: wash.TMP_bar, n_NaCl: ns, n_PEG20000: np,
   };
 }
 
-/** Where a column first crosses `target` (rising or falling): the rows up to it, and the interpolated crossing row.  null if never. */
-export function crossing(rows: Row[], key: "C_gL" | "cs_ppm", target: number): { upTo: Row[]; at: Row } | null {
+/** Where the salt first falls to `target`: the rows up to it, and the row interpolated there.  null if never. */
+export function saltCrossing(rows: Row[], target: number): { upTo: Row[]; at: Row } | null {
   for (let j = 1; j < rows.length; j++) {
-    const a = rows[j - 1]![key], b = rows[j]![key];
-    if ((a - target) * (b - target) <= 0 && a !== b) {
-      const at = mixRows(rows[j - 1]!, rows[j]!, (target - a) / (b - a));
+    const a = rows[j - 1]!, b = rows[j]!;
+    if ((a.cs_ppm - target) * (b.cs_ppm - target) <= 0 && a.cs_ppm !== b.cs_ppm) {
+      const w = (target - a.cs_ppm) / (b.cs_ppm - a.cs_ppm);
+      const at = Object.fromEntries((Object.keys(a) as (keyof Row)[]).map((q) => [q, a[q] + (b[q] - a[q]) * w])) as unknown as Row;
       return { upTo: [...rows.slice(0, j), at], at };
     }
   }
   return null;
 }
 
-const toPoint = (r: Row, t0_s: number, stage: "conc" | "DF"): EnginePoint =>
-  ({ t_h: (t0_s + r.t_s) / 3600, V_L: r.V_L, C_gL: r.C_gL, J_LMH: r.J_LMH, cs_ppm: r.cs_ppm, diavolumes: r.diavolumes, stage });
+const toPoint = (r: Row, stage: "conc" | "DF"): EnginePoint =>
+  ({ t_h: r.t_s / 3600, V_L: r.V_L, C_gL: r.C_gL, J_LMH: r.J_LMH, cs_ppm: r.cs_ppm, diavolumes: r.diavolumes, V_perm_L: r.V_perm_L, stage });
 
-/** The two runs as one EnginePlantRun (what the page reads).  null if a target was not crossed. */
-export function assemblePlant(
-  rows1: Row[], rows2: Row[], i: LiveInputs, commit = "live", mw: MW = ENGINE_PLANT.MW as MW,
-): { run: EnginePlantRun } | { error: string } {
-  const c1 = crossing(rows1, "C_gL", i.CD_gL);
-  if (!c1) return { error: `the concentration stage did not reach C_D = ${i.CD_gL} g/L within its end time` };
-  const c2 = crossing(rows2, "cs_ppm", i.csf_ppm);
-  if (!c2) return { error: `the wash did not reach ${i.csf_ppm} ppm of salt within its end time` };
-  const e1 = c1.at, e2 = c2.at, s2 = rows2[0]!, s1 = rows1[0]!;
-  const ideal = saltAfter(1, e2.R_obs_NaCl, e2.diavolumes);       // hand law, marked on the page
-  const run: EnginePlantRun = {
-    cases: [STAGE1_CASE, STAGE2_CASE], commit, MW: mw, area_m2: i.area_m2, TMP_bar: e1.TMP_bar,
-    t_conc_s: e1.t_s, t_DF_s: e2.t_s, V_r_L: e1.V_L, VCF: s1.V_L / e1.V_L, diavolumes: e2.diavolumes,
-    V_DF_L: e2.V_perm_L, R_obs_NaCl: e2.R_obs_NaCl, recovery_PEG: e2.state.n_PEG20000 / s1.state.n_PEG20000,
-    washoutActual: e2.cs_ppm / s2.cs_ppm, washoutIdeal: ideal,
-    points: [...c1.upTo.map((r) => toPoint(r, 0, "conc")), ...c2.upTo.map((r) => toPoint(r, e1.t_s, "DF"))],
-  };
-  return { run };
+/** The run as an EnginePlantRun (what the page reads), or why it cannot be read. */
+export function assemblePlant(tr: TrajectoryData, k: Kpis, i: LiveInputs, commit = "live", mw: MW = ENGINE_PLANT.MW): { run: EnginePlantRun } | { error: string } {
+  const rows = readRows(tr, mw), on = k["arc1_tEnd_s"];
+  if (on === undefined) return { error: "the run has one stage: its recipe did not turn the wash water on" };
+  const first = rows[0]!;
+  const m0 = ((first.n_NaCl * mw.NaCl) / first.cs_ppm) * 1e6;            // kg, from the amount and its mass fraction
+  const at = switchRow(rows, k, m0, mw);
+  const wash = [at, ...rows.filter((r) => r.ratio > 0 && r.t_s > on)];
+  //  The case as shipped is read to its own last second, as its golden is.
+  const cut = sameInputs(i, RECORDED_INPUTS) ? { upTo: wash, at: wash[wash.length - 1]! } : saltCrossing(wash, i.csf_ppm);
+  if (!cut) return { error: `the wash did not reach ${i.csf_ppm} ppm of salt within its end time` };
+  const end = cut.at;
+  return { run: {
+    case: PLANT_CASE, commit, MW: mw, area_m2: i.area_m2, TMP_bar: at.TMP_bar,
+    t_conc_s: on, t_DF_s: end.t_s - on, V_r_L: at.V_L, VCF: first.V_L / at.V_L, diavolumes: end.diavolumes - at.diavolumes,
+    V_DF_L: end.V_perm_L - at.V_perm_L, R_obs_NaCl: end.R_obs_NaCl, recovery_PEG: end.n_PEG20000 / first.n_PEG20000,
+    washoutActual: end.n_NaCl / at.n_NaCl, washoutIdeal: saltAfter(1, at.R_obs_NaCl, end.diavolumes - at.diavolumes),   // hand law, marked on the page
+    points: [...rows.filter((r) => r.ratio === 0 && r.t_s < on).map((r) => toPoint(r, "conc")), toPoint(at, "conc"), ...cut.upTo.map((r) => toPoint(r, "DF"))],
+  } };
 }
 
-/** The step of the volume and of the concentration between the two stages (C708): the last row of stage 1 and the first row of stage 2. */
-export function densityStep(r: EnginePlantRun): { V_end1_L: number; V_start2_L: number; C_end1_gL: number; C_start2_gL: number; J_end1: number; J_start2: number; dV_rel: number } | null {
-  const a = [...r.points].reverse().find((p) => p.stage === "conc"), b = r.points.find((p) => p.stage === "DF");
-  if (!a || !b) return null;
-  return { V_end1_L: a.V_L, V_start2_L: b.V_L, C_end1_gL: a.C_gL, C_start2_gL: b.C_gL, J_end1: a.J_LMH, J_start2: b.J_LMH, dV_rel: (a.V_L - b.V_L) / a.V_L };
+/** The three instants the page puts side by side: the charge, the switch and the end. */
+export function threeInstants(r: EnginePlantRun): { start: EnginePoint; at: EnginePoint; end: EnginePoint } {
+  return { start: r.points[0]!, at: r.points.find((p) => p.stage === "DF")!, end: r.points[r.points.length - 1]! };
 }
 
 // ---- the hook ----------------------------------------------------------------------------------
 
-export type PlantState = "recorded" | "running" | "live" | "error";
+/** recorded: the live run of these inputs has not answered; recordedOnly: this browser's engine cannot make it. */
+export type PlantState = "recorded" | "running" | "live" | "recordedOnly" | "error";
 export interface UfPlantEngine {
-  run: EnginePlantRun | null; state: PlantState; err: string | null; origin: EngineRun; log: string | null;
+  run: EnginePlantRun | null;
+  /** the inputs the shown run was made at: the reader's, except when only the recorded run can be shown */
+  inputs: LiveInputs | null;
+  state: PlantState; err: string | null; origin: EngineRun; log: string | null;
 }
 
-const sameInputs = (a: LiveInputs, b: LiveInputs): boolean =>
-  Math.abs(a.CD_gL - b.CD_gL) < 1e-6 && a.csf_ppm === b.csf_ppm && a.Rs === b.Rs && a.sievePEG === b.sievePEG && a.area_m2 === b.area_m2;
+/** What the page says when the engine published with it does not run the case (`err` is the run's own reason). */
+export function fallbackSentence(err: string): string {
+  return /diafiltrateRatio/.test(err)
+    ? "The engine of this page is older than the case: diafiltrateRatio, the recipe key that turns the wash water on, came after it, so the recorded run is shown and it does not follow the controls"
+    : `The engine did not run here (${err.replace(/\.$/, "")}), so the recorded run is shown and it does not follow the controls`;
+}
 
-/** The inputs the recorded run was made at (the two cases as shipped). */
-export const RECORDED_INPUTS: LiveInputs = {
-  CD_gL: declaredCg() / Math.E, csf_ppm: PROTOCOL.csf_ppm, Rs: Number((1 - CASE_SIEVE_NACL).toPrecision(6)), sievePEG: 0, area_m2: ENGINE_PLANT.area_m2,
-};
-
-/** The stored result belongs to these inputs: its end time is the horizon they ask for (a stale result ends elsewhere). */
-const endsAt = (rows: Row[] | null, end_s: number): boolean => !!rows && rows.length > 1 && Math.abs(rows[rows.length - 1]!.t_s - end_s) < 1.5;
+/** The stored result belongs to these inputs: it switched and ended when they ask (a stale result did so at other times). */
+function answers(r: RunResult | null, i: LiveInputs): boolean {
+  const t = r?.trajectory?.t, on = r?.kpis?.["retentate"]?.["arc1_tEnd_s"], end = endTime_s(i);
+  return !!t && t.length > 1 && end !== null && Math.abs(t[t.length - 1]! - end) < 1.5 && (on === undefined || on === switchTime_s(i));
+}
 
 export function useUfPlantEngine(i: LiveInputs | null): UfPlantEngine {
-  const key1 = i ? JSON.stringify(i) : "";
-  const r1 = useCaseFilesRun(i ? () => stage1Files(i) : null, key1, "choupoBatch");
-  const rows1 = useMemo(() => (r1.result?.trajectory ? readRows(r1.result.trajectory) : null), [r1.result]);
-  const fresh1 = i !== null && !r1.busy && endsAt(rows1, i ? horizon1_s(i) : 0);
-  const c1 = useMemo(() => (fresh1 && i && rows1 ? crossing(rows1, "C_gL", i.CD_gL) : null), [fresh1, rows1, key1]);
-  const end2 = i && c1 ? horizon2_s(i, c1.at) : 0;
-  const key2 = c1 ? `${key1}|${c1.at.t_s}` : "";
-  const r2 = useCaseFilesRun(i && c1 ? () => stage2Files(i, c1.at.state, end2) : null, key2, "choupoBatch");
-  const rows2 = useMemo(() => (r2.result?.trajectory ? readRows(r2.result.trajectory) : null), [r2.result]);
-  const fresh2 = !r2.busy && endsAt(rows2, end2);
-  const assembled = useMemo(
-    () => (i && fresh1 && fresh2 && rows1 && rows2 ? assemblePlant(rows1, rows2, i) : null),
-    [fresh1, fresh2, rows1, rows2, key1]);
-  const origin = (live: boolean): EngineRun => live
-    ? { mode: "live", case: `${STAGE1_CASE} + ${STAGE2_CASE}`, responds: ["C_D", "salt target", "R_s", "polymer sieving"], busy: r1.busy || r2.busy, runKey: key2 }
-    : { mode: "recorded", case: ENGINE_PLANT.cases.join(" + "), commit: ENGINE_PLANT.commit };
-  const log = r2.log ?? r1.log;
-  if (i && assembled && "run" in assembled) return { run: assembled.run, state: "live", err: null, origin: origin(true), log };
-  const err = (i && assembled && "error" in assembled ? assembled.error : null) ?? r1.err ?? r2.err;
-  if (err) return { run: i && sameInputs(i, RECORDED_INPUTS) ? ENGINE_PLANT : null, state: "error", err, origin: origin(false), log };
-  if (i && sameInputs(i, RECORDED_INPUTS)) return { run: ENGINE_PLANT, state: "recorded", err: null, origin: origin(false), log };
-  return { run: null, state: "running", err: null, origin: origin(true), log };
+  const key = i ? JSON.stringify(i) : "";
+  const stop = i && switchTime_s(i) === null ? NO_SWITCH(i) : null;
+  const r = useCaseFilesRun(i && !stop ? () => plantFiles(i) : null, key, "choupoBatch");
+  const out = useMemo(
+    () => (i && !r.busy && r.result?.trajectory && answers(r.result, i) ? assemblePlant(r.result.trajectory, r.result.kpis?.["retentate"] ?? {}, i) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [r.result, r.busy, key]);
+  const live: EngineRun = { mode: "live", case: PLANT_CASE, responds: ["C_D", "salt target", "R_s", "polymer sieving"], busy: r.busy, runKey: key };
+  const recorded = enginePlantOrigin(), log = r.log;
+  if (!i) return { run: null, inputs: null, state: "error", err: "these inputs ask for no run", origin: recorded, log };
+  if (out && "run" in out) return { run: out.run, inputs: i, state: "live", err: null, origin: live, log };
+  const no = stop ?? (out && "error" in out ? out.error : null);
+  if (no) return { run: null, inputs: i, state: "error", err: no, origin: live, log };
+  if (r.err) return { run: ENGINE_PLANT, inputs: RECORDED_INPUTS, state: "recordedOnly", err: fallbackSentence(r.err), origin: recorded, log };
+  if (sameInputs(i, RECORDED_INPUTS)) return { run: ENGINE_PLANT, inputs: i, state: "recorded", err: null, origin: recorded, log };
+  return { run: null, inputs: i, state: "running", err: null, origin: live, log };
 }
-
-/** Hand-check bookkeeping used by the page (declared arithmetic on the reader's inputs). */
-export const handN = (csf_ppm: number, Rs: number): number => plantDiavolumes({ ...PROTOCOL, csf_ppm, Rs, extraN: 0 });
