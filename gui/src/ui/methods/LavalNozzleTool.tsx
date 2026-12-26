@@ -318,7 +318,7 @@ const EjectorFigure = (): JSX.Element => (
       <path d="M20 125 L90 125 L112 116 L150 122" fill="none" stroke={BLUE} strokeWidth={2} />
       <T x={55} y={114} size={11} fill={BLUE} weight={700}>motive steam</T>
       <T x={55} y={86} size={11} fill={BLUE}>P_m, T_m</T>
-      <T x={118} y={142} size={10} fill={BLUE}>Laval nozzle</T>
+      <T x={106} y={140} anchor="start" size={10} fill={BLUE}>Laval nozzle</T>
       <path d="M100 60 L100 30 L180 30 L180 60 L260 92 L360 92 L600 55" fill="none" stroke={INK} strokeWidth={2} />
       <path d="M100 160 L100 190 L180 190 L180 160 L260 128 L360 128 L600 165" fill="none" stroke={INK} strokeWidth={2} />
       <line x1={100} y1={60} x2={100} y2={95} stroke={INK} strokeWidth={2} />
