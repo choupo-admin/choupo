@@ -309,6 +309,8 @@ private:
     void writePoint(Dictionary& clone, StreamOverrides& ov, const sVector& xUser) const;
     //  A complement exists in the case and sums to one with its variable there.
     void checkComplements() const;
+    //  C1012 E2b: what an equality's lambda means, printed under the multipliers.
+    void printEqualitySign(const std::vector<std::size_t>& eqIdx, const sVector& lamUser) const;
 
     // The two solver back-ends.
     void resolveStarts();

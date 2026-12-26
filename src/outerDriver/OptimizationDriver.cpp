@@ -669,6 +669,22 @@ void OptimizationDriver::checkComplements() const
     }
 }
 
+void OptimizationDriver::printEqualitySign(const std::vector<std::size_t>& eqIdx,
+                                           const sVector& lamUser) const
+{
+    if (eqIdx.empty()) return;
+    const bool   maxi = objSense_ == Sense::Maximise;
+    std::cout << "    sign of an equality's lambda:  L = " << (maxi ? "-objective" : "objective")
+              << " + SUM lambda (response - rhs), so d(objective)/d(rhs) = "
+              << (maxi ? "+lambda" : "-lambda") << "\n"
+              << "    (per SI unit of the response, the other rows held; it does not depend on `tol`):\n";
+    for (std::size_t e = 0; e < eqIdx.size() && e < lamUser.size(); ++e)
+        std::cout << "      d(objective)/d(" << constraints_[eqIdx[e]].path << " = "
+                  << std::scientific << std::setprecision(6) << constraints_[eqIdx[e]].rhs
+                  << ")  = " << std::showpos << std::setprecision(4)
+                  << (maxi ? lamUser[e] : -lamUser[e]) << std::noshowpos << "\n";
+}
+
 void OptimizationDriver::fixVariable(const std::string& path, scalar v)
 {
     for (std::size_t i = 0; i < vars_.size(); ++i)
@@ -2018,6 +2034,11 @@ int OptimizationDriver::runSqp()
                   << lambdaBar(R.lambdaIneq[q], R.sigmaLamIneq, q,
                                q >= R.ineqActive.size() || R.ineqActive[q], R.converged)
                   << (R.lambdaIneq[q] > 1.0e-8 ? "   <- ACTIVE" : "") << "\n";
+    {
+        sVector lamUser(nEq);
+        for (std::size_t e = 0; e < nEq; ++e) lamUser[e] = userLam(R.lambdaEq[e], e);
+        printEqualitySign(eqIdx, lamUser);
+    }
     if (fdAuto_)
     {
         std::cout << "  (error bars, printed on a certified run only: 2 sd of the gradient noise, first order, mapped through"

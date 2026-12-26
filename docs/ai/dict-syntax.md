@@ -1110,7 +1110,10 @@ options
   constraint carries exactly one of the three.
 * The RHS is **unit-aware** (canonical SI, same as a DesignSpec target — e.g.
   `atMost 1.5 bar;`).  `equals` takes an optional `tol` (default `1e-4`) that
-  scales the equality residual.
+  scales the equality residual.  With `sqp` or `interiorPoint` the run prints
+  under the multipliers what an equality's sign means, L = F + SUM lambda
+  (response - rhs), and `d(objective)/d(<response> = <rhs>)` for each equality,
+  per SI unit of the response (-lambda for `minimise`, +lambda for `maximise`).
 * `kpi <path>` is the same dotted resolver used everywhere — `unit.kpi` or
   `stream.{F|F_mass|T|P|vf}`.
 * **Variable scaling is automatic and announced** (`xs = x / s`): variables

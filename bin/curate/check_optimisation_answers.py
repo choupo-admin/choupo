@@ -48,6 +48,10 @@ built library) asks the same questions; f = (x - 0.8)^2 + (i - 2)^2.
       and the integer enumeration's included (under each method); a case whose two
       values do not sum to one, a stream channel, a bound outside [0, 1] and a
       value with two writers are refused by name;
+  (l) C1012 E2b: the printed d(objective)/d(rhs) of x = 0.3 is the central
+      difference of the optimum over the bound (0.29, 0.31), -1 for `minimise` f
+      and +1 for `maximise` -f, under sqp and interiorPoint: the sign is stated
+      and is the one of a re-solved problem.
 NOT CHECKED: a real flowsheet (tutorial optim17_integer_search_column), the pooled runs, columnRelaxation, global
 optimality.
 """
@@ -198,6 +202,23 @@ def main():
             a = ask("run", outer(v, "sqp"), 1)
             need(word in a.get("refused", ""), "(k) " + what, a)
 
+        # (l) the sign of an equality's multiplier, against a re-solved problem
+        def eq(m, rhs, maxi):
+            o = outer(X, m, "constraints ( { kpi u.x; equals %g; } );" % rhs)
+            if maxi:
+                o = o.replace("kind kpi; path u.f;",
+                              "kind weightedSum; terms ( { kpi u.f; weight -1; } ); sense maximise;")
+            return ask("run", o, 1)
+        for m in ("sqp", "interiorPoint"):
+            for maxi, want in ((False, -1.0), (True, 1.0)):
+                a = eq(m, 0.3, maxi)
+                got = re.findall(r"d\(objective\)/d\(u\.x = \S+\)\s+= (\S+)", a["out"])
+                hi, lo = nums(eq(m, 0.31, maxi), "f"), nums(eq(m, 0.29, maxi), "f")
+                fd = (hi[0] - lo[0]) / 0.02 if hi and lo else float("nan")
+                need(len(got) == 1 and abs(float(got[0]) - want) < 1e-2 and abs(fd - want) < 1e-2,
+                     "(l) %s, %s: printed %s, re-solved %.6f, exact %g"
+                     % (m, "maximise" if maxi else "minimise", got, fd, want), a)
+
         PUB = {"kocis": (2.0, [0.5, 1]), "floudas": (1.076543, [0.941937, -2.1, 1]),
                "yuan": (3.557463, [0.2, 1.280624, 1.954483, 1, 0, 0, 1]),
                "vessel": (6059.714335, [42.0984456, 176.6365958, 13, 7])}
@@ -229,7 +250,8 @@ def main():
           " through the integer enumeration, zero free variables, all-failed runs refused, a replay at"
           " another state refused, equality multipliers independent of `tol`, MADS tries every axial"
           " neighbour: 6250 runs; four published mixed-integer optima reached; a constraint on a weighted sum"
-          " of responses, a complement in every simulation).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
+          " of responses, a complement in every simulation, the sign of an equality's multiplier against"
+          " a re-solved problem).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
     return 0
 
 

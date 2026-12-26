@@ -499,6 +499,12 @@ int OptimizationDriver::runInteriorPoint()
         if (bestUsable) std::cout << "   value " << userValue(rBest, ineqIdx[q]);
         std::cout << (active ? "   <- ACTIVE" : "") << "\n";
     }
+    {
+        sVector lamUser;
+        for (std::size_t e = 0; e < nEq && e < R.lambda.size(); ++e)
+            lamUser.push_back(R.lambda[e] / constraints_[eqIdx[e]].tol);
+        printEqualitySign(eqIdx, lamUser);
+    }
     std::cout << "  (an inactive row keeps a multiplier of the order of mu / slack: the barrier's"
                  " own residue, not a price)\n";
     if (!converged)

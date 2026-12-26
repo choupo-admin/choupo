@@ -22381,6 +22381,29 @@ unit of the constrained response: an \code{equals} row is divided by its
 \code{tol} inside the solver, and its multiplier is divided by \code{tol}
 again before it is printed, so the number does not depend on that scale.
 
+\paragraph{The sign of an equality's multiplier.}\label{sec:equality-multiplier-sign}
+An inequality's multiplier is never negative, so its printed value reads one
+way: a price of the limit.  An equality's may have either sign, and the sign
+means nothing until the Lagrangian is written.  The engine minimises
+$F=f$, or $F=-f$ under \code{sense maximise}, with
+\begin{equation}
+L \;=\; F(\xv) + \sum_j \lambda_j\,\bigl(r_j(\xv)-b_j\bigr),
+\qquad\text{so}\qquad
+\frac{\partial f^{*}}{\partial b_j} \;=\;
+\begin{cases}
+-\lambda_j & \text{\code{minimise}},\\
++\lambda_j & \text{\code{maximise}},
+\end{cases}
+\label{eq:equality-multiplier}
+\end{equation}
+because at the optimum $\partial L/\partial b_j=-\lambda_j$ and the other terms are
+stationary.  A run with an equality (\code{sqp} or \code{interiorPoint}) prints this
+line and, under it, the derivative of the \emph{declared} objective with respect to
+each right-hand side, per SI unit of the response.  Check on a pooling flowsheet whose
+product is fixed at $Y=100$~kmol/h: printed $+6.0000\times10^{3}$ per kmol/s; solved
+again at $99.5$ and $100.5$~kmol/h the optimum moves from $165.8487$ to $167.5153$, a
+slope of $5.9998\times10^{3}$.
+
 \subsection{The KKT certificate as the engine prints it}\label{sec:kkt-certificate}
 
 At the end of a converged \code{method sqp} run the driver prints the
@@ -22402,8 +22425,8 @@ Here $\nu_k$ is the multiplier of an active bound on variable $k$.  The
 engine writes every inequality as $g\le 0$ (an upper limit is
 $g=\mathrm{response}-\mathrm{limit}$, a lower limit
 $g=\mathrm{limit}-\mathrm{response}$) and divides an equality by its
-tolerance, so the multiplier of an equality is a price per tolerance
-unit (\code{OptimizationDriver.cpp:1552--1555}).  The multipliers are
+tolerance (\code{OptimizationDriver.cpp:1552--1555}); the multiplier of
+an equality is divided by that tolerance again before it is printed.  The multipliers are
 printed under the word \code{lambda}, the inequality ones marked
 \code{ACTIVE} above $10^{-8}$; on this page $\lambda$ stands for an
 equality row and $\mu$ for an inequality row.  The residuals of
