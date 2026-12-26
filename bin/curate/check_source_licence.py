@@ -684,6 +684,7 @@ CARDS_OF_OTHER_GATES = {
     "thirdParty/lvpp-sigma/README.md":   "bin/curate/check_cosmo_scrub.py",
     "thirdParty/vt2005-cosmo/README.md": "bin/curate/check_cosmo_scrub.py",
     "thirdParty/thermoml/README.md":     "docs/design/thermoml-archive-assessment.md",
+    "thirdParty/usgs-phreeqc/README.md": "bin/curate/usgs_pitzer_set.py",
 }
 LICENCE_WORD = re.compile(r'(?m)^\s*licence\s+(\w+)\s*;')
 

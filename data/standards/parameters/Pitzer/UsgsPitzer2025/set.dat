@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set UsgsPitzer2025 -- the Pitzer database the U.S. Geological Survey
+  distributes with PHREEQC, as ONE closed set with temperature.
+  ORIGIN: pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...),
+  inside https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz
+  (sha256 of the tarball b5c4a6dfea1a6bb6a3436857a50346bb943904a49582714494b4f1b1e54e64e1).
+  Fetch and verify: bin/curate/usgs_pitzer_set.py --fetch DIR; this directory is
+  written by --write from that file and held to it by --check.
+  LICENCE: the USGS User Rights Notice (thirdParty/usgs-phreeqc/NOTICE, quoted
+  whole in NOTICE): use, copy, modify and distribute, with the notice, a way to
+  the original, and a statement of the modification.  NOT public domain.
+  MODIFIED from the USGS original (its User Rights Notice, thirdParty/
+  usgs-phreeqc/NOTICE, travels with it): the rows were cut from the file
+  and rewritten in Choupo's record grammar by Vitor Geraldes on
+  2026-12-26; the numbers are the file's own text, unchanged.  The
+  original: https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz
+
+  PRIMARY ARTICLES the file's header names: ref. 3, Appelo, C.A.J. (2015). Principles, caveats and improvements in databases for calculating hydrogeochemical reactions in saline waters from 0 to 200 C and 1 to 1000 atm. Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007,
+  for every row marked '# ref. 3' (the temperature functions of the major
+  pairs, theta, psi and the solids); ref. 1, Appelo, Parkhurst & Post (2014),
+  Geochim. Cosmochim. Acta 125, 49-67, for the molar volumes (not used here: the
+  engine has no pressure).  The other rows carry no source in the file, and
+  their records say so.
+  WHAT IT HOLDS: the rows of the PITZER block among Ba Br Ca Cl H HSO4 K Li Mg Na OH SO4 Sr
+  (33 pairs, 16 theta,
+  41 psi), and the solids of that system (solids.dat).
+  WHAT IT LEAVES OUT, and why: every row naming a species of the carbonate,
+  borate, silica, iron, manganese, MgOH+ or dissolved-gas chemistry (113 rows).
+  A Pitzer set cannot yet own its network, so those species would be formed with the
+  tree's constants, which are not the file's: log K of CO3-2 + H+ = HCO3- is 10.3393
+  in the file and 10.329 in the tree; Mg+2 + H2O = MgOH+ + H+ is -11.809 against
+  -11.44.  The network kept (HSO4-, OH-) has the file's own constants in the tree,
+  term for term (HSO4-formation.dat, water-dissociation.dat).
+  A_phi: the program computes it from the dielectric constant of Bradley & Pitzer
+  (1979) and its water density at 1 atm (the vapour pressure above 100 C)
+  (utilities.cpp, calc_dielectrics, calc_rho_0).  That function is fitted here on
+  the deviation series (six bases, T3 the sixth) over 273.15-473.15 K:
+  the largest residual is 1.0e-05 up to 100 C and 1.2e-05 above, where
+  the program's pressure steps from 1 atm onto the vapour pressure.
+  SINGLE-ION SCALE: the program scales single-ion activities by MacInnes
+  (gamma_K = gamma_Cl); the engine does not.  Every neutral combination (a salt's
+  mean activity, a solubility product, a_w) is the same on both; a single-ion
+  gamma and the pH are not.
+\*-----------------------------------------------------------------------------*/
+recordType pitzerSet;
+name UsgsPitzer2025;
+model pitzerHMW;
+convention usgsPitzer2025;
+closed yes;
+complexes ( HSO4 OH );
+
+aPhi
+{
+    value 3.9145849239e-01;
+    temperatureSeries
+    (
+        { basis invT; coefficient -1.3535220576e+04; }
+        { basis lnT; coefficient -8.3526465670e+01; }
+        { basis T; coefficient 2.5841537579e-01; }
+        { basis T2; coefficient -2.0041125721e-04; }
+        { basis invT2; coefficient 4.4139148517e+05; }
+        { basis T3; coefficient 8.6079387034e-08; }
+    );
+}
+
+source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PITZER and PHASES blocks; header ref. 3: Appelo, C.A.J. (2015). Principles, caveats and improvements in databases for calculating hydrogeochemical reactions in saline waters from 0 to 200 C and 1 to 1000 atm. Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+
+provenance
+{
+    origin        fitted;
+    source        "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...); A_phi of the program's utilities.cpp (calc_dielectrics, calc_rho_0): Bradley & Pitzer, J. Phys. Chem. 83 (1979) 1599, and Wagner & Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387, eq 2.6";
+    method        "A_phi(T) of the program at 1 atm (vapour pressure above 100 C), 401 points over 273.15-473.15 K, least squares on the deviation series (invT lnT T T2 invT2 T3); largest residual 1.0e-05 to 373.15 K, 1.2e-05 above";
+    from          ( dielectricConstant waterDensity );
+    licence       "USGS User Rights Notice (thirdParty/usgs-phreeqc/NOTICE); not public domain";
+    validity
+    {
+        temperature { min 273.15 K; max 473.15 K; }
+        note        "ref. 3's title: 0 to 200 C (and 1 to 1000 atm; the engine prices 1 atm only).  Measured ionic strength and the ions it lacks: README of the tutorials halite01 and gypsum01 (usgsPitzer)";
+    }
+}

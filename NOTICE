@@ -124,6 +124,82 @@ method, licence).  The third-party datasets bundled here, and their licences, ar
   such fields are tagged `[origin=estimated method=Joback]` and are intended
   for student review before reaction-critical use.
 
+* USGS Pitzer database (`data/standards/parameters/Pitzer/UsgsPitzer2025/`)
+  A MODIFIED EXTRACT of `database/pitzer.dat` of PHREEQC 3.8.6, distributed
+  by the U.S. Geological Survey (release of 2025-01-07, phreeqc-3.8.6-17100.tar.gz,
+  https://water.usgs.gov/water-resources/software/PHREEQC/).  Its temperature
+  functions are those of Appelo, C.A.J. (2015), Appl. Geochem. 55, 62-71,
+  doi:10.1016/j.apgeochem.2014.11.007, where the file marks them so.
+  LICENCE: the USGS User Rights Notice, quoted below.  It is NOT a public-domain
+  dedication: it grants use, copying, modification and distribution on the
+  conditions it states.  Earlier text in this repository (source strings of
+  records taken from the USGS databases, and code comments) calls these
+  databases "public domain"; that wording is wrong and is corrected by this
+  entry.  Third-party databases bundled with PHREEQC are not covered by the
+  notice, and Choupo uses none of their values.
+  MODIFICATIONS (Vitor Geraldes, 2026-12-26): the PITZER and PHASES rows among
+  the ions H Li Na K Mg Ca Sr Ba / Cl Br SO4 OH HSO4 were extracted and
+  rewritten in Choupo's record grammar; every number is the file's own text,
+  except the solubility constants written on OH- (brucite, portlandite) or
+  printed as log_k and delta_h, which are converted exactly to the analytic
+  form, and A_phi, which the program computes and the set carries as a fit
+  (largest residual 1.2e-5).  The rows of the carbonate, borate, silica, iron,
+  manganese, MgOH+ and dissolved-gas chemistry were left out.  You do not have
+  the original: get it from the address above
+  (bin/curate/usgs_pitzer_set.py --fetch does, and checks its sha256).
+  The card: thirdParty/usgs-phreeqc/README.md.  The notice, verbatim:
+
+                                User Rights Notice
+
+    This software and related material (data and (or) documentation),
+    contained in or furnished in connection with PHREEQC, are made available
+    by the U.S. Geological Survey (USGS) to be used in the public interest
+    and in the advancement of science.  You may, without any fee or cost,
+    use, copy, modify, or distribute this software, and any derivative works
+    thereof, and its supporting documentation, subject to the following
+    restrictions and understandings.
+
+    If you distribute copies or modifications of the software and related
+    material, make sure the recipients receive a copy of this notice and
+    receive or can get a copy of the original distribution.  If the software
+    and (or) related material are modified and distributed, it must be
+    made clear that the recipients do not have the original and they must
+    be informed of the extent of the modifications.  For example, modified
+    files must include a prominent notice stating the modifications made, the
+    author of the modifications, and the date the modifications were made.
+    This restriction is necessary to guard against problems introduced in the
+    software by others, reflecting negatively on the reputation of the USGS.
+
+    The software is public property and you therefore have the right to
+    the source code, if desired.
+
+    You may charge fees for distribution, warranties, and services provided
+    in connection with the software or derivative works thereof.  The name
+    USGS can be used in any advertising or publicity to endorse or promote
+    any products or commercial entity using this software if specific
+    written permission is obtained from the USGS.
+
+    The user agrees to appropriately acknowledge the authors and the USGS
+    in publications that result from the use of this software or in products
+    that include this software in whole or in part.
+
+    Although this software program has been used by the U.S. Geological
+    Survey (USGS), no warranty, expressed or implied, is made by the USGS
+    or the U.S. Government as to the accuracy and functioning of the
+    program and related program material nor shall the fact of distribution
+    constitute any such warranty, and no responsibility is assumed by the
+    USGS in connection therewith. 
+
+    The authors, the USGS, and the United States Government are not
+    obligated to provide the user with any support, consulting, training or
+    assistance of any kind with regard to the use, operation, and
+    performance of this software nor to provide the user with any updates,
+    revisions, new versions, or "bug fixes."
+
+    The user assumes all risk for any damages whatsoever resulting from
+    loss of use, data, or profits arising in connection with the access,
+    use, quality, or performance of this software.
+
 This product also bundles, with their respective licences honoured:
 PubChem identifiers (U.S. public domain) and Wikidata facts (CC0).
 Excluded by policy: NIST SRD/WebBook, DIPPR, Yaws, CRC, DECHEMA/DDBST, and any

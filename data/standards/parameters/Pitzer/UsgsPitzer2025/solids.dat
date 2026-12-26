@@ -1,0 +1,215 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer set UsgsPitzer2025 -- its solids: the solubility constants the file
+  prints with these Pitzer coefficients.  A constant is valid only with the
+  activity coefficients it was fitted with (Theory Guide, sec:set-solids), so a
+  closed set prices only these; the stoichiometry is the catalogue component's.
+  Origin: pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), block PHASES.
+  The file's -analytical_expression is log10 K = A1 + A2 T + A3/T + A4 log10 T
+  + A5/T^2 + A6 T^2 (T in K), the engine's analytic form: `form phreeqcAnalytic`
+  carries A1..A6.  Copied as printed where the file prints them ('analytic');
+  a solid with log_k and delta_h only is the program's van't Hoff line
+  ('vantHoff': A1 = log_k + dH/(R ln10 Tr), A3 = -dH/(R ln10), delta_h in kJ
+  unless the file writes kcal); with log_k alone it is constant ('constant':
+  the file prints no temperature dependence, so away from 25 C the constant is
+  the program's assumption, not a measurement).  Brucite and portlandite are
+  written in the file on OH-; the engine's master is H+, so the file's own
+  water constant (H2O = OH- + H+, its -analytic) is subtracted twice, exactly.
+  log10 K at 298.15 K is the analytic curve's own value (the file's log_k
+  where an analytic exists is not what its program uses, and is not used).
+  '# ref. 3' rows: Appelo, C.A.J. (2015). Principles, caveats and improvements in databases for calculating hydrogeochemical reactions in saline waters from 0 to 200 C and 1 to 1000 atm. Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007.
+  MODIFIED from the USGS original (its User Rights Notice, thirdParty/
+  usgs-phreeqc/NOTICE, travels with it): the rows were cut from the file
+  and rewritten in Choupo's record grammar by Vitor Geraldes on
+  2026-12-26; the numbers are the file's own text, unchanged.  The
+  original: https://water.usgs.gov/water-resources/software/PHREEQC/phreeqc-3.8.6-17100.tar.gz
+\*-----------------------------------------------------------------------------*/
+recordType   pitzerSetSolids;
+schemaVersion 1;
+set          UsgsPitzer2025;
+convention   usgsPitzer2025;
+
+solids
+{
+    anhydrite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 5.009 -2.21e-2 -796.4 0 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Anhydrite: CaSO4 = Ca+2 + SO4-2; log_k -4.362; -analytical_expression 5.009 -2.21e-2 -796.4; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    arcanite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 674.142 0.30423 -18037 -280.236 0 -1.44055e-4 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Arcanite: K2SO4 = SO4-2 + 2 K+; log_k -1.776; -delta_h 5 kcal; -analytical_expression 674.142 0.30423 -18037 -280.236 0 -1.44055e-4; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    barite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -282.43 -8.972e-2 5822 113.08 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Barite: BaSO4 = Ba+2 + SO4-2; log_k -9.97; delta_h 6.35 kcal; -analytical_expression -282.43 -8.972e-2 5822 113.08; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    bischofite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 7.526 -1.114e-2 115.7 0 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Bischofite: MgCl2:6H2O = Mg+2 + 2 Cl- + 6 H2O; log_k 4.455; -analytical_expression 7.526 -1.114e-2 115.7; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    bloedite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -2.347 0 0 0 0 0 ); }
+        how    vantHoff;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Bloedite: Na2Mg(SO4)2:4H2O = Mg+2 + 2 Na+ + 2 SO4-2 + 4 H2O; log_k -2.347; -delta_H 0; the file names no source for this row";
+    }
+    brucite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -593.90956682592 -0.2721666 20093.910748148 247.46316 0 0.0001399291 ); }
+        how    vantHoff+water;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Brucite: Mg(OH)2 = Mg+2 + 2 OH-; log_k -10.88; -delta_H 4.85 kcal/mol; the file names no source for this row";
+    }
+    carnallite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 24.06 -3.11e-2 -3.09e3 0 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Carnallite: KMgCl3:6H2O = K+ + Mg+2 + 3 Cl- + 6 H2O; log_k 4.35; -delta_h 1.17; -analytical_expression 24.06 -3.11e-2 -3.09e3; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    celestite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -7.14 6.11E-3 75 0 0 -1.79E-5 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Celestite: SrSO4 = Sr+2 + SO4-2; log_k -6.63; -analytic -7.14 6.11E-3 75 0 0 -1.79E-5; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    epsomite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 4.479 -6.99e-3 -1.265e3 0 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Epsomite: MgSO4:7H2O = Mg+2 + SO4-2 + 7 H2O; log_k -1.881; -analytical_expression 4.479 -6.99e-3 -1.265e3; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    glaserite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 0.576685466085886 0 -1305.80322171351 0 0 0 ); }
+        how    vantHoff;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Glaserite: NaK3(SO4)2 = Na+ + 3 K+ + 2 SO4-2; log_k -3.803;  -delta_h 25; the file names no source for this row";
+    }
+    glauberite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 218.142 0 -9285 -77.735 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Glauberite: Na2Ca(SO4)2 = Ca+2 + 2 Na+ + 2 SO4-2; log_k -5.31; -analytical_expression 218.142 0 -9285 -77.735; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    goergeyite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 1056.787 0 -52300 -368.06 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Goergeyite: K2Ca5(SO4)6H2O = 2 K+ + 5 Ca+2 + 6 SO4-2 + H2O; log_k -29.5; -analytical_expression 1056.787 0 -52300 -368.06; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    gypsum
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 82.381 0 -3804.5 -29.9952 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Gypsum: CaSO4:2H2O = Ca+2 + SO4-2 + 2 H2O; -log_k -4.58;  -delta_h -0.109 kcal; -analytical_expression 82.381 0 -3804.5 -29.9952; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    halite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 159.605 8.4294e-2 -3975.6 -66.857 0 -4.9364e-5 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Halite: NaCl = Cl- + Na+; log_k 1.57; -analytical_expression 159.605 8.4294e-2 -3975.6 -66.857 0 -4.9364e-5; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    hexahydrite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -0.733 -2.8e-3 -8.57e-3 0 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Hexahydrite: MgSO4:6H2O = Mg+2 + SO4-2 + 6 H2O; log_k -1.635; -analytical_expression -0.733 -2.8e-3 -8.57e-3; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    kainite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -0.193 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Kainite: KMgClSO4:3H2O = Cl- + K+ + Mg+2 + SO4-2 + 3 H2O; log_k -0.193; the file names no source for this row";
+    }
+    kieserite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 47.24 -0.12077 -5.356e3 0 0 7.272e-5 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Kieserite: MgSO4:H2O = Mg+2 + SO4-2 + H2O; log_k -0.123; -analytical_expression 47.24 -0.12077 -5.356e3 0 0 7.272e-5; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    labile_S
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -5.672 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Labile_S: Na4Ca(SO4)3:2H2O = 4 Na+ + Ca+2 + 3 SO4-2 + 2 H2O; log_k -5.672; the file names no source for this row";
+    }
+    leonhardite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -0.887 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Leonhardite: MgSO4:4H2O = Mg+2 + SO4-2 + 4 H2O; log_k -0.887; the file names no source for this row";
+    }
+    leonite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -3.979 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Leonite: K2Mg(SO4)2:4H2O = Mg+2 + 2 K+ + 2 SO4-2 + 4 H2O; log_k -3.979; the file names no source for this row";
+    }
+    mirabilite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -301.9326 -0.16232 0 141.078 0 0 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Mirabilite: Na2SO4:10H2O = SO4-2 + 2 Na+ + 10 H2O; -analytical_expression -301.9326 -0.16232 0 141.078; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    misenite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -10.806 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Misenite: K8H6(SO4)7 = 6 H+ + 7 SO4-2 + 8 K+; log_k -10.806; the file names no source for this row";
+    }
+    pentahydrite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -1.285 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Pentahydrite: MgSO4:5H2O = Mg+2 + SO4-2 + 5 H2O; log_k -1.285; the file names no source for this row";
+    }
+    polyhalite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -13.744 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Polyhalite: K2MgCa2(SO4)4:2H2O = 2 K+ + Mg+2 + 2 Ca+2 + 4 SO4-2 + 2 H2O; log_k -13.744; the file names no source for this row";
+    }
+    portlandite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -591.77454 -0.2721666 21153.826 247.46316 0 0.0001399291 ); }
+        how    constant+water;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Portlandite: Ca(OH)2 = Ca+2 + 2 OH-; log_k -5.19; the file names no source for this row";
+    }
+    schoenite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -4.328 0 0 0 0 0 ); }
+        how    constant;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Schoenite: K2Mg(SO4)2:6H2O = 2 K+ + Mg+2 + 2 SO4-2 + 6 H2O; log_k -4.328; the file names no source for this row";
+    }
+    sylvite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -50.571 9.8815e-2 1.3135e4 0 -1.3754e6 -7.393e-5 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Sylvite: KCl = K+ + Cl-; log_k 0.9;  -delta_h 8; -analytical_expression -50.571 9.8815e-2 1.3135e4 0 -1.3754e6 -7.393e-5; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    syngenite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( -12.1498692187082 0 1705.37900755784 0 0 0 ); }
+        how    vantHoff;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Syngenite: K2Ca(SO4)2:H2O = 2 K+ + Ca+2 + 2 SO4-2 + H2O; log_k -6.43;  -delta_h -32.65; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+    thenardite
+    {
+        log10K { form phreeqcAnalytic; coefficients ( 57.185 8.6024e-2 0 -30.8341 0 -7.6905e-5 ); }
+        how    analytic;
+        source "pitzer.dat of PHREEQC 3.8.6 (USGS, 2025-01-07; sha256 06ab2debc0cdb333...), PHASES Thenardite: Na2SO4 = 2 Na+ + SO4-2; -analytical_expression 57.185 8.6024e-2 0 -30.8341 0 -7.6905e-5; marked '# ref. 3' in the file, whose header names Appelo 2015, Appl. Geochem. 55, 62-71, doi:10.1016/j.apgeochem.2014.11.007";
+    }
+}
+
+withheld
+(
+    {
+        reason "the file prints it, and the catalogue has no component phase for it";
+        solids ( "MgCl2.2H2O" "MgCl2.4H2O" );
+    }
+);

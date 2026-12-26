@@ -39,6 +39,7 @@ it.  A public-domain source may be fetched by a tool, and its card says so.
 | [`grimech/`](grimech/README.md) | GRI-Mech 3.0 (1999), natural-gas combustion mechanism + thermo + transport | **no licence** — use and citation permitted, no redistribution grant | **never** — no value may come from it (`check_source_licence`, C164); a local copy may serve as a cross-check |
 | [`lvpp-sigma/`](lvpp-sigma/README.md) | LVPP open COSMO sigma-profile database (~2500) | MIT | no — and the reason is thermodynamic, not legal (read the card) |
 | [`vt2005-cosmo/`](vt2005-cosmo/README.md) | VT-2005 sigma-profile database (1432) | non-commercial via BioVia permission; the original page states no licence at all | no, and no data file is present |
+| [`usgs-phreeqc/`](usgs-phreeqc/README.md) | USGS pitzer.dat (PHREEQC 3.8.6), the Pitzer database with temperature | USGS User Rights Notice (use, modify, redistribute with the notice and a statement of the modification) — **not** public domain | the file no; a modified extract yes, the closed Pitzer set `UsgsPitzer2025` |
 | `BURCAT.THR` | Extended Third Millennium Ideal Gas Thermochemical Database | **NonCommercial** — "free of charge for non commercial use" | no, and no NEW record may cite it as a value's origin (`check_source_licence` enforces this; the records that already do are pinned in `debt_registry.NC_COMPILATION` with their remedy) |
 
 Species imported from a permitted source become Choupo `.dat` entries in
