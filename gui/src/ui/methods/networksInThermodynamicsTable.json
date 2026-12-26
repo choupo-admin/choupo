@@ -23,6 +23,26 @@
   "gammaInf": { "esterInWater": 55.90532, "waterInEster": 13.06874 },
   "announce": "UNIQUAC values and source typed in the case, NOT reviewed by Choupo",
   "stopped": { "exit": 1, "words": "UNIQUAC: the case declares UNIQUAC, but 1 binary pair(s) have no parameters and would therefore run as IDEAL: ethylAcetate-water. That is a DIFFERENT MODEL from the one requested. It is refused rather than announced-and-applied, because the problem solved would not be the problem posed.", "paths": 4 },
+  "predicted": {
+   "says": "NO measured or fitted record exists, so this is a PREDICTION, read from data/standards/parameters/UNIQUAC-predicted.dat.",
+   "table": "data/standards/parameters/UNIQUAC-predicted.dat",
+   "method": "UNIFAC (original, VLE) group contribution evaluated by Choupo's engine with the catalogue's group parameters, converted to UNIQUAC a + bT (+ cT^2) by least squares on ln gamma and h^E over 5 isotherms x 21 compositions",
+   "source": "Fredenslund, Jones & Prausnitz, AIChE J. 21 (1975) 1086 (method); Hansen, Rasmussen, Fredenslund, Schiller & Gmehling, Ind. Eng. Chem. Res. 30 (1991) 2352 (group parameters)",
+   "level": "not verified",
+   "warning": "WARNING (PredictionRuler-v1, not verified): nothing to check it against.",
+   "layers": [
+    { "T": 273.15, "xAq": 0.01152023, "xOrg": 0.8578055 },
+    { "T": 283.15, "xAq": 0.01240149, "xOrg": 0.8494451 },
+    { "T": 293.15, "xAq": 0.01330088, "xOrg": 0.841052 },
+    { "T": 298.15, "xAq": 0.01375719, "xOrg": 0.836845 },
+    { "T": 303.15, "xAq": 0.01421782, "xOrg": 0.8326318 },
+    { "T": 313.15, "xAq": 0.01515186, "xOrg": 0.8241894 },
+    { "T": 323.15, "xAq": 0.01610267, "xOrg": 0.8157287 },
+    { "T": 333.15, "xAq": 0.01707, "xOrg": 0.8072531 },
+    { "T": 343.15, "xAq": 0.01805373, "xOrg": 0.7987653 }
+   ],
+   "boil": { "T": 343.55, "xAq": 0.01809341, "xOrg": 0.7984256, "pOrg": 100007.4, "pAq": 100007.4, "yOrg": 0.6873305, "yAq": 0.6873305, "tThree": 343.9075, "gammaEsterOrg": 1.062596, "gammaWaterOrg": 4.886459, "gammaEsterAq": 46.89021, "gammaWaterAq": 1.003135 }
+  },
   "ideal": {
    "liquids": 1,
    "pOrg": 73293.58,

@@ -7818,9 +7818,11 @@ pair typed in the case, of the form
 handed to the project as a network's prediction rewritten in that form.  What the engine does with such a case:
 \begin{itemize}
 \item a pair typed in the case is announced as not reviewed: \file{src/thermo/ThermoPackageBuilder.cpp}:100;
-\item without the pair the run is refused, with four ways out: \file{src/thermo/ApproximationAuthorisation.cpp}:68;
-\item the provenance word for a model's prediction stored as a value is \code{predictive}, \file{src/core/Origin.H}:63, and no pair record
-of the catalogue carries it today;
+\item without the pair, as a case is written by default, the run takes the catalogue's predicted pair (Section~\ref{sec:uniquacPredictedPairs}),
+original UNIFAC converted to that form, and announces it as a prediction with its method, its source and its warning level, here ``not
+verified'': \file{src/thermo/activityCoefficient/UNIQUAC.cpp}:190, \file{src/thermo/PredictedTier.H}:169;
+\item with \code{predictedPairs refuse;} the run is refused, with four ways out: \file{src/thermo/ApproximationAuthorisation.cpp}:68;
+\item no fitted pair record of the catalogue holds ethyl acetate with water;
 \item the two layers come from \code{propertyScanBinary}: \file{src/propertyOps/PropertyScanBinary.cpp}:120.
 \end{itemize}
 The boiling temperature of two layers is found by the recorder, by Newton steps on $\ln P_\mathrm{bubble}$ of both layers of a scan; the two
@@ -7830,7 +7832,10 @@ pressures agree within $10^{-4}$.
 pair gives 10.71 mass~\% of ester in the water layer at 298.15~K where $7.4\pm0.3$ is recommended ($+45$~\%; $+27$ to $+74$~\% from 273 to 343~K), and
 3.06 mass~\% of water in the ester layer where $3.16\pm0.08$ is recommended (mean 10~\%, largest 23~\%).  Its two layers boil at 343.65~K under 1~atm,
 against 343.55 and 343.40~K in two studies compiled in the same volume.  On the same case the engine's original group-contribution model gives 6.25
-and the modified one 7.70 mass~\% of ester in the water layer.  This is one pair of liquids in a converted form: it ranks no method.  For
+and the modified one 7.70 mass~\% of ester in the water layer.  The default run, on the catalogue's predicted pair, gives 6.39 mass~\% ($-14$~\%;
+25~\% on average and 45~\% at worst over the nine temperatures, against 51 and 74~\% for the typed pair) and 3.83 mass~\% of water in the ester layer
+(19~\% on average, 44~\% at worst, against 10 and 23~\%), with its two layers boiling at 343.91~K: better than the typed pair on the water layer,
+worse on the ester layer, inside the tolerance on neither.  This is one pair of liquids in a converted form: it ranks no method.  For
 1-butanol and water, on the measured files of \code{props/curation/curate14\_nrtl\_butanol\_water} (38 tie lines from 23 files, and a series of 15
 bubble points at 101.3~kPa\cite{Lladosa2008}), an NRTL pair of two numbers fitted to the bubble points holds them within 0.14~K on average and puts
 1.80 mass~\% of butanol in the water layer at 298.15~K where 6.2 to 8.0 are measured; fitted to tie lines it misses the bubble points by 2.2~K on average and

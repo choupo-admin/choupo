@@ -45,7 +45,7 @@ import { useState } from "react";
 import { Box, SegmentedControl, Stack, Table, Text, Title } from "@mantine/core";
 
 import {
-  BOIL_MEASURED, BUTANOL, DIRECT_BASE, DORTMUND_ROWS, ESTER, EX6, GRAPH, GRAPH_ONE, GRAPH_START, GRAPH_TWO, HAND_PRESSURE, HINGE_POINTS, MINI, M, PAIR_NAME, PAIR_ROWS, PAPERS, P_ATM, RULER, RULER_AS, SLOPE, S_KNOB, TIE_298, TIE_LINES,
+  BOIL_MEASURED, BUTANOL, DIRECT_BASE, DORTMUND_ROWS, ESTER, EX6, GRAPH, GRAPH_ONE, GRAPH_START, GRAPH_TWO, HAND_PRESSURE, HINGE_POINTS, MINI, M, PAIR_NAME, PAIR_ROWS, PAPERS, PREDICTED, PREDICTED_ROWS, P_ATM, RULER, RULER_AS, SLOPE, S_KNOB, TIE_298, TIE_LINES,
   TRAIN, TRAIN_BEST, TRAIN_LINKS, TRAIN_PATH, TRAIN_SLOPE, TRAIN_TOO_FAR, TWO_HINGES, UNIFAC_ROWS, X_MEASURED_298, X_RUN_298, area, areaBySum, at298, boilErrors, butanolPair, directLn1, f, fromGE, g, gEform, layersAt, ln1Back,
   meets, meetsKelvin, neighbors, pairScore, pressureError, score, sg, sliderModels, sum, withUncertainty, type PairId, type Row,
 } from "./networksInThermodynamicsFacts.js";
@@ -96,11 +96,11 @@ function DecanterCard(): JSX.Element {
   const b = ESTER.boil, h = HAND_PRESSURE, i = ESTER.ideal;
   return (
     <Card id="decanter" title="Example 1. Three ways out"
-      marks={<>{runMark(`the two layers at nine temperatures and their boiling, with the pair typed in the case, without a pair, and with the ideal pair authorized (${ESTER_RUN})`)}{refMark(`${SOLUBILITY}; boiling temperature of the two layers, pages 108 and 117`)}{pageMark("mass fractions from the mole fractions of the run and the molar masses of the records; relative errors; the sum x γ Psat over the two components")}</>}>
+      marks={<>{runMark(`the two layers at nine temperatures and their boiling, with the pair typed in the case, without a pair and with predictions forbidden, and with the ideal pair authorized (${ESTER_RUN})`)}{refMark(`${SOLUBILITY}; boiling temperature of the two layers, pages 108 and 117`)}{pageMark("mass fractions from the mole fractions of the run and the molar masses of the records; relative errors; the sum x γ Psat over the two components")}</>}>
       <FirstPictureFigure />
       <Grid id="layers" mark="298" head={["temperature, K", "ester in the water layer: run, mass %", "evaluated, mass %", "error, %", "water in the ester layer: run, mass %", "evaluated, mass %", "error, %"]}
         rows={PAIR_ROWS.water.map((r, k) => { const e = PAIR_ROWS.ester[k]!; return [String(Math.round(r.T)), f(r.run, 2), measuredText(r), sg(r.error), f(e.run, 2), measuredText(e), sg(e.error)]; })} />
-      <Text size="sm"><b>No pair.</b>  The run stops with exit code {ESTER.stopped.exit} and names the pair it could not find.  <b>Ideal pair.</b>  The run finds {i.liquids === 1 ? "one liquid" : `${i.liquids} liquids`} at every temperature: no decanter.  That liquid would boil at {f(i.tBoil, 1)} K under one atmosphere, {f(i.tBoil - BOIL_MEASURED[0]!.T, 1)} K above the measured {f(BOIL_MEASURED[0]!.T, 2)} K.</Text>
+      <Text size="sm"><b>No pair, predictions forbidden.</b>  The run stops with exit code {ESTER.stopped.exit} and names the pair it could not find.  <b>No pair, as a case is written by default.</b>  The run takes the predicted pair of the engine's own table; Example 10 judges it.  <b>Ideal pair.</b>  The run finds {i.liquids === 1 ? "one liquid" : `${i.liquids} liquids`} at every temperature: no decanter.  That liquid would boil at {f(i.tBoil, 1)} K under one atmosphere, {f(i.tBoil - BOIL_MEASURED[0]!.T, 1)} K above the measured {f(BOIL_MEASURED[0]!.T, 2)} K.</Text>
       <Text size="sm"><b>Predicted pair.</b>  Two layers.  At 298.15 K the water layer holds {f(W298.run, 2)} mass % of ester where {withUncertainty(W298.measured, W298.u)} is recommended: {sg(W298.error)} %.  The ester layer holds {f(E298.run, 2)} mass % of water where {withUncertainty(E298.measured, E298.u)} is recommended: {sg(E298.error)} %.  Over the nine temperatures the error of the water layer runs from {sg(W.lowest)} to {sg(W.highest)} %, and that of the ester layer from {sg(E.highest)} to {sg(E.lowest)} %.</Text>
       <Text size="sm">Under one atmosphere the two layers of the run boil together at {f(b.tThree, 2)} K.  Two measurements give {BOIL_MEASURED.map((m) => f(m.T, 2)).join(" and ")} K.  The run is {f(Math.abs(BOIL[0]), 1)} and {f(Math.abs(BOIL[1]), 1)} K above them.</Text>
       <Text size="sm">A check by hand at {f(b.T, 2)} K, on the ester layer.  The pressure is the sum of x γ P<sup>sat</sup> over the two liquids: {f(b.xOrg, 4)} × {f(b.gammaEsterOrg, 3)} × {kPa(b.psatEster)} + {f(1 - b.xOrg, 4)} × {f(b.gammaWaterOrg, 3)} × {kPa(b.psatWater)} = {kPa(h.ester, 1)} + {kPa(h.water, 1)} = {kPa(h.sum, 1)} kPa.  The run prints {kPa(b.pOrg)} kPa for this layer and {kPa(b.pAq)} kPa for the water layer.  Two layers at equilibrium must boil at one pressure, and they do.</Text>
@@ -279,25 +279,33 @@ function PublishedCard(): JSX.Element {
 // ---- section 9 --------------------------------------------------------------------------------------------
 
 function LadderCard(): JSX.Element {
-  const i = ESTER.ideal, b = PAPERS.general, c = PAPERS.vapor;
+  const i = ESTER.ideal, b = PAPERS.general, c = PAPERS.vapor, d = PREDICTED;
+  const judged = [{ name: "the pair typed in the case", rows: PAIR_ROWS, boil: ESTER.boil }, { name: "no pair: the catalogue's prediction, by default", rows: PREDICTED_ROWS, boil: d.boil }];
   return (
-    <Card id="ladder" title="Example 10. Four runs of one case"
-      marks={<>{runMark(`the case with a typed pair, with no pair, with a predictive model, and with the ideal pair authorized (${ESTER_RUN})`)}{runMark("a pair found in the catalogue by its name", BUTANOL_CASE)}{refMark("where the published methods were trained: pages of the open preprints")}</>}>
+    <Card id="ladder" title="Example 10. Five runs of one case"
+      marks={<>{runMark(`the case with a typed pair, with no pair as written by default, with no pair and predictions forbidden, with a predictive model, and with the ideal pair authorized (${ESTER_RUN})`)}{refMark(SOLUBILITY)}{pageMark("mass fractions, relative errors, means and maxima over the nine temperatures")}{runMark("a pair found in the catalogue by its name", BUTANOL_CASE)}{refMark("where the published methods were trained: pages of the open preprints")}</>}>
       <Grid id="ladder" head={["what the case declares", "what the run does", "what it prints about the pair"]}
         rows={[
           ["two liquids with a record in the catalogue", "runs", "the record, by name"],
-          ["two liquids without a record", `stops, exit code ${ESTER.stopped.exit}`, `the pair it could not find and ${ESTER.stopped.paths} ways out`],
+          ["two liquids without a record, as written by default", "runs on the pair of the engine's table of predicted pairs", `"${d.says}"  The method: "${d.method}".  Its source: ${d.source}.  "${d.warning}"`],
+          ["two liquids without a record, predictions forbidden", `stops, exit code ${ESTER.stopped.exit}`, `the pair it could not find and ${ESTER.stopped.paths} ways out`],
           ["a pair typed in the case", "runs", `"${ESTER.announce}"`],
           ["a predictive model", "runs", "the name of the model"],
           ["the ideal pair, authorized with a reason", `runs; finds ${i.liquids === 1 ? "one liquid" : "two liquids"}`, `requested "${i.divergence.requested}", solved "${i.divergence.solved}"`],
         ]} />
+      <Grid id="default" mark={judged[1]!.name} head={["run", "ester in the water layer at 298.15 K, mass %", "error, %", "over nine temperatures: mean / largest, %", "water in the ester layer at 298.15 K, mass %", "error, %", "over nine temperatures: mean / largest, %", "two layers boil at, K", `boiling pressure at ${f(d.boil.T, 2)} K, kPa`]}
+        rows={[
+          ...judged.map((r) => { const w = at298(r.rows.water), e = at298(r.rows.ester), sw = score(r.rows.water), se = score(r.rows.ester); return [r.name, f(w.run, 2), sg(w.error), `${f(sw.mean, 0)} / ${f(sw.max, 0)}`, f(e.run, 2), sg(e.error), `${f(se.mean, 0)} / ${f(se.max, 0)}`, f(r.boil.tThree, 2), kPa(r.boil.pOrg)]; }),
+          ["evaluated measurements", withUncertainty(at298(PAIR_ROWS.water).measured, at298(PAIR_ROWS.water).u), "", "", withUncertainty(at298(PAIR_ROWS.ester).measured, at298(PAIR_ROWS.ester).u), "", "", BOIL_MEASURED.map((m) => f(m.T, 2)).join(" and "), kPa(P_ATM, 3)],
+        ]} />
+      <Text size="sm">The default run is the engine's own prediction, from a group-contribution method; the typed pair is the network's, in a converted form.  On the water layer the default is closer to the measurements; on the ester layer the typed pair is.  Neither keeps both layers inside the tolerance of section 2.</Text>
       <Grid id="scope" head={["published method", "where its measurements lie", "page"]}
         rows={[
           ["excess Gibbs energy, 2026", `95 % of the points between ${b.low_K} and ${b.high_K} K; strong electrolytes and polymers are outside`, String(b.pages.scope)],
           ["vapor pressure, 2025", `${c.low_K} to ${c.high_K} K; molecules of C, N, O, S, P and halogens, with at least one carbon and no charge`, String(c.pages.limits)],
           ["vapor pressure, 2025", `less accurate below ${c.lowPressure_kPa} kPa`, String(c.pages.low)],
         ]} />
-      <Text size="sm">The first table is the engine today.  The second says where a published prediction has measurements behind it.  Neither method prints a warning for a molecule that is unlike those it was trained on.</Text>
+      <Text size="sm">The first table is the engine today, and the second puts its default beside the typed pair.  The third says where a published prediction has measurements behind it.  Neither method prints a warning for a molecule that is unlike those it was trained on.</Text>
     </Card>
   );
 }

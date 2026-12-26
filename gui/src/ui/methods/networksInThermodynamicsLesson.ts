@@ -42,8 +42,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import {
-  BUTANOL, CURVE, DORTMUND_ROWS, ESTER, GRAPH_ONE, GRAPH_START, HINGE_COUNTS, PAIR_ROWS, PAPERS, RULER, RULER_AS, TIE_298, TIE_LINES, TRAIN_PATH, TRAIN_SLOPE, TWO_HINGES,
-  UNIFAC_ROWS, X_MEASURED_298, X_RUN_298, area, at298, butanolPair, f, g, hingeFit, layersAt, pairLayers, pairScore, score, sg, sliderModels,
+  BUTANOL, CURVE, DORTMUND_ROWS, ESTER, GRAPH_ONE, GRAPH_START, HINGE_COUNTS, PAIR_ROWS, PAPERS, PREDICTED, PREDICTED_ROWS, RULER, RULER_AS, TIE_298, TIE_LINES, TRAIN_PATH, TRAIN_SLOPE,
+  TWO_HINGES, UNIFAC_ROWS, X_MEASURED_298, X_RUN_298, area, at298, boilErrors, butanolPair, f, g, hingeFit, layersAt, pairLayers, pairScore, score, sg, sliderModels,
 } from "./networksInThermodynamicsFacts.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
@@ -51,14 +51,15 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 export const NETWORKS_TITLE = "Networks inside thermodynamics";
 
 const W = score(PAIR_ROWS.water), E = score(PAIR_ROWS.ester), W298 = at298(PAIR_ROWS.water);
+const PW = score(PREDICTED_ROWS.water), PE = score(PREDICTED_ROWS.ester), PW298 = at298(PREDICTED_ROWS.water), PB = boilErrors(PREDICTED.boil.tThree);
 const A = butanolPair("A"), B = butanolPair("B");
 const SA = pairScore(A), SB = pairScore(B), SC = pairScore(butanolPair("C")), SR = pairScore(butanolPair("record"));
 const fall = (rows: readonly { T: number; run: number; measured: number }[], key: "run" | "measured"): number => 100 * (1 - rows.find((r) => Math.round(r.T) === 333)![key] / rows[0]![key]);
 const GAPS = HINGE_COUNTS.map((n) => hingeFit(CURVE, n).gap);
 const [T0, T1] = TRAIN_PATH;
 
-export const NETWORKS_OPENING = "A decanter must separate ethyl acetate from water at 25 °C, and the still above it boils the two layers at one atmosphere.  The engine holds no measured pair for these two liquids, and it refuses to run.  "
-  + "A prediction made by a neural network is offered in place of a measurement.  How wrong is it, counted in what the design needs: the boiling temperature and the mass per cent of each layer?  "
+export const NETWORKS_OPENING = "A decanter must separate ethyl acetate from water at 25 °C, and the still above it boils the two layers at one atmosphere.  The engine holds no measured pair for these two liquids.  By default it runs on a predicted pair from a table of its own, and says so; a case that forbids predictions, and offers nothing else, stops.  "
+  + "A second prediction, made by a neural network, is offered in place of a measurement.  How wrong is it, counted in what the design needs: the boiling temperature and the mass per cent of each layer?  "
   + "And what is a neural network, for a reader who knows activity coefficients well and has never seen one?";
 
 export const NETWORKS_STEPS: readonly LessonStep[] = [
@@ -66,7 +67,7 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "A decanter without a pair",
     body: "Ethyl acetate and water do not mix fully.  Shaken together and left alone, they settle into two layers: a water layer with a little ester, and an ester layer with a little water.  A decanter needs the composition of each layer.  The still above it needs the temperature at which the two layers boil.\n\n"
-      + "Both follow from the {@activity-coefficient|activity coefficients} of the two liquids, and those follow from the {@pair-parameter|pair parameters} of a model.  For this mixture the catalogue of the engine holds no pair.  There are three ways out.\n\n"
+      + "Both follow from the {@activity-coefficient|activity coefficients} of the two liquids, and those follow from the {@pair-parameter|pair parameters} of a model.  For this mixture the catalogue of the engine holds no pair fitted to measurements.  It holds a predicted one, made by a group-contribution method, and a run that uses it says so.  Section 9 puts that run beside the others.  For the designer there are three ways out.\n\n"
       + "The first is to pretend that the liquids are ideal.  Then there is one liquid and no decanter at all.  The second is to go to the laboratory or to the library.  For this mixture the measurements exist, and a critical evaluation has sorted them.  "
       + "The third is a prediction.  The one tested here was made by a published {@neural-network|neural network}.  Its answer for this mixture was rewritten as six numbers of the {@uniquac|UNIQUAC} equation, a form that the engine has, and those six numbers are typed in the case.\n\n"
       + "The figure puts that prediction beside the measurements.  Each panel is one layer.  The points are the evaluated measurements, each with its own uncertainty as a bar.  The dark band is 15 % on either side of the points and the light band is 30 %.  Section 2 says where these two widths come from.  The red line is the run.\n\n"
@@ -254,13 +255,21 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Without a pair: what the engine does today",
-    body: "Back to the decanter.  Four runs of the same case show what the engine does.\n\n"
+    body: "Back to the decanter.  Five runs of the same case show what the engine does.\n\n"
       + "With a record of the pair in its catalogue, fitted to measurements, a run finds the record by name and uses it.  Butanol with water in section 3 is such a pair.\n\n"
-      + `Without a record, the run stops.  Its message names the pair it could not find and lists ${["no", "one", "two", "three", "four", "five"][ESTER.stopped.paths]} ways out: add a record, fit one to measurements, declare a {@predictive-model|predictive model}, or authorize the ideal pair.\n\n`
+      + "Without a record, as a case is written by default, the run goes on with a pair from the engine's own table of predicted pairs, and it says so before anything else: no measured or fitted record exists, so this is a prediction.  "
+      + "It names the method, the original group-contribution method of section 7 rewritten as a pair of the same form as the typed one, with the two papers it comes from.  "
+      + `And it gives a warning level on a tolerance the engine keeps, in the units of section 2: "${PREDICTED.level}".  No error of this table has yet been counted in those units, so the run has nothing to check it against, and it says that too.\n\n`
+      + `How good is that default?  At 298.15 K its water layer holds ${f(PW298.run, 2)} mass % of ester where ${PW298.measured} is recommended: ${sg(PW298.error)} %.  Over the nine temperatures it misses the water layer by ${f(PW.mean, 0)} % on average and ${f(PW.max, 0)} % at worst.  `
+      + `The typed pair of section 1 misses the same layer by ${f(W.mean, 0)} and ${f(W.max, 0)} %.  On the water layer the engine's own prediction does better, as both group-contribution rows of section 8 do.  `
+      + `On the ester layer it does worse: ${f(PE.mean, 0)} and ${f(PE.max, 0)} %, where the typed pair stays at ${f(E.mean, 0)} and ${f(E.max, 0)} %.  Neither layer of the default is inside the tolerance.  `
+      + `Its two layers boil together at ${f(PREDICTED.boil.tThree, 2)} K, ${f(Math.abs(PB[0]), 1)} and ${f(Math.abs(PB[1]), 1)} K above the two measurements.\n\n`
+      + `With predictions forbidden by one line of the case, the run stops.  Its message names the pair it could not find and lists ${["no", "one", "two", "three", "four", "five"][ESTER.stopped.paths]} ways out: add a record, fit one to measurements, declare a {@predictive-model|predictive model}, or authorize the ideal pair.\n\n`
       + "With a predictive model declared in the case, or with a pair typed in the case, the run goes on.  A typed pair is announced in the output as typed in the case and not reviewed.\n\n"
-      + "With the ideal pair authorized, the run goes on and records that the problem solved is not the problem posed.\n\n"
-      + "Three things are true today.  The engine takes a prediction only when the case asks for it.  A run names the method it used, and a typical error of that method is not part of the output.  The pairs of the catalogue are fitted to measurements; a table of predicted pairs is being prepared.",
-    note: `In the engine: the message of the stopped run reads "${ESTER.stopped.words.split(".")[0]}."  The typed pair is announced as "${ESTER.announce}".`,
+      + "With the ideal pair authorized, the run goes on and records that the problem solved is not the problem posed.  The authorization wins over the table: the case's own choice stands.\n\n"
+      + "Three things are true today.  The engine takes a prediction by itself only when no record exists, only from its own table, and says so on every run; a case can forbid it.  "
+      + "The pairs of that table come from a group-contribution method, not from the network of section 8.  And the typed pair of section 1 is still typed in the case: the engine does not hold it.",
+    note: `In the engine: the stopped run reads "${ESTER.stopped.words.split(".")[0]}."  The default run reads "${PREDICTED.says.split(",")[0]}", and its warning "${PREDICTED.warning}"  The typed pair is announced as "${ESTER.announce}".`,
     leadsTo: { tool: "property-origins", toolLabel: "Origins of property values", stepTitle: "Measured, correlated and estimated values",
       body: "That section sorts every property value by where it came from: a measurement, a correlation of measurements, or an estimate." },
   },
@@ -313,10 +322,10 @@ export function networksQuiz(): QuizQuestion[] {
       feedback: `The median is on page ${PAPERS.general.pages.scores} of the preprint of the second paper.  ${PAPERS.general.lleMedian} against ${f(X_MEASURED_298, 3)} is ${f(PAPERS.general.lleMedian / X_MEASURED_298, 1)} times the content.  An absolute error in mole fraction says little about a dilute layer.  A relative error in each mass fraction does, and ${RULER.percent} % of a small solubility is about ${f(gap, 2)} in ln γ at infinite dilution.`,
       hint: "Divide one number by the other.", hintStep: 8 },
     { id: "networks-ladder", steps: [9], origins: ["engine"],
-      q: "A case names two liquids that the catalogue of pairs does not list. What does the engine do today?",
-      options: ["it runs with an ideal pair and says so", "it takes a prediction by itself", "it stops, names the pair and lists the ways out", "it runs and prints a typical error"], correct: 2,
-      feedback: `The run ends with exit code ${ESTER.stopped.exit}.  A prediction or an ideal pair is used only when the case declares it.`,
-      hint: "Read the second of the four runs.", hintStep: 9 },
+      q: "A case names two liquids for which the catalogue holds no fitted pair, and says nothing more. What does the engine do today?",
+      options: ["it runs with an ideal pair and says so", "it runs on a pair from its table of predictions, says that it is a prediction, names the method and gives a warning level", "it stops, names the pair and lists the ways out", "it runs on the pair of the network of section 8"], correct: 1,
+      feedback: `The default run reads "${PREDICTED.says.split(",")[0]}" and "${PREDICTED.warning}"  It stops, with exit code ${ESTER.stopped.exit}, only when the case forbids predictions; an ideal pair is used only when the case authorizes it by name.`,
+      hint: "Read the second of the five runs.", hintStep: 9 },
   ];
 }
 export const NETWORKS_QUIZ: readonly QuizQuestion[] = networksQuiz();

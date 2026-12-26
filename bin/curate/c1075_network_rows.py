@@ -15,7 +15,12 @@ with the two components changed (UNIQUAC, two liquid phases, ideal-gas vapor):
             343.55 K, the boiling pressure of the two layers there and the
             temperature at which they boil at 1 atm (Newton steps on P_bubble),
             the pressure 2 K below and above, gamma at infinite dilution
-  stopped   the same case without the pair: exit 1 and the engine's words
+  stopped   the same case without the pair and with `predictedPairs refuse;`:
+            exit 1 and the engine's words
+  predicted the same case without the pair, as a case is written by default:
+            served from the catalogue's table of predicted pairs; what the run
+            prints about it (a prediction, the method, its source, the warning
+            level of the ruler) and the same layers and boiling as `pair`
   ideal     the pair authorized as ideal (`idealBinaryPair`): one liquid
   unifac    `model UNIFAC;` and `model UNIFACDortmund;` on the same case
   measured  LITERATURE ROWS, typed here from the pages named with each row:
@@ -228,6 +233,23 @@ def boil_of(case, x_aq, x_org, more=()):
     return out, got
 
 
+def predicted_of(case):
+    """The case without a pair, as written by default: the pair served by the table of predicted pairs.  What the run prints about it,
+    its layers at the nine temperatures and its boiling, as for the typed pair."""
+    layers, text = layers_of(case, T_LAYERS + [T_BOIL])
+    head = re.search(r"^\s*\[predicted\] UNIQUAC pair ethylAcetate-water: (.*)$", text, flags=re.M)
+    home = re.search(r"pair ethylAcetate-water: predicted \(([^)]*)\)", text)
+    if not head or not home:
+        sys.exit("the case without a pair is no longer served by the table of predicted pairs; section 9 quotes that run")
+    block = text[head.end():text.index("A measured or fitted record", head.end())]
+    line = lambda key: re.search(r"^\s+%s: (.*)$" % key, block, flags=re.M).group(1)
+    level = re.search(r"^\s+((?:STRONG )?WARNING \(PredictionRuler-v1, ([^)]*)\): .*)$", block, flags=re.M)
+    top = layers.pop()
+    boil, _ = boil_of(case, top["xAq"], top["xOrg"])
+    return {"says": head.group(1), "table": home.group(1), "method": line("method"), "source": line("source"),
+            "level": level.group(2) if level else "within", "warning": level.group(1) if level else "", "layers": layers, "boil": boil}
+
+
 def ester(tmp):
     case = ester_case(tmp, "pair", INLINE)
     layers, text = layers_of(case, T_LAYERS + [T_BOIL])
@@ -242,11 +264,13 @@ def ester(tmp):
     d = lambda n: base[n]["diagnostics"]
     boil.update(psatEster=r7(d("psat")["Psat_ethylAcetate"]), psatWater=r7(d("psat")["Psat_water"]))
 
-    rc, words = run(ester_case(tmp, "refusal", "model UNIQUAC; binaryParameters { }"), [scan("tie", 298.15, P_ATM, "0.5")], refuse=True)
+    rc, words = run(ester_case(tmp, "refusal", "model UNIQUAC; predictedPairs refuse; binaryParameters { }"), [scan("tie", 298.15, P_ATM, "0.5")], refuse=True)
     m = re.search(r"fatal error: (UNIQUAC: .*?ethylAcetate-water\.)\s+(That is a DIFFERENT MODEL.*?problem posed\.)", words, flags=re.S)
     if rc == 0 or not m:
         sys.exit("the case without a pair is no longer refused in the words the chapter quotes (rc %d)" % rc)
     paths = len(re.findall(r"^\s+\* ", words, flags=re.M))
+
+    predicted = predicted_of(ester_case(tmp, "predicted", "model UNIQUAC;"))
 
     ideal_case = ester_case(tmp, "ideal", "model UNIQUAC; binaryParameters { }", IDEAL)
     got, text, res = run(ideal_case, [scan("tie", 298.15, P_ATM, "0.5"), point("org", T_BOIL, P_ATM, "ethylAcetate", top["xOrg"], ["P_bubble", "y_eqT_ethylAcetate"]),
@@ -272,7 +296,7 @@ def ester(tmp):
         "gammaInf": {"esterInWater": r7(d("infW")["gamma_ethylAcetate"]), "waterInEster": r7(d("infE")["gamma_water"])},
         "announce": announce.group(1),
         "stopped": {"exit": rc, "words": re.sub(r"\s+", " ", m.group(1) + "  " + m.group(2)), "paths": paths},
-        "ideal": ideal, **group,
+        "predicted": predicted, "ideal": ideal, **group,
         "measured": {"source": "IUPAC Solubility Data Series 48 (1992), critical evaluation of ethyl acetate + water, Tables 2 and 3, pp. 63-67; g per 100 g of solution",
                      "esterInWater": lit(ESTER_IN_WATER), "waterInEster": lit(WATER_IN_ESTER), "boiling": BOILING},
     }
