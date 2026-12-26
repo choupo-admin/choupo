@@ -82,7 +82,7 @@ The density of an equation of state is `MW` / 1000 / v, with `MW` = **18.015**<!
 | methane, 300 K, 10 bar (gas) | -0.05 % | +0.47 % | +0.15 % |
 | methane, 195 K, 50 bar (dense fluid) | -2.2 % | +4.5 % | +4.0 % |
 | methane, 120 K, 10 bar (liquid) | -0.6 % | +12 % | +0.2 % |
-| water, 450 K, 1 bar (vapour) | -0.15 % | -0.12 % | -0.04 % |
+| water, 450 K, 1 bar (vapour) | -0.15 % | -0.13 % | -0.04 % |
 | water, 298.15 K, 1 bar (liquid) | -24 % | -15 % | -7.5 % |
 | water, 600 K, 150 bar (liquid) | -33 % | -24 % | +4.0 % |
 | water, 650 K, 230 bar (near the critical point) | -35 % | -29 % | -68 % and +52 % (two roots) |

@@ -143,7 +143,7 @@ const RULER_LABEL_Y: readonly number[] = [-0.3, -0.3, 0.3, 0.65, -0.62, -0.2];
 /** Where the name of a fluid stands beside its point, for those that would cover a neighbour. */
 const FLUID_LABEL: Readonly<Record<string, string>> = {
   water: "middle right", cyclohexane: "middle left", methanol: "middle left", benzene: "bottom right", acetone: "bottom center",
-  chloroform: "middle right", methane: "bottom center", nitrogen: "top center", "carbon dioxide": "middle right", hydrogen: "bottom center",
+  chloroform: "middle right", methane: "top center", nitrogen: "top center", "carbon dioxide": "middle right", hydrogen: "bottom right",
 };
 
 // ---- step 3 ---------------------------------------------------------------------------------
