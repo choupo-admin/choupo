@@ -471,11 +471,12 @@ purgeRatio* n >=0
 
 
 ### turbine
-Gas-phase turbine (expander) [`src/unitOperations/rotating/Turbine.H`]
+Turbine (expander) for a vapor, or for wet steam down to a declared quality [`src/unitOperations/rotating/Turbine.H`]
 ```
 W_shaft n [W] <0
 eta* n >0 <=1
 P_out n [Pa] >0
+minInletQuality n >0 <=1 =1
 maxExhaustMoisture n >0 <1 =0.12
 ```
 

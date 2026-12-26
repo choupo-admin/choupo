@@ -11085,6 +11085,22 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/energyclos.$$
 
+    #  A WET TURBINE STAGE TAKES ITS ENTROPY FROM ITS PUBLISHED INLET
+    #  (2026-12-26, BACKLOG C1004 E1).  With the inlet entropy left on the
+    #  vapour root the first law closes, the second law holds, the run exits 0
+    #  and the witness gives 2.58 kW instead of 3.99: beside the energy gate
+    #  because that gate cannot see it.  Reads the published streams, KPIs and
+    #  the entropy ledger of every turbine fed with 0 < vf < 1.
+    if gate_exec "$ROOT/bin/curate/check_turbine_wet_inlet.py" > /tmp/wetturb.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "turbine-wet-inlet-gate" "$(gate_claim check_turbine_wet_inlet /tmp/wetturb.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_turbine_wet_inlet.py)\n" "turbine-wet-inlet-gate"
+        cat /tmp/wetturb.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/wetturb.$$
+
     #  A PUBLISHED PHASE IS A STABLE PHASE (2026-12-20, BACKLOG C1003; the
     #  defect is C1002: `phaseSplitScan` published ONE vapour of the feed
     #  composition 0.4 K above the three-phase temperature of water + benzene,
@@ -11381,8 +11397,12 @@ if [ -n "${FAST:-}" ] || [ -n "${SCOPE:-}" ]; then
     else export CHOUPO_SUITE_SCOPE_KIND=fast; fi
     nosubject=0
     echo
+    #  check_turbine_wet_inlet (C1004 E1) joins under --scope only: the fast
+    #  set holds no turbine fed with wet steam, so under --fast it would judge
+    #  nothing.  It reads the reports the named cases have just written.
     for fg in check_mass_closure check_campaign_closure check_energy_closure check_element_balance \
-              check_closure_ledger_pinned check_energy_boundary_pinned; do
+              check_closure_ledger_pinned check_energy_boundary_pinned \
+              ${SCOPE:+check_turbine_wet_inlet}; do
         gate_exec "$ROOT/bin/curate/$fg.py" > /tmp/fastgate.$$ 2>&1
         fgrc=$?
         if [ "$fgrc" -eq 3 ] && [ -n "${SCOPE:-}" ]; then
@@ -11436,8 +11456,9 @@ if [ -n "${FAST:-}" ]; then
 fi
 if [ -n "${SCOPE:-}" ]; then
     echo '  ^ AND THIS WAS --scope: the named cases with the per-case checks of the'
-    echo "    sweep, then five conservation gates SCOPED to that same pass.  It ran"
-    echo "    NO other gate and says nothing about any case it was not given."
+    echo "    sweep, then six conservation gates and the wet-turbine gate SCOPED to"
+    echo "    that same pass.  It ran NO other gate and says nothing about any case"
+    echo "    it was not given."
     if [ "${nosubject:-0}" -gt 0 ]; then
         echo "    $nosubject of those gates had NO SUBJECT in the named cases (NOSUBJ"
         echo "    above): they judged nothing, which is neither a PASS nor a FAIL."

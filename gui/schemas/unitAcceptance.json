@@ -450,7 +450,7 @@
     "Nothing: no pass-through is offered, so every component it is handed enters its equations or is refused."
    ],
    "refuses": [
-    "A feed that is not a vapour -- The turbine prices a dry inlet and its isentropic path with the VAPOUR root of the package at the overall composition; a liquid or two-phase inlet priced that way would be expanded as if it were all vapour, hiding the latent heat of its liquid.",
+    "A feed that is neither a vapour nor wet down to `minInletQuality` (default 1: vapour only) -- The turbine prices a dry inlet and its isentropic path with the VAPOUR root of the package at the overall composition; a liquid or two-phase inlet priced that way would be expanded as if it were all vapour, hiding the latent heat of its liquid.  An admitted wet inlet is priced on its equilibrium state (the lever rule between saturated liquid and saturated vapour), and the expansion is an equilibrium one at the declared eta: no supersaturation and no moisture loss are modelled.",
     "A feed failing `wetInletNeedsPureFluid` -- The wet-inlet expansion is written for ONE fluid on its saturation line, on a `pureFluids` method, where the vapour fraction and the pressure name the state."
    ],
    "needs": []

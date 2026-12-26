@@ -1031,8 +1031,8 @@ def wet_stage(tmp, name, spec="P_out 1 bar;", key="", vf="0.95", boiler=False,
               mixture=False, pure_method=True):
     """The one-stage witness (or the boiler and the stage), as a scratch copy."""
     w = copy_case(WETTURB, Path(tmp) / name)
-    for f in (w / "0").iterdir():
-        f.unlink()
+    for stream in ("superheatedSteam", "wetExhaust"):      # rankine03's own two
+        (w / "0" / stream).unlink()
 
     def state(stream, T, P, extra="", flows="water 3.6 kmol/h;"):
         (w / "0" / stream).write_text(
