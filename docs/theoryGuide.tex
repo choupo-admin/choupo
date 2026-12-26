@@ -605,7 +605,11 @@ constraints
 The example is the cap $x_{tol}\le 0.015$ of a blend written without its division: with
 $M_{tol}=92.141$~kg/kmol, $\dot m_{tol}-0.015\,M_{tol}\,F\le 0$ is the same limit for $F>0$,
 it is linear in the flows and it still has a value when the stream is empty, where a mole
-fraction has none.  A budget over several streams is the same row.  Each row names exactly one
+fraction has none and is refused by name (a \code{mixer} whose inlets are all at zero flow
+leaves an empty stream, $F=0$ with no composition\label{sec:empty-merge}; $T$ and $P$ are then
+labels).  Its gradient also vanishes there, so the plant that makes nothing satisfies the
+optimality conditions of such a problem: a start near zero flow may stop on it with a
+certificate.  Start where the product is made.  A budget over several streams is the same row.  Each row names exactly one
 of \code{kpi} and \code{terms}; the rules on dimensions, repeated and unknown responses are those
 of the objective; $b$ and \code{tol} are in the units of the sum.  One term of weight $1$ gives
 the run of the plain \code{kpi} row.  Read by \code{sqp}, \code{interiorPoint}, \code{mads},

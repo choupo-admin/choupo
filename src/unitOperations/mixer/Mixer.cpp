@@ -395,8 +395,46 @@ int Mixer::solve(const DictPtr& dict,
         publishPsdBlend(carriedMix);
         return 0;
     }
+    //  ---- NOTHING ARRIVES (C1012 E7) -------------------------------------
+    //
+    //  Every inlet at zero flow: the outlet is an EMPTY stream (F = 0, no
+    //  composition), which is an answer and not a failure -- the product a
+    //  plant does not make at one end of a design search.  Until then the
+    //  unit refused, so an optimiser could not visit the point.  T and P are
+    //  labels, nothing carries them: the declared T or the first inlet's, and
+    //  the lowest inlet pressure.  A composition asked of the stream is
+    //  refused by name (ResponseExtractor.cpp).  An inlet with a NEGATIVE
+    //  flow is still refused.
     if (F_out <= 0.0)
-        throw std::runtime_error("Mixer: total inlet flow is zero");
+    {
+        for (const auto& st : inletStates)
+            if (st.F != 0.0)
+                throw std::runtime_error("Mixer: inlet '" + st.name + "' has F = "
+                    + std::to_string(st.F * 3600.0) + " kmol/h and the inlets sum to "
+                    + std::to_string(F_out * 3600.0) + " kmol/h: no stream state exists");
+        ProcessStream out;
+        out.name = "mixed";
+        out.F    = 0.0;
+        out.T    = isothermal ? T_spec : T_first;
+        out.P    = std::isfinite(P_out) ? P_out : 101325.0;
+        out.z    = sVector(n, 0.0);
+        out.vf   = 0.0;
+        out.s    = s_out;
+        const std::string msg = "every inlet is at zero flow: the outlet is an EMPTY"
+            " stream (F = 0, no composition); its T and P are labels";
+        AdvisoryLog::instance().add("mixer", "info", "empty merge", msg);
+        if (verbosity >= 1) std::cout << "  [mixer] " << msg << "\n";
+        kpis_.clear();
+        kpis_["F_out"] = 0.0;
+        kpis_["T_out"] = out.T;
+        kpis_["P_out"] = out.P;
+        kpis_["vf"]    = 0.0;
+        kpis_["n_in"]  = static_cast<scalar>(inputs.size());
+        if (isothermal) kpis_["Q_kW"] = 0.0;
+        produced_.clear();
+        produced_.push_back(out);
+        return 0;
+    }
 
     sVector z_out(n);
     for (std::size_t i = 0; i < n; ++i) z_out[i] = Fz[i] / F_out;

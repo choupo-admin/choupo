@@ -262,7 +262,8 @@ report  { file optimization_history.csv; }
   for a budget over several streams, or to write a ratio's limit without its
   division, e.g. a mole fraction cap w on Y as `{ kpi Y.m_toluene; weight 1
   h/kg; } { kpi Y.F; weight -<w*MW> h/kmol; }` `atMost 0;`, which still has a
-  value when Y is empty.  A sweep's feasibility map reads it too;
+  value when Y is empty (but the plant that makes nothing then satisfies the
+  optimality conditions: start where the product is made).  A sweep's feasibility map reads it too;
   `columnRelaxation` refuses it.  Theory Guide `sec:outer-constraint-terms`.
 
 ### Optimisation and the recycle tear (C561)

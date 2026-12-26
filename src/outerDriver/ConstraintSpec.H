@@ -105,6 +105,7 @@ struct ConstraintEval
     scalar residual  = 0.0;   // signed, normalised; > 0 == violated
     bool   satisfied = false;
     bool   evaluated = false; // false when the response was unreadable
+    std::string why;          // ... and what the extractor said
 };
 
 inline std::vector<ConstraintSpec> parseConstraints(const DictPtr& d,
@@ -150,7 +151,7 @@ inline ConstraintEval evaluateConstraint(const ConstraintSpec& c,
     ConstraintEval e;
     try { e.value = constraintResponse(c, r, who); }
     catch (const WeightError&) { throw; }
-    catch (const std::exception&) { return e; }        // evaluated = false
+    catch (const std::exception& x) { e.why = x.what(); return e; }   // evaluated = false
     e.evaluated = true;
     const scalar scale = std::max({ std::abs(c.rhs), c.tol, 1.0e-12 });
     switch (c.op)

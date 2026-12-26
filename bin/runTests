@@ -6153,6 +6153,18 @@ PYEOF
     fi
     rm -f /tmp/optans.$$
 
+    # empty merge gate (C1012 E7): a mixer whose inlets are all at zero flow
+    # leaves an empty stream, and a composition asked of one is refused by name.
+    if gate_exec "$ROOT/bin/curate/check_empty_merge.py" > /tmp/emptymerge.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "empty-merge-gate" "$(gate_claim check_empty_merge /tmp/emptymerge.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_empty_merge.py)\n" "empty-merge-gate"
+        cat /tmp/emptymerge.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/emptymerge.$$
+
     # package inputs gate (2026-12-20): a missing Tc/Pc, a repeated pair or a
     # pair declared by name never changes an answer in silence; the shortcut
     # column's duties close on a two-phase feed.

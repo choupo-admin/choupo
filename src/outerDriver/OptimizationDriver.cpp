@@ -1210,7 +1210,8 @@ int OptimizationDriver::runMads()
                     const ConstraintEval ce = evaluateConstraint(c, result, "mads");
                     if (!ce.evaluated || !std::isfinite(ce.residual))
                     { ok = false; cause = "the constraint response '" + c.path
-                                          + "' is not readable or not finite"; }
+                                          + "' is not readable or not finite"
+                                          + (ce.why.empty() ? "" : ": " + ce.why); }
                     rec.c.push_back(ce.residual);
                 }
                 if (!ok)
