@@ -623,6 +623,9 @@ int SizingPass::run(SimulationResult& result)
                 }
                 catch (const std::exception&) {}   // said by the sizer above
             }
+            if (utype == "distillationColumn")
+                ColumnSize::billTheDesignedUtility(result.utilityAllocation,
+                                                   uname, itemList, rulesDict);
             if (itemList.empty())
                 throw std::runtime_error("sizer '" + utype + "' produced no"
                     " equipment item for unit '" + uname + "'");

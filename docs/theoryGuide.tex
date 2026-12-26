@@ -48189,6 +48189,16 @@ unallocated.  Without zones, a decanter column's condenser is allocated only
 to a utility supplied below the decanter temperature, and the run says which
 warmer utility could not reach the outlet.
 
+\paragraph{One exchanger, one utility.}\label{par:designed-utility-billed}
+A column's duties are allocated by temperature before any design is read.  Once
+the reboiler or the (unzoned) condenser has been sized, its row of the bill
+moves to the utility that its \code{designRules} name, at duty times that
+utility's price, and the run says so when the pick by temperature was another.
+An exchanger that is refused (its temperatures cross) leaves the row as it was.
+A flowsheet that itself declares a different utility for the port
+(\code{operation \{ condenser \{ utility \ldots; \} \}}) contradicts the
+design, and the column is refused by name.
+
 \paragraph{A condensing utility's film.}\label{sec:utility-condensing-film}
 When a condensing utility (steam) is OUTSIDE the tubes --- the shell of a
 vertical thermosiphon, or of a horizontal heater with the process in the

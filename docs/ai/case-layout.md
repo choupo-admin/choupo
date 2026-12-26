@@ -889,7 +889,11 @@ allocation then carries one row per zone (`"zone": "<name>"`), on the zone's
 utility; a utility whose temperatures cross a zone's is refused by name.
 Without zones a decanter column's condenser is allocated whole to a utility
 supplied BELOW the decanter temperature (the run says which warmer one could
-not reach the outlet).
+not reach the outlet).  Without zones the bill follows the design: once sized, the
+column's `reboiler` and `condenser` rows are billed on the `utility` of their
+`designRules` block, and the run says so when the pick by temperature was
+another; a flowsheet that declares a DIFFERENT utility on the port
+(`operation { condenser { utility ...; } }`) is refused by name.
 
 Nusselt condenses on the outside of horizontal tubes (a tier of N tubes as
 h_1 N^-1/4 at the bundle's deepest tier) or on vertical tubes; condensing

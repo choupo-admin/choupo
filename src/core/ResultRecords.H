@@ -656,6 +656,7 @@ struct UtilityAllocation
     //  `unserved` and heatExchanger01 stood for a month as 93.79 kW of
     //  UNSERVED HEATING.  `carried` is the typed fact; `allocated` stays.
     bool        carried   = false;
+    bool        declared  = false;   // the FLOWSHEET named the utility (not the temperature pick)
 };
 
 //  A ZONED CONDENSER'S ROWS IN PLACE OF THE COLUMN'S ONE (C539).  `zoneRows`
