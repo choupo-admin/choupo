@@ -170,7 +170,7 @@ level up.)
 <!-- AUTO-GENERATED below this line by bin/regen-llm-docs. -->
 <!-- Edit the .dat files in data/standards/components/, then re-run. -->
 
-## Components (674 entries)
+## Components (675 entries)
 
 ### Volatile (curated for VLE)
 
@@ -755,6 +755,7 @@ level up.)
 | `asparticAcid` | 133.103 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
 | `C4H2` | 50.06 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
 | `C4H4` | 52.076 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |
+| `C6mimNTf2` | 447.41 | nonvolatile | — | — | ✓ | — | — | — | — | — | μ_L |
 | `CaCl2` | 110.98 | nonvolatile | — | — | — | — | — | — | — | — | ν=3 |
 | `calciumNitrate` | 164.086 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `CS2` | 76.131 | nonvolatile | — | ✓ | — | ✓ | — | — | — | — |   |

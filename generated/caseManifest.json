@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2217,
+  "cases": 2218,
   "witnesses": 16,
   "validationOp": 13,
-  "anchored": 54
+  "anchored": 55
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -35816,6 +35816,27 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heater",
+    "isothermalFlash",
+    "pump"
+   ],
+   "unitModels": [
+    "rachfordRice"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/thermo/liquidDensity01_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38428,6 +38449,7 @@
     "tutorials/steady/thermo/basis01_two_unit_chain",
     "tutorials/steady/thermo/euniquac03_nacl_kcl_heater",
     "tutorials/steady/thermo/euniquac06_nacl_evaporator",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/liquidDensity01_water",
     "tutorials/steady/thermo/liquidDensity02_waterEthanol",
     "tutorials/steady/thermo/liquidDensity03_NaOH",
@@ -39084,7 +39106,8 @@
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/thermo/air01_heater_expand",
     "tutorials/steady/thermo/basis01_two_unit_chain",
-    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater"
+    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash"
    ],
    "hydrocyclone": [
     "tutorials/steady/solids/hydrocyclone01_quartz_willsTable91"
@@ -39186,6 +39209,7 @@
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/thermo/basis01_two_unit_chain",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/perUnitThermo01_srk_nrtl",
     "tutorials/steady/thermoTest/model5_nrtl_flash"
    ],
@@ -39409,6 +39433,7 @@
     "tutorials/steady/rotating/pump02_pressure_spec",
     "tutorials/steady/rotating/pump03_generic_selection",
     "tutorials/steady/rotating/pump04_manufacturer_curve",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/liquidDensity01_water",
     "tutorials/steady/thermo/liquidDensity02_waterEthanol",
     "tutorials/steady/thermo/liquidDensity05_CO2water",
@@ -42562,6 +42587,7 @@
     "tutorials/steady/solids/splitter01_slurry_sizeDistribution",
     "tutorials/steady/solids/thickener01_settlingTest_talmageFitch",
     "tutorials/steady/thermo/air01_heater_expand",
+    "tutorials/steady/thermo/ionicLiquid01_nonvolatile_heater_flash",
     "tutorials/steady/thermo/liquidDensity01_water",
     "tutorials/steady/thermo/liquidDensity02_waterEthanol",
     "tutorials/steady/thermo/liquidDensity06_NaClwaterEthanol",
