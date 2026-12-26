@@ -371,8 +371,16 @@ For condition-triggered events:
   action transfer; from reactor; to still; fraction 0.5; }
 ```
 
-Quantities: `T`, `total`, `n_<comp>`, `x_<comp>`.
-Operators: `gt`, `ge`, `lt`, `le`.
+Quantities: `T`, `total`, `n_<comp>`, `x_<comp>`, or a column the unit writes to
+`trajectory.csv` (`c_b_NaCl`, `V_m3`, `diavolumes` of a `batchDiafilter`).
+Operators: `gt`, `ge`, `lt`, `le`.  Declare `timeStepping adaptive;` and the
+event is located inside the step.  To stop at a target, with `endTime` as a
+limit only (`tutorials/batch/membrane/diafilter06_peg_nacl_to_targets`):
+
+```
+{ when { unit retentate; quantity c_b_NaCl; op le; value 3.4221495e-4; }
+  action end; }
+```
 
 ## 7. Multi-effect cascade with $variables + Newton-on-tears
 (evaporator05_counter_current)

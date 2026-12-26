@@ -4694,14 +4694,24 @@ recipe
     { time 200;  action setParameter;  unit reactor;  key T_setpoint;  value 350.0; }
     { when { unit reactor;  quantity x_ethanol;  op lt;  value 0.30; }
       action transfer;  from reactor;  to still;  fraction 0.5; }
+    { when { unit retentate;  quantity c_b_NaCl;  op le;  value 3.4e-4; }
+      action end; }
 );
 \end{lstlisting}
 
 Actions: \code{transfer} (partial via \code{fraction}; the receiving
-vessel may start empty), \code{setParameter}, and condition-triggered
-\code{when} events (\code{quantity} is \code{T}, \code{total},
-\code{n\_<comp>} or \code{x\_<comp>}; \code{op} is
-\code{gt}/\code{ge}/\code{lt}/\code{le}).  Every fired action lands in
+vessel may start empty), \code{setParameter}, and \code{end}, which stops the
+campaign there (\code{campaign ended\_by\_recipe} is 1, and 0 with a warning if
+its condition never came).  A \code{when} takes the place of \code{time}:
+\code{quantity} is \code{T}, \code{total}, \code{n\_<comp>}, \code{x\_<comp>}
+or any column the unit writes to \file{trajectory.csv}, in the column's own
+unit; \code{op} is \code{gt}/\code{ge}/\code{lt}/\code{le}.  Under
+\code{timeStepping adaptive;} it acts at the instant the condition starts to
+hold, located to \code{tolerance} seconds ($10^{-6}$ of \code{writeInterval} if
+not declared); under a fixed step, at the end of the step in which it happens
+(Theory Guide, the batch diafiltration chapter, ``A switch asked by what the
+vessel holds'';
+\file{diafilter06\_peg\_nacl\_to\_targets}).  Every fired action lands in
 the result's timeline --- the machine-readable campaign sequence ---
 and, underneath it, the MATERIAL LEDGER: one structured record per
 material edge (interval, vessels, per-component amount, transported

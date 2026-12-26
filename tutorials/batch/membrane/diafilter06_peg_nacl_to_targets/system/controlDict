@@ -1,0 +1,20 @@
+/*---------------------------------------------------------------------------*\
+  diafilter06_peg_nacl_to_targets / system/controlDict -- see the case README for the clock.
+\*---------------------------------------------------------------------------*/
+
+application   choupoBatch;
+description   "1000 L of PEG 20 000 + NaCl (5 g/L, 1000 ppm) in one vessel: concentrate until the polymer is at C*, wash until the salt is at 20 mg/L, and stop there";
+
+verbosity     3;
+
+startTime       0;
+endTime         40000;     // s   (a limit, not the clock: the recipe ends the run at its salt target)
+deltaT          1;         // s   (the adaptive sweep's STARTING step)
+writeInterval   60;        // s
+
+timeStepping    adaptive;  // Rosenbrock23, error-controlled
+timeSteppingControl
+{
+    rtol        1.0e-9;    // integration error below 2e-6 on every number printed
+    atol        1.0e-14;   // kmol, small beside the 1.5e-5 kmol of salt left at the end
+}

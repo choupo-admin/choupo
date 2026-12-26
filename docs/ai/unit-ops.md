@@ -4607,11 +4607,28 @@ recipe
     { time 200;  action setParameter; unit reactor;  key T_setpoint; value 350.0; }
     { when { unit reactor; quantity x_ethanol; op lt; value 0.30; }
       action transfer; from reactor; to still; fraction 0.5; }
+    { when { unit retentate; quantity c_b_NaCl; op le; value 3.4e-4; }
+      action end; }
 );
 ```
-Actions: `transfer` (partial via `fraction`), `setParameter`, `when`
-condition-triggered (`quantity` can be `T`, `total`, `n_<comp>`,
-`x_<comp>`; `op` is `gt`/`ge`/`lt`/`le`).
+Actions: `transfer` (partial via `fraction`), `setParameter`, `end` (stops
+the campaign; no other key).  An event has ONE trigger, `time` or `when`.
+
+`when { unit; quantity; op; value; tolerance; }`: `quantity` is `T`, `total`,
+`n_<comp>`, `x_<comp>`, or any column the unit writes to `trajectory.csv`, by
+its own name and in its own unit (`value` is then a bare number: a unit word on
+it is refused); `op` is `gt`/`ge`/`lt`/`le`.  It fires once.
+* `timeStepping adaptive;`: the event acts at the INSTANT the condition starts
+  to hold, located by integrating again inside the step to `tolerance` [s]
+  (optional; 1e-6 of `writeInterval`).  The run prints `[event] ... LOCATED at
+  t = ...`.  If a vessel of the run steps itself (a still, a fixed bed) it acts
+  at the next write point, and the run says so.
+* `timeStepping fixed;` (the default): it acts at the end of the step of
+  `deltaT` in which it happens; `tolerance` is refused.
+`action end` makes `t_end` the time to the target and publishes
+`campaign.ended_by_recipe` 1; 0, with a WARNING, if the condition never came
+(`t_end` is then `endTime`).  Refused if it already holds at the start.
+Witness: `tutorials/batch/membrane/diafilter06_peg_nacl_to_targets`.
 
 A `batchReactor` accepts `setParameter` keys `T_setpoint` and `T` (an
 announced T impulse) and, since 2026-10-11, `adiabatic`: `value 1` is a

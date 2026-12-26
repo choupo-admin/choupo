@@ -138,7 +138,7 @@
         "constantVolume"
       ],
       "title": "Operating mode",
-      "description": "`concentration`: Q_d = 0, the vessel shrinks and solutes concentrate. `constantVolume`: Q_d = Q_p, solvent made up as fast as it permeates and solutes wash out. This is the ratio Q_d/Q_p at the START of the run (0 or 1); a recipe changes it with `{ time <s>; action setParameter; unit <name>; key diafiltrateRatio; value <0 to 1>; }`.",
+      "description": "`concentration`: Q_d = 0, the vessel shrinks and solutes concentrate. `constantVolume`: Q_d = Q_p, solvent made up as fast as it permeates and solutes wash out. This is the ratio Q_d/Q_p at the START of the run (0 or 1); a recipe changes it with `{ time <s>; action setParameter; unit <name>; key diafiltrateRatio; value <0 to 1>; }`. In place of `time` an event may ask for what the vessel holds, `when { unit <name>; quantity c_b_<solute>; op ge; value <kmol/m3>; }` (any column of trajectory.csv), and `action end;` stops the run there.",
       "unit": "-"
     },
     "area": {

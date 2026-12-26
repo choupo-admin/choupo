@@ -95,6 +95,7 @@ Description
 #include "io/InternalStateIO.H"
 #include "io/SolutionWriter.H"
 #include "solver/ODE/AdaptiveTimeStep.H"
+#include "solver/ODE/EventLocation.H"            // a recipe `when` located inside the step (C1009 E2)
 #include "solver/ParallelFor.H"
 #include "core/DeferredNotes.H"
 #include "solver/SparseLU.H"
@@ -668,13 +669,17 @@ try
     //   (
     //       { time 400;  action transfer;     from reactor;  to still; }
     //       { time 700;  action setParameter; unit still;    key F_vap;  value 2.0e-6; }
+    //       { when { unit tank; quantity c_b_NaCl; op le; value 3.4e-4; }  action end; }
     //   );
     //
-    // Each entry must carry `time` and `action`.  Remaining keys depend
-    // on the action.  Events are sorted by time at startup; each step
-    // of the time loop fires every pending event with time ≤ t.
+    // Each entry carries `action` and one trigger, `time` or `when`.
+    // Remaining keys depend on the action.  Timed events are sorted at
+    // startup; each step of the time loop fires every pending event with
+    // time ≤ t.
     struct RecipeEvent { scalar time; DictPtr dict; };
-    struct CondEvent   { DictPtr when; DictPtr dict; bool fired = false; };
+    //  `tolerance` [s]: how closely an adaptive run locates the instant the
+    //  condition starts to hold (solver/ODE/EventLocation.H).
+    struct CondEvent   { DictPtr when; DictPtr dict; scalar tolerance; bool fired = false; };
     auto findUnit = [&](const std::string& nm) -> BatchUnitOperation*
     {
         for (std::size_t i = 0; i < units.size(); ++i)
@@ -706,9 +711,66 @@ try
             ed->lookupWord  ("key");
             ed->lookupScalar("value");
         }
+        else if (action == "end")
+        {
+            //  It stops the whole campaign: a word that would narrow it to a
+            //  vessel, or carry a value, is read by nothing.
+            for (const char* k : { "unit", "key", "value", "from", "to", "fraction" })
+                if (ed->found(k))
+                    throw std::runtime_error(std::string("Recipe action `end` stops the"
+                        " whole campaign and takes no other key; `") + k + "` would be"
+                        " read by nothing.  Write `{ when { ... } action end; }`.");
+        }
         else
             throw std::runtime_error("Recipe event has unknown action '"
-                + action + "'.  Supported: transfer, setParameter.");
+                + action + "'.  Supported: transfer, setParameter, end.");
+    };
+
+    //  WHAT A `when` MAY READ.  T, total, n_<comp> and x_<comp> of the holdup,
+    //  and every column the unit itself writes to trajectory.csv
+    //  (`trajectoryExtras()`), under the same name and in the same unit.  The
+    //  four holdup words keep their meaning if a unit publishes a namesake.
+    auto isHoldupQuantity = [&](const std::string& q)
+    {
+        if (q == "T" || q == "total") return true;
+        if (q.rfind("n_", 0) != 0 && q.rfind("x_", 0) != 0) return false;
+        for (std::size_t i = 0; i < thermo.n(); ++i)
+            if (thermo.comp(i).name() == q.substr(2)) return true;
+        return false;
+    };
+    auto validateWhen = [&](const DictPtr& w)
+    {
+        const std::string un = w->lookupWord("unit");
+        const std::string q  = w->lookupWord("quantity");
+        const std::string op = w->lookupWord("op");
+        w->lookupScalar("value");
+        const BatchUnitOperation* u = findUnit(un);
+        if (op != "gt" && op != "ge" && op != "lt" && op != "le")
+            throw std::runtime_error("Recipe `when`: unknown op '" + op
+                + "' (use gt, ge, lt, le)");
+        if (isHoldupQuantity(q)) return;
+        const auto columns = u->trajectoryExtras();
+        if (std::none_of(columns.begin(), columns.end(),
+                         [&](const auto& kv) { return kv.first == q; }))
+        {
+            std::ostringstream o;
+            o << "Recipe `when`: '" << un << "' has no quantity '" << q
+              << "'.  It can be T, total, n_<component>, x_<component>";
+            if (columns.empty()) o << " (this unit publishes no column of its own)";
+            else
+            {
+                o << ", or a column the unit writes to trajectory.csv:";
+                for (const auto& kv : columns) o << " " << kv.first;
+            }
+            throw std::runtime_error(o.str());
+        }
+        //  The columns are numbers in the unit's own units and carry no
+        //  dimension the reader could convert to.
+        if (w->hasDimensions("value"))
+            throw std::runtime_error("Recipe `when`: `value` carries a unit, and"
+                " the column '" + q + "' of '" + un + "' is compared as"
+                " trajectory.csv prints it.  Write the bare number in the"
+                " column's own unit.");
     };
 
     std::vector<RecipeEvent> events;       // time-triggered
@@ -721,11 +783,27 @@ try
             if (ed->found("when"))           // condition-triggered
             {
                 auto w = ed->subDict("when");
-                findUnit(w->lookupWord("unit"));     // validate target + op
-                w->lookupWord("quantity");
-                w->lookupWord("op");
-                w->lookupScalar("value");
-                condEvents.push_back({ w, ed, false });
+                if (ed->found("time"))
+                    throw std::runtime_error("Recipe event carries both `time` and"
+                        " `when`: it has one trigger.  Write two events, or put the"
+                        " time out of it.");
+                validateWhen(w);
+                scalar tol = 1.0e-6 * writeInterval;
+                if (w->found("tolerance"))
+                {
+                    if (!adaptive)
+                        throw std::runtime_error("Recipe `when`: `tolerance` says how"
+                            " closely the event is located inside a step, and this run"
+                            " is `timeStepping fixed` (or declares none): there the"
+                            " event acts at the end of the step of deltaT in which it"
+                            " happens.  Declare `timeStepping adaptive;` or delete"
+                            " `tolerance`.");
+                    tol = w->lookupScalar("tolerance", Dims::time);
+                    if (!(tol > 0.0))
+                        throw std::runtime_error("Recipe `when`: `tolerance` is a time"
+                            " above zero [s]");
+                }
+                condEvents.push_back({ w, ed, tol, false });
             }
             else                             // time-triggered
                 events.push_back({ ed->lookupScalar("time"), ed });
@@ -840,6 +918,10 @@ if (flowsheetDict->found("cycle"))
     for (const auto& sd : cy->lookupDictList("steps"))
     {
         validateAction(sd);
+        if (sd->lookupWord("action") == "end")
+            throw std::runtime_error("cycle: `action end` in a step would stop the"
+                " campaign in the first period; put it in the `recipe ( ... )` list,"
+                " or stop by `repeat untilCSS;`");
         if (sd->found("when"))
             throw std::runtime_error("cycle: a step may not carry a"
                 " `when {}` condition -- a declared cycle is a TIME"
@@ -958,11 +1040,11 @@ if (flowsheetDict->found("cycle"))
     //  and again by writeSnapshot, so the two can never disagree.  `cssStopped`
     //  is declared with the cycle bookkeeping below, hence the pointer-free
     //  forward use through a reference to the flag.
-    bool cssStopped_ = false;
+    bool lastInstant_ = false;
     auto dirDueNow = [&](scalar t) -> bool
     {
         return (snapshotCount % dirEvery == 0) || t >= endTime - 1.0e-12
-               || cssStopped_;
+               || lastInstant_;
     };
     //  Every unit's clock note, told first whether this instant gets a <t>/.
     auto noteAdvanced = [&](scalar t)
@@ -1406,6 +1488,9 @@ if (flowsheetDict->found("cycle"))
             }
         }
     };
+    //  THE RECIPE'S OWN END (`action end;`), and how it came.
+    bool        recipeEnded = false;
+    std::string recipeEndedBy;
     auto fireEvent = [&](const DictPtr& ed, scalar tNow,
                          const std::string& trigger)
     {
@@ -1472,6 +1557,20 @@ if (flowsheetDict->found("cycle"))
             //  record where it would otherwise see a jump.
             drainAmendments(findUnitIdx(uN), tNow, trigger);
         }
+        else if (action == "end")
+        {
+            recipeEnded   = true;
+            recipeEndedBy = trigger;
+            timeline.push_back({ tNow, "recipe", "end", "END OF THE CAMPAIGN",
+                                 trigger, "", "" });
+            if (verbosity >= 1)
+            {
+                std::ostringstream o;
+                o << "  * t=" << std::setprecision(10) << tNow
+                  << "s   recipe: END of the campaign (" << trigger << ")\n";
+                std::cout << o.str();
+            }
+        }
     };
     // A time trigger's description carries the SCHEDULED time; the entry's
     // `t` is the instant the mutation was APPLIED (in fixed-step the event
@@ -1493,25 +1592,24 @@ if (flowsheetDict->found("cycle"))
     };
 
     // Resolve a `when` quantity on a unit's current state, and test the
-    // comparison.  Quantities: T, total, n_<comp>, x_<comp>.
+    // comparison.  What it may name is judged once, by validateWhen.
     auto quantityOf = [&](const std::string& uname, const std::string& q) -> scalar
     {
         const BatchState& s = findUnit(uname)->state();
         if (q == "T")     return s.T;
         if (q == "total") return s.totalMoles();
-        if (q.rfind("n_", 0) == 0)
+        if (!isHoldupQuantity(q))
         {
-            std::size_t i = thermo.indexOf(q.substr(2));
-            return (i < s.n.size()) ? s.n[i] : 0.0;
+            for (const auto& [k, v] : findUnit(uname)->trajectoryExtras())
+                if (k == q) return v;
+            throw std::runtime_error("Recipe `when`: '" + uname + "' stopped"
+                " publishing the column '" + q + "' during the run");
         }
-        if (q.rfind("x_", 0) == 0)
-        {
-            std::size_t i = thermo.indexOf(q.substr(2));
-            scalar tot = s.totalMoles();
-            return (tot > 0.0 && i < s.n.size()) ? s.n[i] / tot : 0.0;
-        }
-        throw std::runtime_error("Recipe `when`: unknown quantity '" + q
-            + "' (use T, total, n_<comp>, x_<comp>)");
+        const std::size_t i = thermo.indexOf(q.substr(2));
+        const scalar    amt = (i < s.n.size()) ? s.n[i] : 0.0;
+        if (q[0] == 'n') return amt;
+        const scalar tot = s.totalMoles();
+        return tot > 0.0 ? amt / tot : 0.0;
     };
     auto condTrue = [&](const DictPtr& w) -> bool
     {
@@ -1525,6 +1623,28 @@ if (flowsheetDict->found("cycle"))
         throw std::runtime_error("Recipe `when`: unknown op '" + op
             + "' (use gt, ge, lt, le)");
     };
+
+    //  The same comparison as a MARGIN, for the event location: positive when
+    //  the condition holds, and on the scale of the value it is asked for.
+    auto condMargin = [&](const DictPtr& w) -> scalar
+    {
+        const scalar lhs = quantityOf(w->lookupWord("unit"), w->lookupWord("quantity"));
+        const scalar rhs = w->lookupScalar("value");
+        if (!std::isfinite(lhs)) return -std::numeric_limits<scalar>::infinity();
+        const scalar up  = (w->lookupWord("op")[0] == 'g') ? lhs - rhs : rhs - lhs;
+        const scalar g   = up / std::max(std::abs(rhs), 1.0e-300);
+        //  `ge` and `le` hold AT the value, where the difference is zero.
+        return condTrue(w) ? std::max(g, std::numeric_limits<scalar>::min())
+                           : std::min(g, 0.0);
+    };
+
+    const auto endsCampaign = [](const DictPtr& ed)
+    { return ed->lookupWord("action") == "end"; };
+    const bool endDeclared =
+        std::any_of(events.begin(), events.end(),
+                    [&](const RecipeEvent& e) { return endsCampaign(e.dict); })
+        || std::any_of(condEvents.begin(), condEvents.end(),
+                    [&](const CondEvent& c) { return endsCampaign(c.dict); });
 
     scalar t = startTime;
     scalar nextWrite = startTime;
@@ -1608,7 +1728,7 @@ if (flowsheetDict->found("cycle"))
                 if (rel >= 0.0 && rel <= cssTolerance)
                 {
                     cssStopped = true;
-                    cssStopped_ = true;
+                    lastInstant_ = true;
                     cssStoppedAtCycle = cycleSnaps.size();
                     if (verbosity >= 1)
                         std::cout << "[cycle] CSS reached after "
@@ -1627,7 +1747,7 @@ if (flowsheetDict->found("cycle"))
     // Fire any events scheduled at or before startTime BEFORE the
     // initial snapshot, so the very first row of trajectory.csv
     // already reflects them.
-    while (nextEvent < events.size() && events[nextEvent].time <= startTime)
+    while (!recipeEnded && nextEvent < events.size() && events[nextEvent].time <= startTime)
     {
         fireEvent(events[nextEvent].dict, startTime,
                   timeDesc(events[nextEvent].time));
@@ -1635,7 +1755,11 @@ if (flowsheetDict->found("cycle"))
     }
     // Condition-triggered events already satisfied at startTime.
     for (auto& c : condEvents)
-        if (!c.fired && condTrue(c.when)) { fireEvent(c.dict, startTime, whenDesc(c.when)); c.fired = true; }
+        if (!recipeEnded && !c.fired && condTrue(c.when)) { fireEvent(c.dict, startTime, whenDesc(c.when)); c.fired = true; }
+    if (recipeEnded)
+        throw std::runtime_error("The recipe ends the campaign at its start, t = "
+            + std::to_string(startTime) + " s (" + recipeEndedBy + "): there is no run."
+              "  The condition already holds in the initial state.");
 
     writeSnapshot(t);
     if (verbosity >= 3) echoLine(t);
@@ -1677,16 +1801,41 @@ if (flowsheetDict->found("cycle"))
     // Recipe events whose trigger has elapsed.  Runs AFTER noteTimeAdvanced:
     // an event's segment boundary (notifyStateWillChange/Changed) stamps
     // lastTime_, which must already hold the committed step time.
-    auto fireDueEvents = [&](scalar tNow)
+    //  `slack`: a timed event this close after tNow is due (0 under a fixed
+    //  step, which only ever lands on its own grid).
+    //  Under an adaptive run a condition that holds at tNow acts at tNow, also
+    //  when another event of this same instant made it hold: the passes repeat
+    //  until none is left (each fires once).
+    auto fireDueEvents = [&](scalar tNow, scalar slack)
     {
-        while (nextEvent < events.size() && events[nextEvent].time <= tNow + 1.0e-9)
+        while (!recipeEnded && nextEvent < events.size()
+               && events[nextEvent].time <= tNow + slack)
         {
             fireEvent(events[nextEvent].dict, tNow,
                       timeDesc(events[nextEvent].time));
             ++nextEvent;
         }
-        for (auto& c : condEvents)
-            if (!c.fired && condTrue(c.when)) { fireEvent(c.dict, tNow, whenDesc(c.when)); c.fired = true; }
+        for (bool again = true; again; )
+        {
+            again = false;
+            for (auto& c : condEvents)
+                if (!recipeEnded && !c.fired && condTrue(c.when))
+                {
+                    fireEvent(c.dict, tNow, whenDesc(c.when));
+                    c.fired = true;
+                    again   = adaptive;
+                }
+        }
+    };
+    //  Does an `end` act at tNow?  Asked BEFORE the units take their clock
+    //  note, because the last instant is written whole, whatever the cadence.
+    auto endIsDue = [&](scalar tNow, scalar slack)
+    {
+        if (!endDeclared) return false;
+        for (std::size_t k = nextEvent; k < events.size() && events[k].time <= tNow + slack; ++k)
+            if (endsCampaign(events[k].dict)) return true;
+        return std::any_of(condEvents.begin(), condEvents.end(), [&](const CondEvent& c)
+            { return !c.fired && endsCampaign(c.dict) && condTrue(c.when); });
     };
 
     if (!adaptive)
@@ -1696,7 +1845,7 @@ if (flowsheetDict->found("cycle"))
                 throw std::runtime_error("choupoBatch: `routeIntegral` needs `timeStepping"
                     " adaptive;` (it integrates the rates on the integrator's dense output)");
         // ---- FIXED-STEP RK4 (today's path --- byte-identical) ---------
-        while (t < endTime - 1.0e-12 && !cssStopped)
+        while (t < endTime - 1.0e-12 && !cssStopped && !recipeEnded)
         {
             scalar dt = deltaT;
             if (t + dt > endTime) dt = endTime - t;
@@ -1704,6 +1853,7 @@ if (flowsheetDict->found("cycle"))
             for (auto& unit : units) unit->step(t, dt);
             t += dt;
             routeDischarges(t);
+            lastInstant_ = lastInstant_ || endIsDue(t, 0.0);
             noteAdvanced(t);
             captureCycleBoundary(t);
 
@@ -1712,17 +1862,11 @@ if (flowsheetDict->found("cycle"))
             // trigger time --- events fire at the next step boundary
             // after t_trigger.  With the typical dt of 0.5-1.0 s this is
             // an O(dt) error in event timing, negligible at the trajectory
-            // resolution writeInterval typically asks for.
-            while (nextEvent < events.size() && events[nextEvent].time <= t)
-            {
-                fireEvent(events[nextEvent].dict, t,
-                          timeDesc(events[nextEvent].time));
-                ++nextEvent;
-            }
-            for (auto& c : condEvents)
-                if (!c.fired && condTrue(c.when)) { fireEvent(c.dict, t, whenDesc(c.when)); c.fired = true; }
+            // resolution writeInterval typically asks for.  An adaptive run
+            // locates them.
+            fireDueEvents(t, 0.0);
 
-            if (t >= nextWrite - 1.0e-9 || t >= endTime - 1.0e-12)
+            if (t >= nextWrite - 1.0e-9 || t >= endTime - 1.0e-12 || recipeEnded)
             {
                 writeSnapshot(t);
                 if (verbosity >= 3) echoLine(t);
@@ -1901,7 +2045,47 @@ if (flowsheetDict->found("cycle"))
                           << "\n";
         }
 
-        while (t < endTime - 1.0e-12 && !cssStopped)
+        //  LOCATING A `when` needs every vessel to be able to go back: the ODE
+        //  vessels can (their state is the packed vector), one that steps
+        //  itself cannot.  With one of those in the run a condition acts at
+        //  the boundary that ends the interval, and that is said.
+        const bool canLocate = nOdeVessels == units.size();
+        if (!condEvents.empty() && !canLocate)
+        {
+            for (const auto& c : condEvents)
+                if (c.when->found("tolerance"))
+                    throw std::runtime_error("Recipe `when`: `tolerance` asks for the"
+                        " event to be located inside the step, and a vessel of this run"
+                        " integrates itself and cannot go back to it.  Delete"
+                        " `tolerance`: the event then acts at the write point that"
+                        " follows it, up to writeInterval late.");
+            if (verbosity >= 1)
+            {
+                std::ostringstream o;
+                o << "  [event] the `when` events of this recipe act at the write"
+                     " point that follows them, up to " << writeInterval
+                  << " s late: a vessel of this run integrates itself and cannot"
+                     " go back inside a step\n";
+                std::cout << o.str();
+            }
+        }
+        else if (!condEvents.empty() && verbosity >= 1)
+            for (const auto& c : condEvents)
+            {
+                std::ostringstream o;
+                o << "  [event] " << whenDesc(c.when) << ": located inside the"
+                     " step, to " << c.tolerance << " s"
+                  << (c.when->found("tolerance") ? " (declared)\n"
+                        : " (1e-6 of writeInterval; `tolerance` in the `when` sets it)\n");
+                std::cout << o.str();
+            }
+        const auto watching = [&]
+        {
+            return canLocate && std::any_of(condEvents.begin(), condEvents.end(),
+                                            [](const CondEvent& c) { return !c.fired; });
+        };
+
+        while (t < endTime - 1.0e-12 && !cssStopped && !recipeEnded)
         {
             // Next clean boundary: the earliest of the next write, the next
             // pending recipe event, and endTime.  The integrator lands HERE.
@@ -2419,7 +2603,45 @@ if (flowsheetDict->found("cycle"))
                     if (!fNew.empty()) { fPrev = fNew; fPrevValid = true; }
                     else fPrevValid = false;
                 });
-                stepper.advance(odeUnits, t, tNext, onStep, dense);
+                if (watching())
+                {
+                    //  A pending `when`: the interval ends where the first of
+                    //  them starts to hold, if that is before tNext.
+                    scalar tol = std::numeric_limits<scalar>::infinity();
+                    for (const auto& c : condEvents)
+                        if (!c.fired) tol = std::min(tol, c.tolerance);
+                    const auto margin = [&]
+                    {
+                        scalar g = -std::numeric_limits<scalar>::infinity();
+                        for (const auto& c : condEvents)
+                            if (!c.fired) g = std::max(g, condMargin(c.when));
+                        return g;
+                    };
+                    const auto ev = solver::advanceToEvent(stepper, odeUnits, t, tNext,
+                                                           tol, margin, onStep);
+                    if (ev.found)
+                    {
+                        tNext = ev.t;
+                        if (verbosity >= 1)
+                        {
+                            std::ostringstream o;
+                            o << "  [event] ";
+                            bool first = true;
+                            for (const auto& c : condEvents)
+                                if (!c.fired && condTrue(c.when))
+                                {
+                                    o << (first ? "" : "; ") << whenDesc(c.when);
+                                    first = false;
+                                }
+                            o << "  -- LOCATED at t = " << std::setprecision(10) << ev.t
+                              << " s, at most " << std::setprecision(3) << ev.width
+                              << " s late (" << ev.trials << " trial integrations)\n";
+                            std::cout << o.str();
+                        }
+                    }
+                }
+                else
+                    stepper.advance(odeUnits, t, tNext, onStep, dense);
                 //  The analytic-Jacobian audits of this interval, announced
                 //  (the first at verbosity >= 1, the rest at >= 3).
                 const auto& aj = stepper.analyticAudit();
@@ -2459,11 +2681,12 @@ if (flowsheetDict->found("cycle"))
 
             t = tNext;
             routeDischarges(t);
+            lastInstant_ = lastInstant_ || endIsDue(t, 1.0e-9);
             noteAdvanced(t);
             captureCycleBoundary(t);
-            fireDueEvents(t);
+            fireDueEvents(t, 1.0e-9);
 
-            if (t >= nextWrite - 1.0e-9 || t >= endTime - 1.0e-12)
+            if (t >= nextWrite - 1.0e-9 || t >= endTime - 1.0e-12 || recipeEnded)
             {
                 writeSnapshot(t);
                 if (verbosity >= 3) echoLine(t);
@@ -2478,6 +2701,23 @@ if (flowsheetDict->found("cycle"))
 
     csv.close();
     std::cout << "\nTrajectory written: trajectory.csv\n";
+
+    //  What the recipe asked for and the run did not reach.  An `end` that never
+    //  came leaves t_end = endTime, which is then NOT the time to the target.
+    for (const auto& c : condEvents)
+        if (!c.fired)
+            std::cout << (endsCampaign(c.dict) && !recipeEnded ? "  WARNING  " : "  ")
+                      << "[recipe] never happened: " << whenDesc(c.when) << ", action "
+                      << c.dict->lookupWord("action")
+                      << (recipeEnded ? "  (the campaign had ended)\n"
+                          : endsCampaign(c.dict)
+                              ? "  -- the run stopped at endTime, so t_end is not the"
+                                " time to that target\n"
+                              : "\n");
+    if (recipeEnded && nextEvent < events.size())
+        std::cout << "  [recipe] " << (events.size() - nextEvent)
+                  << " timed event(s) were due after the end of the campaign and did"
+                     " not act\n";
 
     // ---- Final state summary ----------------------------------------
     // ---- ignition delay (time of max dT/dt on the write grid) ----------
@@ -2727,6 +2967,9 @@ if (flowsheetDict->found("cycle"))
                           << cycleSnaps.size() << ").\n";
 
             auto& ck = result.kpis["campaign"];
+            //  1: t_end is the instant the recipe's `end` was reached.
+            //  0: it was declared and never came; t_end is endTime.
+            if (endDeclared) ck["ended_by_recipe"] = recipeEnded ? 1.0 : 0.0;
             scalar m0 = 0.0, mF = 0.0, mOut = 0.0;
             scalar mAmendIn = 0.0, mAmendOut = 0.0;
             for (std::size_t i = 0; i < thermo.n(); ++i)

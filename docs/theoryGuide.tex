@@ -38690,6 +38690,45 @@ At $\alpha=0.5$ and twice the clock the engine gives the volume of $\alpha=0$, t
 $N$ and this $n/n_0=2.069\times10^{-3}$ within $2\times10^{-6}$ (gate
 \code{check\_diafiltration}).
 
+\emph{A switch asked by what the vessel holds.}\phantomsection\label{sec:recipe-event-location}
+A clock is the answer of another run.  What an operator knows is a
+concentration, so a recipe event may carry a \code{when} in place of a
+\code{time}:
+\begin{center}
+\code{\{ when \{ unit retentate; quantity c\_b\_PEG20000; op ge; value 5.5181916e-3; \} action \dots \}}
+\end{center}
+The quantity is one of the holdup (\code{T}, \code{total}, \code{n\_<comp>},
+\code{x\_<comp>}) or any column the unit writes to \file{trajectory.csv}, in the
+column's own unit (here kmol/m$^3$).  Under \code{timeStepping adaptive;} the
+event acts at the instant the condition starts to hold.  With
+$g(t)=\pm(y(t)-y^\ast)/|y^\ast|$, positive when it holds, the integrator reads
+$g$ at the end of every step it accepts.  The first step with $g>0$ at its end
+$b$ and $g\le0$ at its start $a$ brackets the instant, and the bracket is closed
+by integrating again, with the same integrator, from $a$ to a trial time $c$:
+\begin{equation}
+   c = a-(b-a)\,\frac{g(a)}{g(b)-g(a)}\pm\frac{\tau}{2},\qquad
+   g(c)>0:\ b\leftarrow c,\qquad g(c)\le0:\ a\leftarrow c ,
+   \label{eq:event-location}
+\end{equation}
+the secant pushed half a tolerance towards the farther end, and the midpoint
+when two trials did not halve the bracket.  It stops at $b-a\le\tau$ and the run
+goes on from $b$, where the condition does hold, at most $\tau$ late.  $\tau$ is
+the \code{tolerance} of the \code{when}, and $10^{-6}$ of \code{writeInterval}
+when none is declared; the run prints it, and three trials are typical.  No state
+is interpolated.  What the search cannot see is a condition that begins and ends
+inside one step (\code{deltaTmax} is the guard), and an event waits for the next
+write point, which the run says, if a vessel of the run integrates itself.  Under
+a fixed step the event acts at the end of its step, up to \code{deltaT} late.
+
+\code{action end;} stops the campaign at its event.  \code{t\_end} is then the
+time to the target and \code{campaign ended\_by\_recipe} is 1; when the target
+never came it is 0, \code{t\_end} is \code{endTime}, and the run warns that this
+is not the time to the target.  A target is a target for the vessel at that
+instant.  It is the product's when nothing follows; a concentration after the
+wash raises the salt again by its small rejection (by $0.30\,\%$ from
+$C^\ast$ to $200$\,g/L in the example below), and a limit on the product then
+needs a wash that ends below it.
+
 \emph{A recipe transfer} into or out of a filtering vessel moves its inventory
 without the membrane.  It opens a new arc, the balance is re-based on it, and
 \code{recovery} becomes what did not cross the membrane, in the vessel or drawn
@@ -38707,6 +38746,15 @@ stays, where \eqref{eq:diafilter-kept} with the rejection of the start
 $0.0037$ as the flux falls.  By hand, the quadrature of the gel law gives
 $45.31427$\,L, $10^{-6}$ above the run.  The two chained cases give the same
 numbers, arc by arc, within $10^{-6}$.
+\end{example}
+
+\begin{example}[Concentrate to $C^\ast$, wash to 20\,mg/L, \file{diafilter06\_peg\_nacl\_to\_targets}]
+The same charge, with its two clocks replaced by the two concentrations.  The
+polymer reaches $C^\ast=c_g/e=110.364$\,g/L at $18\,487.53$\,s, and the
+quadrature $\int dV/(A J)$ gives $18\,487.53$\,s.  There the logarithm of the gel
+law is 1, so the wash runs at $J=k=12.2$\,L/(m$^2$\,h) and lasts $NV/(Ak)$, with
+$N=3.9304$ the diavolumes the salt needed: $10\,359.75$\,s, and the campaign ends
+at $28\,847.28$\,s with 20\,mg/L of salt in the product.
 \end{example}
 
 \begin{example}[NF desalting, \file{diafilter01\_nf\_desalting}]

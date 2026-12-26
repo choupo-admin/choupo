@@ -2616,6 +2616,23 @@ interval is priced at a later ratio.  A recipe transfer re-bases the ledger for
 every component and is never permeate; a continuous feed is refused.  Gate:
 `check_diafiltration` arms (o) to (r).  Record: `docs/design/c1009-uf-optimal-control.md`.
 
+### A RECIPE CONDITION IS LOCATED, ONE MECHANISM (settled 2026-12-26, C1009 E2)
+A recipe `when` reads the holdup (`T`, `total`, `n_`, `x_`) or any column the
+unit writes to `trajectory.csv`, by its name and in its unit; the grammar gained
+no second list of quantities.  Under `timeStepping adaptive` it acts at the
+instant the condition starts to hold: `solver/ODE/EventLocation.H` watches the
+margin at every accepted step and closes the bracket by integrating again with
+the run's own integrator, to `tolerance` (1e-6 of `writeInterval` if not
+declared).  It is the only event location of the batch driver; a second one
+(interpolated states, a dense output) was rejected, because a unit's columns are
+functions of an integrated state only.  A fixed step keeps acting at the end of
+its step, so no shipped fixed-step case moved, and refuses `tolerance`; a run
+that holds a vessel with no ODE form acts at the write point and says so.
+`action end` stops the campaign, takes no other key, is refused if it already
+holds at the start, and publishes `campaign.ended_by_recipe`; a target that never
+came is 0 and a WARNING, never a time to the target.  Gate:
+`check_diafiltration` arms (s) and (u).
+
 ### FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now PARTLY PAID
 
 **FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now
