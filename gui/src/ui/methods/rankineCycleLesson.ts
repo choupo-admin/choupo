@@ -248,10 +248,12 @@ export const RANKINE_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "wet-inlet",
     title: "A wet turbine inlet",
-    body: "The turbine accepts a vapor and nothing else (Turbine.cpp:64).  A boiler outlet on the liquid side of "
+    body: "The turbine accepts a vapor, and wet steam only where the case states how wet it may be (Turbine.cpp:64); "
+      + "the case of this chapter states nothing.  A boiler outlet on the liquid side of "
       + "the saturation line stops the run with the engine's sentence, which is why a source of saturated steam "
       + "sits a tenth of a kelvin above its saturation temperature in the table of sources.  The inlet of a "
-      + "wet-steam turbine, as in some nuclear plants, is therefore outside the chapter.",
+      + "wet-steam turbine, as in some nuclear plants, is therefore outside the chapter.  The stage that takes wet "
+      + "steam is worked by hand in the Theory Guide, 'A turbine stage fed with wet steam'.",
   },
   {
     id: "no-supercritical",

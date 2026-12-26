@@ -1,7 +1,8 @@
 # What a unit accepts: modelled, a declared approximation, or refused
 
 DEV.md 4c C188, item (5).  Status: **DESIGN decided 2026-10-31 under rule
-00; SLICES A, B AND C BUILT the same day** (sections 9, 10 and 11): the
+00; SLICES A, B AND C BUILT the same day** (sections 9, 10 and 11), slice D
+on 2026-11-01 (section 12), the wet-inlet limit on 2026-12-26 (section 13): the
 contract, its one checking function, the pre-solve pass, `--describe-units`,
 the seven units that already refused migrated onto it, the declared
 pass-through on the electrodialysis stack, the batch diafilter's `models`
@@ -73,7 +74,7 @@ virtual UnitAcceptance acceptance() const;
 
 | field | meaning | RO module (example) |
 |---|---|---|
-| `phases` | the inlet phases the model is written for | `liquid` |
+| `phases` | the inlet phases the model is written for; since 2026-12-26 also the key by which the case may admit a wet inlet (section 13) | `liquid` |
 | `solvent` | whether a declared aqueous solvent must be present (and dominant, per the package's own domain) | `aqueous, required` |
 | `models` | a predicate naming the components the equations carry, as a SENTENCE and as a test | "the solvent, and every component the case declares `role nonvolatile` with a `B_s`" |
 | `requires` | package capabilities read by name (`aqueousChemistry`, `electrolyteModel`, `liquidMolarVolume`, ...) | `osmoticPressure` |
@@ -440,3 +441,41 @@ the generated section (only docs/ai and the GUI carry it today); section
   cannot see; it needs a configuration-aware contract); `heater`,
   `phaseChanger`, `pipe`, the reactors, the dryers, `storageTank`, the other
   batch vessels; the RO / diafilter shared remedy sentence.
+
+## 13. The wet-inlet limit, as built (2026-12-26, C1004 E1)
+
+A unit written for a vapour refused every wet inlet, so a steam turbine
+stopped at the first stage below the saturation line.  How wet a machine may
+run is a fact about the MACHINE, so the case states it; what the model does
+with such an inlet is a fact about the CLASS, so the declaration states it.
+
+* **The clause.**  `UnitAcceptance::Phases` gains `wetDownToKey` (the name of
+  the `operation {}` key, empty = none) and `wetWhy` (what the model does with
+  an admitted wet inlet and what it leaves out).  `acceptance()` stays a
+  function of the class alone: it names a key, never a value.
+* **One reader.**  `declaredWetLimit` reads the number from the unit's own
+  entry: 1 when the class names no key or the case does not type it, else
+  0 < q <= 1.  `acceptanceInletOf` puts it on `AcceptanceInlet::
+  minVapourFraction`, so no caller can forget it.
+* **Judged twice, as every clause is.**  The bounds of the limit once per unit
+  before any unit runs, whatever its inlets (a stage fed by another unit has no
+  authored inlet), and so in `choupo-lint`; the inlet's quality on an authored
+  inlet before the run and on a produced one at the unit's solve.
+* **Never admitted:** a liquid, at any limit.  Steam below the limit is refused
+  with its own sentence (`is WETTER than this unit admits`), whose remedies are
+  superheat, reheat, a drain, or a lower limit if the machine is built for it.
+* **One holder today, `turbine`, key `minInletQuality`.**  It adds the condition
+  `wetInletNeedsPureFluid`: the plain lever rule is the state of ONE fluid on a
+  `pureFluids` method, tested with `flashState::soleComponent` (the test the
+  stream's own quality is read with), not with the looser `isEffectivelyPure`.
+  A wet mixture would have to go through `twoPhaseSplit` and `hOfState` /
+  `sOfState`; it is refused, never blended at the overall composition.
+* **`compressor` names no key:** its wet suction stays refused.
+* **At the default nothing moves:** a unit that names no key takes the clause it
+  had, for every shipped case.
+* **`--describe-units`** gains `wetDownTo { key; default; why; }` inside `phases`.
+* **Rejected:** a flag that switches the check off (the case would state no
+  limit); a limit in the class (a machine's number typed by the engine);
+  admitting wet inlets by default (the silence of section 12 again).
+* **Gate:** `check_unit_acceptance` arm (p); `check_turbine_wet_inlet`.  Theory Guide
+  `sec:turbine-wet-inlet`.

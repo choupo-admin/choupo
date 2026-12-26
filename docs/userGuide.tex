@@ -2076,7 +2076,11 @@ operation { W_shaft  -3 kW;   eta 0.80; }     // turbine:    W < 0
 \end{lstlisting}
 
 The compressor/turbine run an outer Newton on $P_{\mathrm{out}}$
-matching the isentropic enthalpy change scaled by $\eta$.  The
+matching the isentropic enthalpy change scaled by $\eta$.  Both take a
+vapor; a turbine also takes wet steam of one pure fluid when the case
+states how wet it may be, \code{operation \{ minInletQuality 0.90; \}}
+(default 1, a vapor only; Theory Guide, ``A turbine stage fed with wet
+steam'').  The
 \code{pump} is incompressible and closed-form, so it accepts \code{eta}
 plus exactly \emph{one} of \code{P\_out} / \code{dP} /
 \code{W\_shaft} --- specifying the header it feeds is a local one-shot

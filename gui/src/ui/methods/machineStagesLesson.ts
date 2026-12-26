@@ -158,8 +158,8 @@ export const MACHINE_LIMITS: readonly { id: string; title: string; body: string 
     id: "ideal-gas-air",
     title: "Air as an ideal gas",
     body: "The gas is air, treated as an ideal gas with one heat capacity law. Real-gas effects and changes of "
-      + "phase are not treated. The turbine model used here takes dry gas only, so a steam turbine is not "
-      + "shown stage by stage.",
+      + "phase are not treated, so a steam turbine is not shown stage by stage. The Theory Guide works one "
+      + "through, with its last stages fed with wet steam: 'A turbine stage fed with wet steam'.",
   },
   {
     id: "equal-ratio",
