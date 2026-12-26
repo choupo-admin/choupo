@@ -56137,6 +56137,101 @@ from the streams (planned for). The pressure-design wall
 thickness uses Eq.~\eqref{eq:asme-thickness} on the shell diameter.
 
 % ---------------------------------------------------------------------
+\section{Relief-valve sizing: the largest area among the declared causes}\label{sec:relief-valve-sizing}
+
+\begin{whatyoulllearn}
+How the \code{reliefValve} entry of the sizing pass sizes one pressure-relief valve for an item already
+sized: where the set pressure comes from, what each cause of overpressure asks the valve to pass, and the two
+equations that turn a flow into an area.
+\end{whatyoulllearn}
+
+A relief valve is sized for the worst thing that can credibly happen to the item it protects.  Nobody knows
+which cause that is before computing all of them, so the engine computes every cause the case DECLARES, each
+at its own relieving state, and keeps the largest \emph{area}, not the largest flow: a small vapour load can
+need a larger valve than a large liquid one.  The pass reads the converged run and changes no stream.
+
+\emph{What was read.}  The standards themselves (API STD 520 and 521, ASME BPVC Section~VIII) were not read.  The
+area equations and their constants are those of the open implementation~\cite{BellFluids}, which
+reproduces worked Examples~1, 2 and~5 of API~520 Part~I; the fire equation and its two coefficients are
+quoted by a DIERS document~\cite{DiersFire2018}.  Which causes are credible is the designer's judgement, and
+the case states it.
+
+\paragraph{Set pressure and relieving pressure.}  The set pressure $P_\mathrm{set}$ is the published
+\code{pressureDesign} of the protected item, a gauge pressure: the maximum allowable working pressure is taken
+equal to it, which is the smallest it can be.  While the valve passes its load the pressure is allowed to rise
+above it, and the absolute relieving pressure is
+\begin{equation}
+P_1 = P_\mathrm{atm} + \begin{cases}
+\max\!\left(1.10\,P_\mathrm{set},\; P_\mathrm{set} + 3\ \mathrm{psi}\right) & \text{every cause but fire}\\
+1.21\,P_\mathrm{set} & \text{fire,}\end{cases}
+\qquad P_\mathrm{atm} = 101\,325\ \mathrm{Pa}.
+\label{eq:relief-p1}
+\end{equation}
+A valve set below the pressure at which the unit runs would be open in normal operation.  The engine compares
+$P_\mathrm{set}$ with the gauge pressure of each \emph{outlet} of the unit and refuses by name when it is lower.
+Inlets are not compared: a let-down drum takes its feed far above its own design pressure and drops it at the
+inlet.
+
+\paragraph{Area for a gas or vapour.}  With $W$ in kg/h, $T_1$ in K, $M$ in kg/kmol, $P_1$ and the back pressure
+$P_2$ in kPa absolute, and $A$ in mm$^2$, critical flow holds while
+$P_2/P_1 \le \bigl(2/(k+1)\bigr)^{k/(k-1)}$ and
+\begin{align}
+A &= \frac{W}{C(k)\,K_d\,P_1\,K_b\,K_c}\sqrt{\frac{T_1 Z}{M}},\qquad
+C(k) = 0.03948\sqrt{k\left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}, \label{eq:relief-gas}\\
+A &= \frac{17.9\,W}{F_2\,K_d\,K_c}\sqrt{\frac{T_1 Z}{M\,P_1\,(P_1-P_2)}}\quad\text{(subcritical)},\qquad
+F_2 = \sqrt{\frac{k}{k-1}\,r^{2/k}\,\frac{1-r^{(k-1)/k}}{1-r}},\ \ r=\frac{P_2}{P_1}. \label{eq:relief-gas-sub}
+\end{align}
+$Z$ is the vapour root of the case's own package at $(T_1,P_1)$ and $k=c_p^\mathrm{ig}/(c_p^\mathrm{ig}-R)$ is the
+ideal-gas ratio, a stated limit near a critical point.  The constant $0.03948$ is not empirical: it is
+$3600\times10^{-3}\sqrt{10^{-3}/R}$, the isentropic choked nozzle in these units.
+
+\paragraph{Area for a liquid.}  With the volumetric flow $Q$ in L/min and $G$ the density over that of water
+(999.011 kg/m$^3$), Bernoulli's equation in the same units is
+\begin{equation}
+A = \frac{11.78\,Q}{K_d\,K_w\,K_c\,K_v}\sqrt{\frac{G}{P_1-P_2}}. \label{eq:relief-liquid}
+\end{equation}
+The coefficients $K_d$ (0.975 for a vapour, 0.65 for a liquid) and $K_b=K_c=K_w=K_v=1$ are preliminary-sizing
+values~\cite{BellFluids}; the run announces each one the case did not declare.
+
+\subsection{Blocked outlet}\label{sec:relief-blocked}
+The named outlet closes while everything upstream keeps coming, so the valve passes that stream's own mass flow at
+$P_1$: a vapour by \eqref{eq:relief-gas} or \eqref{eq:relief-gas-sub}, a liquid by \eqref{eq:relief-liquid} with the
+density of the stream.  A pump or a compressor that delivers less against a higher pressure is not modelled: the
+flow of the run is the hypothesis.  A two-phase outlet is refused; no two-phase method is implemented.
+
+\subsection{Fire}\label{sec:relief-fire}
+A pool fire boils the liquid held in the item.  The heat absorbed is
+\begin{equation}
+\dot Q = C\,F\,A_\mathrm{wet}^{0.82},\qquad C = \begin{cases}43.19\ \mathrm{kW} & \text{adequate drainage and fire-fighting}\\
+70.96\ \mathrm{kW} & \text{otherwise}\end{cases}\quad(A_\mathrm{wet}\ \text{in m}^2),
+\label{eq:relief-fire}
+\end{equation}
+with the environment factor $F$ declared (1 for a bare wall).  The liquid boils at its bubble point $T_1$ at $P_1$ on
+the case's package and the flow is $W = \dot Q\,M_y/\lambda$, where $y$ is the first vapour, $M_y$ its molar mass and
+$\lambda=\sum_i y_i\lambda_i(T_1)$.  $\lambda_i$ is the package's vapour less liquid where its vapour carries a
+departure, and the record's Watson correlation where the vapour is an ideal gas; the run says which.  A liquid whose
+main component is above its critical pressure or temperature at $P_1$ has no latent heat and is refused.
+
+The wetted area is that of a cylinder with flat heads, of diameter $D$ and length $L$, filled to the fraction $f$ of
+its volume that the item's own \code{inventory} declares:
+\begin{align}
+\text{standing:}\quad & A_\mathrm{wet} = \pi D\,f L + \tfrac{\pi}{4}D^2, \label{eq:relief-wet-standing}\\
+\text{lying:}\quad & A_\mathrm{wet} = \tfrac{1}{2}\theta\,D L + 2f\,\tfrac{\pi}{4}D^2,\qquad
+\frac{\theta-\sin\theta}{2\pi} = f. \label{eq:relief-wet-lying}
+\end{align}
+$\theta$ is the central angle of the liquid's segment.  A drum sized by \code{drum \{\}} publishes whether it lies; an
+item that publishes no orientation is taken standing and the run says so.  The difference is small half full and is not
+small elsewhere: at 20\,\% full a lying shell is wetted over 34\,\% of its circumference, a standing one over 20\,\% of
+its wall.  The whole wetted area is taken, with no limit on the height the flames reach, which errs on the large side.
+
+\subsection{What the sizer does not do}\label{sec:relief-limits}
+The required area is published and no lettered orifice is chosen: the letter areas are a table of API~STD~526, a
+source that grants no reproduction.  The valve is not costed: the engine carries no cost correlation for a relief
+device.  Two-phase relief and runaway reactions are named and refused.  The arithmetic is held to the \emph{Designing
+for overpressure} EduTool and to three published examples by the gate \code{check\_relief\_valve}; no number here has
+been compared with a valve in service.
+
+% ---------------------------------------------------------------------
 \section{Discounted cash flow: from a cost to a decision}\label{ch:economics}
 
 Costing (\S\ref{ch:cost-guthrie}) ends with a capital figure.  A capital
@@ -58666,6 +58761,15 @@ approach to falling-rate drying.
 
 \bibitem{vantLand2011} van~'t~Land, C.~M., \emph{Drying in the Process Industry},
 Wiley, 2011, Sec.~8.7 (p.~154): product recovery of a spray dryer.
+
+\bibitem{BellFluids} Bell, C., \emph{fluids: Fluid dynamics component of Chemical Engineering Design Library},
+open-source software (MIT licence), module \file{fluids/safety\_valve.py}.  The gas and liquid relief areas of
+API STD 520 Part~I and their constants, held there to the standard's worked Examples~1, 2 and~5; the standard itself
+was not read (Section~\ref{sec:relief-valve-sizing}).
+
+\bibitem{DiersFire2018} DIERS Users Group, \emph{Fire Exposure of Low Volatility Liquids}, Rev.~9, 2018.  Quotes the
+fire heat input of API STD 521, 6th ed.\ (2014), section 4.4.13.2.4.2, and its two coefficients; the standard itself
+was not read (Section~\ref{sec:relief-fire}).
 
 \bibitem{Rosen1977} Rosen, E. M., \& Pauls, A. C., ``Computer Aided
 Chemical Process Design: The FLOWTRAN System'', \emph{Computers \&

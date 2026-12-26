@@ -194,6 +194,38 @@ inline scalar fireCoefficientSI(bool adequate)
     return c * btuPerHourW * std::pow(ft2PerM2, fireExponent);
 }
 
+//  THE WETTED SURFACE OF A CYLINDER WITH FLAT HEADS [m2], filled to the
+//  fraction f of its volume.  Standing: the wall up to the level f H and the
+//  bottom head.  Lying: the liquid's cross-section is the circular segment of
+//  central angle theta with (theta - sin theta)/(2 pi) = f, so the wetted arc
+//  is D theta/2 along the length, and f of each of the two heads.  The heads
+//  are taken flat in both, which is how the drum sizers publish D and H.
+inline scalar wettedAreaStanding(scalar D, scalar H, scalar f)
+{
+    const scalar pi = 3.14159265358979323846;
+    return pi * D * (f * H) + pi * D * D / 4.0;
+}
+
+//  The central angle [rad] of the liquid's segment in a lying cylinder.
+//  Monotone in theta: bisection on [0, 2 pi].
+inline scalar wettedAngle(scalar f)
+{
+    const scalar twoPi = 2.0 * 3.14159265358979323846;
+    scalar lo = 0.0, hi = twoPi;
+    for (int i = 0; i < 100; ++i)
+    {
+        const scalar mid = 0.5 * (lo + hi);
+        ((mid - std::sin(mid)) / twoPi < f ? lo : hi) = mid;
+    }
+    return 0.5 * (lo + hi);
+}
+
+inline scalar wettedAreaLying(scalar D, scalar L, scalar f)
+{
+    const scalar pi = 3.14159265358979323846;
+    return L * D * wettedAngle(f) / 2.0 + 2.0 * f * pi * D * D / 4.0;
+}
+
 //  The heat a pool fire puts into the wetted surface [W].       fireHeatInput
 inline scalar fireHeatInput(scalar A_wet_m2, scalar F, bool adequate)
 {

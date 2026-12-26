@@ -2021,7 +2021,10 @@ input for still refuses (the tray rule).  The C++ arithmetic
 TypeScript are ONE procedure in two homes, so a gate holds each to the
 other's pinned examples.  Trap: a
 design-sheet key as long as the pad ran into its value -- `setw` is a
-minimum.  Gate: `check_relief_valve`.  Record:
+minimum.  A set pressure below one of the unit's OUTLET pressures is refused
+(an inlet is never compared: let-down drums), and a lying drum's fire area is
+the wetted surface of the cylinder as it lies (C645, 2026-12-26).  Gate:
+`check_relief_valve`.  Record:
 [`docs/design/a-relief-valve-is-a-sized-item.md`](docs/design/a-relief-valve-is-a-sized-item.md).
 
 ### A CONVERTER IS ONE SHELL, AND ITS BEDS SHARE ONE DIAMETER (2026-10-12, DEV.md 4c C69, on stated defaults)

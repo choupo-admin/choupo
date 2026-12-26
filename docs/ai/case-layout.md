@@ -1041,13 +1041,16 @@ DECLARED credible scenarios of an item already sized above it:
 
 The entry must come AFTER the protected unit's own sizing entry: the SET
 PRESSURE is that item's published `pressureDesign` (gauge -- the MAWP, one
-valve set at it), read and never typed.  `blockedOutlet` relieves the named
+valve set at it), read and never typed.  A set pressure BELOW the pressure of
+one of the unit's OUTLETS is refused (the valve would be open in normal
+operation; an inlet above it is a let-down and is not compared).  `blockedOutlet` relieves the named
 outlet's own flow at its own temperature and composition at P1 = MAWP x 1.10
 (or + 3 psi) + 1 atm -- a vapour by the API 520 gas equation (critical or
 subcritical against the back pressure), a liquid by the liquid one; a
 two-phase stream is refused.  `fire` reads the wetted area from the protected
 vessel's own D and H and the liquid level from its declared `inventory {}`
-(the held liquid's `fraction` and `stream`), Q = C F A^0.82 (API 521), P1 =
+(the held liquid's `fraction` and `stream`), a drum that publishes
+`horizontal 1` wetted as it lies and any other item standing (said), Q = C F A^0.82 (API 521), P1 =
 MAWP x 1.21 + 1 atm, the liquid's bubble point at P1 on the case's package,
 and the latent heat of the incipient vapour (the package's vapour less liquid
 where its vapour carries a departure, else the record's Watson correlation,
@@ -1062,6 +1065,7 @@ refuses it).  Named and refused: `tubeRupture`,
 COSTED and the capital total does not move.  Sheet: `design/<unit>/psv`,
 with a `relief {}` block naming each scenario's stream, phase and regime and
 the governing one.  Worked case: `tutorials/plant/ammoniaPEQ03_basicDesign`.
+Equations: Theory Guide `sec:relief-valve-sizing`.
 A valve may also protect a SECTOR's own item (`unitName CONVERTER;`, below):
 its `blockedOutlet` streams are the sector's outlets, read from the topology.
 

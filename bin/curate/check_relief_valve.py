@@ -55,6 +55,18 @@ WHAT THIS CHECKS:
       pressure is above the liquid's critical pressure, and a fire case on an
       item that declares no inventory.
 
+  (d) THE ITEM'S OWN GEOMETRY AND PRESSURE (C645), on two fixtures built from
+      shipped cases: the drum of `flash22` declared lying and then standing
+      publishes `horizontal` 1 and 0, and the fire area is the wetted surface
+      of the cylinder AS IT LIES (the arc of the liquid's segment and that
+      fraction of the two flat heads), recomputed here; and an exchanger
+      whose design pressure is below the pressure of one of its OUTLETS is
+      refused by name, because its valve would be open in normal operation.
+      The defects it catches are the two found on 2026-12-26: a lying drum
+      whose fire area was computed standing (3 % too small at 45 % full; at
+      20 % full a lying shell is wetted over 34 % of its arc, a standing one
+      over 20 %), and a valve set at 1 bar g on a side running at 2.
+
 SABOTAGES, by hand, 2026-10-11 (each restored, the gate re-run to exit 0):
   S1  api520Subcritical 17.9 -> 17.8 in the header: (a), Example 2 and the
       shared constant.
@@ -102,6 +114,11 @@ import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAM
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 CASE = ROOT / "tutorials" / "plant" / "ammoniaPEQ03_basicDesign"
 FIXTURE_SRC = ROOT / "tutorials" / "steady" / "flash" / "flash01_benzene_toluene"
+#  A drum that publishes its orientation, and an exchanger whose two sides run
+#  at two pressures: the bases of arm (d).  Each is copied, its postDict
+#  replaced, and nothing of it is edited in place.
+DRUM_SRC = ROOT / "tutorials" / "steady" / "flash" / "flash22_drum_sizing_benzene_toluene"
+HX_SRC = ROOT / "tutorials" / "steady" / "heat" / "heatExchanger06_gas_cooler_in_tubes"
 HEADER = ROOT / "src" / "postProcessing" / "sizing" / "ReliefArithmetic.H"
 TS = ROOT / "gui" / "src" / "ui" / "methods" / "overpressure.ts"
 TS_TEST = ROOT / "gui" / "tests" / "overpressure.test.ts"
@@ -140,6 +157,20 @@ def gas_area(W, T, Z, M, k, P1_kpa, P2_kpa, Kd=0.975, Kb=1.0, Kc=1.0):
 
 def liquid_area(Q_lmin, G, dP_kpa, Kd=0.65, Kw=1.0, Kc=1.0, Kv=1.0):
     return 11.78 * Q_lmin / (Kd * Kw * Kc * Kv) * math.sqrt(G / dP_kpa)
+
+
+def wetted_area(D, H, f, lying):
+    """A cylinder with flat heads filled to the fraction f of its volume."""
+    if not lying:
+        return math.pi * D * f * H + math.pi * D * D / 4
+    lo, hi = 0.0, 2 * math.pi
+    for _ in range(100):
+        th = (lo + hi) / 2
+        if (th - math.sin(th)) / (2 * math.pi) < f:
+            lo = th
+        else:
+            hi = th
+    return H * D * th / 2 + 2 * f * math.pi * D * D / 4
 
 
 def fire_c_si(adequate):
@@ -340,7 +371,7 @@ def check_valve(item_id, it, items, where):
             if not any(abs(f - lev) < 1e-12 for f in fracs):
                 fails.append("%s %s: fire_level %g is none of the protected item's declared "
                              "inventory fractions %s" % (where, item_id, lev, fracs))
-            Awet = math.pi * D * lev * H + math.pi * D * D / 4
+            Awet = wetted_area(D, H, lev, prot["values"].get("horizontal", 0) > 0.5)
             if rel(v["fire_Awet"], Awet) > 1e-9:
                 fails.append("%s %s: fire_Awet %.9g, D/H/level give %.9g" % (where, item_id, v["fire_Awet"], Awet))
             Q = fire_c_si(True) * v["fire_F"] * Awet ** 0.82    # every shipped fire case: adequate
@@ -421,9 +452,9 @@ COSTING = '''costing { method Turton; year 2026; cepci 820; cepci2001 397; usdTo
 '''
 
 
-def fixture(td, name, body):
+def fixture(td, name, body, src=FIXTURE_SRC):
     d = Path(td) / name
-    case_records.copytree(FIXTURE_SRC, d)
+    case_records.copytree(src, d)
     for x in ("design", "converged", "reports", "expected"):
         p = d / x
         if p.is_dir():
@@ -508,10 +539,58 @@ def arm_c():
     return n
 
 
+# ---------------------------------------------------------------------------
+#  (d) an item that lies, and an item designed below the pressure it runs at
+# ---------------------------------------------------------------------------
+DRUM = '''        { unitName drum;  type vessel;  material SS304;
+          designRules { pressureDesign %(pd)s;  corrosionAllow 0.003;  jointEfficiency 1.0;
+                        drum { method towler;  demister yes;  orientation %(orient)s;
+                               vapourStream vapor;  liquidStream liquid;
+                               holdupTime 600;  surgeTime 60;  lowLevel 0.3;
+                               diameterStep 0.1524;  dropDiameter 150e-6;
+                               nozzleVelocity { feed 15;  vapour 20;  liquid 1.5; } } }
+          inventory { held ( { stream liquid; fraction 0.45; } { stream vapor; fraction 0.55; } ); } }
+        { unitName drum;  type reliefValve;  material carbonSteel;
+          designRules { scenarios ( %(scen)s ); } }
+'''
+DRUM_SCEN = GOOD_SCEN
+HX = '''        { unitName hx;  type shellTubeHX;  material carbonSteel;
+          designRules { pressureDesign %(pd)s; } }
+        { unitName hx;  type reliefValve;  material carbonSteel;
+          designRules { scenarios ( %(scen)s ); } }
+'''
+
+
+def arm_d():
+    n = 0
+    with tempfile.TemporaryDirectory() as td:
+        for orient, lying in (("horizontal", 1.0), ("vertical", 0.0)):
+            d, out, rc = fixture(td, "drum_" + orient,
+                                 DRUM % {"pd": "3.0", "orient": orient, "scen": DRUM_SCEN}, DRUM_SRC)
+            n += 1
+            items = equipment(out)
+            if rc != 0 or "drum/psv" not in items:
+                fails.append("(d) the %s drum sizes no valve:\n%s" % (orient, out[-1200:]))
+                continue
+            shell = next((i for k, i in items.items() if i["unit"] == "drum"
+                          and "horizontal" in i["values"]), None)
+            if shell is None or shell["values"]["horizontal"] != lying:
+                fails.append("(d) the drum declared %s does not publish horizontal %g" % (orient, lying))
+            check_valve("drum/psv", items["drum/psv"], items, "(d) " + orient)
+        d, out, rc = fixture(td, "hx_open", HX % {"pd": "1.0",
+                             "scen": "{ scenario blockedOutlet; outlet hotOut; }"}, HX_SRC)
+        n += 1
+        if "OPEN IN NORMAL OPERATION" not in out or "hx/psv" in equipment(out):
+            fails.append("(d) an exchanger designed at 1 bar g with a side running at 3 bar abs is "
+                         "sized a valve instead of being refused as open in normal operation")
+    return n
+
+
 def main():
     arm_a()
     nb = arm_b()
     nc = arm_c()
+    nd = arm_d()
     if fails:
         print("check_relief_valve: FAILED")
         for f in fails:
@@ -529,9 +608,11 @@ def main():
           "runs: the sheet's relief {} block, a declared coefficient silent and an "
           "undeclared one announced, and 5 refusals by name (order, tubeRupture, "
           "an unnamed outlet, a supercritical fire case, a fire case with no "
-          "inventory).  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
+          "inventory); %d fixture runs on the item itself: the fire area of a drum as it "
+          "lies and as it stands, and a set pressure below an outlet's own pressure "
+          "refused.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
           "was read), whether a scenario is credible, and the fluid properties "
-          "(the package's)." % (nb, CASE.name, nc))
+          "(the package's)." % (nb, CASE.name, nc, nd))
     return 0
 
 

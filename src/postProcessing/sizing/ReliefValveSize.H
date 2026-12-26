@@ -36,6 +36,11 @@ Description
     must therefore be sized FIRST: its entry comes before this one in
     `sizing { units ( ... ); }`, and the refusal says so.
 
+    THE SET PRESSURE IS NOT BELOW THE PRESSURE THE UNIT RUNS AT (C645): an
+    OUTLET of the unit above it is refused by name, because the valve would be
+    open in normal operation.  An inlet is never compared: a let-down drum
+    takes its feed far above its own design pressure.
+
     THE SCENARIOS ARE DECLARED, because which causes of overpressure are
     CREDIBLE for an item is the designer's judgement and no converged state
     can decide it.  Two are implemented:
@@ -54,7 +59,8 @@ Description
                       is implemented; the omega method is named, not built).
       fire            a pool fire under the item: Q = C F A^0.82 (API 521, as
                       the DIERS fire document quotes it), A the WETTED area of
-                      the protected vessel -- its own D and H, and the liquid
+                      the protected vessel -- lying or standing as the item
+                      publishes `horizontal`, flat heads, its own D and H, and the liquid
                       level and liquid its own declared `inventory {}` holds
                       (one home for "how full is it") -- with F and the
                       drainage DECLARED; P1 = MAWP x 1.21 + 1 atm; the liquid

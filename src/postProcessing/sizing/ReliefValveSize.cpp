@@ -25,6 +25,7 @@
 #include "solver/NewtonRaphson.H"
 #include "unitOperations/saturation/BubblePoint.H"
 
+#include <algorithm>
 #include <cctype>
 #include <iostream>
 #include <cmath>
@@ -215,6 +216,28 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
         fu0 = &sectorAsUnit;
     }
     const FlatUnit* fu = fu0;
+
+    //  ---- THE VALVE MUST STAY SHUT WHILE THE UNIT RUNS -------------------
+    //  Set below the pressure at which the unit delivers a product, the valve
+    //  is open in normal operation and every area below is the size of a
+    //  device that never closes.  The OUTLETS are read, never the inlets: a
+    //  let-down drum takes its feed far above its own design pressure and
+    //  drops it at its inlet, which is its job and not a fault.
+    for (const auto& o : fu->outs)
+    {
+        const auto it = result.streams.find(o);
+        if (it == result.streams.end()) continue;
+        const scalar Pg = it->second.P - reliefMath::pAtmPa;
+        if (Pg > Pset_g * (1.0 + 1.0e-9))
+            throw std::runtime_error(who + ": the valve would be OPEN IN NORMAL"
+                " OPERATION: outlet '" + o + "' leaves at " + fmt(Pg * 1e-5)
+                + " bar g (" + fmt(it->second.P * 1e-5) + " bar abs), above the"
+                  " set pressure " + fmt(Pset_g * 1e-5) + " bar g, which is the"
+                  " design pressure of '" + item->itemId() + "'.  An item must"
+                  " be designed above the pressure it runs at: raise"
+                  " `pressureDesign` on its own sizing entry (it is a GAUGE"
+                  " pressure).");
+    }
 
     EquipmentSizing d;
     d.unitName      = unitName;
@@ -428,8 +451,35 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
 
             const scalar D = dit->second, H = hit->second;
             const scalar level = hl.fraction;
-            const scalar Awet = constant::pi * D * (level * H)
-                              + constant::pi * D * D / 4.0;
+            //  LYING OR STANDING is the item's own fact: a drum sized by
+            //  `drum {}` publishes `horizontal`; an item that publishes no
+            //  orientation is taken standing, and the line below says so.
+            const auto oit = item->values.find("horizontal");
+            const bool lying = oit != item->values.end() && oit->second > 0.5;
+            const scalar Awet = lying ? reliefMath::wettedAreaLying(D, H, level)
+                                      : reliefMath::wettedAreaStanding(D, H, level);
+            std::string wetHow = lying
+                ? "A_wet = L D theta/2 + 2 x level x pi D^2/4, the drum LIES:"
+                  " theta " + fmt(reliefMath::wettedAngle(level))
+                  + " rad with (theta - sin theta)/(2 pi) = level"
+                : "A_wet = pi D (level H) + pi D^2/4, standing"
+                  + std::string(oit == item->values.end()
+                        ? " (the item publishes no orientation)" : "");
+            //  The drum's own normal level is a second statement of how full
+            //  it is; the valve reads the declared inventory and prints both.
+            const auto nit = item->values.find("NLL");
+            if (nit != item->values.end())
+            {
+                const scalar h = nit->second;
+                scalar f = h / H;
+                if (lying)
+                {
+                    const scalar th = 2.0 * std::acos(1.0 - 2.0 * std::min(h, D) / D);
+                    f = (th - std::sin(th)) / (2.0 * constant::pi);
+                }
+                wetHow += "; the drum's normal level NLL " + fmt(h) + " m is "
+                        + fmt(f) + " of its volume";
+            }
             const scalar Q = reliefMath::fireHeatInput(Awet, F, dr == "adequate");
             const scalar P1 = reliefMath::relievingPressureAbs(Pset_g, true);
 
@@ -532,8 +582,8 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             std::cout << "  [relief] reliefValve '" << unitName << "' fire: Q = "
                       << fmt(reliefMath::fireCoefficientSI(dr == "adequate") * 1e-3)
                       << " x " << fmt(F) << " x " << fmt(Awet) << "^0.82 = "
-                      << fmt(Q * 1e-3) << " kW (A_wet = pi D (level H) + pi D^2/4,"
-                         " D " << fmt(D) << " m, H " << fmt(H) << " m, level "
+                      << fmt(Q * 1e-3) << " kW (" << wetHow
+                      << "; D " << fmt(D) << " m, H " << fmt(H) << " m, level "
                       << fmt(level) << " from the declared inventory); '"
                       << hl.stream << "' boils at " << fmt(Tb) << " K at P1 = "
                       << fmt(P1 * 1e-5) << " bar abs (bubble point on the case's"
@@ -554,6 +604,8 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
 
             d.set("fire_Awet",   Awet,       "m2");
             d.set("fire_level",  level,      "-");
+            if (lying)
+                d.set("fire_wetAngle", reliefMath::wettedAngle(level), "rad");
             d.set("fire_F",      F,          "-");
             d.set("fire_Q",      Q * 1e-3,   "kW");
             d.set("fire_lambda", lambda,     "kJ/kmol");   // = J/mol
