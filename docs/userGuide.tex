@@ -4592,7 +4592,12 @@ membrane record, film coefficient and osmotic model the steady
 channel node.  \code{mode concentration;} lets the vessel shrink;
 \code{mode constantVolume;} makes solvent up at the permeate rate so the
 solutes wash out (the make-up enters the campaign ledger under its own
-kind word, \code{externalIntake}).  ``Constant volume'' is equal volumes in
+kind word, \code{externalIntake}).  The mode is where the run starts: a recipe
+event \code{\{ time 18487; action setParameter; unit retentate; key
+diafiltrateRatio; value 1; \}} changes the make-up over the permeate, by volume,
+to any number from 0 to 1, so one run concentrates and then washes
+(\file{diafilter05\_peg\_nacl\_one\_run}), and each stretch publishes its own
+numbers (\code{arc1\_\dots}, \code{arc2\_\dots}).  ``Constant volume'' is equal volumes in
 and out.  The retentate, the permeate and the make-up are each priced at
 their own density, all at \code{P\_feed}, and the run prints the three.  The
 initial holdup is the

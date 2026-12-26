@@ -1,7 +1,8 @@
 # diafilter04b: stage 2, constant-volume wash of the concentrate to 20 ppm of NaCl
 
 Initial state: the final state of `diafilter04_peg_nacl_concentrate_wash`
-(see its README for the chaining).  Same membrane, same `k_film`, `c_gel`,
+(see its README for the chaining).  The same process in one run is
+`diafilter05_peg_nacl_one_run`.  Same membrane, same `k_film`, `c_gel`,
 sieving and area (declared once, in the stage-1 README).  `mode constantVolume`:
 make-up water at the permeate rate, volume held.
 

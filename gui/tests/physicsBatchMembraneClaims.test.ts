@@ -30,9 +30,10 @@ License
   Physics held by recomputation (batch-membrane lesson): three statements
   that read as laws of nature and are properties of THIS tool.
 
-  1. "exactly two pure batch operations" -- the unit's diafiltrate rate is
-     only ever zero or the permeate rate (diafiltrateRatio, BatchDiafilter.H): that is a
-     scope, and the page says diafiltration at variable volume exists.
+  1. "exactly two pure batch operations" -- the two modes are the unit's
+     make-up ratio at 0 and at 1, and a recipe may set any ratio between
+     (diafiltrateRatio, BatchDiafilter.cpp): two is the scope of the page, which
+     says diafiltration at variable volume exists.
   2. "in real equipment the flux falls" -- it falls when something makes it:
      the osmotic pressure rising with concentration is recomputed here
      (J = A_w (dP - pi(c)), pi = i R T c, monotone in c); a washing rig at
@@ -72,8 +73,9 @@ describe("the page states its scope, not a law", () => {
     expect(b).not.toContain("There are exactly two pure batch operations");
     expect(b).toContain("This chapter treats two batch modes");
     expect(b).toContain("Diafiltration at variable volume");
-    expect(engine("H")).toContain("diafiltrateRatio() const { return constantVolume_ ? 1.0 : 0.0; }");
-    expect(engine("cpp")).toContain("f.Q_d = diafiltrateRatio() * f.Q_p;");
+    expect(engine("cpp")).toContain('if (mode == "constantVolume") ratio_ = 1.0;');
+    expect(engine("cpp")).toContain('else if (mode == "concentration") ratio_ = 0.0;');
+    expect(engine("cpp")).toContain("f.Q_d = ratio_ * f.Q_p;");
   });
   it("step 6: the flux CAN fall, for named reasons", () => {
     const b = step(6);

@@ -93,7 +93,7 @@ WHAT THIS GATE CHECKS.
       pass.
 
   (j) RESTART IDENTITY (C708).  The volume a run prints is the volume of the
-      moles it prints beside it.  Each of the five cases is restarted from its
+      moles it prints beside it.  Each shipped case is restarted from its
       own last written holdup, for one write interval, and the restart's
       V_initial_m3 must be the parent's V_final_m3 to 1e-9.  Until 2026-12-26
       the unit asked for the retentate's density ONCE, at the charge, and
@@ -126,8 +126,33 @@ WHAT THIS GATE CHECKS.
   (n) WHERE VOLUMES DO NOT ADD.  A brine priced by its solution record (built
       here from diafilter01): the run must SAY that the volumes do not add,
       its level must drift, and arms (a), (j) and (l) must hold on it.  The
-      five cases all have additive volumes, so without this fixture the
+      shipped cases all have additive volumes, so without this fixture the
       unit's other route would be exercised by nothing.
+
+  (o) ONE RUN EQUALS THE CHAIN (C709).  diafilter05 concentrates and then
+      washes in one vessel, its recipe setting `diafiltrateRatio` from 0 to 1
+      at 18487 s.  Its first arc against diafilter04 and its second against
+      diafilter04b, which starts from 04's last moles: every number the two
+      sides share, 1e-6.  The switch is AT its time (arc 1 ends and arc 2
+      begins at 18487 s, to the digit), the arcs add up to the run, the make-up
+      weighs what water weighs over arc 2's volume, and the ideal amount kept
+      is recomputed here, exp[-(1 - R0)(N + ln(V0/V))].
+
+  (p) A RATIO BETWEEN 0 AND 1, against its closed form.  diafilter04's charge
+      at Q_d = 0.5 Q_p for twice its clock.  The volume obeys the same law at
+      half the speed, so it ends where diafilter04 ends; and with b = S c_g /
+      ((1 - S) m_PEG), the diavolumes are ln(V0/V) and the salt kept is
+      [(1 + b V)/(1 + b V0)]^2.  A second fixture goes 0 -> 0.5 -> 0: the
+      make-up of the middle arc must survive the switch that ends it.
+
+  (q) A TRANSFER IS NOT PERMEATE.  A charge into diafilter01 at 80 s, and half
+      of it drawn at 80 s: the elements close at machine level, no solute is
+      recovered beyond what was charged, and the permeate's mass is the
+      ledger's.  Until C709 the charge left the balance open (worst element
+      2.5e-3, the lost salt booked as water) and the draw was permeate twice.
+
+  (r) WHAT A RECIPE MAY NOT DO is refused by name: `key mode`, a ratio of 2,
+      another key, and a continuous feed from another vessel's `dischargeTo`.
 
 WHAT THIS GATE DOES **NOT** COVER, stated so its green line cannot imply it.
 Nothing here is validated against a measured diafiltration -- the NF270
@@ -135,9 +160,9 @@ permeabilities and pore parameters are the records' own case-fitted
 pedagogical sets (`provenance fittedToCase`) and this gate makes no claim
 about a real element.  No fouling arm uses measured fouling data; the tree
 carries none.  The densities themselves are the package's, gated elsewhere:
-here they are only required to be ONE value per liquid.  A charge or a
-transfer in the middle of a run is refused or miscounted by the unit (C709)
-and no arm tests it.  SDEM runs in the batch vessel (verified by hand on a probe, C157c) but no corpus case carries it.  The
+here they are only required to be ONE value per liquid.  A recipe charge at
+another temperature is refused by the unit and no arm tests it.  A make-up
+ratio above 1 is refused; the unit has no vessel capacity.  SDEM runs in the batch vessel (verified by hand on a probe, C157c) but no corpus case carries it.  The
 `concentration` mode's absent washout comparison (a different law) rests on
 the source.  And the film coefficient is DECLARED by the case, so nothing here tests
 a polarisation CORRELATION: `k_film` is a constant and the Sherwood
@@ -244,6 +269,29 @@ ARMS (j) (l) (m) (n), sabotage-verified 2026-12-26 on the tree they landed on:
   3. the fouling resistance of a stage read at the last accepted V_perm
      (`evaluate(n, Vperm_, false)`) -> (m) red on diafilter02 alone.
 
+ARMS (o) (p) (q), sabotage-verified 2026-12-26; OBSERVED output, abridged:
+
+  4. a change of ratio that does not close the stretch behind it (the line
+     `VpermBanked_ = Vperm_` removed), so the new ratio prices the permeate of
+     the arc before.  The elements still close: the permeate's record is a
+     difference and takes the same excess water.
+       diafilter05: the arcs' m_diafiltrate_kg do not add up to the run's 1129.48798
+       diafilter05: the make-up weighs 6339.7269 kg/m3 over the volume that
+         permeated in arc 2, and water alone is 997.27308
+       ratios 0, 0.5, 0: mass_kg_amend_in 414.560045 is not half of arc 2's
+         permeate in water, 101.105682 kg
+  5. the make-up of the arc that ends dropped (`makeUpBanked_` not set).  The
+     one run starts at ratio 0 and does not feel it; the 0, 0.5, 0 fixture
+     stops: "5.50648 kmol of water appeared in the vessel".
+  6. the ledger not re-based on a transfer (`nLastDischarge_[i] += dn` removed)
+       a charge at 80 s: the run did not finish: ... 6.86573e-05 kmol of NaCl
+         appeared in the vessel between two instants
+       half drawn at 80 s: worst element 0.268 -- the transfer was booked as permeate
+       half drawn at 80 s: m_permeated_kg 54.9246391 is not the ledger's 59.9408565
+  7. the ideal as a ratio of CONCENTRATIONS (times V0/V, design C1009 R1)
+       diafilter05: washoutIdeal_NaCl 0.0196341986 is not
+         exp[-(1 - R0)(N + ln(V0/V))] = 0.000889948455
+
 ARM (i), sabotage-verified 2026-10-25 (C157c); OBSERVED output, abridged:
 
 Before the unit published the average (origin/main's engine, run against
@@ -295,12 +343,20 @@ RETAINED = "MgSO4"   # well rejected:  it must stay
 #  Machine level, with room for the summation order -- not a tolerance.  Every
 #  ledger record is a difference of accepted states, the solvent's included
 #  (W_out = W_in - (n_w - n_w,previous)), so the balance is an identity on any
-#  stepping (measured 7e-16 at worst over the five cases).
+#  stepping (measured 3e-15 at worst over the six cases).
 CLOSURE_MAX = 1.0e-13
 
 CONC = "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash"
 WASH = "tutorials/batch/membrane/diafilter04b_peg_nacl_wash"
-FIVE = (CASE, FOULED, DSPMDE, CONC, WASH)
+ONE_RUN = "tutorials/batch/membrane/diafilter05_peg_nacl_one_run"
+SHIPPED = (CASE, FOULED, DSPMDE, CONC, WASH, ONE_RUN)
+#  The one directory walk (last_holdup) reads the time directories of the gate's own
+#  scratch copy of a case.  What the gate judges is the built engine on the six cases.
+SCAN_ROOTS = ("src", "tutorials/batch/membrane/diafilter*")
+SWITCH_S = 18487.0   # s, diafilter05's recipe and diafilter04's endTime
+ONE = 1.0e-6         # one run against the chain: the integrator's own error
+CLOSED = 5.0e-6      # a run at rtol 1e-9 against a closed form
+C_GEL, SIEVING, M_PEG = 300.0, 0.99, 5.0000428   # kg/m3, -, kg (diafilter04)
 SAME = 1.0e-9        # two readings of one quantity in one run, or a restart
 CHAIN = 1.0e-6       # two tracked files written with nine digits or more
 WATER_ALONE = "referenceEquation.IAPWS95"     # the source word of pure water
@@ -519,6 +575,41 @@ def liquid_failures(name, j, src, copy, run_at, constant_volume, additive=True):
         fl.append(f"{name}: the level did not drift ({drift:.3g}) though the "
                   "volumes of a brine do not add -- the unit did not ask the "
                   "package for its density")
+    return fl
+
+
+def one_run_failures(k, k4, k4b, water):
+    """Arm (o): `k` is the one run, `k4` and `k4b` the two of the chain."""
+    fl = []
+    own = {"tStart_s", "tEnd_s", "diafiltrateRatio", "J_w_mean_LMH"}
+    for arc, chain, who in (("arc1_", k4, "diafilter04"),
+                            ("arc2_", k4b, "diafilter04b")):
+        shared = [q for q in k if q.startswith(arc) and q[5:] in chain]
+        if len(shared) < 9:
+            fl.append(f"diafilter05: {arc} shares {len(shared)} numbers with {who}")
+        for q in shared:
+            #  a volume drift is round-off on both sides
+            if (abs(k[q]) > SAME if q.endswith("V_drift_rel")
+                    else differ(k[q], chain[q[5:]], ONE)):
+                fl.append(f"diafilter05: {q} {k[q]:.9g} is not the {q[5:]} of "
+                          f"{who}, {chain[q[5:]]:.9g} -- one run is not the chain")
+        if own - {q[5:] for q in k if q.startswith(arc)}:
+            fl.append(f"diafilter05: {arc} does not publish its clock and ratio")
+    if not (k.get("arc1_tEnd_s") == k.get("arc2_tStart_s") == SWITCH_S):
+        fl.append(f"diafilter05: the switch fell at {k.get('arc1_tEnd_s')} s, not "
+                  f"at the recipe's {SWITCH_S:g} s")
+    for q in ("V_permeated_m3", "diavolumes", "m_permeated_kg", "m_diafiltrate_kg"):
+        if differ(k["arc1_" + q] + k["arc2_" + q], k[q], SAME):
+            fl.append(f"diafilter05: the arcs' {q} do not add up to the run's {k[q]:.9g}")
+    rho = k["m_diafiltrate_kg"] / k["arc2_V_permeated_m3"]
+    if differ(rho, water, SAME):
+        fl.append(f"diafilter05: the make-up weighs {rho:.8g} kg/m3 over the volume "
+                  f"that permeated in arc 2, and water alone is {water:.8g}")
+    mine = math.exp(-(1.0 - k["R_initial_NaCl"])
+                    * (k["diavolumes"] + math.log(k["V_initial_m3"] / k["V_final_m3"])))
+    if differ(mine, k["washoutIdeal_NaCl"], SAME):
+        fl.append(f"diafilter05: washoutIdeal_NaCl {k['washoutIdeal_NaCl']:.9g} is not "
+                  f"exp[-(1 - R0)(N + ln(V0/V))] = {mine:.9g}")
     return fl
 
 
@@ -763,7 +854,7 @@ def main():
                     f"probe `{tag}`: refused, but without saying `{want}` -- "
                     "a refusal that does not name its reason teaches nothing")
 
-    # ---- (j) (l) the volume and the masses, on the five cases -------------
+    # ---- (j) (l) the volume and the masses, on the shipped cases ----------
     with tempfile.TemporaryDirectory() as td:
         def scratch(source, tag):
             dst = Path(td) / f"{Path(source).name}_{tag}"
@@ -777,7 +868,8 @@ def main():
             return r.stdout + r.stderr
 
         ran = {}                       # each case's KPIs in THIS run
-        for case in FIVE:
+        water_alone = None             # kg/m3, as diafilter04b prints it
+        for case in SHIPPED:
             name = Path(case).name.split("_")[0]
             src = scratch(case, "run")
             out = run_at(src)
@@ -786,6 +878,9 @@ def main():
                 failures.append(f"{name}: produced no result block: " + out[-400:])
                 continue
             ran[name] = cj["kpis"]["retentate"]
+            if name == "diafilter04b":
+                water_alone = next(u["valueMin"] for u in cj["propertySources"]["used"]
+                                   if u["sourceId"] == WATER_ALONE)
             closed = cj["kpis"]["campaign"]["element_worst_closure_rel"]
             if closed > CLOSURE_MAX:
                 failures.append(f"{name}: element closure {closed}, above "
@@ -793,6 +888,114 @@ def main():
             failures += liquid_failures(
                 name, cj, src, lambda tag, c=case: scratch(c, tag), run_at,
                 "constantVolume" in (src / "system" / "flowsheetDict").read_text())
+
+        # ---- (o) one run against the chain --------------------------------
+        if {"diafilter04", "diafilter04b", "diafilter05"} <= set(ran):
+            failures += one_run_failures(ran["diafilter05"], ran["diafilter04"],
+                                         ran["diafilter04b"], water_alone)
+
+        def recipe(d, *events, vessel="", hold="0.2"):
+            """Give a scratch case a recipe and, if named, a second vessel."""
+            fd = d / "system" / "flowsheetDict"
+            txt = fd.read_text().rstrip()
+            assert txt.endswith(");")
+            if vessel:
+                h = (d / "0" / "internalStates" / "retentate").read_text()
+                h = h.replace('"retentate"', f'"{vessel}"').replace(
+                    "equipment   batchDiafilter", "equipment   batchAccumulator")
+                (d / "0" / "internalStates" / vessel).write_text(
+                    re.sub(r"totalMoles\s+\S+;", f"totalMoles {hold};", h))
+                txt = (txt[:-2] + f"    {{ name {vessel}; type batchAccumulator; }}\n);")
+            fd.write_text(txt + "\n\nrecipe\n(\n    " + "\n    ".join(events) + "\n);\n")
+            return d
+
+        def ratio(t, value, key="diafiltrateRatio"):
+            return (f"{{ time {t}; action setParameter; unit retentate; key {key}; "
+                    f"value {value}; }}")
+
+        # ---- (p) a ratio between 0 and 1 ------------------------------------
+        d = recipe(scratch(CONC, "half"), ratio(0, 0.5))
+        edit(d / "system" / "controlDict", (r"endTime\s+\S+;", f"endTime {2 * SWITCH_S:g};"))
+        out = run_at(d)
+        hj = result(out)
+        if hj is None:
+            failures.append("the run at diafiltrateRatio 0.5 did not finish: " + out[-400:])
+        else:
+            h = hj["kpis"]["retentate"]
+            V0, V = h["V_initial_m3"], h["V_final_m3"]
+            b = SIEVING * C_GEL / ((1.0 - SIEVING) * M_PEG)              # 1/m3
+            for what, got, want in (
+                    ("the volume, against diafilter04's at half the clock", V,
+                     ran.get("diafilter04", {}).get("V_final_m3")),
+                    ("diavolumes = ln(V0/V)", h["diavolumes"], math.log(V0 / V)),
+                    ("recovery_NaCl = [(1+bV)/(1+bV0)]^2", h["recovery_NaCl"],
+                     ((1.0 + b * V) / (1.0 + b * V0)) ** 2)):
+                if differ(got, want, CLOSED):
+                    failures.append(f"diafiltrateRatio 0.5: {what}: the run gives "
+                                    f"{got:.9g}, the closed form {want}")
+            if hj["kpis"]["campaign"]["element_worst_closure_rel"] > CLOSURE_MAX:
+                failures.append("diafiltrateRatio 0.5: the elements do not close")
+
+        out = run_at(recipe(scratch(CONC, "three"), ratio(10000, 0.5), ratio(14000, 0)))
+        tj = result(out)
+        if tj is None:
+            failures.append("the run at ratios 0, 0.5, 0 did not finish: " + out[-400:])
+        else:
+            h, c = tj["kpis"]["retentate"], tj["kpis"]["campaign"]
+            for what, got in (("m_diafiltrate_kg", h["m_diafiltrate_kg"]),
+                              ("mass_kg_amend_in", c["mass_kg_amend_in"])):
+                want = 0.5 * h["arc2_V_permeated_m3"] * water_alone
+                if differ(got, want, SAME):
+                    failures.append(f"ratios 0, 0.5, 0: {what} {got:.9g} is not half of "
+                                    f"arc 2's permeate in water, {want:.9g} kg")
+            if c["element_worst_closure_rel"] > CLOSURE_MAX:
+                failures.append("ratios 0, 0.5, 0: the elements do not close")
+
+        # ---- (q) a transfer in, a transfer out ------------------------------
+        for tag, event in (
+                ("a charge at 80 s", "{ time 80; action transfer; from tank; to retentate; }"),
+                ("half drawn at 80 s", "{ time 80; action transfer; from retentate; "
+                                       "to tank; fraction 0.5; }")):
+            out = run_at(recipe(scratch(CASE, tag.split()[0]), event, vessel="tank"))
+            qj = result(out)
+            if qj is None:
+                failures.append(f"{tag}: the run did not finish: " + out[-400:])
+                continue
+            h, c = qj["kpis"]["retentate"], qj["kpis"]["campaign"]
+            if c["element_worst_closure_rel"] > CLOSURE_MAX:
+                failures.append(f"{tag}: worst element {c['element_worst_closure_rel']:.3g} "
+                                "-- the transfer was booked as permeate")
+            if differ(h["m_permeated_kg"], c["mass_kg_external_out"], SAME):
+                failures.append(f"{tag}: m_permeated_kg {h['m_permeated_kg']:.9g} is not "
+                                f"the ledger's {c['mass_kg_external_out']:.9g}")
+            for sp in (WASHED, RETAINED):
+                #  what did not cross the membrane, over what was charged
+                charged = h["c_bInitial_" + sp] * h["V_initial_m3"] + sum(
+                    x["dn"].get(sp, 0.0) for x in qj["transfers"]
+                    if x["kind"] == "discrete" and x["to"] == "retentate")
+                want = 1.0 - h["c_permPooled_" + sp] * h["V_permeated_m3"] / charged
+                if h["recovery_" + sp] > 1.0 or differ(h["recovery_" + sp], want, SAME):
+                    failures.append(f"{tag}: recovery_{sp} {h['recovery_' + sp]:.9g}, and "
+                                    f"what did not cross the membrane is {want:.9g}")
+
+        # ---- (r) what a recipe may not do -----------------------------------
+        feeder = scratch(CASE, "feeder")
+        fd = feeder / "system" / "flowsheetDict"
+        unit = re.search(r"\n    \{\n        name        retentate;.*\n    \}", fd.read_text(),
+                         re.S).group(0)
+        edit(fd, (r"\nunits\s*\(", lambda m: m.group(0) + unit.replace(
+            "retentate;", "first;\n        dischargeTo retentate;")))
+        held = (feeder / "0" / "internalStates" / "retentate").read_text()
+        (feeder / "0" / "internalStates" / "first").write_text(
+            held.replace('"retentate"', '"first"'))
+        for d, want in (
+                (recipe(scratch(CASE, "mode"), ratio(80, 1, "mode")), "key diafiltrateRatio"),
+                (recipe(scratch(CASE, "two"), ratio(80, 2)), "outside 0 to 1"),
+                (recipe(scratch(CASE, "area"), ratio(80, 2, "area")), "runtime parameter 'area'"),
+                (feeder, "A continuous feed")):
+            out = run_at(d)
+            if result(out) is not None or want not in out:
+                failures.append(f"{d.name}: not refused by `{want}`: " + out[-300:])
 
         # ---- (m) the fixed step -------------------------------------------
         for case in (CASE, FOULED):
@@ -895,20 +1098,26 @@ def main():
           "pooled permeate against the charge lies BELOW it ("
           f"{dk.get('R_avgVsInitialFeed_NaCl', float('nan')):.4f} NaCl) as a "
           "concentrating retentate dictates, ABOVE it on the washed-out "
-          "constant-volume run.  THE VOLUME IS THE LIQUID'S: each of the five "
+          "constant-volume run.  THE VOLUME IS THE LIQUID'S: each of the six "
           "cases, restarted from its own last holdup, begins at the volume it "
           f"ended at ({SAME:g}), diafilter04b begins where diafilter04 ends "
           f"({g4['V_final_m3'] * 1e3:.4f} L), the make-up weighs what water "
           "alone weighs, and the masses of permeate and make-up are the "
           "campaign ledger's.  A brine whose volumes do not add says so, lets "
           f"its level drift ({bj['kpis']['retentate']['V_drift_rel']:.1e}) and "
-          "closes; the fixed step is a fourth-order one, with and without fouling.  NOT COVERED: agreement with any MEASURED "
+          "closes; the fixed step is a fourth-order one, with and without fouling.  ONE RUN IS THE CHAIN: diafilter05, switched "
+          "from concentration to washing by its recipe at "
+          f"{SWITCH_S:g} s, gives diafilter04's numbers in its first arc and "
+          f"diafilter04b's in its second ({ONE:g}); a ratio of 0.5 meets its "
+          "closed form; a charge and a draw in the middle of a run close at "
+          "machine level; `key mode`, a ratio of 2 and a continuous feed are "
+          "refused by name.  NOT COVERED: agreement with any MEASURED "
           "diafiltration or any measured fouling (the NF270 sets are the "
           "records' own case-fitted pedagogical ones and diafilter02's k is "
           "declared HYPOTHETICAL in its own header -- the tree carries no "
           "fouling data at all), Hermia's `standard` and `complete` laws "
-          "(refused by name, not implemented), a charge or a transfer in the "
-          "middle of a run, SDEM in the batch vessel (no corpus case), and any polarisation correlation (k_film is "
+          "(refused by name, not implemented), a recipe charge at another "
+          "temperature, SDEM in the batch vessel (no corpus case), and any polarisation correlation (k_film is "
           "declared by the case).")
     return 0
 

@@ -507,6 +507,10 @@ Every finding is accepted.
 * **R1.**  E1 defines diavolumes as N = integral of Q_d / V(t) dt (one new
   state); `washoutIdeal` = VCF^R exp[-(1-R)N] is published on every run;
   `diafilter01-04b` goldens do not move.
+  *Amended 2026-12-26 (C709, built):* that expression is the ratio of
+  CONCENTRATIONS and `washoutActual_<s>` is a ratio of AMOUNTS; `washoutIdeal`
+  is `exp[-(1-R)(N + ln VCF)]`, published for a run that made up solvent
+  (`docs/architecture/settled-contracts.md`, "ONE MEMBRANE BATCH, SEVERAL ARCS").
 * **R2.**  NaCl sieving is DECLARED, not fitted (the gel law cannot produce
   the negative observed rejections of the measured sets); the measured
   negative rejection is a teaching exhibit with its causes from the brief

@@ -1,0 +1,4 @@
+application   choupoBatch;
+description   "1000 L of PEG 20 000 + NaCl (5 g/L, 1000 ppm) in one vessel and one run: concentration to C*, then a constant-volume wash to 20 ppm of salt";
+
+verbosity     3;

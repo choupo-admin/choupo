@@ -25,19 +25,15 @@ occupy V0 = 0.99973 m3 at the density the package gives them.
 
 ## How the two stages are chained (choice and reason)
 
-`batchDiafilter` has one `mode` per unit (`concentration` or `constantVolume`)
-and no run-time parameter (`setOperationParameter` is not overridden), so one
-unit cannot switch from the first to the second.  A recipe `transfer`
-into a second unit was built and tried: the receiving unit filters (and makes
-up solvent) from t = 0, so its permeated volume, diavolumes and recoveries
-count five hours of idle pure-water permeation.  The two stages are therefore
-TWO cases: stage 2's `0/internalStates/retentate` holds the moles of the last
-instant this case writes, copied with their digits.  The volume is not
-handed over, it follows from the moles: stage 2 begins at the 45.31<!--golden: kpi retentate V_final_m3 *1000--> L this
-case ends at, because the unit asks for the density of the liquid it holds at
-every instant (`check_diafiltration` compares the two).  Engine
-gap, for the architect: a `mode` change by recipe (`setParameter`) in
-`batchDiafilter` would make this one case.
+One unit can do both: `diafilter05_peg_nacl_one_run` concentrates and washes
+this same charge in one run, its recipe changing the make-up ratio
+(`diafiltrateRatio`) from 0 to 1.  This pair does it in TWO runs: stage 2's
+`0/internalStates/retentate` holds the moles of the last instant this case
+writes, copied with their digits.  The volume is not handed over, it follows
+from the moles: stage 2 begins at the 45.31<!--golden: kpi retentate V_final_m3 *1000--> L this case ends at, because
+the unit asks for the density of the liquid it holds at every instant.  The gate
+`check_diafiltration` compares the two stages with each other and with the one
+run.
 
 ## Closures (campaign, printed and gated)
 
