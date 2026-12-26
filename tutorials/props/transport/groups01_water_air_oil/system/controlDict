@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "What a fluid brings to a dimensionless number: kinematic viscosity, thermal diffusivity and the Prandtl, Schmidt and Lewis numbers of water, air, ethylene glycol and an oil (n-hexadecane), at 25 and 80 C and over a range of temperature at 1 bar, with the Reynolds and Peclet numbers of one tube (25 mm, 0.05 m/s). At 25 C the Prandtl number is 0.690 for air, 6.15 for water, 48.4 for the oil and 159 for the glycol; heating the glycol to 80 C divides it by five.";
+verbosity     2;
