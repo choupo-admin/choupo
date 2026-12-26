@@ -2008,8 +2008,8 @@ number is printed, not asserted).
 4c C62, on a stated default).**  `type reliefValve` in the sizing pass: one
 more item (`psv`) of the PROTECTED unit, declared AFTER that unit's entry,
 its set pressure READ from the protected item's `pressureDesign` (one home,
-gauge), sized by API 520 Part I on DECLARED `blockedOutlet` / `fire`
-scenarios with the case's own Z, k and bubble point; the coefficients are
+gauge), sized by API 520 Part I on DECLARED `blockedOutlet` / `fire` /
+`coolingFailure` scenarios with the case's own Z, k and bubble point; the coefficients are
 `designDefault`s, announced when taken.  The REQUIRED area is published and
 NO API 526 letter is selected: the letter areas are a no-grant standard's
 table, not freed by the MIT library that carries them (C16's rule), and
@@ -2026,7 +2026,10 @@ minimum.  A set pressure below one of the unit's OUTLET pressures is refused
 the wetted surface of the cylinder as it lies; a vapour is relieved at the
 larger of its run temperature and its dew point at P1; a liquid that flashes
 in the valve keeps the liquid equation's area as a LOWER BOUND, said on the row
-and in the basis (C645, 2026-12-26).  Gate:
+and in the basis; a failed condenser's load is its whole duty over the latent
+heat of the overhead at its dew point at P1, called an UPPER BOUND, the credits
+printed and never taken; the item is `psv`, or `psv_<tag>` when the entry names
+what it `protects` (C645, 2026-12-26).  Gate:
 `check_relief_valve`.  Record:
 [`docs/design/a-relief-valve-is-a-sized-item.md`](docs/design/a-relief-valve-is-a-sized-item.md).
 

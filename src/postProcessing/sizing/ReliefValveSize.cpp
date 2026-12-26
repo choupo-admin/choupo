@@ -20,6 +20,7 @@
 #include "core/RegistryRefusal.H"
 #include "thermo/ThermoPackage.H"
 
+#include <algorithm>
 #include <iostream>
 #include <memory>
 #include <set>
@@ -36,7 +37,8 @@ namespace {
 //  The scenario words this sizer evaluates, and the ones it NAMES and refuses
 //  because a credible design would need what no case declares or no source
 //  this project has read.  A word outside both is refused as unknown.
-const std::vector<std::string> implemented = { "blockedOutlet", "fire" };
+const std::vector<std::string> implemented = { "blockedOutlet", "fire",
+                                               "coolingFailure" };
 
 std::string notImplementedReason(const std::string& w)
 {
@@ -47,9 +49,10 @@ std::string notImplementedReason(const std::string& w)
     if (w == "controlValveFailure" || w == "gasBlowby")
         return "the relieving rate is the capacity of the failed valve, which"
                " needs its flow coefficient -- no case declares one";
-    if (w == "coolingFailure" || w == "refluxFailure")
-        return "the relieving rate follows from the heat balance of the unit"
-               " with the cooling lost, which this sizer does not re-solve";
+    if (w == "refluxFailure")
+        return "with the reflux lost and the condenser still running, the load"
+               " needs the column re-solved without it; `coolingFailure` is the"
+               " larger load of the same condenser, and is computed";
     if (w == "runawayReaction")
         return "a runaway vents two-phase; the omega method and the DIERS"
                " methods are named in the EduTool and not built";
@@ -192,7 +195,11 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
 
     EquipmentSizing d;
     d.unitName      = unitName;
-    d.equipmentTag  = "psv";
+    //  ONE VALVE PER PROTECTED ITEM.  The bare `psv` is the valve of a unit
+    //  with one item to protect; an entry that NAMES its item gets the item's
+    //  tag, so a column can carry one on its shell and one on its drum.
+    d.equipmentTag  = designRules->found("protects")
+        ? "psv_" + item->equipmentTag : std::string("psv");
     d.equipmentType = "reliefValve";
     d.material      = material.name;
     d.relief.protects = item->itemId();
@@ -201,7 +208,8 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
         " total does not include it";
     if (result.sizings.count(d.itemId()))
         throw std::runtime_error(who + ": item '" + d.itemId() + "' is already"
-            " sized -- one relief entry per protected unit.");
+            " sized -- one relief valve per protected item: put every cause in"
+            " the `scenarios` of its one entry.");
 
     //  ---- the coefficients, read only where a scenario needs them --------
     const scalar Pback_g = designDefault::valueOr(designRules,
@@ -224,7 +232,8 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             throw std::runtime_error(who + ": a `scenarios` entry has no"
                 " `scenario <word>;`.");
         const std::string w = sd->lookupWord("scenario");
-        if (w != "blockedOutlet" && w != "fire")
+        if (std::find(implemented.begin(), implemented.end(), w)
+            == implemented.end())
         {
             std::string msg = registryRefusal::message("relief scenario", w,
                                                        implemented, "Accepted");
@@ -237,8 +246,9 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
 
         ReliefScenario rs;
         rs.scenario = w;
-        if (w == "blockedOutlet") reliefScenario::blockedOutlet(c, sd, rs);
-        else                      reliefScenario::fire(c, sd, rs);
+        if (w == "blockedOutlet")       reliefScenario::blockedOutlet(c, sd, rs);
+        else if (w == "fire")           reliefScenario::fire(c, sd, rs);
+        else                            reliefScenario::coolingFailure(c, sd, rs);
 
         if (rs.lowerBound) bounds += (bounds.empty() ? "" : ", ") + rs.prefix;
         if (rs.A_mm2 > Agov) { Agov = rs.A_mm2; d.relief.governing = rs.prefix; }

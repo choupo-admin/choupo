@@ -221,8 +221,9 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
     body: "If the cooling water stops, the vapor that was condensed has nowhere to go and the pressure rises; the "
       + "relief device is sized for the vapor the overhead line carries.  The card gives that flow as the page's "
       + "arithmetic on the distillate and the reflux ratio, the heat the condenser removes, the top pressure of the "
-      + "plant, and the reflux drum with the time it is sized for.  The engine's relief sizing evaluates a blocked "
-      + "outlet and a fire; for a failure of cooling it stops with a message that names the scenario, so the chapter sizes no device.",
+      + "plant, and the reflux drum with the time it is sized for.  The engine's relief sizing "
+      + "computes this cause from the condenser duty and the latent heat at the relieving pressure, which gives a larger "
+      + "flow than the card's and is an upper bound.  These cases declare no relief valve, so the chapter sizes no device.",
     leadsTo: {
       tool: "overpressure",
       toolLabel: "Overpressure and relief",

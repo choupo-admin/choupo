@@ -1137,7 +1137,6 @@ LESSON_PROSE_CITATIONS_UNMANAGED = {
     "gui/src/ui/methods/campaignPlanMath.ts": 12,
     "gui/src/ui/methods/databaseToParametersFit.ts": 9,
     "gui/src/ui/methods/frontEndLoading.ts": 2,
-    "gui/src/ui/methods/overpressureLesson.ts": 1,
     "gui/src/ui/methods/plantCostMath.ts": 5,
     "gui/src/ui/methods/poolFire.ts": 4,
     "gui/src/ui/methods/poolFireLesson.ts": 3,

@@ -84,6 +84,7 @@ std::string keyFragment(const std::string& name);
 
 void blockedOutlet(Context& c, const DictPtr& entry, ReliefScenario& row);
 void fire(Context& c, const DictPtr& entry, ReliefScenario& row);
+void coolingFailure(Context& c, const DictPtr& entry, ReliefScenario& row);
 
 //  The words a row carries when its liquid flashes in the valve.
 extern const char* const flashingWords;

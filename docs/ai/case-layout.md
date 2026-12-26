@@ -1026,12 +1026,13 @@ DECLARED credible scenarios of an item already sized above it:
     material    SS304;                  // the valve body
     designRules
     {
-        // protects  shell;             // only where the unit realises several items (a `pfr` bed)
+        // protects  shell;             // only where the unit realises several items (a column, a `pfr` bed)
         scenarios
         (
             { scenario blockedOutlet;  outlet LetdownGas; }      // `outlet` only if the unit has several
             { scenario blockedOutlet;  outlet LetdownLiquid; }
             { scenario fire;  environmentFactor 1.0;  drainage adequate; }   // both REQUIRED
+            // { scenario coolingFailure; }                      // a COLUMN: no key, everything is read
         );
         // KdVapour 0.975; KdLiquid 0.65; Kb 1; Kc 1; Kw 1; Kv 1;   else each ANNOUNCED
         // backPressure 0.5 bar;                                    // GAUGE; else 0, announced
@@ -1060,15 +1061,26 @@ and the latent heat of the incipient vapour (the package's vapour less liquid
 where its vapour carries a departure, else the record's Watson correlation,
 named on the run); a liquid at or above its main
 component's critical point at P1 is refused.  Z and k = Cp_ig/(Cp_ig - R)
-come from the case's package.  Governing = the largest area, published as
+come from the case's package.  `coolingFailure` is a column's: W = |Q_condenser_kW| M /
+lambda, the distillate's composition at its DEW point at P1, an UPPER BOUND
+(the note says so); beside it, as facts and never as credits, the overhead of
+the run (`cooling_W_overhead`), what the reboiler's duty boils at P1 and the
+bottoms' boiling point against the utility (`cooling_W_reboiler`,
+`cooling_T_bottoms`, `cooling_T_utility`), and each feed's vapour fraction and
+bubble point at P1.  A partial condenser, a decanter and a unit with no
+condenser duty are refused.  Governing = the largest area, published as
 the REQUIRED effective area; NO API 526 orifice letter is selected (its
 area table is a no-grant standard's, not reproduced -- `check_source_licence`
 refuses it).  Named and refused: `tubeRupture`,
-`controlValveFailure`, `coolingFailure`, `runawayReaction`,
+`controlValveFailure`, `refluxFailure`, `runawayReaction`,
 `thermalExpansion`.  NOT COSTED: the costing table lists the valve as NOT
 COSTED and the capital total does not move.  Sheet: `design/<unit>/psv`,
+or `design/<unit>/psv_<tag>` when the entry names its item with `protects
+<tag>;` (one valve per protected item: a column may carry one on its shell and
+one on its drum),
 with a `relief {}` block naming each scenario's stream, phase and regime and
-the governing one.  Worked case: `tutorials/plant/ammoniaPEQ03_basicDesign`.
+the governing one.  Worked cases: `tutorials/plant/ammoniaPEQ03_basicDesign`
+and, for the column, `tutorials/steady/distillation/column17b_relief_scenarios`.
 Equations: Theory Guide `sec:relief-valve-sizing`.
 A valve may also protect a SECTOR's own item (`unitName CONVERTER;`, below):
 its `blockedOutlet` streams are the sector's outlets, read from the topology.

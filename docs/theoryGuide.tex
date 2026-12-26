@@ -50233,8 +50233,9 @@ number from the plant's, $100\,(x_\mathrm{engine}/x_\mathrm{plant}-1)$.  The sum
 \dot Q_\mathrm{reb} + \dot Q_\mathrm{cond} = \dot Q_\mathrm{boundary},
 \end{equation}
 and the vapour sent to a total condenser, $\dot V_\mathrm{top} = D\,(1 + R)$ (the reflux $R\,D$ and the distillate $D$ leave the condenser
-together), which the chapter gives as the load of a failure of cooling.  The relief sizing of the engine evaluates a blocked outlet and a fire
-and refuses a failure of cooling by name (\file{src/postProcessing/sizing/ReliefValveSize.cpp}), so the chapter sizes no device.  The temperature
+together), which the chapter gives as the vapour a failure of cooling leaves without a condenser.  The relief sizing of the engine takes a larger flow
+for that cause, the same heat over the latent heat at the relieving pressure (\S\ref{sec:relief-cooling}); these cases declare no relief
+valve, so the chapter sizes no device.  The temperature
 profile of step~10 is a recorded run of the sibling case, held equal to the golden temperatures at its two ends.  \emph{Validity}: the rated tray
 is the plant's two-pass valve tray at the built diameter; the engine does not check valve weeping, and the case holds one pressure on every stage, so the
 pressure drop it reports is not fed back to the equilibrium.  The key compositions agree with the plant's within the rounding of its tables; the two minor
@@ -56243,6 +56244,32 @@ $\theta$ is the central angle of the liquid's segment.  A drum sized by \code{dr
 item that publishes no orientation is taken standing and the run says so.  The difference is small half full and is not
 small elsewhere: at 20\,\% full a lying shell is wetted over 34\,\% of its circumference, a standing one over 20\,\% of
 its wall.  The whole wetted area is taken, with no limit on the height the flames reach, which errs on the large side.
+
+\subsection{Cooling failure of a column}\label{sec:relief-cooling}
+The condenser of a column stops, and the heat $\dot Q_c$ it removed in the run has nowhere to go but the vapour.  All of it
+is taken as latent heat of the overhead at the relieving pressure:
+\begin{equation}
+W = \frac{\dot Q_c\,M_D}{\lambda(T_1)},\qquad T_1 = T_\mathrm{dew}(P_1, x_D),\qquad
+\lambda(T_1) = \sum_i x_{D,i}\,\lambda_i(T_1). \label{eq:relief-cooling}
+\end{equation}
+The vapour that reaches the valve is that of the top tray.  Below a total condenser it has the composition $x_D$ of the
+distillate, and it is at its dew point.  A partial condenser and a column with a decanter are refused: no stream of the
+run carries the composition of their overhead.  $\lambda_i$ is taken as in \S\ref{sec:relief-fire}.
+
+\paragraph{The load is an upper bound.}  The run prints three facts beside it and takes credit for none.  (1)~The
+overhead in normal operation, $V_\mathrm{top}M_D$ with $V_\mathrm{top}=D(1+R)$.  (2)~The vapour the reboiler's own duty
+would boil at $P_1$, and the temperature of the bottoms there: when the utility arrives colder than that, the
+reboiler cannot boil at all.  (3)~The vapour fraction of the feed in the run and its bubble point at $P_1$: a feed that
+brought heat as vapour may arrive as a liquid.
+
+\paragraph{Why it is larger than the overhead.}  On the column of
+\file{tutorials/steady/distillation/column17b\_relief\_scenarios} (benzene and toluene, 1\,atm, set pressure 2\,bar
+gauge) $\dot Q_c = 1311.58$\,kW, $T_1 = 398.7$\,K, $\lambda = 28\,192$\,kJ/kmol and $M_D = 78.80$\,kg/kmol give
+13\,198\,kg/h, against 11\,820\,kg/h of overhead: 12\,\% more.  The rise of pressure lowers $\lambda$ from 30\,871 to
+28\,192\,kJ/kmol, which is 9.5\,\%.  The other 2\,\% is not physics: the run condensed the overhead with the latent heat
+of an ideal-gas package, $\dot Q_c/V_\mathrm{top} = 31\,478$\,kJ/kmol (\code{cooling\_lambda\_run}), and
+\eqref{eq:relief-cooling} divides by the correlation of the substance records.  The valve needs 3840\,mm$^2$; the larger
+of the two blocked liquid outlets needs 105.
 
 \subsection{What the sizer does not do}\label{sec:relief-limits}
 The required area is published and no lettered orifice is chosen: the letter areas are a table of API~STD~526, a

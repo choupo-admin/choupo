@@ -3114,6 +3114,51 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \end{tutgolden}
 
 \clearpage
+\tutentry{column17b\_relief\_scenarios}{tutorials/steady/distillation/column17b\_relief\_scenarios}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column17) at (0.0,-0.0) {\textbf{column17}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column17.west)+(-1.05,0.00)$) -- ($(column17.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column17.east)+(0,-0.17)$) -- ($(column17.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column17.east)+(0,0.17)$) -- ($(column17.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Relief valve of a distillation column: a failed condenser against two blocked outlets}
+\begin{tutnarrative}
+the column of column17\_exchanger\_design, unchanged, with a RELIEF VALVE on its shell.
+
+The benzene/toluene column below is column17's to the last key. What changes is system/postDict: the last entry sizes one pressure-relief valve for the shell, on three causes of overpressure the case declares:
+
+the cooling of the condenser fails; the distillate line is blocked; the bottoms line is blocked.
+
+The question: which cause sets the size of the valve, and what does the column really make when nothing condenses any more? Read the README.
+
+\end{tutnarrative}
+\tutreadme{The benzene and toluene column of column17\_exchanger\_design (15 stages, reflux ratio 2, 50 kmol/h of distillate at 1 atm), unchanged, with one pressure-relief valve on its shell. A relief valve opens by itself when the pressure reaches its set pressure, here 2 bar gauge, the design pressure of the shell. It must pass whatever the column makes at that moment.}
+\tutreadme{Three causes are declared in system/postDict: the cooling of the condenser fails, the distillate line is blocked, the bottoms line is blocked. The engine computes the three and keeps the largest area.}
+\tutreadme{Before you run it: which of the three asks for the largest valve, and by how much?}
+\tutreadme{The failed condenser governs. Its flow is three times that of the blocked bottoms and its area is 36 times larger: a kilogram of vapour needs far more room than a kilogram of liquid.}
+\tutreadme{In the run the condenser removes 1312 kW. When it stops, that heat leaves as latent heat of the overhead vapour, which has the composition of the distillate and sits at its dew point at the relieving pressure:}
+\tutreadme{That is 12 \% more than the 11820 kg/h of vapour that leaves the top of the column in normal operation. Two things make the difference, and only one is physics:}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.514100302}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.247899371}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column17}{B}{0.0138888888889}
+\goldrow{kpi}{column17}{D}{0.0138888888889}
+\goldrow{kpi}{column17}{L\_rect}{0.0277777777778}
+\goldrow{kpi}{column17}{L\_strip}{0.0361877251337}
+\goldrow{kpi}{column17}{Q\_condensate\_m3\_s}{0.00403798363642}
+\goldrow{kpi}{column17}{Q\_condenser\_kW}{-1311.577642}
+\goldrow{kpi}{column17}{Q\_reboiler\_kW}{683.969927082}
+\goldrow{kpi}{column17}{Q\_reboiler\_ownEnvelope\_kW}{757.349557139}
+\goldmore{216}
+\end{tutgolden}
+
+\clearpage
 \tutentry{column18\_partial\_condenser}{tutorials/steady/distillation/column18\_partial\_condenser}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

@@ -124,6 +124,7 @@ FIXTURE_SRC = ROOT / "tutorials" / "steady" / "flash" / "flash01_benzene_toluene
 #  A drum that publishes its orientation, and an exchanger whose two sides run
 #  at two pressures: the bases of arm (d).  Each is copied, its postDict
 #  replaced, and nothing of it is edited in place.
+COL = ROOT / "tutorials/steady/distillation/column17b_relief_scenarios"
 DRUM_SRC = ROOT / "tutorials" / "steady" / "flash" / "flash22_drum_sizing_benzene_toluene"
 HX_SRC = ROOT / "tutorials" / "steady" / "heat" / "heatExchanger06_gas_cooler_in_tubes"
 HEADER = ROOT / "src" / "postProcessing" / "sizing" / "ReliefArithmetic.H"
@@ -571,7 +572,8 @@ def fixture(td, name, body, src=FIXTURE_SRC, edit=None):
         if t.count(edit[1]) != 1:
             raise RuntimeError("%s: %r is not there once" % (f, edit[1]))
         f.write_text(t.replace(edit[1], edit[2]))
-    (d / "system" / "postDict").write_text("sizing\n{\n    units\n    (\n" + body
+    if body is not None:        # None: the case's own post-processing
+        (d / "system" / "postDict").write_text("sizing\n{\n    units\n    (\n" + body
                                            + "    );\n}\n" + COSTING)
     r = subprocess.run([str(ROOT / "choupoSolve"), "."], capture_output=True, text=True,
                        cwd=str(d), env=ENV)
@@ -622,6 +624,8 @@ def arm_c():
             ("order", PSV % {"extra": "", "scen": GOOD_SCEN} + vessel, "AFTER the unit's own sizing entry"),
             ("tubeRupture", vessel + PSV % {"extra": "", "scen": "{ scenario tubeRupture; }"},
              "unverified"),
+            ("coolingNoCondenser", vessel + PSV % {"extra": "", "scen": "{ scenario coolingFailure; }"},
+             "no condensing to lose"),
             ("unnamedOutlet", vessel + PSV % {"extra": "", "scen": "{ scenario blockedOutlet; }"},
              "name the one that closes"),
             ("supercriticalFire", VESSEL % {"pd": "60", "inv": INV}
@@ -718,11 +722,70 @@ def arm_d():
     return n
 
 
+# ---------------------------------------------------------------------------
+#  (e) the column whose condenser fails (C645)
+# ---------------------------------------------------------------------------
+def kpis_of(out, unit):
+    """The numbers of one unit's KPI block in the result JSON."""
+    m = re.search(r'"kpis": \{.*?"%s": \{(.*?)\}' % re.escape(unit), out, re.S)
+    return {k: float(x) for k, x in re.findall(r'"([A-Za-z_][A-Za-z0-9_]*)": *(-?[0-9][0-9.eE+-]*)',
+                                               m.group(1) if m else "")}
+
+
+def arm_e():
+    n = 0
+    with tempfile.TemporaryDirectory() as td:
+        d, out, rc = fixture(td, "column", None, COL)
+        n += 1
+        items = equipment(out)
+        if rc != 0 or "column17/psv_shell" not in items:
+            fails.append("(e) %s sizes no column17/psv_shell:\n%s" % (COL.name, out[-1200:]))
+            return n
+        check_valve("column17/psv_shell", items["column17/psv_shell"], items, "(e)")
+        v, k = items["column17/psv_shell"]["values"], kpis_of(out, "column17")
+        bt = Ideal("benzene", "toluene")
+        y, xb, zf = (mole_fractions(d, x) for x in ("distillate", "bottoms", "feed"))
+        P1 = v["cooling_P1_abs"] * 1e5
+        T1, M = bt.dew(y, P1), bt.molar_mass(y)
+        lam, V = bt.latent(y, T1), k["D"] * (1 + k["R"])
+        Qc, Qr = abs(k["Q_condenser_kW"]), k["Q_reboiler_kW"]
+        Tb = bt.bubble(xb, P1)
+        yb = {c: xb[c] * bt.psat(c, Tb) / P1 for c in xb}
+        for key, want in (("Qc", Qc), ("T1", T1), ("M", M), ("lambda", lam), ("W", Qc / lam * M * 3600),
+                          ("W_overhead", V * M * 3600), ("lambda_run", Qc / V), ("Q_reboiler", Qr),
+                          ("T_bottoms", Tb), ("W_reboiler", Qr / bt.latent(yb, Tb) * bt.molar_mass(yb) * 3600),
+                          ("feed_feed_T_bubble", bt.bubble(zf, P1))):
+            got = v.get("cooling_" + key, float("nan"))
+            if not rel(got, want) <= 1e-5:
+                fails.append("(e) cooling_%s is %.8g; the column's own duties and the records' constants give "
+                             "%.8g" % (key, got, want))
+        sheet = (d / "design" / "column17" / "psv_shell").read_text()
+        if "upper bound" not in sheet or "colder than that: it cannot boil the bottoms" not in out:
+            fails.append("(e) the load of a failed condenser is not called an upper bound, or the reboiler's "
+                         "utility is not compared with the bottoms' boiling point at P1")
+        d, out, rc = fixture(td, "partial", COLUMN_SHELL, COL,
+                             edit=("system/flowsheetDict", "P              1.01325 bar;",
+                                   "P              1.01325 bar;  condenser { type partial; }"))
+        n += 1
+        if "coolingFailure on a PARTIAL condenser" not in out or "column17/psv_shell" in equipment(out):
+            fails.append("(e) a cooling failure on a partial condenser is not refused:\n" + out[-900:])
+    return n
+
+
+COLUMN_SHELL = '''        { unitName column17;  type distillationColumn;  material carbonSteel;
+          designRules { traySpacing 0.50;   pressureDesign 2.0;  corrosionAllow 0.003;
+                        jointEfficiency 1.0;  trayMaterial carbonSteel; } }
+        { unitName column17;  type reliefValve;  material carbonSteel;
+          designRules { protects shell;  scenarios ( { scenario coolingFailure; } ); } }
+'''
+
+
 def main():
     arm_a()
     nb = arm_b()
     nc = arm_c()
     nd = arm_d()
+    ne = arm_e()
     if fails:
         print("check_relief_valve: FAILED")
         for f in fails:
@@ -738,13 +801,14 @@ def main():
           "the governing area the largest, no API 526 letter selected and the "
           "basis saying why), none is costed and the capital total stays complete; %d fixture "
           "runs: the sheet's relief {} block, a declared coefficient silent and an "
-          "undeclared one announced, and 5 refusals by name (order, tubeRupture, "
-          "an unnamed outlet, a supercritical fire case, a fire case with no "
+          "undeclared one announced, and 6 refusals by name (order, tubeRupture, "
+          "a cooling failure where nothing condenses, an unnamed outlet, a supercritical fire case, a fire case with no "
           "inventory); %d fixture runs on the item itself: the fire area of a drum as it "
           "lies and as it stands, and a set pressure below an outlet's own pressure "
-          "refused.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
+          "refused; %d fixture runs on a column whose condenser fails: load, dew point and "
+          "latent heat recomputed from the records, a partial condenser refused.  NOT CHECKED: API 520/521 and ASME VIII themselves (none "
           "was read), whether a scenario is credible, and the fluid properties "
-          "(the package's)." % (nb, CASE.name, nc, nd))
+          "(the package's)." % (nb, CASE.name, nc, nd, ne))
     return 0
 
 

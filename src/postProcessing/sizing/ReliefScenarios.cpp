@@ -249,6 +249,45 @@ scalar latentHeatOf(Context& c, const sVector& y, scalar T, scalar P,
     return lambda;
 }
 
+//  The bubble point of a liquid at the relieving pressure, on the case's
+//  package.  `Tseed` comes back as the temperature the search started from.
+BubblePoint::Result bubbleAt(Context& c, const sVector& x, scalar P1,
+                             scalar& Tseed)
+{
+    //  THE SEED OF THE BUBBLE-POINT SEARCH IS A SOLVER AID, AND IS SAID.
+    //  `BubblePoint::compute` evaluated the vapour fugacity at y = x
+    //  when this seed was written (it iterates the incipient vapour
+    //  from the Raoult K since 2026-11-15, EX-04, and the seed is kept
+    //  as the search's start), and below the liquid's own boiling
+    //  range the EoS then returned a LIQUID-like root for that
+    //  "vapour": measured on LetdownHP's
+    //  ammonia at 27.6 bar, sum K x falls through 1 a second, spurious
+    //  time near 250 K and the default seed (the mole-weighted normal
+    //  boiling point, 240 K) never reaches the real root at ~328 K.  So
+    //  the search starts from the saturation temperature of the
+    //  liquid's main component at P1 -- the pure-solvent answer, which
+    //  dissolved gases move DOWN by a few kelvin -- found on the same
+    //  package's own vapour-pressure curve.
+    std::size_t j = 0;
+    for (std::size_t i = 1; i < x.size(); ++i) if (x[i] > x[j]) j = i;
+    const Component& cj = c.tp.comp(j);
+    Tseed = 0.0;
+    if (c.tp.hasSaturationCurve(j))
+    {
+        solver::NROptions so;
+        so.tolerance = 1.0e-10;  so.maxIter = 100;
+        so.lower = 100.0;
+        so.upper = (cj.Tc() > 0.0) ? cj.Tc() : 1000.0;
+        so.bracket = true;  so.monotoneIncreasing = true;  so.maxStep = 25.0;
+        auto g  = [&](scalar T) { return std::log(c.tp.Psat(j, T) / P1); };
+        auto dg = [&](scalar T) { return (g(T + 1.0e-3) - g(T - 1.0e-3)) / 2.0e-3; };
+        const scalar T0 = (cj.Tb() > 0.0) ? cj.Tb() : 300.0;
+        const auto rs0 = solver::newton1D(g, dg, T0, so);
+        if (rs0.converged) Tseed = rs0.x;
+    }
+    return BubblePoint::compute(c.tp, x, P1, Tseed);
+}
+
 } // anonymous namespace
 
 //  ---- blockedOutlet ---------------------------------------------------------
@@ -422,35 +461,8 @@ void fire(Context& c, const DictPtr& entry, ReliefScenario& row)
               " does not BOIL there, so there is no latent heat to"
               " divide the fire's heat by; a supercritical fire case is"
               " a transient calculation this sizer does not do.");
-    //  THE SEED OF THE BUBBLE-POINT SEARCH IS A SOLVER AID, AND IS SAID.
-    //  `BubblePoint::compute` evaluated the vapour fugacity at y = x
-    //  when this seed was written (it iterates the incipient vapour
-    //  from the Raoult K since 2026-11-15, EX-04, and the seed is kept
-    //  as the search's start), and below the liquid's own boiling
-    //  range the EoS then returned a LIQUID-like root for that
-    //  "vapour": measured on LetdownHP's
-    //  ammonia at 27.6 bar, sum K x falls through 1 a second, spurious
-    //  time near 250 K and the default seed (the mole-weighted normal
-    //  boiling point, 240 K) never reaches the real root at ~328 K.  So
-    //  the search starts from the saturation temperature of the
-    //  liquid's main component at P1 -- the pure-solvent answer, which
-    //  dissolved gases move DOWN by a few kelvin -- found on the same
-    //  package's own vapour-pressure curve.
     scalar Tseed = 0.0;
-    if (c.tp.hasSaturationCurve(j))
-    {
-        solver::NROptions so;
-        so.tolerance = 1.0e-10;  so.maxIter = 100;
-        so.lower = 100.0;
-        so.upper = (cj.Tc() > 0.0) ? cj.Tc() : 1000.0;
-        so.bracket = true;  so.monotoneIncreasing = true;  so.maxStep = 25.0;
-        auto g  = [&](scalar T) { return std::log(c.tp.Psat(j, T) / P1); };
-        auto dg = [&](scalar T) { return (g(T + 1.0e-3) - g(T - 1.0e-3)) / 2.0e-3; };
-        const scalar T0 = (cj.Tb() > 0.0) ? cj.Tb() : 300.0;
-        const auto rs0 = solver::newton1D(g, dg, T0, so);
-        if (rs0.converged) Tseed = rs0.x;
-    }
-    const auto bp = BubblePoint::compute(c.tp, x, P1, Tseed);
+    const auto bp = bubbleAt(c, x, P1, Tseed);
     if (!bp.converged || bp.y.size() != x.size())
         throw std::runtime_error(c.who + ": scenario fire: the bubble point"
             " of '" + hl.stream + "' at the relieving pressure "
@@ -504,6 +516,167 @@ void fire(Context& c, const DictPtr& entry, ReliefScenario& row)
     c.d.set("fire_T1",     Tb,         "K");
     row.W_kg_h = W_kg_h;  row.P1_Pa = P1;  row.T1_K = Tb;
     passVapour(c, row, bp.y);
+}
+
+//  ---- coolingFailure --------------------------------------------------------
+//
+//  THE LOAD IS AN UPPER BOUND, AND IS CALLED ONE.  Every kilowatt the
+//  condenser removed in the run leaves instead as the latent heat of overhead
+//  vapour at P1.  That is more than the column can really make at P1: the
+//  reboiler works against a hotter bottoms, and a feed that arrived partly
+//  vaporised may be a liquid there.  Neither is credited; both are printed.
+void coolingFailure(Context& c, const DictPtr&, ReliefScenario& row)
+{
+    const std::string p = "cooling";
+    row.prefix = p;
+    c.claim(p);
+
+    const auto kit = c.result.kpis.find(c.unit.name);
+    const auto kpi = [&](const char* k, scalar& v)
+    {
+        if (kit == c.result.kpis.end()) return false;
+        const auto it = kit->second.find(k);
+        if (it == kit->second.end()) return false;
+        v = it->second;
+        return true;
+    };
+    scalar Qc = 0.0, partial = 0.0, D = 0.0, R = 0.0, Vtop = 0.0, dummy = 0.0;
+    if (!kpi("Q_condenser_kW", Qc) || !(std::abs(Qc) > 0.0))
+        throw std::runtime_error(c.who + ": scenario coolingFailure needs the"
+            " duty of the unit's condenser, and this unit publishes no"
+            " `Q_condenser_kW`: there is no condensing to lose here.");
+    if (kpi("condenserPartial", partial) && partial > 0.5)
+        throw std::runtime_error(c.who + ": scenario coolingFailure on a PARTIAL"
+            " condenser: the overhead vapour is then neither the distillate nor"
+            " the reflux, and no stream of the run carries its composition.  A"
+            " total condenser is computed.");
+    if (kpi("decanterSplit", dummy))
+        throw std::runtime_error(c.who + ": scenario coolingFailure on a column"
+            " with a decanter: the overhead is not the distillate's composition"
+            " there, and no stream of the run carries it.");
+    if (c.unit.outs.empty())
+        throw std::runtime_error(c.who + ": the unit has no distillate stream.");
+    const std::string& sName = c.unit.outs.front();
+    const auto sit = c.result.streams.find(sName);
+    if (sit == c.result.streams.end())
+        throw std::runtime_error(c.who + ": the distillate '" + sName
+            + "' is not in the solved flowsheet.");
+    const ProcessStream& s = sit->second;
+    if (s.vf > 1.0e-9)
+        throw std::runtime_error(c.who + ": scenario coolingFailure: the"
+            " distillate '" + sName + "' leaves with vapour (fraction "
+            + fmt(s.vf) + "), so the condenser is not total and the overhead's"
+              " composition is no stream of the run.");
+    row.stream = sName;
+
+    //  The overhead of a total condenser has the distillate's composition and
+    //  is at its DEW POINT; at P1 the same.
+    const sVector& y = s.z;
+    row.P1_Pa = reliefMath::relievingPressureAbs(c.Pset_g, false);
+    std::string how;
+    row.T1_K = relievedAt(c, p, y, s.T, row.P1_Pa, how);
+    if (how.empty() || c.d.values.count(p + "_T_dew") == 0)
+        throw std::runtime_error(c.who + ": scenario coolingFailure: the"
+            " overhead has no dew point at the relieving pressure "
+            + fmt(row.P1_Pa * 1e-5) + " bar abs on the case's package, so it"
+              " has no latent heat to divide the lost duty by.");
+    std::string latentHow;
+    const scalar lambda = latentHeatOf(c, y, row.T1_K, row.P1_Pa, latentHow);
+    if (!(lambda > 0.0))
+        throw std::runtime_error(c.who + ": scenario coolingFailure: the"
+            " overhead carries no latent heat at " + fmt(row.T1_K) + " K.");
+    const scalar M = MWmix(y, c.tp);
+    const scalar Q = std::abs(Qc) * 1.0e3;                    // W
+    row.W_kg_h = Q / lambda * 1.0e-3 * M * 3600.0;
+
+    c.d.set(p + "_Qc",     std::abs(Qc), "kW");
+    c.d.set(p + "_lambda", lambda,       "kJ/kmol");          // = J/mol
+    std::cout << "  [relief] reliefValve '" << c.unitName << "' cooling: the"
+                 " condenser's " << fmt(Q * 1e-3) << " kW leave as overhead"
+                 " vapour of '" << sName << "' at its dew point "
+              << fmt(row.T1_K) << " K at P1 = " << fmt(row.P1_Pa * 1e-5)
+              << " bar abs; latent heat " << fmt(lambda) << " kJ/kmol ("
+              << latentHow << ") -> W = " << fmt(row.W_kg_h)
+              << " kg/h, an UPPER BOUND.  Facts, not credits:\n";
+
+    //  THE FACTS, PRINTED BESIDE THE BOUND.  (1) the normal overhead.
+    if (!kpi("V_rect", Vtop) && kpi("D", D) && kpi("R", R)) Vtop = D * (1.0 + R);
+    if (Vtop > 0.0)
+    {
+        const scalar lambdaRun = Q / (Vtop * 1.0e3);          // J/mol
+        c.d.set(p + "_W_overhead", Vtop * M * 3600.0, "kg/h");
+        c.d.set(p + "_lambda_run", lambdaRun, "kJ/kmol");
+        std::cout << "      the overhead of the run is " << fmt(Vtop * M * 3600.0)
+                  << " kg/h (Q_c over it: " << fmt(lambdaRun) << " kJ/kmol, the"
+                     " package's own condensation at the run's pressure)\n";
+    }
+    //  (2) what the reboiler's duty can boil at P1.
+    scalar Qr = 0.0;
+    if (kpi("Q_reboiler_kW", Qr) && Qr > 0.0 && c.unit.outs.size() > 1)
+    {
+        const auto bit = c.result.streams.find(c.unit.outs[1]);
+        if (bit != c.result.streams.end() && bit->second.vf <= 1.0e-9)
+        {
+            scalar seed = 0.0;
+            const auto bp = bubbleAt(c, bit->second.z, row.P1_Pa, seed);
+            std::string h2;
+            const scalar lb = bp.converged
+                ? latentHeatOf(c, bp.y, bp.T, row.P1_Pa, h2) : 0.0;
+            if (lb > 0.0)
+            {
+                const scalar Wr = Qr / lb * MWmix(bp.y, c.tp) * 3600.0;
+                c.d.set(p + "_Q_reboiler", Qr,   "kW");
+                c.d.set(p + "_T_bottoms",  bp.T, "K");
+                c.d.set(p + "_W_reboiler", Wr,   "kg/h");
+                std::cout << "      the reboiler's " << fmt(Qr) << " kW boil "
+                          << fmt(Wr) << " kg/h of '" << c.unit.outs[1]
+                          << "' at P1, which boils there at " << fmt(bp.T)
+                          << " K";
+                for (const auto& [id, sz] : c.result.sizings)
+                    if (sz.unitName == c.unitName && sz.equipmentTag == "reboiler")
+                        for (const auto* side : { &sz.exchanger.tube, &sz.exchanger.shell })
+                            if (!side->utility.empty() && side->Tin > 0.0)
+                            {
+                                c.d.set(p + "_T_utility", side->Tin, "K");
+                                std::cout << "; its utility '" << side->utility
+                                          << "' arrives at " << fmt(side->Tin)
+                                          << " K"
+                                          << (side->Tin <= bp.T
+                                              ? ", colder than that: it cannot"
+                                                " boil the bottoms at P1" : "");
+                            }
+                std::cout << "\n";
+            }
+        }
+    }
+    //  (3) each feed: how much of it was vapour in the run, and where it boils
+    //  at P1.
+    for (const auto& f : c.unit.ins)
+    {
+        const auto it = c.result.streams.find(f);
+        if (it == c.result.streams.end()) continue;
+        scalar seed = 0.0;
+        const auto bp = bubbleAt(c, it->second.z, row.P1_Pa, seed);
+        const std::string k = p + "_feed_" + keyFragment(f);
+        c.d.set(k + "_vf", it->second.vf, "-");
+        std::cout << "      feed '" << f << "' arrives at " << fmt(it->second.T)
+                  << " K with vapour fraction " << fmt(it->second.vf);
+        if (bp.converged)
+        {
+            c.d.set(k + "_T_bubble", bp.T, "K");
+            std::cout << "; at P1 it boils at " << fmt(bp.T) << " K"
+                      << (it->second.T < bp.T ? ", so it would enter as a liquid"
+                                              : "");
+        }
+        std::cout << "\n";
+    }
+
+    c.d.set(p + "_W",      row.W_kg_h,       "kg/h");
+    c.d.set(p + "_P1_abs", row.P1_Pa * 1e-5, "bar");
+    c.d.set(p + "_T1",     row.T1_K,         "K");
+    row.note = "upper bound: the whole condenser duty as latent heat at P1, no"
+               " credit for the reboiler or the feed";
+    passVapour(c, row, y);
 }
 
 } // namespace reliefScenario

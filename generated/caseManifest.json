@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2237,
+  "cases": 2238,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -28863,6 +28863,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column17b_relief_scenarios": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/column18_partial_condenser": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38270,6 +38284,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
@@ -39105,6 +39120,7 @@
     "tutorials/steady/distillation/column15_klemola_ideal_trays",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column19_mtbe_reactive_mesh",
     "tutorials/steady/distillation/column20_mtbe_kinetic_mesh",
@@ -42573,6 +42589,7 @@
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column16_declared_interior",
     "tutorials/steady/distillation/column17_exchanger_design",
+    "tutorials/steady/distillation/column17b_relief_scenarios",
     "tutorials/steady/distillation/column18_partial_condenser",
     "tutorials/steady/distillation/column22_wide_boiling_retry",
     "tutorials/steady/distillation/column25_near_singular_spec_refusal",

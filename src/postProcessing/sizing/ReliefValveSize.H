@@ -43,7 +43,7 @@ Description
 
     THE SCENARIOS ARE DECLARED, because which causes of overpressure are
     CREDIBLE for an item is the designer's judgement and no converged state
-    can decide it.  Two are implemented:
+    can decide it.  Three are implemented:
 
       blockedOutlet   the outlet named (`outlet <stream>;`, or the unit's only
                       outlet) closes while everything upstream keeps coming:
@@ -84,9 +84,17 @@ Description
                       latent heat to divide by: REFUSED by name (a supercritical
                       fire case is a different, transient calculation).
 
+      coolingFailure  a column's condenser stops: every kilowatt it removed
+                      leaves as latent heat of the overhead, the
+                      distillate's composition at its dew point at P1.  An
+                      UPPER BOUND, and called one; the overhead of the run,
+                      what the reboiler can boil at P1 and the feed's state
+                      there are printed as facts.  A partial condenser is
+                      refused.
+
     NAMED AND REFUSED: tubeRupture (the 2/3 versus 10/13 rule is unverified,
     DEV.md 4c C61), controlValveFailure (needs the valve's capacity, which no
-    case declares), coolingFailure / refluxFailure, runawayReaction (two-phase
+    case declares), refluxFailure, runawayReaction (two-phase
     venting), thermalExpansion.
 
     THE FLUID PROPERTIES ARE THE CASE'S.  Z is the package's EoS vapour root

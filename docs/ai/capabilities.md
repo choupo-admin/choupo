@@ -56,6 +56,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - From the calculated to the bought, as a lesson (margin ...)
 - Why utilities far from ambient cost more, why hot heat ...
 - Which working fluid a heat pump should use: coefficient of ...
+- A pressure-relief valve and the causes of overpressure (PSV, safety ...)
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 

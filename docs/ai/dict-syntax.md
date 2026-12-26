@@ -1015,7 +1015,7 @@ REQUIRED; `L_over_D` else announced default; `catalystBulkDensity` and
 refused by name at cost time when absent), and `vessel`, whose
 `spaceVelocity` REQUIRES `spaceVelocityBasis normal|actual;` since 2026-10-05;
 and, since 2026-10-11, `reliefValve` (one more item of a unit already sized:
-`scenarios ( { scenario blockedOutlet|fire; ... } )` REQUIRED, the set
+`scenarios ( { scenario blockedOutlet|fire|coolingFailure; ... } )` REQUIRED, the set
 pressure READ from the protected item, the coefficients announced when
 defaulted, NOT costed).
 
