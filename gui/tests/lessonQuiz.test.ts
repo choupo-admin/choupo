@@ -84,6 +84,7 @@ import { EMISSION_QUIZ, EMISSION_STEPS } from "../src/ui/methods/gasEmissionsLes
 import { VACUUM_QUIZ, VACUUM_STEPS } from "../src/ui/methods/vacuumSystemLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
 import { TITRATION_QUIZ, TITRATION_STEPS } from "../src/ui/methods/titrationCurveLesson.js";
+import { FITTING_QUIZ, FITTING_STEPS } from "../src/ui/methods/modelFittingLesson.js";
 import { NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
 import { WINDOW_QUIZ, WINDOW_STEPS } from "../src/ui/methods/operatingWindowLesson.js";
 import { LAYERS_QUIZ, LAYERS_STEPS } from "../src/ui/methods/layersOfProtectionLesson.js";
@@ -770,6 +771,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "titration-curve": {
     quiz: TITRATION_QUIZ, quizName: "TITRATION_QUIZ", lesson: TITRATION_STEPS, lessonName: "TITRATION_STEPS",
     file: "src/ui/methods/TitrationCurveTool.tsx",
+  },
+  "model-fitting": {
+    quiz: FITTING_QUIZ, quizName: "FITTING_QUIZ", lesson: FITTING_STEPS, lessonName: "FITTING_STEPS",
+    file: "src/ui/methods/ModelFittingTool.tsx",
   },
   "networks-in-thermodynamics": {
     quiz: NETWORKS_QUIZ, quizName: "NETWORKS_QUIZ", lesson: NETWORKS_STEPS, lessonName: "NETWORKS_STEPS",

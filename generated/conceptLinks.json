@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 462,
-  "linkCount": 1918,
-  "chapterCount": 202,
+  "conceptCount": 466,
+  "linkCount": 1937,
+  "chapterCount": 203,
   "concepts": [
     {
       "id": "exact-differential",
@@ -966,6 +966,10 @@
         {
           "tool": "networks-in-thermodynamics",
           "marks": 1
+        },
+        {
+          "tool": "model-fitting",
+          "marks": 1
         }
       ]
     },
@@ -980,7 +984,12 @@
       "toolLabel": "Networks inside thermodynamics",
       "key": "one-step-of-training-by-hand",
       "title": "One step of training, by hand",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "overfitting",
@@ -993,7 +1002,90 @@
       "toolLabel": "Networks inside thermodynamics",
       "key": "one-step-of-training-by-hand",
       "title": "One step of training, by hand",
+      "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "family-of-measurements",
+      "name": "Family of measurements",
+      "terms": [
+        "family of measurements",
+        "families of measurements"
+      ],
+      "not": [],
+      "tool": "model-fitting",
+      "toolLabel": "One table, many measurements",
+      "key": "one-table-must-serve-every-measurement",
+      "title": "One table must serve every measurement",
+      "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-property-ledger",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "family-balance",
+      "name": "Balance between families",
+      "terms": [
+        "balance between the families",
+        "balance between families"
+      ],
+      "not": [],
+      "tool": "model-fitting",
+      "toolLabel": "One table, many measurements",
+      "key": "unlike-things-in-one-sum-a-scale-and-a-balance",
+      "title": "Unlike things in one sum: a scale and a balance",
+      "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "species-list",
+      "name": "List of numbers of a species",
+      "terms": [
+        "list of numbers for each species",
+        "vector of a species"
+      ],
+      "not": [],
+      "tool": "model-fitting",
+      "toolLabel": "One table, many measurements",
+      "key": "a-number-for-each-pair-or-a-short-list-for-each-species",
+      "title": "A number for each pair, or a short list for each species",
       "linkedFrom": []
+    },
+    {
+      "id": "sealed-test",
+      "name": "Sealed test",
+      "terms": [
+        "sealed test"
+      ],
+      "not": [],
+      "tool": "model-fitting",
+      "toolLabel": "One table, many measurements",
+      "key": "the-honest-test-written-before-the-fit",
+      "title": "The honest test, written before the fit",
+      "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        },
+        {
+          "tool": "two-electrolyte-rulers",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "normal-cubic-meter",
@@ -1742,6 +1834,10 @@
           "marks": 1
         },
         {
+          "tool": "model-fitting",
+          "marks": 1
+        },
+        {
           "tool": "titration-curve",
           "marks": 1
         },
@@ -2163,6 +2259,10 @@
           "marks": 1
         },
         {
+          "tool": "model-fitting",
+          "marks": 1
+        },
+        {
           "tool": "open-molecular-tools",
           "marks": 1
         },
@@ -2237,6 +2337,10 @@
       "key": "what-the-word-excess-means",
       "title": "What the word excess means",
       "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        },
         {
           "tool": "two-electrolyte-rulers",
           "marks": 1
@@ -3415,7 +3519,12 @@
       "toolLabel": "Model choice",
       "key": "two-pans-what-a-model-asks-and-what-it-gives",
       "title": "Two pans: what a model asks and what it gives",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "pair-parameter",
@@ -4224,6 +4333,10 @@
         },
         {
           "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
+          "tool": "model-fitting",
           "marks": 1
         },
         {
@@ -6446,6 +6559,10 @@
       "title": "The molality scale and the chemical potential of an ion",
       "linkedFrom": [
         {
+          "tool": "model-fitting",
+          "marks": 1
+        },
+        {
           "tool": "titration-curve",
           "marks": 1
         },
@@ -6568,6 +6685,10 @@
       "key": "ionic-strength-and-the-mean-activity-coefficient",
       "title": "Ionic strength and the mean activity coefficient",
       "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        },
         {
           "tool": "salt-mixing",
           "marks": 1
@@ -8781,6 +8902,10 @@
       "title": "Debye-Hückel limiting law",
       "linkedFrom": [
         {
+          "tool": "model-fitting",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -8877,6 +9002,10 @@
       "key": "comparison-with-measured-tables",
       "title": "Comparison with measured tables",
       "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        },
         {
           "tool": "isopiestic-method",
           "marks": 1
@@ -13489,7 +13618,12 @@
       "toolLabel": "Crystallization",
       "key": "yield-and-mass-balance-cooling-evaporation-antisolvent",
       "title": "Yield and mass balance: cooling, evaporation, antisolvent",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "model-fitting",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "nucleation-rate",
@@ -14190,6 +14324,10 @@
           "marks": 1
         },
         {
+          "tool": "model-fitting",
+          "marks": 1
+        },
+        {
           "tool": "thermo-experiments",
           "marks": 2
         },
@@ -14835,6 +14973,81 @@
         {
           "concept": "predictive-model",
           "in": "Without a pair: what the engine does today"
+        }
+      ]
+    },
+    {
+      "tool": "model-fitting",
+      "label": "One table, many measurements",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "model-parameter",
+          "in": "A formula with a table of numbers"
+        },
+        {
+          "concept": "excess-property",
+          "in": "A formula with a table of numbers"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "A formula with a table of numbers"
+        },
+        {
+          "concept": "uniquac",
+          "in": "A formula with a table of numbers"
+        },
+        {
+          "concept": "osmotic-coefficient",
+          "in": "One table must serve every measurement"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "One table must serve every measurement"
+        },
+        {
+          "concept": "backpropagation",
+          "in": "Sending each error back to the table"
+        },
+        {
+          "concept": "family-of-measurements",
+          "in": "Unlike things in one sum: a scale and a balance"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "A number for each pair, or a short list for each species"
+        },
+        {
+          "concept": "molality",
+          "in": "A number for each pair, or a short list for each species"
+        },
+        {
+          "concept": "neural-network",
+          "in": "The third step: a small network, and when it is needed"
+        },
+        {
+          "concept": "overfitting",
+          "in": "The honest test, written before the fit"
+        },
+        {
+          "concept": "antisolvent",
+          "in": "The hardest target: salt, water, alcohol, a crystal and temperature"
+        },
+        {
+          "concept": "debye-huckel-limiting-law",
+          "in": "The hardest target: salt, water, alcohol, a crystal and temperature"
+        },
+        {
+          "concept": "family-balance",
+          "in": "The hardest target: salt, water, alcohol, a crystal and temperature"
+        },
+        {
+          "concept": "sealed-test",
+          "in": "The hardest target: salt, water, alcohol, a crystal and temperature"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "The hardest target: salt, water, alcohol, a crystal and temperature"
         }
       ]
     },
@@ -18302,6 +18515,10 @@
           "in": "Where does each stop in concentration?"
         },
         {
+          "concept": "sealed-test",
+          "in": "Another solvent, or a salt with no data?"
+        },
+        {
           "concept": "excess-property",
           "in": "What does one function buy?"
         },
@@ -18383,6 +18600,10 @@
         {
           "concept": "solubility-product",
           "in": "Four equipments come to the ledger"
+        },
+        {
+          "concept": "family-of-measurements",
+          "in": "Where the numbers of the model come from"
         }
       ]
     },

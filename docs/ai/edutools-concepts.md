@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 462 concepts, each with one home section, and 1918 links to them from the prose of 202 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 466 concepts, each with one home section, and 1937 links to them from the prose of 203 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -55,9 +55,13 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Sludge age (`sludge-age`) | - | `effluent-treatment`: A tank that grows its own catalyst (`step=a-tank-that-grows-its-own-catalyst`) | 0 chapters |
 | Monod equation (`monod-equation`) | Monod's equation | `effluent-treatment`: A tank that grows its own catalyst (`step=a-tank-that-grows-its-own-catalyst`) | 0 chapters |
 | Activated sludge (`activated-sludge`) | - | `effluent-treatment`: Oxygen or sludge: the load goes somewhere (`step=oxygen-or-sludge-the-load-goes-somewhere`) | 0 chapters |
-| Neural network (`neural-network`) | neural networks | `networks-in-thermodynamics`: From a straight line to a bent line (`step=from-a-straight-line-to-a-bent-line`) | 1 chapters |
-| Backpropagation (`backpropagation`) | - | `networks-in-thermodynamics`: One step of training, by hand (`step=one-step-of-training-by-hand`) | 0 chapters |
-| Overfitting (`overfitting`) | - | `networks-in-thermodynamics`: One step of training, by hand (`step=one-step-of-training-by-hand`) | 0 chapters |
+| Neural network (`neural-network`) | neural networks | `networks-in-thermodynamics`: From a straight line to a bent line (`step=from-a-straight-line-to-a-bent-line`) | 2 chapters |
+| Backpropagation (`backpropagation`) | - | `networks-in-thermodynamics`: One step of training, by hand (`step=one-step-of-training-by-hand`) | 1 chapters |
+| Overfitting (`overfitting`) | - | `networks-in-thermodynamics`: One step of training, by hand (`step=one-step-of-training-by-hand`) | 1 chapters |
+| Family of measurements (`family-of-measurements`) | families of measurements | `model-fitting`: One table must serve every measurement (`step=one-table-must-serve-every-measurement`) | 2 chapters |
+| Balance between families (`family-balance`) | balance between the families | `model-fitting`: Unlike things in one sum: a scale and a balance (`step=unlike-things-in-one-sum-a-scale-and-a-balance`) | 1 chapters |
+| List of numbers of a species (`species-list`) | list of numbers for each species, vector of a species | `model-fitting`: A number for each pair, or a short list for each species (`step=a-number-for-each-pair-or-a-short-list-for-each-species`) | 0 chapters |
+| Sealed test (`sealed-test`) | - | `model-fitting`: The honest test, written before the fit (`step=the-honest-test-written-before-the-fit`) | 2 chapters |
 | Normal cubic meter (`normal-cubic-meter`) | normal cubic meters | `gas-emissions`: A milligram in which cubic meter? (`step=a-milligram-in-which-cubic-meter`) | 1 chapters |
 | Reference oxygen level (`reference-oxygen`) | reference oxygen | `gas-emissions`: A milligram in which cubic meter? (`step=a-milligram-in-which-cubic-meter`) | 0 chapters |
 | Air ratio (`air-ratio`) | - | `gas-emissions`: A milligram in which cubic meter? (`step=a-milligram-in-which-cubic-meter`) | 0 chapters |
@@ -82,14 +86,14 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Residual of a fitted point (`fit-residual`) | residual of point k | `database-to-parameters`: Objective function (`step=objective-function`) | 1 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 10 chapters |
-| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 27 chapters |
+| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 28 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 18 chapters |
 | Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 5 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 6 chapters |
 | Wilson equation (`wilson-equation`) | Wilson | `local-composition`: Wilson equation (`step=wilson-equation`) | 7 chapters |
 | NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 18 chapters |
-| UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 16 chapters |
-| Excess property (`excess-property`) | excess properties | `excess-properties`: What the word excess means (`step=what-the-word-excess-means`) | 1 chapters |
+| UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 17 chapters |
+| Excess property (`excess-property`) | excess properties | `excess-properties`: What the word excess means (`step=what-the-word-excess-means`) | 2 chapters |
 | Excess enthalpy (`excess-enthalpy`) | excess enthalpies | `excess-properties`: The slope with temperature gives the heat of mixing (`step=the-slope-with-temperature-gives-the-heat-of-mixing`) | 8 chapters |
 | Excess entropy (`excess-entropy`) | - | `excess-properties`: What is left is the entropy (`step=what-is-left-is-the-entropy`) | 2 chapters |
 | Excess heat capacity (`excess-heat-capacity`) | - | `excess-properties`: The slope of the slope is a heat capacity (`step=the-slope-of-the-slope-is-a-heat-capacity`) | 1 chapters |
@@ -127,7 +131,7 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Chemical network (`chemical-network`) | chemical networks | `chemical-network`: A plant is a recipe (`step=a-plant-is-a-recipe`) | 1 chapters |
 | Sold unit value (`unit-value`) | sold unit values | `chemical-network`: A price walks down a chain (`step=a-price-walks-down-a-chain`) | 0 chapters |
 | Coupled products (`coupled-products`) | coupled product | `chemical-network`: Two products from one current (`step=two-products-from-one-current`) | 0 chapters |
-| Model parameter (`model-parameter`) | model parameters | `choosing-a-model`: Two pans: what a model asks and what it gives (`step=two-pans-what-a-model-asks-and-what-it-gives`) | 0 chapters |
+| Model parameter (`model-parameter`) | model parameters | `choosing-a-model`: Two pans: what a model asks and what it gives (`step=two-pans-what-a-model-asks-and-what-it-gives`) | 1 chapters |
 | Pair parameter (`pair-parameter`) | pair parameters, binary interaction parameter | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 6 chapters |
 | Predictive model (`predictive-model`) | predictive models | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 3 chapters |
 | Identifiability (`identifiability`) | identifiable | `choosing-a-model`: What one parameter buys, and whether the data can fix it (`step=what-one-parameter-buys-and-whether-the-data-can-fix-it`) | 1 chapters |
@@ -141,7 +145,7 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 12 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 23 chapters |
-| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 45 chapters |
+| Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 46 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 39 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
@@ -191,9 +195,9 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
 | Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 6 chapters |
 | Electroneutrality (`electroneutrality`) | electroneutral | `ionic-solutions`: Electroneutrality (`step=electroneutrality`) | 6 chapters |
-| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 15 chapters |
+| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 16 chapters |
 | Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
-| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
+| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 9 chapters |
 | pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 10 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
@@ -252,9 +256,9 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 3 chapters |
 | Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 2 chapters |
 | Isopiestic equilibrium (`isopiestic-equilibrium`) | - | `isopiestic-method`: The isopiestic chamber (`step=the-isopiestic-chamber`) | 1 chapters |
-| Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 6 chapters |
+| Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 7 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
-| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 4 chapters |
+| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 5 chapters |
 | Closed parameter set (`closed-parameter-set`) | closed set of parameters | `two-electrolyte-rulers`: What numbers does each ruler hold? (`step=what-numbers-does-each-ruler-hold`) | 0 chapters |
 | Relative enthalpy (`relative-enthalpy`) | - | `electrolyte-property-ledger`: The slope with temperature gives the heat (`step=the-slope-with-temperature-gives-the-heat`) | 0 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 17 chapters |
@@ -428,7 +432,7 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Ruth's law (`ruth-law`) | Ruth law | `filter-press-cycle`: Constant-pressure cake filtration (`step=constant-pressure-cake-filtration`) | 0 chapters |
 | Supersaturation (`supersaturation`) | supersaturation ratio | `crystallization`: Solubility and supersaturation (`step=solubility-and-supersaturation`) | 1 chapters |
 | Metastable zone (`metastable-zone`) | - | `crystallization`: Solubility and supersaturation (`step=solubility-and-supersaturation`) | 0 chapters |
-| Antisolvent (`antisolvent`) | - | `crystallization`: Yield and mass balance: cooling, evaporation, antisolvent (`step=yield-and-mass-balance-cooling-evaporation-antisolvent`) | 0 chapters |
+| Antisolvent (`antisolvent`) | - | `crystallization`: Yield and mass balance: cooling, evaporation, antisolvent (`step=yield-and-mass-balance-cooling-evaporation-antisolvent`) | 1 chapters |
 | Nucleation rate (`nucleation-rate`) | rate of nucleation | `crystallization`: Nucleation and growth rates (`step=nucleation-and-growth-rates`) | 0 chapters |
 | Crystal growth rate (`crystal-growth-rate`) | - | `crystallization`: Nucleation and growth rates (`step=nucleation-and-growth-rates`) | 0 chapters |
 | Population balance (`population-balance`) | - | `crystallization`: Population balance of the stirred continuous crystallizer (`step=population-balance-of-the-stirred-continuous-crystallizer`) | 0 chapters |
@@ -467,4 +471,4 @@ There are 462 concepts, each with one home section, and 1918 links to them from 
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 9 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 5 chapters |
-| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 38 chapters |
+| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 39 chapters |

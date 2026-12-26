@@ -235,7 +235,7 @@ export const EPL_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Where the numbers of the model come from",
     body: "The whole ledger rests on a small set of parameters.  Each ion has two, a volume number \\(r\\) and a surface number \\(q\\).  Each pair of species has an energy, \\(u\\), with a value at 25 °C and a slope with temperature.\n\n"
-      + "The slope is what makes the heats possible.  A set fitted at 25 °C alone would give the activities there and leave \\(L\\) undetermined, for the reason seen with ethanol and water: a good value can have a wrong slope.\n\n"
+      + "The slope is what makes the heats possible.  A set fitted at 25 °C alone would give the activities there and leave \\(L\\) undetermined, for the reason seen with ethanol and water: a good value can have a wrong slope.  So a set is fitted to several {@family-of-measurements|families of measurements} together, activities and heats among them.\n\n"
       + "The energies belong to pairs.  The pair of sodium and chloride was fitted to data on solutions of NaCl.  So the parameters of a new salt cannot be assembled from those of its two ions; they need measurements on that salt.  A pair that the set leaves out stops the run.",
     formula: String.raw`u_{kl}(T) = u_{kl}^0 + u_{kl}^t\,(T - 298.15)`,
     where: [

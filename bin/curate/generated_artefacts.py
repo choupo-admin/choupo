@@ -441,6 +441,12 @@ ENTRIES = [
        note="C1075: ethyl acetate + water on a typed UNIQUAC pair, without a pair, ideal and on the two group methods, beside the "
             "recommended solubilities typed from their pages; four NRTL pairs of 1-butanol + water scored on the measured files of "
             "curate14, read by the chapter networks-in-thermodynamics; needs the built engine"),
+    _e("modelFittingTable", ["gui/src/ui/methods/modelFittingTable.json"],
+       [PY, "bin/curate/c1081_fitting_rows.py"],
+       [PY, "bin/curate/c1081_fitting_rows.py", "--check"], "build",
+       note="C1081: NaCl on extended UNIQUAC with one energy of the set moved by hand, halite with the same energy moved, one salt fitted and "
+            "judged on points left out and on a second source, NaCl in ethanol and water, a synthetic liquid of two numbers and 25 salts held "
+            "out one by one, read by the chapter model-fitting; needs the built engine"),
     _e("ejectorPageVsUnit", ["gui/src/ui/methods/ejectorPageVsUnit.json"],
        [PY, "bin/curate/c777_ejector_rows.py"],
        [PY, "bin/curate/c777_ejector_rows.py", "--check"], "build",

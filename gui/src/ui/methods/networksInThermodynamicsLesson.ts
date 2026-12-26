@@ -250,6 +250,8 @@ export const NETWORKS_STEPS: readonly LessonStep[] = [
       + `The table of Example 9 adds the two group-contribution methods of the engine, run on the same case.  On this mixture the modified one keeps the water layer within ${f(score(DORTMUND_ROWS.water).max, 0)} % at its worst temperature, and the original one within ${f(score(UNIFAC_ROWS.water).max, 0)} %.\n\n`
       + "What is not known must be said as plainly.  The six numbers are the answer of the network rewritten in another form.  The error of the water layer may be the network's own.  It may also have entered in the rewriting, because an equation with few numbers has a ceiling, as section 3 showed.  "
       + "Only a run of the network itself could tell, and none was made here.  And one pair of liquids ranks no method.  On another mixture the order of the three rows could be different.",
+    leadsTo: { tool: "model-fitting", toolLabel: "One table, many measurements", stepTitle: "The honest test, written before the fit",
+      body: "These scores were measured on mixtures kept aside.  That section shows how much of the answer depends on what was kept aside: a point, a source, or a substance never seen." },
   },
   {
     n: 9,

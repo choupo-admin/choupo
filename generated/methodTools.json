@@ -1290,6 +1290,7 @@
         "property-data-sources",
         "property-trust",
         "networks-in-thermodynamics",
+        "model-fitting",
         "least-squares",
         "sentence-to-decision",
         "choosing-a-model",
@@ -1322,7 +1323,8 @@
             "property-origins",
             "property-data-sources",
             "property-trust",
-            "networks-in-thermodynamics"
+            "networks-in-thermodynamics",
+            "model-fitting"
           ]
         },
         {
@@ -2658,6 +2660,12 @@
           "label": "Networks",
           "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
           "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
+        },
+        {
+          "tool": "model-fitting",
+          "label": "Fitting",
+          "why": "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test.",
+          "href": "/app/?workspace=methods&tool=model-fitting"
         }
       ]
     },
@@ -2778,8 +2786,8 @@
       ]
     }
   ],
-  "liveTools": 204,
-  "registryTools": 204,
+  "liveTools": 205,
+  "registryTools": 205,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2949,6 +2957,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
+    },
+    {
+      "id": "model-fitting",
+      "label": "One table, many measurements",
+      "blurb": "How one table of numbers is fitted to every kind of measurement.",
+      "level": "core",
+      "discipline": "Property data & parameters",
+      "teaches": "How the numbers of a physical model are found when one table has to serve every kind of measurement: a formula with blanks, done by hand for a liquid of two numbers; one energy of a published set for table salt in water moved by hand while activity, osmotic coefficient, heat of dilution and the solubility of the crystal are read again; the error of each measurement sent back to the table by the chain rule, eight rows by hand; a scale and a balance, so that six thousand activities do not drown two heats; a number for each pair against a short list for each species, on 25 measured salts; when a small network is needed; what an honest test is, from a point left out to a whole ion never seen; and what a crystallizer with an antisolvent asks of such a table.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=model-fitting"
     },
     {
       "id": "gas-emissions",

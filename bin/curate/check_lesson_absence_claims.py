@@ -92,6 +92,11 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C1081 (2026-12-26): the engine fits molecular pairs and one salt at a time; nothing fits a set of extended UNIQUAC.
+    (M + "modelFittingLesson.ts", "The engine has no fitter for extended UNIQUAC",
+     "an operation that fits the energies of an extended UNIQUAC set",
+     [("absent", "src/propertyOps/*Fit*.*", r"[Ee]xtendedUNIQUAC"),
+      ("present", "src/propertyOps/ElectrolyteFit.H", r"model\s+pitzer;\s+// pitzer \| eNRTL")]),
     #  C777 (2026-12-26): the ejector unit stops where the expanding steam would be ice (witness ejector07).
     (M + "vacuumSystemLesson.ts", "The engine's ejector refuses to go there",
      "an ejector whose motive steam expands below the triple point of water",
