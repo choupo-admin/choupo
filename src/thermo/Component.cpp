@@ -37,7 +37,6 @@ License
 #include "thermo/ElementComposition.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"   // electrolyte::ionCharge (dissociatesTo -> cation/anion)
 #include <map>
-#include <cstdlib>
 #include <limits>
 #include <type_traits>
 #include "thermo/Database.H"
@@ -336,8 +335,7 @@ void Component::readFromDict(const DictPtr& d)
     Tb_      = d->lookupScalarOrDefault("Tb",      0.0);
     Hvap_Tb_ = d->lookupScalarOrDefault("HvapTb",  0.0);
     Vliq_    = d->lookupScalarOrDefault("Vliq",    0.0);
-    readVliqT(d);
-    readLiquidDensityLaw(d);
+    readVliqT(d);  readLiquidDensityLaw(d);   // the law, when the record carries one (2026-12-26)
     //  A saturated-liquid volume exists only below the critical point: a
     //  datum at or above Tc is not one (docs/design/liquid-volume-datum-
     //  temperature.md, grammar line 3).
@@ -1271,9 +1269,7 @@ void Component::readFromDict(const DictPtr& d)
         }
         catch (...) { elecCation_.clear(); elecAnion_.clear(); }
         hasElec_ = !elecCation_.empty() && !elecAnion_.empty();
-    }
-    //  LAST: it needs the liquid Cp and the datum block read above.
-    readAssumedEnthalpyDatum(d);
+    }   readAssumedEnthalpyDatum(d);   // LAST (2026-12-26): it needs the liquid Cp and the datum block read above
 }
 
 // Per-component enthalpy at (T, target_phase) referenced to formation.
@@ -1309,11 +1305,8 @@ scalar Component::gasLegS_(scalar T) const
 
 scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 {
-    if (assumedEnthalpyDatum_ && targetPhase != "liquid")
-        throw std::runtime_error(assumedDatumRefusal("its " + targetPhase
-            + " enthalpy (only the liquid is placed by an assumed datum)"));
-    if (!hasGibbsData_ && !assumedEnthalpyDatum_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_ && targetPhase != "liquid") throw std::runtime_error(assumedDatumRefusal("its " + targetPhase + " enthalpy (only the liquid is placed by an assumed datum)"));
+    if (!hasGibbsData_ && !assumedEnthalpyDatum_) throw std::runtime_error("Component '" + name_ +
             "': h_formation needs standardThermochemistry block in .dat");
 
     // Integrators -- throws clearly if the relevant Cp model is missing.
@@ -1472,10 +1465,8 @@ scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 //  record's own had nowhere to go.
 scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
 {
-    if (assumedEnthalpyDatum_)
-        throw std::runtime_error(assumedDatumRefusal("its entropy of formation"));
-    if (!hasGibbsData_)
-        throw std::runtime_error("Component '" + name_ +
+    if (assumedEnthalpyDatum_) throw std::runtime_error(assumedDatumRefusal("its entropy of formation"));
+    if (!hasGibbsData_) throw std::runtime_error("Component '" + name_ +
             "': s_formation needs a standardThermochemistry block");
 
     auto sLiqIntegral = [&](scalar Tend) -> scalar {
@@ -2515,6 +2506,8 @@ void Component::readCubicAlpha(const DictPtr& d)
 }
 
 } // namespace Choupo
+
+#include <cstdlib>   // std::getenv, std::strtod (the sabotage hook below)
 
 namespace Choupo
 {
