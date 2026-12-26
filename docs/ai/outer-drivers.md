@@ -216,6 +216,9 @@ variables                                  // 1..n knobs, RAW dict paths
 //  `initial` is OPTIONAL (C435): left out, the start is the value the case
 //  already holds at that path, printed as `start: case value`.  Give it only
 //  to start elsewhere; the run then prints both when they differ.
+//  `complement <path>;` (C1012 E6): the driver writes 1 - x there in every
+//  simulation, so the two fractions of a two-way split are ONE unknown:
+//  { path variables.sPX; complement variables.sPY; min 0; max 1; initial 0.5; }
 
 objective
 {
@@ -244,17 +247,29 @@ report  { file optimization_history.csv; }
   <response>; weight <w>; } ... );` is summed in the order written, one term
   of weight 1 is bit-equal to `kind kpi`.  A response with dimensions (a stream
   flow, T, P) needs a weight of the inverse dimensions in bracket form
-  (`weight [0 0 1 0 -1] 50;`, or the named `weight 1 h/kmol;` / `s/kmol`), else refused; an empty list, a repeated
+  (`weight [0 0 1 0 -1] 50;`, or the named `h/kmol`, `s/kmol`, `h/kg`, `s/kg`), else refused; an empty list, a repeated
   response and an unknown response are refused by name.  Theory Guide
   `sec:outer-weighted-sum`.
+* `complement`: the case's two values must already sum to 1 and min/max lie in
+  [0, 1]; a `streams.*` channel, a value two variables write and method
+  `columnRelaxation` are refused by name.  Theory Guide `sec:outer-complement`.
 * Bounds are hard box constraints; an evaluation that fails to converge gets
   an infinite penalty (the simplex contracts away from it) — announced, not
   hidden.  Inner-pass chatter is silenced; the optimum is replayed once at
   full verbosity at the end.
 * Beyond the box, a `constraints ( { kpi <path>; atMost|atLeast|equals <rhs>;
-  tol <x>; } ... );` block is SHIPPED — `method sqp;` only (Nelder-Mead stays
-  unconstrained: give it a penalty term in the objective, or switch to sqp
-  or mads).
+  tol <x>; } ... );` block is SHIPPED for `sqp`, `interiorPoint`, `mads` and
+  `bayesian` (Nelder-Mead stays unconstrained: give it a penalty term in the
+  objective, or switch method).
+* A constraint on a weighted SUM of responses (C1012 E5): `{ terms ( { kpi
+  <response>; weight <w> [unit]; } ... ); atMost <rhs>; }`, the grammar of the
+  weighted-sum objective, in place of `kpi` (exactly one of the two).  Use it
+  for a budget over several streams, or to write a ratio's limit without its
+  division, e.g. a mole fraction cap w on Y as `{ kpi Y.m_toluene; weight 1
+  h/kg; } { kpi Y.F; weight -<w*MW> h/kmol; }` `atMost 0;`, which still has a
+  value when Y is empty (but the plant that makes nothing then satisfies the
+  optimality conditions: start where the product is made).  A sweep's feasibility map reads it too;
+  `columnRelaxation` refuses it.  Theory Guide `sec:outer-constraint-terms`.
 
 ### Optimisation and the recycle tear (C561)
 
@@ -514,7 +529,7 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   of a count N is infeasible the counts below N are listed SKIPPED and not run.  An ASSUMPTION printed
   on the log, not a proof.
 * A feed declared by `feedStage` is MOVED by the neighbourhood; a
-  one-stage `feeds ( { stream f; stage k; } )` entry keeps it fixed (OptimizationDriverColumn.cpp:996-1001).
+  one-stage `feeds ( { stream f; stage k; } )` entry keeps it fixed (OptimizationDriverColumn.cpp:1003-1008).
 
 ## 4. Parameter estimation
 

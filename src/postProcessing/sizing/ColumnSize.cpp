@@ -473,6 +473,52 @@ std::vector<UtilityAllocation> ColumnSize::condenserZoneServices(
 }
 
 
+void ColumnSize::billTheDesignedUtility(
+    std::vector<UtilityAllocation>& rows, const std::string& unitName,
+    const std::vector<EquipmentSizing>& items, const DictPtr& designRules)
+{
+    if (!designRules) return;
+    for (const std::string port : { "reboiler", "condenser" })
+    {
+        if (!designRules->found(port)) continue;
+        const DictPtr block = designRules->subDict(port);
+        if (block->hasDictList("zones") || !block->found("utility")) continue;
+        //  Only an exchanger that WAS sized speaks for its utility: one whose
+        //  temperatures cross has been refused, and the row stays as it was.
+        bool sized = false;
+        for (const auto& it : items) if (it.equipmentTag == port) sized = true;
+        if (!sized) continue;
+        const std::string designed = block->lookupWord("utility");
+        const Utility& u = UtilityCatalogue::byName(designed);
+        for (auto& r : rows)
+        {
+            if (r.unit != unitName || r.port != port || r.carried || r.utility == u.name)
+                continue;
+            const std::string who = "column '" + unitName + "' " + port;
+            if (r.declared)
+                throw std::runtime_error(who + ": the flowsheet declares utility '"
+                    + r.utility + "' (`operation { " + port + " { utility ...; } }`) and"
+                    " its sizing `designRules { " + port + " { utility ...; } }` declares"
+                    " '" + u.name + "'.  One exchanger buys one utility: give the two the"
+                    " same name, or delete the flowsheet's.");
+            const scalar Qw = std::abs(r.duty_kW) * 1000.0;
+            char b[300];
+            std::snprintf(b, sizeof(b), "%s: billed on '%s' (%.4g EUR/h), the utility its"
+                " exchanger is designed on; the pick by temperature was '%s' (%.4g EUR/h).",
+                who.c_str(), u.name.c_str(),
+                static_cast<double>(Qw * 3600.0 / 1.0e9 * u.cost), r.utility.c_str(),
+                static_cast<double>(r.eur_h));
+            r.allocated = true;
+            r.utility   = u.name;
+            r.kg_s      = Qw / u.dutyPerKg;
+            r.MW        = Qw / 1.0e6;
+            r.eur_h     = (Qw * 3600.0 / 1.0e9) * u.cost;
+            std::cout << "        " << b << "\n";
+        }
+    }
+}
+
+
 std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
     const SimulationResult& result,
     const Material&         material,

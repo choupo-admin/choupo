@@ -2138,9 +2138,6 @@
   "ODEStats": [
    "src/solver/ODE/ODEIntegrator.H"
   ],
-  "ObjTerm": [
-   "src/outerDriver/OptimizationDriver.H"
-  ],
   "OdeUnit": [
    "src/solver/ODE/AdaptiveTimeStep.H"
   ],
@@ -2784,6 +2781,9 @@
   ],
   "ResolvedHeadline": [
    "src/result/HeadlinePointer.H"
+  ],
+  "ResponseTerm": [
+   "src/outerDriver/WeightedResponse.H"
   ],
   "RestorationOutcome": [
    "src/solver/ip/Restoration.H"

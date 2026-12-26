@@ -1564,3 +1564,6 @@ kpi     blower                 rho_in           1.34356529953    1e-4
 kpi     blower                 rho_out          1.4007743802     1e-4
 kpi     blower                 volumeRatio      0.959158961296   1e-4
 kpi     blower                 vf_out_isen      1                1e-4
+kpi     economics              annualProductMass 10156            1e-4
+kpi     economics              directVariableCostPerKg 677.357901494    1e-4
+kpi     economics              variableCostPerKg 833.150218837    1e-4

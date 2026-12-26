@@ -3556,6 +3556,15 @@ operation {}                  // adiabatic: T_out is a result
 operation { T 330 K; }        // isothermal: T_out declared, its duty published as Q_kW
 ```
 
+**Every inlet at zero flow** (C1012 E7): the outlet is an EMPTY stream, F = 0
+with no composition, announced once; its T (the declared one, or the first
+inlet's) and P (the lowest inlet's) are labels, nothing carries them.  It was
+refused before ("total inlet flow is zero"), so an optimizer could not visit a
+plant that makes nothing of one product.  A driver that asks an empty stream
+for `x_<c>`, `w_<c>` or `wpct_<c>` is refused by name; `F`, `F_mass` and
+`m_<c>` are zero.  A `splitter` and another `mixer` pass it on; a unit that
+needs a composition refuses in its own words.
+
 **Powders alone** (2026-10-18): a merge whose inlets carry ONLY solids (a
 blender) is solved on the solid rung -- adiabatic, SUM H_solid(in) =
 H_solid(out) bracketed between the inlet temperatures, or at a declared `T`

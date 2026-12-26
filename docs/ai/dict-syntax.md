@@ -1080,6 +1080,7 @@ variables
 (
     { path variables.P_feed;  min 10 bar;  max 30 bar;  initial 14 bar; }
     { path variables.nMods;   min 3;       max 9;       initial 5;      }
+    //  the two fractions of a split as one unknown: complement <path>; gets 1 - x
 );
 
 objective
@@ -1095,6 +1096,7 @@ constraints
     { kpi vessel.maxSI_calcite_wall;  atMost  0.0;            }
     { kpi column.recovery;            atLeast 0.99;           }
     { kpi column.purity;              equals  0.75;  tol 1e-4; }
+    { terms ( { kpi X.F; weight 1 h/kmol; } { kpi Y.F; weight 1 h/kmol; } ); atMost 200; }   // a weighted sum: `terms` in place of `kpi`
 );
 
 options
@@ -1110,7 +1112,10 @@ options
   constraint carries exactly one of the three.
 * The RHS is **unit-aware** (canonical SI, same as a DesignSpec target — e.g.
   `atMost 1.5 bar;`).  `equals` takes an optional `tol` (default `1e-4`) that
-  scales the equality residual.
+  scales the equality residual.  With `sqp` or `interiorPoint` the run prints
+  under the multipliers what an equality's sign means, L = F + SUM lambda
+  (response - rhs), and `d(objective)/d(<response> = <rhs>)` for each equality,
+  per SI unit of the response (-lambda for `minimise`, +lambda for `maximise`).
 * `kpi <path>` is the same dotted resolver used everywhere — `unit.kpi` or
   `stream.{F|F_mass|T|P|vf}`.
 * **Variable scaling is automatic and announced** (`xs = x / s`): variables

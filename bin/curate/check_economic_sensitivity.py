@@ -194,7 +194,7 @@ def insert_in_economics(s, text):
     return s[:k] + text + "\n" + s[k:]
 
 
-def prepare(work, name, src, block=None, edit=None):
+def prepare(work, name, src, block=None, edit=None, market=None):
     d = work / name
     if d.exists():
         shutil.rmtree(d)
@@ -203,6 +203,9 @@ def prepare(work, name, src, block=None, edit=None):
     if edit is not None:
         p = d / "system" / "postDict"
         p.write_text(edit(p.read_text()))
+    if market is not None:
+        p = d / "constant" / "economics"
+        p.write_text(market(p.read_text()))
     if block is not None:
         p = d / "system" / "postDict"
         s = p.read_text()
@@ -758,6 +761,109 @@ def arm_land_source():
         fail("(l) withSensitivityValue does not move `in.landPrice` for `land.price`")
 
 
+# ------------------------------------------------------- C1000: per kg, prices --
+def arm_cost_per_kg(out, d, price):
+    """(m) THE COST PER KG (C1000 E1).  The mass sold is the revenue over the
+    one price; the three costs are COM_d, 1.23 x the bills and the bills over
+    it.  The defect: `productionCostPerKg` was published only by a run whose
+    working capital was built up, and nothing said which part of it moves with
+    production, so a page divided the bills by hand and forgot the 1.23.
+
+    By-hand sabotage (restored, rebuilt): the 1.23 dropped from
+    `variableCostPerKg` -> red here on economics01."""
+    k = kpis_economics(out)
+    rows, _, cur = read_cashflow(d)
+    m = max(x[f"revenue_{cur}"] for x in rows) / price
+    bills = k["C_RM"] + k["C_UT"] + k.get("C_WT", 0.0)
+    want = {"annualProductMass": m, "productionCostPerKg": k["COM_d"] / m,
+            "variableCostPerKg": 1.23 * bills / m, "directVariableCostPerKg": bills / m}
+    for key, w in want.items():
+        got = k.get(key)
+        if got is None:
+            fail(f"(m) {d.name}: no kpi economics.{key}")
+        elif abs(got - w) > 1e-6 * abs(w):
+            fail(f"(m) {d.name}: economics.{key} is {got}, by hand {w:.8g}")
+
+
+def arm_utility_price(get):
+    """(n) A UTILITY'S PRICE BY VALUE (C1000 E4).  steamLP costs 12 EUR/GJ in
+    the catalogue: the ends 6 and 24 EUR/GJ are the factors 0.5 and 2 on its
+    bill, so the two bars are the same two appraisals.  The defect: a price
+    range read in a tariff had to be turned into fractions by hand, and the
+    bar was then labelled with a factor nobody pays.
+
+    By-hand sabotage (restored, rebuilt): the end passed on without the
+    division by the base price -> red here (a bill 6 times itself)."""
+    d1, out1, rc1 = get("probe_util_abs", ECON01,
+                        "        utility.steamLP { absolute ( 6 24 ); }")
+    d2, out2, rc2 = get("probe_util_rel", ECON01,
+                        "        utility.steamLP { relative ( -0.5 1.0 ); }")
+    if rc1 or rc2:
+        fail(f"(n) the utility-price probes exited {rc1} / {rc2}:\n    "
+             + "\n    ".join((out1 if rc1 else out2).strip().splitlines()[-3:]))
+        return
+    a, b = read_sensitivity(d1)[0]["utility.steamLP"], read_sensitivity(d2)[0]["utility.steamLP"]
+    for end in ("low", "high"):
+        if a[f"NPV_{end}_EUR"] != b[f"NPV_{end}_EUR"]:
+            fail(f"(n) steamLP at its {end} price gives NPV {a[f'NPV_{end}_EUR']}, the same"
+                 f" bill as a factor {b[f'NPV_{end}_EUR']}")
+    if (float(a["valueLow"]), float(a["valueHigh"])) != (6.0, 24.0):
+        fail(f"(n) the bar is labelled {a['valueLow']} and {a['valueHigh']}, not 6 and 24 EUR/GJ")
+    if a["unit"] != "EUR/GJ":
+        fail(f"(n) the bar's unit is {a['unit']!r}, not EUR/GJ")
+
+
+#  A PRICE THAT FOLLOWS ANOTHER: the feed at 0.30 EUR/kg + 0.5 x the product's.
+FOLLOWS = "price       { base 0.30; coefficient 0.5; stream vapProd; }"
+FOLLOW_REFUSALS = {
+    "itself": ("price { base 0.3; coefficient 0.5; stream feed; }", "cannot follow itself"),
+    "nothing": ("price { base 0.3; coefficient 0.5; stream noSuch; }", "prices no such stream"),
+    "negative": ("price { base -0.6; coefficient 0.5; stream vapProd; }", "cannot be negative"),
+    "no base": ("price { coefficient 0.5; stream vapProd; }", "`base` is missing"),
+}
+
+
+def arm_following_price(get):
+    """(o) A PRICE THAT FOLLOWS ANOTHER (C1000 E3): 0.30 + 0.5 x 1.10 = 0.85
+    EUR/kg, the feed's own price in the shipped case, so the base appraisal is
+    that case's.  The defect: a contract that ties the feed to the product was
+    moved one price at a time, and the bar overstated what the plant risks.  Each end is held to the case with BOTH prices typed.
+
+    By-hand sabotage (restored, rebuilt): `resolveIndexedPrices` not called
+    in `withSensitivityValue` -> red here at both ends."""
+    old_feed, old_prod = "price       0.85;", "price       1.10;"
+
+    def priced(feed, prod):
+        def edit(t):
+            if t.count(old_feed) != 1 or t.count(old_prod) != 1:
+                raise RuntimeError("economics01 no longer types its two prices once each")
+            return t.replace(old_feed, feed).replace(old_prod, prod)
+        return edit
+
+    block = "        price.vapProd { absolute ( 0.90 1.30 ); }"
+    d, out, rc = get("probe_follow", ECON01, block, None, priced(FOLLOWS, old_prod))
+    if rc != 0:
+        fail(f"(o) the following-price probe exited {rc}:\n    "
+             + "\n    ".join(out.strip().splitlines()[-3:]))
+        return
+    if "feed FOLLOWS vapProd" not in out:
+        fail("(o) the run does not say that the price of feed follows vapProd's")
+    row, k = read_sensitivity(d)[0]["price.vapProd"], kpis_economics(out)
+    for tag, vap, got in (("base", 1.10, k["NPV"]), ("low", 0.90, float(row["NPV_low_EUR"])),
+                          ("high", 1.30, float(row["NPV_high_EUR"]))):
+        _, o2, _ = get("probe_typed_" + tag, ECON01, None, None,
+                       priced(f"price {0.30 + 0.5 * vap:.6g};", f"price {vap};"))
+        want = kpis_economics(o2).get("NPV", float("nan"))
+        if not close(want, got):
+            fail(f"(o) at the {tag} price {vap} the feed follows to {0.30 + 0.5 * vap:.4g}"
+                 f" EUR/kg: both typed give NPV {want:.0f}, the run says {got:.0f}")
+    for label, (text, why) in FOLLOW_REFUSALS.items():
+        _, o3, rc3 = get("follow_refuse_" + label.replace(" ", "_"), ECON01, None, None,
+                         priced(text, old_prod))
+        if rc3 == 0 or why not in o3:
+            fail(f"(o) a price that follows ({label}) is not refused with `{why}` (exit {rc3})")
+
+
 def main():
     argv = sys.argv[1:]
     keep = reuse = None
@@ -771,11 +877,11 @@ def main():
     work = reuse or keep or Path(tempfile.mkdtemp(prefix="econsens."))
     work.mkdir(parents=True, exist_ok=True)
 
-    def get(name, src, block=None, edit=None):
+    def get(name, src, block=None, edit=None, market=None):
         d = work / name
         if reuse:
             return d, *stored(d)
-        d = prepare(work, name, src, block, edit)
+        d = prepare(work, name, src, block, edit, market)
         return d, *run(d)
 
     try:
@@ -814,8 +920,11 @@ def main():
                  " sensitivity.csv was written")
         if "sens_" in (ECON01 / "expected").read_text():
             fail("(f) economics01's golden carries sens_ rows for a block it does not declare")
+        arm_cost_per_kg(out, d, 1.10)      # (m) vapProd at 1.10 EUR/kg
 
         arm_source()
+        arm_utility_price(get)
+        arm_following_price(get)
         arm_land(get)
         arm_land_source()
     finally:
@@ -843,7 +952,11 @@ def main():
           " publishes and writes nothing of it; and every discounting and"
           " after-tax expression lives inside appraise(), which both ends of"
           " every bar call; " + "; ".join(LAND_CLAIM) + "; and the land's"
-          " arithmetic lives inside appraise() alone.  NOT COVERED: whether an end is sensible (author's"
+          " arithmetic lives inside appraise() alone; the cost of one kilogram"
+          " (full, variable, bills) is COM_d and its variable group over the mass"
+          " sold; a utility's price moved by value (EUR/GJ) prices the plant as the"
+          " same factor on its bill does, and a price that follows another prices it"
+          " as the two typed prices do.  NOT COVERED: whether an end is sensible (author's"
           " assumption), correlated inputs, a perturbed ramp-up or multi-year"
           " construction, IRR/payback recomputation, and byte-identity against"
           " the previous build (measured once, not gated).")

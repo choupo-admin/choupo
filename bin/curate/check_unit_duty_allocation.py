@@ -59,6 +59,18 @@ WHAT THIS CHECKS:
       (generated)" and a second electricLoad chained behind it stays
       generated.
 
+  (g) A COLUMN'S EXCHANGER BUYS THE UTILITY IT IS DESIGNED ON (C588 E1).  The
+      sizing block of a column names a utility for the condenser and the
+      reboiler; the bill was made before it was read, on the temperature
+      alone.  A condenser designed on chilled water was billed as cooling
+      water at a tenth of the price, in silence.  Probed on column32's kettle
+      case: designed on chilledWater, the row is chilledWater, its duty the
+      column's, its cost duty x the record's price; with another utility
+      DECLARED in the flowsheet the item is refused by name; as shipped (the
+      two agree) no line is printed.
+      By-hand sabotage (restored, rebuilt): the call in SizingPass.cpp taken
+      out -> two findings.
+
 THE NEGATIVES: the undamaged copies run clean and allocate; without that a
 gate would pass an engine that refused everything.
 
@@ -434,6 +446,47 @@ def main() -> int:
                             f" 'electricity (generated)': {r1} / {r2}")
             else:
                 claims.append("a turbine generator, and a load chained behind it, stay generated")
+
+        # ---- (g) the designed utility is the billed one --------------------
+        KT = "tutorials/steady/distillation/column32_kettle_reboiler_boiling"
+        cw, op = "utility         coolingWater;", "        operation\n        {\n"
+
+        def condenser_row(res):
+            rows = [r for r in (res or {}).get("utilityAllocation", [])
+                    if r.get("unit") == "column25" and r.get("port") == "condenser"]
+            return rows[0] if len(rows) == 1 else {}
+
+        rec = (ROOT / "data/standards/utilities/chilledWater.dat").read_text()
+        price = float(re.search(r"(?m)^cost\s+([-0-9.eE+]+)", rec).group(1))
+        for tag, design, declared in (("g0", None, None), ("g1", "chilledWater", None),
+                                      ("g2", "chilledWater", "coolingWater")):
+            (td / tag).mkdir()
+            c = copy(KT, td / tag)
+            pd, fd = c / "system/postDict", c / "system/flowsheetDict"
+            if design:
+                t = pd.read_text()
+                assert t.count(cw) == 1
+                pd.write_text(t.replace(cw, f"utility         {design};"))
+            if declared:
+                t = fd.read_text()
+                assert t.count(op) == 1
+                fd.write_text(t.replace(op, op + f"            condenser {{ utility {declared}; }}\n"))
+            rc, out, res = run(c)
+            row = condenser_row(res)
+            said = "the utility its exchanger is designed on" in out
+            if tag == "g0" and (row.get("utility") != "coolingWater" or said):
+                fail.append(f"(g) column32 as shipped: row {row}, a line on the billed utility: {said}")
+            if tag == "g1":
+                want = abs(row.get("duty_kW", 0.0)) * 3.6e-3 * price
+                if (row.get("utility") != "chilledWater" or not said
+                        or abs(row.get("eur_h", 0.0) - want) > 1e-6 * want):
+                    fail.append(f"(g) condenser designed on chilledWater: the bill reads {row},"
+                                f" said {said}; by hand {want:.6g} EUR/h")
+                else:
+                    claims.append(f"a condenser designed on chilledWater is billed on it"
+                                  f" ({want:.4g} EUR/h)")
+            if tag == "g2" and "One exchanger buys one utility" not in out:
+                fail.append(f"(g) two utilities declared for one condenser are not refused (exit {rc})")
 
     finally:
         shutil.rmtree(td, ignore_errors=True)

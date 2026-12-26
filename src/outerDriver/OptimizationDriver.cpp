@@ -77,32 +77,9 @@ scalar extractObjective(const SimulationResult& r,
     switch (kind)
     {
         case Kind::WeightedSum:
-        {
             //  The responses each simulation already extracts, summed in the
             //  order written (one term, weight 1 is bit-equal to the plain kpi).
-            scalar total = 0;
-            for (const auto& t : terms)
-            {
-                scalar v;
-                try { v = extractResponse(r, t.path, "optimization"); }
-                catch (const std::exception& e)
-                {
-                    throw std::runtime_error("objective weightedSum: term '"
-                        + t.path + "' is not a response of this run ("
-                        + e.what() + ")");
-                }
-                const Dimensions dv = expectedResponseDimensions(r, t.path);
-                if (!dv.isDimensionless()
-                    && !(t.weightHasDims
-                         && t.weightDims == Dims::dimensionless / dv))
-                    throw std::runtime_error("objective weightedSum: term '"
-                        + t.path + "' is dimensional; its weight must carry"
-                        " the inverse unit (e.g. `weight [0 0 1 0 -1] 1;` for a molar flow), a bare"
-                        " number would add unlike quantities");
-                total += t.weight * v;
-            }
-            return total;
-        }
+            return weightedResponse(r, terms, "optimization", "objective weightedSum");
 
         case Kind::Kpi:
         case Kind::Stream:
@@ -348,8 +325,35 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d,
             && (var.lo != std::floor(var.lo) || var.hi != std::floor(var.hi)))
             throw std::runtime_error("OptimizationDriver: integer variable '"
                 + var.path + "': min/max must be whole numbers");
+        //  C1012 E6 (the design spec's key, C767): the driver writes 1 - x into
+        //  this path with every x, so the two fractions of a two-way split are
+        //  ONE unknown and always sum to one.
+        var.complement = v->lookupWordOrDefault("complement", "");
+        if (!var.complement.empty())
+        {
+            const std::string at = "OptimizationDriver: variable '" + var.path
+                                 + "': `complement " + var.complement + ";` ";
+            if (var.path.rfind("streams.", 0) == 0 || var.complement.rfind("streams.", 0) == 0)
+                throw std::runtime_error(at + "is written beside a value of the"
+                    " case's dictionaries, never beside a stream-state channel");
+            if (var.complement == var.path)
+                throw std::runtime_error(at + "names the variable itself");
+            if (var.lo < 0.0 || var.hi > 1.0)
+                throw std::runtime_error(at + "is 1 - x, a fraction: min and max"
+                    " must lie inside [0, 1]");
+            if (method_ == Method::ColumnRelaxation)
+                throw std::runtime_error(at + "is not read by method"
+                    " 'columnRelaxation' (its shares are the case's own lists)");
+        }
         vars_.push_back(var);
     }
+    for (const auto& a : vars_)
+        for (const auto& b : vars_)
+            if (!a.complement.empty()
+                && (a.complement == b.path || (&a != &b && a.complement == b.complement)))
+                throw std::runtime_error("OptimizationDriver: '" + a.complement
+                    + "' is the complement of '" + a.path + "' and is also written by"
+                      " variable '" + b.path + "': one value, one writer");
 
     // -----------------------------------------------------------------
     //  objective { kind; path; sense; }
@@ -368,30 +372,8 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d,
     {
         //  terms ( { kpi <response>; weight <w> [unit]; } ... ) -- every method
         //  reads the same sum (C587 S-B4o).
-        if (!obj->found("terms") || obj->lookupDictList("terms").empty())
-            throw std::runtime_error("OptimizationDriver: objective weightedSum"
-                " needs a non-empty `terms ( { kpi <response>; weight <w>; } ... );`");
-        std::string shown;
-        for (const auto& td : obj->lookupDictList("terms"))
-        {
-            ObjTerm t;
-            t.path   = td->lookupWord("kpi");
-            t.weight = td->lookupScalar("weight");
-            if (td->hasDimensions("weight"))
-            {
-                t.weightHasDims = true;
-                t.weightDims    = td->dimensionsOf("weight");
-            }
-            for (const auto& o : objTerms_)
-                if (o.path == t.path)
-                    throw std::runtime_error("OptimizationDriver: objective"
-                        " weightedSum names '" + t.path + "' twice");
-            if (!shown.empty()) shown += " + ";
-            std::ostringstream w; w << t.weight;
-            shown += w.str() + "*" + t.path;
-            objTerms_.push_back(std::move(t));
-        }
-        objPath_ = "weightedSum: " + shown;
+        objTerms_ = parseResponseTerms(obj, "OptimizationDriver: objective weightedSum");
+        objPath_  = shownTerms(objTerms_);
     }
     else
         objPath_ = obj->lookupWord("path");
@@ -655,13 +637,63 @@ void OptimizationDriver::resolveStarts()
     }
 }
 
+void OptimizationDriver::writePoint(Dictionary& clone, StreamOverrides& ov,
+                                    const sVector& xUser) const
+{
+    auto put = [&](const std::string& path, scalar v)
+    {
+        if (path.rfind("streams.", 0) == 0) ov.set(StreamOverrides::fromDictPath(path), v);
+        else                                clone.setScalarAtPath(path, v);
+    };
+    for (const auto& [fp, fv] : fixedVars_)        put(fp, fv);
+    for (const auto& [fp, fv] : fixedComplements_) put(fp, fv);
+    for (std::size_t i = 0; i < vars_.size() && i < xUser.size(); ++i)
+    {
+        put(vars_[i].path, xUser[i]);
+        if (!vars_[i].complement.empty()) put(vars_[i].complement, 1.0 - xUser[i]);
+    }
+}
+
+void OptimizationDriver::checkComplements() const
+{
+    for (const auto& v : vars_)
+    {
+        if (v.complement.empty()) continue;
+        const scalar sum = flowsheetDict_->lookupScalarAtPath(v.path)
+                         + flowsheetDict_->lookupScalarAtPath(v.complement);
+        if (std::abs(sum - 1.0) > 1.0e-9)
+            throw std::runtime_error("OptimizationDriver: the case's " + v.path
+                + " + " + v.complement + " = " + std::to_string(sum)
+                + ", not 1: a run without the driver would split on"
+                " fractions the driver never writes");
+    }
+}
+
+void OptimizationDriver::printEqualitySign(const std::vector<std::size_t>& eqIdx,
+                                           const sVector& lamUser) const
+{
+    if (eqIdx.empty()) return;
+    const bool   maxi = objSense_ == Sense::Maximise;
+    std::cout << "    sign of an equality's lambda:  L = " << (maxi ? "-objective" : "objective")
+              << " + SUM lambda (response - rhs), so d(objective)/d(rhs) = "
+              << (maxi ? "+lambda" : "-lambda") << "\n"
+              << "    (per SI unit of the response, the other rows held; it does not depend on `tol`):\n";
+    for (std::size_t e = 0; e < eqIdx.size() && e < lamUser.size(); ++e)
+        std::cout << "      d(objective)/d(" << constraints_[eqIdx[e]].path << " = "
+                  << std::scientific << std::setprecision(6) << constraints_[eqIdx[e]].rhs
+                  << ")  = " << std::showpos << std::setprecision(4)
+                  << (maxi ? lamUser[e] : -lamUser[e]) << std::noshowpos << "\n";
+}
+
 void OptimizationDriver::fixVariable(const std::string& path, scalar v)
 {
     for (std::size_t i = 0; i < vars_.size(); ++i)
         if (vars_[i].path == path)
         {
+            const std::string comp = vars_[i].complement;
             vars_.erase(vars_.begin() + static_cast<std::ptrdiff_t>(i));
             fixedVars_.emplace_back(path, v);
+            if (!comp.empty()) fixedComplements_.emplace_back(comp, 1.0 - v);
             return;
         }
     throw std::runtime_error("OptimizationDriver::fixVariable: no declared"
@@ -674,6 +706,7 @@ int OptimizationDriver::run()
         throw std::runtime_error("OptimizationDriver: simulator not set");
     if (!flowsheetDict_)
         throw std::runtime_error("OptimizationDriver: flowsheetDict not set");
+    checkComplements();
 
     //  MADS handles an integer variable natively (mesh floor of 1): no
     //  enumeration.  An integer with no `initial` starts at its lower bound.
@@ -749,10 +782,7 @@ int OptimizationDriver::runFixedPoint()
             " post-processing chain, but the case has no system/postDict");
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (const auto& [fp, fv] : fixedVars_)
-        if (fp.rfind("streams.", 0) == 0)
-             ov.set(StreamOverrides::fromDictPath(fp), fv);
-        else clone->setScalarAtPath(fp, fv);
+    writePoint(*clone, ov, {});
 
     ++ledger_.total;
     SimulationResult r;
@@ -863,15 +893,7 @@ int OptimizationDriver::runNelderMead()
         // Clone fresh flowsheet from source so each evaluation is hermetic.
         auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
         StreamOverrides ov;
-        for (const auto& [fp, fv] : fixedVars_)
-            if (fp.rfind("streams.", 0) == 0)
-                 ov.set(StreamOverrides::fromDictPath(fp), fv);
-            else clone->setScalarAtPath(fp, fv);
-        for (std::size_t i = 0; i < vars_.size(); ++i)
-            if (vars_[i].path.rfind("streams.", 0) == 0)
-                ov.set(StreamOverrides::fromDictPath(vars_[i].path), x[i]);
-            else
-                clone->setScalarAtPath(vars_[i].path, x[i]);
+        writePoint(*clone, ov, x);
 
         // Silence inner simulator chatter -- ~200 evaluations would
         // otherwise flood the log.  We restore the buffer afterwards.
@@ -1083,15 +1105,7 @@ int OptimizationDriver::runNelderMead()
     std::cout << "\n[replaying simulator at optimum]\n";
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (const auto& [fp, fv] : fixedVars_)
-        if (fp.rfind("streams.", 0) == 0)
-             ov.set(StreamOverrides::fromDictPath(fp), fv);
-        else clone->setScalarAtPath(fp, fv);
-    for (std::size_t i = 0; i < vars_.size(); ++i)
-        if (vars_[i].path.rfind("streams.", 0) == 0)
-            ov.set(StreamOverrides::fromDictPath(vars_[i].path), R.x[i]);
-        else
-            clone->setScalarAtPath(vars_[i].path, R.x[i]);
+    writePoint(*clone, ov, R.x);
     auto finalResult = simulator_(clone, ov);
     if (const std::string why = simulationFailure(finalResult); !why.empty())
         throw std::runtime_error("OptimizationDriver(nelderMead): the replay"
@@ -1227,15 +1241,7 @@ int OptimizationDriver::runMads()
         EvalRecord rec;
         auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
         StreamOverrides ov;
-        for (const auto& [fp, fv] : fixedVars_)
-            if (fp.rfind("streams.", 0) == 0)
-                 ov.set(StreamOverrides::fromDictPath(fp), fv);
-            else clone->setScalarAtPath(fp, fv);
-        for (std::size_t i = 0; i < n; ++i)
-            if (vars_[i].path.rfind("streams.", 0) == 0)
-                ov.set(StreamOverrides::fromDictPath(vars_[i].path), x[i]);
-            else
-                clone->setScalarAtPath(vars_[i].path, x[i]);
+        writePoint(*clone, ov, x);
 
         auto* coutBuf = std::cout.rdbuf(sink.rdbuf());
         auto* cerrBuf = std::cerr.rdbuf(sink.rdbuf());
@@ -1263,7 +1269,8 @@ int OptimizationDriver::runMads()
                     const ConstraintEval ce = evaluateConstraint(c, result, "mads");
                     if (!ce.evaluated || !std::isfinite(ce.residual))
                     { ok = false; cause = "the constraint response '" + c.path
-                                          + "' is not readable or not finite"; }
+                                          + "' is not readable or not finite"
+                                          + (ce.why.empty() ? "" : ": " + ce.why); }
                     rec.c.push_back(ce.residual);
                 }
                 if (!ok)
@@ -1439,15 +1446,7 @@ int OptimizationDriver::runMads()
     //  Replay at the best point with full output; read the constraints there.
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (const auto& [fp, fv] : fixedVars_)
-        if (fp.rfind("streams.", 0) == 0)
-             ov.set(StreamOverrides::fromDictPath(fp), fv);
-        else clone->setScalarAtPath(fp, fv);
-    for (std::size_t i = 0; i < n; ++i)
-        if (vars_[i].path.rfind("streams.", 0) == 0)
-            ov.set(StreamOverrides::fromDictPath(vars_[i].path), R.x[i]);
-        else
-            clone->setScalarAtPath(vars_[i].path, R.x[i]);
+    writePoint(*clone, ov, R.x);
 
     std::cout << "\n=========================  Optimum (MADS)  ==========================\n"
               << "  status:        " << (R.converged ? "converged" : "stopped")
@@ -1560,18 +1559,9 @@ EvalRecord OptimizationDriver::responsesBody(
 
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (const auto& [fp, fv] : fixedVars_)
-        if (fp.rfind("streams.", 0) == 0)
-             ov.set(StreamOverrides::fromDictPath(fp), fv);
-        else clone->setScalarAtPath(fp, fv);
-    for (std::size_t i = 0; i < n; ++i)
-    {
-        const scalar xUser = xs[i] * s[i];
-        if (vars_[i].path.rfind("streams.", 0) == 0)
-            ov.set(StreamOverrides::fromDictPath(vars_[i].path), xUser);
-        else
-            clone->setScalarAtPath(vars_[i].path, xUser);
-    }
+    sVector xUser(n);
+    for (std::size_t i = 0; i < n; ++i) xUser[i] = xs[i] * s[i];
+    writePoint(*clone, ov, xUser);
 
     //  `ok = false` on EVERY failure -- the simulator threw, the
     //  flowsheet did not converge, a response is not finite -- and the
@@ -1603,13 +1593,13 @@ EvalRecord OptimizationDriver::responsesBody(
             for (std::size_t e = 0; e < nEq; ++e)
             {
                 const auto& c = constraints_[eqIdx[e]];
-                const scalar resp = extractResponse(result, c.path, "constraint");
+                const scalar resp = constraintResponse(c, result, "constraint");
                 rec.c[e] = (resp - c.rhs) / c.tol;     // tol-scaled equality
             }
             for (std::size_t q = 0; q < nIneq; ++q)
             {
                 const auto& c = constraints_[ineqIdx[q]];
-                const scalar resp = extractResponse(result, c.path, "constraint");
+                const scalar resp = constraintResponse(c, result, "constraint");
                 rec.c[nEq + q] = (c.op == Constraint::Op::AtMost) ? (resp - c.rhs)
                                                                   : (c.rhs - resp);
             }
@@ -2104,6 +2094,11 @@ int OptimizationDriver::runSqp()
                   << lambdaBar(R.lambdaIneq[q], R.sigmaLamIneq, q,
                                q >= R.ineqActive.size() || R.ineqActive[q], R.converged)
                   << (R.lambdaIneq[q] > 1.0e-8 ? "   <- ACTIVE" : "") << "\n";
+    {
+        sVector lamUser(nEq);
+        for (std::size_t e = 0; e < nEq; ++e) lamUser[e] = userLam(R.lambdaEq[e], e);
+        printEqualitySign(eqIdx, lamUser);
+    }
     if (fdAuto_)
     {
         std::cout << "  (error bars, printed on a certified run only: 2 sd of the gradient noise, first order, mapped through"
@@ -2193,15 +2188,9 @@ int OptimizationDriver::runSqp()
     std::cout << "\n[replaying simulator at optimum]\n";
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (const auto& [fp, fv] : fixedVars_)
-        if (fp.rfind("streams.", 0) == 0)
-             ov.set(StreamOverrides::fromDictPath(fp), fv);
-        else clone->setScalarAtPath(fp, fv);
-    for (std::size_t i = 0; i < n; ++i)
-        if (vars_[i].path.rfind("streams.", 0) == 0)
-            ov.set(StreamOverrides::fromDictPath(vars_[i].path), R.x[i] * s[i]);
-        else
-            clone->setScalarAtPath(vars_[i].path, R.x[i] * s[i]);
+    sVector xBest(n);
+    for (std::size_t i = 0; i < n; ++i) xBest[i] = R.x[i] * s[i];
+    writePoint(*clone, ov, xBest);
     auto finalResult = simulator_(clone, ov);
     if (const std::string why = simulationFailure(finalResult); !why.empty())
         throw std::runtime_error("OptimizationDriver(sqp): the replay at the"
@@ -2292,15 +2281,7 @@ int OptimizationDriver::runBayesian()
         out.g.assign(nIneq, 0.0);
         auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
         StreamOverrides ov;
-        for (const auto& [fp, fv] : fixedVars_)
-            if (fp.rfind("streams.", 0) == 0)
-                 ov.set(StreamOverrides::fromDictPath(fp), fv);
-            else clone->setScalarAtPath(fp, fv);
-        for (std::size_t i = 0; i < n; ++i)
-            if (vars_[i].path.rfind("streams.", 0) == 0)
-                ov.set(StreamOverrides::fromDictPath(vars_[i].path), x[i]);
-            else
-                clone->setScalarAtPath(vars_[i].path, x[i]);
+        writePoint(*clone, ov, x);
         auto* coutBuf = std::cout.rdbuf(sink.rdbuf());
         auto* cerrBuf = std::cerr.rdbuf(sink.rdbuf());
         Fail kind = Fail::None;
@@ -2323,7 +2304,7 @@ int OptimizationDriver::runBayesian()
                 for (std::size_t q = 0; q < nIneq; ++q)
                 {
                     const auto& c = constraints_[q];
-                    const scalar resp = extractResponse(result, c.path, "constraint");
+                    const scalar resp = constraintResponse(c, result, "constraint");
                     out.g[q] = (c.op == Constraint::Op::AtMost) ? (resp - c.rhs)
                                                                 : (c.rhs - resp);
                 }
@@ -2408,15 +2389,7 @@ int OptimizationDriver::runBayesian()
     std::cout << "\n[replaying simulator at optimum]\n";
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    for (const auto& [fp, fv] : fixedVars_)
-        if (fp.rfind("streams.", 0) == 0)
-             ov.set(StreamOverrides::fromDictPath(fp), fv);
-        else clone->setScalarAtPath(fp, fv);
-    for (std::size_t i = 0; i < n; ++i)
-        if (vars_[i].path.rfind("streams.", 0) == 0)
-            ov.set(StreamOverrides::fromDictPath(vars_[i].path), R.x[i]);
-        else
-            clone->setScalarAtPath(vars_[i].path, R.x[i]);
+    writePoint(*clone, ov, R.x);
     auto finalResult = simulator_(clone, ov);
     if (const std::string why = simulationFailure(finalResult); !why.empty())
         throw std::runtime_error("OptimizationDriver(bayesian): the replay at the"

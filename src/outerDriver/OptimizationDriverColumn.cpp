@@ -715,7 +715,14 @@ int OptimizationDriver::runColumnRelaxation()
     else
         throw std::runtime_error(M + "objective kind must be kpi, stream or weightedSum (a cost"
             " needs the post chain, refused here).");
-    for (const auto& c : constraints_) conResp.push_back(resolve(c.path));
+    for (const auto& c : constraints_)
+    {
+        if (!c.terms.empty())
+            throw std::runtime_error(M + "a constraint with `terms` is not built for this"
+                " method (its rows are single responses of the column's analytic view);"
+                " use `method sqp;` or `method interiorPoint;`.");
+        conResp.push_back(resolve(c.path));
+    }
     tightRow.assign(constraints_.size(), false);
     for (std::size_t k = 0; k < constraints_.size(); ++k)
         tightRow[k] = conResp[k].kind == Resp::Frac && conResp[k].row == 0
@@ -963,7 +970,7 @@ int OptimizationDriver::runColumnRelaxation()
     //  s*, s*+1 around its dominant stage (a one-stage feed, `feedStage` included, is fixed) in
     //  BOTTOM numbering (b = nStages - s + 1, the reboiler b = 1), so a feed keeps its height
     //  above the reboiler when the stage count moves.  A TUPLE loop internal to this method
-    //  (the one-integer limit of runIntegerEnumeration, OptimizationDriver.cpp:2073-2081,
+    //  (the one-integer limit of runIntegerEnumeration, OptimizationDriver.cpp:2068-2076,
     //  stays: lifting it for every method is queued separately).  Each neighbour is an
     //  ordinary column (no shares: `refluxReturn` removed, each feed on one `stage`) with
     //  (R, D) re-optimised by the same IP from the relaxed (R, D), from TWO starts:

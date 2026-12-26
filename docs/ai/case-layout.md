@@ -889,7 +889,11 @@ allocation then carries one row per zone (`"zone": "<name>"`), on the zone's
 utility; a utility whose temperatures cross a zone's is refused by name.
 Without zones a decanter column's condenser is allocated whole to a utility
 supplied BELOW the decanter temperature (the run says which warmer one could
-not reach the outlet).
+not reach the outlet).  Without zones the bill follows the design: once sized, the
+column's `reboiler` and `condenser` rows are billed on the `utility` of their
+`designRules` block, and the run says so when the pick by temperature was
+another; a flowsheet that declares a DIFFERENT utility on the port
+(`operation { condenser { utility ...; } }`) is refused by name.
 
 Nusselt condenses on the outside of horizontal tubes (a tier of N tubes as
 h_1 N^-1/4 at the bundle's deepest tier) or on vertical tubes; condensing
@@ -1508,6 +1512,15 @@ other at COM_d per kg of product -- never at the sales price.  Published as
 object, and `reports/economics/workingCapital.csv`, with 0.15 x FCI printed
 beside it for comparison.  Worked case: `tutorials/plant/ammoniaPEQ_baseCase`.
 
+**THE COST PER KG OF PRODUCT (C1000 E1).**  Every economics run whose priced
+products carry mass prints, under COM_d, and publishes in `kpis.economics`:
+`annualProductMass` (kg/yr, every priced product, on the hours on stream),
+`productionCostPerKg` = COM_d / that mass, `variableCostPerKg` = 1.23 x (C_RM +
+C_UT + C_WT) / that mass (the group a ramp-up scales) and
+`directVariableCostPerKg` = the same bills without the 1.23.  No key asks for
+them.  With two products the kilogram is a mean one.  Theory Guide
+`par:cost-per-kg`.
+
 **THE START-UP YEARS: CONSTRUCTION, RAMP-UP, START-UP COST (2026-10-11).**  Four
 opt-in keys in the same `economics {}` block; a case declaring none of them (and
 `constructionPeriod 1;` or no such key) keeps the one-year timeline, FCI and WC
@@ -1537,6 +1550,23 @@ columns, `productionFraction` and `startupCost_<cur>`, only when any key is
 declared).  Worked case: `tutorials/steady/economics/economics03_startup_years`
 (its postDict checks the cash flow by hand).
 
+**A PRICE THAT FOLLOWS ANOTHER (C1000 E3).**  In `constant/economics` the
+`price` of a product or raw material is a number (EUR/kg) or a formula on
+another stream's price, the usual form of a supply contract:
+
+```
+{ stream ammonia;  price { base 0.10; coefficient 0.70; stream naturalGas; }  costYear 2024; provenance { ... } }
+```
+
+price = base + coefficient x the price of `stream` (that stream is priced in the
+same file, by a plain number: no chains).  Three keys, all required.  The run
+prints "`ammonia FOLLOWS naturalGas: ...`".  A sensitivity on
+`price.naturalGas` moves BOTH; one on `price.ammonia` sets that price and
+leaves the formula aside; a break-even price holds every other price still, a
+following one included.  Refused by name: a stream that follows itself, nothing
+priced, or another formula; a formula that gives a negative price.  Theory Guide
+`par:price-follows`.
+
 **THE ECONOMIC SENSITIVITY: ONE INPUT AT A TIME (2026-10-12).**  An opt-in
 `sensitivity {}` block in the same `economics {}` block prices the plant again
 with each declared input moved ALONE to two ends -- a tornado -- on the same
@@ -1550,6 +1580,7 @@ sensitivity
     FCI                 { relative accuracyBand; }      // the declared band's -30/+50 %
     price.ProductNH3    { relative ( -0.20 0.20 ); }    // fractions of the base EUR/kg
     utility.electricity { relative ( -0.20 0.20 ); }    // a factor on that utility's bill
+    utility.steamLP     { absolute ( 6 24 ); }          // or its price, in the catalogue's EUR/GJ
     discountRate        { absolute ( 0.08 0.12 ); }     // values of the input
     streamFactor        { absolute ( 0.85 0.95 ); }
 }
@@ -1560,8 +1591,11 @@ the base value) or `absolute` (values of the input), low end first.  Inputs:
 `FCI` (relative only; `relative accuracyBand;` reads the block's own
 `accuracyBand`, so the capital band reaches the NPV -- it moves WC, the 0.180
 FCI of COM_d, depreciation, salvage and start-up cost with it), `price.<stream>`
-(a stream `constant/economics` prices), `utility.<name>` (relative only; a
-utility a duty of this run is allocated to -- a steam CREDIT scales too),
+(a stream `constant/economics` prices), `utility.<name>` (a
+utility a duty of this run is allocated to -- a steam CREDIT scales too;
+`absolute` ends are its PRICE in EUR/GJ, the unit of the catalogue's `cost`:
+0.10 EUR/kWh of electricity is 27.78 EUR/GJ; refused where the record has no
+positive cost),
 `labourRate`, `discountRate`, `taxRate`, `streamFactor`.  An unknown input, a
 price the case does not declare, a utility with no bill, a bare list, both or
 neither form, or an end outside what the input can be (a stream factor above 1)

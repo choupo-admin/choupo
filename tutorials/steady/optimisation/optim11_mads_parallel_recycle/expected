@@ -649,3 +649,6 @@ kpi     RecycleComp            volumeRatio      0.9574895492     1e-4
 kpi     MakeupComp1            vf_out_isen      1                1e-4
 kpi     N2Boost                vf_out_isen      1                1e-4
 kpi     RecycleComp            vf_out_isen      1                1e-4
+kpi     economics              annualProductMass 389175011.785    1e-4
+kpi     economics              directVariableCostPerKg 0.410519225767   1e-4
+kpi     economics              variableCostPerKg 0.504938647694   1e-4

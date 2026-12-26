@@ -2670,12 +2670,12 @@
  "sentences": {
   "boundsNothing": {
    "file": "src/outerDriver/OptimizationDriverColumn.cpp",
-   "line": 1364,
+   "line": 1371,
    "text": "The relaxed value bounds nothing unless the relaxation found its global minimum, which nothing here proves; the gap is printed, not attributed."
   },
   "relaxedLocal": {
    "file": "src/outerDriver/OptimizationDriverColumn.cpp",
-   "line": 951,
+   "line": 958,
    "text": "The relaxed optimum is a local one; nothing here proves it global."
   }
  },

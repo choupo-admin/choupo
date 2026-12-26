@@ -27,7 +27,9 @@ What the user must bring (ask for what is missing, ONE question at a time):
    <w>; } ... );` (every method; a dimensional response needs a weight of the
    inverse dimensions, bracket form; see `outer-drivers.md`).
 5. The constraints: purity, capacity, temperature or pressure limits, a
-   recovery.  A constraint nobody states is violated by the optimum.
+   recovery.  A constraint nobody states is violated by the optimum.  A limit
+   on several responses together takes `terms ( { kpi <r>; weight <w>; } ... );`
+   in place of `kpi`.
 
 The order, one stop after each (the user reads and decides):
 

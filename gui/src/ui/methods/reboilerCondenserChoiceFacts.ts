@@ -403,7 +403,7 @@ export function condenserDecisionRows(): DecisionRow[] {
     { criterion: "total or partial condenser", left: `duty ${f(gk("K", "Q_condenser_kW"))} kW; area ${f(gv("K", "condenser", "A"))} m2 (total)`, right: `duty ${f(colRun("C1", "K", "Q_condenser_kW"))} kW; area ${f(cv("C1", "A"))} m2 (partial)`, source: "stored results and recorded run C1", resolves: () => cv("C1", "A") !== null },
     { criterion: "vapor on the outside of horizontal tubes, of vertical tubes, inside vertical tubes", left: `${f(gv("K", "condenser", "h_shell"))}, ${f(cv("C2", "h_shell"))} and ${f(cv("C3", "h_tube"))} W/(m2 K)`, right: `${f(gv("K", "condenser", "A"))}, ${f(cv("C2", "A"))} and ${f(cv("C3", "A"))} m2`, source: "stored results and recorded runs C2 and C3", resolves: () => cv("C3", "A") !== null },
     { criterion: "condensation inside horizontal tubes", left: stopSentenceOf("C4"), right: "", source: "recorded run C4", resolves: () => run("C4", "K") !== null },
-    { criterion: "a colder coolant", left: `area ${f(cv("C5", "A"))} m2`, right: `coolant flow ${f(cv("C5", "mdot_utility"))} kg/s`, source: "recorded run C5 (no bill: the allocator's level and the design's utility are two values)", resolves: () => cv("C5", "A") !== null },
+    { criterion: "a colder coolant", left: `area ${f(cv("C5", "A"))} m2`, right: `coolant flow ${f(cv("C5", "mdot_utility"))} kg/s`, source: "recorded run C5 (its bill is not shown: a run bills the condenser on the utility of its design, and this one was recorded before it did)", resolves: () => cv("C5", "A") !== null },
   ];
 }
 function stopSentenceOf(name: string): string { const s = run(name, "K")?.items.condenser.notSized; return s ? "not sized: " + clean(s) : "—"; }

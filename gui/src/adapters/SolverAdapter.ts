@@ -1510,7 +1510,7 @@ export interface EconomicSensitivityInput {
   fromBand: boolean;        // FCI { relative accuracyBand; }
   declaredLow: number;      // as declared (a fraction when relative)
   declaredHigh: number;
-  unit: string;             // of the input's VALUE: EUR, EUR/kg, EUR/h, x bill, -
+  unit: string;             // of the input's VALUE: EUR, EUR/kg, EUR/h, x bill, EUR/GJ, -
   baseValue: number;
   valueLow: number;         // the input's value at each end
   valueHigh: number;
