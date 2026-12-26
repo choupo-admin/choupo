@@ -1,0 +1,167 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  usgsPitzer02_gypsum_nacl_T --- gypsum in NaCl solutions at 25, 70 and 95 C,
+  from pure water to 6 mol/kg, on the closed Pitzer set UsgsPitzer2025 (the
+  USGS Pitzer database with temperature), against the measured solubilities of
+  Marshall & Slusher (1966), Table I.
+
+  Each operation puts 0.2 mol/kg of CaSO4 in the NaCl solution and lets gypsum
+  alone come to equilibrium; the sulfate left in solution is the solubility.
+  Above about 40 C gypsum is metastable with respect to anhydrite; the
+  measurements are of gypsum, and so is the calculation (SI_anhydrite is
+  printed).  The numbers, good and bad, are in README.md.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        gypsum_25C_NaCl_0;
+        type        speciate;
+        temperature 298.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_25C_NaCl_0.csv; }
+    }
+    {
+        name        gypsum_25C_NaCl_1p005;
+        type        speciate;
+        temperature 298.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 1.005 mol/kg; Cl 1.005 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_25C_NaCl_1p005.csv; }
+    }
+    {
+        name        gypsum_25C_NaCl_2p024;
+        type        speciate;
+        temperature 298.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 2.024 mol/kg; Cl 2.024 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_25C_NaCl_2p024.csv; }
+    }
+    {
+        name        gypsum_25C_NaCl_4p125;
+        type        speciate;
+        temperature 298.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 4.125 mol/kg; Cl 4.125 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_25C_NaCl_4p125.csv; }
+    }
+    {
+        name        gypsum_25C_NaCl_6p13;
+        type        speciate;
+        temperature 298.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 6.13 mol/kg; Cl 6.13 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_25C_NaCl_6p13.csv; }
+    }
+    {
+        name        gypsum_70C_NaCl_0p0441;
+        type        speciate;
+        temperature 343.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 0.0441 mol/kg; Cl 0.0441 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_70C_NaCl_0p0441.csv; }
+    }
+    {
+        name        gypsum_70C_NaCl_0p3887;
+        type        speciate;
+        temperature 343.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 0.3887 mol/kg; Cl 0.3887 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_70C_NaCl_0p3887.csv; }
+    }
+    {
+        name        gypsum_70C_NaCl_2p048;
+        type        speciate;
+        temperature 343.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 2.048 mol/kg; Cl 2.048 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_70C_NaCl_2p048.csv; }
+    }
+    {
+        name        gypsum_70C_NaCl_4p29;
+        type        speciate;
+        temperature 343.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 4.29 mol/kg; Cl 4.29 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_70C_NaCl_4p29.csv; }
+    }
+    {
+        name        gypsum_95C_NaCl_0;
+        type        speciate;
+        temperature 368.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_95C_NaCl_0.csv; }
+    }
+    {
+        name        gypsum_95C_NaCl_0p973;
+        type        speciate;
+        temperature 368.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 0.973 mol/kg; Cl 0.973 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_95C_NaCl_0p973.csv; }
+    }
+    {
+        name        gypsum_95C_NaCl_2p043;
+        type        speciate;
+        temperature 368.15;
+        activitySet UsgsPitzer2025;
+        activitySetReason "gypsum solubility compared with the USGS Pitzer set as one fit: its Ca-SO4 and Na-Cl pairs, its mixing terms and its gypsum constant together";
+        totals      { Ca 0.2 mol/kg; SO4 0.2 mol/kg; Na 2.043 mol/kg; Cl 2.043 mol/kg; }
+        pH          7;
+        diagSpecies ( Ca SO4 );
+        equilibrate { minerals ( gypsum ); }
+        output      { file gypsum_95C_NaCl_2p043.csv; }
+    }
+);

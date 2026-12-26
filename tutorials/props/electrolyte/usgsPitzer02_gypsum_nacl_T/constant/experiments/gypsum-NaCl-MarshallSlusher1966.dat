@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Gypsum (CaSO4.2H2O) in NaCl solutions at 25, 70 and 95 C: twelve of the
+  measured points of Marshall & Slusher (1966), Table I (p. 4017 of the journal,
+  read on the page image at 300 dpi).  Points chosen to span each isotherm from
+  pure water to the highest NaCl molality not saturated with a second solid
+  (rows with footnote c, also saturated with NaCl, and rows in parentheses,
+  footnote d, saturated with a CaSO4-Na2SO4 double salt, are left out).
+  Molalities per kg of water; CaSO4 is the molality of dissolved CaSO4.
+  Above about 40 C gypsum is metastable; the authors measured it as such.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "W. L. Marshall and R. Slusher, Thermodynamics of calcium sulfate dihydrate in aqueous sodium chloride solutions, 0-110 deg, J. Phys. Chem. 70 (1966) 4015-4027";
+    location      "Table I, rows at 25, 70 and 95 deg";
+    reviewStatus  transcribed;
+    citation      "W. L. Marshall and R. Slusher (1966). Thermodynamics of calcium sulfate dihydrate in aqueous sodium chloride solutions, 0-110 deg. J. Phys. Chem. 70, 4015-4027. doi:10.1021/j100884a044";
+    sha256        "ccb6d48162400b6b3aafbc503cfebc905989f548f2a6ab83eb49190a379dc653";   // of the copy the rows were read from
+}
+
+system ( water CaSO4 NaCl );
+
+columns
+(
+    { name T; unit degC; }
+    { name m_NaCl; unit mol/kg; }     // brine, mol per kg of water
+    { name m_CaSO4; unit mol/kg; }    // calcium sulfate dissolved, mol per kg of water
+);
+
+data
+(
+     25   0        0.0151
+     25   1.005    0.0457
+     25   2.024    0.0540
+     25   4.125    0.0560
+     25   6.13     0.0489
+     70   0.0441   0.0176
+     70   0.3887   0.0317
+     70   2.048    0.0546
+     70   4.29     0.0575
+     95   0        0.0123
+     95   0.973    0.0427
+     95   2.043    0.0538
+);
