@@ -3,7 +3,7 @@
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
 # D1 (8)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
-# D2 (42)
+# D2 (41)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 database-to-parameters	nrtl-form-of-the-regression	nrtl	D2	restated	no	the regression residual is computed with the binary form (tau = b/T, a held at 0, alpha at 0.30), which the home now prints as its derivation row; marked
 correlation-simplicity	laminar-flow-a-group-drops-out-the-other-enters-as-a-power	friction-factor	D2	restated	yes	another argument for f = 64/Re (a group drops out of the dimensional analysis), derived from the momentum balance; marked
@@ -21,7 +21,6 @@ route-screening	composition-at-the-minimum-of-gibbs-energy	partial-molar-propert
 transfer-unit	hetp-and-its-relation-to-the-height-of-a-transfer-unit	hetp	D2	restated	yes	the HETP relation of the home derived here from Kremser and Colburn; the body names the home; marked
 drying	moisture-content	moisture-content	D2	restated	no	the dry-basis moisture X = w/(1-w) of the home in the drying chapter's own section; marked
 drying	moisture-content	dry-basis	D2	restated	no	the same pair of bases, w = X/(1+X); marked
-utilities-heat-quality	heat-recovery-before-the-cold-utility	log-mean-difference	D2	restated	no	the log-mean relation of the home (entu) inside an aligned block, used to size a recovery exchanger; marked
 heat-between-two-streams	integrated-forms-log-mean-difference-and-effectiveness	log-mean-difference	D2	restated	yes	the log-mean relation of the home (entu) in another layout, with the correction factor F; the entry chapter of exchangers computes with it; marked
 sour-water	k-values-of-a-reactive-stage	k-value	D2	restated	no	the reactive stage's K-value is the ratio y_i/x_i of the home (C747 P4, move M4)
 adsorbent-selection	selectivity	selectivity	D1	other-sense	no	the selectivity of an adsorbent (separation factor between two adsorbates), not the product distribution of a reactor
