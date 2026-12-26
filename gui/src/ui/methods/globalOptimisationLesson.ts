@@ -151,12 +151,12 @@ q\,u_X + z_C\,c_X &\le \ell_X\,(u_X + c_X + k)
     title: "The limits written in flows, and the answer that makes nothing",
     body: "There is another way out of the empty product. A limit on a mole fraction can be written as a balance: the toluene that enters "
       + "the product is at most the limit times the flow of the product. The two say the same for every real product, and an empty one "
-      + `satisfies the balance, zero against zero. The case ${FLOW_CASE} is written that way and has no carrier. `
+      + `satisfies the balance, zero against zero. The case ${FLOW_CASE} is written that way, without a carrier. `
       + `It was run from ${FLOW_STARTS.length} starts. ${numberWord(flowCount("Y"))} end with the blend for Y, at ${g4(FLOW_HAND.Y.profit)} money per hour, and ${numberWord(flowCount("X")).toLowerCase()} with the blend for X, at `
       + `${g4(FLOW_HAND.X.profit)}. Both are the values worked out by hand. ${numberWord(flowCount("nothing"))} converge to a third answer: make nothing, earn nothing. `
       + "Choupo reports the optimality conditions there as well, and they do hold. In those starts each feed is shared in two halves, so both products "
       + `get the same blend, and it must meet the limit of Y. The cheapest such blend costs ${g4(FLOW_HAND.halvesCost)} per kmol and sells for ${g4(FLOW_HAND.halvesCost + FLOW_HAND.halvesMargin)} on average. `
-      + "Every kmol loses money, so the best flow is zero. At zero flow the shares have no effect, and nothing pushes them away from one half. "
+      + "Every kmol loses money, so the best flow is zero. At zero flow the shares stop mattering, and nothing pushes them away from one half. "
       + "Only a move of the flows and the shares together finds the profit.",
     formula: String.raw`x_X \le \ell_X \quad\Longleftrightarrow\quad n_X - \ell_X\,F_X \le 0 \qquad (F_X > 0)`,
     where: [

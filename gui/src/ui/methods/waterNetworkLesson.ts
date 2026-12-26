@@ -161,7 +161,7 @@ export const WATER_STEPS: readonly LessonStep[] = [
     body: "Choupo certifies that the slopes vanish at its answer (the KKT conditions). It does not prove that no "
       + "better network exists. For reuse alone the target of this page closes the question: it is the minimum "
       + "for these operations with clean fresh water, and the network meets it to within the small difference "
-      + "explained above. For the network with regeneration there is no such target here. The answer is the best "
+      + "explained above. For the network with regeneration this page works out no target. The answer is the best "
       + "of five runs of one drawing, in which the step takes water from A only and gives it to B only.",
   },
 ];
