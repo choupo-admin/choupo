@@ -4938,6 +4938,51 @@ INPUTS: as ratebased05. MEASURED: nothing. ESTIMATED: every transport property o
 \end{tutgolden}
 
 \clearpage
+\tutentry{ratebased07\_feed\_products\_benzene\_toluene}{tutorials/steady/distillation/ratebased07\_feed\_products\_benzene\_toluene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column.west)+(-1.05,0.00)$) -- ($(column.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A packed distillation column with a feed and two products, solved as rate-based segments: how many meters of 25 mm Pall rings the benzene and toluene split of column01 takes, with no HETP and no stage efficiency declared}
+\begin{tutnarrative}
+A PACKED COLUMN THAT MAKES SOMETHING: one feed, two products and a finite reflux on rate-based segments (`model rateBased;`, C677 D1; Theory Guide sec:rateBasedProducts).
+
+WHAT THIS CASE IS. 20 kmol/h of equimolar benzene and toluene, liquid at its bubble point, in 5 m of 25 mm metal Pall rings at 1 atm, reflux ratio 2, half the feed taken overhead: the separation of column01 on a packing instead of stages. The height is given and the two purities are the answer. No number of stages, no HETP and no efficiency is declared: the run computes the transfer units, the ideal stages and the HETP of the section above the feed and of the one below it.
+
+WHAT IT IS NOT. A VALIDATION. No measured packed column with these products is in the tree; the six constants of the packing are the authors' fit to their own database. The golden pins what the engine prints. What is proved is the arithmetic: the same equations on a fluid of constant relative volatility give back a height known by quadrature (bin/curate/check\_ratebased\_segment.py).
+
+INPUTS: the feed, the reflux ratio, the diameter and the height are chosen for the case. MEASURED: nothing. ESTIMATED: the transport properties (see constant/thermoPhysPropDict). FITTED: nothing here.
+
+\end{tutnarrative}
+\tutreadme{20 kmol/h of equimolar benzene and toluene, liquid at its bubble point, enter halfway down 5 m of 25 mm metal Pall rings in a column 0.6 m wide at 1 atm. The reflux ratio is 2 and half the feed leaves at the top: the separation of column01\_benzene\_toluene, on a packing instead of stages. You declare the height; the purities are the answer. Nothing in the case says how good a packing is: no HETP, no efficiency, no number of stages.}
+\tutreadme{The distillate is 0.9743 benzene and the bottoms 0.9743 toluene. The condenser takes 261.4 kW and the reboiler gives 264.3 kW.}
+\tutreadme{1. The two sections in the Log tab. Above the feed the bed holds 6.43 transfer units of 0.389 m; below it, 7.46 of 0.335 m. Both sections are 2.5 m of the same rings. The one below also carries the feed's liquid, which wets more of the packing. 2. HETP is a result. The same two sections are worth 5.85 and 7.37 ideal stages, so a stage takes 0.428 m above the feed and 0.339 m below it. One number for the whole column would hide that. 3. Check it by hand. The slope of the equilibrium line over that of the operating line, lambda, averages 0.801 above the feed. Then HETP = H\_OG ln(lambda)/(lambda - 1) = 0.389 x 0.222/0.199 = 0.434 m, against the 0.428 m stepped on the curved line. 4. The vapor changes on the way up. 28.1 kmol/h leaves the reboiler and 30.0 reaches the condenser, although the feed brings no vapor: toluene needs more heat to boil than benzene, so each mole of it that condenses raises more than one of benzene. 5. Two duties, two routes. The reboiler's duty closes the first law of the whole column, and is computed again from what crosses the reboiler alone. Both give 264.3 kW.}
+\tutreadme{The bed is worth 13.2 ideal stages and the reboiler is one more. The stages of column01, with this feed, nStages 14, feedStage 7 and model fullMESH;, give 0.9735 in both products and 263.9 kW (run once, 2026-12-26; not pinned). Two models that share only the equilibrium and the enthalpies meet within 0.001 in purity.}
+\tutreadme{- refluxRatio 3.0: both products reach 0.987, and the reboiler asks for 351 kW, a third more. - The feed at the wrong height: height 1.5 m gives 0.960 and 3.5 m 0.958, for the same heat. - A cold feed, 326.45 K in 0/feed: the reboiler gives 35 kW more, the heat the feed lacks, and the purity hardly moves (0.978). - Another published law on the same rings, model Onda;: 0.995, because its HETP is about two thirds of this one. Which law is right for this pair no case here can say: the difference is the size of what is not known. - A narrower column, diameter 0.4 m: the bed floods, and the run stops with the vapor velocity it was asked for and the one at which it floods.}
+\tutreadme{Theory Guide: "A rate-based column with a feed and two products" (sec:rateBasedProducts).}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.00277777777778}
+\goldrow{stream}{bottoms}{T}{383.012102869}
+\goldrow{stream}{distillate}{F}{0.00277777777778}
+\goldrow{stream}{distillate}{T}{353.770078923}
+\goldrow{stream}{feed}{F}{0.00555555555556}
+\goldrow{stream}{feed}{T}{366.45}
+\goldrow{kpi}{column}{B}{0.00277777777778}
+\goldrow{kpi}{column}{D}{0.00277777777778}
+\goldrow{kpi}{column}{HETP\_rectifying}{0.427525481335}
+\goldrow{kpi}{column}{HETP\_stripping}{0.339046378365}
+\goldrow{kpi}{column}{H\_OG\_rectifying}{0.388798646931}
+\goldrow{kpi}{column}{H\_OG\_stripping}{0.335227236946}
+\goldrow{kpi}{column}{N\_OG\_rectifying}{6.43006352963}
+\goldrow{kpi}{column}{N\_OG\_stripping}{7.45762791466}
+\goldmore{59}
+\end{tutgolden}
+
+\clearpage
 \tutentry{shortcut01\_benzene\_toluene}{tutorials/steady/distillation/shortcut01\_benzene\_toluene}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

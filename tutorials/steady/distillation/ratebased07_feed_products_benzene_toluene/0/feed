@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI.
+     componentMolarFlows is the OVERALL material (all phases). ---*/
+
+componentMolarFlows
+{
+    benzene    10 kmol/h;
+    toluene    10 kmol/h;
+}
+
+//  A LIQUID AT ITS BUBBLE POINT: at 1.05 bar this mixture boils at 366.48 K,
+//  rounded down.  The pressure is above the 1.02 bar of the bed at the feed's
+//  height: a feed at a lower one could not flow in, and the run refuses it.
+T               366.45 K;
+P               1.05 bar;
+phase           liquid;

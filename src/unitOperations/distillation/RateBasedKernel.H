@@ -37,6 +37,25 @@ Namespace
     and the packing model's films; the harness test/ratebased_kernel.cpp gives
     a constant relative volatility and constant heights of a transfer unit,
     whose bed is known in closed form.
+
+    SECTIONS AND ENDS (C677 D1).  A feed divides the bed into SECTIONS, each
+    with its own even number of segments and its own dz, and enters at the
+    FACE between two of them: its liquid part joins the liquid entering the
+    section below, its vapour part the vapour entering the section above,
+    both at the feed's OWN enthalpy.  A feed put in the segment that contains
+    it would move by up to dz/2 with the segment count and the scheme would
+    be of first order.
+
+    With a `ReboilerEnd` the bed closes on a partial reboiler solved with it:
+    one more block, n + 3 unknowns (x_R, T_R, the boil-up v_R, the bottoms b)
+    padded with identity rows to the segments' 5n + 5, and the rows
+
+        l x_i (leaving the bed) - v_R y_R,i - b x_R,i = 0      (n)
+        sum x_R = 1,   sum K_i x_R,i = 1                       (2)
+        the case's bottom specification                        (1)
+
+    with y_R,i = K_i x_R,i.  The condenser needs no unknown: the liquid
+    entering the top is a function of the vapour leaving it (`TopEnd`).
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -80,12 +99,43 @@ struct Mid
     scalar TVin = 0.0, TLin = 0.0, vin = 0.0, lin = 0.0;
     scalar TVm = 0.0, TLm = 0.0, vm = 0.0, lm = 0.0;
     scalar PVin = 0.0, PLin = 0.0;           // the faces the inlets are priced at
+    //  A segment beside a feed's face: its inlet is a MIXTURE, and carries the
+    //  enthalpies of what was mixed [J/mol of the rate's unit], not a price at
+    //  a mixed temperature (which is derived from them).
+    bool   mixedV = false, mixedL = false;
+    scalar HVin = 0.0, HLin = 0.0;
 };
 
 //  The liquid entering the top of the bed and the vapour entering its bottom,
 //  the rates divided by the reference boil-up.
 struct LiquidIn { sVector x; scalar l = 0.0, T = 0.0, P = 0.0; };
 struct VapourIn { sVector y; scalar v = 0.0, T = 0.0, P = 0.0; };
+
+//  What a feed adds at the face below a section: its liquid and its vapour
+//  part, rates divided by the reference boil-up, each with its composition,
+//  temperature and molar enthalpy at the FEED'S OWN state [J/mol].
+struct FaceFeed
+{
+    scalar  l = 0.0, v = 0.0;
+    sVector x, y;
+    scalar  T = 0.0;
+    scalar  hl = 0.0, hv = 0.0;      // read in the rate mode only
+};
+
+struct Section { int segments = 0; scalar height = 0.0; };
+
+//  The partial reboiler solved with the bed.  `specification` is the bottom's
+//  one row, zero when met: yR, TR, the boil-up v and the bottoms b (both
+//  divided by the reference boil-up), and the bottom pressure.
+struct ReboilerEnd
+{
+    bool active = false;
+    std::function<scalar(const sVector& yR, scalar TR, scalar v, scalar b, scalar P)> specification;
+};
+
+//  Constant-overflow rates the seed of a bed with feeds is marched on, per
+//  section (top first), and the two products; divided by the reference boil-up.
+struct SeedTraffic { std::vector<scalar> v, l; scalar d = 0.0, b = 0.0; };
 
 //  The liquid entering the top as a function of the vapour leaving it (its
 //  composition, rate and temperature): the condenser lives inside block 0.
@@ -123,7 +173,8 @@ struct SolveReport
     scalar offBand = std::numeric_limits<scalar>::quiet_NaN();
 };
 
-//- A bed of M equal segments between a top end and a reboiler's vapour.
+//- A bed of segments between a top end and a reboiler (its vapour given, or
+//  solved with the bed).
 class SegmentedBed
 {
 public:
@@ -131,11 +182,18 @@ public:
 
     //- Cut the bed: M segments over a height [m], every face at Ptop.
     void grid(int M, scalar height, scalar Ptop);
+    //- The same with sections, top first, and what enters at the face below
+    //  each of them but the last (feeds.size() == sections.size() - 1).
+    void grid(const std::vector<Section>& sections, scalar Ptop, std::vector<FaceFeed> feeds);
 
     //- The two ends.  `bottomAt(P)` is asked again at the bed's bottom
     //  pressure each time that pressure moves.
     TopEnd top;
     std::function<VapourIn(scalar Pbottom)> bottomAt;
+    //- With `reboiler.active` the bottom is solved, `bottomAt` is not asked
+    //  and the bed starts from `traffic`.
+    ReboilerEnd reboiler;
+    SeedTraffic traffic;
 
     //- Seed, then the outer fixed point (films and pressures re-evaluated on
     //  the converged segments) around the block-tridiagonal Newton.  Throws
@@ -146,17 +204,25 @@ public:
     sVector residual(const sVector& X) const;
 
     int M() const { return M_; }
-    scalar dz() const { return dz_; }
-    std::size_t nUnknowns() const { return static_cast<std::size_t>(M_) * lay_.block(); }
+    scalar dz(int k = 0) const { return dzOf_[k]; }
+    int sectionOf(int k) const { return sectionOf_[k]; }
+    int firstOf(int section) const { return first_[section]; }     // first_[nSections] = M
+    std::size_t nBlocks() const { return static_cast<std::size_t>(M_) + (reboiler.active ? 1u : 0u); }
+    std::size_t nUnknowns() const { return nBlocks() * lay_.block(); }
     const SegmentLayout& layout() const { return lay_; }
     const sVector& X() const { return X_; }
     const std::vector<SegmentCoefficients>& coefficients() const { return coef_; }
     const std::vector<scalar>& faceP() const { return Pface_; }
     const VapourIn& bottom() const { return bottom_; }
+    //- The solved reboiler's liquid, boil-up and bottoms (reboiler.active).
+    struct ReboilerState { sVector x, y; scalar T = 0.0, v = 0.0, b = 0.0; };
+    ReboilerState reboilerState(const sVector& X) const;
 
 private:
     sVector composition(scalar zlk) const;
     void    seedTotalReflux();
+    void    seedSections();
+    void    reboilerRows(const sVector& X, sVector& R) const;
     void    evaluateAll(const sVector& X, std::vector<SegmentCoefficients>& cs,
                         std::vector<scalar>& Pf) const;
 
@@ -164,7 +230,10 @@ private:
     std::string    who_;
     SegmentLayout  lay_;
     int    M_  = 0;
-    scalar dz_ = 0.0, Ptop_ = 0.0;
+    scalar Ptop_ = 0.0;
+    std::vector<scalar>   dzOf_;              // per segment
+    std::vector<int>      sectionOf_, first_; // per segment; per section, and M at the end
+    std::vector<FaceFeed> feeds_;             // at the face below section s
     std::vector<scalar> Pface_;               // M + 1 faces, top to bottom
     std::vector<SegmentCoefficients> coef_;   // the ones the rows are written on
     VapourIn bottom_;

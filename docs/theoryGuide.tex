@@ -52979,7 +52979,8 @@ it.  The derivation below is written for this guide; where it rests on a
 published equation the equation is named.  The first slice (B1 of
 \code{docs/design/c329-ratebased-at-general-reflux.md}) is a \emph{binary}
 packed bed at \emph{total reflux}: the same column as
-Section~\ref{sec:packed-bed}, so that bed is its oracle.
+Section~\ref{sec:packed-bed}, so that bed is its oracle.  A feed, two products
+and a finite reflux are Section~\ref{sec:rateBasedProducts}.
 
 \paragraph{Symbols.}
 $k=0\ldots M-1$ numbers the segments from the top; each has height
@@ -53341,7 +53342,8 @@ they show, are not changed in kind.
 \paragraph{Validity window.}
 A binary; an ideal-gas vapour; a liquid on an activity model, with the
 thermodynamic factor taken as one (announced, with $s_L$); a corrugated
-structured packing with one of the two correlations; total reflux; the
+structured packing with one of the two correlations; total reflux (a feed:
+Section~\ref{sec:rateBasedProducts}); the
 low-flux film coefficients (rate factor printed, below $10^{-3}$ on these
 beds).  The flow model is plug flow in both phases, the only one in this slice,
 and the films are algebraic.  Both components must be present at the reboiler (a zero mole fraction
@@ -53354,9 +53356,157 @@ The formation-enthalpy availability is probed at the reboiler's own
 state, so the extrapolation notes of the caveat block name a temperature the bed
 reaches.  Everything outside is refused by name with the
 slice that will lift it: three or more components (B4a, the
-effective-diffusivity film), trays (B2), a feed or a reflux ratio (B3), and a
-vapour on an equation of state (this slice).  Gate:
+effective-diffusivity film), trays (B2), and a
+vapour on an equation of state (this slice).  A feed and a finite reflux are
+Section~\ref{sec:rateBasedProducts}.  Gate:
 \code{check\_ratebased\_segment}.
+
+\subsection{A rate-based column with a feed and two products}\label{sec:rateBasedProducts}
+
+At total reflux a column makes nothing.  With a feed wired to it, the bed of
+Section~\ref{sec:rateBasedSegment} takes the feed at a height and gives a
+distillate and a bottoms:
+\begin{verbatim}
+condenser      { type total; }
+feeds          ( { stream feed; height 2.5 m; } );   // from the top
+refluxRatio    2.0;
+distillateRate 10.0 kmol/h;
+packing        { record PallRing-metal-25; model BilletSchultes; ... }
+\end{verbatim}
+The height of the packing is given and the two purities are the answer: no
+number of stages, no HETP and no efficiency is declared.  Every equation of a
+segment is the one of Section~\ref{sec:rateBasedSegment}; what is new is what
+enters and leaves the bed.
+
+\paragraph{Two sections, and a feed at a face.}
+The feed cuts the bed into a \emph{rectifying} section above it and a
+\emph{stripping} section below.  Each has its own even number of segments
+(the declared \code{segments}, shared in proportion to height, at least ten
+in each) and its own $\Delta z$, so the feed always falls on a \emph{face}
+between two segments and never inside one.  A feed of $F$ kmol/s that carries
+$F_L$ of liquid $x_F$ and $F_V$ of vapour $y_F$ joins the streams that cross
+that face.  With $p$ the last segment above it and $p+1$ the first below, what enters each
+of the two is
+\begin{align}
+L_{\mathrm{in}}\,x_{\mathrm{in}} &= L_p x_p + F_L x_F, &
+L_{\mathrm{in}} h_{L,\mathrm{in}} &= L_p h_L(x_p,T_{L,p}) + F_L\,h_L(x_F,T_F)
+&& (p+1)\label{eq:rb-feed-l}\\
+V_{\mathrm{in}}\,y_{\mathrm{in}} &= V_{p+1} y_{p+1} + F_V y_F, &
+V_{\mathrm{in}} h_{V,\mathrm{in}} &= V_{p+1} h_V(y_{p+1},T_{V,p+1}) + F_V\,h_V(y_F,T_F)
+&& (p)\label{eq:rb-feed-v}
+\end{align}
+The feed's enthalpies are those of its \emph{own} temperature and pressure.
+A cold feed therefore condenses vapour in the first segments below it, and a
+superheated one evaporates liquid above it, without any quality $q$ being
+declared: $q$ is a result.  The feed must be at a pressure no lower than the
+bed's at its height, or the run refuses it.  Had the feed been put into the
+segment that contains its height, the height it enters at would move by up to
+$\Delta z/2$ with the segment count, and the scheme would fall from second to
+first order.
+
+\paragraph{The reboiler and the condenser.}
+The reboiler is a partial one, an equilibrium stage solved \emph{with} the
+bed.  Its unknowns are the liquid $x_R$, the temperature $T_R$, the boil-up
+$V_R$ and the bottoms $B$, and its equations
+\begin{equation}
+L_{M-1}x_{M-1,i} = V_R\,K_i x_{R,i} + B\,x_{R,i},\qquad
+\textstyle\sum_i x_{R,i}=1,\qquad \sum_i K_i x_{R,i}=1,
+\label{eq:rb-reboiler}
+\end{equation}
+with one specification more.  That is $n+3$ unknowns and $n+3$ equations,
+$M(5n+5)+(n+3)$ in all; the code pads the reboiler's block with identity rows
+to $5n+5$ so that the Jacobian keeps one block size.  The condenser is total
+and adds no unknown: the liquid that enters the top has the composition of
+the vapour that leaves it, at its bubble point at the declared top pressure
+(or at a declared \code{refluxTemperature}), and its rate is
+$V_0\,R/(R+1)$ for a declared reflux ratio $R$, or $V_0-D$ for a declared
+distillate.
+
+\paragraph{One specification at each end.}
+With the height, the feed and the pressure given, two numbers close the
+column.  The top takes \code{refluxRatio} or \code{distillateRate}; the bottom
+\code{bottomsRate}, \code{boilupRatio} ($V_R/B$) or \code{fFactor} (the
+reboiler's vapour on the tower area).  The pair \code{refluxRatio} and
+\code{distillateRate} names the top twice and is read as $B=F-D$, which the
+run says.  \code{distillateRate} with \code{bottomsRate} is refused: their sum
+is the feed.  So is a pair that at constant molar overflow would need a
+negative flow.
+
+\paragraph{What the run reports of each section.}
+For each section the number of transfer units is summed on the solved
+segments, and the height of one follows,
+\begin{equation}
+N_{OG} = \sum_k \frac{y_k-y_{k,\mathrm{in}}}{y^*(\bar x_k)-\bar y_k},\qquad
+H_{OG} = \frac{z_{\mathrm{section}}}{N_{OG}},
+\label{eq:rb-nog}
+\end{equation}
+beside $H_G+\lambda H_L$ from the films themselves, averaged over the
+segments.  The ideal stages are stepped between the equilibrium curve and the
+operating line the run \emph{computed} (its own $V$ and $L$, which vary), the
+last one counted as a fraction, and HETP is the section's height over them.
+For straight lines the two heights are related by
+\begin{equation}
+\mathrm{HETP} = H_{OG}\,\frac{\ln\lambda}{\lambda-1},\qquad \lambda = m\,V/L,
+\label{eq:rb-hetp}
+\end{equation}
+which is printed with the section's mean $\lambda$: where $\lambda$ is below one
+an ideal stage is taller than a transfer unit, where it is above one it is
+shorter.
+
+\paragraph{The energy balance, by two routes.}
+$Q_C$ is the enthalpy the total condenser takes from $V_0$.  The reboiler's
+duty closes the column's first law, $Q_R = D h_D + B h_B - F h_F - Q_C$, and is
+computed again from the reboiler's own envelope,
+$V_R h_V + B h_B - L_{M-1}h_L(x_{M-1},T_{L,M-1})$.  The two agree only if every
+segment's energy rows were solved \emph{and} the feed entered at its own
+enthalpy: a feed priced at the temperature of the bed would leave a gap of
+$F(h_F-h_{\mathrm{bed}})$.  The closure is published \emph{verified} when they do.
+
+\paragraph{Against a solution known without the code.}
+For a constant relative volatility and constant $H_G$, $H_L$, constant molar
+overflow makes the operating lines straight and the height of a section a
+quadrature,
+\begin{equation}
+z = \int \frac{H_G+\lambda H_L}{y^*(x)-y}\,\mathrm{d}y .
+\label{eq:rb-witness}
+\end{equation}
+With $\alpha=2$, $H_G=0.3$~m, $H_L=0.2$~m, a saturated liquid feed of
+$z_F=0.5$, $R=2.5$ and $D=B=F/2$, a distillate of 0.95 and a bottoms of 0.05
+ask for 7.46389337 transfer units (3.64250890~m) above the feed and 7.23558013
+(3.52116163~m) below it.  Given those two heights, the kernel returns
+$x_D=0.95008420$, $0.95002105$, $0.95000526$ and $0.95000132$ on 40, 80, 160
+and 320 segments: the error falls by four at each doubling, and Richardson's
+extrapolation gives 0.95 to $10^{-8}$.  A feed 40~\% vapour and the mode with
+the true interface behave the same.  The check is
+\code{test/ratebased\_kernel.cpp}, judged by
+\code{check\_ratebased\_segment}, which does the quadrature again.
+
+\paragraph{The shipped case.}
+\code{ratebased07\_feed\_products\_benzene\_toluene} separates 20~kmol/h of
+equimolar benzene and toluene in 5~m of 25~mm metal Pall rings.
+The run gives 0.9743 in both products, 261.4~kW at the
+condenser and 264.3~kW at the reboiler.  Above the feed the bed holds 6.43
+transfer units of 0.389~m and 5.85 ideal stages of 0.428~m; below it 7.46 of
+0.335~m and 7.37 of 0.339~m.  A quadrature on Raoult's law along the run's own
+vapour flow gives 6.43 and 7.46; along lines of constant overflow it would give
+6.26 and 7.08, because toluene's latent heat is the larger and the vapour grows
+from 28.1 to 30.0~kmol/h on the way up.  A column of 14 equilibrium stages, the
+reboiler counted, with the same feed, reflux and distillate (\code{model
+fullMESH;}, run once and not pinned) gives 0.9735 and 263.9~kW: the bed's 13.2
+stages and its reboiler are the same column by another road.  From 100 to 400
+segments the impurity of either product moves by 0.06~\%.
+
+\paragraph{Validity window.}
+That of Section~\ref{sec:rateBasedSegment} in everything but the ends: a
+binary, an ideal-gas vapour, plug flow in both phases, films without a
+high-flux correction.  ONE feed, a total condenser, no side draw; a second
+feed, a partial condenser, \code{sideDraws} and \code{distillateRecovery} are
+refused by name, and so is a feed wired to a column that declares
+\code{totalReflux \{\}}.  In the check mode \code{limit transferUnits;} no
+energy balance is solved, so a feed must be a saturated liquid or a saturated
+vapour to within 0.5~K.  No measured column stands behind the case: what is
+proved is the arithmetic of the ends, and the film coefficients remain the
+packing correlation's.
 
 \section{Multi-stream heat exchanger (MHeatX): a checker, not a
 solver}\label{ch:mheatx}

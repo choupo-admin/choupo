@@ -327,7 +327,7 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "bed-at-total-reflux",
     title: "The packed bed of the column is at total reflux",
-    body: "The rate-based bed of Step 6 runs at total reflux. The rate-based bed cannot yet represent a packed section in a column with a feed and finite reflux. Its stages are therefore not compared with those of the splitter.",
+    body: "The rate-based bed of Step 6 runs at total reflux. The engine also solves such a bed with a feed and a finite reflux, for a binary (tutorial ratebased07_feed_products_benzene_toluene); this chapter does not use it. The stages of Step 6 are therefore not compared with those of the splitter.",
   },
   {
     id: "spec-on-trays",

@@ -230,7 +230,8 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `refluxTemperature` |   | number | K | Temperature at which the reflux returns to the top stage, when it is SUBCOOLED below the distillate's bubble point (a total condenser fol… |
 | `distillateRate` |   | number | kmol/s | Top product molar flow rate. XOR with `distillateRecovery`: a rate is the right specification for a fixed-duty column, a recovery for one… |
 | `bottomsRate` |   | number | kmol/s | Bottom product molar flow rate. Specifies the column TOGETHER with `boilupRatio` (the pair replaces `refluxRatio` + `distillateRate`): th… |
-| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there). |
+| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there); under `model rateBased;` with `refluxR… |
+| `fFactor` |   | number | — | Under `model rateBased;` with a feed: the boil-up as u (rho)^0.5 on the tower area, in (m/s)(kg/m3)^0.5, beside `refluxRatio` or `distill… |
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
@@ -417,7 +418,8 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `refluxTemperature` |   | number | K | Temperature at which the reflux returns to the top stage, when it is SUBCOOLED below the distillate's bubble point (a total condenser fol… |
 | `distillateRate` |   | number | kmol/s | Top product molar flow rate. XOR with `distillateRecovery`: a rate is the right specification for a fixed-duty column, a recovery for one… |
 | `bottomsRate` |   | number | kmol/s | Bottom product molar flow rate. Specifies the column TOGETHER with `boilupRatio` (the pair replaces `refluxRatio` + `distillateRate`): th… |
-| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there). |
+| `boilupRatio` |   | number | — | V/B, vapour leaving the reboiler over the bottoms withdrawn. Pairs with `bottomsRate` (see there); under `model rateBased;` with `refluxR… |
+| `fFactor` |   | number | — | Under `model rateBased;` with a feed: the boil-up as u (rho)^0.5 on the tower area, in (m/s)(kg/m3)^0.5, beside `refluxRatio` or `distill… |
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |

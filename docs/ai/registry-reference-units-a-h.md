@@ -200,6 +200,7 @@ refluxTemperature n [K] >0
 distillateRate n [kmol/s] >0 ui=0.5
 bottomsRate n [kmol/s] >0
 boilupRatio n >0 ui=5.0
+fFactor n >0
 distillateRecovery o
 distillateRecovery.component* s
 distillateRecovery.fraction* n >0 <1 ui=0.99
@@ -215,6 +216,7 @@ method s {WangHenke|simultaneous}
 feeds a<o>
 feeds[].stream* s
 feeds[].stage i >=1
+feeds[].height n [m] >0
 feeds[].quality n
 feeds[].stages a<o>
 feeds[].stages[].stage* i >=1

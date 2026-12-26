@@ -651,6 +651,21 @@ SOURCE_SABOTAGES = [
                "notVerified (measured by hand: a 3.85 kW gap on ratebased01).",
     },
     {
+        "gate": "check_ratebased_segment.py",
+        "kind": "source/feed-priced-at-the-bed",
+        "file": "src/unitOperations/distillation/RateBasedKernel.cpp",
+        "find": "s.PLin) + f.l * f.hl;",
+        "replace": "s.PLin) + f.l * ph_.hL(f.x, s.TLin, s.PLin);   /* SELFTEST */",
+        "why": "C677 D1: a feed enters the bed at the enthalpy of its own "
+               "temperature.  Priced at the temperature of the liquid it "
+               "joins, the column still converges and its material still "
+               "closes; the reboiler's own envelope no longer meets the "
+               "column's first law, so arm (5) must see the closure "
+               "published notVerified, and arm (0) the liquid leaving the "
+               "bed away from the mixing temperature (by hand: a "
+               "1.75 kW gap on ratebased07; 340.0 K against 326.67 K).",
+    },
+    {
         "gate": "check_packing_record.py",
         "kind": "source/reads-not-carried-back",
         "file": "src/unitOperations/distillation/PackingRecord.cpp",
