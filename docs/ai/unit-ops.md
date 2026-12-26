@@ -2341,8 +2341,9 @@ transport { liquid {
 ```
 The viscosity is asked only under a `massTransfer` or `pressureDrop` model; the
 module publishes the density and viscosity it used as the KPIs `rho_feed` and
-`mu_feed`.  The batch diafilter takes its density the same way (the make-up
-solvent shares it).  An ion's film coefficient is priced on its species
+`mu_feed`.  The batch diafilter asks for three densities, each at the
+liquid's own composition: the retentate at every instant, the permeate, and
+the make-up solvent.  An ion's film coefficient is priced on its species
 record's D0, scaled to temperature by Stokes-Einstein when the case declares
 a liquid viscosity.
 
@@ -4428,11 +4429,31 @@ comes through the factory: `solutionDiffusion`, `DSPM-DE` and
 probe and has no batch case -- with the same `membrane` asset
 record, the same `osmotic {}` and `polarisation {}` blocks) once per instant
 instead of once per channel node.
-Well mixed, so one bulk composition; the permeate's solvent is closed on
-the SAME declared solution density the concentrations were built from, so
-the vessel conserves mass to machine precision.  Two modes, one line apart:
-`concentration` (no make-up: the vessel shrinks, solutes concentrate) and
-`constantVolume` (diafiltrate added at the permeate rate: solutes wash out).
+Well mixed, so one bulk composition.  Three liquids, each priced by the
+package at its OWN composition and all at `P_feed`: the retentate as it is
+now, the permeate, the make-up (pure solvent).  The solvent that left is
+make-up minus what the vessel gained, so mass closes as an identity.  Two
+modes, one line apart: `concentration` (no make-up: the vessel shrinks,
+solutes concentrate) and `constantVolume` (make-up at the permeate's
+VOLUMETRIC rate, `Q_d = Q_p`: solutes wash out; the level drifts only by a
+volume of mixing, published as `V_drift_rel`).  The mode is only where the run
+STARTS: a recipe changes the make-up ratio `Q_d/Q_p` while the vessel filters,
+so ONE run concentrates and then washes:
+
+```
+recipe
+(
+    { time 18487; action setParameter; unit retentate; key diafiltrateRatio; value 1; }
+);
+```
+
+`diafiltrateRatio` takes any value from 0 (concentration) to 1 (constant
+volume); above 1, `key mode` and any other key are refused by name.  A run of
+more than one ARC (a stretch at one ratio, no transfer) also publishes, per arc
+`k`: `arc<k>_tStart_s`, `_tEnd_s`, `_diafiltrateRatio`, `_V_initial_m3`,
+`_V_final_m3`, `_V_permeated_m3`, `_diavolumes`, `_m_permeated_kg`,
+`_m_diafiltrate_kg`, `_J_w_mean_LMH`, `_R_avg_<s>`, `_recovery_<s>`,
+`_washoutIdeal_<s>` (and `_V_drift_rel` at ratio 1).
 The vessel is open in BOTH directions, so the make-up enters the campaign
 ledger under its own kind word `externalIntake` (never as a re-declared
 feed).  Initial holdup comes from `0/internalStates/<unit>` (a `holdup {}`
@@ -4461,13 +4482,14 @@ block) — an inline `initial {}` is refused.
 }
 ```
 **The lesson is the point.**  The hand derivation of constant-volume
-diafiltration, `c/c0 = exp(−(1−R)·N)` with `N` the diavolumes, assumes a
+diafiltration, `c/c0 = exp(−(1−R)·N)` with `N = ∫Q_d/V dt` the diavolumes, assumes a
 CONSTANT rejection; it is not constant (the solute leaves, the osmotic
 pressure falls, the flux climbs, the observed rejection rises).  So the
-unit publishes `R_obs_<solute>` at every instant and, in `constantVolume`
-mode, `washoutActual_<solute>` beside `washoutIdeal_<solute>` — the ideal
+unit publishes `R_obs_<solute>` at every instant and, for a run that made up
+solvent, `washoutActual_<solute>` beside `washoutIdeal_<solute>` — the ideal
 evaluated from THIS RUN's own initial R and its own diavolumes, computed
-and never declared, so the gap cannot have been arranged.  Fouling is
+and never declared, so the gap cannot have been arranged.  Both are ratios of
+AMOUNTS; with the volume moving the ideal is `exp(−(1−R)·(N + ln(V0/V)))`.  Fouling is
 resistance in series on the permeance handed to the transport law,
 `1/A_eff = 1/A_w + r_f(v)`, `v = V_permeated/A`, by one of Hermia's
 blocking laws (`cake`: `r_f = k·v`; `intermediate`: `1/A_eff = e^{k v}/A_w`);
@@ -4484,21 +4506,37 @@ averaged over what permeated), `c_bInitial_<s>` = n0/V0, `R_avg_<s>` =
 permeate against the charge: below `R_avg` when the retentate concentrates,
 above it when the solute is washed out) -- the integral advanced by the same
 integrator as the inventory; definitions in `docs/ai/membrane-research.md`
-§5.  Declare `timeStepping adaptive;` in the case's `controlDict`: without
-it choupoBatch advances this vessel by its own fixed explicit Euler step of
-`deltaT` (first order).  NOT modelled,
+§5.  The liquids: `rho_initial_kgm3`, `rho_final_kgm3`, `m_permeated_kg`,
+`m_diafiltrate_kg`; columns `rho_kgm3`, `m_perm_kg`, `diafiltrateRatio`
+(`Q_d/Q_p`, 0 to 1).  Declare `timeStepping adaptive;` with
+`timeSteppingControl { rtol 1.0e-9; atol 1.0e-14; }` in the case's
+`controlDict`: without it choupoBatch advances this vessel by a fixed RK4 step
+of `deltaT`.  The `V` of the holdup file is NOT read (the moles are; the run
+prints both when they differ).  A recipe `transfer` into or out of the vessel
+during the run opens a new arc and is never counted as permeate: `recovery_<s>`
+is then what did not cross the membrane over what was charged, and
+`concentrationFactor` and the washout pair are given by arc only.  A charge at
+another temperature and a continuous feed (another vessel's `dischargeTo`) are
+refused by name.  NOT modelled,
 said plainly: any k_film correlation, temperature transients, critical
 flux, gel layers, cleaning/backwash cycles, any prediction of `k`, and the
 pump work (`energyLedgerGap` names it; the campaign energy balance is
 UNAVAILABLE rather than closed with a term quietly zero).  Witnesses:
 `tutorials/batch/membrane/diafilter01_nf_desalting` (5.44 diavolumes: NaCl
-washed to 50.2 %, MgSO4 held at 99.2 %, actual 0.5015 vs ideal 0.4970) and
+washed to 50.2 %, MgSO4 held at 99.2 %, actual 0.5019 vs ideal 0.4966) and
 `diafilter02_fouling_decline` (same run plus a HYPOTHETICAL `cake` law:
 permeance to 72.5 % of clean, 4.74 diavolumes, 53.4 % of the NaCl left)
 and `diafilter03_dspmde_batch` (DSPM-DE, the pore solved at every instant,
 in batch concentration to a factor 3.9 under the adaptive sweep: the NaCl
 rejection falls 0.691 → 0.554 as the retentate concentrates; R_avg 0.635,
-against the charge 0.467).  Gate: `check_diafiltration`.
+against the charge 0.466), and the chained pair
+`diafilter04_peg_nacl_concentrate_wash` -> `diafilter04b_peg_nacl_wash`
+(ultrafiltration on the gel law, 1 m3 to 45.31 L, then the salt washed to
+20 ppm; the retentate goes from 999.1 to 1016.9 kg/m3 and the second case
+begins at the volume the first ended at), and `diafilter05_peg_nacl_one_run`,
+the same process in ONE run (22.06 times smaller, 3.932 diavolumes, 19.66 ppm;
+9.051e-4 of the salt kept against the ideal 8.899e-4).  Gate:
+`check_diafiltration`.
 
 <!-- BEGIN GENERATED unit-acceptance batchDiafilter -- GENERATED by bin/curate/gen_unit_acceptance_docs.py from `choupoSolve --describe-units` and `choupoBatch --describe-units` (the one home: each unit's acceptance() declaration).  Do not edit; regenerate. -->
 **What `batchDiafilter` accepts** (generated from `choupoBatch --describe-units`; judged on the vessel's initial holdup, in its initialise -- choupoBatch has no pre-solve pass):
@@ -4670,6 +4708,9 @@ FICTITIOUS reaction (A + B -> P in a solvent, case-local records):
 feed event at the failure written as a transfer: the remaining feed held
 back, dosed on, or the whole tank entering) and
 `batch28_dosing_vessel_limit` (a day tank holding a quarter of the feed).
+
+A `batchDiafilter` accepts `diafiltrateRatio` (0 to 1, the make-up over the
+permeate by volume): `tutorials/batch/membrane/diafilter05_peg_nacl_one_run`.
 
 # choupoCtrl / choupoSemiContinuous (dynamic continuous, with / without control)
 

@@ -15,7 +15,8 @@
   of each salt (0.5551 kmol of water and 2.0e-4 kmol of each salt, so each
   salt is 3.6e-4 of the inventory).  Only the transport law and the mode
   differ, so what changes between the two runs is the membrane model and
-  the operation, not the feed.
+  the operation, not the feed.  V is what these moles occupy at the
+  density the package gives them; the unit computes it and does not read it.
 \*---------------------------------------------------------------------------*/
 
 recordType  internalState;
@@ -27,7 +28,7 @@ holdup
 {
     T            298.15 K;
     P            10 bar;
-    V            0.010;                // m^3 (10 litres)
+    V            0.0100256659;         // m^3, what these moles occupy (not read)
     totalMoles   0.5555;               // kmol
     molarComposition
     {

@@ -20,7 +20,7 @@ THE CALLERS, by file, with the number of call sites each holds:
   src/unitOperations/membrane/SpiralWoundModule.cpp  1   the module's feed density (C402)
   src/unitOperations/membrane/RatedTestInversion.cpp 1   the rated-test probe's feed density (C402)
   src/unitOperations/electrochem/EDCell.cpp     1   the electrodialysis channel's solution density (C421)
-  src/unitOperations/batch/BatchDiafilter.cpp   1   the holdup's density, which the make-up solvent shares (C402)
+  src/unitOperations/batch/BatchDiafilter.cpp   1   one call, asked for the retentate, the permeate and the make-up, each at its own composition (C708)
   src/propertyOps/PropertyEvaluator.cpp         1   the props bench key `rho_liquid_kernel`
   src/applications/choupoProps/PropertyRouteBench.cpp  4   the route bench (its sweep, the address-reuse and the domain-trial checks)
 The two bench files are instruments of the kernel, not units pricing a
@@ -48,7 +48,7 @@ ALLOWED = {
     "src/thermo/ThermoPackage.cpp": 2,                         # the solute pressure leg: apparent molar volume from the solution and the solvent densities, V = m/rho_all - m0/rho_solv (C661)
     "src/unitOperations/membrane/RatedTestInversion.cpp": 1,   # the rated-test probe's feed density (C402)
     "src/unitOperations/electrochem/EDCell.cpp": 1,            # the electrodialysis channel's solution density (C421)
-    "src/unitOperations/batch/BatchDiafilter.cpp": 1,          # the holdup's density, the make-up's too (C402)
+    "src/unitOperations/batch/BatchDiafilter.cpp": 1,          # retentate, permeate and make-up, each at its own composition (C708)
     "src/unitOperations/reactor/PFR.cpp": 1,                  # the liquid feed's molar volume, Q = F v (C421 door slice d)
     "src/unitOperations/crystallisation/Crystalliser.cpp": 1,   # the magma liquor's density (C421 door slice d)
     "src/unitOperations/crystallisation/CrystallisationSaturation.cpp": 1,  # the saturated liquor's density (C421 door slice d)

@@ -37785,11 +37785,12 @@ concentration.
 \subsection{Batch ultrafiltration of a polymer and a salt: concentration, constant-volume wash and the two-case chain}\label{sec:uf-batch-plant}
 
 The unit \code{batchDiafilter} (\file{src/unitOperations/batch/BatchDiafilter.cpp}) integrates the retentate of a membrane batch in ODE
-form: for each species $i$, $\mathrm{d}n_i/\mathrm{d}t=-F_{p,i}$ (permeate leaving) $+\,Q_d\,c_{i,d}$ (diafiltrate made up), with the
-permeate flow $Q_p=A\,J_v$ from the transport law of the unit and the volume closed on the mass of the holdup,
-$V=\sum n_iM_i/\rho$ (\file{BatchDiafilter.cpp:340-344}, $\rho$ evaluated ONCE on the initial composition, \file{:262-277}).  The mode is
-fixed per unit (\file{:192-199}): \code{concentration} has $Q_d=0$ and the vessel shrinks; \code{constantVolume} has $Q_d=Q_p$
-(\file{:398}), so $V$ is held and the dissolved species wash out.
+form; its balances, with the density of each of its three liquids, are in section~\ref{sec:batch-diafiltration}.  What this section needs
+of them: the permeate flow is $Q_p=A\,J_v$, with $J_v$ from the transport law of the unit; the volume is that of the liquid held at each
+instant, $V=\sum_i n_iM_i/\rho_r(n)$; and the make-up rate is $Q_d=\alpha\,Q_p$, with $\alpha=0$ in \code{concentration} (the vessel
+shrinks) and $\alpha=1$ in \code{constantVolume} (the dissolved species wash out); a recipe may change $\alpha$ during the run
+(section~\ref{sec:batch-diafiltration-arcs}).  In the cases of this section the volumes of the liquids
+add, so that $\mathrm{d}V/\mathrm{d}t=Q_d-Q_p$ exactly.
 
 \paragraph{The flux law.}  With \code{transport gelPolarisation} the flux is the clean-membrane law below the knee and the film
 model with the wall pinned at the gel concentration above it (\file{src/unitOperations/membrane/transport/GelPolarisation.cpp:119}):
@@ -37797,8 +37798,9 @@ model with the wall pinned at the gel concentration above it (\file{src/unitOper
 J_v=\min\!\big(L_p\,\Delta p,\;k\ln\frac{c_g(1-S)}{C(1-S)}\big)\;\xrightarrow{\;S=0\;}\;k\ln\frac{c_g}{C},\qquad C=\frac{m}{V},
 \end{equation}
 $S$ the sieving of the polymer (declared \code{sieving \{ PEG20000 0.0; NaCl 0.99; \}}), $m$ the polymer mass, $k$ and $c_g$ declared
-(\code{k\_film}, \code{c\_gel}).  The salt passes with sieving $0.99$, that is the declared rejection $R_s=1-0.99=0.01$; the observed
-rejection is the engine's own column \code{R\_obs\_NaCl} (0.0038 at the end of the wash).  Equations as implemented, validity as in
+(\code{k\_film}, \code{c\_gel}).  The salt passes with sieving $0.99$, that is a rejection $R_s=1-0.99=0.01$ against the WALL.  The film
+makes the wall richer in salt than the bulk, so the rejection against the bulk, the engine's column \code{R\_obs\_NaCl}, is lower:
+$R_\text{obs}=R_s/[R_s+(1-R_s)\,e^{J_v/k}]=0.0037$ at $J_v/k=1$.  Equations as implemented, validity as in
 Section~\ref{sec:uf-gel-plateau}: the osmotic pressure of the polymer is neglected, $k$ is a constant of the case, and $J_v=0$ at $C\ge c_g$.
 
 \paragraph{Concentration stage and wash.}  With full polymer retention ($S=0$) the polymer mass is constant, $C=m/V$ and
@@ -37809,8 +37811,9 @@ diavolumes is $t_\text{DF}=N V_r/(A\,k\ln(c_g/C_D))$.  These two closed forms ar
 shows them beside the engine, never in its place.  Polymer lost to the permeate, if the sieving is above zero, is counted by the engine
 (\code{recovery\_PEG20000}); the closed form $1-\exp[(R-1)(\ln\mathrm{VCF}+N)]$ is its hand check.
 
-\paragraph{The two cases and their chain.}  One unit has one mode and ends at an end time, never at a target, so the industrial problem
-(1000\,L at 5\,g/L of PEG~20\,000 with NaCl at 1000\,ppm, to 20\,ppm of salt) is TWO cases:
+\paragraph{One run, or two chained.}  The industrial problem (1000\,L at 5\,g/L of PEG~20\,000 with NaCl at 1000\,ppm, to 20\,ppm of
+salt) is one run in \file{tutorials/batch/membrane/diafilter05\_peg\_nacl\_one\_run}: the vessel concentrates for $18\,487$\,s and its
+recipe then sets \code{diafiltrateRatio} to 1.  It ships as two chained cases too:
 \file{tutorials/batch/membrane/diafilter04\_peg\_nacl\_concentrate\_wash} (concentration) and \file{diafilter04b\_peg\_nacl\_wash}
 (constant-volume wash), whose \file{0/internalStates/retentate} is the state of the first at the concentration reached.  The plant room
 of the ultrafiltration chapter runs both in the browser: it writes the area, the sieving and an end time (a declared hand-design
@@ -37819,11 +37822,12 @@ copies the amounts and the volume of that instant (linear interpolation between 
 its trajectory where the salt crosses the reader's target.  Every time, $V(t)$, $C(t)$, $J_v(t)$, salt, diafiltrate and polymer loss
 shown is an engine column or a ratio of two; the area is the report's hand design for the time budget (declared arithmetic) and is said so.
 
-\paragraph{Known step (backlog C708).}  The unit prices $\rho$ once, on the initial composition, and closes the volume on it.  The second
-case starts from the concentrate and prices ITS density, so between the two stages the volume steps by about $1.8\,\%$ at
-$C_D=110$\,g/L ($45.30\to44.49$\,L, $C$ $110.4\to112.4$\,g/L, $J_v$ $12.20\to11.98$\,L/(m$^2$\,h)); at $C_D=60$\,g/L the step is
-$0.9\,\%$.  One quantity with two values: the page shows the step with its name.  The two cases agree with the hand check to
-$0.1\,\%$ (concentration) and $1.5\,\%$ (wash); the closures of both are mass $3\times10^{-15}$ and $3\times10^{-14}$.
+\paragraph{Where the stages meet, and what the hand laws are worth.}  Only the moles are handed over; the volume follows from them.
+Stage~1 ends at $45.314$\,L and stage~2 begins at $45.314$\,L, because both ask the package for the density of the same liquid
+($1016.9$\,kg/m$^3$; the charge has $999.1$).  The gate \code{check\_diafiltration} compares the two.  Against the closed forms: the
+quadrature reaches $C^*$ in $18\,487.6$\,s, and at $18\,487$\,s the engine's volume is $10^{-6}$ away from the hand law's.  The wash needs
+$2.866$\,h where $N V_r/(A\,k)$ with $R_s=0.01$ gives $2.893$\,h; the $0.9\,\%$ is the rejection against the bulk ($0.6\,\%$) and the
+start of the wash at $987$\,ppm instead of $1000$ ($0.3\,\%$).  Mass and every element close to round-off in both.
 Source of the model: Cavaco Mor\~ao, Brites Alves \& Geraldes, J.~Membr.\ Sci.\ 325 (2008) 580; Millipore TB032 for the diavolume
 relations; the course's solution report for the inputs.
 
@@ -38545,25 +38549,92 @@ wash out).  \code{batchDiafilter} in \code{choupoBatch} adds no physics to
 what this chapter already has: it asks the same local flux law
 (solution-diffusion or DSPM-DE), with the same membrane record, the same
 film coefficient and the same osmotic model, once per instant instead of
-once per channel node.  The vessel is well mixed, so there is one bulk
-composition; with $V$ the retentate volume, $A$ the area and $Q_d$ the
-make-up rate,
-\[
-   \frac{dn_i}{dt} = -J_{s,i}\,A + Q_d\,c_{d,i}\quad\text{(solutes)},\qquad
-   Q_d = 0 \ \text{(concentration)}\ \ \text{or}\ \ Q_d = Q_p = J_w A
-   \ \text{(constant volume)},
-\]
-and the solvent line closes the permeate's \emph{mass} on the same solution
-density the concentrations were built from (the package's, at the initial
-holdup; section~\ref{sec:membrane-liquid-properties}), which is why the
-vessel conserves mass to machine precision rather than leaking the percent
-that a pure-water permeate concentration would.
+once per channel node.
+
+\paragraph{Three liquids, three densities.}  The vessel is well mixed, so
+there is one bulk composition.  Three liquids are counted, and each has its
+own density, asked of the package at its own composition
+(section~\ref{sec:membrane-liquid-properties}): $\rho_r$ of the retentate, at
+the composition it has \emph{now}; $\rho_p$ of the permeate; $\rho_d$ of the
+make-up, the pure solvent.  With $n_i$ the amounts in the vessel, $M_i$ the
+molar masses, $V$ the retentate volume and $A$ the membrane area,
+\begin{equation}
+   V=\frac{\sum_i n_iM_i}{\rho_r(n)},\qquad c_i=\frac{n_i}{V},\qquad
+   (J_w,\,J_{s})=\text{flux law}(c,\,\Delta p,\,T,\,k_{\text{film}}),
+   \label{eq:diafilter-volume}
+\end{equation}
+\begin{equation}
+   Q_p=J_wA,\qquad Q_d=\alpha\,Q_p,\qquad
+   \alpha=0\ \text{(concentration)}\ \ \text{to}\ \ \alpha=1\ \text{(constant volume)},
+   \label{eq:diafilter-flows}
+\end{equation}
+\begin{equation}
+   \frac{dn_s}{dt}=-J_{s}\,A\quad\text{(each solute)},\qquad
+   \frac{dn_w}{dt}=
+     \underbrace{\frac{Q_d\,\rho_d}{M_w}}_{\text{make-up}}-
+     \underbrace{\frac{Q_p\,\rho_p-\sum_s J_{s}A\,M_s}{M_w}}_{\text{permeate}}
+     \quad\text{(solvent)},
+   \label{eq:diafilter-balances}
+\end{equation}
+\begin{equation}
+   \frac{dV_p}{dt}=Q_p\quad\text{(volume permeated)}.
+   \label{eq:diafilter-vp}
+\end{equation}
+The solvent in the permeate is the permeate's \emph{mass} less the solutes
+in it; a pure-water concentration times $Q_p$ would add the solute on top of
+a full mass of water.  Asking for $\rho_r$ only once, at the charge, is a
+tempting economy and a wrong one: the concentrate of
+\file{diafilter04\_peg\_nacl\_concentrate\_wash} is $1.8\,\%$ denser than its
+charge, and its water would come out $2\,\%$ short.
+
+\paragraph{One pressure.}  The three liquids are counted at the pressure of
+the holdup, $P_{\text{feed}}$.  The permeate really leaves at
+$P_{\text{permeate}}$; for water that is a difference of density of about
+$2\times10^{-4}$ for $5$\,bar.  One pressure keeps the balance a student
+writes, $dV/dt=Q_d-Q_p$, exact whenever the volumes of the liquids add.
+
+\paragraph{What ``constant volume'' means.}  Equal \emph{volumes} in and out,
+each liquid at its own density.  The level then stays where it is if the
+volumes add, and drifts by the volume of mixing if they do not; the run
+publishes the drift as \code{V\_drift\_rel}.  It is zero to round-off in the
+shipped cases, and $7\times10^{-5}$ after a quarter of a diavolume of a
+$0.55$\,mol/L brine priced by its solution law.
+
+\paragraph{How the volume is evaluated.}  A density of the package may solve
+an equation of state, and the integrator asks for the volume tens of times
+per written instant.  When the package's volumes are additive,
+$V=\sum_i n_i v_i$ with constant $v_i$ at this $T$ and $P$, that sum
+\emph{is} the package's answer.  So the unit measures the $v_i$ from the
+package's own densities at the charge, tests the sum against the package
+there, at half the solutes, and again at every accepted state, to
+$10^{-12}$; the trial stages of the integrator then use the sum, and every
+state that is printed or booked uses the package.  A validity bound of the
+package (the largest mass fraction of a dissolved salt taken without a volume,
+for one) is therefore judged at the accepted states.  If the test fails the run
+says so and asks the package at every stage.  In that route the permeate is
+closed by filling one cubic meter: put in the solutes $J_s/J_w$ and pure
+solvent, ask what volume the mixture takes, top it up by what is missing,
+until nothing is ($10^{-14}$; one to five passes).
+
+\paragraph{The ledger is a difference.}  Between two accepted states the
+make-up that entered is $W_{\text{in}}=\alpha\,\Delta V_p\,\rho_d/M_w$, and what
+left with the permeate is
+\begin{equation}
+   \Delta n_{s,\text{out}}=-\Delta n_s,\qquad
+   W_{\text{out}}=W_{\text{in}}-\Delta n_w ,
+   \label{eq:diafilter-ledger}
+\end{equation}
+(what a recipe transfer moved is taken out of $\Delta n$ first),
+so mass and every element close as an identity, whatever the step.  The
+closure therefore says nothing about the accuracy of the integration.  That
+is held by the error control (\code{timeStepping adaptive;}); without it the
+unit takes the classical fourth-order Runge--Kutta step of \code{deltaT}.
 
 \paragraph{The washout law, and where it fails.}  The hand derivation every
 student meets for constant-volume diafiltration is
 \begin{equation}
    \frac{c}{c_0} = \exp\!\bigl[-(1-R)\,N\bigr],\qquad
-   N = \frac{1}{V_0}\int Q_d\,dt \ \ \text{(diavolumes)},
+   N = \int \frac{Q_d}{V}\,dt \ \ \text{(diavolumes)},
 \end{equation}
 and it assumes the rejection $R$ is a \emph{constant}.  It is not: the
 solute leaves, the osmotic pressure falls, the flux climbs, the wall
@@ -38575,13 +38646,81 @@ diavolumes, computed and never declared, so the gap between the two cannot
 have been arranged.  Where they agree the hand derivation was safe; where
 they part the $R$ trajectory says which assumption failed and when.
 
+\paragraph{Concentrating and washing in one run.}\phantomsection\label{sec:batch-diafiltration-arcs}
+A plant concentrates first and washes the small volume that is left, in the
+same vessel.  The make-up ratio $\alpha=Q_d/Q_p$ is therefore a number the
+recipe may change while the vessel filters, the \code{mode} being its value
+at the start:
+\begin{center}
+\code{\{ time 18487; action setParameter; unit retentate; key diafiltrateRatio; value 1; \}}
+\end{center}
+Any $0\le\alpha\le1$ is legal; a ratio above 1 fills the vessel, and the unit
+is told no capacity to judge the level against, so it refuses by name.  An
+\emph{arc} is a stretch of the run at one ratio with no transfer.  The
+integrator lands on the event's time, so no step crosses a switch, and the
+make-up of an interval is counted at the ratio that held in it.
+
+With the volume moving, the diavolumes are a state of their own,
+\begin{equation}
+   \frac{dN}{dt}=\frac{Q_d}{V},
+   \label{eq:diafilter-diavolumes}
+\end{equation}
+equal to the make-up over $V_0$ only while $V$ stands still.  The amount of a
+solute with a constant observed rejection follows from
+$d\ln n=-(1-R)\,Q_p\,dt/V$ and, with additive volumes, $Q_p\,dt=Q_d\,dt-dV$:
+\begin{equation}
+   \frac{n}{n_0}=\exp\!\Bigl[-(1-R)\Bigl(N+\ln\frac{V_0}{V}\Bigr)\Bigr].
+   \label{eq:diafilter-kept}
+\end{equation}
+This is the washout law when $V=V_0$ and $(V/V_0)^{1-R}$ when nothing is
+made up.  It is a ratio of \emph{amounts}; the ratio of concentrations is
+$V_0/V$ times larger, which is a factor $22$ in
+\file{diafilter05\_peg\_nacl\_one\_run}, below.
+\code{washoutActual} and \code{washoutIdeal} are both ratios of amounts.  They
+are published for a run that made up solvent at any time and that no transfer
+changed; a run of several arcs publishes every arc's own values
+(\code{arc1\_recovery\_NaCl}, \code{arc1\_washoutIdeal\_NaCl}, with $R$ at the
+arc's start) and its clock, volumes, masses, diavolumes and mean flux.
+
+\emph{A ratio between 0 and 1 on the gel law} has a closed form.  With
+$dV/dt=-(1-\alpha)\,Q_p$ the volume runs through the values it has at
+$\alpha=0$, more slowly by $1/(1-\alpha)$; $N=\frac{\alpha}{1-\alpha}\ln(V_0/V)$; and
+with $b=S\,c_g/[(1-S)\,m]$, $S$ the sieving of the salt at the wall and $m$ the
+mass of polymer,
+\begin{equation}
+   \frac{n}{n_0}=\Bigl(\frac{1+bV}{1+bV_0}\Bigr)^{1/(1-\alpha)} .
+   \label{eq:diafilter-partial}
+\end{equation}
+At $\alpha=0.5$ and twice the clock the engine gives the volume of $\alpha=0$, this
+$N$ and this $n/n_0=2.069\times10^{-3}$ within $2\times10^{-6}$ (gate
+\code{check\_diafiltration}).
+
+\emph{A recipe transfer} into or out of a filtering vessel moves its inventory
+without the membrane.  It opens a new arc, the balance is re-based on it, and
+\code{recovery} becomes what did not cross the membrane, in the vessel or drawn
+from it, over what was charged.  A charge at another temperature and a
+continuous feed from another vessel are refused by name.
+
+\begin{example}[Concentration and wash in one run, \file{diafilter05\_peg\_nacl\_one\_run}]
+One cubic meter with 5\,g/L of polymer and 1000\,ppm of salt, the gel law of
+section~\ref{sec:uf-batch-plant}.  Arc 1 takes $999.73$\,L to $45.314$\,L in
+$18\,487$\,s and keeps $4.549\,\%$ of the salt; arc 2 washes at that volume for
+$10\,363$\,s with $3.932$ diavolumes, $177.67$\,kg of water, and keeps
+$1.990\,\%$ of what was left.  Over the run $9.051\times10^{-4}$ of the salt
+stays, where \eqref{eq:diafilter-kept} with the rejection of the start
+($1.68\times10^{-4}$) gives $8.899\times10^{-4}$: the rejection climbs to
+$0.0037$ as the flux falls.  By hand, the quadrature of the gel law gives
+$45.31427$\,L, $10^{-6}$ above the run.  The two chained cases give the same
+numbers, arc by arc, within $10^{-6}$.
+\end{example}
+
 \begin{example}[NF desalting, \file{diafilter01\_nf\_desalting}]
 Ten litres of a dilute NaCl/MgSO$_4$ brine behind 5\,m$^2$ of NF270 at
 10\,bar, constant volume for 160\,s: 5.44 diavolumes; NaCl washed down to
 50.2\,\% of its charge while MgSO$_4$ is held at 99.2\,\%; the flux
 \emph{rises} from 233 to 256\,LMH as the osmotic back-pressure falls, and
 the observed NaCl rejection climbs from 0.8714 to 0.8748.  The washout pair
-reads 0.5015 actual against 0.4970 ideal --- the constant-$R$ derivation is
+reads 0.5019 actual against 0.4966 ideal --- the constant-$R$ derivation is
 safe to about one percent here, and the run says so.
 \end{example}
 
@@ -38594,7 +38733,8 @@ both flux laws see it and neither is modified:
    \frac{1}{A_{\text{eff}}} = \frac{1}{A_w} + r_f(v),\qquad
    v = \frac{V_{\text{permeated}}}{A},
 \]
-with $r_f$ growing by one of Hermia's blocking laws (Hermia, \emph{Trans.\
+with $V_{\text{permeated}}=V_p$ of \eqref{eq:diafilter-vp}, a state of the
+integration like the amounts, and $r_f$ growing by one of Hermia's blocking laws (Hermia, \emph{Trans.\
 IChemE} 60 (1982) 183): \code{cake} ($r_f = k\,v$, a deposited layer) or
 \code{intermediate} ($1/A_{\text{eff}} = e^{k v}/A_w$, pores progressively
 covered).  A blocking law is a claim about a \emph{mechanism}, not a fitting
@@ -38621,7 +38761,9 @@ energy ledger names as a gap rather than closing with a term quietly zero.
 \file{tutorials/batch/membrane/diafilter01\_nf\_desalting} --- constant-volume
 NF desalting; the washout pair. \\
 \file{tutorials/batch/membrane/diafilter02\_fouling\_decline} --- the same
-run under a declared cake law; the difference is the fouling.
+run under a declared cake law; the difference is the fouling. \\
+\file{tutorials/batch/membrane/diafilter05\_peg\_nacl\_one\_run} ---
+concentration and wash of one charge in one run.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------

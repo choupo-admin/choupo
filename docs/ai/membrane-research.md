@@ -166,7 +166,7 @@ quoted without them is not comparable with another.
   collected permeate against the feed it started from; it is a statement
   about the OPERATION, not the membrane -- in concentration mode the
   retentate only gets richer, so it lies BELOW `R_avg` (diafilter03: NaCl
-  0.635 against 0.467), and in constant-volume diafiltration a passing
+  0.635 against 0.466), and in constant-volume diafiltration a passing
   solute is washed out, so it lies ABOVE it (diafilter01: NaCl 0.873
   against 0.908).  A plain time mean of the bulk, `INTEGRAL c_b dt / t`, is
   NOT published: it weighs an instant at which almost nothing permeates as
@@ -177,8 +177,7 @@ quoted without them is not comparable with another.
   `check_diafiltration` arm (i) rebuilds every one of these from the
   inventory and the trajectory.  Declare `timeStepping adaptive;` in the
   batch case's `controlDict`: without it the vessel is advanced by a fixed
-  explicit Euler step and every integral, this one included, is first
-  order in `deltaT`.
+  RK4 step of `deltaT`, with no error control.
 
 ## 6. What the model cannot do
 

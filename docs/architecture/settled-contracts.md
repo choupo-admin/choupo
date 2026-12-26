@@ -2570,8 +2570,8 @@ at every instant and, in constant-volume mode, `washoutActual_` beside
 `washoutIdeal_` **evaluated from THIS RUN's own initial R** -- an idealisation
 computed from the run, never declared, so the gap cannot have been arranged.
 Witness `diafilter01_nf_desalting` (5.44 diavolumes: NaCl to 50.2 %, MgSO4 held
-at 99.2 %, flux 233 -> 256 LMH, R 0.8714 -> 0.8748, actual 0.5015 vs ideal
-0.4970).  **Three things this slice paid for.**  (1) A vessel OPEN IN BOTH
+at 99.2 %, flux 233 -> 256 LMH, R 0.8714 -> 0.8748, actual 0.5019 vs ideal
+0.4966).  **Three things this slice paid for.**  (1) A vessel OPEN IN BOTH
 DIRECTIONS needs its intake declared: the first run reported 4996 kg
 unaccounted, and *the balance was right and the unit was wrong* -- hence
 `BatchUnitOperation::takeContinuousIntake`, the mirror of the discharge, drained
@@ -2601,6 +2601,23 @@ behaviour, and the pump work (`energyLedgerGap` names it; the campaign energy
 balance is UNAVAILABLE rather than closed with a term quietly zero).  Gate:
 `check_diafiltration` (5 sabotages, two of which attack the driver and the unit
 separately because the declaration can be lost on either side of the hook).
+
+### ONE MEMBRANE BATCH, SEVERAL ARCS: the make-up ratio is a number the recipe changes (settled 2026-12-26, C709; amends C1009 R1)
+`batchDiafilter` takes one run-time key, `diafiltrateRatio` = `Q_d/Q_p` by
+volume, 0 to 1; `mode concentration` and `mode constantVolume` are its initial 0
+and 1.  A `mode` word in a recipe and an arc list inside `operation {}` were
+rejected: the first is not a number, the second is a second home for the recipe.
+Diavolumes are the state `N = integral Q_d/V dt`.  **Amendment to C1009 R1(b):**
+that decision published `washoutIdeal` as `VCF^R exp[-(1-R)N]`, which is the ratio
+of CONCENTRATIONS; `washoutActual_<s>` is the ratio of AMOUNTS `n/n0`, and beside
+it the two would differ by VCF (22 in `diafilter05`: 0.0196 against an actual
+9.05e-4).  The ideal is therefore the amount ratio, `exp[-(1-R)(N + ln(V0/V))]`,
+and it is published for a run that made up solvent, not on every run, so a run
+that only concentrates keeps its KPI set.  The make-up has ONE running total,
+banked at each change of ratio; every ledger record is a difference of it, so no
+interval is priced at a later ratio.  A recipe transfer re-bases the ledger for
+every component and is never permeate; a continuous feed is refused.  Gate:
+`check_diafiltration` arms (o) to (r).  Record: `docs/design/c1009-uf-optimal-control.md`.
 
 ### FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now PARTLY PAID
 

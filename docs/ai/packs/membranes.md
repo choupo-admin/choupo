@@ -2,7 +2,7 @@
 
 budget: 1200 words (~1920 tokens)
 
-Companion to the brief (`docs/ai/brief.md`). Binary: `choupoSolve`. Units: `spiralWoundModule` (alias `membraneSW`) · `pressureExchanger` · `pump` (booster) · `electrodialysisStack`. Batch diafiltration is a `choupoBatch` unit (`batchDiafilter`, `docs/ai/unit-ops.md`). Fuller keys: `docs/ai/unit-ops.md` section "Membrane (NF/RO)". Research-grade model theory: `docs/ai/membrane-research.md`.
+Companion to the brief (`docs/ai/brief.md`). Binary: `choupoSolve`. Units: `spiralWoundModule` (alias `membraneSW`) · `pressureExchanger` · `pump` (booster) · `electrodialysisStack`. Batch diafiltration is a `choupoBatch` unit (`batchDiafilter`, `docs/ai/unit-ops.md`; concentration then wash in one run: `tutorials/batch/membrane/diafilter05_peg_nacl_one_run`). Fuller keys: `docs/ai/unit-ops.md` section "Membrane (NF/RO)". Research-grade model theory: `docs/ai/membrane-research.md`.
 
 ## 1. The shape of a membrane case
 

@@ -197,6 +197,7 @@ const THEORY_DEST: Record<string, string> = {
   batchStill: "ch:rayleigh",
   still: "ch:rayleigh",
   batchAccumulator: "ch:rk4-packed",
+  batchDiafilter: "sec:batch-diafiltration",   // three liquids, three densities; the washout law
   // simple plumbing
   mixer: "ch:simple-ops",
   reagentDoser: "sec:reagent-doser",   // the dose-to-pH law (sec:dose-to-ph) on a stream, its energy route; T_out includes the heat of the aqueous reactions, sec:reactive-reaction-heat (C629, C631)
