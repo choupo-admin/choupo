@@ -1469,7 +1469,8 @@
    "src/thermo/henrysLaw/HenrysLawRegistry.H"
   ],
   "Hit": [
-   "src/thermo/PairByName.H"
+   "src/thermo/PairByName.H",
+   "src/thermo/PredictedPairs.H"
   ],
   "Holdup": [
    "src/io/InternalStateIO.H"
@@ -2072,6 +2073,9 @@
   ],
   "Normalization": [
    "src/solver/Convergence.H"
+  ],
+  "Notice": [
+   "src/thermo/PredictedTier.H"
   ],
   "NozzleRow": [
    "src/core/ResultRecords.H"
@@ -2814,6 +2818,9 @@
    "src/propertyOps/FitAlphaRows.H",
    "src/propertyOps/LleResidual.H"
   ],
+  "RulerJudgement": [
+   "src/thermo/PredictedTier.H"
+  ],
   "Rung": [
    "src/unitOperations/distillation/ColumnWork.H"
   ],
@@ -3291,6 +3298,7 @@
   "Table": [
    "src/core/Formula.H",
    "src/propertyOps/EvidencePartition.H",
+   "src/thermo/PredictedPairs.H",
    "src/thermo/liquidProperty/ExperimentsFile.H"
   ],
   "TableCp": [
@@ -14546,6 +14554,8 @@
    "src/thermo/PairAudit.H",
    "src/thermo/PairSets.H",
    "src/thermo/PinCheck.H",
+   "src/thermo/PredictedPairs.H",
+   "src/thermo/PredictedTier.H",
    "src/thermo/RecordLaws.H",
    "src/thermo/RecordResolver.H",
    "src/thermo/ReviewRecord.H",
@@ -35950,6 +35960,12 @@
    "src/unitOperations/solids/Thickener.cpp",
    "src/unitOperations/storage/StorageTank.cpp",
    "src/unitOperations/valve/Valve.cpp"
+  ],
+  "src/thermo/PredictedPairs.H": [
+   "src/thermo/activityCoefficient/UNIQUAC.cpp"
+  ],
+  "src/thermo/PredictedTier.H": [
+   "src/thermo/activityCoefficient/UNIQUAC.cpp"
   ],
   "src/thermo/PricedDensity.H": [
    "src/postProcessing/layout/LineSheets.cpp",

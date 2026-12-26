@@ -149,6 +149,20 @@ describe("ethyl acetate and water: what the words say of the runs", () => {
     expect(F.ESTER.ideal.liquids).toBe(1); expect(F.ESTER.ideal.tBoil - F.BOIL_MEASURED[0]!.T).toBeGreaterThan(9); expect(F.ESTER.stopped.exit).toBe(1); expect(F.ESTER.stopped.paths).toBe(4);
     expect(F.ESTER.stopped.words).toMatch(/refused/); expect(F.ESTER.announce).toMatch(/NOT reviewed/);
   });
+  it("the default without a pair: a prediction from the engine's table, by original UNIFAC, not verified on the ruler", () => {
+    const d = F.PREDICTED;
+    expect(d.says).toMatch(/^NO measured or fitted record exists, so this is a PREDICTION/); expect(d.table).toBe("data/standards/parameters/UNIQUAC-predicted.dat");
+    expect(d.method).toMatch(/^UNIFAC \(original/); expect(d.method).toMatch(/converted to UNIQUAC/); expect(d.source).toMatch(/1975/); expect(d.source).toMatch(/1991/);
+    expect(d.level).toBe("not verified"); expect(d.warning).toMatch(/^WARNING \(PredictionRuler-v1, not verified\)/);
+  });
+  it("section 9: the default does better than the typed pair on the water layer and worse on the ester layer, inside the tolerance on neither", () => {
+    const pw = F.score(F.PREDICTED_ROWS.water), pe = F.score(F.PREDICTED_ROWS.ester), tw = F.score(F.PAIR_ROWS.water), te = F.score(F.PAIR_ROWS.ester);
+    expect(pw.mean).toBeLessThan(tw.mean); expect(pw.max).toBeLessThan(tw.max); expect(Math.abs(F.at298(F.PREDICTED_ROWS.water).error)).toBeLessThan(Math.abs(F.at298(F.PAIR_ROWS.water).error));
+    expect(pe.mean).toBeGreaterThan(te.mean); expect(pe.max).toBeGreaterThan(te.max); expect(F.meets(pw)).toBe(false); expect(F.meets(pe)).toBe(false);
+    const b = F.boilErrors(F.PREDICTED.boil.tThree); expect(b[0]).toBeGreaterThan(0); expect(b[1]).toBeGreaterThan(0); expect(Math.abs(F.PREDICTED.boil.pOrg / F.PREDICTED.boil.pAq - 1)).toBeLessThan(2e-4);
+    expect(step(9)).toMatch(/On the water layer the engine's own prediction does better/); expect(step(9)).toMatch(/On the ester layer it does worse/); expect(step(9)).toMatch(/Neither layer of the default is inside the tolerance/);
+    for (const g of [F.UNIFAC_ROWS, F.DORTMUND_ROWS]) { expect(F.score(g.water).mean).toBeLessThan(tw.mean); expect(F.score(g.water).max).toBeLessThan(tw.max); }
+  });
   it("the two group methods on the same case: 6.25 and 7.70, the modified one inside the tolerance on the water layer", () => {
     expect(F.at298(F.UNIFAC_ROWS.water).run.toFixed(2)).toBe("6.25"); expect(F.at298(F.DORTMUND_ROWS.water).run.toFixed(2)).toBe("7.70");
     expect(F.meets(F.score(F.DORTMUND_ROWS.water))).toBe(true); expect(F.meets(F.score(F.UNIFAC_ROWS.water))).toBe(false);
@@ -225,7 +239,10 @@ describe("the promises made to the reader", () => {
     }
     expect(step(7)).toMatch(/24 numbers for each atom and 9 for each bond \(page 9/);
   });
-  it("section 9 says only what the engine does", () => { expect(step(9)).toMatch(/only when the case asks for it/); expect(step(9)).toMatch(/is not part of the output/); expect(step(9)).not.toMatch(/typical error of \d/); });
+  it("section 9 says only what the engine does", () => {
+    expect(step(9)).toMatch(/takes a prediction by itself only when no record exists/); expect(step(9)).toMatch(/a case can forbid it/); expect(step(9)).not.toMatch(/typical error of \d/);
+    expect(step(9)).toMatch(/not from the network of section 8/); expect(NETWORKS_OPENING).toMatch(/runs on a predicted pair from a table of its own/);
+  });
   it("four distinct options per question, one of them correct", () => { for (const q of NETWORKS_QUIZ) { expect(new Set(q.options).size).toBe(4); expect(q.options[q.correct]).toBeTruthy(); } expect(NETWORKS_QUIZ.length).toBe(7); });
 });
 
