@@ -2310,6 +2310,11 @@
       "exit": 0,
       "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
       "seconds": 3.3
+    },
+    "check_empty_merge": {
+      "exit": 0,
+      "claim": "check_empty_merge: OK -- a merge of zero flows leaves an empty stream (through a splitter and two mixers too, mass balance held), a composition asked of it is refused by name and the row without a division is evaluated.  NOT CHECKED: every unit downstream of an empty stream, a recycle seeded at zero flow.",
+      "seconds": 0.3
     }
   }
 }
