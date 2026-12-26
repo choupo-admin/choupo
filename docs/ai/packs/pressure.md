@@ -66,14 +66,15 @@ operation { eta 0.75;  P_out 12 bar; }    // or  W_shaft 130 kW;
 
 ### `turbine`  (vapour expander)
 ```
-operation { eta 0.8;  W_shaft -100 kW; }  // W_shaft NEGATIVE = work extracted
+operation { eta 0.8;  P_out 1 bar; }      // or  W_shaft -100 kW;  (NEGATIVE = extracted)
 ```
-* The turbine takes **`W_shaft` and `eta` only; there is NO `P_out` key.**
-  `P_out` is the result of extracting that work (`Turbine.cpp:78-86`).
-  To hit a target outlet pressure, put a design specification on `W_shaft`
-  (see the outer-driver documentation).
-* Refusals: `Turbine: W_shaft must be NEGATIVE (work is extracted from the
-  gas). A compressor block is the unit for compression`; vapour inlet required.
+* `eta` REQUIRED.  **Exactly one** of `P_out`, `W_shaft` (`Turbine.cpp:86-121`);
+  the other is the result.
+* Inlet: a vapour.  Wet steam (one fluid with a `pureFluids` method) needs
+  `minInletQuality 0.90;`, the smallest vapour fraction admitted (default 1).
+  No moisture loss is modelled.
+* Refusals: `W_shaft must be NEGATIVE`; `P_out must satisfy 0 < P_out < P_in`;
+  a wet mixture, steam below the limit.
 * Computed: `P_out`, `T_out`, `T_out_isen`, `ratio` (P_in/P_out), `W_gen_kW`.
 
 ### `valve`
@@ -262,7 +263,7 @@ The hand estimate was 10 % low: Cp rises with T and the gas is real.
 <!-- SOURCES
  Pump: src/unitOperations/rotating/Pump.cpp:82-86 (eta), :144-154 (exactly one of W_shaft/P_out/dP), :169-175 (dP>0), :104-115 (Vliq), :255-310 (first-law note), KPIs :363-375; liquid-only acceptance :389-394.
  Compressor: Compressor.cpp:95-107 (eta + exactly one of W_shaft/P_out), :140-147 (P_out > P_in), :61-79 (liquid suction refused via acceptance), KPIs W_shaft/T_out/T_out_isen/ratio from :170+ and the run.
- Turbine: Turbine.cpp:78-86 (W_shaft required and negative, eta 0<eta<=1); no P_out lookup (P_out is disc.P_out :108); vapour acceptance :64-75.
+ Turbine: Turbine.cpp:86-121 (exactly one of W_shaft/P_out, eta 0<eta<=1, P_out < P_in, W_shaft negative); acceptance and wet limit :64-78, :301-351.
  Valve: src/unitOperations/valve/Valve.cpp:53 (operation P required), :58-62 (P>=Pfeed warning only), acceptance :378 (any phase).
  Pipe: src/unitOperations/hydraulics/Pipe.cpp:101-104 (D, L, roughness required; dz optional), :113-119 (fittings list of {K, count}), :510-511 (model word, default Churchill), :474-496 (viscosity), :170-206 (gas refused; a declared single phase is not flashed, :141-162), :210-216 (twoPhase model), :590-592 (dP sum), KPIs :650-654.
  Friction models registered: src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp:402-405.

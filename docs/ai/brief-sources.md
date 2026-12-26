@@ -7,7 +7,7 @@ A gate (`bin/curate/check_doc_references.py`) holds each `file:line` to the tree
 ```
   absorber ports ....... src/unitOperations/separation/Absorber.cpp:70,99,282-289
   shortcut KPIs ........ src/unitOperations/distillation/ShortcutColumn.cpp:344-355
-  turbine keys ......... src/unitOperations/rotating/Turbine.cpp:78-86 (as read by the pressure-pack general)
+  turbine keys ......... src/unitOperations/rotating/Turbine.cpp:86-121 (minInletQuality: :64-78, :301-351)
   tearStreams .......... src/unitOperations/flowsheet/Flowsheet.cpp:342
   ports in/inputs/outputs src/unitOperations/flowsheet/Flowsheet.cpp:835,1075
   -init0 ............... src/applications/choupoSolve/main.cpp:158,211,542
