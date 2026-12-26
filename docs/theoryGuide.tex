@@ -7841,12 +7841,33 @@ and the modified one 7.70 mass~\% of ester in the water layer.  The default run,
 worse on the ester layer, inside the tolerance on neither.  This is one pair of liquids in a converted form: it ranks no method.  For
 1-butanol and water, on the measured files of \code{props/curation/curate14\_nrtl\_butanol\_water} (38 tie lines from 23 files, and a series of 15
 bubble points at 101.3~kPa\cite{Lladosa2008}), an NRTL pair of two numbers fitted to the bubble points holds them within 0.14~K on average and puts
-1.80 mass~\% of butanol in the water layer at 298.15~K where 6.2 to 8.0 are measured; fitted to tie lines it misses the bubble points by 2.2~K on average and
+1.79 mass~\% of butanol in the water layer at 298.15~K where 6.2 to 8.0 are measured; fitted to tie lines it misses the bubble points by 2.2~K on average and
 the water layer by 32~\% on average; the catalogue's record of five numbers gives 1.9~K, 6~\% and 4~\%.
 
 \paragraph{Validity.}  Ideal-gas vapor and no effect of pressure on the liquid, in every run.  The miniature proves the mechanism and not the accuracy
 of any published network.  The tie lines of 1-butanol and water were transcribed from an archive and not read back against the articles.  The share
 of mixtures that any method keeps inside the declared tolerance was not measured.
+
+\subsection{A boiling point measured over two liquids}\label{sec:fit-two-liquid-boiling}
+A bubble-point fit asks the model for the boiling temperature of a liquid of composition $\mathbf{x}$.  Where the model predicts a miscibility gap and
+$\mathbf{x}$ lies inside it, that liquid does not exist: two liquids do, with the same activities, and the first bubble leaves both.  The boiling
+temperature is then the root of
+\begin{equation}
+  \sum_i p_i\bigl(\mathbf{x}^{\alpha}(T),T\bigr)=P,\qquad x_i^{\alpha}\gamma_i(\mathbf{x}^{\alpha},T)=x_i^{\beta}\gamma_i(\mathbf{x}^{\beta},T),
+  \label{eq:two-liquid-boiling}
+\end{equation}
+and for two components it is one number at one pressure, whatever the overall composition between the layers.  A fit that compares a measurement made inside
+the gap with the metastable single liquid compares it with a state nobody measured.  \code{fitParameters} and its composite kind therefore test each liquid at
+each trial of the parameters.  A pair is not tested when both $|\ln\gamma_i^{\infty}|<0.6$ or when $x_1\gamma_1$ rises over the whole range of $x_1$.  The
+infinite-dilution values alone decide nothing above that limit: over $10^5$ random pairs of the NRTL and UNIQUAC forms, gaps appeared from
+$|\ln\gamma^{\infty}|=0.65$ on, and also with both values negative.  The others go through the tangent-plane test and, if unstable, through
+Eq.~\eqref{eq:two-liquid-boiling} by a secant on $T$.  The run says how many points were scored as two liquids and marks them in its table; at a given
+$T$ the same rule gives the bubble pressure.  With no gap, no number of a fit changes.
+
+For water and 1-butanol with $b_{12}=150$~K, $b_{21}=1050$~K and $\alpha=0.30$ at 1~atm, liquids with $x=0.1$ to $0.5$ of butanol all boil at 365.43~K.  As single liquids they gave
+364.78 to 364.98~K.  On the measured points of \code{props/curation/curate14\_nrtl\_butanol\_water} the mean error of the held-out points goes from 0.48 to
+0.54~K.  The larger number is the right one: the earlier fit had been helped by a liquid that does not exist.  A third liquid, a liquid priced on an equation of state and a reactive package are
+not tested.
 
 \subsection{One table fitted to many kinds of measurement}\label{sec:fitting-one-table}
 The EduTool \emph{One table, many measurements} (C1081) asks how the numbers of a model that has one function for all properties are found, and how far

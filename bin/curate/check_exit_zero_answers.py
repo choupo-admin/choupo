@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""check_exit_zero_answers -- eight runs that used to end at exit 0 (or with a
+"""check_exit_zero_answers -- runs that used to end at exit 0 (or with a
 false sentence) on a wrong answer, held to the right one (BACKLOG C1067, C1078,
 found by the lesson builders of the EduTools, 2026-12-23 to 26).
 
@@ -33,6 +33,11 @@ answer is reached another way than the code it judges:
             converged: three temperatures in series gave less than ONE
             (0.510 against 0.546).  A feasible point of the problem (the three
             equal, at the single optimum) is a floor no optimum may miss.
+  twolayers a boiling temperature inside a liquid-liquid gap was scored by
+            fitParameters against the metastable single liquid, 0.45 to 0.65 K
+            off on a water + 1-butanol model.  Every x inside the gap boils at
+            ONE temperature, and each of the two coexisting liquids, solved
+            here from the NRTL equation, boils there by itself.
 
 NOT COVERED: that a simplex which passes the driver's one-variable check is at
 the optimum (a ridge at 45 degrees to the axes passes it), the shell-side drop,
@@ -42,6 +47,7 @@ is made there, by the unit or here).
 Exit 1 listing failures."""
 import csv
 import json
+import math
 import os
 import re
 import shutil
@@ -59,7 +65,8 @@ T = ROOT / "tutorials"
 SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/optimisation/optim06_integer_stages",
               "tutorials/props/scan/binary01_lle_water_nbutanol", "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
               "tutorials/steady/reactors/equil02_methanol_declared_pathways", "tutorials/batch/reactor/batch26_cooling_failure",
-              "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity")
+              "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity",
+              "tutorials/props/curation/curate13_synthetic_lle_butanol_water")
 failures = []
 
 
@@ -227,12 +234,60 @@ def arm_simplex(tmp):
         fail("simplex: three temperatures from 399 K: %s" % three["word"])
 
 
+def nrtl_layers(temp, b12, b21, alpha, x):
+    """The two liquids of an NRTL binary at `temp`, by Newton on equal activities from the pair of x1 `x`."""
+    def ln_a(x1):
+        x2, t12, t21 = 1.0 - x1, b12 / temp, b21 / temp
+        g12, g21 = math.exp(-alpha * t12), math.exp(-alpha * t21)
+        l1 = x2 * x2 * (t21 * (g21 / (x1 + x2 * g21)) ** 2 + t12 * g12 / (x2 + x1 * g12) ** 2)
+        l2 = x1 * x1 * (t12 * (g12 / (x2 + x1 * g12)) ** 2 + t21 * g21 / (x1 + x2 * g21) ** 2)
+        return math.log(x1) + l1, math.log(x2) + l2
+    for _ in range(60):
+        a, b = ln_a(x[0]), ln_a(x[1])
+        f = [a[0] - b[0], a[1] - b[1]]
+        h = 1e-7
+        da, db = [(p - q) / h for p, q in zip(ln_a(x[0] + h), a)], [(p - q) / h for p, q in zip(ln_a(x[1] + h), b)]
+        det = -da[0] * db[1] + db[0] * da[1]
+        x = [x[0] - (-f[0] * db[1] + f[1] * db[0]) / det, x[1] - (da[0] * f[1] - da[1] * f[0]) / det]
+    return x
+
+
+def arm_twolayers(tmp):
+    case = "props/curation/curate13_synthetic_lle_butanol_water"
+    pair = "b_ij 150; a_ji 0; b_ji 1050;"
+
+    def boil(tag, xs):
+        c = copy(tmp, tag, case, [("constant/thermoPhysPropDict", r"b_ij 0;\s*a_ji 0;\s*b_ji 1000;", pair, 1)])
+        s = (c / "system/propsDict").read_text()
+        (c / "system/propsDict").write_text(s[:re.search(r"^operations", s, re.M).start()]
+            + "operations ( { name e; type fitParameters; mode evaluate; residual { kind T_bubble; components ( nButanol water );"
+              " P 101325 Pa; data ( %s ); } output { parity e.csv; } } );\n" % " ".join("%.12g 365" % v for v in xs))
+        rc, out = run("choupoProps", c)
+        if rc != 0:
+            fail("twolayers: %s: exit %d" % (tag, rc))
+            return None, out
+        return [float(r["T_model"]) for r in csv.DictReader((c / "e.csv").open())], out
+    inside, out = boil("layin", (0.10, 0.20, 0.30, 0.40))
+    if not inside:
+        return
+    if max(inside) - min(inside) > 1e-5:
+        fail("twolayers: water + 1-butanol at x = 0.1 to 0.4, all inside the gap, is said to boil at %s K; two liquids boil at one"
+             " temperature" % ", ".join("%.3f" % t for t in inside))
+        return
+    if "TWO LIQUIDS: 4 of 4" not in out:
+        fail("twolayers: four points inside the gap are scored as two liquids and the run does not say it")
+    edges = nrtl_layers(inside[0], 150.0, 1050.0, 0.30, [0.03, 0.55])
+    each, _ = boil("layedge", (edges[0] * (1 - 1e-6), edges[1] * (1 + 1e-6)))
+    if each and max(abs(t - inside[0]) for t in each) > 1e-3:
+        fail("twolayers: the two liquids of %.4f K, x = %.5f and %.5f by hand, boil alone at %.4f and %.4f K" % (inside[0], *edges, *each))
+
+
 def main():
     if not (ROOT / "build/linux64Gcc/choupoSolve").exists():
         print("check_exit_zero_answers: the engine is not built -- build first")
         return 1
     with tempfile.TemporaryDirectory() as td:
-        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex):
+        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers):
             arm(Path(td))
     if failures:
         for x in failures:
@@ -243,7 +298,8 @@ def main():
           " isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a"
           " batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the"
           " flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by"
-          " hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the"
+          " hand); three temperatures searched by Nelder-Mead give no less than one; a mixture inside a liquid-liquid gap boils at the one"
+          " temperature at which each of its two liquids boils.  NOT checked: that a simplex passing the"
           " one-variable check is at the optimum.")
     return 0
 

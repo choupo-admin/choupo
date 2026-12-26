@@ -41,7 +41,7 @@
   record is copied UNCHANGED into constant/parameters/NRTL/ here).  It
   passed its held-out bubble-temperature test and was deliberately NOT
   promoted to the catalogue, because it predicts a liquid-liquid split up to
-  about 358.8 K while the measurements it was fitted to show ONE liquid.
+  about 359.3 K while the measurements it was fitted to show ONE liquid.
   That spurious split is exactly what this witness needs -- a VLLE flash
   that ends with two liquids and no vapour -- and exactly why no composition
   it prints may be quoted as the behaviour of real ethanol + cyclohexane.
