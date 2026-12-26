@@ -6486,8 +6486,7 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 \goldrow{stream}{cwOut}{T}{303.638669756}
 \goldrow{stream}{hotEffluent}{F}{10.5340814673}
 \goldrow{stream}{hotEffluent}{T}{824.89578666}
-\goldmore{393}
-\goldmore{383}
+\goldmore{397}
 \end{tutgolden}
 
 \clearpage
@@ -16789,8 +16788,7 @@ TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
 \goldrow{stream}{HotEffluent}{T}{673.15}
 \goldrow{stream}{LetdownGas}{F}{0.000562288126086}
 \goldrow{stream}{LetdownGas}{T}{253.15}
-\goldmore{634}
-\goldmore{616}
+\goldmore{637}
 \end{tutgolden}
 
 \clearpage
@@ -17256,9 +17254,9 @@ Mass closure by the named streams (the page's sum of the golden rows): water and
 The golden pins the streams of the answer and the closures. The engine's result file carries no optimisation block (request E3), so the objective and the multipliers are printed lines of the run, not golden rows. The splitter fraction is a ratio of two weights (fractions ( \$rAB \$rAC ), rAC a declared constant), a parametrisation that keeps every share inside the bounds.
 
 
-\textbf{Not built here}
+\textbf{Regeneration}
 
-Regeneration (a unit that removes a declared fraction of the contaminant, so that cleaned water is reused) is not part of this case: no shipped unit states a declared recovery on a liquid stream without a physical model (design request E10 of C1012). The chapter says so and shows no regeneration number.
+A unit that takes part of the contaminant out, so that cleaned water is used again, is the next case: optim21\_water\_network\_regeneration, the same three operations with a declaredSeparator between them.
 
 
 \textbf{What to do}
@@ -17282,6 +17280,100 @@ Regeneration (a unit that removes a declared fraction of the contaminant, so tha
 \goldrow{stream}{aC}{F}{0.00277666665277}
 \goldrow{stream}{aC}{T}{300}
 \goldmore{28}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim21\_water\_network\_regeneration}{tutorials/steady/optimisation/optim21\_water\_network\_regeneration}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opA) at (0.0,-0.0) {\textbf{opA}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spA) at (2.9,-0.0) {\textbf{spA}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spX) at (5.8,-0.0) {\textbf{spX}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (regen) at (8.7,-0.0) {\textbf{regen}\\[-1pt]{\tiny declaredSeparator}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (inB) at (11.6,-0.0) {\textbf{inB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opB) at (14.5,-0.0) {\textbf{opB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spB) at (17.4,-0.0) {\textbf{spB}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (inC) at (20.3,-0.0) {\textbf{inC}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opC) at (23.2,-0.0) {\textbf{opC}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(opA.west)+(-1.05,-0.17)$) -- ($(opA.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {WA};
+  \draw[->] ($(opA.west)+(-1.05,0.17)$) -- ($(opA.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {LA};
+  \draw[->] (opA) -- (spA) node[midway, above, font=\tiny] {oA};
+  \draw[->] (spA) -- (spX) node[midway, above, font=\tiny] {aX};
+  \draw[->] (spX) -- (regen) node[midway, above, font=\tiny] {aR};
+  \draw[->] ($(inB.west)+(-1.05,0.00)$) -- ($(inB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {WB};
+  \draw[->] (spA) -- (inB) node[midway, above, font=\tiny] {aB};
+  \draw[->] (regen) -- (inB) node[midway, above, font=\tiny] {tR};
+  \draw[->] (inB) -- (opB) node[midway, above, font=\tiny] {iB};
+  \draw[->] ($(opB.west)+(-1.05,0.00)$) -- ($(opB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LB};
+  \draw[->] (opB) -- (spB) node[midway, above, font=\tiny] {oB};
+  \draw[->] ($(inC.west)+(-1.05,0.00)$) -- ($(inC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {WC};
+  \draw[->] (spX) -- (inC) node[midway, above, font=\tiny] {aC};
+  \draw[->] (spB) -- (inC) node[midway, above, font=\tiny] {bC};
+  \draw[->] (inC) -- (opC) node[midway, above, font=\tiny] {iC};
+  \draw[->] ($(opC.west)+(-1.05,0.00)$) -- ($(opC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LC};
+  \draw[->] ($(regen.east)+(0,0.00)$) -- ($(regen.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {removed};
+  \draw[->] ($(spB.east)+(0,0.00)$) -- ($(spB.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {dB};
+  \draw[->] ($(opC.east)+(0,0.00)$) -- ($(opC.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {oC};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water network with a regeneration step: a declared removal cleans used water for reuse; least fresh water by SQP}
+\begin{tutnarrative}
+The three water-using operations of optim20\_water\_network\_reuse (same phenol loads, same limits) with a REGENERATION step between them: part of the used water loses 90 \% of its phenol and is used again. The optimiser chooses the three fresh waters and the three splits.
+
+
+\textbf{What is new against the reuse case}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+ & reuse (optim20) & regeneration (this case) \\
+\hline
+used water of A & to B or to C, as it is & to B, to C, or cleaned and then to B \\
+used water of B & discharged & discharged or reused in C \\
+the bill & fresh water & fresh water + 0.2 per kmol treated \\
+the limits & mole fractions & balances (terms), so a branch may carry nothing \\
+the splits & two weights & one unknown each (complement) \\
+\end{tabular}}
+
+The regeneration is a declaredSeparator: the 90 \% is written by the case, no equipment stands behind it, and the phenol leaves in the stream removed.
+
+
+\textbf{By hand}
+
+Operation A must take clean water and may leave at 100 ppm (parts per million, mole basis): 0.0020 / 100e-6 = 20 kmol/h. Send all of it to regeneration: it comes back at 10 ppm. In B it may pick up phenol until 150 ppm:
+
+(0.0002 + 0.0030) / 150e-6 = 21.33 kmol/h, so B asks 1.33 of fresh water.
+
+C needs 0.0030 / (400 - 100)e-6 = 10 kmol/h at 100 ppm: two parts of B's outlet at 150 ppm and one part of fresh water, 3.33 kmol/h. In all 20 + 1.33 + 3.33 = 24.67 kmol/h, where reuse alone needs 36.67.
+
+The run gives 19.998 to A, 1.332 to B and 3.332 to C. They are a little below the hand figures because the engine's mole fraction counts the phenol in the stream. The regeneration takes 20.000 kmol/h and removes 0.0018 of phenol.
+
+
+\textbf{When it pays}
+
+Each kmol treated loses 90 ppm of phenol, and B needs 90 / 150 = 0.6 kmol less fresh water for it. So regeneration pays while treating a kmol costs less than 0.6 kmol of fresh water. The case takes 0.2, a figure of its own.
+
+
+\textbf{What to do}
+
+1. Change the weight of aR.F in system/outerDict to 0.7 and read the flow sent to regeneration. 2. Change the removal from 0.90 to 0.50 and predict the new fresh water. 3. Start from WA 30, WB 30, WC 10, sAB 0.2, sXC 1, sBC 1. The run converges, its optimality conditions hold, and the bill is 36.00 instead of 28.66. Discharge half of the water of B and give B 10 kmol/h less fresh water, by hand: what happens to the total, and what does that say about the point?
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{LA}{F}{5.55555555556e-07}
+\goldrow{stream}{LA}{T}{300}
+\goldrow{stream}{LB}{F}{8.33333333333e-07}
+\goldrow{stream}{LB}{T}{300}
+\goldrow{stream}{LC}{F}{8.33333333333e-07}
+\goldrow{stream}{LC}{T}{300}
+\goldrow{stream}{WA}{F}{0.005555}
+\goldrow{stream}{WA}{T}{300}
+\goldrow{stream}{WB}{F}{0.000370037037037}
+\goldrow{stream}{WB}{T}{300}
+\goldrow{stream}{WC}{F}{0.000925555555556}
+\goldrow{stream}{WC}{T}{300}
+\goldrow{stream}{aB}{F}{0}
+\goldrow{stream}{aB}{T}{300}
+\goldmore{55}
 \end{tutgolden}
 
 \clearpage
@@ -21818,6 +21910,73 @@ The numbers and the hand check are in the README, marked to the golden rows.
 
 \subsection{separation}
 \grouptheory{separation}
+\clearpage
+\tutentry{declaredSep01\_used\_water}{tutorials/steady/separation/declaredSep01\_used\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (regen) at (0.0,-0.0) {\textbf{regen}\\[-1pt]{\tiny declaredSeparator}};
+  \draw[->] ($(regen.west)+(-1.05,0.00)$) -- ($(regen.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {used};
+  \draw[->] ($(regen.east)+(0,-0.17)$) -- ($(regen.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {treated};
+  \draw[->] ($(regen.east)+(0,0.17)$) -- ($(regen.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {removed};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{One used water split in two by declared removal fractions: a treated water and the removed part, balances only}
+\begin{tutnarrative}
+The unit declaredSeparator: one inlet, two outlets, and for each component the fraction that leaves with the second outlet, WRITTEN BY THE CASE. It is the box on a drawing whose content is not designed yet: somebody has decided that a used water must lose 90 \% of its phenol before it is used again, and nobody has yet chosen between a stripper, an adsorber and a biological basin. The balances of the plant can be closed today; the equipment comes later.
+
+
+\textbf{What the case declares}
+
+20 kmol/h of water with 0.002 kmol/h of phenol (100 parts per million, mole basis), and removal \{ phenol 0.90; water 0.01; \}: 1 \% of the water leaves with the phenol. Loads and fractions are the case's own (a teaching exhibit).
+
+
+\textbf{By hand}
+
+
+{\footnotesize\noindent\begin{tabular}{@{}llll@{}}
+ & in & removed & treated \\
+\hline
+phenol, kmol/h & 0.002 & 0.90 x 0.002 = 0.0018 & 0.0002 \\
+water, kmol/h & 20 & 0.01 x 20 = 0.2 & 19.8 \\
+phenol, mole ppm & 100 & 0.0018 / 0.2018 = 8920 & 0.0002 / 19.8002 = 10.1 \\
+\end{tabular}}
+
+The run gives 19.8002 kmol/h of treated water and 0.2018 kmol/h of removed stream. The treated water is ten times cleaner; the removed stream is small, about ninety times dirtier than the used water, and still has to be dealt with.
+
+
+\textbf{What the run says that the hand sum does not}
+
+\begin{itemize}
+\item The fractions are declared, not predicted. The unit prints it. No equipment, no size and no energy use follows from this run.
+\item The heat is zero. Both outlets keep the inlet's temperature and the liquid is ideal, so the enthalpies add up. Where the removed part is a vapour at that temperature the unit publishes its latent heat as Q.
+\item The second-law table marks the unit (SECOND LAW ALARM), and it is right: separating a mixture needs work and this case declares none. The entropy the unit is short of, times the temperature of the surroundings, is the least power a real separation with this split would draw (reports/balances/exergyBalance\_byUnit.csv, column Ex\_destroyed\_kW, sign changed). Real equipment draws far more.
+\end{itemize}
+
+\textbf{What to do}
+
+1. Raise the removal of phenol to 0.99 and to 0.999. The balance gets better each time and the run never objects. Say why that is a warning. 2. Set the water that leaves with the phenol to 0 and look at the removed stream. Which equipment gives pure phenol? 3. Read the least power in the exergy table, divide it by the flow of water and compare it with the pumping work of the same water.
+
+The network that uses this unit is tutorials/steady/optimisation/optim21\_water\_network\_regeneration.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{removed}{F}{5.60555555556e-05}
+\goldrow{stream}{removed}{T}{300}
+\goldrow{stream}{treated}{F}{0.00550005555556}
+\goldrow{stream}{treated}{T}{300}
+\goldrow{stream}{used}{F}{0.00555611111111}
+\goldrow{stream}{used}{T}{300}
+\goldrow{kpi}{regen}{Q}{0}
+\goldrow{kpi}{regen}{Q\_kW}{0}
+\goldrow{kpi}{regen}{removal\_phenol}{0.9}
+\goldrow{kpi}{regen}{removal\_water}{0.01}
+\goldrow{kpi}{regen}{removedMassFlow}{0.00104788895333}
+\goldrow{kpi}{regen}{removedMassFraction}{0.0104646975872}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-1587.24518482}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{0}
+\goldmore{2}
+\end{tutgolden}
+
 \clearpage
 \tutentry{psa01\_h2\_psa}{tutorials/steady/separation/psa01\_h2\_psa}
 \begin{tutscheme}

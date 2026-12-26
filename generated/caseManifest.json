@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2237,
+  "cases": 2239,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -34099,6 +34099,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/optimisation/optim21_water_network_regeneration": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "declaredSeparator",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35618,6 +35634,20 @@
    "application": "choupoSolve",
    "unitTypes": [
     "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/separation/declaredSep01_used_water": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "declaredSeparator"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -38603,6 +38633,7 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -38707,6 +38738,7 @@
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/rotating/turbine08_wet_inlet_stage",
+    "tutorials/steady/separation/declaredSep01_used_water",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",
@@ -39070,6 +39102,10 @@
     "tutorials/steady/distillation/column26b_butanol_water_decanter_split",
     "tutorials/steady/distillation/column26c_butanol_water_decanter_thermo",
     "tutorials/steady/distillation/column28_young_benzene_dehydration"
+   ],
+   "declaredSeparator": [
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
+    "tutorials/steady/separation/declaredSep01_used_water"
    ],
    "dewT": [
     "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical",
@@ -39569,6 +39605,7 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
     "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
@@ -39857,6 +39894,7 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -42801,6 +42839,7 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/optimisation/optim21_water_network_regeneration",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -42882,6 +42921,7 @@
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
     "tutorials/steady/rotating/turbine07_mixture_near_dew_low_p",
     "tutorials/steady/rotating/turbine08_wet_inlet_stage",
+    "tutorials/steady/separation/declaredSep01_used_water",
     "tutorials/steady/separation/psa01_h2_psa",
     "tutorials/steady/separation/tsa01_co2_twin_bed",
     "tutorials/steady/separation/tsa02_refused_capacity",

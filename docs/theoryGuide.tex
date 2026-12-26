@@ -22653,7 +22653,32 @@ whole stream (flow plus load) whereas \eqref{eq:water-target} divides by the
 water flow, so the engine's fresh water is below the target by the load's share
 of the stream.  The balance at a mixer fed by streams of unknown flow and
 unknown concentration is bilinear (Section~\ref{sec:pooling-bilinear}), so the
-certificate is local.  Regeneration is not built (request E10 of C1012).
+certificate is local.
+
+\paragraph{Regeneration of water.}  In
+\code{optim21\_water\_network\_regeneration} part of the used water of the first
+operation loses a DECLARED fraction $r$ of its contaminant
+(\code{declaredSeparator}, Section~\ref{sec:declared-separator}) and enters the
+second operation.  The second operation is at its outlet limit
+$C_2^{\mathrm{out}}$, so each mole of water treated at concentration $C$ carries
+$rC$ less contaminant into it and spares
+\begin{equation}
+  \frac{\Delta F}{F_{\mathrm{reg}}}=\frac{r\,C}{C_2^{\mathrm{out}}}\label{eq:water-regeneration}
+\end{equation}
+moles of fresh water ($0.9\times100/150=0.6$ in the case).  With a bill of one per
+mole of fresh water and $c$ per mole treated, regeneration pays while $c$ is
+below that ratio.  The limits are written as balances,
+$m_j-C_j^{\mathrm{lim}}F_j\le 0$ (Section~\ref{sec:outer-constraint-terms}), so a
+branch of zero flow satisfies them.  Validity: the same as above, plus a removal
+fraction that does not depend on the concentration, which no real step keeps.
+Since the certificate is of first order, a second start ends at a point where the
+KKT conditions hold and the bill is higher: all of the outlet of the second
+operation feeds the third.  Discharging a share $e$ of it while the second
+operation takes $d$ less fresh water changes the total by $-e\,d$, a term of second
+order, so that point is stationary and not a minimum.
+The result is a figure of this superstructure (the used water of the first
+operation, regenerated once, returned to the second), not a target over all
+networks.
 
 \subsection{From KKT to a quadratic program}
 
@@ -55861,7 +55886,7 @@ measurement of any dryer.
 
 \section{The simple unit operations}\label{ch:simple-ops}
 
-Not every unit needs a chapter.  Four are one-liners, listed here for
+Not every unit needs a chapter.  A few are one-liners, listed here for
 completeness --- and because their very simplicity is the point: the
 flowsheet's plumbing (mixing, splitting, a furnished duty, a phase
 specification) is not where the modelling effort goes.
@@ -55883,6 +55908,30 @@ specification) is not where the modelling effort goes.
         flow split, \emph{not} a separation: contrast the
         \code{gasSolidSplitter}, which carries solids but likewise does
         not classify).
+  \item[Declared separator]\phantomsection\label{sec:declared-separator}
+        A separation stated by its \emph{result}, for a step whose equipment is
+        not chosen yet (\code{declaredSeparator}).  The case writes, for each
+        component $i$, the fraction $r_i\in[0,1]$ of the inlet that leaves with
+        the second outlet, and the unit does the balances:
+        \begin{gather*}
+          n_i^{\mathrm{removed}}=r_i\,n_i^{\mathrm{in}},\qquad
+          n_i^{\mathrm{treated}}=n_i^{\mathrm{in}}-n_i^{\mathrm{removed}},\\
+          Q=H^{\mathrm{treated}}+H^{\mathrm{removed}}-H^{\mathrm{in}}.
+        \end{gather*}
+        Both outlets keep the inlet's $T$ and $P$ and take their own phase
+        there, so $Q$ is the heat that holds them at $T$: zero for an ideal
+        liquid, the latent heat for a removed part that is a vapour.  What is
+        removed is matter, so it always leaves by a named stream.
+        \emph{Validity:} none is claimed.  The fractions are inputs, no
+        equipment, size or energy use follows from them, and the run says so.
+        Separation needs work and the case declares none, so the second-law
+        table marks the unit; $T_0$ times the entropy it is short of is the
+        least power any separation with that split can draw.  A fraction outside
+        $[0,1]$, a name that is no component and a missing outlet are refused.
+        Source: the balances themselves (first principles).
+        Case \code{declaredSep01\_used\_water}: 20~kmol/h of water with 100
+        parts per million of phenol, 90\,\% of the phenol and 1\,\% of the
+        water removed, leave 19.80~kmol/h at 10.1 parts per million.
   \item[Heater] A single process stream with a furnished duty $Q$
         (W, the only hardware); $T_{\text{out}}$ is a RESULT from a
         Newton-1D on the enthalpy balance $H(T_{\text{out}}) =

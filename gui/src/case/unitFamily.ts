@@ -219,6 +219,11 @@ export const SYMBOLS: readonly UnitSymbolSpec[] = [
         + " M33 33a1.6 1.6 0 103.2 0a1.6 1.6 0 10-3.2 0"
         + " M38 36a1.6 1.6 0 103.2 0a1.6 1.6 0 10-3.2 0" },
 
+  { cls: "DeclaredSeparator", label: "declared separator (removal fractions given)",
+    //  An empty box cut by a diagonal: one stream in, two out, and no
+    //  mechanism drawn because the case names none.
+    path: "M14 10h20v28H14z M14 38L34 10 M4 24h10 M34 17h10 M34 31h10" },
+
   //  ---- COLUMNS.  Trays and packing are different hardware.  Rigorous vs
   //  shortcut, and absorber vs stripper, are not: they are tagged.
   { cls: "DistillationColumn", label: "distillation column (trayed)",
@@ -541,6 +546,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   cyclone: "Cyclone",
   bagFilter: "BagFilter",
   gasSolidSplitter: "GasSolidSplitter",
+  declaredSeparator: "DeclaredSeparator",
   ionExchanger: "IonExchanger",
   psa: "PSA",
   tsaTwinBed: "TSATwinBed",

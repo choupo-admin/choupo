@@ -110,6 +110,7 @@
             "cyclone",
             "bagFilter",
             "gasSolidSplitter",
+            "declaredSeparator",
             "mill",
             "classifier",
             "screen",

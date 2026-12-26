@@ -415,7 +415,8 @@ static SimulationResult runSimulation(const DictPtr&     flowsheetDict,
           // pass-5: a hydraulics/solids case has no business drawing a
           // distillation diagram -- the txy sweep on pipe02 was pure noise.
           "pipe", "pneumaticConveyor", "cyclone", "bagFilter",
-          "gasSolidSplitter", "solidDryer", "sprayDryer", "electricLoad" };
+          "gasSolidSplitter", "declaredSeparator", "solidDryer", "sprayDryer",
+          "electricLoad" };
     bool equilibriumPhysics = !r.topology.empty();
     for (const auto& u : r.topology)
         if (kNonEquilibrium.count(u.type)) equilibriumPhysics = false;

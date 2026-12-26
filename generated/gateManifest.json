@@ -2310,6 +2310,11 @@
       "exit": 0,
       "claim": "check_exit_zero_answers: OK -- a fractional stage count, a pressure drop above the inlet pressure and `mode adiabatic;` on an isothermal reactor are refused by name; a scan with its feed beside the gap returns the two liquids of a feed inside it; a batch reactor above its bubble point says so and one below does not; a mixer heated past its bubble point leaves in the flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by hand); three temperatures searched by Nelder-Mead give no less than one.  NOT checked: that a simplex passing the one-variable check is at the optimum.",
       "seconds": 3.3
+    },
+    "check_declared_separator": {
+      "exit": 0,
+      "claim": "check_declared_separator: OK -- each component divided by its declared fraction and nothing lost, a removed vapour charged its latent heat as the energy report prices it, both ends run, six wrong declarations refused by name.  NOT CHECKED: that any equipment reaches the declared split, a pinned two-phase inlet, a recycle through the unit.",
+      "seconds": 0.6
     }
   }
 }

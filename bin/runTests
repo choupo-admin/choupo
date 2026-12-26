@@ -6173,6 +6173,19 @@ PYEOF
     fi
     rm -f /tmp/emptymerge.$$
 
+    # declared separator gate (C1012 E10): each component divided by the fraction
+    # the case declares, nothing lost, a removed vapour's latent heat published,
+    # a wrong declaration refused by name.
+    if gate_exec "$ROOT/bin/curate/check_declared_separator.py" > /tmp/declsep.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "declared-separator-gate" "$(gate_claim check_declared_separator /tmp/declsep.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_declared_separator.py)\n" "declared-separator-gate"
+        cat /tmp/declsep.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/declsep.$$
+
     # package inputs gate (2026-12-20): a missing Tc/Pc, a repeated pair or a
     # pair declared by name never changes an answer in silence; the shortcut
     # column's duties close on a two-phase feed.

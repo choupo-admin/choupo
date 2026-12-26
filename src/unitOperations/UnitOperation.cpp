@@ -82,6 +82,7 @@ License
 #include "solids/SedimentingCentrifuge.H"
 #include "solids/classifierModel/PartitionCurves.H"
 #include "separation/BagFilter.H"
+#include "separation/DeclaredSeparator.H"
 #include "separation/GasSolidSplitter.H"
 #include "separation/IonExchanger.H"
 #include "separation/PSA.H"
@@ -229,6 +230,7 @@ void UnitOperation::registerBuiltins()
     reg("cyclone",            []{ return std::make_unique<Cyclone>();            });
     reg("bagFilter",          []{ return std::make_unique<BagFilter>();          });
     reg("gasSolidSplitter",   []{ return std::make_unique<GasSolidSplitter>();   });
+    reg("declaredSeparator",  []{ return std::make_unique<DeclaredSeparator>();  });
     //  SIZE REDUCTION (2026-11-12, DEV.md 4c C361 slice 2): a breakage
     //  population balance on the case's size grid.
     reg("mill",               []{ return std::make_unique<Mill>();               });
