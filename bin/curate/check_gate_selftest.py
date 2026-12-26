@@ -639,9 +639,9 @@ SOURCE_SABOTAGES = [
     },    {
         "gate": "check_ratebased_segment.py",
         "kind": "source/interface-energy-dropped",
-        "file": "src/unitOperations/distillation/RateBasedSegment.cpp",
-        "find": "                R[r++] = (eV - eL) / lamRef;",
-        "replace": "                R[r++] = wt;   /* SELFTEST */",
+        "file": "src/unitOperations/distillation/RateBasedKernel.cpp",
+        "find": "            R[r++] = (eV - eL) / ph_.lamRef;",
+        "replace": "            R[r++] = wt;   /* SELFTEST */",
         "why": "C329 B1: the interface energy balance is what fixes the two "
                "fluxes of a binary (the bootstrap) and what makes the bed's "
                "first law a CHECK and not an identity.  Replaced by equimolar "

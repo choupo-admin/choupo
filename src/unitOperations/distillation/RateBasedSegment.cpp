@@ -30,20 +30,15 @@ Description
     4c C329 part 2).  The equations, their count and the structure are in
     RateBasedSegment.H; the derivation is the Theory Guide's section "The
     rate-based packed segment" (\label{sec:rateBasedSegment}).  This file
-    reads the case, builds the residual, solves it, and reports.
-
-    THE NEWTON NEVER SEES A CORRELATION.  The film coefficients, the
-    effective area, the heat-transfer coefficients and the pressure profile
-    are evaluated on a converged profile and held FIXED inside the next
-    Newton (an outer fixed point, announced with its count), exactly as the
-    record's coupling C1 prescribes for the computed tray efficiency: the
-    packing model's holdup is itself an implicit solve, and a nested solve
-    under a finite-difference Jacobian is noise.
+    reads the case, hands the package's surfaces and the packing model's films
+    to the kernel (RateBasedKernel.H: the rows, the seed and the solve), and
+    reports.
 \*---------------------------------------------------------------------------*/
 
 #include "DistillationColumn.H"
 #include "thermo/PropertyDomainError.H"
 #include "RateBasedSegment.H"
+#include "RateBasedKernel.H"
 #include "PackingRBF.H"
 #include "PackingDelft.H"
 #include "PackingBS.H"
@@ -53,7 +48,6 @@ Description
 #include "core/PropertySourceLog.H"
 #include "core/RegistryRefusal.H"
 #include "result/ClosureVariable.H"
-#include "solver/NewtonND.H"
 #include "thermo/LiquidPropertyDoor.H"
 #include "thermo/SaturationCurves.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
@@ -74,31 +68,8 @@ Description
 
 namespace Choupo {
 
-namespace {
-
-//  What the packing model gives for one segment, evaluated on a converged
-//  profile and then held fixed through the next Newton.
-struct SegmentCoefficients
-{
-    scalar betaV = 0.0, betaL = 0.0;   // c k a_e A dz / V_ref        [-]
-    scalar gamV  = 0.0, gamL  = 0.0;   // h a_e A dz / V_ref          [J/(mol K)]
-    scalar dP    = 0.0;                // Pa/m
-    scalar m     = 0.0;                // slope of the equilibrium line at xbar
-    scalar HG = 0.0, HL = 0.0, HOG = 0.0;  // m, at this segment's own loads
-    scalar F  = 0.0, uL = 0.0, aeOverAp = 0.0, holdup = 0.0, flood = 0.0;
-    //  The liquid film's properties AS THE PACKAGE GAVE THEM and the state it
-    //  was asked at (C398 ruling 7: published, so a property operation at the
-    //  same state can be held equal to them).
-    scalar DL = 0.0, muL = 0.0, TL = 0.0, P = 0.0, xlk = 0.0;
-};
-
-scalar relChange(scalar a, scalar b)
-{
-    const scalar s = std::max({std::abs(a), std::abs(b), 1.0e-300});
-    return std::abs(a - b) / s;
-}
-
-} // namespace
+using rateBased::Mid;
+using rateBased::SegmentCoefficients;
 
 // ===========================================================================
 //   `model rateBased;` -- see RateBasedSegment.H for the model.
@@ -273,8 +244,6 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
     const scalar A_T = 0.25 * constant::pi * Dcol * Dcol;
     //  M and dz change once: the bed is solved on Mdecl/2 segments first (the
     //  companion solve that MEASURES the discretisation error), then on Mdecl.
-    int    M  = Mdecl / 2;
-    scalar dz = Hbed / M;
     const rateBased::SegmentLayout lay{n};
     const std::size_t B = lay.block();
 
@@ -400,7 +369,6 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
         return r;
     };
 
-    std::vector<scalar> Pface(M + 1, Ptop);
     Reboiler reb = reboilerAt(Ptop, 350.0);
     const scalar Vref = reb.V;
     probeFormationEnthalpy(reb.T, Ptop);
@@ -414,7 +382,7 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
 
     //  ---- The coefficients of one segment at its mid-state ----------------
     auto coefficientsAt = [&](const sVector& ym, const sVector& xm, scalar TVm,
-                              scalar TLm, scalar vm, scalar lm, scalar Pm)
+                              scalar TLm, scalar vm, scalar lm, scalar Pm, scalar dz)
     {
         SegmentCoefficients c;
         const sVector yv = normalised(ym), xl = normalised(xm);
@@ -518,301 +486,65 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
         return c;
     };
 
-    //  ---- The state of segment k's inlets and its mid-state ---------------
-    struct Mid
+    //  ---- THE KERNEL, given this package and this packing ----------------
+    rateBased::Physics physics;
+    physics.n = n;
+    physics.lk = lk;
+    physics.limitMode = limitMode;
+    physics.lamRef = lamRef;
+    physics.K = Kat;
+    physics.equilibrium = ystarAndSlope;
+    physics.bubble = bubble;
+    physics.hV = hV;
+    physics.hL = hL;
+    physics.partialL = liquidPartialMolar;
+    physics.partialV = [&](scalar T, scalar P)
     {
-        sVector yin, xin, ym, xm;
-        scalar TVin = 0.0, TLin = 0.0, vin = 0.0, lin = 0.0;
-        scalar TVm = 0.0, TLm = 0.0, vm = 0.0, lm = 0.0;
-        scalar PVin = 0.0, PLin = 0.0;           // the faces the inlets are priced at
+        sVector h(n, 0.0);
+        for (std::size_t i = 0; i < n; ++i) h[i] = thermo.H_stream_formation(T, P, 1.0, unitVec[i]);
+        return h;
     };
-    auto midOf = [&](const sVector& X, int k, bool needRefluxT)
+    physics.coefficients = coefficientsAt;
+    rateBased::SegmentedBed bed(physics, who);
+    //  THE TOTAL CONDENSER: the reflux is the top vapour, returned at its
+    //  bubble point at the declared top pressure, L_0 = V_0.
+    bed.top = [&](const sVector& yTop, scalar vTop, scalar TVtop)
+    { return rateBased::LiquidIn{yTop, vTop, bubble(yTop, Ptop, TVtop), Ptop}; };
+    bed.bottomAt = [&](scalar Pb)
     {
-        Mid s;
-        const std::size_t b = static_cast<std::size_t>(k) * B;
-        if (k == M - 1)
-        { s.yin = reb.y; s.TVin = reb.T; s.vin = reb.V / Vref; s.PVin = Pface[M]; }
-        else
-        {
-            const std::size_t bn = b + B;
-            s.yin.assign(X.begin() + bn + lay.y(), X.begin() + bn + lay.y() + n);
-            s.TVin = X[bn + lay.TV()]; s.vin = X[bn + lay.v()]; s.PVin = Pface[k + 1];
-        }
-        if (k == 0)
-        {
-            //  THE TOTAL CONDENSER: the reflux is the top vapour, returned at
-            //  its bubble point at the declared top pressure, L_0 = V_0.
-            s.xin.assign(X.begin() + lay.y(), X.begin() + lay.y() + n);
-            s.lin = X[lay.v()];
-            s.TLin = needRefluxT ? bubble(s.xin, Ptop, X[lay.TV()]) : X[lay.TL()];
-            s.PLin = Ptop;
-        }
-        else
-        {
-            const std::size_t bp = b - B;
-            s.xin.assign(X.begin() + bp + lay.x(), X.begin() + bp + lay.x() + n);
-            s.TLin = X[bp + lay.TL()]; s.lin = X[bp + lay.l()]; s.PLin = Pface[k];
-        }
-        s.ym.resize(n); s.xm.resize(n);
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            s.ym[i] = 0.5 * (s.yin[i] + X[b + lay.y() + i]);
-            s.xm[i] = 0.5 * (s.xin[i] + X[b + lay.x() + i]);
-        }
-        s.TVm = 0.5 * (s.TVin + X[b + lay.TV()]);
-        s.TLm = 0.5 * (s.TLin + X[b + lay.TL()]);
-        s.vm  = 0.5 * (s.vin + X[b + lay.v()]);
-        s.lm  = 0.5 * (s.lin + X[b + lay.l()]);
-        return s;
+        reb = reboilerAt(Pb, reb.T);
+        return rateBased::VapourIn{reb.y, reb.V / Vref, reb.T, Pb};
     };
+    const sVector& X = bed.X();
+    const std::vector<scalar>& Pface = bed.faceP();
+    const std::vector<SegmentCoefficients>& coef = bed.coefficients();
 
-    std::vector<SegmentCoefficients> coef(M);
-
-    //  ---- THE RESIDUAL: 5n + 5 rows per segment (RateBasedSegment.H) ------
-    auto residual = [&](const sVector& X)
-    {
-        sVector R(X.size(), 0.0);
-        for (int k = 0; k < M; ++k)
-        {
-            const std::size_t b = static_cast<std::size_t>(k) * B;
-            const Mid s = midOf(X, k, true);
-            const SegmentCoefficients& c = coef[k];
-            const scalar Pm = 0.5 * (Pface[k] + Pface[k + 1]);
-            const scalar* y  = &X[b + lay.y()];
-            const scalar* x  = &X[b + lay.x()];
-            const scalar* yI = &X[b + lay.yI()];
-            const scalar* xI = &X[b + lay.xI()];
-            const scalar* w  = &X[b + lay.w()];
-            const scalar TV = X[b + lay.TV()], TL = X[b + lay.TL()], TI = X[b + lay.TI()];
-            const scalar v = X[b + lay.v()], l = X[b + lay.l()];
-            scalar wt = 0.0, sy = 0.0, sx = 0.0, syI = 0.0, sxI = 0.0;
-            for (std::size_t i = 0; i < n; ++i)
-            { wt += w[i]; sy += y[i]; sx += x[i]; syI += yI[i]; sxI += xI[i]; }
-            std::size_t r = b;
-            //  Bulk component balances (2n).
-            for (std::size_t i = 0; i < n; ++i) R[r++] = v * y[i] - s.vin * s.yin[i] - w[i];
-            for (std::size_t i = 0; i < n; ++i) R[r++] = l * x[i] - s.lin * s.xin[i] + w[i];
-            //  Summations of the bulk (2).
-            R[r++] = sy - 1.0;
-            R[r++] = sx - 1.0;
-            //  Interface equilibrium (n).
-            const sVector yIv(yI, yI + n), xIv(xI, xI + n);
-            if (!limitMode)
-            {
-                const sVector K = Kat(TI, Pm, xIv, yIv);
-                for (std::size_t i = 0; i < n; ++i) R[r++] = yI[i] - K[i] * xI[i];
-            }
-            else
-            {
-                //  THE LIMIT: linear over the segment about the bulk liquid,
-                //  and T_I the bubble point of the interface liquid.
-                scalar ys = 0.0, m = 0.0;
-                (void)ystarAndSlope(s.xm[lk], Pm, s.TLm, ys, m);
-                const sVector K = Kat(TI, Pm, xIv, xIv);
-                scalar sKx = 0.0;
-                for (std::size_t i = 0; i < n; ++i) sKx += K[i] * xI[i];
-                for (std::size_t i = 0; i < n; ++i)
-                    R[r++] = (i == lk) ? yI[lk] - (ys + m * (xI[lk] - s.xm[lk])) : sKx - 1.0;
-            }
-            //  Summations at the interface (2).
-            R[r++] = syI - 1.0;
-            R[r++] = sxI - 1.0;
-            //  The two films (n - 1 each; binary: the light key).
-            R[r++] = w[lk] - (c.betaV * (yI[lk] - s.ym[lk]) + 0.5 * (yI[lk] + s.ym[lk]) * wt);
-            R[r++] = w[lk] - (c.betaL * (s.xm[lk] - xI[lk]) + 0.5 * (xI[lk] + s.xm[lk]) * wt);
-            //  Energy (3).
-            if (!limitMode)
-            {
-                scalar eV = c.gamV * (TI - s.TVm), eL = c.gamL * (s.TLm - TI);
-                const sVector HbarL = liquidPartialMolar(TI, Pm, xIv);
-                for (std::size_t i = 0; i < n; ++i)
-                {
-                    eV += w[i] * thermo.H_stream_formation(TI, Pm, 1.0, unitVec[i]);
-                    eL += w[i] * HbarL[i];
-                }
-                const sVector yo(y, y + n), xo(x, x + n);
-                R[r++] = (v * hV(yo, TV, Pface[k]) - s.vin * hV(s.yin, s.TVin, s.PVin) - eV) / lamRef;
-                R[r++] = (l * hL(xo, TL, Pface[k + 1]) - s.lin * hL(s.xin, s.TLin, s.PLin) + eL) / lamRef;
-                R[r++] = (eV - eL) / lamRef;
-            }
-            else
-            {
-                //  THE LIMIT: each bulk at the saturation temperature of its
-                //  own composition (the transfer-unit bed's section), and
-                //  equimolar counter-diffusion.
-                const sVector yo(y, y + n), xo(x, x + n);
-                const sVector KV = Kat(TV, Pface[k], yo, yo);
-                const sVector KL = Kat(TL, Pface[k + 1], xo, xo);
-                scalar sV = 0.0, sL = 0.0;
-                for (std::size_t i = 0; i < n; ++i) { sV += KV[i] * y[i]; sL += KL[i] * x[i]; }
-                R[r++] = sV - 1.0;
-                R[r++] = sL - 1.0;
-                R[r++] = wt;
-            }
-        }
-        return R;
-    };
-
-    sVector X;
     int passes = 0, newtonIts = 0;
     scalar offBand = std::numeric_limits<scalar>::quiet_NaN();
     int auditedAt = 0;
     int verifiedEarlierAt = 0;    // shape audited by an earlier solve of this run
-    const scalar newtonTol = 1.0e-11;
-    //  INEXACT INNER SOLVE.  While the coefficients are still moving, solving
-    //  the segment rows to newtonTol on rows that the next pass will rewrite
-    //  is wasted work: pass p solves to max(newtonTol, kInexactFactor x the
-    //  relative coefficient change of pass p-1), capped at kInexactCap (the
-    //  first pass, whose seed is a crude march, has no previous change).  A
-    //  pass that would end the outer loop on a loose tolerance does not: the
-    //  loop ends only on a pass solved at the full newtonTol.
-    const scalar kInexactFactor = 1.0e-3;
-    const scalar kInexactCap    = 1.0e-6;
 
-    //  ---- Coefficients and the pressure profile from a profile ------------
-    auto evaluateAll = [&](const sVector& Xs, std::vector<SegmentCoefficients>& cs,
-                           std::vector<scalar>& Pf)
+    //  ---- ONE SOLVE OF THE BED on a given number of segments ---------------
+    auto solveBed = [&](int segments)
     {
-        cs.assign(M, SegmentCoefficients{});
-        //  The bed's pressure falls upward by its own drop; the TOP is the
-        //  declared pressure, so the faces are built from the top down.
-        std::vector<scalar> Pnew(M + 1, Ptop);
-        for (int k = 0; k < M; ++k)
-        {
-            const Mid s = midOf(Xs, k, true);
-            cs[k] = coefficientsAt(s.ym, s.xm, s.TVm, s.TLm, s.vm, s.lm,
-                                   0.5 * (Pf[k] + Pf[k + 1]));
-            Pnew[k + 1] = Pnew[k] + dz * cs[k].dP;
-        }
-        Pf = Pnew;
-    };
-
-    //  ---- ONE SOLVE OF THE BED on the current M ---------------------------
-    auto solveBed = [&]()
-    {
-        Pface.assign(M + 1, Ptop);
-        reb = reboilerAt(Ptop, reb.T);
-        //  ---- THE SEED: a crude transfer-unit march at the top pressure, with
-        //  the coefficients of the reboiler's vapour on every segment -----------
-        X.assign(static_cast<std::size_t>(M) * B, 0.0);
-        {
-            const SegmentCoefficients c0 = coefficientsAt(reb.y, reb.y, reb.T, reb.T, 1.0, 1.0, Ptop);
-            std::vector<scalar> yface(M + 1);
-            yface[M] = reb.y[lk];
-            scalar Tg = reb.T;
-            for (int k = M - 1; k >= 0; --k)
-            {
-                scalar ys = 0.0, m = 0.0;
-                Tg = ystarAndSlope(yface[k + 1], Ptop, Tg, ys, m);
-                const scalar rr = 1.0 / (1.0 / c0.betaV + c0.m / c0.betaL);
-                yface[k] = std::min(0.999999, yface[k + 1] + rr * (ys - yface[k + 1]));
-            }
-            for (int k = 0; k < M; ++k)
-            {
-                const std::size_t b = static_cast<std::size_t>(k) * B;
-                const sVector yk = composition(yface[k]), xk = composition(yface[k + 1]);
-                const sVector xm = composition(0.5 * (yface[k] + yface[k + 1]));
-                const scalar TVk = bubble(yk, Ptop, reb.T), TLk = bubble(xk, Ptop, reb.T);
-                scalar ys = 0.0, m = 0.0;
-                const scalar Tm = ystarAndSlope(xm[lk], Ptop, reb.T, ys, m);
-                const scalar wl = (ys - xm[lk]) / (1.0 / c0.betaV + m / c0.betaL);
-                const sVector yI = composition(xm[lk] + wl / c0.betaV);
-                const sVector xI = composition(xm[lk] - wl / c0.betaL);
-                for (std::size_t i = 0; i < n; ++i)
-                {
-                    X[b + lay.y() + i] = yk[i];  X[b + lay.x() + i] = xk[i];
-                    X[b + lay.yI() + i] = yI[i]; X[b + lay.xI() + i] = xI[i];
-                }
-                X[b + lay.w() + lk] = wl; X[b + lay.w() + hk] = -wl;
-                X[b + lay.TV()] = TVk; X[b + lay.TL()] = TLk;
-                X[b + lay.TI()] = bubble(xI, Ptop, Tm);
-                X[b + lay.v()] = 1.0; X[b + lay.l()] = 1.0;
-            }
-        }
-
-        //  ---- THE OUTER FIXED POINT around the Newton ------------------------
-        evaluateAll(X, coef, Pface);
-        reb = reboilerAt(Pface[M], reb.T);
-        const std::size_t nUnknowns = static_cast<std::size_t>(M) * B;
-        passes = 0;
-        scalar lastChange = std::numeric_limits<scalar>::infinity();
-        const int maxPasses = 60;
-        for (; passes < maxPasses; )
-        {
-            ++passes;
-            solver::NDOptions o;
-            o.tolerance = std::min(kInexactCap, std::max(newtonTol, kInexactFactor * lastChange));
-            const bool fullTol = (o.tolerance <= newtonTol);
-            o.maxIter   = 80;
-            o.globalisation = solver::Globalisation::armijo;
-            o.blockTri.nBlocks   = static_cast<std::size_t>(M);
-            o.blockTri.blockSize = B;
-            //  The structure is a property of the code, not of the case: the
-            //  dense audit (about one column evaluation per unknown) runs ONCE
-            //  PER PROCESS for each (segments, block size) shape, on the first
-            //  Newton of its first solve, when the dense Jacobian is
-            //  affordable.  Later solves of the same shape (every point of a
-            //  sweep) declare it and say so in the report.
-            static std::map<std::pair<int, std::size_t>, scalar> auditedShapes;
-            const std::pair<int, std::size_t> shape{M, B};
-            const auto seen = auditedShapes.find(shape);
-            o.blockTri.audit = (passes == 1 && nUnknowns <= 3000 && seen == auditedShapes.end());
-            if (passes == 1 && seen != auditedShapes.end())
-            { verifiedEarlierAt = M; offBand = seen->second; }
-            o.lower.assign(nUnknowns, -std::numeric_limits<scalar>::infinity());
-            for (int k = 0; k < M; ++k)
-            {
-                const std::size_t b = static_cast<std::size_t>(k) * B;
-                for (std::size_t i = 0; i < 4 * n; ++i) o.lower[b + i] = 0.0;
-                o.lower[b + lay.v()] = 1.0e-6;
-                o.lower[b + lay.l()] = 1.0e-6;
-            }
-            o.upper.assign(nUnknowns, std::numeric_limits<scalar>::infinity());
-            const solver::NDResult res = solver::newtonND(residual, X, o);
-            newtonIts += res.iterations;
-            if (o.blockTri.audit && std::isfinite(res.offBandMax)) { offBand = res.offBandMax; auditedAt = M; auditedShapes[shape] = offBand; }
-            if (!res.converged)
-                throw std::runtime_error(who + "the Newton on the segments did not"
-                    " converge (outer pass " + std::to_string(passes) + ", ||F|| "
-                    + std::to_string(res.residual) + (res.stopReason.empty() ? std::string()
-                    : "; " + res.stopReason) + ").");
-            X = res.x;
-            std::vector<SegmentCoefficients> cNew;
-            std::vector<scalar> Pnew = Pface;
-            evaluateAll(X, cNew, Pnew);
-            scalar ch = 0.0;
-            for (int k = 0; k < M; ++k)
-            {
-                ch = std::max({ch, relChange(cNew[k].betaV, coef[k].betaV),
-                               relChange(cNew[k].betaL, coef[k].betaL)});
-                if (!limitMode)
-                    ch = std::max({ch, relChange(cNew[k].gamV, coef[k].gamV),
-                                   relChange(cNew[k].gamL, coef[k].gamL)});
-            }
-            for (int k = 0; k <= M; ++k) ch = std::max(ch, relChange(Pnew[k], Pface[k]));
-            lastChange = ch;
-            //  X solves the rows written on `coef` -- to newtonTol, or the
-            //  pass is repeated on the new coefficients at the full tolerance
-            if (ch < 1.0e-10 && fullTol) break;
-            coef = cNew;
-            Pface = Pnew;
-            reb = reboilerAt(Pface[M], reb.T);
-        }
-        if (lastChange >= 1.0e-10)
-            throw std::runtime_error(who + "the coefficients did not settle in "
-                + std::to_string(maxPasses) + " outer passes (last relative change "
-                + std::to_string(lastChange) + ").");
+        bed.grid(segments, Hbed, Ptop);
+        const rateBased::SolveReport r = bed.solve();
+        passes = r.passes;
+        newtonIts += r.newtonIts;
+        if (r.auditedAt) auditedAt = r.auditedAt;
+        if (r.verifiedEarlierAt) verifiedEarlierAt = r.verifiedEarlierAt;
+        if (r.auditedAt || r.verifiedEarlierAt) offBand = r.offBand;
         //  THE HYDRAULIC LIMIT the transfer-unit bed applies: no steady bed
         //  whose mean pressure drop exceeds the flooding drop (1025 Pa/m).
         //  Rocha-Bravo-Fair floods inside its own holdup solve before this;
         //  the Delft model has no flooding criterion of its own and would
         //  otherwise run on to any load.
-        const scalar meanDrop = (Pface[M] - Ptop) / Hbed;
+        const scalar meanDrop = (Pface.back() - Ptop) / Hbed;
         if (!bs && meanDrop > pg.dPflood)
         {
             std::ostringstream o;
             o << who << "the bed's mean pressure drop " << meanDrop << " Pa/m exceeds the"
-                 " flooding drop " << pg.dPflood << " Pa/m at F = " << coef[M - 1].F
+                 " flooding drop " << pg.dPflood << " Pa/m at F = " << coef.back().F
               << " (m/s)(kg/m3)^0.5 -- beyond the hydraulic limit the transfer-unit bed"
                  " applies, no steady bed is reported.";
             throw std::runtime_error(o.str());
@@ -825,13 +557,13 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
     {
         Ends e;
         const sVector y0(X.begin() + lay.y(), X.begin() + lay.y() + n);
-        const std::size_t bl = static_cast<std::size_t>(M - 1) * B + lay.x();
+        const std::size_t bl = X.size() - B + lay.x();
         const sVector xb(X.begin() + bl, X.begin() + bl + n);
         e.Ttop = bubble(y0, Ptop, X[lay.TV()]);
-        const scalar Tbelow = bubble(xb, Pface[M], reb.T);
+        const scalar Tbelow = bubble(xb, Pface.back(), reb.T);
         auto alphaAt = [&](const sVector& z, scalar T, scalar P)
         { const sVector K = Kat(T, P, z, z); return K[lk] / K[hk]; };
-        e.alpha = std::sqrt(alphaAt(y0, e.Ttop, Ptop) * alphaAt(xb, Tbelow, Pface[M]));
+        e.alpha = std::sqrt(alphaAt(y0, e.Ttop, Ptop) * alphaAt(xb, Tbelow, Pface.back()));
         e.xT = normalised(y0)[lk];
         e.xB = normalised(xb)[lk];
         e.Nt = std::log((e.xT / (1.0 - e.xT)) / (e.xB / (1.0 - e.xB))) / std::log(e.alpha);
@@ -843,16 +575,16 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
     //  The box scheme is second order, so the error of the fine answer is
     //  estimated as |HETP_M - HETP_M/2| / 3 (Richardson): a MEASUREMENT on
     //  this bed, printed, and refused above 1 %.
-    solveBed();
+    const int Mhalf = Mdecl / 2;
+    solveBed(Mhalf);
     const Ends half = endsOf();
-    const int Mhalf = M;
-    M = Mdecl;
-    dz = Hbed / M;
-    solveBed();
+    const int M = Mdecl;
+    solveBed(M);
+    const scalar dz = bed.dz();
     if (bubbleFailed)
         std::cout << "  [rateBased] " << unit << ": WARNING -- a bubble point did"
                      " not meet its tolerance during the solve.\n";
-    const std::size_t nUnknowns = static_cast<std::size_t>(M) * B;
+    const std::size_t nUnknowns = bed.nUnknowns();
 
     //  ---- What the converged segments say --------------------------------
     auto at = [&](int k, std::size_t off) { return X[static_cast<std::size_t>(k) * B + off]; };
@@ -885,7 +617,7 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
     profile_.xAxis = "z";
     for (int k = 0; k < M; ++k)
     {
-        const Mid s = midOf(X, k, true);
+        const Mid s = bed.mid(X, k);
         const SegmentCoefficients& c = coef[k];
         //  H_G = dz v/beta_V, H_L = dz l/beta_L, H_OG = H_G + (m v/l) H_L: the
         //  liquid film's share of the overall resistance is (m v/l) H_L / H_OG.
@@ -1159,7 +891,7 @@ int DistillationColumn::solveRateBased(const DictPtr& dict,
         //  1e-5 kW and 1e-9 of the envelope's terms (the full MESH's
         //  tolerance), plus what the Newton's own tolerance allows: two
         //  energy rows per segment, each at most newtonTol V_ref lambda_ref.
-        cv.tolerance  = 1.0e-5 + 1.0e-9 * terms + 2.0 * M * newtonTol * Vref * std::abs(lamRef);
+        cv.tolerance  = 1.0e-5 + 1.0e-9 * terms + 2.0 * M * rateBased::newtonTolerance * Vref * std::abs(lamRef);
         cv.mustAgree  = true;
         cv.verified   = std::abs(cv.gap) <= cv.tolerance;
         if (!cv.verified)

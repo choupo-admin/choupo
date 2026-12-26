@@ -7,7 +7,19 @@ independent of its segment count, and refuses what it is not.
     bin/curate/check_ratebased_segment.py
 
 WHAT IT HOLDS (DEV.md 4c C329 part 2, slice B1; Theory Guide
-sec:rateBasedSegment; src/unitOperations/distillation/RateBasedSegment.{H,cpp}).
+sec:rateBasedSegment; src/unitOperations/distillation/RateBasedSegment.{H,cpp}
+and the kernel RateBasedKernel.{H,cpp}).
+
+  (0) THE KERNEL ALONE (C677 D0): test/ratebased_kernel.cpp, built with g++ on
+      RateBasedKernel.cpp and the Newton's own files, no package and no
+      packing law: a fluid of constant relative volatility 2 and constant
+      heights of a transfer unit (H_G 0.3 m, H_L 0.2 m).  At TOTAL REFLUX the
+      bed that takes the vapour of a reboiler at x 0.05 to a reflux of 0.95 is
+      known in closed form (N_OG 8.09137959, 3.81120491 m, 7.49585503 Fenske
+      stages); the kernel on that bed must return the reflux and the HETP at
+      order 2.00 +- 0.02 in the segment count, Richardson to 1e-8, with an
+      off-band maximum of exactly 0.  Names a box scheme that weights a face
+      wrongly (first order: it still converges and still closes).
 
   (1) THE LIMIT.  On each of packing01..04 (the transfer-unit bed, `model
       totalReflux;` with `packing {}`) and the same bed as `model rateBased;`
@@ -50,7 +62,7 @@ sec:rateBasedSegment; src/unitOperations/distillation/RateBasedSegment.{H,cpp}).
       2.8 % and 0.14 %).
 
 SABOTAGE-VERIFIED BY HAND (2026-11-14), one per arm, each on
-RateBasedSegment.cpp, rebuilt, run, restored and rebuilt; observed output:
+RateBasedSegment.cpp (the rows live in RateBasedKernel.cpp since C677 D0), rebuilt, run, restored and rebuilt; observed output:
   S1 (limit)        the limit's linearised equilibrium with the slope doubled
                     (`ys + 2.0 * m * (xI - xbar)`) -> arm (1) FAILS on all four
                     cases: "HETP differs from the transfer-unit bed by
@@ -77,6 +89,7 @@ heat-transfer analogy (no measurement in the tree); the goldens of the four
 ratebased cases (the suite's golden arm holds them).
 """
 import json
+import math
 import os
 import re
 import shutil
@@ -155,6 +168,64 @@ def copy_case(src: Path, tmp: Path, tag: str) -> Path:
     return dst
 
 
+def harness():
+    """Build and run test/ratebased_kernel.cpp; its stdout, or None and why."""
+    cxx = shutil.which("g++") or shutil.which("clang++")
+    if not cxx:
+        return None, "no C++ compiler"
+    src = [ROOT / "test" / "ratebased_kernel.cpp",
+           ROOT / "src" / "unitOperations" / "distillation" / "RateBasedKernel.cpp"] + [
+           ROOT / "src" / "solver" / f"{f}.cpp" for f in ("NewtonND", "BlockTridiagonal", "LU", "ParallelFor")]
+    with tempfile.TemporaryDirectory(prefix="ratebased_kernel_") as td:
+        exe = Path(td) / "ratebased_kernel"
+        r = subprocess.run([cxx, "-std=c++17", "-O2", "-pthread", "-Wall", "-Wextra", "-Wpedantic",
+                            "-I", str(ROOT / "src"), *map(str, src), "-o", str(exe)],
+                           capture_output=True, text=True, timeout=600)
+        if r.returncode or r.stderr.strip():
+            return None, "build failed or warned: " + r.stderr[-400:]
+        r = subprocess.run([str(exe)], capture_output=True, text=True, timeout=300)
+    if r.returncode or "RATEBASED_KERNEL_OK" not in r.stdout:
+        return None, r.stdout[-400:] + r.stderr[-200:]
+    return r.stdout, ""
+
+
+def second_order(what, values, exact, failures, rich_tol=1e-8, floor=1e-9):
+    """`values` {M: value} on doubling grids: order 2.00 +- 0.02 while the error is above
+    `floor`, Richardson of the two finest against `exact`."""
+    Ms = sorted(values)
+    err = [abs(values[m] - exact) for m in Ms]
+    orders = [math.log2(a / b) for a, b in zip(err, err[1:]) if b > floor]
+    rich = values[Ms[-1]] + (values[Ms[-1]] - values[Ms[-2]]) / 3.0
+    print(f"    {what:38s} {values[Ms[-1]]:.10f} at {Ms[-1]}, Richardson {rich:.10f}, exact {exact:.10f};"
+          f" orders " + " ".join(f"{o:.3f}" for o in orders))
+    if len(orders) < 2 or any(abs(o - 2.0) > 0.02 for o in orders[1:]):
+        failures.append(f"(0) {what}: the order in the segment count is"
+                        f" {', '.join(f'{o:.3f}' for o in orders)}, not 2.00 +- 0.02")
+    if abs(rich - exact) > rich_tol:
+        failures.append(f"(0) {what}: Richardson {rich:.12f} against {exact:.12f}"
+                        f" ({abs(rich - exact):.2e} > {rich_tol:.0e})")
+
+
+def kernel_total_reflux(out, failures):
+    m = re.search(r"TR closed N_OG (\S+) Z (\S+) Fenske (\S+) HETP (\S+)", out)
+    NOG, Z, Nt, HETP = (float(v) for v in m.groups())
+    #  The same closed form, written again here (other code).
+    al, a, HG, HL, yb, yt = 2.0, 1.0, 0.3, 0.2, 2 * 0.05 / 1.05, 0.95
+    g = lambda y: math.log(y / (1 - y)) / a - math.log(1 - y)
+    q = lambda y: al / a * (math.log(y) - math.log(1 - y) / al - a / al * math.log(1 + a * y))
+    here = (g(yt) - g(yb), HG * (g(yt) - g(yb)) + HL * (q(yt) - q(yb)),
+            math.log(yt / (1 - yt) * (1 - yb) / yb) / math.log(al))
+    for name, u, v in zip(("N_OG", "Z", "Fenske"), (NOG, Z, Nt), here):
+        if abs(u - v) > 1e-9:
+            failures.append(f"(0) the harness's closed form of {name} is {u}, here {v}")
+    rows = re.findall(r"TR M (\d+) reflux (\S+) HETP (\S+) offBand (\S+)", out)
+    print(f"    total reflux: N_OG {NOG:.8f}, bed {Z:.8f} m, Fenske {Nt:.8f}, HETP {HETP:.8f} m")
+    second_order("reflux composition", {int(r[0]): float(r[1]) for r in rows}, yt, failures)
+    second_order("HETP [m]", {int(r[0]): float(r[2]) for r in rows}, HETP, failures)
+    if any(float(r[3]) != 0.0 for r in rows if r[3] != "nan"):
+        failures.append("(0) the kernel's block-tridiagonal audit is not exactly 0")
+
+
 def edit(case: Path, rel: str, old: str, new: str):
     f = case / rel
     t = f.read_text()
@@ -174,6 +245,13 @@ def main():
     failures = []
     tmp = Path(tempfile.mkdtemp(prefix="ratebased-gate-"))
     try:
+        # ------------------------------------------------ (0) the kernel alone
+        print("(0) the kernel alone, constant relative volatility 2, H_G 0.3 m, H_L 0.2 m:")
+        hout, why = harness()
+        if hout is None:
+            failures.append("(0) test/ratebased_kernel.cpp: " + why)
+        else:
+            kernel_total_reflux(hout, failures)
         # ---------------------------------------------------- (1) the limit
         print("(1) the limit `transferUnits` against the transfer-unit bed, 100 segments, F 1.5:")
         limits = []
@@ -355,7 +433,8 @@ def main():
             print("  " + f)
         return 1
     worst = max(abs(d) for _, d, _ in limits)
-    print(f"{NAME}: OK -- the rate-based segment reduces to the transfer-unit bed on packing01-04"
+    print(f"{NAME}: OK -- the kernel alone returns the closed-form total-reflux bed at order 2;"
+          f" the rate-based segment reduces to the transfer-unit bed on packing01-04"
           f" (worst {100*worst:.4f} %, inside {C_LIMIT} r_max^2), audits block-tridiagonal with off-band 0,"
           f" closes the reboiler's material balance to 1e-9 and its first law VERIFIED (not verified in"
           f" the limit), moves < 1 % from 100 to 400 segments, and refuses 12 inputs by name while a"
