@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 203,
+      "chapterCount": 204,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -1133,6 +1133,12 @@
           "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
         },
         {
+          "tool": "model-fitting",
+          "label": "Fitting",
+          "why": "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test.",
+          "href": "/app/?workspace=methods&tool=model-fitting"
+        },
+        {
           "tool": "least-squares",
           "label": "Least squares",
           "why": "Fitted parameters",
@@ -2149,6 +2155,10 @@
         {
           "tool": "networks-in-thermodynamics",
           "why": "A predicted pair where none was measured: what a neural network is, and how far one prediction holds."
+        },
+        {
+          "tool": "model-fitting",
+          "why": "How such a set is fitted to activities, heats and solubilities together, and how it is tested on a salt it never saw."
         }
       ]
     },
@@ -5547,7 +5557,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 19,
+      "chapterCount": 20,
       "chapters": [
         {
           "tool": "equations-to-result",
@@ -5578,6 +5588,12 @@
           "label": "Networks",
           "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
           "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
+        },
+        {
+          "tool": "model-fitting",
+          "label": "Fitting",
+          "why": "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test.",
+          "href": "/app/?workspace=methods&tool=model-fitting"
         },
         {
           "tool": "least-squares",
@@ -5681,7 +5697,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
         {
           "tool": "property-origins",
@@ -5706,6 +5722,12 @@
           "label": "Networks",
           "why": "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin.",
           "href": "/app/?workspace=methods&tool=networks-in-thermodynamics"
+        },
+        {
+          "tool": "model-fitting",
+          "label": "Fitting",
+          "why": "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test.",
+          "href": "/app/?workspace=methods&tool=model-fitting"
         }
       ],
       "toWrite": [],
@@ -6033,6 +6055,14 @@
     },
     {
       "id": "networks-in-thermodynamics",
+      "home": "property-estimation",
+      "family": "property-estimation",
+      "referencedFrom": [
+        "mixtures"
+      ]
+    },
+    {
+      "id": "model-fitting",
       "home": "property-estimation",
       "family": "property-estimation",
       "referencedFrom": [

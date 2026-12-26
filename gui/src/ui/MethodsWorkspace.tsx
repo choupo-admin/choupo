@@ -555,6 +555,9 @@ const GasEmissionsTool = lazy(() =>
 const EffluentTreatmentTool = lazy(() =>
   import("./methods/EffluentTreatmentTool.js")
     .then((m) => ({ default: m.EffluentTreatmentTool })));
+const ModelFittingTool = lazy(() =>
+  import("./methods/ModelFittingTool.js")
+    .then((m) => ({ default: m.ModelFittingTool })));
 const NetworksInThermodynamicsTool = lazy(() =>
   import("./methods/NetworksInThermodynamicsTool.js")
     .then((m) => ({ default: m.NetworksInThermodynamicsTool })));
@@ -1038,6 +1041,7 @@ export function MethodsWorkspace() {
               : tool === "gas-emissions" ? <GasEmissionsTool />
               : tool === "absorption-chiller" ? <AbsorptionChillerTool />
               : tool === "titration-curve" ? <TitrationCurveTool />
+              : tool === "model-fitting" ? <ModelFittingTool />
               : tool === "networks-in-thermodynamics" ? <NetworksInThermodynamicsTool />
               : tool === "steam-distillation" ? <SteamDistillationTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />

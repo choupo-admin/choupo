@@ -63,7 +63,7 @@ export type MethodToolId =
   | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "steam-distillation" | "levenspiel"
   | "vanheerden" | "drying" | "hunter-nash" | "column-control" | "thiele"
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
-  | "thermometer-trust" | "property-trust" | "property-data-sources" | "networks-in-thermodynamics"
+  | "thermometer-trust" | "property-trust" | "property-data-sources" | "networks-in-thermodynamics" | "model-fitting"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "minlp" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat" | "absorption-chiller" | "effluent-treatment" | "gas-emissions" | "operating-window"
@@ -626,6 +626,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "What a neural network is, for a reader who knows activity coefficients and has never seen one, and how far one published prediction can be trusted in a design: a decanter of ethyl acetate and water without a measured pair; a declared tolerance of 2 K and 15 % of each mass fraction, and what it costs; how much a pair of two fitted numbers can hold, on 1-butanol and water; hinges added into a bent line; one function placed as the excess Gibbs energy so that the Gibbs-Duhem relation holds for any network; one step of training by the chain rule; a molecule turned into numbers as groups, as a graph and as a line of text; the published methods with their own scores; and what the engine does today with two liquids that its catalogue of pairs does not list.",
     theory: "sec:networks-inside-thermodynamics",
     fedBy: "gui/src/ui/methods/networksInThermodynamicsTable.json (bin/curate/c1075_network_rows.py: runs of copies of props/compare/aniline01_water_lle and props/curation/curate14_nrtl_butanol_water; literature rows with their pages)",
+  },
+  {
+    //  ONE TABLE, MANY MEASUREMENTS (2026-12-26, BACKLOG C1081): how the
+    //  numbers of one model are fitted to every kind of measurement at once,
+    //  and how far they can be trusted where nothing was measured.  Fifth
+    //  chapter of "Properties and estimation".
+    id: "model-fitting", level: "core",
+    blurb: "How one table of numbers is fitted to every kind of measurement.",
+    label: "One table, many measurements",
+    discipline: "Property data & parameters", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How the numbers of a physical model are found when one table has to serve every kind of measurement: a formula with blanks, done by hand for a liquid of two numbers; one energy of a published set for table salt in water moved by hand while activity, osmotic coefficient, heat of dilution and the solubility of the crystal are read again; the error of each measurement sent back to the table by the chain rule, eight rows by hand; a scale and a balance, so that six thousand activities do not drown two heats; a number for each pair against a short list for each species, on 25 measured salts; when a small network is needed; what an honest test is, from a point left out to a whole ion never seen; and what a crystallizer with an antisolvent asks of such a table.",
+    theory: "sec:fitting-one-table",
+    fedBy: "gui/src/ui/methods/modelFittingTable.json (bin/curate/c1081_fitting_rows.py: runs of copies of props/electrolyte/euniquac01_nacl_thomsen1996, euniquac05_halite_gypsum_leal2025, electrolyteFit01_nacl, enrtl_mixed_nacl_ethanol_esteso and steady/thermo/euniquac03_nacl_kcl_heater; literature rows of data/curation/electrolytes; declared arithmetic)",
   },
   {
     id: "gas-emissions", level: "core",

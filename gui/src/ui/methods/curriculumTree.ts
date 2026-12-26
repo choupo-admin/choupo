@@ -224,6 +224,7 @@ export const CURRICULUM_TREE: TreeNode =
               seeAlso: [
                 { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },
                 { tool: "networks-in-thermodynamics", why: "A predicted pair where none was measured: what a neural network is, and how far one prediction holds." },
+                { tool: "model-fitting", why: "How such a set is fitted to activities, heats and solubilities together, and how it is tested on a salt it never saw." },
               ],
             },
           ],
@@ -867,6 +868,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "property-data-sources", label: "Sources", why: "Where property data come from, their licenses, and a held-out fit." },
             { tool: "property-trust", label: "Consistency", why: "Consistency tests of property records and measured equilibrium data." },
             { tool: "networks-in-thermodynamics", label: "Networks", why: "A neural network built by hand and placed inside the Gibbs-Duhem relation, and one predicted pair judged in mass per cent and kelvin." },
+            { tool: "model-fitting", label: "Fitting", why: "One table of numbers fitted to every kind of measurement: the way back, the balance, and the honest test." },
           ],
           seeAlso: [
             { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licenses." },

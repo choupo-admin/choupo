@@ -7843,6 +7843,93 @@ the water layer by 32~\% on average; the catalogue's record of five numbers give
 of any published network.  The tie lines of 1-butanol and water were transcribed from an archive and not read back against the articles.  The share
 of mixtures that any method keeps inside the declared tolerance was not measured.
 
+\subsection{One table fitted to many kinds of measurement}\label{sec:fitting-one-table}
+The EduTool \emph{One table, many measurements} (C1081) asks how the numbers of a model that has one function for all properties are found, and how far
+they can be trusted where nothing was measured.  Its runs are evaluations of published sets and one fit of one salt; its fits of several kinds of
+measurement are declared arithmetic on two miniatures, written with the runs by \file{bin/curate/c1081\_fitting\_rows.py}.
+
+\paragraph{The miniature: one function, two numbers.}  For a binary liquid with an energy linear in temperature,
+\begin{equation}
+  \frac{g^E}{\Rgas T}=A\,x_1x_2,\qquad A=\frac{u_0+u_t(T-T_0)}{T},\qquad T_0=300~\mathrm{K}, \label{eq:fit-mini}
+\end{equation}
+the tangent rule of Eq.~\eqref{eq:excess-tangent} and the Gibbs--Helmholtz relation $h^E=-\Rgas T^{2}\,\partial(g^E/\Rgas T)/\partial T$ give
+\begin{equation}
+  \ln\gamma_1=A\,x_2^{2},\qquad h^E=\Rgas\,(u_0-u_tT_0)\,x_1x_2 , \label{eq:fit-mini-slopes}
+\end{equation}
+with a heat that does not depend on temperature.  In the short variables $p=u_0/T_0$ and $q=u_t$: $A(300~\mathrm{K})=p$, $A(330~\mathrm{K})=(p+0.1q)/1.1$ and
+$h^E/\Rgas=T_0(p-q)x_1x_2$.  The model is linear in $p$ and $q$, so every fit below is the exact solution of two equations.  The measurements are synthetic:
+six $\ln\gamma_1$ ($x_1=0.2,0.5,0.8$ at 300 and 330~K) and two $h^E$ ($x_1=0.3,0.5$ at 300~K), computed from
+$u=300+0.5\,d+0.02\,d^{2}$~K with $d=T-300$, which the straight line cannot follow.  The three groups ask for $p=1$, $p+0.1q=1.11$ and $p-q=0.5$.
+
+\paragraph{The objective: a scale and a balance.}  With families $f$ of $N_f$ measurements and a declared scale $s_f$ for each,
+\begin{equation}
+  L=\sum_f\frac{1}{N_f}\sum_{k\in f}\left(\frac{y_k-y_k^\mathrm{meas}}{s_f}\right)^{2}, \label{eq:fit-balance}
+\end{equation}
+here with $s=0.01$ in $\ln\gamma$ and 10~J/mol in a heat.  Without the factors $1/N_f$, repeating the six activities 1, 10, 100 and 1000 times takes $q$ from 0.529
+to 0.544, 0.658 and 0.955 and the mean error of the two heats from 1.0 to 9.9, 78 and 257~J/mol, while the mean error of the activities falls from 0.0084
+to 0.0021.  With them the fit is $p=1.0272$, $q=0.5278$ at any count, with 0.0084 and 0.3~J/mol.  The balance is a declared choice.  It is not the
+statistical weight of Section~\ref{sec:fit-composite}, which needs the uncertainty of each measurement.
+
+\paragraph{The derivative.}  By the chain rule, for each number $\theta$ of the table and with $w_k=1/(N_fs_f^{2})$,
+\begin{equation}
+  \frac{\partial L}{\partial\theta}=\sum_k2\,w_k\,(y_k-y_k^\mathrm{meas})\,\frac{\partial y_k}{\partial\theta},\qquad
+  \theta\leftarrow\theta-\eta\,\frac{\partial L}{\partial\theta}. \label{eq:fit-chain}
+\end{equation}
+At $p=q=0$ the two sums are $-6343.7$ and $+3171.3$; a step with $\eta=2\times10^{-5}$ gives $p=0.1269$, $q=-0.0634$.  Evaluated from the errors backward through the
+equations of the model this is backpropagation; the fitters of the engine take the same derivatives by forward differences
+(Section~\ref{sec:fit-composite}).
+
+\paragraph{A pair built from two lists.}  For the mean ionic activity coefficients of 25 salts at 1~mol/kg and 25~\textdegree C\cite{HamerWu1972}, five cations by five anions,
+\begin{equation}
+  \ln\gamma_\mathrm{MX}=\mu+a_\mathrm{M}+b_\mathrm{X}+\sum_{k=1}^{K}c_{\mathrm{M}k}\,d_{\mathrm{X}k}, \label{eq:fit-lists}
+\end{equation}
+with 9, 16, 21 and 24 free numbers for $K=0,1,2,3$.  The least-squares fit to a full table is the two-way mean and the $K$ largest singular terms of what is left.
+For a salt held out, the number written in its place is the one for which the sum of squares of that fit is smallest; this is the exact least-squares
+fit to the 24 others (the ``seen'' column below is the fit to all 25), found by a search over the one number and not by repeated passes, which from some starts run away from the minimum.  A
+held-out value is called \emph{not stable} when it can be doubled and halved and the root mean square error of $\ln\gamma$ of the 24 others stays below 0.01.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+numbers & seen, mean (\%) & held out, median (\%) & held out, mean (\%) & worst (\%) & not stable \\
+\midrule
+1 & 17.6 & 16.7 & 18.4 & 53 & 0 \\
+9 & 6.5 & 5.7 & 10.3 & 62 & 0 \\
+16 & 1.3 & 3.4 & 5.6 & 15 & 0 \\
+21 & 0.40 & 4.3 & 10.3 & 129 & 7 \\
+24 & 0.12 & 8.4 & 31.4 & 393 & 25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+With $K=0$ a missing salt follows from a square, $\gamma_\mathrm{KBr}=\gamma_\mathrm{KCl}\gamma_\mathrm{NaBr}/\gamma_\mathrm{NaCl}$.  With all five acetates removed and the mean anion in
+their place the errors run from $+17$~\% (Li) to $-37$~\% (Cs).
+
+\paragraph{The electric term in a mixed solvent.}  For a salt of two single charges, in Pitzer's form with $b=1.2$,
+\begin{equation}
+  \ln\gamma^\mathrm{el}=-A_\phi\left[\frac{\sqrt m}{1+b\sqrt m}+\frac{2}{b}\ln(1+b\sqrt m)\right]. \label{eq:fit-electric}
+\end{equation}
+On the measurements of the case \code{enrtl\_mixed\_nacl\_ethanol\_esteso}
+(Section~\ref{sec:enrtl-mixed}) at about 0.2~mol/kg, from water to 60 mass~\% of ethanol, the measured $\gamma_\pm$ of NaCl falls by 33~\%, the
+term with the $A_\phi$ of each mixture by 40~\%, and the term with the $A_\phi$ of water not at all.
+
+\paragraph{As implemented: what the engine does and does not.}
+\begin{itemize}
+\item \file{src/thermo/electrolyte/ExtendedUNIQUAC.cpp}:260: an energy of extended UNIQUAC is $u=u_0+u_t(T-298.15)$, so its slope is not seen by an activity at 25~\textdegree C;
+\item a set of the catalogue changed in a case runs only when each changed file declares itself a variation: \file{src/thermo/PinCheck.cpp}:801;
+\item \file{src/propertyOps/ElectrolyteFit.H}:34 and 74: \code{electrolyteFit} fits one salt at one temperature, on Pitzer or eNRTL, and its
+held-out points are interleaved points of one source, no validation;
+\item no operation fits extended UNIQUAC, and none fits several salts, temperatures and a heat in one problem.
+\end{itemize}
+
+\paragraph{The state of the chapter.}  On the set of 1996\cite{Thomsen1996EUQ} for NaCl in water, the Na--Cl energy raised by 10~K from 1443.23~K takes the mean error of $\gamma_\pm$ at 25~\textdegree C
+from 1.87 to 2.40~\% and that of the relative enthalpy from 54 to 95~J/mol; on the set of 2025\cite{Leal2025EUQ} the same step takes the solubility of halite at 293.1~K from 6.136 to
+6.003~mol/kg.  One unit less in the slope leaves $\gamma_\pm$ and $\phi$ at 25~\textdegree C as they were and takes the enthalpy to 1022~J/mol.  For one salt, a fit of three Pitzer
+numbers to 18 points of the first source\cite{HamerWu1972} meets 5 points left out within 0.06~\% on average; against a second evaluation\cite{Archer1992} it is within 0.11~\% at
+0.1, 0.5, 1 and 6~mol/kg and 0.52~\% low at 3~mol/kg.
+
+\paragraph{Validity.}  Two miniatures, one with synthetic measurements and one at a single concentration and temperature: they show the method and give no accuracy
+of a real set.  In the runs one number moves and the others are kept, where a fit moves all.  The two sources of the last paragraph are both evaluations
+and share part of the older literature.  The network that would compute the lists of a species never measured is described and was not run.
+
 \subsection{Ideal solution}
 
 If $\Gex = 0$, then $\gamma_i = 1$ for every component. Raoult's law:
@@ -55887,6 +55974,32 @@ The critical evaluation of ethyl acetate with water by G.~T.~Hefter: Tables~2 an
 \emph{J.\ Chem.\ Eng.\ Data}, 53(1), 108--115 (2008), doi:10.1021/je700411p.  The bubble points of 1-butanol with water
 at 101.3~kPa held in the measured files of \code{curate14\_nrtl\_butanol\_water}.
 
+\bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
+Coefficients and Mean Activity Coefficients of Uni-univalent
+Electrolytes in Water at 25\,\textdegree C'', \emph{J. Phys. Chem. Ref.
+Data}, 1(4), 1047--1100 (1972). The NaCl $\gamma_\pm(m)$ and $\phi(m)$
+reference data the eNRTL kernel is validated against (AAD 1.8\,\% /
+1.4\,\%, \S\ref{ch:enrtl}).
+
+\bibitem{Thomsen1996EUQ} Thomsen, K., Rasmussen, P., Gani, R., Correlation
+  and prediction of thermal properties and phase behaviour for a class of
+  aqueous electrolyte systems, \emph{Chem.\ Eng.\ Sci.} \textbf{51} (1996)
+  3675--3683.
+
+\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
+  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
+  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
+  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
+
+\bibitem{Archer1992} Archer, D. G., ``Thermodynamic Properties of the
+NaCl + H$_2$O System.\ II.\ Thermodynamic Properties of NaCl(aq),
+NaCl$\cdot$2H$_2$O(cr), and Phase Equilibria'', \emph{J.\ Phys.\ Chem.\
+Ref.\ Data}, 21(4), 793--829 (1992), DOI 10.1063/1.555915.  A critical
+fit of the NaCl--water system, 250 to 600\,K; its Tables~9 (osmotic
+coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
+reference against which the eNRTL temperature statement of
+\S\ref{ch:enrtl} was measured.
+
 \bibitem{Abrams1975} Abrams, D. S., \& Prausnitz, J. M., ``Statistical
 Thermodynamics of Liquid Mixtures: A New Expression for the Excess Gibbs
 Energy of Partly or Completely Miscible Systems'', \emph{AIChE J.},
@@ -55939,22 +56052,6 @@ membrane osmotic pressure, via the Debye--H\"uckel limiting law plus
 short-range virial corrections.
 
 \bibitem{millero1971} Millero, F. J. (1971).  The molal volumes of electrolytes.  \emph{Chem. Rev.} 71(2), 147--176.
-
-\bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
-Coefficients and Mean Activity Coefficients of Uni-univalent
-Electrolytes in Water at 25\,\textdegree C'', \emph{J. Phys. Chem. Ref.
-Data}, 1(4), 1047--1100 (1972). The NaCl $\gamma_\pm(m)$ and $\phi(m)$
-reference data the eNRTL kernel is validated against (AAD 1.8\,\% /
-1.4\,\%, \S\ref{ch:enrtl}).
-
-\bibitem{Archer1992} Archer, D. G., ``Thermodynamic Properties of the
-NaCl + H$_2$O System.\ II.\ Thermodynamic Properties of NaCl(aq),
-NaCl$\cdot$2H$_2$O(cr), and Phase Equilibria'', \emph{J.\ Phys.\ Chem.\
-Ref.\ Data}, 21(4), 793--829 (1992), DOI 10.1063/1.555915.  A critical
-fit of the NaCl--water system, 250 to 600\,K; its Tables~9 (osmotic
-coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
-reference against which the eNRTL temperature statement of
-\S\ref{ch:enrtl} was measured.
 
 \bibitem{StaplesNuttall1977} Staples, B. R., \& Nuttall, R. L., ``The activity
 and osmotic coefficients of aqueous calcium chloride at 298.15~K'', \emph{J.\ Phys.\
@@ -56016,20 +56113,10 @@ monoethanolamine solution (Table~2), the measurement of
 monoethanolamine (MEA) and 2-(aminoethyl)ethanolamine (AEEA) solutions
 (Table~1, uncertainty $\pm2.2$\,\% of the molar heat, p.~5806).
 
-\bibitem{Thomsen1996EUQ} Thomsen, K., Rasmussen, P., Gani, R., Correlation
-  and prediction of thermal properties and phase behaviour for a class of
-  aqueous electrolyte systems, \emph{Chem.\ Eng.\ Sci.} \textbf{51} (1996)
-  3675--3683.
-
 \bibitem{Thomsen1999EUQ} Thomsen, K., Rasmussen, P., Modeling of
   vapor--liquid--solid equilibrium in gas--aqueous electrolyte systems,
   \emph{Chem.\ Eng.\ Sci.} \textbf{54} (1999) 1787--1802.
   doi:10.1016/S0009-2509(99)00019-6.
-
-\bibitem{Leal2025EUQ} Leal, A. M. M., Tambach, T., Volpatto, D., Liang, X.,
-  Fosb{\o}l, P. L., Thomsen, K., Using Reaktoro for mineral and gas solubility
-  calculations with the Extended UNIQUAC model, \emph{Applied Geochemistry}
-  \textbf{180} (2025) 106274.  doi:10.1016/j.apgeochem.2024.106274.
 
 \bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
 Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
