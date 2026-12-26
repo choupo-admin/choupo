@@ -31,7 +31,9 @@ License
 
   THE ENGINE'S: networksInThermodynamicsTable.json, native runs recorded by
   bin/curate/c1075_network_rows.py (ethyl acetate + water on a typed pair,
-  without a pair, ideal, and on the two group methods; four pairs of
+  without a pair with predictions refused, without a pair as written by
+  default (the catalogue's predicted pair), ideal, and on the two group
+  methods; four pairs of
   1-butanol + water on the measured files of curate14).
   THE LITERATURE'S: the recommended solubilities typed in that recorder with
   their pages, and the figures of three papers typed here with their pages.
@@ -80,6 +82,8 @@ export function esterRows(layers: readonly Layers[]): { water: Row[]; ester: Row
 /** page: mole fraction of a component of molar mass `m` at mass fraction w in water. */
 export const moleFraction = (w: number, m: number): number => (w / m) / (w / m + (1 - w) / M.water);
 export const PAIR_ROWS = esterRows(ESTER.layers), UNIFAC_ROWS = esterRows(ESTER.unifac.layers), DORTMUND_ROWS = esterRows(ESTER.dortmund.layers);
+/** The run without a pair, as a case is written by default: the pair served by the catalogue's table of predictions, and what the run prints about it. */
+export const PREDICTED = ESTER.predicted, PREDICTED_ROWS = esterRows(ESTER.predicted.layers);
 /** The row of a list at the temperature of the decanter. */
 export const at298 = (rows: readonly Row[]): Row => rows.find((r) => Math.abs(r.T - 298.15) < 0.01)!;
 

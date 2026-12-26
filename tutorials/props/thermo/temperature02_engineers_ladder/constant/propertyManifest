@@ -30,7 +30,7 @@ propertyManifest
         "components/benzene.dat"  "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
         "components/biphenyl.dat"  "da28090367bbfe734559e49b4c7c795721d5c499ee7a57f8d840f0806b0ed285";
         "components/ethylene.dat"  "aa9b77f1a729c01e3770e6416ef5650338b0e1e84090cb908239a2f78ed0b20c";
-        "components/ethyleneGlycol.dat"  "c79b902a31c5076db6deb917bc12694279aa3ee46dce7e18125ce59ae7be9ef0";
+        "components/ethyleneGlycol.dat"  "efc100a4c6de53077571baf09f219b0ca2adcb7127f32e89ddd10872c9c1a595";
         "components/glycerol.dat"  "d09e4f3884eeae726ebbe5515dab8c75820157ae72edbbf9e6b7ced66b575e74";
         "components/naphthalene.dat"  "ebefe0f426ba3bb3188c0412fd803e8294d0a8693bde00fd5a53752031b7b201";
         "components/neon.dat"  "d21db22653b7d611b517bd621b94db3ed0342570b28987bdb7200b02c48888de";

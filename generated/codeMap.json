@@ -1499,7 +1499,8 @@
    "src/thermo/henrysLaw/HenrysLawRegistry.H"
   ],
   "Hit": [
-   "src/thermo/PairByName.H"
+   "src/thermo/PairByName.H",
+   "src/thermo/PredictedPairs.H"
   ],
   "Holdup": [
    "src/io/InternalStateIO.H"
@@ -2106,6 +2107,9 @@
   ],
   "Normalization": [
    "src/solver/Convergence.H"
+  ],
+  "Notice": [
+   "src/thermo/PredictedTier.H"
   ],
   "NozzleRow": [
    "src/core/ResultRecords.H"
@@ -2857,6 +2861,9 @@
    "src/propertyOps/FitAlphaRows.H",
    "src/propertyOps/LleResidual.H"
   ],
+  "RulerJudgement": [
+   "src/thermo/PredictedTier.H"
+  ],
   "Rung": [
    "src/unitOperations/distillation/ColumnWork.H"
   ],
@@ -3344,6 +3351,7 @@
   "Table": [
    "src/core/Formula.H",
    "src/propertyOps/EvidencePartition.H",
+   "src/thermo/PredictedPairs.H",
    "src/thermo/liquidProperty/ExperimentsFile.H"
   ],
   "TableCp": [

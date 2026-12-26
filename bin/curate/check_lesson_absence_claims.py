@@ -101,10 +101,14 @@ CLAIMS = [
     (M + "vacuumSystemLesson.ts", "The engine's ejector refuses to go there",
      "an ejector whose motive steam expands below the triple point of water",
      [("present", "src/unitOperations/ejector/Ejector.cpp", r": liquid below the triple point of ")]),
-    #  C1075 (2026-12-25): the engine stops on a pair without parameters, and the catalogue holds no activity pair of ethyl acetate with water.
-    (M + "networksInThermodynamicsLesson.ts", "and it refuses to run",
-     "a run of an activity model on a pair without parameters, and an NRTL, UNIQUAC or Wilson record of ethyl acetate with water",
+    #  C1075 (2026-12-25, rewritten 2026-12-26 for the predicted tier): with no fitted record of ethyl acetate with water, a run takes the
+    #  table's predicted pair by default, announces it, and stops when the case forbids predictions.
+    (M + "networksInThermodynamicsLesson.ts", "The engine takes a prediction by itself only when no record exists",
+     "a fitted NRTL, UNIQUAC or Wilson record of ethyl acetate with water; a prediction taken where a record exists, or unannounced, or that a case cannot forbid",
      [("present", "src/thermo/ApproximationAuthorisation.cpp", r"refused rather than announced-and-applied"),
+      ("present", "src/thermo/PredictedTier.H", r"NO measured or fitted record"),
+      ("present", "src/thermo/activityCoefficient/UNIQUAC.cpp", r"predictedPairs refuse;"),
+      ("present", "data/standards/parameters/UNIQUAC-predicted.dat", r"\bethylAcetate-water \("),
       ("absent", "data/standards/parameters/UNIQUAC/*.dat", r"components\s*\(\s*(ethylAcetate\s+water|water\s+ethylAcetate)\s*\)"),
       ("absent", "data/standards/parameters/NRTL/*.dat", r"components\s*\(\s*(ethylAcetate\s+water|water\s+ethylAcetate)\s*\)"),
       ("absent", "data/standards/parameters/Wilson/*.dat", r"components\s*\(\s*(ethylAcetate\s+water|water\s+ethylAcetate)\s*\)")]),
