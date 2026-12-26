@@ -45,6 +45,10 @@ answer is reached another way than the code it judges:
             drum at the outlet's own T and P must cost nothing, whether the
             outlet comes from the duty or from a target temperature, and the
             state is held to a three-phase flash solved outside the engine.
+  boilingbrine  a heater on pitzerHMW took a chloride brine past its boiling
+            point and published a liquid at 450 K and 1 bar, at exit 0
+            (C1052).  Its outlet must be the state the isothermal flash finds
+            at the same T and P.
 
 NOT COVERED: that a simplex which passes the driver's one-variable check is at
 the optimum (a ridge at 45 degrees to the axes passes it), the shell-side drop,
@@ -73,7 +77,8 @@ SCAN_ROOTS = ("src", "bin/curate/c523_temperature_rows.py", "tutorials/steady/op
               "tutorials/props/scan/binary01_lle_water_nbutanol", "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
               "tutorials/steady/reactors/equil02_methanol_declared_pathways", "tutorials/batch/reactor/batch26_cooling_failure",
               "tutorials/steady/flash/flash01_benzene_toluene", "tutorials/steady/reactors/cstr03_series_selectivity",
-              "tutorials/props/curation/curate13_synthetic_lle_butanol_water", "tutorials/steady/flash/vlle04_two_liquids_decanter", "tutorials/steady/flash/vlle05_produced_feed")
+              "tutorials/props/curation/curate13_synthetic_lle_butanol_water", "tutorials/steady/flash/vlle04_two_liquids_decanter", "tutorials/steady/flash/vlle05_produced_feed",
+              "tutorials/steady/thermo/euniquac03_nacl_kcl_heater")
 failures = []
 
 
@@ -331,12 +336,39 @@ def arm_twoliquids(tmp):
              " fraction of %s (exit %d)" % ("none" if r is None else "%.4f" % r["streams"]["vapour"]["vf"], rc))
 
 
+def arm_boilingbrine(tmp):
+    case = "steady/thermo/euniquac03_nacl_kcl_heater"
+    model = ("constant/thermoPhysPropDict", r"ionic extendedUNIQUAC;\s*set Thomsen1996;", "ionic pitzerHMW;", 1)
+    c = copy(tmp, "brineH", case, [model, ("system/flowsheetDict", r"Q 102\.6 kW;", "Q 300 kW;", 1)])
+    rc, out = run("choupoSolve", c)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        fail("boilingbrine: 300 kW into the brine: exit %d" % rc)
+        return
+    T, vf = (r["streams"]["hotBrine"][k] for k in ("T", "vf"))
+    c = copy(tmp, "brineF", case, [model])
+    (c / "system/flowsheetDict").write_text("units ( { name f; type isothermalFlash; in feed; outputs ( liquid steam );"
+                                            " operation { T %.12g K; P 1 bar; } } );\n" % T)
+    for s in ("liquid", "steam"):
+        shutil.copy(c / "0/hotBrine", c / "0" / s)
+    (c / "0/hotBrine").unlink()
+    rc, out = run("choupoSolve", c)
+    r = result(out) if rc == 0 else None
+    if r is None:
+        fail("boilingbrine: a heater leaves the brine at %.2f K and 1 bar with a vapour fraction of %.4f, and the isothermal flash has"
+             " no answer there (exit %d)" % (T, vf, rc))
+    elif abs(r["kpis"]["f"]["V_over_F"] - vf) > 1e-5 or not 0.05 < vf < 0.2:
+        fail("boilingbrine: a heater leaves the brine at %.2f K and 1 bar with a vapour fraction of %.4f; the isothermal flash says %.4f"
+             % (T, vf, r["kpis"]["f"]["V_over_F"]))
+
+
 def main():
     if not (ROOT / "build/linux64Gcc/choupoSolve").exists():
         print("check_exit_zero_answers: the engine is not built -- build first")
         return 1
     with tempfile.TemporaryDirectory() as td:
-        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers, arm_twoliquids):
+        for arm in (arm_counts, arm_scan, arm_drop, arm_mode, arm_boiling, arm_mixer, arm_cstr, arm_simplex, arm_twolayers, arm_twoliquids,
+                    arm_boilingbrine):
             arm(Path(td))
     if failures:
         for x in failures:
@@ -349,7 +381,7 @@ def main():
           " flash's phase state with a duty the stream table closes; Monod growth with decay has its steady state (three balances by"
           " hand); three temperatures searched by Nelder-Mead give no less than one; a mixture inside a liquid-liquid gap boils at the one"
           " temperature at which each of its two liquids boils; a heater and a phase changer on a package of two liquids leave in the"
-          " state a drum at the same T and P finds, at no cost to it.  NOT checked: that a simplex passing the"
+          " state a drum at the same T and P finds, at no cost to it; a brine heated past its boiling point leaves boiling.  NOT checked: that a simplex passing the"
           " one-variable check is at the optimum.")
     return 0
 

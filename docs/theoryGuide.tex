@@ -28547,6 +28547,23 @@ equilibrium lies there.  The search is framed as a trial (core/Advisory.H):
 what its trial states raise is listed as the solver's path, and only the
 state read back at $T_{\text{out}}$ speaks for the outlet.
 
+\emph{A trial the reactive package refuses.}\label{sec:heater-refused-state}
+A speciating package (Pitzer, extended UNIQUAC) solves its reactions and the
+vapour--liquid equilibrium together, and above the temperature at which the
+last liquid it can speciate has boiled away it refuses.  A Newton step that
+lands there has only the stream as carried, a liquid with no latent heat, and
+the search could converge on it: the brine of
+\file{euniquac03\_nacl\_kcl\_heater} on \code{pitzerHMW} with $Q=300$~kW left
+as a liquid at $449.98$~K and $1$~bar, energy closed, nothing said but a line
+in the log.  A search that ends on a refused state is therefore run again from
+the inlet by bisection and false position on $H(T)-H_{\text{in}}-Q$, where a
+refused trial is the far side of the bracket and never a number.  The same
+duty now ends at $376.40$~K with $V/F=0.1175$, the vapour fraction the
+isothermal flash gives at that temperature.  When the duty passes every state
+the package resolves, the heater stops and prints the last one: $1500$~kW on
+this brine, where the last state, $387.44$~K and $V/F=0.717$, takes
+$1064$~kW.
+
 \emph{The same rule where the question is asked} (C776 S4).  Two more
 readers kept the old test until 2026-12-23 and read
 \code{hasVapourToResolve} now: the isothermal flash's own pricing of its

@@ -367,7 +367,73 @@ int Heater::solve(const DictPtr& dict,
         }
     }
 
+    //  ---- AN ANSWER THE PACKAGE COULD NOT RESOLVE (C1052) ----------------
+    //
+    //  A trial whose equilibrium the package refuses is priced on the state
+    //  the stream carries.  For a boiling electrolyte that is a LIQUID above
+    //  its boiling point: the full steps of the Newton land where no liquid
+    //  is left to speciate, the carried liquid has no latent heat in it, and
+    //  the search converges there.  Measured: the brine of euniquac03 on
+    //  pitzerHMW with 300 kW left as a liquid at 450 K and 1 bar, at exit 0.
+    //  So a search that ended, converged or not, on a state the package
+    //  refused is run again from the inlet, whose state IS resolved, and a
+    //  refused trial is read as the far side of the bracket, never as a
+    //  number.  The answer is then a state the package resolves, or there is
+    //  none and the heater says so.  A stream whose inlet is refused too (a
+    //  phase the package cannot speciate at any T) keeps the announced
+    //  fall-back.
+    std::string edgeWhy;
+    scalar      edgeT = 0.0, edgeVf = 0.0;
+    if (useFormation && beyondWhy.empty() && thermo.hasReactiveEquilibrium())
+    {
+        const auto resolved = [&](scalar T, scalar& value, scalar* vfr) -> bool
+        {
+            resolveRefusal.clear();
+            value = Hresolved(T, false, vf_in, vfr) - H_target;
+            return resolveRefusal.empty();
+        };
+        scalar fa = 0.0, fb = 0.0;
+        if (!resolved(T_out, fb, nullptr))
+        {
+            const auto own = resolveRefusal.find("its own equilibrium");
+            const std::string why = (own == std::string::npos)
+                                  ? resolveRefusal : resolveRefusal.substr(own);
+            scalar a = T_in, b = T_out;
+            bool   priced = false;                      // is f(b) a number?
+            if (resolved(a, fa, &edgeVf) && std::abs(b - a) > 1.0e-6)
+            {
+                edgeWhy = why;
+                converged = false;
+                for (int k = 0; k < 80 && std::abs(b - a) > 1.0e-7; ++k)
+                {
+                    scalar t = 0.5 * (a + b);
+                    if (priced && k % 3 != 0) t = a - fa * (b - a) / (fb - fa);
+                    scalar ft = 0.0, vft = 0.0;
+                    const bool ok = resolved(t, ft, &vft);
+                    if (ok && std::abs(ft) <= nro.tolerance)
+                    {
+                        T_out = t; converged = true; edgeWhy.clear(); break;
+                    }
+                    if (ok && ft * fa > 0.0) { a = t; fa = ft; edgeVf = vft; }
+                    else { b = t; fb = ft; priced = ok; }
+                }
+                edgeT = a;
+            }
+            resolveRefusal.clear();
+        }
+    }
+
     search.close();
+    if (!edgeWhy.empty())
+        throw std::runtime_error("heater: no outlet state to publish -- the duty Q = "
+            + std::to_string(Q_W / 1000.0) + " kW takes the stream (T_in = "
+            + std::to_string(T_in) + " K, P = " + std::to_string(P_in)
+            + " Pa) past every state the thermo package resolves.  The last one"
+              " is T = " + std::to_string(edgeT) + " K with a vapour fraction of "
+            + std::to_string(edgeVf) + ", and it takes "
+            + std::to_string((1.0 + (Hresolved(edgeT, false, vf_in, nullptr) - H_target)
+                                    / Q_per_mol) * Q_W / 1000.0)
+            + " kW.  Beyond it: " + edgeWhy);
 
     // ---- The outlet STATE, read back at the answer -----------------------
     scalar H_out;

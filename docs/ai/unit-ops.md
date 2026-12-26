@@ -892,6 +892,11 @@ unit that **takes** a Q (its hardware knob); a flash **gives** one.  That makes
 "impose 500 kW then separate" a `heater → flash` chain — see [`energy.md`](energy.md)
 → "the flash/heater rule".
 
+On a speciating electrolyte package a duty that passes the boiling point ends in
+the two-phase state the isothermal flash finds; one that passes every state the
+package can resolve is refused with the last state and the duty it takes
+(Theory Guide `sec:heater-refused-state`).
+
 **A package that declares two liquids** (`liquidPhases ( … … )` beside a
 `vapour`): the outlet of a heater, `phaseChanger`, valve, exchanger, mixer
 or `adiabaticFlash` is resolved with its two liquids when the liquid splits, and
