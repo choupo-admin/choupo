@@ -169,6 +169,12 @@ export const RC_STEPS: readonly LessonStep[] = [
       + "and both reboilers are sized with different margins.  A recorded run at reduced pressure gives the kettle a larger shell against its bundle, and the "
       + "thermosiphon a higher exit vapor fraction, a higher fraction of its critical flux and of its mist bound.  Both are sized; what moved is the margin, and "
       + "the card lists the margins at the two pressures.",
+    leadsTo: {
+      tool: "vacuum-system",
+      toolLabel: "The vacuum system of a column",
+      stepTitle: "What is left to pump",
+      body: "Air leaks into such a column and no condenser can hold it.  That chapter shows what takes it out.",
+    },
   },
   {
     n: 8,

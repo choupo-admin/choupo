@@ -196,8 +196,8 @@ export const CONDENSING_STEPS: readonly LessonStep[] = [
       { sym: "p_\\mathrm{a}", means: "Partial pressure of the air.", unit: "Pa" },
       { sym: "n_\\mathrm{w}, n_\\mathrm{a}", means: "Moles of steam and of air that leave through the vent.", unit: "mol/s" },
     ],
-    leadsTo: { tool: "laval-nozzle", toolLabel: "The Laval nozzle", stepTitle: "Ejector against a dry vacuum pump",
-      body: "That section compares the two machines on the vent by the steam and the power they use." },
+    leadsTo: { tool: "vacuum-system", toolLabel: "The vacuum system of a column", stepTitle: "What is left to pump",
+      body: "That chapter follows such a vent to the atmosphere: the leak, the ejectors with their condensers, and the pump that can take their place." },
   },
 ];
 

@@ -366,6 +366,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "freeze-drying", why: "Vapor that leaves ice through a thin gas." },
             { tool: "steam-cycle-equipment", why: "The condenser of a turbine and its air-cooling zone." },
             { tool: "laval-nozzle", why: "The ejector that pumps the air out." },
+            { tool: "vacuum-system", why: "How much gas the vent of a condenser gives, and the set that pumps it." },
           ],
           children: [
             { tool: "condensing-through-air", label: "Condensing through air", why: "Why a little air spoils a condenser, how thick the gas film must be for it, and why the wet bulb is the same balance." },
@@ -451,6 +452,9 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
             { tool: "compressor-choice", label: "Selection", why: "The compressor type from inlet volume flow and pressure ratio, its sections, its limits and its datasheet." },
           ],
+          seeAlso: [
+            { tool: "vacuum-system", why: "Ejectors in series with condensers, or a pump, on the gas of a vacuum column." },
+          ],
         },
         {
           id: "heat", title: "Heating and cooling",
@@ -484,6 +488,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "fug", label: "Shortcut", why: "Minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
                 { tool: "column-design", label: "Design", why: "Reflux, stages, diameter, height and cost of one column." },
                 { tool: "reboiler-condenser-choice", label: "Reboiler and condenser", why: "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers." },
+                { tool: "vacuum-system", label: "Vacuum system", why: "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere." },
                 { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
                 { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
                 { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs." },

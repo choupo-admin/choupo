@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 454,
-  "linkCount": 1904,
-  "chapterCount": 200,
+  "conceptCount": 459,
+  "linkCount": 1907,
+  "chapterCount": 201,
   "concepts": [
     {
       "id": "exact-differential",
@@ -4236,6 +4236,10 @@
           "marks": 1
         },
         {
+          "tool": "vacuum-system",
+          "marks": 1
+        },
+        {
           "tool": "condensing-through-air",
           "marks": 1
         },
@@ -5081,6 +5085,10 @@
           "marks": 1
         },
         {
+          "tool": "vacuum-system",
+          "marks": 1
+        },
+        {
           "tool": "reaction-equilibrium",
           "marks": 1
         },
@@ -5423,6 +5431,10 @@
         },
         {
           "tool": "reboiler-condenser-choice",
+          "marks": 1
+        },
+        {
+          "tool": "vacuum-system",
           "marks": 1
         },
         {
@@ -5864,6 +5876,75 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "suction-load",
+      "name": "Suction load",
+      "terms": [
+        "suction load",
+        "suction loads"
+      ],
+      "not": [],
+      "tool": "vacuum-system",
+      "toolLabel": "Vacuum system",
+      "key": "what-is-left-to-pump",
+      "title": "What is left to pump",
+      "linkedFrom": []
+    },
+    {
+      "id": "air-leakage",
+      "name": "Air leakage",
+      "terms": [
+        "air leakage"
+      ],
+      "not": [],
+      "tool": "vacuum-system",
+      "toolLabel": "Vacuum system",
+      "key": "how-much-air-gets-in",
+      "title": "How much air gets in",
+      "linkedFrom": []
+    },
+    {
+      "id": "vent-condenser",
+      "name": "Vent condenser",
+      "terms": [
+        "vent condenser",
+        "vent condensers"
+      ],
+      "not": [],
+      "tool": "vacuum-system",
+      "toolLabel": "Vacuum system",
+      "key": "condense-before-you-compress",
+      "title": "Condense before you compress",
+      "linkedFrom": []
+    },
+    {
+      "id": "intercondenser",
+      "name": "Intercondenser",
+      "terms": [
+        "intercondenser",
+        "intercondensers"
+      ],
+      "not": [],
+      "tool": "vacuum-system",
+      "toolLabel": "Vacuum system",
+      "key": "two-stages-and-the-condenser-between-them",
+      "title": "Two stages and the condenser between them",
+      "linkedFrom": []
+    },
+    {
+      "id": "liquid-ring-pump",
+      "name": "Liquid ring pump",
+      "terms": [
+        "liquid ring pump",
+        "liquid ring pumps"
+      ],
+      "not": [],
+      "tool": "vacuum-system",
+      "toolLabel": "Vacuum system",
+      "key": "ejector-or-pump",
+      "title": "Ejector or pump",
+      "linkedFrom": []
     },
     {
       "id": "effective-interfacial-area",
@@ -16978,6 +17059,25 @@
         {
           "concept": "azeotrope",
           "in": "The condenser: where the vapor condenses and how much of it"
+        }
+      ]
+    },
+    {
+      "tool": "vacuum-system",
+      "label": "Vacuum system",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "The air never travels alone"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "The air never travels alone"
+        },
+        {
+          "concept": "dew-point",
+          "in": "Where to put the pressure between the stages"
         }
       ]
     },
