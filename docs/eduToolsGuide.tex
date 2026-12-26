@@ -402,15 +402,25 @@ reduced motion a still picture and the slider); the analyser, the bed-loaded cou
 line between two engine instants.  \emph{Two beds on one clock:} two packings are chosen, a prediction is asked first (which bed breaks
 through first, which costs more pressure), the engine runs both, and the page draws the two columns in one scene with a table of the
 two beds and the ratio of the second to the first, both curves on one chart and the verdict on the prediction; the default pair is 13X
-in beads of 4 and 1~mm (the particle alone), the second 13X against activated carbon (the material alone).  \emph{Problems:} three open
-problems whose worked solutions are written from the engine's runs of the 4~mm beads, the 1~mm beads and the powder.  \emph{Sound:} off
+in beads of 4 and 1~mm (the particle alone), the second 13X against activated carbon (the material alone).  \emph{Problems:} four open
+problems; the worked solutions of three are written from the engine's runs of the 4~mm beads, the 1~mm beads and the powder, and the
+fourth (length and velocity of the mass-transfer zone) from two recorded runs.  \emph{Sound:} off
 until its button is pressed; a hiss whose level is the feed velocity over the full scale of the rotameter and one blip when the cursor
 passes the engine's breakthrough time.  One quantity has one home (\file{gui/src/case/glassBed.ts}): the breakthrough time on the chart
 mark, the readings and the table, the pressure drop on the gauge, the readings and the table, and the loading on the counter are the
-same value printed by the same function.  \emph{Not built yet:} the augmented view (particles coloured by the loading of their cell, the
-mass-transfer zone) and the schematic view need the profile along the bed at every instant, which the engine does not yet keep for
-$t > 0$; knobs for the feed velocity and the feed fraction, and picking a particle, are not on the page.  Without WebGL2 the
-instruments are printed as a table.
+same value printed by the same function.  \emph{Feed knobs:} the superficial velocity and the CO$_2$ fraction of the feed are rewritten in the dictionary before the run.
+\emph{Three modes:} \emph{Real glass} is the view above.  \emph{Augmented} gives each particle the colour of $q/q^*$ at its height and at the
+instant of the cursor ($q^*$ is the loading in equilibrium with the feed), draws $c/c_\mathrm{in}$ on a strip beside the glass in the same
+colours, and marks the mass-transfer zone by two rings where $c/c_\mathrm{in}$ is 0.95 and 0.05 and the stoichiometric front $z = L\,t/t_{st}$
+by a third.  \emph{Schematic} is a flat drawing: the bed in section and, against the same height, the two curves $c/c_\mathrm{in}$ and $q/q^*$,
+with the outlet curve below.  Both read the engine's file \file{<t>/<unit>.profile}, one row per cell, kept at every second instant of this
+case; between two instants and between two cell centres the page draws the straight line, beyond the first or the last it draws nothing or
+keeps the value of the cell, and an edge that no two cells bracket is reported in words, without a position.  A click or a tap on the bed, or a slider,
+prints $z$, $P$, $c$, $q$ and the two fractions at one height; the page evaluates no isotherm.  With an engine build that writes the profile only at
+the start, both modes say so in one sentence and draw no profile and no zone.  \emph{The section on the zone} shows the two edges against time for
+the 4 and 1~mm beads (recorded by \file{bin/curate/c705\_profile\_rows.py}), beside the stoichiometric front.  \emph{Weak points:} 30 cells,
+so the zone is a few per cent too long (the page prints the difference to a run of 60 cells); one loading per height; no measured profile.
+Without WebGL2 the instruments are printed as a table, with the schematic below it.
 Two figures drawn from one recorded run per packing complete it: the life of the bed for three materials in beads of one size, and the
 unused length beside the pressure drop for four sizes of one material.
 Theory: Theory Guide, \emph{The packing of a fixed bed: what each number enters} (\theorydest{sec:packing-of-a-fixed-bed}).

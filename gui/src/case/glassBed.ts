@@ -31,10 +31,15 @@
   bed LUB = L (1 - t_5/t_st), linear interpolation between two engine
   instants, and the ratio column of a comparison.
 
-  THE PROFILE c(z), q(z) IS NOT HERE.  The engine writes it per instant, but
-  the file does not survive for t > 0 (design section 2, slice E1 / backlog
-  C706).  `GlassBedInstant.profile` is therefore the explicit value `null`,
-  and `profileStatus` says why; nothing is invented to fill it.
+  THE PROFILE c(z), q(z) IS THE ENGINE'S (slice A4).  Since C706 a run leaves
+  `<t>/bed.profile` in every time directory; the adapter carries it typed
+  (case/bedProfiles.ts) and `profileAt` reads it at a cursor.  What the page
+  adds is the straight line: between two neighboring instants, and between two
+  neighboring cell centers.  It never goes beyond the first or the last instant.
+  A run of an engine older than C706 holds the start alone: `profile` is then
+  null on every instant and `profileStatus` is "absent"; nothing is invented to
+  fill it.  The solutionControl of the run keeps every second write point, so
+  the profiles are 71 s apart and the trajectory 35.5 s.
 
   ONE QUANTITY, ONE VALUE.  The breakthrough time, the pressure drop and the
   loading each have ONE home (`readGlassBed(...).readout`); the chart mark,
@@ -266,10 +271,28 @@ export interface GlassBedInstant {
   /** The pressure drop of the run (steady Ergun: one value for every
    *  instant), Pa. */
   pressureDrop_Pa: number;
-  /** c(z), q(z) at this instant.  NULL: the engine does not publish it for
-   *  t > 0 yet (E1 / C706).  Never filled by the page. */
-  profile: null;
+  /** Along the bed at this instant.  NULL when the run carries no profile
+   *  (an engine older than C706).  Never filled by the page. */
+  profile: GlassBedProfile | null;
 }
+
+/** The bed from inlet to outlet at one time: one value per cell of the engine. */
+export interface GlassBedProfile {
+  /** Cell centers, m from the gas inlet (the top of the glass column). */
+  z_m: readonly number[];
+  /** Pressure, Pa; null when the closure of the run has none. */
+  P_Pa: readonly number[] | null;
+  /** CO2 in the gas, mol/m3. */
+  c_mol_m3: readonly number[];
+  /** CO2 on the solid, mol/kg: the mean over the particles of the cell. */
+  q_mol_kg: readonly number[];
+  /** Page: c over the feed's, q over the loading in equilibrium with the feed. */
+  cOverCin: readonly number[];
+  qOverQfeed: readonly number[];
+}
+
+/** Whether the run carries the profile of every time directory it wrote. */
+export type ProfileStatus = "engine" | "absent";
 
 export interface GlassBedRun {
   packing: PackingPreset;
@@ -278,11 +301,116 @@ export interface GlassBedRun {
   readout: GlassBedReadout;
   /** One per engine row (121 for the case's 120 intervals). */
   instants: GlassBedInstant[];
-  /** Why `profile` is null on every instant. */
-  profileStatus: "awaiting C706: the engine does not store the axial profile for t > 0";
+  /** The engine's profiles, in time order; empty when "absent". */
+  profiles: readonly { t_s: number; profile: GlassBedProfile }[];
+  profileStatus: ProfileStatus;
 }
 
-const PROFILE_STATUS = "awaiting C706: the engine does not store the axial profile for t > 0" as const;
+/** The profiles of the run in the page's terms.  Kept only when they span the
+ *  trajectory (its first and last instants): the start alone, which is what an
+ *  engine older than C706 leaves, is no profile to replay. */
+function readProfiles(run: RunResult, unit: string, tr: TrajectoryData, cIn: number, qFeed: number): GlassBedRun["profiles"] {
+  const all = run.bedProfiles?.[unit];
+  const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-6 * Math.max(1, tr.t[tr.t.length - 1]!);
+  if (!all || all.length < 2 || !near(all[0]!.t, tr.t[0]!) || !near(all[all.length - 1]!.t, tr.t[tr.t.length - 1]!)) return [];
+  return all.map((i) => {
+    const z = i.columns["z"]!, c = i.columns["c_CO2"], q = i.columns["q_CO2"];
+    if (!c || !q) throw new Error(`glassBed: the profile at ${i.t} s has no column c_CO2 or q_CO2`);
+    if (z.length !== all[0]!.columns["z"]!.length) throw new Error(`glassBed: the profile at ${i.t} s has another number of cells`);
+    return {
+      t_s: i.t,
+      profile: {
+        z_m: z, P_Pa: i.columns["P"] ?? null, c_mol_m3: c, q_mol_kg: q,
+        cOverCin: c.map((v) => v / cIn), qOverQfeed: q.map((v) => v / qFeed),
+      },
+    };
+  });
+}
+
+/** The profile at a cursor: the straight line, cell by cell, between the two
+ *  neighboring engine instants; null outside the run or without profiles. */
+export function profileAt(run: Pick<GlassBedRun, "profiles">, t_s: number): GlassBedProfile | null {
+  const a = run.profiles;
+  if (a.length === 0) return null;
+  const first = a[0]!, last = a[a.length - 1]!, eps = 1e-6 * Math.max(1, last.t_s);   // the digits of a directory's name
+  if (t_s < first.t_s - eps || t_s > last.t_s + eps) return null;
+  if (t_s <= first.t_s) return first.profile;
+  if (t_s >= last.t_s) return last.profile;
+  let lo = 0, hi = a.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (a[mid]!.t_s <= t_s) lo = mid; else hi = mid; }
+  const p = a[lo]!, q = a[hi]!;
+  if (t_s === p.t_s) return p.profile;
+  const w = (t_s - p.t_s) / (q.t_s - p.t_s);
+  const mix = (x: readonly number[], y: readonly number[]): number[] => x.map((v, i) => v + w * (y[i]! - v));
+  const A = p.profile, B = q.profile;
+  return {
+    z_m: A.z_m, P_Pa: A.P_Pa && B.P_Pa ? mix(A.P_Pa, B.P_Pa) : null,
+    c_mol_m3: mix(A.c_mol_m3, B.c_mol_m3), q_mol_kg: mix(A.q_mol_kg, B.q_mol_kg),
+    cOverCin: mix(A.cOverCin, B.cOverCin), qOverQfeed: mix(A.qOverQfeed, B.qOverQfeed),
+  };
+}
+
+/** A column of the profile at a height, z in m from the inlet: the straight
+ *  line between two cell centers.  In the half cell at each end of the bed it
+ *  is the value of that cell: no line is drawn beyond the last two centers. */
+export function alongBed(z_m: readonly number[], values: readonly number[], z: number): number {
+  const n = z_m.length;
+  if (z <= z_m[0]!) return values[0]!;
+  if (z >= z_m[n - 1]!) return values[n - 1]!;
+  let j = 0;
+  while (z_m[j + 1]! < z) j++;
+  const w = (z - z_m[j]!) / (z_m[j + 1]! - z_m[j]!);
+  return values[j]! + w * (values[j + 1]! - values[j]!);
+}
+
+/** What stands at one height of the bed, for the reading of a picked particle. */
+export interface BedPoint {
+  z_m: number; P_Pa: number | null; c_mol_m3: number; q_mol_kg: number; cOverCin: number; qOverQfeed: number;
+}
+export function readHeight(p: GlassBedProfile, z: number): BedPoint {
+  const at = (v: readonly number[]): number => alongBed(p.z_m, v, z);
+  return {
+    z_m: z, P_Pa: p.P_Pa && at(p.P_Pa), c_mol_m3: at(p.c_mol_m3), q_mol_kg: at(p.q_mol_kg),
+    cOverCin: at(p.cOverCin), qOverQfeed: at(p.qOverQfeed),
+  };
+}
+
+/** The two levels of c/c_in that bound the mass-transfer zone (design section 3). */
+export const ZONE_LEVELS = { trailing: 0.95, leading: 0.05 } as const;
+
+/** One edge of the zone: a position, or the reason why there is none.
+ *    "ahead"   the level is not reached yet at the first cell center;
+ *    "left"    the whole bed is above the level: the edge has reached the outlet. */
+export interface ZoneEdge { z_m: number | null; where: "bed" | "ahead" | "left" }
+export interface MassTransferZone {
+  trailing: ZoneEdge; leading: ZoneEdge;
+  /** m; null unless both edges are inside the bed. */
+  length_m: number | null;
+}
+
+/** Where c/c_in crosses 0.95 and 0.05, by the straight line between the two cell
+ *  centers that bracket the level.  An edge that no two centers bracket has no
+ *  position: the page says where it is and puts no number on it. */
+export function massTransferZone(p: Pick<GlassBedProfile, "z_m" | "cOverCin">): MassTransferZone {
+  const { z_m: z, cOverCin: r } = p;
+  const edge = (level: number): ZoneEdge => {
+    if (r[0]! < level) return { z_m: null, where: "ahead" };
+    for (let j = 0; j + 1 < z.length; j++)
+      if (r[j]! >= level && r[j + 1]! < level)
+        return { z_m: z[j]! + (r[j]! - level) / (r[j]! - r[j + 1]!) * (z[j + 1]! - z[j]!), where: "bed" };
+    return { z_m: null, where: "left" };
+  };
+  const trailing = edge(ZONE_LEVELS.trailing), leading = edge(ZONE_LEVELS.leading);
+  return { trailing, leading, length_m: trailing.z_m !== null && leading.z_m !== null ? leading.z_m - trailing.z_m : null };
+}
+
+/** Page: the stoichiometric front, a vertical front that carries the whole
+ *  capacity of the bed from inlet to outlet in t_st: z = L t / t_st, m from the
+ *  inlet; null once it has left the bed. */
+export function stoichiometricFront(run: GlassBedRun, t_s: number): number | null {
+  const z = GLASS_BED_LENGTH_M * t_s / run.readout.tStoichiometric_s;
+  return z <= GLASS_BED_LENGTH_M ? z : null;
+}
 
 /** Read a `choupoBatch` run of the witness (or of any fixed bed with the same
  *  KPIs).  Throws on a run without the trajectory or a KPI. */
@@ -331,6 +459,7 @@ export function readGlassBed(
     isothermQuality: "teachingOnly",
   };
 
+  const profiles = readProfiles(run, unit, tr, cIn, qFeed);
   const instants: GlassBedInstant[] = tr.t.map((t, i) => {
     const r = cOut[i]! / cIn;
     return {
@@ -338,10 +467,10 @@ export function readGlassBed(
       loadedFraction: qbar[i]! / qFeed,
       brokenThrough: r >= BREAKTHROUGH_FRACTION,
       pressureDrop_Pa: readout.pressureDrop_Pa,
-      profile: null,
+      profile: profileAt({ profiles }, t),
     };
   });
-  return { packing: preset, feed: { ...feed }, readout, instants, profileStatus: PROFILE_STATUS };
+  return { packing: preset, feed: { ...feed }, readout, instants, profiles, profileStatus: profiles.length ? "engine" : "absent" };
 }
 
 /** The scene state at a cursor: linear between the two neighbouring engine
@@ -366,7 +495,7 @@ export function instantAt(run: GlassBedRun, t_s: number): GlassBedInstant {
     qbar_mol_kg: mix(p.qbar_mol_kg, q.qbar_mol_kg),
     loadedFraction: mix(p.loadedFraction, q.loadedFraction),
     brokenThrough: r >= BREAKTHROUGH_FRACTION,
-    pressureDrop_Pa: p.pressureDrop_Pa, profile: null,
+    pressureDrop_Pa: p.pressureDrop_Pa, profile: profileAt(run, t_s),
   };
 }
 
@@ -394,6 +523,16 @@ export const fmtPa = (p: number): string => `${p.toFixed(1)} Pa`;
 export const fmtPercent = (x: number): string => `${(100 * x).toFixed(1)} %`;
 /** A length of bed, shown in mm. */
 export const fmtMillimetres = (m: number): string => `${(1000 * m).toFixed(0)} mm`;
+
+/** A concentration in the gas, mol/m3, and a loading, mol/kg. */
+export const fmtConcentration = (c: number): string => `${c.toFixed(3)} mol/m3`;
+export const fmtLoading = (q: number): string => `${q.toFixed(3)} mol/kg`;
+/** An absolute pressure, as the pressure displays print it. */
+export const fmtKPa = (p: number): string => `${(p / 1000).toFixed(3)} kPa`;
+/** A fraction of the feed's value (c/c_in, q/q*). */
+export const fmtRatio = (x: number): string => x.toFixed(3);
+/** Velocity of a front, mm/s. */
+export const fmtFrontSpeed = (v_m_s: number): string => `${(1000 * v_m_s).toFixed(3)} mm/s`;
 
 /** The comparison table of two packings; `ratio` is b over a (page). */
 export interface GlassBedComparisonRow {
