@@ -2023,7 +2023,10 @@ other's pinned examples.  Trap: a
 design-sheet key as long as the pad ran into its value -- `setw` is a
 minimum.  A set pressure below one of the unit's OUTLET pressures is refused
 (an inlet is never compared: let-down drums), and a lying drum's fire area is
-the wetted surface of the cylinder as it lies (C645, 2026-12-26).  Gate:
+the wetted surface of the cylinder as it lies; a vapour is relieved at the
+larger of its run temperature and its dew point at P1; a liquid that flashes
+in the valve keeps the liquid equation's area as a LOWER BOUND, said on the row
+and in the basis (C645, 2026-12-26).  Gate:
 `check_relief_valve`.  Record:
 [`docs/design/a-relief-valve-is-a-sized-item.md`](docs/design/a-relief-valve-is-a-sized-item.md).
 

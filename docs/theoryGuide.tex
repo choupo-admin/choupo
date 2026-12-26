@@ -56199,6 +56199,26 @@ $P_1$: a vapour by \eqref{eq:relief-gas} or \eqref{eq:relief-gas-sub}, a liquid 
 density of the stream.  A pump or a compressor that delivers less against a higher pressure is not modelled: the
 flow of the run is the hypothesis.  A two-phase outlet is refused; no two-phase method is implemented.
 
+\paragraph{A vapour is relieved at the temperature it has at $P_1$.}  The vapour outlet of a flash drum is at its dew
+point at the pressure of the run.  At the higher $P_1$ and the same temperature it would be a liquid, so what reaches
+the valve is the vapour the item holds at $P_1$:
+\begin{equation}
+T_1 = \max\bigl(T_\mathrm{run},\; T_\mathrm{dew}(P_1, y)\bigr). \label{eq:relief-t1}
+\end{equation}
+The hypothesis is \emph{the run's flow and composition, saturated at $P_1$}; the flow a flash at $P_1$ would give is
+not computed.  A superheated gas keeps its temperature.  When the package finds no dew point at $P_1$ the run's
+temperature is kept and the row says so.  For the benzene and toluene vapour of a drum at 370\,K relieved at
+4.31\,bar the dew point is 428\,K and the area grows by 8\,\%.
+
+\paragraph{A liquid that flashes in the valve.}  A liquid whose bubble pressure at $T_1$ is above the back pressure
+$P_2$ leaves the valve as two phases.  Equation~\eqref{eq:relief-liquid} is written for a liquid that stays liquid, and
+the vapour formed in the nozzle takes room the equation does not give it: the area is a \emph{lower bound}.  Every
+liquid outlet of a flash drum that runs above the back pressure is of this kind, because it is at its bubble point in the
+drum.  The engine
+keeps the number, prints the bubble pressure beside it and writes \emph{liquid equation on a flashing liquid: a lower
+bound} on the row and in the basis of the valve; the governing cause is then the largest of the areas computed, not
+of the areas needed.
+
 \subsection{Fire}\label{sec:relief-fire}
 A pool fire boils the liquid held in the item.  The heat absorbed is
 \begin{equation}

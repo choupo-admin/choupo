@@ -487,6 +487,8 @@ std::size_t write(const std::string&                       caseRoot,
                  "relief\n{\n";
             o << "    protects    \"" << r.protects << "\";\n";
             o << "    governing   " << r.governing << ";\n";
+            if (!r.caveat.empty())
+                o << "    caveat      \"" << r.caveat << "\";\n";
             o << "    //  the lettered orifice is NOT selected: the letter areas"
                  " are in API 526,\n    //  a no-grant source, and are not"
                  " reproduced here -- `A_relief` is the\n    //  REQUIRED"
@@ -500,6 +502,8 @@ std::size_t write(const std::string&                       caseRoot,
                 o << "            stream      \"" << s.stream << "\";\n";
                 o << "            phase       " << s.phase << ";\n";
                 o << "            regime      " << s.regime << ";\n";
+                if (!s.note.empty())
+                    o << "            note        \"" << s.note << "\";\n";
                 o << "        }\n";
             }
             o << "    );\n}\n";

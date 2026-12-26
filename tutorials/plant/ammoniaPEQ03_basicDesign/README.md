@@ -311,9 +311,19 @@ on every scenario and governed by the one needing the largest area:
 | MakeupComp2 | 166 | discharge blocked | gas | 50 071 | 762 |
 | RecycleComp | 166 | discharge blocked | gas | 111 699<!--golden: equipment RecycleComp/psv values.blocked_CompRecycle_W--> | 1405<!--golden: equipment RecycleComp/psv values.A_relief--> |
 | CONVERTER/shell | 166 | outlet blocked | gas at 736 K<!--golden: equipment CONVERTER/psv values.blocked_CONVERTER_HotEffluent_T1--> | 161 769<!--golden: equipment CONVERTER/psv values.blocked_CONVERTER_HotEffluent_W--> | 3112<!--golden: equipment CONVERTER/psv values.A_relief--> |
-| Separator | 166 | gas line, liquid line | gas line | 111 794<!--golden: equipment Separator/psv values.blocked_UnreactedGas_W--> | 1385<!--golden: equipment Separator/psv values.A_relief--> |
-| LetdownHP | 21 | gas line, liquid line, fire | liquid line | 49 848<!--golden: equipment LetdownHP/psv values.blocked_LetdownLiquid_W--> | 384<!--golden: equipment LetdownHP/psv values.A_relief--> |
+| Separator | 166 | gas line, liquid line | gas line | 111 794<!--golden: equipment Separator/psv values.blocked_UnreactedGas_W--> | 1394<!--golden: equipment Separator/psv values.A_relief--> |
+| LetdownHP | 21 | gas line, liquid line, fire | liquid line | 49 848<!--golden: equipment LetdownHP/psv values.blocked_LetdownLiquid_W--> | 384<!--golden: equipment LetdownHP/psv values.A_relief-->, a lower bound (below) |
 | StorageFlash | 2 | gas line, liquid line, fire | liquid line | 49 316<!--golden: equipment StorageFlash/psv values.blocked_ProductNH3_W--> | 1213<!--golden: equipment StorageFlash/psv values.A_relief--> |
+
+The three drum gases leave at their dew point, so each is relieved at its dew
+point at the relieving pressure, not at the temperature of the run: 256.2 K<!--golden: equipment Separator/psv values.blocked_UnreactedGas_T1-->
+on the Separator and 264.2 K<!--golden: equipment StorageFlash/psv values.blocked_FlashGas_T1--> on the StorageFlash, where the run has 253.15 K and
+238.15 K. **The LetdownHP area is a lower bound**: its liquid has a bubble
+pressure of 20 bar<!--golden: equipment LetdownHP/psv values.blocked_LetdownLiquid_P_bubble-->, so it flashes in the valve, and the liquid equation gives
+less area than two phases need (no two-phase method is implemented). The
+Separator's liquid line, which does not govern, is of the same kind. The
+StorageFlash's product is at its bubble point at 1 atm, which is the back
+pressure, and does not flash.
 
 The fire cases are much smaller (LetdownHP 48<!--golden: equipment LetdownHP/psv values.fire_Q--> kW of fire heat, 180 kg/h<!--golden: equipment LetdownHP/psv values.fire_W--> of
 vapour, 11 mm²<!--golden: equipment LetdownHP/psv values.fire_A-->; StorageFlash 392 kW<!--golden: equipment StorageFlash/psv values.fire_Q-->, 1091 kg/h<!--golden: equipment StorageFlash/psv values.fire_W-->, 479 mm²<!--golden: equipment StorageFlash/psv values.fire_A-->): these drums are
@@ -342,10 +352,11 @@ Read these before quoting them:
   atmosphere) and ANNOUNCES each one. A flare header's back pressure and a
   vendor's certified coefficient replace them.
 * **The fluid is the stream as solved, carried to the relieving pressure.**
-  A blocked line relieves that stream's own flow at its own temperature;
-  the Separator's vapour, at 184.7 bar abs and -20 °C, is relieved as the
-  gas it is at 140 bar -- it is not re-flashed, although some ammonia
-  would condense there. A compressor's blocked discharge is relieved at its
+  A blocked line relieves that stream's own flow and composition, at its own
+  temperature or, for a vapour that would condense there, at its dew point at
+  the relieving pressure. The smaller flow of vapour that a flash at that
+  pressure would give is not computed: the Separator at 183.6 bar abs would
+  hold less ammonia in its gas. A compressor's blocked discharge is relieved at its
   normal flow, which over-states what a centrifugal machine delivers
   against a closed valve (it surges) and is the full displacement of a
   reciprocating one.

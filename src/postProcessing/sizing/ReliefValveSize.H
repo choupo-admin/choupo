@@ -48,10 +48,14 @@ Description
       blockedOutlet   the outlet named (`outlet <stream>;`, or the unit's only
                       outlet) closes while everything upstream keeps coming:
                       the device passes that stream's own mass flow -- for a
-                      one-outlet unit the unit's whole throughput -- at its own
-                      temperature and composition, at the relieving pressure
+                      one-outlet unit the unit's whole throughput -- with its own
+                      composition, at the relieving pressure
                       P1 = MAWP x 1.10 (or + 3 psi, whichever is larger)
-                      + 1 atm.  Vapour: API 520 gas equation, critical or
+                      + 1 atm.  A vapour is taken at the larger of its run
+                      temperature and its dew point at P1 (`relievedAt`,
+                      ReliefScenarios.H); a liquid whose bubble pressure is
+                      above the back pressure flashes in the valve, and its
+                      area is a LOWER BOUND, said on the row.  Vapour: API 520 gas equation, critical or
                       subcritical against the back pressure.  Liquid: API 520
                       liquid equation, the density the case's package prices
                       at the stream's own state (`phaseDensity`, one home).  A

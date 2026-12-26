@@ -1044,10 +1044,14 @@ PRESSURE is that item's published `pressureDesign` (gauge -- the MAWP, one
 valve set at it), read and never typed.  A set pressure BELOW the pressure of
 one of the unit's OUTLETS is refused (the valve would be open in normal
 operation; an inlet above it is a let-down and is not compared).  `blockedOutlet` relieves the named
-outlet's own flow at its own temperature and composition at P1 = MAWP x 1.10
-(or + 3 psi) + 1 atm -- a vapour by the API 520 gas equation (critical or
-subcritical against the back pressure), a liquid by the liquid one; a
-two-phase stream is refused.  `fire` reads the wetted area from the protected
+outlet's own flow and composition at P1 = MAWP x 1.10 (or + 3 psi) + 1 atm --
+a vapour by the API 520 gas equation (critical or subcritical against the back
+pressure), at the LARGER of its run temperature and its dew point at P1 (a
+flash drum's vapour would be a liquid at P1 at the run's temperature); a
+liquid by the liquid equation.  A liquid whose bubble pressure (published,
+`_P_bubble`) is above the back pressure FLASHES in the valve: the area is kept
+and marked `liquid equation on a flashing liquid: a lower bound` on the row,
+in the sheet's `caveat` and in the basis.  A two-phase stream is refused.  `fire` reads the wetted area from the protected
 vessel's own D and H and the liquid level from its declared `inventory {}`
 (the held liquid's `fraction` and `stream`), a drum that publishes
 `horizontal 1` wetted as it lies and any other item standing (said), Q = C F A^0.82 (API 521), P1 =

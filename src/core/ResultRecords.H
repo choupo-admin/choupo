@@ -199,13 +199,38 @@ struct ReliefScenario
     std::string stream;      // the relieved stream, or the liquid that boils
     std::string phase;       // vapour | liquid  (what passes the device)
     std::string regime;      // critical | subcritical | liquid
+    //  GOVERNS | sized | notCause (computed: it cannot reach the set pressure)
+    //  | opens (it opens the valve and cannot accumulate) | notSized (a cause
+    //  this sizer has no method for, said with its reason).
+    std::string status;
+    //  One sentence a number cannot carry: the hypothesis of the row, or what
+    //  its number is not.  Empty when there is nothing to add.
+    std::string note;
+    //  The liquid equation on a liquid that FLASHES in the valve: the area
+    //  printed is smaller than the one needed (C645).
+    bool        lowerBound = false;
+    //  The row's four numbers, as `values` publishes them under `prefix`.
+    scalar      W_kg_h = 0.0, P1_Pa = 0.0, T1_K = 0.0, A_mm2 = 0.0;
+};
+
+//  A cause of the family that has NO row of its own on this valve (C645): the
+//  designer ruled it out (`notCredible`, with a reason), nobody declared it
+//  (`NOT DECLARED`), or its load equation cannot be written for this item
+//  (`does not apply`).  Listed so that a cause left off is visible.
+struct ReliefAbsence
+{
+    std::string scenario;
+    std::string status;
+    std::string reason;
 };
 
 struct ReliefService
 {
     std::string                 protects;    // the protected item's id
     std::vector<ReliefScenario> scenarios;
+    std::vector<ReliefAbsence>  absent;
     std::string                 governing;   // the governing scenario's prefix
+    std::string                 caveat;      // what the governing claim leaves open; empty when nothing
 
     bool present() const { return !protects.empty(); }
 };

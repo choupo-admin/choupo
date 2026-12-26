@@ -56,12 +56,19 @@ WHAT THIS CHECKS:
       item that declares no inventory.
 
   (d) THE ITEM'S OWN GEOMETRY AND PRESSURE (C645), on two fixtures built from
-      shipped cases: the drum of `flash22` declared lying and then standing
+      shipped cases.  The drum of `flash22` declared lying and then standing
       publishes `horizontal` 1 and 0, and the fire area is the wetted surface
       of the cylinder AS IT LIES (the arc of the liquid's segment and that
       fraction of the two flat heads), recomputed here; and an exchanger
       whose design pressure is below the pressure of one of its OUTLETS is
       refused by name, because its valve would be open in normal operation.
+      On the drum, whose package is ideal, the relieving states are computed
+      here from the records' own Antoine, Watson and heat-capacity constants:
+      a blocked vapour's T1 is the larger of 370 K and its DEW POINT at P1
+      (428.11 K; the sizer used 370 K until 2026-12-26 and gave 7.9 % less
+      area), and a blocked liquid whose bubble pressure is above the back
+      pressure FLASHES in the valve, so its row, the caveat and the basis say
+      that its area is a lower bound.
       The defects it catches are the two found on 2026-12-26: a lying drum
       whose fire area was computed standing (3 % too small at 45 % full; at
       20 % full a lying shell is wetted over 34 % of its arc, a standing one
@@ -176,6 +183,93 @@ def wetted_area(D, H, f, lying):
 def fire_c_si(adequate):
     c = 21000.0 if adequate else 34500.0
     return c * (1055.05585262 / 3600) * (1 / 0.3048 ** 2) ** 0.82
+
+
+# ---------------------------------------------------------------------------
+#  An ideal mixture (Raoult, ideal gas) from the shipped records, for the
+#  witnesses whose package is ideal: the relieving states the engine publishes
+#  are recomputed HERE from the records' own constants, never from its output.
+# ---------------------------------------------------------------------------
+R_GAS = 8.314462618
+WORDS = "liquid equation on a flashing liquid: a lower bound"
+
+
+class Ideal:
+    def __init__(self, *names):
+        self.c = {}
+        for n in names:
+            t = re.sub(r"//[^\n]*", "", (ROOT / "data/standards/components" / (n + ".dat")).read_text())
+
+            def one(pat):
+                return re.search(pat, t, re.S).group(1)
+            num = {k: float(one(r"(?m:^)" + k + r"\s+([0-9.eE+-]+);"))
+                   for k in ("MW", "Tc", "Tb", "HvapTb")}
+            num["A"] = [float(x) for x in one(r"vaporPressure\s*\{.*?model\s+Antoine;\s*coefficients\s*\(([^)]*)\)").split()]
+            num["cp"] = [float(x) for x in one(r"idealGasHeatCapacity\s*\{.*?coefficients\s*\(([^)]*)\)").split()]
+            self.c[n] = num
+
+    def psat(self, n, T):
+        A, B, C = self.c[n]["A"]
+        return 1e5 * 10 ** (A - B / (T + C))
+
+    def _root(self, f, lo=250.0, hi=560.0):
+        for _ in range(100):
+            m = (lo + hi) / 2
+            lo, hi = (m, hi) if f(m) < 0 else (lo, m)
+        return (lo + hi) / 2
+
+    def bubble(self, x, P):
+        return self._root(lambda T: sum(x[n] * self.psat(n, T) for n in x) - P)
+
+    def dew(self, y, P):
+        return self._root(lambda T: 1 / sum(y[n] / self.psat(n, T) for n in y) - P)
+
+    def p_bubble(self, x, T):
+        return sum(x[n] * self.psat(n, T) for n in x)
+
+    def latent(self, y, T):
+        return sum(v * self.c[n]["HvapTb"] * ((self.c[n]["Tc"] - T) / (self.c[n]["Tc"] - self.c[n]["Tb"])) ** 0.38
+                   for n, v in y.items())
+
+    def molar_mass(self, y):
+        return sum(v * self.c[n]["MW"] for n, v in y.items())
+
+
+def mole_fractions(case_dir, stream):
+    """The converged stream's composition, from the state file the run wrote."""
+    t = (Path(case_dir) / "converged" / stream).read_text()
+    b = re.search(r"componentMolarFlows\s*\{(.*?)\}", t, re.S).group(1)
+    f = {n: float(v) for n, v in re.findall(r"(\S+)\s+([0-9.eE+-]+)\s+kmol/h;", b)}
+    tot = sum(f.values())
+    return {n: v / tot for n, v in f.items() if v > 0}
+
+
+def flashing_rows(case_dir, item_id, it, where):
+    """Every liquid row whose bubble pressure exceeds the back pressure says
+    that its area is a lower bound, on the sheet and in the basis; no other
+    row says it.  Returns how many rows flash."""
+    v = it["values"]
+    P2 = v["P_back_gauge"] + PATM / 1e5
+    sheet = (Path(case_dir) / "design" / item_id).read_text()
+    rows = {m.group(1): m.group(0) for m in re.finditer(r"\{\s*prefix\s+(\w+);.*?\}", sheet, re.S)}
+    n = 0
+    for p in rows:
+        if (p + "_rho") not in v:
+            continue
+        pb = v.get(p + "_P_bubble")
+        flashes = pb is not None and pb > P2 * (1 + 1e-6)
+        n += flashes
+        said = WORDS in rows[p] and p in it["basis"].split("LOWER BOUND", 1)[-1]
+        if flashes and not said:
+            fails.append("%s %s %s: bubble pressure %.4g bar abs is above the back pressure %.4g and the "
+                         "row does not say that its area is a lower bound" % (where, item_id, p, pb, P2))
+        if not flashes and WORDS in rows[p]:
+            fails.append("%s %s %s: the row says it flashes and its bubble pressure does not" % (where, item_id, p))
+        if pb is None and "is not known" not in rows[p]:
+            fails.append("%s %s %s: no bubble pressure is published and the row does not say so" % (where, item_id, p))
+    if (n > 0) != ("caveat" in sheet):
+        fails.append("%s %s: a flashing row and the caveat on the governing claim do not go together" % (where, item_id))
+    return n
 
 
 # ---------------------------------------------------------------------------
@@ -359,6 +453,15 @@ def check_valve(item_id, it, items, where):
         return
     amax = -1.0
     for p in prefixes:
+        #  A liquid that flashes in the valve is a lower bound in the basis.
+        if v.get(p + "_P_bubble", 0.0) > (v["P_back_gauge"] + PATM / 1e5) * (1 + 1e-6) \
+                and p not in it["basis"].partition("LOWER BOUND")[2].partition(")")[0]:
+            fails.append("%s %s %s: flashes in the valve and the basis does not say LOWER BOUND"
+                         % (where, item_id, p))
+        #  A vapour is never relieved below its own dew point at P1.
+        if v.get(p + "_T_dew", 0.0) > v[p + "_T1"] * (1 + 1e-12):
+            fails.append("%s %s %s: T1 %.7g K is below the dew point at P1, %.7g K"
+                         % (where, item_id, p, v[p + "_T1"], v[p + "_T_dew"]))
         fire = p == "fire"
         P1 = p1_abs(setg, fire)
         if rel(v[p + "_P1_abs"] * 1e5, P1) > 1e-9:
@@ -452,7 +555,7 @@ COSTING = '''costing { method Turton; year 2026; cepci 820; cepci2001 397; usdTo
 '''
 
 
-def fixture(td, name, body, src=FIXTURE_SRC):
+def fixture(td, name, body, src=FIXTURE_SRC, edit=None):
     d = Path(td) / name
     case_records.copytree(src, d)
     for x in ("design", "converged", "reports", "expected"):
@@ -461,6 +564,13 @@ def fixture(td, name, body, src=FIXTURE_SRC):
             shutil.rmtree(p)
         elif p.exists():
             p.unlink()
+    if edit:
+        #  (file, old, new): the case's own text changed at one place.
+        f = d / edit[0]
+        t = f.read_text()
+        if t.count(edit[1]) != 1:
+            raise RuntimeError("%s: %r is not there once" % (f, edit[1]))
+        f.write_text(t.replace(edit[1], edit[2]))
     (d / "system" / "postDict").write_text("sizing\n{\n    units\n    (\n" + body
                                            + "    );\n}\n" + COSTING)
     r = subprocess.run([str(ROOT / "choupoSolve"), "."], capture_output=True, text=True,
@@ -564,9 +674,14 @@ HX = '''        { unitName hx;  type shellTubeHX;  material carbonSteel;
 def arm_d():
     n = 0
     with tempfile.TemporaryDirectory() as td:
-        for orient, lying in (("horizontal", 1.0), ("vertical", 0.0)):
-            d, out, rc = fixture(td, "drum_" + orient,
-                                 DRUM % {"pd": "3.0", "orient": orient, "scen": DRUM_SCEN}, DRUM_SRC)
+        #  The third drum runs at 2 bar abs: its liquid, at its bubble point
+        #  there, flashes across a valve that opens to the atmosphere.
+        for orient, lying, T, flashes in (("horizontal", 1.0, 370.0, 0), ("vertical", 0.0, 370.0, 0),
+                                          ("horizontal", 1.0, 395.0, 1)):
+            d, out, rc = fixture(td, "drum_%s_%d" % (orient, T),
+                                 DRUM % {"pd": "3.0", "orient": orient, "scen": DRUM_SCEN}, DRUM_SRC,
+                                 edit=("system/flowsheetDict", "T 370.0 K;  P 1.0 bar;",
+                                       "T %g K;  P %d bar;" % (T, 1 + flashes)))
             n += 1
             items = equipment(out)
             if rc != 0 or "drum/psv" not in items:
@@ -577,6 +692,23 @@ def arm_d():
             if shell is None or shell["values"]["horizontal"] != lying:
                 fails.append("(d) the drum declared %s does not publish horizontal %g" % (orient, lying))
             check_valve("drum/psv", items["drum/psv"], items, "(d) " + orient)
+            #  The relieving states, recomputed from the records (ideal witness).
+            bt = Ideal("benzene", "toluene")
+            v = items["drum/psv"]["values"]
+            y, x = mole_fractions(d, "vapor"), mole_fractions(d, "liquid")
+            for what, got, want in (
+                    ("the blocked vapour's T1", v.get("blocked_vapor_T1", 0.0),
+                     max(T, bt.dew(y, v["blocked_vapor_P1_abs"] * 1e5))),
+                    ("the blocked liquid's bubble pressure", v.get("blocked_liquid_P_bubble", 0.0),
+                     bt.p_bubble(x, T) / 1e5),
+                    ("the fire case's boiling point", v["fire_T1"], bt.bubble(x, v["fire_P1_abs"] * 1e5)),
+                    ("the fire case's latent heat", v["fire_lambda"],
+                     bt.latent({n: x[n] * bt.psat(n, v["fire_T1"]) / v["fire_P1_abs"] / 1e5 for n in x}, v["fire_T1"]))):
+                if rel(got, want) > 1e-5:
+                    fails.append("(d) %s drum: %s is %.8g, the records give %.8g" % (orient, what, got, want))
+            if flashing_rows(d, "drum/psv", items["drum/psv"], "(d) " + orient) != flashes:
+                fails.append("(d) the %s drum at %d bar abs: %d row(s) should flash in the valve"
+                             % (orient, 1 + flashes, flashes))
         d, out, rc = fixture(td, "hx_open", HX % {"pd": "1.0",
                              "scen": "{ scenario blockedOutlet; outlet hotOut; }"}, HX_SRC)
         n += 1
