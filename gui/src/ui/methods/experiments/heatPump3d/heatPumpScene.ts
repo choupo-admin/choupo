@@ -19,7 +19,7 @@
  */
 import type { RunResult } from "../../../../adapters/SolverAdapter.js";
 import {
-  COMPRESSOR, CONDENSER, EVAPORATOR, STATES, VALVE, bar, carnot, carnotFraction, condenserZones, cops, energy, evaporatorSuperheatShare,
+  COMPRESSOR, CONDENSER, EVAPORATOR, STATES, VALVE, carnot, carnotFraction, condenserZones, cops, energy, evaporatorSuperheatShare,
   exergyLedger, g3, g4, g5, kpi, liquidVolumeShare, state, type StateRow,
   KNOBS,
 } from "../../heatPumpCycleFacts.js";
@@ -28,6 +28,13 @@ import { clamp01, temperatureScale, tintPosition, type TintScale } from "../scen
 
 /** Drawing scales: the thermometers (K, the hottest corner prints 688.9 K) and the two dials (bar, from the measured box). */
 export const HP_SCALES = { T: { lo: 230, hi: 700 }, pLow: 8, pHigh: 40 } as const;
+/** The dials of a cycle: the unit they are read in, its size in Pa, the full scale and the ticks of each.  The thermometers are common. */
+export interface HpDials { unit: "bar" | "kPa"; Pa: number; low: { max: number; minor: number; major: number }; high: { max: number; minor: number; major: number } }
+export const HP_DIALS: Record<"ammonia" | "water", HpDials> = {
+  ammonia: { unit: "bar", Pa: 1e5, low: { max: HP_SCALES.pLow, minor: 1, major: 2 }, high: { max: HP_SCALES.pHigh, minor: 5, major: 10 } },
+  //  water under vacuum (cold-from-heat): 0.87 to 2.3 kPa in the evaporator, 4.2 to 9.6 kPa in the condenser
+  water: { unit: "kPa", Pa: 1e3, low: { max: 4, minor: 0.5, major: 1 }, high: { max: 12, minor: 1, major: 2 } },
+};
 export const GAUGE_ARC = { from: -0.75 * Math.PI, to: 0.75 * Math.PI } as const;
 export const gaugeAngle = (bar_: number, max: number): number => GAUGE_ARC.from + (GAUGE_ARC.to - GAUGE_ARC.from) * clamp01(bar_ / max);
 export const thermoFraction = (T: number): number => clamp01((T - HP_SCALES.T.lo) / (HP_SCALES.T.hi - HP_SCALES.T.lo));
@@ -78,9 +85,9 @@ export const HP_GRIPS: readonly GripSpec[] = KNOBS.map((k) => ({ id: k.id, unit:
 export type HpSceneState = Record<string, number>;
 export type Organ = "evaporator" | "compressor" | "condenser" | "valve";
 export const ORGANS: readonly Organ[] = ["valve", "evaporator", "compressor", "condenser"];
-export type Phase = "liquid" | "two-phase" | "vapour";
+export type Phase = "liquid" | "two-phase" | "vapor";
 /** The phase of a state, from the engine's vapour fraction. */
-export const phaseOf = (vf: number): Phase => (vf <= 1e-9 ? "liquid" : vf >= 1 - 1e-9 ? "vapour" : "two-phase");
+export const phaseOf = (vf: number): Phase => (vf <= 1e-9 ? "liquid" : vf >= 1 - 1e-9 ? "vapor" : "two-phase");
 
 export const HP_BANNER =
   "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s): the tint is temperature, the phase follows its vapor fraction, the condenser zones its duties.  The devices, pipes, compressor's mechanism, beads, speed and liquid level are a drawing, not to scale.";
@@ -130,21 +137,21 @@ export function condenserSlices(s: HpSceneState, n: number = HP_DRAW.slices): Sl
 }
 
 /** Beads along a pipe: the count by the engine's phase (dense where liquid, sparse where vapour), the mist after the valve by its vapour fraction. */
-export const beadCount = (vf: number): number => (phaseOf(vf) === "liquid" ? HP_DRAW.beadMax : phaseOf(vf) === "vapour" ? 5 : 8);
+export const beadCount = (vf: number): number => (phaseOf(vf) === "liquid" ? HP_DRAW.beadMax : phaseOf(vf) === "vapor" ? 5 : 8);
 export const mistCount = (vf2: number): number => Math.round(clamp01(vf2) * HP_DRAW.mistMax);
 /** Illustrative bead speed (pipe lengths per second): slow in liquid, fast in vapour.  A drawing. */
-export const beadSpeed = (vf: number): number => (phaseOf(vf) === "liquid" ? 0.08 : phaseOf(vf) === "vapour" ? 0.22 : 0.15);
+export const beadSpeed = (vf: number): number => (phaseOf(vf) === "liquid" ? 0.08 : phaseOf(vf) === "vapor" ? 0.22 : 0.15);
 
 /** The width of each energy arrow, metres: ONE scale, the widest is `arrowMax`. */
 export const arrowWidth = (a: number): number => HP_DRAW.arrowMax * clamp01(a);
 
 /** The instruments: four thermometers (stream T) and two dials (stream P), each with the number it reads. */
-export interface Instrument { id: string; kind: "thermometer" | "dial"; value: number; unit: "K" | "bar"; fraction: number; label: string }
-export function instruments(s: HpSceneState): Instrument[] {
+export interface Instrument { id: string; kind: "thermometer" | "dial"; value: number; unit: "K" | HpDials["unit"]; fraction: number; label: string }
+export function instruments(s: HpSceneState, d: HpDials = HP_DIALS.ammonia): Instrument[] {
   const out: Instrument[] = [];
   for (let n = 1; n <= 4; n++) out.push({ id: `thermometer-${n}`, kind: "thermometer", value: s[`T${n}`]!, unit: "K", fraction: thermoFraction(s[`T${n}`]!), label: `${g5(s[`T${n}`]!)} K` });
-  out.push({ id: "dial-low", kind: "dial", value: s.Plow! / 1e5, unit: "bar", fraction: clamp01(s.Plow! / 1e5 / HP_SCALES.pLow), label: `${g5(bar(s.Plow!))} bar` });
-  out.push({ id: "dial-high", kind: "dial", value: s.Phigh! / 1e5, unit: "bar", fraction: clamp01(s.Phigh! / 1e5 / HP_SCALES.pHigh), label: `${g5(bar(s.Phigh!))} bar` });
+  out.push({ id: "dial-low", kind: "dial", value: s.Plow! / d.Pa, unit: d.unit, fraction: clamp01(s.Plow! / d.Pa / d.low.max), label: `${g5(s.Plow! / d.Pa)} ${d.unit}` });
+  out.push({ id: "dial-high", kind: "dial", value: s.Phigh! / d.Pa, unit: d.unit, fraction: clamp01(s.Phigh! / d.Pa / d.high.max), label: `${g5(s.Phigh! / d.Pa)} ${d.unit}` });
   return out;
 }
 /** The isentropic-outlet mark on the discharge thermometer: its fraction on the same scale and its label. */
@@ -167,28 +174,30 @@ export function badgeRows(cycle: RunResult | null | undefined): CardRow[] {
   ];
 }
 /** The card of the picked organ: every line a row of the run (engine) or a marked page quotient. */
-export function organCard(cycle: RunResult | null | undefined, dome: RunResult | null | undefined, organ: Organ): CardRow[] {
+export function organCard(cycle: RunResult | null | undefined, dome: RunResult | null | undefined, organ: Organ, d: HpDials = HP_DIALS.ammonia): CardRow[] {
   const k = (u: string, key: string): string => g5(kpi(cycle, u, key));
   const lg = exergyLedger(cycle);
   const destroyed = { valve: lg.valve, evaporator: lg.evaporator, compressor: lg.compressor, condenser: lg.condenser }[organ];
-  const exergy = row("exergy destroyed", `${g4(destroyed)} kW`);
+  //  a recorded row keeps no exergy ledger: the line is left out, never drawn as a dash
+  const exergy = destroyed === null ? [] : [row("exergy destroyed", `${g4(destroyed)} kW`)];
+  const p = (Pa: number | null): string => g5(Pa === null ? null : Pa / d.Pa);
   if (organ === "valve") {
     const a = state(cycle, VALVE.inlet), b = state(cycle, VALVE.outlet);
-    return [row("P in, P out", `${g5(bar(a.P))} bar, ${g5(bar(b.P))} bar`), row("T in, T out", `${g5(a.T)} K, ${g5(b.T)} K`),
+    return [row("P in, P out", `${p(a.P)} ${d.unit}, ${p(b.P)} ${d.unit}`), row("T in, T out", `${g5(a.T)} K, ${g5(b.T)} K`),
       row("vapor fraction after the valve (mass)", g4(kpi(cycle, VALVE.unit, "vf"))),
-      row("liquid share of the volume after the valve", g3(liquidVolumeShare(cycle)), "page"), exergy];
+      row("liquid share of the volume after the valve", g3(liquidVolumeShare(cycle)), "page"), ...exergy];
   }
   if (organ === "evaporator") {
     return [row("saturation temperature", `${k(EVAPORATOR.unit, "Tsat")} K`), row("duty", `${g4(kpi(cycle, EVAPORATOR.unit, "Q_kW"))} kW`),
       row("latent, sensible", `${g4(kpi(cycle, EVAPORATOR.unit, "Q_latent_kW"))} kW, ${g4(kpi(cycle, EVAPORATOR.unit, "Q_sensible_kW"))} kW`),
-      row("vapor fraction in, out", `${g4(kpi(cycle, EVAPORATOR.unit, "vf_in"))}, ${g4(kpi(cycle, EVAPORATOR.unit, "vf_out"))}`), exergy];
+      row("vapor fraction in, out", `${g4(kpi(cycle, EVAPORATOR.unit, "vf_in"))}, ${g4(kpi(cycle, EVAPORATOR.unit, "vf_out"))}`), ...exergy];
   }
   if (organ === "compressor") {
     return [row("shaft work", `${g4(kpi(cycle, COMPRESSOR.unit, "W_shaft_kW"))} kW`), row("T in, T out", `${k(COMPRESSOR.unit, "T_in")} K, ${k(COMPRESSOR.unit, "T_out")} K`),
-      row("T out, isentropic", `${k(COMPRESSOR.unit, "T_out_isen")} K`), row("pressure ratio, efficiency", `${g4(kpi(cycle, COMPRESSOR.unit, "ratio"))}, ${g4(kpi(cycle, COMPRESSOR.unit, "eta_isen"))}`), exergy];
+      row("T out, isentropic", `${k(COMPRESSOR.unit, "T_out_isen")} K`), row("pressure ratio, efficiency", `${g4(kpi(cycle, COMPRESSOR.unit, "ratio"))}, ${g4(kpi(cycle, COMPRESSOR.unit, "eta_isen"))}`), ...exergy];
   }
   const z = condenserZones(cycle, dome);
   return [row("duty", `${g4(kpi(cycle, CONDENSER.unit, "Q_kW"))} kW`), row("latent, sensible", `${g4(kpi(cycle, CONDENSER.unit, "Q_latent_kW"))} kW, ${g4(kpi(cycle, CONDENSER.unit, "Q_sensible_kW"))} kW`),
     row("desuperheating, subcooling", `${g4(z?.desup ?? null)} kW, ${g4(z?.sub ?? null)} kW`, "page"),
-    row("T in, T out, saturation", `${k(CONDENSER.unit, "T_in")} K, ${k(CONDENSER.unit, "T_out")} K, ${k(CONDENSER.unit, "Tsat")} K`), exergy];
+    row("T in, T out, saturation", `${k(CONDENSER.unit, "T_in")} K, ${k(CONDENSER.unit, "T_out")} K, ${k(CONDENSER.unit, "Tsat")} K`), ...exergy];
 }

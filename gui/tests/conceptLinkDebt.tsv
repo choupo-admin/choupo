@@ -57,6 +57,7 @@ overpressure	recovery	other-sense	power recovery and the pressure recovery of a 
 materials	recovery	other-sense	a sulphur-recovery reactor, a unit of a plant, not the fraction of a feed component that reaches a product
 process-safety	le-chatelier	other-sense	a book's name for the tendency of a system to push back against a change, quoted as a saying about plants and organisations, not the shift of a chemical equilibrium
 correlation-simplicity	convergence-criterion	other-sense	the tolerance a design accepts on a correlation (plus or minus 20 to 30 percent), not an iteration stop
+networks-in-thermodynamics	convergence-criterion	other-sense	the error a design accepts on a predicted mixture (2 K, 15 % of each mass fraction), not an iteration stop
 cosmo-sac-theory	residual	other-sense	the residual part of a split ln gamma = combinatorial + residual (COSMO-SAC), not the error of an equation
 dryer-selection	convergence-criterion	other-sense	the product's tolerance of temperature and time (a material property), not an iteration stop
 local-composition	residual	other-sense	the residual part of a split ln gamma = combinatorial + residual (UNIQUAC), not the error of an equation

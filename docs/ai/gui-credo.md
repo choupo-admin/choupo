@@ -836,6 +836,18 @@ this Credo before proposing**.
   own index; typing filters the sections and cards live, a chapter-only match
   shows the chapter), and every live tool by section.  The home offers no
   guided sequence (Vítor, 2026-11-09).  A deep link `&tool=<id>` opens a tool directly.
+- **Glass scene** — a 3D picture inside an EduTool, built on the glass-lab kit
+  (`gui/src/ui/glassLab/`: `GlassLabView`, `mountGlassLab`).  A scene is three
+  files: a PURE module that turns a run into lengths, colours and card rows
+  (tested without a browser), a builder that makes meshes from it, and a thin
+  React component with the view buttons.  The numbers come from an engine run or
+  a recorded row; what is drawn for the eye is listed under the picture.  Rules
+  learned on the glass column (`tool=glass-column`): ONE drawing scale for all
+  the declared lengths of an apparatus, written above the picture; a button for
+  the whole view and one for the close view, always both; labels of fixed size on
+  the screen (`buildTag`, `declutterTags`); at 390 px no legend over the
+  apparatus.  Three modes (real, augmented, schematic) show the same numbers; the
+  low quality tier (a phone) must show the same colours.
 - **Guided sequence** — an ordered walk through several EduTools, each step
   with the reason it comes there (`METHOD_PATHS`).  No longer offered on the
   home or the landing (2026-11-09); it opens only from a `&path=` link, and

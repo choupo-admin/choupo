@@ -346,6 +346,10 @@ same mixture (\code{column35\_glass\_column}, fifteen stages), or the pilot at t
 of the more volatile component in its liquid, the arrow widths of the schematic proportional to the molar flows, a click on a plate opening
 its card with $T$, $x$, $y$, $L$, $V$ and the plate's rating, every row naming its origin (engine or page).  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
 WebGL2 the page draws the two-and-a-half-dimensional figure of the same model.
+\emph{Views and scale.}  \emph{Whole column} shows every plate in one picture, numbered from the top; \emph{Close view} goes to one plate (the one last
+clicked, or the feed plate) and \emph{Head and top plates} to the condenser and the reflux.  One drawing scale sets the bore, the plate spacing, the weir and the
+downcomer level: 1 to 1 for the pilot (0.18~m bore, plates 0.30~m apart), 1 to 7.5 for the industrial column (1.35~m bore, plates 0.50~m apart), which therefore
+appears in its own, squatter proportions and opens on the whole view.  The scale is written above the picture.
 \emph{The pilot at total reflux} (C1023, case \code{steady/distillation/totalReflux03\_glass\_pilot}, Theory Guide \code{sec:total-reflux}) is the experiment that measures
 the efficiency of the plates: the distillate line ends at a shut valve, there is no feed, no receiver and no bottoms line, and the three controls are the boil-up,
 the number of stages and the benzene in the flask.  Each run adds a row to the table of the last section: the liquids of the top and the bottom plate, the
@@ -362,8 +366,8 @@ condensate film on the condenser coil (its thickness and the number and speed of
 the case's reference duty; a drawing scale), the thickness of the
 reflux and distillate streams, the liquid level in the flask, the condenser coil, the picture of a flooded plate (a hatched band over its
 spacing, the word in the schematic's label, and a note that says that
-$x$, $y$ and $T$ are still those of an ideal stage), the drawing scale of the industrial column (its 1.35~m bore drawn as 0.18~m glass,
-said above the picture) and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
+$x$, $y$ and $T$ are still those of an ideal stage), the size of the head, the flask and the lines beside the industrial
+column, and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
 \emph{Sound} is off until the reader turns it on.  Its rates and levels follow engine numbers through the mappings of
 \file{gui/src/ui/glassLab/soundMap.ts}: the bubbling of plate $j$ follows $V_j/V_\mathrm{max}$ (rate up to 40 events per second, level the
 square of that ratio), a flooded plate sounds at full level and an octave lower, boiling follows the reboiler duty $Q_R$ against a reference
@@ -505,7 +509,7 @@ Theory: Theory Guide, \emph{Reading a column's iterations} (\theorydest{sec:colu
 
 % ---------------------------------------------------------------------
 \subsection*{The Absorption and extraction family \quad(\code{family=absorption-extraction})}
-Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
+Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); \emph{Extractor hardware} (\code{extractor-hardware}) follows the last one and turns its stages into a vessel; the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
 
@@ -684,6 +688,15 @@ component) close the chapter, each with its worked solution folded apart; it has
 Theory Guide, \emph{A process problem: boundary, streams, specifications and closure} (\theorydest{sec:process-formulation}).
 \declaredanchor{sec:process-formulation}
 
+\subsection*{Biorefinery reactions \quad(\code{tool=biorefinery-reactions})}\label{sec:edu-biorefinery-reactions}
+A handbook chapter (C215), live, in Mass, species, element and energy balances, and listed also under Chemical equilibrium and under Process synthesis.  A kilogram of sugar gives a third of the heat of a kilogram of hexane, because more than half of it is oxygen.  How can the oxygen leave, and what leaves with it?
+Nine sections with one worked example each: heat per kilogram against oxygen; the three exits of oxygen on the map of hydrogen and oxygen per carbon, with the lever rule on carbon; the electron count of a molecule and the heat per mole of electrons, a band of measured values and no law; the yields of
+mass, carbon and energy; the largest carbon yield without outside hydrogen; the hydrogen bill of a sugar and of a fat, with the CO$_2$ that comes with hydrogen made from methane; the equilibrium of the same atoms, from charcoal to hydrogen, with and without solid carbon; the quality of the heats of formation; and four numbers for
+choosing a route.  Controls choose the exit on the map, the hydrogen bought, the water and the solid carbon.  Four problems with worked solutions, a quiz of seven and the limits close the page.  Rows are marked engine, page or reference.
+The page starts no run: \file{biorefineryReactionsTable.json} holds native runs of \code{reactionGibbs} and \code{gibbsMap} on copies of \code{landscape06\_nitrogen\_fixation\_routes}, written by \file{bin/curate/c215\_biorefinery\_rows.py}.  Lactic and succinic acid are sums by hand from the heats of formation of their records.
+Theory: Theory Guide, \emph{Taking oxygen out of a sugar: atoms, electrons and heats} (\theorydest{sec:oxygen-removal-biorefinery}).
+\declaredanchor{sec:oxygen-removal-biorefinery}
+
 \subsection*{Recycle and purge \quad(\code{tool=recycle-and-purge})}\label{sec:edu-recycle-and-purge}
 The first chapter of the node \emph{Recycle, purge and bypass} of the branch \emph{Process formulation and balances}, written as a handbook
 chapter of five sections.  A flowsheet with a stream that returns has two boundaries: the outer one balances the fresh feed against the products,
@@ -733,6 +746,17 @@ Every cost is a row of a recorded native run
 the engine's, shown as the value if the price held for the plant's life.  A quiz of eleven questions and nine limits close it.
 Theory: Theory Guide, \emph{How chemical companies compete: the cost curve, contracts, geography and entry} (\theorydest{sec:chemical-competition}).
 \declaredanchor{sec:chemical-competition}
+
+\subsection*{Chemical network \quad(\code{tool=chemical-network})}\label{sec:edu-chemical-network}
+A handbook chapter of eight sections in the node \emph{Costs and risk}, after the competition.  A cell room beside a PVC plant asks the question: what must the caustic soda sell for, what happens when its
+buyer leaves, and where should the cells stand?  Each section has one worked example and one figure.  Four recipes stand side by side as bars of what enters and what leaves, three from shipped plants and one from the cell reaction.  A price walks from natural gas to
+ammonia and urea, with the gas price on a control and the years 2019 to 2025 as points against the line of the recipe.  The spread of four links is given by year, one of them negative at sold unit values.  Chlorine and caustic soda
+are drawn as a pair in the plane of their two prices.  The caustic price on a second control takes the buyer away, with the hydrogen vented or burned by a neighbor.  Three plants side by side show first the heat inside one plant and then the hydrogen and steam that
+can cross the fence.  The share of production that crosses the EU border is drawn against the boiling point, and four placements of the cell room close the story.  Four problems with worked solutions, a quiz of seven questions and five limits follow.
+The recipes are recorded native runs and the public figures are Eurostat's, both in \code{gui/src/ui/methods/chemicalNetworkTable.json}, written by \code{bin/curate/c139\_network\_rows.py}; the controls evaluate a straight line and run nothing.  The freight is synthetic.
+Theory: Theory Guide, \emph{Chemical network: recipes, spreads, coupled products and shared sites} (\theorydest{sec:chemical-network-recipes-and-pairs}).
+\declaredanchor{sec:chemical-network-recipes-and-pairs}
+
 \subsection*{Choosing a model \quad(\code{tool=choosing-a-model})}\label{sec:edu-choosing-a-model}
 Which model to choose, and which is worth developing, weighed on two pans for one decision: what a model asks and what it gives.  A handbook
 chapter in the node \emph{Regression and validation}.  Steps: the six cells of a claim; what each family asks of a molecule and of a pair against
@@ -983,6 +1007,21 @@ line, and the minimum solvent-to-feed ratio for the raffinate of the run, given 
 nearest the feed point.  Six problems, optional, come last, before the limits and the references.  Nothing waits for an answer, and
 every number carries its origin mark.
 \declaredanchor{sec:hunter-nash}
+
+\subsection*{Extractor hardware \quad(\code{tool=extractor-hardware})}\label{sec:edu-extractor-hardware}
+Every hour 10~t of water with 20~\% of acetic acid meet 20~t of methyl isobutyl ketone, and five ideal stages take out 99.5~\% of the acid.  The chapter
+asks how that becomes a machine.  Nine sections carry one worked example each: what the stage model never asks (the run with eight stages did not
+converge, and the figure shows the gap); which of the two liquids to turn into drops; one drop, by Stokes' law and by the full drag law; many
+drops, with the slip relation held to seven measured runs of a stirred column (another pair of liquids); flooding as the top of a curve, derived;
+a diameter that is a range, 1.0 to 2.3~m, with the loads of seven test columns that did run with these liquids as a second route (1.0 to
+1.9~m); the trade between surface and capacity when the rotor turns faster; height, from stage efficiencies and measured heights of a stage; and the
+settling time, the comparison of a column with a row of mixer-settlers, and a list of questions for a pilot plant.  Two controls choose a recorded
+row: the ratio of the flows (0.2 to 5) and the part of flooding (40 to 70~\%).  Four problems with worked solutions, a quiz of seven and the limits close the page.
+
+The engine gives the cascades, the densities and the viscosities.  It sizes no extractor, so drops, flooding, diameter and settlers are the page's own
+arithmetic, and each card says so.  The page starts no run: \file{extractorHardwareTable.json} is written by \file{bin/curate/c218\_extractor\_rows.py} (17~runs).
+Theory: Theory Guide, \emph{From ideal stages to a vessel: what the engine leaves to the designer} (\theorydest{sec:extractor-hardware-read}).
+\declaredanchor{sec:extractor-hardware-read}
 
 % ---------------------------------------------------------------------
 \subsection{Heat exchanger rating: effectiveness and NTU}\label{sec:edu-entu}
@@ -1325,6 +1364,22 @@ A handbook chapter of the optimisation family.  Three water-using operations wit
 Theory: Theory Guide, \emph{Water-using operations with a fixed contaminant load: the least fresh water} (\theorydest{sec:water-network}).
 \declaredanchor{sec:water-network}
 
+\subsection*{Liquid effluents \quad(\code{tool=effluent-treatment})}\label{sec:edu-effluent-treatment}
+A handbook chapter (C206), live, the first of the node \emph{Effluents and emissions} of the branch on design and economics.  It follows one water, the 5~t/h with four percent of aniline that leave the aniline plant, and asks which treatment steps bring it to the limit, in which order and at what cost.  Nine sections: the streams that leave a
+plant; the oxygen demand, the efficiency that a limit asks for and why dilution changes nothing; recovery before treatment and the order of the steps; neutralization and its narrow window; stripping, with the cooling of the water and the water that evaporates; precipitation and settling with a calcium balance; the biological basin, washout and sludge age; the load shared between oxygen and
+sludge; and the route chosen for the aniline water.  Eleven worked examples, nine figures, four problems with solutions, a quiz of seven and the limits.  Two controls choose recorded runs: the dose of caustic soda for two acids, and the sludge age from 0.2 to 20 days.
+Rows are marked engine, page, reference or assumption.  The page starts no run: \file{effluentTreatmentTable.json} holds native runs written by \file{bin/curate/c206\_effluent\_rows.py}.  The steam for the aniline water, the settler and the last chart are page arithmetic; the growth values are typical ones for sewage and the limits those of one European decision.  Nothing on the page is validated against a treatment plant.
+Theory: Theory Guide, \emph{The treatment train of a liquid effluent} (\theorydest{sec:effluent-treatment-train}).
+\declaredanchor{sec:effluent-treatment-train}
+
+\subsection*{Gas emissions \quad(\code{tool=gas-emissions})}\label{sec:edu-gas-emissions}
+A handbook chapter (C206), live, the second of the node \emph{Effluents and emissions}.  It takes two gases, the purge of the benzene plant and the solvent gas of the acetone plant, to the levels of one European decision, and asks which step does it, what each kilogram costs and what new stream is left.  Nine sections: product, fuel or waste; the normal cubic meter and the
+reference oxygen, with the correction derived from an air balance; the destruction that a level asks of a flame, with its air, heat and carbon dioxide; a lean vent, bought fuel, returned heat and the explosive limit; the ceiling and the clock of nitrogen oxides; ammonia injection and its slip; condensing a solvent, the work of cold and the question of ice; washing ammonia out; and
+dust with the decision for each gas.  Eleven worked examples, nine figures, four problems with solutions, a quiz of seven and the limits.  Two controls choose recorded runs: the air ratio, from 1.2 to 4, and the temperature of the vessel with ammonia, from 1100 to 1500~K.
+Rows are marked engine, page, reference or assumption.  The page starts no run: \file{gasEmissionsTable.json} holds native runs written by \file{bin/curate/c206\_gas\_rows.py}.  The destruction of benzene shown in the example on oxygen is declared in the case, and the page says so beside each such number; for nitrogen oxides it gives two bounds and no emission.  Nothing on the page is compared with a measured stack.
+Theory: Theory Guide, \emph{A waste gas on its way to the stack} (\theorydest{sec:gas-emissions-stack}).
+\declaredanchor{sec:gas-emissions-stack}
+
 
 \subsection*{How a heat pump works \quad(\code{tool=heat-pump-cycle})}\label{sec:edu-heat-pump-cycle}
 A handbook chapter on the vapour-compression machine (C776, slices A1 to A3), live.  It starts with the one
@@ -1366,10 +1421,15 @@ and the reversible bound of a heat-driven refrigerator from three temperatures (
 engine run of \code{steady/power/heatPump02\_water\_vacuum\_cycle} (water as the refrigerant between 5 and 40 degrees Celsius, under vacuum) gives the cold, the compressor's kilowatts, and,
 on a separate line, the watts a pump takes to lift the same mass of liquid across the same two pressures: the idea absorption is built on.
 The bound is drawn as a Carnot engine that drives a Carnot refrigerator, arrow widths to scale, and as a plot with its three temperatures as controls; the pump and the compressor as two volumes and two works, each pair on one scale.
+\emph{The glass machine on water} (C1010).  The scene of \emph{How a heat pump works} stands in the second section with water inside: four thermometers, two dials in kilopascals, the energy arrows and the card of the picked device, with two orange
+parts of its own, the evaporating temperature (278.15 to 293.15~K) and the condensing temperature (303.15 to 318.15~K), each in steps of 5~K.  Every step is a stored run of the engine, and no value is interpolated.  Its devices and pipes are a drawing.
+What the drawing cannot show, the size, has a picture of its own, behind a prediction: for the same 100~kW of cold, is the volume of vapor taken in by the water machine about 3, 30, 300 or 3000 times that of an ammonia machine?  After the
+answer, two suction pipes and the two boxes that hold the vapor of one second stand beside a ruler of one meter, all at 1 to 5: 6.28~m$^3$ and a pipe of 632~mm against 22.6~L and 37.9~mm.  A card gives the numbers of both machines and
+the three lines by hand.  The speed in both pipes, 20~m/s, is assumed.  The schematic view, and a browser without WebGL2, show the same comparison as a flat drawing.
 The absorption machine is a drawing with a box that quotes the catalogue records of its working
 pairs (the formulation of lithium bromide in water, ammonia as a dilute Henry constant) and says what the engine can calculate of one; the one heat ratio shown is a typical value quoted from DOE/EE-1608, Table~2, and a test holds that none appears without a reference id.  The steam jet reads the Laval chapter's own ejector function at its motive
 steam; the heat ratio built on it is marked mixed origin and carries the dry-perfect-gas bias; the ejector is drawn in section over its pressure and velocity, profiles that are qualitative and carry no scale.  The last figure draws, for one unit of cold, what each machine is paid and the heat the cooling water receives.  A table sets the three machines side by side, a quiz of four and three problems with worked solutions close the page.
-Rows are marked engine, page, reference or assumption.  The live path runs on the WebAssembly engine; the tests read a recorded native run.
+Rows are marked engine, page, reference or assumption.  The live path runs on the WebAssembly engine; the tests read a recorded native run.  The glass machine and the volumes read \file{coldWaterTable.json}, written by \file{bin/curate/c1010\_cold\_water\_rows.py}.
 Theory: Theory Guide, \emph{Cold from heat: the reversible bound, the pump against the compressor and the steam jet} (\theorydest{sec:cold-from-heat}).
 \declaredanchor{sec:cold-from-heat}
 
@@ -2053,10 +2113,20 @@ instability, with Reynolds' critical numbers against the engine's band.  Eleven 
 The commodity chemicals as one directed graph, written as a handbook chapter on the records of \file{data/standards/routes/} and one
 engine run, the conversion reactor of \file{tutorials/steady/reactors/screen01\_methanol\_routes}.  Eleven roots (seven organic, four
 inorganic), the mass of an input per kilogram of product $m_i=b_i/y$, chains multiplying their bands, forced co-products in the ratio of
-the equation, and hydrogen per carbon atom.  Nine sections, one per quantity: roots and routes, atom balance of a route, mass of each
+the equation, and hydrogen per carbon atom.  Ten sections, one per quantity: roots and routes, atom balance of a route, mass of each
 input per kilogram of product, chains of routes, forced co-products, dependants of a root, hydrogen per carbon atom, replacement of a
-root, status of the numbers.  The reactor carries a conversion and no yield, so at $X=1$ it evaluates the stoichiometric floor only;
-the yield band is the chapter's arithmetic, and every band is the curator's estimate and drawn as one.  Seven problems.
+root, families of routes, status of the numbers.  The reactor carries a conversion and no yield, so at $X=1$ it evaluates the stoichiometric floor only;
+the yield band is the chapter's arithmetic, and every band is the curator's estimate and drawn as one.  Nine problems.
+
+\label{sec:edu-tree-families}The section on families filters the 168 routes by the move they make: an oxidation brings oxygen in, a
+dehydration sends water out.  The chosen family is drawn in color on a map of all the substances and the other routes stay faded behind
+it.  A list gives the equation of each member and its heat of reaction, and choosing one names its substances on the map.  A table
+gives what the members share: the small molecules used and released and the atoms the carbon molecules gain, counted from the equations.
+The heat is $\Delta H=\nu_t^{-1}\sum_i\nu_i\,\Delta H_{\mathrm{f},i}$ with the heats of formation of the component records at 298.15~K, and
+83 of the 140 routes with an equation have it.  A heat below 44~kJ/mol, what one mole of water gives off when it condenses, is called
+small.  The filter files 17 routes under another family than the records do, and a table gives the reason for each: seven words had a
+single member and seven routes did not do what their word says.  A worked example reads the oxidations: all nineteen with a heat give it
+off, 1~\% of butane in a gas warms it by about 410~K without cooling, and the numbers say nothing about speed or selectivity.
 
 \subsection*{Intellectual property as competitive strategy \quad(\code{tool=ip-strategy})}\label{sec:edu-ip-strategy}
 A handbook chapter on patents, trade secrets and defensive publication as instruments of competition: the five criteria that decide
@@ -2549,6 +2619,27 @@ hydrogen to glycerol, are evaluated live by the engine, and the sensitivity of t
 Clapeyron equation.  A binary measured set is tested by recovering $\gamma_i$ from modified Raoult's law and applying the Gibbs--Duhem
 residual and Herington's area test, run live on the ethanol--water data of the bundled case \code{compare\_vle\_etoh\_water}.  Seven
 problems, three of them numerical.
+
+\subsection*{Networks inside thermodynamics \quad(\code{tool=networks-in-thermodynamics})}\label{sec:edu-networks-in-thermodynamics}
+A handbook chapter (C1075), live, the fourth of \emph{Properties and estimation}, written for a reader who knows activity coefficients and has never seen a
+neural network.  Its question is a decanter of ethyl acetate and water for which the catalogue holds no pair: what is a prediction worth, counted in the
+boiling temperature and in the mass per cent of each layer, and how is such a prediction built?  Nine sections: the decanter and three ways out; a declared
+tolerance of 2~K and 15~\% of each mass fraction, with what it costs in a reboiler and in a stripper; how much a pair of two fitted numbers can hold, on
+1-butanol and water; hinges added into a bent line; one function placed as the excess Gibbs energy, so that the Gibbs--Duhem relation holds for any network;
+one step of training by the chain rule; a molecule turned into numbers as groups, as a graph and as a line of text; the published methods with their own
+scores, each figure with its page; and what the engine does today without a pair.  Ten worked examples, of which those on the hinges, on the two activity
+coefficients from one line, on the training step and on the graph of ethyl acetate are done with a pocket calculator.  Eight figures: the predicted pair
+against the evaluated solubilities, the boiling curve and the water layer of 1-butanol and water, two hinges and their sum, a curve followed by two, four and
+eight hinges, the area test for a model inside the relation and for one outside it, the squared error against the adjustable number, ethyl acetate as groups,
+as a graph and as text, and the errors of the pair against the tolerance.  Two controls: the pair of 1-butanol and water (three fits of two numbers and the
+catalogue's record of five), and one number of a two-formula model that leaves the Gibbs--Duhem relation.  Four problems with worked solutions, a quiz of
+seven and the limits close the page.
+Rows are marked engine, page or reference.  The page starts no run: \file{networksInThermodynamicsTable.json} holds native runs of copies of
+\code{props/compare/aniline01\_water\_lle} and of \code{props/curation/curate14\_nrtl\_butanol\_water}, written by \file{bin/curate/c1075\_network\_rows.py}, and the
+evaluated solubilities as literature rows with their pages.  The miniature network is page arithmetic.  The typed pair is a network's prediction in a converted
+form; the network itself was not run, and one pair of liquids ranks no method.
+Theory: Theory Guide, \emph{A network inside the Gibbs--Duhem relation, and one predicted pair judged} (\theorydest{sec:networks-inside-thermodynamics}).
+\declaredanchor{sec:networks-inside-thermodynamics}
 
 \subsection*{Fitting and testing a binary pair: from a request to a decision \quad(\code{tool=sentence-to-decision})}\label{sec:edu-sentence-to-decision}
 A handbook chapter on one request, \emph{fit NRTL for methanol--water at 1\,atm and tell me if I can use it for a column at 0.5--1\,atm},
@@ -3439,6 +3530,16 @@ limits and alarms, balance residuals, absolute humidity as a conserved basis of 
 reconciliation (global chi-square and measurement tests), the conductance of a heat exchanger, a pump against its catalogue curve, time
 signatures, and control charts with the average run length.  A dehumidifier case history and seeded exercises with a hidden fault close
 the chapter.  Every plant is a toy computed in the chapter from declared numbers; no engine is run.
+
+\subsection*{Plant historian \quad(\code{tool=plant-historian})}\label{sec:edu-plant-historian}
+A handbook chapter (C132), live, placed after \emph{Fault detection and diagnosis}.  Fourteen days of the record of a steam-heated water tank under two controllers: five events happen, the alarm rings eight times, and the reader has to say when
+each event began and what it was.  Nine sections: what a historian keeps, and normal as a band; the trouble that a working loop moves into its own output; two questions for every change, the heat balance and the conductance of the wall; windows and baselines; then
+two slow and two fast events, each asked before it is explained; and the count of what the alarm saw.  Eight worked examples, among them the days left before the jacket reaches its limit.  Two controls: one time cursor shared by all the figures, and an answer desk for each event (a day and one of four causes).
+A solution stays folded until the reader has answered, asks for it, or turns on \emph{show all answers}; on paper everything is shown.  For the two slow events a second run of the plant tells the other story that fits, and one number separates the two.  Four problems with worked solutions, a quiz of seven and the limits close the page.
+Rows are marked engine, page or assumption.  The page starts no run: \file{plantHistorianTable.json} holds some 210 native runs of a tank written from \code{ctrl/ctrl21\_tank\_level\_control}, by \file{bin/curate/c132\_historian\_rows.py}.
+This is a simulated plant: noise, meter errors and gaps are added to the finished runs with a fixed seed.
+Theory: Theory Guide, \emph{A diagnosis from a record} (\theorydest{sec:historian-diagnosis}).
+\declaredanchor{sec:historian-diagnosis}
 
 \subsection*{Quality control \quad(\code{tool=quality-control})}\label{sec:edu-quality-control}
 A handbook chapter (C416), live, placed after \emph{Fault detection and diagnosis}.  A shift reactor makes 6.0\,\% CO on average, the customer accepts 6.5\,\%, and one lot in eighty fails: which input makes the bad

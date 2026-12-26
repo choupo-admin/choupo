@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 423,
-  "linkCount": 1843,
-  "chapterCount": 193,
+  "conceptCount": 453,
+  "linkCount": 1898,
+  "chapterCount": 200,
   "concepts": [
     {
       "id": "exact-differential",
@@ -799,6 +799,10 @@
       "title": "Absorption: dissolve, pump, boil out",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "absorption-chiller",
           "marks": 1
         },
@@ -846,6 +850,204 @@
       "toolLabel": "Cold from heat",
       "key": "the-steam-jet-an-ejector-for-a-compressor",
       "title": "The steam jet: an ejector for a compressor",
+      "linkedFrom": []
+    },
+    {
+      "id": "chemical-oxygen-demand",
+      "name": "Chemical oxygen demand",
+      "terms": [
+        "chemical oxygen demand"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-limit-counts-milligrams-a-river-counts-kilograms",
+      "title": "A limit counts milligrams, a river counts kilograms",
+      "linkedFrom": []
+    },
+    {
+      "id": "abatement-efficiency",
+      "name": "Abatement efficiency",
+      "terms": [
+        "abatement efficiency"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-limit-counts-milligrams-a-river-counts-kilograms",
+      "title": "A limit counts milligrams, a river counts kilograms",
+      "linkedFrom": []
+    },
+    {
+      "id": "washout",
+      "name": "Washout of organisms",
+      "terms": [
+        "washout of the organisms",
+        "washout of organisms"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-tank-that-grows-its-own-catalyst",
+      "title": "A tank that grows its own catalyst",
+      "linkedFrom": []
+    },
+    {
+      "id": "sludge-age",
+      "name": "Sludge age",
+      "terms": [
+        "sludge age"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-tank-that-grows-its-own-catalyst",
+      "title": "A tank that grows its own catalyst",
+      "linkedFrom": []
+    },
+    {
+      "id": "monod-equation",
+      "name": "Monod equation",
+      "terms": [
+        "Monod equation",
+        "Monod's equation"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "a-tank-that-grows-its-own-catalyst",
+      "title": "A tank that grows its own catalyst",
+      "linkedFrom": []
+    },
+    {
+      "id": "activated-sludge",
+      "name": "Activated sludge",
+      "terms": [
+        "activated sludge"
+      ],
+      "not": [],
+      "tool": "effluent-treatment",
+      "toolLabel": "Liquid effluents",
+      "key": "oxygen-or-sludge-the-load-goes-somewhere",
+      "title": "Oxygen or sludge: the load goes somewhere",
+      "linkedFrom": []
+    },
+    {
+      "id": "neural-network",
+      "name": "Neural network",
+      "terms": [
+        "neural network",
+        "neural networks"
+      ],
+      "not": [],
+      "tool": "networks-in-thermodynamics",
+      "toolLabel": "Networks inside thermodynamics",
+      "key": "from-a-straight-line-to-a-bent-line",
+      "title": "From a straight line to a bent line",
+      "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "backpropagation",
+      "name": "Backpropagation",
+      "terms": [
+        "backpropagation"
+      ],
+      "not": [],
+      "tool": "networks-in-thermodynamics",
+      "toolLabel": "Networks inside thermodynamics",
+      "key": "one-step-of-training-by-hand",
+      "title": "One step of training, by hand",
+      "linkedFrom": []
+    },
+    {
+      "id": "overfitting",
+      "name": "Overfitting",
+      "terms": [
+        "overfitting"
+      ],
+      "not": [],
+      "tool": "networks-in-thermodynamics",
+      "toolLabel": "Networks inside thermodynamics",
+      "key": "one-step-of-training-by-hand",
+      "title": "One step of training, by hand",
+      "linkedFrom": []
+    },
+    {
+      "id": "normal-cubic-meter",
+      "name": "Normal cubic meter",
+      "terms": [
+        "normal cubic meter",
+        "normal cubic meters"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "a-milligram-in-which-cubic-meter",
+      "title": "A milligram in which cubic meter?",
+      "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "reference-oxygen",
+      "name": "Reference oxygen level",
+      "terms": [
+        "reference oxygen level",
+        "reference oxygen"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "a-milligram-in-which-cubic-meter",
+      "title": "A milligram in which cubic meter?",
+      "linkedFrom": []
+    },
+    {
+      "id": "air-ratio",
+      "name": "Air ratio",
+      "terms": [
+        "air ratio"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "a-milligram-in-which-cubic-meter",
+      "title": "A milligram in which cubic meter?",
+      "linkedFrom": []
+    },
+    {
+      "id": "thermal-nox",
+      "name": "Thermal nitrogen oxide",
+      "terms": [
+        "thermal nitrogen oxide",
+        "thermal nitrogen oxides"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "nitrogen-oxides-a-ceiling-and-a-clock",
+      "title": "Nitrogen oxides: a ceiling and a clock",
+      "linkedFrom": []
+    },
+    {
+      "id": "ammonia-slip",
+      "name": "Ammonia slip",
+      "terms": [
+        "ammonia slip"
+      ],
+      "not": [],
+      "tool": "gas-emissions",
+      "toolLabel": "Gas emissions",
+      "key": "ammonia-takes-the-oxide-out-in-a-narrow-window",
+      "title": "Ammonia takes the oxide out, in a narrow window",
       "linkedFrom": []
     },
     {
@@ -1075,6 +1277,10 @@
           "marks": 1
         },
         {
+          "tool": "biorefinery-reactions",
+          "marks": 1
+        },
+        {
           "tool": "logic-and-measurement",
           "marks": 1
         },
@@ -1273,6 +1479,10 @@
       "title": "Correlated values: vapor pressure and the acentric factor",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "open-molecular-tools",
           "marks": 1
         },
@@ -1323,6 +1533,10 @@
       "key": "area-test-of-herington",
       "title": "Area test of Herington",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "four-ways-mixture",
           "marks": 1
@@ -1458,6 +1672,10 @@
       "key": "the-activity-coefficient-and-the-excess-gibbs-energy",
       "title": "The activity coefficient and the excess Gibbs energy",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "calorimetry",
           "marks": 1
@@ -1782,6 +2000,10 @@
       "title": "NRTL equation",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "property-data-sources",
           "marks": 1
         },
@@ -1867,6 +2089,10 @@
       "key": "uniquac-equation",
       "title": "UNIQUAC equation",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "open-molecular-tools",
           "marks": 1
@@ -2070,6 +2296,10 @@
       "title": "Activity coefficient by group contributions",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "open-molecular-tools",
           "marks": 1
         },
@@ -2099,6 +2329,10 @@
         },
         {
           "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "extractor-hardware",
           "marks": 1
         },
         {
@@ -2157,6 +2391,10 @@
       "key": "design-heuristic",
       "title": "Design heuristic",
       "linkedFrom": [
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
         {
           "tool": "stages-to-hardware",
           "marks": 1
@@ -2266,6 +2504,10 @@
           "marks": 1
         },
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "recycle-and-purge",
           "marks": 1
         },
@@ -2349,6 +2591,10 @@
         },
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "effluent-treatment",
           "marks": 1
         },
         {
@@ -2841,7 +3087,12 @@
       "toolLabel": "Competition",
       "key": "the-cost-curve-and-who-sets-the-price",
       "title": "The cost curve and who sets the price",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "operating-rate",
@@ -2960,7 +3211,12 @@
       "toolLabel": "Competition",
       "key": "which-market-a-plant-serves",
       "title": "Which market a plant serves",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "import-parity",
@@ -2993,7 +3249,12 @@
       "toolLabel": "Competition",
       "key": "which-market-a-plant-serves",
       "title": "Which market a plant serves",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "barrier-to-entry",
@@ -3027,6 +3288,53 @@
       "linkedFrom": []
     },
     {
+      "id": "chemical-network",
+      "name": "Chemical network",
+      "terms": [
+        "chemical network",
+        "chemical networks"
+      ],
+      "not": [],
+      "tool": "chemical-network",
+      "toolLabel": "Network",
+      "key": "a-plant-is-a-recipe",
+      "title": "A plant is a recipe",
+      "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "unit-value",
+      "name": "Sold unit value",
+      "terms": [
+        "sold unit value",
+        "sold unit values"
+      ],
+      "not": [],
+      "tool": "chemical-network",
+      "toolLabel": "Network",
+      "key": "a-price-walks-down-a-chain",
+      "title": "A price walks down a chain",
+      "linkedFrom": []
+    },
+    {
+      "id": "coupled-products",
+      "name": "Coupled products",
+      "terms": [
+        "coupled products",
+        "coupled product"
+      ],
+      "not": [],
+      "tool": "chemical-network",
+      "toolLabel": "Network",
+      "key": "two-products-from-one-current",
+      "title": "Two products from one current",
+      "linkedFrom": []
+    },
+    {
       "id": "model-parameter",
       "name": "Model parameter",
       "terms": [
@@ -3054,6 +3362,10 @@
       "key": "what-each-family-asks-and-what-the-catalogue-holds",
       "title": "What each family asks, and what the catalogue holds",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "property-data-sources",
           "marks": 1
@@ -3089,6 +3401,10 @@
       "key": "what-each-family-asks-and-what-the-catalogue-holds",
       "title": "What each family asks, and what the catalogue holds",
       "linkedFrom": [
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
         {
           "tool": "choosing-a-model",
           "marks": 1
@@ -3269,6 +3585,10 @@
       "title": "What a logarithmic scale hides, and what a balance does not prove",
       "linkedFrom": [
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "choosing-a-model",
           "marks": 1
         },
@@ -3282,6 +3602,10 @@
         },
         {
           "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "extractor-hardware",
           "marks": 1
         },
         {
@@ -3321,6 +3645,10 @@
           "marks": 1
         },
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "calorimetry",
           "marks": 2
         },
@@ -3354,6 +3682,10 @@
         },
         {
           "tool": "phases-in-contact",
+          "marks": 1
+        },
+        {
+          "tool": "biorefinery-reactions",
           "marks": 1
         },
         {
@@ -3609,6 +3941,10 @@
       "title": "What cannot vary independently",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "property-trust",
           "marks": 1
         },
@@ -3807,6 +4143,18 @@
       "linkedFrom": [
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
+          "tool": "gas-emissions",
           "marks": 1
         },
         {
@@ -5091,6 +5439,10 @@
       "title": "The first bubble and the last drop",
       "linkedFrom": [
         {
+          "tool": "networks-in-thermodynamics",
+          "marks": 1
+        },
+        {
           "tool": "database-to-parameters",
           "marks": 1
         },
@@ -5116,6 +5468,10 @@
         },
         {
           "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "extractor-hardware",
           "marks": 1
         }
       ]
@@ -5174,6 +5530,48 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "higher-heating-value",
+      "name": "Higher heating value",
+      "terms": [
+        "higher heating value",
+        "higher heating values"
+      ],
+      "not": [],
+      "tool": "biorefinery-reactions",
+      "toolLabel": "Biorefinery reactions",
+      "key": "oxygen-weighs-and-does-not-burn",
+      "title": "Oxygen weighs and does not burn",
+      "linkedFrom": []
+    },
+    {
+      "id": "van-krevelen-diagram",
+      "name": "Van Krevelen diagram",
+      "terms": [
+        "van Krevelen diagram",
+        "van Krevelen plot"
+      ],
+      "not": [],
+      "tool": "biorefinery-reactions",
+      "toolLabel": "Biorefinery reactions",
+      "key": "three-exits-on-one-map",
+      "title": "Three exits on one map",
+      "linkedFrom": []
+    },
+    {
+      "id": "degree-of-reduction",
+      "name": "Degree of reduction",
+      "terms": [
+        "degree of reduction",
+        "degrees of reduction"
+      ],
+      "not": [],
+      "tool": "biorefinery-reactions",
+      "toolLabel": "Biorefinery reactions",
+      "key": "count-the-electrons",
+      "title": "Count the electrons",
+      "linkedFrom": []
     },
     {
       "id": "recycle-ratio",
@@ -5558,7 +5956,15 @@
           "marks": 1
         },
         {
+          "tool": "chemical-network",
+          "marks": 1
+        },
+        {
           "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "biorefinery-reactions",
           "marks": 1
         },
         {
@@ -5659,6 +6065,10 @@
       "key": "the-equilibrium-constant-from-the-chemical-potentials",
       "title": "The equilibrium constant from the chemical potentials",
       "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        },
         {
           "tool": "operating-window",
           "marks": 1
@@ -6017,6 +6427,10 @@
       "title": "pH as an activity",
       "linkedFrom": [
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "sour-water",
           "marks": 1
         },
@@ -6284,6 +6698,10 @@
           "marks": 1
         },
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "stages-to-hardware",
           "marks": 1
         },
@@ -6329,6 +6747,10 @@
         },
         {
           "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "extractor-hardware",
           "marks": 1
         },
         {
@@ -6395,6 +6817,10 @@
       "key": "the-equilibrium-stage-and-the-departure-from-it",
       "title": "The equilibrium stage and the departure from it",
       "linkedFrom": [
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
         {
           "tool": "ponchon-savarit",
           "marks": 1
@@ -6472,6 +6898,10 @@
           "marks": 1
         },
         {
+          "tool": "extractor-hardware",
+          "marks": 1
+        },
+        {
           "tool": "column-control",
           "marks": 1
         },
@@ -6505,6 +6935,10 @@
         },
         {
           "tool": "hunter-nash",
+          "marks": 1
+        },
+        {
+          "tool": "extractor-hardware",
           "marks": 1
         }
       ]
@@ -7404,6 +7838,10 @@
         },
         {
           "tool": "fault-diagnosis",
+          "marks": 1
+        },
+        {
+          "tool": "plant-historian",
           "marks": 1
         },
         {
@@ -8819,6 +9257,10 @@
       "title": "Regeneration and the cycle",
       "linkedFrom": [
         {
+          "tool": "gas-emissions",
+          "marks": 1
+        },
+        {
           "tool": "syngas",
           "marks": 1
         },
@@ -8865,6 +9307,10 @@
       "title": "Absorption factor and stripping factor",
       "linkedFrom": [
         {
+          "tool": "effluent-treatment",
+          "marks": 1
+        },
+        {
           "tool": "packing-correlations",
           "marks": 1
         },
@@ -8895,6 +9341,10 @@
       "key": "differential-balance-and-the-transfer-unit",
       "title": "Differential balance and the transfer unit",
       "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        },
         {
           "tool": "stages-to-hardware",
           "marks": 1
@@ -9217,6 +9667,10 @@
           "marks": 2
         },
         {
+          "tool": "chemical-network",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         }
@@ -9285,6 +9739,10 @@
         },
         {
           "tool": "fault-diagnosis",
+          "marks": 1
+        },
+        {
+          "tool": "plant-historian",
           "marks": 1
         },
         {
@@ -9442,6 +9900,20 @@
       "toolLabel": "Freeze drying: where the vapor goes",
       "key": "chamber-pressure-set-by-a-nitrogen-bleed",
       "title": "Chamber pressure set by a nitrogen bleed",
+      "linkedFrom": []
+    },
+    {
+      "id": "process-historian",
+      "name": "Process historian",
+      "terms": [
+        "process historian",
+        "plant historian"
+      ],
+      "not": [],
+      "tool": "plant-historian",
+      "toolLabel": "Plant historian",
+      "key": "a-record-is-not-a-snapshot",
+      "title": "A record is not a snapshot",
       "linkedFrom": []
     },
     {
@@ -9788,6 +10260,10 @@
         },
         {
           "tool": "fluidised-beds",
+          "marks": 1
+        },
+        {
+          "tool": "extractor-hardware",
           "marks": 1
         },
         {
@@ -10469,6 +10945,10 @@
       "title": "Excess, yield and selectivity",
       "linkedFrom": [
         {
+          "tool": "biorefinery-reactions",
+          "marks": 1
+        },
+        {
           "tool": "levenspiel",
           "marks": 1
         },
@@ -10888,6 +11368,10 @@
           "marks": 1
         },
         {
+          "tool": "extractor-hardware",
+          "marks": 1
+        },
+        {
           "tool": "solid-liquid-separation",
           "marks": 1
         }
@@ -10976,6 +11460,125 @@
         },
         {
           "tool": "condensing-through-air",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "dispersed-phase",
+      "name": "Dispersed phase and continuous phase",
+      "terms": [
+        "dispersed phase",
+        "continuous phase"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "which-liquid-becomes-drops",
+      "title": "Which liquid becomes drops",
+      "linkedFrom": []
+    },
+    {
+      "id": "drop-holdup",
+      "name": "Holdup of the drops",
+      "terms": [
+        "holdup of the drops"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "many-drops-holdup-and-slip",
+      "title": "Many drops: holdup and slip",
+      "linkedFrom": [
+        {
+          "tool": "extractor-hardware",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "slip-velocity",
+      "name": "Slip velocity",
+      "terms": [
+        "slip velocity",
+        "slip velocities"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "many-drops-holdup-and-slip",
+      "title": "Many drops: holdup and slip",
+      "linkedFrom": []
+    },
+    {
+      "id": "characteristic-velocity",
+      "name": "Characteristic velocity of the drops",
+      "terms": [
+        "characteristic velocity of the drops"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "many-drops-holdup-and-slip",
+      "title": "Many drops: holdup and slip",
+      "linkedFrom": []
+    },
+    {
+      "id": "extractor-flooding",
+      "name": "Flooding of an extractor",
+      "terms": [
+        "flooding of an extractor"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "flooding-is-the-top-of-a-curve",
+      "title": "Flooding is the top of a curve",
+      "linkedFrom": []
+    },
+    {
+      "id": "hets",
+      "name": "HETS (height equivalent to a theoretical stage)",
+      "terms": [
+        "HETS",
+        "height equivalent to a theoretical stage"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "height-how-much-machine-is-one-stage",
+      "title": "Height: how much machine is one stage?",
+      "linkedFrom": []
+    },
+    {
+      "id": "interfacial-tension",
+      "name": "Interfacial tension",
+      "terms": [
+        "interfacial tension",
+        "interfacial tensions"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "height-how-much-machine-is-one-stage",
+      "title": "Height: how much machine is one stage?",
+      "linkedFrom": []
+    },
+    {
+      "id": "mixer-settler",
+      "name": "Mixer-settler",
+      "terms": [
+        "mixer-settler",
+        "mixer-settlers"
+      ],
+      "not": [],
+      "tool": "extractor-hardware",
+      "toolLabel": "Extractor hardware",
+      "key": "settling-and-the-choice-of-the-machine",
+      "title": "Settling, and the choice of the machine",
+      "linkedFrom": [
+        {
+          "tool": "phase-contact",
           "marks": 1
         }
       ]
@@ -11576,7 +12179,12 @@
       "toolLabel": "Integer decisions (MINLP)",
       "key": "yes-or-no-decisions-the-binary-variable-and-the-big-m-limit",
       "title": "Yes-or-no decisions: the binary variable and the big-M limit",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-network",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "big-m-constraint",
@@ -12099,6 +12707,20 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "reaction-family",
+      "name": "Reaction family",
+      "terms": [
+        "reaction family",
+        "reaction families"
+      ],
+      "not": [],
+      "tool": "tree-of-chemistry",
+      "toolLabel": "The tree of chemistry: a hundred products, eleven roots",
+      "key": "families-of-routes",
+      "title": "Families of routes",
+      "linkedFrom": []
     },
     {
       "id": "capital-cost",
@@ -13013,6 +13635,10 @@
           "marks": 1
         },
         {
+          "tool": "extractor-hardware",
+          "marks": 1
+        },
+        {
           "tool": "cyclones",
           "marks": 1
         }
@@ -13058,7 +13684,12 @@
       "toolLabel": "Settling, thickening and centrifuging",
       "key": "area-of-a-thickener",
       "title": "Area of a thickener",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "effluent-treatment",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "relative-centrifugal-force",
@@ -13162,7 +13793,12 @@
       "toolLabel": "Cyclones for removing dust from a gas",
       "key": "gas-flow-and-dimensions-of-a-cyclone",
       "title": "Gas flow and dimensions of a cyclone",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "cyclone-cut-size",
@@ -13218,7 +13854,12 @@
       "toolLabel": "Cyclones for removing dust from a gas",
       "key": "bag-filter-after-the-cyclone",
       "title": "Bag filter after the cyclone",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "gas-emissions",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "friction-factor",
@@ -13866,6 +14507,151 @@
         {
           "concept": "saturation",
           "in": "Ideal exchangers"
+        }
+      ]
+    },
+    {
+      "tool": "effluent-treatment",
+      "label": "Liquid effluents",
+      "homes": 6,
+      "marks": [
+        {
+          "concept": "system-boundary",
+          "in": "What a plant sends out"
+        },
+        {
+          "concept": "logarithmic-scale",
+          "in": "What a plant sends out"
+        },
+        {
+          "concept": "recovery",
+          "in": "The first step is not a treatment"
+        },
+        {
+          "concept": "ph",
+          "in": "Neutralization: one mole for each mole"
+        },
+        {
+          "concept": "stripping-factor",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "Stripping: out of the water, into a gas"
+        },
+        {
+          "concept": "thickener",
+          "in": "Turn it into a solid, then let it settle"
+        },
+        {
+          "concept": "steady-state",
+          "in": "A tank that grows its own catalyst"
+        }
+      ]
+    },
+    {
+      "tool": "networks-in-thermodynamics",
+      "label": "Networks inside thermodynamics",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "activity-coefficient",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "pair-parameter",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "neural-network",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "uniquac",
+          "in": "A decanter without a pair"
+        },
+        {
+          "concept": "absorption-refrigeration",
+          "in": "A tolerance, and what it costs"
+        },
+        {
+          "concept": "tie-line",
+          "in": "What two fitted numbers can hold"
+        },
+        {
+          "concept": "nrtl",
+          "in": "What two fitted numbers can hold"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "From a straight line to a bent line"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "One function, placed where thermodynamics wants it"
+        },
+        {
+          "concept": "herington-area-test",
+          "in": "One function, placed where thermodynamics wants it"
+        },
+        {
+          "concept": "unifac",
+          "in": "A molecule as numbers"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "A molecule as numbers"
+        },
+        {
+          "concept": "antoine-equation",
+          "in": "A molecule as numbers"
+        },
+        {
+          "concept": "predictive-model",
+          "in": "Without a pair: what the engine does today"
+        }
+      ]
+    },
+    {
+      "tool": "gas-emissions",
+      "label": "Gas emissions",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "normal-cubic-meter",
+          "in": "How much must the flame destroy?"
+        },
+        {
+          "concept": "working-capacity",
+          "in": "A weak gas burns bought fuel"
+        },
+        {
+          "concept": "equilibrium-constant",
+          "in": "Nitrogen oxides: a ceiling and a clock"
+        },
+        {
+          "concept": "vapour-pressure",
+          "in": "Condense the solvent: the last percent is the coldest"
+        },
+        {
+          "concept": "transfer-unit",
+          "in": "Wash it: every meter leaves an eighth"
+        },
+        {
+          "concept": "bag-filter",
+          "in": "Dust, and the decision for each gas"
+        },
+        {
+          "concept": "gas-cyclone",
+          "in": "Dust, and the decision for each gas"
         }
       ]
     },
@@ -15346,8 +16132,43 @@
           "in": "What decides the cost: feedstock, then scale"
         },
         {
+          "concept": "chemical-network",
+          "in": "Integration"
+        },
+        {
           "concept": "six-tenths-rule",
           "in": "Cost terms are the appraisal's"
+        }
+      ]
+    },
+    {
+      "tool": "chemical-network",
+      "label": "Network",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "A plant is a recipe"
+        },
+        {
+          "concept": "marginal-producer",
+          "in": "A price walks down a chain"
+        },
+        {
+          "concept": "fixed-charge",
+          "in": "The spread: what a link keeps"
+        },
+        {
+          "concept": "heat-pinch",
+          "in": "First inside the fence, then across it"
+        },
+        {
+          "concept": "delivered-cost",
+          "in": "What travels"
+        },
+        {
+          "concept": "netback",
+          "in": "What travels"
         }
       ]
     },
@@ -15722,6 +16543,29 @@
         {
           "concept": "frequency-response",
           "in": "Linear, at one operating point"
+        }
+      ]
+    },
+    {
+      "tool": "biorefinery-reactions",
+      "label": "Biorefinery reactions",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "yield",
+          "in": "The energy stays, the mass leaves"
+        },
+        {
+          "concept": "stoichiometric-coefficient",
+          "in": "Buying hydrogen"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "What equilibrium would do"
+        },
+        {
+          "concept": "entropy",
+          "in": "Where the numbers come from"
         }
       ]
     },
@@ -17843,6 +18687,10 @@
           "in": "Variants and the chapters that treat them"
         },
         {
+          "concept": "mixer-settler",
+          "in": "Variants and the chapters that treat them"
+        },
+        {
           "concept": "equilibrium-stage",
           "in": "Variants and the chapters that treat them"
         },
@@ -18500,6 +19348,21 @@
         {
           "concept": "lagrange-multiplier",
           "in": "Data reconciliation"
+        }
+      ]
+    },
+    {
+      "tool": "plant-historian",
+      "label": "Plant historian",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "Two questions for every change"
+        },
+        {
+          "concept": "residual",
+          "in": "A balance needs a window, and a baseline"
         }
       ]
     },
@@ -20675,6 +21538,53 @@
       ]
     },
     {
+      "tool": "extractor-hardware",
+      "label": "Extractor hardware",
+      "homes": 8,
+      "marks": [
+        {
+          "concept": "equilibrium-stage",
+          "in": "What the stage model never asks"
+        },
+        {
+          "concept": "countercurrent-contact",
+          "in": "What the stage model never asks"
+        },
+        {
+          "concept": "recovery",
+          "in": "What the stage model never asks"
+        },
+        {
+          "concept": "drop-holdup",
+          "in": "Which liquid becomes drops"
+        },
+        {
+          "concept": "terminal-velocity",
+          "in": "One drop: buoyancy against drag"
+        },
+        {
+          "concept": "stokes-law",
+          "in": "One drop: buoyancy against drag"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "One drop: buoyancy against drag"
+        },
+        {
+          "concept": "logarithmic-scale",
+          "in": "One drop: buoyancy against drag"
+        },
+        {
+          "concept": "tie-line",
+          "in": "Settling, and the choice of the machine"
+        },
+        {
+          "concept": "unifac",
+          "in": "Predicted equilibrium"
+        }
+      ]
+    },
+    {
       "tool": "thiele",
       "label": "Catalyst pellet (Thiele modulus)",
       "homes": 2,
@@ -21689,8 +22599,8 @@
     },
     {
       "tool": "tree-of-chemistry",
-      "label": "tree-of-chemistry",
-      "homes": 0,
+      "label": "The tree of chemistry: a hundred products, eleven roots",
+      "homes": 1,
       "marks": [
         {
           "concept": "operating-window",

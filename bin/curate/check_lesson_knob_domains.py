@@ -141,6 +141,9 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "biorefineryReactionsFacts.ts", "boughtHydrogen", 0.0, 7.0,
+     "moles of hydrogen bought per mole of glucose on the way to hexane: at 0 the sugar makes its own hydrogen and at 7 all six carbon atoms are in the "
+     "hexane, so more hydrogen would be left over; both ends are recorded reactions and between them they are mixed (C215)", False),
     (M + "cyclonesFacts.ts", "bodyDiameter", 0.0, None,
      "the body diameter of cyclone01 is a positive length; Lapple's law sets no other bound, and the knob runs 0.45 to 0.8 m, the range of the "
      "recorded sweep, where the inlet velocity goes from 40.5 to 12.8 m/s around the 18.3 m/s of the EPA fact sheet (C1033)", False),
@@ -154,6 +157,10 @@ DOMAINS = [
     (M + "absorptionChillerFacts.ts", "generatorTemperature", 80.6, 99.0,
      "the generator temperature of libr04_single_effect_chiller: below 80.6 degC the weak solution does not boil at 7.384 kPa and at 99 degC the "
      "strong solution would leave the exchanger below its crystallization line; the knob runs over the eighteen recorded rows, 81 to 98 (C1061)", False),
+    (M + "networksInThermodynamicsFacts.ts", "directS", None, None,
+     "the number s of a two-formula model of ln gamma written for the page, ln gamma2 = x1^2 (r + s x1); it is page arithmetic on a miniature "
+     "model, any real value is a valid formula, and no property of a substance is computed from it; the knob runs 1.0 to 2.2 around the "
+     "1.6 at which the two forms of the page are the same model (C1075)", False),
     (M + "absorptionChillerFacts.ts", "exchangerEffectiveness", 0.0, 0.81,
      "the effectiveness of the solution exchanger with the generator at 90 degC: above about 0.81 the weak solution begins to boil in it and the "
      "strong solution would leave colder than the weak one enters; the knob runs over the eight recorded rows, 0.1 to 0.8 (C1061)", False),
@@ -183,6 +190,12 @@ DOMAINS = [
      "the specific energy of the two mills of mill02_bond_crosscheck runs over the range of the recorded sweep (0.5 to 8 kWh/t, five "
      "native runs in particleSizeMillingTable.json): the solid leaves at most 34 K warmer, inside the 298 to 600 K window of the heat "
      "capacity of calcite, and the first-order rates are the limestone's published ones (C1033)", False),
+    (M + "chemicalNetworkFacts.ts", "gasPrice", 0.0, None,
+     "the gas inside a tonne of product is a recipe factor times the price, a line through zero with no upper bound; the knob runs 10 to 100 "
+     "EUR/MWh around the yearly means of 13.9 (2020) and 92.7 (2022) that Eurostat gives for the largest users (C139)", False),
+    (M + "chemicalNetworkFacts.ts", "causticPrice", 0.0, None,
+     "the money left after the electricity is linear in the price; the knob runs from 0, no buyer, to 800 EUR/t, above the 777 of 2022, and a "
+     "price below zero, paying for removal, is outside the chapter (C139)", False),
     (M + "chemicalCompetitionFacts.ts", "demand", 0.0, 3985.9,
      "the demand of the cost-curve chapter lies between zero and the production of the eight producers together, 3985.8 kt/yr "
      "(recorded in chemicalCompetitionTable.json); the knob runs 300 to 3900 kt/yr, and a demand above the production of the industry without producer B "
