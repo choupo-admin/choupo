@@ -28,45 +28,44 @@
   WRITTEN, never from memory:
 
     the unit, its model and its scope     src/unitOperations/batch/
-                                            BatchDiafilter.H:31-134
-    the two modes, and the ONE line
-      that differs (Q_d)                  BatchDiafilter.cpp:399
-    the mode words, and the refusal of
-      any third                           BatchDiafilter.cpp:192-201
-    the solute balance                    BatchDiafilter.cpp:442-450
-    the solvent line, closed on the
-      solution density                    BatchDiafilter.cpp:452-459
+                                            BatchDiafilter.H:31-183
+    the two modes are the make-up ratio
+      at 0 and at 1; a third word refused BatchDiafilter.cpp:191-199
+    the ONE line that differs (Q_d)       BatchDiafilter.cpp:556
+    a recipe sets any ratio from 0 to 1;
+      outside it, refused by name         BatchDiafilter.cpp:843-885
+    the solute balance                    BatchDiafilter.cpp:647-655
+    the solvent line, each liquid at
+      its own density                     BatchDiafilter.cpp:657-660
     the permeated volume is a STATE,
-      not a re-quadrature                 BatchDiafilter.cpp:464,
-                                          BatchDiafilter.H:261-269
-    diavolumes = V_perm/V_0, counted
-      in constant-volume mode, 0 in
-      concentration mode (published
-      in both)                            BatchDiafilter.H:269-270
-    concentrationFactor = V_0/V           BatchDiafilter.cpp:602
-    R_0 taken from THIS run at t = 0      BatchDiafilter.cpp:289-291
-    R_obs published at every instant      BatchDiafilter.cpp:587-590
+      not a re-quadrature                 BatchDiafilter.cpp:664,
+                                          BatchDiafilter.H:375-380
+    diavolumes = integral Q_d/V dt, a
+      state too; 0 in concentration
+      mode (published in both)            BatchDiafilter.cpp:675
+    concentrationFactor = V_0/V           BatchDiafilter.cpp:990
+    R_0 taken from THIS run at t = 0      BatchDiafilter.cpp:807-811
+    R_obs published at every instant      BatchDiafilter.cpp:975-978
     washoutActual_/washoutIdeal_,
-      published in constant volume ONLY   BatchDiafilter.cpp:658-668
-    k_film REQUIRED, refused by name      BatchDiafilter.cpp:130-138
-    rho from the package; typed refused   BatchDiafilter.cpp:148-150, 262-278
+      published where solvent entered     BatchDiafilter.cpp:1058-1070
+    k_film REQUIRED, refused by name      BatchDiafilter.cpp:134-142
+    rho from the package; typed refused   BatchDiafilter.cpp:145-148, 364-399
     Hermia's laws; `standard`/`complete`
-      refused rather than approximated    BatchDiafilter.cpp:161-182,
-                                          BatchDiafilter.H:105-118
-    the `reason` is REQUIRED              BatchDiafilter.cpp:181-188
-    the permeance in series                BatchDiafilter.cpp:341-358
+      refused rather than approximated    BatchDiafilter.cpp:155-171
+    the `reason` is REQUIRED              BatchDiafilter.cpp:175-187
+    the permeance in series                BatchDiafilter.cpp:493-513
     the flux residual J_w = A_w(dP - dpi) SolutionDiffusion.cpp:133
     dpi summed over the WALL and the
       permeate, per solute                SolutionDiffusion.cpp:106-119
     the solute flux B_s (c_m - c_p)       SolutionDiffusion.cpp:181
     the wall has ONE home                 membrane/massTransfer/
                                             Polarisation.H:41-46
-    the pump work is NOT ledgered         BatchDiafilter.cpp:676-686
+    the pump work is NOT ledgered         BatchDiafilter.cpp:1126-1142
 
   SOURCES cited to the reader, each already carried in the tree at the line
   given:
     Hermia, J., Trans. IChemE 60 (1982) 183-187
-                                          BatchDiafilter.H:109
+                                          BatchDiafilter.H:157-158
     Schock, G. & Miquel, A., Desalination 64 (1987) 339
                                           massTransfer/SchockMiquel.H:37
     Geraldes, V. & Afonso, M.D., J. Membr. Sci. 300 (2007) 20-27
@@ -157,16 +156,20 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
       + "constant-volume diafiltration clean solvent is added at the permeate rate, the volume "
       + "is held, and everything the membrane passes is washed out.  The two share one solute "
       + "balance and differ in the volume balance by a single line, the diafiltrate rate, "
-      + "zero or the permeate rate (BatchDiafilter.cpp).  A mode word the engine does not "
-      + "know stops the run and is named.  Diafiltration at variable volume, with solvent "
-      + "added at some other rate, is common in practice and lies outside the two modes "
-      + "implemented.",
+      + "zero or the permeate rate.  They are the two ends of one number, the make-up ratio "
+      + "Q_d/Q_p.  The engine takes any ratio from 0 to 1, and a recipe may change it while the "
+      + "vessel filters (BatchDiafilter.cpp), so one run concentrates at 0 and then washes at 1, "
+      + "as a plant does.  Diafiltration at variable volume is a ratio between the two: solvent "
+      + "enters while the vessel still shrinks.  Example 8, after the governing group, sets such "
+      + "a run beside the two modes in turn.  A mode word the engine does not know, or a ratio "
+      + "outside 0 to 1, stops the run and is named.",
     formula: String.raw`\begin{array}{ll}
 \text{solutes} & \dfrac{\mathrm{d}n_i}{\mathrm{d}t} = -J_\mathrm{s,i}\, A + Q_d\, c_\mathrm{d,i}\\[8pt]
-\text{solvent} & \text{the permeate's mass, closed on the solution density } \rho\\
-& \text{from which the concentrations were built}\\[8pt]
+\text{solvent} & \text{make-up in, less the permeate's mass without its solutes,}\\
+& \text{each liquid at its own density } \rho\\[8pt]
 \text{concentration} & Q_d = 0 \qquad \text{the vessel shrinks}\\
-\text{constantVolume} & Q_d = Q_p \qquad \text{the volume is held}
+\text{constantVolume} & Q_d = Q_p \qquad \text{the volume is held}\\
+\text{between} & Q_d = \alpha\, Q_p \qquad 0 < \alpha < 1
 \end{array}`,
     where: [
       { sym: "\\mathrm{d}n_i/\\mathrm{d}t",
@@ -178,11 +181,14 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
       { sym: "Q_d", means: "the diafiltrate rate, clean solvent added to the vessel; the whole "
         + "difference between the two modes", unit: "m3/s" },
       { sym: "Q_p", means: "the permeate rate, A J_w", unit: "m3/s" },
+      { sym: "\\alpha", means: "the make-up ratio, clean solvent over permeate by volume; the "
+        + "recipe's key is `diafiltrateRatio`" },
       { sym: "c_\\mathrm{d,i}", means: "the concentration of solute i in the diafiltrate, in kmol/m³ as the engine prints it; the "
         + "unit supports a clean diafiltrate only, so it is zero", unit: "kmol/m3" },
-      { sym: "\\rho", means: "the solution mass density on which every concentration in the "
-        + "vessel is closed.  The case does not declare it: the property package supplies it "
-        + "at the initial holdup, and a typed value is refused by name (BatchDiafilter.cpp)",
+      { sym: "\\rho", means: "the mass density of a liquid at its own composition: the retentate as "
+        + "it is now, the permeate, and the pure solvent of the make-up.  The property "
+        + "package supplies all three, and a value typed in the case stops the run with that "
+        + "reason (BatchDiafilter.cpp)",
         unit: "kg/m3" },
       { sym: "B_\\mathrm{s,i}",
         means: "the membrane's solute permeability for i, read from the membrane record",
@@ -193,7 +199,7 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
         unit: "kmol/m3" },
     ],
     note: "The solvent line is a closure and is written in words.  The permeate's water is the "
-      + "permeate's mass less the solute mass it carries, both on the one solution density; a "
+      + "permeate's mass less the solute mass it carries, both at the permeate's own density; a "
       + "pure-water concentration multiplied by a flow reads as the obvious form and leaks "
       + "about one per cent of the vessel's mass over a run (BatchDiafilter.H).  A "
       + "feed-and-bleed membrane loop is a steady module in a recirculating tank and is built "
@@ -209,11 +215,11 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
       + "runs at different areas and pressures comparable.  The engine publishes both in both "
       + "modes and counts diavolumes only in constant-volume mode: in concentration mode the "
       + "published count is 0, because no wash takes place (BatchDiafilter.H, "
-      + "BatchDiafilter.cpp).  The count is derived from the permeated volume, which the "
-      + "engine integrates as a state, so the count and the trajectory agree.",
+      + "BatchDiafilter.cpp).  The engine integrates the count as a state beside the permeated "
+      + "volume, so the count and the trajectory agree.",
     formula: String.raw`\begin{aligned}
 \mathrm{VCF} &= \frac{V_0}{V} &\qquad& \text{the concentration clock}\\[4pt]
-N &= \frac{\int Q_d\, \mathrm{d}t}{V_0} &\qquad& \text{the wash clock}
+N &= \int \frac{Q_d}{V}\, \mathrm{d}t &\qquad& \text{the wash clock}
 \end{aligned}`,
     where: [
       { sym: "\\mathrm{VCF}",
@@ -301,9 +307,9 @@ N &= \frac{\int Q_d\, \mathrm{d}t}{V_0} &\qquad& \text{the wash clock}
       + "wash removes nothing (n/n_0 = 1) and concentrating multiplies the concentration by "
       + "the volume factor (c/c_0 = VCF).  At R = 0 the solute passes as freely as the "
       + "solvent: a wash removes it exponentially at the fastest rate the geometry allows, and "
-      + "concentrating leaves its concentration unchanged (c/c_0 = 1).  Engine definitions "
-      + "differ from the textbook in one respect: the engine's diavolume count is the permeated "
-      + "volume divided by V_0, which equals the textbook N for a wash of the initial charge.",
+      + "concentrating leaves its concentration unchanged (c/c_0 = 1).  The engine counts a "
+      + "diavolume as the textbook does, solvent added over the volume in the vessel at that "
+      + "moment; for a wash of the initial charge it is the permeated volume over V_0.",
   },
   {
     n: 5,
@@ -618,8 +624,8 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
       + "choupoSemiContinuous, with the module wrapped as `quasiSteady` and re-solved at every "
       + "instant beside a `dynamicCSTR` tank "
       + "(tutorials/unsteady/unsteady03_nf_feed_and_bleed_startup, which ends on membrane18's "
-      + "steady answer).  The two modes of this chapter are the two this unit implements, "
-      + "and neither is a model of a continuous loop.",
+      + "steady answer).  The two modes of this chapter are the ends of the one ratio this unit "
+      + "takes, and no value of it is a model of a continuous loop.",
   },
   {
     id: "r-is-the-lesson-not-a-verdict",
@@ -635,9 +641,8 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
     body: "The two-buffer construction reads the flux curve in the product's starting buffer "
       + "and again in the diafiltration buffer, takes the maximum of concentration times flux "
       + "on each, and works at the lower of the two.  Choupo sweeps one solution.  The only "
-      + "fact the unit holds about the wash buffer is its density (the holdup's, from the "
-      + "package: the make-up solvent shares it; it closes the solvent mass balance and enters "
-      + "no flux law), and the wash buffer carries no solute, so a second flux curve has "
+      + "fact the unit holds about the wash buffer is its density (that of the pure solvent, "
+      + "from the package; it closes the solvent mass balance and enters no flux law), and the wash buffer carries no solute, so a second flux curve has "
       + "nothing to be built from, and no shipped case declares that density.  The "
       + "figure of Example 6 is one curve and its maximum is one buffer's answer.  The second "
       + "curve would give a second maximum, and the conservative rule would take the lower "

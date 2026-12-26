@@ -33,7 +33,8 @@ License
   THE CHAPTER is a handbook chapter (C535, `form: "handbook"`;
   batchMembraneLesson.ts is the prose, as data): the opening paragraph, then
   the controls and the engine's figure, then one section per quantity with
-  its worked examples (Examples 1-7, drawn from the run) under it.  With no
+  its worked examples (Examples 1-7, drawn from the run; Example 8, on a ratio
+  between the two modes, is a recorded run of diafilter05) under it.  With no
   drawable run the figure area says so and the sections still stand.
 
   IT FEEDS ITSELF.  Two shipped witnesses run in the browser (choupoBatch
@@ -56,7 +57,7 @@ License
 
   THE MODE KNOB IS A WORD OVERRIDE on the witness's own `mode` key -- one of
   the two words the engine accepts, written into the slot that already holds
-  the other (BatchDiafilter.cpp:192-201).  It stays INLINE beside the plot
+  the other (BatchDiafilter.cpp:191-199).  It stays INLINE beside the plot
   rather than folding into a popover, under the credo's one stated exception:
   a control that FORKS THE CURVE stays visible, because seeing the fork is
   the lesson.  Flipping it changes what the horizontal axis MEANS -- N in
@@ -118,6 +119,7 @@ import {
   soluteVerdict, tb032Rows, trapezoid,
 } from "./batchMembraneMath.js";
 import { OriginMark, type OriginKind } from "./origin.js";
+import { ENGINE_PLANT, engineTimes, enginePlantOrigin } from "./experiments/ufPlantEngine.js";
 
 
 // ---- The two witnesses ------------------------------------------------------
@@ -225,7 +227,7 @@ export interface BatchMembraneView {
   verdicts: SoluteVerdict[];
   vessel: VesselDeclaration;
   /** The trapezoid of Q_p over the WRITTEN samples, and the integrator's own
-   *  accepted permeated volume beside it (BatchDiafilter.H:261-269). */
+   *  accepted permeated volume beside it (BatchDiafilter.H:375-380). */
   VpermTrapezoid: number | null;
   VpermState: number | null;
   /** The J_w c scan and its maximum -- concentration mode only, on the
@@ -478,7 +480,9 @@ export function BatchMembraneTool(): JSX.Element {
           The construction needs a choupoBatch run containing a
           batchDiafilter vessel: its KPI block publishes V_permeated_m3 and
           diavolumes, and its trajectory carries V_m3, J_w_LMH and one
-          c_b_/c_p_/R_obs_ triple per solute.  The open case holds none.
+          c_b_/c_p_/R_obs_ triple per solute.  The open case holds none, or
+          one whose make-up ratio is not 0 or 1 from start to end: the closed
+          forms drawn here are those of one mode.
         </Text>
       )}
     </Box>
@@ -1047,6 +1051,7 @@ export function BatchMembraneTool(): JSX.Element {
   );
 
   // ---- The chapter: one section per quantity or method, titled by it -------
+  const exPartial = <PartialRatioExample />;
   const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: BATCH_MEMBRANE_STEPS.find((st) => st.n === n)!.title,
@@ -1063,7 +1068,7 @@ export function BatchMembraneTool(): JSX.Element {
     section("fouling", 6, bench(exFouling)),
     section("time", 7, bench(exTime)),
     section("construction", 8, bench(exOptimum)),
-    section("governing-group", 9, bench(exLoss)),
+    section("governing-group", 9, bench(exLoss), bench(exPartial)),
   ];
 
   const retainedRecovery = view === null || view.retained === null ? null
@@ -1089,6 +1094,58 @@ export function BatchMembraneTool(): JSX.Element {
     blocks,
   };
   return <LessonDocument tool="batch-membrane" doc={doc} />;
+}
+
+/** Example 8: one make-up ratio between 0 and 1 beside the two modes in turn, two recorded runs of one charge
+ *  (bin/curate/record_uf_plant_run.py; the ratio is the one that leaves the same salt in the same volume). */
+export function PartialRatioExample(): JSX.Element {
+  const a = ENGINE_PLANT, p = a.partial, a0 = a.points[0]!, a1 = a.points[a.points.length - 1]!;
+  const lnA = Math.log(a.VCF), lnP = Math.log(p.V_initial_L / p.V_final_L);
+  const rows: [string, string, string][] = [
+    ["time, h", fmt(engineTimes().t_total_h, 4), fmt(p.t_end_s / 3600, 4)],
+    ["volume left, L", fmt(a1.V_L, 4), fmt(p.V_final_L, 4)],
+    ["salt left, ppm", fmt(a1.cs_ppm, 4), fmt(p.cs_ppm, 4)],
+    ["ln VCF + N", `${fmt(lnA, 4)} + ${fmt(a.diavolumes, 4)} = ${fmt(lnA + a.diavolumes, 4)}`,
+      `${fmt(lnP, 4)} + ${fmt(p.diavolumes, 4)} = ${fmt(lnP + p.diavolumes, 4)}`],
+    ["wash water, kg", fmt(a.m_DF_kg, 4), fmt(p.m_DF_kg, 4)],
+    ["permeate, L", fmt(a1.V_perm_L, 4), fmt(p.V_perm_L, 4)],
+  ];
+  return (
+    <Box p="xs" data-example={8} style={{ ...CARD, minWidth: 0 }}>
+      <Title order={5}>Example 8. A make-up ratio between 0 and 1</Title>
+      <Box mt={4} mb={4}>
+        <OriginMark of={["engine", "page"]} run={enginePlantOrigin()}
+          note="two runs of diafilter05_peg_nacl_one_run, as shipped and with one ratio from start to end; ln VCF + N is this chapter's sum of two engine values" />
+      </Box>
+      <Stack gap={6}>
+        <Text size="sm">
+          One charge, {fmt(a0.V_L, 4)} L with {fmt(a0.C_gL, 3)} g/L of polymer and {fmt(a0.cs_ppm, 4)} ppm of salt on {fmt(a.area_m2, 4)} m²,
+          is brought to one product in two ways: at a make-up ratio α of 0 and then of 1, or at α = {p.ratio} from the first second to the last.
+        </Text>
+        <Box style={{ overflowX: "auto" }}>
+          <Table withTableBorder withColumnBorders style={{ fontSize: 12 }} verticalSpacing={2}>
+            <Table.Thead><Table.Tr>
+              <Table.Th>quantity</Table.Th><Table.Th>0, then 1</Table.Th><Table.Th>{p.ratio} throughout</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {rows.map(([q, x, y]) => <Table.Tr key={q}><Table.Td>{q}</Table.Td><Table.Td>{x}</Table.Td><Table.Td>{y}</Table.Td></Table.Tr>)}
+            </Table.Tbody>
+          </Table>
+        </Box>
+        <Text size="sm">
+          The governing group is the same to {fmt(Math.abs((lnP + p.diavolumes) / (lnA + a.diavolumes) - 1) * 100, 1)} %, so the salt left is the same.
+          The water is not: the partial ratio uses {fmt(p.m_DF_kg / a.m_DF_kg, 2)} times as much.  A diavolume costs the volume that stands in the
+          vessel when it is delivered, {fmt(a.V_r_L, 4)} L once the batch is concentrated and up to {fmt(a0.V_L, 4)} L before.  By hand,
+          dV = −(1 − α) Q_p dt and dN = α Q_p dt/V give N = α/(1 − α) ln VCF = {fmt((p.ratio / (1 - p.ratio)) * lnP, 4)}, and the vessel
+          shrinks 1/(1 − α) = {fmt(1 / (1 - p.ratio), 3)} times more slowly than at α = 0.
+        </Text>
+        <Text size="sm">
+          What the partial ratio gives in exchange is a gentler path: the polymer reaches its highest concentration only at the end, instead of
+          standing at it for the {fmt(engineTimes().t_DF_h, 2)} h of the wash.
+        </Text>
+      </Stack>
+    </Box>
+  );
 }
 
 /** Where each vessel number came from, and which are unavailable. */

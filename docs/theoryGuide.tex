@@ -37808,22 +37808,27 @@ $\mathrm{d}V/\mathrm{d}t=-A\,k\ln(c_g/C)$, so the time from $C_0$ to $C_D$ is
 $t_\text{conc}=\frac{m}{A k}\int_{C_0}^{C_D}\frac{\mathrm{d}C}{C^2\ln(c_g/C)}$.  At constant volume $V_r=m/C_D$ the salt follows
 $c_s=c_{s,0}\exp[-(1-R_s)\,n]$ with the diavolumes $n=\int Q_d\,\mathrm{d}t/V_r$, and the time of $N=\ln(c_{s,0}/c_{s,f})/(1-R_s)$
 diavolumes is $t_\text{DF}=N V_r/(A\,k\ln(c_g/C_D))$.  These two closed forms are the \emph{hand check} of the plant room: the page
-shows them beside the engine, never in its place.  Polymer lost to the permeate, if the sieving is above zero, is counted by the engine
-(\code{recovery\_PEG20000}); the closed form $1-\exp[(R-1)(\ln\mathrm{VCF}+N)]$ is its hand check.
+shows them beside the engine, never in its place.  Polymer lost to the permeate, if its sieving $S$ is above zero, is counted by the engine
+(\code{recovery\_PEG20000}).  With the wall at $c_g$ the permeate carries $S\,c_g$, so the fraction lost is $S\,c_g V_p/m_0$ after $V_p$ of
+permeate, which is its hand check; the vessel stops concentrating at $S=C_0/c_g$.
 
 \paragraph{One run, or two chained.}  The industrial problem (1000\,L at 5\,g/L of PEG~20\,000 with NaCl at 1000\,ppm, to 20\,ppm of
 salt) is one run in \file{tutorials/batch/membrane/diafilter05\_peg\_nacl\_one\_run}: the vessel concentrates for $18\,487$\,s and its
 recipe then sets \code{diafiltrateRatio} to 1.  It ships as two chained cases too:
 \file{tutorials/batch/membrane/diafilter04\_peg\_nacl\_concentrate\_wash} (concentration) and \file{diafilter04b\_peg\_nacl\_wash}
-(constant-volume wash), whose \file{0/internalStates/retentate} is the state of the first at the concentration reached.  The plant room
-of the ultrafiltration chapter runs both in the browser: it writes the area, the sieving and an end time (a declared hand-design
-horizon, only a length of run) into the first, reads the trajectory where the polymer concentration crosses the reader's $C_D$,
-copies the amounts and the volume of that instant (linear interpolation between two engine rows 60\,s apart) into the second, and reads
-its trajectory where the salt crosses the reader's target.  Every time, $V(t)$, $C(t)$, $J_v(t)$, salt, diafiltrate and polymer loss
-shown is an engine column or a ratio of two; the area is the report's hand design for the time budget (declared arithmetic) and is said so.
+(constant-volume wash), whose \file{0/internalStates/retentate} is the state of the first at the concentration reached.
 
-\paragraph{Where the stages meet, and what the hand laws are worth.}  Only the moles are handed over; the volume follows from them.
-Stage~1 ends at $45.314$\,L and stage~2 begins at $45.314$\,L, because both ask the package for the density of the same liquid
+The plant room of the ultrafiltration chapter runs the one-run case in the browser.  A recipe carries a time and not a concentration, so the
+page integrates the gel law over the volume beforehand, $t=\int\mathrm{d}V/(A J_v)$ from
+$V_D=V_0(C_0-S\,c_g)/(C_D-S\,c_g)$ to $V_0$, writes that time, floored to a second, into the recipe line, and shows the $C_D$ the engine
+reached: $110.34$\,g/L where $110.36$ was asked in the shipped case.  It also writes the area, the sieving and an end time past the target,
+and reads the trajectory where the salt crosses the reader's target (linear between two rows 60\,s apart); the shipped case is read to its
+own end.  The trajectory has no row at the switch, so the state there is that of the run's \code{arc1\_} values.  Every time, $V(t)$, $C(t)$,
+$J_v(t)$, salt, make-up and polymer loss shown is one of the engine's numbers or a ratio of two; the area is the report's hand design for
+the time budget, and the page says that it is declared arithmetic.
+
+\paragraph{Where the stages meet, and what the hand laws are worth.}  In one run nothing is handed over and nothing steps.  In the
+chained cases only the moles are handed over; the volume follows from them.  Stage~1 ends at $45.314$\,L and stage~2 begins at $45.314$\,L, because both ask the package for the density of the same liquid
 ($1016.9$\,kg/m$^3$; the charge has $999.1$).  The gate \code{check\_diafiltration} compares the two.  Against the closed forms: the
 quadrature reaches $C^*$ in $18\,487.6$\,s, and at $18\,487$\,s the engine's volume is $10^{-6}$ away from the hand law's.  The wash needs
 $2.866$\,h where $N V_r/(A\,k)$ with $R_s=0.01$ gives $2.893$\,h; the $0.9\,\%$ is the rejection against the bulk ($0.6\,\%$) and the

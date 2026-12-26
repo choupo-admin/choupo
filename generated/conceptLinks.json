@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 454,
-  "linkCount": 1904,
+  "linkCount": 1905,
   "chapterCount": 200,
   "concepts": [
     {
@@ -9319,7 +9319,7 @@
       "linkedFrom": [
         {
           "tool": "stages-to-hardware",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "transfer-unit",
@@ -16112,6 +16112,10 @@
         },
         {
           "concept": "operating-line",
+          "in": "Why a catalogue height of a stage is not a constant"
+        },
+        {
+          "concept": "absorption-factor",
           "in": "Why a catalogue height of a stage is not a constant"
         },
         {

@@ -227,7 +227,7 @@ describe("problems 5 to 11 and the mounted page", () => {
   });
 });
 
-// ---- the engine's recorded two-stage run against the page's hand check (C702 S3/S4) ----------
+// ---- the engine's recorded run against the page's hand check (C702 S3/S4) ----------
 
 describe("engine run of the plant room against the hand check", () => {
   const e = ENGINE_PLANT;
@@ -237,13 +237,13 @@ describe("engine run of the plant room against the hand check", () => {
     const hand = timesAtArea(design, cgOverE(declaredCg(RUN)), e.area_m2, RUN);
     expect(Math.abs(hand.t_conc_h - engineTimes().t_conc_h) / hand.t_conc_h).toBeLessThan(1e-3);
   });
-  it("the washing time agrees within 1.5 % (the density step between the two cases)", () => {
+  it("the washing time agrees within 0.4 % (the run starts the wash at 987 ppm and ends at 19.66, the hand check at 1001 and 20)", () => {
     const hand = timesAtArea(design, cgOverE(declaredCg(RUN)), e.area_m2, RUN);
-    expect(Math.abs(hand.t_DF_h - engineTimes().t_DF_h) / hand.t_DF_h).toBeLessThan(0.015);
+    expect(Math.abs(hand.t_DF_h - engineTimes().t_DF_h) / hand.t_DF_h).toBeLessThan(0.004);
   });
-  it("the engine ends at 20 ppm and holds the polymer", () => {
-    expect(e.points[e.points.length - 1]!.cs_ppm).toBeGreaterThan(19.9);
-    expect(e.points[e.points.length - 1]!.cs_ppm).toBeLessThan(20.1);
+  it("the engine ends below 20 ppm and holds the polymer", () => {
+    expect(e.points[e.points.length - 1]!.cs_ppm).toBeGreaterThan(19.6);
+    expect(e.points[e.points.length - 1]!.cs_ppm).toBeLessThan(20);
     expect(e.recovery_PEG).toBe(1);
   });
   it("the recorded trajectory is monotone in time and stage-ordered", () => {
