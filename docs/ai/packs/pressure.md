@@ -57,8 +57,7 @@ operation { eta 0.75;  P_out 12 bar; }    // or  W_shaft 130 kW;
   `P_out` -> power is the result; `W_shaft` -> `P_out` is the result.
 * Computed: `W_shaft` (and `_kW`), `T_out`, `T_out_isen`, `W_isen`, `ratio`,
   `dS_gen`, `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`,
-  `vf_out_isen` (below 1: the isentropic outlet of a fluid such as isobutane is
-  two-phase, at Tsat; announced).  Path is isentropic to `P_out` with the package's own entropy; the
+  `vf_out_isen` (below 1: a two-phase isentropic outlet at Tsat).  Path is isentropic to `P_out` with the package's own entropy; the
   real work is isentropic work / eta.
 * Refusals (`Compressor.cpp:97-108,144-161`): `Compressor: give eta plus
   EXACTLY ONE of W_shaft ... and P_out ...`; `Compressor: P_out must exceed
@@ -90,8 +89,7 @@ operation { eta_nozzle 0.95;  eta_mixing 0.85;  eta_diffuser 0.75; }
 * `P_out` is a RESULT.  For a wanted pressure, a `designSpec` moves the motive
   flow.  A `P_out` in `operation` is refused.
 * Computed: `omega` (kg of load per kg of motive), `steamPerLoad`,
-  `compressionRatio`, `P_out_zeroLoad` (the ceiling: no flow of motive passes
-  it), `V_jet`, the throat, the entropy made in each part.
+  `compressionRatio`, `P_out_zeroLoad` (the ceiling), `V_jet`, the throat, the entropy made in each part.
 * For a large compression ratio, use two stages with a condenser between them:
   from 0.1 bar to the atmosphere `ejector02_two_stage_intercondenser` takes
   3.90 kg of steam per kg of load, one stage (`ejector03`) 9.70.
@@ -99,8 +97,8 @@ operation { eta_nozzle 0.95;  eta_mixing 0.85;  eta_diffuser 0.75; }
   Held to its own balances and to no measured ejector.
 * Full entry: `docs/ai/unit-ops.md` (`### ejector`); Theory Guide
   `sec:ejector-unit`; witness `steady/hydraulics/ejector01_steam_jet_air_load`;
-  a column head with its whole vacuum system: `vacuum01_column_head_two_stage`,
-  `vacuum02_deep_vacuum_three_stage` (Theory Guide `sec:vacuum-system-column`).
+  a column's whole vacuum system: `vacuum01_column_head_two_stage`,
+  `vacuum02_deep_vacuum_three_stage` (`sec:vacuum-system-column`).
 
 ### `valve`
 ```
