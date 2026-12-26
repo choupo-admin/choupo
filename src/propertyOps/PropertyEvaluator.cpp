@@ -226,6 +226,20 @@ scalar valueOf(const std::string& propKey,
         return c.Hvap_latent(T);
     }
 
+    // MW_<comp> and MW: the molar mass of one component, and the mole-fraction
+    // mean of the state's composition [kg/kmol, the records' unit].  It is what
+    // turns a molar number of this bench into one per kilogram (C656, C665).
+    // It belongs to no phase and reads neither T nor P.
+    if (matchPerComp("MW", i))
+        return thermo.comp(i).MW();
+    if (propKey == "MW")
+    {
+        scalar M = 0.0;
+        for (std::size_t j = 0; j < thermo.n(); ++j)
+            if (xLiquid[j] > 0.0) M += xLiquid[j] * thermo.comp(j).MW();
+        return M;
+    }
+
     if (matchPerComp("s_ig", i))
         return thermo.comp(i).s_pure_ig(T);
     if (matchPerComp("h_ig", i))
@@ -620,6 +634,7 @@ std::string propertyUnit(const std::string& k)
     if (perComp("gamma") || perComp("y_eq"))              return "-";
     if (perComp("Hvap") || perComp("h_ig"))               return "J/mol";
     if (perComp("s_ig") || perComp("Cp_liquid"))          return "J/(mol*K)";
+    if (k == "MW" || perComp("MW"))                       return "kg/kmol";
     if (k == "rho_liquid_kernel")                         return "kg/m3";
     if (perComp("rho_liquid"))                            return "kg/m3";
     if (k == "T" || k == "T_bubble")                      return "K";

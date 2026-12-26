@@ -23379,3 +23379,53 @@ Why ever write the C++ one, if the formula is shorter? Because some laws are not
 \goldmore{10}
 \end{tutgolden}
 
+\clearpage
+\tutentry{utility04\_heat\_of\_oil\_and\_furnace}{tutorials/steady/utilities/utility04\_heat\_of\_oil\_and\_furnace}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (burner) at (0.0,-0.0) {\textbf{burner}\\[-1pt]{\tiny gibbsReactor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (furnace) at (2.9,-0.0) {\textbf{furnace}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (oilUser) at (0.0,-1.7) {\textbf{oilUser}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(burner.west)+(-1.05,0.00)$) -- ($(burner.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {fuelAndAir};
+  \draw[->] (burner) -- (furnace) node[midway, above, font=\tiny] {fireGas};
+  \draw[->] ($(oilUser.west)+(-1.05,0.00)$) -- ($(oilUser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {hotOil};
+  \draw[->] ($(furnace.east)+(0,0.00)$) -- ($(furnace.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {stackGas};
+  \draw[->] ($(oilUser.east)+(0,0.00)$) -- ($(oilUser.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {oilReturn};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The two hottest heat supplies of a site as runs: methane burnt with twice its air (1491 K) gives 200 kW, 90 \% of its heating value, and leaves at 434 K; a hot-oil loop of biphenyl gives 85.5 kW between 350 and 270 C. The entropy ledger of the run says how much of each heat is work-equivalent.}
+\begin{tutnarrative}
+how good is the heat of a furnace, and of a hot-oil loop?
+
+Steam gives its heat at one temperature. A furnace gas and a hot oil give theirs while they cool, so one temperature does not describe them. The run gives the duty Q and the entropy the stream loses, dS. Their quotient, Tm = Q / dS, is the one temperature at which the same heat would carry the same entropy, and 1 - T0/Tm is the work-equivalent of each kilowatt.
+
+furnace the gas of a burner gives a DECLARED 200 kW, 90 \% of the heating value of the methane (1 kmol/h, 802 kJ/mol: 223 kW); the stack temperature is a result. oilUser a loop of liquid biphenyl supplied at 350 C, as the catalogue's record of the hot-oil utility, gives 85.5 kW; the return temperature is a result.
+
+WHY TWICE THE AIR. The heat capacities of the gases are fitted to 1500 K. With the 15 \% of excess air of a real furnace the flame of this model lies far above that window and is not to be trusted; with twice the air it is 1491 K, inside. A real furnace is hotter near the flame, so its heat is a little better than here.
+
+WHY BIPHENYL. The record of the commercial oil carries no heat of formation, on purpose, and the second law of a unit is then not judged. Biphenyl is one of the two constituents of that oil and has the full record. At 10 bar it stays liquid at 350 C.
+
+\end{tutnarrative}
+\tutreadme{Condensing steam gives its heat at one temperature. A furnace gas and a hot oil give theirs while they cool, so no single temperature of the stream describes them. This run gives, for each, the duty and the entropy that the stream loses. Read by the chapter utilities-heat-quality (Example 5).}
+\tutreadme{The report reports/balances/entropyBalance\_byUnit.csv holds the entropy of each stream before and after: 1409.70 and 1180.16 W/K for the gas, 1376.90 and 1230.15 W/K for the oil.}
+\tutreadme{$\ast$ One temperature for each supply. Tm = duty / entropy lost. Gas: 200 000 / 229.55 = 871 K. Oil: 85 500 / 146.76 = 583 K. $\ast$ Check on the oil. With a constant heat capacity Tm is the logarithmic mean of the two ends: (623.15 - 542.61) / ln(623.15/542.61) = 582 K. $\ast$ Work-equivalent of one kilowatt, with the surroundings at 298.15 K: 1 - T0/Tm. Gas: 0.658. Oil: 0.488. $\ast$ Duty of the furnace. 1 kmol/h of methane gives 802 kJ/mol / 3.6 = 223 kW when it burns to vapor; the declared 200 kW are 90 \% of it.}
+\tutreadme{$\ast$ Twice the air of the reaction. The heat capacities of the gases are fitted up to 1500 K, and this flame is just inside. A real furnace burns with little excess air, its flame is hotter, and its heat is a little better than here. $\ast$ Biphenyl stands for the oil. The catalogue's record of the commercial fluid carries no heat of formation, so the second law of a unit with it is not judged. Biphenyl is one of its two constituents. Its record is reviewStatus interim: UNVERIFIED. Because Tm depends almost only on the two temperatures, the liquid matters little. $\ast$ A declared duty. The furnace has no surface and the stack temperature is a result. The heat that leaves with the stack gas is not a duty here. $\ast$ Ideal gases; the burner is at chemical equilibrium, without loss to the walls.}
+\tutreadme{Mass and elements close, the energy closes on the declared duties, and the second law holds in the three units.}
+\begin{tutgolden}
+\goldrow{stream}{fireGas}{F}{0.0055687810891}
+\goldrow{stream}{fireGas}{T}{1491.17794349}
+\goldrow{stream}{fuelAndAir}{F}{0.00556877777778}
+\goldrow{stream}{fuelAndAir}{T}{298.15}
+\goldrow{stream}{hotOil}{F}{0.00277777777778}
+\goldrow{stream}{hotOil}{T}{623.15}
+\goldrow{stream}{oilReturn}{F}{0.00277777777778}
+\goldrow{stream}{oilReturn}{T}{542.608477284}
+\goldrow{stream}{stackGas}{F}{0.0055687810891}
+\goldrow{stream}{stackGas}{T}{434.09571906}
+\goldrow{kpi}{burner}{F\_in\_kmol\_h}{20.0476}
+\goldrow{kpi}{burner}{F\_out\_kmol\_h}{20.0476119208}
+\goldrow{kpi}{burner}{N\_in\_mol\_s}{5.56877777778}
+\goldrow{kpi}{burner}{N\_out\_mol\_s}{5.5687810891}
+\goldmore{47}
+\end{tutgolden}
+

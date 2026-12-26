@@ -253,6 +253,10 @@ CLAIMS = [
      "the pump's fallback from the package's saturation relation to the record's vapour-pressure curve",
      [("present", "src/unitOperations/rotating/Pump.cpp", r"saturationPressureOrCurve\(thermo, i, T_in\)"),
       ("present", "src/thermo/PureSaturation.cpp", r"scalar saturationPressureOrCurve\(")]),
+    #  C604 (2026-12-26): why the run behind Example 5 circulates biphenyl and not the oil of the catalogue.
+    (M + "UtilitiesHeatQualityTool.tsx", "the record of the commercial oil has no heat of formation",
+     "a formation block in the component record of the commercial hot oil",
+     [("absent", "data/standards/components/dowthermA.dat", r"^\s*(formation|standardFormation|dHf_298|dGf_298)\b")]),
 ]
 
 #  file, needle, why it is false today (the work list of the lesson's fixer)

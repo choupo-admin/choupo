@@ -24,10 +24,9 @@
 
   THE FORM IS A HANDBOOK CHAPTER (lessonDocument.tsx, `form: "handbook"`).
 
-  NO NUMBER IS TYPED HERE, and the one result of the engine is the friction factor of
-  the recorded runs of DimensionlessGroupsFigures.tsx: the values of
-  the property groups wait for an engine key (design section 6, request E1)
-  and for the witness case (slice G4).  Each step is the HOME of the concepts
+  NO NUMBER IS TYPED HERE.  The values stand in the cards beside each step
+  (DimensionlessGroupsCards.tsx), read from recorded runs of the witness case
+  groups01_water_air_oil and from rows of shipped units (slices G4 and G5).  Each step is the HOME of the concepts
   it declares (`defines`); the characteristic length, the velocity and the
   correlation of each piece of equipment stay in the chapter of that
   equipment, which links here.
@@ -127,8 +126,8 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "coefficient, the ratio of the speed of heat to the speed of mass, and it equals the Schmidt number "
       + "over the Prandtl number.  "
       + "In a gas the three diffusivities come from the same molecular motion, so the three groups are "
-      + "of order one.  In a liquid momentum and heat still spread at comparable speeds, but a dissolved species "
-      + "moves far more slowly, so the Schmidt number is large and the layer in which concentration changes "
+      + "of order one.  In a common liquid heat spreads more slowly than momentum, a little in warm water and a hundred times in a cold thick "
+      + "liquid, and a dissolved species moves more slowly still, so the Schmidt number is large and the layer in which concentration changes "
       + "is the thinnest of the three layers at a wall.  "
       + "The Lewis number defined here is a ratio of diffusivities; the {@lewis-factor|Lewis factor} of a cooling "
       + "tower is another quantity, a ratio of coefficients, and it keeps its own derivation in the chapter of the "
@@ -358,16 +357,28 @@ export const DIMENSIONLESS_LIMITS: readonly { id: string; title: string; body: s
       + "use different lengths for the same fluid.",
   },
   {
-    id: "values-later",
-    title: "Values of the properties",
-    body: "The chapter states the definitions and what each group compares.  The values of the property groups "
-      + "of real fluids are estimates from the property models and the records of the engine, each with its own "
-      + "uncertainty, and the chapter quotes none.",
+    id: "values",
+    title: "Values from models, not from measurements",
+    body: "The properties come from the laws of each record and from gas models; no measured value stands beside them on this page.  "
+      + "The conductivity and the viscosity of air are estimates for a dilute gas, the diffusion coefficients are estimates of "
+      + "correlations, and the records of ethylene glycol and n-hexadecane are still to be reviewed.  A Prandtl or a Lewis number of air may "
+      + "be a few per cent off; use the values for their size and for their trend, and look up a measured one before a design.",
+  },
+  {
+    id: "correlations",
+    title: "Two correlations for one tube",
+    body: "The curves of the Nusselt number are fits that others made to their measurements in smooth tubes, evaluated by the engine.  "
+      + "Where the two are both allowed they differ, at high Reynolds numbers by tens of per cent, and the page does not say which is nearer to a "
+      + "measured tube.",
+  },
+  {
+    id: "no-biot",
+    title: "A group without a run",
+    body: "No unit of the engine prints a Biot number, so the section on it has a drawing and no recorded value.",
   },
 ];
 
-/** Questions on the reading of the groups.  No value: the numbers of the
- *  properties come with the engine's keys (design slices G4-G5). */
+/** Questions on the reading of the groups, answered from the definitions alone: no value is asked. */
 export const DIMENSIONLESS_QUIZ: readonly QuizQuestion[] = [
   {
     id: "prandtl-reading", steps: [1, 3],

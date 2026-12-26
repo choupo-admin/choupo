@@ -1495,6 +1495,11 @@ C402; a props operation's inline fragment still reads, as an unnamed variant).  
   and `Cp_liquid_<c>` are MOLAR.  Liquid inputs come from the units' property
   door, cp of a `pureFluids {}` component from its formulation; a refused input
   refuses the group and names both.  The run prints each input and its source.
+- `MW` is the molar mass of the state's composition (mole-fraction mean) and
+  `MW_<c>` that of one component, kg/kmol from the records; no phase, no T, no P.
+  Per kilogram: `Hvap_<c>` / `MW_<c>` (J/mol over kg/kmol is kJ/kg).  A gas's
+  density is `rho_vapour`; no key gives the density of a cubic's LIQUID root,
+  which is `MW` / 1000 / `v_molar_liq`.
 - `Z` = `Z_vapour` is the vapour-label root of the EoS; `Z_liquid` is the
   liquid-label root of the same EoS at the same (T, P, x) (P v_L / RT).  A
   phase with no real root of its kind is priced on the EoS's pseudo-root and

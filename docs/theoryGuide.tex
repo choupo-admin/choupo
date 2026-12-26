@@ -25671,6 +25671,32 @@ Lewis number and the P\'eclet, Nusselt, Sherwood, Stanton, Biot and
 Damk\"ohler numbers have no function of their own: where they appear
 they are written at the place of use.
 
+\paragraph{Values.}  The case \file{tutorials/props/transport/groups01\_water\_air\_oil}
+prints the property groups with their inputs (keys and rules in
+Section~\ref{sec:transport-groups}).  At 25\,\textdegree C and
+1~bar:
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+ & air & water & ethylene glycol \\
+\hline
+$\mathrm{Pr}$ & 0.690 & 6.14 & 159 \\
+\hline
+\end{tabular}
+\end{center}
+At 80\,\textdegree C the glycol has $\mathrm{Pr} = 32.1$, five times less, because its
+viscosity falls.  Oxygen in water has $\mathrm{Sc} = 388$ and
+$\mathrm{Le} = 63.3$; water vapor in air has $\mathrm{Le} = 0.907$.  The
+second ratio is near one in a gas and far from it in a liquid.
+Only cases of units print the other groups: $\mathrm{Nu}$ in a tube, and
+$\mathrm{Nu}$ and $\mathrm{Sh}$ around a drop,
+$\mathrm{Sh}$ in a membrane channel, $\mathrm{Da}$ in a stirred tank and
+the Hatta number in a reacting film.  No case prints a Biot number.
+The heat-transfer curves of the chapter are the bench's own scans of
+two correlations, Dittus--Boelter (from $\mathrm{Re} = 10^4$ and for
+$\mathrm{Pr} \ge 0.7$, so not for air) and Gnielinski
+(equations in Section~\ref{sec:film-coefficients-compared}).  No measured value stands beside these numbers.
+
 \paragraph{Validity and limits.}  A group compares the order of
 magnitude of two terms scaled with a velocity and a length that the
 author chooses; a group of order one means both mechanisms matter and
@@ -25680,10 +25706,7 @@ properties belongs to one temperature, pressure and composition, so
 the state at which the properties are evaluated is part of the
 correlation that uses it.  A value of $\mathrm{Re}$, $\mathrm{Pe}$,
 $\mathrm{Nu}$, $\mathrm{Sh}$ or $\mathrm{Bi}$ is meaningful only with
-the length it was built on.  No numerical value of a property group
-is given in this section; the values come from the engine's property
-models with their own uncertainty, in the live chapter of the
-EduTools Guide.  Sources: Reynolds (1883) for the group of the flow;
+the length it was built on.  Sources: Reynolds (1883) for the group of the flow;
 Chilton and Colburn (1934) for the analogy; Bird, Stewart and
 Lightfoot (2002) for the laws of Newton, Fourier and Fick and the
 scaled balances; the correlations that use the groups are cited in
@@ -26079,14 +26102,17 @@ records' liquid heat capacities, without an excess term, and any other vapour
    \label{eq:transport-cp-vapour}
 \end{equation}
 the derivative by a central difference of $10^{-4}\,T$ and exactly zero for an
-ideal gas.  An input that is refused refuses the group, by the name of both.
+ideal gas.  The molar mass $\bar M = \sum_i x_i M_i$ is a key too, \code{MW}
+(kg/kmol), with \code{MW\_<c>} for one component: it turns the bench's other
+molar numbers into numbers per kilogram.  An input that is refused refuses the group, by the name of both.
 The run prints every input with its source.
 
 \textbf{Example.}  Water at 298.15~K and 1~bar:
 $\mu = 8.899\times10^{-4}$~Pa\,s, $\rho = 997.05$~kg/m$^3$,
 $k = 0.6054$~W/(m\,K), $c_p = 4181.6$~J/(kg\,K), so
 $\nu = 8.93\times10^{-7}$ and $\alpha = 1.45\times10^{-7}$~m$^2$/s and
-$\mathrm{Pr} = 6.15$.  Ethylene glycol has 159 and air 0.690 at the same state.
+$\mathrm{Pr} = 6.15$ with the laws of the component record; with the IAPWS formulations, as in
+the case \file{tutorials/props/transport/groups01\_water\_air\_oil}, $\mathrm{Pr} = 6.14$.  Ethylene glycol has 159 and air 0.690 at the same state.
 With the molar heat capacity in place of the mass one water would show 0.11.
 In a tube of 25~mm at 0.05~m/s the water has $\mathrm{Re} = 1400$.
 Gate: \code{check\_transport\_keys}, which divides the published inputs again.
@@ -27901,7 +27927,8 @@ record, case-local, with the origin word \code{assumed}.  Cases: \code{tutorials
 Two more exhibits read where an assumption changes the answer in kind.  Near the critical point the volumes of three equations of state
 (SRK, Peng--Robinson, PC-SAFT) agree at a low-pressure state of water and spread by a factor of about two at 650\,K and 230\,bar, where the reference
 equation has one density root and PC-SAFT returns two (case \code{tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference}; the
-percentage against the reference density waits for the molar-mass key of the engine's output).  For a sodium chloride brine the Davies law, which the
+density $\bar M/v$, with the molar mass the run prints under \code{MW}, is within 0.2\,\% of the reference at the first state for all three, and at the second it is
+35\,\% and 29\,\% low for the two cubics and 68\,\% low or 52\,\% high for the two roots of PC-SAFT).  For a sodium chloride brine the Davies law, which the
 engine's advisory calls indicative beyond an ionic strength of about one half, follows Pitzer--HMW closely when dilute and departs from it by a factor of
 several at 4 to 6\,mol/kg; Pitzer--HMW is itself held to the measured coefficients of Hamer and Wu (cases
 \code{tutorials/props/electrolyte/davies01\_band\_edge}, \code{pitzer\_gamma\_hamer\_wu}).  Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.

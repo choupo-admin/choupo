@@ -13,7 +13,8 @@
   PC-SAFT, the equation chosen by a per-operation `thermo {}` block) and one
   referenceEoS operation at the same T and p.  `v_molar` is the vapour (or
   single) root, `v_molar_liq` the liquid root; the reference prints its own
-  density in kg/m3.
+  density in kg/m3.  The first point of each substance also asks for `MW`, its
+  molar mass: with it a molar volume becomes a density, MW / 1000 / v.
 \*---------------------------------------------------------------------------*/
 operations
 (
@@ -22,7 +23,7 @@ operations
         type        propertyPoint;
         state       { T 300 K;  P 10 bar;  composition { CH4 1.0; } }
         thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
-        properties  ( Z v_molar );
+        properties  ( Z v_molar MW );
     }
     {
         name        ch4_300K_10bar_pr;
@@ -106,7 +107,7 @@ operations
         type        propertyPoint;
         state       { T 450 K;  P 1 bar;  composition { water 1.0; } }
         thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
-        properties  ( Z v_molar );
+        properties  ( Z v_molar MW );
     }
     {
         name        water_450K_1bar_pr;

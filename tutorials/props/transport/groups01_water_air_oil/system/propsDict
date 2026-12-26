@@ -1,0 +1,180 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  groups01_water_air_oil --- the numbers behind the dimensionless groups.
+
+  A group such as the Prandtl number is a ratio of two diffusivities, and it
+  belongs to the fluid and its temperature.  Each point asks the engine for
+  the inputs AND for the group, so a reader can divide them again; the run
+  prints where each input came from.  Every heat capacity in a group is per
+  KILOGRAM.
+
+  `scales {}` gives the velocity and the length of ONE tube, the same for the
+  four fluids: the Reynolds numbers then differ by the kinematic viscosity and
+  by nothing else.
+
+  The scans give the same groups each 5 K, inside the window in which the
+  fluid is a liquid at 1 bar and its record's laws hold: water 5 to 95 C, air
+  -20 to 320 C, glycol 5 to 190 C, n-hexadecane 20 to 280 C.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        water_25C;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { water 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( viscosity_liquid  thermal_conductivity_liquid  rho_liquid_kernel  cp_mass_liquid
+                      kinematic_viscosity_liquid  thermal_diffusivity_liquid  Pr_liquid
+                      D_L_inf_O2_in_water  Sc_liquid_O2_in_water  Le_liquid_O2_in_water
+                      Re_liquid  Pe_heat_liquid  Pe_mass_liquid_O2_in_water );
+    }
+    {
+        name        water_80C;
+        type        propertyPoint;
+        state       { T 353.15 K;  P 1 bar;  composition { water 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( viscosity_liquid  thermal_conductivity_liquid  rho_liquid_kernel  cp_mass_liquid
+                      kinematic_viscosity_liquid  thermal_diffusivity_liquid  Pr_liquid
+                      Re_liquid  Pe_heat_liquid );
+    }
+    {
+        name        air_25C;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { air 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( viscosity  thermal_conductivity  rho_vapour  cp_mass_vapour
+                      kinematic_viscosity  thermal_diffusivity  Pr
+                      Re  Pe_heat );
+    }
+    //  A trace of water vapour, one mole in ten thousand: the gas is air, as in
+    //  the Lewis number of the psychrometric chart, and the diffusivity is the
+    //  one of a NAMED component in the mixture.  IF97 is an
+    //  equation of pure water, so this one operation takes water as a gas like
+    //  the air, by the three gas models of the package.
+    {
+        name        waterInAir_25C;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { air 0.9999; water 0.0001; } }
+        thermo      { pureFluids { } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( kinematic_viscosity  thermal_diffusivity  D_G_effective_water
+                      Pr  Sc_gas_water  Le_gas_water  Pe_mass_gas_water );
+    }
+    {
+        name        glycol_25C;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { ethyleneGlycol 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( viscosity_liquid  thermal_conductivity_liquid  rho_liquid_kernel  cp_mass_liquid
+                      kinematic_viscosity_liquid  thermal_diffusivity_liquid  Pr_liquid
+                      Re_liquid  Pe_heat_liquid );
+    }
+    {
+        name        glycol_80C;
+        type        propertyPoint;
+        state       { T 353.15 K;  P 1 bar;  composition { ethyleneGlycol 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( viscosity_liquid  thermal_conductivity_liquid  rho_liquid_kernel  cp_mass_liquid
+                      kinematic_viscosity_liquid  thermal_diffusivity_liquid  Pr_liquid
+                      Re_liquid  Pe_heat_liquid );
+    }
+    {
+        name        oil_25C;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { nHexadecane 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( viscosity_liquid  thermal_conductivity_liquid  rho_liquid_kernel  cp_mass_liquid
+                      kinematic_viscosity_liquid  thermal_diffusivity_liquid  Pr_liquid
+                      Re_liquid  Pe_heat_liquid );
+    }
+    {
+        name        oil_80C;
+        type        propertyPoint;
+        state       { T 353.15 K;  P 1 bar;  composition { nHexadecane 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( viscosity_liquid  thermal_conductivity_liquid  rho_liquid_kernel  cp_mass_liquid
+                      kinematic_viscosity_liquid  thermal_diffusivity_liquid  Pr_liquid
+                      Re_liquid  Pe_heat_liquid );
+    }
+    //  The same hot glycol in a wider tube, ten times faster: which correlation
+    //  for the Nusselt number may be read there.
+    {
+        name        glycol_80C_40mm;
+        type        propertyPoint;
+        state       { T 353.15 K;  P 1 bar;  composition { ethyleneGlycol 1.0; } }
+        scales      { velocity 0.5 m/s;  length 40 mm; }
+        properties  ( Pr_liquid  Re_liquid  Pe_heat_liquid );
+    }
+    //  ---- one row each 5 K, every row a liquid (or a gas) at 1 bar --------
+    {
+        name        scan_water;
+        type        propertyScan1D;
+        vary        { variable T;  from 278.15 K;  to 368.15 K;  n 19; }
+        state       { P 1 bar;  composition { water 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( kinematic_viscosity_liquid thermal_diffusivity_liquid Pr_liquid Re_liquid );
+        output      { file water.csv; }
+    }
+    {
+        name        scan_air;
+        type        propertyScan1D;
+        vary        { variable T;  from 253.15 K;  to 593.15 K;  n 69; }
+        state       { P 1 bar;  composition { air 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( kinematic_viscosity thermal_diffusivity Pr Re );
+        output      { file air.csv; }
+    }
+    {
+        name        scan_glycol;
+        type        propertyScan1D;
+        vary        { variable T;  from 278.15 K;  to 463.15 K;  n 38; }
+        state       { P 1 bar;  composition { ethyleneGlycol 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( kinematic_viscosity_liquid thermal_diffusivity_liquid Pr_liquid Re_liquid );
+        output      { file glycol.csv; }
+    }
+    {
+        name        scan_oil;
+        type        propertyScan1D;
+        vary        { variable T;  from 293.15 K;  to 553.15 K;  n 53; }
+        state       { P 1 bar;  composition { nHexadecane 1.0; } }
+        scales      { velocity 0.05 m/s;  length 25 mm; }
+        properties  ( kinematic_viscosity_liquid thermal_diffusivity_liquid Pr_liquid Re_liquid );
+        output      { file oil.csv; }
+    }
+);
+
+views
+(
+    {
+        name    fluids;
+        type    table;
+        title   "The same tube and velocity, four fluids: the Reynolds and Prandtl numbers belong to the fluid";
+        note    "1 bar, a tube of 25 mm at 0.05 m/s. Water by the IAPWS formulations; air by Chung and the modified Eucken; ethylene glycol and n-hexadecane by the laws of their records, not yet reviewed against a primary source.";
+        columns
+        (
+            { name nu;    label "kinematic viscosity"; unit "m2/s"; }
+            { name alpha; label "thermal diffusivity"; unit "m2/s"; }
+            { name Pr;    label "Prandtl number"; unit "-"; }
+            { name Re;    label "Reynolds number"; unit "-"; }
+        );
+        rows
+        (
+            { name air_25C; label "air, 25 C"; op air_25C; cells { nu kinematic_viscosity; alpha thermal_diffusivity; Pr Pr; Re Re; } }
+            { name water_25C; label "water, 25 C"; op water_25C; cells { nu kinematic_viscosity_liquid; alpha thermal_diffusivity_liquid; Pr Pr_liquid; Re Re_liquid; } }
+            { name water_80C; label "water, 80 C"; op water_80C; cells { nu kinematic_viscosity_liquid; alpha thermal_diffusivity_liquid; Pr Pr_liquid; Re Re_liquid; } }
+            { name oil_25C; label "n-hexadecane, 25 C"; op oil_25C; cells { nu kinematic_viscosity_liquid; alpha thermal_diffusivity_liquid; Pr Pr_liquid; Re Re_liquid; } }
+            { name oil_80C; label "n-hexadecane, 80 C"; op oil_80C; cells { nu kinematic_viscosity_liquid; alpha thermal_diffusivity_liquid; Pr Pr_liquid; Re Re_liquid; } }
+            { name glycol_25C; label "ethylene glycol, 25 C"; op glycol_25C; cells { nu kinematic_viscosity_liquid; alpha thermal_diffusivity_liquid; Pr Pr_liquid; Re Re_liquid; } }
+            { name glycol_80C; label "ethylene glycol, 80 C"; op glycol_80C; cells { nu kinematic_viscosity_liquid; alpha thermal_diffusivity_liquid; Pr Pr_liquid; Re Re_liquid; } }
+        );
+    }
+);

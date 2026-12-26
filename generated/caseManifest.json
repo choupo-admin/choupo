@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2235,
+  "cases": 2237,
   "witnesses": 16,
   "validationOp": 13,
   "anchored": 55
@@ -27365,6 +27365,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/transport/groups01_water_air_oil": {
+   "application": "choupoProps",
+   "ops": [
+    "propertyPoint",
+    "propertyScan1D",
+    "table"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/transport/headNumbers01_water_nitrogen_20C": {
    "application": "choupoProps",
    "ops": [
@@ -36346,6 +36362,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "gibbsReactor",
+    "heater"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/unsteady/unsteady01_startup_transient": {
    "application": "choupoSemiContinuous",
    "unitTypes": [
@@ -38111,6 +38142,7 @@
     "tutorials/props/thermoTest/atoms01_formula_parser",
     "tutorials/props/thermoTest/h_surface_identity",
     "tutorials/props/thermoTest/model4_speciation_scaling",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -38719,7 +38751,8 @@
     "tutorials/steady/userops/userOp03_case_rate_law",
     "tutorials/steady/utilities/utility01_dowtherm_preheat",
     "tutorials/steady/utilities/utility02_hitec_csp_heater",
-    "tutorials/steady/utilities/utility03_glycol_brine_chiller"
+    "tutorials/steady/utilities/utility03_glycol_brine_chiller",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace"
    ]
   },
   "byUnitType": {
@@ -39320,7 +39353,8 @@
     "tutorials/steady/reactors/equil03_ammonia_oxidation_declared_pathways",
     "tutorials/steady/reactors/equil04_reforming_carbon_declared_pathways",
     "tutorials/steady/reactors/ladder01_wgs_three_rungs",
-    "tutorials/steady/reactors/screen01_methanol_routes"
+    "tutorials/steady/reactors/screen01_methanol_routes",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace"
    ],
    "heatExchanger": [
     "tutorials/plant/ammonia02_full_plant",
@@ -39376,7 +39410,8 @@
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/thermo/air01_heater_expand",
     "tutorials/steady/thermo/basis01_two_unit_chain",
-    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater"
+    "tutorials/steady/thermo/euniquac03_nacl_kcl_heater",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace"
    ],
    "hydrocyclone": [
     "tutorials/steady/solids/hydrocyclone01_quartz_willsTable91"
@@ -42506,6 +42541,7 @@
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermoTest/atoms01_formula_parser",
     "tutorials/props/thermoTest/h_surface_identity",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -42882,6 +42918,7 @@
     "tutorials/steady/utilities/utility01_dowtherm_preheat",
     "tutorials/steady/utilities/utility02_hitec_csp_heater",
     "tutorials/steady/utilities/utility03_glycol_brine_chiller",
+    "tutorials/steady/utilities/utility04_heat_of_oil_and_furnace",
     "tutorials/unsteady/unsteady01_startup_transient",
     "tutorials/unsteady/unsteady02_tanks_in_series",
     "tutorials/unsteady/unsteady03_nf_feed_and_bleed_startup",
@@ -44370,6 +44407,7 @@
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
     "tutorials/props/thermo/throttle01_gas_inversion",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -45287,6 +45325,7 @@
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/steamDistillation01_benzene_water",
     "tutorials/props/thermo/temperature01_gas_thermometer",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
     "tutorials/props/transport/table01_water_viscosity_points"
@@ -45431,6 +45470,7 @@
     "tutorials/props/membrane/nanofiltran_geraldesAlves2008",
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
+    "tutorials/props/transport/groups01_water_air_oil",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C"
    ],

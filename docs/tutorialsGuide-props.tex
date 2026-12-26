@@ -535,15 +535,15 @@ Piece 2 -- the `experimental \{\}` overlay: lists the two ops as `models`, and p
 \end{tutscheme}
 \tutwhat{Seven states of methane and water: the molar volume of SRK, Peng-Robinson and PC-SAFT against the reference equations of state (Setzmann-Wagner 1991 for methane, IAPWS-95 for water), each read from the root the state asks for.}
 \begin{tutnarrative}
-eosLadder01 --- one state, four equations: SRK, Peng-Robinson, PC-SAFT and the reference equation of the substance, at seven states of methane and water. Each state is three propertyPoint operations (one per cubic or PC-SAFT, the equation chosen by a per-operation `thermo \{\}` block) and one referenceEoS operation at the same T and p. `v\_molar` is the vapour (or single) root, `v\_molar\_liq` the liquid root; the reference prints its own density in kg/m3.
+eosLadder01 --- one state, four equations: SRK, Peng-Robinson, PC-SAFT and the reference equation of the substance, at seven states of methane and water. Each state is three propertyPoint operations (one per cubic or PC-SAFT, the equation chosen by a per-operation `thermo \{\}` block) and one referenceEoS operation at the same T and p. `v\_molar` is the vapour (or single) root, `v\_molar\_liq` the liquid root; the reference prints its own density in kg/m3. The first point of each substance also asks for `MW`, its molar mass: with it a molar volume becomes a density, MW / 1000 / v.
 
 \end{tutnarrative}
 \tutreadme{Seven states of methane and water. For each state: the molar volume from SRK, Peng-Robinson and PC-SAFT, and the density from the reference equation of the substance (Setzmann-Wagner 1991 for methane, IAPWS-95 for water) at the same temperature and pressure.}
-\tutreadme{Every number below is a golden row of this case, as the engine prints it, on the basis it prints it. v\_molar is the vapour (or single) root of the equation of state, in m3/mol; v\_molar\_liq is the liquid root, in m3/mol; the reference equation prints its own density rho in kg/m3. The two bases are not mixed on this page: no density percentage is quoted here, because converting a molar volume to a density needs the molar mass, and a golden row holds what the engine prints.}
-\tutreadme{$\ast$ Liquid states are read from v\_molar\_liq. At methane 120 K / 10 bar the vapour root v\_molar of each cubic is also published (about 5.9e-4 m3/mol) and is NOT the liquid: the liquid rows are the v\_molar\_liq rows above. Quoting v\_molar for a liquid state would compare a vapour root with a liquid reference. $\ast$ The reference is a density. The reference rows are rho in kg/m3; a molar volume of the same state is M / rho, with the molar mass of the substance. This page does not form that quotient. $\ast$ Ratios between equations of state need no molar mass. At the liquid states the three equations differ among themselves through v\_molar\_liq alone; the spread between the cubics and PC-SAFT is read directly from the rows (water, 600 K, 150 bar: the liquid root of PC-SAFT is the smallest of the three). $\ast$ Roots. At water, 650 K, 230 bar PC-SAFT publishes TWO roots (v\_molar and v\_molar\_liq) where SRK and Peng-Robinson publish one: the cubics return one root there, PC-SAFT returns two (the second is the v\_molar\_liq row).}
+\tutreadme{Every number below is a golden row of this case, as the engine prints it, on the basis it prints it. v\_molar is the vapour (or single) root of the equation of state, in m3/mol; v\_molar\_liq is the liquid root, in m3/mol; the reference equation prints its own density rho in kg/m3. The two bases meet in one table at the end of the rows, through the molar mass MW, which the first point of each substance prints.}
+\tutreadme{The density of an equation of state is MW / 1000 / v, with MW = 18.015 kg/kmol for water and 16.043 for methane. By hand, water at 450 K and 1 bar with SRK: 0.018015 / 0.0372315 = 0.48387 kg/m3 against 0.48458, that is -0.15 \%. Every entry of the table is this arithmetic on the rows above.}
+\tutreadme{The reference equation is a fit to measurements, far closer to them than any of the three; the table says how far each equation is from it at seven states, and no more.}
+\tutreadme{$\ast$ Liquid states are read from v\_molar\_liq. At methane 120 K / 10 bar the vapour root v\_molar of each cubic is also published (about 5.9e-4 m3/mol) and is NOT the liquid: the liquid rows are the v\_molar\_liq rows above. Quoting v\_molar for a liquid state would compare a vapour root with a liquid reference. $\ast$ The reference is a density. The reference rows are rho in kg/m3; a molar volume of the same state is MW / 1000 / rho. $\ast$ Ratios between equations of state need no molar mass. At the liquid states the three equations differ among themselves through v\_molar\_liq alone; the spread between the cubics and PC-SAFT is read directly from the rows (water, 600 K, 150 bar: the liquid root of PC-SAFT is the smallest of the three). $\ast$ Roots. At water, 650 K, 230 bar PC-SAFT publishes TWO roots (v\_molar and v\_molar\_liq) where SRK and Peng-Robinson publish one: the cubics return one root there, PC-SAFT returns two (the second is the v\_molar\_liq row).}
 \tutreadme{It puts four ways of pricing the same fluid state on one page: two cubics, PC-SAFT with the catalogue's parameters, and the reference equation of the substance. It is the case of the chapter that weighs which model is worth its cost; it carries no verdict. A comparison is only as good as its states: seven are chosen here, none a fit.}
-\tutreadme{$\ast$ The package is ideal; every operation overrides it with thermo \{ equilibrium \{ formulation phiPhi; equationOfState \{ model <SRKPCSAFT>; \} \} \}. $\ast$ Methane below 250 K is outside the declared Trange of its ideal-gas heat capacity (the run announces it); the molar volumes do not depend on that law. $\ast$ PC-SAFT parameters are the catalogue's (methane and water carry a pcsaft block; water as the 2B associating set). $\ast$ No binary interaction is declared: every pair runs k\_ij = 0 (announced); the states are pure.}
-\tutreadme{runCase tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference; light (a few seconds).}
 \begin{tutgolden}
 \goldrow{diag}{ch4\_300K\_10bar\_srk}{Cp\_ig}{35.66066}
 \goldrow{diag}{ch4\_300K\_10bar\_srk}{H\_R}{-164.567817182}
@@ -559,7 +559,7 @@ eosLadder01 --- one state, four equations: SRK, Peng-Robinson, PC-SAFT and the r
 \goldrow{diag}{ch4\_300K\_10bar\_srk}{v\_molar}{0.00245359824312}
 \goldrow{diag}{ch4\_300K\_10bar\_pr}{Cp\_ig}{35.66066}
 \goldrow{diag}{ch4\_300K\_10bar\_pr}{H\_R}{-180.117900968}
-\goldmore{369}
+\goldmore{371}
 \end{tutgolden}
 
 \clearpage
@@ -8476,8 +8476,8 @@ tb\_<c> the normal boiling point the package finds (T\_bubble of the pure liquid
 \tutreadme{T\_bubble of the pure liquid at 101 325 Pa: water 373.124 K, ethanol 351.453 K, toluene 383.773 K. Each later row is evaluated at THAT temperature (typed to three decimals): one state per liquid.}
 \tutreadme{The liquid at 20 C and 1 atm has h = 84.01 kJ/kg, so heating 1 kg to the boil takes 335.0 kJ/kg and boiling it takes 2256.5: boiling costs 6.7 times heating. On a 2 kW element (the page's declared power): 2.8 min and 18.8 min. Vapour density at the boil: 0.5977 kg/m3 against 958.37 kg/m3 of liquid. At 40 C (a reduced pressure) the sensible part shrinks and the latent part is 2405.98 kJ/kg.}
 \tutreadme{The rule of the row (about 88 J/(mol K)) holds for the non-polar liquid and is exceeded by 24-25 \% by the two with hydrogen bonds.}
-\tutreadme{Three propertyScan1D, each over the window of its OWN law (water: Wagner, 280-500 K; ethanol: Antoine, 280-369 K; toluene: Antoine, 280-380 K), so no drawn point is an extrapolation. Honest limit: toluene's normal boiling point (383.8 K) lies 3.8 K ABOVE its Antoine window (273-380 K): T\_bubble of toluene and its latent heat there rest on an announced extrapolation, and the chapter says so; ethanol's boiling point is inside its window.}
-\tutreadme{Ideal gas and Raoult declared (pure liquids: no mixing). No balance applies (property points); the reference equations reproduce 81 of their check values at load. Water's latent heat is the IAPWS-95 difference of the two phases' enthalpies, not the record's Hvap\_water (that row prints 40661.5 J/mol at its own boiling point: the two routes agree to 0.03 \%).}
+\tutreadme{Per kilogram the order changes. The molar latent heat over the molar mass MW that the same operation prints:}
+\tutreadme{A mole of the three takes about the same heat to boil; a kilogram of toluene takes six times less than a kilogram of water, because it holds five times fewer moles. Water's 2257 kJ/kg comes from its record; the table of the kettle has 2256.5 from IAPWS-95, and the two agree to 0.03 \%.}
 \begin{tutgolden}
 \goldrow{diag}{tb\_water}{Cp\_ig}{34.055209}
 \goldrow{diag}{tb\_water}{H\_R}{0}
@@ -8493,7 +8493,7 @@ tb\_<c> the normal boiling point the package finds (T\_bubble of the pure liquid
 \goldrow{diag}{tb\_water}{gamma}{1.32300782948}
 \goldrow{diag}{tb\_water}{v\_molar}{0.0287200781278}
 \goldrow{diag}{tb\_ethanol}{Cp\_ig}{73.730117375}
-\goldmore{124}
+\goldmore{127}
 \end{tutgolden}
 
 \clearpage
@@ -9320,6 +9320,59 @@ WHICH GYPSUM CONSTANT. A solubility constant belongs to the parameter set it was
 \subsection{transport}
 \grouptheory{transport}
 \clearpage
+\tutentry{groups01\_water\_air\_oil}{tutorials/props/transport/groups01\_water\_air\_oil}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_25C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{water\_80C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{air\_25C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{waterInAir\_25C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{glycol\_25C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{glycol\_80C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{oil\_25C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{oil\_80C}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{glycol\_80C\_40mm}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{scan\_water}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{scan\_air}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{scan\_glycol}\\[-1pt]{\tiny propertyScan1D}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{What a fluid brings to a dimensionless number: kinematic viscosity, thermal diffusivity and the Prandtl, Schmidt and Lewis numbers of water, air, ethylene glycol and an oil (n-hexadecane), at 25 and 80 C and over a range of temperature at 1 bar, with the Reynolds and Peclet numbers of one tube (25 mm, 0.05 m/s). At 25 C the Prandtl number is 0.690 for air, 6.14 for water, 48.4 for the oil and 159 for the glycol; heating the glycol to 80 C divides it by five.}
+\begin{tutnarrative}
+the numbers behind the dimensionless groups.
+
+A group such as the Prandtl number is a ratio of two diffusivities, and it belongs to the fluid and its temperature. Each point asks the engine for the inputs AND for the group, so a reader can divide them again; the run prints where each input came from. Every heat capacity in a group is per KILOGRAM.
+
+`scales \{\}` gives the velocity and the length of ONE tube, the same for the four fluids: the Reynolds numbers then differ by the kinematic viscosity and by nothing else.
+
+The scans give the same groups each 5 K, inside the window in which the fluid is a liquid at 1 bar and its record's laws hold: water 5 to 95 C, air -20 to 320 C, glycol 5 to 190 C, n-hexadecane 20 to 280 C.
+
+\end{tutnarrative}
+\tutreadme{Four fluids at 1 bar: air, water, an oil (n-hexadecane) and ethylene glycol. Each is asked for its kinematic viscosity nu, its thermal diffusivity alpha and the Prandtl number, which is the first over the second. The same operation gives the Reynolds number of ONE tube, 25 mm wide, at 0.05 m/s, so the four Reynolds numbers differ by the fluid and by nothing else. Read by the chapter dimensionless-groups.}
+\tutreadme{$\ast$ Air is 48 times less viscous than water, and its KINEMATIC viscosity is 18 times larger. The Reynolds number reads the second: in the same tube, at the same velocity, air has the smaller number. $\ast$ Heating the glycol from 25 to 80 C divides its Prandtl number by five. The thermal diffusivity hardly moves; the viscosity does all of it. $\ast$ Water at 25 C is below 2300, the end of laminar flow in a tube; at 80 C it is between 2300 and 4000, where the Reynolds number alone does not say which kind of flow there is.}
+\tutreadme{In a gas, momentum, heat and mass spread at about the same speed. In a liquid a dissolved gas spreads 63 times more slowly than heat.}
+\tutreadme{The inputs are rows of the same operation: viscosity\_liquid 8.900e-4 Pa s, thermal\_conductivity\_liquid 0.6065 W/(m K), rho\_liquid\_kernel 997.05 kg/m3, cp\_mass\_liquid 4181.9 J/(kg K), D\_L\_inf\_O2\_in\_water 2.298e-9 m2/s.}
+\tutreadme{The heat capacity is per KILOGRAM. With the molar one, 75.3 J/(mol K), water would show Pr = 0.11, a number that looks like that of a liquid metal.}
+\tutreadme{Four scans give the same groups each 5 K, inside the range where the fluid is a liquid at 1 bar and its record's laws hold: water.csv 5 to 95 C, air.csv -20 to 320 C, glycol.csv 5 to 190 C, oil.csv 20 to 280 C. Air stays at 0.69 over the whole range; every liquid falls.}
+\begin{tutgolden}
+\goldrow{diag}{water\_25C}{Cp\_ig}{33.6596038227}
+\goldrow{diag}{water\_25C}{D\_L\_inf\_O2\_in\_water}{2.29799744868e-09}
+\goldrow{diag}{water\_25C}{H\_R}{0}
+\goldrow{diag}{water\_25C}{H\_ig}{-241826}
+\goldrow{diag}{water\_25C}{H\_real}{-241826}
+\goldrow{diag}{water\_25C}{Le\_liquid\_O2\_in\_water}{63.2941891706}
+\goldrow{diag}{water\_25C}{P}{100000}
+\goldrow{diag}{water\_25C}{Pe\_heat\_liquid}{8594.02534433}
+\goldrow{diag}{water\_25C}{Pe\_mass\_liquid\_O2\_in\_water}{543951.865881}
+\goldrow{diag}{water\_25C}{Pr\_liquid}{6.13731463021}
+\goldrow{diag}{water\_25C}{Re\_liquid}{1400.29082134}
+\goldrow{diag}{water\_25C}{S\_R}{0}
+\goldrow{diag}{water\_25C}{S\_ig}{188.834}
+\goldrow{diag}{water\_25C}{S\_real}{188.834}
+\goldmore{187}
+\end{tutgolden}
+
+\clearpage
 \tutentry{headNumbers01\_water\_nitrogen\_20C}{tutorials/props/transport/headNumbers01\_water\_nitrogen\_20C}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -9341,12 +9394,12 @@ water and nitrogen side by side at 20 C and 1 atm, every number an engine row.
 
 Water is read from IAPWS-95 (referenceEoS) and nitrogen from Span et al. 2000 (referenceEoS), both on a MASS basis: density, cp, h. The transport rows (viscosity, conductivity, diffusivity) come from propertyPoint on the transport block of constant/thermoPhysPropDict. The ratios the chapter `orders-of-magnitude` shows (density \textasciitilde{}860, viscosity \textasciitilde{}58, kinematic viscosity 15 the other way, conductivity \textasciitilde{}24, cp per kg \textasciitilde{}4) are arithmetic on these rows; nothing is typed from memory.
 
-Nitrogen stands for air ("four fifths of it"): air as a mixture needs a molar mass the property route does not print yet, and the page says so.
+Nitrogen stands for air ("four fifths of it"): the molar mass and the density of air are a point of headNumbers02\_fluid\_map\_20C.
 
 water20 the liquid: transport rows of the package n2gas20 the gas: transport rows of the package (ChapmanEnskog, modifiedEucken) dgas water vapour diffusing in nitrogen (Fuller) dliq ethanol at infinite dilution in water (Wilke-Chang) v273, v298 the molar volume of an ideal gas at 0 and 25 C refWater20, refN2\_20 the reference equations at 293.15 K and 101 325 Pa
 
 \end{tutnarrative}
-\tutreadme{Water and nitrogen at 20 C and 1 atm, every number an engine row. Water is read from the reference equation IAPWS-95 and nitrogen from Span et al. 2000 (referenceEoS, mass basis); the transport rows (viscosity, conductivity, diffusivity) come from propertyPoint on the package's transport block. Nitrogen stands for air ("four fifths of it"): air as a mixture needs a molar mass the property route does not print, and the chapter says so.}
+\tutreadme{Water and nitrogen at 20 C and 1 atm, every number an engine row. Water is read from the reference equation IAPWS-95 and nitrogen from Span et al. 2000 (referenceEoS, mass basis); the transport rows (viscosity, conductivity, diffusivity) come from propertyPoint on the package's transport block. Nitrogen stands for air ("four fifths of it"), because one reference equation gives its density and heat capacity; air itself, with its molar mass and density, is a point of headNumbers02\_fluid\_map\_20C, 3 \% denser.}
 \tutreadme{Read by the chapter orders-of-magnitude (step "Water and air at 20 C and 1 atm"), whose ratios are the arithmetic of the rows below, never typed.}
 \tutreadme{$\ast$ kinematic viscosity: mu / rho gives 1.0029e-6 m2/s for water and 1.494e-5 m2/s for the gas, so the gas diffuses momentum about 15 times FASTER although it is 58 times less viscous: it is 857 times lighter; $\ast$ the gas is an ideal gas in the package (Z = 1), its molar volume at 293.15 K is 0.02406 m3/mol, and one volume serves every gas near ambient: 0.02241 m3/mol at 273.15 K and 0.02447 at 298.15 K (22.4 and 24.5 L/mol are one number at two temperatures); $\ast$ water vapour diffusing in nitrogen: 2.5016 x 1e-5 m2/s (Fuller); ethanol at infinite dilution in water: 1.224 x 1e-9 m2/s (Wilke-Chang): four decades apart; $\ast$ water's surface tension: 0.07231 N/m.}
 \tutreadme{The ratios (arithmetic on the rows): density 857, viscosity 58, kinematic viscosity 15 the other way, conductivity 23, heat capacity per kg 4.0.}
@@ -9388,19 +9441,19 @@ water20 the liquid: transport rows of the package n2gas20 the gas: transport row
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{G\_H2}\\[-1pt]{\tiny propertyPoint}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{The map of fluids at 20 C and 1 atm: density and viscosity of eight liquids (water to 1,3-butanediol, 0.33 to 133 mPa s) and viscosity, conductivity and density of four gases (hydrogen to nitrogen and carbon dioxide). Liquids differ little in density and much in viscosity; gases differ by molar mass in density and little in viscosity. Gas density from the reference equations, gas viscosity by Chapman-Enskog, liquid viscosity from each record's own law inside its window.}
+\tutwhat{The map of fluids at 20 C and 1 atm: density and viscosity of eight liquids (water to 1,3-butanediol, 0.33 to 133 mPa s) and viscosity, conductivity and density of four gases (hydrogen to nitrogen and carbon dioxide). Liquids differ little in density and much in viscosity; gases differ by molar mass in density and little in viscosity. The molar mass and the density of air beside them. Gas density from the reference equations (hydrogen and air as ideal gases), gas viscosity by Chapman-Enskog, liquid viscosity from each record's own law inside its window.}
 \begin{tutnarrative}
-the map of fluids: density against viscosity at 20 C and 1 atm, eight liquids and three gases (a fourth gas, hydrogen, with its viscosity only).
+the map of fluids: density against viscosity at 20 C and 1 atm, eight liquids and four gases, with the molar mass and the density of air.
 
-Liquid density is the property kernel's (rho\_liquid\_kernel; water and the catalogue fluids with a reference equation read it from there), liquid viscosity the records' preferred laws. Gas DENSITY is the reference equation's (Span 2000 N2, Span-Wagner 1996 CO2, Setzmann-Wagner 1991 CH4): the property route prints no molar mass yet, so hydrogen has no density row here and the map omits it from the density axis; its viscosity stays, because it is the lightest gas the page quotes. The range of the viscous end is spanned by 1,3-butanediol (0.13 Pa s), inside its law's window. Glycerol is not here: its record has no viscosity law, and the engine refuses it by name.
+Liquid density is the property kernel's (rho\_liquid\_kernel; water and the catalogue fluids with a reference equation read it from there), liquid viscosity the records' preferred laws. Gas DENSITY is the reference equation's (Span 2000 N2, Span-Wagner 1996 CO2, Setzmann-Wagner 1991 CH4). Hydrogen and air have no reference equation here: their density is the ideal gas's, `rho\_vapour` = MW P / (R T), beside the molar mass `MW`. The viscous end is 1,3-butanediol (0.13 Pa s), inside its law's window. Glycerol is not here: its record has no viscosity law, and the engine refuses it by name.
 
 \end{tutnarrative}
-\tutreadme{Density against viscosity at 20 C and 1 atm: eight liquids and four gases, every number an engine row. Read by the chapter orders-of-magnitude (step "Fluids on a map", chart C2: log-log axes with the diagonals of constant kinematic viscosity).}
+\tutreadme{Density against viscosity at 20 C and 1 atm: eight liquids and four gases, with the molar mass and the density of air, every number an engine row. Read by the chapter orders-of-magnitude (step "Fluids on a map", chart C2: log-log axes with the diagonals of constant kinematic viscosity).}
 \tutreadme{Density spans a factor 1.9 (cyclohexane to chloroform); viscosity spans a factor of about 410 (acetone to 1,3-butanediol), 2.6 decades: liquids differ little in density and much in viscosity. Every viscosity is inside its law's declared window at 293.15 K (1,3-butanediol's window starts at 293.15 K, its edge). Glycerol is NOT here: its record has no viscosity law and the engine refuses it by name.}
-\tutreadme{Gas viscosity spans a factor 2.0 (hydrogen to nitrogen), gas density a factor 2.8 among the three with a reference equation (its molar-mass ratio): gases differ by M in density and little in viscosity. Hydrogen's density waits for a molar-mass row in the property route; its viscosity is kept because it is the lightest gas the page quotes. One molar volume (0.02406 m3/mol, ideal gas) serves all four.}
-\tutreadme{The liquid cloud and the gas cloud are three decades apart in density (about 780-1500 against 0.67-1.8 kg/m3) and under two decades apart in viscosity at the nearest (acetone to nitrogen: 19; the viscous end: 7600).}
+\tutreadme{Gas viscosity spans a factor 2.0 (hydrogen to nitrogen) and gas density a factor 22 (hydrogen to carbon dioxide, the ratio of their molar masses: 44.0 / 2.016 = 21.8): gases differ by molar mass in density and little in viscosity. One molar volume (0.02406 m3/mol, ideal gas) serves all four.}
+\tutreadme{Dry air is 0.7808 N2, 0.2095 O2 and 0.0093 Ar in moles (US Standard Atmosphere 1976). Its molar mass is the mole-fraction mean: by hand, (0.7808 x 28.013 + 0.2095 x 31.999 + 0.0093 x 39.948) / 0.9996 = 28.959, and the run prints 28.959 kg/kmol. Its density as an ideal gas is 28.959 x 101325 / (8314.46 x 293.15) = 1.2039 by hand and 1.2039 kg/m3 in the run, 3.4 \% above nitrogen's.}
+\tutreadme{The liquid cloud and the gas cloud are three decades apart in density (about 780-1500 against 0.084-1.8 kg/m3) and under two decades apart in viscosity at the nearest (acetone to nitrogen: 19; the viscous end: 7600).}
 \tutreadme{$\ast$ Gas models as in headNumbers01\_water\_nitrogen\_20C: the four gas records are the case-local ones of transport02\_chapman\_enskog (Lennard-Jones pair). The run prints "omitted" notes for the vapour keys of the liquids and for the surface tension of records without a law: no key is asked that the record cannot answer. $\ast$ Helium is not here: no Lennard-Jones record exists for it.}
-\tutreadme{1 atm, 293.15 K, ideal gas for v\_molar. A property point: no balance applies.}
 \begin{tutgolden}
 \goldrow{diag}{L\_water}{Cp\_ig}{33.6234929148}
 \goldrow{diag}{L\_water}{H\_R}{0}
@@ -9416,7 +9469,7 @@ Liquid density is the property kernel's (rho\_liquid\_kernel; water and the cata
 \goldrow{diag}{L\_water}{rho\_liquid\_kernel}{998.207150468}
 \goldrow{diag}{L\_water}{surface\_tension}{0.072307376855}
 \goldrow{diag}{L\_water}{v\_molar}{0.0240551168662}
-\goldmore{205}
+\goldmore{221}
 \end{tutgolden}
 
 \clearpage

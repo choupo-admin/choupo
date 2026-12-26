@@ -739,10 +739,10 @@ length against two; and the ammonia loop at three purge fractions on one scale, 
 \subsection*{Orders of magnitude \quad(\code{tool=orders-of-magnitude})}\label{sec:edu-orders-of-magnitude}
 The numbers an engineer carries, as a handbook chapter of twelve steps, the last of the node \emph{Dimensional analysis and scales}.
 Each step asks for an estimate before the engine's value appears and then shows the ratio and the distance in powers of ten.  Steps: the method;
-water against nitrogen at ambient conditions in six ratios with their reasons, and the same two ratios of the gas at a higher pressure; the three
+water against nitrogen at ambient conditions in six ratios with their reasons, the molar mass and density of air beside them, and the same two ratios of the gas at a higher pressure; the three
 transports on one logarithmic ruler (chart C1) with the Prandtl, Schmidt and Lewis numbers as quotients and the diffusion time of a length the
 reader chooses; twelve fluids on a map of viscosity against density with the lines of constant kinematic viscosity (chart C2); the molar volume of
-an ideal gas, the pressure under a head of water and the kilowatt-hour; the heat that warms a litre of water against the heat that boils it; the entropy of vaporisation of three liquids and their vapour pressures on a
+an ideal gas, the pressure under a head of water and the kilowatt-hour; the heat that warms a litre of water against the heat that boils it; the entropy of vaporisation of three liquids, their latent heats per kilogram, and their vapour pressures on a
 logarithmic axis (chart C3, against $1/T$ or $T_b/T$); the ratio of a rate for ten kelvin at two temperatures; five film coefficients on one logarithmic
 bar (chart C4) and the resistance that governs; a liquid line and a gas line, and the cost rule as a relative cost against a relative size (chart C5);
 what a logarithmic axis hides; and a recall step that hides the engine's values until a number is typed, followed by a quiz of six questions and four open
@@ -826,7 +826,7 @@ the mass and element closures of a decanter; the entropy made per unit; the turb
 beside a recorded ladder and the engine's own refusal of an efficiency above one; one exchanger on two tube-side correlations (a change in the
 Nusselt number, in the overall coefficient and in the duty, with the attenuation read from the two runs); the verdicts that are not HOLDS;
 a decanter whose interaction pair is scaled down on purpose (every mass balance closes, the second liquid disappears and the certificate proves the
-single liquid stable for the parameters as stored); three equations of state near and far from the critical point; a simple activity law for a brine outside its range, against Pitzer--HMW; the anchor rows, a hand calculation beside a plant's measurement; four questions for any run, a quiz of five and three open problems with worked solutions.
+single liquid stable for the parameters as stored); three equations of state near and far from the critical point, with the deviation of their density in per cent; a simple activity law for a brine outside its range, against Pitzer--HMW; the anchor rows, a hand calculation beside a plant's measurement; four questions for any run, a quiz of five and three open problems with worked solutions.
 Every number is a golden row or a recorded native run; the ratios, shortfalls and the attenuation are page arithmetic and marked so.  Three concept
 homes: \code{law-verdict}, \code{model-assumption}, \code{validation-anchor}.  Theory: Theory Guide, \emph{What a run proves and what it assumes: laws, declared assumptions and anchor rows} (\theorydest{sec:logic-and-measurement}).
 \declaredanchor{sec:logic-and-measurement}
@@ -2150,7 +2150,7 @@ range in which a student's result is right: the reference is the engine, run wit
 Theory: Theory Guide, \emph{When to open the wash water: the optimum switch of an ultrafiltration batch} (\theorydest{sec:uf-optimum-switch}).
 
 \subsection*{Dimensionless groups: ratios of mechanisms \quad(\code{tool=dimensionless-groups})}\label{sec:edu-dimensionless-groups}
-A handbook chapter (C721, slice G1) in the Modelling and scale-up family, and the one home of the dimensionless groups of transport.  Nine steps
+A handbook chapter (C721) in the Modelling and scale-up family, and the one home of the dimensionless groups of transport.  Nine steps
 read a balance as a sum of mechanisms and divide two of them: the three diffusivities of momentum, heat and mass (kinematic viscosity, thermal
 diffusivity and the diffusion coefficient, one unit); the Reynolds number as inertia against viscous diffusion; the Prandtl, Schmidt and Lewis
 numbers as ratios of properties that carry no velocity and no length; the P\'eclet number as convection against diffusion; the Nusselt,
@@ -2159,15 +2159,21 @@ number as the resistance inside a body against the one outside it; the Damk\"ohl
 lists the groups which keep their home in the chapter of their equipment (the Thiele and Weisz moduli, the Mach, Archimedes numbers and the
 friction factor).  Each step states a formula with its symbols and units and declares the concepts it is the home of, so that the other
 chapters of the tree link here for the meaning of a group, while the characteristic length, the velocity and the correlation of each piece of
-equipment stay in the chapter of that equipment.  This first part is text and formulas only: no number of the engine is shown, and the values
-of the property groups of real fluids, with the engine's own uncertainty, come with a later part of the chapter.  The Lewis number defined
+equipment stay in the chapter of that equipment.  Beside the formulas stand values the engine printed.  From
+\code{props/transport/groups01\_water\_air\_oil}: a table of air, water and ethylene glycol at 25\,\textdegree C (Prandtl 0.690, 6.14 and 159); the same tube
+with water at 25 and 80\,\textdegree C (Reynolds 1400 and 3431); the Prandtl number against temperature, where the reader chooses the fluid and the
+temperature; oxygen in water (Schmidt 388, Lewis 63.3) and water vapor in air (Lewis 0.907).  From the recorded results of other cases: the Nusselt number of a gas and of a
+water stream in a tube, laid on the curves of two correlations; the Nusselt and Sherwood numbers of a drop; the Sherwood number of a membrane channel;
+the Damk\"ohler number of a stirred tank and the Hatta number of an absorber.  No case prints a Biot number and the chapter says so.  Five problems with
+worked solutions close it.  \file{bin/curate/c721\_groups\_rows.py} writes the recorded numbers and a test fails on any number of the cards that is
+not one of them, a named page division, a declared input or a word of the text.  The Lewis number defined
 here is a ratio of diffusivities and is not the Lewis factor of a cooling tower, and the Pi theorem, which counts the groups of a problem,
 stays in the chapter on dimensional analysis.  The limits state that a group is a ratio of estimates, that it belongs to one state of the
-properties, that a value is meaningful with the length it was built on, and that the values wait for the live part.  The references (Reynolds
+properties, that a value is meaningful with the length it was built on, that the correlations have ranges, and that no measured value stands beside the numbers.  The references (Reynolds
 1883, Chilton and Colburn 1934, Buckingham 1914 and Bird, Stewart and Lightfoot 2002) were checked against Crossref or a catalogue record on
 2026-12-15.  The engine forms Re, Pr and Sc in one helper that only four correlations call; the other units write the same quotients inline,
-as the Theory Guide section says.  There are no multiple-choice questions and no case: the Tutorials Guide is untouched.
-Two figures: eighteen recorded pipe runs of the engine (\code{bin/curate/c1030\_figure\_rows.py}), three curves against the velocity and one against the
+as the Theory Guide section says.
+Two more figures: eighteen recorded pipe runs of the engine (\code{bin/curate/c1030\_figure\_rows.py}), three curves against the velocity and one against the
 Reynolds number; and the difference of temperature shared by a wall and its film at three Biot numbers.
 Theory: Theory Guide, \emph{Dimensionless groups: ratios of mechanisms} (\theorydest{sec:dimensionless-groups}).
 \declaredanchor{sec:dimensionless-groups}
@@ -3150,7 +3156,9 @@ assignment restates the engine's rule (\code{UtilityCatalogue::canServe} and \co
 chapter states where that rule is not the textbook's: the level closest in temperature is taken and no price is compared; only the supply
 temperature is tested, the return temperature being read by nothing in the allocation; the duty has one temperature.  Then one section
 per medium or quantity: the Carnot factor of heat; steam, with the page's saturation temperature beside the typed temperatures of the
-three steam records; hot oil, molten salt and fired heat; cooling water and air; refrigeration, with the work per unit of cold from the
+three steam records; hot oil, molten salt and fired heat, whose temperatures in the ladder of Example 5 are a run
+(\code{steady/utilities/utility04\_heat\_of\_oil\_and\_furnace}: the duty divided by the entropy the stream loses, 871 K for a furnace gas that cools from
+1491 to 434 K and 583 K for an oil that cools from 623 to 543 K); cooling water and air; refrigeration, with the work per unit of cold from the
 Carnot COP between evaporator and condenser and a fraction of it that is an input (the ammonia record's own arithmetic, 3.5097, 0.50,
 1.7549, is quoted); the heat pump section marks the coefficient of performance and the temperature lift and hands the cycle over to the chapter \code{heat-pump-cycle}; the working range of seven refrigerants (ammonia, propane, propylene, ethane, ethylene, methane, nitrogen) from the
 normal boiling point and the critical temperature of their component records, and the cascade; heat pumps, with heat raised from

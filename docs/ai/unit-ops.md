@@ -5184,7 +5184,7 @@ Transport groups (`Pr`, `Pr_liquid`, `nu`, `nu_L`, `alpha`, `alpha_L`,
 `Sc_gas_<c>`, `Sc_liquid_<solute>_in_<solvent>`, the same for `Le`,
 `cp_mass_liquid`, `cp_mass_vapour`, `rho_vapour`; `Re`, `Pe_heat`,
 `Pe_mass_...` with `scales { velocity; length; }`): list in `thermo.md`.
-`Psat_<comp>`, `gamma_<comp>`,
+`MW` (molar mass of the composition, kg/kmol), `MW_<comp>`, `Psat_<comp>`, `gamma_<comp>`,
 `y_eq_<comp>`, `Cp_liquid_<comp>`, `Hvap_<comp>` are PER-COMPONENT (one value per named
 compound); the rest are mixture scalars at `state.composition`.
 

@@ -36,6 +36,7 @@ Description
     Supported keywords:
 
       Single-value:         T   P
+      Molar mass:           MW (the state's composition)   MW_<comp> [kg/kmol]
       Pure / mixture VLE:   Psat_<comp>   T_bubble   T_dew
       Fixed-T VLE (P-x-y):  P_bubble [Pa]   y_eqT_<comp>
       Pure liquid:          Cp_liquid_<comp>   rho_liquid_<comp> [kg/m3]

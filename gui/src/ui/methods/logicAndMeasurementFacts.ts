@@ -269,15 +269,25 @@ export const anchoredCases = (): number => TABLE.anchorCases;
 // ---- step 8: where the band breaks, near the critical point -----------------------------------------
 
 export const EOS_MODELS = [{ id: "srk", label: "SRK" }, { id: "pr", label: "Peng-Robinson" }, { id: "pcsaft", label: "PC-SAFT" }] as const;
-export interface EosRow { label: string; v450: number | null; v650: number | null; v650second: number | null; roots650: number }
+export interface EosRow { label: string; v450: number | null; v650: number | null; v650second: number | null; roots650: number; dev450: number | null; dev650: number | null; dev650second: number | null }
 const eg = (k: string, key: string): number | null => gold("eosLadder", "diag", k, key);
+/** ENGINE: the molar mass of water the run printed, kg/kmol (key `MW` of the property bench). */
+export const eosMolarMass = (): number | null => eg("water_450K_1bar_srk", "MW");
+/** PAGE: the density M/v of an equation of state against the reference density, in per cent. */
+function densityDeviation(v: number | null, rho: number | null): number | null {
+  const M = eosMolarMass();
+  return v === null || rho === null || M === null ? null : 100 * (M / 1000 / v / rho - 1);
+}
 export function eosRows(): EosRow[] {
+  const ref = eosReference();
   return EOS_MODELS.map((m) => {
     const second = eg(`water_650K_230bar_${m.id}`, "v_molar_liq");
-    return { label: m.label, v450: eg(`water_450K_1bar_${m.id}`, "v_molar"), v650: eg(`water_650K_230bar_${m.id}`, "v_molar"), v650second: second, roots650: second === null ? 1 : 2 };
+    const v450 = eg(`water_450K_1bar_${m.id}`, "v_molar"), v650 = eg(`water_650K_230bar_${m.id}`, "v_molar");
+    return { label: m.label, v450, v650, v650second: second, roots650: second === null ? 1 : 2,
+      dev450: densityDeviation(v450, ref.rho450), dev650: densityDeviation(v650, ref.rho650), dev650second: densityDeviation(second, ref.rho650) };
   });
 }
-/** PAGE: the largest volume over the smallest among the three equations (no molar mass is needed for a ratio between them). */
+/** PAGE: the largest volume over the smallest among the three equations. */
 export function eosSpread(which: "v450" | "v650"): number | null {
   const v = eosRows().map((r) => r[which]);
   if (v.some((x) => x === null)) return null;

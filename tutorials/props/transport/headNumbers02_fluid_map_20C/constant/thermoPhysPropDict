@@ -7,7 +7,8 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  thermoPhysPropDict (v2) -- eight liquids and four gases, ideal.
+  thermoPhysPropDict (v2) -- eight liquids, four gases and air, ideal.
+  O2 and Ar are here only to make air with N2.
   The gas records of N2, CO2, CH4 and H2 are the case-local ones of
   transport02 (they carry the Lennard-Jones pair of Svehla's fits), so the
   gas viscosity is Chapman-Enskog and the gas conductivity the modified
@@ -17,7 +18,7 @@
 recordType    thermophysicalPropertySystem;
 schemaVersion 1;
 
-components ( water methanol acetone benzene cyclohexane chloroform ethyleneGlycol 13Butanediol N2 CO2 CH4 H2 );
+components ( water methanol acetone benzene cyclohexane chloroform ethyleneGlycol 13Butanediol N2 CO2 CH4 H2 O2 Ar );
 
 equilibrium
 {

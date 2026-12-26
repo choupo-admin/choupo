@@ -1,0 +1,19 @@
+{
+ "case": "steady/utilities/utility04_heat_of_oil_and_furnace",
+ "levels": {
+  "oil": {
+   "T_in": 623.15,
+   "T_out": 542.6085,
+   "Q_kW": -85.5,
+   "S_in_W_per_K": 1376.902,
+   "S_out_W_per_K": 1230.147
+  },
+  "furnace": {
+   "T_in": 1491.1779,
+   "T_out": 434.0957,
+   "Q_kW": -200,
+   "S_in_W_per_K": 1409.701,
+   "S_out_W_per_K": 1180.156
+  }
+ }
+}

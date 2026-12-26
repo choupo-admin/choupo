@@ -60,7 +60,7 @@ import {
   CASE_PATH, HEAD_FIGURES, cloudDistance, d, decadeGap, diffusionTime, groups, headNumber, kettle, k, ratioRows,
   ratiosAtHighPressure, rulerMarks, seenTwice, spans, fluidPoints, pressureUnderHead, PIPE_DZ_M,
   arrheniusRows, areaFromGasFilm, filmRatio, filmRows, geometricMidpoint, latentFall, lines, overallRows, problemSolutions,
-  recallItems, relativeCost, scanCurves, moodyCurves, costCurve, localExponents, sixTenthsLine, troutonRows, troutonSpread, COST_RULE,
+  air, recallItems, relativeCost, scanCurves, moodyCurves, costCurve, localExponents, sixTenthsLine, troutonRows, troutonSpread, COST_RULE,
 } from "../src/ui/methods/ordersOfMagnitudeFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -140,8 +140,13 @@ describe("(c) the ratios are the arithmetic of their rows", () => {
     expect(diffusionTime(2e-3, 1e-9)).toBeCloseTo(4e3, 6);
     expect(diffusionTime(2e-2, 3e-6) / diffusionTime(2e-3, 3e-6)).toBeCloseTo(100, 9);
   });
-  it("the map: twelve fluids less hydrogen's density, spans and clouds", () => {
-    expect(fluidPoints()).toHaveLength(11);
+  it("the map: twelve fluids, spans and clouds; hydrogen's density and air are the engine's", () => {
+    expect(fluidPoints()).toHaveLength(12);
+    // by hand: 2.016 x 101325 / (8314.46 x 293.15) = 0.08381 and 28.9594 x 101325 / (8314.46 x 293.15) = 1.2039 kg/m3
+    expect(fluidPoints().find((p) => p.label === "hydrogen")!.rho).toBeCloseTo(0.08381, 4);
+    expect(air().rho).toBeCloseTo(1.2039, 4);
+    expect(air().molarMass).toBeCloseTo(28.9594, 3);
+    expect(air().overNitrogen).toBeGreaterThan(3);
     const sp = Object.fromEntries(spans().map((s) => [s.id, s]));
     expect(sp["liq-mu"]!.decades).toBeGreaterThan(2);
     expect(sp["liq-rho"]!.decades).toBeLessThan(0.5);
@@ -208,6 +213,11 @@ describe("(h) slice K2: steps 7 to 12", () => {
       expect(r.entropy).toBe(d("headNumbers03_boiling_and_vapour_pressure", `hv_${r.id}`, `Hvap_${r.id}`) / d("headNumbers03_boiling_and_vapour_pressure", `tb_${r.id}`, "T_bubble"));
     }
     expect(troutonSpread()).toBeGreaterThan(1.1);
+    // C665 (1), by hand: 33180.4 / 92.141 = 360.1 and 40661.5 / 18.015 = 2257.1 kJ/kg, water within 0.1 % of the kettle's
+    const per = Object.fromEntries(troutonRows().map((r) => [r.id, r.perKg]));
+    expect(per.toluene!).toBeCloseTo(360.1, 1);
+    expect(per.water!).toBeCloseTo(2257.1, 1);
+    expect(Math.abs(per.water! / (kettle().boiling / 1000) - 1)).toBeLessThan(1e-3);
   });
   it("the scans are recorded, inside the window of the run (no point announced as extrapolated), increasing and positive", () => {
     for (const c of scanCurves()) {
