@@ -7761,6 +7761,85 @@ temperatures alone gave $h^E=+298$~J/mol at this state with a smaller mean error
 model gives $-512$~J/mol where $-770$ was measured.  The rows are recorded by \file{bin/curate/c1050\_excess\_rows.py}; halving its step of 1~K moves
 $h^E$ by less than 0.1~J/mol.
 
+\subsection{A network inside the Gibbs--Duhem relation, and one predicted pair judged}\label{sec:networks-inside-thermodynamics}
+The EduTool \emph{Networks inside thermodynamics} (C1075) answers two questions for a mixture with no measured pair: how a flexible fitted
+function can be placed so that it cannot break the Gibbs--Duhem relation, and what one published prediction is worth in the units of a design.  The
+engine holds no neural network and none was run; the chapter's miniature is arithmetic of the page, and its runs are native runs stored by
+\file{bin/curate/c1075\_network\_rows.py}.
+
+\paragraph{One function for both activity coefficients.}  Let $N(x_1)$ be any differentiable function and set, for a binary liquid,
+\begin{equation}
+  \frac{g^E}{\Rgas T}=x_1x_2\,N(x_1),\qquad x_2=1-x_1 . \label{eq:network-ge}
+\end{equation}
+The tangent rule of Eq.~\eqref{eq:excess-tangent}, with $(x_1x_2N)'=(x_2-x_1)N+x_1x_2N'$ and a dash for the derivative with respect to $x_1$, gives
+\begin{equation}
+  \ln\gamma_1=x_2^{2}\,(N+x_1N'),\qquad \ln\gamma_2=x_1^{2}\,(N-x_2N') . \label{eq:network-gammas}
+\end{equation}
+Each $\gamma_i$ is one in its own pure liquid whatever $N$ is.  Differentiating,
+\[ (\ln\gamma_1)'=-2x_2(N+x_1N')+x_2^{2}(2N'+x_1N''),\qquad (\ln\gamma_2)'=2x_1(N-x_2N')+x_1^{2}(2N'-x_2N''), \]
+and the weighted sum vanishes term by term:
+\begin{equation}
+  x_1(\ln\gamma_1)'+x_2(\ln\gamma_2)'=0\quad\text{for any }N . \label{eq:network-duhem}
+\end{equation}
+The relation holds by construction, at constant temperature and pressure; it says that the two coefficients agree with each other and nothing about
+their agreement with a measurement.  The first published network of this kind\cite{Specht2024} writes $g^E/\Rgas T$ as the output of the
+network times $x_1(1-x_1)$ times a factor that vanishes when the two molecules are the same; its successor\cite{Hoffmann2026} extends the form to
+any number of components and trains it also on heats of mixing and on liquid-liquid compositions.
+
+\paragraph{The other way, and its area.}  Two separate functions, $\ln\gamma_1=x_2^{2}(p+qx_1)$ and $\ln\gamma_2=x_1^{2}(r+sx_1)$, have four free
+numbers.  Eq.~\eqref{eq:network-gammas} with $N=a+bx_1$ gives $p=a$, $q=s=2b$, $r=a-b$, so the relation leaves two.  The area test of
+Section~\ref{ch:fitted-model-limits} reads, in closed form,
+\begin{equation}
+  \int_0^1\ln\frac{\gamma_1}{\gamma_2}\,\mathrm{d}x_1=\frac{p}{3}+\frac{q}{12}-\frac{r}{3}-\frac{s}{4}, \label{eq:network-area}
+\end{equation}
+which is zero when $r=p-q/2$ and $s=q$.  With $p=1.2$, $q=1.6$, $r=0.4$ it is $(1.6-s)/4$: $+0.150$ at $s=1.0$.  A model with a nonzero area returns
+one $\ln\gamma_1$ from its formula and another from its own $g^E=\Rgas T\sum_i x_i\ln\gamma_i$ through Eq.~\eqref{eq:excess-tangent}.
+
+\paragraph{One step of training.}  With $g^E/\Rgas T=a\,x_1x_2$ and one datum $\ln\gamma_1^\mathrm{meas}$ at $x_1$, the loss is
+$L=(a\,x_2^{2}-\ln\gamma_1^\mathrm{meas})^{2}$ and the chain rule gives $\mathrm{d}L/\mathrm{d}a=2\,(a\,x_2^{2}-\ln\gamma_1^\mathrm{meas})\,[x_1x_2+x_2(1-2x_1)]$; the
+bracket is the derivative of Eq.~\eqref{eq:network-gammas} with respect to $a$, so the differentiation of thermodynamics is one link of the chain.  A
+step is $a\leftarrow a-\eta\,\mathrm{d}L/\mathrm{d}a$.  With $x_1=0.3$, a datum of 0.60, $a=1.0$ and $\eta=2$: $L=0.0121$, $\mathrm{d}L/\mathrm{d}a=-0.1078$, $a=1.2156$,
+$L=1.9\times10^{-5}$.
+
+\paragraph{A molecule as numbers.}  Group contribution counts groups (Section~\ref{sec:unifac}).  A graph method gives each atom a list of numbers
+and lets every atom mix in those of its neighbors, round after round; the chapter's miniature is $h_i\leftarrow h_i+\frac{1}{n_i}\sum_j h_j$ over the
+$n_i$ neighbors of atom $i$, with the count of hydrogens as the one number, and for ethyl acetate it turns $(3,2,0,0,0,3)$ into $(5,3.5,1,1,0,3)$.
+A published method of this kind returns the three Antoine constants of a pure liquid\cite{HoffmannGrappa2025}.
+
+\paragraph{The declared tolerance.}  For a mixture without a dedicated formulation the project declares a mean error of 2~K in a boiling temperature
+and of 15~\% of each mass fraction, and twice that for any single point.  It is a choice of the project, taken from no source.  With
+$\mathrm{d}\ln P/\mathrm{d}T=0.0357$~K$^{-1}$ for the boiling two layers of ethyl acetate and water at 343.55~K, 2~K is 7.4~\% in pressure, hence about
+0.07 in $\ln\gamma$; 15~\% of a small solubility is $\ln 1.15=0.14$ in $\ln\gamma$ at infinite dilution.
+
+\paragraph{As implemented: what the runs are.}  A copy of \code{props/compare/aniline01\_water\_lle} with ethyl acetate and water carries a UNIQUAC
+pair typed in the case, of the form
+\[ \tau_{ij}=\exp\!\left[-\frac{a_{ij}+b_{ij}T+c_{ij}T^{2}}{T}\right] \]
+(\file{src/thermo/activityCoefficient/UNIQUAC.cpp}:96, 271): six numbers
+handed to the project as a network's prediction rewritten in that form.  What the engine does with such a case:
+\begin{itemize}
+\item a pair typed in the case is announced as not reviewed: \file{src/thermo/ThermoPackageBuilder.cpp}:100;
+\item without the pair the run is refused, with four ways out: \file{src/thermo/ApproximationAuthorisation.cpp}:68;
+\item the provenance word for a model's prediction stored as a value is \code{predictive}, \file{src/core/Origin.H}:63, and no pair record
+of the catalogue carries it today;
+\item the two layers come from \code{propertyScanBinary}: \file{src/propertyOps/PropertyScanBinary.cpp}:120.
+\end{itemize}
+The boiling temperature of two layers is found by the recorder, by Newton steps on $\ln P_\mathrm{bubble}$ of both layers of a scan; the two
+pressures agree within $10^{-4}$.
+
+\paragraph{The state of the chapter.}  Against the critical evaluation of the measured mutual solubilities\cite{GetzenHefterMaczynski1992} the typed
+pair gives 10.71 mass~\% of ester in the water layer at 298.15~K where $7.4\pm0.3$ is recommended ($+45$~\%; $+27$ to $+74$~\% from 273 to 343~K), and
+3.06 mass~\% of water in the ester layer where $3.16\pm0.08$ is recommended (mean 10~\%, largest 23~\%).  Its two layers boil at 343.65~K under 1~atm,
+against 343.55 and 343.40~K in two studies compiled in the same volume.  On the same case the engine's original group-contribution model gives 6.25
+and the modified one 7.70 mass~\% of ester in the water layer.  This is one pair of liquids in a converted form: it ranks no method.  For
+1-butanol and water, on the measured files of \code{props/curation/curate14\_nrtl\_butanol\_water} (38 tie lines from 23 files, and a series of 15
+bubble points at 101.3~kPa\cite{Lladosa2008}), an NRTL pair of two numbers fitted to the bubble points holds them within 0.14~K on average and puts
+1.80 mass~\% of butanol in the water layer at 298.15~K where 6.2 to 8.0 are measured; fitted to tie lines it misses the bubble points by 2.2~K on average and
+the water layer by 32~\% on average; the catalogue's record of five numbers gives 1.9~K, 6~\% and 4~\%.
+
+\paragraph{Validity.}  Ideal-gas vapor and no effect of pressure on the liquid, in every run.  The miniature proves the mechanism and not the accuracy
+of any published network.  The tie lines of 1-butanol and water were transcribed from an archive and not read back against the articles.  The share
+of mixtures that any method keeps inside the declared tolerance was not measured.
+
 \subsection{Ideal solution}
 
 If $\Gex = 0$, then $\gamma_i = 1$ for every component. Raoult's law:
@@ -27384,6 +27463,62 @@ and abstracts state.  Validity: the producers, the regions, the freight and the 
 and the tariff database were not read.
 Chapter: \code{tool=chemical-competition} of the EduTools Guide.
 
+\subsection{Chemical network: recipes, spreads, coupled products and shared sites}\label{sec:chemical-network-recipes-and-pairs}
+
+The chapter reads an industry as a set of recipes joined together.  The recipe of feed $i$ for product $j$ is the feed that crosses the fence of the
+plant over the product that leaves in its product stream,
+\begin{equation}\label{eq:cn-recipe}
+a_{ij}=\frac{\dot m_{i,\mathrm{in}}}{\dot m_{j,\mathrm{out}}}\;\ge\;\frac{\nu_i M_i}{\nu_j M_j},
+\end{equation}
+the right side being the least that the reaction equation asks.  The recipes are taken from the closed balances of \code{plant/aniline01\_gas\_phase},
+\code{plant/hda} and \code{plant/acetonePlant} (1.349 t of nitrobenzene for each tonne of aniline against a least of 1.322; 1.199 t of toluene for benzene against
+1.180; 1.352 t of isopropanol for acetone against 1.035, because 416 kg/h of acetone leave with the hydrogen), and from a conversion reactor that carries the
+overall cell reaction $2\,\mathrm{NaCl}+2\,\mathrm{H_2O}\rightarrow\mathrm{Cl_2}+2\,\mathrm{NaOH}+\mathrm{H_2}$.
+
+\emph{Costs along the network.}  With $A=(a_{ij})$ and $v_j$ everything that one tonne of $j$ costs outside the network, the costs obey
+\begin{equation}\label{eq:cn-cost}
+c_j=\sum_i a_{ij}\,c_i+v_j ,\qquad \mathbf c=(I-A^{\mathsf T})^{-1}\mathbf v=\bigl(I+A^{\mathsf T}+(A^{\mathsf T})^2+\dots\bigr)\mathbf v .
+\end{equation}
+Where no product returns as its own feed, $A$ is nilpotent once the products are put in order, the series ends, and a shock $\Delta c_i$ reaches a product at the end of a
+chain as the product of the recipes on the way.  A loop needs a spectral radius of $A$ below one, that is, a network that makes more than it consumes.  The idea of the
+petrochemical industry as one linear network is that of Stadtherr and Rudd~\cite{StadtherrRudd1976}; the page solves no optimization.  For natural gas taken as methane,
+$\mathrm{CH_4}+2\,\mathrm{H_2O}\rightarrow\mathrm{CO_2}+4\,\mathrm{H_2}$ and the gross heat of combustion from the formation enthalpies of the records give 30.7 kWh of gas
+in a kilogram of hydrogen, 5.53 MWh in a tonne of ammonia and 3.14 MWh in a tonne of urea.  This counts the feed alone, not the fuel of the reformer.
+
+\emph{Unit values.}  A price is stood for by a sold unit value, the value sold by the producers of the EU in a year over the quantity sold.  Eurostat rounds a total that would
+show one firm and states a base $b$; the true figure lies within one base on either side, so that
+\begin{equation}\label{eq:cn-band}
+\frac{V-b_V}{Q+b_Q}\;\le\;p\;\le\;\frac{V+b_V}{Q-b_Q} .
+\end{equation}
+The page leaves out a value whose upper bound is more than twice the lower and keeps two digits of the others that contain a rounded figure.  The spread of a link is
+\begin{equation}\label{eq:cn-spread}
+s_j=p_j-\sum_i a_{ij}\,p_i ,
+\end{equation}
+from which the link pays energy, labor and capital.  At sold unit values the spread from toluene to benzene is negative in every year with usable figures, both with the recipe of
+the shipped plant and with the least of the equation: the route is off, and it limits how far benzene can rise above toluene.
+
+\emph{Coupled products.}  Faraday's law fixes the ratio $r=2M_\mathrm{NaOH}/M_\mathrm{Cl_2}=1.128$ of caustic soda to chlorine and the electricity
+\begin{equation}\label{eq:cn-pair}
+w=\frac{2FU}{3600\,M_\mathrm{Cl_2}},\qquad p_\mathrm{Cl_2}+r\,p_\mathrm{NaOH}\;\ge\;w\,p_\mathrm{el}+v ,
+\end{equation}
+with $w$ in MWh/t, $U$ in V and $M$ in g/mol.  The standard potentials, 1.358 and $-0.828$ V, give $U=2.186$ V and $w=1.653$ MWh/t; the median membrane plant of the EU reference document uses about 2.6 MWh/t
+\cite{BrinkmannChlorAlkali2014}, the value of the page.  Only the sum of the two incomes is bounded by cost.  Any split of $w\,p_\mathrm{el}$ between the two products is a convention and leaves the profit
+unchanged.  The caustic price at which nothing is left after the electricity is $(w\,p_\mathrm{el}-p_\mathrm{Cl_2})/r$, about 50 EUR/t in 2024 and 130 EUR/t in 2022.
+
+\emph{A shared site.}  The aniline flowsheet raises 37.4 MW of steam from its reactor effluent and heats its feed with 38.4 MW of hot oil.  A direct exchange between the two leaves nothing of the first.
+With constant heat capacity flows $C_\mathrm{h}$ and $C_\mathrm{f}$ of effluent and feed, water that boils at $T_\mathrm{b}$, an approach $\Delta T$ and the duty $Q_\mathrm{c}$ of the plant's own columns, the steam that can leave is at most
+\begin{equation}\label{eq:cn-steam}
+Q_\mathrm{s}\le C_\mathrm{h}(T_\mathrm{h}-T_\mathrm{b}-\Delta T)-C_\mathrm{f}(T_\mathrm{f}-T_\mathrm{b})-Q_\mathrm{c}\approx 7.9\ \mathrm{MW},
+\end{equation}
+where the feed below $T_\mathrm{b}$ is left to the effluent below $T_\mathrm{b}+\Delta T$ and to the heat that the product cooler now rejects.  It is an upper bound for one steam level, not a design.
+The hydrogen of the acetone plant covers 6.4 \% of what the aniline and benzene plants need.
+
+\emph{Trade and place.}  The share that travels is exports plus imports over total production, sold or not.  Chlorine moved from place 1 to place 2 as dichloroethane gains $w\,\Delta p_\mathrm{el}$ and pays the freight $\tau$
+on $M_\mathrm{C_2H_4Cl_2}/M_\mathrm{Cl_2}=1.396$ tonnes, so the move breaks even at $\tau=w\,\Delta p_\mathrm{el}/1.396$.
+Validity: the plants are teaching designs; unit values are yearly means over grades and contracts and do not see what a site uses itself; the electricity is the mean price of one band of consumption; the freight and the
+saving on electricity are invented for the comparison; no spread contains capital.
+Chapter: \code{tool=chemical-network} of the EduTools Guide.
+
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
 
 Keep the accumulation term that the steady balance of Section~\ref{sec:process-formulation} drops.  For the moles $n$ held in a perfectly
@@ -29326,6 +29461,16 @@ The page takes $T_\mathrm{g}$ (400.3~K) and $T_0$ (308.15~K) from the supply tem
 \paragraph{The pump against the compressor.}  The compressor does $\dot W = \dot m (h_\mathrm{out} - h_\mathrm{in})$ on a vapour; the pump, on the same mass of liquid across the
 same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperations/rotating/Pump.cpp}), a work smaller by about the ratio of the two specific volumes.  The ratio of the
 two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
+\paragraph{The volume of vapour, and the size of the machine.}  For a cold $\dot Q_\mathrm{e}$ (kW), with $q_\mathrm{e}$ the cold per kg of refrigerant (kJ/kg) and $\rho_\mathrm{V}$ the density of the
+saturated vapour at the compressor inlet (kg/m$^3$), the volume flow the compressor takes in and the diameter $D$ (m) of a suction pipe with vapour speed $u$ (m/s) are
+\begin{equation}
+  \dot V = \frac{\dot Q_\mathrm{e}}{q_\mathrm{e}\,\rho_\mathrm{V}}, \qquad D = \sqrt{\frac{4\,\dot V}{\pi\,u}} . \label{eq:cold-suction-volume}
+\end{equation}
+Between 5 and 40~$^\circ$C and for 100~kW of cold, the runs give $q_\mathrm{e} = 2343$~kJ/kg and $\rho_\mathrm{V} = 0.00680$~kg/m$^3$ for water, 1077~kJ/kg and 4.113~kg/m$^3$ for ammonia: 6.28~m$^3$/s against 0.0226~m$^3$/s, a ratio of
+278.  At $u = 20$~m/s the pipes are 632 and 37.9~mm wide.  The ratio follows from the vapour pressures: an ideal vapour has $\rho_\mathrm{V} = pM/(RT)$, so the density ratio is $(515.6/0.8726)(17.03/18.02) = 559$, and 605 with the
+compressibility of ammonia vapour (0.92); the larger $q_\mathrm{e}$ of water gives back a factor 2.18.  The shaft works are 20.5 and 19.4~kW, so vacuum costs size and not power.  With the evaporator at 20~$^\circ$C the water machine takes in
+2.44~m$^3$/s.  The chapter shows the loop as a glass machine and the two suction lines at one drawing scale, on sixteen pairs of temperatures stored by \file{bin/curate/c1010\_cold\_water\_rows.py}.  Validity: saturated vapour at the inlet, one
+isentropic efficiency (0.75) and no pressure drop.  In a real line under vacuum the drop matters most, because 0.1~kPa is a ninth of the inlet pressure.
 \paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds a formulation of lithium bromide in water from 273 to 500~K and to 75~\% LiBr by mass, found by
 the engine from the set of components (Section~\ref{sec:dedicated-formulation}); the case \code{libr04\_single\_effect\_chiller} closes a single-effect machine on it.  Ammonia in water is a Henry constant fitted to the dilute end between 273 and 373~K
 (\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37), far from the conditions of a generator.  The chapter draws the machine and runs the refrigerant half only;
@@ -33560,6 +33705,65 @@ runnable analogue is the water/1-butanol gap of
 \code{extraction01\_waterButanol} promoted from a single decanter to a
 multistage column.
 
+\subsection{From ideal stages to a vessel: what the engine leaves to the designer}\label{sec:extractor-hardware-read}
+The cascade above returns two streams and a number of ideal stages.  It sizes no vessel.  When the operation block declares a height of
+one stage (\code{hets}, with its source in \code{hetsSource}), the unit prints
+\begin{equation}
+   H = N\,\mathrm{HETS}
+   \label{eq:extractor-height}
+\end{equation}
+and nothing else about the hardware.  The EduTool \code{extractor-hardware} takes the volume flows, densities and viscosities of the two
+liquids from the engine (cases \code{extract03\_acetic\_acid\_mibk\_perry} with every flow a hundred times larger, and copies of it) and does the
+rest itself.  \emph{Equations \eqref{eq:extractor-drop} to \eqref{eq:extractor-diameter} are not implemented in the engine}; they are worked by
+\file{bin/curate/c218\_extractor\_rows.py}.
+
+\paragraph{One drop.}  Buoyancy balances the drag of a hard sphere of diameter $d$ in a continuous phase of density $\rho_c$ and viscosity $\mu_c$:
+\begin{equation}
+   u = \sqrt{\frac{4\,g\,d\,\Delta\rho}{3\,C_D\,\rho_c}},\qquad C_D = \frac{24}{\mathrm{Re}}\left(1 + 0.15\,\mathrm{Re}^{0.687}\right),\qquad
+   \mathrm{Re} = \frac{\rho_c\,u\,d}{\mu_c} < 1000 .
+   \label{eq:extractor-drop}
+\end{equation}
+Circulation inside the drop and its deformation are left out.  A drop of $2$~mm of the solvent phase of the case rises at $70$~mm/s, where Stokes'
+law gives $410$.
+
+\paragraph{Many drops.}  With $V_d$ and $V_c$ the superficial velocities of the drops and of the continuous phase and $\varphi$ the holdup of the drops,
+the relation of Gayler, Roberts and Pratt, as given by Burkhart \cite{Burkhart1979}, is
+\begin{equation}
+   \frac{V_d}{\varphi} + \frac{V_c}{1-\varphi} = V_K\,(1-\varphi) .
+   \label{eq:extractor-slip}
+\end{equation}
+The characteristic velocity $V_K$ belongs to one pair of liquids in one machine at one agitation.  Burkhart names studies in which it was not constant,
+and one in which the relation failed because the drops wetted the plates.
+
+\paragraph{Flooding.}  At fixed $V_c$ the flow of drops $V_d(\varphi)$ of Equation~\eqref{eq:extractor-slip} has a maximum.  Setting
+$\partial V_d/\partial\varphi = 0$ gives
+\begin{equation}
+   V_{cf} = V_K\,(1-2\varphi_f)(1-\varphi_f)^2,\qquad V_{df} = 2\,V_K\,\varphi_f^2(1-\varphi_f),\qquad
+   \varphi_f = \frac{2}{3+\sqrt{1+8R}},\quad R = \frac{V_{cf}}{V_{df}} .
+   \label{eq:extractor-flood}
+\end{equation}
+The holdup at flooding depends on the ratio of the flows alone.  (The printed Equation~6.5 of the report carries the square on $\varphi$ in place of the
+bracket; the form here is the one that satisfies its Equation~6.6.)
+
+\paragraph{Cross-section.}  With the part $\beta$ of the flooding flow declared by the designer and $Q_d$ the volume flow of the drops,
+\begin{equation}
+   S = \frac{Q_d}{\beta\,V_{df}},\qquad D = \sqrt{4S/\pi} .
+   \label{eq:extractor-diameter}
+\end{equation}
+
+\paragraph{Held to measurements.}  Ten runs of a stirred column of $113$~mm with kerosene drops in a nitrate solution \cite{Torkaman2024} (CC~BY~4.0)
+give $V_K$ from their printed flows and holdups.  Seven of them share one rotor speed: one value, $18.0$~mm/s, returns their holdups within $10\,\%$.
+From $140$ to $200$ turns per minute $V_K$ falls from $25.9$ to $15.4$~mm/s while the surface of the drops grows from $103$ to $241$~m$^2$/m$^3$.
+No $V_K$ was found for methyl isobutyl ketone, water and acetic acid, so the chapter declares $100$, $50$ and $20$~mm/s, which give $1.0$, $1.4$ and
+$2.3$~m for $30$~t/h of the two liquids at half of flooding.  An independent route is Table~42 of Geier and Browne \cite{GeierBrowne1977}: the best
+results of seven test columns, $25$ to $305$~mm wide, with these very liquids.  They passed $10$ to $40$~t/h on each square meter, which is $1.0$ to $1.9$~m
+for the example, and they needed $0.056$ to $0.25$~m for one ideal stage.  The table does not give the ratio of the flows, and a wide column needs a
+greater height because the liquids also mix along it.
+
+\paragraph{Limits.}  No drop-size correlation is used; the drop diameter is declared.  The settling time of a mixer-settler is the rise time of
+Equation~\eqref{eq:extractor-drop} over a declared depth, without the time that drops need to join.  Interfacial tensions are read \cite{Ravandeh2025}, for two
+pairs of liquids at $20\,^{\circ}$C, because the engine holds none between two liquids.
+
 % ---------------------------------------------------------------------
 \section{Stoichiometric conversion reactor}\label{ch:conversion-reactor}
 
@@ -34535,6 +34739,38 @@ gas has the enthalpy of its feed.  A gas with 10~\% of SO$_2$ and 11~\% of O$_2$
 ammonia gauze is the zero of the duty $H_\mathrm{out} - H_\mathrm{in}$ of \code{equilibriumReactor}, 871~$^\circ$C by linear interpolation between runs at 1100 and 1150~K.
 \paragraph{Validity.}  Equilibrium, not reactors, for five routes of six; ideal gas at 1 to 10~bar in every map.  The inlet temperatures of the SO$_2$ beds are chosen.  No number is held to a plant; the documents quoted by the page describe plants of the 1980s and 1990s.
 
+\subsection{Taking oxygen out of a sugar: atoms, electrons and heats}\label{sec:oxygen-removal-biorefinery}
+The EduTool \emph{Biorefinery reactions} (C215) compares routes from glucose, glycerol and methyl oleate to fuels.  Its heats and equilibria are native runs on copies of \code{landscape06\_nitrogen\_fixation\_routes}, stored by
+\file{bin/curate/c215\_biorefinery\_rows.py}; the counts of atoms and electrons and the yields are arithmetic of the page.  Every heat is of pure species at 298.15~K.
+\paragraph{Heat of a declared reaction.}  With $\nu_i$ ($-$) the stoichiometric coefficients and $\varphi_i$ the phase declared for species $i$ (ideal gas, pure liquid or pure solid), \code{reactionGibbs} (\file{src/propertyOps/ReactionGibbs.cpp}) forms
+\begin{equation}
+  \Delta H_\mathrm{r} = \sum_i \nu_i\, h_i(T,\varphi_i), \qquad \Delta S_\mathrm{r} = \sum_i \nu_i\, s_i(T,\varphi_i), \qquad \Delta G_\mathrm{r} = \Delta H_\mathrm{r} - T\,\Delta S_\mathrm{r}, \label{eq:biorefinery-dh}
+\end{equation}
+with $h_i$ (J/mol) on the datum of the elements and $s_i$ (J/(mol\,K)) absolute.  A species whose record is given on the declared phase enters with its datum, without a heat capacity: crystalline glucose, graphite and the gases.  Liquid ethanol, butanol, acetic acid,
+furfural, glycerol, the alkanes and water are priced from the gas through the heat of vaporization at 298.15~K, and the run says so.  The higher heating value is $\mathrm{HHV} = -\Delta H_\mathrm{r}$ of the combustion to CO$_2$ gas and liquid water.
+For the fermentation $\mathrm{C_6H_{12}O_6 \to 2\,C_2H_6O + 2\,CO_2}$ the run gives $-67.3$~kJ/mol; the heats of formation of handbooks for liquid ethanol ($-277.6$) and CO$_2$ ($-393.5$) with the record of glucose ($-1274.6$) give $-67.6$.
+\paragraph{Electrons.}  One mole of $\mathrm{C}_a\mathrm{H}_b\mathrm{O}_c$ burns with $a + b/4 - c/2$ moles of O$_2$, each of which takes four electrons, so
+\begin{equation}
+  N_\mathrm{e} = 4a + b - 2c, \qquad \gamma = \frac{N_\mathrm{e}}{a} = 4 + r_\mathrm{H} - 2\,r_\mathrm{O}, \qquad r_\mathrm{H} = \frac{b}{a}, \quad r_\mathrm{O} = \frac{c}{a}. \label{eq:biorefinery-electrons}
+\end{equation}
+$N_\mathrm{e}$ is a linear combination of the atoms, hence $\sum_i \nu_i N_{\mathrm{e},i} = 0$ in every balanced reaction.  It is zero for CO$_2$ and water.  In the plane $(r_\mathrm{O}, r_\mathrm{H})$ a loss of water moves a point along $\mathrm{d}r_\mathrm{H}/\mathrm{d}r_\mathrm{O} = 2$, a
+line of constant $\gamma$.
+\paragraph{Carbon yield.}  Let $Y_\mathrm{C}$ be the carbon in the product over the carbon in the feed.  When the rest of the carbon leaves as CO$_2$ and no water leaves, the oxygen balance per carbon atom is $r_{\mathrm{O,F}} = Y_\mathrm{C}\,r_{\mathrm{O,P}} + 2(1 - Y_\mathrm{C})$, the lever rule between product and CO$_2$.
+In general, a product P that holds $Y_\mathrm{C}\gamma_\mathrm{P}$ electrons per carbon atom of the feed F, with $n_{\mathrm{H_2}}$ moles of hydrogen brought from outside per mole of feed of $a_\mathrm{F}$ carbon atoms, satisfies
+\begin{equation}
+  Y_\mathrm{C} \le \frac{\gamma_\mathrm{F} + 2\,n_{\mathrm{H_2}}/a_\mathrm{F}}{\gamma_\mathrm{P}}, \label{eq:biorefinery-ceiling}
+\end{equation}
+because no other product can hold a negative number of electrons.  For glucose the ceiling without hydrogen is 66.7~\% for ethanol, 63.2 for hexane, 50 for methane and 114.3 for succinic acid, which takes in CO$_2$.  The reaction $\mathrm{19\,C_6H_{12}O_6 \to 12\,C_6H_{14} + 42\,CO_2 + 30\,H_2O}$
+reaches the second.
+\paragraph{Energy yield.}  With $n_\mathrm{P}$ moles of product per mole of feed and no other product that burns, Hess's law gives $n_\mathrm{P}\mathrm{HHV_P}/\mathrm{HHV_F} = 1 + \Delta H_\mathrm{r}/\mathrm{HHV_F}$, an identity.  Without hydrogen from outside it equals the ratio of the two values of $\mathrm{HHV}/N_\mathrm{e}$.  The seventeen
+compounds of carbon and hydrogen of the chapter have $\mathrm{HHV}/N_\mathrm{e}$ between 106 and 121~kJ/mol.  This is a property of measured values and no law (an early paper on heats of combustion and oxygen is~\cite{Thornton1917}); CO (141.5), hydrogen (142.9) and graphite (98.4) lie outside.
+\paragraph{Equilibrium of the same atoms.}  \code{gibbsMap} (\file{src/propertyOps/GibbsMapOp.cpp}) minimizes the Gibbs energy of H$_2$, CO, CO$_2$, CH$_4$ and water as ideal gases, with graphite as a pure solid when it is in the list of species: the solid forms when its Gibbs energy
+$\mu_\mathrm{C}^\circ(T)$ is below $\lambda_\mathrm{C}$, the potential of carbon in the gas (\file{src/unitOperations/reactor/gibbsMethod/GibbsSolidPhase.cpp}).  The feed is $6\,\mathrm{CO} + 6\,\mathrm{H_2} + W\,\mathrm{H_2O}$, the atoms of one glucose with $W$ of water, at 1~bar from 400 to 1400~K and
+$W = 0$, 6 and 18; amounts follow from the mole fractions by the oxygen balance and are held to the balances of carbon and hydrogen.  Without graphite the result at 400~K and $W = 6$ is 3.00~CH$_4$ and 3.00~CO$_2$, the stoichiometry of methane fermentation~\cite{BuswellMueller1952}.  With graphite it is 2.83 of carbon.
+At 1000~K there are 8.15 of H$_2$, of the 12 that $N_\mathrm{e}/2$ allows.
+\paragraph{Validity.}  298.15~K for the heats, pure species, ideal gas in the maps, one product at complete conversion.  Solution effects, growth of cells and rates are outside.  Methyl oleate has an estimated heat of formation.  Balances of the same kind for microorganisms are reviewed by Roels~\cite{Roels1980} and
+the routes from biomass to fuels by Huber, Iborra and Corma~\cite{HuberIborraCorma2006}.  The records of the four papers were matched, and the papers were not read here.
+
 \subsection{Cooling against reaction: the quench}\label{sec:quench-two-times}
 A product of high temperature survives cooling when the gas passes through each temperature faster than the product decomposes there.  With a cooling rate $\beta$ (K/s) the time spent in an interval $\Delta T$ is
 \begin{equation}
@@ -34550,6 +34786,33 @@ from 8.9~ms at 2500~K to 314~s at 1700~K, by a factor between 7 and 30 for each 
 with $y_\mathrm{NO}$ the mole fraction and $n$ the moles of gas (mol), and the subscript 0 for the gas at 2500~K.  The mole fraction alone misleads: in the fastest cooling it rises by 0.8~\%, because radicals recombine and the gas loses 1.1~\% of its moles, while $s = 0.997$.
 For $\beta = 10^6$, $10^5$, $10^4$, $10^3$ and $10^2$~K/s the shares are 0.997, 0.983, 0.884, 0.626 and 0.422, and below 1800~K none of them changes by more than 0.4~\%.
 \paragraph{Validity.}  One gas, one pressure and one mechanism; steps of 100~K in place of a ramp.  The runs at a single temperature start with 2~\% of NO and the radicals of the gas at 2125~K, so their first instants show the relaxation of the radicals.
+
+\subsection{A waste gas on its way to the stack}\label{sec:gas-emissions-stack}
+The EduTool \emph{Gas emissions} (C206) follows the purge of the benzene plant \code{plant/hda} and the flash gas of \code{plant/acetonePlant} to the levels of one European decision\cite{EU20222427}.  Its rows are native runs stored by
+\file{bin/curate/c206\_gas\_rows.py}; what the engine does not compute is arithmetic of the page, named here.  Symbols: $c$ a concentration in dry gas (mg/Nm$^3$); $O$ the oxygen of the dry gas (vol~\%); $\lambda$ the air ratio, air supplied over air just enough; $\dot n$ molar flows (kmol/h);
+$\eta$ the part destroyed; $r$ the part of the heat that an exchanger returns.
+\paragraph{Reference state.}  A normal cubic meter is taken at 273.15~K and 101.3~kPa, 22.414~Nm$^3$/kmol, with the water taken out: $c = 10^6\,\dot m/(22.414\,\dot n_\mathrm{dry})$ for $\dot m$ in kg/h.
+\paragraph{Reference oxygen.}  Dry flue gas $V_0$ from just enough air holds no oxygen, and extra air $A$ brings 21~\% of its volume, so $O = 21\,A/(V_0 + A)$ and $V_0 + A = 21\,V_0/(21 - O)$.  The mass of pollutant stays, hence
+\begin{equation}
+  c_\mathrm{ref} = c\,\frac{21 - O_\mathrm{ref}}{21 - O} . \label{eq:gas-reference-oxygen}
+\end{equation}
+Seven runs of a \code{conversionReactor} (\file{src/unitOperations/reactor/ConversionReactor.cpp}, four declared combustion reactions) with $\lambda$ from 1.2 to 4 read 0.396 to 0.111~mg/Nm$^3$ and return one value at 3~\%, 0.4147~mg/Nm$^3$, within $10^{-4}$ of it.  The 99.99~\% of benzene destroyed in them is declared in the case.
+\paragraph{The destruction asked for.}  With $c_0$ the concentration if nothing were destroyed, $\eta = 1 - c_\mathrm{level}/c_0$: 90.3~kg/h of benzene in the dry gas at $\lambda = 2.5$ is 1810~mg/Nm$^3$, and 1~mg/Nm$^3$ asks for 99.945~\%.  The engine carries no kinetics for benzene in air.  Temperatures quoted for the destruction are those of the EPA manual\cite{EPAOxidizers2017}: 1350~$^\circ$F for
+99.99~\% of benzene in 1~s, calculated, and 1600~$^\circ$F with 0.75~s for 98~\% in the field.
+\paragraph{Flame temperature and heat.}  A \code{gibbsReactor} with \code{mode adiabatic} (\file{src/unitOperations/reactor/GibbsReactor.cpp}) finds $T$ from $H_\mathrm{out}(T) = H_\mathrm{in}$ over nine gases: 1497~K at $\lambda = 2$, 1287~K at 2.5, 954~K at 4.  Below $\lambda = 2$ the path leaves the 1500~K to which the heat capacities
+(\file{src/thermo/heatCapacity/PolynomialCp.cpp}) are fitted, and no such run is shown.  By hand, with the mean heat capacity read from the run at $\lambda = 2.5$, the run at 3 comes out at 1140~K against 1143.
+\paragraph{A lean vent.}  Heat to hold 1000~kmol/h of air with $g$ grams of acetone per normal cubic meter at 1073~K: $\dot Q = 6718 - 170.5\,g$~kW from five runs.  With heat returned,
+\begin{equation}
+  \dot Q = \dot Q_\mathrm{gas}\,(1 - r) - b\,g , \qquad g_\mathrm{self} = \frac{\dot Q_\mathrm{gas}}{b}\,(1 - r) , \label{eq:gas-lean-vent}
+\end{equation}
+39.4~g/Nm$^3$ without an exchanger and 2.0 with $r = 0.95$.  The lower explosive limit of acetone, 2.5~\% by volume\cite{NIOSHAcetone}, is 64.8~g/Nm$^3$; streams are generally kept below a quarter of it\cite{EPAOxidizers2017}.
+\paragraph{Nitrogen oxides: two bounds.}  The ceiling is equilibrium, $y_\mathrm{NO} = \exp(-\Delta G^\circ/RT)\,(y_\mathrm{N_2} y_\mathrm{O_2})^{1/2}$, with $\Delta G^\circ = 77.8$~kJ/mol at 1000~K\cite{JANAFNO}: 28~ppm by hand and 29 in the run.  The clock is the post-flame gas of \code{nox01\_zeldovich\_postflame} held at constant temperature with no radicals at the start:
+1~s makes $5\times10^{-5}$~ppm at 1300~K and 80~\% of the ceiling at 2125~K.  Neither is the emission of a burner, and the page prints none.  Ammonia injection is read from the seventeen vessels of \code{nox02\_millerbowman\_denox}\cite{MillerBowman1989}: the least oxide at 1225~K leaves 183~ppm of ammonia, and 1275~K leaves 41~ppm of oxides and 0.3 of ammonia.
+\paragraph{Condensing a solvent.}  One \code{isothermalFlash} (\file{src/unitOperations/flash/IsothermalFlash.cpp}) of the acetone gas on the plant's own package.  Between runs $\ln c$ is taken linear in $1/T$; 20~mg of carbon per normal cubic meter is reached at 177~K and 2.63~bar, where acetone freezes.  Least work of the cold is $\dot Q_\mathrm{c}(T_0/T - 1)$ with $T_0 = 298$~K.
+The flash has no ice.  The page compares the partial pressure of water over the liquid of the run with the vapor pressure of ice from a sublimation enthalpy of 51.06~kJ/mol: the ratio is 0.43 at 273~K, 0.49 at 253~K and 0.96 at 183~K, so the condensate rich in acetone may keep its water liquid by a margin that closes, while liquid that is mostly water, or a wall colder than the gas, freezes.
+\paragraph{Washing and dust.}  Six runs of the packed absorber with its energy solved (Section~\ref{sec:packedAbsorberEnergy}): each meter of bed divides the ammonia by 7.3 to 8.1, and 4.9~m bring 38\,900 to 2~mg/Nm$^3$.  Dust: \file{src/unitOperations/separation/BagFilter.cpp} and Section~\ref{sec:cyclone}.
+\paragraph{Validity.}  Flames are equilibria; destruction by a flame, prompt oxides, oxides from nitrogen in a fuel, catalysts, biofilters, flares and carbon beds for solvents are not modeled.  Nothing in the chapter is compared with a measured stack.
+
 
 % ---------------------------------------------------------------------
 \section{Distillation column, Wang-Henke bubble-point}\label{ch:distillation}
@@ -48566,6 +48829,9 @@ case the derived $V_N$ equals the published boil-up to $10^{-9}$ relative.
 full-MESH column of \file{column06\_fullMESH}, rated at a declared diameter with the
 property dictionary of \file{column09\_tray\_hydraulics}; every number of the glass
 figure is one that case publishes.  \file{tutorials/steady/distillation/column36\_glass\_pilot} is its laboratory-pilot size (0.18\,m bore), the case of the 3D glass column.
+The page draws both with one scale for the bore $D$, the plate spacing $S$ and the weir: 1 to 1 for the pilot, 1 to 7.5 for the industrial column.  Their shapes differ
+because $S/D$ does: $0.30/0.18 = 1.67$ against $0.50/1.35 = 0.37$.  The spacing is set by the froth and the backup in the downcomer, which grow
+little with the diameter, while the bore follows the vapor flow.
 \end{tutoriallink}
 
 \section{The column as a system: the balances that hold for every variant}\label{sec:column-system}
@@ -54869,6 +55135,30 @@ Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 \bibitem{OIMLR22} International Organization of Legal Metrology, \emph{International Alcoholometric Tables}, International Recommendation R~22, Paris
 (1973). Table~I: density of ethanol--water mixtures by mass fraction and temperature; the row of 25~\textdegree C read on pp.~24 and 25.
 
+\bibitem{Specht2024} Specht, T., Nagda, M., Fellenz, S., Mandt, S., Hasse, H., \& Jirasek, F.,
+``HANNA: hard-constraint neural network for consistent activity coefficient prediction'',
+\emph{Chem.\ Sci.}, 15(47), 19777--19786 (2024), doi:10.1039/d4sc05115g.  The excess Gibbs energy written as a
+network's output times $x_1(1-x_1)$, so that the Gibbs--Duhem relation holds by construction.
+
+\bibitem{Hoffmann2026} Hoffmann, M., Specht, T., G\"ottl, Q., Burger, J., Mandt, S., Hasse, H., \& Jirasek, F.,
+``Thermodynamically consistent machine learning model for excess Gibbs energy'',
+\emph{Nat.\ Commun.}, 17, 3485 (2026), doi:10.1038/s41467-026-71430-y.  The same construction for any number of
+components, trained also on heats of mixing and on liquid-liquid compositions.
+
+\bibitem{HoffmannGrappa2025} Hoffmann, M., Hasse, H., \& Jirasek, F.,
+``GRAPPA---A hybrid graph neural network for predicting pure component vapor pressures'',
+\emph{Chem.\ Eng.\ J.\ Adv.}, 22, 100750 (2025), doi:10.1016/j.ceja.2025.100750.  A molecule read as a graph; the output
+is the three constants of the Antoine equation.
+
+\bibitem{GetzenHefterMaczynski1992} Getzen, F., Hefter, G., \& Maczynski, A.\ (eds.),
+\emph{Esters with Water. Part I: Esters 2-C to 6-C}, IUPAC Solubility Data Series, vol.~48, Pergamon Press, Oxford (1992).
+The critical evaluation of ethyl acetate with water by G.~T.~Hefter: Tables~2 and~3, pp.~63--67.
+
+\bibitem{Lladosa2008} Lladosa, E., Mont\'on, J.~B., Burguet, M.~C., \& Mu\~noz, R.,
+``Phase equilibrium for the esterification reaction of acetic acid + butan-1-ol at 101.3 kPa'',
+\emph{J.\ Chem.\ Eng.\ Data}, 53(1), 108--115 (2008), doi:10.1021/je700411p.  The bubble points of 1-butanol with water
+at 101.3~kPa held in the measured files of \code{curate14\_nrtl\_butanol\_water}.
+
 \bibitem{Abrams1975} Abrams, D. S., \& Prausnitz, J. M., ``Statistical
 Thermodynamics of Liquid Mixtures: A New Expression for the Excess Gibbs
 Energy of Partly or Completely Miscible Systems'', \emph{AIChE J.},
@@ -55673,6 +55963,14 @@ operator can change in real time) and \emph{design constraints}
 that live on a higher control layer.  Same conceptual split as
 Choupo's unit-op vs DesignSpec layering.
 
+\bibitem{StadtherrRudd1976} Stadtherr, M. A., \& Rudd, D. F. (1976).
+Systems study of the petrochemical industry.
+\emph{Chemical Engineering Science}, 31(11), 1019--1028.
+
+\bibitem{BrinkmannChlorAlkali2014} Brinkmann, T., Giner Santonja, G., Schorcht, F., Roudier, S., \& Delgado Sancho, L. (2014).
+\emph{Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali}.
+European Commission, Joint Research Centre, EUR 26844 EN.  doi:10.2791/13138.
+
 \bibitem{Colebrook1939} Colebrook, C. F., ``Turbulent Flow in Pipes,
 with Particular Reference to the Transition Region between the Smooth and
 Rough Pipe Laws,'' \emph{J. Inst. Civ. Eng.}\ \textbf{11}(4),
@@ -55811,6 +56109,45 @@ publication allowed.
 pp.~1348--1350 of the 5th edition).  The linear, Freundlich and Langmuir forms,
 the log--log and $1/q$ against $1/c$ plots, and the batch balance whose plot
 against $c$ meets the isotherm.
+
+\bibitem{Burkhart1979} Burkhart, L., \emph{Survey of simulation methods for modeling pulsed
+  sieve-plate extraction columns}, UCRL-15101, Ames Laboratory (1979).
+  \textsc{doi}: 10.2172/6037742.
+
+\bibitem{Torkaman2024} Torkaman, R., Rovais, M. R. A., Asadollahzadeh, M., Torab-Mostaedi, M.,
+  \& Saremi, M., ``Establishing forward mixing model to mass transfer overview in multi-impeller
+  agitated column for rare Earth extraction process,'' \emph{Scientific Reports} \textbf{14}, 4902 (2024).
+  \textsc{doi}: 10.1038/s41598-024-52961-0.
+
+\bibitem{GeierBrowne1977} Geier, R. G., \& Browne, L. M., \emph{Solvent extraction equipment
+  evaluation study. Part 1. Review of the literature}, BNWL-2186 (Pt.~1), Battelle Pacific
+  Northwest Laboratories (1977).  \textsc{doi}: 10.2172/7310396.
+
+\bibitem{Ravandeh2025} Ravandeh, A., \& Khooshechin, S., ``Prediction of drop size distribution and
+  mean drop size in an L-shaped pulsed packed column using artificial neural network (ANN) model and
+  semi-empirical correlation,'' \emph{Scientific Reports} \textbf{15}, 25903 (2025).
+  \textsc{doi}: 10.1038/s41598-025-10084-0.
+
+\bibitem{Thornton1917} Thornton, W.~M., ``The relation of oxygen to the heat of combustion of organic compounds,'' \emph{London, Edinburgh, and Dublin Philos.\ Mag.\ J.\ Sci.} \textbf{33}(194) (1917) 196--203.
+
+\bibitem{BuswellMueller1952} Buswell, A.~M.\ and Mueller, H.~F., ``Mechanism of methane fermentation,'' \emph{Ind.\ Eng.\ Chem.} \textbf{44}(3) (1952) 550--552.
+
+\bibitem{Roels1980} Roels, J.~A., ``Application of macroscopic principles to microbial metabolism,'' \emph{Biotechnol.\ Bioeng.} \textbf{22}(12) (1980) 2457--2514.
+
+\bibitem{HuberIborraCorma2006} Huber, G.~W., Iborra, S.\ and Corma, A., ``Synthesis of transportation fuels from biomass: chemistry, catalysts, and engineering,'' \emph{Chem.\ Rev.} \textbf{106}(9) (2006) 4044--4098.
+
+\bibitem{EU20222427} European Commission, Commission Implementing Decision (EU) 2022/2427 of 6 December 2022 establishing the best available techniques (BAT) conclusions for common waste gas management and treatment systems in the chemical sector,
+\emph{Official Journal of the European Union} L~318 (12.12.2022) 157.  Read in the HTML text of EUR-Lex on 2026-12-25.
+
+\bibitem{EPAOxidizers2017} Sorrels, J.\ L., Baynham, A., Randall, D.\ and Hancy, C., Incinerators and Oxidizers, Chapter~2 of Section~3.2 in \emph{EPA Air Pollution Control Cost Manual}, 7th ed., U.S.\ Environmental Protection Agency, November 2017.  Section~2.2 and Table~2.2 were read.
+
+\bibitem{NIOSHAcetone} National Institute for Occupational Safety and Health, \emph{Pocket Guide to Chemical Hazards}: Acetone, Centers for Disease Control and Prevention, page reviewed on 30 October 2019.
+
+\bibitem{JANAFNO} Chase, M.\ W., \emph{NIST-JANAF Thermochemical Tables}, 4th ed., 1998, table N-005, nitrogen oxide.  Read at \url{janaf.nist.gov} on 2026-12-25.
+
+\bibitem{MillerBowman1989} Miller, J. A., \& Bowman, C. T., ``Mechanism and modeling of
+nitrogen chemistry in combustion'', \emph{Prog.\ Energy Combust.\ Sci.}\ \textbf{15} (1989) 287--338,
+doi:10.1016/0360-1285(89)90017-8.
 
 \bibitem{HenleySeader} Henley, E. J., Seader, J. D., \& Roper, D. K.,
 \emph{Separation Process Principles}, 3rd ed., Wiley, 2011. Chapters
@@ -56706,6 +57043,17 @@ dynamics of distillation processes---I'', \emph{Chemical Engineering Science}
 curve equation and the classification of its singular points
 (Eq.~\ref{eq:residue-curve}).
 
+\bibitem{EU2016902} European Commission, Commission Implementing Decision (EU) 2016/902 of 30 May 2016 establishing best available techniques (BAT) conclusions for common waste water and waste gas
+treatment/management systems in the chemical sector, \emph{Official Journal of the European Union} L~152 (9.6.2016) 23--42.  Section 3.4, Tables 1 and 2, read in the HTML text of EUR-Lex on 2026-12-25.
+
+\bibitem{LawrenceMcCarty1970} Lawrence, A.\ W.\ and McCarty, P.\ L., Unified Basis for Biological Treatment Design and Operation, \emph{Journal of the Sanitary Engineering Division} \textbf{96}(3) (1970) 757--778, doi:10.1061/jsedai.0001126.
+Matched by record; the text was not read.
+
+\bibitem{Moore2020} Moore, L., \emph{\#4: Introduction to Activated Sludge Biokinetics}, training slides, Oak Ridge National Laboratory, U.S.\ Department of Energy Better Plants Program, October 2020.  Slide 12
+(growth values), slides 9 and 13 (effluent and volume), slide 18 (oxygen).
+
+\bibitem{WangAniline2003} Wang, J.-L., Mao, Z.-Y.\ and Wu, W.-Z., Microbial Degradation of Aniline by Bacterial Consortium, \emph{Biomedical and Environmental Sciences} \textbf{16} (2003) 398--404.  The abstract was read.
+
 \bibitem{SundaresanKrishnaswamy1978} Sundaresan, K. R., \& Krishnaswamy,
 P. R., ``Estimation of time delay, time constant parameters in time,
 frequency, and Laplace domains'', \emph{Can.\ J.\ Chem.\ Eng.}\
@@ -56728,6 +57076,14 @@ Process Des.\ Dev.}\ \textbf{25}(1), 252--265 (1986), doi:10.1021/i200032a041.
 ``Measurement noise filtering for PID controllers'', \emph{J.\ Process Control}
 \textbf{24}(4), 299--313 (2014), doi:10.1016/j.jprocont.2014.01.017.
 
+\bibitem{NarasimhanJordache2000} Narasimhan, S., \& Jordache, C., \emph{Data
+Reconciliation and Gross Error Detection: An Intelligent Use of Process
+Data}, Gulf Professional Publishing (2000), ISBN 978-0-88415-255-2.
+
+\bibitem{Shewhart1926} Shewhart, W. A., ``Quality control charts,''
+\emph{Bell System Technical Journal} \textbf{5}(4), 593--603 (1926),
+doi:10.1002/j.1538-7305.1926.tb00125.x.
+
 \bibitem{NUREG0700r3} O'Hara, J. M., and Fleger, S., \emph{Human-System
 Interface Design Review Guidelines}, NUREG-0700, Revision~3, U.S. Nuclear
 Regulatory Commission, Washington, DC (2020).
@@ -56743,10 +57099,6 @@ doi:10.1080/00224065.1986.11978984.
 \bibitem{Bissell1990} Bissell, A. F., ``How reliable is your capability
 index?,'' \emph{Applied Statistics} \textbf{39}(3), 331--340 (1990),
 doi:10.2307/2347383.
-
-\bibitem{Shewhart1926} Shewhart, W. A., ``Quality control charts,''
-\emph{Bell System Technical Journal} \textbf{5}(4), 593--603 (1926),
-doi:10.1002/j.1538-7305.1926.tb00125.x.
 
 \bibitem{Shewhart1930} Shewhart, W. A., ``Economic quality control of
 manufactured product,'' \emph{Bell System Technical Journal} \textbf{9}(2),
@@ -56767,10 +57119,6 @@ Problems}, 2nd ed., Springer, 1996.
 \bibitem{Sandu1997} Sandu, A., et al., ``Benchmarking stiff ODE solvers
 for atmospheric chemistry problems'', \emph{Atmos.\ Environ.}\
 \textbf{31}, 3151 (1997).
-
-\bibitem{MillerBowman1989} Miller, J. A., \& Bowman, C. T., ``Mechanism and modeling of
-nitrogen chemistry in combustion'', \emph{Prog.\ Energy Combust.\ Sci.}\ \textbf{15} (1989) 287--338,
-doi:10.1016/0360-1285(89)90017-8.
 
 \bibitem{AmestoyDavisDuff1996} Amestoy, P. R., Davis, T. A., \& Duff, I. S.,
 ``An Approximate Minimum Degree Ordering Algorithm'', \emph{SIAM Journal on
@@ -58460,6 +58808,42 @@ drives $T$ to 350\,K and holds it to within $10^{-4}$\,K at
 $t = 1500$\,s.
 \end{tutoriallink}
 
+\subsection{The treatment train of a liquid effluent}\label{sec:effluent-treatment-train}
+The EduTool \emph{Liquid effluents} (C206) follows the waste water of the aniline plant \code{plant/aniline01\_gas\_phase} through the usual treatment steps.  Its rows are native runs stored by
+\file{bin/curate/c206\_effluent\_rows.py}; what the engine does not compute is arithmetic of the page, named here.  Symbols: $c$ a concentration of oxygen demand (mg/L); $\dot V$ the water (m$^3$/h); $\dot L$, $\dot G$ liquid and gas (kmol/h);
+$K$ the ratio $y/x$ at equilibrium; $S$ the stripping factor; $N$ ideal stages; $s$, $x$ the oxygen demand of substrate and organisms in the basin (mg/L); $\theta$ the residence time, which is the sludge age when no settler returns organisms (d).
+\paragraph{Oxygen demand and the limit.}  The chemical oxygen demand of a known substance follows from its combustion with the nitrogen left as ammonia, C$_6$H$_7$N + 7\,O$_2$ $\to$ 6\,CO$_2$ + 2\,H$_2$O + NH$_3$: 2.405~g/g for aniline.
+The part to remove is $1 - c_\mathrm{limit}/c_\mathrm{in}$, and the load is $\dot V c$, which dilution leaves unchanged.  The plant sends 5025~kg/h with 200~kg/h of aniline, 481~kg/h of oxygen demand at 95\,400~mg/L; at 100~mg/L, the upper end of the range in the European decision\cite{EU2016902},
+99.9~\% has to go.
+\paragraph{Neutralization.}  Runs of \code{neutralisation01\_hcl\_naoh\_heat} with the caustic flow changed.  With $c_\mathrm{salt}$ the salt formed at the full dose, a strong acid at a pH below 7 is short of the part $10^{-\mathrm{pH}}/c_\mathrm{salt}$ of its dose: the window from pH 6 to 9 is
+0.040~\% of the dose at 0.0276~mol/L.  The heat of the run is 56.4~kJ/mol (Parker\cite{Parker1965} for its anchor).
+\paragraph{Stripping.}  \code{Stripper} with a heat balance on every stage (\file{src/unitOperations/separation/KremserStageEnergy.H}) against the constant-$K$ equation of Kremser,
+\begin{equation}
+  S = \frac{K \dot G}{\dot L}, \qquad \frac{x_\mathrm{out}}{x_\mathrm{in}} = \frac{S - 1}{S^{N+1} - 1} . \label{eq:effluent-kremser}
+\end{equation}
+At $\dot G/\dot L = 1$ and $N = 6$ the equation leaves $3\times10^{-4}$ of the ammonia and the run $2\times10^{-2}$, because the water cools from 330 to 313~K.  The unit holds the solvent in the liquid; a gas saturated at the 315.6~K of its exit would carry 9.5~kmol/h of water, whose evaporation takes
+2.4 times the heat that the ammonia took.  For the aniline water $K$ is read in an \code{isothermalFlash} on the plant's UNIQUAC pair at the bubble point: 3.45 at 372.6~K and 0.331 at 40~$^\circ$C and 1~atm.  With open steam that is condensed and whose water layer returns to the top of the tower, the liquid is feed plus steam,
+\begin{equation}
+  S = \frac{K \dot G}{\dot F + \dot G} \;\Rightarrow\; \dot G = \frac{S \dot F}{K - S} , \label{eq:effluent-open-steam}
+\end{equation}
+which gives 3.7~t/h of steam at $S = 1.5$, 9 stages to one percent of the strength and 15 to the limit.
+\paragraph{Precipitation.}  \code{flash16\_calcite\_precipitation}: 30.00~mol/h of calcium enter, 12.37 stay dissolved and 17.63 leave as calcite.
+\paragraph{The aerated basin.}  A \code{dynamicCSTR} of constant volume (Section~\ref{ch:dyn-cstr}) without a settler, run to rest, with growth and decay as two laws of \code{type expression} over substances counted by mass, as in Section~\ref{sec:fedbatch-mazzoleni}.  All three are counted in oxygen demand, so that growth reads
+$s \to Y\,x + (1 - Y)\,\mathrm{O_2}$ and decay $x \to \mathrm{O_2}$:
+\begin{equation}
+  r_\mathrm{growth} = \frac{\mu_\mathrm{max}}{Y}\,\frac{s}{K_s + s}\,x , \qquad r_\mathrm{decay} = k_d\,x . \label{eq:effluent-monod}
+\end{equation}
+At rest the organisms grow as fast as they leave, $\mu_\mathrm{max} s/(K_s + s) - k_d = 1/\theta$, hence
+\begin{equation}
+  s = \frac{K_s (1 + k_d \theta)}{\theta(\mu_\mathrm{max} - k_d) - 1}, \qquad x = \frac{Y (s_0 - s)}{1 + k_d \theta}, \qquad \frac{1}{\theta_\mathrm{min}} = \mu_\mathrm{max}\frac{s_0}{K_s + s_0} - k_d , \label{eq:effluent-sludge-age}
+\end{equation}
+in which $s$ does not depend on the feed $s_0$\cite{LawrenceMcCarty1970}.  The nine runs return Eq.~\eqref{eq:effluent-sludge-age} within $10^{-5}$ of its value.  Growth values: the typical ones for sewage at 20~$^\circ$C of a training course\cite{Moore2020}, $\mu_\mathrm{max} = 5.0$~d$^{-1}$, $K_s = 60$~mg/L of BOD$_5$, $k_d = 0.08$~d$^{-1}$,
+$Y = 0.6$~g of volatile solids per g of BOD$_5$, turned into oxygen units with BOD$_5$ = 0.67 of the ultimate demand and 1.42~g of oxygen per g of volatile solids: $K_s = 89.6$~mg/L and $Y = 0.571$.  Washout stands at 0.240~d for a feed of 500~mg/L; at 5~d 5.31~mg/L are left.  In a vessel that keeps its total moles, a substance counted as one kilomole per kilogram displaces water, so
+the feed is written with a constant sum of moles and the residence time is then exact.
+\paragraph{The settler} is arithmetic of the page: the organisms of a run, divided by 1.42, held at 2500~mg/L.  At 5~d and 100~m$^3$/h, 12\,000~m$^3$ become 680.
+\paragraph{Validity.}  One degradable substrate, oxygen in excess, no nitrification, no inhibition, no inert solids; the growth values are not those of aniline.  The $K$ of aniline rests on a pair fitted to liquid-liquid data and on a vapor-pressure equation extended below 420.7~K.  A culture taken from the sludge of a chemical plant degraded aniline up to
+500~mg/L\cite{WangAniline2003}; the plant's water holds about 40\,000.  Nothing in the chapter is compared with a treatment plant.
+
 % ---------------------------------------------------------------------
 \section{The steady storage tank: inventory without a transformation}\label{sec:storage-tank}
 
@@ -59477,6 +59861,99 @@ the run agrees.  The overshoot is 1\,\% at 5~s, 24\,\% at 10~s, 169\,\% at 30~s,
 \textbf{The vessel is a model of an instrument, not the instrument.}  The whole stream of the plant passes through it.  A thermowell
 is heated through its wall, and its lag depends on wall, filling and flow.  The equation is the same; the number has to be
 measured.
+\end{pitfall}
+
+% ---------------------------------------------------------------------
+\section{A diagnosis from a record}\label{sec:historian-diagnosis}
+
+The EduTool \emph{Plant historian} reads fourteen days of the record of one vessel, the \code{dynamicTank} of
+Section~\ref{ch:dyn-tank}, under two loops of Section~\ref{ch:pid}.  This section holds the plant, the way the record was
+made, and the three residuals that decide between two explanations.
+
+\paragraph{The plant.}  Water, 342.9~kmol in a cylinder of 2~m at a level of 2.0~m, feed 20~mol/s at 293.15~K with a daily
+sine of 3~K (a \code{Signal} on \code{T\_in}), a wall of $UA=1000$~W/K.  A PI controller holds $T$ at 333.15~K through $T_j$, with
+$K_p=10$ and $K_i=K_p/10\,470~\mathrm{s^{-1}}$, inside 293.15 to 433.15~K.  A second one holds the level through
+$F_{\mathrm{out}}$.  The states are $n$ and $H$ of Eqs.~\eqref{eq:tank-mass} and~\eqref{eq:tank-energy}, integrated by
+a fixed fourth-order Runge--Kutta step of 300~s.  The duty in the record is the engine's own ledger: the cumulative heat of
+\file{balanceTrajectory.csv}, differenced over one step, so it is the mean of $UA\,(T_j-T)$ over the scan.  The time constant with a fixed
+jacket is
+\begin{equation}
+\tau=\frac{n c_p}{F c_p+UA}=\frac{25.8\times10^{6}}{1507+1000}~\mathrm{s}=2.9~\mathrm{h}.
+\label{eq:ph-tau}
+\end{equation}
+
+\paragraph{Segments joined end to end.}  $UA$ is a constant of one run of this vessel, and so is the setpoint of a PID.  The record is
+therefore a chain of 106 runs of \code{choupoCtrl}, each started from the last state of the one before.  A restart keeps $n$ and $H$ and
+drops the integral of the controller (\code{DynamicDriver.cpp} says so on the screen).  With the output $u_N$ and the error $e_N$ of the last
+row, the controller that goes on without a bump has the bias
+\begin{equation}
+u_0'=u_N-(K_p-K_i\,\Delta t)\,e_N ,
+\label{eq:ph-bias}
+\end{equation}
+because the integral that is carried over is the one after the last rectangle $e_N\Delta t$ has been added.  Measured on a day and a half in one run
+and in three: the temperatures of tank and jacket differ by $1\times10^{-6}$~K and the level by $1\times10^{-8}$~m.  The expression holds
+inside the limits of the output; at a limit the integral cannot be read back from the record.
+
+\paragraph{A thermometer that drifts, inside the loop.}  A controller that reads $T+d$ and holds the reading at $T_{\mathrm{sp}}$ is the controller
+that reads $T$ and holds it at $T_{\mathrm{sp}}-d$: both compute the same error.  The drift is run as a staircase of setpoints, 0.0625~K every hour, and the record receives
+$T+d$.  This is exact for a drift that is a staircase.
+
+\paragraph{A stuck valve.}  $T_j$ is frozen by a \code{Schedule}.  The PID keeps reading the tank and writes to a second, idle vessel, so that its
+output goes on.  Its integral grows, because the output is inside its limits and the conditional integration of the controller stops only
+outside them.
+
+\paragraph{What the engine did not make.}  Noise with standard deviations of 0.05~K (tank), 0.1~K (feed), 0.3~K (jacket), 1\,\% (flows), 2\,\% (duty) and 2~mm (level), constant
+errors of $+1.5\,\%$ on the duty, $-0.8\,\%$ on the feed and $+0.5\,\%$ on the outflow, and two gaps are added to the finished runs with a fixed seed.  The controllers never saw them.
+
+\paragraph{Three residuals.}  Over a window $\Delta t$, with means of the readings (marked by a hat),
+\begin{equation}
+r_E=\hat F c_p^{*}\,(\hat T-\hat T_f)+n c_p^{*}\,\frac{\hat T_{\mathrm{end}}-\hat T_{\mathrm{start}}}{\Delta t}-\hat Q,\qquad
+r_M=\frac{\hat F-\hat F_{\mathrm{out}}}{\hat F},\qquad
+\widehat{UA}=\frac{\hat Q}{\hat T_j-\hat T}.
+\label{eq:ph-residuals}
+\end{equation}
+Here $c_p^{*}=77.2$~J/(mol\,K) is the heat capacity that closes the balance of the first ordinary day, against 75.3 for the water of the runs: it carries the errors of the meters, and
+brings $r_E$ to zero on a day that was in order.  $\widehat{UA}$ does not depend on the load, because a change of $F$ or $T_f$ moves $\hat Q$ and
+$\hat T_j-\hat T$ together.  An error $\delta$ of the reading of the tank enters as
+\begin{equation}
+r_E\simeq F c_p\,\delta+n c_p\,\frac{d\delta}{dt},\qquad
+\frac{\widehat{UA}}{UA}=\frac{T_j-T}{T_j-T-\delta},\qquad r_M\ \text{unchanged},
+\label{eq:ph-drift}
+\end{equation}
+where the second term of $r_E$ is the heat that the tank gives back while the reading stands still.  For $\delta=2.28$~K and 1.5~K a day at 22~mol/s the
+sum is $3.78+0.45=4.23$~kW, and the runs give 4.21.  Over one scan the noise of the holdup term alone is
+$n c_p\sqrt2\,\sigma_T/\Delta t=6$~kW; over 24~h it is 0.02~kW.
+
+\noindent
+Residuals of balances as tests for a wrong instrument are the subject of \cite{NarasimhanJordache2000}, listed as further reading and not read here; the
+three above follow from Eqs.~\eqref{eq:tank-mass} and~\eqref{eq:tank-energy}.
+
+\paragraph{Two explanations, two runs.}  For each slow event the recorder runs the other explanation as well.  Means without noise:
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+run & reading, K & water, K & jacket, K & duty, kW & $r_E$, kW \\
+\midrule
+days 7.5--8.5, $UA$ from 1000 to 700~W/K & 333.06 & 333.06 & 414.9 & 60.1 & 0.0 \\
+days 7.5--8.5, thermometer 9.6~K low     & 333.09 & 341.59 & 415.3 & 73.7 & $-13.5$ \\
+days 10.5--11.5, thermometer 3~K high    & 333.18 & 330.90 & 393.0 & 62.1 & 4.2 \\
+days 10.5--11.5, 7.4\,\% of the feed lost & 333.17 & 333.17 & 395.8 & 62.6 & 3.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The first pair has one reading and one jacket, and the duty separates it.  The second pair has nearly one energy residual, and the mass residual separates it: 0 against
+5.6\,\%.  The drift amplitudes of the two rivals were chosen so that the first signature agrees.
+
+\paragraph{A freed valve.}  At the release the output stands 49~K below the jacket that the tank needs, and the tank falls to 329.24~K.  The same hours run with the
+controller started bumpless at the last good output, which is what a switch to manual would have left, go to 332.26~K, 0.05~K below the temperature at the release.
+
+\begin{pitfall}
+\textbf{A band from a few days is not a test.}  The baselines are the ranges of the first four days, and an event is counted from the first window outside its band by more than the
+width of the band.  The error rate of this rule is not known, and the hours of detection move with the seed of the noise.  For a chart with a
+known rate see Section~\ref{sec:quality-control-capability} and \cite{Shewhart1926}.
 \end{pitfall}
 
 % ---------------------------------------------------------------------
