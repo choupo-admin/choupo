@@ -43,6 +43,7 @@ import type { PanelReport } from "./panelPayload.js";
 import type { PropertySourcesReport } from "./propertySourcesPayload.js";
 import type { CaseFiles } from "../case/types.js";
 import type { DynamicInstants } from "../case/dynamicInstants.js";
+import type { BedProfiles } from "../case/bedProfiles.js";
 
 export interface StreamResult {
   name: string;
@@ -646,6 +647,10 @@ export interface RunResult {
    *  Feeds the TIME SCRUBBER -- scrub a time, see the reactor's actual state at
    *  that instant.  Absent for steady runs / solutionControl-off cases. */
   instants?: DynamicInstants;
+  /** C706: the profile along each fixed bed at every written instant
+   *  (`<t>/<unit>.profile`), by unit.  An engine built before C706 leaves only
+   *  the start; absent when the run has no fixed bed. */
+  bedProfiles?: BedProfiles;
   /** C482 part 1: the instant directories of a time-integrated run AS FILES
    *  (`<t>/<stream>`, `<t>/internalStates/<unit>`) plus `trajectory.csv`,
    *  for the Case tree (read-only, beside 0/).  CAPPED by the worker: at

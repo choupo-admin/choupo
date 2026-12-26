@@ -34,7 +34,7 @@ import {
 } from "../src/ui/methods/glassBed3d/sceneParams.js";
 import { PLAY_RATE, advanceCursor, playAllowed, CompareChart } from "../src/ui/methods/glassBedTime.js";
 import { GLASS_ADSORBER_PROBLEMS, GLASS_ADSORBER_STEPS } from "../src/ui/methods/glassAdsorberLesson.js";
-import { glassProblemSolutions } from "../src/ui/methods/glassBedProblems.js";
+import { glassProblemSolutions, zoneProblemSolution } from "../src/ui/methods/glassBedProblems.js";
 import { GlassAdsorberTool, GlassBedCompareTable } from "../src/ui/methods/GlassAdsorberTool.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 
@@ -154,7 +154,7 @@ describe("the tool page", () => {
     expect(noRun).not.toContain("data-testid=\"compare-table\"");
   });
   it("the two new steps are in the lesson", () => {
-    expect(GLASS_ADSORBER_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(GLASS_ADSORBER_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 });
 
@@ -164,13 +164,13 @@ describe("the problems", () => {
     problemRuns: [resOf("beads13X_4mm"), resOf("beads13X_1mm"), resOf("powder13X")],
   }));
   it("are drawn open: statement and worked solution apart, no multiple choice", () => {
-    expect(GLASS_ADSORBER_PROBLEMS.length).toBe(3);
+    expect(GLASS_ADSORBER_PROBLEMS.length).toBe(4);
     for (const p of GLASS_ADSORBER_PROBLEMS) {
       expect(h).toContain(`data-problem="${p.n}"`);
       expect(p.statement.trim().length).toBeGreaterThan(80);
       expect(h.indexOf(`data-problem="${p.n}"`)).toBeLessThan(h.indexOf("data-problem-solution", h.indexOf(`data-problem="${p.n}"`)));
     }
-    expect((h.match(/data-problem-solution/g) ?? []).length).toBe(3);
+    expect((h.match(/data-problem-solution/g) ?? []).length).toBe(4);
     expect(h).not.toContain("data-lesson-quiz");
     // the statements carry no engine result: none of the fixtures' times appears in them
     for (const p of GLASS_ADSORBER_PROBLEMS) expect(p.statement).not.toMatch(/\b2581\b|\b2791\b|\b3040\b|\b8672\b/);
@@ -201,6 +201,8 @@ describe("the problems", () => {
     expect(sol[3]!.lines[2]).toContain(fmtPercent(kp.deltaP_first_to_out_Pa! / kp.P_out_boundary_Pa!));
     expect(kp.deltaP_first_to_out_Pa).toBeGreaterThan(8000);   // the design's 8.7 kPa in 0.5 m
     expect(sol[3]!.lines[3]).toContain(`${(kp.deltaP_first_to_out_Pa! / k4.deltaP_first_to_out_Pa!).toFixed(1)} times`);
+    // problem 4 needs no run of the page: recorded rows (their hand values are in glassBedProfile.test.ts)
+    for (const l of zoneProblemSolution().lines) expect(h).toContain(l.replace(/&/g, "&amp;").replace(/'/g, "&#x27;"));
     // the rendered page prints the same strings
     for (const n of [1, 2, 3]) for (const l of sol[n]!.lines) expect(h).toContain(l.replace(/&/g, "&amp;").replace(/'/g, "&#x27;"));
   });

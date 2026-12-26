@@ -398,6 +398,12 @@ ENTRIES = [
        [PY, "bin/curate/c1030_figure_rows.py", "--check"], "build",
        note="C1030: recorded native runs behind the figures of five chapters: the glass column with six packings (glass-adsorber), the held-out differences of curate02 (property-data-sources), the pipe of dimensionless-groups at six flows, two temperatures and two diameters; ammonia01_synthesis_loop at three purge fractions (recycle-and-purge) "
             "and H_ig, S_ig along the shift reaction (reaction-equilibrium); needs the built engine"),
+    _e("glassZoneRecorded", ["gui/src/ui/methods/glassZoneRecorded.json",
+                             "gui/tests/fixtures/c705_profiles_beads13X_4mm.json", "gui/tests/fixtures/c705_profiles_beads13X_1mm.json"],
+       [PY, "bin/curate/c705_profile_rows.py"],
+       [PY, "bin/curate/c705_profile_rows.py", "--check"], "build",
+       note="C705 A4: the profile along the glass bed at each kept instant (4 mm and 1 mm beads) and the two edges of the mass-transfer zone, "
+            "read by glass-adsorber; needs the built engine"),
     _e("calorimetryTable", ["gui/src/ui/methods/calorimetryTable.json"],
        [PY, "bin/curate/c1040_calorimetry_rows.py"],
        [PY, "bin/curate/c1040_calorimetry_rows.py", "--check"], "build",

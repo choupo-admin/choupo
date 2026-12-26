@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 453,
-  "linkCount": 1900,
+  "linkCount": 1901,
   "chapterCount": 200,
   "concepts": [
     {
@@ -9236,7 +9236,7 @@
       "linkedFrom": [
         {
           "tool": "glass-adsorber",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "breakthrough",
@@ -17652,6 +17652,10 @@
         {
           "concept": "stoichiometric-time",
           "in": "The instruments and where each number comes from"
+        },
+        {
+          "concept": "stoichiometric-time",
+          "in": "Where the front is: the zone inside the bed"
         }
       ]
     },

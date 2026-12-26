@@ -1,6 +1,6 @@
 # C705 -- The glass adsorption column: several packings, augmented reality
 
-Kind: DESIGN.  Status: DESIGNED 2026-12-13, not built.  Backlog item C705
+Kind: DESIGN.  Status: DESIGNED 2026-12-13; slices A2, A3, A5 and A4 (2026-12-26) BUILT.  Backlog item C705
 (Vítor, 2026-12-13: a glass adsorption column with several kinds of packing
 and augmented reality).  Third consumer of the glass lab kit
 (`gui/src/ui/glassLab/`), after the distillation column
@@ -264,7 +264,7 @@ lane.  Order = what the professor can use first.
 | **A2 the glass bed, real mode** | `gui/src/ui/methods/glassBed3d/` (`buildBed.ts`, `GlassBed3D.tsx`, `sceneParams.ts`); kit: `quality.ts` (`packingInstances`), `instances.ts` (wall-layer scatter, pure), `materials.ts` (packing skin, registered non-transmissive); registry entry `glass-adsorber` (status live, origins engine, page, assumption) and its place in `curriculumTree.ts` after "Bed" | vitest: scatter count and cap, skin chosen above the cap, gauge and analyser equal the fixture, fallback when the WebGL2 probe fails; screenshots at 900 x 700 and 390 x 700 READ BY THE ARCHITECT (4 mm, 1 mm, extrudates, powder) and sent to Vítor with the state named; `--gui` |
 | **A3 time and comparison** | `GlassBed3D.tsx`, the tool page `GlassAdsorberTool.tsx` | cursor, play, pause, reduced motion; two beds on one clock from two runs; the comparison table; the three one-number tests of section 4; lesson gates; `--gui`.  THE PROFESSOR CAN USE THE TOOL FROM HERE, on trajectory and KPIs alone |
 | **E1** (Main) | `FixedBedAdsorber.cpp`, `choupoBatch/main.cpp`, `SolutionWriter` | section 5 |
-| **A4 augmented and schematic** (after E1) | `buildBed.ts`, `schematicShapes` reuse, the adapter if its parser drops the profile | particle colour equals the legend colour of the cell's q/q* on the fixture; zone positions by interpolation tested on a synthetic profile; schematic curves equal the profile; screenshots of the three modes at one instant read by the architect |
+| **A4 augmented and schematic** (after E1).  BUILT 2026-12-26: the reader of the profile files is `gui/src/case/bedProfiles.ts` (the adapter dropped them), the marks are `glassBed3d/overlay.ts`; the schematic is a flat drawing (`BedSchematic.tsx`), not twins of the scene, so it also serves a device without WebGL2; the lesson has the section on the zone, from `bin/curate/c705_profile_rows.py` | `buildBed.ts`, `schematicShapes` reuse, the adapter if its parser drops the profile | particle colour equals the legend colour of the cell's q/q* on the fixture; zone positions by interpolation tested on a synthetic profile; schematic curves equal the profile; screenshots of the three modes at one instant read by the architect |
 | **A5 sound** | `soundMap.ts` (a gas voice), tests | mapping tested with the stub `AudioContext`; no context before the click; Vítor listens |
 | **E2** (Main) | `FixedBedAdsorber.cpp`, goldens of the Ergun cases | section 5; then the gauge reads `deltaP_bed_Pa` and the "half a cell" note goes |
 | **A6 closing** (Fable reviewer) | guides, `docs/ai`, WASM | the four items below whole; every ILLUSTRATIVE mark read against section 3 |

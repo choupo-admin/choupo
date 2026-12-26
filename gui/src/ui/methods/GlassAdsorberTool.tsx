@@ -14,15 +14,16 @@
 
 /*---------------------------------------------------------------------------*\
   GlassAdsorberTool -- "The glass adsorption column" (tool id `glass-adsorber`;
-  BACKLOG C705 slices A2, A3 and A5, real mode; the augmented mode, slice A4, waits for the
-  per-instant profile of C706), in the handbook form (lessonDocument.tsx).
+  BACKLOG C705 slices A2 to A5), in the handbook form (lessonDocument.tsx).
   The page runs batch/adsorber/batch31_glass_bed_packings LIVE with the chosen
   packing written as dictionary overrides (case/glassBed.ts), draws the bed in
   3D (glassBed3d/GlassBed3D) and prints the engine's readings with their
   origin.  Slice A3: the time cursor (play at a declared rate, reduced motion a
   still), the comparison of two beds on ONE clock (two engine runs, a table
   with the ratio column, both curves on one chart), the question asked before
-  the run, and three open problems with the worked solution apart.
+  the run, and open problems with the worked solution apart.  Slice A4: the
+  augmented and schematic modes, from the engine's profile at each instant
+  (C706), and the section that reads the zone inside the bed.
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -40,7 +41,8 @@ import { GLASS_FEED_KNOBS, feedFromKnobs } from "./glassBedKnobs.js";
 import { feedFlow_Lmin } from "./glassBed3d/sceneParams.js";
 import GlassBed3D, { PairBed3D } from "./glassBed3d/GlassBed3D.js";
 import { CompareChart, TimeBar, useClock } from "./glassBedTime.js";
-import { glassProblemSolutions } from "./glassBedProblems.js";
+import { glassProblemSolutions, zoneProblemSolution } from "./glassBedProblems.js";
+import { ZONE_CASE, ZoneReadingTable, ZoneTravelFigure } from "./glassZoneFigures.js";
 import { BedLengthFigure, BedLifeFigure, GLASS_ROWS_CASE } from "./glassAdsorberFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
@@ -64,6 +66,12 @@ function liveRun(busy: boolean, key: string): EngineRun {
 /** The origin of the two drawn figures: one stored run per packing, at the feed of the case. */
 const rowsMark = (arithmetic: string): JSX.Element => (
   <OriginMark of={["engine", "page", "assumption"]} run={{ mode: "recorded", case: GLASS_ROWS_CASE, commit: "stored results" }}
+    arithmetic={arithmetic} assumed="the packings, as the case declares them (assumed sample data)" />
+);
+
+/** The origin of the recorded zone: two stored runs, at the feed of the case. */
+const zoneMark = (arithmetic: string): JSX.Element => (
+  <OriginMark of={["engine", "page", "assumption"]} run={{ mode: "recorded", case: ZONE_CASE, commit: "stored results" }}
     arithmetic={arithmetic} assumed="the packings, as the case declares them (assumed sample data)" />
 );
 
@@ -114,7 +122,9 @@ export function glassAdsorberBlocks(view: React.ReactNode, readings: React.React
     section("unused-bed", 3, bench(<BedLifeFigure mark={rowsMark("t_5 / t_st, and L (1 - t_5 / t_st)")} />)),
     section("engine-or-drawn", 4),
     section("time", 5),
-    section("two-beds", 6, ...(compare ? [bench(compare)] : []), bench(<BedLengthFigure mark={rowsMark("L (1 - t_5 / t_st), and differences of two rows")} />)),
+    section("zone", 6, bench(<ZoneTravelFigure mark={zoneMark("the crossings of c/c_in at 0.95 and 0.05 between two cell centers, and L t / t_st")} />),
+      bench(<ZoneReadingTable mark={zoneMark("differences of two positions, over the time between them; L / t_st")} />)),
+    section("two-beds", 7, ...(compare ? [bench(compare)] : []), bench(<BedLengthFigure mark={rowsMark("L (1 - t_5 / t_st), and differences of two rows")} />)),
   ];
   if (problems) out.push({ id: "problems", title: "Problems", pieces: [bench(problems)] });
   return out;
@@ -249,7 +259,7 @@ export function GlassBedCompare({ clock, reduced, injected, onEnd, onRuns, feed 
   );
 }
 
-/** The three open problems, the worked solution apart, from the runs of 4 mm, 1 mm and the powder. */
+/** The open problems, the worked solution apart: three from the runs of 4 mm, 1 mm and the powder, the fourth from the recorded zone. */
 export function GlassProblems({ injected }: { injected?: readonly RunResult[] }): JSX.Element {
   const [open, setOpen] = useState(injected !== undefined);
   const ids: PackingId[] = ["beads13X_4mm", "beads13X_1mm", "powder13X"];
@@ -264,31 +274,32 @@ export function GlassProblems({ injected }: { injected?: readonly RunResult[] })
       });
     } catch { return null; }
   }, [results]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zone = useMemo(zoneProblemSolution, []);
+  const solutionOf = (n: number) => (n === 4 ? zone : sol?.[n] ?? null);
   return (
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed="the packings of the problems, as the case declares them (assumed sample data)"
         arithmetic="divisions and products of the engine's times and pressures, evaluated on each statement"
-        note="the solutions are the page's arithmetic on the engine's runs of the three packings" />
-      {GLASS_ADSORBER_PROBLEMS.map((p) => (
+        note="the solutions are the page's arithmetic on the engine's runs of the three packings; Problem 4 reads two recorded runs" />
+      {GLASS_ADSORBER_PROBLEMS.map((p) => { const s = solutionOf(p.n); return (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
           <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
           <details data-problem-solution="" style={{ marginTop: 6 }}>
-            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }} onClick={() => setOpen(true)}>Worked solution</summary>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }} onClick={() => { if (p.n !== 4) setOpen(true); }}>Worked solution</summary>
             <Stack gap={2} mt={4}>
-              {sol
+              {s
                 ? <>
-                    {sol[p.n]!.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
-                    <Text size="sm" c="dimmed">Frequent error. {sol[p.n]!.error}</Text>
+                    {s.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
+                    <Text size="sm" c="dimmed">Frequent error. {s.error}</Text>
                   </>
                 : <Text size="sm" c="dimmed">{open
                     ? "The engine is integrating the three beds of the problems."
                     : "Opening this runs the three beds in the engine; the solution is written from their numbers."}</Text>}
             </Stack>
           </details>
-        </Box>
-      ))}
+        </Box>); })}
     </Stack>
   );
 }

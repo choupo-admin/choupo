@@ -64,6 +64,7 @@ import { shapePropertySources, type PropertySourcesReport } from "./propertySour
 import { readEdges } from "../case/toGraph.js";
 import { fromJson, serialize } from "../dict/index.js";
 import { parseDynamicInstants } from "../case/dynamicInstants.js";
+import { parseBedProfiles } from "../case/bedProfiles.js";
 import { declaredCaseWrites, declaredProposals, splitRunProposals } from "../case/caseWrites.js";
 import type { CaseFiles } from "../case/types.js";
 import type { JsonDict } from "../dict/index.js";
@@ -282,6 +283,10 @@ export class WasmAdapter implements SolverAdapter {
         if (instantFiles && Object.keys(instantFiles).length > 0) {
           const parsed = parseDynamicInstants(instantFiles);
           if (parsed) result.instants = parsed;
+          //  C706: `<t>/<unit>.profile`, a table that the dictionary reader above drops.
+          const beds = parseBedProfiles(instantFiles);
+          if (beds.profiles) result.bedProfiles = beds.profiles;
+          if (beds.unreadable.length) onChunk(`[adapter] bed profile not readable: ${beds.unreadable.join(", ")}\n`);
         }
         //  a fit's case-path PROPOSAL rode the case-writes channel: it joins the proposals (C172)
         ({ proposals, caseWrites } = splitRunProposals(proposals, caseWrites, caseFiles.propsDict));
