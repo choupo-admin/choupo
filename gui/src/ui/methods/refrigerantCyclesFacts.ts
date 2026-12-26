@@ -34,7 +34,7 @@ import { isFluorinated, passesGwp, gwpOf, row as lawRow } from "./refrigerantLaw
 export interface CycleRow {
   id: string; case: string; kind: "condensing" | "transcritical"; designation: string; name: string; surface: string;
   reviewStatus: string; molarMass: number; criticalT: number; T_cold: number; T_hot: number;
-  P_low_Pa: number; P_high_Pa: number; pressureRatio: number; T_discharge: number; T_isentropic: number; isentropeInDome: boolean;
+  P_low_Pa: number; P_high_Pa: number; pressureRatio: number; T_discharge: number; T_isentropic: number; vf_isentropic: number; isentropeInDome: boolean;
   massFlow_kgs: number; firstLaw_kW: number; W_kW: number; Q_evap_kW: number; Q_hot_kW: number; Q_sensible_hot_kW: number;
   vf_valve: number; rho_suction: number; vhc_kJ_m3: number; destroyed_kW: Record<string, number>;
 }

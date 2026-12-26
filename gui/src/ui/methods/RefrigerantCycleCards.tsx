@@ -99,10 +99,10 @@ export function ValveCard(): JSX.Element {
 
 export function DischargeCard(): JSX.Element {
   return (
-    <Frame id="fluid-discharge" title="Example 14. The compressor's outlet temperature" arithmetic="the yes and no column compares the isentropic outlet with the saturation temperature of the condenser">
-      <Grid id="fluid-discharge" head={["fluid", "isentropic outlet / K", "outlet / K", "isentrope ends below the condensing temperature", "desuperheat duty / kW"]}
-        rows={compared().map((r) => ({ key: r.id, cells: [label(r), g5(r.T_isentropic), g5(r.T_discharge), yesNo(r.isentropeInDome), g4(r.Q_sensible_hot_kW)] }))} />
-      <Text size="xs" c="dimmed">On a row marked yes, the isentropic end state lies inside the two-phase region and the run prices it on the vapor branch: the work of that row carries that reading.</Text>
+    <Frame id="fluid-discharge" title="Example 14. The compressor's outlet temperature" arithmetic="the vapor fraction of the isentropic end is the run's own; below 1 the end lies at the condensing temperature">
+      <Grid id="fluid-discharge" head={["fluid", "isentropic outlet / K", "outlet / K", "vapor fraction of the isentropic end", "desuperheat duty / kW"]}
+        rows={compared().map((r) => ({ key: r.id, cells: [label(r), g5(r.T_isentropic), g5(r.T_discharge), g3(r.vf_isentropic), g4(r.Q_sensible_hot_kW)] }))} />
+      <Text size="xs" c="dimmed">Where the vapor fraction is below 1, a compressor without losses would deliver a little liquid. The real one delivers dry vapor, because its losses heat the gas.</Text>
     </Frame>
   );
 }
