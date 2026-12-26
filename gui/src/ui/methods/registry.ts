@@ -637,7 +637,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "How one table of numbers is fitted to every kind of measurement.",
     label: "One table, many measurements",
     discipline: "Property data & parameters", kind: "construction", status: "live",
-    origins: ["engine", "page", "reference", "assumption"],
+    origins: ["engine", "page", "reference"],
     teaches: "How the numbers of a physical model are found when one table has to serve every kind of measurement: a formula with blanks, done by hand for a liquid of two numbers; one energy of a published set for table salt in water moved by hand while activity, osmotic coefficient, heat of dilution and the solubility of the crystal are read again; the error of each measurement sent back to the table by the chain rule, eight rows by hand; a scale and a balance, so that six thousand activities do not drown two heats; a number for each pair against a short list for each species, on 25 measured salts; when a small network is needed; what an honest test is, from a point left out to a whole ion never seen; and what a crystallizer with an antisolvent asks of such a table.",
     theory: "sec:fitting-one-table",
     fedBy: "gui/src/ui/methods/modelFittingTable.json (bin/curate/c1081_fitting_rows.py: runs of copies of props/electrolyte/euniquac01_nacl_thomsen1996, euniquac05_halite_gypsum_leal2025, electrolyteFit01_nacl, enrtl_mixed_nacl_ethanol_esteso and steady/thermo/euniquac03_nacl_kcl_heater; literature rows of data/curation/electrolytes; declared arithmetic)",

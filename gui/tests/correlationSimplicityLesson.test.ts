@@ -405,7 +405,8 @@ describe("correlation-simplicity: the lesson text", () => {
     const PI = tree("src/unitOperations/hydraulics/Pipe.cpp");
     const DL = tree("src/thermo/Dimensionless.H");
     expect(FR).toContain("scalar laminar(scalar Re) { return 64.0 / Re; }");
-    expect(FR).toMatch(/Re_LAM = 2300\.0;\s*constexpr scalar Re_TURB = 4000\.0;/);
+    const FH = tree("src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.H");
+    expect(FH).toMatch(/pipeLaminarBelowRe\s+= 2300\.0;\s*constexpr scalar pipeTurbulentAboveRe = 4000\.0;/);
     expect(FR).toContain("r.f = 0.316 * std::pow(c.Re, -0.25);");
     expect(FR).toContain("c.relRough > 1.0e-6");
     expect(FR).toContain("-2.0 * std::log10(c.relRough / 3.7 + 2.51 * x / c.Re);");

@@ -44,7 +44,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 export const UFOC_TITLE = "When to turn the wash water on: an ultrafiltration from the bench to the plant";
 
 export const UFOC_OPENING = `A vessel holds ${k(TASK.V0)} L of water with ${f(TASK.C0, 0)} g/L of a polymer and ${f(TASK.salt0 / 1000, 0)} g/L of common salt.  A membrane lets the water and the salt through and keeps the polymer.  The customer wants the polymer in ${f(MASS / TASK.final, 0)} L, with almost no salt.  `
-  + "At some moment you must open the valve of the wash water.  Open it at once, half-way or at the end?  You have a small bench, one afternoon, and a plant that waits for your answer.";
+  + "At some moment the valve of the wash water must be opened.  Open it at once, half-way or at the end?  There is a small bench, one afternoon, and a plant that waits for the answer.";
 
 const A = FITS.A, B = FITS.B, low = least("thenConc"), lowLast = least("last"), atE = recipe("thenConc", GEL_OVER_E), weak = law(0.4), nine = within(9);
 const pct = (v: number, d = 0): string => f(100 * v, d);
@@ -53,7 +53,7 @@ export const UFOC_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "One batch, two moves and one choice",
-    body: "Think of a pot of soup that is too thin and too salty.  You can take liquid out through a cloth that keeps the vegetables.  You can also pour clean water in while the same amount leaves, and that carries the salt away.  Both moves need the cloth, and the cloth is slow.\n\n"
+    body: "Think of a pot of soup that is too thin and too salty.  Liquid can be taken out through a cloth that keeps the vegetables.  Clean water can also be poured in while the same amount leaves, and that carries the salt away.  Both moves need the cloth, and the cloth is slow.\n\n"
       + "The batch works in the same way.  In the first move, permeate leaves and nothing comes in.  The volume falls and the polymer gets stronger.  The salt crosses with the water, so its concentration stays where it was.  In the second move, clean water comes in as fast as permeate leaves.  The volume and the polymer stay, and the salt falls.\n\n"
       + "The amount of washing is counted in {@diavolume|diavolumes}: the wash water used, divided by the volume that is washed.  Each diavolume leaves the same fraction of the salt behind, 1/e or 37 %.  The number of diavolumes is fixed by the task.  The liters are not: a small volume needs little water.\n\n"
       + `The figure shows three routes to the same product.  Washing the full vessel first takes ${f(FIRST.t, 0)} hours and nearly ${k(FIRST.water, 1)} L of water.  The two others take less than ten hours and less than ${k(200)} L.  The figure does not yet say why the route in the middle is the fastest.`,
@@ -73,8 +73,8 @@ export const UFOC_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "What the bench measures",
-    body: "The bench has a small piece of the plant's membrane, a pump and a valve.  You set a pressure and you weigh the permeate of a few minutes.  The result, divided by the area and the time, is the {@flux|flux}.  The permeate goes back to the tank, so the concentration does not change while you measure.\n\n"
-      + "With pure water the flux doubles when the pressure doubles.  With polymer it does so only at first.  Then it stops growing, however far you open the valve.  The polymer arrives at the membrane with the water, cannot pass, and piles up in a thin {@boundary-layer|film} at the surface.  More pressure only makes the pile thicker.\n\n"
+    body: "The bench has a small piece of the plant's membrane, a pump and a valve.  The student sets a pressure and weighs the permeate of a few minutes.  The result, divided by the area and the time, is the {@flux|flux}.  The permeate goes back to the tank, so the concentration does not change during the measurement.\n\n"
+      + "With pure water the flux doubles when the pressure doubles.  With polymer it does so only at first.  Then it stops growing, however far the valve is opened.  The polymer arrives at the membrane with the water, cannot pass, and piles up in a thin {@boundary-layer|film} at the surface.  More pressure only makes the pile thicker.\n\n"
       + "The simplest model of this pile says that the concentration at the wall cannot rise above one value, the gel concentration.  Polymer diffuses back from the wall into the liquid, at a pace set by the {@mass-transfer-coefficient|mass-transfer coefficient} of the film.  In the {@steady-state|steady state} the two flows of polymer are equal, and the flux depends on the logarithm of the concentration in the tank.\n\n"
       + "The figure shows the four liquids.  Each polymer solution follows the water line and leaves it at its own pressure.  The model turns sharply there.  A real curve bends.",
     formula: String.raw`J_v = \min\!\left(L_p\,\Delta p,\; k\,\ln\frac{c_g}{C}\right)`,
@@ -87,12 +87,12 @@ export const UFOC_STEPS: readonly LessonStep[] = [
       { sym: "C", means: "Concentration of the polymer in the tank.", unit: "g/L" },
     ],
     leadsTo: { tool: "uf-virtual-lab", toolLabel: "Ultrafiltration bench", stepTitle: "Flux, pressure and the plateau",
-      body: "On that page you turn the valves of the bench yourself and fill in the table of the session." },
+      body: "On that page the reader turns the valves of the bench and fills in the table of the session." },
   },
   {
     n: 3,
     title: "Two numbers from the readings, and how far to trust them",
-    body: "Plot the plateau flux against the logarithm of the concentration, and the gel law is a straight line.  Its slope gives k.  The point where it meets zero flux gives the gel concentration.  Nobody measures at zero flux.  You draw the line through your points and extend it with a ruler, past the last reading.\n\n"
+    body: "Plot the plateau flux against the logarithm of the concentration, and the gel law is a straight line.  Its slope gives k.  The point where it meets zero flux gives the gel concentration.  Nobody measures at zero flux.  The line is drawn through the points and extended with a ruler, past the last reading.\n\n"
       + "A long extension magnifies every small error, as a door magnifies a small push at the hinge.  That is the whole story of this section.  A fit returns each number with a confidence interval: a range around the number that reflects the scatter of the readings.  A fair report always gives both.\n\n"
       + "Two sets of readings are compared.  Neither was measured.  They are synthetic: the engine computed the flux of a rig with known k and known gel concentration, and random noise was added.  That is useful here for one reason: we know the right answer.\n\n"
       + `The first set stops at ${f(A.cMax, 0)} g/L and has ${A.n} readings.  The second starts at ${f(B.cMin, 0)} g/L, reaches ${f(B.cMax, 0)} g/L and has ${B.n}.  Both lines pass well through their points.  The first gives a gel concentration of ${f(A.cg, 0)} ± ${f(A.cg_ci, 0)} g/L and the second ${f(B.cg, 0)} ± ${f(B.cg_ci, 0)} g/L.  The rig has ${f(CG, 0)}.  `
@@ -113,7 +113,7 @@ export const UFOC_STEPS: readonly LessonStep[] = [
     title: "Water costs flux",
     body: "Wash early, and the vessel is still full.  The flux is high, but there are many liters to wash.  Wash late, and there are few liters, but the thick liquid hardly passes the membrane.  Somewhere between the two the wash is fastest.\n\n"
       + "The time of the wash is the water needed divided by the permeate flow.  The water needed falls as 1/C.  The flow is the area times the flux.  Put together, the wash time falls when the product of concentration and flux grows.  That product is a flow of polymer: how many grams of polymer are \"served\" by one square meter in one hour.\n\n"
-      + "The gel law gives the summit of the product in one line: it is where the logarithm equals one, at the gel concentration divided by e.  There the flux equals k.  You can read it from the fit without any further calculation.\n\n"
+      + "The gel law gives the summit of the product in one line: it is where the logarithm equals one, at the gel concentration divided by e.  There the flux equals k.  It can be read from the fit without any further calculation.\n\n"
       + `The figure shows the flux and the product along one concentration run.  At 5 bar and at 1 bar the summit is at ${f(law(5).best, 1)} g/L, exactly the gel concentration over e.  Choose 0.4 bar.  The flat stretch at the left is the membrane at its limit: the pressure, not the film, holds the flux.  `
       + `The product then grows until the film takes over, and the summit moves to ${f(weak.best, 1)} g/L.  The rule of the gel law needs a pressure that is high enough.`,
     formula: String.raw`t_\mathrm{DF} = \frac{N\,m}{A\,C\,J_v}, \qquad C_\mathrm{best} = \frac{c_g}{e}`,
@@ -131,8 +131,8 @@ export const UFOC_STEPS: readonly LessonStep[] = [
     title: "The best moment to open the valve",
     defines: [{ id: "switch-concentration", name: "Switch concentration", terms: ["switch concentration"] }],
     body: "A batch does more than wash.  It also has to be concentrated, and that takes time too.  Does the best moment move when the whole batch is counted?  The answer depends on what the customer wants.\n\n"
-      + `Suppose the product must reach ${f(TASK.final, 0)} g/L.  You climb from ${f(TASK.C0, 0)} to the switch concentration, wash there, and climb the rest.  The climb is the same staircase in every plan: the wash only decides on which step you stop for a rest.  The hours of climbing add to the same sum, and only the wash changes.  So the best switch is the summit of the last section.\n\n`
-      + "Suppose instead that the wash is the last step, and the customer takes whatever concentration comes out.  Now every step you do not climb is time saved.  The best switch moves down.  A formula gives it from the number of diavolumes.\n\n"
+      + `Suppose the product must reach ${f(TASK.final, 0)} g/L.  The batch climbs from ${f(TASK.C0, 0)} to the switch concentration, wash there, and climb the rest.  The climb is the same staircase in every plan: the wash only decides on which step it stops for a rest.  The hours of climbing add to the same sum, and only the wash changes.  So the best switch is the summit of the last section.\n\n`
+      + "Suppose instead that the wash is the last step, and the customer takes whatever concentration comes out.  Now every step that is not climbed is time saved.  The best switch moves down.  A formula gives it from the number of diavolumes.\n\n"
       + `The figure shows ${GRID.thenConc.length} runs of each plan.  With the final climb the least time is ${f(low.t, 2)} h, in the row at ${f(low.at, 0)} g/L; the row at ${f(GEL_OVER_E, 1)} g/L needs the same time to less than a second.  With the wash last it is ${f(lowLast.t, 2)} h, in the row at ${f(lowLast.at, 0)} g/L, and the formula says ${f(LAST_BY_HAND, 1)}.  `
       + `The two answers are both right, for two different products.  Look also at how flat the valleys are.  Between ${f(85, 0)} and ${f(130, 0)} g/L the first plan loses less than 1 % of its time.`,
     formula: String.raw`t = \frac{m}{A}\left[\int_{C_0}^{C_F}\frac{dC}{C^2 J_v} + \frac{N}{C_D J_v(C_D)}\right], \qquad C^* = \begin{cases} c_g/e & C_F \text{ fixed} \\ c_g\,e^{-N/(N-1)} & C_F = C_D \end{cases}`,
@@ -151,11 +151,11 @@ export const UFOC_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "What a wrong model costs",
-    body: "You do not know the true k and the true gel concentration of a plant.  You know your fit.  So you write the recipe with the fit, and then the plant does what it does.  How much do you lose?\n\n"
+    body: "Nobody knows the true k and the true gel concentration of a plant.  What is known is the fit.  The recipe is written with the fit, and then the plant does what it does.  How much is lost?\n\n"
       + `Take the weaker set of synthetic readings, the one up to ${f(A.cMax, 0)} g/L.  Its switch is ${f(MODELS.A.at, 0)} g/L, where the rig wants ${f(GEL_OVER_E, 0)}.  Run on the rig, that recipe loses ${f(3600 * regret(MODELS.A.comes), 0)} seconds in ${f(MODELS.A.comes.t, 1)} hours.  The valley is flat, and a flat valley forgives.\n\n`
       + "The promise is another matter.  The time that the model announces depends on the fluxes themselves, and those are not flat.  Hold the gel concentration at either end of its interval and fit k again: both lines still pass near the points.  "
       + `The weaker set then announces anything from ${f(MODELS.A.promised[2]!.t, 1)} to ${f(MODELS.A.promised[0]!.t, 1)} hours.  The better set announces ${f(MODELS.B.promised[0]!.t, 2)} to ${f(MODELS.B.promised[2]!.t, 2)}.  A buyer of membrane area reads the promise, not the switch.\n\n`
-      + `In the figure the two dots lie almost at the same place, both a little late.  A lucky center does not make a good set of readings: the length of the bar is what your report must show.  Notice also that the rig lies just outside the short bar.  The bar moves only the gel concentration; the interval of k would make it longer.\n\n`
+      + `In the figure the two dots lie almost at the same place, both a little late.  A lucky center does not make a good set of readings: the length of the bar is what a report must show.  Notice also that the rig lies just outside the short bar.  The bar moves only the gel concentration; the interval of k would make it longer.\n\n`
       + "One assumption is hidden in every number of this section: the film of the plant is the film of the bench.  The coefficient k depends on how fast the liquid sweeps the membrane and on the shape of the channel.  Another module or another pump gives another k.",
     formula: String.raw`\Delta t = t_\mathrm{rig}(C_D) - \min_{C} t_\mathrm{rig}(C)`,
     where: [
@@ -169,8 +169,8 @@ export const UFOC_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "Time is not the only thing to count",
     defines: [{ id: "pareto-front", name: "Pareto front", terms: ["Pareto front", "Pareto fronts"] }],
-    body: "Wash water must be made pure, and afterwards it must be treated.  A later switch washes a smaller volume and uses less of it.  The batch then takes longer.  Which plan is better?  The runs cannot say, because the question is about what you value.\n\n"
-      + "They can remove the bad plans.  If another plan is better in time and better in water, a plan is not worth discussing.  The plans that survive form the Pareto front.  Along the front you can gain in one count only by losing in the other.\n\n"
+    body: "Wash water must be made pure, and afterwards it must be treated.  A later switch washes a smaller volume and uses less of it.  The batch then takes longer.  Which plan is better?  The runs cannot say, because the question is about what is worth more.\n\n"
+      + "They can remove the bad plans.  If another plan is better in time and better in water, a plan is not worth discussing.  The plans that survive form the Pareto front.  Along the front, a gain in one count is paid by a loss in the other.\n\n"
       + `In the figure every switch below ${f(front("thenConc")[0]!.at, 0)} g/L is beaten.  From there on the choice is open.  With ${f(GEL_OVER_E, 1)} g/L the batch takes ${f(atE.t, 2)} h and ${f(atE.water, 0)} L.  With ${f(nine.at, 0)} g/L it takes ${f(nine.t, 2)} h and ${f(nine.water, 0)} L: ${minutes(nine.t - atE.t)} more, for ${pct(1 - nine.water / atE.water)} % less water.  At ${f(TASK.final, 0)} g/L the last liters are dear.\n\n`
       + `A limit on time turns the question into one of area.  Every flow of the batch is proportional to the area, so half of the time needs twice the membrane.  For ${f(TASK.budget, 0)} hours the best plan needs ${f(areaFor(atE.t, TASK.budget), 2)} m², where the rig has ${f(RIG.area, 2)}.  One more run with that area ends at ${f(AREA_RUN.t, 2)} h.  `
       + "The best switch does not move, because the area multiplies both terms of the total time.",
@@ -182,35 +182,35 @@ export const UFOC_STEPS: readonly LessonStep[] = [
       { sym: "t", means: "Time of that run, with the same recipe.", unit: "h" },
     ],
     leadsTo: { tool: "uf-virtual-lab", toolLabel: "Ultrafiltration bench", stepTitle: "The plant: area, time and the washout curve",
-      body: "The plant at the end of that chapter runs in the browser.  Its cost sheet takes your own prices." },
+      body: "The plant at the end of that chapter runs in the browser.  Its cost sheet takes the reader's own prices." },
   },
   {
     n: 8,
-    title: "Compare your day with the model",
-    body: "A model that was fitted to your readings has already seen them.  It proves little by returning them.  The test is a run it has not seen: a whole batch, with a recipe written before the pump starts.\n\n"
+    title: "A day at the bench against the model",
+    body: "A model that was fitted to a set of readings has already seen them.  It proves little by returning them.  The test is a run it has not seen: a whole batch, with a recipe written before the pump starts.\n\n"
       + `The bench can do it in an afternoon.  With ${f(AFTERNOON.V0, 0)} L at ${f(AFTERNOON.C0, 0)} g/L the bench membrane of ${AFTERNOON.area} m² reaches the switch in about two hours, and one diavolume of water takes less than one hour more.  The same membrane and the same pump work in the fit and in the test, so the film needs no assumption.\n\n`
-      + "Write down what the model expects, then write beside it what you measure.  The numbers of this page belong to the conditions of this page.  With another feed, another pressure or another membrane they are others.  Fit your own readings and run your own recipe in the engine.  Then judge the difference: is it larger than the scatter of your readings?  If it is, which part of the model is wrong?\n\n"
+      + "Write down what the model expects, then write beside it what is measured.  The numbers of this page belong to the conditions of this page.  With another feed, another pressure or another membrane they are others.  Fit the readings of the session and run its recipe in the engine.  Then judge the difference: is it larger than the scatter of the readings?  If it is, which part of the model is wrong?\n\n"
       + "Each measurement points to its own suspect.  The time to reach the switch tests the fluxes at low and middle concentrations.  The flux during the wash tests the gel law close to its summit.  It should be constant: if it falls while the concentration stays, the membrane is getting dirty, and the membrane of the model stays clean.  The salt after one diavolume tests whether the salt really passes freely.",
     formula: String.raw`\delta = \frac{y_\mathrm{measured} - y_\mathrm{model}}{y_\mathrm{model}}`,
     where: [
       { sym: "\\delta", means: "Relative difference between the measurement and the model." },
-      { sym: "y_\\mathrm{measured}", means: "What you measured: a time, a flux, a volume or a salt concentration.", unit: "that of the quantity" },
-      { sym: "y_\\mathrm{model}", means: "What the engine gave for the same quantity, with your conditions, before the run.", unit: "that of the quantity" },
+      { sym: "y_\\mathrm{measured}", means: "The measured value: a time, a flux, a volume or a salt concentration.", unit: "that of the quantity" },
+      { sym: "y_\\mathrm{model}", means: "What the engine gave for the same quantity, with the conditions of the session, before the run.", unit: "that of the quantity" },
     ],
     leadsTo: { tool: "uf-virtual-lab", toolLabel: "Ultrafiltration bench", stepTitle: "The plant: area, time and the washout curve",
-      body: "The plant of that page runs the engine for the volume, the concentrations and the area that you set." },
+      body: "The plant of that page runs the engine for the volume, the concentrations and the area that are set there." },
   },
 ];
 
 export const UFOC_LIMITS: readonly LessonLimit[] = [
   { id: "synthetic", title: "No measured run stands behind the page",
-    body: `The readings of both sets are synthetic: fluxes of the engine with random noise of ${f(3, 0)} %.  No batch of the page was compared with a measured one.  The page shows how the four steps work and how large each effect is.  It does not show that the gel law describes your polymer.` },
+    body: `The readings of both sets are synthetic: fluxes of the engine with random noise of ${f(3, 0)} %.  No batch of the page was compared with a measured one.  The page shows how the four steps work and how large each effect is.  It does not show that the gel law describes another polymer.` },
   { id: "film-transfer", title: "The film goes from bench to plant by assumption",
     body: "The plant runs with the k of the bench.  Nothing here tests that.  It needs the same channel and the same speed along the membrane, or a measurement on the plant's module." },
   { id: "intervals", title: "The intervals do not enter the time by themselves",
     body: "The engine runs a batch with one k and one gel concentration and prints one time.  The ranges of section 6 come from extra runs at the two ends of the interval of the gel concentration.  They are not a confidence interval of the time." },
   { id: "low-pressure", title: "The rule needs pressure",
-    body: `The gel concentration over e is the best concentration only while the film limits the flux there.  At 0.4 bar the best is ${f(weak.best, 0)} g/L on this rig.  The unit prints the largest product that the run met beside the gel concentration over e.  Compare the two before you use the rule.` },
+    body: `The gel concentration over e is the best concentration only while the film limits the flux there.  At 0.4 bar the best is ${f(weak.best, 0)} g/L on this rig.  The unit prints the largest product that the run met beside the gel concentration over e.  Compare the two before using the rule.` },
   { id: "gel-law", title: "One flux law",
     body: "The law leaves out fouling, the osmotic pressure and the change of viscosity with concentration.  At 200 g/L a polymer solution is thick, and the last climb of the batch is the part that a real rig may do worst.  The polymer is taken as fully retained and the salt as free to pass." },
   { id: "recipes", title: "Recipes with one wash at constant volume",
@@ -226,7 +226,7 @@ export const UFOC_QUIZ: readonly QuizQuestion[] = [
     feedback: "The salt falls by the same factor for each volume of water that passes through the vessel.  The number of volumes is set by the task; the liters are that number times the volume.",
     hint: "Ask what N depends on.", hintStep: 1 },
   { id: "ufoc-valve", steps: [2], origins: ["engine"],
-    q: "A 20 g/L solution is on its plateau. You raise the pressure from 3 to 6 bar. What happens to the flux?",
+    q: "A 20 g/L solution is on its plateau. The pressure is raised from 3 to 6 bar. What happens to the flux?",
     options: ["it doubles", "it falls by half", "it grows by a third", "it stays the same in this model"], correct: 3,
     feedback: "On the plateau the film limits the flux.  More pressure adds polymer at the wall and no permeate.  A lower concentration or a faster sweep of liquid would help.",
     hint: "Look for the letter Δp in the second law.", hintStep: 2 },
@@ -251,7 +251,7 @@ export const UFOC_QUIZ: readonly QuizQuestion[] = [
     feedback: `The valley is flat: the recipe of the weaker fit loses ${f(3600 * regret(MODELS.A.comes), 0)} seconds.  But the same fit cannot say whether the batch takes ${f(MODELS.A.promised[2]!.t, 1)} or ${f(MODELS.A.promised[0]!.t, 1)} hours.`,
     hint: "Separate what the plant does from what the model announces.", hintStep: 6 },
   { id: "ufoc-test", steps: [8], origins: ["page"],
-    q: "In your test run the flux falls slowly during the wash, at constant concentration. What do you suspect first?",
+    q: "In a test run the flux falls slowly during the wash, at constant concentration. What is the first suspect?",
     options: ["a gel concentration that is too low", "salt that is held back", "fouling of the membrane", "a wrong charge of polymer"], correct: 2,
     feedback: "In the model the flux of the wash depends on the concentration alone and stays constant.  A wrong k or a wrong gel concentration shifts it from the start.  Only something that changes with time makes it drift.",
     hint: "Which of the four changes with time?", hintStep: 8 },

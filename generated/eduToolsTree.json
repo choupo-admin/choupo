@@ -817,7 +817,7 @@
         {
           "tool": "uf-optimal-control",
           "label": "When to wash",
-          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
           "href": "/app/?workspace=methods&tool=uf-optimal-control"
         },
         {
@@ -3376,7 +3376,7 @@
         {
           "tool": "uf-optimal-control",
           "label": "When to wash",
-          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
           "href": "/app/?workspace=methods&tool=uf-optimal-control"
         },
         {
@@ -3856,7 +3856,7 @@
         {
           "tool": "uf-optimal-control",
           "label": "When to wash",
-          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
           "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ],
@@ -4266,7 +4266,7 @@
         {
           "tool": "uf-optimal-control",
           "label": "When to wash",
-          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
           "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ],

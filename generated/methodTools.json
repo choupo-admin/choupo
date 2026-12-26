@@ -2353,7 +2353,7 @@
         {
           "tool": "uf-optimal-control",
           "label": "When to wash",
-          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model.",
+          "why": "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model.",
           "href": "/app/?workspace=methods&tool=uf-optimal-control"
         }
       ]
@@ -2976,8 +2976,7 @@
       "origins": [
         "engine",
         "page",
-        "reference",
-        "assumption"
+        "reference"
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=model-fitting"

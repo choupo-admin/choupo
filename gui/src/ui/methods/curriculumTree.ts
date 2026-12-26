@@ -568,7 +568,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "membrane-separation", label: "Separator", why: "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization." },
                 { tool: "uf-virtual-lab", label: "Ultrafiltration bench", why: "The IST session on a plate-and-frame module: PEG and salt, the protocol's tables and figures, and the concentration to stop at before washing." },
                 { tool: "batch-membrane", label: "Batch filtration", why: "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances." },
-                { tool: "uf-optimal-control", label: "When to wash", why: "Fit the flux of the bench, choose the moment to open the wash water, and compare a run of your own with the model." },
+                { tool: "uf-optimal-control", label: "When to wash", why: "Fit the flux of the bench, choose the moment to open the wash water, and compare a run at the bench with the model." },
               ],
               seeAlso: [
                 { tool: "one-flux-many-units", why: "Film coefficients, Henry constants, overall coefficients and reaction in the film." },

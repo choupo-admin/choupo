@@ -111,7 +111,7 @@ function BenchCard(): JSX.Element {
       <Text size="sm">Water gives {f(one.water, 0)} {FLUX} at 1 bar and {f(top.water, 0)} at 6 bar: a slope of {f(LP, 0)} {FLUX} for each bar.  That slope is the permeance of the clean membrane.</Text>
       <Text size="sm">The solution with 80 g/L stays at {f(top.c80, 1)} {FLUX}.  The water line reaches this flux at {f(top.c80, 1)}/{f(LP, 0)} = {f(knee(top.c80), 2)} bar.  Above that pressure the film sets the flux.  For 20 g/L the corner is at {f(top.c20, 1)}/{f(LP, 0)} = {f(knee(top.c20), 2)} bar, and for 5 g/L at {f(top.c5, 1)}/{f(LP, 0)} = {f(knee(top.c5), 2)} bar.</Text>
       <Grid id="bench" head={["pressure, bar", "water", "5 g/L", "20 g/L", "80 g/L"]} rows={BENCH.filter((r) => [0.5, 1, 1.5, 2, 3, 6].includes(r.tmp)).map((r) => [String(r.tmp), f(r.water, 1), f(r.c5, 1), f(r.c20, 1), f(r.c80, 1)])} />
-      <Text size="sm">Fluxes in {FLUX}.  A reading below the corner tells you about the clean membrane.  A reading above it tells you about the film.  To fit the gel law you need the second kind.  Check it on the spot: raise the pressure, and the flux must stay.</Text>
+      <Text size="sm">Fluxes in {FLUX}.  A reading below the corner speaks of the clean membrane.  A reading above it speaks of the film.  The gel law is fitted to the second kind.  Check it on the spot: raise the pressure, and the flux must stay.</Text>
     </Card>
   );
 }
@@ -152,7 +152,7 @@ function ProductCard(): JSX.Element {
       <Text size="sm" data-reading="">At {tmp} bar the unit finds the largest product, {k(at.max, 4)} g/(m² h), at {f(at.best, 1)} g/L.  {Math.abs(at.best / GEL_OVER_E - 1) < 1e-4 ? "That is the gel concentration over e." : `The gel concentration over e, ${f(GEL_OVER_E, 1)} g/L, is not the best place at this pressure.`}</Text>
       <Grid id="product" head={["C, g/L", `flux by hand, ${FLUX}`, "C times flux, g/(m² h)", "hours to wash the batch"]} rows={hand.map((C) => { const film = plateauByHand(C, K, CG), J = Math.min(film, LP * tmp), c = f(C, C === GEL_OVER_E ? 1 : 0); return [c, J < film ? `${f(LP, 0)} × ${tmp} = ${f(J, 1)} (pressure)` : `${f(K, 1)} × ln(${f(CG, 0)}/${c}) = ${f(J, 1)} (film)`, k(C * J, 4), f(washByHand(best.N, C, J), 2)]; })} />
       <Text size="sm">Take 5 bar.  At {f(GEL_OVER_E, 1)} g/L the ratio {f(CG, 0)}/{f(GEL_OVER_E, 1)} is e, its logarithm is one, and the flux is k itself: {f(K, 1)} {FLUX}.  The product is {f(GEL_OVER_E, 1)} × {f(K, 1)} = {k(GEL_OVER_E * K, 4)}, and the unit finds {k(strong.max, 4)}.</Text>
-      <Text size="sm"><b>At low pressure.</b>  At 0.4 bar the clean membrane passes at most {f(LP, 0)} × 0.4 = {f(pressureLimit, 0)} {FLUX}, less than k.  The film takes over only where k ln({GEL}/C) falls to that value: C = {f(CG, 0)} × e<sup style={FLAT}>−{f(pressureLimit, 0)}/{f(K, 1)}</sup> = {f(cornerByHand(0.4), 1)} g/L.  The unit finds {f(law(0.4).best, 1)}.  A quick test: at the concentration of your wash, does the flux still answer to the pressure?  If it does, the rule does not hold.</Text>
+      <Text size="sm"><b>At low pressure.</b>  At 0.4 bar the clean membrane passes at most {f(LP, 0)} × 0.4 = {f(pressureLimit, 0)} {FLUX}, less than k.  The film takes over only where k ln({GEL}/C) falls to that value: C = {f(CG, 0)} × e<sup style={FLAT}>−{f(pressureLimit, 0)}/{f(K, 1)}</sup> = {f(cornerByHand(0.4), 1)} g/L.  The unit finds {f(law(0.4).best, 1)}.  A quick test: at the concentration of the wash, does the flux still answer to the pressure?  If it does, the rule does not hold.</Text>
     </Card>
   );
 }
@@ -176,7 +176,7 @@ function SwitchCard({ end, setEnd, at, setAt }: { end: EndId; setEnd: (e: EndId)
       <Grid id="switch" mark={nameOf(at)} head={["wash begins at, g/L", "concentrate, h", "wash, h", "concentrate again, h", "total, h", "wash water, L", "total if the wash is last, h"]}
         rows={rows.map((c) => { const q = recipe("thenConc", c); return [nameOf(c), f(q.t1, 2), f(q.t2, 2), f(q.t3, 2), f(q.t, 2), f(q.water, 0), f(recipe("last", c).t, 2)]; })} />
       <Text size="sm"><b>The wash last.</b>  The run needs N = {f(N_WASH, 2)} diavolumes.  N/(N − 1) = {f(N_WASH / (N_WASH - 1), 3)}, and the formula gives {f(CG, 0)} × e<sup style={FLAT}>−{f(N_WASH / (N_WASH - 1), 3)}</sup> = {f(LAST_BY_HAND, 1)} g/L.  The least of the runs is {nameOf(lowLast.at)} g/L.  The plant of the ultrafiltration bench page also prints this formula, with its own number of diavolumes, and shows it beside {GEL}/e.
-        If you open the water at {f(GEL_OVER_E, 1)} g/L in this recipe, you lose {minutes(recipe("last", GEL_OVER_E).t - lowLast.t)}.  But your product is then {f(recipe("last", GEL_OVER_E).product, 0)} L and not {f(lowLast.product, 0)} L.</Text>
+        Opening the water at {f(GEL_OVER_E, 1)} g/L in this recipe loses {minutes(recipe("last", GEL_OVER_E).t - lowLast.t)}.  But the product is then {f(recipe("last", GEL_OVER_E).product, 0)} L and not {f(lowLast.product, 0)} L.</Text>
       <Text size="sm"><b>Why the valley is flat.</b>  Near a summit a curve is almost level.  Here the wash lengthens by half of the square of the relative distance.  At 90 g/L the distance is 1 − 90/{f(GEL_OVER_E, 1)} = {pct(1 - 90 / GEL_OVER_E)}, and half of its square is {pct(flatByHand(90), 1)}.  The runs give {f(n90.t2, 3)} h in place of {f(best.t2, 3)} h: {pct(n90.t2 / best.t2 - 1, 1)} more.</Text>
     </Card>
   );
@@ -196,7 +196,7 @@ function PriceCard(): JSX.Element {
       <Grid id="price" head={["model from synthetic readings", "gel concentration, g/L", `k, ${FLUX}`, "time announced, h", `area for ${f(TASK.budget, 0)} h, m²`]}
         rows={[row("A", 0, "up to 40 g/L, low end"), row("A", 1, "up to 40 g/L, the fit"), row("A", 2, "up to 40 g/L, high end"), row("B", 0, "up to 150 g/L, low end"), row("B", 1, "up to 150 g/L, the fit"), row("B", 2, "up to 150 g/L, high end"), ["the rig itself", f(CG, 0), f(K, 1), f(low.t, 2), f(true8, 2)]]} />
       <Text size="sm">An engineer who must finish in {f(TASK.budget, 0)} hours buys area.  With the first set the answer lies between {f(Math.min(...a), 1)} and {f(Math.max(...a), 1)} m², and the plant needs {f(true8, 2)}.  The low number is too little membrane, and the batch is late every day.  With the second set the answer lies between {f(Math.min(...b), 2)} and {f(Math.max(...b), 2)} m².  Readings close to the gel concentration bought that.</Text>
-      <Text size="sm"><b>What is not in the table.</b>  If the plant's channel gives a film coefficient 20 % lower than the bench, every flux on the plateau is 20 % lower.  The batch then takes 1/0.8 = 1.25 times as long, and no interval of this page would have warned you.</Text>
+      <Text size="sm"><b>What is not in the table.</b>  If the plant's channel gives a film coefficient 20 % lower than the bench, every flux on the plateau is 20 % lower.  The batch then takes 1/0.8 = 1.25 times as long, and no interval of this page would have given a warning.</Text>
     </Card>
   );
 }
@@ -214,7 +214,7 @@ function FrontCard({ at }: { at: number }): JSX.Element {
       <Text size="sm">The first liters are nearly free.  From {nameOf(list[0]!)} to 130 g/L each liter saved costs {f(60 * (recipe("thenConc", 130).t - best.t) / (best.water - recipe("thenConc", 130).water), 1)} minutes.  From 180 to 200 g/L it costs {f(60 * (late.t - recipe("thenConc", 180).t) / (recipe("thenConc", 180).water - late.water), 1)}.</Text>
       <Text size="sm"><b>With a limit of nine hours.</b>  The row with the least water that still ends in time is {nameOf(nine.at)} g/L: {f(nine.t, 2)} h and {f(nine.water, 0)} L.</Text>
       <Text size="sm"><b>With a limit of {f(TASK.budget, 0)} hours.</b>  No row of the table fits, so the membrane must grow.  For the switch at {f(GEL_OVER_E, 1)} g/L: {f(RIG.area, 3)} × {f(best.t, 3)}/{f(TASK.budget, 0)} = {f(areaFor(best.t, TASK.budget), 3)} m².  The engine, run once with {f(AREA_RUN.m2, 3)} m², ends at {f(AREA_RUN.t, 3)} h.  The last column shows what saving water costs in membrane: at 160 g/L {f(areaFor(recipe("thenConc", 160).t, TASK.budget), 2)} m².</Text>
-      <Text size="sm">A cost for each kilogram would join the three columns in one number.  It needs your prices for membrane, water and hours, and this page has none.  The plant of the ultrafiltration bench page has a cost sheet with empty boxes for them.</Text>
+      <Text size="sm">A cost for each kilogram would join the three columns in one number.  It needs the prices of membrane, water and hours, and this page has none.  The plant of the ultrafiltration bench page has a cost sheet with empty boxes for them.</Text>
     </Card>
   );
 }
@@ -225,20 +225,20 @@ function CompareCard(): JSX.Element {
   const a = AFTERNOON, hand = Math.exp(-1), J0 = plateauByHand(a.C0, lmh(FITS.B.k), FITS.B.cg);
   return (
     <Card id="compare" title="Example 8. A sheet to fill before the pump starts"
-      marks={<>{runMark(CASES.fitted, `the fitted model on the bench: ${f(a.V0, 0)} L at ${f(a.C0, 0)} g/L, ${a.area} m², one diavolume`)}{declared("a model fitted to the synthetic readings up to 150 g/L, not to yours")}{pageMark("the gel law with the fitted numbers; the salt after one diavolume")}</>}>
+      marks={<>{runMark(CASES.fitted, `the fitted model on the bench: ${f(a.V0, 0)} L at ${f(a.C0, 0)} g/L, ${a.area} m², one diavolume`)}{declared("a model fitted to the synthetic readings up to 150 g/L, not to a real session")}{pageMark("the gel law with the fitted numbers; the salt after one diavolume")}</>}>
       <AfternoonFigure />
       <Text size="sm"><b>By hand first.</b>  At the start J = {f(lmh(FITS.B.k), 2)} × ln({f(FITS.B.cg, 0)}/{f(a.C0, 0)}) = {f(J0, 1)} {FLUX}, and the run gives {f(a.J0, 1)}.  The {f(a.V0 * a.C0, 0)} g of polymer fill {f(a.V0 * a.C0, 0)}/{f(a.at, 1)} = {f(a.V0 * a.C0 / a.at, 2)} L at the switch.  One diavolume leaves e<sup style={FLAT}>−1</sup> = {f(hand, 3)} of the salt, and the run leaves {f(a.kept, 3)}.</Text>
-      <Grid id="compare" head={["quantity", "model of this page", "you measure it with", "if it differs, suspect"]} rows={[
-        ["time to reach the switch, h", f(a.t1, 2), "a clock and the volume in the tank", "k, or the charge you weighed"],
+      <Grid id="compare" head={["quantity", "model of this page", "measured with", "if it differs, suspect"]} rows={[
+        ["time to reach the switch, h", f(a.t1, 2), "a clock and the volume in the tank", "k, or the charge that was weighed"],
         [`flux during the wash, ${FLUX}`, f(a.J, 1), "a balance under the permeate", "the gel concentration or k, if it is off from the start"],
         ["change of that flux during the wash", "none", "the same balance, every ten minutes", "fouling, or water that does not match the permeate"],
         ["volume at the switch, L", f(a.V, 2), "the level of the tank", "liquid left in pipes and module"],
         ["salt after one diavolume, part of the start", f(a.kept, 2), "a conductivity meter, with its own calibration", "salt held back, or a tank that is not mixed"],
         ["wash water, L", f(a.water, 2), "the bottle, weighed before and after", "a volume that drifted"],
       ]} />
-      <Text size="sm">Fill in your own column.  Then divide each difference by the value of the model.  The synthetic readings scatter by {pct(FITS.B.rms, 0)} around their fitted line.  A difference of that size says nothing about the model.  A flux that is ten percent low during the whole wash does.</Text>
-      <Text size="sm"><b>Before you copy the recipe.</b>  At the switch only {f(a.V, 2)} L are left.  Pump, pipes and module must stay full with less than that.  Ask for the smallest volume of your bench.  If it is larger, start with more liquid, or switch earlier.</Text>
-      <Text size="sm">The conditions of a laboratory change from year to year, and with them every number of the second column.  The page therefore gives no range in which a result is right.  Your reference is the engine, run with your fit and your conditions.</Text>
+      <Text size="sm">The third column is filled in at the bench.  Then divide each difference by the value of the model.  The synthetic readings scatter by {pct(FITS.B.rms, 0)} around their fitted line.  A difference of that size says nothing about the model.  A flux that is ten percent low during the whole wash does.</Text>
+      <Text size="sm"><b>Before the recipe is copied.</b>  At the switch only {f(a.V, 2)} L are left.  Pump, pipes and module must stay full with less than that.  Ask for the smallest volume of the bench.  If it is larger, start with more liquid, or switch earlier.</Text>
+      <Text size="sm">The conditions of a laboratory change from year to year, and with them every number of the second column.  The page therefore gives no range in which a result is right.  The reference is the engine, run with the fit and the conditions of the session.</Text>
     </Card>
   );
 }
@@ -262,7 +262,7 @@ function Problems(): JSX.Element {
     { id: "p5", q: `The batch must finish in 6 hours.  What area does the rig need with the best switch?  A designer trusts the optimistic end of the first set of synthetic readings (${f(lo.t, 2)} h with ${f(RIG.area, 2)} m²).  How long does the batch take with the area that this designer buys?`,
       a: <>{f(RIG.area, 3)} × {f(best.t, 2)}/6 = {f(six, 2)} m².  The designer buys {f(RIG.area, 3)} × {f(lo.t, 2)}/6 = {f(areaFor(lo.t, 6), 2)} m².  On the rig the same recipe needs {f(MODELS.A.comes.t, 2)} h with {f(RIG.area, 2)} m², so it takes 6 × {f(MODELS.A.comes.t, 2)}/{f(lo.t, 2)} = {f(6 * MODELS.A.comes.t / lo.t, 2)} h: {minutes(6 * MODELS.A.comes.t / lo.t - 6)} late.</> },
     { id: "p6", q: `In the test of Example 8 the switch comes a few percent late, and the flux of the wash is 10 % below the model from the first minute, and it stays there.  If k is right, what gel concentration explains it?  And if the flux had started right and then fallen by 10 %?`,
-      a: <>The flux is 0.9 × {f(a.J, 2)} = {f(0.9 * a.J, 2)} {FLUX}.  From J = k ln({GEL}/C), {GEL} = {f(a.at, 1)} × e<sup style={FLAT}>{f(0.9 * a.J, 2)}/{f(kB, 2)}</sup> = {f(cg10, 0)} g/L in place of {f(FITS.B.cg, 0)}.  With that value the climb takes about 6 % longer.  A k that is 10 % lower gives the same flux in the wash and a climb that is 11 % longer.  The clock tells the two apart, if you trust it to a few percent.  A flux that starts right and then falls at a constant concentration is another story: neither number changes with time.  Something is building up on the membrane, or the concentration was not constant.</> },
+      a: <>The flux is 0.9 × {f(a.J, 2)} = {f(0.9 * a.J, 2)} {FLUX}.  From J = k ln({GEL}/C), {GEL} = {f(a.at, 1)} × e<sup style={FLAT}>{f(0.9 * a.J, 2)}/{f(kB, 2)}</sup> = {f(cg10, 0)} g/L in place of {f(FITS.B.cg, 0)}.  With that value the climb takes about 6 % longer.  A k that is 10 % lower gives the same flux in the wash and a climb that is 11 % longer.  The clock tells the two apart, if it is good to a few percent.  A flux that starts right and then falls at a constant concentration is another story: neither number changes with time.  Something is building up on the membrane, or the concentration was not constant.</> },
   ];
   return (
     <Card id="problems" title="Six problems, each with its solution" marks={<>{runMark(CASES.plant, "times, volumes and fluxes of the recipes")}{runMark(CASES.fitted, "the fitted models and the test on the bench")}{declared("the two readings of problem 1 are invented for the exercise")}{pageMark("each solution shows its working")}</>}>
@@ -291,7 +291,7 @@ export function UfOptimalControlTool(): JSX.Element {
     openingNumber: (
       <Text component="div" size="sm" data-opening-number="">
         Open it at once, and the batch takes {f(FIRST.t, 1)} hours and {k(FIRST.water, 4)} L of water.  Open it when the polymer has reached {f(GEL_OVER_E, 0)} g/L, and the same product is ready in {f(best.t, 1)} hours with {f(best.water, 0)} L.  Open it at the very end, and it takes {f(late.t, 1)} hours and {f(late.water, 0)} L.
-        The {f(GEL_OVER_E, 0)} comes from two numbers that you can measure in an afternoon. {runMark(CASES.plant, `three recipes on the same ${f(RIG.area, 2)} m² of membrane at ${f(RIG.tmp, 0)} bar`)}
+        The {f(GEL_OVER_E, 0)} comes from two numbers that an afternoon at the bench can measure. {runMark(CASES.plant, `three recipes on the same ${f(RIG.area, 2)} m² of membrane at ${f(RIG.tmp, 0)} bar`)}
       </Text>
     ),
     steps: UFOC_STEPS, quiz: UFOC_QUIZ, limits: UFOC_LIMITS, predictions: [],

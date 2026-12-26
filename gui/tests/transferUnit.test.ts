@@ -139,7 +139,7 @@ describe("the relations the chapter says the engine evaluates", () => {
   });
   it("the absorber unit solves the balances of a declared number of ideal stages", () => {
     const src = read("src/unitOperations/separation/Absorber.cpp");
-    expect(src).toContain('oper->lookupScalar("stages")');
+    expect(src).toContain('oper->lookupCount("stages")');
     expect(src).toContain("xs[i] = thomasSolve(a, b, c, d);");
   });
   it("the Theory Guide has the packed-bed label the registry points to", () => {

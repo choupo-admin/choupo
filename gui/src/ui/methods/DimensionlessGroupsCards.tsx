@@ -75,7 +75,7 @@ export function FluidsCard(): JSX.Element {
       <Text size="sm"><b>By hand, water at 25 °C.</b>  The viscosity over the density: {s(WATER.mu, 4)} Pa s / {s(WATER.rho, 4)} kg/m³ = {micro(WATER.nu)} mm²/s.
         The conductivity over density times heat capacity: {s(WATER.k, 4)} / ({s(WATER.rho, 4)} × {s(WATER.cp, 4)}) = {micro(WATER.alpha)} mm²/s.  In this water, momentum spreads faster than heat.</Text>
       <Text size="sm"><b>Water against air.</b>  Water is {s(pa("muWaterOverAir"), 2)} times as viscous as air.  Yet air spreads momentum {s(pa("nuAirOverWater"), 3)} times as fast, because it is {s(pa("rhoWaterOverAir"), 3)} times less dense and there is little mass to slow down.
-        When you compare two flows, read the kinematic viscosity, and not the viscosity alone.</Text>
+        Two flows are compared by the kinematic viscosity, and not by the viscosity alone.</Text>
       <Text size="sm"><b>Hot against cold.</b>  From 25 to 80 °C the kinematic viscosity of ethylene glycol falls {s(pa("nuGlycolFall"), 3)} times.  Its thermal diffusivity falls only {s(pa("alphaGlycolFall"), 3)} times.  In a liquid, heating changes the spread of momentum much and the spread of heat little.</Text>
     </Card>
   );
@@ -194,7 +194,7 @@ export function GroupProblems(): JSX.Element {
   const list: { id: string; q: string; a: React.ReactNode }[] = [
     { id: "p1", q: `Water flows at ${DECLARED.velocity} m/s in a ${DECLARED.diameterMm} mm tube.  At what temperature does the flow leave the laminar range?  Use the control of section 3.`,
       a: <>At {BELOW.tC} °C the Reynolds number is {s(BELOW.Re, 4)}, and at {ABOVE.tC} °C it is {s(ABOVE.Re, 4)}.  The limit of {DECLARED.laminarEnd} lies between them, near {s(pa("laminarAt"), 2)} °C.  Above it the flow is not turbulent at once: up to {DECLARED.bandEnd} the group does not decide.</> },
-    { id: "p2", q: `Ethylene glycol at 80 °C flows at ${DECLARED.wideVelocity} m/s in a ${DECLARED.wideMm} mm tube.  Which of the two correlations of section 5 may you use?`,
+    { id: "p2", q: `Ethylene glycol at 80 °C flows at ${DECLARED.wideVelocity} m/s in a ${DECLARED.wideMm} mm tube.  Which of the two correlations of section 5 may be used?`,
       a: <>The run gives a Reynolds number of {s(WIDE_TUBE.Re, 4)} and a Prandtl number of {s(WIDE_TUBE.Pr, 3)}.  Gnielinski begins at a Reynolds number of {DECLARED.gnielinskiFrom}, so it may be used.  Dittus-Boelter begins at {s(DECLARED.dittusBoelterFrom, 1)}, so it may not.  At {s(pa("fasterForDB"), 2)} m/s both may.</> },
     { id: "p3", q: `n-Hexadecane at 25 °C flows along a plate that starts to be heated at its front edge.  Which layer is thicker, the one where the velocity changes or the one where the temperature changes, and by how much?  In laminar flow the ratio is close to the cube root of the Prandtl number.`,
       a: <>The Prandtl number is {s(OIL.Pr, 3)} and its cube root is {s(pa("filmOil"), 2)}: the velocity layer is {s(pa("filmOil"), 2)} times as thick.  At 80 °C the Prandtl number is {s(HOT_OIL.Pr, 3)} and the ratio is {s(pa("filmOilHot"), 2)}.  The cube root makes the layers much closer than the Prandtl number suggests.</> },
