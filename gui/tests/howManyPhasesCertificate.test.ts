@@ -42,7 +42,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -111,8 +111,12 @@ describe("the engine's certificates, read from the logs of this tree's run", () 
     for (const p of ["ethanol-water", "benzene-ethanol", "benzene-water"]) {
       const num = (f: string): string[] => readFileSync(f, "utf8").split("\n")
         .filter((l) => /^\s*[a-zA-Z]+\s+[-0-9.e]+\s*;?\s*(\/\/.*)?$/.test(l)).map((l) => l.trim());
+      //  The pair the certificate case READS: its own record where it carries one
+      //  (benzene-ethanol, the pair fitted to boiling data alone, declared
+      //  variationOf since lote 56), else the catalogue's.
+      const own = join(REPO, TER, "constant/parameters/NRTL", `${p}.dat`);
       expect(num(join(REPO, DEC, "constant/parameters/NRTL", `${p}.dat`)), p)
-        .toEqual(num(join(REPO, "data/standards/parameters/NRTL", `${p}.dat`)));
+        .toEqual(num(existsSync(own) ? own : join(REPO, "data/standards/parameters/NRTL", `${p}.dat`)));
     }
   });
 });

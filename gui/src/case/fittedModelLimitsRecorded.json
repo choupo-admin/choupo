@@ -144,7 +144,7 @@
   },
   "engine": {
     "about": "Engine runs (choupoProps) in scratch copies of shipped cases; regenerate with bin/curate/c551_fitted_model_limits_table.py.  Never edit by hand.",
-    "engineCommit": "90e20cdc73",
+    "engineCommit": "db1e760130",
     "T_K": 298.15,
     "consistency": {
       "case": "props/compare/compare_vle_etoh_water",
@@ -972,7 +972,7 @@
     },
     "windows": {
       "ethanol-benzene": {
-        "record": "data/standards/parameters/NRTL/benzene-ethanol.dat",
+        "record": "tutorials/props/thermo/stability02_water_ethanol_benzene/constant/parameters/NRTL/benzene-ethanol.dat",
         "method": "fitParameters(T_bubble), Levenberg-Marquardt",
         "Tmin_K": 341.15,
         "Tmax_K": 349.95,
