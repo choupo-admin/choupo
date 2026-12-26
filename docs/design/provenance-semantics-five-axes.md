@@ -317,7 +317,7 @@ blocks nested one level deeper —
 value it derives, and the form the Explorer's component inspector was taught to
 read on 2026-09-03.  Recounted at both depths:
 
-**census: 2429 direct + 7571 per-value = 10000 across 4364 files**
+**census: 2429 direct + 7571 per-value = 10000 across 4365 files**
 
 (recounted 2026-12-22, C536: the liquid heat capacities of six records (benzene, ethanol, methylAcetate, nButanol, nHexane, toluene) each state `origin literature` (Zábranský): +0 direct, +6 per-value, +1 file; and, before it,
 
