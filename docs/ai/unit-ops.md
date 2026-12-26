@@ -993,6 +993,9 @@ listed shell that holds the bundle, and the sheet shows `A_calculated`,
 key and is named the rounding surplus on the sheet.  Case:
 `tutorials/steady/heat/hxBought01_margin_and_stock`; theory `sec:hx-bought`.
 
+**A pressure drop at or above the inlet pressure of its side is REFUSED**, and
+one above a tenth of it is announced for a vapour side: both correlations take
+the inlet density all along (C1067).
 `model geometry;` rates a declared tube bundle (U and area COMPUTED from the
 tubes, Gnielinski/Kern films and the wall) and `model design;` sizes one for a
 target outlet temperature; both read `operation.geometry {}` and both accept,
