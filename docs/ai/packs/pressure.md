@@ -56,7 +56,9 @@ operation { eta 0.75;  P_out 12 bar; }    // or  W_shaft 130 kW;
 * `eta` (isentropic) REQUIRED.  **Exactly one** of `P_out`, `W_shaft`:
   `P_out` -> power is the result; `W_shaft` -> `P_out` is the result.
 * Computed: `W_shaft` (and `_kW`), `T_out`, `T_out_isen`, `W_isen`, `ratio`,
-  `dS_gen`, `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`.  Path is isentropic to `P_out` with the package's own entropy; the
+  `dS_gen`, `massFlow`, `Q_in`, `Q_out` [m3/s], `rho_in`, `rho_out`,
+  `vf_out_isen` (below 1: the isentropic outlet of a fluid such as isobutane is
+  two-phase, at Tsat; announced).  Path is isentropic to `P_out` with the package's own entropy; the
   real work is isentropic work / eta.
 * Refusals (`Compressor.cpp:97-108,144-161`): `Compressor: give eta plus
   EXACTLY ONE of W_shaft ... and P_out ...`; `Compressor: P_out must exceed
@@ -283,7 +285,7 @@ The hand estimate was 10 % low: Cp rises with T and the gas is real.
      Variants run: one stage 1->12 bar (299.9 kW, 546.2 K); turbine->compressor energy wire (exit 0, residual -0.0002 kW), first attempt without ';' after energyOutputs list -> parse error quoted above. -->
 <!-- SOURCES
  Pump: src/unitOperations/rotating/Pump.cpp:82-86 (eta), :144-154 (exactly one of W_shaft/P_out/dP), :169-175 (dP>0), :104-115 (Vliq), :255-310 (first-law note), KPIs :363-375; liquid-only acceptance :389-394.
- Compressor: Compressor.cpp:96-108 (eta + exactly one of W_shaft/P_out), :144-150 (P_out > P_in), :65-85 (liquid suction refused via acceptance), KPIs W_shaft/T_out/T_out_isen/ratio from :227 and the run.
+ Compressor: Compressor.cpp:96-108 (eta + exactly one of W_shaft/P_out), :144-150 (P_out > P_in), :65-85 (liquid suction refused via acceptance), KPIs W_shaft/T_out/T_out_isen/ratio from :234 and the run.
  Turbine: Turbine.cpp:86-121 (exactly one of W_shaft/P_out, eta 0<eta<=1, P_out < P_in, W_shaft negative); acceptance and wet limit :64-78, :301-351.
  Ejector: src/unitOperations/ejector/Ejector.H (equations, keys), Ejector.cpp; the two steam demands are the goldens of ejector02 and ejector03.
  Valve: src/unitOperations/valve/Valve.cpp:54 (operation P required), acceptance :302 (any phase).

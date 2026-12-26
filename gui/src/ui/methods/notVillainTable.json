@@ -422,7 +422,7 @@
     "stream",
     "ovhHot",
     "T",
-    341.516558025
+    341.516821818
    ],
    [
     "stream",
@@ -488,55 +488,55 @@
     "kpi",
     "mvrCompressor",
     "T_out",
-    341.516558025
+    341.516821818
    ],
    [
     "kpi",
     "mvrCompressor",
     "T_out_isen",
-    337.778368229
+    341.497665679
    ],
    [
     "kpi",
     "mvrCompressor",
     "W_isen",
-    565808.858501
+    567995.964516
    ],
    [
     "kpi",
     "mvrCompressor",
     "W_isen_kW",
-    565.808858501
+    567.995964516
    ],
    [
     "kpi",
     "mvrCompressor",
     "W_shaft",
-    754411.811335
+    757327.952688
    ],
    [
     "kpi",
     "mvrCompressor",
     "W_shaft_kW",
-    754.411811335
+    757.327952688
    ],
    [
     "kpi",
     "mvrCompressor",
     "dS_gen",
-    1.13117018349
+    1.14713002729
    ],
    [
     "kpi",
     "mvrCompressor",
     "dT",
-    21.7493160249
+    21.749579818
    ],
    [
     "kpi",
     "mvrCompressor",
     "dT_isen",
-    18.0111262288
+    21.730423679
    ],
    [
     "kpi",
@@ -668,31 +668,31 @@
     "kpi",
     "reboilerCoil",
     "Q",
-    -7842613.53668
+    -7845247.74226
    ],
    [
     "kpi",
     "reboilerCoil",
     "Q_kW",
-    -7842.61353668
+    -7845.24774226
    ],
    [
     "kpi",
     "reboilerCoil",
     "Q_latent_kW",
-    -7713.29055021
+    -7715.88686182
    ],
    [
     "kpi",
     "reboilerCoil",
     "Q_sensible_kW",
-    -129.32298647
+    -129.360880441
    ],
    [
     "kpi",
     "reboilerCoil",
     "T_in",
-    341.516558025
+    341.516821818
    ],
    [
     "kpi",
@@ -710,7 +710,7 @@
     "kpi",
     "reboilerCoil",
     "vf_in",
-    0.995796400106
+    0.996131587499
    ],
    [
     "kpi",
@@ -932,7 +932,7 @@
     "boundary",
     "global",
     "Q_boundary_kW",
-    -10927.126561
+    -10926.8446252
    ],
    [
     "boundary",
@@ -944,25 +944,25 @@
     "boundary",
     "global",
     "residual_kW",
-    -0.281907755882
+    2.80167732853e-05
    ],
    [
     "boundary",
     "global",
     "residual_denom_kW",
-    32687.1504204
+    32692.7007673
    ],
    [
     "boundary",
     "global",
     "W_shaft_kW",
-    754.411811335
+    757.327952688
    ],
    [
     "utility",
     "reboilerCoil",
     "cooling.coolingWater.duty_kW",
-    -7842.61353668
+    -7845.24774226
    ],
    [
     "utility",
@@ -974,13 +974,13 @@
     "utility",
     "reboilerCoil",
     "cooling.coolingWater.kg_s",
-    187.622333413
+    187.685352686
    ],
    [
     "utility",
     "reboilerCoil",
     "cooling.coolingWater.eur_h",
-    11.2933634928
+    11.2971567489
    ],
    [
     "utility",
@@ -1058,7 +1058,7 @@
     "utility",
     "mvrCompressor",
     "power.electricity.duty_kW",
-    794.117696142
+    797.187318619
    ],
    [
     "utility",
@@ -1076,7 +1076,7 @@
     "utility",
     "mvrCompressor",
     "power.electricity.eur_h",
-    79.4752990299
+    79.7825068474
    ],
    [
     "kpi",
@@ -1088,7 +1088,7 @@
     "kpi",
     "mvrCompressor",
     "Q_out",
-    0.999626604229
+    0.999943788949
    ],
    [
     "kpi",
@@ -1106,43 +1106,49 @@
     "kpi",
     "mvrCompressor",
     "rho_out",
-    28.0910704403
+    28.0821598811
    ],
    [
     "kpi",
     "mvrCompressor",
     "volumeRatio",
-    0.588347918428
+    0.588534603105
+   ],
+   [
+    "kpi",
+    "mvrCompressor",
+    "vf_out_isen",
+    0.97204123748
    ]
   ]
  },
  "readme": {
   "primary_kW": [
    11912.0,
-   4482.0
+   4486.0
   ],
-  "primary_saving_pct": -62.4,
+  "primary_saving_pct": -62.3,
   "exergyPurchased_kW": [
    2584.0,
-   1337.0
+   1339.0
   ],
   "exergyPurchased_saving_pct": -48.0,
   "etaII_pct": [
    7.3,
    14.1
   ],
-  "COP": 10.4,
-  "steamTrim_kW": 2283.0,
+  "COP": 10.36,
+  "steamTrim_kW": 2280.4,
   "steamTrim_pct": 22.5,
   "Wsepmin_kW": 188.6,
-  "etaII_plantRow": 0.25,
+  "etaII_plantRow": 0.249,
   "destroyed_kW": {
    "column": 1185.7,
-   "compressor": 165.3,
+   "compressor": 167.9,
    "coil": -92.8,
    "valve": 93.8,
    "subcooler": 200.0,
-   "loop": 366.2
+   "loop": 368.7
   },
   "column_ledgerEfficiency": 0.122,
   "coilHand_kW": 104.0,

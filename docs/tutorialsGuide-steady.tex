@@ -4422,7 +4422,7 @@ CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler effi
 \tutreadme{Kiss, Flores Landaeta and Infante Ferreira, Energy 47 (2012) 531-542 (the review of heat-pump distillation, in the literature folder), gives two of the four:}
 \tutreadme{$\ast$ CITED, Table 3 note (p. 539): boiler efficiency 0.85 and efficiency of electricity conversion 0.42 (primary factor 2.38). Used here: steam duty / 0.85 and shaft work / 0.42. The earlier grid factor 0.40 was an assumption and is replaced. $\ast$ ASSUMED, not in Kiss 2012: compressor isentropic efficiency 0.75 (the paper gives no machine efficiency, only the resulting COP) and approach dTmin = 5 K between the coil's outlet (its cold end, bubble point) and the reboiler's boiling temperature 335.085 K (the paper gives the boiling-point difference dTb and the lift dTlift of each case, not a heat-exchanger approach); the discharge pressure (1100 kPa) is the one that gives 340.16 K at that end. $\ast$ exergy of the purchased steam at the steamLP record's own temperature, 400.3 K, T0 = 298.15 K.}
 \tutreadme{A column publishes only its products and side draws (ColumnPublish.cpp lines 488-509): not its top vapour V1 = (R+1) D, not its reflux. Its reboiler duty is a heat PORT that cools one supplier (docs/ai/energy.md sec. 4), so a stream cannot supply a part of it. The loop is therefore built BESIDE the column: 0/ovhVapour is declared at the column's own top state (distillate composition, V1 = 1766.8 kmol/h, T\_top, P\_top) and the first law of the loop is checked against the column's own condenser (below). The steam trim is computed here, not wired.}
-\tutreadme{W\_sep\_min = 188.6 kW is the engine's least work of separation of the feed into the two products (exergyBalance\_byUnit.csv, PLANT row). The PLANT row of THIS run also prints eta\_II = 0.250: that is W\_sep\_min over the SHAFT work only, blind to the steam trim; the 14.1 \% above counts both.}
+\tutreadme{W\_sep\_min = 188.6 kW is the engine's least work of separation of the feed into the two products (exergyBalance\_byUnit.csv, PLANT row). The PLANT row of THIS run also prints eta\_II = 0.249: that is W\_sep\_min over the SHAFT work only, blind to the steam trim; the 14.1 \% above counts both.}
 \tutreadme{The engine's ledger takes each heat at the stream temperature that favours the unit, so every value is a LOWER BOUND, and a negative one is a violation: the coil's -92.8 kW (-311 W/K) is the package's entropy of condensing this mixture at 11 bar being 1.4 \% larger than its enthalpy allows at the coil's cold end (the same value with a heater in the coil's place: the phase changer is not the cause). It was -46.9 kW on the Watson estimate of the latent heats that the sourced data of 2026-12 replaced, so that estimate was not the cause either. Open engine finding, not hidden. By hand, the temperature-difference loss of the coil is T0 Q (1/T\_reboiler - 1/T\_coil) = 104 kW; and the loss of steam condensing at 400.3 K against the reboiler's 335.1 K, which the engine's ledger does not see because the steam is a utility, not a unit, is 1468 kW before and 331 kW after. That is where the heat pump pays: it takes the purchase of grade out of a step that destroyed more exergy than the whole column.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0863020558333}
@@ -4434,12 +4434,12 @@ CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler effi
 \goldrow{stream}{ovhCondensed}{F}{0.490781922876}
 \goldrow{stream}{ovhCondensed}{T}{340.160715447}
 \goldrow{stream}{ovhHot}{F}{0.490781922876}
-\goldrow{stream}{ovhHot}{T}{341.516558025}
+\goldrow{stream}{ovhHot}{T}{341.516821818}
 \goldrow{stream}{ovhLetdown}{F}{0.490781922876}
 \goldrow{stream}{ovhLetdown}{T}{318.53382614}
 \goldrow{stream}{ovhReflux}{F}{0.490781922876}
 \goldrow{stream}{ovhReflux}{T}{291.649999483}
-\goldmore{113}
+\goldmore{114}
 \end{tutgolden}
 
 \clearpage
@@ -6441,7 +6441,7 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 \goldrow{stream}{cwOut}{T}{303.638669756}
 \goldrow{stream}{hotEffluent}{F}{10.5340814673}
 \goldrow{stream}{hotEffluent}{T}{824.89578666}
-\goldmore{391}
+\goldmore{393}
 \end{tutgolden}
 
 \clearpage
@@ -7881,7 +7881,7 @@ The letdown of adiabaticFlash03 (450 K, 20 $\to$ 1 bar, 1e-5 methanol) with wate
 \goldrow{kpi}{comp1}{T\_in}{372.755409219}
 \goldrow{kpi}{comp1}{T\_out}{421.282002985}
 \goldrow{kpi}{comp1}{T\_out\_isen}{409.704006831}
-\goldmore{34}
+\goldmore{35}
 \end{tutgolden}
 
 \clearpage
@@ -16609,7 +16609,7 @@ TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
 \goldrow{stream}{HotEffluent}{T}{673.15}
 \goldrow{stream}{LetdownGas}{F}{0.000562288126086}
 \goldrow{stream}{LetdownGas}{T}{253.15}
-\goldmore{631}
+\goldmore{634}
 \end{tutgolden}
 
 \clearpage
@@ -17364,7 +17364,7 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{combustor}{dT}{613.029767665}
 \goldrow{kpi}{compressor}{F}{0.001}
 \goldrow{kpi}{compressor}{P\_in}{100000}
-\goldmore{50}
+\goldmore{51}
 \end{tutgolden}
 
 \clearpage
@@ -17446,7 +17446,7 @@ The turbine shaft power is NOT guessed: a DesignSpec (system/outerDict) manipula
 \goldrow{kpi}{compressor}{P\_out}{828817.033759}
 \goldrow{kpi}{compressor}{T\_in}{300}
 \goldrow{kpi}{compressor}{T\_out}{592.090873455}
-\goldmore{129}
+\goldmore{130}
 \end{tutgolden}
 
 \clearpage
@@ -17495,7 +17495,7 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 \goldrow{kpi}{compressor}{T\_in}{263.14999874}
 \goldrow{kpi}{compressor}{T\_out}{402.87992242}
 \goldrow{kpi}{compressor}{T\_out\_isen}{373.507250339}
-\goldmore{74}
+\goldmore{75}
 \end{tutgolden}
 
 \clearpage
@@ -17556,7 +17556,7 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 \goldrow{stream}{twoPhaseLP}{T}{278.15}
 \goldrow{stream}{vapourHP}{F}{0.0555092978074}
 \goldrow{stream}{vapourHP}{T}{529.624890549}
-\goldmore{115}
+\goldmore{116}
 \end{tutgolden}
 
 \clearpage
@@ -17871,7 +17871,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.150003369}
 \goldrow{kpi}{compressor}{T\_out}{411.171728467}
 \goldrow{kpi}{compressor}{T\_out\_isen}{379.574418962}
-\goldmore{73}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17915,7 +17915,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149996574}
 \goldrow{kpi}{compressor}{T\_out}{323.491991637}
 \goldrow{kpi}{compressor}{T\_out\_isen}{313.632736557}
-\goldmore{73}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -17959,7 +17959,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149999246}
 \goldrow{kpi}{compressor}{T\_out}{330.897955271}
 \goldrow{kpi}{compressor}{T\_out\_isen}{319.98678789}
-\goldmore{74}
+\goldmore{75}
 \end{tutgolden}
 
 \clearpage
@@ -17987,24 +17987,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of isobutane (R-600a) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 72.39 kW $\ast$ evaporator duty 256.7 kW $\ast$ condenser duty -329.1 kW $\ast$ compressor outlet 313.38 K $\ast$ vapour fraction after the valve 0.291}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 72.30 kW $\ast$ evaporator duty 256.7 kW $\ast$ condenser duty -329.0 kW $\ast$ compressor outlet 313.33 K $\ast$ vapour fraction after the valve 0.291}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.973 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0172051298815}
 \goldrow{stream}{liquidHP}{T}{308.150001289}
 \goldrow{stream}{twoPhaseLP}{F}{0.0172051298815}
 \goldrow{stream}{twoPhaseLP}{T}{263.15000055}
 \goldrow{stream}{vapourHP}{F}{0.0172051298815}
-\goldrow{stream}{vapourHP}{T}{313.377963023}
+\goldrow{stream}{vapourHP}{T}{313.329753504}
 \goldrow{stream}{vapourLP}{F}{0.0172051298815}
 \goldrow{stream}{vapourLP}{T}{263.15000055}
 \goldrow{kpi}{compressor}{F}{0.0172051298815}
 \goldrow{kpi}{compressor}{P\_in}{108655.544}
 \goldrow{kpi}{compressor}{P\_out}{462938.531}
 \goldrow{kpi}{compressor}{T\_in}{263.15000055}
-\goldrow{kpi}{compressor}{T\_out}{313.377963023}
-\goldrow{kpi}{compressor}{T\_out\_isen}{303.413086056}
-\goldmore{73}
+\goldrow{kpi}{compressor}{T\_out}{313.329753504}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150001289}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18032,24 +18032,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of butane (R-600) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 79.21 kW $\ast$ evaporator duty 288.1 kW $\ast$ condenser duty -367.3 kW $\ast$ compressor outlet 315.61 K $\ast$ vapour fraction after the valve 0.267}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 79.16 kW $\ast$ evaporator duty 288.1 kW $\ast$ condenser duty -367.2 kW $\ast$ compressor outlet 315.58 K $\ast$ vapour fraction after the valve 0.267}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.982 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0172048930716}
 \goldrow{stream}{liquidHP}{T}{308.150000115}
 \goldrow{stream}{twoPhaseLP}{F}{0.0172048930716}
 \goldrow{stream}{twoPhaseLP}{T}{263.150000271}
 \goldrow{stream}{vapourHP}{F}{0.0172048930716}
-\goldrow{stream}{vapourHP}{T}{315.6080546}
+\goldrow{stream}{vapourHP}{T}{315.58145427}
 \goldrow{stream}{vapourLP}{F}{0.0172048930716}
 \goldrow{stream}{vapourLP}{T}{263.150000271}
 \goldrow{kpi}{compressor}{F}{0.0172048930716}
 \goldrow{kpi}{compressor}{P\_in}{69794.8705}
 \goldrow{kpi}{compressor}{P\_out}{327852.02}
 \goldrow{kpi}{compressor}{T\_in}{263.150000271}
-\goldrow{kpi}{compressor}{T\_out}{315.6080546}
-\goldrow{kpi}{compressor}{T\_out\_isen}{304.620181576}
-\goldmore{73}
+\goldrow{kpi}{compressor}{T\_out}{315.58145427}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150000115}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18093,7 +18093,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149999954}
 \goldrow{kpi}{compressor}{T\_out}{335.628563604}
 \goldrow{kpi}{compressor}{T\_out\_isen}{321.312362519}
-\goldmore{73}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18137,7 +18137,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.150000026}
 \goldrow{kpi}{compressor}{T\_out}{323.927021908}
 \goldrow{kpi}{compressor}{T\_out\_isen}{312.939994005}
-\goldmore{73}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18181,7 +18181,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149998884}
 \goldrow{kpi}{compressor}{T\_out}{367.636978394}
 \goldrow{kpi}{compressor}{T\_out\_isen}{350.441308835}
-\goldmore{73}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18209,24 +18209,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of 2,3,3,3-tetrafluoropropene (R-1234yf) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 33.55 kW $\ast$ evaporator duty 109.9 kW $\ast$ condenser duty -143.5 kW $\ast$ compressor outlet 312.42 K $\ast$ vapour fraction after the valve 0.359}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 33.51 kW $\ast$ evaporator duty 109.9 kW $\ast$ condenser duty -143.4 kW $\ast$ compressor outlet 312.39 K $\ast$ vapour fraction after the valve 0.359}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.971 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0087687300073}
 \goldrow{stream}{liquidHP}{T}{308.150000013}
 \goldrow{stream}{twoPhaseLP}{F}{0.0087687300073}
 \goldrow{stream}{twoPhaseLP}{T}{263.150000171}
 \goldrow{stream}{vapourHP}{F}{0.0087687300073}
-\goldrow{stream}{vapourHP}{T}{312.424991013}
+\goldrow{stream}{vapourHP}{T}{312.389320573}
 \goldrow{stream}{vapourLP}{F}{0.0087687300073}
 \goldrow{stream}{vapourLP}{T}{263.150000171}
 \goldrow{kpi}{compressor}{F}{0.0087687300073}
 \goldrow{kpi}{compressor}{P\_in}{220969.422}
 \goldrow{kpi}{compressor}{P\_out}{896644.289}
 \goldrow{kpi}{compressor}{T\_in}{263.150000171}
-\goldrow{kpi}{compressor}{T\_out}{312.424991013}
-\goldrow{kpi}{compressor}{T\_out\_isen}{304.14230032}
-\goldmore{74}
+\goldrow{kpi}{compressor}{T\_out}{312.389320573}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150000013}
+\goldmore{75}
 \end{tutgolden}
 
 \clearpage
@@ -18254,24 +18254,24 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \end{tutnarrative}
 \tutreadme{Cycle of trans-1,3,3,3-tetrafluoropropene (R-1234ze(E)) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
-\tutreadme{$\ast$ compressor shaft work 37.79 kW $\ast$ evaporator duty 130.3 kW $\ast$ condenser duty -168.1 kW $\ast$ compressor outlet 315.29 K $\ast$ vapour fraction after the valve 0.318}
-\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\tutreadme{$\ast$ compressor shaft work 37.77 kW $\ast$ evaporator duty 130.3 kW $\ast$ condenser duty -168.1 kW $\ast$ compressor outlet 315.28 K $\ast$ vapour fraction after the valve 0.318}
+\tutreadme{The isentropic outlet is inside the dome: at the entropy of the suction the fluid leaves the compressor at its condensing temperature with a vapour fraction of 0.984 (Theory Guide sec:compressor-wet-isentropic).}
 \begin{tutgolden}
 \goldrow{stream}{liquidHP}{F}{0.0087687300073}
 \goldrow{stream}{liquidHP}{T}{308.150000398}
 \goldrow{stream}{twoPhaseLP}{F}{0.0087687300073}
 \goldrow{stream}{twoPhaseLP}{T}{263.149999939}
 \goldrow{stream}{vapourHP}{F}{0.0087687300073}
-\goldrow{stream}{vapourHP}{T}{315.294801992}
+\goldrow{stream}{vapourHP}{T}{315.27918707}
 \goldrow{stream}{vapourLP}{F}{0.0087687300073}
 \goldrow{stream}{vapourLP}{T}{263.149999939}
 \goldrow{kpi}{compressor}{F}{0.0087687300073}
 \goldrow{kpi}{compressor}{P\_in}{147046.545}
 \goldrow{kpi}{compressor}{P\_out}{666575.818}
 \goldrow{kpi}{compressor}{T\_in}{263.149999939}
-\goldrow{kpi}{compressor}{T\_out}{315.294801992}
-\goldrow{kpi}{compressor}{T\_out\_isen}{305.461867883}
-\goldmore{73}
+\goldrow{kpi}{compressor}{T\_out}{315.27918707}
+\goldrow{kpi}{compressor}{T\_out\_isen}{308.150000398}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18315,7 +18315,7 @@ The two pressures are the specification of the cycle: they are the pressures at 
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{336.629831858}
 \goldrow{kpi}{compressor}{T\_out\_isen}{328.622639611}
-\goldmore{73}
+\goldmore{74}
 \end{tutgolden}
 
 \clearpage
@@ -18359,7 +18359,7 @@ The heat sink of the other cases (308.15 K) is above the critical temperature of
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{356.724259624}
 \goldrow{kpi}{compressor}{T\_out\_isen}{346.592544971}
-\goldmore{72}
+\goldmore{73}
 \end{tutgolden}
 
 \clearpage
@@ -18403,7 +18403,7 @@ The heat sink of the other cases (308.15 K) is above the critical temperature of
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{367.902398966}
 \goldrow{kpi}{compressor}{T\_out\_isen}{356.582931778}
-\goldmore{72}
+\goldmore{73}
 \end{tutgolden}
 
 \clearpage
@@ -18447,7 +18447,7 @@ The heat sink of the other cases (308.15 K) is above the critical temperature of
 \goldrow{kpi}{compressor}{T\_in}{263.149999936}
 \goldrow{kpi}{compressor}{T\_out}{378.081243581}
 \goldrow{kpi}{compressor}{T\_out\_isen}{365.668303419}
-\goldmore{72}
+\goldmore{73}
 \end{tutgolden}
 
 \subsection{reactors}
@@ -18676,7 +18676,7 @@ CHANGED, and each change is a consequence of the converter: the INTERCHANGER fal
 \goldrow{stream}{compMakeup}{T}{656.394258382}
 \goldrow{stream}{compRecycle}{F}{5.48220033103}
 \goldrow{stream}{compRecycle}{T}{273.422010053}
-\goldmore{307}
+\goldmore{309}
 \end{tutgolden}
 
 \clearpage
@@ -20828,7 +20828,7 @@ Hand check (ideal gas, Cp \textasciitilde{} 29.2 J/(mol$\ast$K), gamma \textasci
 \goldrow{kpi}{compressor01}{W\_shaft\_kW}{10}
 \goldrow{kpi}{compressor01}{dS\_gen}{4.22615345389}
 \goldrow{kpi}{compressor01}{dT}{335.224206884}
-\goldmore{19}
+\goldmore{20}
 \end{tutgolden}
 
 \clearpage
@@ -20864,7 +20864,7 @@ Converges to W\_shaft \textasciitilde{} 9.36 kW (slightly below compressor01's 1
 \goldrow{kpi}{compressor}{W\_shaft\_kW}{9.35640696301}
 \goldrow{kpi}{compressor}{dS\_gen}{4.08116534481}
 \goldrow{kpi}{compressor}{dT}{314.26049696}
-\goldmore{19}
+\goldmore{20}
 \end{tutgolden}
 
 \clearpage
@@ -20902,7 +20902,7 @@ The flowsheet unit is ONE adiabatic compressor: air at 1 bar and 25 degC, eta\_i
 \goldrow{kpi}{compressor1}{W\_isen\_kW}{1128.23893054}
 \goldrow{kpi}{compressor1}{W\_shaft}{1504318.57405}
 \goldrow{kpi}{compressor1}{W\_shaft\_kW}{1504.31857405}
-\goldmore{88}
+\goldmore{89}
 \end{tutgolden}
 
 \clearpage
@@ -20953,7 +20953,7 @@ The wire makes the energy flow visible at the case level --- a single edge in th
 \goldrow{kpi}{compressor}{W\_isen\_kW}{3.75}
 \goldrow{kpi}{compressor}{W\_shaft}{5000}
 \goldrow{kpi}{compressor}{W\_shaft\_kW}{5}
-\goldmore{35}
+\goldmore{36}
 \end{tutgolden}
 
 \clearpage
@@ -21164,7 +21164,7 @@ The stage-by-stage numbers, the sum of the stage works and the overall efficienc
 \goldrow{stream}{s4}{T}{727.233370833}
 \goldrow{stream}{wholeOut}{F}{3.46619732769}
 \goldrow{stream}{wholeOut}{T}{646.845166309}
-\goldmore{132}
+\goldmore{137}
 \end{tutgolden}
 
 \clearpage
@@ -21219,7 +21219,7 @@ The stage-by-stage numbers, the sum of the stage works and the overall efficienc
 \goldrow{stream}{s1}{T}{374.453087902}
 \goldrow{stream}{s2}{F}{3.46619732769}
 \goldrow{stream}{s2}{T}{374.453087902}
-\goldmore{180}
+\goldmore{185}
 \end{tutgolden}
 
 \clearpage

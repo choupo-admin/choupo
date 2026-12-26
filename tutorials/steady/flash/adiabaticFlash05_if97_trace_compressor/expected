@@ -50,3 +50,4 @@ kpi     comp1                  massFlow         0.0530547290092  1e-4
 kpi     comp1                  rho_in           0.590300862537   1e-4
 kpi     comp1                  rho_out          0.775340318668   1e-4
 kpi     comp1                  volumeRatio      0.76134421018    1e-4
+kpi     comp1                  vf_out_isen      1                1e-4

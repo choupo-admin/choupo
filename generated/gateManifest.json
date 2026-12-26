@@ -2293,8 +2293,8 @@
     },
     "check_compressor_outlet": {
       "exit": 0,
-      "claim": "check_compressor_outlet: OK -- on five shipped cases a compressor's rho and Q make its mass flow at both ends, air's densities are P M / (R T), and a cycle's suction density is the valve's saturated vapor's",
-      "seconds": 0.9
+      "claim": "check_compressor_outlet: OK -- on five shipped cases a compressor's rho and Q make its mass flow at both ends, air's densities are P M / (R T), and a cycle's suction density is the valve's saturated vapor's; isobutane's isentropic outlet is two-phase at the saturation temperature, a wet real outlet closes the first law, the entropy ledger and the plateau identity, a mixture's too, and ammonia's rows stand",
+      "seconds": 1.9
     }
   }
 }

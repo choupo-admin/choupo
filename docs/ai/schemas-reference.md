@@ -276,7 +276,7 @@ ONE TOOL CALL, ONE EVIDENCE CARD for a compound: whether the installation catalo
 
 ## `compressor`  (compressor operation)
 
-Gas-phase compressor. Given the isentropic efficiency and EITHER the shaft power (the discharge pressure is then the result) OR the discharge pressure (the shaft power is then the result, from the isentropic path to that pressure divided by eta -- one inner solve, nothing searched for; since 2026-10-21, DEV.md 4c C123), the discharge temperature and compression ratio follow from the isentropic-then-efficiency energy balance. Exactly one of W_shaft and P_out is accepted. Published beside the work and the temperatures: massFlow, Q_in and Q_out (m3/s), rho_in, rho_out and volumeRatio, the names of the valve.
+Gas-phase compressor. Given the isentropic efficiency and EITHER the shaft power (the discharge pressure is then the result) OR the discharge pressure (the shaft power is then the result, from the isentropic path to that pressure divided by eta -- one inner solve, nothing searched for; since 2026-10-21, DEV.md 4c C123), the discharge temperature and compression ratio follow from the isentropic-then-efficiency energy balance. Exactly one of W_shaft and P_out is accepted. Published beside the work and the temperatures: massFlow, Q_in and Q_out (m3/s), rho_in, rho_out and volumeRatio, the names of the valve, and vf_out_isen: the vapour fraction of the isentropic outlet, below 1 when one fluid enters its dome at the entropy of the suction (announced).
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|

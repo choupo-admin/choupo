@@ -97,7 +97,8 @@
     "kpi compressor massFlow",
     "kpi compressor rho_in",
     "kpi compressor rho_out",
-    "kpi compressor volumeRatio"
+    "kpi compressor volumeRatio",
+    "kpi compressor vf_out_isen"
    ]
   },
   "heatPump02_water_vacuum_cycle": {
@@ -234,6 +235,7 @@
     "kpi compressor rho_in",
     "kpi compressor rho_out",
     "kpi compressor volumeRatio",
+    "kpi compressor vf_out_isen",
     "utility liquidPump power.electricity.duty_kW",
     "utility liquidPump power.electricity.T",
     "utility liquidPump power.electricity.kg_s",

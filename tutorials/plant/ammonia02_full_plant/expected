@@ -1223,3 +1223,5 @@ kpi     recycleComp            massFlow         101.961597788    1e-4
 kpi     recycleComp            rho_in           96.5198541427    1e-4
 kpi     recycleComp            rho_out          103.648759447    1e-4
 kpi     recycleComp            volumeRatio      0.931220543859   1e-4
+kpi     makeupComp             vf_out_isen      1                1e-4
+kpi     recycleComp            vf_out_isen      1                1e-4

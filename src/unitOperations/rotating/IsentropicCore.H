@@ -64,6 +64,23 @@ Description
 namespace Choupo {
 namespace rotating {
 
+struct OutletPhase
+{
+    scalar vf        = 1.0;   // vapour fraction of the equilibrium state
+    scalar condMW    = 0.0;   // mean molar mass of the condensate [kg/kmol]
+    bool   condenses = false; // true when a second phase exists
+    sVector x, y;             // the phases' mole fractions (y alone when dry)
+};
+
+//  One end state of a COMPRESSION at the discharge pressure (`compressionEnd`).
+struct CompressionEnd
+{
+    scalar T = 0.0;           // [K]
+    scalar H = 0.0;           // [J/mol]
+    scalar S = 0.0;           // [J/(mol K)]
+    OutletPhase phase;
+};
+
 struct DischargeResult
 {
     scalar P_out      = 0.0;   // discharge pressure  [Pa]   (RESULT)
@@ -81,6 +98,8 @@ struct DischargeResult
     bool   wet            = false;
     scalar s_out          = 0.0;   // J/(mol K), real discharge (pureFluidState only)
     scalar W_real_per_mol = 0.0;   // J/mol, RESULT when P_out is the spec
+    //  A COMPRESSION's two end states (unset on an expansion).
+    CompressionEnd isen, real;
 };
 
 //  ---- THE OUTLET IS PRICED ON THE SURFACE THE ENERGY REPORT USES (C493) -----
@@ -101,13 +120,6 @@ scalar outletH(const ThermoPackage& thermo, scalar T, scalar P_Pa,
 scalar outletS(const ThermoPackage& thermo, scalar T, scalar P_Pa,
                const sVector& y);
 
-struct OutletPhase
-{
-    scalar vf        = 1.0;   // vapour fraction of the equilibrium state
-    scalar condMW    = 0.0;   // mean molar mass of the condensate [kg/kmol]
-    bool   condenses = false; // true when a second phase exists
-    sVector x, y;             // the phases' mole fractions (y alone when dry)
-};
 OutletPhase outletPhase(const ThermoPackage& thermo, scalar T, scalar P_Pa,
                         const sVector& y);
 
@@ -125,6 +137,31 @@ scalar solveT_for_S(const ThermoPackage& thermo, scalar s_target,
 // Newton-1D in T such that H(T, P, y) = h_target, H on the outlet surface.
 scalar solveT_for_H(const ThermoPackage& thermo, scalar h_target,
                     scalar P_Pa, const sVector& y, scalar T_guess);
+
+//  ---- WHERE A COMPRESSION ENDS (C1011 E3) ---------------------------------
+//
+//  The state at the discharge pressure that carries the entropy `s` (the
+//  isentropic outlet) or the enthalpy `h` (the real one).  ONE fluid whose
+//  target lies below its saturated vapour is two-phase there: a fluid whose
+//  saturated-vapour entropy RISES with temperature (isobutane, R-1234yf) enters
+//  its dome when it is compressed from saturated vapour at constant entropy.
+//  (T, P) does not name that state, so it comes from the door the turbine
+//  uses, `flashState::specifiedFlash`: T = Tsat(P), the vapour fraction by the
+//  lever rule.  Before, T(S) was searched on the vapour branch and answered a
+//  supersaturated vapour BELOW the saturation temperature (isobutane to
+//  4.63 bar: 303.4 K against 308.15 K).  A mixture whose search does not end on
+//  a dry vapour goes to the same door.  A dry end keeps the searches below, bit
+//  for bit.
+//  A fully condensed outlet is refused by name.
+CompressionEnd isentropicEnd(const ThermoPackage& thermo, scalar s_target,
+                             scalar P_Pa, const sVector& y, scalar T_guess,
+                             scalar tol = 1.0e-4);
+CompressionEnd realEnd(const ThermoPackage& thermo, scalar h_target,
+                       scalar P_Pa, const sVector& y, scalar T_guess);
+
+//  Announce, once, an isentropic outlet that holds liquid.
+void announceWetIsentropic(const std::string& unit, scalar P_Pa,
+                           const CompressionEnd& isen, scalar vfReal);
 
 // Full discharge solve shared by compressor and turbine.
 //

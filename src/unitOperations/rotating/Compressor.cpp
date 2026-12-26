@@ -112,7 +112,8 @@ int Compressor::solve(const DictPtr& dict,
     const scalar h_in    = thermo.H_real(T_in, P_in, y, DensityPhase::Vapour);
     const scalar s_in    = thermo.S_real(T_in, P_in, y, DensityPhase::Vapour);
 
-    scalar W_shaft = 0.0, P_out = 0.0, T_out = 0.0, T_out_isen = 0.0;
+    scalar W_shaft = 0.0, P_out = 0.0;
+    rotating::CompressionEnd isen, real;
     int    outerIter = 0;
     if (hasW)
     {
@@ -134,8 +135,8 @@ int Compressor::solve(const DictPtr& dict,
             throw std::runtime_error(
                 "Compressor: discharge solve did not converge");
         P_out      = disc.P_out;
-        T_out      = disc.T_out;
-        T_out_isen = disc.T_out_isen;
+        isen       = disc.isen;
+        real       = disc.real;
         outerIter  = disc.outerIters;
     }
     else
@@ -151,8 +152,8 @@ int Compressor::solve(const DictPtr& dict,
         //  runs inside its outer Newton, seeded from the ideal-gas
         //  isentrope with k = 1.3 (a seed, never an answer).
         const scalar T_seed = T_in * std::pow(P_out / P_in, 0.3 / 1.3);
-        T_out_isen = rotating::solveT_for_S(thermo, s_in, P_out, y, T_seed);
-        const scalar h_isen = rotating::outletH(thermo, T_out_isen, P_out, y);
+        isen = rotating::isentropicEnd(thermo, s_in, P_out, y, T_seed);
+        const scalar h_isen = isen.H;
         const scalar w_isen_per_mol = h_isen - h_in;
         if (w_isen_per_mol <= 0.0)
             throw std::runtime_error(
@@ -161,8 +162,8 @@ int Compressor::solve(const DictPtr& dict,
                 " state or the EoS is not what the spec assumes.");
         const scalar w_real_per_mol = w_isen_per_mol / eta;
         W_shaft = w_real_per_mol * F_mol_s;
-        T_out   = rotating::solveT_for_H(thermo, h_in + w_real_per_mol, P_out,
-                                         y, T_out_isen);
+        real    = rotating::realEnd(thermo, h_in + w_real_per_mol, P_out, y,
+                                    isen.T);
         if (verbosity >= 2)
             std::cout << "  [compressor] P_out DECLARED (" << std::fixed
                       << std::setprecision(3) << (P_out / 1.0e5)
@@ -172,7 +173,9 @@ int Compressor::solve(const DictPtr& dict,
     recordResidual(0.0);    // mark a converged pass for the GUI
 
     // ---- Diagnostics -----------------------------------------------------
-    const scalar s_out_real = rotating::outletS(thermo, T_out, P_out, y);
+    const scalar T_out      = real.T;
+    const scalar T_out_isen = isen.T;
+    const scalar s_out_real = real.S;
     const scalar dS_gen     = s_out_real - s_in;
     const scalar ratio      = P_out / P_in;
 
@@ -194,7 +197,8 @@ int Compressor::solve(const DictPtr& dict,
                   << "  Compression ratio:  " << std::fixed << std::setprecision(3)
                   << ratio << "\n"
                   << "  T_out_isen:      " << std::fixed << std::setprecision(2)
-                  << T_out_isen << "  K   (isentropic discharge --- diagnostic)\n"
+                  << T_out_isen << "  K   (isentropic discharge, vapour fraction "
+                  << std::setprecision(4) << isen.phase.vf << ")\n"
                   << "  W_isen:          " << std::fixed << std::setprecision(3)
                   << W_isen_kW << "  kW   (eta * W_shaft)\n"
                   << "  dT:              " << std::fixed << std::setprecision(2)
@@ -214,10 +218,12 @@ int Compressor::solve(const DictPtr& dict,
     out.P    = P_out;
     out.z    = y;
     //  C493: the suction is a vapour (acceptance above), the discharge may
-    //  cross its dew point; resolved on the equilibrium state, a dry outlet
+    //  hold liquid; it is the equilibrium state `real` found, and a dry outlet
     //  keeps vf 1 bit for bit.
-    const auto outPh = rotating::outletPhase(thermo, T_out, P_out, y);
+    const auto& outPh = real.phase;
     out.vf   = outPh.vf;
+    rotating::announceWetIsentropic(dict->name().empty() ? type() : dict->name(),
+                                    P_out, isen, outPh.vf);
     if (outPh.condenses)
         rotating::announceCondensing("compressor",
             dict->name().empty() ? type() : dict->name(), F, T_out, P_out, outPh);
@@ -236,6 +242,7 @@ int Compressor::solve(const DictPtr& dict,
     kpis_["T_in"]       = T_in;
     kpis_["T_out"]      = T_out;
     kpis_["T_out_isen"] = T_out_isen;
+    kpis_["vf_out_isen"] = isen.phase.vf;
     kpis_["dT"]         = T_out - T_in;
     kpis_["dT_isen"]    = T_out_isen - T_in;
     kpis_["dS_gen"]     = dS_gen;

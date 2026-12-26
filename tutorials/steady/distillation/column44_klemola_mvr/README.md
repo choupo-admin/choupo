@@ -46,18 +46,18 @@ trim is computed here, not wired.
 | | column14 (before) | column44 (after) |
 |---|---|---|
 | reboiler duty of the column | 10125.6 kW<!--golden: kpi splitter Q_reboiler_kW --> | 10125.6 kW (same column) |
-| supplied by the heat pump (coil) | 0 | 7842.6 kW<!--golden: kpi reboilerCoil Q_kW *-1 --> |
-| steam trim | 10125.6 kW | 2283.0 kW (22.5 %) |
+| supplied by the heat pump (coil) | 0 | 7845.2 kW<!--golden: kpi reboilerCoil Q_kW *-1 --> |
+| steam trim | 10125.6 kW | 2280.4 kW (22.5 %) |
 | column condenser duty | 10526.2 kW<!--golden: kpi splitter Q_condenser_kW *-1 --> | to cooling: 3438.3 kW<!--golden: kpi refluxSubcooler Q_kW *-1 --> (the rest went into the coil) |
-| compressor shaft work | 0 | 754.4 kW<!--golden: kpi mvrCompressor W_shaft_kW --> |
-| COP (coil duty / work) | -- | 10.40 |
-| primary energy (steam/0.85, electricity/0.42, Kiss 2012) | 11912 kW | 4482 kW (-62.4 %) |
-| exergy purchased (steam at 400.3 K, shaft work) | 2584 kW | 1337 kW (-48 %) |
+| compressor shaft work | 0 | 757.3 kW<!--golden: kpi mvrCompressor W_shaft_kW --> |
+| COP (coil duty / work) | -- | 10.36 |
+| primary energy (steam/0.85, electricity/0.42, Kiss 2012) | 11912 kW | 4486 kW (-62.3 %) |
+| exergy purchased (steam at 400.3 K, shaft work) | 2584 kW | 1339 kW (-48 %) |
 | exergy efficiency, W_sep_min / purchased | 7.3 % | 14.1 % |
 
 W_sep_min = 188.6 kW is the engine's least work of separation of the feed
 into the two products (`exergyBalance_byUnit.csv`, PLANT row).  The PLANT row
-of THIS run also prints eta_II = 0.250: that is W_sep_min over the SHAFT work
+of THIS run also prints eta_II = 0.249: that is W_sep_min over the SHAFT work
 only, blind to the steam trim; the 14.1 % above counts both.
 
 ## The second-law ledger per unit (engine, T0 = 298.15 K, kW destroyed)
@@ -65,11 +65,11 @@ only, blind to the steam trim; the 14.1 % above counts both.
 | unit | exergy destroyed |
 |---|---|
 | column (before and after, the same column) | 1185.7 (ledger efficiency 0.122) |
-| compressor | 165.3 |
+| compressor | 167.9 |
 | reboiler coil | -92.8 (ALARM, see below) |
 | valve | 93.8 |
 | reflux subcooler | 200.0 |
-| heat-pump loop, sum | 366.2 |
+| heat-pump loop, sum | 368.7 |
 
 The engine's ledger takes each heat at the stream temperature that favours
 the unit, so every value is a LOWER BOUND, and a negative one is a violation:
@@ -93,8 +93,8 @@ isobutane dTb 15 K, lift 20 K, COP 6.4, primary-energy saving 69 %; dTb 12.9
 K, lift 35.8 K, COP 7.2, 72 %; 1-butene / n-butane dTb 10 K, COP 5.5, 63 %;
 propane / propylene dTlift 24.9 K, COP 7.5, 73 %.  Table 2 (p. 538) quotes
 COP about 6.44 with 29 % utility savings and 33 % energy savings for two
-butane splitters.  Ours: dTb 15 K, lift 21.7 K, COP 10.40, primary-energy
-saving 62.4 % (steam trim 22.5 %).  The COP is above the published 6.4-7.5
+butane splitters.  Ours: dTb 15 K, lift 21.7 K, COP 10.36, primary-energy
+saving 62.3 % (steam trim 22.5 %).  The COP is above the published 6.4-7.5
 because it is coil duty over the isentropic-at-0.75 shaft work with a 5 K
 approach and no driver or heat-exchanger losses, while the published figures
 are of heat-pump designs with their own definitions of lift; the saving is at
@@ -102,6 +102,15 @@ the low end because the loop covers only 77.5 % of the reboiler (the rest of
 the overhead heat is below the reboiler's temperature).  The two agree in
 kind, not in number, and the paper's own cases differ among themselves by
 more than the difference of ours.
+
+## The compressor's isentropic end (C1011 E3, 2026-12-26)
+
+At the entropy of the suction the outlet at 11 bar is two-phase: 341.50 K with a
+vapour fraction of 0.972<!--golden: kpi mvrCompressor vf_out_isen -->.  Until that date the search stayed on the vapour
+branch and answered 337.78 K, below the bubble point; the shaft work was
+754.4 kW (now 757.3) and the coil 7842.6 kW (now 7845.2).  Work rises, where one
+fluid's falls, because this package's entropy of condensation is 1.4 % larger
+than its enthalpy allows (the finding above).
 
 ## Reading
 
@@ -117,7 +126,7 @@ more than the difference of ours.
 
 ## Balances (the engine's, from this run)
 
-mass 100.0000 %, elements worst 0.0000 %; every unit's energy closes
-(compressor within 0.28 kW of 754.4); the loop's first law agrees with the
+mass 100.0000 %, elements worst 0.0000 %; every unit's energy closes;
+the loop's first law agrees with the
 column's condenser: H(ovhVapour) - H(ovhReflux) = 10526.22 kW against
-Q_condenser 10526.22 kW, i.e. coil 7842.6 + subcooler 3438.3 - work 754.4.
+Q_condenser 10526.22 kW, i.e. coil 7845.2 + subcooler 3438.3 - work 757.3.

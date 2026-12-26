@@ -93,3 +93,4 @@ kpi     compressor             massFlow         1                1e-4
 kpi     compressor             rho_in           2.39071435848    1e-4
 kpi     compressor             rho_out          7.19775867859    1e-4
 kpi     compressor             volumeRatio      0.332147056498   1e-4
+kpi     compressor             vf_out_isen      1                1e-4

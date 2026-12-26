@@ -1563,3 +1563,4 @@ kpi     blower                 massFlow         0.13874810756    1e-4
 kpi     blower                 rho_in           1.34356529953    1e-4
 kpi     blower                 rho_out          1.4007743802     1e-4
 kpi     blower                 volumeRatio      0.959158961296   1e-4
+kpi     blower                 vf_out_isen      1                1e-4

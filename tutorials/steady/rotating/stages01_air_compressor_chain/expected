@@ -148,3 +148,8 @@ kpi     whole                  massFlow         100              1e-4
 kpi     whole                  rho_in           1.16379829918    1e-4
 kpi     whole                  rho_out          8.58286294088    1e-4
 kpi     whole                  volumeRatio      0.135595582406   1e-4
+kpi     stage1                 vf_out_isen      1                1e-4
+kpi     stage2                 vf_out_isen      1                1e-4
+kpi     stage3                 vf_out_isen      1                1e-4
+kpi     stage4                 vf_out_isen      1                1e-4
+kpi     whole                  vf_out_isen      1                1e-4

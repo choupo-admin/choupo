@@ -132,7 +132,7 @@ def row(rid, case, comp, designation, name, Te, Tc, kind):
         "T_cold": Te, "T_hot": Tc,
         "P_low_Pa": comp_["P_in"], "P_high_Pa": comp_["P_out"], "pressureRatio": comp_["ratio"],
         "T_discharge": comp_["T_out"], "T_isentropic": comp_["T_out_isen"],
-        "isentropeInDome": bool(kind == "condensing" and comp_["T_out_isen"] < cond["Tsat"]),
+        "isentropeInDome": bool(comp_["vf_out_isen"] < 1.0),
         "massFlow_kgs": valve["massFlow"], "firstLaw_kW": W + Qe + Qc, "W_kW": W, "Q_evap_kW": Qe, "Q_hot_kW": Qh,
         "Q_sensible_hot_kW": -cond["Q_sensible_kW"], "vf_valve": valve["vf"], "rho_suction": rho,
         "vhc_kJ_m3": Qh * rho / valve["massFlow"],
