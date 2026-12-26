@@ -85,8 +85,12 @@ liquidHeatCapacity
     //                         + 1.24775e-3 T^3 - 2.33875e-6 T^4 + 1.71984e-9 T^5
     //  valid 190-370 K (190 K is near the glass transition: below the triple
     //  point, 272.13 K, it is the supercooled liquid).  U(k=2) 0.6 % at 190 K,
-    //  0.2 % at the triple point, 0.5 % at 370 K.  [P2] prints no check value
-    //  for eq. 1; it evaluates to 631.6 J/(mol K) at 298.15 K.
+    //  0.2 % at the triple point, 0.5 % at 370 K.  [P2] prints NO check value
+    //  for eq. 1, so this law carries no `check {}`: a value from another
+    //  study would be a second source, not a transcription check.  For
+    //  comparison only: eq. 1 gives 631.6 J/(mol K) at 298.15 K; Archer's DSC
+    //  (NISTIR 6645, 2006, Table 6, the five series at 298 K, 1.4203-1.4316
+    //  J/(K g), U 1.1 %) gives 635.5-640.5 J/(mol K), 0.6-1.4 % above it.
     model         polynomial;
     coefficients  ( -1580.27  41.9143  -0.325398  1.24775e-3  -2.33875e-6  1.71984e-9 );
     Trange        ( 190  370 );
@@ -99,7 +103,8 @@ liquidViscosity
     //  (the two runs overlap at 293.15 and 298.15 K and differ there by 0.3 %).
     //  The critically evaluated eq. 4 of [P2] (U(k=2) 2 % from 298 to 370 K)
     //  prints eta(298.15 K) = 0.0694 Pa s; this table gives 0.07029, 1.3 %
-    //  above it and inside that uncertainty.
+    //  above it and inside that uncertainty.  A table law carries no
+    //  `check {}` (the engine refuses it: its points ARE the printed values).
     measured
     {
         model          table;
