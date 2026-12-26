@@ -302,6 +302,18 @@ def ramp(n, a=335.0, b=360.0):
     return [round(a + (b - a) * i / max(n - 1, 1), 4) for i in range(n)]
 
 
+#  RUNS OF THE ENGINE OF BEFORE 2026-12-26, kept from the table on disk and never re-run: until then Nelder-Mead
+#  said converged as soon as its simplex was small, and this one had shrunk onto the lower bound (J = 0.5326, below
+#  ONE temperature).  Since C1067 the driver tries one variable at a time from the answer and searches again where
+#  that pays; the same start is recorded as starts/hotChecked/10.
+KEPT = ("starts/hot/10",)
+
+
+def kept():
+    have = flat(json.loads(OUT.read_text()))
+    return {t: have[t] for t in KEPT}
+
+
 def jobs():
     """tag -> (kind, spec), everything but the runs that need another run's answer."""
     j = {}
@@ -316,7 +328,8 @@ def jobs():
                 j["pieces/%s/%d" % (m, n)] = ("series", {"T0": [350.0] * n, "method": m})
     for n in (3, 10):
         for name, t0 in (("hot", [395.0] * n), ("cold", [305.0] * n), ("rising", ramp(n))):
-            j["starts/%s/%d" % (name, n)] = ("series", {"T0": t0, "method": "nelderMead"})
+            #  C1067: the hot start with ten pieces is run under its own tag; KEPT holds what the search said before.
+            j["starts/%s/%d" % ("hotChecked" if (name, n) == ("hot", 10) else name, n)] = ("series", {"T0": t0, "method": "nelderMead"})
         j["starts/hotSqp/%d" % n] = ("series", {"T0": [395.0] * n, "method": "sqp"})
     for tol in LOOSE:
         for n in (1, 2, 3, 5, 10, 20):
@@ -398,7 +411,11 @@ def hold(got):
     if "starts/hot/10" in got and "pieces/nelderMead/1" in got:
         r = got["starts/hot/10"]
         if not (r["word"] == "converged" and r["J"] < got["pieces/nelderMead/1"]["J"]):
-            bad.append("Nelder-Mead from 395 K with ten pieces no longer stops below the one-piece optimum (J = %.7f): the engine was improved, and section 6 of the chapter must change" % r["J"])
+            bad.append("the kept run from 395 K is not the one section 6 tells of (J = %.7f)" % r["J"])
+    if "starts/hotChecked/10" in got and "pieces/nelderMead/10" in got:
+        r = got["starts/hotChecked/10"]
+        if not (r["word"] == "converged" and abs(r["J"] - got["pieces/nelderMead/10"]["J"]) < 1e-6):
+            bad.append("Nelder-Mead from 395 K with ten pieces no longer reaches the ten-piece optimum (J = %.7f): section 6 of the chapter must change" % r["J"])
     if "loose/1e-3/20" in got and "loose/1e-3/10" in got:
         r = got["loose/1e-3/20"]
         if not (r["word"] == "converged" and r["J"] < got["loose/1e-3/10"]["J"]):
@@ -419,7 +436,7 @@ def table(got):
         "single": single,
         "pieces": {m: by_n("pieces/%s/" % m) for m in OPTIONS},
         "detail": {n: got["detail/%d" % n] for n in (1, 3, 10)},
-        "starts": {k: by_n("starts/%s/" % k) for k in ("hot", "cold", "rising", "hotSqp")},
+        "starts": {k: by_n("starts/%s/" % k) for k in ("hot", "hotChecked", "cold", "rising", "hotSqp")},
         "loose": {k: by_n("loose/%s/" % k) for k in LOOSE},
         "feeds": {k: by_n("feed/%s/" % k) for k in ("0.5", "2", "4")},
         "ratios": {k: by_n("ratio/%s/" % k) for k in ("0.5", "1", "1.5", "3")},
@@ -442,7 +459,7 @@ def render(data):
 # ---- the short check -----------------------------------------------------------------------------------------------
 
 SUBSET = ["single/320", "single/350", "single/370", "pieces/nelderMead/1", "pieces/nelderMead/2", "pieces/nelderMead/3", "pieces/nelderMead/5", "pieces/nelderMead/10",
-          "pieces/sqp/3", "pieces/interiorPoint/3", "pieces/interiorPoint/4", "starts/hot/10", "loose/1e-3/10", "loose/1e-3/20", "ratio/0.5/3", "ratio/1/3", "short/1", "shift/single/700", "shift/pieces/3"]
+          "pieces/sqp/3", "pieces/interiorPoint/3", "pieces/interiorPoint/4", "starts/hotChecked/10", "loose/1e-3/10", "loose/1e-3/20", "ratio/0.5/3", "ratio/1/3", "short/1", "shift/single/700", "shift/pieces/3"]
 J_TOL, T_TOL, RUN_TOL = 2e-6, 0.05, 0.05
 
 
@@ -464,16 +481,15 @@ def check():
         print("c523_temperature_rows: no table; run bin/curate/c523_temperature_rows.py")
         return 1
     have, todo = flat(json.loads(OUT.read_text())), jobs()
-    got = run_all({t: todo[t] for t in SUBSET}, {})
+    got = run_all({t: todo[t] for t in SUBSET}, kept())
     hold(got)
     bad = []
     for t in SUBSET:
         new, old = got[t], have[t]
         j = new.get("J", new.get("X"))
-        trap = t == "starts/hot/10"                            # a long walk that ends in the wrong place: its last digits may move, its place may not
-        if abs(j - old["J"]) > (1e-3 if trap else J_TOL):
+        if abs(j - old["J"]) > J_TOL:
             bad.append("%s: %.8g, table %.8g" % (t, j, old["J"]))
-        if t != "ratio/1/3" and max(abs(a - b) for a, b in zip(new["T"], old["T"])) > (2.0 if trap else T_TOL):
+        if t != "ratio/1/3" and max(abs(a - b) for a, b in zip(new["T"], old["T"])) > T_TOL:
             bad.append("%s: temperatures %s, table %s" % (t, new["T"], old["T"]))
         if "runs" in new and (new["word"], new["certified"]) != (old["word"], old["certified"]):
             bad.append("%s: verdict %s, table %s" % (t, new["word"], old["word"]))
@@ -491,7 +507,7 @@ def main(argv):
     if "--check" in argv:
         return check()
     keep = Path(argv[argv.index("--keep") + 1]) if "--keep" in argv else None
-    got = json.loads(keep.read_text()) if keep and keep.exists() else {}
+    got = json.loads(keep.read_text()) if keep and keep.exists() else kept()
     run_all(jobs(), got, keep)
     hold(got)
     run_all(followers(got), got, keep)

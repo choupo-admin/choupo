@@ -4155,7 +4155,12 @@ report  { file optimization_history.csv; }
 
 \code{nelderMead} is the derivative-free simplex with hard box bounds
 --- an evaluation that fails to converge gets an announced infinite
-penalty and the simplex contracts away from it.  The \code{cost} /
+penalty and the simplex contracts away from it.  A simplex can also shrink
+onto a bound, so \code{converged} is printed only after a check: from the
+best point, one variable at a time, a step of the initial simplex edge and of
+a tenth of it, up and down.  A step that improves the objective by more than
+\code{tolF} restarts the search there with a fresh simplex (at most twenty
+times), and the log says \code{[restart n]}.  The \code{cost} /
 \code{costTotal} objective kinds run the \file{postDict} sizing +
 costing chain on every evaluation (\S\ref{sec:post}); \code{kind weightedSum; terms (\{ kpi <r>; weight <w>; \} ...);} sums several responses for every method --- see
 \file{optim01\_column\_reflux} and \file{optim02\_process\_cost}.

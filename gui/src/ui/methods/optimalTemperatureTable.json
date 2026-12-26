@@ -333,6 +333,9 @@
    { "n": 3, "J": 0.55426489, "A": 0.296085, "C": 0.14965, "word": "converged", "why": "tolX (simplex diameter)", "certified": true, "runs": 142, "T": [349.118, 341.119, 338.323], "exit": 0 },
    { "n": 10, "J": 0.53258555, "A": 0.318089, "C": 0.149325, "word": "converged", "why": "tolX (simplex diameter)", "certified": true, "runs": 2541, "T": [359.079, 300.0, 349.461, 346.142, 344.102, 342.656, 341.573, 300.0, 340.553, 339.86], "exit": 0 }
   ],
+  "hotChecked": [
+   { "n": 10, "J": 0.55752124, "A": 0.293063, "C": 0.149415, "word": "converged", "why": "tolX (simplex diameter)", "certified": true, "runs": 3139, "T": [357.12, 348.167, 344.727, 342.669, 341.196, 340.092, 339.201, 338.49, 337.877, 337.368], "exit": 0 }
+  ],
   "cold": [
    { "n": 3, "J": 0.5542649, "A": 0.296063, "C": 0.149672, "word": "converged", "why": "tolX (simplex diameter)", "certified": true, "runs": 102, "T": [349.119, 341.121, 338.324], "exit": 0 },
    { "n": 10, "J": 0.55752125, "A": 0.293083, "C": 0.149396, "word": "converged", "why": "tolX (simplex diameter)", "certified": true, "runs": 2362, "T": [357.123, 348.165, 344.738, 342.657, 341.189, 340.086, 339.21, 338.491, 337.877, 337.356], "exit": 0 }

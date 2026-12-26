@@ -60,7 +60,7 @@ export const SINGLE: readonly SingleRow[] = table.single;
 export type Method = "nelderMead" | "sqp" | "interiorPoint";
 export const PIECES = table.pieces as unknown as Record<Method, readonly Answer[]>;
 export const DETAIL = table.detail as unknown as Record<"1" | "3" | "10", Detail>;
-export type Start = "hot" | "cold" | "rising" | "hotSqp";
+export type Start = "hot" | "hotChecked" | "cold" | "rising" | "hotSqp";
 export const STARTS = table.starts as unknown as Record<Start, readonly Answer[]>;
 export const LOOSE = table.loose as unknown as Record<"1e-3" | "1e-5", readonly Answer[]>;
 export const FEEDS = table.feeds as unknown as Record<"0.5" | "2" | "4", readonly Answer[]>;
@@ -138,6 +138,8 @@ export const START_CHOICES: readonly { id: string; name: string; T0: string; row
   { id: "flat", name: "350 K", T0: "all pieces at 350 K", row: best(10) }, { id: "hot", name: "395 K", T0: "all pieces at 395 K", row: answer(STARTS.hot, 10) },
   { id: "cold", name: "305 K", T0: "all pieces at 305 K", row: answer(STARTS.cold, 10) }, { id: "rising", name: "335 to 360 K", T0: "a ramp that rises from 335 to 360 K", row: answer(STARTS.rising, 10) },
 ];
-/** The answer that says "converged" and is wrong, and its pieces at the lower bound (counted from 1). */
+/** The answer that says "converged" and is wrong, and its pieces at the lower bound (counted from 1).
+ *  A run of the engine of before 2026-12-26, kept; CHECKED is the same start since the driver checks its answer (C1067). */
 export const STUCK = answer(STARTS.hot, 10);
+export const CHECKED = answer(STARTS.hotChecked, 10);
 export const STUCK_PIECES = STUCK.T.map((t, i) => (t < KIN.tLo + 0.5 ? i + 1 : 0)).filter((i) => i > 0);

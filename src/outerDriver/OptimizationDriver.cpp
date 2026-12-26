@@ -976,6 +976,56 @@ int OptimizationDriver::runNelderMead()
     // -----------------------------------------------------------------
     auto R = solver::nelderMead(evaluate, x0, lo, hi, opts);
 
+    //  A SMALL SIMPLEX IS NOT AN OPTIMUM (C1067).  The search clips every
+    //  trial to the bounds, and a simplex whose vertices were clipped onto
+    //  one face has no edge left across it: it shrinks there and meets tolX
+    //  (ten temperatures from 395 K stopped at 0.5326 where ONE temperature
+    //  gives 0.5465, "converged").  So the word is earned by a check the
+    //  simplex cannot pass by collapsing: from the best point, one variable at
+    //  a time, a step up and a step down of the initial simplex edge and of a
+    //  tenth of it.  A step that improves the objective by more than tolF
+    //  (the solver's own scale) restarts the search THERE with a fresh
+    //  simplex; still improving after `maxRestarts`, the run is not converged.
+    constexpr int maxRestarts = 20;
+    int restarts = 0, checkEvaluations = 0;
+    while (R.converged && std::isfinite(R.f))
+    {
+        const scalar gain = opts.tolF * std::max<scalar>(1.0, std::abs(R.f));
+        sVector xBetter = R.x;
+        scalar  fBetter = R.f;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            const scalar edge = std::abs(R.x[i]) > 1.0e-12
+                              ? opts.simplexInitFactor * std::abs(R.x[i]) : opts.absStep;
+            for (const scalar h : { edge, -edge, 0.1 * edge, -0.1 * edge })
+            {
+                sVector x = R.x;
+                x[i] = std::min(hi[i], std::max(lo[i], x[i] + h));
+                if (x[i] == R.x[i]) continue;
+                const scalar f = evaluate(x);
+                ++checkEvaluations;
+                if (f < fBetter) { fBetter = f; xBetter = x; }
+            }
+        }
+        if (!(fBetter < R.f - gain)) break;
+        if (restarts == maxRestarts)
+        {
+            R.x = xBetter;  R.f = fBetter;  R.converged = false;
+            R.reason = "a single step along one variable still improves the objective"
+                       " after " + std::to_string(maxRestarts) + " restarts";
+            break;
+        }
+        ++restarts;
+        std::cout << "  [restart " << restarts << "] the simplex shrank (" << R.reason
+                  << ") at " << std::scientific << std::setprecision(6) << sensed(R.f)
+                  << ", but one step along one variable gives " << sensed(fBetter)
+                  << ": searched again from there with a fresh simplex\n";
+        const auto again = solver::nelderMead(evaluate, xBetter, lo, hi, opts);
+        const int  its = R.iterations + again.iterations;
+        const int  evs = R.evaluations + again.evaluations;
+        R = again;  R.iterations = its;  R.evaluations = evs;
+    }
+
     csv.close();
 
     //  EVERY evaluation FAILED: there is no converged simulation to read an
@@ -1001,6 +1051,15 @@ int OptimizationDriver::runNelderMead()
               << "  (" << R.reason << ")\n"
               << "  iterations:    " << R.iterations
               << "   evaluations: " << R.evaluations << "\n";
+    if (checkEvaluations > 0)
+        std::cout << "  checked:       " << checkEvaluations << " more evaluation(s), one"
+                     " variable at a time (steps of " << std::defaultfloat
+                  << std::setprecision(3) << 100.0 * opts.simplexInitFactor << " % and "
+                  << 10.0 * opts.simplexInitFactor << " %): "
+                  << (R.converged ? "none improves the objective by more than tolF"
+                                  : "one still improves the objective")
+                  << (restarts > 0 ? "; restarts: " + std::to_string(restarts) : std::string())
+                  << "\n";
     //  Failed evaluations by cause (C186 (4)): silent when none failed, so a
     //  run that never hit one prints as before.
     if (ledger_.failed() > 0)
