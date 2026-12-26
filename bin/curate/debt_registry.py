@@ -856,7 +856,7 @@ PROVENANCE_OUTSIDE_BLOCK_DEBT = {
 LAWS_WITHOUT_CHECK = {
     "idealGasHeatCapacity":      565,   # 586 -> 552 on 2026-11-21: the 34 radicals left components/ (C458); +13 on 2026-12-25: thirteen new components
     "vaporPressure":             556,   # +13 on 2026-12-25: thirteen new components
-    "liquidHeatCapacity":        519,   # +6 on 2026-12-25: the same batch
+    "liquidHeatCapacity":        520,   # +6 on 2026-12-25: the same batch; +1 on 2026-12-26: C6mimNTf2, IUPAC eq. 1 (Chirico et al. 2009) prints no check value
     "liquidViscosity":           407,
     "liquidThermalConductivity": 380,
     "surfaceTension":            88,

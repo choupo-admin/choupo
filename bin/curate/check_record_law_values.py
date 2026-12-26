@@ -136,6 +136,13 @@ def main():
             if f.exists() and carries_check(parse_file(f)):
                 fails.append(f"{c[0]}: the record carries a `check` and the engine cannot load it"
                              f" ({c[-1]}) -- its laws are checked by nobody until it loads")
+        elif status == "nocheck" and len(c) > 3 and c[3] == "table":
+            #  A TABLE IS NOT A LAW WITH COEFFICIENTS: its points ARE the
+            #  source's printed values, and the engine refuses a `check {}` in
+            #  it (RecordLaws, "`check` is read by nothing").  Counting it as a
+            #  law without a check was a MISCOUNT (2026-12-26, the first table
+            #  in data/standards/, C6mimNTf2's viscosity): it is not counted.
+            continue
         elif status == "nocheck":
             nocheck[c[1]] = nocheck.get(c[1], 0) + 1
         elif status in ("checked", "evaluated"):
