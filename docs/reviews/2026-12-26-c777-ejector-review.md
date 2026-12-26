@@ -1,0 +1,340 @@
+# C777 ejector unit: independent review of `c777-ejector-unit.md`
+
+Reviewer's file only. Nothing in the repository was changed, committed or compiled.
+Tree: `76c7d5512a`. Every number marked RUN comes from the reviewer's own scripts
+(a scratch copy: `door.py`, `chain.py`, `probe*.py`,
+`scan.py`, `throat.py`, `trace.py`, `rev.py`, `z.py`), which call the shipped `choupoProps`
+(`flashSpec`) and `choupoSolve` on copies of shipped cases with the package of
+`condenser03_air_in_steam`. They share no code with the designer's `scripts/`.
+No paper was read in this session; nothing below is cited from memory as if read.
+
+## Verdict
+
+**Build with the listed changes.** The equations are right and the witness chain is reproduced to
+every printed digit. Two things would ship a defect as designed (S1) and seven must change before the
+first slice is briefed (S2). The mixing hypothesis stays (constant pressure); constant-area mixing is
+NOT made the model for the sake of the handbook sentence (reasons in S2-7).
+
+---------------------------------------------------------------------------
+
+## S1 (wrong as designed: would ship a defect)
+
+### S1-1. The state door refuses about 1 in 17 pure-steam plateau states, and the unit walks that plateau
+
+RUN (`scan.py`): 120 `flashSpec` PS states of pure water on this package, on the motive isentrope
+(S = 185.875358 J/(mol K)), P from 0.1 to 6 bar, all on the saturation plateau: **7 refused**,
+each with `specifiedFlash (PS): the search did not meet its tolerance: residual 1.03e-09 ... 1.10e-09
+against 1e-09 after 0 iteration(s) (iteration stalled ...)`, at 78 444, 122 234, 140 108, 233 739,
+258 932, 296 796 Pa and one more. The accepted ones sit just under the line: median 1.5e-11, 90th
+percentile 7.3e-10, maximum 9.7e-10. The closed-form plateau state does not meet the door's own
+default tolerance (`SpecifiedFlash.cpp:96`, PS 1e-9 J/(mol K)) in 6 % of the states.
+It also killed the reviewer's bisection of the reversible stage (ejector04's own chain) on its fifth
+point.
+
+The design walks exactly this plateau: the throat search (section 3.4, a golden section over
+`[max(P_s, 0.3 P_m), P_m)`, two of the seven refusals lie inside it), the zero-load root (E7) and the
+whole of `ejector04_reversible_limit`. The designer's 40-point scan and the reviewer's 41-point throat
+scan both happened to pass, so the witnesses can record green and a user's case at another motive
+pressure then stops with R6 and no remedy. A `designSpec` multiplies the calls.
+
+Change asked:
+1. In the unit, every door call on an effectively single-component stream carries DECLARED controls
+   (`spec.controls = defaultControls(pair); spec.controls.tolerance = 1e-8` J/(mol K) on PS,
+   `controlsDeclared = true`, `SpecifiedFlash.H:147-150`), announced once; never the mixture's
+   tightened 1e-10 of `IsentropicCore.cpp:352-357` on a pure stream.
+2. Slice E1's first evidence is this scan re-run through the unit's own controls: 0 refusals in 120.
+3. Tell Main as a defect of its own (not this slice, the door is on the path of `valve`, `mixer`,
+   `adiabaticFlash`, the turbine): the plateau's closed form sits at its tolerance.
+4. (E4) asks 1e-9 J/mol on H along PS states whose entropy is met to 1e-9 J/(mol K), that is to about
+   T x 1e-9 = 4e-7 J/mol in H. The outer tolerance is below the inner noise and will stall. Set the
+   diffuser root's tolerance at or above T_d x (the PS tolerance in force), e.g. 1e-6 J/mol (2e-10 of
+   the 4 891 J/mol rise).
+
+### S1-2. "One model with two property sources" hides a factor of 1.7 to 2.2 in steam between the page and the unit
+
+Section 3.1 reason 1 and section 8 say the chapter's formula is the perfect-gas limit of the unit and
+plan to document two differences, 3.3 % and 2.9 %. RUN (the page's own functions,
+`gui/src/ui/methods/lavalNozzle.ts:324-337`, evaluated on the WITNESS duty with the same three
+efficiencies, steam k = 1.30, one gas of 18.015 kg/kmol):
+
+| same duty, same efficiencies | page (dry perfect gas) | unit (package, equilibrium) |
+|---|---|---|
+| jet velocity | 1046.7 m/s | 1143.0 m/s |
+| compression ratio at omega 0.36695 | 3.88 | 5.72 |
+| omega at compression ratio 5.719 | 0.218 | 0.367 |
+| omega at 0.1 bar to 1.01325 bar | 0.0767 (13.0 kg steam/kg) | 0.1695 (5.90 kg steam/kg) |
+| zero-load compression ratio | 16.1 | 21.4 |
+
+(k = 1.33 gives 3.77, 0.208, 0.0707, 15.7.) The same quantity, steam for a duty at 0.95/0.85/0.85, is
+shown on two surfaces with two values that differ by a factor of two, and the design prints neither
+the difference nor its cause (latent heat released in the nozzle at equilibrium, 19 % more kinetic
+energy; the wet recompression; the load's molar mass). CLAUDE.md section 2, "one quantity, one value
+wherever it is shown". The steam-jet heat ratio of `cold-from-heat` is built on the page's function
+(`coldFromHeatFacts.ts:148`) and inherits it.
+
+Change asked: the Theory Guide section and the README of ejector01 carry this table (regenerated by a
+recorder, not typed), with the sentence "same balance, same efficiencies, two property models; the
+unit asks about half the steam of the page; no measurement in hand says which is nearer". The page's
+note at `LavalNozzleTool.tsx:636` and Problem 5 (`:539-542`) say which model they are and point to the
+unit's row. Remove "the page's formula is the perfect-gas limit of the unit's equations" unless the
+limit is shown by a run on a dry gas (an air-driven case on an ideal-gas package would show it and is
+a cheap check value: add it as `ejector06_dry_gas_page_limit` or drop the sentence).
+
+---------------------------------------------------------------------------
+
+## S2 (must change before building)
+
+### S2-1. Inlets priced with `H_real(..., Vapour)` relitigate a settled contract
+
+Section 3.3 prices both inlets with `thermo.H_real / S_real(T, P, z, DensityPhase::Vapour)`. The
+contract (`docs/architecture/settled-contracts.md:135-146`, `:876-896`): an inlet is priced as the
+report prices it, through `flashState::priceState`, at the producer's `vf` for a produced stream and
+through `flashState::resolvedInletVaporFraction` for an authored one; the mixer's reader is the
+pattern (`src/unitOperations/mixer/Mixer.cpp:150-195`). `IsentropicCore.cpp:330-332` says in its own
+words that the door and the (T, P) route can be two surfaces. On this ideal-gas package the two agree
+(the reviewer's chain uses the door's `stateAtTP` reference and returns the designer's digits), so the
+witness cannot see the difference; a knock-out drum's vent on its dew line (ejector02's stage 2) and
+any cubic or steam-table package can.
+Change asked: inlet h and s from `flashState::stateAtTP` / `priceState` at the stream's carried or
+resolved `vf`; the acceptance check stays the refusal. This also answers the design's Q3: a produced
+vent keeps its producer's `vf = 1` (contract `:135`), no re-resolution.
+
+### S2-2. The throat: one quantity, two models, and the KPI name hides it
+
+RUN (`throat.py`): equilibrium maximum G* = 1134.5 kg/(m2 s) at P*/P_m = 0.570 (coarse grid; the
+designer's 1134.6 at 0.5714 stands), d_t = 3.515 mm for the witness flow. Dry perfect gas, k = 1.30:
+G* = 1167.2, P*/P_m = 0.5457, d_t = 3.465 mm. The 2.9 % is in mass flux and area; **the diameter
+differs by 1.4 %**, not 2.9. The isentrope crosses the dew line at P/P_m = 0.863, far upstream of the
+throat, so the equilibrium throat holds 2.3 % liquid that the design itself says a real nozzle does
+not form in time (B7, N4). For the same steam state the page (`motiveThroatDiameter`,
+`LavalNozzleTool.tsx:542`) and the unit would show two fluxes under one name.
+Change asked:
+* No KPI named `G_throat`, `A_throat`, `d_throat`, `P_throat`, `criticalPressureRatio`,
+  `areaRatio_nozzle` without its model in the name: `*_equilibrium`.
+* The unit also prices the DRY limit from the package's own vapour branch (the isentrope of the
+  vapour phase alone, `S_real/H_real/density(..., Vapour)` with no flash: no new door, nothing in
+  `src/thermo/`), as `*_dryVapour`, and prints the pair as a bracket: "a real nozzle lies between,
+  nearer the dry value at the throat". Where the vapour branch has no state, the dry row is absent and
+  said so. The page's perfect-gas number is then the constant-k approximation of the unit's dry row,
+  and the two surfaces agree by construction.
+* The "choked" test (R5) uses the dry row when it exists (it is the larger flux and the lower P*).
+* If the builder cannot afford the dry row in E2, publish NO diameter (the designer's own fallback in
+  10.B): the flux bracket is the teaching content, the millimetres are not.
+
+### S2-3. The gate re-adds the unit's own printed chain
+
+Rows (b), (c), (d), (f) of section 6 check numbers the unit prints against other numbers the unit
+prints. They catch a conversion slip only if the printing code does not share it, and they are blind
+to the defect this code base actually had: a condensing state priced as dry vapour with every balance
+closed (C493, the turbine of `proxy01_gas_loop`, BRAIN "Flowsheets" row). Here the mixed stream is
+95.0 % vapour and the nozzle exit 83.4 %: priced dry, P_out is wrong and rows (a)-(h) stay green.
+Independent rows today: (a) omega from the stream table, (e) the ledger, (g) the reversible limit.
+Change asked (the gate still READS published output and runs nothing):
+* A props sibling case, `tutorials/props/thermo/flashSpecNN_ejector01_chain`, holding the five
+  states of ejector01 as `flashSpec` operations (PS nozzle from the motive state; PH nozzle exit;
+  PH mixed stream; PS at the published P_out on the mixed entropy; PH discharge). The suite runs and
+  pins it like any props case.
+* New gate rows read BOTH outputs: (i) the sibling's typed inputs equal the unit's published KPIs
+  (P_out, h_nozzleExit, h_mixed, s_mixed, to 1e-9); (j) the sibling's T and vapour fraction at the
+  nozzle exit and in the mixed stream equal `T_nozzleExit`, `vf_nozzleExit`, `T_mixed`, `vf_mixed`;
+  (k) H(P_out, s_mixed) of the sibling minus `h_mixed` equals `eta_diffuser` x `V_mixed`^2/2 with
+  the mixture's molar mass taken from the STREAM TABLE (mass flow over molar flow), to 1e-6;
+  (l) the sibling's discharge T equals the stream table's. Row (k) is the one that recomputes P_out
+  by a route the unit did not print.
+* Sabotage added: price the mixed stream with `vf = 1` forced; rows (j), (k) go red, mass and energy
+  green.
+* Row (e) compares the sum of the three parts with the ledger's row within the ledger's own
+  `tolerance_W_per_K` column (`reports/balances/entropyBalance_byUnit.csv`, 1e-3 W/K scale in the
+  reviewer's train run), not 1e-9 relative: the ledger re-prices rounded published states.
+
+### S2-4. N6 and A2 put another model's handbook figures into this unit's run output
+
+N6 prints "about 90 percent" for curves this unit does not compute and then says it does not apply.
+A2 uses the plotted range of those curves (compression ratio up to 10) as an advisory threshold: the
+range of a figure for constant-area mixing is not a limit of this model or of a machine. The curves'
+primary (DeFrate and Hoerl 1959) was read by nobody; the handbook is the secondary (CLAUDE.md
+section 7).
+Change asked: delete N6. A2 keeps no number from the handbook; it fires on the unit's own limit
+("P_out is above 70 % of this stage's zero-load pressure: the steam per kg of load rises steeply;
+stages in series with a condenser between them are the usual answer", the 70 % declared in the
+source as a teaching threshold). The handbook sentence lives ONLY in the Theory Guide, as context,
+worded: "The handbook's design curves (Section 10, pp. 10-50 to 10-51, after DeFrate and Hoerl 1959,
+whose paper was not read) are computed for constant-AREA mixing of a perfect gas and it reports
+measured ratios of about 90 percent of them. This unit mixes at constant pressure; that figure does
+not apply to it and it was held to no measurement."
+
+### S2-5. Honest wording of the hypothesis, in the run and in the guide
+
+N1 and N2 as designed say "declared" and "constant pressure" but not what the reader must not
+conclude. Wording asked, once per unit:
+`[ejector] '<u>': a balance with three DECLARED efficiencies (nozzle, mixing, diffuser); the load is
+taken at rest and mixes at the suction pressure; every state at homogeneous phase equilibrium; no
+geometry. P_out is what these efficiencies imply, not the performance of a built ejector. Held to no
+measured ejector.`
+The Theory Guide adds, with the reviewer's RUN numbers or the builder's re-run of them:
+* The mixed stream enters the diffuser supersonic: V_x = 770.9 m/s against an equilibrium sound
+  speed of 379.8 m/s (finite difference of the door's own density on the mixed isentrope), ratio
+  2.03; frozen perfect-gas estimate 1.82.
+* By the perfect-gas normal-shock relations of the chapter itself (k = 1.32), one loss-free normal
+  shock followed by loss-free subsonic diffusion is worth eta_d = 0.84 at Mach 1.82, 0.78 at 2.03 and
+  0.69 at the zero-load jet (Mach 2.39). The declared 0.85 therefore leaves nothing for friction at
+  the witness and is above a single shock at low load. With eta_d = 0.78 the witness gives
+  50 544 Pa (5.05) instead of 57 189; with 0.69 the zero-load limit is 1.307 bar (13.1) instead of
+  2.142 (21.4). `P_out_zeroLoad` is the limit of THIS MODEL at the declared efficiencies; the design's
+  sentence "cannot be reached by this stage with this steam at any steam flow" must say "by this
+  model".
+* The stage reaches omega/omega_rev = 0.185 of the reversible turbine-compressor entrainment at its
+  own P_out (456.7 kJ/kg of motive available, 229.7 kJ/kg of load needed; RUN).
+Is the witness an optimistic machine? It cannot be settled from the sources in hand. By the internal
+measures above it is the optimistic one of the two models the repository will hold (S1-2) and its
+diffuser efficiency sits at the single-shock value. So no README, lesson or guide may call
+0.95/0.85/0.85 "typical"; they are "the chapter's assumed values".
+
+### S2-6. The landing: more absence sentences than the design lists
+
+Confirmed: `bin/curate/check_lesson_absence_claims.py:227-234` holds both rows; `git grep -i ejector
+-- src` and `-i "laval\|converging-diverging" -- src` return nothing today. The design names four
+lesson sentences. Sites that state the absence (all must change in the same lote):
+* `gui/src/ui/methods/LavalNozzleTool.tsx:26`, `:636`
+* `gui/src/ui/methods/lavalNozzleLesson.ts:23`, `:368` (title "No engine run of a nozzle or an ejector.")
+* `gui/src/ui/methods/lavalNozzle.ts:20` (not in the design)
+* `gui/src/ui/methods/registry.ts:3279` (not in the design; `generated/methodTools.json` follows)
+* `docs/theoryGuide.tex:43905`; `:44021` ("motive nozzle is not computed": still true of the page,
+  say so); `:29566` (cold-from-heat)
+* `docs/ai/capabilities/heat-pressure.md:13` ("NOTHING in the engine: there is no nozzle unit and no
+  ejector unit ... Missing: a nozzle or ejector in a flowsheet, real-gas and condensing steam in the
+  nozzle"), and its generated copies `docs/ai/capabilities.md:38`, `docs/ai/start-bundle.md:626`
+  (source `bin/curate/capability_index.py`). The design adds a row; it must also REWRITE this one.
+* Still true and to be kept, but re-read: `docs/eduToolsGuide.tex:1440-1441` and
+  `coldFromHeatLesson.ts:314` (the page's steam jet is the dry perfect-gas function).
+The nozzle row of the gate (`:227-230`) stays (there is still no nozzle unit); the ejector row is
+replaced by a `present` row for the new sentence, not deleted. The source file must avoid the words
+of the nozzle row's expression, as the design says.
+
+### S2-7. The anchor: acceptable as an open item only if it is written as one
+
+MinMax (CLAUDE.md section 2) asks one experimental anchor per model family. Judgement: the unit is a
+balance with declared efficiencies, the same epistemic class as `turbine` and `compressor` with a
+declared `eta`; what an experiment would anchor is the VALUES of the efficiencies, and with three
+free numbers one measured point is a fit, not a validation. Shipping it with "closures, identities,
+the reversible limit; no experimental anchor" is acceptable. Making constant-area mixing the model
+would not give an anchor: the handbook's curves are calculated, its "90 percent" is a summary and not
+a data point, no curve point is in hand, and the curves assume one perfect gas of equal molar mass
+and temperature, which a condensing steam stage cannot meet. It would buy a model-to-model row at the
+price of a larger slice.
+Change asked: C777-A1 becomes a `BACKLOG.tsv` row in the lote (the design names it only in prose),
+stating the paper that must be READ with measured entrainment ratios; the validation table row and
+BRAIN's line say "no experimental anchor"; and the dry-gas check value of S1-2 is added because it
+is logic, costs one case, and is the only way to show the page and the unit are one balance.
+
+---------------------------------------------------------------------------
+
+## S3 (should change)
+
+S3-1. **R5 refuses a case the equations solve.** E1-E5 do not use choking; an unchoked jet
+(P_s/P_m above about 0.55) is a legitimate low-ratio thermocompressor. Make it an announcement and a
+sizing branch ("converging nozzle: the exit is the smallest section"), and turn `ejector05` into a
+witness of that branch, or keep the refusal and say in the Theory Guide that it is a scope choice.
+
+S3-2. **Missing refusals and advisories.** (a) Zero suction flow or zero motive flow: the mixed
+composition is undefined; name it (R9: "no load: read P_out_zeroLoad", or compute on z_m).
+(b) A nozzle exit below the triple point of the condensing component (water: suction under about 612 Pa, the
+builder reads the value from `water.dat`; inside the door's window that starts at 100 Pa): equilibrium there is ice, the package continues the
+liquid; announce or refuse by name. (c) The equilibrium ratio V_x/c of the mixed stream as a KPI
+(`machEquilibrium_mixed`, from two PS calls the diffuser root already makes) with the note of S2-5.
+(d) `omega_over_reversible` as a KPI: the one figure of merit a reader can compare with any source.
+(e) A wet motive steam is refused by R4; real motive steam is often slightly wet and the door prices
+it: say in the refusal that this is a scope choice. "Discharge below suction" needs no refusal: P_d
+tends to P_s from above as the load grows (RUN: omega 3.67 gives 11 916 Pa).
+
+S3-3. **Near-pure wet streams are slow and, at the limit, refused.** RUN (`trace.py`): steam with a
+mole fraction of N2 of 1e-5 or less at 0.1 bar, wet: the door answers after 137 iterations and 346
+flashes per state (9 to 18 iterations at 1e-2 to 1e-4), the vapour fraction drifting in the sixth
+digit at 1e-10; with 1e-12 of air the PH state is refused ("residual 129 against 1e-06"). A stream
+at 0.999+ water is NOT taken as pure by the door's plateau test. Consequence: motive steam declared
+with a trace of inerts, or a designSpec driving the load fraction toward zero, costs about 20 times
+more per state. Say it in the Theory Guide's validity paragraph and in R6's text; E7 must be computed
+on z_m exactly as designed (confirmed: 214 224 Pa), never as a limit of small loads.
+
+S3-4. **N4 covers the throat only.** The same equilibrium assumption gives the jet its latent heat
+(16.6 % of the steam condensed at the nozzle exit). Word N4 for both: throat nearer the dry value,
+exit nearer equilibrium, the difference inside eta_nozzle.
+
+S3-5. **Second-law and exergy ledgers.** The design names the entropy ledger; the run also writes
+`reports/balances/exergyBalance_byUnit.csv` and the laws summary judges it. The unit's row there is
+T0 x Sgen; name it in section 8 and in the README (mixing is 78 % of the destruction).
+
+S3-6. **Folders.** `src/unitOperations/ejector/` is justified: `valve/` is the precedent of one unit
+in its own folder, `rotating/` means shaft machines and `mixer/` units raise no pressure.
+`tutorials/steady/vacuum/` is NOT: it names a duty, the announced thermocompressor case (C776) is not
+a vacuum duty, and no other vacuum unit exists. Use `tutorials/steady/rotating/` only as the fallback
+the design names; preferred is a category named after the unit (`tutorials/steady/ejector/`) if Q1
+shows a category costs a line. Check `bin/curate/check_energy_boundary_pinned.py:183-185` and
+`check_unit_acceptance.py` for per-case or per-unit tables the new cases must join (not verified).
+
+S3-7. **The design's B2 number.** "168.48 K" is the turbine at `eta 0.95`; at `eta 1.0` the same run
+says 153.02 K. Quote the efficiency with the number when telling Main.
+
+---------------------------------------------------------------------------
+
+## Answers to the seven checks
+
+1. **Physics.** Reproduced (RUN `chain.py`): omega 0.366948; isentropic drop 687 646 J/kg; jet
+   1143.03 m/s; nozzle exit 318.956 K, 83.41 % vapour; V_x 770.93 m/s; kinetic energy to the diffuser
+   297 169 J/kg; mixed stream 316.239 K, 95.04 % vapour; P_out 57 188.86 Pa (5.7189); T_out_isen
+   398.175 K; T_out 423.607 K; discharge enthalpy -207 539.27 J/mol equal to the flow-weighted mix
+   (difference 0 at the printed digits); entropy production 1.1866 + 9.9763 + 1.6331 = 12.7959 W/K,
+   equal to the whole-unit balance to 1e-14. Zero load 214 224 Pa (21.42). P_out rises monotonically
+   with motive flow (0.8 to 400 kmol/h: 23 430, 33 224, 57 189, 101 326, 144 219, 192 531, 211 895 Pa)
+   toward that limit; 4.762 kmol/h gives 101 325.5 Pa, the design's one-stage row. Each entropy term
+   stayed non-negative in nine probes (efficiencies 1/1/1 and 0.3/0.3/0.3, eta_d 0.05, loads at 600 K
+   and 1200 K, ten times the load, 5 % of it, dry air): no declared efficiency in (0, 1] made one
+   negative; the smallest are round-off zeros of order -1e-10 W/K, inside row (e)'s band. The
+   hypothesis is defensible as a balance with declared efficiencies; what it promises is in S2-5,
+   the anchor in S2-7.
+2. **Throat.** One quantity under two models; S2-2.
+3. **Doors.** `specifiedFlash` is public and already called by units the same way
+   (`valve/Valve.cpp:161`, `mixer/Mixer.cpp:542`, `flash/AdiabaticFlash.cpp:196`,
+   `reactor/ReactorOutlet.cpp:378`, `mixer/ReagentDoser.cpp:284`, `rotating/IsentropicCore.cpp:360`).
+   Turbine failure reproduced (RUN: `turbine`, pure water 2.2 kmol/h, 8 bar, 453.15 K, `P_out 0.1
+   bar`, `eta 1.0`, this package: exit 2, "fully condensed (subcooled liquid at 153.02 K, 0.1000
+   bar)", `RUN_REFUSED` in `reports/laws/summary.csv`); the door answers the same question with
+   318.956 K and 81.97 % vapour. The ejector's direct call AVOIDS that failure (it is the single-
+   component branch of `IsentropicCore.cpp:330-339`, which never reaches the door) and SHARES two
+   weaknesses of the door itself: S1-1 and S3-3. On the wet three-component mixed stream the door was
+   robust in every reviewer call (some hundreds).
+4. **Specification mode.** Yes, the smallest honest interface. `demandDriven` is written nowhere
+   (`Flowsheet.cpp:1727-1743`, `ProcessStream.H:207` are its only two mentions). A `designSpec` on a
+   feed's flow against a unit quantity ships today: `evaporator03_co_current/system/outerDict`
+   (two manipulated, two targets, one of them `streams.liveSteam.F`), and a target on a machine's
+   `P_out` in `compressor02_designspec_pout`; ten shipped outer dictionaries manipulate a
+   `streams.<name>.F`. P_out(m_m) is monotone (RUN above), so the search is well posed, PROVIDED
+   S1-1 is fixed: a refusal inside a finite-difference step kills the driver. Missing refusals and
+   advisories: S3-1, S3-2.
+5. **Balances and flowsheet.** Two inlets, one outlet, no duty and no shaft is the adiabatic mixer's
+   shape and the report closes it on the published streams; the entropy and exergy ledgers write a
+   row per unit from the streams, so they see it without any work by the unit. The train IS buildable
+   (RUN: d1 at 0.30 bar and 402.8 K, 1.6683 kmol/h, through `condenser` with `outletT 313 K` and
+   `isothermalFlash` with an empty `operation {}`: exit 0; vent 0.46044 kmol/h, 12.065 kg/h, 24.42 mol
+   % water; condensate 1.20786 kmol/h; mass 100.000 %, elements 0.0000 %, energy residuals 1e-11 kW,
+   second law and exergy HOLD), matching the designer's hand numbers. Inlet pricing: S2-1.
+6. **Gate.** Reads published output; catches the mole/mass slip of omega (real); the rest re-adds the
+   unit's own chain. S2-3.
+7. **Landing.** S2-6, S3-6.
+
+## What was verified and found right, and what could not be checked
+
+Right: every number of the witness table and arithmetic of section 5.1 to the digits printed; the
+zero-load limit; the one-stage steam flow; the train's vent and condensate; B1's and B2's engine
+readings as far as run (B2 reproduced); B4; B5's two gate rows; the non-negativity argument of
+section 7 on every probe; the equations (E1)-(E5) are the chapter's model term for term
+(`docs/theoryGuide.tex:43995-44005`, `lavalNozzle.ts:324-337`); the dictionary block follows the
+family's grammar; no reserved energy-item name is used; `src/thermo/` and `data/standards/` are not
+touched by anything in the design or asked here (the dry-throat row of S2-2 uses existing public
+members only).
+Not checked: IF97 figures of B1 (665.78 kJ/kg) and the README's steam-table paragraph; the liquid-
+density door at the throat (Q4); whether the plateau residual of S1-1 is the same on a steam-table
+package; `kpiUnits`, `headline`, acceptance-port and property-source table mechanics; the Makefile's
+discovery of a new folder (Q1); `check_energy_boundary_pinned` and `check_unit_acceptance` tables;
+the two-stage `designSpec` itself (no ejector exists to drive); any measured ejector, and whether
+real stages do omega 0.37 at a compression ratio of 5.7: no source was read here and none is cited.

@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 336 records already exist
+## 1. Why an index, when 343 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 336 design records, **233 state a rejected alternative and 103 do not** —
+- Of 343 design records, **238 state a rejected alternative and 105 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -438,6 +438,13 @@ is this index failing its own purpose; they move below with their rulings.
 | [`extended-uniquac-thomsen1996.md`](../design/extended-uniquac-thomsen1996.md) | DESIGN | yes | **2026-12-23, extended UNIQUAC as built (slices X1, X2)** -- one excess Gibbs function per set (Thomsen 1996, then 1999 and Garcia 2006, the last removed on 2026-12-24) as a per-ion activity model; the heat of mixing enters the liquid enthalpy only where the model supplies the temperature derivative of every interaction; solids, a second liquid and a molecular backbone refused by name |
 | [`case-ladders.md`](../design/case-ladders.md) | LIST | no | **2026-12-23, C1026/C1028** -- the canonical cases of each family in the order a student climbs, one difficulty per step, with a `keep` column that names the 101 cases of the default list; it changes no tier, path or case: the tiers are applied from it |
 | [`c218-extractor-hardware.md`](../design/c218-extractor-hardware.md) | DESIGN | no | **2026-12-25, C218 and C219 DESIGNED and BUILT the same day** -- a chapter `extractor-hardware` after `hunter-nash`: from ideal extraction stages to a vessel, by the drop, the slip relation (held to seven measured runs of another pair of liquids), the flooding point, a diameter that stays a range (1.0 to 2.3 m, with the loads of seven test columns that ran with the same liquids as a second route), the height from read values, and the settler. The engine sizes no extractor; the arithmetic is the recorder's and each card says so. No engine change; its last section says what the build changed. |
+| [`c777-ejector-unit.md`](../design/c777-ejector-unit.md) | DESIGN | no | **2026-12-26, C777 DESIGNED, REVIEWED and BUILT** (unit operation `ejector`, cases ejector01 to 07, gate `check_ejector`) -- a steam jet as a balance: an isentropic nozzle, mixing at one pressure and a diffuser, each with an efficiency the case declares; the outlet pressure or the entrainment is the answer; every state priced on the property door, so wet steam is allowed and a dry perfect gas is not used (it understates the jet, 706 against 925 kJ/kg). No geometry, no curve of a tested machine; no measured ejector stands behind it. Review: [`2026-12-26-c777-ejector-review.md`](../reviews/2026-12-26-c777-ejector-review.md). |
+| [`c706-time-profiles.md`](../design/c706-time-profiles.md) | DESIGN | yes | **2026-12-26, C706 DESIGNED, REVIEWED and BUILT** -- each written instant of a fixed bed carries its profile along the bed in the `<t>/` directory (case batch30), read by the glass adsorption column; no golden moved. Review: [`2026-12-26-c706-review.md`](../reviews/2026-12-26-c706-review.md). |
+| [`c708-c709-diafilter.md`](../design/c708-c709-diafilter.md) | DESIGN | yes | **2026-12-26, C708 and C709 DESIGNED, REVIEWED and BUILT** -- the batch diafilter reads one density law along the run, so one state has one volume (04 and 04b both 45.314 L), and a recipe changes `diafiltrateRatio` between 0 and 1 while it runs (case diafilter05); a run is a chain of arcs with closures over all of them. Contract: settled-contracts.md, ONE MEMBRANE BATCH, SEVERAL ARCS. Review: [`2026-12-26-c708-c709-review.md`](../reviews/2026-12-26-c708-c709-review.md). |
+| [`c677-rate-based-reaction.md`](../design/c677-rate-based-reaction.md) | DESIGN | yes | **2026-12-26, C677 DESIGNED, REVIEWED, BUILT IN PART** -- rate-based columns with feeds, products and reaction. Built: absorption factor and HETP (S0), film profile (S0b), `locus liquid;` with the reaction inside the film (S1, packedAbsorber08), the segment's kernel apart (D0), a feed and two products (D1, ratebased07). Waiting: the energy of a reactive film (S3, on the heat of solution, C1083); three components (D2), reaction in distillation (D3) and the four measured runs that are refused (S2) are later and named. Review: [`2026-12-26-c677-review.md`](../reviews/2026-12-26-c677-review.md). |
+| [`c1004-e1-wet-turbine.md`](../design/c1004-e1-wet-turbine.md) | DESIGN | yes | **2026-12-26, C1004 E1 DESIGNED, REVIEWED and BUILT** -- a turbine stage takes wet steam and expands inside the dome on the property door, with a declared limit of liquid at the outlet that warns and moves no number (cases turbine06 to 08, stages04; gate `check_turbine_wet_inlet`). Review: [`2026-12-26-c1004-e1-review.md`](../reviews/2026-12-26-c1004-e1-review.md). |
+| [`c777-vacuum-chapter.md`](../design/c777-vacuum-chapter.md) | DESIGN | no | **2026-12-26, C777 part 2 DESIGNED and BUILT** (chapter `vacuum-system`, cases vacuum01 and vacuum02) -- the vacuum system of a column: the leak declared and measured by a pressure-rise test, the vapor the air carries, one to three ejector stages and the condensers between them, the pressure between stages, another leak on held steam, and pumps on one line of energy cost. The leak and every efficiency are declared; no correlation of leakage is cited for a number. |
+| [`c1081-model-fitting.md`](../design/c1081-model-fitting.md) | DESIGN | yes | **2026-12-26, C1081 DESIGNED, in construction** (chapter `model-fitting`) -- how a thermodynamic model is fitted to many measurements as a neural network is trained: one table serving every kind of measurement, the chain rule by hand, families weighted alike, freedom kept only if it earns it on data never seen, whole salts and ions held out. Its small examples are its own; the slots of the real fit stay closed until that set and its case land. |
 
 ### Historical
 
@@ -490,7 +497,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**103 of 336 records state no rejected alternative.**  For a FORUM or a STUDY
+**105 of 343 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
