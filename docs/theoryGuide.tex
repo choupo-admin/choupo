@@ -4497,6 +4497,32 @@ For [C$_6$mim][NTf$_2$] the law is eq.~2 of Chirico et al., Pure Appl.\ Chem.\
 (tutorial \code{ionicLiquid01\_nonvolatile\_heater\_flash}; record shape in
 \code{docs/design/nonvolatile-liquid-records.md}).
 
+\subsubsection{An assumed enthalpy datum for a conserved non-volatile liquid}\label{sec:assumed-enthalpy-datum}
+Every stream enthalpy is referred to the elements at 298.15\,K, so a
+component needs a formation enthalpy before any energy balance can price it.
+For most ionic liquids none has been measured.  A record may then declare
+\code{assumedEnthalpyDatum pureLiquid;}: the component's molar enthalpy is
+\begin{equation}
+  h_i(T) = h_i^\ast + \int_{298.15\,\mathrm{K}}^{T} c_{p,i}^{\mathrm{L}}\,\mathrm{d}T',
+  \qquad h_i^\ast \equiv 0\ \text{(assumed)},
+\end{equation}
+on the liquid only.  The liquid has no saturation line, so its pressure term
+is taken from $P_\mathrm{ref} = 0.1$\,MPa, the pressure its laws were measured
+at: $h_i$ gains $\int_{P_\mathrm{ref}}^{P} v_i(1-\alpha_i T)\,\mathrm{d}P = v_i(1-\alpha_i T)(P-P_\mathrm{ref})$,
+$v_i$ and $\alpha_i$ from the record's density law.  Over a unit the component contributes
+$(F_{i,\mathrm{out}} - F_{i,\mathrm{in}})\,h_i^\ast$ plus its sensible terms, so the
+stipulated $h_i^\ast$ cancels exactly when the unit conserves the component.
+The engine therefore enforces conservation: after every unit the flowsheet
+compares the component's amount in and out (relative $10^{-9}$) and refuses the
+run by name if they differ; a reaction heat with the component at
+$\nu_i \ne 0$, its gas, solid and ideal-gas legs and its entropy of formation are
+refused, each refusal ending with the sentence that a measured or estimated
+enthalpy of formation is what is missing.  The run, the energy report and
+\code{energyBalance\_byUnit.csv} say that the datum is assumed.  Validity: a
+flowsheet in which the component is conserved and liquid.  Gate
+\code{check\_assumed\_enthalpy\_datum}: the plant residual and every unit row are
+unchanged when $h_i^\ast$ is moved by $-400$ and $+1000$\,kJ/mol.
+
 \subsection{The reference leaf and the liquid branch}\label{sec:liquid-density-reference-leaf}
 
 \paragraph{\code{referenceEquation}, by the fact.}  A Helmholtz record in

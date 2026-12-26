@@ -22172,25 +22172,26 @@ Before the 2026-08-09 heater fix the sensible inversion happened to track the gl
 \tutwhat{An ionic liquid as a non-volatile liquid: pump, heater and vacuum flash of [C6mim][NTf2]}
 \tutreadme{An ionic liquid as what it is in a process: a liquid that does not evaporate. The component is the IUPAC reference ionic liquid, 1-hexyl-3-methylimidazolium bis[(trifluoromethyl)sulfonyl]amide, [C6mim][NTf2] (data/standards/components/C6mimNTf2.dat). Its vapour pressure, measured by Knudsen effusion, is 0.17 Pa at 494 K; its record holds only liquid properties: no critical constants, no boiling point, no ideal-gas heat capacity, no vapour-pressure law.}
 \tutreadme{feed 2 kmol/h (894.8 kg/h), 298.15 K, 1 bar $\to$ P1 pump, dP 3 bar, eta 0.7 $\to$ H1 heater, Q 20 kW $\to$ F1 isothermal flash, 350 K, 5 kPa (a vacuum regenerator) $\to$ lean (liquid) + vapour}
-\tutreadme{1. Pump. rho(298.15 K) = 1640.95 - 0.9012 x 298.15 = 1372.26 kg/m3, so v = 0.447411 / 1372.26 = 3.26039e-4 m3/mol (the run: v\_molar\_liq 3.26039e-4). W\_shaft = F v dP / eta = 0.5556 x 3.26039e-4 x 3e5 / 0.7 = 77.63 W (the run: 77.6284 W). Against the density MEASURED on the dried IUPAC sample, 1372.1 kg/m3 (Widegren \& Magee 2007, Table 2), the volume differs by 0.012 \%, inside the 0.1 \% uncertainty of the law: this is the case's anchor row in expected. 2. Heater. Q / F = 20 kW / 0.5556 mol/s = 36 000 J/mol must equal the integral of eq. 1 from the pump's outlet, 298.2164 K, to T\_out. Solving that integral by bisection gives T\_out = 353.7291 K (the run: 353.729147 K); the mean Cp over the step is 648.5 J/(mol K). The heater closes against the calorimetric Cp to the solver's tolerance. 3. Flash. K = 0, so V/F = 0 at any temperature and pressure: the regenerator returns the whole liquid (lean 2 kmol/h, vapour 0). Its duty is the liquid cooled from 353.729 to 350 K: F x integral of Cp = -1.3757 kW (the run: -1.37565 kW).}
-\tutreadme{The plant's energy report is REFUSED, by name: the record has no formation enthalpy (none was measured for this ionic liquid in the sources read), and the engine prices every stream on the elements datum. The heater and the flash solve on the liquid Cp, announced as the sensible path; the per-unit rows of reports/balances/energyBalance\_byUnit.csv are gap. An adiabatic flash of this liquid is refused for the same reason: its (P, H) search prices states on that datum. The two ways out are written in docs/design/nonvolatile-liquid-records.md, section 4.}
+\tutreadme{With F = 2 kmol/h = 0.5556 mol/s, M = 447.411 g/mol, and the liquid's enthalpy h(T, P) = (assumed 0) + integral of eq. 1 from 298.15 K + v (1 - alpha T) (P - 0.1 MPa), v = M / rho(T) and alpha = 0.9012 / rho(T) from the density law (the pressure term of a liquid whose laws were measured at 0.1 MPa):}
+\tutreadme{1. Pump. rho(298.15 K) = 1640.95 - 0.9012 x 298.15 = 1372.26 kg/m3, so v = 3.26039e-4 m3/mol (the run: v\_molar\_liq 3.26039e-4) and W\_shaft = F v dP / eta = 77.63 W. The discharge is the state whose h rose by W\_shaft / F: the loss (23.3 W) and the part alpha T of the useful work (10.6 W) warm the liquid, the rest is the pressure term, so T\_out = 298.2467 K (the run: 298.246691 K). Against the density MEASURED on the dried IUPAC sample, 1372.1 kg/m3 (Widegren \& Magee 2007, Table 2), the volume differs by 0.012 \%, inside the 0.1 \% uncertainty of the law: the case's anchor row in expected. 2. Heater. Q / F = 36 000 J/mol at 4 bar from 298.2467 K: solving h(T\_out) - h(T\_in) = 36 000 J/mol by bisection gives 353.7604 K (the run: 353.760370 K). The heater closes against the calorimetric Cp. 3. Flash. K = 0, so V/F = 0 at any temperature and pressure: the regenerator returns the whole liquid (lean 2 kmol/h, vapour 0). Its duty is F [h(350 K, 5 kPa) - h(353.760 K, 4 bar)] = -1.4436 kW (the run: -1.44357 kW), the same number in the unit, the energy report and the cooling-water allocation.}
+\tutreadme{The record has no measured formation enthalpy, so it declares assumedEnthalpyDatum pureLiquid;: h = 0 for the pure liquid at 298.15 K, origin assumed. That constant cancels from every balance because the component is conserved in every unit, which the flowsheet checks after each one; the run and reports/balances/energyBalance\_byUnit.csv say so. The plant balance closes (globalEnergyBoundary: residual below 1e-7 kW on 21.5 kW exchanged). Gate check\_assumed\_enthalpy\_datum repeats this case with the constant at -400 and +1000 kJ/mol and finds every row unchanged, and shows a reactor that consumes the liquid refused by name. Its entropy and exergy rows are refused: no entropy of formation is assumed.}
 \tutreadme{$\ast$ Chirico, R.D.; Diky, V.; Magee, J.W.; Frenkel, M.; Marsh, K.N. Pure Appl. Chem. 81 (2009) 791-828, doi:10.1351/PAC-REP-08-09-22 (IUPAC Technical Report, Part 2: critical evaluation and recommended values). $\ast$ Widegren, J.A.; Magee, J.W. J. Chem. Eng. Data 52 (2007) 2331-2338, doi:10.1021/je700329a.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000555555555556}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{hot}{F}{0.000555555555556}
-\goldrow{stream}{hot}{T}{353.729147241}
+\goldrow{stream}{hot}{T}{353.760370495}
 \goldrow{stream}{lean}{F}{0.000555555555556}
 \goldrow{stream}{lean}{T}{350}
 \goldrow{stream}{pumped}{F}{0.000555555555556}
-\goldrow{stream}{pumped}{T}{298.216369555}
+\goldrow{stream}{pumped}{T}{298.246691233}
 \goldrow{stream}{vapour}{F}{0}
 \goldrow{stream}{vapour}{T}{350}
 \goldrow{kpi}{F1}{F\_alpha}{0.000555555555556}
 \goldrow{kpi}{F1}{F\_beta}{0}
 \goldrow{kpi}{F1}{F\_in}{0.000555555555556}
 \goldrow{kpi}{F1}{P}{5000}
-\goldmore{41}
+\goldmore{47}
 \end{tutgolden}
 
 \clearpage

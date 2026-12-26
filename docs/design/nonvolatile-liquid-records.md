@@ -36,6 +36,7 @@ the liquid passes through, and none of them may go through an ideal-gas route.
 | `liquidThermalConductivity`, `surfaceTension` | when measured | the existing laws | absent = a unit that needs it refuses by name |
 | `provenance { <property> { origin; method; citation; reviewStatus; } }` | yes, one entry per law | the five-axes vocabulary | per-value source |
 | `standardThermochemistry` | when MEASURED (combustion calorimetry) | `dHf_298; s_298; referenceState pureLiquid;` | see section 4 |
+| `assumedEnthalpyDatum pureLiquid;` | when no formation enthalpy is measured | one line, `origin assumed` in provenance | section 4: an identity for a conserved liquid |
 
 What the record must NOT hold: `Tc`, `Pc`, `omega`, `Tb`, `HvapTb`, an
 ideal-gas heat capacity, a vapour-pressure law, or a `Vliq` beside a
@@ -62,34 +63,57 @@ polynomial law, and announced outside.  `Vliq()` is derived from the law at
 298.15 K for its other readers; a record with both is refused.  No pressure
 term: the Tait correction of IL densities is about 0.05 %/MPa.
 
-## 4. The enthalpy datum: OPEN
+## 4. The enthalpy datum: an ASSUMED one, as an identity (ruled 2026-12-26)
 
 The engine carries ONE enthalpy datum, the elements at 298.15 K (settled
-contract), and prices every stream on it.  A component with no formation
-enthalpy therefore makes every energy-balance row it touches a named gap, and
-the plant's `globalEnergyBoundary` is REFUSED.  The unit itself still solves:
-the heater integrates the liquid Cp on its announced sensible path, and the
-flash is isothermal.
+contract).  A component with no formation enthalpy made every energy-balance
+row it touched a named gap and the plant's `globalEnergyBoundary` REFUSED.
+Measured formation enthalpies exist for few ionic liquids (the open sources
+read for [C6mim][NTf2] give none), so a table of such records would mostly
+lack it.
 
-Measured formation enthalpies exist for few ionic liquids; the open sources
-this lote read give none for [C6mim][NTf2].  So a table of several hundred
-records will mostly lack the datum, and the class's heat balances will be
-refused unless one of these is decided:
+**The ruling: the conserved-offset route, as an identity and nothing more.**
+A record may say, in one plain line,
 
-* **(a) data only**: ship formation enthalpies where combustion calorimetry
-  exists, and accept a refused energy report elsewhere;
-* **(b) a conserved-offset rule in the energy report**: when a component
-  without a datum is conserved across a unit (no reaction consumes or produces
-  it), its unknown formation term multiplies zero, so the unit's dH is exact
-  on its sensible enthalpy alone; the report would price it so, announced, and
-  keep refusing every unit or boundary where it is not conserved.  This is an
-  identity, not a second datum, but it changes the path every case's energy
-  report goes through, so it needs the owner's ruling on the settled contract
-  and a full sweep.
+    assumedEnthalpyDatum  pureLiquid;
 
-Until then, a case with such a liquid shows its heater duty against the
-integral of the record's Cp (the measured anchor) and its energy report says
-REFUSED, naming the component.
+and the component is then placed at h = 0 for its pure liquid at 298.15 K
+(plus its liquid Cp integral), `origin assumed` in its provenance.  Why the
+word and not "no block plus `role nonvolatile`": the implicit rule would have
+moved the energy reports of every existing non-volatile record without a
+datum (`dowthermA`, `hitecSalt`, ...), and a datum must be chosen by whoever
+curates the record, never inferred.  The reader refuses it beside a
+`standardThermochemistry` block, on any role but `nonvolatile`, with any word
+but `pureLiquid`, and without a liquid Cp.
+
+Why it is an identity: every balance is a difference over a unit.  The
+component's term is (F_out - F_in) x (constant + sensible); the constant
+multiplies F_out - F_in, which is zero wherever the component is conserved.
+So the engine enforces exactly that:
+
+* after every unit the flowsheet compares the component's amount in and out
+  (fluid and solid, relative 1e-9) and REFUSES the run, naming the unit, if
+  they differ (`Flowsheet.cpp`, runUnit);
+* a reaction heat with the component at nu != 0 is refused (`ReactionHeat.cpp`);
+* its gas, solid and ideal-gas legs and every entropy of formation are
+  refused (`Component::assumedDatumRefusal`): no Gibbs balance, no entropy or
+  exergy row is priced from it;
+* the run says it (an advisory), the energy report prints it, and
+  `energyBalance_byUnit.csv` carries a `# assumed enthalpy datum:` line.
+
+Its pressure term: such a liquid has no saturation line, so its base
+surface is the liquid at P_ref = 0.1 MPa (the pressure its Cp and density
+laws were measured at) and h carries v (1 - alpha T)(P - P_ref) from the
+density law (`ThermoPackage::liquidPressureLegAt`).  Without it the pump's
+stream balance, which needs the datum, turned the useful work v dP into
+heat (0.221 K of rise on ionicLiquid01 where 0.097 K is right).
+
+Each refusal ends with the same sentence: a measured or estimated enthalpy of
+formation is what is missing.  Gate `check_assumed_enthalpy_datum` proves the
+cancellation (the case's plant residual and every unit row are the same with
+the constant moved by -400 and +1000 kJ/mol, through the sabotage hook
+`CHOUPO_ASSUMED_DATUM_SABOTAGE`, while the stream enthalpies move) and the
+refusal (a reaction consuming the component stops the run by name).
 
 ## 5. The second fix: a property point of a liquid with no gas route
 

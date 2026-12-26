@@ -20,9 +20,12 @@
       never boils at process conditions, which `role nonvolatile` (K = 0)
       states and `volatility { class nonvolatile; }` makes a claim with its
       datum;
-    * it has NO formation datum (none was measured in the project), so a
-      reactor or a Gibbs balance refuses it; a heat balance needs only the
-      sensible enthalpy, which is the liquid Cp integrated from 298.15 K.
+    * it has NO measured formation enthalpy (none in these sources), so it
+      carries an ASSUMED one: `assumedEnthalpyDatum pureLiquid;`, h = 0 for the
+      pure liquid at 298.15 K.  The constant cancels from every balance over a
+      unit that conserves the component, which the flowsheet checks; a
+      reaction, dissociation or speciation that would create or consume it,
+      a Gibbs balance and an entropy leg are refused by name.
     * no liquid thermal conductivity and no surface tension: the IUPAC
       evaluation gives no recommended values for either (p. 804), so a unit
       that needs one refuses by name.
@@ -51,6 +54,9 @@ MW          447.41;                  // g/mol, from the formula (IUPAC standard 
 reviewStatus interim;                // values transcribed and checked against the printed checks; no human review yet
 
 role        nonvolatile;             // MODELLING class: K = 0 in every phase split
+
+//  An IDENTITY, not a datum (docs/design/nonvolatile-liquid-records.md sec. 4).
+assumedEnthalpyDatum  pureLiquid;
 
 volatility
 {
@@ -135,6 +141,7 @@ liquidViscosity
 
 provenance
 {
+    assumedEnthalpyDatum { origin assumed; method "h = 0 for the pure liquid at 298.15 K, stipulated: no formation enthalpy was measured in the sources read; cancels across every unit that conserves the component, refused where one creates or consumes it"; reviewStatus interim; }
     MW                 { origin calculated; method "sum of the IUPAC standard atomic weights over C12H19F6N3O4S2"; }
     liquidDensity      { origin fitted; method "eq. 2 of Chirico et al. 2009, weighted fit to the IUPAC-sample densities of five laboratories; printed check 1372.21 kg/m3 at 298.15 K, U(k=2) 0.1 %"; citation "Chirico et al., Pure Appl. Chem. 81 (2009) 791-828, eq. 2, p. 799; doi 10.1351/PAC-REP-08-09-22"; reviewStatus interim; }
     liquidHeatCapacity { origin fitted; method "eq. 1 of Chirico et al. 2009, weighted fit to adiabatic calorimetry and DSC on the IUPAC sample"; citation "Chirico et al., Pure Appl. Chem. 81 (2009) 791-828, eq. 1, p. 798; doi 10.1351/PAC-REP-08-09-22"; reviewStatus interim; }

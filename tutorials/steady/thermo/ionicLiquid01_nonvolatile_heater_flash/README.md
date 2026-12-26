@@ -23,39 +23,46 @@ heat capacity, no vapour-pressure law.
 | P1 | liquid density | `liquidDensity`: rho = 1640.95 - 0.9012 T kg/m3, 258-373 K | Chirico et al. 2009, eq. 2 (IUPAC evaluation) |
 | H1, F1 | liquid heat capacity | `liquidHeatCapacity`: eq. 1, a degree-5 polynomial, 190-370 K | Chirico et al. 2009, eq. 1 (adiabatic calorimetry) |
 | F1 | K-value | `role nonvolatile;`: K = 0 | Knudsen vapour pressure, Chirico et al. 2009 p. 802 |
+| all | enthalpy datum | `assumedEnthalpyDatum pureLiquid;`: h = 0 at 298.15 K, conserved-only | none measured; an identity |
 | (props) | liquid viscosity | `liquidViscosity` table, 258-373 K | Widegren & Magee 2007, Table 1 |
 
 ## Check it by hand
 
-With F = 2 kmol/h = 0.5556 mol/s and M = 447.411 g/mol:
+With F = 2 kmol/h = 0.5556 mol/s, M = 447.411 g/mol, and the liquid's
+enthalpy h(T, P) = (assumed 0) + integral of eq. 1 from 298.15 K + v (1 - alpha T)
+(P - 0.1 MPa), v = M / rho(T) and alpha = 0.9012 / rho(T) from the density law
+(the pressure term of a liquid whose laws were measured at 0.1 MPa):
 
 1. **Pump.** rho(298.15 K) = 1640.95 - 0.9012 x 298.15 = 1372.26 kg/m3, so
-   v = 0.447411 / 1372.26 = 3.26039e-4 m3/mol (the run: `v_molar_liq`
-   3.26039e-4).  W_shaft = F v dP / eta = 0.5556 x 3.26039e-4 x 3e5 / 0.7 =
-   77.63 W (the run: 77.6284 W).  Against the density MEASURED on the dried
-   IUPAC sample, 1372.1 kg/m3 (Widegren & Magee 2007, Table 2), the volume
-   differs by 0.012 %, inside the 0.1 % uncertainty of the law: this is the
-   case's `anchor` row in `expected`.
-2. **Heater.** Q / F = 20 kW / 0.5556 mol/s = 36 000 J/mol must equal the
-   integral of eq. 1 from the pump's outlet, 298.2164 K, to T_out.  Solving
-   that integral by bisection gives T_out = 353.7291 K (the run: 353.729147
-   K); the mean Cp over the step is 648.5 J/(mol K).  The heater closes
-   against the calorimetric Cp to the solver's tolerance.
+   v = 3.26039e-4 m3/mol (the run: `v_molar_liq` 3.26039e-4) and
+   W_shaft = F v dP / eta = 77.63 W.  The discharge is the state whose h rose
+   by W_shaft / F: the loss (23.3 W) and the part alpha T of the useful work
+   (10.6 W) warm the liquid, the rest is the pressure term, so T_out = 298.2467 K
+   (the run: 298.246691 K).  Against the density MEASURED on the dried IUPAC
+   sample, 1372.1 kg/m3 (Widegren & Magee 2007, Table 2), the volume differs
+   by 0.012 %, inside the 0.1 % uncertainty of the law: the case's `anchor`
+   row in `expected`.
+2. **Heater.** Q / F = 36 000 J/mol at 4 bar from 298.2467 K: solving
+   h(T_out) - h(T_in) = 36 000 J/mol by bisection gives 353.7604 K (the run:
+   353.760370 K).  The heater closes against the calorimetric Cp.
 3. **Flash.** K = 0, so V/F = 0 at any temperature and pressure: the
    regenerator returns the whole liquid (`lean` 2 kmol/h, `vapour` 0).  Its
-   duty is the liquid cooled from 353.729 to 350 K:
-   F x integral of Cp = -1.3757 kW (the run: -1.37565 kW).
+   duty is F [h(350 K, 5 kPa) - h(353.760 K, 4 bar)] = -1.4436 kW (the run:
+   -1.44357 kW), the same number in the unit, the energy report and the
+   cooling-water allocation.
 
-## What this case shows that is still missing
+## The energy balance, on an assumed datum
 
-**The plant's energy report is REFUSED**, by name: the record has no
-formation enthalpy (none was measured for this ionic liquid in the sources
-read), and the engine prices every stream on the elements datum.  The heater
-and the flash solve on the liquid Cp, announced as the sensible path; the
-per-unit rows of `reports/balances/energyBalance_byUnit.csv` are `gap`.  An
-**adiabatic** flash of this liquid is refused for the same reason: its
-(P, H) search prices states on that datum.  The two ways out are written in
-`docs/design/nonvolatile-liquid-records.md`, section 4.
+The record has no measured formation enthalpy, so it declares
+`assumedEnthalpyDatum pureLiquid;`: h = 0 for the pure liquid at 298.15 K,
+`origin assumed`.  That constant cancels from every balance because the
+component is conserved in every unit, which the flowsheet checks after each
+one; the run and `reports/balances/energyBalance_byUnit.csv` say so.  The
+plant balance closes (`globalEnergyBoundary`: residual below 1e-7 kW on
+21.5 kW exchanged).  Gate `check_assumed_enthalpy_datum` repeats this case with the
+constant at -400 and +1000 kJ/mol and finds every row unchanged, and shows a
+reactor that consumes the liquid refused by name.  Its entropy and exergy rows are refused: no
+entropy of formation is assumed.
 
 ## Sources
 

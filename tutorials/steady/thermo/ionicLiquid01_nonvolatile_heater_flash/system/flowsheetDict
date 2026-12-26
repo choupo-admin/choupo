@@ -14,13 +14,14 @@
              IL stays WHOLE in the liquid (V/F = 0), and the flash's duty is
              the liquid Cp integrated from the heater's outlet to 350 K.
 
-  An ADIABATIC flash of this liquid is refused, by name: its (P, H) search
-  prices states on the elements datum, and the record has no formation
-  enthalpy (docs/design/nonvolatile-liquid-records.md, section 4).
+  The record has no measured formation enthalpy; it carries an ASSUMED one
+  (h = 0 for the pure liquid at 298.15 K), an identity that cancels because
+  the liquid is conserved in every unit (docs/design/nonvolatile-liquid-
+  records.md, section 4).
 
-  Check by hand (README.md): the heater's outlet temperature from the
-  IUPAC Cp equation, the pump's volumetric flow from the IUPAC density
-  equation, and a vapour flow of exactly zero.
+  Check by hand (README.md): the pump's and heater's outlet temperatures
+  from the IUPAC Cp and density equations, a vapour flow of exactly zero,
+  and the plant energy balance closed.
 \*---------------------------------------------------------------------------*/
 
 units
