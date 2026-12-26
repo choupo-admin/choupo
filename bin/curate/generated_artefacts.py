@@ -231,6 +231,12 @@ ENTRIES = [
        note="C1012 S6: ARITHMETIC OF THE TARGET, not an engine run: concentration intervals and the least fresh water of "
             "the three operations of optim20_water_network_reuse, from the numbers the case declares, plus the golden "
             "flows of its `expected` (settled-contracts: RELAXATION ARITHMETIC); no engine needed"),
+    _e("waterRegeneration", ["gui/src/case/waterRegeneration.json"],
+       [PY, "bin/curate/c1012_regeneration_runs.py"],
+       [PY, "bin/curate/c1012_regeneration_runs.py", "--check"], "build",
+       note="C1012 E10: native SQP runs of scratch copies of optim21_water_network_regeneration (five starts, five treatment "
+            "costs, six declared removal fractions) and the hand arithmetic on the declared loads and limits, read by the "
+            "chapter water-network; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",

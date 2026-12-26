@@ -2867,7 +2867,7 @@
       "blurb": "Least fresh water of operations with a fixed load.",
       "level": "advanced",
       "discipline": "Flowsheeting & numerics",
-      "teaches": "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
+      "teaches": "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target; then a declared cleaning step (regeneration of water) by hand and by the optimizer, when it pays, and five starts of which one ends at a point where the optimality conditions hold and the bill is higher; a quiz of six.",
       "origins": [
         "engine",
         "page"

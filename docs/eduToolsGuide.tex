@@ -1400,7 +1400,10 @@ Theory: Theory Guide, \emph{A pooling problem: bilinear limits, local optima and
 \declaredanchor{sec:pooling-bilinear}
 
 \subsection*{How little fresh water \quad(\code{tool=water-network})}\label{sec:edu-water-network}
-A handbook chapter of the optimisation family.  Three water-using operations with a fixed contaminant load, each a mixer with a named load stream, are followed through four steps: the limiting flow of an operation, the concentration intervals and the least fresh water as the largest ratio at an interval boundary (the pinch; worked out on the page, not an engine run), the network of case \code{optim20\_water\_network\_reuse} that the engine's optimiser finds with its mass closure gated, and what is left out (regeneration of water is not modelled).  A quiz of four.
+A handbook chapter of the optimisation family.  Three water-using operations with a fixed contaminant load, each a mixer with a named load stream, are followed through seven steps: the limiting flow of an operation, the concentration intervals and the least fresh water as the largest ratio at an interval boundary (the pinch; worked out on the page, not an engine run), the network of case \code{optim20\_water\_network\_reuse} that the engine's optimiser finds with its mass closure gated; a cleaning step with a declared removal of 90~\% in the same network, by hand
+(24.667~kmol/h of fresh water) and by the optimizer (24.662), where reuse alone needs 36.660; the cost at which cleaning stops paying (0.6 of a kmol of fresh water per kmol treated); five starts, one of which ends where the
+optimality conditions hold and the bill is higher, with the move by hand that lowers it; and what is left out.  The runs with the cleaning step are rows of \file{waterRegeneration.json}, written by \file{bin/curate/c1012\_regeneration\_runs.py}.
+No equipment stands behind the removal fraction, and no target is computed for the network with regeneration.  A quiz of six.
 Theory: Theory Guide, \emph{Water-using operations with a fixed contaminant load: the least fresh water} (\theorydest{sec:water-network}).
 \declaredanchor{sec:water-network}
 

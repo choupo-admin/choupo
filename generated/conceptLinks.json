@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 469,
-  "linkCount": 1951,
+  "conceptCount": 470,
+  "linkCount": 1952,
   "chapterCount": 204,
   "concepts": [
     {
@@ -310,6 +310,21 @@
       "linkedFrom": []
     },
     {
+      "id": "water-regeneration",
+      "name": "Regeneration of water",
+      "terms": [
+        "regeneration of water",
+        "water regeneration",
+        "regeneration step"
+      ],
+      "not": [],
+      "tool": "water-network",
+      "toolLabel": "Fresh water and reuse",
+      "key": "cleaning-used-water-and-using-it-again",
+      "title": "Cleaning used water and using it again",
+      "linkedFrom": []
+    },
+    {
       "id": "pooling-problem",
       "name": "Pooling problem",
       "terms": [
@@ -347,7 +362,7 @@
       "linkedFrom": [
         {
           "tool": "water-network",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -389,10 +404,6 @@
       "key": "why-a-blend-has-several-local-optima",
       "title": "Why a blend has several local optima",
       "linkedFrom": [
-        {
-          "tool": "water-network",
-          "marks": 1
-        },
         {
           "tool": "global-optimisation",
           "marks": 1
@@ -12367,7 +12378,7 @@
       "linkedFrom": [
         {
           "tool": "water-network",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "global-optimisation",
@@ -14712,7 +14723,7 @@
     {
       "tool": "water-network",
       "label": "Fresh water and reuse",
-      "homes": 2,
+      "homes": 3,
       "marks": [
         {
           "concept": "kkt-conditions",
@@ -14731,12 +14742,16 @@
           "in": "A network that reaches the target"
         },
         {
-          "concept": "local-optimum",
-          "in": "What is proved and what is left out"
+          "concept": "kkt-conditions",
+          "in": "Two starts, two answers"
+        },
+        {
+          "concept": "bilinear-term",
+          "in": "Two starts, two answers"
         },
         {
           "concept": "recovery",
-          "in": "Reuse only"
+          "in": "The cleaning is declared, not designed"
         }
       ]
     },

@@ -547,9 +547,9 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Fresh water and reuse",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
+    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target; then a declared cleaning step (regeneration of water) by hand and by the optimizer, when it pays, and five starts of which one ends at a point where the optimality conditions hold and the bill is higher; a quiz of six.",
     theory: "sec:water-network",
-    fedBy: "gui/src/case/waterTarget.json (bin/curate/c1012_water_target.py: arithmetic of the target on the declared numbers of optim20_water_network_reuse, and its golden rows)",
+    fedBy: "gui/src/case/waterTarget.json (bin/curate/c1012_water_target.py: arithmetic of the target on the declared numbers of optim20_water_network_reuse, and its golden rows) and gui/src/case/waterRegeneration.json (bin/curate/c1012_regeneration_runs.py: recorded runs of optim21_water_network_regeneration)",
   },
   //  C1012 S4 (2026-12-21; docs/design/c1012-optimisation-kkt-global-networks.md section 2): several local optima of a blend with
   //  bilinear quality limits, two certified engine runs, and a bound computed on the page by branch and bound.

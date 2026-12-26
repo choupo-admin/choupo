@@ -17,18 +17,22 @@
   BACKLOG C1012, slice S6; design section 3.4).
 
   THE TASK, in one sentence: see how much fresh water three operations with a
-  fixed contaminant load need, what the least possible is, and the network the
-  engine finds that reaches it.
+  fixed contaminant load need, what the least possible is, the network the
+  engine finds that reaches it, and how much less a cleaning step needs.
 
   EVERY NUMBER is read through waterNetworkFacts.ts: golden rows of
-  optim20_water_network_reuse (origin: engine) and the ARITHMETIC OF THE
-  TARGET of the same declared numbers (origin: page).  Status
+  optim20_water_network_reuse and recorded runs of
+  optim21_water_network_regeneration (origin: engine), and the ARITHMETIC OF
+  THE TARGET of the same declared numbers (origin: page).  Status
   `live` since 2026-12-21.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
-import { CASE, TARGET, engineFresh, engineVersusTarget, g4, g6, networkBalance, pinchInterval, savedAgainstNoReuse } from "./waterNetworkFacts.js";
+import {
+  BESIDE, CASE, COST, HAND, REGEN, REGEN_CASE, REMOVALS, REUSE_ONLY, TARGET, TRAP, TRAP_MOVE,
+  breakEven, engineFresh, engineVersusTarget, g4, g6, gs, leastRemoval, networkBalance, pinchInterval, savedAgainstNoReuse, trapFall,
+} from "./waterNetworkFacts.js";
 
 const PINCH = pinchInterval();
 
@@ -36,7 +40,8 @@ export const WATER_OPENING = "A plant uses water in several operations. Each ope
   + "contaminant, and tolerates only a limited concentration going in and coming out. Fresh water is "
   + "costly, so the outlet of one operation can feed another that accepts a dirtier inlet. This chapter "
   + "asks how little fresh water three such operations need. First the minimum is worked out on this "
-  + "page from the data of the case. Then Choupo optimizes a network and the two are compared.";
+  + "page from the data of the case. Then Choupo optimizes a network and the two are compared. Last, part "
+  + "of the used water is cleaned and used again, and the same question is asked once more.";
 
 export const WATER_STEPS: readonly LessonStep[] = [
   {
@@ -100,26 +105,79 @@ export const WATER_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
+    title: "Cleaning used water and using it again",
+    defines: [
+      { id: "water-regeneration", name: "Regeneration of water",
+        terms: ["regeneration of water", "water regeneration", "regeneration step"] },
+    ],
+    body: "Reuse stops when the water is too dirty for the next inlet. A regeneration step takes part of the "
+      + "contaminant out, and the cleaned water goes round again. The case "
+      + `${REGEN_CASE} adds one such step to the same three operations. The step sits on the used water of A `
+      + `and removes ${gs(HAND.removal * 100)} % of the phenol. That figure is written in the case. Choupo does the balances with it and says in its report `
+      + "that it is declared and not predicted. By hand: A uses "
+      + `${gs(HAND.WA)} kmol/h and leaves at ${gs(HAND.limitPpm.oA)} ppm. After the step the water holds ${gs(HAND.limitPpm.oA * (1 - HAND.removal))} ppm, and B can use it until `
+      + `it reaches ${gs(HAND.limitPpm.oB)} ppm. In all, ${g6(HAND.fresh)} kmol/h of fresh water are enough. Choupo finds ${g6(REGEN.fresh)} kmol/h, where reuse alone needs ${g6(REUSE_ONLY.fresh)}.`,
+    formula: String.raw`F_B = \frac{(1-r)\,m_A + m_B}{C_B^{\mathrm{out}}}`,
+    where: [
+      { sym: "F_B", means: "water through operation B", unit: "kmol/h" },
+      { sym: "r", means: "fraction of the contaminant that the regeneration step removes, between 0 and 1" },
+      { sym: "m_A, m_B", means: "contaminant loads of the operations A and B", unit: "kmol/h" },
+      { sym: "C_B^{\\mathrm{out}}", means: "limit on the mole fraction of the contaminant at the outlet of B" },
+    ],
+    note: `The phenol taken out, ${gs(REGEN.flows.removed!)} kmol/h, leaves in a stream of its own. Somebody still has to deal with it. `
+      + "A real step would be a stripper, an adsorber or a membrane, and none of them removes the same fraction at every concentration.",
+  },
+  {
+    n: 5,
+    title: "When cleaning pays",
+    body: "Treating water costs something too. Measure that cost in fresh water: treating one kmol costs as much "
+      + `as c kmol of fresh water. One kmol treated carries ${gs(HAND.removal * HAND.limitPpm.oA)} ppm less phenol into B, and B dilutes its water to `
+      + `${gs(HAND.limitPpm.oB)} ppm. So it spares ${gs(breakEven(HAND.removal))} kmol of fresh water. Cleaning pays while c is below that number. The case takes c = ${COST}, a figure of its own. `
+      + "The runs switch as the hand rule says: at a cost of 0.55 all the used water of A is treated, and at 0.65 none is. "
+      + `Read the other way, at a cost of ${COST} the step must remove at least ${gs(leastRemoval(COST) * 100)} % to be worth it. With ${gs(REMOVALS[1]!.removal * 100)} % the optimizer leaves it unused.`,
+    formula: String.raw`c < \frac{r\,C_A^{\mathrm{out}}}{C_B^{\mathrm{out}}}`,
+    where: [
+      { sym: "c", means: "cost of treating one kmol of water, in kmol of fresh water" },
+      { sym: "C_A^{\\mathrm{out}}", means: "mole fraction of the contaminant in the water sent to the step" },
+    ],
+  },
+  {
+    n: 6,
+    title: "Two starts, two answers",
+    body: `The network with regeneration was optimized from five starting points. Four of them end at the same bill, ${g6(REGEN.bill)}: `
+      + `fresh water plus ${COST} for each kmol treated. The fourth start ends at ${g6(TRAP.bill)}, and Choupo reports the {@kkt-conditions|optimality conditions} there too. `
+      + `In that answer all the water of B goes on to C and none is discharged. Is it a minimum? Try a move by hand. `
+      + `Discharge a share e of the water of B, and give B d kmol/h less fresh water. Its outlet gets dirtier, so C needs fresh water to dilute it, (1 - e) times d. `
+      + `The total falls by e times d. With e = ${TRAP_MOVE.e} and d = ${TRAP_MOVE.d} it falls by ${gs(trapFall(TRAP_MOVE.e, TRAP_MOVE.d))} kmol/h. `
+      + "Either change alone gains nothing, so the slopes at that point are all zero and the conditions hold. "
+      + `A run started a small step away, with a tenth of the water of B discharged, reaches the lower bill, ${g6(BESIDE.bill)}.`,
+    note: "The optimality conditions look only at slopes. They hold at a minimum, and they can also hold at a point that is not "
+      + "one. That is why an answer is tried from several starts. The gain e times d is again a "
+      + "{@bilinear-term|product of two unknowns}.",
+  },
+  {
+    n: 7,
     title: "What is proved and what is left out",
-    body: "Choupo certifies its answer as a {@local-optimum|local optimum} (the KKT conditions). The target is worked out on "
-      + "this page and is the minimum for these operations with clean fresh water and no regeneration. The "
-      + "network meets the target to within the small difference explained above. Regeneration, a unit that "
-      + "removes part of the contaminant so that the water can be reused, is not included. Only direct reuse "
-      + "is treated.",
+    body: "Choupo certifies that the slopes vanish at its answer (the KKT conditions). It does not prove that no "
+      + "better network exists. For reuse alone the target of this page closes the question: it is the minimum "
+      + "for these operations with clean fresh water, and the network meets it to within the small difference "
+      + "explained above. For the network with regeneration there is no such target here. The answer is the best "
+      + "of five runs of one drawing, in which the step takes water from A only and gives it to B only.",
   },
 ];
 
 export const WATER_LIMITS: readonly LessonLimit[] = [
   { id: "target-is-page-arithmetic", title: "The target is worked out on this page",
     body: "The interval table is arithmetic on the data of the case. Choupo does not compute a water target." },
-  { id: "reuse-only", title: "Reuse only",
-    body: "Only direct reuse between operations is treated. A regeneration unit with a fixed {@recovery|recovery} on a water stream is outside this chapter." },
+  { id: "declared-removal", title: "The cleaning is declared, not designed",
+    body: "The fraction removed is an input of the case. No equipment, no energy and no size follow from it, and the cost of treatment is a figure "
+      + "of the case. A real step loses {@recovery|recovery} as the water gets cleaner." },
   { id: "one-contaminant", title: "One contaminant, fixed loads",
     body: "Three operations, one contaminant, loads independent of concentration and clean fresh water. The "
       + "data are made up for teaching; no published example is used." },
   { id: "local-answer", title: "A local answer",
-    body: "From the starting point used, the optimizer reaches the target. Its certificate is local, and no "
-      + "lower bound for the whole network problem is computed." },
+    body: "The certificate of each run is local. The target proves the answer for reuse alone. For the network with regeneration no "
+      + "lower bound is computed, and other places for the cleaning step were not tried." },
 ];
 
 export const WATER_QUIZ: readonly QuizQuestion[] = [
@@ -160,5 +218,23 @@ export const WATER_QUIZ: readonly QuizQuestion[] = [
       + "network closes.",
     steps: [1, 3],
     origins: ["page", "engine"],
+  },
+  {
+    id: "q-water-regeneration",
+    q: `A cleaning step removes 60 % of the contaminant from water at ${gs(HAND.limitPpm.oA)} ppm.  The water then goes to an operation that may leave at ${gs(HAND.limitPpm.oB)} ppm.  How much fresh water does each kmol treated spare?`,
+    options: ["0.60 kmol", "0.40 kmol", "0.90 kmol", "1.5 kmol"],
+    correct: 1,
+    feedback: "It carries 0.60 x 100 = 60 ppm less into an operation that dilutes to 150 ppm, so it spares 60 / 150 = 0.40 kmol.",
+    steps: [5],
+    origins: ["page"],
+  },
+  {
+    id: "q-water-two-answers",
+    q: "Two runs of the same problem converge, both with the optimality conditions satisfied, and one bill is higher.  What does that show?",
+    options: ["One of the two runs has a wrong balance", "The conditions hold at more than one point, and they do not say which is best", "The bill depends on the starting point even at the minimum", "The tolerance is too loose"],
+    correct: 1,
+    feedback: "The conditions say that the slopes vanish at the answer.  They compare it with its neighborhood to first order, never with another answer.",
+    steps: [6],
+    origins: ["engine", "page"],
   },
 ];

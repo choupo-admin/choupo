@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 469 concepts, each with one home section, and 1951 links to them from the prose of 204 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 470 concepts, each with one home section, and 1952 links to them from the prose of 204 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -24,10 +24,11 @@ There are 469 concepts, each with one home section, and 1951 links to them from 
 | Deaerator vent (`deaerator-vent`) | - | `steam-cycle-equipment`: The flash and the vent: what the vent buys (`step=the-flash-and-the-vent-what-the-vent-buys`) | 0 chapters |
 | Fixed-load operation (`fixed-load-operation`) | fixed-load operations, fixed contaminant load | `water-network`: A water-using operation with a fixed load (`step=a-water-using-operation-with-a-fixed-load`) | 0 chapters |
 | Water pinch (`water-pinch`) | freshwater target, fresh-water target, limiting composite | `water-network`: The least fresh water: concentration intervals and the pinch (`step=the-least-fresh-water-concentration-intervals-and-the-pinch`) | 0 chapters |
+| Regeneration of water (`water-regeneration`) | water regeneration, regeneration step | `water-network`: Cleaning used water and using it again (`step=cleaning-used-water-and-using-it-again`) | 0 chapters |
 | Pooling problem (`pooling-problem`) | pooling problems | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 1 chapters |
 | Bilinear term (`bilinear-term`) | bilinear terms, bilinear constraint, bilinear constraints | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 1 chapters |
 | Global optimum (`global-optimum`) | global minimum, globally optimal | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 2 chapters |
-| Local optimum (`local-optimum`) | local minimum, local optima | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 7 chapters |
+| Local optimum (`local-optimum`) | local minimum, local optima | `global-optimisation`: Why a blend has several local optima (`step=why-a-blend-has-several-local-optima`) | 6 chapters |
 | Multi-start (`multi-start`) | multi start, multiple starts | `global-optimisation`: Starts that stop, and the best of the runs that converge (`step=starts-that-stop-and-the-best-of-the-runs-that-converge`) | 0 chapters |
 | McCormick envelope (`mccormick-envelope`) | McCormick envelopes, McCormick relaxation, McCormick inequalities | `global-optimisation`: The envelope of one product (`step=the-envelope-of-one-product`) | 0 chapters |
 | Convex relaxation (`convex-relaxation`) | convex relaxations | `global-optimisation`: The envelope of one product (`step=the-envelope-of-one-product`) | 1 chapters |
