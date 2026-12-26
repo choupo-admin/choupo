@@ -50,6 +50,22 @@ the engine (nothing is read from a stale run output):
       unit on `initial`, a dataset column the residual does not read, a `Jv`
       column under a law that cannot take an imposed flux, and no `rejection`
       declaration.
+  (g) THE GEL LAW'S FIT (C1009 E4; membrane30_uf_bench_fit and
+      diafilter07_peg_nacl_fitted_bench, whose points are all GENERATED).  The
+      noise-free design returns the k_film and c_gel that
+      membrane29_labstak_m20_peg_nacl declares, to 1e-6; the values and the
+      95 % half-widths of the noisy bracketing design are those of a
+      least-squares fit written here (Gauss-Newton, Student t), both generating
+      numbers lie inside the half-widths of both designs, and the design up to
+      40 g/L gives the wider ones; both cases rewrite their record
+      byte-identically and the two records carry the same numbers.  The steady
+      stage and the campaign run on that record: the flux at the inlet is
+      k ln(c_gel/c), the instant of the switch is the integral of dV/(A J), and
+      the campaign prints the transfer from the bench to its area.  Refused by
+      name: another area without `filmTransfer`, a film or a gel in two homes, a
+      record with no film, a moved dataset, a free sieving coefficient, a free
+      number typed as well, a fitted film with no bench, and a free film under
+      another law.
 
 WHAT THIS GATE DOES NOT COVER, said so its green line cannot imply it.  It
 does not say NF270 IS this pore: the held-out set is two salts of the SAME
@@ -62,9 +78,20 @@ fingerprinted, so a changed species record is NOT caught.
 
 SABOTAGE-VERIFIED (engine edits BY HAND, rebuilt, run, restored -- the gate
 never patches a source): see the record docs/design/one-case-two-modes.md
-section 8 for the list and what each one did.
+section 8 for the list and what each one did.  Arm (g), 2026-12-26:
+  * the film cached with the rows and not rebuilt when it is free: "singular normal
+    matrix --- the residuals do not depend on parameter 1";
+  * the record given the start of c_gel and not the fitted one: "rewrote its record
+    with different bytes (restored)", in both cases;
+  * the transfer accepted without its assumption: "area: not refused by name (exit 0)";
+  * the unit reading the film 1 % high: "the steady stage: J 4.4602e-06 at the inlet,
+    by hand 4.41601e-06" and "switches at 18867.1622514 s, by hand 19055.8366";
+  * the range of the evidence taken over the held-out rows too: "spans 4.9958 to
+    40.2046 kg/m3 and the fit publishes 4.9958 to 153.6436";
+  * a free sieving coefficient let through: "sieving: not refused by name".
 """
 import json
+import math
 import os
 import re
 import shutil
@@ -79,6 +106,11 @@ CASE = ROOT / "tutorials/steady/membranes/membrane24_fit_then_simulate"
 REC = "constant/assets/NF270_FdL2021.dat"
 PROPS = ROOT / "choupoProps"
 SOLVE = ROOT / "choupoSolve"
+BATCH = ROOT / "choupoBatch"
+BENCH = ROOT / "tutorials/steady/membranes/membrane30_uf_bench_fit"
+RIG = ROOT / "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl"
+CAMPAIGN = ROOT / "tutorials/batch/membrane/diafilter07_peg_nacl_fitted_bench"
+GEL_REC = "constant/assets/UF10_labstak_fitted.dat"
 fails = []
 
 
@@ -105,13 +137,13 @@ def fail(arm, msg):
     fails.append(f"({arm}) {msg}")
 
 
-def copy_case(tmp, name, plain=False):
+def copy_case(tmp, name, plain=False, source=CASE):
     """`plain`: the copy keeps referencing the catalogue exactly as the shipped case does (nothing
     materialised).  A materialised base record carries a probe's `variationOf` declaration, which is
     part of its canonical hash, so a fit recorded against the catalogue's record reads it as changed:
     an arm that tests something OTHER than the base record's change must not make one."""
     d = Path(tmp) / name
-    (shutil.copytree if plain else case_records.copytree)(CASE, d, ignore=shutil.ignore_patterns("converged", "postProcessing",
+    (shutil.copytree if plain else case_records.copytree)(source, d, ignore=shutil.ignore_patterns("converged", "postProcessing",
                                                            "reports", "log.*", "*.csv"))
     return d
 
@@ -361,8 +393,163 @@ def arm_f(tmp):
         fail("f", f"an unread dataset column was not refused by name (exit {rc})")
 
 
+def num(text, key):
+    return float(re.search(rf"^\s*{key}\s+([-+0-9.e]+)", text, re.M).group(1))
+
+
+def gel_rows(name):
+    """(dP, c_PEG in kg/m3, measured J) of one generated design."""
+    blk = (BENCH / "constant/experimental" / name).read_text().split("\ndata\n", 1)[1]
+    rows = [[float(v) for v in l.split()] for l in blk.splitlines() if re.match(r"\s+[0-9]", l)]
+    return [(r[0], r[1] * 20.0, r[3]) for r in rows]
+
+
+def hand_fit(rows, a_w, t95):
+    """k, c_gel and their 95 % half-widths: least squares on (J - Jm)/Jm of min(A_w dP, k ln(c_gel/c))."""
+    lk, lc = math.log(3.0e-6), math.log(280.0)
+    for _ in range(60):
+        a11 = a12 = a22 = b1 = b2 = chi = 0.0
+        for dp, c, jm in rows:
+            k = math.exp(lk)
+            gel = k * (lc - math.log(c))
+            on = gel < a_w * dp
+            f = min(gel, a_w * dp) / jm - 1.0
+            d1, d2 = (gel / jm, k / jm) if on else (0.0, 0.0)
+            a11 += d1 * d1; a12 += d1 * d2; a22 += d2 * d2
+            b1 -= d1 * f; b2 -= d2 * f; chi += f * f
+        det = a11 * a22 - a12 * a12
+        s1, s2 = (a22 * b1 - a12 * b2) / det, (a11 * b2 - a12 * b1) / det
+        lk, lc = lk + s1, lc + s2
+        if abs(s1) + abs(s2) < 1e-13:
+            break
+    var = chi / (len(rows) - 2)
+    k, c = math.exp(lk), math.exp(lc)
+    return k, c, t95 * math.sqrt(var * a22 / det) * k, t95 * math.sqrt(var * a11 / det) * c
+
+
+def arm_g(tmp):
+    rig = (RIG / "system/flowsheetDict").read_text()
+    k0, c0 = num(rig, "k_film"), num(rig, "c_gel")
+    a_w = num((BENCH / "constant/assets/UF10_labstak.dat").read_text(), "A_w")
+
+    # ---- the fits, and the record each case writes
+    fits = {}
+    for case in (BENCH, CAMPAIGN):
+        kept = (case / GEL_REC).read_bytes()
+        rc, out = run(PROPS, case)
+        now = (case / GEL_REC).read_bytes()
+        if now != kept:
+            (case / GEL_REC).write_bytes(kept)
+            fail("g", f"Properties mode of {case.name} rewrote its record with different bytes (restored)")
+        res = result(out)
+        if rc != 0 or not res:
+            fail("g", f"Properties mode of {case.name} exited {rc}: {out[-400:]}")
+            return None
+        fits[case] = res
+    d = {n: op(fits[BENCH], n)["diagnostics"] for n in ("fit_gel_exact", "fit_gel_upTo40", "fit_gel_bracket")}
+    ex = d["fit_gel_exact"]
+    for i, want in ((0, k0), (1, c0)):
+        if abs(ex[f"fit.{i}.value"] / want - 1) > 1e-6:
+            fail("g", f"noise-free data: fit.{i} is {ex[f'fit.{i}.value']} and {RIG.name} declares {want}")
+    if not (ex["identifiable"] == 1 and ex["chi2"] < 1e-12):
+        fail("g", f"noise-free data: identifiable {ex['identifiable']}, chi2 {ex['chi2']}")
+    for name, file, t95 in (("fit_gel_upTo40", "synthetic_designA_upTo40gL.dat", 2.364624),
+                            ("fit_gel_bracket", "synthetic_designB_bracket150gL.dat", 2.160369)):
+        g = d[name]
+        for i, want in ((0, k0), (1, c0)):
+            if abs(g[f"fit.{i}.value"] - want) > g[f"fit.{i}.ci95"]:
+                fail("g", f"{name}: the generating {want} is outside {g[f'fit.{i}.value']} +/- {g[f'fit.{i}.ci95']}")
+        rows = gel_rows(file)
+        lo, hi = min(r[1] for r in rows), max(r[1] for r in rows)
+        if abs(g["evidence_cMin_PEG20000"] / lo - 1) > 1e-5 or abs(g["evidence_cMax_PEG20000"] / hi - 1) > 1e-5:
+            fail("g", f"{name}: the evidence spans {lo} to {hi} kg/m3 and the fit publishes "
+                      f"{g['evidence_cMin_PEG20000']} to {g['evidence_cMax_PEG20000']}")
+        if name == "fit_gel_upTo40":      # one of its points sits on the kink of min(): judged by its interval only
+            continue
+        hand = hand_fit(rows, a_w, t95)
+        got = (g["fit.0.value"], g["fit.1.value"], g["fit.0.ci95"], g["fit.1.ci95"])
+        for what, a, b, tol in zip(("k_film", "c_gel", "k_film's half-width", "c_gel's half-width"),
+                                   got, hand, (1e-5, 1e-5, 1e-3, 1e-3)):
+            if abs(a / b - 1) > tol:
+                fail("g", f"{name}: {what} is {a}, by hand {b}")
+    for i in (0, 1):
+        if not d["fit_gel_upTo40"][f"fit.{i}.ci95"] > d["fit_gel_bracket"][f"fit.{i}.ci95"]:
+            fail("g", f"the design up to 40 g/L does not give the wider interval on fit.{i}")
+
+    # ---- one record, read by both units
+    recs = [(c / GEL_REC).read_text() for c in (BENCH, CAMPAIGN)]
+    k, cg = num(recs[0], "k_film"), num(recs[0], "c_gel")
+    if (k, cg) != (num(recs[1], "k_film"), num(recs[1], "c_gel")):
+        fail("g", "the two cases carry the same fit and their records differ")
+    if (k, cg) != (d["fit_gel_bracket"]["fit.0.value"], d["fit_gel_bracket"]["fit.1.value"]):
+        fail("g", "the record does not carry the fitted values")
+    rc, out = run(SOLVE, BENCH)
+    m = re.search(r"^\s+0\s+0\.000\s+(\S+)\s+\S+\s+\S+\s+\S+\s+(\S+)\s*$", out, re.M)
+    if rc != 0 or not m or "[fitted] membrane 'UF10_labstak_fitted'" not in out:
+        fail("g", f"the steady stage did not run on the fitted record (exit {rc})")
+    else:
+        want = k * math.log(cg / (float(m.group(2)) * 20000.0))
+        if abs(float(m.group(1)) / want - 1) > 1e-4:
+            fail("g", f"the steady stage: J {m.group(1)} at the inlet, by hand {want:.5e}")
+    rc, out = run(BATCH, CAMPAIGN)
+    res = result(out)
+    if rc != 0 or not res:
+        fail("g", f"the campaign did not run on the fitted record (exit {rc})")
+        return d
+    kpi = res["kpis"]["retentate"]
+    flow = (CAMPAIGN / "system/flowsheetDict").read_text()
+    area, tmp_pa = num(flow, "area"), (num(flow, "P_feed") - num(flow, "P_permeate")) * 1e5
+    if "TRANSFERRED to 5.072 m2" not in out or f"{area / 0.036:.3f} times the area" not in out:
+        fail("g", "the campaign does not print the transfer of the film from the bench to its area")
+    sw = float(re.search(r"c_b_PEG20000; op ge; value (\S+);", flow).group(1)) * 20000.0
+    if abs(sw / (cg / math.e) - 1) > 1e-6:
+        fail("g", f"the recipe switches at {sw} kg/m3 and the fitted record's c_gel/e is {cg / math.e}")
+    v0 = kpi["V_initial_m3"]
+    mass = kpi["c_bInitial_PEG20000"] * 20000.0 * v0
+    v1, n = mass / sw, 20000                       # Simpson, in ln V
+    h = math.log(v0 / v1) / n
+    f = lambda i: (lambda v: v / (area * min(a_w * tmp_pa, k * math.log(cg * v / mass))))(v1 * math.exp(i * h))
+    want = h / 3 * sum(f(i) * (1 if i in (0, n) else 4 if i % 2 else 2) for i in range(n + 1))
+    if abs(kpi["arc1_tEnd_s"] - want) > 0.05:
+        fail("g", f"the campaign switches at {kpi['arc1_tEnd_s']} s, by hand {want:.4f}")
+
+    # ---- the refusals
+    gel = "transportParameters { gel { solute PEG20000; c_gel 300; sieving { PEG20000 0; NaCl 0.99; } source \"x\"; } }"
+    transfer = re.search(r'filmTransfer "[^"]*";', flow).group(0)
+    def edit(rel, a, b):
+        return lambda c: (c / rel).write_text((c / rel).read_text().replace(a, b, 1))
+    fs, pd = "system/flowsheetDict", "system/propsDict"
+    probes = (
+        ("area", BATCH, CAMPAIGN, edit(fs, transfer, ""), r"This unit has 5\.072 m2 .*filmTransfer"),
+        ("two films", BATCH, CAMPAIGN, edit(fs, transfer, transfer + " k_film 3e-6 m/s;"), r"types its own `k_film`: nothing is transferred"),
+        ("film and correlation", SOLVE, BENCH, edit(fs, "nNodes           50;",
+            'nNodes 50; filmTransfer "x"; massTransfer { model constant; }'), r"one film, two homes"),
+        ("two gels", BATCH, CAMPAIGN, edit(fs, transfer, transfer + " " + gel), r"one gel concentration, two homes"),
+        ("no film", BATCH, CAMPAIGN, edit(fs, "UF10_labstak_fitted;", "UF10_labstak;"), r"carries no `film \{\}`: there is nothing to transfer"),
+        ("stale", BATCH, CAMPAIGN, edit("constant/experimental/synthetic_designB_bracket150gL.dat", "200000  1.0017", "200000  1.0018"),
+         r"STALE FIT.*synthetic_designB_bracket150gL"),
+        ("sieving", PROPS, CAMPAIGN, edit(pd, "path transportParameters.gel.c_gel;  initial 150;    min 10;     max 5000;",
+                                          "path transportParameters.gel.sieving.NaCl; initial 0.9;"), r"A sieving coefficient is DECLARED"),
+        ("typed c_gel", PROPS, CAMPAIGN, edit(pd, "solute    PEG20000;", "solute PEG20000; c_gel 300;"), r"`gel \{ c_gel \}` is typed in the residual"),
+        ("typed film", PROPS, CAMPAIGN, edit(pd, "weighting   absolute;", "weighting absolute; k_film 3e-6 m/s;"), r"the film is a free parameter"),
+        ("no bench", PROPS, CAMPAIGN, edit(pd, "area        0.036 m2;", ""), r"`film \{\}` declares no `area`"),
+        ("other law", PROPS, CAMPAIGN, edit(pd, "model       gelPolarisation;", "model solutionDiffusion; rejection observed;"), r"`k_film` is a free parameter of `model gelPolarisation;` only"),
+    )
+    for label, binary, case, change, want in probes:
+        c = copy_case(tmp, "g_" + label.replace(" ", "_"), plain=True, source=case)
+        before = {p: (c / p).read_text() for p in (fs, pd, "constant/experimental/synthetic_designB_bracket150gL.dat")}
+        change(c)
+        if all((c / p).read_text() == t for p, t in before.items()):
+            fail("g", f"{label}: the probe edit did not apply")
+            continue
+        rc, out = run(binary, c, timeout=300)
+        if rc == 0 or not re.search(want, out, re.S):
+            fail("g", f"{label}: not refused by name (exit {rc}; wanted /{want}/)")
+    return d
+
+
 def main():
-    for b in (PROPS, SOLVE):
+    for b in (PROPS, SOLVE, BATCH):
         if not b.exists():
             print(f"check_fit_then_simulate: CANNOT RUN -- {b} is not built (make all)")
             return 1
@@ -373,6 +560,7 @@ def main():
         arm_d(tmp)
         arm_e(tmp)
         arm_f(tmp)
+        g = arm_g(tmp)
     if fails:
         print("check_fit_then_simulate: FAIL")
         for f in fails:
@@ -387,7 +575,11 @@ def main():
           "its record byte-identically at 6 figures; (c) Process mode reads it and names the fit; "
           "(d) a moved dataset, fit block, base record or hand-edited value refuses Process mode with "
           "the remedy, a comment does not, and the remedy works; (e) runCase runs both modes and "
-          "refuses a missing one; (f) six grammar refusals fire.  NOT CHECKED: that NF270 is this pore "
+          "refuses a missing one; (f) six grammar refusals fire; (g) the gel law's fit returns the declared "
+          "k_film and c_gel from noise-free fluxes, on noisy ones agrees with a least-squares fit written here "
+          f"(c_gel {g['fit_gel_bracket']['fit.1.value']:.1f} +/- {g['fit_gel_bracket']['fit.1.ci95']:.1f} from 20 to 150 g/L, "
+          f"{g['fit_gel_upTo40']['fit.1.value']:.1f} +/- {g['fit_gel_upTo40']['fit.1.ci95']:.1f} up to 40 g/L), its record "
+          "runs the steady stage and the campaign, and eleven refusals fire.  NOT CHECKED: that NF270 is this pore "
           "(the held-out salts are of the same study), the other three laws on real data, and the "
           "thermophysical package, which is not fingerprinted")
     return 0

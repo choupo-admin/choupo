@@ -491,6 +491,9 @@ residual.liquidLiquid.origin* s
 residual.weighting s
 residual.transportParameters o
 residual.k_film n [m/s]
+residual.film o
+residual.film.area* n [m2] >0
+residual.film.conditions* s
 residual.massTransfer o
 residual.polarisation o
 residual.diffusivity n [m2/s]

@@ -2645,6 +2645,21 @@ the path.  `c_gel/e` is arithmetic on an input: it is the best washing
 concentration only for S = 0, at the gel limit, with a last concentration after
 the wash.  Gate: `check_diafiltration` arm (v).
 
+### THE GEL AND THE FILM OF A FITTED MEMBRANE: one home, two blocks (settled 2026-12-26, C1009 E4)
+`fitParameters` with `model gelPolarisation` frees `k_film`, `c_gel` and `A_w`;
+sieving is declared, because the law's observed rejection is never negative and
+a salt's lies within the reading's noise.  The record keeps `gel {}` (of the
+solute) and `film {}` (of a bench: area, temperature, conditions in words)
+apart, and `membrane/RecordedGelFilm` is the one reader, for the steady module
+and for the batch.  `membrane <name>;` is the only selection: no `from` word,
+which would have had one value.  A unit of another area or temperature writes
+`filmTransfer "...";`, required and printed as an assumption; a gel in two homes
+is refused; a typed `k_film` wins and the run says the record's was not read.
+A case that reads a fitted record carries its own copy of the fit, as
+`membrane24` does: the fingerprints are checked inside one case, and
+`c1009_synthetic_bench.py --check` holds the copies of the datasets equal.
+Gate: `check_fit_then_simulate` arm (g).
+
 ### FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now PARTLY PAID
 
 **FOULING FOLLOWED THE SAME DAY, and the "largest gap" sentence above is now

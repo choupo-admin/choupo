@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  PROCESS MODE of membrane30_uf_bench_fit (choupoSolve): the bench stack at PEG
+  80 g/L and TMP 6 bar, on the record the Properties mode fitted.  The gel
+  concentration, the sieving and the film coefficient come from the record named
+  in `membrane`, so none is typed here.  The stack is the bench of the fit, same
+  area and temperature: the film is read without a transfer assumption (a unit of
+  another area must state one, `filmTransfer "...";`).
+  Compare modPEG80 of membrane29_labstak_m20_peg_nacl, the declared rig.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        modPEG80;
+        type        spiralWoundModule;
+        in          feedPEG80;
+        outputs     ( retentate_PEG80  permeate_PEG80 );
+        operation
+        {
+            membrane         UF10_labstak_fitted;  // written by fit_gel_bracket (system/propsDict)
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path of the stack; read by no law here
+            P_permeate       1.01325 bar;
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+        }
+    }
+);

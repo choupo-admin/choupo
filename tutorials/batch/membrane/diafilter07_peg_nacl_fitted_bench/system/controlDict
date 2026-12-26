@@ -1,0 +1,24 @@
+/*---------------------------------------------------------------------------*\
+  diafilter07_peg_nacl_fitted_bench / system/controlDict -- see the case README.
+
+  ONE CASE, TWO MODES (the pattern of membrane24_fit_then_simulate):
+      runCase <case>            Process mode: the campaign on the fitted record
+      runCase <case> props      Properties & data mode: the fit that writes it
+\*---------------------------------------------------------------------------*/
+
+application   choupoBatch;
+description   "The bench fit taken to 5 m2: 1000 L of PEG 20 000 + NaCl concentrated to the fitted C* and washed to 20 mg/L of salt, the film coefficient and the gel concentration read from the fitted membrane record";
+
+verbosity     3;
+
+startTime       0;
+endTime         40000;     // s   (a limit, not the clock: the recipe ends the run at its salt target)
+deltaT          1;         // s   (the adaptive sweep's STARTING step)
+writeInterval   60;        // s
+
+timeStepping    adaptive;  // Rosenbrock23, error-controlled
+timeSteppingControl
+{
+    rtol        1.0e-9;    // integration error below 2e-6 on every number printed
+    atol        1.0e-14;   // kmol, small beside the 1.5e-5 kmol of salt left at the end
+}

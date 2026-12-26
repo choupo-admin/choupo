@@ -6,7 +6,14 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-application   choupoProps;
-description   "Ultrafiltration bench fit: water permeability from generated and measured pure-water points, NaCl rejection declared";
+/*---------------------------------------------------------------------------*\
+  ONE CASE, TWO MODES (the pattern of membrane24_fit_then_simulate):
+      runCase <case>            Process mode: the bench stack on the fitted record
+      runCase <case> props      Properties & data mode: the seven fits
+  Properties mode WRITES constant/assets/UF10_labstak_fitted.dat; Process mode
+  only READS it, and refuses it when its datasets or its fit block have changed.
+\*---------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "Ultrafiltration bench fit: water permeability, film coefficient and gel concentration from generated and measured points, then the bench at 80 g/L on the fitted record";
 
 verbosity     3;

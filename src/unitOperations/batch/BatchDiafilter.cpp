@@ -38,6 +38,7 @@ Description
 #include "thermo/LiquidPropertyDoor.H"
 #include "thermo/PropertyDomainError.H"
 #include "unitOperations/membrane/MembraneTypedProperties.H"
+#include "unitOperations/membrane/RecordedGelFilm.H"
 
 #include "core/Advisory.H"
 #include "core/Dimensions.H"
@@ -117,8 +118,9 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
     membrane::TransportModel::registerBuiltins();
     transport_ = membrane::TransportModel::New(
                      op->lookupWordOrDefault("transport", "solutionDiffusion"));
-    if (op->found("transport") && op->found("transportParameters"))
-        transport_->readParameters(op->subDict("transportParameters"));
+    //  Its own block, or the gel of the membrane record (RecordedGelFilm.H).
+    membrane::readLawParameters(*transport_, op, membraneName_,
+                                "batchDiafilter '" + name() + "'", verbosity_);
 
     area_   = op->lookupScalar("area", Dims::area);
     P_feed_ = op->lookupScalar("P_feed", Dims::pressure);
@@ -131,7 +133,10 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
     //  stirred cell's correlation depends on a geometry no dictionary here
     //  describes.  So it is required, and the refusal says why rather than
     //  quietly standing in a number.
-    if (!op->found("k_film"))
+    kFilm_ = membrane::filmCoefficient(*transport_, op, membraneName_, area_,
+                                       unitDict->subDict("initial")->lookupScalar("T"),
+                                       "batchDiafilter '" + name() + "'", verbosity_);
+    if (std::isnan(kFilm_))
         throw std::runtime_error(
             "batchDiafilter '" + name() + "': `k_film` is REQUIRED and was not"
             " declared.  The concentration-polarisation coefficient is a"
@@ -139,8 +144,9 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
             " loop geometry), and this unit is told none of them -- there is"
             " no correlation it could apply without inventing the geometry."
             "  Declare `k_film <value> m/s;` in `operation {}`; a large value"
-            " (say 1e-3 m/s) is the un-polarised limit and says so out loud.");
-    kFilm_ = op->lookupScalar("k_film", Dims::massTransferCoeff);
+            " (say 1e-3 m/s) is the un-polarised limit and says so out loud."
+            "  With `transport gelPolarisation` a fitted membrane record may"
+            " carry it in its `film {}`.");
 
     //  The three densities of this unit come from the package (densityOf):
     //  a `rho` or a `rho_diafiltrate` typed in this block is refused.

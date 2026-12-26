@@ -37806,6 +37806,55 @@ at the gel limit there, the polymer fully retained ($S=0$) and the wash followed
 by a last concentration; without that last arc the shortest total is at
 $c_g\exp[-N/(N-1)]$, above.
 
+\paragraph{Fitting $k$ and $c_g$ to a bench.}\phantomsection\label{sec:uf-fit-from-bench}
+On the plateau the flux is a straight line in $\ln C$, of slope $-k$, that
+reaches zero at $c_g$.  \code{fitParameters}, with \code{kind membrane;} and
+\code{model gelPolarisation;} in its residual, finds the two numbers from rows
+of an imposed pressure and a measured flux $J_i$ at a declared feed
+(\file{FitParametersMembrane.cpp}), by least squares on the relative residual
+$r_i=J_v(k,c_g;C_i,\Delta p_i)/J_i-1$ in $\ln k$ and $\ln c_g$.  At the gel limit
+\begin{equation}
+   \frac{\partial r_i}{\partial\ln k}\simeq 1,
+   \qquad
+   \frac{\partial r_i}{\partial\ln c_g}\simeq g_i=\frac{1}{\ln(c_g/C_i)},
+   \label{eq:gel-fit-sensitivity}
+\end{equation}
+and a row under pressure control has both at zero: it says nothing of the film.
+With $s$ the standard deviation of the relative residuals over $n$ rows, the
+95\,\% half-width of $c_g$ follows,
+\begin{equation}
+   \frac{\Delta c_g}{c_g}=t_{n-2}\,\frac{s}{\sqrt{\sum_i(g_i-\bar g)^2}} .
+   \label{eq:gel-fit-halfwidth}
+\end{equation}
+So $c_g$ is known as well as $g$ is spread: points far below $c_g$ all have
+nearly the same $g$, and what they fix is a combination of $k$ and $c_g$ (their
+correlation is $-0.97$).  In \file{membrane30\_uf\_bench\_fit}, on GENERATED
+fluxes with 3\,\% of noise from a rig of $c_g=300$\,kg/m$^3$, nine points at 5
+to 40\,g/L give $285\pm70$\,kg/m$^3$ and fifteen at 20 to 150\,g/L give
+$310\pm15$.  Of that factor of 4.6, the number of points accounts for 1.4 and
+the range for the rest.  The run prints the range of concentrations it was
+fitted on and where $c_g/e$ falls against it; the first design reads its
+$c_g/e$ 2.6 times above its highest point.
+
+The sieving coefficients are declared.  The law's rejection against the bulk,
+$(1-S)/(1-S+S\,e^{J/k})$, is never negative and for a salt lies within the noise
+of a conductivity reading, so a free $S$ would end on its bound; it is refused by
+name.
+
+\paragraph{From the bench to a plant.}  The fitted membrane record carries
+$c_g$ and the sieving in \code{gel \{\}} and $k$ in \code{film \{\}}, the second
+with the area, the temperature and the conditions of the bench; both are read in
+one place (\file{RecordedGelFilm.cpp}).  A unit that names the
+record and types neither reads both.  $c_g$ belongs to the solute; $k$ belongs to
+a channel and a flow, and taking it to another area is an assumption the case
+must write, \code{filmTransfer "...";}: the run prints it with the ratio of the
+areas and lists it with its warnings.  Nothing in the engine tests it.
+
+The case \file{diafilter07\_peg\_nacl\_fitted\_bench} runs the campaign of
+\file{diafilter06} on that record: the switch at $19\,056$\,s instead of
+$18\,488$ and the end at $29\,478$\,s instead of $28\,847$, 2.2\,\% later, for a
+$k$ 3.7\,\% low and a $c_g$ 3.2\,\% high.
+
 \subsection{Batch ultrafiltration of a polymer and a salt: concentration, constant-volume wash and the two-case chain}\label{sec:uf-batch-plant}
 
 The unit \code{batchDiafilter} (\file{src/unitOperations/batch/BatchDiafilter.cpp}) integrates the retentate of a membrane batch in ODE

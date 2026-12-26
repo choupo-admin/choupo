@@ -72,7 +72,7 @@ def main(argv) -> int:
     for case in hn.case_dirs():
         rel = case.relative_to(ROOT).as_posix()
         exp = case / "expected"
-        table = rn.rows(exp) if exp.exists() else None
+        table = rn.case_rows(exp.parent)
         for text in hn.header_texts(case):
             if "golden:" not in text:
                 continue

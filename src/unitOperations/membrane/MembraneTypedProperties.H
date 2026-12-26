@@ -80,7 +80,7 @@ inline const std::vector<std::pair<std::string, std::string>>& typedPropertyWord
 inline const std::vector<std::string>& spiralOperationKeys()
 {
     static const std::vector<std::string> k = {
-        "P_permeate", "aqueousSplit", "area", "dP_feed_total", "elements", "feedSpacer", "interElementDP",
+        "P_permeate", "aqueousSplit", "area", "dP_feed_total", "elements", "feedSpacer", "filmTransfer", "interElementDP",
         "k_film", "length", "massTransfer", "membrane", "module", "nNodes", "osmotic", "polarisation",
         "pressureDrop", "scaling", "solver", "transport", "transportParameters", "vessels", "waterPermeance" };
     return k;
@@ -88,7 +88,7 @@ inline const std::vector<std::string>& spiralOperationKeys()
 inline const std::vector<std::string>& diafilterOperationKeys()
 {
     static const std::vector<std::string> k = {
-        "P_feed", "P_permeate", "area", "fouling", "k_film", "membrane", "mode", "osmotic", "polarisation",
+        "P_feed", "P_permeate", "area", "filmTransfer", "fouling", "k_film", "membrane", "mode", "osmotic", "polarisation",
         "solver", "transport", "transportParameters" };
     return k;
 }
