@@ -76,7 +76,7 @@ describe("the rule is the pipeline's, read back from its own source", () => {
     expect(px[69]).toContain(`OUTLIER_PCT = ${FIT_RULE.outlierPct.toFixed(1)}`);
     //  pairs_px.py no longer carries the numbers: its GRADE_PCT IS pairs_c283's (one home), checked at pgl[25] above.
     expect(px.some((l) => l.startsWith("GRADE_PCT = pc.GRADE_PCT"))).toBe(true);
-    expect(cur[110]).toBe(`MIN_INTERIOR = ${FIT_RULE.minInterior}`);
+    expect(cur[114]).toBe(`MIN_INTERIOR = ${FIT_RULE.minInterior}`);
     expect(c283[378]).toContain(`def candidates(pmax=${FIT_RULE.pMaxKPa.toFixed(1)})`);
   });
 
