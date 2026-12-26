@@ -1391,7 +1391,7 @@
         "key": "parameters.Pitzer",
         "name": "Pitzer (Harvie-Moller-Weare) ion-interaction pairs",
         "source": "data/standards/parameters/Pitzer/",
-        "count": 301,
+        "count": 393,
         "since": "Choupo-2612"
       },
       {
