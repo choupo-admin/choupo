@@ -952,27 +952,21 @@ if (flowsheetDict->found("cycle"))
     bool panelExtrasLabelled = false;
 
     std::size_t snapshotCount = 0;     // the t = start snapshot is #0
-    //  Is the snapshot about to be written at t one that gets a <t>/ ?  One
-    //  predicate, asked BEFORE the units' noteTimeAdvanced (the fixed bed's
-    //  axial profile is a file of that directory and follows the same flag)
-    //  and again by writeSnapshot, so the two can never disagree.  `cssStopped`
-    //  is declared with the cycle bookkeeping below, hence the pointer-free
-    //  forward use through a reference to the flag.
+    //  Is the snapshot being written at t one that gets a <t>/ ?  Asked once,
+    //  by writeSnapshot, after the cycle bookkeeping and the events of the
+    //  instant: a `repeat untilCSS` stop makes its own instant due, so an
+    //  answer given to a unit any earlier could be wrong (C706).  `cssStopped`
+    //  is declared with the cycle bookkeeping below, hence this second flag.
     bool cssStopped_ = false;
     auto dirDueNow = [&](scalar t) -> bool
     {
         return (snapshotCount % dirEvery == 0) || t >= endTime - 1.0e-12
                || cssStopped_;
     };
-    //  Every unit's clock note, told first whether this instant gets a <t>/.
+    //  Every unit's clock note.
     auto noteAdvanced = [&](scalar t)
     {
-        const bool due = dirDueNow(t);
-        for (auto& unit : units)
-        {
-            unit->setDirectoryDue(due);
-            unit->noteTimeAdvanced(t);
-        }
+        for (auto& unit : units) unit->noteTimeAdvanced(t);
     };
     auto writeSnapshot = [&](scalar t)
     {
@@ -1052,6 +1046,8 @@ if (flowsheetDict->found("cycle"))
         // vessel's holdup at t under internalStates/ (a closed batch vessel
         // has no stream).  A vessel whose state is MORE than its holdup says
         // so in the record (`notRestored`), and a restart from it refuses.
+        // A unit's own files of the instant (the fixed bed's axial profile)
+        // are handed to the writer, which publishes them with the directory.
         //
         // The `0/` directory is the AUTHORED initial state (the single source of
         // truth the seed reads back) -- the writer NEVER overwrites it.  Physical
@@ -1064,8 +1060,11 @@ if (flowsheetDict->found("cycle"))
         {
             std::vector<InternalStateIO::Holdup> holdups;
             holdups.reserve(units.size());
+            std::vector<std::pair<std::string, std::string>> unitFiles;
             for (const auto& unit : units)
             {
+                for (auto& file : unit->instantFiles(t))
+                    unitFiles.push_back(std::move(file));
                 const auto& s = unit->state();
                 InternalStateIO::Holdup h;
                 h.unit        = unit->name();
@@ -1078,7 +1077,8 @@ if (flowsheetDict->found("cycle"))
                 h.notRestored = unit->holdupNotRestored();
                 holdups.push_back(std::move(h));
             }
-            solWriter->writeDynamicInstant(t, "batch", holdups, {}, thermo);
+            solWriter->writeDynamicInstant(t, "batch", holdups, {}, thermo,
+                                           unitFiles);
         }
     };
 
