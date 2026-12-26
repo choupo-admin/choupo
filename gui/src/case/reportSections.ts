@@ -37,7 +37,8 @@
 
 export type ReportSectionId =
   | "equipment" | "sheets" | "utilities" | "mass" | "energy" | "secondLaw" | "liquidProperties"
-  | "layout" | "trains" | "pfd" | "columns" | "exchangers" | "economics" | "sensitivity" | "batchPlan";
+  | "layout" | "trains" | "pfd" | "columns" | "exchangers" | "economics" | "sensitivity" | "batchPlan"
+  | "comparison";
 
 export interface ReportSection {
   id: ReportSectionId;
@@ -80,6 +81,10 @@ export interface ReportFacts {
    *  run writes it, so this is true on a converged steady run.  OPTIONAL so
    *  a caller that predates it keeps its section list. */
   secondLaw?: boolean;
+  /** The run or the case carries at least one measured or published value
+   *  beside its own (case/measuredComparison.ts, C718).  OPTIONAL so a caller
+   *  that predates it keeps its section list. */
+  comparison?: boolean;
 }
 
 /** The sections, in page order.  ONE list: the rail lists it, the page
@@ -112,6 +117,9 @@ export function reportSections(f: ReportFacts): ReportSection[] {
   if (f.secondLaw)
     out.push({ id: "secondLaw", title: "Second law and exergy",
       subtitle: "entropy generated and exergy destroyed per unit (the engine's ledger)" });
+  if (f.comparison)
+    out.push({ id: "comparison", title: "Comparison with measured data",
+      subtitle: "what the run computed beside measured and published values" });
   if (f.propertySources)
     out.push({ id: "liquidProperties", title: "Liquid properties used",
       subtitle: "which liquid density, viscosity and surface tension each unit took, and from where" });

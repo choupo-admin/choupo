@@ -3823,6 +3823,25 @@ displays the engine's table; it computes and rewords nothing.  The section is
 absent from a result that has no such block.  What the three classes mean is
 in the Theory Guide, \emph{Where a unit takes its liquid properties from}.
 
+\paragraph{Predicted against measured.}\label{sec:reports-comparison}
+When a run, or its case, sets a computed value beside a measured or a published
+one, the Reports have a \emph{Comparison with measured data} section.  A case
+with nothing to compare does not have it.  The first drawing puts the predicted
+value against the measured one, with the line $y=x$ and bands at
+$\pm 5$~\% and $\pm 25$~\%, on logarithmic scales when the values span more
+than a decade and a half.  The second gives the deviation of each point against
+the variable that explains it, or against the measured value when the run
+publishes none.  A table of bars gives the mean absolute deviation of each
+model and data set.  Color is the model, the shape of the marker is the source,
+and an open marker is a point held out of the fit.  A temperature deviates in
+kelvin and has no bands.  The points are rows the run published (the points of
+a fit, a table with a measured and a model column) and the independent
+published values a case is held to, its \code{anchor} rows; the app takes the
+ratio of two such numbers and the mean of the ratios, and where the engine
+publishes the mean it shows the engine's.  The last column says which.  This is
+a comparison and not a validation: a fit lies close to the points it was fitted
+to.  \emph{All points (.csv)} downloads the rows.
+
 \paragraph{The PFD as a printable sheet.}\label{sec:pfd-sheet}
 Exporting the flowsheet has two forms.  The canvas \emph{Colours} menu,
 \emph{Export figure}, saves the coloured drawing as SVG or PNG.  The
