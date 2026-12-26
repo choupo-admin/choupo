@@ -170,6 +170,12 @@ export interface LessonLimit { id: string; title: string; body: string; defines?
 const BORDER = "var(--mantine-color-default-border)";
 const FAIL = "var(--mantine-color-red-6)";
 
+/** A displayed equation wider than the page (a phone) scrolls inside its own
+ *  box; without this its right end is cut and cannot be reached. */
+const DISPLAY_SCROLL = {
+  overflowX: "auto", overflowY: "hidden", maxWidth: "100%",
+} as const;
+
 /** A piece of LaTeX, drawn -- or drawn as a FAILURE.
  *
  *  The failure branch is the whole reason this is a component rather than a
@@ -190,6 +196,7 @@ export function Tex(
   if (r.ok) {
     return (
       <Box component="span" display={mode === "display" ? "block" : "inline"}
+        style={mode === "display" ? DISPLAY_SCROLL : undefined}
         dangerouslySetInnerHTML={{ __html: r.html }} />
     );
   }
