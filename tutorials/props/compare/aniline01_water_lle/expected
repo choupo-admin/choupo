@@ -50,7 +50,7 @@ diag    tie_uniquac_393K       split            1                  1e-4
 diag    tie_nrtl_393K          T                393.15             1e-4
 diag    tie_nrtl_393K          split            1                  1e-4
 diag    tie_uniquac_421K       T                421.15             1e-4
-diag    tie_uniquac_421K       split            0                  1e-4
+diag    tie_uniquac_421K       split            1                1e-4
 diag    tie_nrtl_421K          T                421.15             1e-4
 diag    tie_nrtl_421K          split            1                  1e-4
 diag    tie_hz_366K            T                366.15             1e-4

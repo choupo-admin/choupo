@@ -28,6 +28,7 @@ License
 
 #include "GibbsMapOp.H"
 #include "unitOperations/reactor/gibbsMethod/ElementPotential.H"
+#include "unitOperations/reactor/gibbsMethod/ReactiveFlash.H"
 #include "unitOperations/reactor/GibbsReactor.H"   // approachDirection: ONE home for the sign rule
 #include "unitOperations/reactor/PureSolidPhase.H"  // isPureSolid: the record's own word
 #include "core/Advisory.H"
@@ -164,6 +165,43 @@ int GibbsMapOp::run(const DictPtr& dict, const ThermoPackage& thermo, int verbos
         if (firstDirectionMessage.empty()) firstDirectionMessage = dir.message;
     };
 
+    //  A CELL IS THE EQUILIBRIUM OR IT IS NOT CONVERGED (C1067).  The
+    //  element-potential kernel condenses ONE pure liquid; where it leaves a
+    //  condensable supersaturated its gas is not the equilibrium, and until
+    //  this change the map wrote that gas with `converged 1` (benzene +
+    //  propylene at 500 K and 10 bar) under a count.  Such a cell is solved
+    //  again by `reactiveFlash`, which carries a liquid of several species;
+    //  if that answer too leaves one supersaturated, or does not converge,
+    //  the cell is NOT converged, with that as its cause.
+    int nMixedLiquid = 0;
+    ReactiveFlash mixedLiquid;
+    //  A solve that REFUSES (a cold gas that all but vanishes beside solid
+    //  carbon and liquid water) is that cell's cause, not the end of the map;
+    //  a map with no converged cell at all is refused below.
+    auto solveCell = [&](scalar T) -> GibbsEquilibrium
+    {
+        GibbsEquilibrium eq;
+        try { eq = solver.solve(prob, T, {}); }
+        catch (const std::exception& e)
+        {
+            eq.notConvergedCause = e.what();
+            return eq;
+        }
+        if (!eq.converged || eq.supersaturatedNotCondensed.empty()) return eq;
+        const std::string left = eq.supersaturatedNotCondensed;
+        GibbsEquilibrium vl = mixedLiquid.solve(prob, T, {});
+        if (vl.converged && vl.supersaturatedNotCondensed.empty())
+        {
+            ++nMixedLiquid;
+            return vl;
+        }
+        eq.converged = false;
+        eq.notConvergedCause = "a condensable stays supersaturated in the gas: "
+            + left + "; neither one pure liquid nor the mixed liquid of"
+              " `reactiveFlash` gave the equilibrium";
+        return eq;
+    };
+
     // ---- metric ---------------------------------------------------------------
     auto met = dict->subDict("metric");
     const std::string mtype = met->lookupWord("type");
@@ -230,12 +268,13 @@ int GibbsMapOp::run(const DictPtr& dict, const ThermoPackage& thermo, int verbos
     nT_ = static_cast<std::size_t>(nT);
     metricLabel_ = mtype == "moleFraction" ? "mole fraction of " + met->lookupWord("species") + " in the gas"
                                            : "yield of " + met->lookupWord("element") + " as " + met->lookupWord("product");
-    int nBad = 0, nSuperCells = 0;     // + cells whose gas a condensable supersaturates (R07)
+    int nBad = 0;
     //  WHY a cell did not converge, as the solver said it -- the first cause
     //  seen, reported once beside the count, so "unconverged" is never a
     //  bare number (the Newton routes fill `notConvergedCause`).
-    std::string firstCause, firstSuper;
+    std::string firstCause;
     scalar firstBadT = 0.0, firstBadP = 0.0;
+    nMixedLiquid = 0;
     for (int it = 0; it < nT; ++it)
     {
         const scalar T = T0 + (T1 - T0) * (nT > 1 ? scalar(it) / (nT - 1) : 0.0);
@@ -247,7 +286,7 @@ int GibbsMapOp::run(const DictPtr& dict, const ThermoPackage& thermo, int verbos
             prob.P = P;
             if (it == 0) pBar_.push_back(P / 1.0e5);
             resolveDirection(T);
-            GibbsEquilibrium eq = solver.solve(prob, T, {});  if (!eq.supersaturatedNotCondensed.empty() && nSuperCells++ == 0) firstSuper = "T = " + std::to_string(T) + " K, P = " + std::to_string(P) + " Pa: " + eq.supersaturatedNotCondensed;
+            const GibbsEquilibrium eq = solveCell(T);
             csv << T << "," << P << "," << prob.dTapproach << ","
                 << (eq.converged ? 1 : 0) << ",";
             if (eq.converged)
@@ -278,6 +317,11 @@ int GibbsMapOp::run(const DictPtr& dict, const ThermoPackage& thermo, int verbos
         }
     }
     csv.close();
+    if (nBad == nT * nP)
+        throw std::runtime_error("gibbsMap: none of the " + std::to_string(nBad)
+            + " cells has an equilibrium; the first (T = " + std::to_string(firstBadT)
+            + " K, P = " + std::to_string(firstBadP) + " Pa) says: " + firstCause);
+    const int nMixedCells = nMixedLiquid;       // the grid's own; the anchors solve apart
     tables_.clear();
     tables_.push_back(std::move(mapTab));
 
@@ -317,7 +361,7 @@ int GibbsMapOp::run(const DictPtr& dict, const ThermoPackage& thermo, int verbos
             const scalar Pa = a->lookupScalar("P");
             prob.P = Pa;
             resolveDirection(Ta);
-            GibbsEquilibrium eq = solver.solve(prob, Ta, {});
+            const GibbsEquilibrium eq = solveCell(Ta);
             std::ostringstream key;
             key << "metric_T" << static_cast<int>(std::lround(Ta - 273.15))
                 << "C_P" << static_cast<int>(std::lround(Pa / 101325.0)) << "atm";
@@ -363,23 +407,17 @@ int GibbsMapOp::run(const DictPtr& dict, const ThermoPackage& thermo, int verbos
                   << (firstCause.empty() ? std::string("(the solver gave no cause)")
                                          : firstCause) << "\n";
 
-    //  CELLS WHOSE GAS IS NOT THE EQUILIBRIUM (2026-10-25, C150 R07).  The
-    //  element-potential kernel condenses ONE pure liquid; where a second
-    //  condensable stays supersaturated the cell's gas answer is not the
-    //  equilibrium.  The reactor refuses such a state; a MAP keeps its other
-    //  cells, so it COUNTS these, says so on every run that has one, and
-    //  publishes the count -- the cells themselves are written as computed
-    //  (the gas the kernel returned), never silently passed off as the rest.
-    if (nSuperCells > 0)
+    //  CELLS SOLVED WITH A MIXED LIQUID (C150 R07, C1067): the fluid splits,
+    //  and the mole fractions written are the GAS's, beside a liquid.
+    if (nMixedCells > 0)
     {
-        diag_["n_supersaturated_not_condensed"] = static_cast<scalar>(nSuperCells);
+        diag_["n_mixed_liquid"] = static_cast<scalar>(nMixedCells);
         std::ostringstream m;
-        m << nSuperCells << " of " << nT * nP << " cells leave a condensable"
-             " supersaturated that this kernel cannot condense (it carries ONE"
-             " pure liquid), so their gas is NOT the equilibrium; first: "
-          << firstSuper;
-        std::cout << "  [gibbsMap] " << m.str() << "\n";
-        AdvisoryLog::instance().add("validity", "warning", "gibbsMap", m.str() + ".");
+        m << nMixedCells << " of " << nT * nP << " cells form a liquid of"
+             " SEVERAL species and were solved by reactiveFlash; their mole"
+             " fractions are those of the GAS beside that liquid";
+        std::cout << "  [gibbsMap] " << m.str() << ".\n";
+        AdvisoryLog::instance().add("model", "info", "gibbsMap", m.str() + ".");
     }
 
     if (verbosity >= 2)

@@ -206,8 +206,13 @@ method  nelderMead;                        // | `sqp` (smooth, constrained, shad
 variables                                  // 1..n knobs, RAW dict paths
 (
     { path units[0].operation.refluxRatio;  min 3.0;  max 5.0;  initial 4.0; }
-    { path units[0].operation.feedStage;    min 6;    max 12;   initial 8;   }
+    { path units[0].operation.feedStage;    integer true;  min 6;  max 12; }   // a count: one search per value
 );
+//  `converged` under nelderMead is EARNED (C1067): from the best point one
+//  variable at a time is moved up and down (the initial simplex edge and a
+//  tenth of it); a gain above tolF restarts the search there, `[restart n]`.
+//  A COUNT (stages, feed stage, tubes, passes) is `integer true;`: a value
+//  with a fraction is refused by the unit that reads it.
 //  `initial` is OPTIONAL (C435): left out, the start is the value the case
 //  already holds at that path, printed as `start: case value`.  Give it only
 //  to start elsewhere; the run then prints both when they differ.

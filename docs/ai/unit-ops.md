@@ -235,6 +235,10 @@ extent must satisfy `xi = r(xi) V_R` with every outlet flow >= 0 BEFORE any clip
 law with no root inside the interval (a zero order in the reactant that runs out)
 is refused naming it.  The multi-reaction probe tolerance is relative to the feed.
 `limitingReactant` is only the reference of X.  Theory Guide `sec:cstr-feasible-extent`.
+In the multi-reaction path a direct solve that misses (Monod growth with
+decay) is followed by the reactor's own start-up from a vessel full of feed,
+announced; "no steady state" is said only where the exhausted reactant's
+balance proves it (C1067).
 
 **THE OUTLET IS ITS OWN EQUILIBRIUM (2026-10-17, DEV.md 4c C73)** -- for the
 `cstr` and the `pfr` as for the `conversionReactor` (C72, one home:
@@ -554,7 +558,7 @@ reactor** (HDA, hydrotreating, …) where per-pass conversion is set by the
 catalyst / residence time, not by equilibrium.  It keeps a **finite**
 per-pass conversion, so it is the right reactor when a **recycle** is the
 point of the flowsheet (unlike `gibbsReactor`, which runs to ~complete
-conversion for an irreversible reaction).  Isothermal; the heat of reaction is
+conversion for an irreversible reaction).  Isothermal only (`mode adiabatic;` is refused by name); the heat of reaction is
 **computed from each species' `standardThermochemistry`** (elements datum) — it reports the
 resulting `dHrxn_kJ_per_mol` KPI and the duty `Q`.  A `dH_rxn` key in the reactions
 dict is **ignored** by the steady reactors; it is an announced override only for
@@ -646,7 +650,7 @@ reached only **kinetically**, needing rate data + residence).
 ```
 operation
 {
-    T                    <K>;   // isothermal (default = feed T)
+    T                    <K>;   // ISOTHERMAL only (default = feed T); `mode adiabatic;` is refused (C1067)
     temperatureApproach  <K>;   // optional MAGNITUDE >= 0; the sign is the engine's, per reaction
 }
 reactions   ( r1 r2 ... );      // names from constant/reactions (stoichiometry only;
@@ -792,6 +796,15 @@ judged: a feed already past the equilibrium at T (a quench stage) runs the
 transformation the other way, and the approach then lands on the feed's
 side.  A `gibbsMap` applies the same rule at every cell.
 
+**A `gibbsMap` cell says `converged 1` only on an equilibrium (C1067).**  A
+cell whose gas-only answer leaves a liquid of SEVERAL species unformed is
+solved again by `reactiveFlash` (KPI `n_mixed_liquid`; the mole fractions
+are those of the gas beside the liquid); a cell with no answer is written
+`converged 0` with `nan` and its cause is printed, and the other cells
+stand.  A map with no converged cell is refused.  A pure solid that would
+deposit above the window of the LIQUID heat capacity it is priced on, with
+no `solidHeatCapacity` in its record, is such a cell (glucose above 327 K).
+
 Three limits the engine states itself: the parameter is EMPIRICAL
 (calibrated against a real unit, never predicted); it is GLOBAL (one number
 for the whole reactor, so it cannot resolve per-reaction approaches such as
@@ -831,8 +844,8 @@ priced on the solid rung by the energy report and counted by the mass and
 element balances).  Limits, refused or unbuilt: one solid present at a time
 (two supersaturated at once REFUSES by name); `directMin` REFUSES (it
 publishes no element potentials, so the test has nothing to read); the
-`gibbsMap` props op does not carry the phase (`equilibriumReactor` does, since
-C14 slice 2 -- see its section).  Witness `tutorials/steady/gibbs/gibbs11_carbon_deposition`
+`gibbsMap` props op carries it cell by cell (CSV column `s_<name>`), and so does
+`equilibriumReactor` (C14 slice 2 -- see its section).  Witness `tutorials/steady/gibbs/gibbs11_carbon_deposition`
 (S/C 0.8 cokes, S/C 3 does not); gate `check_gibbs_solid_phase`.
 
 **THE SOLVE, LOGGED: `newtonLog <file>;` (2026-09-27, C15).**  Optional, in
@@ -983,6 +996,10 @@ listed shell that holds the bundle, and the sheet shows `A_calculated`,
 `A_margined`, `A_bought` (the area the cost is priced on).  `overdesign` keeps its
 key and is named the rounding surplus on the sheet.  Case:
 `tutorials/steady/heat/hxBought01_margin_and_stock`; theory `sec:hx-bought`.
+
+**A pressure drop at or above the inlet pressure of its side is REFUSED**, and
+one above a tenth of it is announced for a vapour side: both correlations take
+the inlet density all along (C1067).
 
 `model geometry;` rates a declared tube bundle (U and area COMPUTED from the
 tubes, Gnielinski/Kern films and the wall) and `model design;` sizes one for a
@@ -3524,8 +3541,11 @@ energy report prices the same streams.  That duty is a boundary energy item
 is announced UNAVAILABLE and no `Q_kW` is published.  Use it when (a) a furnace/heater downstream fixes T
 anyway (e.g. a reactor feed whose furnace is lumped into the reactor's
 `operation.T`), or (b) the author wants the mixed temperature as a
-specification.  A declared-T mixer labels its outlet with the flow-weighted
-DOMINANT phase and does not resolve it.  Mixing (F, composition, P) is
+specification.  Where every inlet is of ONE phase the outlet is published in
+its own equilibrium at the declared T (two cold liquids at a T above their
+bubble point leave part or all vapour, with that duty; announced, C1067);
+with inlets of UNLIKE phases it carries the flow-weighted DOMINANT phase and
+is not resolved.  Mixing (F, composition, P) is
 exact either way; only the T datum is the question, and here the author
 owns it.
 ```
@@ -3977,7 +3997,11 @@ Witness: `tutorials/steady/hydraulics/agitation01_helical_ribbon_polymer_melt` (
 
 ### `batchReactor`
 Closed vessel, RK4 in time.  `mode isothermal` (T held) or `adiabatic`
-(T integrated via Σ rᵢΔH/ΣnᵢCp).  Single or list of reactions
+(T integrated via Σ rᵢΔH/ΣnᵢCp).  **No vapour is modelled in a liquid vessel**:
+at the first step where the liquid would boil at the vessel's P the run
+announces `ABOVE ITS BUBBLE POINT` with the time, T and bubble pressure, once,
+and goes on (C1067); nothing is said when the package cannot price the bubble
+point or the listed components do not fill the declared V.  Single or list of reactions
 (`reactions (A B );`).
 **Adiabatic energy basis** `operation { mode adiabatic; energy liquidDH | gasConstantV | gasConstantP; }`:
 `liquidDH` (default) = sum r V dH(T) over liquid Cp, dH re-read at the vessel's T at every step so H = const on the canonical surface (a restart from a written instant reproduces the uninterrupted run; a declared `dH_rxn` override stays constant); `gasConstantV` = closed rigid ideal gas, dU = 0,
@@ -5457,7 +5481,7 @@ type       optimization;
 variables
 (
     { path units[0].operation.refluxRatio;  initial 2.5;  min 1.5;  max 5.0; }
-    { path units[0].operation.feedStage;    initial 6;    min 3;    max 10; }
+    { path units[0].operation.feedStage;    integer true;  min 3;  max 10; }
 );
 objective  { kind kpi; path units[0].V_strip;  sense minimize; }
 report     { file opt_history.csv; }

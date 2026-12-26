@@ -274,8 +274,8 @@ int HeatExchanger::solve(const DictPtr& dict,
         const bool   isDesign = (model == "design");
         const bool   isBell   = (model == "BellDelaware");
         int          nTubes  = isDesign ? 0
-                             : static_cast<int>(g->lookupScalar("nTubes"));
-        const int    passes  = static_cast<int>(g->lookupScalarOrDefault("passes", 1.0));
+                             : g->lookupCount("nTubes");
+        const int    passes  = g->lookupCountOrDefault("passes", 1);
         tubePasses = passes;
         scalar       shellID = isDesign ? 0.0
                              : g->lookupScalar("shellID", Dims::length);
@@ -569,6 +569,41 @@ int HeatExchanger::solve(const DictPtr& dict,
                 std::cout << "  [dP] " << locus << ": " << message << "\n";
         }
 
+        //  A DROP LARGER THAN THE PRESSURE THAT DRIVES IT IS NO RATING (C1067).
+        //  Nitrogen entering at 101.3 kPa was published with a tube-side drop
+        //  of 255 kPa: the outlet would be below vacuum.  Both correlations
+        //  take ONE density, that of the inlet, so for a gas they already
+        //  lose meaning well before that: above a tenth of the inlet pressure
+        //  the run says it, at the inlet pressure the bundle is refused.
+        const auto judgeDrop = [&](const char* side, const char* kpi, scalar dP,
+                                   const Stream& st, const char* remedy)
+        {
+            const std::string who = "heatExchanger '" + dict->name() + "'";
+            std::ostringstream m;
+            m << std::setprecision(4) << who << ": the " << side << "-side pressure"
+                 " drop is " << dP / 1000.0 << " kPa and stream '" << st.name
+              << "' enters at " << st.P / 1000.0 << " kPa";
+            if (dP >= st.P)
+                throw std::runtime_error(m.str() + ": this flow cannot pass through"
+                    " this bundle.  " + remedy);
+            if (st.vf > 0.0 && dP > 0.1 * st.P
+                && AdvisoryLog::instance().addAnnouncedOnce(
+                       std::string(kpi) + ":" + dict->name(), "validity", "warning", who,
+                       m.str() + ", more than a tenth of it: the correlation takes the"
+                       " gas density of the INLET all along, so this drop is a warning"
+                       " and not a rating.  " + remedy))
+                std::cerr << "[dP] " << m.str() << ", more than a tenth of it: the"
+                             " correlation takes the inlet density all along, so this"
+                             " drop is a warning and not a rating.\n";
+        };
+        judgeDrop("tube", "dP_tube_kPa", dP_tube, tubeS,
+                  "Give it more tubes, fewer `passes`, a larger `tubeID`, or a"
+                  " higher inlet pressure.");
+        if (shellDp)
+            judgeDrop("shell", "dP_shell_kPa", dP_shell, shellS,
+                      "Give it a larger `baffleSpacing` or `shellID`, or a higher"
+                      " inlet pressure.");
+
         // --- KPIs (geometry-mode) -----------------------------------------
         geomKpis["dP_tube_kPa"]  = dP_tube  / 1000.0;
         if (shellDp)
@@ -728,7 +763,7 @@ int HeatExchanger::solve(const DictPtr& dict,
     {
         A = oper->lookupScalar("area", Dims::area);
         U = oper->lookupScalar("U", Dims::heatTransfer_h);
-        tubePasses = static_cast<int>(oper->lookupScalarOrDefault("passes", 1.0));
+        tubePasses = oper->lookupCountOrDefault("passes", 1);
     }
     if (A <= 0.0) throw std::runtime_error("HeatExchanger: `area` must be > 0");
     if (U <= 0.0) throw std::runtime_error("HeatExchanger: `U` must be > 0");

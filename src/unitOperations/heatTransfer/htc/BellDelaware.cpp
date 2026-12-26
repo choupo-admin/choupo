@@ -204,7 +204,7 @@ Spec readSpec(const DictPtr& g, const DictPtr& bd, bool benchOverrides)
     s.tubeOD        = g->lookupScalar("tubeOD", Dims::length);
     s.pitch         = g->lookupScalar("tubePitch", Dims::length);
     s.baffleSpacing = g->lookupScalar("baffleSpacing", Dims::length);
-    s.nTubes        = static_cast<int>(g->lookupScalar("nTubes"));
+    s.nTubes        = g->lookupCount("nTubes");
     s.tubeLength    = g->lookupScalar("tubeLength", Dims::length);
     const std::string pat = g->lookupWordOrDefault("tubePattern", "triangular");
     if      (pat == "square")        s.layout = Layout::Square;

@@ -450,8 +450,7 @@ Extractor::seedInterior(const DictPtr&                    unitDict,
     const sVector feedMol = molOf(inputs[0]);
     const sVector solvMol = molOf(inputs[1]);
 
-    const int N = static_cast<int>(
-        std::lround(unitDict->subDict("operation")->lookupScalar("stages")));
+    const int N = unitDict->subDict("operation")->lookupCount("stages");
     if (N < 1) throw std::runtime_error("Extractor: `stages` must be >= 1");
 
     std::vector<sVector> Emol(N, sVector(n, 0.0)), Rmol(N, sVector(n, 0.0));
@@ -537,7 +536,7 @@ int Extractor::solve(const DictPtr& dict,
 
     // ---- Operation block ----------------------------------------------
     auto oper = dict->subDict("operation");
-    const int N = static_cast<int>(std::lround(oper->lookupScalar("stages")));
+    const int N = oper->lookupCount("stages");
     if (N < 1) throw std::runtime_error("Extractor: `stages` must be >= 1");
 
     // One isothermal temperature for the whole column (LLE is weakly

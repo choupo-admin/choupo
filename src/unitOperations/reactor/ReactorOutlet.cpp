@@ -43,6 +43,7 @@ Description
 #include <iomanip>
 #include <iostream>
 #include <optional>
+#include <stdexcept>
 #include <string>
 
 namespace Choupo {
@@ -99,6 +100,26 @@ scalar molarH(const Resolution& r, scalar T, scalar P, const sVector& z,
 }
 
 } // namespace
+
+void refuseNonIsothermal(const Dictionary&  operation,
+                         const std::string& unitType,
+                         const std::string& unitName)
+{
+    for (const char* key : { "mode", "thermalMode" })
+    {
+        if (!operation.found(key)) continue;
+        const std::string w = operation.lookupWord(key);
+        if (w == "isothermal") continue;
+        throw std::runtime_error(unitType + " '" + unitName + "': `" + key + " "
+            + w + ";` is not modeled -- this reactor is ISOTHERMAL: its outlet is"
+              " at `operation { T }` (the feed's T when absent) and Q_kW is the"
+              " duty that holds it there.  Remove the line, or: for an adiabatic"
+              " equilibrium bed use `gibbsReactor` with `mode adiabatic;` over the"
+              " species that may form; for a kinetic one, `cstr` or `pfr` with"
+              " `thermalMode adiabatic;`; or vary T here until Q_kW is zero"
+              " (`type designSpec;`).");
+    }
+}
 
 OutletState outletState(scalar               T,
                         scalar               P,

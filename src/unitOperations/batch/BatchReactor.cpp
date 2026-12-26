@@ -38,6 +38,7 @@ License
 #include "thermo/reaction/Reaction.H"
 #include "unitOperations/reactor/ReactionHeat.H"
 #include "unitOperations/reactor/CatalystPellet.H"
+#include "unitOperations/saturation/BubblePoint.H"
 #include "thermo/ThermoAnnounce.H"
 #include "solver/ODE/ODEIntegrator.H"
 #include "solver/SparseLU.H"
@@ -1918,9 +1919,58 @@ void BatchReactor::setOperationParameter(const std::string& key, scalar value)
 
 // ---- Energy ledger (phase (a)): exact per-segment duty --------------------
 
+void BatchReactor::noteBoiling_(scalar t)
+{
+    if (boilDone_ || isGas_() || !(state_.P > 0.0) || !(state_.V > 0.0)) return;
+    const std::size_t n = state_.n.size();
+    scalar nTot = 0.0;
+    for (scalar v : state_.n) nTot += std::max<scalar>(v, 0.0);
+    if (!(nTot > 0.0)) return;
+    sVector x(n, 0.0);
+    scalar moved = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        x[i] = std::max<scalar>(state_.n[i], 0.0) / nTot;
+        moved = std::max(moved, i < boilX_.size() ? std::abs(x[i] - boilX_[i]) : 1.0);
+    }
+    if (std::abs(state_.T - boilT_) < 0.25 && moved < 0.005) return;
+    boilT_ = state_.T;
+    boilX_ = x;
+
+    //  Only where the declared contents ARE the liquid that fills the vessel:
+    //  a gas at constant T, or solutes whose solvent the case does not list,
+    //  has no bubble point this unit could know.
+    scalar vLiq = 0.0;
+    for (std::size_t i = 0; i < n; ++i) vLiq += x[i] * thermo_->comp(i).Vliq();
+    const scalar filled = vLiq * nTot * 1000.0 / state_.V;      // kmol -> mol
+    if (!(filled > 0.5 && filled < 2.0)) return;
+
+    BubblePoint::PressureResult b;
+    try { b = BubblePoint::pressure(*thermo_, x, state_.T, state_.P); }
+    catch (const std::exception&)
+    {
+        boilDone_ = true;       // the package cannot price it: no claim is made
+        return;
+    }
+    if (!b.converged || b.belowFloor || b.P <= state_.P) return;
+    boilDone_ = true;
+    std::ostringstream m;
+    m << std::setprecision(5) << "batchReactor '" << name_ << "' is ABOVE ITS BUBBLE"
+         " POINT from t = " << t << " s: at " << state_.T << " K its liquid boils at "
+      << b.P / 1000.0 << " kPa and the vessel is at " << state_.P / 1000.0
+      << " kPa.  This model has no vapour: a closed vessel would rise in pressure,"
+         " an open one would boil and hold its temperature.  What follows this"
+         " time holds only for a vessel kept at that pressure or more (declare"
+         " that pressure as the vessel's P)";
+    if (AdvisoryLog::instance().addAnnouncedOnce("batchReactorBoils:" + name_,
+            "validity", "warning", "batchReactor '" + name_ + "'", m.str()))
+        std::cerr << "[boiling] " << m.str() << ".\n";
+}
+
 void BatchReactor::noteTimeAdvanced(scalar t)
 {
     lastTime_ = t;
+    noteBoiling_(t);
     while (ropNext_ < ropTimes_.size()
            && t >= ropTimes_[ropNext_] * (1.0 - 1.0e-9) - 1.0e-18)
         reportRatesOfProduction_(ropTimes_[ropNext_++], t);

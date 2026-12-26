@@ -86,6 +86,7 @@ Description
 #ifndef CHOUPO_REACTOR_OUTLET_H
 #define CHOUPO_REACTOR_OUTLET_H
 
+#include "core/Dictionary.H"
 #include "core/Types.H"
 
 #include <string>
@@ -103,6 +104,16 @@ struct OutletState
     bool        resolved = false;   //  `vf` IS the outlet's own equilibrium
                                     //  (not carried, not a discarded root)
 };
+
+//  AN ISOTHERMAL-ONLY REACTOR REFUSES THE WORD THAT ASKS FOR SOMETHING ELSE
+//  (C1067).  `equilibriumReactor` and `conversionReactor` hold the outlet at
+//  `operation { T }` (or the feed's T) and publish the duty; the thermal words
+//  of their neighbors (`mode adiabatic;` of gibbsReactor, `thermalMode ...;`
+//  of cstr and pfr) were read by nobody, so an "adiabatic" bed ran isothermal
+//  at exit 0.  `isothermal` is accepted, anything else is refused by name.
+void refuseNonIsothermal(const Dictionary&  operation,
+                         const std::string& unitType,
+                         const std::string& unitName);
 
 //  The outlet's phase state at (T, P, zout), in the unit's own thermo world.
 //  `pinned_in` / `vf_in` are the INLET's: carried only when the outlet's own

@@ -925,7 +925,7 @@ int PhaseChanger::solveGeometry(const DictPtr& operDict,
     // Characteristic length: tube DIAMETER for a horizontal tube, the vertical
     // HEIGHT (tubeL / charLength) for a vertical surface.
     scalar charLength = 0.0, tubeOD = 0.0, tubeID = 0.0, tubeL = 0.0;
-    const int nTubes = static_cast<int>(g->lookupScalarOrDefault("nTubes", 1.0));
+    const int nTubes = g->lookupCountOrDefault("nTubes", 1);
     if (horiz)
     {
         tubeOD = g->lookupScalar("tubeOD", Dims::length);
@@ -1399,7 +1399,7 @@ int PhaseChanger::solveBoilingGeometry(const DictPtr& operDict,
     const bool horiz = (orientation == "horizontalTube");
 
     scalar charLength = 0.0, tubeOD = 0.0, tubeID = 0.0, tubeL = 0.0;
-    const int nTubes = static_cast<int>(g->lookupScalarOrDefault("nTubes", 1.0));
+    const int nTubes = g->lookupCountOrDefault("nTubes", 1);
     if (horiz)
     {
         tubeOD = g->lookupScalar("tubeOD", Dims::length);

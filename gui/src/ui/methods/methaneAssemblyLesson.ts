@@ -224,7 +224,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       + "together, so that \\(K_c\\) and the final equilibrium are unchanged.  The sensitivity "
       + "coefficient is the change in the logarithm of the delay per unit change in the "
       + "logarithm of the rate constant, evaluated by the finite difference at "
-      + "src/unitOperations/batch/BatchReactor.cpp:927.  A negative coefficient means that a "
+      + "src/unitOperations/batch/BatchReactor.cpp:928.  A negative coefficient means that a "
       + "faster reaction brings the ignition forward, a positive one that it delays it.  In the "
       + "assembled set two reactions of the methyl radical head the list with opposite signs: "
       + "the branching with oxygen brings the ignition forward and the recombination of two "

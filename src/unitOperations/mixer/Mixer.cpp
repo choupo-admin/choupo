@@ -426,6 +426,7 @@ int Mixer::solve(const DictPtr& dict,
     scalar vf_out    = vfFix;
     bool   outletPinned   = false;    // a pure fluid's quality, see below
     bool   resolvedOutlet = false;    // the adiabatic outlet on the report's surface
+    bool   ownEquilibrium = false;    // a declared-T outlet that left the inlets' one phase
     std::string regime = gasDominant ? "vapour" : "liquid";
     const std::string unitName = dict->name().empty() ? type() : dict->name();
 
@@ -722,6 +723,48 @@ int Mixer::solve(const DictPtr& dict,
     }
 
 
+    //  ---- A DECLARED T THAT CROSSES THE INLETS' OWN PHASE (C1067) ----
+    //
+    //  The label below is the inlets' phase, and it is exact when they agree
+    //  AND the outlet stays on their side.  A declared T need not: two cold
+    //  liquids merged at `T 385 K;`, 11 K above their dew point, left as a
+    //  LIQUID (vf 0) with the duty of a liquid -- 762 kW where bringing that
+    //  stream to a vapour takes 2546 -- at exit 0 and without a word.  So
+    //  where every inlet is of ONE phase, the outlet is asked its own
+    //  equilibrium at (T, P, z), as the adiabatic form's is, and publishes
+    //  it.  Inlets of UNLIKE phases keep the dominant label, which the
+    //  sentence further down explains and the energy report judges.
+    if (isothermal && (nVapIn == 0 || nLiqIn == 0) && F_out > 0.0)
+    {
+        std::string deferred;
+        const auto fs = flashState::equilibriumAt(T_out, P_out, z_out, false, vf_out,
+            thermo, "mixer '" + unitName + "' outlet", "model", &deferred);
+        if (fs)
+        {
+            const scalar vfEq = flashState::vapourFractionOf(*fs);
+            if (std::abs(vfEq - vf_out) > 1.0e-6)
+            {
+                std::ostringstream m;
+                m << std::setprecision(5) << "every inlet is " << regime
+                  << ", but at the declared T = " << T_out << " K and P = "
+                  << P_out / 1.0e5 << " bar this mixture is "
+                  << (vfEq >= 1.0 ? "all vapour"
+                      : vfEq <= 0.0 ? "all liquid"
+                      : "part vapour (vf = " + flashState::fmtG(vfEq, 5) + ")")
+                  << ": the outlet is published, and its duty priced, in that state";
+                if (AdvisoryLog::instance().addAnnouncedOnce(
+                        "mixerDeclaredTCrossesPhase:" + unitName, "model", "info",
+                        "mixer '" + unitName + "'", m.str()) && verbosity >= 1)
+                    std::cout << "  [mixer] " << m.str() << ".\n";
+                vf_out = vfEq;
+                regime = vfEq >= 1.0 ? "vapour (its own equilibrium at the declared T)"
+                       : vfEq <= 0.0 ? "liquid (its own equilibrium at the declared T)"
+                                     : "two-phase (its own equilibrium at the declared T)";
+                ownEquilibrium = true;
+            }
+        }
+    }
+
     //  ---- THE DUTY A DECLARED OUTLET TEMPERATURE IMPLIES (DEV.md 4c C74) ----
     //
     //  A declared `operation { T ...; }` is legitimate -- it is a mixer and a
@@ -868,7 +911,7 @@ int Mixer::solve(const DictPtr& dict,
         }
         std::cout
                   << "  Phase:         " << regime
-                  << (resolvedOutlet ? "  (vf = " : "  (dominant; vf = ")
+                  << (resolvedOutlet || ownEquilibrium ? "  (vf = " : "  (dominant; vf = ")
                   << std::fixed << std::setprecision(6) << vf_out << ")\n"
                   << "  Datum:         " << (useFormation ? "formation (H_stream)"
                                                           : "sensible (Hliquid)") << "\n"

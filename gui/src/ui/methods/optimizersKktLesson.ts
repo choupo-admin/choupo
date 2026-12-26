@@ -84,7 +84,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       { sym: "\\lambda_j", means: "the multiplier of equality row j, of either sign" },
       { sym: "\\mu_i", means: "the multiplier of inequality row i, zero or positive" },
     ],
-    note: "Nocedal and Wright, section 18.1 for the conditions of a constrained problem; the five lines are printed at src/outerDriver/OptimizationDriver.cpp:2075-2091 and computed at src/solver/SQP.cpp:1251-1270.  The multiplier rows of the table are the rows the engine prints at :1849-1861.  The symbol mapping (λ, μ) is stated here once.",
+    note: "Nocedal and Wright, section 18.1 for the conditions of a constrained problem; the five lines are printed at src/outerDriver/OptimizationDriver.cpp:2134-2150 and computed at src/solver/SQP.cpp:1251-1270.  The multiplier rows of the table are the rows the engine prints at :1849-1861.  The symbol mapping (λ, μ) is stated here once.",
   },
   {
     n: 22,
@@ -105,7 +105,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     where: [
       { sym: "x^{*}", means: "the optimum returned by the run" },
     ],
-    note: "OptimizationDriver.cpp:2034-2047 prints the multiplier rows and marks the active ones; the complementarity number is max |μ g| (SQP.cpp:1251-1270).  The constraint values are the last row of the history CSV the run writes (the columns g[...]).",
+    note: "OptimizationDriver.cpp:2093-2106 prints the multiplier rows and marks the active ones; the complementarity number is max |μ g| (SQP.cpp:1251-1270).  The constraint values are the last row of the history CSV the run writes (the columns g[...]).",
   },
   {
     n: 23,
@@ -170,7 +170,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       + `Third, a run that stopped carries no certificate.  The run at limit ${f4(STOPPED.limit)} ends with status ${STOPPED.status.toLowerCase()} after ${STOPPED.iterations} iterations; the engine prints "${T.sentences.noCertificate.text}" and its returned point is ${String(STOPPED.returnedPoint).toLowerCase()}.  `
       + "The table holds no objective for it: the line the engine prints as the best objective of such a run is the value at an iterate that may violate a constraint, and a reader takes it for a result.  "
       + "Problem 1 below closes the group on the numbers of the table.",
-    note: "OptimizationDriver.cpp:2096-2107 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is not made by the engine.",
+    note: "OptimizationDriver.cpp:2155-2166 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is not made by the engine.",
   },
 ];
 
@@ -195,7 +195,7 @@ export const OPT_KKT_LIMITS: readonly LessonLimit[] = [
   { id: "kkt-slot", title: "The parts of the stationarity sum are not printed",
     body: "The section on stationarity as a vector sum shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are not printed by the engine, so their sum is not shown." },
   { id: "kkt-equality", title: "An equality's multiplier is per unit of the response",
-    body: "An equality row enters the solver divided by its tolerance (OptimizationDriver.cpp:1548) and the multiplier is divided by that tolerance again before it is printed (OptimizationDriver.cpp:1922), so the printed value is per unit of the response, in the units of the inequalities' shadow prices.  This is a reading of the source; the shipped case of the group carries inequality rows only, so no run of the group shows it." },
+    body: "An equality row enters the solver divided by its tolerance (OptimizationDriver.cpp:1607) and the multiplier is divided by that tolerance again before it is printed (OptimizationDriver.cpp:1981), so the printed value is per unit of the response, in the units of the inequalities' shadow prices.  This is a reading of the source; the shipped case of the group carries inequality rows only, so no run of the group shows it." },
 ];
 
 // ---- the quiz: five questions, keys computed from the table ----------------------------------------------------------

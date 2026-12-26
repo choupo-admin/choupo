@@ -4112,10 +4112,18 @@ PYEOF
     #                          eps-NTU DUTY; U.A.LMTD says what it checks (R14)
     #   sequential-plan        MISSING TEAR / INVALID ORDER / FORWARD TEAR
     #                          refuse through the binary (R27)
+    #   exit-zero-answers      C1067 (2026-12-26): eight wrong answers that
+    #                          ended at exit 0 or under a false sentence, one
+    #                          arm each (fractional counts, a false
+    #                          miscibility, a drop above the inlet pressure,
+    #                          a dead `mode`, a liquid past its boiling
+    #                          point, a hot mixer called liquid, a steady
+    #                          state denied, a search stuck on its bound)
     for _c150 in check_gibbs_condensables:gibbs-condensables-gate \
                  check_departure_convention:departure-convention-gate \
                  check_exchanger_phase_change:exchanger-phase-change-gate \
-                 check_sequential_plan:sequential-plan-gate; do
+                 check_sequential_plan:sequential-plan-gate \
+                 check_exit_zero_answers:exit-zero-answers-gate; do
         _c150g=${_c150%%:*}; _c150l=${_c150##*:}
         if gate_exec "$ROOT/bin/curate/$_c150g.py" > /tmp/c150.$$ 2>&1; then
             printf "PASS  %-40s  (%s)\n" "$_c150l" "$(tail -1 /tmp/c150.$$)"

@@ -421,6 +421,7 @@ PRE  | ISO    | bin/curate/check_extractor_validation.py             | C470 (202
 PRE  | ISO    | bin/curate/check_flash_specification.py              | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | PAR    | bin/curate/check_floor_scale_ratchet.py              | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_gibbs_real_gas.py                   | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
+PRE  | ISO    | bin/curate/check_exit_zero_answers.py                | C1067 (2026-12-26): fifteen short runs, each in a private copy under /tmp; writes nothing in the tree
 PRE  | ISO    | bin/curate/check_heavy_water.py                      | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_if97_regions.py                     | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_ignition_sensitivity.py             | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier

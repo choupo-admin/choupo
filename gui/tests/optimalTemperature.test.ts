@@ -120,6 +120,7 @@ describe("the words of the sections", () => {
   it("6: the hot start says converged below one temperature; warming its two cold pieces raises the yield", () => {
     expect(F.STUCK.word).toBe("converged"); expect(F.STUCK.J).toBeLessThan(F.best(1).J); expect(F.STUCK_PIECES.length).toBe(2);
     expect(F.ORDERS.nudged.J).toBeGreaterThan(F.STUCK.J); expect(F.ORDERS.repaired.J).toBeGreaterThan(F.ORDERS.nudged.J); expect(F.ORDERS.repaired.J).toBeLessThan(F.best(1).J); expect(falls(F.STUCK.T)).toBe(false);
+    expect(F.CHECKED.word).toBe("converged"); expect(Math.abs(F.CHECKED.J - F.best(10).J)).toBeLessThan(1e-6);
   });
   it("6: three starts of four and the restart end at the same yield, 1 K costs less than 0.01 mol, two right answers with a bad word", () => {
     expect(F.START_CHOICES.filter((c) => Math.abs(c.row.J - F.best(10).J) < 1e-6).length).toBe(3); expect(Math.abs(F.RESTART.tight.J - F.best(10).J)).toBeLessThan(1e-6);

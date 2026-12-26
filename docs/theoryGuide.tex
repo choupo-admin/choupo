@@ -1389,7 +1389,7 @@ A parameter published in the unit of its source (a mechanism in cal, mol,
 cm\textsuperscript{3}; a group-contribution set in kcal/mol) keeps that unit
 and the gloss names whose unit it is. The reactors of the engine print
 concentrations in mol/m\textsuperscript{3} (\file{CSTR.cpp:701}) or
-kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:450}); a lesson that shows
+kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:451}); a lesson that shows
 such a number gives the unit the run printed.
 
 \paragraph{Reference states.}
@@ -7824,7 +7824,7 @@ handed to the project as a network's prediction rewritten in that form.  What th
 \item without the pair the run is refused, with four ways out: \file{src/thermo/ApproximationAuthorisation.cpp}:68;
 \item the provenance word for a model's prediction stored as a value is \code{predictive}, \file{src/core/Origin.H}:63, and no pair record
 of the catalogue carries it today;
-\item the two layers come from \code{propertyScanBinary}: \file{src/propertyOps/PropertyScanBinary.cpp}:120.
+\item the two layers come from \code{propertyScanBinary}: \file{src/propertyOps/PropertyScanBinary.cpp}:123.
 \end{itemize}
 The boiling temperature of two layers is found by the recorder, by Newton steps on $\ln P_\mathrm{bubble}$ of both layers of a scan; the two
 pressures agree within $10^{-4}$.
@@ -22086,6 +22086,21 @@ Plus the usual safety net of \texttt{maxIter}.
           the best.
 \end{itemize}
 
+\subsection*{When the simplex shrinks where it should not}\label{sec:nelder-mead-check}
+
+A trial outside a bound is moved onto it.  A simplex whose vertices have all
+been moved onto one face has no edge left across that face, it can only
+shrink there, and it meets \textbf{tolX} at a point that is no optimum.
+Three temperatures in series searched from 399\,K stopped so at a yield of
+0.510, where one temperature alone gives 0.546.  Before it prints
+\code{converged}, the \code{OptimizationDriver} therefore leaves the simplex
+aside and moves one variable at a time from the best point, up and down, by
+the edge of the initial simplex and by a tenth of it.  If a step improves the
+objective by more than \textbf{tolF} the search starts again there with a
+fresh simplex, at most twenty times, and the log says \code{[restart n]}; the
+three temperatures then give 0.554.  The check is necessary and not
+sufficient: a ridge that runs between the axes passes it.
+
 \subsection*{When to reach for something else}
 
 \begin{itemize}
@@ -22364,7 +22379,7 @@ engine writes every inequality as $g\le 0$ (an upper limit is
 $g=\mathrm{response}-\mathrm{limit}$, a lower limit
 $g=\mathrm{limit}-\mathrm{response}$) and divides an equality by its
 tolerance, so the multiplier of an equality is a price per tolerance
-unit (\code{OptimizationDriver.cpp:1552--1555}).  The multipliers are
+unit (\code{OptimizationDriver.cpp:1611--1614}).  The multipliers are
 printed under the word \code{lambda}, the inequality ones marked
 \code{ACTIVE} above $10^{-8}$; on this page $\lambda$ stands for an
 equality row and $\mu$ for an inequality row.  The residuals of
@@ -22391,7 +22406,7 @@ recovery rises for about $0.07$ of an element after each whole one, so for a
 limit at the plateau's value the optimal value \emph{jumps}.  The price is
 local: it holds on the smooth piece the optimum rides on and says nothing
 across a change of the active element.  A run that stopped
-(\code{OptimizationDriver.cpp:1910--1921}) prints no certificate, and
+(\code{OptimizationDriver.cpp:1969--1980}) prints no certificate, and
 the table holds no objective for it.
 
 \paragraph{What the certificate does not say.}  The five lines are first
@@ -24500,8 +24515,10 @@ assumption of paragraph~\ref{sec:column-relaxation-neighbourhood}, not a
 result; nothing in the run speaks for the counts above 27.
 
 A stage count written with a fraction in a case
-(\code{nStages 12.5}) is read by its whole part by the engine of this tree,
-in silence; the EduTool \code{minlp} shows the recorded run.
+(\code{nStages 12.5}) names no column of the list, and the engine refuses it
+by name (\code{Dictionary::lookupCount}, the reader of every count: stages,
+feed stages, tubes, passes, cell pairs); the EduTool \code{minlp} shows the
+recorded run.
 
 % ---------------------------------------------------------------------
 \section{The relaxed column design problem}\label{sec:column-relaxation}
@@ -29875,7 +29892,15 @@ multi-reaction path the finite-difference probe of the Newton iteration
 may step a relative $10^{-6}$ of the feed past a vertex of the feasible
 set (the $A\to B\to C$ chain fed pure $A$ needs it); that room is never a
 licence to accept a final state with a negative flow, which is checked
-with the Newton's own tolerance.  Before this check an absolute probe
+with the Newton's own tolerance.  The sentence \emph{no steady state} is
+kept for the boundary that proves it: with the exhausted species' amount set
+to zero, its balance $F_{i,\mathrm{in}}+V_R\sum_j\nu_{ij}r_j$ must not be
+positive.  A law that vanishes with the species (Monod growth with decay)
+gives a positive balance there, and what failed is the search.  The unit then
+follows its own start-up, $\tau\,\mathrm{d}\xi_j/\mathrm{d}t=r_jV_R-\xi_j$
+from $\xi=0$ (a vessel full of feed), by implicit Euler with a growing step,
+and polishes the point where it stands still to $10^{-11}$ of the feed; the
+run announces that route.  Before this check an absolute probe
 tolerance of $\max(F_{\mathrm{in}},1)$ mol/s clipped the negative flow of
 a $10^{-5}$-scaled case to zero and created $44\,\%$ of the mass.
 
@@ -35027,7 +35052,7 @@ reaches the second.
 compounds of carbon and hydrogen of the chapter have $\mathrm{HHV}/N_\mathrm{e}$ between 106 and 121~kJ/mol.  This is a property of measured values and no law (an early paper on heats of combustion and oxygen is~\cite{Thornton1917}); CO (141.5), hydrogen (142.9) and graphite (98.4) lie outside.
 \paragraph{Equilibrium of the same atoms.}  \code{gibbsMap} (\file{src/propertyOps/GibbsMapOp.cpp}) minimizes the Gibbs energy of H$_2$, CO, CO$_2$, CH$_4$ and water as ideal gases, with graphite as a pure solid when it is in the list of species: the solid forms when its Gibbs energy
 $\mu_\mathrm{C}^\circ(T)$ is below $\lambda_\mathrm{C}$, the potential of carbon in the gas (\file{src/unitOperations/reactor/gibbsMethod/GibbsSolidPhase.cpp}).  The feed is $6\,\mathrm{CO} + 6\,\mathrm{H_2} + W\,\mathrm{H_2O}$, the atoms of one glucose with $W$ of water, at 1~bar from 400 to 1400~K and
-$W = 0$, 6 and 18; amounts follow from the mole fractions by the oxygen balance and are held to the balances of carbon and hydrogen.  Without graphite the result at 400~K and $W = 6$ is 3.00~CH$_4$ and 3.00~CO$_2$, the stoichiometry of methane fermentation~\cite{BuswellMueller1952}.  With graphite it is 2.83 of carbon.
+$W = 0$, 6 and 18; amounts follow from the mole fractions by the oxygen balance and are held to the balances of carbon and hydrogen.  A cell with no equilibrium of the phases it carries is written as not converged, with its cause, and the rest of the map stands; a gas that would leave a liquid of several species unformed is solved again with that liquid (\code{reactiveFlash}).  Without graphite the result at 400~K and $W = 6$ is 3.00~CH$_4$ and 3.00~CO$_2$, the stoichiometry of methane fermentation~\cite{BuswellMueller1952}.  With graphite it is 2.83 of carbon.
 At 1000~K there are 8.15 of H$_2$, of the 12 that $N_\mathrm{e}/2$ allows.
 \paragraph{Validity.}  298.15~K for the heats, pure species, ideal gas in the maps, one product at complete conversion.  Solution effects, growth of cells and rates are outside.  Methyl oleate has an estimated heat of formation.  Balances of the same kind for microorganisms are reviewed by Roels~\cite{Roels1980} and
 the routes from biomass to fuels by Huber, Iborra and Corma~\cite{HuberIborraCorma2006}.  The records of the four papers were matched, and the papers were not read here.
@@ -47718,7 +47743,7 @@ with $n=0.4$ for a fluid that is heated and 0.3 for one that is cooled.  The pre
 \begin{equation}
   \Delta P_t=\left(\frac{4f_FL N_p}{D_i}+4N_p\right)\frac{\rho v^2}{2},\qquad f_F=0.079\,\mathrm{Re}^{-1/4}.
 \end{equation}
-The density is that of the inlet, and $\Delta P_t$ is announced and not subtracted from the outlet stream.  For a gas it means something only while it is a small part of the inlet pressure.
+The density is that of the inlet, and $\Delta P_t$ is announced and not subtracted from the outlet stream.  For a gas it means something only while it is a small part of the inlet pressure: above a tenth of it the run says so, and a drop at or above the inlet pressure, on either side, is refused by name.
 
 \paragraph{Around the tubes, as implemented.}  Kern's method~\cite{Kern1950}, $\mathrm{Nu}_s=0.36\,\mathrm{Re}_s^{0.55}\,\mathrm{Pr}^{1/3}$ on the equivalent diameter
 $D_e=1.10\,(p^2-0.917D_o^2)/D_o$ of a triangular pitch $p$.  The wall correction of the viscosity is 1.
@@ -55688,6 +55713,9 @@ specification) is not where the modelling effort goes.
         lever-rule vapour fraction (witness \code{mixer01\_water\_steam\_plateau}:
         $372.756$~K, $V/F=0.46678$).  A merge carrying crystals keeps the earlier
         inversion in $T$ (the home does not price solids).
+        With a declared $T$ the duty is $H_{\text{out}}-\sum H_{\text{in}}$.  When all
+        inlets are of one phase the outlet is published in its own equilibrium at
+        that $T$; inlets of unlike phases leave under the dominant label.
   \item[Splitter] Divides one inlet into outlets by furnished split
         fractions --- same $T$, $P$, composition in every branch (a
         flow split, \emph{not} a separation: contrast the
@@ -59074,6 +59102,18 @@ $(k_1/k_2)^{k_2/(k_2-k_1)}$ and $\ln(k_1/k_2)/(k_1-k_2)$ to
 $0.1\,\%$.
 \end{tutoriallink}
 
+\subsection*{The liquid that should boil}\label{sec:batch-boiling-said}
+
+The liquid vessel has no vapour space: its temperature can pass the boiling
+point and the model goes on.  At each accepted step the bubble pressure of the
+contents at the vessel's $T$ (\code{BubblePoint::pressure}, the package's own
+$\gamma_i P^{\text{sat}}_i$) is compared with the vessel's $P$, and the first
+time it is larger the run says so once, with the time, the temperature and the
+pressure.  From there on the results hold only for a vessel kept at that
+pressure or more.  Nothing is said when the package cannot price the bubble
+point, or when the listed components do not fill the declared volume (solutes
+whose solvent the case does not list).
+
 % ---------------------------------------------------------------------
 \subsection{A closed gas: constant volume and constant pressure}\label{sec:batch-gas-constp}
 
@@ -59291,7 +59331,7 @@ probability of the reactor is declared.
 \paragraph{The course in time.}  Two shipped batch cases are
 used, both with four fictitious substances: \code{batch26\_cooling\_failure}, and
 the dosed \code{batch27\_semibatch\_dosing}.  A recipe event sets the parameter \code{adiabatic} of the reactor
-(\code{BatchReactor.cpp:1847}).  From that instant the energy balance of
+(\code{BatchReactor.cpp:1848}).  From that instant the energy balance of
 Section~\ref{ch:batch-adiabatic} is integrated without a jacket,
 \begin{equation}
 C\,\frac{dT}{dt} \;=\; k(T)\,n_{\mathrm B}\,(-\Delta H_{\mathrm r}),

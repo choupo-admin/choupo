@@ -22,11 +22,14 @@ License
 #include "unitOperations/flash/IsothermalFlash.H"
 
 #include "thermo/RecordResolver.H"
+#include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
+#include <utility>
+#include <vector>
 
 namespace Choupo {
 
@@ -145,11 +148,38 @@ int PropertyScanBinary::run(const DictPtr& dict,
     if (dict->found("feed"))
         zFeed1 = readFeedX1(dict->subDict("feed"), zFeed1);
 
+    //  IS THERE A GAP AT ALL?  The curve answers, whatever the feed (C1078): a
+    //  chord of its lower convex hull that skips nodes spans a stretch where
+    //  g_mix lies ABOVE the chord, so a mixture there gains by splitting.
+    //  (0, 0) and (1, 0) are the pure liquids, where g_mix = 0.
+    scalar gapLo = 0.0, gapHi = 0.0;
+    {
+        std::vector<std::pair<scalar, scalar>> pts{ { 0.0, 0.0 } }, hull;
+        for (const auto& r : curveTab.rows) pts.emplace_back(r[0], r[1]);
+        pts.emplace_back(1.0, 0.0);
+        for (const auto& p : pts)
+        {
+            while (hull.size() >= 2)
+            {
+                const auto& a = hull[hull.size() - 2];
+                const auto& b = hull.back();
+                const scalar chord = a.second + (p.second - a.second)
+                                   * (b.first - a.first) / (p.first - a.first);
+                if (b.second - chord < 1.0e-7 * constant::R * T) break;
+                hull.pop_back();
+            }
+            hull.push_back(p);
+        }
+        const scalar h = 1.0 / static_cast<scalar>(g);
+        for (std::size_t k = 1; k < hull.size(); ++k)
+            if (hull[k].first - hull[k - 1].first > std::max(1.5 * h, gapHi - gapLo))
+            { gapLo = hull[k - 1].first; gapHi = hull[k].first; }
+    }
+
     FlashInput in;
     in.F = 1.0;
     in.T = T;
     in.P = P_Pa;        // FlashInput.P is in Pa (SI), not bar
-    in.z = sVector{ zFeed1, 1.0 - zFeed1 };
 
     FlashOptions opts;
     opts.phaseSet  = PhaseSet::LL;
@@ -164,45 +194,72 @@ int PropertyScanBinary::run(const DictPtr& dict,
     const bool raisedVerbosity = (opts.verbosity == 3 && verbosity < 3);
     const std::ios_base::fmtflags streamFlags = std::cout.flags();
     const std::streamsize streamPrecision = std::cout.precision();
-    try
+    //  The liquid-liquid flash from one feed; true when it returns two liquids.
+    auto splitFrom = [&](scalar z1)
     {
-        const FlashSolution sol = IsothermalFlash::solveCore(in, thermo, opts);
-        if (raisedVerbosity) { std::cout.flags(streamFlags); std::cout.precision(streamPrecision); }
-        const bool isLL = sol.liquidLiquid;   // the split's KIND, never parsed from `regime`
-        if (isLL && sol.x.size() == 2 && sol.y.size() == 2)
+        in.z = sVector{ z1, 1.0 - z1 };
+        try
         {
-            const scalar xa = sol.x[0];           // liquid-alpha mole fraction of comp 1
-            const scalar xb = sol.y[0];           // liquid-beta
-            const scalar bB = sol.V_over_F;       // beta fraction (the beta liquid)
-            if (std::abs(xa - xb) > 1.0e-3)        // a genuine, non-trivial split
+            const FlashSolution sol = IsothermalFlash::solveCore(in, thermo, opts);
+            if (raisedVerbosity) { std::cout.flags(streamFlags); std::cout.precision(streamPrecision); }
+            const bool isLL = sol.liquidLiquid;   // the split's KIND, never parsed from `regime`
+            if (isLL && sol.x.size() == 2 && sol.y.size() == 2)
             {
-                split = true;
-                binTab.rows.push_back({ xa, gmixBinary(thermo, T, xa), 1.0 - bB });
-                binTab.rows.push_back({ xb, gmixBinary(thermo, T, xb), bB });
-                csv << xa << ',' << gmixBinary(thermo, T, xa) << ",binodal," << (1.0 - bB) << '\n';
-                csv << xb << ',' << gmixBinary(thermo, T, xb) << ",binodal," << bB << '\n';
-                std::cout << "[binaryLLE] two liquid phases at " << T << " K, "
-                          << P_bar << " bar: x1 = " << xa << " | " << xb
-                          << "  (beta = " << bB << ")\n";
-                const scalar tiny = std::min(std::min(xa, 1.0 - xa), std::min(xb, 1.0 - xb));
-                if (tiny < 2.0e-3)
-                    std::cout << "[advisory] a binodal branch is very dilute (x ~ "
-                              << tiny << "), near the LL-flash 1e-4 simplex floor -- "
-                                 "treat the dilute mutual solubility as approximate.\n";
+                const scalar xa = sol.x[0];           // liquid-alpha mole fraction of comp 1
+                const scalar xb = sol.y[0];           // liquid-beta
+                const scalar bB = sol.V_over_F;       // beta fraction (the beta liquid)
+                if (std::abs(xa - xb) > 1.0e-3)        // a genuine, non-trivial split
+                {
+                    split = true;
+                    binTab.rows.push_back({ xa, gmixBinary(thermo, T, xa), 1.0 - bB });
+                    binTab.rows.push_back({ xb, gmixBinary(thermo, T, xb), bB });
+                    csv << xa << ',' << gmixBinary(thermo, T, xa) << ",binodal," << (1.0 - bB) << '\n';
+                    csv << xb << ',' << gmixBinary(thermo, T, xb) << ",binodal," << bB << '\n';
+                    std::cout << "[binaryLLE] two liquid phases at " << T << " K, "
+                              << P_bar << " bar: x1 = " << xa << " | " << xb
+                              << "  (beta = " << bB << ")\n";
+                    const scalar tiny = std::min(std::min(xa, 1.0 - xa), std::min(xb, 1.0 - xb));
+                    if (tiny < 2.0e-3)
+                        std::cout << "[advisory] a binodal branch is very dilute (x ~ "
+                                  << tiny << "), near the LL-flash 1e-4 simplex floor -- "
+                                     "treat the dilute mutual solubility as approximate.\n";
+                }
             }
         }
-    }
-    catch (const std::exception& e)
-    {
-        if (raisedVerbosity) { std::cout.flags(streamFlags); std::cout.precision(streamPrecision); }
-        std::cout << "[advisory] the liquid-liquid flash did not converge: "
-                  << e.what() << " -- no binodal emitted.\n";
-    }
+        catch (const std::exception& e)
+        {
+            if (raisedVerbosity) { std::cout.flags(streamFlags); std::cout.precision(streamPrecision); }
+            std::cout << "[advisory] the liquid-liquid flash did not converge: "
+                      << e.what() << " -- no binodal emitted.\n";
+        }
 
-    if (!split)
+    };
+    splitFrom(zFeed1);
+    //  A FEED OUTSIDE THE GAP IS ONE LIQUID AND SAYS NOTHING OF THE MODEL.
+    //  Until C1078 the default 0.5 on 1-butanol + water printed "predicts
+    //  MISCIBILITY ... stays convex" beside a curve that is not convex.  The
+    //  binodal belongs to (T, P), not to the feed, so it is solved again from
+    //  the middle of the gap the curve shows.
+    if (!split && gapHi > gapLo)
+    {
+        const scalar zMid = 0.5 * (gapLo + gapHi);
+        std::cout << "[binaryLLE] the feed x1 = " << zFeed1 << " is ONE liquid at "
+                  << T << " K, but g_mix is not convex: its common tangent"
+                     " spans about x1 = " << gapLo << " to " << gapHi
+                  << ".  The two liquids are solved from x1 = " << zMid
+                  << " (beta below is for that feed).\n";
+        splitFrom(zMid);
+        if (!split)
+            std::cout << "[advisory] the liquid-liquid flash returned no split"
+                         " there either: the gap is read off the curve only and"
+                         " NO binodal is published.  This is not a prediction of"
+                         " miscibility.\n";
+    }
+    else if (!split)
         std::cout << "[binaryLLE] single liquid at " << T << " K, " << P_bar
                   << " bar: the chosen activity model predicts MISCIBILITY (no "
-                     "liquid-liquid split) -- the g_mix curve stays convex.\n";
+                     "liquid-liquid split) -- g_mix is convex at all "
+                  << (g - 1) << " nodes.\n";
 
     //  (c) OPTIONAL `stability { feed { <comp> <x>; } }` (2026-11-25): the
     //      tangent-plane picture of "how many phases?".  Absent block -> nothing

@@ -134,7 +134,7 @@ int DistillationColumn::solveTotalReflux(const DictPtr& dict,
                   " bottoms); the specification is `totalReflux { boilupRate |"
                   " fFactor; specifiedAt reboiler; composition {...}; }`.");
 
-    const int Nint = static_cast<int>(operDict->lookupScalar("nStages"));
+    const int Nint = operDict->lookupCount("nStages");
     if (Nint < 3)
         throw std::runtime_error("DistillationColumn '" + unit + "': total reflux"
             " needs at least two trays above the reboiler (nStages >= 3).");

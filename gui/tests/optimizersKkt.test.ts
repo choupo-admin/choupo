@@ -168,12 +168,12 @@ describe("R4 and the shadow price, each recomputed a second way", () => {
 
 describe("the engine lines the page cites hold what the page says they hold", () => {
   const ANCHORS: [string, number, string][] = [
-    ["src/outerDriver/OptimizationDriver.cpp", 1548, "(resp - c.rhs) / c.tol"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1922, "lam / constraints_[eqIdx[e]].tol"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2034, "Lagrange multipliers (shadow prices)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2047, "<- ACTIVE"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2075, "KKT certificate (N&W 18.1)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 2097, "NOT a certified optimum"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1607, "(resp - c.rhs) / c.tol"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1981, "lam / constraints_[eqIdx[e]].tol"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2093, "Lagrange multipliers (shadow prices)"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2106, "<- ACTIVE"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2134, "KKT certificate (N&W 18.1)"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2156, "NOT a certified optimum"],
     ["src/outerDriver/OptimizationDriverIP.cpp", 478, "active bounds"],
     ["src/solver/SQP.cpp", 888, "Damped-BFGS Hessian of the LAGRANGIAN"],
     ["src/solver/SQP.cpp", 1110, "drop the bound"],

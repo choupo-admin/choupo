@@ -110,8 +110,8 @@ int DistillationColumn::solveWangHenke(const DictPtr& dict,
     for (auto& v : z) v /= zsum;
 
     // ---- Column spec ---------------------------------------------------
-    const int    Nint     = static_cast<int>(operDict->lookupScalar("nStages"));
-    const int    NFint    = static_cast<int>(operDict->lookupScalar("feedStage"));
+    const int    Nint     = operDict->lookupCount("nStages");
+    const int    NFint    = operDict->lookupCount("feedStage");
     const std::size_t N   = static_cast<std::size_t>(Nint);
     const std::size_t NF  = static_cast<std::size_t>(NFint);   // 1-based
     const scalar R        = operDict->lookupScalar("refluxRatio");

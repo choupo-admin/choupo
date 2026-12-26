@@ -982,6 +982,62 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
             nIter  += sw.iterations;
             if (sw.converged) sl = std::move(sw);
         }
+        //  THE START-UP, WHEN THE NEWTON FROM ZERO EXTENTS MISSES (C1067).
+        //  tau dxi/dt = r(xi) V_R - xi with xi = 0 at t = 0 is this reactor
+        //  filled with its feed and left to run, at this temperature and with
+        //  the feed's Q; where it stands still is a steady state, and one the
+        //  reactor holds.  Implicit Euler with the step growing from tau/100
+        //  (backward steps are stable for any step), then the same Newton
+        //  polishes the point it ends at to 1e-11 of the feed.  Reached only
+        //  where the solve has failed, so no answer that existed moves.  A
+        //  law with no root drives a species below zero, every step fails,
+        //  and the refusal below speaks as before.
+        if (!sl.converged)
+        {
+            sVector x(R, 0.0);
+            scalar  h = 0.01;                                   // [tau]
+            solver::NDOptions os = o;
+            os.tolerance = 1.0e-9 * F_in;      // a step on the way, not the answer
+            for (int step = 0; step < 200 && h > 1.0e-9 && h < 1.0e6; ++step)
+            {
+                auto resStep = [&](const sVector& xi) -> sVector
+                {
+                    sVector g = res(xi);                        // xi - r V_R
+                    for (std::size_t j = 0; j < R; ++j)
+                        g[j] = (xi[j] - x[j]) / (1.0 + h) + h / (1.0 + h) * g[j];
+                    return g;
+                };
+                try
+                {
+                    auto st = solver::newtonND(resStep, x, os);
+                    nIter += st.iterations;
+                    if (st.converged) { x = st.x; h *= 2.0; continue; }
+                }
+                catch (const InfeasibleTrial&) {}
+                h *= 0.25;
+            }
+            if (h >= 1.0e6)
+            {
+                os.tolerance = 1.0e-11 * F_in;     // of the feed: a stiff law's round-off floor
+                auto sp = solver::newtonND(res, x, os);
+                nIter += sp.iterations;
+                if (sp.converged)
+                {
+                    sl = std::move(sp);
+                    if (AdvisoryLog::instance().addAnnouncedOnce(
+                            "cstrStartUpRoute:" + unitNameOf(dict), "model", "info",
+                            "cstr '" + unitNameOf(dict) + "'",
+                            "the steady state was reached by following the reactor's"
+                            " start-up from a vessel full of feed: the direct solve"
+                            " from zero extents did not converge.  It is the state"
+                            " that start-up leads to; another start may lead to"
+                            " another") && verbosity >= 1)
+                        std::cout << "  [cstr] the direct solve from zero extents did not"
+                                     " converge; the steady state below is the one the"
+                                     " start-up of a vessel full of feed leads to\n";
+                }
+            }
+        }
         if (sl.converged) { lastGoodXi = sl.x; haveGoodXi = true; }
         okOut = sl.converged;
         lastRes = sl.residual;
@@ -997,8 +1053,16 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
     //  Read off the last iterate: the species whose outlet flow was driven to
     //  zero, by which reaction, and what to change.  Only when such a species
     //  exists; any other non-convergence keeps its own report.
-    auto refuseNoRoot = [&](const sVector& xiLast)
+    //
+    //  AND IT CLAIMS "NO STEADY STATE" ONLY WHERE THE BOUNDARY PROVES IT
+    //  (C1067).  With the species' own amount at zero, its balance is
+    //  dn/dt = F_in + V_R SUM nu r.  Positive, the reactor refills it: the
+    //  boundary repels, a root may lie inside, and what failed is the SEARCH
+    //  (Monod growth with decay, whose rates vanish with the substrate, was
+    //  told it had no steady state while the transient reached one).
+    auto refuseNoRoot = [&](const sVector& xiLast, scalar Tk)
     {
+        std::string refilled;
         std::ostringstream m;
         bool any = false;
         for (std::size_t i = 0; i < n; ++i)
@@ -1013,6 +1077,25 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
             }
             if (consumedBy > 0.0 && F_i_in[i] > 0.0 && v <= 1.0e-5 * F_in)
             {
+                sVector Fi = flowsOf(xiLast);
+                Fi[i] = 0.0;
+                sVector conc(n, 0.0), xx(n, 0.0);
+                scalar Ftot = 0.0;
+                for (std::size_t k = 0; k < n; ++k) { conc[k] = Fi[k] / Q; Ftot += Fi[k]; }
+                if (Ftot > 0.0) for (std::size_t k = 0; k < n; ++k) xx[k] = Fi[k] / Ftot;
+                const sVector gT = gibbsAtT(Tk);
+                RateState rs;
+                rs.T = Tk; rs.P = P; rs.conc = &conc; rs.x = &xx;
+                rs.amountPerKmol = 1000.0;
+                rs.gibbs = gT.empty() ? nullptr : &gT;
+                scalar dndt = F_i_in[i];
+                for (std::size_t j = 0; j < R; ++j)
+                    dndt += nu[j][i] * catFactor * law[j]->netRate(thermo, rs) * V_R;
+                if (dndt > 0.0)
+                {
+                    refilled += (refilled.empty() ? "'" : ", '") + thermo.comp(i).name() + "'";
+                    continue;
+                }
                 if (!any)
                     m << "CSTR: the extent equations have no root inside the feasible"
                          " region, so this reactor has no steady state at these feeds"
@@ -1025,6 +1108,14 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
                 any = true;
             }
         }
+        if (!any && !refilled.empty())
+            throw InfeasibleTrial("CSTR: the extent search, started from zero"
+                " extents, ended where " + refilled + " runs out, and that is NOT"
+                " a proof that this reactor has no steady state: with none left"
+                " the consuming rates stop and the feed brings more, so a root may"
+                " lie inside.  This unit has no other starting point; run the same"
+                " reactor as a `dynamicCSTR` (choupoCtrl) until it stands still,"
+                " or approach the volume in steps.");
         if (!any) return;
         m << ".  A rate that does not fall to zero as its reactant does (a ZERO"
              " order in it) or a volume too large for the feed has no root;"
@@ -1152,7 +1243,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
         xi = extentsAt(T_iso, ok);
         converged = ok;
         recordResidual(lastRes);
-        if (!ok) refuseNoRoot(xi);
+        if (!ok) refuseNoRoot(xi, T_iso);
         auditExtentRoots(T_iso, xi[0]);
         if (!ok && verbosity >= 1)
             std::cout << "  [cstr] WARNING: the multi-reaction Newton did not converge "
@@ -1410,7 +1501,7 @@ int CSTR::solveMultiReaction(const DictPtr&       dict,
         xi = extentsAt(T_out, ok);
         converged = ok && !roots.empty();
         recordResidual(lastRes);
-        if (!ok) refuseNoRoot(xi);
+        if (!ok) refuseNoRoot(xi, T_out);
         auditExtentRoots(T_out, xi[0]);
 
         if (verbosity >= 2)

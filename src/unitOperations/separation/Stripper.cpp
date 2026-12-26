@@ -96,7 +96,7 @@ int Stripper::solve(const DictPtr& dict,
     if (V_in <= 0.0) throw std::runtime_error("Stripper: stripping gas F must be > 0");
 
     auto oper = dict->subDict("operation");
-    const int N = static_cast<int>(std::lround(oper->lookupScalar("stages")));
+    const int N = oper->lookupCount("stages");
     if (N < 1) throw std::runtime_error("Stripper: `stages` must be >= 1");
     const scalar P = P_liq;
 
