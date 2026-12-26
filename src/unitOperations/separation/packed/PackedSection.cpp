@@ -578,8 +578,9 @@ SectionResult solveSectionThermal(const SectionInput& in)
     }
     std::vector<Mat> Lo, D, Up;
     bool singular = false;
-    auto newton = [&](const ThermalSection& T, bool clip, int maxIter) -> bool
+    auto newton = [&](const ThermalSection& T, bool clip, int maxIter, bool stopWhenHeld) -> bool
     {
+        int held = 0;                                      // steps in a row that a flow at zero held back
         for (int it = 0; it <= maxIter; ++it)
         {
             T.residual(x, F);
@@ -626,6 +627,12 @@ SectionResult solveSectionThermal(const SectionInput& in)
                     if (std::fabs(dx[idx]) > 25.0) alpha = std::min(alpha, 25.0/std::fabs(dx[idx]));
                 }
             }
+            //  A flow at the wall of zero cuts every step by about 200 (0.995 of what is left of it), and the
+            //  next flow then takes its turn: the residual stands still for as long as it is let (C1086, a bed
+            //  whose bulk reaction makes products that neither inlet brings).  Four such steps in a row end a
+            //  direct solve that has another way in.
+            held = (alpha < 1.0e-4) ? held + 1 : 0;
+            if (stopWhenHeld && held == 4) return false;
             for (int i = 0; i < N; ++i) x[i] += alpha*dx[i];
         }
         return false;
@@ -633,14 +640,16 @@ SectionResult solveSectionThermal(const SectionInput& in)
     const std::vector<double> seed = x;
     //  (a direct solve that such an inlet stalls shows it within a few steps)
     const bool enters = in.filmSolute >= 0 && S.lIn[in.filmSolute] > 0.0;
-    res.converged = newton(S, false, enters ? 12 : in.maxIter);
-    //  THE REACTION BROUGHT IN BY STEPS (C677 S1), only where the direct solve fails.  A reactant that enters
-    //  with the liquid lies orders of magnitude below its inlet value down the bed: the seed is far off and the
-    //  first step asks for negative flows.  The same bed without the reaction is an easy start, and the film
+    const bool reacts = in.filmSolute >= 0 || in.source;
+    res.converged = newton(S, false, enters ? 12 : in.maxIter, reacts);
+    //  THE REACTION BROUGHT IN BY STEPS (C677 S1; a source without a film too since C1086), only where the
+    //  direct solve fails.  A reactant that enters with the liquid lies orders of magnitude below its inlet
+    //  value down the bed, and a product that enters with neither phase starts from zero: the seed is far off
+    //  and the first step asks for negative flows.  The same bed without the reaction is an easy start, and the film
     //  (a, b) and the source follow a fraction f from 0 to 1, each solution the seed of the next; the last
     //  solve is the section itself.  Here a flow that would go negative is held back alone (`clip`): one
     //  exhausted cell must not stop the whole step.
-    if (!res.converged && in.filmSolute >= 0)
+    if (!res.converged && reacts)
     {
         x = seed;
         std::vector<double> good = seed;
@@ -648,7 +657,7 @@ SectionResult solveSectionThermal(const SectionInput& in)
         for (int tries = 0; tries < 24 && reached < 1.0; ++tries)
         {
             SectionInput part = in;
-            for (int k = 0; k < M; ++k)
+            for (int k = 0; in.filmSolute >= 0 && k < M; ++k)
             {
                 part.filmA[k] = 1.0 + f*(in.filmA[k] - 1.0);
                 part.filmB[k] = 1.0 - f*(1.0 - in.filmB[k]);
@@ -657,7 +666,7 @@ SectionResult solveSectionThermal(const SectionInput& in)
                 part.source = [&in, f](int k, double T, const std::vector<double>& xb, std::vector<double>& s)
                 { in.source(k, T, xb, s); for (double& v : s) v *= f; };
             singular = false;
-            if (f < 1.0 ? newton(ThermalSection(part), true, 30) : newton(S, true, 30)) { good = x; reached = f; }
+            if (f < 1.0 ? newton(ThermalSection(part), true, 30, false) : newton(S, true, 30, false)) { good = x; reached = f; }
             else if (reached < 0.0) break;                  // not even without the reaction
             else { x = good; step *= 0.5; }
             f = std::min(1.0, std::max(reached, 0.0) + step);

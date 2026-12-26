@@ -96,6 +96,14 @@ Description
 
 namespace Choupo {
 
+//  THE REGIME LIMITS OF A NEWTONIAN FLUID IN A PIPE, their one home.  A
+//  convention, not a law: a carefully undisturbed flow has stayed laminar far
+//  above 4000, and sustained turbulence is possible from about 2040 (DEV.md
+//  4c C155).  A liquid with a flow curve has its own limit on another number,
+//  Re_MR = 2100 (NonNewtonianPipe.H, `laminarLimitReMR`).
+constexpr scalar pipeLaminarBelowRe   = 2300.0;
+constexpr scalar pipeTurbulentAboveRe = 4000.0;
+
 //  The hydraulic state one correlation is asked about.  Two numbers, because
 //  that is genuinely all the Darcy factor depends on for a circular duct --
 //  and saying so is part of the lesson.

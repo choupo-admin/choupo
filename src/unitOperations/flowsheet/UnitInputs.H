@@ -56,6 +56,10 @@ namespace Choupo {
 //- One stream as the sub-dict a multi-inlet unit reads (`inputStreams`).
 DictPtr streamToDict(const ProcessStream& s, const ThermoPackage& thermo);
 
+//- Refuse `feed`, `composition` and `inputStreams` written in a unit's block:
+//  an inlet is a wire, and the unit never saw the key (C1085).
+void refuseInletKeys(const DictPtr& udict);
+
 //- The unit's declaration with its inlets, solver defaults and resolved
 //  named references injected -- what its solve() reads.
 DictPtr buildAugmentedDict(const DictPtr&                             udict,

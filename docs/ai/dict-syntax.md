@@ -421,6 +421,8 @@ single most common source of "why is my product mislabelled?" — learn it once.
   the tubes; a `distillationColumn` reads a `feeds ( { stream feed1; stage 10; }
   ... )` block to place each named feed at a stage) or, for a two-inlet unit with a
   symmetric role, positional.  The point: an input is wired by the name you gave it.
+  `feed F1;`, `composition { }` and `inputStreams ( );` inside a unit's block are not wires: the run refuses
+  them by name and prints the spelling to use.
 
 * **Outputs — by POSITION.**  `outputs ( a b c )` does NOT match by name.  Every
   unit produces its streams in a **FIXED internal order** (its `producedStreams()`),

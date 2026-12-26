@@ -128,9 +128,13 @@ Description
             }
         }
 
-    KPIs:  deltaP, P_in, P_out, velocity, reynolds, frictionFactor,
+    KPIs:  deltaP, P_in, P_out, velocity, reynolds,
+           frictionFactorDarcy (`frictionFactor` is the same number under
+           its older name; the Fanning factor is a quarter of it),
            regime (0 = laminar, 1 = transition, 2 = turbulent), dP_friction,
-           dP_fittings, dP_elevation, head_loss_m, density, viscosity.
+           dP_fittings, dP_elevation, head_loss_m, density, viscosity.  A liquid
+           with a flow curve adds viscosityEffective = tau_w D/(8 v), which is
+           also its `viscosity`, and viscosityApparentWall = tau_w/rate_w.
 \*---------------------------------------------------------------------------*/
 
 #pragma once

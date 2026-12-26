@@ -234,7 +234,7 @@ const labHeight = (c: readonly Cell[]): number => c[0]!.z + c[c.length - 1]!.z;
 
 function WhereCard(): JSX.Element {
   const [kx, setKx] = useState(KX_SHIPPED), r = liquidRun(kx), c = HALFWAY, h = BY_HAND, only = [6, 600, 6000].map((k) => [k, regime(`bulk-${k}`).recovery] as const);
-  const bulkOnly = (k: number): string => { const v = only.find(([q]) => q === k); return v ? f(v[1]) : regime(`bulk-${k}`).stopped ? "no result" : f(regime(`bulk-${k}`).recovery); };
+  const bulkOnly = (k: number): string => { const v = only.find(([q]) => q === k); return f(v ? v[1] : regime(`bulk-${k}`).recovery); };
   return (
     <Card id="where" title="Example 9. Film and bulk, one cell by hand"
       marks={<>{chosenMark(`recorded copies of ${SLOW}, and the control chooses one: ${KX.length} rate constants, the same with the reaction in the bulk only, and one tower without reaction`)}{declared("the rate constant is illustrative: chosen for the example and never measured")}{pageMark("the two fluxes of the film from its coefficient and its ends; shares")}</>}>

@@ -10123,7 +10123,8 @@
    "src/unitOperations/reactor/PureSolidPhase.H",
    "src/unitOperations/reactor/TemperatureApproach.H",
    "src/unitOperations/reactor/gibbsMethod/ElementPotential.H",
-   "src/unitOperations/reactor/gibbsMethod/GibbsMethod.H"
+   "src/unitOperations/reactor/gibbsMethod/GibbsMethod.H",
+   "src/unitOperations/reactor/gibbsMethod/ReactiveFlash.H"
   ],
   "src/propertyOps/HConsistency.cpp": [
    "src/core/Advisory.H",
@@ -14716,6 +14717,8 @@
    "src/thermo/PairAudit.H",
    "src/thermo/PairSets.H",
    "src/thermo/PinCheck.H",
+   "src/thermo/PredictedPairs.H",
+   "src/thermo/PredictedTier.H",
    "src/thermo/RecordLaws.H",
    "src/thermo/RecordResolver.H",
    "src/thermo/ReviewRecord.H",
@@ -18017,10 +18020,13 @@
    "src/thermo/transport/LiquidTransportDeclarations.H",
    "src/thermo/transport/WilkeReduction.H",
    "src/unitOperations/UnitAcceptance.H",
+   "src/unitOperations/UnitOperation.H",
    "src/unitOperations/batch/BatchReactor.H",
    "src/unitOperations/batch/BatchUnitOperation.H",
    "src/unitOperations/reactor/CatalystPellet.H",
-   "src/unitOperations/reactor/ReactionHeat.H"
+   "src/unitOperations/reactor/ReactionHeat.H",
+   "src/unitOperations/saturation/BubblePoint.H",
+   "src/unitOperations/saturation/SaturationLine.H"
   ],
   "src/unitOperations/batch/BatchStill.cpp": [
    "src/core/Advisory.H",
@@ -23033,6 +23039,7 @@
    "src/thermo/ThermoPackage.H",
    "src/thermo/VapourAssociation.H",
    "src/thermo/electrolyte/SolventIdentity.H",
+   "src/thermo/heatCapacity/HeatCapacityModel.H",
    "src/thermo/phase/DissolutionAnchor.H",
    "src/thermo/phase/FusionLaw.H",
    "src/thermo/reaction/KineticsLibrary.H",
@@ -36496,6 +36503,12 @@
    "src/unitOperations/storage/StorageTank.cpp",
    "src/unitOperations/valve/Valve.cpp"
   ],
+  "src/thermo/PredictedPairs.H": [
+   "src/thermo/activityCoefficient/UNIQUAC.cpp"
+  ],
+  "src/thermo/PredictedTier.H": [
+   "src/thermo/activityCoefficient/UNIQUAC.cpp"
+  ],
   "src/thermo/PricedDensity.H": [
    "src/postProcessing/layout/LineSheets.cpp",
    "src/postProcessing/sizing/GasStoreSize.cpp",
@@ -40081,6 +40094,7 @@
    "src/unitOperations/heatTransfer/PhaseChanger.cpp",
    "src/unitOperations/heatTransfer/SolidDryer.cpp",
    "src/unitOperations/heatTransfer/SprayDryer.cpp",
+   "src/unitOperations/reactor/gibbsMethod/GibbsSolidPhase.cpp",
    "src/unitOperations/separation/Absorber.cpp",
    "src/unitOperations/separation/Stripper.cpp"
   ],
@@ -43122,6 +43136,7 @@
    "src/unitOperations/analytic/ColumnAnalytic.cpp",
    "src/unitOperations/analytic/FlashAnalytic.cpp",
    "src/unitOperations/batch/BatchCrystalliser.cpp",
+   "src/unitOperations/batch/BatchReactor.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/crystallisation/Crystalliser.cpp",
    "src/unitOperations/distillation/ColumnCommon.cpp",
@@ -44621,6 +44636,7 @@
    "src/unitOperations/reactor/gibbsMethod/InteriorPointGibbs.cpp"
   ],
   "src/unitOperations/reactor/gibbsMethod/ReactiveFlash.H": [
+   "src/propertyOps/GibbsMapOp.cpp",
    "src/unitOperations/reactor/gibbsMethod/GibbsMethod.cpp",
    "src/unitOperations/reactor/gibbsMethod/ReactiveFlash.cpp"
   ],
@@ -44695,6 +44711,7 @@
    "src/propertyOps/PropertyScanTernary.cpp",
    "src/unitOperations/UnitOperation.cpp",
    "src/unitOperations/analytic/ColumnAnalytic.cpp",
+   "src/unitOperations/batch/BatchReactor.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/distillation/ColumnCommon.cpp",
    "src/unitOperations/distillation/ColumnEnthalpy.cpp",
@@ -44754,6 +44771,7 @@
    "src/propertyOps/PropertyScanTernary.cpp",
    "src/unitOperations/UnitOperation.cpp",
    "src/unitOperations/analytic/ColumnAnalytic.cpp",
+   "src/unitOperations/batch/BatchReactor.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/distillation/ColumnCommon.cpp",
    "src/unitOperations/distillation/ColumnEnthalpy.cpp",

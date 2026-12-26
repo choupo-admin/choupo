@@ -898,7 +898,8 @@ out, the heat duty Q a **result**.  Where a `heater` takes a duty and returns th
 state, a `phaseChanger` takes a target state and lands the outlet **anywhere** on the
 (T, vf) surface — subcooled liquid, inside the dome (0 < vf < 1), or superheated
 vapour.  It wraps the isothermal-flash (vf, x, y) kernel + the dome-aware
-enthalpy `h = (1−vf)·h_f + vf·h_g`; Tsat(P) comes from the pure-fluid (IF97)
+enthalpy `h = (1−vf)·h_f + vf·h_g`; the KPI `Tsat` of a mixture is its DOMINANT component's, alone at the
+TOTAL pressure (the report says so: with air in a steam condenser the dew point is lower); Tsat(P) comes from the pure-fluid (IF97)
 kernel for an effectively-pure feed, else from inverting the **dominant**
 component's Antoine Psat curve.  `boiler`/`condenser` are the SAME class — the
 direction (and the role label `boiler` / `partial boiler` / `condenser` /
@@ -993,7 +994,8 @@ reason "..."; tubeLengths ( { length <m>; } ... ); shellIDs ( { insideDiameter
 the calculated area stays what it was, the loop asks the duty times (1 + area) on
 each listed length, buys the length of smallest installed area and the smallest
 listed shell that holds the bundle, and the sheet shows `A_calculated`,
-`A_margined`, `A_bought` (the area the cost is priced on).  `overdesign` keeps its
+`A_margined`, `A_bought` (the area the cost is priced on), `A_neededByBought` (what the
+bought bundle needs with its own U; `A_calculated` is at the DECLARED tube length).  `overdesign` keeps its
 key and is named the rounding surplus on the sheet.  Case:
 `tutorials/steady/heat/hxBought01_margin_and_stock`; theory `sec:hx-bought`.
 
@@ -2837,7 +2839,7 @@ balances its wall friction plus the gravity component along the pipe,
 ANNOUNCES it as an assumption (site line, end-of-run caveat block, result
 JSON) — a declared value announces nothing.  It is published as a KPI and
 printed in the verbosity ≥ 2 banner.  Gas friction Fanning (Blasius above
-Re 2100, 16/Re below); solids friction Yang (1974), on the voidage
+Re 2300, 16/Re below); solids friction Yang (1974), on the voidage
 `1−ε = ρ*/ρ_p` and `u_t/u_p` — his vertical equation when `|dz/L| > 0.5`,
 else the horizontal one, which adds the Froude number `u_g/√(gD)`; a voidage
 outside the window the unit applies (0.994 ≤ ε ≤ 0.9995, printed with the
@@ -3866,8 +3868,10 @@ line to write in the property dictionary (DEV.md 4c C421).
 }
 ```
 KPIs: `deltaP`, `dP_friction`, `dP_fittings`, `dP_elevation`, `P_in`,
-`P_out`, `velocity`, `reynolds`, `frictionFactor`, `regime` (0 laminar /
-1 transition / 2 turbulent), `head_loss_m`, `density`, `viscosity`.
+`P_out`, `velocity`, `reynolds`, `frictionFactorDarcy` (f of `dP = f L/D rho v^2/2`;
+`frictionFactor` is the same number under its older name; a Fanning factor, the kind of an
+exchanger's `f_tube`, is a quarter of it), `regime` (0 laminar, below Re 2300 / 1 transition /
+2 turbulent, above 4000), `head_loss_m`, `density`, `viscosity`.
 
 **A NON-NEWTONIAN liquid (C421 (7); Theory Guide `sec:pipe-nonnewtonian`).**  When the
 property dictionary declares the liquid's flow curve (`transport { liquid { rheology {
@@ -3883,8 +3887,9 @@ form 3 is asked at the wall stress (state, time dependence and domain refused th
 (eqs. 3.70-3.73, window `2900 <= Re_MR <= 36000`, `0.36 <= n' <= 1`; the book: methods differ by
 +-50 %).  Fittings take the Newtonian K with a warning.  Extra KPIs: `wallShearStress`,
 `wallShearRate`, `nPrime`, `mPrime`, `viscosityApparentWall`, `tailShare` (the part of the flow
-standing on the chord below the lowest measured rate); `viscosity` is the effective `tau_w D/(8V)`,
-`reynolds` is `Re_MR`, `frictionFactor` stays the Darcy factor.  Witnesses:
+standing on the chord below the lowest measured rate) and `viscosityEffective` = `tau_w D/(8V)` (older name
+`viscosity`), which is NOT `viscosityApparentWall` = tau/rate at the wall; `reynolds` is `Re_MR`, laminar below
+2100 where a Newtonian line uses 2300, and `frictionFactorDarcy` is the Darcy factor.  Witnesses:
 `tutorials/steady/hydraulics/pipe04_powerlaw_polymer_solution` (Example 3.1),
 `pipe05_herschelbulkley_clay_slurry` (Example 3.3).
 

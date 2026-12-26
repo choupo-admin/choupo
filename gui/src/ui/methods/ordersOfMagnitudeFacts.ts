@@ -324,8 +324,8 @@ export function areaFromGasFilm(): { estimate: number; engine: number } {
 
 // ---- step 10: two lines, a tank, the size of a plant -----------------------------------------
 export function lines(): { water: { f: number; rho: number; v: number; dPf: number }; gas: { f: number; rho: number; v: number }; waterRe: number; gasRe: number; densityRatio: number } {
-  const water = { f: k("P1", "frictionFactor"), rho: k("P1", "density"), v: k("P1", "velocity"), dPf: k("P1", "dP_friction") };
-  const gas = { f: k("P1", "frictionFactor", CASE_GAS_LINE), rho: k("P1", "density", CASE_GAS_LINE), v: k("P1", "velocity", CASE_GAS_LINE) };
+  const water = { f: k("P1", "frictionFactorDarcy"), rho: k("P1", "density"), v: k("P1", "velocity"), dPf: k("P1", "dP_friction") };
+  const gas = { f: k("P1", "frictionFactorDarcy", CASE_GAS_LINE), rho: k("P1", "density", CASE_GAS_LINE), v: k("P1", "velocity", CASE_GAS_LINE) };
   return { water, gas, waterRe: k("P1", "reynolds"), gasRe: k("P1", "reynolds", CASE_GAS_LINE), densityRatio: water.rho / gas.rho };
 }
 /** The exponent of the page's declared power law (the rule of the plant-cost chapter) and the sizes it is drawn between. */

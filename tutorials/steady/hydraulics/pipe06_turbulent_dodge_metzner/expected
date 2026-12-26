@@ -13,7 +13,7 @@ kpi     L1                     dP_fittings      0                1e-4
 kpi     L1                     dP_friction      82615.6681434    1e-4
 kpi     L1                     deltaP           82615.6681434    1e-4
 kpi     L1                     density          1000             1e-4
-kpi     L1                     frictionFactor   0.0183590373678  1e-4
+kpi     L1                     frictionFactorDarcy 0.0183590373678  1e-4
 kpi     L1                     head_loss_m      8.42445362518    1e-4
 kpi     L1                     mPrime           0.445507027684   1e-4
 kpi     L1                     nPrime           0.699999999903   1e-4
@@ -22,7 +22,7 @@ kpi     L1                     regime           2                1e-4
 kpi     L1                     reynolds         28924.9128323    1e-4
 kpi     L1                     tailShare        0                1e-4
 kpi     L1                     velocity         2.99999999979    1e-4
-kpi     L1                     viscosity        0.0860579876555  1e-4
+kpi     L1                     viscosityEffective 0.0860579876555  1e-4
 kpi     L1                     viscosityApparentWall 0.00378279887706 1e-4
 kpi     L1                     wallShearRate    5459.95642567    1e-4
 kpi     L1                     wallShearStress  20.6539170358    1e-4

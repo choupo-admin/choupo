@@ -1383,7 +1383,7 @@ ANTISOLVENT (drowning-out) crystallisation
 
 The crystalliser receives BOTH feeds directly -- a saturated aqueous NaCl brine AND the ethanol antisolvent -- combines them internally, and discharges its TWO natural products: the crystals and the saturated mother liquor. No separate mixer, no separate filter: an equilibrium crystalliser already KNOWS how much solid forms and what the saturated liquor is.
 
-The physics: ethanol's low dielectric (24.3 vs water's 78.5) lowers the mixture permittivity, which RAISES the mean ionic activity gamma\_pm (eNRTL mixed-solvent + Born), so the saturation molality m\_sat COLLAPSES (6.14 $\to$ \textasciitilde{}1.3 mol/kg) and NaCl precipitates with NO cooling and NO boil-off. The saturation is the SAME ion-activity product Ksp = (gamma\_pm $\ast$ m\_sat)\textasciicircum{}2 anchored in pure water, solved with the mixed-solvent gamma\_pm at the feed's salt-free ethanol fraction -- the physics the aqueous Pitzer model cannot reach (the reason eNRTL exists).
+The physics: ethanol's low dielectric (24.3 vs water's 78.5) lowers the mixture permittivity, which RAISES the mean ionic activity gamma\_pm (eNRTL mixed-solvent + Born), so the saturation molality m\_sat COLLAPSES (6.14 $\to$ 0.885 mol/kg) and NaCl precipitates with NO cooling and NO boil-off. The saturation is the SAME ion-activity product Ksp = (gamma\_pm $\ast$ m\_sat)\textasciicircum{}2 anchored in pure water, solved with the mixed-solvent gamma\_pm at the feed's salt-free ethanol fraction -- the physics the aqueous Pitzer model cannot reach (the reason eNRTL exists).
 
 Basis: 100 kmol/h saturated brine (x\_water 0.900, x\_NaCl 0.100; \textasciitilde{}6.14 mol/kg) + 60.0 kmol/h ethanol $\to$ salt-free x\_ethanol \textasciitilde{} 0.40. Components live case-local in constant/components/; the eNRTL ion/tau records resolve from data/standards/ at runtime.
 
@@ -3699,10 +3699,10 @@ DESIGN (system/postDict, the `hydraulics \{\}` blocks below): both columns are r
 \tutentry{column29\_refused\_two\_liquids}{tutorials/steady/distillation/column29\_refused\_two\_liquids}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column29) at (0.0,-0.0) {\textbf{column29}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column29.west)+(-1.05,0.00)$) -- ($(column29.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column29.east)+(0,-0.17)$) -- ($(column29.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column29.east)+(0,0.17)$) -- ($(column29.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Water + 1-butanol column, refused: a stage liquid splits (C538 slice A)}
@@ -3720,10 +3720,10 @@ water + 1-butanol on a 15-stage column, REFUSED BY NAME (C538 slice A). On the u
 \tutentry{column29b\_two\_liquid\_stages}{tutorials/steady/distillation/column29b\_two\_liquid\_stages}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column25) at (0.0,-0.0) {\textbf{column25}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(column25.west)+(-1.05,0.00)$) -- ($(column25.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
-  \draw[->] ($(column25.east)+(0,-0.17)$) -- ($(column25.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(column25.east)+(0,0.17)$) -- ($(column25.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column29b) at (0.0,-0.0) {\textbf{column29b}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column29b.west)+(-1.05,0.00)$) -- ($(column29b.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column29b.east)+(0,-0.17)$) -- ($(column29b.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column29b.east)+(0,0.17)$) -- ($(column29b.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Water + 1-butanol column, refused: a stage liquid splits (C538 slice A)}
@@ -3743,14 +3743,14 @@ column29\_refused\_two\_liquids -- water + 1-butanol on a 15-stage column, REFUS
 \goldrow{stream}{distillate}{T}{367.746968905}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{340}
-\goldrow{kpi}{column25}{B}{0.0138888888889}
-\goldrow{kpi}{column25}{D}{0.0138888888889}
-\goldrow{kpi}{column25}{Q\_condenser\_kW}{-1776.70667147}
-\goldrow{kpi}{column25}{Q\_reboiler\_kW}{2493.47226268}
-\goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{2493.47226268}
-\goldrow{kpi}{column25}{R}{3}
-\goldrow{kpi}{column25}{T\_bottom}{380.170960133}
-\goldrow{kpi}{column25}{T\_top}{367.746968905}
+\goldrow{kpi}{column29b}{B}{0.0138888888889}
+\goldrow{kpi}{column29b}{D}{0.0138888888889}
+\goldrow{kpi}{column29b}{Q\_condenser\_kW}{-1776.70667147}
+\goldrow{kpi}{column29b}{Q\_reboiler\_kW}{2493.47226268}
+\goldrow{kpi}{column29b}{Q\_reboiler\_ownEnvelope\_kW}{2493.47226268}
+\goldrow{kpi}{column29b}{R}{3}
+\goldrow{kpi}{column29b}{T\_bottom}{380.170960133}
+\goldrow{kpi}{column29b}{T\_top}{367.746968905}
 \goldmore{46}
 \end{tutgolden}
 
@@ -13289,7 +13289,7 @@ NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (
 \goldrow{kpi}{column17}{Q\_condenser\_kW}{-1311.577642}
 \goldrow{kpi}{column17}{Q\_reboiler\_kW}{683.969927082}
 \goldrow{kpi}{column17}{Q\_reboiler\_ownEnvelope\_kW}{757.349557139}
-\goldmore{210}
+\goldmore{211}
 \end{tutgolden}
 
 \clearpage
@@ -14145,7 +14145,7 @@ Friction factor: Churchill (default) --- one explicit expression for every Re, c
 
 \end{tutnarrative}
 \tutreadme{Water at 27 $^\circ$C and 5 bar flows at 2000 kmol/h (36 t/h) through 50 m of steel pipe of 0.1 m, with two elbows, an open globe valve and a rise of 2 m. At what pressure does it arrive?}
-\tutreadme{$\ast$ The rise takes half. Of the 0.370 bar, 0.195 is height, 0.096 is fittings and 0.079 is friction along 50 m of wall. $\ast$ One valve is worth more than the pipe. The globe valve has a loss coefficient of 10, against 1.8 for the two elbows and 9.6 for the whole straight pipe. $\ast$ The flow is turbulent. The Reynolds number is 149$\times$10\textasciicircum{}3 and the friction factor 0.0193. $\ast$ Pressure is a result. The case gives the pipe and the flow; the outlet pressure follows.}
+\tutreadme{$\ast$ The rise takes half. Of the 0.370 bar, 0.195 is height, 0.096 is fittings and 0.079 is friction along 50 m of wall. $\ast$ One valve is worth more than the pipe. The globe valve has a loss coefficient of 10, against 1.8 for the two elbows and 9.6 for the whole straight pipe. $\ast$ The flow is turbulent. The Reynolds number is 149$\times$10\textasciicircum{}3 and the Darcy friction factor 0.0193. $\ast$ Pressure is a result. The case gives the pipe and the flow; the outlet pressure follows.}
 \tutreadme{With a density of 996.7 kg/m$^3$ and a velocity of 1.278 m/s, the kinetic term (half the density times the velocity squared) is 814.6 Pa.}
 \tutreadme{friction 0.01929 $\times$ (50/0.1) $\times$ 814.6 = 7.86 kPa fittings (2 $\times$ 0.9 + 10) $\times$ 814.6 = 9.61 kPa height 996.7 $\times$ 9.807 $\times$ 2 = 19.55 kPa total = 37.02 kPa}
 \tutreadme{With the flow doubled to 4000 kmol/h the friction goes from 7.9 to 29.5 kPa, a little less than four times, while the height term stays. With D changed to 0.08 m the friction triples, to 24.2 kPa. With the globe valve replaced by an open gate valve (K = 0.2) the whole line takes 29.0 kPa.}
@@ -14161,7 +14161,7 @@ Friction factor: Churchill (default) --- one explicit expression for every Re, c
 \goldrow{kpi}{P1}{dP\_friction}{7855.43860432}
 \goldrow{kpi}{P1}{deltaP}{37016.760576}
 \goldrow{kpi}{P1}{density}{996.735849804}
-\goldrow{kpi}{P1}{frictionFactor}{0.0192870918591}
+\goldrow{kpi}{P1}{frictionFactorDarcy}{0.0192870918591}
 \goldrow{kpi}{P1}{head\_loss\_m}{1.78702049482}
 \goldrow{kpi}{P1}{regime}{2}
 \goldrow{kpi}{P1}{reynolds}{149291.31749}
@@ -14248,7 +14248,7 @@ The golden master pins the `source` of the pipe's viscosity as the stated table 
 \goldrow{kpi}{L1}{dP\_friction}{35133.2310837}
 \goldrow{kpi}{L1}{deltaP}{42428.5468645}
 \goldrow{kpi}{L1}{density}{1046.61284245}
-\goldrow{kpi}{L1}{frictionFactor}{0.0216713771721}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.0216713771721}
 \goldrow{kpi}{L1}{head\_loss\_m}{4.13381867449}
 \goldmore{14}
 \end{tutgolden}
@@ -14284,7 +14284,7 @@ ANCHOR. The book prints (p. 114-115): Q = 6.46e-4 m3/s, V = 1.32 m/s, -dP = 110 
 \goldrow{kpi}{L1}{dP\_friction}{110128.775973}
 \goldrow{kpi}{L1}{deltaP}{110000}
 \goldrow{kpi}{L1}{density}{1074.99997016}
-\goldrow{kpi}{L1}{frictionFactor}{0.295763139381}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.295763139381}
 \goldrow{kpi}{L1}{head\_loss\_m}{10.446521069}
 \goldmore{17}
 \end{tutgolden}
@@ -14320,7 +14320,7 @@ ANCHOR. The book prints (p. 122-123): phi = tau\_0/tau\_w = 0.58, tau\_w = 29.31
 \goldrow{kpi}{L1}{dP\_friction}{1466794.73855}
 \goldrow{kpi}{L1}{deltaP}{1.46e+06}
 \goldrow{kpi}{L1}{density}{1500}
-\goldrow{kpi}{L1}{frictionFactor}{0.625832424262}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.625832424262}
 \goldrow{kpi}{L1}{head\_loss\_m}{99.7142917339}
 \goldmore{20}
 \end{tutgolden}
@@ -14354,7 +14354,7 @@ A dilute polymer solution (rho 1000 kg/m3, power law m = 0.05 Pa s\textasciicirc
 \goldrow{kpi}{L1}{dP\_friction}{82615.6681434}
 \goldrow{kpi}{L1}{deltaP}{82615.6681434}
 \goldrow{kpi}{L1}{density}{1000}
-\goldrow{kpi}{L1}{frictionFactor}{0.0183590373678}
+\goldrow{kpi}{L1}{frictionFactorDarcy}{0.0183590373678}
 \goldrow{kpi}{L1}{head\_loss\_m}{8.42445362518}
 \goldmore{17}
 \end{tutgolden}
@@ -23004,7 +23004,7 @@ The same liquid as the pipe's feed (20 mol \% ethanol, 300 K, 3 bar), priced twi
 \goldrow{kpi}{line}{dP\_friction}{3950.30092088}
 \goldrow{kpi}{line}{deltaP}{3950.30092088}
 \goldrow{kpi}{line}{density}{901.983273911}
-\goldrow{kpi}{line}{frictionFactor}{0.020412696263}
+\goldrow{kpi}{line}{frictionFactorDarcy}{0.020412696263}
 \goldrow{kpi}{line}{head\_loss\_m}{0.446592083431}
 \goldmore{14}
 \end{tutgolden}

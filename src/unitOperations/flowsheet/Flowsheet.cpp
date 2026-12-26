@@ -2659,7 +2659,7 @@ int Flowsheet::solve(const DictPtr& dict,
     // synthesised leaf, and the flattened composite all land in `units`.
     for (const auto& u : units)
     {
-        FlatUnit fu;
+        FlatUnit fu;  refuseInletKeys(u);        // C1085
         fu.name = u->lookupWordOrDefault("name", "?");
         fu.type = u->lookupWordOrDefault("type", "");
         fu.sector = u->lookupWordOrDefault("sector", "");

@@ -285,7 +285,7 @@ describe("(h) slice K2: steps 7 to 12", () => {
     // the golden point of each line IS a recorded point (multiplier 1): one number, one value across the two chapters
     expect(water!.points.some((p) => near(p.Re, L.waterRe) && near(p.f, L.water.f))).toBe(true);
     expect(gas!.points.some((p) => near(p.Re, L.gasRe) && near(p.f, L.gas.f))).toBe(true);
-    expect(L.water.f).toBe(k("P1", "frictionFactor"));
+    expect(L.water.f).toBe(k("P1", "frictionFactorDarcy"));
     // laminar rows: the pipe unit's factor is 64/Re inside its window (the engine's law, read back from the first point)
     expect(water!.points[0]!.f * water!.points[0]!.Re).toBeCloseTo(64, 0);
     for (const c of [water!, gas!]) {

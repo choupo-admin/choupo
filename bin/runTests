@@ -6651,6 +6651,32 @@ PYEOF
     fi
     rm -f /tmp/compressoro.$$
 
+    # batch-rectifier gate (2026-12-26, BACKLOG C1043).  The cascade of still04 at
+    # 3 to 10 stages against the same cascade stepped from the condenser down.
+    # Private copies; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_batch_rectifier.py" > /tmp/batchrect.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "batch-rectifier-gate" "$(gate_claim check_batch_rectifier /tmp/batchrect.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_batch_rectifier.py)\n" "batch-rectifier-gate"
+        cat /tmp/batchrect.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/batchrect.$$
+
+    # one-meaning gate (2026-12-26, BACKLOG C1068, C1085, C1043).  A published name
+    # says which quantity it is, and a key no unit reads is refused.  Private
+    # copies of shipped cases; writes nothing in the tree.
+    if gate_exec "$ROOT/bin/curate/check_one_meaning.py" > /tmp/onemean.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "one-meaning-gate" "$(gate_claim check_one_meaning /tmp/onemean.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_one_meaning.py)\n" "one-meaning-gate"
+        cat /tmp/onemean.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/onemean.$$
+
     # transport-keys gate (2026-12-26, BACKLOG C742).  `viscosity` is the
     # vapour's: asked of liquid ethylene glycol it answered 6.74e-6 Pa s at
     # exit 0, and propertyPoint added the number unasked to every liquid point

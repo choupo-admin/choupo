@@ -44423,7 +44423,11 @@ with the \emph{effective} viscosity $\mu_{eff}=\tau_wD/(8V)$ (eqs.~3.57--3.58, p
 point value $\tau/\dot\gamma$ at the wall --- and the laminar friction factor is
 $f_F=16/\mathrm{Re}_{MR}$ (eq.~3.56).  The laminar relation ends at $\mathrm{Re}_{MR}=2100$,
 ``the widely accepted figure ... for time-independent fluids characterized in terms of $n'$''
-(p.~133).  The pipe's \code{frictionFactor} KPI is the Darcy factor, $4f_F$, like the Newtonian path's.
+(p.~133).  A Newtonian line uses 2300, and the two are not two readings of one limit: 2100 belongs to
+$\mathrm{Re}_{MR}$ and to the correlation it opens onto, 2300 is the end of the laminar branch of the Newtonian factor.
+Each run prints the one it used.  The pipe publishes the Darcy factor, $4f_F$, as \code{frictionFactorDarcy}
+(\code{frictionFactor} is the same number under its older name), and the effective viscosity as
+\code{viscosityEffective} (older name \code{viscosity}), on both paths.
 
 \paragraph{Turbulent flow is refused unless a method is declared (R9).}  Past 2100 the
 pipe stops, naming the number, unless \code{operation \{ turbulent \{ method DodgeMetzner; \} \}}.
@@ -48011,12 +48015,15 @@ lists are the case's own assumptions, and the tutorial's lists are marked as suc
 \code{designMargin} and, when a shell list is declared, \code{shellID\_bought}.
 The leftover $A_\mathrm{bought}/A_\mathrm{calc}-1$ keeps its key
 \code{overdesign} and is named on the sheet the \emph{rounding surplus}: it is
-what whole tubes and a stock length add, not a margin anybody chose.  The cost
+what whole tubes and a stock length add, not a margin anybody chose.  $A_\mathrm{calc}$ is the need of the bundle at the
+\emph{declared} tube length.  A stock length changes the number of tubes, the shell and with them $U$, so the bought
+bundle needs another area, published as \code{A\_neededByBought} $=|Q|/(U F \Delta T_{\mathrm{lm}})$ with its own $U$:
+at a zero margin the case below buys 40.86\,m$^2$ against 42.27\,m$^2$ calculated, and it needs no more than it has.  The cost
 follows the bought area, so the margin has a price, and the next subsection's
 question --- which margin is worth buying --- is the case's to answer for its
 own uncertainty.  Worked case: \file{hxBought01\_margin\_and\_stock} (the
 condenser of \file{column17\_exchanger\_design} with a 10\,\% margin: calculated
-42.77\,m$^2$, required 47.05\,m$^2$, bought 47.43\,m$^2$ on a 6.096\,m length in a
+42.27\,m$^2$, required 46.49\,m$^2$, bought 46.70\,m$^2$ on a 6.096\,m length in a
 0.35\,m shell).  Source: \file{src/postProcessing/sizing/ShellTubeHX.cpp}; the EduTool
 \emph{From the calculated to the bought} runs it live.
 
@@ -51491,7 +51498,9 @@ every $\Delta\tau$, so the method changes the \emph{path}, never the answer.
 \paragraph{Where it is used.}  (i) As \emph{retry rung 2}: when the default seed
 and the thermodynamic profile of \S\ref{sec:column-thermo-seed} both fail (or the
 case declared a \code{stageProfile}, which the retry never overrides), the march
-runs from the default seed and, if it converges, its answer is published; when
+runs from the seed and, if it converges, its answer is published (a seed already under the
+hand-off, as the converged profile of a neighboring rate can be, takes no step of the march: the Newton that
+failed from it is not repeated, and rung 3 follows); when
 the steady Newton stalls from that hand-off, \emph{retry rung 3} repeats the same
 march to a hand-off $10^{4}$ times tighter (\code{handOffTol}$\times10^{-4}$, at
 least 3000 steps) before the Newton runs again, announced by name: a column whose
@@ -54044,8 +54053,7 @@ substance with a first-order law, over a rate constant $k_x$ that is \emph{illus
 s_f=\frac{N_0-N_\delta}{N_0}=\frac{(a-b)(x_I+x_b)}{a\,x_I-b\,x_b}\;\longrightarrow\;1-\frac{1}{\cosh Ha}\quad(x_b\to0).
 \end{equation}
 At $k_x=600$~kmol/(m$^3$\,s), $Ha=0.99$: the bed recovers 82.5\,\%, 36.9\,\% of the reaction is in the film, which is at most 3.9\,\% of the liquid.  At $Ha=0.01$ the film does 3.8\,\%, its share of the
-volume, and at $Ha=10$ all of it.  With \code{locus bulk;} the recovery flattens at 76.3\,\% while with \code{locus liquid;} it goes on to 99.4\,\%: the first is capacity, the difference is rate.  With the film taken as
-inert the section Newton finds no result at $k_x=60$ and 200 (it does at 40 and 300); the page draws the line across that gap and says so.
+volume, and at $Ha=10$ all of it.  With \code{locus bulk;} the recovery flattens at 76.3\,\% while with \code{locus liquid;} it goes on to 99.4\,\%: the first is capacity, the difference is rate.
 
 \paragraph{The comparison is a bound.}  Table~1 of Tontiwachwuthikul, Meisen and Lim \cite{Tontiwachwuthikul1992} is compared at its end values (Sec.~\ref{sec:reactiveFilmColumn}).  Moving the rate constant of
 Pohorecki and Moniuk \cite{PohoreckiMoniuk1988} by the worst row of its own data ($\pm0.233$ in $\log_{10}$) takes T1 from 89.8\,\% to 84.8 or 93.4\,\%, against 75.6\,\% measured.  A factor on the flux of the whole
@@ -54200,7 +54208,9 @@ profile, while the cell means, which the rates and the fluxes read, do not.  A l
 positive, so the bed is solved and the cells are announced.  A liquid that \emph{brings} the reactant would leave the
 first cell negative: where $\theta_1$ plus what the gas strips, $(b/a)^2A_1K_y'm/L_1$, exceeds 1.8 the unit
 refuses and prints the \code{segments} it needs.  Such a bed is solved by bringing the reaction in by steps, from none
-to its own value, when the direct Newton fails.
+to its own value, when the direct Newton fails.  So is one whose reaction runs in the bulk alone and makes products
+that neither inlet brings: their flows start from zero, and the flow nearest zero holds back every step of the direct
+Newton.
 
 \emph{Scope, each refused by name.}  One dissolved reactant beside the solvent: a co-reactant in solution needs a
 tracked species that does not transfer, which the bed does not carry.  A law first order in that reactant and
@@ -59662,6 +59672,19 @@ round-off); and an infeasible iterate (a negative stage composition,
 which the natural first guess $x_D = y_0$ produces by
 over-enriching) is projected onto the cascade's own last vapour,
 which corrects toward the reachable set from either side.
+
+\paragraph{Many stages: all of them at once.}  Going \emph{up} from the pot, an error in the guessed $x_D$ is
+multiplied on every stage by about $V/(LK_i)$, so from about six stages on almost every guess leaves the reachable
+set although the cascade has one solution.  When the sweep and its Newton find no closure, the same balances are
+solved together.  With the $K$ values held they are linear and tridiagonal for each component,
+\begin{equation}
+L\,x_{s+1,i} - (L + V K_{s,i})\,x_{s,i} + V K_{s-1,i}\,x_{s-1,i} = 0,\qquad
+K_{0,i}x_{0,i}\equiv y_{0,i},\quad x_{N+1,i}\equiv K_{N,i}x_{N,i},
+\label{eq:rectifier-together}
+\end{equation}
+and the bubble point of each stage gives the next $K$.  It ends when no stage vapor moves; every $x_s$ then sums to
+one and $x_D=y_N$.  The gate \file{check\_batch\_rectifier.py} steps the same cascade from the condenser
+\emph{down}, by dew points, where an error shrinks instead, and the two agree to $10^{-5}$ for 3 to 10 stages.
 
 Two limits anchor the model.  With $R = 0$ or $N = 0$ no liquid runs
 down the column, $x_D = y_0$ and

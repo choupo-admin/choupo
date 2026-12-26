@@ -102,9 +102,16 @@ test/packed_section.cpp (built with g++ on PackedSection.cpp alone, no engine, n
       consumption added to the bulk source as well (counted twice), the enhancement put on y - m x with
       the bulk's source alone (the film's own consumption missing), and a law per volume read in mol where
       the bed counts kmol (what `locus bulk;` did until 2026-12-26: 1000 times too fast).
+  (14) THE BULK REACTION ALONE (C1086), packedAbsorber08 with `locus bulk;` at k = 40, 60, 200 and 300: every
+      run ends, each cell's extent is k x times its bulk volume (1e-5), absorbed - out is what reacts (1e-6),
+      and the recovery rises with k.  THE DEFECT IT NAMES: from about 60 to 200 the run stopped with "Newton
+      did not converge" while 40 and 300 gave an answer: methanol and acetic acid start from nothing, the
+      flow nearest zero cut every step, and the way in by steps was kept for a reacting film.
 
 NOT CHECKED: the film coefficients, any measurement.
 
+SABOTAGE (arm 14, 2026-12-26, PackedSection.cpp, restored after): the way in by steps given back to a reacting
+film alone (`reacts`): FAILS at k = 60 and 200, "Newton did not converge (thermal)", exit 2; 40 and 300 stay green.
 SABOTAGES (arms 12 and 13, 2026-12-26, each restored after): the film's consumption entered twice in the
 liquid row (PackedSection.cpp): S1-a converges to 0.80333 against 0.79992, four rows do not converge, and the
 case stops on its own closure (0.36); the enhanced coefficient put on y - m x and the film's consumption left
@@ -609,6 +616,39 @@ def liquid_reaction_case(failures, notes):
                  f"to {gap:.0e}, each cell recomputed from k; four misuses refused")
 
 
+def bulk_reaction_case(failures, notes):
+    """Arm (14): packedAbsorber08 with the film inert, at constants the direct solve stands still on."""
+    name, A, got = "packedAbsorber08_liquid_reaction", "methylAcetate", {}
+    for k in (40, 60, 200, 300):
+        with gatekit.probe_copy(ABS / name) as case:
+            gatekit.edit(case / "system/flowsheetDict", r"^\s*locus\s+liquid;", "        locus bulk;", regex=True)
+            gatekit.edit(case / "system/flowsheetDict", r"^\s*kx\s+[0-9.eE+-]+\s+kmol/m3/s;", f"        kx {k} kmol/m3/s;", regex=True)
+            rc, out = gatekit.run(gatekit.binary("choupoSolve"), case, inside=True)
+            prof = case / "reports/unitOperations/absorber/profile.csv"
+            if rc != 0 or not prof.exists():
+                why = next((ln.strip() for ln in out.splitlines() if "ERROR" in ln or "did not converge" in ln), out[-200:])
+                failures.append(f"(14) {name}, locus bulk, k = {k}: exit {rc}, {why[:200]}")
+                continue
+            with open(prof) as fh:
+                rows = [{q: float(v) for q, v in r.items()} for r in csv.DictReader(fh)]
+        line = next(ln for ln in out.splitlines() if ln.lstrip().startswith('"absorber": {') and '"height_m"' in ln)
+        kpis = json.loads("{" + line.strip().rstrip(",") + "}")["absorber"]
+        AT, dz, xUp, eaten, off = math.pi * kpis["diameter_m"] ** 2 / 4, kpis["height_m"] / len(rows), 0.0, 0.0, 0.0
+        for r in rows:
+            want = k * 0.5 * (xUp + r["x_" + A]) * r["holdup"] * (1.0 - r["filmShare"]) * AT * dz
+            xUp = r["x_" + A]
+            off, eaten = max(off, abs(r["reactionExtent_kmol_s"] / want - 1.0)), eaten + want
+        absorbed = -sum(r[f"W_{A}_kmol_s"] for r in rows)
+        gap = abs(absorbed - kpis[f"x_out_{A}"] * kpis["F_liquidOut"] - eaten) / absorbed
+        if off > 1e-5 or gap > 1e-6:
+            failures.append(f"(14) {name}, locus bulk, k = {k}: a cell's extent is {off:.1e} off k x times its bulk volume, "
+                            f"and absorbed - out misses the reaction by {gap:.1e}")
+        got[k] = kpis[f"recovery_{A}"]
+    if list(got.values()) != sorted(got.values()):
+        failures.append(f"(14) {name}, locus bulk: a faster reaction recovers less: {got}")
+    notes.append("the same bed with the film inert at k " + ", ".join(f"{k}: {v:.4f}" for k, v in got.items()))
+
+
 def parse(out):
     rows = {}
     for ln in out.splitlines():
@@ -755,6 +795,7 @@ def main():
     try:
         liquid_reaction_rows(failures, notes)
         liquid_reaction_case(failures, notes)
+        bulk_reaction_case(failures, notes)
     except gatekit.GateRefusal as ex:
         failures.append(f"(12), (13) {ex}")
     return gatekit.verdict(

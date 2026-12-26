@@ -11,7 +11,7 @@ It arrives at **4.63 bar**<!--golden: kpi P1 P_out *1e-5-->: the line takes 0.37
   friction along 50 m of wall.
 * **One valve is worth more than the pipe.** The globe valve has a loss coefficient of 10, against
   1.8 for the two elbows and 9.6 for the whole straight pipe.
-* **The flow is turbulent.** The Reynolds number is 149<!--golden: kpi P1 reynolds *1e-3-->×10^3 and the friction factor 0.0193<!--golden: kpi P1 frictionFactor-->.
+* **The flow is turbulent.** The Reynolds number is 149<!--golden: kpi P1 reynolds *1e-3-->×10^3 and the Darcy friction factor 0.0193<!--golden: kpi P1 frictionFactorDarcy-->.
 * **Pressure is a result.** The case gives the pipe and the flow; the outlet pressure follows.
 
 ## The number to check

@@ -145,7 +145,7 @@ describe("the words of the sections", () => {
     expect(Math.abs(part[0]! - 100 * F.liquidRun(F.KX[0]!).filmVolume)).toBeLessThan(0.5); expect(part[part.length - 1]!).toBeGreaterThan(99.9); expect(rec[0]! - F.NO_REACTION).toBeLessThan(3);
     const flat = only[only.length - 1]!; expect(flat - F.regime("bulk-600").recovery).toBeLessThan(2); expect(flat).toBeLessThan(80); expect(rec[rec.length - 1]!).toBeGreaterThan(99);
     for (const k of [0.6, 6]) expect(F.liquidRun(k).recovery - F.regime(`bulk-${k}`).recovery, String(k)).toBeLessThan(1.5); expect(F.MIDDLE.recovery - F.regime("bulk-600").recovery).toBeGreaterThan(5);
-    expect(F.KX_STOPPED).toEqual([60, 200]);
+    expect(F.KX_BULK).toEqual(expect.arrayContaining([40, 60, 200, 300])); expect(F.KX_BULK.length).toBe(F.KX.length + 2);
   });
   it("9: the constant is called illustrative in the text, on the card and among the limits", () => {
     expect(step(9)).toMatch(/rate constant is illustrative/); expect(step(9)).toMatch(/no measurement stands behind it/); expect(page).toMatch(/the rate constant is illustrative: chosen for the example and never measured/); expect(REACTIVE_LIMITS.some((l) => l.id === "illustrative")).toBe(true);

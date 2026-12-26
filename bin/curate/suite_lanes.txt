@@ -233,6 +233,8 @@ PRE  | PAR    | bin/curate/check_pfr_ergun.py                      | traced: wri
 PRE  | PAR    | bin/curate/check_cooled_pfr.py                     | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO      | bin/curate/check_transport_correlations.py         | C167 slice 4 (2026-11-19: run alone and pooled, identical output, no leak); was SERIAL: exit 1 in the traced sweep: its writes are not known in full
 PRE  | PAR      | bin/curate/check_compressor_outlet.py              | C1011 E2, E3: runs shipped compressor cases in private copies; writes nothing in the tree
+PRE  | PAR      | bin/curate/check_batch_rectifier.py               | C1043: runs still04 in private copies; writes nothing in the tree
+PRE  | PAR      | bin/curate/check_one_meaning.py                   | C1068, C1085, C1043: runs shipped cases in private copies; writes nothing in the tree
 PRE  | PAR      | bin/curate/check_transport_keys.py                | C742: runs the engine on cases it builds in a temporary directory; writes nothing in the tree
 PRE  | PAR    | bin/curate/check_srk_h2n2_aad.py                   | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_chemsep_transport.py              | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool

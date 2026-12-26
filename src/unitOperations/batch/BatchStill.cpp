@@ -283,7 +283,7 @@ sVector BatchStill::derivatives_(const sVector& n_vec)
 //  algebraically from sum(y)=sum(x_D)=1); the ONE declared residual is the
 //  condenser closure max|y_N - x_D|.  Infeasible intermediates (a negative
 //  stage composition) back the iterate off toward the last good point; a
-//  cascade that cannot close in 200 sweeps throws with its residual.
+//  cascade that no phase below closes throws with its residual.
 // -----------------------------------------------------------------------
 sVector BatchStill::solveColumn_(const sVector& y0, scalar T_pot, scalar R,
                                  bool* closed)
@@ -409,6 +409,14 @@ sVector BatchStill::solveColumn_(const sVector& y0, scalar T_pot, scalar R,
         bool feasible = true;
         return accept(sweep(sol.x, feasible));   // the closed y_N, not the iterate
     }
+    // ---- Phase 3: every stage at once -----------------------------------
+    //  C1043: the upward sweep multiplies an error in x_D by about V/(L K)
+    //  per stage, so from about six stages on almost every trial x_D leaves
+    //  the simplex and both phases above find no feasible point although the
+    //  cascade has one solution.  The same balances, solved together, do not.
+    sVector xDall;
+    scalar  residAll = 0.0;
+    if (closeCascadeTogether_(y0, R, tol, xDall, residAll)) return accept(xDall);
     if (closed)
     {
         // Soft-fail for the policy bracket: at the feasibility PINCH (the
@@ -420,10 +428,83 @@ sVector BatchStill::solveColumn_(const sVector& y0, scalar T_pot, scalar R,
     }
     std::ostringstream oss;
     oss << "BatchStill '" << name_ << "': rectifying cascade did not close"
-           " (Picard 60 sweeps then Newton " << sol.iterations
+           " (Picard 60 sweeps, Newton " << sol.iterations
         << " iterations, ||g|| = " << std::scientific << sol.residual
-        << ") -- check R/nStages against the mixture";
+        << ", then all stages together: " << residAll << ") -- check R/nStages against the mixture";
     throw std::runtime_error(oss.str());
+}
+
+// -----------------------------------------------------------------------
+//  The cascade with all stages solved together (C1043).  With the K values
+//  held, the balances of one component over the N stages are linear and
+//  tridiagonal,
+//      L x_{s+1} - (L + V K_s) x_s + V y_{s-1} = 0,
+//      y_0 the pot vapour,  x_{N+1} = y_N the reflux (total condenser),
+//  and a bubble point at each solved stage gives the next K.  Converged when
+//  no stage vapour moves: then every x_s sums to one, the equilibrium holds
+//  on every stage and x_D = y_N by construction.  No trial x_D is guessed, so
+//  no stage can leave the simplex.
+// -----------------------------------------------------------------------
+bool BatchStill::closeCascadeTogether_(const sVector& y0, scalar R, scalar tol,
+                                       sVector& xD, scalar& resid)
+{
+    const std::size_t nc = y0.size();
+    const std::size_t N  = static_cast<std::size_t>(nStages_);
+    const scalar Lv = R / (R + 1.0);                   // L/V
+    std::vector<sVector> x(N, y0), y(N, y0), K(N, sVector(nc, 1.0));
+
+    auto equilibrium = [&](std::size_t s) -> bool
+    {
+        const auto r = BubblePoint::compute(*thermo_, x[s], P_op_, stageT_[s]);
+        if (!r.converged) return false;
+        stageT_[s] = r.T;
+        y[s] = r.y;
+        for (std::size_t i = 0; i < nc; ++i)
+            K[s][i] = (x[s][i] > 0.0) ? r.y[i] / x[s][i] : 1.0;
+        return true;
+    };
+    for (std::size_t s = 0; s < N; ++s)
+        if (!equilibrium(s)) return false;
+
+    sVector c(N), d(N);
+    for (int it = 0; it < 500; ++it)
+    {
+        for (std::size_t i = 0; i < nc; ++i)
+        {
+            // Thomas: (Lv + K_s) x_s - Lv x_{s+1} = K_{s-1} x_{s-1}
+            for (std::size_t s = 0; s < N; ++s)
+            {
+                const bool   top = (s + 1 == N);
+                const scalar low = (s == 0) ? 0.0 : K[s - 1][i];
+                scalar b = Lv + K[s][i] - (top ? Lv * K[s][i] : 0.0);
+                if (s > 0) b -= low * c[s - 1];
+                c[s] = top ? 0.0 : Lv / b;
+                d[s] = ((s == 0) ? y0[i] : low * d[s - 1]) / b;
+            }
+            for (std::size_t s = N; s-- > 0;)
+                x[s][i] = d[s] + ((s + 1 < N) ? c[s] * x[s + 1][i] : 0.0);
+        }
+        resid = 0.0;
+        for (std::size_t s = 0; s < N; ++s)
+        {
+            scalar sum = 0.0;
+            for (const auto v : x[s]) sum += v;
+            if (!(sum > 0.0) || !std::isfinite(sum)) return false;
+            resid = std::max(resid, std::abs(sum - 1.0));
+            sVector used(nc);
+            for (std::size_t i = 0; i < nc; ++i)
+            {
+                used[i]  = K[s][i] * x[s][i];
+                x[s][i] /= sum;
+            }
+            if (!equilibrium(s)) return false;
+            for (std::size_t i = 0; i < nc; ++i)
+                resid = std::max(resid, std::abs(y[s][i] - used[i]));
+        }
+        if (resid < 0.02 * tol) break;                 // the bubble points' own noise
+    }
+    xD = y[N - 1];
+    return resid < tol;
 }
 
 // -----------------------------------------------------------------------

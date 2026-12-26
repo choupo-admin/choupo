@@ -67,6 +67,12 @@ Description
 namespace Choupo {
 namespace nonNewtonianPipe {
 
+//  The laminar limit of a time-independent fluid, on the Metzner-Reed number
+//  (p. 133: "the widely accepted figure of 2100 can be used").  NOT the 2300 of
+//  a Newtonian pipe (friction/FrictionFactorCorrelation.H): the two numbers are
+//  one when n' = 1, and each keeps the figure of the relations it bounds.
+constexpr scalar laminarLimitReMR = 2100.0;
+
 //  Mean velocity at a wall stress (the integral above).  `tailShare` (when given)
 //  receives the share of V that comes from stresses whose shear rate lies below
 //  the curve's authorised domain (the chord below the lowest row).
