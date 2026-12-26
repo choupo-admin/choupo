@@ -258,7 +258,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     body: "A reactor balance can be organized in two ways, and both are correct when they include the same "
       + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
       + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
-      + "second evaluates the reaction enthalpy at the reactor temperature by {@kirchhoff-relation|Kirchhoff's relation} and arranges "
+      + "second evaluates the reaction enthalpy at the reactor temperature by {@kirchhoff-relation|Kirchhoff's relation}, "
+      + "the tabulated value plus the integral of the standard reaction heat capacity up to that temperature, and arranges "
       + "the sensible terms accordingly.  The value at 298.15 K is correct with its sensible terms and "
       + "under- or over-states the heat of reaction when used alone as the value at the reactor temperature.  "
       + "The size of that error is specific to the balance (feed and product temperatures, steam raising) and "
@@ -266,14 +267,6 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "written: multiplying a chemical equation by a number multiplies its standard reaction enthalpy and "
       + "its standard Gibbs energy by the same number, and a value per mole of reaction differs from a value "
       + "per mole of product.",
-    formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ, \qquad \Delta_r H^\circ(T) = \Delta_r H^\circ(T_0) + \int_{T_0}^{T} \Delta_r c_p^\circ\, \mathrm{d}T'`,
-    where: [
-      { sym: "\\Delta_r c_p^\\circ", means: "standard reaction heat capacity: the "
-        + "stoichiometric sum of the species' standard heat capacities", unit: "kJ/(mol K)" },
-      { sym: "T_0", means: "the temperature at which the reaction enthalpy is known "
-        + "(298.15 K for a table)", unit: "K" },
-      { sym: "T'", means: "the integration variable, a temperature", unit: "K" },
-    ],
   },
   {
     n: 9,
@@ -322,6 +315,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "enthalpy of a stream.",
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ, \qquad \frac{\mathrm{d}}{\mathrm{d}T}\!\left(\frac{\Delta_r G^\circ}{T}\right) = -\frac{\Delta_r H^\circ}{T^2}, \qquad \frac{\mathrm{d} \ln K}{\mathrm{d}T} = \frac{\Delta_r H^\circ}{R\,T^2}`,
     where: [
+      { sym: "\\Delta_r c_p^\\circ", means: "standard reaction heat capacity: the "
+        + "stoichiometric sum of the species' standard heat capacities", unit: "kJ/(mol K)" },
       { sym: "\\Delta_r G^\\circ", means: "standard Gibbs energy of the reaction as "
         + "written", unit: "kJ/mol" },
       { sym: "K", means: "thermodynamic equilibrium constant, a product of activities "

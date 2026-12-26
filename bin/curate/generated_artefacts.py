@@ -457,6 +457,12 @@ ENTRIES = [
        [PY, "bin/curate/c1061_chiller_rows.py", "--check"], "build",
        note="C1061: the single-effect water and lithium bromide chiller libr04, its states, heats and entropies, and its families over the "
             "generator temperature and the solution exchanger with the runs that stop, read by the chapter absorption-chiller; needs the built engine"),
+    _e("titrationCurveTable", ["gui/src/ui/methods/titrationCurveTable.json"],
+       [PY, "bin/curate/c629_titration_rows.py"],
+       [PY, "bin/curate/c629_titration_rows.py", "--check"], "build",
+       note="C629: three acid waters of 0.10 eq/kg titrated with caustic soda on the bench (pH solved and dose solved), the charge at a held pH, "
+            "phosphoric and citric ladders, weak reagents, heats of neutralization from mixers and a dosing unit with strong and weak reagents "
+            "with the runs it refuses, read by the chapter titration-curve; needs the built engine"),
     _e("operatingWindowTable", ["gui/src/ui/methods/operatingWindowTable.json"],
        [PY, "bin/curate/c417_window_rows.py"],
        [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
@@ -567,6 +573,13 @@ ENTRIES = [
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",
        note="C535: the recorded run of dryer04_two_rooms behind Example 2 of equilibrium-moisture; needs the built engine"),
+    _e("familyFiguresRecorded", ["gui/src/ui/methods/familyFiguresRecorded.json"],
+       [PY, "bin/curate/c535_family_figures.py"],
+       [PY, "bin/curate/c535_family_figures.py", "--check"], "build",
+       note="C535 D3: the figures of four family cards of the EduTools entry page (drying, pressure-and-flow, energy-integration, "
+            "adsorption), each a recorded run of a shipped case drawn as inline SVG text; --check ignores the engine commit and "
+            "compares numbers within 1e-6; generated/methodTools.json carries the drawings, so method_tools.mjs runs after it; "
+            "needs the built engine"),
     _e("aiEduTools", ["docs/ai/edutools.md"],
        [PY, "bin/curate/gen_ai_edutools.py"],
        [PY, "bin/curate/gen_ai_edutools.py", "--check"], "pre",

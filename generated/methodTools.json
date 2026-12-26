@@ -540,6 +540,7 @@
         "syngas",
         "ionic-solutions",
         "bjerrum",
+        "titration-curve",
         "isopiestic-method",
         "electrolyte-models",
         "electrolyte-side-by-side",
@@ -638,6 +639,7 @@
           "tools": [
             "ionic-solutions",
             "bjerrum",
+            "titration-curve",
             "isopiestic-method",
             "electrolyte-models",
             "electrolyte-side-by-side",
@@ -1710,7 +1712,7 @@
     {
       "id": "electrolyte-solutions",
       "title": "Electrolyte solutions",
-      "intro": "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+      "intro": "The entry chapter on ionic solutions, then speciation against pH, the dose that reaches a pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
       "href": "/app/?workspace=methods&family=electrolyte-solutions",
       "steps": [
         {
@@ -1724,6 +1726,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
         },
         {
           "tool": "salt-mixing",
@@ -1900,6 +1908,25 @@
       "title": "Fluid movement",
       "intro": "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
       "href": "/app/?workspace=methods&family=pressure-and-flow",
+      "figure": {
+        "caption": "Pressure that a pump gives (solid, falling) and pressure that its line asks for (dashed, rising) against the flow. The flow settles where the two cross, between 0.9 and 1.0 kmol/s.",
+        "x": {
+          "quantity": "flow of water",
+          "unit": "kmol/s",
+          "min": 0.4,
+          "max": 1.6
+        },
+        "y": {
+          "quantity": "pressure",
+          "unit": "kPa",
+          "min": 0,
+          "max": 200
+        },
+        "case": "steady/hydraulics/pumpSystem01_operating_point",
+        "binary": "choupoSolve",
+        "engineCommit": "b0834fb00d",
+        "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Pressure that a pump gives (solid, falling) and pressure that its line asks for (dashed, rising) against the flow. The flow settles where the two cross, between 0.9 and 1.0 kmol/s.\"><title>Pressure that a pump gives (solid, falling) and pressure that its line asks for (dashed, rising) against the flow. The flow settles where the two cross, between 0.9 and 1.0 kmol/s.</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><polyline class=\"fig-a\" points=\"8.0,20.0 26.8,41.4 45.7,55.6 64.5,65.8 83.3,73.5 102.2,79.4 121.0,84.2 139.8,88.1 158.7,91.3 177.5,94.1 196.3,96.4 215.2,98.5 234.0,100.2\"/><polyline class=\"fig-b\" points=\"8.0,109.9 26.8,106.9 45.7,103.3 64.5,99.0 83.3,94.1 102.2,88.6 121.0,82.5 139.8,75.7 158.7,68.3 177.5,60.3 196.3,51.6 215.2,42.3 234.0,32.4\"/></svg>"
+      },
       "steps": [
         {
           "tool": "flow-in-a-line",
@@ -2148,6 +2175,25 @@
       "title": "Adsorption",
       "intro": "The system of fluid, solid and capacity; adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
       "href": "/app/?workspace=methods&family=adsorption",
+      "figure": {
+        "caption": "Carbon dioxide in the gas that leaves a bed of zeolite against time: none for a long time, then the front arrives. The two vertical lines are the times of 5 % and of 95 % of the feed's content.",
+        "x": {
+          "quantity": "time",
+          "unit": "s",
+          "min": 0,
+          "max": 4200
+        },
+        "y": {
+          "quantity": "mole fraction of carbon dioxide at the outlet",
+          "unit": "",
+          "min": 0,
+          "max": 0.15
+        },
+        "case": "batch/adsorber/batch13_breakthrough_co2",
+        "binary": "choupoBatch",
+        "engineCommit": "b0834fb00d",
+        "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Carbon dioxide in the gas that leaves a bed of zeolite against time: none for a long time, then the front arrives. The two vertical lines are the times of 5 % and of 95 % of the feed's content.\"><title>Carbon dioxide in the gas that leaves a bed of zeolite against time: none for a long time, then the front arrives. The two vertical lines are the times of 5 % and of 95 % of the feed's content.</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><line class=\"fig-guide\" x1=\"165.9\" y1=\"127.0\" x2=\"165.9\" y2=\"8.0\"/><line class=\"fig-guide\" x1=\"178.3\" y1=\"127.0\" x2=\"178.3\" y2=\"8.0\"/><polyline class=\"fig-a\" points=\"8.0,127.0 10.2,127.0 12.3,127.0 14.5,127.0 16.6,127.0 18.8,127.0 20.9,127.0 23.1,127.0 25.2,127.0 27.4,127.0 29.5,127.0 31.7,127.0 33.8,127.0 36.0,127.0 38.1,127.0 40.3,127.0 42.4,127.0 44.6,127.0 46.7,127.0 48.9,127.0 51.0,127.0 53.2,127.0 55.4,127.0 57.5,127.0 59.7,127.0 61.8,127.0 64.0,127.0 66.1,127.0 68.3,127.0 70.4,127.0 72.6,127.0 74.7,127.0 76.9,127.0 79.0,127.0 81.2,127.0 83.3,127.0 85.5,127.0 87.6,127.0 89.8,127.0 91.9,127.0 94.1,127.0 96.2,127.0 98.4,127.0 100.6,127.0 102.7,127.0 104.9,127.0 107.0,127.0 109.2,127.0 111.3,127.0 113.5,127.0 115.6,127.0 117.8,127.0 119.9,127.0 122.1,127.0 124.2,127.0 126.4,127.0 128.5,127.0 130.7,127.0 132.8,127.0 135.0,127.0 137.1,127.0 139.3,127.0 141.4,127.0 143.6,127.0 145.8,127.0 147.9,127.0 150.1,127.0 152.2,127.0 154.4,127.0 156.5,127.0 158.7,126.9 160.8,126.7 163.0,126.0 165.1,123.2 167.3,114.2 169.4,93.4 171.6,63.8 173.7,38.2 175.9,22.6 178.0,14.7 180.2,11.0 182.3,9.3 184.5,8.6 186.6,8.3 188.8,8.1 191.0,8.1 193.1,8.0 195.3,8.0 197.4,8.0 199.6,8.0 201.7,8.0 203.9,8.0 206.0,8.0 208.2,8.0 210.3,8.0 212.5,8.0 214.6,8.0 216.8,8.0 218.9,8.0 221.1,8.0 223.2,8.0 225.4,8.0 227.5,8.0 229.7,8.0 231.8,8.0 234.0,8.0\"/></svg>"
+      },
       "steps": [
         {
           "tool": "adsorption-operation",
@@ -2204,6 +2250,25 @@
       "title": "Drying",
       "intro": "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapor goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
       "href": "/app/?workspace=methods&family=drying",
+      "figure": {
+        "caption": "Water left in a tray of wet sucrose against time: in the hot gas of the case (solid) and in the same gas made more humid (dashed), which dries slower and stops higher. The dot is the end of the constant rate.",
+        "x": {
+          "quantity": "time",
+          "unit": "s",
+          "min": 0,
+          "max": 3000
+        },
+        "y": {
+          "quantity": "water in the solid",
+          "unit": "kg per kg of dry solid",
+          "min": 0,
+          "max": 0.3
+        },
+        "case": "batch/drying/dryer01_sucrose_tray",
+        "binary": "choupoBatch",
+        "engineCommit": "b0834fb00d",
+        "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Water left in a tray of wet sucrose against time: in the hot gas of the case (solid) and in the same gas made more humid (dashed), which dries slower and stops higher. The dot is the end of the constant rate.\"><title>Water left in a tray of wet sucrose against time: in the hot gas of the case (solid) and in the same gas made more humid (dashed), which dries slower and stops higher. The dot is the end of the constant rate.</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><polyline class=\"fig-a\" points=\"8.0,8.0 15.5,14.9 23.1,21.9 30.6,28.8 38.1,35.8 45.7,42.7 53.2,49.7 60.7,56.6 68.3,63.6 75.8,70.5 83.3,77.5 90.9,84.1 98.4,89.8 105.9,94.6 113.5,98.6 121.0,102.0 128.5,104.9 136.1,107.4 143.6,109.4 151.1,111.2 158.7,112.7 166.2,113.9 173.7,115.0 181.3,115.8 188.8,116.6 196.3,117.2 203.9,117.8 211.4,118.2 218.9,118.6 226.5,118.9 234.0,119.2\"/><polyline class=\"fig-b\" points=\"8.0,8.0 15.5,14.2 23.1,20.4 30.6,26.6 38.1,32.8 45.7,39.0 53.2,45.3 60.7,51.5 68.3,57.7 75.8,63.9 83.3,70.1 90.9,76.3 98.4,82.4 105.9,87.6 113.5,92.1 121.0,95.9 128.5,99.1 136.1,101.9 143.6,104.2 151.1,106.2 158.7,107.8 166.2,109.2 173.7,110.4 181.3,111.5 188.8,112.3 196.3,113.0 203.9,113.7 211.4,114.2 218.9,114.6 226.5,115.0 234.0,115.3\"/><circle class=\"fig-mark\" cx=\"85.4\" cy=\"79.4\" r=\"2.6\"/></svg>"
+      },
       "steps": [
         {
           "tool": "drying-balance",
@@ -2300,6 +2365,25 @@
       "title": "Energy and water integration",
       "intro": "The heating and cooling utilities of a plant and what each costs in work, the pinch that targets the least hot and cold utility, the exchanger network that meets the target, and the same reasoning on fresh water.",
       "href": "/app/?workspace=methods&family=energy-integration",
+      "figure": {
+        "caption": "Hot streams cooling (dashed) and cold streams heating (solid) against the heat exchanged. The page slides the cold curve to the right, here by the 40 kW that the run prints, until the two are 20 K apart at the pinch (the two dots).",
+        "x": {
+          "quantity": "heat",
+          "unit": "kW",
+          "min": 0,
+          "max": 550
+        },
+        "y": {
+          "quantity": "temperature",
+          "unit": "K",
+          "min": 280,
+          "max": 430
+        },
+        "case": "steady/heat/pinch01_four_stream_classic",
+        "binary": "choupoSolve",
+        "engineCommit": "b0834fb00d",
+        "svg": "<svg class=\"fam-fig\" viewBox=\"0 0 240 135\" role=\"img\" aria-label=\"Hot streams cooling (dashed) and cold streams heating (solid) against the heat exchanged. The page slides the cold curve to the right, here by the 40 kW that the run prints, until the two are 20 K apart at the pinch (the two dots).\"><title>Hot streams cooling (dashed) and cold streams heating (solid) against the heat exchanged. The page slides the cold curve to the right, here by the 40 kW that the run prints, until the two are 20 K apart at the pinch (the two dots).</title><polyline class=\"fig-frame\" points=\"8.0,8.0 8.0,127.0 234.0,127.0\"/><line class=\"fig-guide\" x1=\"131.3\" y1=\"76.9\" x2=\"131.3\" y2=\"61.0\"/><polyline class=\"fig-b\" points=\"8.0,84.8 131.3,61.0 180.6,13.4\"/><polyline class=\"fig-a\" points=\"24.4,116.6 29.6,112.6 199.1,53.1 224.8,33.3\"/><circle class=\"fig-mark\" cx=\"131.3\" cy=\"61.0\" r=\"2.6\"/><circle class=\"fig-mark\" cx=\"131.3\" cy=\"76.9\" r=\"2.6\"/></svg>"
+      },
       "steps": [
         {
           "tool": "utilities-heat-quality",
@@ -2686,8 +2770,8 @@
       ]
     }
   ],
-  "liveTools": 202,
-  "registryTools": 202,
+  "liveTools": 203,
+  "registryTools": 203,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2888,6 +2972,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=absorption-chiller"
+    },
+    {
+      "id": "titration-curve",
+      "label": "Titration and dosing",
+      "blurb": "Dose against pH for three acids; why the last tenth is hard.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "How much reagent takes a water to a pH: three acid waters with the same equivalents on one dose; the logarithmic law of a strong acid; the buffer of a weak acid and its basic equivalence point; steps and ramps of acids with several protons; the buffer capacity and what one tenth of a pH unit costs; where a wrong dose lands and why neutralization is staged; the dose as the root of a charge that is linear in the reagent; the heat of neutralization from its steps; and a dosing unit with a strong and a weak reagent.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=titration-curve"
     },
     {
       "id": "operating-window",

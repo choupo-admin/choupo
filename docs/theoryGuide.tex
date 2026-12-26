@@ -14001,6 +14001,93 @@ Source: \file{src/unitOperations/mixer/ReagentDoser.cpp}; the law is
 \code{ThermoPackage::doseReactiveToPH}.  Tutorial:
 \code{doser01\_acetic\_ammonia\_pH}.
 
+\subsection{Reading a titration curve: equivalence, slope and the dose window}\label{sec:titration-curve-read}
+
+The EduTool \emph{Titration and dosing} (C629) reads three acid waters with the same equivalents, hydrochloric, acetic and phosphoric acid at
+$0.10$~eq/kg, on one dose of caustic soda.  This section adds no law.  It derives the quantities of that chapter from laws already written, as they
+are implemented, and says where each number comes from.  Its numbers are native runs stored by \file{bin/curate/c629\_titration\_rows.py}.  Symbols:
+$C$ the molality of the acid and $\nu$ the protons it can give; $x$ the reagent added (mol/kg of water); $m_i$, $z_i$, $\gamma_i$ the molality, charge
+number and activity coefficient of species $i$; $\beta$ the buffer capacity (mol/kg for one pH unit); $e$ the equivalents that one mole of reagent
+supplies; $p$ the relative error of a dose.
+
+\paragraph{The forward curve.}  A point of the curve is one speciation with a solved pH: the totals of the acid and of the sodium are given and the
+hydrogen ion is the unknown that closes the charge balance~\eqref{eq:electroneutrality} (\dict{pH solve;}, read at
+\file{src/propertyOps/Speciate.cpp:219}; the closure switch at \file{src/thermo/electrolyte/SpeciationSolver.H:354}).  The activity coefficients are
+those of Davies, equation~\eqref{eq:davies} (\file{src/thermo/electrolyte/AqueousActivity.cpp:79}).  The equivalent dose is $x_\mathrm{eq}=\nu C$
+whatever the strength of the acid.  For a strong acid before that dose,
+\begin{equation}
+  \mathrm{pH} = -\log_{10}\bigl[\gamma\,(C - x)\bigr], \label{eq:titration-strong}
+\end{equation}
+so each tenfold reduction of the acid left costs one unit.  At $x=0.09$~mol/kg the logarithm alone gives 2.000, with $\gamma=0.7813$ at
+$I=0.0998$~mol/kg 2.107, and the run 2.116: the last 0.009 is the ion pair HCl$^0$ that the record of the bench keeps ($\log_{10}K=-0.46$, 2.07~\% of
+the acid left).  For a weak acid with both forms present,
+\begin{equation}
+  \mathrm{pH} = \mathrm{p}K + \log_{10}\gamma + \log_{10}\frac{m_\mathrm{A}}{m_\mathrm{HA}}, \label{eq:titration-buffer}
+\end{equation}
+with the activity of the molecule taken as its molality.  Half-way this gives $4.756-0.0855=4.670$ for acetic acid against 4.671 in the run.  At the
+equivalent dose the water is the salt of the weak acid and $m_\mathrm{OH}=\sqrt{(K_w/K)\,C}$: pH 8.771 by hand, 8.772 in the run.  A step of an acid
+with several protons shows as a jump only when its pK lies well apart from its neighbors and from those of water: phosphoric acid (2.168, 7.207,
+12.346) jumps at one and at two moles of base for a mole of acid and stands at pH 11.96 at three; citric acid (3.128, 4.761, 6.396) climbs one ramp and
+jumps once.
+
+\paragraph{The inverse, and why it is well posed.}  The dose for a target is the root of equation~\eqref{eq:dose-root}: with the pH held at the
+target, the net charge $Q(x)=\sum_i z_i m_i$ of the speciated material is a nearly straight function of the dose, also where the forward curve is
+nearly vertical.  The bench reads the block \dict{titrant \{\}} at \file{src/propertyOps/Speciate.cpp:365} and prints the dose with its diagnostics
+(\file{src/propertyOps/Speciate.cpp:481}); the law is \code{doseToPH} (\file{src/thermo/electrolyte/DoseToPH.cpp:68}), which evaluates $Q$ by
+given-pH speciations (\file{src/thermo/electrolyte/DoseToPH.cpp:122}) to $10^{-9}$ of the normalized charge
+(\file{src/thermo/electrolyte/DoseToPH.H:110}) and reports
+\begin{equation}
+  e = -\frac{Q(0)}{x^{*}}, \label{eq:titration-equivalents}
+\end{equation}
+as \code{eq\_per\_mol} (\file{src/thermo/electrolyte/DoseToPH.cpp:249}).  For the acetic water the slopes of $Q$ between neighboring doses are 0.997
+to 0.999 at pH~6, 0.973 to 0.989 at the half-way pH and 1.000 at pH~8.  They fall below one because the sodium is also salt: it lowers $\gamma$ and a
+little more acid ionizes at the same pH.  For a weak reagent $e$ is the part of each mole that ionizes at the target: ammonia supplies 0.998~eq/mol at
+pH~6, 0.657 at pH~9 and 0.015 at pH~11.
+
+\paragraph{The slope.}  The buffer capacity is the derivative of the dose with respect to the pH,
+\begin{equation}
+  \beta = \frac{\mathrm{d}x}{\mathrm{d}\,\mathrm{pH}} \approx 2.303\Bigl[m_\mathrm{H} + m_\mathrm{OH} + \sum_j C_j\,\alpha_j\,(1-\alpha_j)\Bigr],
+  \label{eq:titration-buffer-capacity}
+\end{equation}
+with $\alpha_j$ the ionized part of the weak acid $j$.  The engine prints no $\beta$: the chapter takes it as a centered difference of two solved doses
+whose targets lie 0.2 units apart, and the ideal form on the right is its check.  Water alone at pH~7 gives $2.303\times2\times10^{-7}/\gamma=5.9\times10^{-7}$
+against $6.0\times10^{-7}$~mol/kg from the runs; a weak acid at its pK gives $2.303\,C/4=0.0576$ against 0.0593.  From pH 6.9 to 7.0 the three waters
+take $6.0\times10^{-8}$, $1.14\times10^{-4}$ and $2.02\times10^{-3}$~mol/kg, and between pH 6 and 9 they take 0.014~\%, 4.3~\% and 45~\% of their dose.
+
+\paragraph{A dose that is wrong, and the stage rule.}  For a small error $\Delta\mathrm{pH}\approx\Delta x/\beta$.  Where $\beta$ is at its floor the
+linear form fails and the forward curve itself is read: with the dose for pH~7 wrong by 1~\% the hydrochloric water lands at pH 3.12 or 10.89, the
+acetic water at 6.48 or 10.64 and the phosphoric water at 6.97 or 7.03.  A stage whose dose is known within $p$ leaves at least the part $p$ of the
+strong acid it receives, so
+\begin{equation}
+  \Delta\mathrm{pH}_\mathrm{stage} \le \log_{10}\frac{1}{p}, \label{eq:titration-stage}
+\end{equation}
+two units for 1~\%.  Three stages from pH 1.1 to 3, 5 and 7 take 98.69~\%, 1.29~\% and 0.013~\% of the reagent, and the last lands between 6.79 and
+7.21.  The 1~\% is a declared figure, and the rule is a static sensitivity: no mixing time, probe or controller enters it.
+
+\paragraph{The heat.}  The heat of neutralization is the sum of the reaction heats that the package derives from its own constants,
+equations~\eqref{eq:reactive-reaction-heat} and~\eqref{eq:reactive-reaction-term}, listed by \code{ReactiveVLE::reactionHeats}
+(\file{src/thermo/electrolyte/ReactiveVLE.cpp:718}).  Isothermal mixers at 25~$^\circ$C return 56.36~kJ/mol for hydrochloric acid with caustic soda
+(the listed heat of the ionization of water, 56.36; Parker's calorimetric value~\cite{Parker1965} is 55.84, so the run stands 0.94~\% above), 56.75
+for acetic acid with caustic soda (sum $56.36+0.41=56.77$) and 52.32 for acetic acid with ammonia (sum $52.09+0.41=52.50$; at equal moles 0.56~\% of
+each partner stays a molecule).  With this record a weak acid therefore gives slightly more heat than the strong pair, and the weak base 4.0~kJ/mol
+less.  An insulated mixer warms by 13.5~K for each mol/kg of salt made.
+
+\paragraph{The dosing unit.}  \code{reagentDoser} (Section~\ref{sec:reagent-doser}) applies the same law to a stream through the package
+(\file{src/thermo/electrolyte/ReactiveVLE.cpp:644}), with a mandatory bound (\file{src/unitOperations/mixer/ReagentDoser.cpp:146}), the outlet state
+at the summed enthalpy (\file{src/unitOperations/mixer/ReagentDoser.cpp:284}), the law repeated when the temperature moves by $10^{-3}$~K
+(\file{src/unitOperations/mixer/ReagentDoser.cpp:57}) and its KPIs (\file{src/unitOperations/mixer/ReagentDoser.cpp:332}).  For 1~kmol/h of
+hydrochloric acid in 18~t/h of water and caustic soda of 4~\% by mass, the targets pH~6 and pH~9 lie 267~g/h apart on a flow of 999.9~kg/h.  The free
+hydrogen and hydroxide ions of the two outlets give the same window, 0.267~mol/h, and so does a hand estimate with $\gamma=0.818$ and the pK of water
+moved to the outlet temperature (13.977).  With acetic acid the window is 44.9~kg/h.  The strength of the reagent sets the flow and not the moles:
+from 0.5 to 25~\% by mass the moles of caustic soda for each mole of acid change from 0.94943 to 0.94950.
+
+\paragraph{Validity.}  Davies, an ionic strength below 0.5~mol/kg (0.24 at most in the chapter); a closed liquid, so carbon dioxide stays dissolved;
+298.15~K except where a unit warms the stream.  The bench and the flowsheet package do not hold the same records: the bench keeps the ion pair of
+hydrochloric acid and the package does not, so one water of 0.0555~mol/kg reads pH 1.349 on the bench and 1.344 in the flowsheet, and the chapter
+takes each water from one of the two.  No titration is held to a measurement; the one anchor is Parker's heat.  The pK and heats of the acids are
+those the case records cite from the evaluation of Goldberg, Kishore and Lennen (J.~Phys.\ Chem.\ Ref.\ Data 31, 2002, 231), and those of ammonium,
+of the carbonate system and of water from the database described in~\cite{Parkhurst2013}.
+
 \subsection{A strong acid or base on the reactive package: the ion-derived leg}\label{sec:reactive-ion-leg}
 
 On the reactive shape of \dict{formulation electrolyteGammaPhi} the liquid

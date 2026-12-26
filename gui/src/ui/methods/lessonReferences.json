@@ -9142,6 +9142,49 @@
           }
         }
       ]
+    },
+    "titration-curve": {
+      "references": [
+        {
+          "text": "Goldberg, R. N.; Kishore, N.; Lennen, R. M. (2002). Thermodynamic Quantities for the Ionization Reactions of Buffers. Journal of Physical and Chemical Reference Data 31(2), 231–370.",
+          "doi": "10.1063/1.1416902",
+          "note": "The evaluated pK and heats of ionization of acetic, phosphoric and citric acid that the records of the bench cases cite, table by table.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1416902: authors, title, journal, volume, issue, pages and year matched; the values are those the records of titrate01_acetic_to_pH, inorganicLadders01_goldberg and citricAcid01_speciation quote with their tables and pages; the article itself was not read for the chapter",
+            "date": "2026-12-26"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Page 1: the heat of ionization of water at 25 °C and infinite dilution, the one measured number the chapter is held to.",
+          "verified": {
+            "method": "web",
+            "evidence": "the anchor of the case neutralisation01_hcl_naoh_heat, which quotes the value and the page",
+            "date": "2026-12-26"
+          }
+        },
+        {
+          "text": "Parkhurst, D. L.; Appelo, C. A. J. (2013). Description of Input and Examples for PHREEQC Version 3. U.S. Geological Survey Techniques and Methods 6-A43.",
+          "doi": "10.3133/tm6A43",
+          "note": "The description of the open database from which the records take the constants of ammonium, of the carbonate system and of water, and the convention of the pH scale.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.3133/tm6A43: authors, title, container, volume, pages and year matched (the record carried from the chapter bjerrum; the pages were not read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Davies, C. W. (1938). The extent of dissociation of salts in water. Part VIII. An equation for the mean ionic activity coefficient of an electrolyte in water, and a revision of the dissociation constants of some sulphates. J. Chem. Soc., 2093–2098.",
+          "doi": "10.1039/JR9380002093",
+          "note": "The equation of the activity coefficient behind every run and every hand route of the chapter.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/JR9380002093: authors, title, container, pages and year matched (the record carried from the chapter bjerrum; the 1938 paper was not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

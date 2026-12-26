@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 454 concepts, each with one home section, and 1905 links to them from the prose of 200 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 457 concepts, each with one home section, and 1915 links to them from the prose of 201 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -64,6 +64,9 @@ There are 454 concepts, each with one home section, and 1905 links to them from 
 | Thermal nitrogen oxide (`thermal-nox`) | thermal nitrogen oxides | `gas-emissions`: Nitrogen oxides: a ceiling and a clock (`step=nitrogen-oxides-a-ceiling-and-a-clock`) | 0 chapters |
 | Ammonia slip (`ammonia-slip`) | - | `gas-emissions`: Ammonia takes the oxide out, in a narrow window (`step=ammonia-takes-the-oxide-out-in-a-narrow-window`) | 0 chapters |
 | Circulation ratio (`circulation-ratio`) | - | `absorption-chiller`: How much solution for a kilogram of vapor? (`step=how-much-solution-for-a-kilogram-of-vapor`) | 0 chapters |
+| Titration curve (`titration-curve`) | titration curves | `titration-curve`: Three waters, one dose (`step=three-waters-one-dose`) | 1 chapters |
+| Equivalence point (`equivalence-point`) | equivalence points | `titration-curve`: A strong acid: every tenfold costs one pH unit (`step=a-strong-acid-every-tenfold-costs-one-ph-unit`) | 0 chapters |
+| Buffer capacity (`buffer-capacity`) | buffer capacities | `titration-curve`: The slope: reagent for one tenth of a pH unit (`step=the-slope-reagent-for-one-tenth-of-a-ph-unit`) | 0 chapters |
 | Operating window (`operating-window`) | operating windows | `operating-window`: Four questions for any reaction (`step=four-questions-for-any-reaction`) | 4 chapters |
 | Equipartition of energy (`equipartition`) | equipartition | `calorimetry`: Heat capacity of a gas and the motions of its molecules (`step=heat-capacity-of-a-gas-and-the-motions-of-its-molecules`) | 0 chapters |
 | Residual entropy of a crystal (`residual-entropy`) | entropy left in a crystal at 0 K, frozen disorder | `calorimetry`: Residual entropy and frozen disorder (`step=residual-entropy-and-frozen-disorder`) | 0 chapters |
@@ -79,7 +82,7 @@ There are 454 concepts, each with one home section, and 1905 links to them from 
 | Residual of a fitted point (`fit-residual`) | residual of point k | `database-to-parameters`: Objective function (`step=objective-function`) | 1 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 10 chapters |
-| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 26 chapters |
+| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 27 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 18 chapters |
 | Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 5 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 6 chapters |
@@ -131,7 +134,7 @@ There are 454 concepts, each with one home section, and 1905 links to them from 
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 20 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 2 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 1 chapters |
-| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 8 chapters |
+| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 9 chapters |
 | Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 31 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 20 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 12 chapters |
@@ -178,15 +181,15 @@ There are 454 concepts, each with one home section, and 1905 links to them from 
 | Reaction depth (`reaction-depth`) | - | `reactive-absorption`: Inside 8 micrometers (`step=inside-8-micrometers`) | 0 chapters |
 | Stoichiometric coefficient (`stoichiometric-coefficient`) | stoichiometric coefficients, stoichiometric number, stoichiometric numbers | `reaction-equilibrium`: Species, stoichiometry and the extent (`step=species-stoichiometry-and-the-extent`) | 17 chapters |
 | Reaction Gibbs energy (`reaction-gibbs-energy`) | Gibbs energy of reaction | `reaction-equilibrium`: The Gibbs energy along the extent (`step=the-gibbs-energy-along-the-extent`) | 5 chapters |
-| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 18 chapters |
+| Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 19 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 3 chapters |
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
-| Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
-| Electroneutrality (`electroneutrality`) | electroneutral | `ionic-solutions`: Electroneutrality (`step=electroneutrality`) | 5 chapters |
-| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 14 chapters |
-| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
+| Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 6 chapters |
+| Electroneutrality (`electroneutrality`) | electroneutral | `ionic-solutions`: Electroneutrality (`step=electroneutrality`) | 6 chapters |
+| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 15 chapters |
+| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
 | Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
-| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 9 chapters |
+| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 10 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
 | EBITDA (`ebitda`) | - | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 1 chapters |
@@ -230,7 +233,7 @@ There are 454 concepts, each with one home section, and 1905 links to them from 
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
-| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 49 chapters |
+| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 50 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 7 chapters |
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 7 chapters |
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 30 chapters |

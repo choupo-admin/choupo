@@ -72,6 +72,7 @@ export type MethodToolId =
   | "quality-control" | "layers-of-protection"
   | "plant-test"
   | "plant-historian"
+  | "titration-curve"
   | "loop-instruments"
   | "diffusion-and-films"
   | "velocity-profile"
@@ -645,6 +646,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "How a single-effect absorption chiller on water and lithium bromide works, state by state: why a warm salt solution takes vapor from cold water; the ten states of the loop; the salt balance and the circulation ratio; the four heats and the heat ratio beside its reversible bound; what the solution heat exchanger saves and the surface it needs; the lowest generator temperature, where no vapor leaves, and the highest, where the strong solution crystallizes; the entropy made in each device as cold lost; and the choice of generator temperature and exchanger.  Eight worked examples, four problems with solutions and a quiz of seven.",
     theory: "sec:absorption-chiller-single-effect",
     fedBy: "gui/src/ui/methods/absorptionChillerTable.json (bin/curate/c1061_chiller_rows.py: runs of steady/power/libr04_single_effect_chiller and saltSolutionTables)",
+  },
+  {
+    id: "titration-curve", level: "core",
+    blurb: "Dose against pH for three acids; why the last tenth is hard.",
+    label: "Titration and dosing",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How much reagent takes a water to a pH: three acid waters with the same equivalents on one dose; the logarithmic law of a strong acid; the buffer of a weak acid and its basic equivalence point; steps and ramps of acids with several protons; the buffer capacity and what one tenth of a pH unit costs; where a wrong dose lands and why neutralization is staged; the dose as the root of a charge that is linear in the reagent; the heat of neutralization from its steps; and a dosing unit with a strong and a weak reagent.",
+    theory: "sec:titration-curve-read",
+    fedBy: "gui/src/ui/methods/titrationCurveTable.json (bin/curate/c629_titration_rows.py: runs of props/electrolyte/titrate01_acetic_to_pH, inorganicLadders01_goldberg, citricAcid01_speciation, bjerrum01_carbonate_pH and of steady/flowsheets/neutralisation01_hcl_naoh_heat, doser01_acetic_ammonia_pH, doser02_acetic_koh)",
   },
   {
     id: "operating-window", level: "core",

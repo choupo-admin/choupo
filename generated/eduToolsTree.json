@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 202,
+      "chapterCount": 203,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -291,6 +291,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
         },
         {
           "tool": "isopiestic-method",
@@ -1426,7 +1432,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 49,
+      "chapterCount": 50,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1661,6 +1667,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
         },
         {
           "tool": "isopiestic-method",
@@ -2234,12 +2246,12 @@
         "electrolyte-solutions"
       ],
       "line": null,
-      "intro": "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+      "intro": "The entry chapter on ionic solutions, then speciation against pH, the dose that reaches a pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
       "entry": "ionic-solutions",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "ionic-solutions",
@@ -2252,6 +2264,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "titration-curve",
+          "label": "Titration and dosing",
+          "why": "How much reagent takes a water to a pH: three acids on one dose, the slope that makes the last tenth hard, the heat, and a dosing unit with a strong and a weak reagent.",
+          "href": "/app/?workspace=methods&tool=titration-curve"
         },
         {
           "tool": "isopiestic-method",
@@ -4744,6 +4762,10 @@
           "why": "Water that is never taken in never has to be cleaned."
         },
         {
+          "tool": "titration-curve",
+          "why": "The neutralization step in full: the curve, the stages and the reagent."
+        },
+        {
           "tool": "sour-water",
           "why": "A stripper in which ammonia and acid gases hold one another as ions."
         },
@@ -5163,6 +5185,10 @@
         {
           "tool": "control-valve",
           "why": "The other end of the loop: a valve's characteristic, authority, gain and fail position."
+        },
+        {
+          "tool": "titration-curve",
+          "why": "A process whose gain changes a hundred thousand times along its own curve."
         }
       ]
     },
@@ -6024,6 +6050,15 @@
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
       "referencedFrom": []
+    },
+    {
+      "id": "titration-curve",
+      "home": "electrolyte-solutions",
+      "family": "electrolyte-solutions",
+      "referencedFrom": [
+        "effluents-emissions",
+        "instrumentation"
+      ]
     },
     {
       "id": "operating-window",

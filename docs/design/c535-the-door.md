@@ -1,7 +1,8 @@
 # C535 the door: what a student sees before opening a chapter
 
 > **STATUS: DESIGNED 2026-12-06, REVIEWED the same day by an independent reviewer (verdict: build with changes); the
-> architect's decisions on the review are section 9 and override the sections they name.  Nothing built.**  Step 3
+> architect's decisions on the review are section 9 and override the sections they name.  D3 (the family
+> figures) BUILT in the app 2026-12-26: section 10, which also lists where today's tree differs from this record.**  Step 3
 > of the rollout of `c535-handbook-chapter.md` (its section 6).  Item C535
 > (BACKLOG.tsv:499).  Input: the owner's words on the published site, the second
 > external review, six simulated students
@@ -549,3 +550,119 @@ gives the owner what he asked for, then grow it):
    `site/edutools.html` and of `bin/buildSite` (its static printer of the same
    cards, lines about 341-386), announced on the board before it is built.
 
+
+## 10. Built 2026-12-26: the family figures (D3; slices F1, F2 and the app side of F3)
+
+Ordered by the owner on 2026-12-25, built under section 9 point 4.  The site
+is not touched (another session's files): its request is at the end.
+
+**What exists.**
+
+| family (id) | figure | case, binary | changed inputs | held to (rows of the case's golden file) |
+|---|---|---|---|---|
+| Drying (`drying`) | water in the solid against time, two trays | `batch/drying/dryer01_sucrose_tray`, choupoBatch, two runs | second curve only: humidity ratio Y 0.010 -> 0.018 | `dryer X_initial`, `X_final`, `t_end` (the solid curve's ends), `t_critical`, `X_critical` (the dot) |
+| Fluid movement (`pressure-and-flow`) | pressure the pump gives and pressure the line asks for, against flow | `steady/hydraulics/pumpSystem01_operating_point`, choupoSolve, its own 13-point sweep | none | `feed F` = 1, `pump01 dP`, `P1 deltaP`: the two curves at that row |
+| Energy and water integration (`energy-integration`) | hot and cold composite curves | `steady/heat/pinch01_four_stream_classic`, choupoSolve | none | `pinch Q_C_min_kW` (the distance the cold curve is moved), `Q_H_min_kW` (the overhang at the hot end), `T_pinch_hot_K`, `T_pinch_cold_K` (the two dots), `dTmin_K` |
+| Adsorption (`adsorption`) | carbon dioxide at the outlet against time | `batch/adsorber/batch13_breakthrough_co2`, choupoBatch | writeInterval 100 s -> 40 s (106 rows in place of 43; the pinned times are equal to every printed digit) | `bed t_breakthrough_5pct_CO2`, `t_breakthrough_95pct_CO2` (the two vertical lines), `t_end`, `c_out_over_cin_final_CO2` |
+
+* `bin/curate/c535_family_figures.py` (`--check`; about 7 s) copies each case
+  to a fresh temporary folder, rewrites the inputs above, runs the binary and
+  writes `gui/src/ui/methods/familyFiguresRecorded.json`: per figure the
+  chapters, the case, what was changed, the caption, the two axes, the run's
+  columns, the guides, the marks, the `held` values and the SVG text; once,
+  the engine commit and the refusals (Phase equilibrium, Distillation) in
+  `about`.  Registered in `generated_artefacts.py` and `REUSE.toml`.
+* `gui/src/ui/methods/familyFigureGrammar.ts` is the ONE home of the closed
+  grammar (svg, title, polyline, line, circle; five classes; one-decimal
+  numbers; nothing else).  Three readers: `familyFigure()` hands the page no
+  drawing it refuses, `bin/curate/method_tools.mjs` transpiles it beside the
+  registry and refuses to publish (also a figure of an unknown family, or
+  whose chapter is not a chapter of the family), and the test.
+* The app: `FamilyFigure.tsx`, printed by `EduToolsHome.tsx` between a
+  family's introduction and its chapters, and under the title when a family is
+  opened as a node.  Beside the drawing: the caption, `Across: ... Up: ...`
+  with units, the case and the engine commit.  CSS in `theme-overrides.css`
+  (`.fam-fig`): `--choupo-plot-1` and `--choupo-plot-5` for the two curves, the
+  second also dashed; frame and guides the dimmed text color; no hex.
+* The artifact: `families[i].figure` (`caption`, `x`, `y`, `case`, `binary`,
+  `engineCommit`, `svg`) on those four families and on no other.
+  `docs/ai/edutools.md` was regenerated and did not change (it prints titles
+  and ids).
+* `gui/tests/familyFigures.test.ts` (15 tests): the grammar and fifteen things
+  it refuses; every point, guide and mark against the recorded column through
+  a straight scale; every `held` value against the golden row within that
+  row's tolerance, and against where the figure shows it; each caption's words
+  against the columns; family, chapters and witness constants; the artifact
+  equal to the recording; the page's markup.
+
+**Where today's tree differs from sections 1 to 8** (read 2026-12-25).
+
+1. The entry page is the curricular tree since C674 (2026-12-12).
+   `collapseFamilies`, the family card of `EduToolsHome.tsx:190-211`, the
+   section tiles and the "Families" strip of D1 do not exist.  A family is a
+   SECTION of its branch's page (`NodePage`, the `kind: "family"` arm) and can
+   also be opened as a node; there are 31 families, not 8.  The figure went
+   where the family is drawn today.
+2. **The composite curves are not on "Heat".**  That family is now "Heating
+   and cooling" (`heat`: heat-between-two-streams, entu, merkel) and no chapter
+   of it runs the pinch case; `pinch-composite` is a chapter of
+   `energy-integration`.  The figure follows the chapter that makes the run.
+   `heat` has no figure.
+3. "Pressure and flow" is titled "Fluid movement" (same id).
+4. Drying: `which-towel-dries-first` was merged into `equilibrium-moisture`
+   (`registry.ts:3373`), whose two gases are Y = 0.006 and a control, run to
+   6000 s; neither is the case as shipped.  So that one curve is held to the
+   golden file, the solid curve is the case as shipped (the run of the chapter
+   `drying`) and the dashed one is the same case at the default of that
+   control (0.018; the test holds the two equal).
+5. Open question 1, answered on the output: the pinch run prints the
+   composite points (`reports/pinch/compositeCurves.csv`) AND the cold curve's
+   offset (`reports/pinch/summary.csv`, `cold_curve_offset_kW`); the chapter
+   adds that offset (`PinchCompositeTool.tsx:376`), and the caption says so.
+   The pump run prints no crossing: none is marked; the caption names the two
+   rows of the sweep between which the difference changes sign.
+6. `PUMP_WITNESS` is at `PumpSystemTool.tsx:285` (not `:277`); the families of
+   `method_tools.mjs` were at `:291-302` (not `:229-240`).
+7. The record has no `golden.sha256` (section 9 point 4) and gained `chapters`,
+   `curves`, `guides`, `marks`, `held`.  The frame takes the dimmed text color,
+   not the text color.
+8. Open question 4: `check_method_tools.py` does not compare `families`
+   between the artifact and a fresh emit (it asks only that some exist), so a
+   stale `figure` passes it; the vitest holds the artifact's figures equal to
+   the recording.  REQUEST to Gates, not made here: compare `families` there.
+
+**REQUEST to the site's session** (so the catalogue and the landing print the
+same SVG text; nothing below is done).
+
+1. `site/edutools.html`, the script's `family` function (`:711-723`): a group
+   `g` carries the family's id (`g.id`); with
+   `var fig = (famById[g.id] || {}).figure` (`famById` built once from
+   `doc.families`), print after the `<h3 class="edutool-family-title">`:
+   `'<figure class="edutool-fig">' + fig.svg + '<figcaption>' + esc(fig.caption)
+   + '<small>Across: ' + axis(fig.x) + '. Up: ' + axis(fig.y) + '. A recorded run of the case '
+   + esc(fig.case.split("/").pop()) + ', engine ' + esc(fig.engineCommit) + '.</small></figcaption></figure>'`,
+   with `axis(a) = esc(a.quantity) + ', ' + a.min + ' to ' + a.max + (a.unit ? ' ' + esc(a.unit) : '')`.
+   `fig.svg` is printed as it stands, NOT escaped: the generator already
+   refused anything outside the grammar.  A group that is a single chapter and
+   a family without `figure` print nothing.
+2. `site/edutools.html`, CSS after `:274` (and the same rules in
+   `site/index.html` if the landing shows them): `.fam-fig { display: block;
+   width: 240px; max-width: 100%; height: auto; }`, `.fam-fig polyline,
+   .fam-fig line { fill: none; stroke-linejoin: round; stroke-linecap: round; }`,
+   `.fam-fig .fig-frame { stroke: var(--muted); stroke-width: 1; }`,
+   `.fam-fig .fig-a { stroke: var(--blue); stroke-width: 2; }`,
+   `.fam-fig .fig-b { stroke: var(--coral); stroke-width: 2; stroke-dasharray: 6 4; }`,
+   `.fam-fig .fig-guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }`,
+   `.fam-fig .fig-mark { fill: var(--ink); stroke: var(--white); stroke-width: 1; }`.
+   No hex: `--blue`, `--coral`, `--muted`, `--ink`, `--white` are roles of
+   `site/theme.css`.
+3. `bin/buildSite`, the landing's `fam` printer (`:417-421`): after the `<h3>`,
+   `(f["figure"]["svg"] if f.get("figure") else "")`, raw.  The landing prints
+   all 31 families, so 4 of its cards gain a drawing.  The static catalogue
+   printer (`:342-386`) prints shelves without families and needs nothing.
+
+**Weak.**  The drawings hold no tick and no number: the ranges are words
+beside them.  The humid tray and the finer breakthrough rows are changed
+inputs: the golden file pins nothing of the dashed drying curve.  The pump's
+curve is the engine's constant-power model, not a manufacturer's.  A family
+opened as a node was checked as markup, not as a picture.
