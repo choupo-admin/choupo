@@ -81,6 +81,7 @@ import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { CONVERGENCE_QUIZ, CONVERGENCE_STEPS } from "../src/ui/methods/columnConvergenceLesson.js";
 import { EFFLUENT_QUIZ, EFFLUENT_STEPS } from "../src/ui/methods/effluentTreatmentLesson.js";
 import { EMISSION_QUIZ, EMISSION_STEPS } from "../src/ui/methods/gasEmissionsLesson.js";
+import { VACUUM_QUIZ, VACUUM_STEPS } from "../src/ui/methods/vacuumSystemLesson.js";
 import { CHILLER_QUIZ, CHILLER_STEPS } from "../src/ui/methods/absorptionChillerLesson.js";
 import { TITRATION_QUIZ, TITRATION_STEPS } from "../src/ui/methods/titrationCurveLesson.js";
 import { NETWORKS_QUIZ, NETWORKS_STEPS } from "../src/ui/methods/networksInThermodynamicsLesson.js";
@@ -753,6 +754,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "effluent-treatment": {
     quiz: EFFLUENT_QUIZ, quizName: "EFFLUENT_QUIZ", lesson: EFFLUENT_STEPS, lessonName: "EFFLUENT_STEPS",
     file: "src/ui/methods/EffluentTreatmentTool.tsx",
+  },
+  "vacuum-system": {
+    quiz: VACUUM_QUIZ, quizName: "VACUUM_QUIZ", lesson: VACUUM_STEPS, lessonName: "VACUUM_STEPS",
+    file: "src/ui/methods/VacuumSystemTool.tsx",
   },
   "gas-emissions": {
     quiz: EMISSION_QUIZ, quizName: "EMISSION_QUIZ", lesson: EMISSION_STEPS, lessonName: "EMISSION_STEPS",

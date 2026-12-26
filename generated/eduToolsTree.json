@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 203,
+      "chapterCount": 204,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -597,6 +597,12 @@
           "label": "Reboiler and condenser",
           "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
         },
         {
           "tool": "feed-stage",
@@ -2745,6 +2751,10 @@
         {
           "tool": "laval-nozzle",
           "why": "The ejector that pumps the air out."
+        },
+        {
+          "tool": "vacuum-system",
+          "why": "How much gas the vent of a condenser gives, and the set that pumps it."
         }
       ]
     },
@@ -3009,7 +3019,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 61,
+      "chapterCount": 62,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -3130,6 +3140,12 @@
           "label": "Reboiler and condenser",
           "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
         },
         {
           "tool": "feed-stage",
@@ -3473,7 +3489,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "vacuum-system",
+          "why": "Ejectors in series with condensers, or a pump, on the gas of a vacuum column."
+        }
+      ]
     },
     {
       "id": "heat",
@@ -3544,7 +3565,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 43,
+      "chapterCount": 44,
       "chapters": [
         {
           "tool": "column-system",
@@ -3593,6 +3614,12 @@
           "label": "Reboiler and condenser",
           "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
         },
         {
           "tool": "feed-stage",
@@ -3823,7 +3850,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 17,
+      "chapterCount": 18,
       "chapters": [
         {
           "tool": "column-system",
@@ -3872,6 +3899,12 @@
           "label": "Reboiler and condenser",
           "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
         },
         {
           "tool": "feed-stage",
@@ -6353,6 +6386,15 @@
       "referencedFrom": [
         "heat-transfer",
         "sizing-selection"
+      ]
+    },
+    {
+      "id": "vacuum-system",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": [
+        "simultaneous-transport",
+        "pressure-and-flow"
       ]
     },
     {

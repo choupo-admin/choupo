@@ -92,6 +92,10 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C777 (2026-12-26): the ejector unit stops where the expanding steam would be ice (witness ejector07).
+    (M + "vacuumSystemLesson.ts", "The engine's ejector refuses to go there",
+     "an ejector whose motive steam expands below the triple point of water",
+     [("present", "src/unitOperations/ejector/Ejector.cpp", r": liquid below the triple point of ")]),
     #  C1075 (2026-12-25): the engine stops on a pair without parameters, and the catalogue holds no activity pair of ethyl acetate with water.
     (M + "networksInThermodynamicsLesson.ts", "and it refuses to run",
      "a run of an activity model on a pair without parameters, and an NRTL, UNIQUAC or Wilson record of ethyl acetate with water",

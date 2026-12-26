@@ -827,6 +827,7 @@
         "fug",
         "column-design",
         "reboiler-condenser-choice",
+        "vacuum-system",
         "feed-stage",
         "rayleigh",
         "steam-distillation",
@@ -916,6 +917,7 @@
             "fug",
             "column-design",
             "reboiler-condenser-choice",
+            "vacuum-system",
             "feed-stage",
             "rayleigh",
             "steam-distillation",
@@ -2059,6 +2061,12 @@
           "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
         },
         {
+          "tool": "vacuum-system",
+          "label": "Vacuum system",
+          "why": "What a condenser cannot hold: the air that leaks in and its vapor, and the ejectors, condensers or pump that take them to the atmosphere.",
+          "href": "/app/?workspace=methods&tool=vacuum-system"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -2770,8 +2778,8 @@
       ]
     }
   ],
-  "liveTools": 203,
-  "registryTools": 203,
+  "liveTools": 204,
+  "registryTools": 204,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3640,6 +3648,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+    },
+    {
+      "id": "vacuum-system",
+      "label": "Vacuum system",
+      "blurb": "What a condenser cannot hold, and what pumping it out costs.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "Why a column under vacuum needs ejectors or a pump although its condenser turns the vapor into liquid, on one column head at 0.10 bar: the gas that does not condense; a declared air leak, the choked hole that explains it and the pressure rise test that measures it; the vapor that saturated air carries, against temperature; a vent condenser and what it saves; the entrainment and compression ratios of one steam ejector stage and its limit; two and three stages with and without condensers between them; the pressure between the stages, its lower limit and its flat best value; 20 mbar in three stages; the column pressure when the leak doubles and the steam stays; ejectors against a liquid ring and a dry pump by the energy of a year.  Ten figures, ten worked examples, three controls on recorded runs, six problems with their solutions and a quiz of seven.  The leak and the efficiencies are declared; nothing is held to a measured ejector and no machine is priced.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=vacuum-system"
     },
     {
       "id": "packing-correlations",

@@ -14536,6 +14536,136 @@ The sweep straddles that crossing (0.4..1.6 kmol/s); each point is a complete co
 \goldmore{26}
 \end{tutgolden}
 
+\clearpage
+\tutentry{vacuum01\_column\_head\_two\_stage}{tutorials/steady/hydraulics/vacuum01\_column\_head\_two\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mainCondenser) at (0.0,-0.0) {\textbf{mainCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (refluxDrum) at (2.9,-0.0) {\textbf{refluxDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (ventCondenser) at (5.8,-0.0) {\textbf{ventCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (ventDrum) at (8.7,-0.0) {\textbf{ventDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (11.6,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser) at (14.5,-0.0) {\textbf{interCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut) at (17.4,-0.0) {\textbf{knockOut}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (20.3,-0.0) {\textbf{stage2}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterCondenser) at (23.2,-0.0) {\textbf{afterCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterDrum) at (26.1,-0.0) {\textbf{afterDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(mainCondenser.west)+(-1.05,0.00)$) -- ($(mainCondenser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {overhead};
+  \draw[->] (mainCondenser) -- (refluxDrum) node[midway, above, font=\tiny] {ovA};
+  \draw[->] (refluxDrum) -- (ventCondenser) node[midway, above, font=\tiny] {mainVent};
+  \draw[->] (ventCondenser) -- (ventDrum) node[midway, above, font=\tiny] {ovB};
+  \draw[->] ($(stage1.west)+(-1.05,0.00)$) -- ($(stage1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive1};
+  \draw[->] (ventDrum) -- (stage1) node[midway, above, font=\tiny] {load};
+  \draw[->] (stage1) -- (interCondenser) node[midway, above, font=\tiny] {d1};
+  \draw[->] (interCondenser) -- (knockOut) node[midway, above, font=\tiny] {d1cold};
+  \draw[->] ($(stage2.west)+(-1.05,0.00)$) -- ($(stage2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive2};
+  \draw[->] (knockOut) -- (stage2) node[midway, above, font=\tiny] {vent};
+  \draw[->] (stage2) -- (afterCondenser) node[midway, above, font=\tiny] {d2};
+  \draw[->] (afterCondenser) -- (afterDrum) node[midway, above, font=\tiny] {d2cold};
+  \draw[->] ($(refluxDrum.east)+(0,0.00)$) -- ($(refluxDrum.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {distillate};
+  \draw[->] ($(ventDrum.east)+(0,0.00)$) -- ($(ventDrum.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {ventLiquid};
+  \draw[->] ($(knockOut.east)+(0,0.00)$) -- ($(knockOut.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate1};
+  \draw[->] ($(afterDrum.east)+(0,-0.17)$) -- ($(afterDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {condensate2};
+  \draw[->] ($(afterDrum.east)+(0,0.17)$) -- ($(afterDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The head of a column at 0.1 bar: total condenser, vent condenser and two ejector stages}
+\begin{tutnarrative}
+The head of a column that runs at 0.10 bar with a water overhead, and the set that keeps it there.
+
+overhead $\to$ mainCondenser (316 K) $\to$ refluxDrum $\to$ distillate $\to$ mainVent mainVent $\to$ ventCondenser (303 K) $\to$ ventDrum $\to$ ventLiquid $\to$ load motive1, load $\to$ stage1 (ejector) $\to$ d1 d1 $\to$ interCondenser (313 K) $\to$ knockOut $\to$ condensate1 $\to$ vent motive2, vent $\to$ stage2 (ejector) $\to$ d2 d2 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate2 $\to$ exhaust
+
+`overhead` is the whole vapor of the top tray with the air that leaked into the column: 0.348 kmol/h of air, DECLARED, 10.04 kg/h. The condensers are a temperature and a duty; they have no area and no pressure drop. system/outerDict finds the two motive flows that put stage1 at 0.37 bar and stage2 at 1 atm.
+
+\end{tutnarrative}
+\tutreadme{A column runs at 0.10 bar. Its condenser turns the vapor at the top into liquid, 3565 kg/h of it. Why does it still need a pump, and 54.49 kg/h of steam to drive it?}
+\tutreadme{Because some of the gas at the top never condenses. Air leaks into every vessel that is under vacuum. Here it is 0.348 kmol/h, 10.04 kg/h, and this number is declared: nobody measured it. If the air were not taken out, it would collect in the condenser and the pressure would rise.}
+\tutreadme{overhead $\to$ mainCondenser (316 K) $\to$ refluxDrum $\to$ distillate, mainVent mainVent $\to$ ventCondenser (303 K) $\to$ ventDrum $\to$ ventLiquid, load motive1, load $\to$ stage1 $\to$ interCondenser (313 K) $\to$ knockOut $\to$ condensate1, vent motive2, vent $\to$ stage2 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate2, exhaust}
+\tutreadme{A small condenser on the vent comes first, then two steam ejectors with a condenser after each. ejector01 explains the parts of an ejector and ejector02 why a condenser stands between two of them.}
+\tutreadme{$\ast$ Almost nothing reaches the ejectors. Of the 3613 kg/h that leave the column, 14.60 kg/h do: 0.40 \%. $\ast$ The air never travels alone. It leaves each condenser saturated with water. At 316 K the vent is 85.8 \% water by moles, and at 303 K it is 42.1 \%. The vent condenser removes 33.4 kg/h of water for 22.87 kW, water that the steam would otherwise have to lift. $\ast$ The utility report gives the vent condenser chilled water. It asks for 10 K between the gas at 303 K and the water, and cooling water at 298.15 K leaves only 5. $\ast$ The pressures are asked for, the steam is found. system/outerDict adjusts the two motive flows until the first stage delivers at 0.37 bar and the second at 1 atm: 28.85 kg/h and 25.64 kg/h. $\ast$ Beside the column, the set is small. The motive steam carries about 30 kW of heat of condensation; the main condenser takes 2385 kW.}
+\tutreadme{The load. The run puts the vapor pressure of water at 303 K at 0.4210 x 10 000 = 4210 Pa. Each mole of air then carries 4210 / (10 000 - 4210) = 0.727 mol of water: 0.348 x 0.727 = 0.253 kmol/h, or 4.56 kg/h. With the 10.04 kg/h of air that is 14.60 kg/h.}
+\begin{tutgolden}
+\goldrow{stream}{condensate1}{F}{0.000491327182096}
+\goldrow{stream}{condensate1}{T}{313}
+\goldrow{stream}{condensate2}{F}{0.000411671444279}
+\goldrow{stream}{condensate2}{T}{313}
+\goldrow{stream}{d1}{F}{0.00061184752203}
+\goldrow{stream}{d1}{T}{415.181750576}
+\goldrow{stream}{d1cold}{F}{0.00061184752203}
+\goldrow{stream}{d1cold}{T}{313}
+\goldrow{stream}{d2}{F}{0.000515856831592}
+\goldrow{stream}{d2}{T}{423.738012814}
+\goldrow{stream}{d2cold}{F}{0.000515856831592}
+\goldrow{stream}{d2cold}{T}{313}
+\goldrow{stream}{distillate}{F}{0.0549697831342}
+\goldrow{stream}{distillate}{T}{316}
+\goldmore{255}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vacuum02\_deep\_vacuum\_three\_stage}{tutorials/steady/hydraulics/vacuum02\_deep\_vacuum\_three\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser1) at (2.9,-0.0) {\textbf{interCondenser1}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut1) at (5.8,-0.0) {\textbf{knockOut1}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (8.7,-0.0) {\textbf{stage2}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interCondenser2) at (11.6,-0.0) {\textbf{interCondenser2}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (knockOut2) at (14.5,-0.0) {\textbf{knockOut2}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage3) at (17.4,-0.0) {\textbf{stage3}\\[-1pt]{\tiny ejector}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterCondenser) at (20.3,-0.0) {\textbf{afterCondenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (afterDrum) at (23.2,-0.0) {\textbf{afterDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(stage1.west)+(-1.05,-0.17)$) -- ($(stage1.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {motive1};
+  \draw[->] ($(stage1.west)+(-1.05,0.17)$) -- ($(stage1.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {load};
+  \draw[->] (stage1) -- (interCondenser1) node[midway, above, font=\tiny] {d1};
+  \draw[->] (interCondenser1) -- (knockOut1) node[midway, above, font=\tiny] {d1cold};
+  \draw[->] ($(stage2.west)+(-1.05,0.00)$) -- ($(stage2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive2};
+  \draw[->] (knockOut1) -- (stage2) node[midway, above, font=\tiny] {vent1};
+  \draw[->] (stage2) -- (interCondenser2) node[midway, above, font=\tiny] {d2};
+  \draw[->] (interCondenser2) -- (knockOut2) node[midway, above, font=\tiny] {d2cold};
+  \draw[->] ($(stage3.west)+(-1.05,0.00)$) -- ($(stage3.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {motive3};
+  \draw[->] (knockOut2) -- (stage3) node[midway, above, font=\tiny] {vent2};
+  \draw[->] (stage3) -- (afterCondenser) node[midway, above, font=\tiny] {d3};
+  \draw[->] (afterCondenser) -- (afterDrum) node[midway, above, font=\tiny] {d3cold};
+  \draw[->] ($(knockOut1.east)+(0,0.00)$) -- ($(knockOut1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate1};
+  \draw[->] ($(knockOut2.east)+(0,0.00)$) -- ($(knockOut2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate2};
+  \draw[->] ($(afterDrum.east)+(0,-0.17)$) -- ($(afterDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {condensate3};
+  \draw[->] ($(afterDrum.east)+(0,0.17)$) -- ($(afterDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {exhaust};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Three ejector stages with condensers between them, from 20 mbar to the atmosphere}
+\begin{tutnarrative}
+Dry air taken from 20 mbar to the atmosphere in three ejector stages, with a condenser after each one.
+
+motive1, load $\to$ stage1 $\to$ d1 $\to$ interCondenser1 (313 K) $\to$ knockOut1 $\to$ condensate1 $\to$ vent1 motive2, vent1 $\to$ stage2 $\to$ d2 $\to$ interCondenser2 (313 K) $\to$ knockOut2 $\to$ condensate2 $\to$ vent2 motive3, vent2 $\to$ stage3 $\to$ d3 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate3 $\to$ exhaust
+
+The load is DRY: the column is taken to have a heavy overhead whose vapor in the vent is neglected (DECLARED). The air is that of vacuum01, 10.04 kg/h. The first stage delivers at 0.20 bar, well above the 0.0733 bar that water exerts at 313 K, so that the condenser after it has something to condense. system/outerDict finds the three motive flows.
+
+\end{tutnarrative}
+\tutreadme{Some products break down before they boil at 0.1 bar. Their columns run at a few hundredths of a bar. This case takes air from 20 mbar to the atmosphere, a compression of 50 times, in three ejector stages with a condenser after each.}
+\tutreadme{One stage cannot do it. With these efficiencies its pressure stops at 0.905 bar however much steam it gets.}
+\tutreadme{motive1, load $\to$ stage1 $\to$ interCondenser1 (313 K) $\to$ knockOut1 $\to$ condensate1, vent1 motive2, vent1 $\to$ stage2 $\to$ interCondenser2 (313 K) $\to$ knockOut2 $\to$ condensate2, vent2 motive3, vent2 $\to$ stage3 $\to$ afterCondenser (313 K) $\to$ afterDrum $\to$ condensate3, exhaust}
+\tutreadme{The air is that of vacuum01, 10.04 kg/h, declared. It is dry: the column is taken to have a heavy overhead whose vapor in the vent is neglected.}
+\tutreadme{$\ast$ The steam. 29.99, 17.44 and 19.23 kg/h, 66.67 kg/h in all, 6.64 kg per kg of air. $\ast$ The first stage does the hardest part. It compresses 10 times, the others 2.25 times. An equal split would give each of them 3.70. $\ast$ Why not an equal split? It would put the first condenser at 0.074 bar. Water at 313 K has a vapor pressure of 0.0733 bar, so nothing would condense there, and the second stage would lift all the steam of the first.}
+\tutreadme{The pressures were varied one pair at a time, with the second near the geometric mean of the first and the atmosphere:}
+\begin{tutgolden}
+\goldrow{stream}{condensate1}{F}{0.000406612050691}
+\goldrow{stream}{condensate1}{T}{313}
+\goldrow{stream}{condensate2}{F}{0.000305985312418}
+\goldrow{stream}{condensate2}{T}{313}
+\goldrow{stream}{condensate3}{F}{0.000307842722308}
+\goldrow{stream}{condensate3}{T}{313}
+\goldrow{stream}{d1}{F}{0.000559157305061}
+\goldrow{stream}{d1}{T}{432.150976546}
+\goldrow{stream}{d1cold}{F}{0.000559157305061}
+\goldrow{stream}{d1cold}{T}{313}
+\goldrow{stream}{d2}{F}{0.00042144824692}
+\goldrow{stream}{d2}{T}{405.941525134}
+\goldrow{stream}{d2cold}{F}{0.00042144824692}
+\goldrow{stream}{d2cold}{T}{313}
+\goldmore{284}
+\end{tutgolden}
+
 \subsection{membranes}
 \grouptheory{membranes}
 \clearpage

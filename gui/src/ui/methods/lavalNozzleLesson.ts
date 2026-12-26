@@ -307,6 +307,8 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
       { sym: "T_s", means: "Temperature of the load at the suction.", unit: "K" },
       { sym: "\\eta_p", means: "Overall efficiency of the pump (assumed).", unit: "-" },
     ],
+    leadsTo: { tool: "vacuum-system", toolLabel: "The vacuum system of a column", stepTitle: "Ejector or pump",
+      body: "That chapter follows the gas of one column through stages, condensers and pumps, with the energy of a year for each." },
   },
   {
     n: 10,

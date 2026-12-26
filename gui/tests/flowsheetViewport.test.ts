@@ -189,6 +189,9 @@ describe("the flowsheet canvas zooms out to the whole flowsheet (C102)", () => {
       "plant/swro01_campoDalias",
       "steady/economics/economics03_startup_years",
       "steady/flowsheets/proxy01_gas_loop",
+      //  a column head with its vacuum train: condensers, separators and ejectors in one long row (C777)
+      "steady/hydraulics/vacuum01_column_head_two_stage",
+      "steady/hydraulics/vacuum02_deep_vacuum_three_stage",
       //  the 50-bar ammonia loop copied as the parallel-MADS witness (C587 S-A3b)
       "steady/optimisation/optim11_mads_parallel_recycle",
       "steady/power/combined01_brayton_rankine",
