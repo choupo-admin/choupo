@@ -429,6 +429,7 @@ name {SET_NAME};
 model pitzerHMW;
 convention {CONV};
 closed yes;
+admits ( );          // every ion it prices is a member: no trace ion
 complexes ( HSO4 OH );
 
 aPhi

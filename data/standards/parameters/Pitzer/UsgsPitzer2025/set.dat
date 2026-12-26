@@ -47,6 +47,7 @@ name UsgsPitzer2025;
 model pitzerHMW;
 convention usgsPitzer2025;
 closed yes;
+admits ( );          // every ion it prices is a member: no trace ion
 complexes ( HSO4 OH );
 
 aPhi

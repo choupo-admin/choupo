@@ -317,7 +317,9 @@ blocks nested one level deeper —
 value it derives, and the form the Explorer's component inspector was taught to
 read on 2026-09-03.  Recounted at both depths:
 
-**census: 2429 direct + 7571 per-value = 10000 across 4364 files**
+**census: 2520 direct + 7571 per-value = 10091 across 4455 files**
+
+(recounted 2026-12-26, C1069: the closed Pitzer set `parameters/Pitzer/UsgsPitzer2025/`, 91 records (its pairs, theta, psi and set.dat), each stating `origin fitted` once in its provenance block, the USGS pitzer.dat values: +91 direct, +0 per-value, +91 files; and, before it,
 
 (recounted 2026-12-22, C536: the liquid heat capacities of six records (benzene, ethanol, methylAcetate, nButanol, nHexane, toluene) each state `origin literature` (Zábranský): +0 direct, +6 per-value, +1 file; and, before it,
 

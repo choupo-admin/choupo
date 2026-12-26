@@ -1003,7 +1003,7 @@ propertyManifest
         "parameters/Pitzer/UsgsPitzer2025/psi/Na-Sr-Cl.dat"  "0441e3aef125bb48c5c56fe33ac7af734050dbb4ba8adbfbb190e5b493bac88d";
         "parameters/Pitzer/UsgsPitzer2025/psi/OH-SO4-K.dat"  "00df7aa5df7b75fbfaa6fdfd131d39d83be63da440f6464861f9de13efdd46ca";
         "parameters/Pitzer/UsgsPitzer2025/psi/OH-SO4-Na.dat"  "b8517684e71a16144d8ac55adcfd061df1c0ca1b14902047feaf74480b21623e";
-        "parameters/Pitzer/UsgsPitzer2025/set.dat"  "498706c1631fcfb51c4828169d51edbc813de7e94a3674e722c6864be1e3edb3";
+        "parameters/Pitzer/UsgsPitzer2025/set.dat"  "c84c4dce013df6de04fc2f9e62c27cfd6b1e602428e5be29e8b13b9d6a4d7528";
         "parameters/Pitzer/UsgsPitzer2025/solids.dat"  "e72c39ed086c47fed79143107ce34d58a0d03f2f50c0b7687f455cd169132a4d";
         "parameters/Pitzer/UsgsPitzer2025/theta/Ba-Na.dat"  "c9a9fc1128a5b89f581708cc9702c05f6428fd4d7525bdf91249339d3945f739";
         "parameters/Pitzer/UsgsPitzer2025/theta/Br-OH.dat"  "6a7cdfcc28458d02d2f2917fd1ac4fc42e8b04f62fa6d3484ae5515cd0730a7a";
