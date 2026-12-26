@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 453,
-  "linkCount": 1901,
+  "conceptCount": 454,
+  "linkCount": 1904,
   "chapterCount": 200,
   "concepts": [
     {
@@ -138,6 +138,24 @@
       "key": "the-best-pressure-between-two-stages",
       "title": "The best pressure between two stages",
       "linkedFrom": []
+    },
+    {
+      "id": "reheat-factor",
+      "name": "Reheat factor",
+      "terms": [
+        "reheat factor"
+      ],
+      "not": [],
+      "tool": "machine-stages",
+      "toolLabel": "Stages",
+      "key": "why-each-steam-stage-gives-less-work-than-the-one-before",
+      "title": "Why each steam stage gives less work than the one before",
+      "linkedFrom": [
+        {
+          "tool": "machine-stages",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "economiser",
@@ -4350,6 +4368,10 @@
           "marks": 2
         },
         {
+          "tool": "machine-stages",
+          "marks": 1
+        },
+        {
           "tool": "steam-cycle-equipment",
           "marks": 1
         },
@@ -4623,6 +4645,10 @@
       "linkedFrom": [
         {
           "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "machine-stages",
           "marks": 1
         },
         {
@@ -14244,7 +14270,7 @@
     {
       "tool": "machine-stages",
       "label": "Stages",
-      "homes": 5,
+      "homes": 6,
       "marks": [
         {
           "concept": "entropy",
@@ -14253,6 +14279,18 @@
         {
           "concept": "entropy-generation",
           "in": "The path of the gas on the enthalpy-entropy plane"
+        },
+        {
+          "concept": "reheat-factor",
+          "in": "The machine against its stage"
+        },
+        {
+          "concept": "saturation",
+          "in": "A steam turbine and its first drops"
+        },
+        {
+          "concept": "vapour-quality",
+          "in": "A steam turbine and its first drops"
         }
       ]
     },

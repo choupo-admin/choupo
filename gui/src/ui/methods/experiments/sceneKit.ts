@@ -29,8 +29,8 @@ export const tintPosition = (T: number, lo: number, hi: number): number => rampP
 /** One colour bar beside a scene: what the tint stands for and the values at its two ends. */
 export interface TintScale { label: string; lo: string; hi: string }
 /** The colour bar of a temperature tint over the range of the run shown. */
-export const temperatureScale = (lo: number, hi: number): TintScale => ({
-  label: "tint: temperature", lo: `${Number(lo.toPrecision(4))} K`, hi: `${Number(hi.toPrecision(4))} K`,
+export const temperatureScale = (lo: number, hi: number, digits = 4): TintScale => ({
+  label: "tint: temperature", lo: `${Number(lo.toPrecision(digits))} K`, hi: `${Number(hi.toPrecision(digits))} K`,
 });
 /** The CSS gradient of the ramp (computed from the one table of stops). */
 export function rampGradient(): string {

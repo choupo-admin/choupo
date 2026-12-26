@@ -42322,7 +42322,11 @@ $(356.012-318.958)\times6.6906=247.9$~J/mol is what its ideal drop gains.  Stage
 gains 224.9 and stage 2 gains 319.3~J/mol in the same way.  The sum, 792~J/mol, times
 0.85 is 0.673~kW, the difference between 20.108 and 19.435~kW.  Against one
 ideal machine over the whole range, 22.86476~kW, the overall efficiency is
-$20.10833/22.86476=0.87945$, above the 0.85 of every stage.  Three things follow.
+$20.10833/22.86476=0.87945$, above the 0.85 of every stage.  The \emph{reheat
+factor} is the sum of the ideal works of the stages over the work of that one
+ideal machine (the third quotient of Eq.~\eqref{eq:machine-stages-overall}),
+$(20.10833/0.85)/22.86476=1.03464$; with one $\eta$ in every stage the overall
+efficiency is $\eta$ times it, $0.85\times1.03464=0.87945$.  Three things follow.
 The efficiency of a machine and the efficiency of its stages are different numbers, and a
 value quoted for one must not be typed for the other.  The gain pays back only a part
 of what friction destroyed.  And the better machine has the
@@ -42336,7 +42340,7 @@ expansion with the turbine of \code{steady/power/rankine05\_condensing\_cycle}.
 \subsection{A machine as a chain of stages}\label{sec:machine-stages}
 
 The EduTool \emph{Turbine and compressor, stage by stage} (C1004; tool id
-\code{machine-stages}) draws one compressor and one turbine as a chain of
+\code{machine-stages}) draws one compressor, one gas turbine and one steam turbine as a chain of
 \code{compressor} or \code{turbine} units, one unit per stage, each on its own
 outlet pressure and its own isentropic efficiency.  Symbols: $P_\mathrm{in}$,
 $P_\mathrm{out}$ the inlet and outlet pressure of the whole machine (Pa);
@@ -42356,7 +42360,7 @@ $w_\mathrm{real}=w_\mathrm{isen}/\eta$
 (\file{src/unitOperations/rotating/Compressor.cpp}, line 161).  The machine
 is the chain of $N$ such units in one flowsheet, the outlet of a stage being the
 feed of the next.  The engine has no stage-count keyword: a stage is a unit.  The three
-shipped cases \code{stages01\_air\_compressor\_chain},
+shipped air cases \code{stages01\_air\_compressor\_chain},
 \code{stages02\_air\_compressor\_intercooled} and
 \code{stages03\_air\_turbine\_chain} carry four stages of equal pressure ratio and
 $\eta=0.85$ for 100~kg/s of air as an ideal-gas vapour; in \code{stages02} a
@@ -42407,8 +42411,8 @@ every stage are declarations of the case, not a design; air is an ideal gas, so
 the stage heat is the only reason the machine differs from its stage.  The
 engine models no blade, no velocity triangle, no stage loading, no surge or choke
 line: why a compressor row takes a smaller pressure step than a turbine row is an
-aerodynamic question the chapter leaves open.  The chapter's recorded chains carry
-air.  A steam chain runs past the saturation line when each stage fed with wet steam
+aerodynamic question the chapter leaves open.  The compressor and gas-turbine
+chains carry air.  The steam chain runs past the saturation line when each stage fed with wet steam
 declares \code{minInletQuality}: case \code{stages04\_steam\_turbine\_chain}, four
 stages from 80 to 0.1~bar, with its numbers and the reason why four stages deliver more than
 one in Section~\ref{sec:turbine-wet-inlet}.  The reasoning on staging and intercooling follows Brown

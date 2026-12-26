@@ -115,7 +115,7 @@
         {
           "tool": "machine-stages",
           "label": "Stages",
-          "why": "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages.",
+          "why": "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense.",
           "href": "/app/?workspace=methods&tool=machine-stages"
         },
         {
@@ -1485,7 +1485,7 @@
         {
           "tool": "machine-stages",
           "label": "Stages",
-          "why": "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages.",
+          "why": "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense.",
           "href": "/app/?workspace=methods&tool=machine-stages"
         },
         {
@@ -1819,7 +1819,7 @@
         {
           "tool": "machine-stages",
           "label": "Stages",
-          "why": "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages.",
+          "why": "A compressor, a gas turbine and a steam turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, cooling between stages, and the stage where steam starts to condense.",
           "href": "/app/?workspace=methods&tool=machine-stages"
         },
         {

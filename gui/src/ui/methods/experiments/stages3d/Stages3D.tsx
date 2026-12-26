@@ -22,7 +22,7 @@ import type { TierName } from "../../../glassLab/quality.js";
 import { buildDial, buildTag, buildThermometer, buildTintBody, declutterTags, makeParts, paintSolid } from "../glass3dParts.js";
 import { temperatureScale } from "../sceneKit.js";
 import {
-  BANNER, MAX_STAGES, P_MAX_BAR, STAGES_DRAW as D, T_SCALE, casingRadius, casingSections, exchangerPlacement, gaugeAngle, layout, rampRgb,
+  BANNER, DROPS, MAX_STAGES, P_LOG_BAR, P_LOG_TICKS, P_MAX_BAR, STAGES_DRAW as D, T_SCALE, bannerOf, casingRadius, casingSections, dropCount, dropStretch, exchangerPlacement, firstWetStage, gaugeAngle, gaugeAngleLog, layout, rampRgb,
   slotKey, stationOf, stationTag, stationsShown, thermoFraction, tintPosition, type CardRow, type StagesSceneState,
 } from "./stagesScene.js";
 
@@ -34,8 +34,8 @@ export const STAGES_LIGHT = { position: [-1.0, 1.4, 1.7] as [number, number, num
 
 interface Layer { set(s: StagesSceneState, t: number): void; dispose(): void }
 
-/** The drawing for one stage count, direction, cooler flag and set of stations; rebuilt when one of them changes. */
-function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, stations: number[]): Layer {
+/** The drawing for one stage count, direction, cooler flag, fluid and set of stations; rebuilt when one of them changes. */
+function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, steam: boolean, stations: number[]): Layer {
   const { THREE: T3, materials: M } = kit;
   const tracked: T.Object3D[] = [];
   const wrapped: Kit = { ...kit, see: (o, order) => { tracked.push(o); return kit.see(o, order); } };
@@ -137,11 +137,34 @@ function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, stations
   const setters = stations.map((i) => {
     const x = xOf(i) + (i === 0 ? 0.03 : -0.03), top = AX + R(xOf(i)) + D.wall;
     const t = buildThermometer(wrapped, P, { x, bulbY: AX, foot: false, id: `thermometer-${i}`, ...thermo });
-    const p = buildDial(wrapped, P, { x: dialX(i), y: AX + D.dialLift, r: D.dialR, max: P_MAX_BAR, unit: "bar", caption: i === 0 ? "feed" : `stage ${i} out`,
-      minor: 1, major: 5, angleOf: gaugeAngle, id: `gauge-${i}`, stemFromY: top });
+    const p = buildDial(wrapped, P, { x: dialX(i), y: AX + D.dialLift, r: D.dialR, unit: "bar", caption: i === 0 ? "feed" : `stage ${i} out`,
+      ...(steam ? { max: P_LOG_BAR.hi, minor: 1, major: 1, ticks: P_LOG_TICKS, angleOf: gaugeAngleLog } : { max: P_MAX_BAR, minor: 1, major: 5, angleOf: gaugeAngle }), id: `gauge-${i}`, stemFromY: top });
     const tag = buildTag(wrapped, P, { x: dialX(i), y: AX + D.dialLift + D.dialR + 0.05, fov: STAGES_CAMERA.fov });
     return { i, t, p, tag };
   });
+
+  //  steam: drops in the wet stages (ILLUSTRATIVE in number, size and motion) and a label under the stage where they begin
+  const drops = steam ? kit.pool(P.keep(new T3.SphereGeometry(DROPS.r, 10, 8)), P.keep(new T3.MeshBasicMaterial({ color: 0xffffff, transparent: true, toneMapped: false })), DROPS.max) : null;
+  if (drops) { kit.see(drops.mesh, 5); tracked.push(drops.mesh); }
+  const seeds = steam ? Array.from({ length: DROPS.max }, () => ({ u: kit.rng(), r: kit.rng(), a: kit.rng() })) : [];
+  const onset = steam ? buildTag(wrapped, P, { x: 0, y: 0, z: 0.05, rank: 2, fov: STAGES_CAMERA.fov }) : null;
+  const drawDrops = (s: StagesSceneState, t: number) => {
+    if (!drops) return;
+    let i = 0;
+    stages.forEach(([a, b], k) => {
+      const [u0, u1] = dropStretch(s, k + 1), m = dropCount(s, k + 1);
+      for (let j = 0; j < m && i < DROPS.max; j++, i++) {
+        const q0 = seeds[i]!, x = a + (b - a) * (u0 + (u1 - u0) * ((q0.u + 0.06 * t) % 1)), hub = D.hubR + DROPS.r, r = hub + (R(x) - DROPS.r - hub) * Math.sqrt(q0.r), phi = Math.PI * q0.a;
+        drops.set(i, x, AX - r * Math.sin(phi), r * Math.cos(phi), 1, 1, 1);
+      }
+    });
+    drops.setCount(i); drops.flush();
+    const k = firstWetStage(s);
+    //  a machine that stays dry sends the label out of the picture, where `declutterTags` leaves it out
+    const xo = k > 0 ? (stages[k - 1]![0] + stages[k - 1]![1]) / 2 : 99;
+    onset!.sprite.position.set(xo, AX - R(xo) - 0.045, 0.05);
+    if (k > 0) onset!.set(`first drops: stage ${k}`);
+  };
 
   const ramp = (x: number) => { const [r, g, b] = rampRgb(x); return new T3.Color().setRGB(r / 255, g / 255, b / 255, T3.SRGBColorSpace); };
   const tint = (m: ReturnType<typeof buildTintBody>, Tk: number, s: StagesSceneState) => m.set(ramp(tintPosition(Tk, s.tLo!, s.tHi!)));
@@ -153,11 +176,13 @@ function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, stations
       for (const { m, at, k } of pipes) paintSolid(m, ramp(tintPosition(s[slotKey(at === "out" ? "To" : "Ti", at === "out" ? k : k + 1)]!, s.tLo!, s.tHi!)));
       M.setWeights(M.weights());
       for (const { i, t: th, p, tag } of setters) { const st = stationOf(s, i); th(thermoFraction(st.T)); p(st.P / 1e5); tag.set(stationTag(s, i)); }
+      drawDrops(s, t);
       declutterTags(kit, P);
       rotor.rotation.x = t * 1.2;  //  ILLUSTRATIVE speed
     },
     dispose() {
       tracked.forEach((o) => kit.scene.remove(o));
+      drops?.dispose();
       P.objs.forEach((o) => kit.scene.remove(o));
       P.disposables.forEach((d) => d.dispose());
     },
@@ -168,9 +193,9 @@ export function buildStages(kit: Kit): KitScene<StagesSceneState> {
   let layer: Layer | null = null, key = "";
   return {
     update(s, _dt, t) {
-      const n = Math.max(1, Math.min(MAX_STAGES, Math.round(s.n!))), down = s.down! > 0.5, cooled = s.cooled! > 0.5, sel = Math.round(s.sel!);
-      const stations = stationsShown(n, sel), k = `${n}|${down}|${cooled}|${stations.join(",")}`;
-      if (k !== key) { layer?.dispose(); layer = makeLayer(kit, n, down, cooled, stations); key = k; }
+      const n = Math.max(1, Math.min(MAX_STAGES, Math.round(s.n!))), down = s.down! > 0.5, cooled = s.cooled! > 0.5, steam = s.steam! > 0.5, sel = Math.round(s.sel!);
+      const stations = stationsShown(n, sel), k = `${n}|${down}|${cooled}|${steam}|${stations.join(",")}`;
+      if (k !== key) { layer?.dispose(); layer = makeLayer(kit, n, down, cooled, steam, stations); key = k; }
       layer!.set(s, t);
     },
     dispose() { layer?.dispose(); layer = null; },
@@ -197,8 +222,8 @@ export default function Stages3D(p: Stages3DProps) {
   const onPick = (id: string) => { const m = /^stage-(\d+)$/.exec(id); if (m && p.onPick) p.onPick(Number(m[1])); };
   return (
     <SceneLayout id="stages" build={build} state={p.state} room={STAGES_ROOM} camera={STAGES_CAMERA} light={STAGES_LIGHT} soundMap={SILENT}
-      title={p.title} rows={p.card} hint="click a gas segment to pick its stage" banner={BANNER} below
-      scales={[temperatureScale(p.state.tLo!, p.state.tHi!)]}
+      title={p.title} rows={p.card} hint="click a gas segment to pick its stage" banner={bannerOf(p.state)} below
+      scales={[temperatureScale(p.state.tLo!, p.state.tHi!, 5)]}
       onPick={onPick} grips={p.grips} fallback={p.fallback} height={p.height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} />
   );
 }

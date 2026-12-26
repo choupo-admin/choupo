@@ -17,7 +17,7 @@
   `machine-stages`; BACKLOG C1004, slice S2a).
 
   WHAT IS HELD, and the defect each arm would have caught.
-    (a) the chapter as data: five steps in order, no digit of a run typed in
+    (a) the chapter as data: seven steps in order, no digit of a run typed in
         the prose, the limits say what is not treated;
     (b) the selection: a knob position returns the recorded run it names, and
         an efficiency off the base value only where the sweep exists;
@@ -27,7 +27,10 @@
         `observed` is the ordering of the table's own rows;
     (d) one quantity, one value: the overall efficiency in the opening is the
         row of the count table, and the page renders the six cards;
-    (e) the wiring: the registry entry exists and is not yet live.
+    (e) the wiring: the registry entry exists and is live;
+    (g) the steam turbine (slice S4): the stage of the first drops, the reheat
+        factor by hand against the recorded quotient, the works in falling
+        order, and no sentence left that says steam is not shown.
 \*---------------------------------------------------------------------------*/
 
 import { createElement } from "react";
@@ -41,17 +44,17 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { MACHINE_LIMITS, MACHINE_OPENING, MACHINE_STEPS } from "../src/ui/methods/machineStagesLesson.js";
 import { MachineStagesTool, PREDICTIONS, machineBlocks } from "../src/ui/methods/MachineStagesTool.js";
 import { MACHINE_QUIZ } from "../src/ui/methods/machineStagesQuiz.js";
-import { chainWorkKW, intercoolingRows, recordedRun } from "../src/ui/methods/machineStagesFacts.js";
+import { CONSTANTS, SATURATED_VAPOR, chainWorkKW, intercoolingRows, recordedRun, steamInletRows } from "../src/ui/methods/machineStagesFacts.js";
 import {
-  BASE_ETA, COUNTS, problemRows, coolingSaving, etaIsFree, geometricMeanBar, lastOverFirst, overallEta, selectedRun, stationsOf, sweepOptimumBar, workShares,
+  BASE_ETA, COUNTS, problemRows, coolingSaving, etaIsFree, firstDrops, geometricMeanBar, isentropicSumRatio, steamLimit, steamProblem, steamWork, lastOverFirst, overallEta, selectedRun, stationsOf, sweepOptimumBar, workShares,
 } from "../src/ui/methods/machineStagesChapterFacts.js";
 
 const html = (): string => renderToStaticMarkup(
   createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(MachineStagesTool))));
 
 describe("(a) the chapter as data", () => {
-  it("five steps in order, limits, and no digit of a run in the prose", () => {
-    expect(MACHINE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+  it("seven steps in order, limits, and no digit of a run in the prose", () => {
+    expect(MACHINE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(MACHINE_OPENING.length).toBeGreaterThan(200);
     const prose = MACHINE_STEPS.map((s) => s.body + (s.note ?? "")).join(" ") + MACHINE_OPENING;
     expect(prose).not.toMatch(/\d/);
@@ -59,7 +62,7 @@ describe("(a) the chapter as data", () => {
     for (const w of ["blade", "ideal gas"]) expect(limits).toContain(w);
   });
   it("the blocks follow the steps", () => {
-    const b = machineBlocks({ strip: "a", hs: "b", efficiency: "c", count: "d", work: "e", optimum: "f", problems: "g" });
+    const b = machineBlocks({ strip: "a", hs: "b", efficiency: "c", count: "d", work: "e", optimum: "f", steam: "h", steamWork: "i", problems: "g" });
     expect(b.map((x) => x.title)).toEqual(MACHINE_STEPS.map((s) => s.title));
   });
   it("the reheat and preheat factors are named and defined where the ratio is read", () => {
@@ -109,7 +112,7 @@ describe("(c) the arithmetic", () => {
   it("the overall efficiencies sit on the sides of the stage's the chapter says", () => {
     expect(overallEta(recordedRun("compressor", 4)!)!).toBeLessThan(BASE_ETA);
     expect(overallEta(recordedRun("turbine", 4)!)!).toBeGreaterThan(BASE_ETA);
-    expect(PREDICTIONS.map((p) => p.observed)).toEqual([0, 0, 0, 1]);
+    expect(PREDICTIONS.map((p) => p.observed)).toEqual([0, 0, 0, 1, 1, 0]);
   });
   it("the strip's stations are the run's: the feed first, one more than the stages (plus the coolers)", () => {
     expect(stationsOf(recordedRun("compressor", 4)!).length).toBe(5);
@@ -125,7 +128,7 @@ describe("(d) one quantity, one value, and the page renders", () => {
   });
   it("the cards are on the page, marked, and the strip says it is a schematic", () => {
     const out = html();
-    for (const c of ["strip", "hs", "efficiency", "count", "work", "optimum"]) expect(out).toContain(`data-card="${c}"`);
+    for (const c of ["strip", "hs", "efficiency", "count", "work", "optimum", "steam", "steam-work"]) expect(out).toContain(`data-card="${c}"`);
     expect(out).toContain("schematic");
     expect(out).toContain('data-figure="strip"');
   });
@@ -161,10 +164,70 @@ describe("(f) the quiz and the problems (S2b)", () => {
     expect(r.count.compressorStep).toBeGreaterThan(0);
     expect(r.count.turbineStep).toBeGreaterThan(0);
   });
-  it("the page draws the three problems and the quiz", () => {
+  it("the page draws the four problems and the quiz", () => {
     const out = html();
-    for (const p of ["p1", "p2", "p3"]) expect(out).toContain(`data-problem="${p}"`);
+    for (const p of ["p1", "p2", "p3", "p4"]) expect(out).toContain(`data-problem="${p}"`);
     expect(out).toContain("Open problems, with worked solutions");
+  });
+});
+
+describe("(g) the steam turbine (S4)", () => {
+  beforeAll(() => { for (const p of PREDICTIONS) commitPrediction(p.id, p.observed ?? 0); });
+  const run = recordedRun("steamTurbine", 4)!;
+  it("the first drops: stage 2 of four, between a dry and a wet pressure; more stages never widen the place", () => {
+    const f = firstDrops(run)!;
+    expect(f.stage).toBe(2);
+    expect(run.stations[1]!.vf).toBe(1);
+    expect(run.stations[2]!.vf).toBeLessThan(1);
+    expect(f.dryBar).toBeCloseTo(run.stages[1]!.P_in / 1e5, 6);
+    expect(f.wetBar).toBeCloseTo(run.stages[1]!.P_out / 1e5, 6);
+    const width = (n: number) => { const x = firstDrops(recordedRun("steamTurbine", n)!)!; return x.dryBar / x.wetBar; };
+    for (let i = 1; i < COUNTS.length; i++) expect(width(COUNTS[i]!)).toBeLessThan(width(COUNTS[i - 1]!));
+    expect(firstDrops(recordedRun("turbine", 4)!)).toBeNull();
+  });
+  it("a wet station sits on the saturation line: its temperature is between the two rows of the line around its pressure", () => {
+    for (const s of run.stations.filter((x) => x.vf < 1)) {
+      const i = SATURATED_VAPOR.findIndex((r) => r.P > s.P);
+      expect(s.T).toBeGreaterThan(SATURATED_VAPOR[i - 1]!.T);
+      expect(s.T).toBeLessThan(SATURATED_VAPOR[i]!.T);
+      expect(s.h_kJ_per_kg).toBeLessThan(SATURATED_VAPOR[i]!.h_kJ_per_kg);
+    }
+  });
+  it("the reheat factor by hand is the recorded quotient, and the overall efficiency is the stage's times it", () => {
+    const p = steamProblem();
+    expect(p.reheat).toBeCloseTo(isentropicSumRatio(run)!, 9);
+    expect(p.reheat).toBeGreaterThan(1);
+    expect(p.etaByFactor).toBeCloseTo(overallEta(run)!, 9);
+    expect(p.etaByWork).toBeCloseTo(overallEta(run)!, 9);
+    //  first law of the chain: the works add to the enthalpy the steam loses between its two ends
+    const h = run.stations.map((s) => s.h_kJ_per_kg);
+    expect(p.kJPerKg).toBeCloseTo(h[0]! - h[h.length - 1]!, 5);
+    expect(p.steamKgS * p.kJPerKg).toBeCloseTo(50000, 6);
+  });
+  it("every stage gives less than the one before, and the ideal work per mole over the mean of xT stays within a tenth of R ln r", () => {
+    const w = steamWork(run);
+    for (let i = 1; i < w.length; i++) { expect(w[i]!.workKW).toBeLessThan(w[i - 1]!.workKW); expect(w[i]!.meanXT).toBeLessThan(w[i - 1]!.meanXT); }
+    for (const r of w) expect(Math.abs(r.perMolK / steamLimit(run) - 1)).toBeLessThan(0.1);
+  });
+  it("an ideal stage leaves its steam wetter than the real one, once the outlet is wet", () => {
+    for (const [i, s] of run.stages.entries()) if (run.stations[i + 1]!.vf < 1) expect(s.vf_out_isen!).toBeLessThan(run.stations[i + 1]!.vf);
+  });
+  it("hotter steam moves the first drops to a later stage and dries the outlet", () => {
+    const rows = steamInletRows();
+    expect(rows.map((r) => r.T_in_K)).toEqual(CONSTANTS.steam.T_in_sweep_K);
+    const stage = rows.map((r) => firstDrops(r.run)!.stage), out = rows.map((r) => r.run.stations[4]!.vf);
+    for (let i = 1; i < rows.length; i++) { expect(stage[i]!).toBeGreaterThanOrEqual(stage[i - 1]!); expect(out[i]!).toBeGreaterThan(out[i - 1]!); }
+    expect(stage[stage.length - 1]!).toBe(4);
+  });
+  it("the page shows the crossing stage, one reheat factor in every place, and keeps no sentence that hides the steam turbine", () => {
+    const out = html(), f = String(Number(isentropicSumRatio(run)!.toPrecision(5)));
+    expect(out).toContain("first drops appear in stage");
+    expect(out.split(f).length - 1).toBeGreaterThanOrEqual(3);
+    expect(out).toContain("data-saturated-vapor");
+    const text = [MACHINE_OPENING, ...MACHINE_STEPS.map((s) => s.body + (s.note ?? "")), ...MACHINE_LIMITS.map((l) => l.body)].join(" ");
+    expect(text).not.toMatch(/steam turbine is not shown|changes of phase are not treated/);
+    const limits = MACHINE_LIMITS.map((l) => l.id);
+    for (const id of ["equilibrium-drops", "no-moisture-loss", "no-measured-machine"]) expect(limits).toContain(id);
   });
 });
 

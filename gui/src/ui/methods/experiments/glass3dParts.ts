@@ -56,6 +56,8 @@ export interface DialSpec {
   x: number; y: number; r: number; max: number; unit: string; caption: string;
   /** tick every `minor`, numbered every `major` (same unit as `max`) */
   minor: number; major: number;
+  /** the ticks one by one, for a scale that is not even (a logarithmic one); `minor` and `major` are then not read */
+  ticks?: readonly { v: number; major: boolean }[];
   /** needle angle, rad clockwise from 12 o'clock, of a value */
   angleOf(v: number): number;
   /** the pickable id */
@@ -78,10 +80,12 @@ export function buildDial(kit: Kit, P: Parts, d: DialSpec): (value: number) => v
     const g = cv.getContext("2d")!, c = 256;
     g.fillStyle = css(T3, 0xf4f2ec); g.fillRect(0, 0, 512, 512);
     g.strokeStyle = css(T3, 0x1b2430); g.fillStyle = css(T3, 0x1b2430); g.textAlign = "center"; g.textBaseline = "middle";
-    const n = Math.round(d.max / d.minor);
-    for (let k = 0; k <= n; k++) {
-      const v = k * d.minor, a = d.angleOf(v), sx = Math.sin(a), sy = -Math.cos(a);
-      const major = Math.abs(v / d.major - Math.round(v / d.major)) < 1e-9;
+    const even = () => Array.from({ length: Math.round(d.max / d.minor) + 1 }, (_, k) => {
+      const v = k * d.minor;
+      return { v, major: Math.abs(v / d.major - Math.round(v / d.major)) < 1e-9 };
+    });
+    for (const { v, major } of d.ticks ?? even()) {
+      const a = d.angleOf(v), sx = Math.sin(a), sy = -Math.cos(a);
       g.lineWidth = major ? 6 : 3; g.beginPath(); g.moveTo(c + sx * 218, c + sy * 218); g.lineTo(c + sx * (major ? 178 : 198), c + sy * (major ? 178 : 198)); g.stroke();
       if (major) { g.font = "700 40px system-ui, sans-serif"; g.fillText(String(Number(v.toPrecision(3))), c + sx * 136, c + sy * 136); }
     }

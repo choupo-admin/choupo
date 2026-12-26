@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 453 concepts, each with one home section, and 1901 links to them from the prose of 200 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 454 concepts, each with one home section, and 1904 links to them from the prose of 200 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -13,6 +13,7 @@ There are 453 concepts, each with one home section, and 1901 links to them from 
 | Overall efficiency of a machine (`overall-machine-efficiency`) | overall isentropic efficiency, overall efficiency of a compressor, overall efficiency of a turbine | `machine-stages`: The machine against its stage (`step=the-machine-against-its-stage`) | 0 chapters |
 | Intercooling (`intercooling`) | intercooled, intercooler | `machine-stages`: Where the work of the compressor goes (`step=where-the-work-of-the-compressor-goes`) | 2 chapters |
 | Interstage pressure (`interstage-pressure`) | - | `machine-stages`: The best pressure between two stages (`step=the-best-pressure-between-two-stages`) | 0 chapters |
+| Reheat factor (`reheat-factor`) | - | `machine-stages`: Why each steam stage gives less work than the one before (`step=why-each-steam-stage-gives-less-work-than-the-one-before`) | 1 chapters |
 | Economizer (`economiser`) | economiser | `steam-cycle-equipment`: The three sections of a boiler (`step=the-three-sections-of-a-boiler`) | 0 chapters |
 | Evaporator section (`evaporator-section`) | boiling section | `steam-cycle-equipment`: The three sections of a boiler (`step=the-three-sections-of-a-boiler`) | 0 chapters |
 | Superheater (`superheater`) | - | `steam-cycle-equipment`: The three sections of a boiler (`step=the-three-sections-of-a-boiler`) | 0 chapters |
@@ -138,10 +139,10 @@ There are 453 concepts, each with one home section, and 1901 links to them from 
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 23 chapters |
 | Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 44 chapters |
-| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 38 chapters |
+| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapor, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 39 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 8 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 12 chapters |
-| Vapor quality (`vapour-quality`) | steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 4 chapters |
+| Vapor quality (`vapour-quality`) | steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 5 chapters |
 | Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 13 chapters |
 | Latent heat (`latent-heat`) | heat of vaporization, heat of vaporization, enthalpy of vaporization, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 33 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 2 chapters |

@@ -360,7 +360,7 @@ ENTRIES = [
     _e("machineStagesTable", ["gui/src/case/machineStagesTable.json"],
        [PY, "bin/curate/c1004_stage_runs.py"],
        [PY, "bin/curate/c1004_stage_runs.py", "--check"], "build",
-       note="C1004 S1b: recorded native runs of the three stages0N cases (N stages, stage efficiency sweep, "
+       note="C1004 S1b: recorded native runs of the four stages0N cases (N stages, stage efficiency sweep, "
             "intercooling sweep) the chapter machine-stages reads; needs the built engine"),
     _e("steamCycleEquipmentTable", ["gui/src/case/steamCycleEquipmentTable.json"],
        [PY, "bin/curate/c1005_steam_equipment_runs.py"],

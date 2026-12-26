@@ -253,7 +253,8 @@ export const RANKINE_LIMITS: readonly { id: string; title: string; body: string 
       + "the saturation line stops the run with the engine's sentence, which is why a source of saturated steam "
       + "sits a tenth of a kelvin above its saturation temperature in the table of sources.  The inlet of a "
       + "wet-steam turbine, as in some nuclear plants, is therefore outside the chapter.  The stage that takes wet "
-      + "steam is worked by hand in the Theory Guide, 'A turbine stage fed with wet steam'.",
+      + "steam is worked by hand in the Theory Guide, 'A turbine stage fed with wet steam', and the chapter 'Turbine and "
+      + "compressor, stage by stage' follows a steam turbine through its wet stages.",
   },
   {
     id: "no-supercritical",
