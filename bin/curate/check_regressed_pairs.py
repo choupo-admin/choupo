@@ -202,7 +202,11 @@ case-local one that did not earn promotion):
       superseded record's sealed copies (in the case that fitted it and in any
       sealed case that imported it: claimed `imported` from the catalogue path,
       their fittedInCase the record's `replacesRecordOf`) are SEALED COPIES,
-      not authored records.  A case-local interim UNIQUAC record is not held to
+      not authored records.  A case's ADOPTED copy of such a record (a
+      `variationOf`, autoPromoted, naming the replaced record's case) is
+      judged against the fit that produced it -- the case it names -- by that
+      fit's catalogue rules (arm j / k as for the catalogue), so a copy its
+      named fit does not reproduce still fails.  A case-local interim UNIQUAC record is not held to
       a voiced line: the engine voices only the catalogue's (as arm m).  PROBE: a promoted NRTL and a promoted UNIQUAC record
       are held to their runs as shipped (no finding) and in eight wrong forms
       (a b moved, UNIQUAC's b zeroed as the old kind had it, alpha moved, the
@@ -2118,6 +2122,7 @@ HEATS_MODELS = ("NRTL", "UNIQUAC")
 HEATS_KEYS = {"NRTL": ("a_ij", "b_ij", "a_ji", "b_ji", "alpha"),
               "UNIQUAC": ("a_ij", "b_ij", "c_ij", "a_ji", "b_ji", "c_ji")}
 HEATS_COUNT = {}
+OWN_FORM = []      # case-local catalogue forms of a replaced record, judged by their own fit
 
 
 def is_heats(rec_text):
@@ -2338,6 +2343,34 @@ def _set_param(text, key, value):
                   text, count=1)
 
 
+def check_own_form_probe(tmp, runs, fails):
+    """Arm (s): a case's copy of a replaced record is held to the fit that produced
+    it.  The first such copy, as shipped, equals its named fit's proposal; moved
+    by 25 % in b_ij it must not.  Returns True when the probe held."""
+    if not OWN_FORM:
+        return False
+    tag = OWN_FORM[0]
+    text = (ROOT / tag).read_text()
+    case_rel = word(strip_comments(text), "fittedInCase")
+    r = runs.get(case_rel)
+    prop = tmp / case_rel.replace("/", "__") / (Path(tag).stem + ".proposal.dat")
+    if not r or r[0] != 0 or not prop.exists():
+        fails.append(f"arm (s) own-form probe: {case_rel} did not run -- the probe cannot run")
+        return False
+    sigs, pf = fit_sigmas(r[1]), facts(prop.read_text())
+    keys = ("a_ij", "b_ij", "a_ji", "b_ji", "alpha")
+    if any(drifted(facts(text)[k], pf[k], sigs) for k in keys):
+        fails.append(f"arm (s) own-form probe: {tag} as shipped differs from its named fit")
+        return False
+    b = facts(text)["b_ij"]
+    bad = _set_param(text.replace("\n            b_ij", "\n    b_ij", 1), "b_ij", f"{1.25 * b + 100.0:.6f}")
+    if not any(drifted(facts(bad)[k], pf[k], sigs) for k in keys):
+        fails.append(f"arm (s) own-form probe: {tag} with b_ij moved 25 % is NOT refused by its "
+                     "named fit -- the comparison is vacuous")
+        return False
+    return True
+
+
 def check_heats_probe(tmp, runs, fails):
     """Arm (s)'s sabotage probe: one promoted record of each model, as shipped and
     in eight wrong forms, through heats_failures against its own case's run.
@@ -2552,11 +2585,22 @@ def main():
                 fails.append(f"{tag}: `{k}` = {rf[k]} in the record, {pf[k]} "
                              "from its case -- the record has drifted from its "
                              "evidence")
+        #  Arm (s): a case's own copy of a catalogue record that a heats record
+        #  has since REPLACED (an adopted `variationOf`, vlle09) is judged against
+        #  the fit that produced IT -- the case its fittedInCase names, run above --
+        #  and, being that record's catalogue form (autoPromoted, promotedBy), by
+        #  the catalogue's rules of that fit, not as an authored case-local fit.
+        own_form = (not in_std and case_rel in sup.values()
+                    and word(rec, "reviewStatus") == "autoPromoted"
+                    and bool(word(rec, "promotedBy")))
+        if own_form:
+            with COUNT_LOCK:
+                OWN_FORM.append(tag)
         if c291:
-            c291_failures(rec, cur, case, out, tag, fails, in_std)
+            c291_failures(rec, cur, case, out, tag, fails, in_std or own_form)
             c291_checked.append(rec_path.stem)
         elif c283:
-            c283_failures(rec, cur, case, out, tag, fails, in_std)
+            c283_failures(rec, cur, case, out, tag, fails, in_std or own_form)
             c283_checked.append(rec_path.stem)
         #  The loader names a pair in its OWN i-j order, which is not the
         #  file's alphabetical one (ethylAcetate-ethanol lives in
@@ -2603,6 +2647,7 @@ def main():
         model_done = check_model_records(tmp, runs, fetched, fails, not_run)
         heats_uq = check_heats_uniquac(tmp, runs, fetched, fails, not_run, sup)
         heats_probe = check_heats_probe(tmp, runs, fails)
+        own_probe = check_own_form_probe(tmp, runs, fails)
         vp_done = check_vapour_pressures(tmp, fails, not_run, fetched)
         check_vp_grade_channel(tmp, fails)
         check_vp_window_negatives(tmp, fails)
@@ -2684,7 +2729,8 @@ def main():
           f"{HEATS_COUNT.get(('UNIQUAC', False), 0)} UNIQUAC and {HEATS_COUNT.get(('NRTL', False), 0)} NRTL case-local "
           f"beside them) equal what their cases regress, a and b both, accepted, marked "
           f"calorimetricFit, autoPromoted and voiced, {len(superseded)} superseded NRTL record(s) "
-          f"sealed in cases that imported them, and the probe refused {heats_probe} of 16 "
+          f"sealed in cases that imported them, {len(OWN_FORM)} case-local catalogue form(s) of a replaced "
+          f"record held to the fit that produced them (a 25 % move of b_ij refused: {own_probe}), and the probe refused {heats_probe} of 16 "
           "wrong forms by name; "
           f"{span_held} water pair(s) used BELOW their span announce it once "
           "per run, into the caveat block, say nothing inside it, and publish "
