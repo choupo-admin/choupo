@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Halite (NaCl) solubility in the bittern WIPP-A from 0 to 100 C, measured by
+  the visual (synthetic) method: Clynne & Potter (1984), USGS Open-File Report
+  84-217, Table 2, column "Experimental".  Starting solution (Table 1): NaCl 8.43, KCl 4.75, MgCl2 11.37, CaCl2 0.14, Na2SO4 0.43 g per 100 g of starting solution.
+  S = NaCl dissolved IN ADDITION to the starting solution's own, g per 100 g of
+  saturated solution (the report's footnote and text, p. 3); the report states an
+  accuracy of 0.1 to 0.2 % for the method (p. 3, from Potter & Clynne 1978).
+  m_Na_sat is CALCULATED here, not printed: the starting solution's Na per kg of
+  its water (74.88 g of water per 100 g) plus x/M_NaCl per kg, with
+  x = 100 S/(100 - S) g added per 100 g of starting solution, M_NaCl 58.443.
+  An open US government report; read on the PDF from pubs.usgs.gov.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "M. A. Clynne and R. W. Potter II, NaCl solubility in NBT-6 and WIPP-A, 0-100 C, U.S. Geological Survey Open-File Report 84-217 (1984)";
+    location      "Table 1 (compositions) and Table 2 (experimental solubilities), pp. 5-6 of the PDF";
+    url           "https://pubs.usgs.gov/of/1984/0217/report.pdf";
+    reviewStatus  transcribed;
+    citation      "Clynne, M.A.; Potter, R.W., II (1984). NaCl solubility in NBT-6 and WIPP-A, 0-100 degrees C. U.S. Geological Survey Open-File Report 84-217, 8 p.";
+    sha256        "54e495bdaafa241c484916a303086192cf3c86380afd28e13dc833068242738f";   // of the copy the rows were read from
+}
+
+system ( water NaCl KCl MgCl2 CaCl2 Na2SO4 );
+
+columns
+(
+    { name T; unit degC; }
+    { name S; unit "g/100g"; }          // NaCl added, per 100 g of saturated solution (printed)
+    { name m_Na_sat; unit mol/kg; }     // total Na at saturation, per kg of water (calculated)
+);
+
+data
+(
+      0.37   2.80   2.6654
+     21.07   3.50   2.8360
+     47.71   4.47   3.0764
+     74.26   5.50   3.3371
+     98.86   6.45   3.5827
+);

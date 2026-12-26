@@ -1,0 +1,27 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- ionic activities from Pitzer-HMW on the molality
+  basis.  Each operation selects the parameter SET (`activitySet
+  UsgsPitzer2025;`): the set's pairs, mixing terms, A_phi and solids replace
+  the tree's for the whole run.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water );
+
+aqueousProperties
+{
+    activityCoefficients
+    {
+        model          PitzerHMW;
+        referenceBasis aqueousMolality;
+    }
+}

@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Halite in the Mg-Ca chloride bitterns NBT-6 and WIPP-A, 0-100 C, on the closed Pitzer set UsgsPitzer2025 (USGS pitzer.dat with temperature), against Clynne & Potter (1984), USGS Open-File Report 84-217";
+tier          witness;
+verbosity     2;
