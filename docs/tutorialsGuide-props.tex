@@ -4431,6 +4431,103 @@ The species table (the .csv) and the diagnostics I, aw, pH, m\_$\ast$ describe t
 \end{tutgolden}
 
 \clearpage
+\tutentry{usgsPitzer01\_halite\_bitterns}{tutorials/props/electrolyte/usgsPitzer01\_halite\_bitterns}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{halite\_NBT6\_25p66C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{halite\_NBT6\_38p42C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{halite\_NBT6\_52p31C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{halite\_NBT6\_70p85C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{halite\_NBT6\_88p62C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{halite\_NBT6\_99p36C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{halite\_WIPPA\_0p37C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{halite\_WIPPA\_21p07C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{halite\_WIPPA\_47p71C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{halite\_WIPPA\_74p26C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{halite\_WIPPA\_98p86C}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Halite in the Mg-Ca chloride bitterns NBT-6 and WIPP-A, 0-100 C, on the closed Pitzer set UsgsPitzer2025 (USGS pitzer.dat with temperature), against Clynne \& Potter (1984), USGS Open-File Report 84-217}
+\begin{tutnarrative}
+halite in two magnesium-calcium chloride bitterns from 0 to 100 C, on the closed Pitzer set UsgsPitzer2025 (the USGS Pitzer database with temperature), against the measured solubilities of Clynne \& Potter (1984), USGS Open-File Report 84-217, Table 2.
+
+Each operation is the starting bittern (Table 1) plus 2.5 mol/kg of NaCl more than dissolves; halite comes to equilibrium (`equilibrate`) and the sodium left in solution is the solubility. NBT-6 is NaCl 5, KCl 5, MgCl2 10, CaCl2 10 g per 100 g (I about 11 mol/kg at saturation); WIPP-A is NaCl 8.43, KCl 4.75, MgCl2 11.37, CaCl2 0.14, Na2SO4 0.43 g per 100 g (I about 8.5). The totals are mol per kg of water of the starting solution. The numbers, good and bad, are in README.md.
+
+\end{tutnarrative}
+\tutreadme{What it is. How much rock salt a concentrated chloride brine still dissolves, and how that changes from the freezing point to the boiling point: the question behind evaporation ponds, salt caverns, brine disposal and a crystalliser's mother liquor. Two bitterns measured by the U.S. Geological Survey (Clynne \& Potter 1984, Open-File Report 84-217, an open report):}
+\tutreadme{$\ast$ NBT-6: NaCl 5, KCl 5, MgCl2 10, CaCl2 10 g per 100 g; at halite saturation the ionic strength is about 11 mol/kg; $\ast$ WIPP-A: NaCl 8.43, KCl 4.75, MgCl2 11.37, CaCl2 0.14, Na2SO4 0.43 g per 100 g; about 8.5 mol/kg.}
+\tutreadme{The model is the Pitzer set UsgsPitzer2025, the USGS Pitzer database with its temperature functions (Appelo 2015), selected as one closed set: its pairs, theta and psi terms, its Debye-Hueckel slope and its own halite constant (Theory Guide sec:pitzer-usgs-set). Tier: witness.}
+\tutreadme{How. Each operation (speciate) holds 1 kg of the starting bittern's water with the bittern's salts and 2.5 mol of NaCl more than can dissolve; halite comes to equilibrium (equilibrate), and the sodium left in solution is the solubility.}
+\tutreadme{Measured: Table 2 of the report, "Experimental", S = g of NaCl dissolved beyond the bittern's own per 100 g of saturated solution. m\_Na is total sodium per kg of water, calculated from S and Table 1 (constant/experiments/).}
+\tutreadme{Mean deviation in m\_Na 4.5 \%, worst +9.6 \%. The measurement's own error is 0.1 to 0.2 \%.}
+\begin{tutgolden}
+\goldrow{diag}{halite\_NBT6\_25p66C}{I}{10.8706423209}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_bischofite}{-2.3234177816}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_brucite}{-2.86154980762}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_carnallite}{-1.37352315168}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_halite}{9.20019616046e-12}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_portlandite}{-9.0114155531}
+\goldrow{diag}{halite\_NBT6\_25p66C}{SI\_sylvite}{-0.116978875783}
+\goldrow{diag}{halite\_NBT6\_25p66C}{T\_K}{298.81}
+\goldrow{diag}{halite\_NBT6\_25p66C}{aw}{0.641377583861}
+\goldrow{diag}{halite\_NBT6\_25p66C}{chargeImposed}{0}
+\goldrow{diag}{halite\_NBT6\_25p66C}{chargeResidual}{-4.70304514382e-08}
+\goldrow{diag}{halite\_NBT6\_25p66C}{gamma\_Cl}{3.18126605448}
+\goldrow{diag}{halite\_NBT6\_25p66C}{gamma\_Na}{0.960736469913}
+\goldrow{diag}{halite\_NBT6\_25p66C}{m\_Cl}{8.08304192243}
+\goldmore{289}
+\end{tutgolden}
+
+\clearpage
+\tutentry{usgsPitzer02\_gypsum\_nacl\_T}{tutorials/props/electrolyte/usgsPitzer02\_gypsum\_nacl\_T}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gypsum\_25C\_NaCl\_0}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gypsum\_25C\_NaCl\_1p005}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gypsum\_25C\_NaCl\_2p024}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gypsum\_25C\_NaCl\_4p125}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{gypsum\_25C\_NaCl\_6p13}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{gypsum\_70C\_NaCl\_0p0441}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{gypsum\_70C\_NaCl\_0p3887}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{gypsum\_70C\_NaCl\_2p048}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{gypsum\_70C\_NaCl\_4p29}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{gypsum\_95C\_NaCl\_0}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{gypsum\_95C\_NaCl\_0p973}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{gypsum\_95C\_NaCl\_2p043}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Gypsum in NaCl solutions at 25, 70 and 95 C, 0-6 mol/kg, on the closed Pitzer set UsgsPitzer2025 (USGS pitzer.dat with temperature), against Marshall \& Slusher (1966)}
+\begin{tutnarrative}
+gypsum in NaCl solutions at 25, 70 and 95 C, from pure water to 6 mol/kg, on the closed Pitzer set UsgsPitzer2025 (the USGS Pitzer database with temperature), against the measured solubilities of Marshall \& Slusher (1966), Table I.
+
+Each operation puts 0.2 mol/kg of CaSO4 in the NaCl solution and lets gypsum alone come to equilibrium; the sulfate left in solution is the solubility. Above about 40 C gypsum is metastable with respect to anhydrite; the measurements are of gypsum, and so is the calculation (SI\_anhydrite is printed). The numbers, good and bad, are in README.md.
+
+\end{tutnarrative}
+\tutreadme{What it is. The scaling question of every evaporator, reverse-osmosis concentrate and produced water: how much calcium sulfate a sodium chloride brine holds before gypsum deposits, and how that moves with salt and temperature. Calcium sulfate is the classic odd one: its solubility rises with NaCl to a maximum near 3-4 mol/kg and falls again, and it changes little with temperature. Twelve measured points of Marshall \& Slusher (1966), Table I, from pure water to 6 mol/kg.}
+\tutreadme{The model is the Pitzer set UsgsPitzer2025, the USGS Pitzer database with its temperature functions (Appelo 2015), selected as one closed set: its Ca-SO4 and Na-Cl pairs, its mixing terms (theta Ca-Na, Cl-SO4; psi Ca-Na-Cl, Ca-Cl-SO4, Ca-Na-SO4, Na-Cl-SO4) and its gypsum constant (Theory Guide sec:pitzer-usgs-set). Tier: witness.}
+\tutreadme{How. Each operation (speciate) puts 0.2 mol of CaSO4 in a NaCl solution with 1 kg of water and lets gypsum alone come to equilibrium (equilibrate); the sulfate that stays dissolved is the solubility. Above about 40 C gypsum is metastable with respect to anhydrite: the authors measured gypsum, and the calculation equilibrates gypsum; the run prints SI\_anhydrite, positive at 70 and 95 C, as it should be.}
+\tutreadme{Mean absolute deviation 1.6 \%, worst -4.8 \% (6.13 mol/kg at 25 C, near halite saturation). The maximum of solubility near 4 mol/kg and the small change between 25 and 95 C are both reproduced.}
+\tutreadme{Not independent. Appelo (2015), the file's ref. 3, lists Marshall \& Slusher (1966) among the measurements his appendix compares with (Table 3); his Table 2 names other data for the gypsum and Ca-SO4 rows (Block \& Waters 1968, Blount \& Dickson 1969, Freyer \& Voigt 2004). The author of the fit has seen these points. For points the set has not seen, see usgsPitzer01\_halite\_bitterns. The measured values are anchors with a 6 \% tolerance; the model's own solubility is pinned to 1e-4 (n\_gypsum, expected).}
+\tutreadme{Measured here and in usgsPitzer01\_halite\_bitterns, and read in the records:}
+\begin{tutgolden}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{I}{0.0602145676226}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{SI\_anhydrite}{-0.348941968827}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{SI\_gypsum}{1.93052684949e-10}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{SI\_portlandite}{-11.0999268813}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{T\_K}{298.15}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{aw}{0.999623607988}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{chargeImposed}{0}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{chargeResidual}{8.6108974535e-07}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{gamma\_Ca}{0.332860234876}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{gamma\_SO4}{0.332859941785}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{m\_Ca}{0.0150536314523}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{m\_SO4}{0.0151}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{mass\_gypsum}{31841.8463801}
+\goldrow{diag}{gypsum\_25C\_NaCl\_0}{n\_gypsum}{0.184946368548}
+\goldmore{216}
+\end{tutgolden}
+
+\clearpage
 \tutentry{volatileAcids01\_acetic\_formic}{tutorials/props/electrolyte/volatileAcids01\_acetic\_formic}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2217,
+  "cases": 2219,
   "witnesses": 16,
   "validationOp": 13,
-  "anchored": 54
+  "anchored": 56
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -25492,6 +25492,26 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/usgsPitzer01_halite_bitterns": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/usgsPitzer02_gypsum_nacl_T": {
+   "application": "choupoProps",
+   "ops": [
+    "speciate"
+   ],
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/volatileAcids01_acetic_formic": {
    "application": "choupoProps",
    "ops": [
@@ -37722,6 +37742,8 @@
     "tutorials/props/electrolyte/speciation_refuses_nonmaster_total",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
     "tutorials/props/electrolyte/titrate01_acetic_to_pH",
+    "tutorials/props/electrolyte/usgsPitzer01_halite_bitterns",
+    "tutorials/props/electrolyte/usgsPitzer02_gypsum_nacl_T",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/estimate/estimate_acetone",
@@ -45097,6 +45119,8 @@
     "tutorials/props/electrolyte/speciation_refuses_nonmaster_total",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
     "tutorials/props/electrolyte/titrate01_acetic_to_pH",
+    "tutorials/props/electrolyte/usgsPitzer01_halite_bitterns",
+    "tutorials/props/electrolyte/usgsPitzer02_gypsum_nacl_T",
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/thermoTest/model4_speciation_scaling"

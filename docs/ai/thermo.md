@@ -727,6 +727,7 @@ formed, the catalogue's others listed "not formed"), H and OH trace ions with ze
 (no pH column).  The paper's Tables 1-2 come from another iteration of the fit (equal at 298.15 K, apart
 below: Mg -3.3 and Cl -9.7 last digits at 223.15 K): the page is an anchor at 298.15 K only, a named
 comparison below, the engine equals PHREEQC on the records (case `lowT01_toner_check`).
+**`UsgsPitzer2025`**, the USGS Pitzer database (pitzer.dat, PHREEQC 3.8.6) as ONE closed set with temperature: the file's A0 + A1 (1/T-1/Tr) + A2 ln(T/Tr) + A3 (T-Tr) + A4 (T^2-Tr^2) + A5 (1/T^2-1/Tr^2) IS the deviation series (invT lnT T T2 invT2), numbers copied as text; alpha1 1.4 (2-2) else 2, alpha2 12; A_phi (the program's Bradley-Pitzer dielectric + water density) fitted on six bases, residual 1.2e-5; solids `log10K { form phreeqcAnalytic; coefficients (A1..A6); }`.  Ions H Li Na K Mg Ca Sr Ba / Cl Br SO4 OH HSO4 only (carbonate, borate, silica, Fe, Mn, MgOH+ left out: the tree's speciation constants are not the file's).  Proof `bin/curate/check_usgs_pitzer_set.py` (engine = file's equations to 2e-14; = the program on the file to 4e-5).  Cases `usgsPitzer01_halite_bitterns` (halite in bitterns 0-100 C, mean 4.5 %, worst +9.6 % at I = 11), `usgsPitzer02_gypsum_nacl_T` (gypsum in NaCl 25-95 C, mean 1.6 %); Theory Guide `sec:pitzer-usgs-set`.  Licence: USGS User Rights Notice, not public domain.
 Gates `check_set_records`, `check_pitzer_set`; Theory Guide `sec:pitzer-parameter-sets`.
 
 **A water analysis as ION components on the reactive package (C661 R, 2026-12-09).**
