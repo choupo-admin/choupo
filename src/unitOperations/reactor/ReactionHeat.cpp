@@ -51,6 +51,14 @@ scalar reactionHeat(const ThermoPackage&            thermo,
 {
     const std::size_t m = comps.size();
 
+    //  A reaction that creates or consumes a component placed by an ASSUMED
+    //  datum is refused by name: the constant cancels only where the
+    //  component is conserved, and here it would be the heat of reaction.
+    for (std::size_t s = 0; s < m; ++s)
+        if (nu[s] != 0.0 && thermo.comp(comps[s]).hasAssumedEnthalpyDatum())
+            throw std::runtime_error(context + ": " + thermo.comp(comps[s])
+                .assumedDatumRefusal("the heat of this reaction"));
+
     // Does EVERY reacting species (ν ≠ 0) carry the elements/formation datum?
     bool        allFormation = (m > 0);
     std::string missing;

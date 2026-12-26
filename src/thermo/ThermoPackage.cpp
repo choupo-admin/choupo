@@ -570,7 +570,11 @@ bool ThermoPackage::pricedOnFormationSurface(std::size_t i) const
     //  route, so no other package's surface question changes.
     if (hasElectrolyte() && electrolyte().dedicated() && i == electrolyte().soluteIndex())
         return true;
-    return components_[i].hasGibbsData() || onIonDerivedLeg(i);
+    //  An ASSUMED enthalpy datum (Component::hasAssumedEnthalpyDatum) places
+    //  the pure liquid on the same surface, at a stipulated constant that
+    //  cancels from every balance over a unit that conserves it.
+    return components_[i].hasGibbsData() || components_[i].hasAssumedEnthalpyDatum()
+        || onIonDerivedLeg(i);
 }
 
 void ThermoPackage::setReactiveConvergence(
@@ -2317,6 +2321,11 @@ bool ThermoPackage::hasEnthalpyDatum(std::size_t i) const
     // h_pure_ig / h_formation place the species on the elements reference
     // (the generic loop in H_liquid_formation / H_ig).
     if (components_[i].hasGibbsData()) return true;
+    // Route 1b (2026-12-26): an ASSUMED datum, the identity for a conserved
+    // non-volatile liquid with no measured formation enthalpy.  Opt-in by the
+    // record (`assumedEnthalpyDatum pureLiquid;`); the flowsheet refuses any
+    // unit that creates or consumes the component.
+    if (components_[i].hasAssumedEnthalpyDatum()) return true;
     // Route 2: the electrolyte aqueous infinite-dilution ion reference.  A
     // strong electrolyte has no pure-liquid datum; H_liquid_formation places
     // its salt via aqueousSaltEnthalpy() -- but ONLY when calorimetricFit() is
@@ -5308,15 +5317,30 @@ ThermoPackage::liquidPressureLegAt(std::size_t i, scalar T, scalar P, bool metas
         pressureLegExpensive_[i] = "\x01never";
     };
     if (isMixedHenrySolute(i)) { never(); return leg; }   // C729 S2: no pure-liquid leg
-    if (!hasSaturationCurve(i) || isHenrySolute(i)) { never(); return leg; }
     const Component& c = components_[i];
+    //  A NON-VOLATILE LIQUID ON AN ASSUMED ENTHALPY DATUM (2026-12-26) has no
+    //  saturation line, and without this leg the pump's stream balance turned
+    //  its useful work v dP into heat (0.221 K instead of the loss's 0.066 K on
+    //  ionicLiquid01).  Its base surface is the liquid at P_ref = 0.1 MPa, the
+    //  pressure its heat capacity and density laws were measured at; the leg is
+    //  the integral of v (1 - alpha T) dP from there, never clamped (the liquid
+    //  exists at any pressure).  Only a record that opts in reaches it, so no
+    //  other component's leg changes.
+    const bool noSatLiquid = !hasSaturationCurve(i) && c.hasAssumedEnthalpyDatum()
+                          && !isHenrySolute(i) && !isMixedHenrySolute(i);
+    if (!noSatLiquid && (!hasSaturationCurve(i) || isHenrySolute(i))) { never(); return leg; }
     if (c.Tc() > 0.0 && T >= c.Tc()) return leg;           // no saturation line at T
     scalar ps = 0.0;
-    try { ps = Psat(i, T); }
-    catch (const std::exception& ex) { leg.unpricedWhy = std::string("the saturation pressure could not be evaluated: ") + ex.what(); return leg; }
-    if (!(ps > 0.0) || !std::isfinite(ps)) return leg;
+    if (!noSatLiquid)
+    {
+        try { ps = Psat(i, T); }
+        catch (const std::exception& ex) { leg.unpricedWhy = std::string("the saturation pressure could not be evaluated: ") + ex.what(); return leg; }
+        if (!(ps > 0.0) || !std::isfinite(ps)) return leg;
+    }
 
     std::pair<scalar, scalar> ref;
+    if (noSatLiquid) ref = std::make_pair(scalar(298.15), scalar(1.0e5));
+    else
     {
         std::lock_guard<std::recursive_mutex> lock(legLock_);
         auto refIt = pressureRef_.find(i);

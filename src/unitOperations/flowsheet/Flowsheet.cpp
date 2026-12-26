@@ -1706,6 +1706,45 @@ void runUnit(const DictPtr&                                          udict,
         }
     }
 
+    //  A COMPONENT ON AN ASSUMED ENTHALPY DATUM IS CONSERVED, OR THE RUN STOPS
+    //  (2026-12-26).  Its datum is an identity that cancels only across a unit
+    //  that neither creates nor consumes it; a unit that did -- a reaction, a
+    //  dissociation, a speciation -- is refused here, by name, before any
+    //  balance prices it.  Skipped at once when no component carries one, so
+    //  no other case computes anything new.
+    {
+        std::vector<std::size_t> assumed;
+        for (std::size_t i = 0; i < thermo.n(); ++i)
+            if (thermo.comp(i).hasAssumedEnthalpyDatum()) assumed.push_back(i);
+        if (!assumed.empty())
+        {
+            std::vector<std::string> ins;
+            if (udict->found("inputs")) ins = udict->lookupWordList("inputs");
+            else if (udict->found("in")) ins.push_back(udict->lookupWord("in"));
+            const auto amount = [&](const std::string& nm, std::size_t i)
+            {
+                const auto it = streams.find(nm);
+                if (it == streams.end()) return 0.0;
+                const ProcessStream& s = it->second;
+                scalar a = (i < s.z.size()) ? s.F * s.z[i] : 0.0;
+                if (i < s.s.size()) a += s.s[i];
+                return a;
+            };
+            for (std::size_t i : assumed)
+            {
+                scalar fin = 0.0, fout = 0.0;
+                for (const auto& nm : ins)     fin  += amount(nm, i);
+                for (const auto& nm : outputs) fout += amount(nm, i);
+                if (std::abs(fout - fin) > 1.0e-9 * std::max({ fin, fout, 1.0e-12 }))
+                    throw std::runtime_error("Flowsheet: unit '" + uname + "' ("
+                        + utype + ") changes the amount of '" + thermo.comp(i).name()
+                        + "' (in " + std::to_string(fin * 3600.0) + " kmol/h, out "
+                        + std::to_string(fout * 3600.0) + " kmol/h).  "
+                        + thermo.comp(i).assumedDatumRefusal("the enthalpy of this unit"));
+            }
+        }
+    }
+
     // Capture KPIs declared by this unit op (empty if it didn't override kpis()).
     unitKpis[uname] = unit->kpis();  unitKpiUnits[uname] = unit->kpiUnits();  unitHeadlines[uname] = unit->headline();   // C736 S1a
     recordClosureVariables(unitClosures, uname, *unit);   // C174

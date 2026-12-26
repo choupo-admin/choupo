@@ -37,6 +37,7 @@ License
 #include "thermo/ElementComposition.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"   // electrolyte::ionCharge (dissociatesTo -> cation/anion)
 #include <map>
+#include <cstdlib>
 #include <limits>
 #include <type_traits>
 #include "thermo/Database.H"
@@ -1271,6 +1272,8 @@ void Component::readFromDict(const DictPtr& d)
         catch (...) { elecCation_.clear(); elecAnion_.clear(); }
         hasElec_ = !elecCation_.empty() && !elecAnion_.empty();
     }
+    //  LAST: it needs the liquid Cp and the datum block read above.
+    readAssumedEnthalpyDatum(d);
 }
 
 // Per-component enthalpy at (T, target_phase) referenced to formation.
@@ -1306,7 +1309,10 @@ scalar Component::gasLegS_(scalar T) const
 
 scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 {
-    if (!hasGibbsData_)
+    if (assumedEnthalpyDatum_ && targetPhase != "liquid")
+        throw std::runtime_error(assumedDatumRefusal("its " + targetPhase
+            + " enthalpy (only the liquid is placed by an assumed datum)"));
+    if (!hasGibbsData_ && !assumedEnthalpyDatum_)
         throw std::runtime_error("Component '" + name_ +
             "': h_formation needs standardThermochemistry block in .dat");
 
@@ -1466,6 +1472,8 @@ scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 //  record's own had nowhere to go.
 scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
 {
+    if (assumedEnthalpyDatum_)
+        throw std::runtime_error(assumedDatumRefusal("its entropy of formation"));
     if (!hasGibbsData_)
         throw std::runtime_error("Component '" + name_ +
             "': s_formation needs a standardThermochemistry block");
@@ -1860,6 +1868,8 @@ void Component::requireIdealGasRung(const char* fn) const
 
 scalar Component::h_pure_ig(scalar T) const
 {
+    if (assumedEnthalpyDatum_)
+        throw std::runtime_error(assumedDatumRefusal("its ideal-gas enthalpy"));
     if (!hasGibbsData_)
         throw std::runtime_error("Component '" + name_ +
             "': h_pure_ig(T) needs a standardThermochemistry block in its .dat");
@@ -1888,6 +1898,8 @@ scalar Component::h_pure_ig(scalar T) const
 
 scalar Component::s_pure_ig(scalar T) const
 {
+    if (assumedEnthalpyDatum_)
+        throw std::runtime_error(assumedDatumRefusal("its ideal-gas entropy"));
     if (!hasGibbsData_)
         throw std::runtime_error("Component '" + name_ +
             "': s_pure_ig(T) needs a standardThermochemistry block in its .dat");
@@ -2565,6 +2577,62 @@ scalar Component::liquidDensityLaw(scalar T) const
     scalar rho = 0.0, Tp = 1.0;
     for (scalar c : rhoLawCoeffs_) { rho += c * Tp; Tp *= T; }
     return rho;
+}
+
+} // namespace Choupo
+
+namespace Choupo
+{
+
+//  `assumedEnthalpyDatum pureLiquid;` -- opt-in by the RECORD, in one word
+//  that names the reference state the zero is placed on.  Refused beside a
+//  measured datum (two homes), on anything but a non-volatile liquid (a
+//  vapour or solid leg would need a latent heat the identity cannot
+//  supply), and without a liquid heat capacity (the sensible leg is the
+//  only part of h that is not assumed).
+void Component::readAssumedEnthalpyDatum(const DictPtr& d)
+{
+    if (!d->found("assumedEnthalpyDatum")) return;
+    const std::string where = "component '" + name_ + "': assumedEnthalpyDatum";
+    const std::string w = d->lookupWord("assumedEnthalpyDatum");
+    if (w != "pureLiquid")
+        throw std::runtime_error(where + " '" + w + "' -- the one reference"
+            " state this identity is placed on is `pureLiquid` (h = 0 for the"
+            " pure liquid at 298.15 K).");
+    if (d->found("standardThermochemistry"))
+        throw std::runtime_error(where + " beside a standardThermochemistry"
+            " block -- a record with a formation enthalpy has no use for an"
+            " assumed one.  Keep the measured datum and remove this line.");
+    if (role_ != "nonvolatile")
+        throw std::runtime_error(where + " on a component whose role is '"
+            + role_ + "' -- the assumed datum places the LIQUID only, so it is"
+            " for a non-volatile liquid (`role nonvolatile;`).");
+    if (!cpLiq_)
+        throw std::runtime_error(where + " without a liquidHeatCapacity --"
+            " the sensible leg is the only part of its enthalpy that is not"
+            " assumed, so the record must carry it.");
+    assumedEnthalpyDatum_ = true;
+    naturalPhase_ = "liquid";
+    refStateWord_ = "pureLiquid";
+    Hf298_ = 0.0;
+    //  THE SABOTAGE PROBE of check_assumed_enthalpy_datum: any other value of
+    //  the constant must leave every balance unchanged.  Announced loudly.
+    if (const char* e = std::getenv("CHOUPO_ASSUMED_DATUM_SABOTAGE"))
+    {
+        Hf298_ = std::strtod(e, nullptr);
+        std::cerr << "[sabotage] CHOUPO_ASSUMED_DATUM_SABOTAGE: '" << name_
+                  << "' assumed datum set to " << Hf298_ << " J/mol\n";
+    }
+}
+
+std::string Component::assumedDatumRefusal(const std::string& what) const
+{
+    return "Component '" + name_ + "' carries an ASSUMED enthalpy datum"
+        " (h = 0 for its pure liquid at 298.15 K), valid only while it is"
+        " conserved and stays liquid; " + what + " cannot be priced from it."
+        "  A reaction, dissociation, speciation or phase change that creates"
+        " or consumes it needs a measured or estimated enthalpy of formation"
+        " (a standardThermochemistry block), which is what is missing.";
 }
 
 } // namespace Choupo

@@ -705,7 +705,15 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
         for (std::size_t i = 0; i < n; ++i)
         {
             const Component& c = pkg.comp(i);
-            std::string r = c.name() + ": formation datum in its " + c.naturalPhase() + " phase";
+            //  Said as the record holds it: a measured datum in its natural
+            //  phase, an ASSUMED one (a conserved non-volatile liquid), or none
+            //  (the line used to say "in its gas phase" of a record with none).
+            std::string r = c.hasAssumedEnthalpyDatum()
+                ? c.name() + ": ASSUMED enthalpy datum, h = 0 for the pure liquid at 298.15 K"
+                  " (origin assumed; valid while conserved, refused where created or consumed)"
+                : c.hasGibbsData()
+                    ? c.name() + ": formation datum in its " + c.naturalPhase() + " phase"
+                    : c.name() + ": no formation datum";
             if (pkg.hasPureFluid(i)) r += "; pure-fluid method " + pkg.pureFluidMethod(i) + " when pure (its own datum)";
             d.push_back(r);
             for (const char* key : { "idealGasHeatCapacity", "liquidHeatCapacity", "solidHeatCapacity" })
