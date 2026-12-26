@@ -81,9 +81,9 @@ WHAT THIS GATE CHECKS.
       dV_perm / V_perm, c_bInitial = n0/V0, R_avg = 1 - c_permPooled/
       c_bMeanPerm and R_avgVsInitialFeed = 1 - c_permPooled/c_bInitial.
       Here: the identities from the inventory (n_final, recovery, V_initial,
-      V_permeated); c_bInitial against the trajectory's first row; on the
-      error-controlled witness (diafilter03, DSPM-DE in concentration mode)
-      the integral against a Simpson quadrature of c_b * Q_p on the
+      V_permeated); c_bInitial against the trajectory's first row; on
+      diafilter01 and on diafilter03 (DSPM-DE in concentration mode) the
+      integral against a Simpson quadrature of c_b * Q_p on the
       published trajectory; R_avg inside the range of R_obs (it is their
       weighted mean); and the ordering each mode dictates -- the pooled
       permeate against the charge lies BELOW R_avg when the retentate
@@ -97,10 +97,9 @@ Nothing here is validated against a measured diafiltration -- the NF270
 permeabilities and pore parameters are the records' own case-fitted
 pedagogical sets (`provenance fittedToCase`) and this gate makes no claim
 about a real element.  No fouling arm uses measured fouling data; the tree
-carries none.  The trajectory quadrature of (i) is applied only to the
-error-controlled witness: the fixed-step cases are advanced by the unit's
-explicit Euler step, so their engine integral is first order and a Simpson
-rule would measure the step, not a defect.  SDEM runs in the batch vessel
+carries none.  Every shipped case is integrated with error control
+(`timeStepping adaptive;`), so nothing here exercises the unit's own fixed
+step.  SDEM runs in the batch vessel
 (verified by hand on a probe, C157c) but no corpus case carries it.  The
 `concentration` mode's absent washout comparison (a different law) rests on
 the source.  And the film coefficient is DECLARED by the case, so nothing here tests
@@ -238,15 +237,11 @@ DSPMDE_SALTS = ("NaCl", "MgSO4")
 WASHED = "NaCl"      # poorly rejected: it must leave
 RETAINED = "MgSO4"   # well rejected:  it must stay
 
-#  Machine level, with room for the summation order -- not a tolerance.
-CLOSURE_MAX = 1.0e-12
-
-#  The adaptive witness closes its ledger through a Rosenbrock sweep whose
-#  Jacobian is a finite difference: the linear invariant survives to that
-#  round-off (measured 1.03e-12), not to the 1e-16 the fixed-step cases
-#  reach.  Still six orders below the 5e-4 signature of a re-quadrature
-#  (sabotage 2).
-CLOSURE_MAX_ADAPTIVE = 1.0e-10
+#  Every case closes its ledger through a Rosenbrock sweep whose Jacobian is
+#  a finite difference: the linear invariant survives to that round-off
+#  (measured 1.4e-12 on diafilter03, 5e-15 at worst on the others).  Still
+#  six orders below the 5e-4 signature of a re-quadrature (sabotage 2).
+CLOSURE_MAX = 1.0e-10
 
 #  The time-averaged rejection is published from three integrated states:
 #  the identities in arm (i) hold to round-off, and a Simpson quadrature of
@@ -317,10 +312,8 @@ def avg_failures(case, kk, traj_path, salts, mode, simpson):
             fl.append(f"{case} {sp}: c_bInitial {got['c_bInitial_']:.10g} is "
                       f"not the trajectory's c_b at t = 0, {cb[0]:.10g}")
         #  The integral S = INTEGRAL c_b Q_p dt, by a quadrature of the
-        #  gate's own on the published trajectory.  Only where the engine
-        #  integrated with error control: under the fixed explicit step the
-        #  engine's own integral is first order and a Simpson rule would
-        #  measure the engine's step, not a defect.
+        #  gate's own on the published trajectory (where the write grid is
+        #  even and uniform, which Simpson needs).
         if simpson:
             h = tt[1] - tt[0]
             f = [a * b for a, b in zip(cb, qp)]
@@ -523,7 +516,7 @@ def main():
     #  the DSPM-DE concentration witness both salts order the other, and
     #  the integral is held to a quadrature of the published trajectory.
     failures += avg_failures(CASE, k, ROOT / CASE / "trajectory.csv",
-                             (WASHED,), "constantVolume", simpson=False)
+                             (WASHED,), "constantVolume", simpson=True)
 
     dout = run(DSPMDE)
     dk = {}
@@ -543,10 +536,10 @@ def main():
                                 "the pore model or the error-controlled "
                                 "sweep did not run")
         dc = dj["kpis"]["campaign"]
-        if dc.get("element_worst_closure_rel", 1.0) > CLOSURE_MAX_ADAPTIVE:
+        if dc.get("element_worst_closure_rel", 1.0) > CLOSURE_MAX:
             failures.append(f"{DSPMDE}: element closure "
                             f"{dc.get('element_worst_closure_rel')} above "
-                            f"{CLOSURE_MAX_ADAPTIVE:g}")
+                            f"{CLOSURE_MAX:g}")
         if not (dk.get("concentrationFactor", 0.0) > 2.0):
             failures.append(f"{DSPMDE}: concentration factor "
                             f"{dk.get('concentrationFactor')} -- the vessel "
@@ -644,10 +637,10 @@ def main():
           "records' own case-fitted pedagogical ones and diafilter02's k is "
           "declared HYPOTHETICAL in its own header -- the tree carries no "
           "fouling data at all), Hermia's `standard` and `complete` laws "
-          "(refused by name, not implemented), the trajectory quadrature on "
-          "the fixed-step cases (their engine integral is an explicit Euler "
-          "sum), SDEM in the batch vessel (no corpus case), and any "
-          "polarisation correlation (k_film is declared by the case).")
+          "(refused by name, not implemented), the unit's own fixed step (every "
+          "shipped case is error-controlled), SDEM in the batch vessel (no "
+          "corpus case), and any polarisation correlation (k_film is "
+          "declared by the case).")
     return 0
 
 

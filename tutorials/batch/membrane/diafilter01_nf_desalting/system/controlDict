@@ -18,7 +18,7 @@
   line gives the numbers it is computed from:
 
       J_w(0) = 233 LMH = 6.47e-5 m/s   over  A = 5 m2
-      Q_p(0) = 3.24e-4 m3/s            V0 = 1.0036e-2 m3
+      Q_p(0) = 3.24e-4 m3/s            V0 = 1.0026e-2 m3
       one diavolume ~ 31 s
 
   so endTime 160 s is ~5 diavolumes -- where the monovalent solute is
@@ -39,5 +39,12 @@ verbosity     3;
 
 startTime       0;
 endTime         160;       // s   (~5 diavolumes)
-deltaT          1;         // s   (adaptive; the unit is in ODE form)
+deltaT          1;         // s   (the adaptive sweep's STARTING step)
 writeInterval   5;         // s
+
+timeStepping    adaptive;  // Rosenbrock23, error-controlled
+timeSteppingControl
+{
+    rtol        1.0e-9;    // integration error below 2e-6 on every number printed
+    atol        1.0e-14;   // kmol, small beside the 2.0e-4 kmol of salt in the vessel
+}
