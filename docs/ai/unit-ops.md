@@ -554,7 +554,7 @@ reactor** (HDA, hydrotreating, …) where per-pass conversion is set by the
 catalyst / residence time, not by equilibrium.  It keeps a **finite**
 per-pass conversion, so it is the right reactor when a **recycle** is the
 point of the flowsheet (unlike `gibbsReactor`, which runs to ~complete
-conversion for an irreversible reaction).  Isothermal; the heat of reaction is
+conversion for an irreversible reaction).  Isothermal only (`mode adiabatic;` is refused by name); the heat of reaction is
 **computed from each species' `standardThermochemistry`** (elements datum) — it reports the
 resulting `dHrxn_kJ_per_mol` KPI and the duty `Q`.  A `dH_rxn` key in the reactions
 dict is **ignored** by the steady reactors; it is an announced override only for
@@ -646,7 +646,7 @@ reached only **kinetically**, needing rate data + residence).
 ```
 operation
 {
-    T                    <K>;   // isothermal (default = feed T)
+    T                    <K>;   // ISOTHERMAL only (default = feed T); `mode adiabatic;` is refused (C1067)
     temperatureApproach  <K>;   // optional MAGNITUDE >= 0; the sign is the engine's, per reaction
 }
 reactions   ( r1 r2 ... );      // names from constant/reactions (stoichiometry only;

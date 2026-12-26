@@ -171,6 +171,7 @@ int ConversionReactor::solve(const DictPtr& dict,
 {
     auto feedDict = dict->subDict("feed");
     auto operDict = dict->subDict("operation");
+    reactorOutlet::refuseNonIsothermal(*operDict, "conversionReactor", dict->name());
     auto compDict = dict->subDict("composition");
     // `reaction` is read AFTER the multi-reaction branch below.
 
