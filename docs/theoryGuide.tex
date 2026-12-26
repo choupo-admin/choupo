@@ -41276,6 +41276,22 @@ residual is \emph{declared}, at a named magnitude, instead of being
 absorbed invisibly --- the difference between a wrong number and an
 honest model.
 
+\paragraph{What the run leaves: one profile per written instant.}
+\file{trajectory.csv} carries the outlet and the bed means at every write
+point.  The field itself is in \file{<t>/<unit>.profile}, one file per bed in
+every time directory the run writes (their cadence is \code{solutionControl
+\{ interval T; \}}, Section~\ref{sec:batch-dense-output}, the last instant
+always among them), and in \file{0/<unit>.profile} at the start.  It has one
+row per cell: $z$ at the cell center, $(j+\tfrac12)\,\Delta z$ for
+$j = 0 \ldots N-1$; the pressure when \code{flowModel ergun;}; every
+$c_i$ in mol/m\textsuperscript{3}; $q_i$ in mol/kg for the adsorbed species;
+and $T$ when the bed carries its energy balance.  The last row's $c_i$ is
+\code{c\_out\_<i>} of that instant, because the outlet gradient is zero, and
+the mean of the $q_i$ column is \code{qbar\_<i>}.  The profile is a
+\emph{result}: nothing reads it back.  It does not carry the integrals the
+balances close on, so a bed is not restarted from it, and the holdup record
+beside it says \code{notRestored}.
+
 \subsection{The convection scheme and its numerical dispersion}
 \label{sec:bed-convection-scheme}
 
@@ -60857,7 +60873,9 @@ inventory.
 
 \paragraph{The cadence of \code{<t>/}.}  \code{trajectory.csv} keeps
 every write point, one cheap row each: it is the probe.  A \code{<t>/}
-directory is a whole restartable state (one file per unit, every species),
+directory is a whole state (one file per unit, every species; beside them
+what a unit hands over for itself, such as the axial profile of a fixed bed,
+Section~\ref{sec:fixed-bed}), written whole or not at all,
 and a 253-species mechanism on 2500 write points wrote 2500 of them.  The
 directories therefore have a cadence of their own:
 \code{solutionControl \{ interval T; \}}, a whole multiple of

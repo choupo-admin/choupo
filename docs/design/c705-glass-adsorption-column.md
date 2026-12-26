@@ -120,6 +120,11 @@ What `fixedBedAdsorber` publishes, per run of `choupoBatch`:
 | KPIs | `t_breakthrough_5pct_`, `t_50_`, `t_breakthrough_95pct_`, `t_stoichiometric_`, `retention_factor_`, `Pe`, `P_first_cell_Pa`, `P_mid_cell_Pa`, `P_last_cell_Pa`, `deltaP_first_to_out_Pa`, `corr_*`, `mass_closure_` (`:3643-3760`) | crossings from the internal sampler (`solver.samplingInterval`, `:135`), not from the written rows | YES |
 | `<t>/<unit>.profile` | z, P (Ergun), c_i, q_i, T (thermal) for every cell (`writeProfile_`, `:2699-2744`) | `nCells` x one file per time directory | NO, and not on disk either |
 
+**Closed by C706** (slice E1 below): every `<t>/` a run writes now holds
+`<unit>.profile`, handed by the unit to `SolutionWriter::writeDynamicInstant`,
+the function that erased it (not the steady writer cited below).  The defect
+as measured then follows.
+
 **Measured defect.**  The log announces "axial profiles: `<t>/bed.profile`
 every writeInterval = 100 s".  After the run, 42 time directories exist and
 `find . -name '*.profile'` returns `0/bed.profile` alone.  The unit writes its
