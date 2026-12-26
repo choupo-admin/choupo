@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  utility04_heat_of_oil_and_furnace --- how good is the heat of a furnace, and
+  of a hot-oil loop?
+
+  Steam gives its heat at one temperature.  A furnace gas and a hot oil give
+  theirs while they cool, so one temperature does not describe them.  The run
+  gives the duty Q and the entropy the stream loses, dS.  Their quotient,
+  Tm = Q / dS, is the one temperature at which the same heat would carry the same
+  entropy, and 1 - T0/Tm is the work-equivalent of each kilowatt.
+
+  furnace  the gas of a burner gives a DECLARED 200 kW, 90 % of the heating value
+           of the methane (1 kmol/h, 802 kJ/mol: 223 kW); the stack temperature
+           is a result.
+  oilUser  a loop of liquid biphenyl supplied at 350 C, as the catalogue's
+           record of the hot-oil utility, gives 85.5 kW; the return temperature is
+           a result.
+
+  WHY TWICE THE AIR.  The heat capacities of the gases are fitted to 1500 K.  With
+  the 15 % of excess air of a real furnace the flame of this model lies far above
+  that window and is not to be trusted; with twice the air it is 1491 K, inside.
+  A real furnace is hotter near the flame, so its heat is a little better than here.
+
+  WHY BIPHENYL.  The record of the commercial oil carries no heat of formation, on
+  purpose, and the second law of a unit is then not judged.  Biphenyl is one of
+  the two constituents of that oil and has the full record.  At 10 bar it stays
+  liquid at 350 C.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        burner;
+        type        gibbsReactor;
+        in          fuelAndAir;
+        outputs     ( fireGas );
+
+        operation
+        {
+            T          1500 K;          // first guess
+            P          101325 Pa;
+            mode       adiabatic;
+
+            elements   ( C  H  O  N );
+
+            species
+            (
+                { name  CH4;    atoms  ( 1  4  0  0 ); }
+                { name  O2;     atoms  ( 0  0  2  0 ); }
+                { name  N2;     atoms  ( 0  0  0  2 ); }
+                { name  CO;     atoms  ( 1  0  1  0 ); }
+                { name  CO2;    atoms  ( 1  0  2  0 ); }
+                { name  water;  atoms  ( 0  2  1  0 ); }
+                { name  H2;     atoms  ( 0  2  0  0 ); }
+            );
+        }
+    }
+    {
+        name        furnace;
+        type        heater;
+        in          fireGas;
+        outputs     ( stackGas );
+        operation   { Q -200 kW; }
+    }
+    {
+        name        oilUser;
+        type        heater;
+        in          hotOil;
+        outputs     ( oilReturn );
+        operation   { Q -85.5 kW; }
+    }
+);

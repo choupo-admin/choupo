@@ -201,7 +201,8 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "both ends, while the engine's test reads the supply end only.  By that test, at the default "
       + "\\(\\Delta T_\\mathrm{min}\\) of 10 K, the oil serves duties up to 340 °C and the salt up to "
       + "490 °C.  Above the salt the catalogue holds nothing: the heat is supplied directly in a fired "
-      + "heater, whose temperature is an input in the examples of this chapter.",
+      + "heater, and the gas of its flame gives the heat while it cools down to the stack.  Example 5 takes "
+      + "the oil and the furnace from a run.",
     formula: String.raw`q = c_p\,(T_\mathrm{in} - T_\mathrm{out}), \qquad \dot m = \frac{Q}{q}`,
     where: [
       { sym: "q", means: "The heat a kilogram of the medium delivers between supply and return: the key dutyPerKg of its record.", unit: "J/kg" },
@@ -511,8 +512,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
   {
     id: "inputs-not-facts",
     title: "Utility levels entered as inputs",
-    body: "The temperatures of the thermal oil and of the fired heater in Example 5, the header "
-      + "pressures, the fraction of the Carnot COP, the exchanger differences and the heat-transfer "
+    body: "The header pressures and the ambient temperature in Example 5, the fraction of the Carnot COP, the exchanger differences and the heat-transfer "
       + "coefficient are inputs whose defaults are placeholders.  The page states no price: the "
       + "catalogue's costs are declared assumptions of its records, and worth is shown as work per unit "
       + "of heat or of cold.",

@@ -77,6 +77,8 @@ path = [
   "gui/src/ui/methods/absorptionChillerTable.json",
   "gui/src/ui/methods/titrationCurveTable.json",
   "gui/src/ui/methods/ufOptimalControlTable.json",
+  "gui/src/ui/methods/dimensionlessGroupsTable.json",
+  "gui/src/ui/methods/utilitiesHeatLevelsTable.json",
   "gui/src/ui/methods/networksInThermodynamicsTable.json",
   "gui/src/ui/methods/modelFittingTable.json",
   "gui/src/ui/methods/effluentTreatmentTable.json",

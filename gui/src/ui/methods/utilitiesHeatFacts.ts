@@ -31,12 +31,16 @@
     engine's duty, outlets, log-mean difference, effectiveness and smallest
     temperature difference of the unit at each area; Example 9 reads them and
     designs nothing.
-  PAGE: the latent heat hV - hL, the relative gap of a record's value from the
+  * two units of utility04_heat_of_oil_and_furnace (bin/curate/c604_heat_levels.py into
+    utilitiesHeatLevelsTable.json): the ends, the duty and the entropy before and after of
+    a furnace gas and of a hot oil, for Example 5.
+  PAGE: the entropy such a stream loses and the duty over it; the latent heat hV - hL, the relative gap of a record's value from the
   engine's and of its pressure, the ratio of the liquid and vapour densities.
 \*---------------------------------------------------------------------------*/
 
 import table from "./utilitiesHeatTable.json";
 import rating from "./exchangerRatingRecorded.json";
+import heatLevels from "./utilitiesHeatLevelsTable.json";
 
 export const STEAM_WITNESS = "props/thermo/steamLevels01_utility_ladder_supercritical";
 export const WATER_WITNESS = "props/electrolyte/neutralWater01_pH_against_temperature";
@@ -92,6 +96,17 @@ export const SUPERCRITICAL_OPS = {
 export const NEUTRAL_PH = [25, 100, 250].map((tC) => ({
   tC, pH: neutral[`pure${tC}`]!.pH!, mOH: neutral[`pure${tC}`]!.m_OH!,
 }));
+
+// ---- Example 5: heat given while a stream cools (BACKLOG C604) -----------------------------------------
+
+export const HEAT_LEVEL_WITNESS: string = heatLevels.case;
+/** ENGINE (recorded run): a stream that gives a duty while it cools from T_in to T_out (K), and its entropy before and after (W/K). */
+export interface CoolingLevel { T_in: number; T_out: number; Q_kW: number; S_in_W_per_K: number; S_out_W_per_K: number }
+export const OIL_LEVEL: CoolingLevel = heatLevels.levels.oil, FURNACE_LEVEL: CoolingLevel = heatLevels.levels.furnace;
+/** PAGE: the entropy the stream loses, W/K. */
+export const entropyLost = (l: CoolingLevel): number => l.S_in_W_per_K - l.S_out_W_per_K;
+/** PAGE: duty over entropy lost, K: the one temperature at which the same heat carries the same entropy. */
+export const meanHeatTemperature = (l: CoolingLevel): number => (-l.Q_kW * 1000) / entropyLost(l);
 
 // ---- Example 9: the engine RATES a declared area -------------------------------------------------
 

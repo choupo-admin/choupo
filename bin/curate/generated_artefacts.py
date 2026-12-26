@@ -481,6 +481,17 @@ ENTRIES = [
        note="C1009: the ultrafiltration bench at twelve pressures, two synthetic sets of readings with their fits, and the batch of 1000 L "
             "run for twenty-seven switch concentrations with the wash last and with a last concentration, with the fitted models on the plant, "
             "read by the chapter uf-optimal-control; needs the built engine"),
+    _e("utilitiesHeatLevelsTable", ["gui/src/ui/methods/utilitiesHeatLevelsTable.json"],
+       [PY, "bin/curate/c604_heat_levels.py"],
+       [PY, "bin/curate/c604_heat_levels.py", "--check"], "build",
+       note="C604: the ends, duty and entropy of a furnace gas and of a hot oil from one run of utility04_heat_of_oil_and_furnace, read by "
+            "Example 5 of the chapter utilities-heat-quality; needs the built engine"),
+    _e("dimensionlessGroupsTable", ["gui/src/ui/methods/dimensionlessGroupsTable.json"],
+       [PY, "bin/curate/c721_groups_rows.py"],
+       [PY, "bin/curate/c721_groups_rows.py", "--check"], "build",
+       note="C721: the points and scans of groups01_water_air_oil, two tube correlations of the heat-transfer bench at the Prandtl numbers of "
+            "its four fluids, and the Nusselt, Sherwood, Damkohler and Hatta rows of nine shipped cases, read by the chapter "
+            "dimensionless-groups; needs the built engine"),
     _e("operatingWindowTable", ["gui/src/ui/methods/operatingWindowTable.json"],
        [PY, "bin/curate/c417_window_rows.py"],
        [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
