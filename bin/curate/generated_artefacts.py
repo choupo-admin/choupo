@@ -475,6 +475,12 @@ ENTRIES = [
        note="C629: three acid waters of 0.10 eq/kg titrated with caustic soda on the bench (pH solved and dose solved), the charge at a held pH, "
             "phosphoric and citric ladders, weak reagents, heats of neutralization from mixers and a dosing unit with strong and weak reagents "
             "with the runs it refuses, read by the chapter titration-curve; needs the built engine"),
+    _e("ufOptimalControlTable", ["gui/src/ui/methods/ufOptimalControlTable.json"],
+       [PY, "bin/curate/c1009_uf_rows.py"],
+       [PY, "bin/curate/c1009_uf_rows.py", "--check"], "build",
+       note="C1009: the ultrafiltration bench at twelve pressures, two synthetic sets of readings with their fits, and the batch of 1000 L "
+            "run for twenty-seven switch concentrations with the wash last and with a last concentration, with the fitted models on the plant, "
+            "read by the chapter uf-optimal-control; needs the built engine"),
     _e("operatingWindowTable", ["gui/src/ui/methods/operatingWindowTable.json"],
        [PY, "bin/curate/c417_window_rows.py"],
        [PY, "bin/curate/c417_window_rows.py", "--check"], "build",
